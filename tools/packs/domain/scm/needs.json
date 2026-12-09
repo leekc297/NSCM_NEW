@@ -1,0 +1,126 @@
+{
+  "business": "scm_plan",
+  "label": "SCM 계획",
+  "row_status": "초안",
+  "row_source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+  "screens": [
+    "계획 편집 그리드",
+    "버전 비교",
+    "시나리오"
+  ],
+  "required": [
+    {
+      "ref": "grid.virtualRows",
+      "label": "대량 행 그리드",
+      "min_grade": "S"
+    },
+    {
+      "ref": "grid.multiHeader",
+      "label": "다단 머리글",
+      "min_grade": "S"
+    },
+    {
+      "ref": "grid.bulkEditPaste",
+      "label": "대량 편집·붙여넣기",
+      "min_grade": "S"
+    },
+    {
+      "ref": "grid.pivot",
+      "label": "피벗",
+      "min_grade": "M"
+    },
+    {
+      "ref": "grid.groupSubtotal",
+      "label": "소계",
+      "min_grade": "S"
+    },
+    {
+      "ref": "grid.excelIO",
+      "label": "Excel 입출력",
+      "min_grade": "S"
+    },
+    {
+      "ref": "grid",
+      "label": "조회, 계획 그리드",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "form",
+      "label": "조회 조건",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    }
+  ],
+  "optional": [
+    {
+      "ref": "grid.frozen",
+      "label": "고정 열·행",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "grid.mergeCells",
+      "label": "셀 병합",
+      "min_grade": "M",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "chart",
+      "label": "계획 추이 차트",
+      "min_grade": "M",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "i18n",
+      "label": "다국어",
+      "min_grade": "L",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "schedule",
+      "label": "생산 일정 간트, 계획 달력",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "approval",
+      "label": "버전 확정 결재",
+      "min_grade": "L",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "grid.tree",
+      "label": "BOM 전개 트리",
+      "min_grade": "M",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    }
+  ],
+  "required_app": [
+    {
+      "label": "공급 계획 계산(rules/calculations.csv CALC_BOH, CALC_NET_REQ, CALC_EOH)",
+      "min_grade": "S"
+    },
+    {
+      "label": "계획 버전 상태 전이와 수정 잠금(VER_STATUS, rules/validations.csv VER_EDIT_LOCK)",
+      "min_grade": "S"
+    },
+    {
+      "label": "버전 복사(BASE_VER 기준 새 버전)",
+      "min_grade": "M"
+    }
+  ],
+  "optional_app": [
+    {
+      "label": "통계 수요 예측(DEMAND_PLAN FCST_QTY)",
+      "min_grade": "M"
+    },
+    {
+      "label": "시나리오별 능력 적용률 계산(PLAN_SCENARIO CAPA_RATE)",
+      "min_grade": "L"
+    }
+  ],
+  "spec_impact": "계획 계산 배치(BE 배치 또는 별도 계산 서비스), 대량 조회 성능, DB 쪽 계산(SP) 선호",
+  "source": "플랜 3.11.7-4 SCM 계획 행(406줄). 종전 위치 tools/catalog/business_needs.json businesses scm_plan(21줄), tools/VibeManager/vm-tobe-propose.js DOMAIN_NEEDS SCM(25줄)",
+  "note": "business 키 = business_needs.json scm_plan. 팩 이름 domain-scm 과 다름. vm-tobe-propose.js DOMAIN_NEEDS SCM 의 grid.virtual, grid.bulkEdit, pivot, grid.group, excel.io 는 components.json 키(grid.virtualRows, grid.bulkEditPaste, grid.pivot, grid.groupSubtotal, grid.excelIO)로 바꿔 씀"
+}

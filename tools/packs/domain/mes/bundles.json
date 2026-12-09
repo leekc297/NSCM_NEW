@@ -1,0 +1,416 @@
+{
+  "pack": "domain-mes",
+  "row_status": "초안",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀",
+  "bundles": [
+    {
+      "key": "mes_query_grid",
+      "pattern": "query_grid",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "조회 결과",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "fileIO",
+          "role": "엑셀 입출력",
+          "required": "N"
+        },
+        {
+          "ref": "grid.virtualRows",
+          "role": "대량 행",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.frozen",
+          "role": "키 열 고정",
+          "required": "N"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기, 가져오기",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "필수",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_master_detail",
+      "pattern": "master_detail",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "마스터, 디테일 그리드",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건, 디테일 폼",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.frozen",
+          "role": "키 열 고정",
+          "required": "N"
+        },
+        {
+          "ref": "grid.cellEditors",
+          "role": "디테일 셀 편집",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "필수",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_plan_edit",
+      "pattern": "plan_edit",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "편집 그리드",
+          "required": "Y"
+        },
+        {
+          "ref": "fileIO",
+          "role": "엑셀 입출력",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.virtualRows",
+          "role": "대량 행",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.multiHeader",
+          "role": "기간 다단 머리글",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.bulkEditPaste",
+          "role": "대량 편집, 붙여넣기",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.groupSubtotal",
+          "role": "품목 그룹 소계",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.frozen",
+          "role": "품목 열 고정",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기, 가져오기",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.cellEditors",
+          "role": "수량 셀 편집",
+          "required": "Y"
+        },
+        {
+          "ref": "approval",
+          "role": "계획 승인",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "선택",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_gantt",
+      "pattern": "gantt",
+      "components": [
+        {
+          "ref": "schedule",
+          "role": "간트 영역",
+          "required": "Y"
+        },
+        {
+          "ref": "grid",
+          "role": "작업 목록",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "제외",
+        "L": "선택",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_result_input",
+      "pattern": "result_input",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "대상, 이력 그리드",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "실적 입력 폼",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.cellEditors",
+          "role": "이력 셀 편집",
+          "required": "N"
+        },
+        {
+          "ref": "print",
+          "role": "라벨, 바코드 출력",
+          "required": "N"
+        },
+        {
+          "ref": "fieldDevice",
+          "role": "스캐너 입력",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "필수",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_field_input",
+      "pattern": "field_input",
+      "components": [
+        {
+          "ref": "fieldDevice",
+          "role": "터치, 스캐너 입력",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "스캔 입력칸, 숫자 패드",
+          "required": "Y"
+        },
+        {
+          "ref": "realtime",
+          "role": "현재 지시 갱신",
+          "required": "Y"
+        },
+        {
+          "ref": "print",
+          "role": "라벨 출력",
+          "required": "N"
+        },
+        {
+          "ref": "i18n",
+          "role": "외국인 작업자 언어",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "선택",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_monitoring",
+      "pattern": "monitoring",
+      "components": [
+        {
+          "ref": "realtime",
+          "role": "실시간 갱신",
+          "required": "Y"
+        },
+        {
+          "ref": "chart",
+          "role": "상태 카드, 진행률 막대",
+          "required": "Y"
+        },
+        {
+          "ref": "grid",
+          "role": "지시별 진행률",
+          "required": "Y"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "선택",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_dashboard",
+      "pattern": "dashboard",
+      "components": [
+        {
+          "ref": "chart",
+          "role": "지표 카드, 추이 차트",
+          "required": "Y"
+        },
+        {
+          "ref": "pivot",
+          "role": "품목, 라인 피벗",
+          "required": "Y"
+        },
+        {
+          "ref": "realtime",
+          "role": "자동 갱신",
+          "required": "N"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "제외",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_kanban",
+      "pattern": "kanban",
+      "components": [
+        {
+          "ref": "realtime",
+          "role": "카드 상태 갱신",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "chart",
+          "role": "상태 열 건수",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "제외",
+        "L": "선택",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_calendar",
+      "pattern": "calendar",
+      "components": [
+        {
+          "ref": "schedule",
+          "role": "달력",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건, 일정 상세 폼",
+          "required": "Y"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "제외",
+        "L": "선택",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "mes_print",
+      "pattern": "print",
+      "components": [
+        {
+          "ref": "print",
+          "role": "미리 보기, 출력",
+          "required": "Y"
+        },
+        {
+          "ref": "fileIO",
+          "role": "PDF 저장",
+          "required": "Y"
+        },
+        {
+          "ref": "grid",
+          "role": "출력 대상 그리드",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "제외",
+        "L": "선택",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    }
+  ]
+}

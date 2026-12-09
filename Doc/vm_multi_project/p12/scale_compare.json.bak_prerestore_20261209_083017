@@ -1,0 +1,826 @@
+{
+ "proposal": "20261209033114_SELF",
+ "generator": "Doc/vm_multi_project/p12/scale_compare.py",
+ "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+ "at": "2026-12-09 08:29:41",
+ "source": {
+  "S": {
+   "answersFrom": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s\\vibe\\project.json",
+   "profile": {
+    "orgKey": "S",
+    "auth": "S",
+    "approval": "S",
+    "audit": "S",
+    "i18n": "S",
+    "codeScheme": "S",
+    "interface": "S",
+    "screen": "S",
+    "perf": "S",
+    "test": "S"
+   },
+   "screens": 5,
+   "patterns": [
+    "query_grid"
+   ],
+   "db_tables": 5,
+   "auth_tables": 3,
+   "g3_gate": true,
+   "g3_orphans": [],
+   "g8": "g8_test.js planFor(시험 등급 S, scale_profiles.json test.gen.S.kinds)"
+  },
+  "L": {
+   "answersFrom": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_l\\vibe\\project.json",
+   "profile": {
+    "orgKey": "L",
+    "auth": "L",
+    "approval": "L",
+    "audit": "L",
+    "i18n": "L",
+    "codeScheme": "L",
+    "interface": "L",
+    "screen": "L",
+    "perf": "L",
+    "test": "L"
+   },
+   "screens": 24,
+   "patterns": [
+    "dashboard",
+    "field_input",
+    "master_detail",
+    "monitoring",
+    "plan_edit",
+    "query_grid",
+    "result_input"
+   ],
+   "db_tables": 50,
+   "auth_tables": 8,
+   "g3_gate": true,
+   "g3_orphans": [],
+   "g8": "g8_test.js planFor(시험 등급 L, scale_profiles.json test.gen.L.kinds)"
+  }
+ },
+ "method": "생성 모듈을 파일 쓰기 없이 불러 등급 S, L 실제 값을 만들고 3.9.4 문구를 기능 점검 38개로 나눠 판정. 디스크 산출물이 있는 단계는 이름 목록 대조",
+ "summary": {
+  "items": 10,
+  "match": 10,
+  "mismatch": 0,
+  "mismatch_items": [],
+  "checks": 38,
+  "check_mismatch": 0,
+  "proposal_diff": 20,
+  "disk_diffs": 0,
+  "empty_fields": 0
+ },
+ "items": [
+  {
+   "key": "orgKey",
+   "label": "조직 키",
+   "quote": "S '회사 1' · L '회사 n + 사업장 n'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "회사 칸=True; 사업장 칸=False; 테넌트·그룹 칸=False",
+   "L_expect": "회사 칸=True; 사업장 칸=True; 테넌트·그룹 칸=False",
+   "S_actual": "회사 칸=True; 사업장 칸=False; 테넌트·그룹 칸=False",
+   "L_actual": "회사 칸=True; 사업장 칸=True; 테넌트·그룹 칸=False",
+   "why": "S '회사 1' · L '회사 n + 사업장 n'",
+   "match": true,
+   "checks": [
+    {
+     "key": "org.company",
+     "name": "회사 칸",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "업무 표 조직 칸 COMPANY_CD",
+     "L_evidence": "업무 표 조직 칸 COMPANY_CD,PLANT_CD",
+     "match": true,
+     "why": "S '회사 1', L '회사 n' = 업무 표에 회사 칸"
+    },
+    {
+     "key": "org.plant",
+     "name": "사업장 칸",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "업무 표 조직 칸 COMPANY_CD",
+     "L_evidence": "업무 표 조직 칸 COMPANY_CD,PLANT_CD",
+     "match": true,
+     "why": "S '회사 1' 사업장 없음, L '+ 사업장 n'"
+    },
+    {
+     "key": "org.tenant",
+     "name": "테넌트·그룹 칸",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "업무 표 조직 칸 COMPANY_CD",
+     "L_evidence": "업무 표 조직 칸 COMPANY_CD,PLANT_CD",
+     "match": true,
+     "why": "E '그룹·법인·사업장, 테넌트' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "auth",
+   "label": "권한",
+   "quote": "S '역할(메뉴)' · L '역할 + 버튼 + 데이터 범위(사업장)'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "역할·메뉴 권한 표=True; 버튼 권한=False; 데이터 범위(사업장)=False; 직무 분리·위임·결재선=False",
+   "L_expect": "역할·메뉴 권한 표=True; 버튼 권한=True; 데이터 범위(사업장)=True; 직무 분리·위임·결재선=False",
+   "S_actual": "역할·메뉴 권한 표=True; 버튼 권한=False; 데이터 범위(사업장)=False; 직무 분리·위임·결재선=False",
+   "L_actual": "역할·메뉴 권한 표=True; 버튼 권한=True; 데이터 범위(사업장)=True; 직무 분리·위임·결재선=False",
+   "why": "S '역할(메뉴)' · L '역할 + 버튼 + 데이터 범위(사업장)'",
+   "match": true,
+   "checks": [
+    {
+     "key": "auth.menu",
+     "name": "역할·메뉴 권한 표",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "권한 표 TB_ROLE,TB_ROLE_MENU,TB_USER_ROLE",
+     "L_evidence": "권한 표 TB_ROLE,TB_ROLE_MENU,TB_USER_ROLE",
+     "match": true,
+     "why": "S '역할(메뉴)', L '역할 + ...'. scale_profiles auth.gen.S TB_ROLE, TB_ROLE_MENU, TB_USER_ROLE"
+    },
+    {
+     "key": "auth.button",
+     "name": "버튼 권한",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "TB_ROLE_BUTTON 없음, 시드 버튼 0개",
+     "L_evidence": "TB_ROLE_BUTTON 있음, 시드 버튼 7개",
+     "match": true,
+     "why": "M '역할 + 버튼' 부터. L '역할 + 버튼 + ...'"
+    },
+    {
+     "key": "auth.scope",
+     "name": "데이터 범위(사업장)",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "TB_ROLE_DATA_SCOPE 없음, 시드 데이터 범위 False",
+     "L_evidence": "TB_ROLE_DATA_SCOPE 있음, 시드 데이터 범위 True",
+     "match": true,
+     "why": "L '+ 데이터 범위(사업장)'"
+    },
+    {
+     "key": "auth.sod",
+     "name": "직무 분리·위임·결재선",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "직무 분리·위임·결재선 표 없음",
+     "L_evidence": "직무 분리·위임·결재선 표 없음",
+     "match": true,
+     "why": "E '위 + 직무 분리, 위임, 결재선' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "approval",
+   "label": "결재",
+   "quote": "S '없음' · L '다단계 결재'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "결재 칸·표 있음=False; 다단계 결재(결재 문서, 결재선 단계)=False; 결재 엔진·외부 결재 연동=False",
+   "L_expect": "결재 칸·표 있음=True; 다단계 결재(결재 문서, 결재선 단계)=True; 결재 엔진·외부 결재 연동=False",
+   "S_actual": "결재 칸·표 있음=False; 다단계 결재(결재 문서, 결재선 단계)=False; 결재 엔진·외부 결재 연동=False",
+   "L_actual": "결재 칸·표 있음=True; 다단계 결재(결재 문서, 결재선 단계)=True; 결재 엔진·외부 결재 연동=False",
+   "why": "S '없음' · L '다단계 결재'",
+   "match": true,
+   "checks": [
+    {
+     "key": "appr.any",
+     "name": "결재 칸·표 있음",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "헤더 결재 칸 없음, 결재 표 없음",
+     "L_evidence": "헤더 결재 칸 APPR_DOC_ID, 결재 표 TB_APPR_DOC,TB_APPR_LINE,TB_APPR_HIST",
+     "match": true,
+     "why": "S '없음', L '다단계 결재'"
+    },
+    {
+     "key": "appr.multi",
+     "name": "다단계 결재(결재 문서, 결재선 단계)",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "TB_APPR_DOC 없음, TB_APPR_LINE.STEP_NO 없음",
+     "L_evidence": "TB_APPR_DOC 있음, TB_APPR_LINE.STEP_NO 있음",
+     "match": true,
+     "why": "L '다단계 결재'. scale_profiles approval.gen.L TB_APPR_DOC, TB_APPR_LINE"
+    },
+    {
+     "key": "appr.engine",
+     "name": "결재 엔진·외부 결재 연동",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "결재 엔진·외부 연동 표 없음",
+     "L_evidence": "결재 엔진·외부 연동 표 없음",
+     "match": true,
+     "why": "E '결재 엔진, 외부 결재 연동' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "audit",
+   "label": "이력·감사",
+   "quote": "S '등록·수정 칸' · L '+ 감사 로그, 개인정보 접근 기록'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "등록·수정 칸=True; 변경 이력 표=False; 감사 로그=False; 개인정보 접근 기록=False; 전자서명·보존 정책=False",
+   "L_expect": "등록·수정 칸=True; 변경 이력 표=True; 감사 로그=True; 개인정보 접근 기록=True; 전자서명·보존 정책=False",
+   "S_actual": "등록·수정 칸=True; 변경 이력 표=False; 감사 로그=False; 개인정보 접근 기록=False; 전자서명·보존 정책=False",
+   "L_actual": "등록·수정 칸=True; 변경 이력 표=True; 감사 로그=True; 개인정보 접근 기록=True; 전자서명·보존 정책=False",
+   "why": "S '등록·수정 칸' · L '+ 감사 로그, 개인정보 접근 기록'",
+   "match": true,
+   "checks": [
+    {
+     "key": "audit.cols",
+     "name": "등록·수정 칸",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "업무 표 5개 중 등록·수정 칸 없는 표 0개",
+     "L_evidence": "업무 표 16개 중 등록·수정 칸 없는 표 0개",
+     "match": true,
+     "why": "S '등록·수정 칸', L 은 '+' 로 포함"
+    },
+    {
+     "key": "audit.hist",
+     "name": "변경 이력 표",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "변경 이력 표 0개",
+     "L_evidence": "변경 이력 표 16개",
+     "match": true,
+     "why": "M '+ 변경 이력 표' 부터. L '+' 로 포함"
+    },
+    {
+     "key": "audit.log",
+     "name": "감사 로그",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "SYS_AUDIT_LOG 없음",
+     "L_evidence": "SYS_AUDIT_LOG 있음",
+     "match": true,
+     "why": "L '+ 감사 로그'"
+    },
+    {
+     "key": "audit.priv",
+     "name": "개인정보 접근 기록",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "SYS_PRIV_ACCESS_LOG 없음",
+     "L_evidence": "SYS_PRIV_ACCESS_LOG 있음",
+     "match": true,
+     "why": "L '+ 개인정보 접근 기록'"
+    },
+    {
+     "key": "audit.esign",
+     "name": "전자서명·보존 정책",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "서명 칸 없음, 서명 표 없음, 이력·감사 E 보존 정책 표 없음",
+     "L_evidence": "서명 칸 없음, 서명 표 없음, 이력·감사 E 보존 정책 표 없음",
+     "match": true,
+     "why": "E '+ 전자서명, 보존 정책' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "i18n",
+   "label": "다국어·통화",
+   "quote": "S '고정' · L '다국어'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "다국어 표=False; 다통화·시간대=False",
+   "L_expect": "다국어 표=True; 다통화·시간대=False",
+   "S_actual": "다국어 표=False; 다통화·시간대=False",
+   "L_actual": "다국어 표=True; 다통화·시간대=False",
+   "why": "S '고정' · L '다국어'",
+   "match": true,
+   "checks": [
+    {
+     "key": "i18n.lang",
+     "name": "다국어 표",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "SYS_LANG 없음, 다국어 표 0개",
+     "L_evidence": "SYS_LANG 있음, 다국어 표 5개",
+     "match": true,
+     "why": "S '고정', L '다국어'"
+    },
+    {
+     "key": "i18n.cur",
+     "name": "다통화·시간대",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "통화·시간대 표 없음",
+     "L_evidence": "통화·시간대 표 없음",
+     "match": true,
+     "why": "E '다국어 + 다통화 + 시간대' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "codeScheme",
+   "label": "코드·번호 체계",
+   "quote": "S '단순 코드' · L '번호 규칙 엔진'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "공통 코드 그룹=False; 번호 규칙 엔진=False",
+   "L_expect": "공통 코드 그룹=True; 번호 규칙 엔진=True",
+   "S_actual": "공통 코드 그룹=False; 번호 규칙 엔진=False",
+   "L_actual": "공통 코드 그룹=True; 번호 규칙 엔진=True",
+   "why": "S '단순 코드' · L '번호 규칙 엔진'",
+   "match": true,
+   "checks": [
+    {
+     "key": "code.grp",
+     "name": "공통 코드 그룹",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "코드 표 없음",
+     "L_evidence": "코드 표 SYS_CODE_GRP,SYS_CODE",
+     "match": true,
+     "why": "S '단순 코드', M '공통 코드 그룹'. scale_profiles codeNumbering.gen.L inherits M"
+    },
+    {
+     "key": "code.numrule",
+     "name": "번호 규칙 엔진",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "번호 규칙 표 없음",
+     "L_evidence": "번호 규칙 표 SYS_NUM_RULE",
+     "match": true,
+     "why": "L '번호 규칙 엔진'"
+    }
+   ]
+  },
+  {
+   "key": "interface",
+   "label": "인터페이스",
+   "quote": "S '엑셀 업로드' · L '+ API 연동, 배치'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "엑셀 업로드=True; 파일 연동=False; API 연동·배치=False; 메시지 큐·ERP 연동=False",
+   "L_expect": "엑셀 업로드=True; 파일 연동=True; API 연동·배치=True; 메시지 큐·ERP 연동=False",
+   "S_actual": "엑셀 업로드=True; 파일 연동=False; API 연동·배치=False; 메시지 큐·ERP 연동=False",
+   "L_actual": "엑셀 업로드=True; 파일 연동=True; API 연동·배치=True; 메시지 큐·ERP 연동=False",
+   "why": "S '엑셀 업로드' · L '+ API 연동, 배치'",
+   "match": true,
+   "checks": [
+    {
+     "key": "if.excel",
+     "name": "엑셀 업로드",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "엑셀 업로드 동작 열린 화면 5개 (MD_ITEM,MD_PROCESS,WO_LIST,PRD_LIST,INV_STOCK)",
+     "L_evidence": "엑셀 업로드 동작 열린 화면 10개 (MD_ITEM,MD_PROCESS,MD_WORKCENTER,WO_LIST,WO_PLAN,PRD_LIST,QC_ITEM,QC_LIST,INV_STOCK,EQP_MASTER)",
+     "match": true,
+     "why": "S '엑셀 업로드', L 은 '+' 로 포함"
+    },
+    {
+     "key": "if.file",
+     "name": "파일 연동",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "파일 연동 표 없음",
+     "L_evidence": "파일 연동 표 TB_IF_FILE_LOG",
+     "match": true,
+     "why": "M '+ 파일 연동' 부터. scale_profiles interface.gen.M TB_IF_FILE_LOG"
+    },
+    {
+     "key": "if.api",
+     "name": "API 연동·배치",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "API·배치 표 없음, 필요 기능 없음",
+     "L_evidence": "API·배치 표 TB_IF_MASTER,TB_IF_LOG,TB_BATCH_JOB,TB_BATCH_LOG, 필요 기능 batch(필수 False),api(필수 True)",
+     "match": true,
+     "why": "L '+ API 연동, 배치'. scale_profiles interface.gen.L TB_IF_MASTER, TB_IF_LOG, TB_BATCH_JOB, TB_BATCH_LOG"
+    },
+    {
+     "key": "if.mq",
+     "name": "메시지 큐·ERP 연동",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "메시지 큐 표 없음",
+     "L_evidence": "메시지 큐 표 없음",
+     "match": true,
+     "why": "E '+ 메시지 큐, ERP·PLM·설비 연동' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "screen",
+   "label": "화면",
+   "quote": "S '단일 그리드, 기본 CRUD' · L '복합 레이아웃, 개인화, 대시보드'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "단일 그리드 CRUD 화면=True; 마스터-디테일 화면=False; 복합 레이아웃 화면(실적 입력, 계획 편집, 간트 등)=False; 대시보드 화면=False; 개인화(그리드 칸 순서·너비 저장)=False; 화면 메타 구동=False",
+   "L_expect": "단일 그리드 CRUD 화면=True; 마스터-디테일 화면=True; 복합 레이아웃 화면(실적 입력, 계획 편집, 간트 등)=True; 대시보드 화면=True; 개인화(그리드 칸 순서·너비 저장)=True; 화면 메타 구동=False",
+   "S_actual": "단일 그리드 CRUD 화면=True; 마스터-디테일 화면=False; 복합 레이아웃 화면(실적 입력, 계획 편집, 간트 등)=False; 대시보드 화면=False; 개인화(그리드 칸 순서·너비 저장)=False; 화면 메타 구동=False",
+   "L_actual": "단일 그리드 CRUD 화면=True; 마스터-디테일 화면=True; 복합 레이아웃 화면(실적 입력, 계획 편집, 간트 등)=True; 대시보드 화면=True; 개인화(그리드 칸 순서·너비 저장)=True; 화면 메타 구동=False",
+   "why": "S '단일 그리드, 기본 CRUD' · L '복합 레이아웃, 개인화, 대시보드'",
+   "match": true,
+   "checks": [
+    {
+     "key": "scr.grid",
+     "name": "단일 그리드 CRUD 화면",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "단일 그리드 화면 5개",
+     "L_evidence": "단일 그리드 화면 9개",
+     "match": true,
+     "why": "S '단일 그리드, 기본 CRUD'. scale_profiles screen.gen.L patterns 에 '단일 그리드 CRUD' 포함"
+    },
+    {
+     "key": "scr.md",
+     "name": "마스터-디테일 화면",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "마스터-디테일 화면 0개",
+     "L_evidence": "마스터-디테일 화면 5개 (MD_BOM,MD_ROUTING,WO_EDIT,PRD_LOT,INV_COUNT)",
+     "match": true,
+     "why": "M '마스터-디테일, 팝업' 부터. S '단일 그리드, 기본 CRUD'"
+    },
+    {
+     "key": "scr.composite",
+     "name": "복합 레이아웃 화면(실적 입력, 계획 편집, 간트 등)",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "복합 패턴 화면 0개",
+     "L_evidence": "복합 패턴 화면 9개 (WO_PLAN,PRD_INPUT,PRD_DEFECT,PRD_TOUCH,QC_INPUT,INV_RECEIPT,INV_ISSUE,EQP_DOWN,MON_LINE)",
+     "match": true,
+     "why": "L '복합 레이아웃'. S '단일 그리드, 기본 CRUD'"
+    },
+    {
+     "key": "scr.dash",
+     "name": "대시보드 화면",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "대시보드 화면 0개",
+     "L_evidence": "대시보드 화면 1개 (MON_KPI)",
+     "match": true,
+     "why": "L '대시보드'"
+    },
+    {
+     "key": "scr.personal",
+     "name": "개인화(그리드 칸 순서·너비 저장)",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "개인화 표 없음",
+     "L_evidence": "개인화 표 TB_USER_GRID_LAYOUT",
+     "match": true,
+     "why": "L '개인화'. scale_profiles screen.gen.L TB_USER_GRID_LAYOUT"
+    },
+    {
+     "key": "scr.meta",
+     "name": "화면 메타 구동",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "화면 메타 표 없음",
+     "L_evidence": "화면 메타 표 없음",
+     "match": true,
+     "why": "E '화면 메타 구동(권한·컬럼 동적)' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "perf",
+   "label": "성능·운영",
+   "quote": "S '기본 인덱스' · L '이력 분리, 보관 정책'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "기본 인덱스(FK 칸)=True; 조회 인덱스(상태·필수 일자 칸)=False; 이력 분리(이력 표 일시 인덱스)=False; 보관 정책=False; 파티셔닝=False",
+   "L_expect": "기본 인덱스(FK 칸)=True; 조회 인덱스(상태·필수 일자 칸)=True; 이력 분리(이력 표 일시 인덱스)=True; 보관 정책=True; 파티셔닝=False",
+   "S_actual": "기본 인덱스(FK 칸)=True; 조회 인덱스(상태·필수 일자 칸)=False; 이력 분리(이력 표 일시 인덱스)=False; 보관 정책=False; 파티셔닝=False",
+   "L_actual": "기본 인덱스(FK 칸)=True; 조회 인덱스(상태·필수 일자 칸)=True; 이력 분리(이력 표 일시 인덱스)=True; 보관 정책=True; 파티셔닝=False",
+   "why": "S '기본 인덱스' · L '이력 분리, 보관 정책'",
+   "match": true,
+   "checks": [
+    {
+     "key": "perf.fk",
+     "name": "기본 인덱스(FK 칸)",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "FK 있는 업무 표 3개 중 FK 칸 인덱스 3개",
+     "L_evidence": "FK 있는 업무 표 14개 중 FK 칸 인덱스 14개",
+     "match": true,
+     "why": "S '기본 인덱스'. scale_profiles perfOps.gen.S 'PK + 외래키 칸 인덱스'"
+    },
+    {
+     "key": "perf.query",
+     "name": "조회 인덱스(상태·필수 일자 칸)",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "상태·필수 일자 칸 인덱스 있는 표 0개",
+     "L_evidence": "상태·필수 일자 칸 인덱스 있는 표 7개",
+     "match": true,
+     "why": "M '조회 인덱스 설계' 부터. scale_profiles perfOps.gen.L inherits M"
+    },
+    {
+     "key": "perf.hist",
+     "name": "이력 분리(이력 표 일시 인덱스)",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "이력 표 일시 인덱스 0개",
+     "L_evidence": "이력 표 일시 인덱스 16개",
+     "match": true,
+     "why": "L '이력 분리'"
+    },
+    {
+     "key": "perf.retention",
+     "name": "보관 정책",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "보관 정책 표 없음",
+     "L_evidence": "보관 정책 표 SYS_RETENTION_POLICY",
+     "match": true,
+     "why": "L '보관 정책'. scale_profiles perfOps.gen.L ops '보관 기간 정리 배치'"
+    },
+    {
+     "key": "perf.partition",
+     "name": "파티셔닝",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "파티션 표 0개",
+     "L_evidence": "파티션 표 0개",
+     "match": true,
+     "why": "E '파티셔닝' 만 해당"
+    }
+   ]
+  },
+  {
+   "key": "test",
+   "label": "시험",
+   "quote": "S 'CRUD' · L '+ 대량 데이터, 동시성'",
+   "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
+   "S_expect": "CRUD 시험=True; 권한 시험=False; 대량 데이터·동시성 시험=False; 부하·장애 복구 시험=False",
+   "L_expect": "CRUD 시험=True; 권한 시험=True; 대량 데이터·동시성 시험=True; 부하·장애 복구 시험=False",
+   "S_actual": "CRUD 시험=True; 권한 시험=False; 대량 데이터·동시성 시험=False; 부하·장애 복구 시험=False",
+   "L_actual": "CRUD 시험=True; 권한 시험=True; 대량 데이터·동시성 시험=True; 부하·장애 복구 시험=False",
+   "why": "S 'CRUD' · L '+ 대량 데이터, 동시성'",
+   "match": true,
+   "checks": [
+    {
+     "key": "test.crud",
+     "name": "CRUD 시험",
+     "S_expect": true,
+     "L_expect": true,
+     "S_actual": true,
+     "L_actual": true,
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "match": true,
+     "why": "S 'CRUD', L 은 '+' 로 포함"
+    },
+    {
+     "key": "test.auth",
+     "name": "권한 시험",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "match": true,
+     "why": "M '+ 권한' 부터. scale_profiles test.gen.L kinds 권한 포함"
+    },
+    {
+     "key": "test.bulk",
+     "name": "대량 데이터·동시성 시험",
+     "S_expect": false,
+     "L_expect": true,
+     "S_actual": false,
+     "L_actual": true,
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "match": true,
+     "why": "L '+ 대량 데이터, 동시성'"
+    },
+    {
+     "key": "test.load",
+     "name": "부하·장애 복구 시험",
+     "S_expect": false,
+     "L_expect": false,
+     "S_actual": false,
+     "L_actual": false,
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "match": true,
+     "why": "E '+ 부하, 장애 복구' 만 해당"
+    }
+   ]
+  }
+ ],
+ "mismatches": [],
+ "proposal_diff": [
+  {
+   "kind": "권장안",
+   "S": "SAMWON+react-hook-form+sheetjs",
+   "L": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
+  },
+  {
+   "kind": "안 L 에만",
+   "S": "",
+   "L": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
+  },
+  {
+   "kind": "안 L 에만",
+   "S": "",
+   "L": "NSCM+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
+  },
+  {
+   "kind": "안 L 에만",
+   "S": "",
+   "L": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch"
+  },
+  {
+   "kind": "안 S 에만",
+   "S": "SAMWON+react-hook-form+sheetjs",
+   "L": ""
+  },
+  {
+   "kind": "안 S 에만",
+   "S": "SAMWON+ag-grid-community+react-hook-form+sheetjs",
+   "L": ""
+  },
+  {
+   "kind": "안 S 에만",
+   "S": "NSCM+tanstack-table-v8+react-hook-form+sheetjs",
+   "L": ""
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "terminal(필수 True, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "realtime(필수 True, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "chart(필수 True, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "label(필수 True, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "gantt(필수 True, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "grid.virtual(필수 False, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "i18n(필수 True, pack+profile:i18n)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "pivot(필수 False, pack)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "approval(필수 True, pack+profile:approval)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "audit(필수 True, profile:audit)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "batch(필수 False, profile:interface)"
+  },
+  {
+   "kind": "필요 기능 L 에만",
+   "S": "",
+   "L": "api(필수 True, profile:interface)"
+  },
+  {
+   "kind": "권장안 충족표",
+   "S": "3/3 미충족 없음",
+   "L": "13/15 미충족 approval,api"
+  }
+ ],
+ "disk_compare": {
+  "S": {
+   "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s",
+   "checked": [
+    "scope.csv",
+    "model.json",
+    "db/db_design.json",
+    "auth/auth_design.json",
+    "tobe_proposal.json",
+    "test.json"
+   ],
+   "diffs": [],
+   "steps": {
+    "G1": "done",
+    "G2": "done",
+    "G3": "done",
+    "G3B": "done",
+    "G4": "done",
+    "G4A": "done",
+    "G5": "done",
+    "G6": "done",
+    "G7": "done",
+    "G8": "failed"
+   }
+  },
+  "L": {
+   "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_l",
+   "checked": [
+    "scope.csv",
+    "model.json",
+    "db/db_design.json",
+    "auth/auth_design.json",
+    "tobe_proposal.json",
+    "test.json"
+   ],
+   "diffs": [],
+   "steps": {
+    "G1": "done",
+    "G2": "done",
+    "G3": "done",
+    "G3B": "done",
+    "G4": "done",
+    "G4A": "done",
+    "G5": "done",
+    "G6": "done",
+    "G7": "done",
+    "G8": "failed"
+   }
+  }
+ },
+ "sec": 0.2
+}

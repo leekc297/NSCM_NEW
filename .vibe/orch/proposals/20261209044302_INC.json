@@ -1,0 +1,32 @@
+{
+  "id": "20261209044302_INC",
+  "at": "2026-12-09T04:43:02+09:00",
+  "ms": 1796758982214,
+  "source": "incident",
+  "status": "pending",
+  "sig": "sn tn 같은 호출 반복을 전체 입력 일치로 세고 편집 뒤에는 명령 키를 지움",
+  "title": "S17 T4 같은 호출 반복을 전체 입력 일치로 세고, 편집 뒤에는 명령 키를 지움",
+  "evidence": "orch-tokwatch.js:26-30 callKey 가 Bash, PowerShell 명령을 앞 80자, 숫자 # 로 묶음. :65 편집 때 Read 키만 지움. :67 이 키로 반복을 셈. 사건 20261208_144349_R12_ALL 상위 키 전체 명령 대조 12/12, 8/8, 19/19 모두 다름. 24시간 195세션 재계산 269 → 7",
+  "targets": [
+    "tools/VibeManager/orch-tokwatch.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "전: :67 에서 callKey(80자, 숫자 #) 로 반복 판정, :65 편집 때 Read 키만 지움. 후: T4 전용 키 = name + JSON.stringify(input) 전체(callKey 는 T2 생산자 묶음용으로 그대로 둠). 편집이 있으면 고친 파일의 Read 키와 Bash, PowerShell, Grep, Glob 키를 지움. 시험 t_tokwatch.js 에 1) 앞 80자가 같고 뒤가 다른 Bash 2개는 same 0 2) 같은 명령 사이에 Edit 가 있으면 same 0 3) 편집 없이 같은 Read 2번이면 same 1 표본 추가",
+  "verify": "node tools/VibeManager/test/t_tokwatch.js 통과. 반영 전 24시간 195세션 T4 sameCalls 269(19:42Z 측정), 반영 뒤 같은 기록으로 7 전후(경고 기준 20 미만)여서 S17|T4 경고와 연속 3번 올림이 사라짐. T2, T3, T5, T6 값은 바뀌지 않음(latest.json info 의 bigResults, cacheBreaks, firstMed 전후 비교)",
+  "rollback": "orch-tokwatch.js 를 반영 전 백업(.bak_<yyyymmdd>_orch)으로 되돌리고 t_tokwatch.js 추가 표본을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건. 같은 서명 과거 사건 0건, 같은 규칙 오판 이력 미확인이라 L3 조건(재발 2건 이상) 해당 없음",
+  "incident": "20261208_144349_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

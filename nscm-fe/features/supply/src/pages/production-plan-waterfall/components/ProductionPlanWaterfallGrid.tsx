@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { toGridNumber } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 
 import {
@@ -32,7 +32,7 @@ import {
   type WaterfallTitleRow,
 } from '../utils/waterfall.columns';
 import { WaterfallMergeManager } from '../utils/waterfall.merge';
-import { baseVisibleOf, dayOf, dynKindOf } from '../utils/waterfall.periods';
+import { baseVisibleOf, dynKindOf } from '../utils/waterfall.periods';
 
 // #93 다단 헤더 총 높이 48px 표준(demand-plan-waterfall / mkt-fcst-comparison 동일).
 const HEADER_TOTAL_HEIGHT = 48;
@@ -46,6 +46,8 @@ interface ProductionPlanWaterfallGridProps {
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
   data: Record<string, string | number>[];
   tabId: string;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 export const ProductionPlanWaterfallGrid = ({
@@ -53,6 +55,7 @@ export const ProductionPlanWaterfallGrid = ({
   gridFilterRef,
   data,
   tabId,
+  columnWidthAutoSave,
 }: ProductionPlanWaterfallGridProps) => {
   const filters = useProductionPlanWaterfallStore(state => state.filters);
   const searchParams = useProductionPlanWaterfallStore(state => state.searchParams);
@@ -123,6 +126,17 @@ export const ProductionPlanWaterfallGrid = ({
     if (!y || !m || !d) return null;
     return new Date(y, m - 1, d);
   }, [searchParams.versionNos]);
+  // 과거실적 음영의 마지막 열 = D_(계획시작일 - 1). AS-IS Set_ProductResult(SCP0017.cs:1187~1203)는 날짜가 아니라
+  //   "첫 기간열 ~ D_(계획시작-1)" 열 인덱스 범위(SetBGColor2)를 칠한다 → 그 범위 안의 W_/M_ 합계열도 회색이 된다.
+  //   종전 TO-BE 는 D_ 날짜만 비교해 Weekly/Monthly(D_ 숨김)에서 음영이 하나도 안 보였다(테스트 이슈 #260).
+  //   D_(계획시작-1) 열이 없으면(조회 시작일이 계획시작일 이후 / Weekly ISO 캘린더) 음영 없음 — AS-IS resultIdx=-1 동일.
+  const pastCutoffBinding = useMemo<string>(() => {
+    if (!planStart) return '';
+    const prev = new Date(planStart.getFullYear(), planStart.getMonth(), planStart.getDate() - 1);
+    const mm = String(prev.getMonth() + 1).padStart(2, '0');
+    const dd = String(prev.getDate()).padStart(2, '0');
+    return `D_${prev.getFullYear()}${mm}${dd}`;
+  }, [planStart]);
 
   // ── 버킷·Sum 토글 + 헤더 더블클릭 드릴(R14, hook #103) ──
   const drillVisRef = useRef<Map<string, boolean>>(new Map());
@@ -317,17 +331,16 @@ export const ProductionPlanWaterfallGrid = ({
       }
 
       if (panel.cellType !== CellType.Cell) return;
-      // 과거실적 음영(R11) — D_ 일자 컬럼이 계획시작일 이전이면 배경 회색
+      // 과거실적 음영(R11) — 기간열이 D_(계획시작-1) 열보다 왼쪽(또는 그 열)이면 배경 회색(AS-IS 열 범위 파리티).
+      //   D_/W_/M_ 모두 같은 기준이라 Daily·Weekly·Monthly 어느 버킷에서도 과거 구간이 회색으로 보인다.
       if (!PERIOD_COLUMN_REGEX.test(binding)) {
         e.cell.style.backgroundColor = '';
         return;
       }
-      const day = dayOf(binding);
-      if (planStart && day && day < planStart) {
-        e.cell.style.backgroundColor = PAST_ACTUAL_BG;
-      } else {
-        e.cell.style.backgroundColor = '';
-      }
+      const cutoffIdx = pastCutoffBinding
+        ? (panel.columns.getColumn(pastCutoffBinding)?.index ?? -1)
+        : -1;
+      e.cell.style.backgroundColor = cutoffIdx >= 0 && e.col <= cutoffIdx ? PAST_ACTUAL_BG : '';
       // 행별 NOTATION 포맷(R13/G4) — 균일 컬럼 format(scale=0)을 measure 행의 표시 소수자리로 덮어쓴다.
       //   SP 가 비율 measure 를 POINT/POINT3 로 내려주면 소수 표기가 살아난다(NOTATION 없으면 컬럼 format 유지).
       const item = panel.rows[e.row]?.dataItem as Record<string, unknown> | undefined;
@@ -349,13 +362,14 @@ export const ProductionPlanWaterfallGrid = ({
         /* unmount race */
       }
     };
-  }, [gridRef, dayCodeOf, planStart]);
+  }, [gridRef, dayCodeOf, pastCutoffBinding]);
 
   // footer 합계행 없음 — AS-IS SCP0017 에 ColumnFooter/합계행 신호 0건(cs 전수 grep). 이질 measure(수량·
   //   비율·EOH)를 세로 합산하면 무의미 값이라 AS-IS 파리티로 제거(G12, iter-4). demand-plan-waterfall 이식 잔재.
 
   return (
     <DataGrid<Record<string, string | number>>
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       // 조회 전용 화면 — CUD 상태(CRUD_TYPE) 표시용 rowHeader 컬럼을 만들지 않는다.

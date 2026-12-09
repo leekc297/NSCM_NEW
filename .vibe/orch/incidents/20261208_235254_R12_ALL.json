@@ -1,0 +1,120 @@
+{
+  "id": "20261208_235254_R12_ALL",
+  "at": "2026-12-08T23:52:54+09:00",
+  "ms": 1796741574811,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 15분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796740628957",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-08 23:37(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796740628957",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:49:04+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-09T06:29:46+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 99분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-09T07:10:27+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T07:11:34+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 창 로드 2026-12-08 23:37:08 뒤 첫 컨설팅 시도 12-09 00:02:10부터 06:38:31까지 8건이 BATCH JOB B20261202_110738 진행 중이라 보류됨(events.jsonl, orch-consult.js run 안 보류 분기, 12-08 사용자 결정으로 유지). 감지기 consultCadence(tools/VibeManager/orch-usercheck.js:965-981)가 컨설팅 기록의 마지막 실행 시각과 실행 중 여부만 보고 보류 기록을 보지 않아 사유 있는 대기를 미기동으로 올림. · 허용 범위 밖 파일 변경 1개: Doc/VMO_ROLES/consultant/RT20261209_070427_consultant_50.md · 개선안 등록 20261209071131_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209071132_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T07-10-31_claude_orch.log",
+      "sec": 56,
+      "turns": 9,
+      "costUsd": 0.6672858,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T07:11:35+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261209071131_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-09T07:51:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "창 로드 2026-12-08 23:37:08 뒤 첫 컨설팅 시도 12-09 00:02:10부터 06:38:31까지 8건이 BATCH JOB B20261202_110738 진행 중이라 보류됨(events.jsonl, orch-consult.js run 안 보류 분기, 12-08 사용자 결정으로 유지). 감지기 consultCadence(tools/VibeManager/orch-usercheck.js:965-981)가 컨설팅 기록의 마지막 실행 시각과 실행 중 여부만 보고 보류 기록을 보지 않아 사유 있는 대기를 미기동으로 올림.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "activations.jsonl, consult/meta.json, events.jsonl 보류 기록, orch-consult.js init/firstDelayMs, orch-usercheck.js consultCadence 대조",
+        "result": "창 로드 뒤 보류 8건, 모두 사유 BATCH JOB 진행 중. 감지기는 보류 기록을 보지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 중복 확인",
+        "result": "20261204044617_SELF 와 원인, 대상이 같음. 상태 pending. 같은 내용의 사건 안 20261204085704_INC, 20261205142036_INC 도 pending"
+      },
+      {
+        "grade": "A",
+        "what": "열린 일 장부 기록: 조치 = 원인 확인, 기존 안에 중복 연결 / 담당 아님 = 컨설팅 기동은 사용자 결정대로 보류 중이라 고칠 대상 아님 / 기다림 사유 = 20261204044617_SELF 반영 대기",
+        "result": "결과 JSON 으로 남김"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 고친 파일 없음. 2026-12-09 07시대에 events.jsonl 에서 pid 7272 보류 기록 8건, open_proposals.md:196 확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅을 미기동 fail 로 올림",
+      "dupOf": "20261204044617_SELF",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1건. 대기 중인 안 20261204044617_SELF 가 반영되지 않아 되풀이되며, 반영 뒤 재발한 기록이 없어 L3 조건(해결 뒤 다시 걸림)에 해당하지 않음",
+      "evidence": "events.jsonl pid 7272 보류 기록 8건(12-09 00:02:10 ~ 06:38:31), orch-usercheck.js:965-981",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261204044617_SELF 와 같음",
+      "verify": "20261204044617_SELF 와 같음",
+      "rollback": "20261204044617_SELF 와 같음"
+    },
+    "followups": [
+      {
+        "title": "U32 감지기 개선안 20261204044617_SELF 가 12-04 이후 5일 동안 반영되지 않아 같은 사건이 되풀이됨",
+        "evidence": "open_proposals.md:196, :204, :421, :432 에서 같은 원인 안 pending. 20261205145112_INC 가 쌓임을 이미 지적함",
+        "targets": [
+          ".vibe/orch/proposals/20261204044617_SELF.json"
+        ],
+        "before_after": "반영 대기가 멈춘 사유 미확인. BATCH JOB 중 자동 보류 여부를 확인한 뒤 반영 차례에 올림",
+        "verify": "반영 전 미측정. 반영 뒤 node tools/VibeManager/test/t_orch_usercheck.js 에 보류 기록 표본 통과 확인",
+        "rollback": "반영한 orch-usercheck.js 를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209071131_INC",
+  "autoRec": "2026-12-09T07:11:35+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209071131_INC",
+    "at": "2026-12-09T07:11:35+09:00"
+  },
+  "progressAt": "2026-12-09T07:11:35+09:00"
+}

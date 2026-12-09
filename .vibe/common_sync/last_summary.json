@@ -1,38 +1,33 @@
 {
  "ok": true,
- "mode": "apply",
- "stamp": "20261202_091025",
+ "mode": "dry-run",
+ "stamp": "20261208_162522",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
- "tip_info": "1b0e34c7f 2026-12-01 17:55 eunjoo_hwang fix(MessageModal): Message Popup 검색 입력에 allowHangul 추가",
- "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
+ "tip": "390b405f4d842c86097a8b21806cfd9415ace9f8",
+ "tip_info": "390b405f4 2026-12-07 16:51 youngeynParkk feat(DMF0084): AI Model조정 팝업 조회·저장 SP 연동 + 예측 정확도 꺾은선 연결",
+ "base": "390b405f4d842c86097a8b21806cfd9415ace9f8",
  "ancestor": true,
- "commits": 111,
- "changed": 182,
+ "commits": 0,
+ "changed": 0,
  "counts": {
-  "동일": 2658,
-  "공통 변경분 — 공통 원문 적용(로컬 보호 안 함)": 153,
-  "공통 파일 — 로컬 부재": 27,
-  "공통 삭제 — 로컬 삭제(로컬 보호 안 함)": 2,
+  "동일": 2846,
   "로컬 전용(공통에 없음) — 유지": 102
  },
  "actions": {
-  "none": 2658,
-  "write": 180,
-  "delete": 2,
+  "none": 2846,
   "keep": 102,
-  "merge": 0
+  "write": 0,
+  "merge": 0,
+  "delete": 0
  },
  "pending": 0,
  "areas": {
   "fe": {
-   "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
-   "changed": 182,
+   "base": "390b405f4d842c86097a8b21806cfd9415ace9f8",
+   "changed": 0,
    "actions": {
-    "none": 2658,
-    "write": 180,
-    "delete": 2,
+    "none": 2846,
     "keep": 102
    },
    "pending": 0,
@@ -42,12 +37,5 @@
  },
  "overwrite_local": true,
  "local_only": 102,
- "report": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261202\\README.md",
- "backup": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261202",
- "verify": [
-  "공통 원문 적용 180건 — 개행 정규화 후 공통 원문과 불일치 0건",
-  "적용 파일 충돌 마커 잔존 0건",
-  "삭제 2건 — 잔존 0",
-  "procedures.d.ts `declare global` 1건(기대 1)"
- ]
+ "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261208_162522.md"
 }

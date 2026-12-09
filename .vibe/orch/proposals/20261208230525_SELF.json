@@ -1,0 +1,125 @@
+{
+  "id": "20261208230525_SELF",
+  "at": "2026-12-08T23:05:25+09:00",
+  "ms": 1796738725884,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn 생성 연결 요구 원장 투영 화면 db api 파일",
+  "title": "G7 생성 연결(요구 원장 투영 → 화면, DB, API 파일)",
+  "evidence": "3.9.6 G7 '하네스 게이트(gen, check), 빌드'. P11 투영 tools/packs/spec/doc-spec/gen/spec_project.py, tools/Harness/gen.js:24 tobe_stack 읽기. 그리드 틀은 wijmo-flexgrid 만(gen.js:30~31)",
+  "targets": [
+    "tools/Harness/generative/g7_build.js (신규)"
+  ],
+  "before_after": "없음 → 화면 단위로 spec_project.py(시험이면 --test-confirm) → gen.js → check.js 호출과 결과 기록. DB, API 파일을 프로젝트 폴더로 복사. 빌드는 human 결정 범위",
+  "verify": "시험 러너에서 화면별 gen, check 종료 코드 기록. 반영 전 미측정",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T02:23:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T02:24:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0223"
+    },
+    {
+      "at": "2026-12-09T02:24:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 02:28:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T02:29:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 02:29:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209022934_SELF"
+    },
+    {
+      "at": "2026-12-09T02:29:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 = 파일 없음, 측정 불가(신규 파일) → 반영 뒤 = node --check 통과, --selftest ALL PASS 12 (2026-12-09 02:27:35). 화면별 gen, check 종료 코드와 check 차단·경고 건수가 vibe/gen/build.json screens[] 에 기록됨 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T02-24-47_20261208230525SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 1.6662434000000004,
+      "files": [
+        "tools/Harness/generative/g7_build.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796750586248,
+  "autoFp": "c4b14b44c1",
+  "applyStartMs": 1796750686059,
+  "aiEndMs": 1796750880374,
+  "verifyJudge": {
+    "at": "2026-12-09T02:28:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0223",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796750973967,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/Harness/generative/g7_build.js --selftest → ALL PASS 12 (2026-12-09 02:27:35). S3 WO_LIST gen 0, check 1(경고 2건) 기록 · S4 WO_EDIT gen 2 = check 건너뜀 기록 · S12 실물 gen.js 호출 종료 코드 2 와 '요구 원장(기대값 원천) 없음' 기록. 첫 실행은 S12 FAIL(gen 종료 코드 1, 시험용 임시 프로젝트에 vibe/harness.json 없음)이었고 시험 자료에 추가한 뒤 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g7_build.js"
+    ],
+    "verify_result": "반영 전 = 파일 없음, 측정 불가(신규 파일) → 반영 뒤 = node --check 통과, --selftest ALL PASS 12 (2026-12-09 02:27:35). 화면별 gen, check 종료 코드와 check 차단·경고 건수가 vibe/gen/build.json screens[] 에 기록됨",
+    "note": "실제 G1~G6 결과가 있는 신규 프로젝트로 spec_project → gen → check 를 이어 돌리는 전체 실행은 하지 않음(표본 프로젝트 없음). 빌드는 사람 결정 범위라 build.run=false. 범위 밖 followups: gen.js 가 vibe/harness.json 없는 새 프로젝트에서 안내 없이 오류 원문과 종료 코드 1 로 끝남(tools/Harness/gen.js 15줄 cfg 읽기, 원장에 없음 안내 후 종료 코드 2 권장, 확인 = harness.json 없는 임시 generative 프로젝트에서 node gen.js X, 지금 1 → 기대 2). spec_project.py 가 --spec 없으면 paths.doc 를 보지 않고 Doc/spec 고정(113~114줄). g7_build.js 는 --spec 을 넘겨 영향 없음.",
+    "followups": [
+      {
+        "title": "gen.js 가 새 프로젝트에 harness.json 이 없으면 안내 없이 오류 원문과 종료 코드 1 로 끝남",
+        "evidence": "tools/Harness/gen.js 15줄 JSON.parse(fs.readFileSync(HARNESS_JSON)) · 2026-12-09 02:2x 임시 generative 프로젝트 실행 결과 ENOENT vibe/harness.json, 종료 코드 1",
+        "targets": [
+          "tools/Harness/gen.js",
+          "tools/Harness/check.js"
+        ],
+        "before_after": "harness.json 없음 = ENOENT 오류 원문과 종료 코드 1 → '프로젝트 harness.json 없음: <경로>' 안내와 종료 코드 2(gen.js 오류 코드와 같게)",
+        "verify": "harness.json 없는 임시 generative 프로젝트에서 node tools/Harness/gen.js X: 지금 종료 코드 1, 기대 2",
+        "rollback": "두 파일 15줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230525_SELF"
+}

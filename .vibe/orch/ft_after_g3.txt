@@ -1,0 +1,6 @@
+P12_MES_S C:\Users\LG\AppData\Local\Temp\vm_p12_mes_s  생성 실패 · flow 종료 코드 None · None초
+  어긋남: 마법사 생성 실패
+  어긋남: flow 종료 코드 None
+  어긋남: 자동 확정 지점 None
+어긋남 3 · NSCM 쓰기 0 · 0.1초
+결과 → Doc/vm_multi_project/p12/flow_test.json

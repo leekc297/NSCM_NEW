@@ -932,6 +932,12 @@ export const MktFcst = ({ tabId, title }: PageProps<MENU_ID>) => {
         spreadTitle={spreadTitleRows}
         bucketInfo={bucketInfo}
         currentWeekInfo={currentWeekInfo}
+        // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          columnType: 'C',
+          divisionId: sc.divisionId,
+        }}
         onPopupCellDblClick={(modalKey, row) => {
           // ESS 가드 (AS-IS MSG00147) — 팝업을 열기 전에 클릭한 행 값으로 판정한다.
           //   AS-IS 는 팝업 Form_Load 에서 걸리면 this.Close() 라 알럿만 뜨고 팝업은 안 열린다.

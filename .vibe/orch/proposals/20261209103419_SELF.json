@@ -1,0 +1,27 @@
+{
+  "id": "20261209103419_SELF",
+  "at": "2026-12-09T10:34:19+09:00",
+  "ms": 1796780059354,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 n fact pack n화면 해시",
+  "title": "리허설 게이트 4(Fact Pack 3화면 해시)",
+  "evidence": "플랜 4.3 :448 SCP0005, DMF0042, SSP0014",
+  "targets": [
+    "Doc/vm_multi_project/p9/gate4_factpack.json (신규)"
+  ],
+  "before_after": "없음 → 사본에서 재생성한 파일 해시와 이동 전 해시 대조",
+  "verify": "생성 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+}

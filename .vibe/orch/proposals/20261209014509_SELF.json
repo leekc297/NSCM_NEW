@@ -1,0 +1,31 @@
+{
+  "id": "20261209014509_SELF",
+  "at": "2026-12-09T01:45:09+09:00",
+  "ms": 1796748309962,
+  "source": "self",
+  "status": "pending",
+  "sig": "gn db 팩 컴파일 실행 연결",
+  "title": "G4 DB 팩 컴파일 실행 연결",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 289줄 G4 게이트 'DB 팩 컴파일'. g4_db.js 는 compile.run=false 로만 남김. tools/packs/tobe-db/oracle19c/pack.json tobeDb.runner = tools/DbConn/run_sql.py, mssql 팩은 러너 없음",
+  "targets": [
+    "tools/packs/tobe-db/oracle19c",
+    "tools/packs/tobe-db/mssql",
+    "tools/Harness/generative/g4_db.js"
+  ],
+  "before_after": "컴파일 미실행 → 확정 3 뒤 DB 팩 러너로 vibe/gen/db/*.sql 컴파일 결과를 db_design.json compile 에 기록",
+  "verify": "반영 전 미측정. 기대값 = 시험 스키마 컴파일 오류 0건이 compile.errors 0 으로 기록",
+  "rollback": "추가 코드 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230520_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

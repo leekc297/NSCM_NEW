@@ -11,6 +11,8 @@ import { useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';
 import { useMessageStore } from '@shared/stores';
 
 import {
+  ADMIN_SHEET_NAME,
+  TITLESET_COLUMN_TYPE,
   MENU_ID,
   MSG,
   READ_ONLY_PROGRESS_STATUS,
@@ -304,6 +306,12 @@ export const CapaSpeedPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
         customButtons={customButtons}
       />
       <CapaSpeedPlanGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME[sheetName],
+          columnType: TITLESET_COLUMN_TYPE,
+          divisionId: sc.divisionId,
+        }}
         sheetName={sheetName}
         rows={rows}
         staticColumns={staticColumns[sheetName]}

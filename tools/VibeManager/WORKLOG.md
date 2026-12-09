@@ -1,34 +1,34 @@
 # VIBEMATE 작업 이력
 
-생성 2026-12-08T14:25:25+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
+생성 2026-12-09T10:15:35+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
 
 ## 건수
 
 | 구분 | 건수 |
 |---|---|
-| 변경 | 2127 |
-| 세션 | 2518 |
-| VM 실행 | 1157 |
-| Claude 호출 | 2736 |
-| 사건 | 1834 |
-| 개선안 | 1940 |
+| 변경 | 2241 |
+| 세션 | 2843 |
+| VM 실행 | 1179 |
+| Claude 호출 | 3076 |
+| 사건 | 1871 |
+| 개선안 | 2106 |
 | 검사기 결함 | 38 |
 | 룰 변경 | 87 |
-| 세션 중 VM 관련 | 1937 |
-| 세션의 VM 파일 수정(Edit, Write) | 5955 |
-| 변경 기록의 미확인 항목 | 1350 |
-| 백업 파일(저장소 / 설치 폴더) | 11065 / 2068 |
-| 기간 | 2026-07-03 ~ 2026-12-08 |
+| 세션 중 VM 관련 | 2262 |
+| 세션의 VM 파일 수정(Edit, Write) | 6062 |
+| 변경 기록의 미확인 항목 | 1371 |
+| 백업 파일(저장소 / 설치 폴더) | 11121 / 2084 |
+| 기간 | 2026-07-03 ~ 2026-12-09 |
 
 ## 영역별(변경, VM 세션)
 
 | 영역 | 건수 |
 |---|---|
-| VMO | 2471 |
-| VM 기타 | 969 |
-| VMU | 192 |
+| VMO | 2585 |
+| VM 기타 | 1283 |
+| VMU | 202 |
 | CheckList 엔진 | 183 |
-| 체인·메뉴 | 106 |
+| 체인·메뉴 | 107 |
 | 업무 작업창 | 54 |
 | 룰·hook | 34 |
 | Git | 26 |
@@ -39,26 +39,26 @@
 
 | 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 최대(시작일) | 전체 횟수 | 세션 수정 수 |
 |---|---|---|---|---|---|---|---|
-| pack.json | 156 | 1 | 0 | 2026-12-02 | 156(2026-12-04) | 157 | 0 |
-| contract.js | 148 | 0 | 0 | 2026-12-02 | 148(2026-12-04) | 148 | 0 |
-| selftest.js | 122 | 0 | 0 | 2026-12-02 | 122(2026-12-04) | 122 | 0 |
-| sp-first.md | 31 | 0 | 0 | 2026-12-02 | 31(2026-12-04) | 31 | 0 |
-| factpack.js | 29 | 0 | 0 | 2026-12-02 | 29(2026-12-04) | 29 | 0 |
-| workbench.js | 24 | 41 | 0 | 2026-12-02 | 30(2026-11-17) | 226 | 945 |
-| orch-improve.js | 21 | 7 | 0 | 2026-12-02 | 27(2026-11-29) | 106 | 359 |
-| extension.js | 18 | 10 | 0 | 2026-12-02 | 18(2026-12-02) | 58 | 163 |
-| REPORT.md | 18 | 1 | 0 | 2026-12-02 | 18(2026-12-02) | 19 | 0 |
-| orch-selfcheck.js | 15 | 13 | 0 | 2026-12-02 | 23(2026-11-27) | 104 | 321 |
-| orch-usercheck.js | 13 | 7 | 0 | 2026-12-02 | 21(2026-11-27) | 87 | 245 |
-| vibe-ctx.js | 12 | 0 | 0 | 2026-12-02 | 12(2026-12-02) | 12 | 34 |
-| changed_outside.md | 11 | 0 | 0 | 2026-12-02 | 11(2026-12-02) | 11 | 0 |
-| facts_lockrules.py | 10 | 0 | 0 | 2026-12-02 | 26(2026-11-27) | 35 | 0 |
-| VM_MULTI_PROJECT_PLAN_20261202.md | 10 | 1 | 0 | 2026-12-02 | 10(2026-12-03) | 11 | 0 |
-| git_same.md | 9 | 0 | 0 | 2026-12-02 | 9(2026-12-02) | 9 | 0 |
-| package.json | 8 | 4 | 0 | 2026-12-02 | 8(2026-12-02) | 27 | 18 |
-| job-runner.js | 8 | 4 | 0 | 2026-12-02 | 11(2026-12-01) | 59 | 128 |
-| orch-batch.js | 8 | 8 | 0 | 2026-12-02 | 14(2026-11-30) | 30 | 80 |
-| vibe_ctx.py | 8 | 0 | 0 | 2026-12-02 | 8(2026-12-02) | 8 | 0 |
+| pack.json | 158 | 1 | 0 | 2026-12-03 | 158(2026-12-04) | 159 | 0 |
+| contract.js | 148 | 0 | 0 | 2026-12-03 | 148(2026-12-04) | 148 | 0 |
+| selftest.js | 122 | 0 | 0 | 2026-12-03 | 122(2026-12-04) | 122 | 0 |
+| sp-first.md | 31 | 0 | 0 | 2026-12-03 | 31(2026-12-04) | 31 | 0 |
+| factpack.js | 29 | 0 | 0 | 2026-12-03 | 29(2026-12-04) | 29 | 0 |
+| orch-improve.js | 20 | 6 | 0 | 2026-12-03 | 27(2026-11-29) | 106 | 359 |
+| workbench.js | 19 | 37 | 0 | 2026-12-03 | 30(2026-11-17) | 226 | 950 |
+| REPORT.md | 15 | 0 | 0 | 2026-12-03 | 18(2026-12-02) | 21 | 0 |
+| extension.js | 15 | 10 | 0 | 2026-12-03 | 18(2026-12-02) | 58 | 163 |
+| changed_outside.md | 12 | 0 | 0 | 2026-12-03 | 12(2026-12-03) | 15 | 0 |
+| orch-selfcheck.js | 12 | 8 | 0 | 2026-12-03 | 23(2026-11-27) | 104 | 321 |
+| orch-usercheck.js | 12 | 4 | 0 | 2026-12-03 | 21(2026-11-27) | 87 | 245 |
+| g8_test.js | 11 | 0 | 0 | 2026-12-03 | 11(2026-12-09) | 11 | 0 |
+| VM_MULTI_PROJECT_PLAN_20261202.md | 11 | 0 | 0 | 2026-12-03 | 11(2026-12-03) | 12 | 0 |
+| vibe-ctx.js | 11 | 0 | 0 | 2026-12-03 | 12(2026-12-02) | 12 | 34 |
+| scale_compare.py | 10 | 0 | 0 | 2026-12-03 | 10(2026-12-09) | 10 | 0 |
+| facts_lockrules.py | 10 | 0 | 0 | 2026-12-03 | 26(2026-11-27) | 35 | 0 |
+| git_same.md | 9 | 0 | 0 | 2026-12-03 | 9(2026-12-02) | 12 | 0 |
+| entities.csv | 9 | 0 | 0 | 2026-12-03 | 9(2026-12-09) | 9 | 0 |
+| g3b_tobe.js | 9 | 0 | 0 | 2026-12-03 | 9(2026-12-09) | 9 | 0 |
 
 ## 변경 기록 2건 이상에 나온 같은 지시
 
@@ -78,10 +78,739 @@
 | "병렬로 펼쳐서 진행" | 2 |
 | "개선안 1번 승인할게요, 반영해주세요." | 2 |
 
+## 2026-12-09
+
+변경 94, 세션 252, VM 실행 3, Claude 호출 255, 사건 25, 개선안 119
+
+- 10:05 [VMO] VMO 자가 보완: 결과 폴더 밖 변경 다시 셈 기록(20261209082421_SELF 반영 뒤, judge.py, g7_build.js 는 이미 123건 안)
+  - 파일 2개: Doc/vm_multi_project/p12/changed_outside.md, Doc/vm_multi_project/p12/git_same.md
+  - 되돌리기 태그: 20261209_self1000
+- 09:55 [VMO] VMO 자가 보완: 생성 프로젝트 G8 판정에서 문구 코드 등록(I1), 같은 문구 중복(I4)을 DB 대신 msg_master.csv 스냅샷으로 판정
+  - 파일 3개: tools/Harness/verify/judge.py, tools/Harness/generative/g8_test.js, tools/Harness/verify/judge_msgcsv_selftest.py
+  - 되돌리기 태그: 20261209_self0947
+- 09:43 [VMO] VMO 자가 보완: NSCM 게이트 1~6 다시 측정(judge.py 변경 뒤)
+  - 파일 6개: Doc/vm_multi_project/p12/gate1_run_all.txt, Doc/vm_multi_project/p12/gate2_selfcheck.txt, Doc/vm_multi_project/p12/gate3_paths.json, Doc/vm_multi_project/p12/gate4_factpack.json, Doc/vm_multi_project/p12/gate5_ledger.json, Doc/vm_multi_project/p12/gate6_assets.json
+  - 되돌리기 태그: 20261209_self0935
+- 09:34 [VMO] VMO 자가 보완: 생성 프로젝트 화면 소스를 판정 도구가 찾지 못해 라벨·메시지 코드 2행이 미검증으로 남음
+  - 파일 1개: tools/Harness/verify/judge.py
+  - 되돌리기 태그: 20261209_self0928
+- 09:28 [VMO] VMO 자가 보완: 결정 목록에 P12 G8 라벨·메시지 코드 행 해소 방식 기록(판정 도구가 생성 프로젝트 FE 경로를 읽음)
+  - 파일 1개: Doc/verify/_TWO_SCREENS_DECISIONS.md
+  - 되돌리기 태그: 20261209_self0924
+- 09:13 [VMO] VMO 자가 보완: P12 GATE 판정과 GATE 파일 작성, REPORT 'GATE 판정' 절
+  - 파일 1개: Doc/vm_multi_project/p12/REPORT.md
+  - 되돌리기 태그: 20261209_self0908
+- 08:57 [VMO] VMO 자가 보완: NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤) · 포그라운드 실행
+  - 파일 6개: Doc/vm_multi_project/p12/gate1_run_all.txt, Doc/vm_multi_project/p12/gate2_selfcheck.txt, Doc/vm_multi_project/p12/gate3_paths.json, Doc/vm_multi_project/p12/gate4_factpack.json, Doc/vm_multi_project/p12/gate5_ledger.json, Doc/vm_multi_project/p12/gate6_assets.json
+  - 되돌리기 태그: 20261209_self0850
+- 08:57 [VMO] VMO 자가 보완: MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조를 지금 도구로 다시 재고 G8 실패 사유(라벨·메시지 코드 행) 기록
+  - 파일 3개: Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json, Doc/vm_multi_project/p12/scale_diff_check.json
+  - 되돌리기 태그: 20261209_self0850
+- 08:33 [VMO] VMO 자가 보완: 결과 폴더 밖 변경과 Git 동작 차이 다시 셈(BATCH JOB g1 20항목과 이번 항목 1~3 포함)
+  - 파일 2개: Doc/vm_multi_project/p12/changed_outside.md, Doc/vm_multi_project/p12/git_same.md
+  - 되돌리기 태그: 20261209_self0658, 20261209_self0829
+- 08:29 [VMO] VMO 자가 보완: 결정 목록에 P12 GATE 관련 결정 3건 기록(D16 S 문구 팩 조정, G8 수동 검수 행 범위, audit.esign 판정 기준)
+  - 파일 1개: Doc/verify/_TWO_SCREENS_DECISIONS.md
+  - 되돌리기 태그: 20261209_self0826
+- 08:24 [VMO] VMO 자가 보완: G8 게이트의 E2E 아닌 미검증 행 분류(수동 검수 행, AS-IS 대조 행, 라벨·메시지 코드 행)
+  - 파일 1개: tools/Harness/generative/g8_test.js
+  - 되돌리기 태그: 20261209_self0818
+- 08:21 [VMO] VMO 자가 보완: scale_compare.py audit.esign 점검이 보존 정책 표를 전자서명 근거로 셈
+  - 파일 1개: Doc/vm_multi_project/p12/scale_compare.py
+  - 되돌리기 태그: 20261209_self0818
+- 08:16 [VMO] VMO 자가 보완: 생성 흐름 G8 시험이 E2E 아닌 미검증 행으로 모든 화면 실패
+  - 파일 1개: tools/Harness/generative/g8_test.js
+- 08:06 [VMO] VMO 자가 보완: scale_compare audit.esign 점검이 보관 정책 표를 전자서명 근거로 셈
+  - 파일 1개: Doc/vm_multi_project/p12/scale_compare.py
+  - 되돌리기 태그: 20261209_self0803
+- 07:02 [VMO] VMO 자가 보완: 게이트 3 paths() 모델 설정 키 4개 차이 원인 분류
+- 06:55 [VMO] VMO 자가 보완: NSCM 게이트 1~6 다시 측정
+  - 파일 7개: Doc/vm_multi_project/p12/gate1_run_all.txt, Doc/vm_multi_project/p12/gate2_selfcheck.txt, Doc/vm_multi_project/p12/gate3_paths.json, Doc/vm_multi_project/p12/gate4_factpack.json, Doc/vm_multi_project/p12/gate5_ledger.json, Doc/vm_multi_project/p12/gate6_assets.json, Doc/vm_multi_project/p12/changed_outside.md
+  - 미확인 1건: 게이트 3: P12 원인 미확인(4) → 0, P11 에 없던 키 4.
+  - 되돌리기 태그: 20261209_self0643
+- 06:43 [VMO] VMO 자가 보완: P12 S 시험 흐름 G3 고아 엔터티 PROCESS 해소 뒤 S→L 테이블, 칸, 권한 대조 다시 실행
+  - 파일 1개: Doc/vm_multi_project/p12/scale_diff_check.json
+  - 되돌리기 태그: 20261209_self0638
+- 06:34 [VMO] VMO 자가 보완: MES 등급 S, L 시험 흐름과 3.9.4 표 대조 다시 실행해 산출 json 2개 갱신(G8, audit.esign 은 다른 안 몫)
+  - 파일 2개: Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json
+  - 되돌리기 태그: 20261209_self0630
+- 06:24 [VMO] VMO 자가 보완: 참고 저장소 문구 복사 대조 측정(copy_check 미측정 해소)
+  - 파일 1개: Doc/vm_multi_project/p12/copy_check.json
+  - 되돌리기 태그: 20261209_self0621
+- 06:21 [VMO] VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+  - 되돌리기 태그: 20261209_self0618
+- 06:15 [VMO] VMO 자가 보완: 등급 S 범위에 마스터-디테일, 실적 입력 복합 화면 포함(3.9.4 S '단일 그리드, 기본 CRUD')
+  - 파일 2개: tools/packs/domain/mes/modules.csv, Doc/VM_MULTI_PROJECT_PLAN_20261202.md
+  - 되돌리기 태그: 20261209_self0609
+- 06:08 [VMO] VMO 자가 보완: MES S 등급 기준정보 모듈 선택 시 G3 고아 엔터티 PROCESS
+  - 되돌리기 태그: 20261209_self0550
+- 06:02 [VMO] VMO 자가 보완: 등급 L 개인화 저장 표, 보관 정책 표 미생성
+  - 파일 1개: tools/Harness/generative/g4_db.js
+  - 되돌리기 태그: 20261209_self0559
+- 06:01 [VMO] VMO 자가 보완: MES 팩 S 등급 공정(PROCESS) 고아 엔터티 해소
+- 05:54 [VMO] VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단(시험 ㉔ 막힘 표본 교체 포함)
+  - 파일 3개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js, tools/VibeManager/test/t_gen_flow.js
+  - 되돌리기 태그: 20261209_self0550
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 05:53 [VMO] VMO 자가 보완: t_wizard_panel.js 4-0 필요 기능 시험 실패(P12 항목 35 뒤)
+  - 파일 1개: tools/VibeManager/test/t_wizard_panel.js
+  - 되돌리기 태그: 20261209_self0550
+  - 세션: 4150e963, 37c62bf2, 359786bf
+- 05:53 [VMO] VMO 자가 보완: 등급 L 파일 연동 표(TB_IF_FILE_LOG) 미생성
+  - 파일 1개: tools/Harness/generative/g4_db.js
+  - 되돌리기 태그: 20261209_self0550
+- 05:49 [VMO] VMO 자가 보완: 마법사가 AI 생성 프로젝트 입력 5개를 project.json 에 쓰지 않음
+  - 파일 4개: tools/VibeManager/vm-project-create.js, tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/test/t_project_create.js, tools/VibeManager/test/t_wizard_panel.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261209_self0542
+  - 세션: 4150e963, 37c62bf2, 359786bf
+- 05:48 [VMO] VMO 자가 보완: 등급 L API 연동 산출물 없음(3.9.4 L '+ API 연동, 배치')
+  - 파일 2개: tools/Harness/generative/g4_db.js, tools/Harness/generative/g3b_tobe.js
+  - 되돌리기 태그: 20261209_self0542
+- 05:41 [VMO] VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+  - 되돌리기 태그: 20261209_self0538
+- 05:28 [VMO] VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+  - 되돌리기 태그: 20261209_self0525
+- 05:25 [VMO] VMO 자가 보완 되돌림: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+- 05:25 [VMO] VMO 자가 보완 되돌림: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+- 05:25 [VMO] VMO 자가 보완 되돌림: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단
+  - 파일 2개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js
+- 05:25 [VMO] VMO 자가 보완 되돌림: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+- 05:22 [VMO] VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+  - 되돌리기 태그: 20261209_self0522
+- 05:22 [VMO] VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+  - 되돌리기 태그: 20261209_self0522
+- 05:22 [VMO] VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단
+  - 파일 2개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js
+  - 미확인 1건: flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행).
+  - 되돌리기 태그: 20261209_self0520
+- 05:22 [VMO] VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+  - 되돌리기 태그: 20261209_self0520
+- 05:17 [VMO] VMO 자가 보완 되돌림: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+- 05:17 [VMO] VMO 자가 보완 되돌림: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+- 05:17 [VMO] VMO 자가 보완 되돌림: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단
+  - 파일 2개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js
+- 05:17 [VMO] VMO 자가 보완 되돌림: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+- 05:15 [VMO] VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+  - 되돌리기 태그: 20261209_self0514
+- 05:15 [VMO] VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+  - 되돌리기 태그: 20261209_self0514
+- 05:14 [VMO] VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단
+  - 파일 2개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js
+  - 미확인 1건: flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행).
+  - 되돌리기 태그: 20261209_self0512
+- 05:14 [VMO] VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+  - 되돌리기 태그: 20261209_self0512
+- 05:11 [VMO] VMO 자가 보완 되돌림: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+- 05:11 [VMO] VMO 자가 보완 되돌림: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단
+  - 파일 2개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js
+- 05:11 [VMO] VMO 자가 보완 되돌림: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+- 05:11 [VMO] VMO 자가 보완 되돌림: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+- 05:09 [VMO] VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')
+  - 파일 2개: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py
+  - 되돌리기 태그: 20261209_self0503
+- 05:08 [VMO] VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단
+  - 파일 2개: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js
+  - 미확인 1건: flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행).
+  - 되돌리기 태그: 20261209_self0503
+- 05:07 [VMO] VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름
+  - 파일 1개: tools/Harness/generative/g3b_tobe.js
+  - 되돌리기 태그: 20261209_self0503
+- 05:06 [VMO] VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')
+  - 파일 1개: tools/packs/domain/mes/ui_patterns/query_grid.json
+  - 되돌리기 태그: 20261209_self0503
+- 04:29 [VMO] VMO 자가 보완: REPORT.md, 문장 규칙 검사, GATE_PASS 판정
+  - 파일 1개: Doc/vm_multi_project/p12/REPORT.md
+  - 미확인 1건: 개선안 확인: 반영 전: REPORT.md 없음(미측정) → 반영 뒤: doc_style.py 문장 87 위반 0 (2026-12-09 04:28).
+- 04:19 [VMO] VMO 자가 보완: NSCM 게이트 1~6 측정(앞쪽 실행 1번, 끝난 뒤 결과 JSON)
+- 03:56 [VMO] VMO 자가 보완: 결과 폴더 밖 변경, Git 동작 차이 측정
+  - 파일 2개: Doc/vm_multi_project/p12/changed_outside.md, Doc/vm_multi_project/p12/git_same.md
+- 03:47 [VMO] VMO 자가 보완: S, L 결과 DB·권한·화면 차이 대 3.9.4 표 대조표와 TO-BE 제안 차이(대조표 생성까지, 불일치 해소는 별도 안)
+  - 파일 1개: Doc/vm_multi_project/p12/scale_compare.py
+- 03:24 [VMO] VMO 자가 보완: 등급 변경 차이 원장 예측 대 실제 차이 대조
+  - 미확인 1건: 반영 뒤 확인 1건: 예측에만 있는 것 0, 실제에만 있는 것 0.
+- 03:19 [VMO] VMO 자가 보완: 시험 실행 MES 등급 S, L G1~G8 결과 기록(실행은 앞에서 기다림, 기대값은 측정값)
+- 03:04 [VMO] VMO 자가 보완: VMO 영역 표에 생성 흐름 영역(승인 대기 정체, 게이트 실패)
+  - 파일 2개: tools/Harness/rules/vmo_work_areas.csv, tools/Harness/prompts/vmo_work_genflow.md
+  - 되돌리기 태그: 20261209_self0254
+- 03:04 [VMO] VMO 자가 보완: VM 메뉴·단계에 생성 흐름 작업 연결
+  - 파일 1개: tools/VibeManager/steps.json
+  - 미확인 2건: run_all.js 는 묶음 안내에 따라 미실행(VMO 게이트가 실행) / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261209_self0253
+  - 세션: 35fe0813
+- 03:01 [VMO] VMO 자가 보완: 시험 러너 p12/flow_test.py
+  - 파일 1개: Doc/vm_multi_project/p12/flow_test.py
+- 02:50 [VMO] VMO 자가 보완: 생성 흐름 실행기(단계 순서, 게이트, 승인 5곳, 시험용 자동 확정, 재개)
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/flow.js
+  - 미확인 1건: 개선안 확인: 2026-12-09 반영 전 node tools/VibeManager/test/t_gen_flow.js = PASS 66, FAIL 0, 흐름 시험 없음(G4 진입, 자동 확정 기록 미측정) → 반영 뒤 ALL PASS 72(㉞ 승인 없음 G4 진입 0 통과, ㉟ 자동 확정 5곳 지점 1,2,3,4,5 auto true 통과).
+  - 되돌리기 태그: 20261209_self0244
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 02:44 [VMO] VMO 자가 보완: G9 보완 단계 정의(보완 BATCH JOB 요청 생성)
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g9_fix.js
+  - 되돌리기 태그: 20261209_self0238
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 02:38 [VMO] VMO 자가 보완: G8 시험 연결(원장, 판정, CheckList 문서)
+  - 파일 1개: tools/Harness/generative/g8_test.js
+  - 미확인 1건: 반영 전 = 신규 파일이라 미측정 → 반영 뒤 = 단계별 산출 파일 수 기록 확인
+- 02:29 [VMO] VMO 자가 보완: G7 생성 연결(요구 원장 투영 → 화면, DB, API 파일)
+  - 파일 1개: tools/Harness/generative/g7_build.js
+- 02:22 [VMO] VMO 자가 보완: G6 화면 설계 → 요구 원장 8종(승인 지점 4·5는 흐름에서)
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g6_spec.js
+  - 미확인 1건: 개선안 확인: 반영 전 02:20:07 node tools/VibeManager/test/t_gen_flow.js tools/VibeManager → ALL PASS 52(G6 항목 없음, 형식 검사 필수 열 누락 미측정).
+  - 되돌리기 태그: 20261209_self0214
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 02:10 [VMO] VMO 자가 보완: G4 DDL 컴파일 실행 경로
+  - 파일 1개: tools/Harness/generative/ddl_compile.js
+  - 미확인 2건: 개선안 확인: 반영 전: 미측정(ddl_compile.js 없음, G4 compile 은 g4_db.js:380 run false 고정) → 반영 뒤: node --check 통과. / node ddl_compile.js --selftest 결과 (C1 결정 없음 미측정 ~ C13 접속 실패 미측정, C10 run_sql.split_script 로 문장 2개 나눔은 python 실제 호출).
+- 02:05 [VMO] VMO 자가 보완: G5 API 계약 생성과 DB 칸 대조
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g5_api.js
+  - 되돌리기 태그: 20261209_self0158
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 02:04 [VMO] VMO 자가 보완: G4 DDL 정적 검사(명명, NOT NULL·FK, 방언 금지어)
+  - 파일 2개: tools/VibeManager/test/t_gen_db.js, tools/Harness/generative/ddl_check.js
+  - 되돌리기 태그: 20261209_self0158
+  - 세션: 0a688a9a, 33ed443b, c1303c08
+- 02:03 [VMO] VMO 자가 보완: 등급 변경 차이 원장과 재생성 BATCH JOB 초안
+  - 파일 2개: tools/Harness/generative/scale_diff.js, tools/VibeManager/test/t_gen_scale_diff.js
+  - 세션: f9ca855f
+- 01:57 [VMO] VMO 자가 보완: G4 권한·결재·감사 객체 생성(등급별)
+  - 파일 2개: tools/VibeManager/test/t_gen_db.js, tools/Harness/generative/g4_auth.js
+  - 되돌리기 태그: 20261209_self0148
+  - 세션: 0a688a9a, 33ed443b, c1303c08
+- 01:45 [VMO] VMO 자가 보완: G4 DB 설계 DDL 생성기(oracle19c, mssql 방언)
+  - 파일 2개: tools/Harness/generative/g4_db.js, tools/VibeManager/test/t_gen_db.js
+  - 세션: 0a688a9a, 33ed443b, c1303c08
+- 01:34 [VMO] VMO 자가 보완: TO-BE 구성 확정 승인 지점 연결(승인 지점 3, D26)
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g3b_tobe.js
+  - 되돌리기 태그: 20261209_self0128
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 01:25 [VMO] VMO 자가 보완: 마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음
+  - 파일 4개: tools/VibeManager/vm-wizard-model.js, tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/test/t_wizard_model.js, tools/VibeManager/test/t_wizard_panel.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261209_self0119
+  - 세션: 4150e963, 37c62bf2, 359786bf
+- 01:23 [VMO] VMO 자가 보완: G3 도메인 모델 모듈(승인 지점 2)
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g3_model.js
+  - 되돌리기 태그: 20261209_self0118
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 01:16 [VMO] VMO 자가 보완: SmartMES·SmartHR 개념 3가지 참고 기록과 복사 없음 검사
+  - 파일 2개: Doc/vm_multi_project/p12/copy_check.py, Doc/vm_multi_project/p12/smartmes_concepts.md
+  - 미확인 2건: 반영 전: 대상 파일 없음, 미측정. / 반영 뒤 확인 1건: python -u Doc/vm_multi_project/p12/copy_check.py 반영 전 미측정 → 반영 뒤 일치 0건.
+- 01:16 [VMO] VMO 자가 보완: SCM 팩 회사 고유 값 금지어 검사
+  - 파일 2개: tools/packs/domain/_lib/domain_check.js, tools/packs/domain/_lib/forbid_project_values.csv
+  - 미확인 1건: 같은 명령은 전체 검사로 돌아 fail 1, 금지어 건수 미측정 → 반영 뒤(01:15:45~01:16): node --check OK, --selftest , --forbid scm hits 0(파일 28), --forbid mes hits 0(파일 31), 표본 1건 넣은 복사본 hits 3 rc=1
+  - 되돌리기 태그: 20261209_self0111
+- 01:16 [VMO] VMO 자가 보완: 제안 엔진 필요 기능 원천을 도메인 팩으로
+  - 파일 3개: tools/VibeManager/vm-tobe-propose.js, tools/VibeManager/test/t_tobe_propose.js, tools/VibeManager/test/t_tobe_propose_spec.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261209_self0111
+  - 세션: f27093cd
+- 01:15 [VMO] VMO 자가 보완: G2 범위 원장 모듈(승인 지점 1)
+  - 파일 2개: tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g2_scope.js
+  - 되돌리기 태그: 20261209_self0111
+  - 세션: 7ce86825, 80181106, e6e93e00, eb6fedd5, 815c90dd, cbe66d1e, dbf0c1bf, d8078449
+- 01:09 [VMO] VMO 자가 보완: SCM ui_patterns/, needs.json, bundles.json, industry/, glossary.csv, seed/
+- 01:01 [VMO] VMO 자가 보완: SCM entities.csv, processes.md, rules/
+  - 파일 5개: tools/packs/domain/scm/entities.csv, tools/packs/domain/scm/processes.md, tools/packs/domain/scm/rules/calculations.csv, tools/packs/domain/scm/rules/state_transitions.csv, tools/packs/domain/scm/rules/validations.csv
+- 00:51 [VMO] VMO 자가 보완: MES industry/, glossary.csv, seed/
+  - 파일 2개: tools/packs/domain/mes/glossary.csv, tools/packs/domain/mes/seed/README.md
+- 00:44 [VMO] VMO 자가 보완: MES processes.md, ui_patterns/, needs.json, bundles.json
+  - 파일 1개: tools/packs/domain/mes/processes.md
+- 00:33 [VMO] VMO 자가 보완: SCM 팩 modules.csv 만 먼저 생성(pack.json 은 나머지 파일과 selftest.js 뒤 마지막 조각으로 미룸)
+  - 파일 1개: tools/packs/domain/scm/modules.csv
+- 00:33 [VMO] VMO 자가 보완: MES entities.csv, rules/ 상태 전이
+  - 파일 3개: tools/packs/domain/mes/entities.csv, tools/packs/domain/mes/rules/state_transitions.csv, tools/packs/domain/mes/rules/validations.csv
+- 00:27 [VMO] VMO 자가 보완: MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸
+  - 파일 1개: tools/packs/domain/mes/modules.csv
+- 00:14 [VMO] VMO 자가 보완 되돌림: MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸
+- 00:14 [VMO] VMO 자가 보완 되돌림: SCM 팩 pack.json, modules.csv(검증 기대값을 이 두 파일 오류로 한정)
+- 00:11 [VMO] VMO 자가 보완: MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸
+  - 파일 1개: tools/packs/domain/mes/modules.csv
+- 00:08 [VMO] VMO 자가 보완: SCM 팩 pack.json, modules.csv(검증 기대값을 이 두 파일 오류로 한정)
+  - 파일 2개: tools/packs/domain/scm/modules.csv, tools/packs/domain/scm/pack.json
+- 00:04 [VMO] VMO 자가 보완: gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음
+  - 파일 1개: tools/Harness/gen.js
+  - 되돌리기 태그: 20261209_self0001
+- 세션 a5f79d1f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:00~00:01, 지시 1건
+- 세션 2f617618 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:06~00:11, 지시 1건
+- 세션 45bd4434 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:06~00:08, 지시 1건
+- 세션 01216407 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:22~00:23, 지시 1건
+- 세션 8040e656 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:30~00:33, 지시 1건
+- 세션 85e285e0 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:30~00:33, 지시 1건
+- 세션 27cd8186 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:38~00:42, 지시 1건
+- 세션 2704cc08 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:45~00:49, 지시 1건
+- 세션 bb936c36 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 00:56~00:59, 지시 1건
+- 세션 dca7f90f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:03~01:07, 지시 1건
+- 세션 0bfb22fc "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:13~01:16, 지시 1건
+- 세션 4150e963 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:13~01:16, 지시 1건, VM 파일 수정 8건(vm-wizard-model.js 3, vm-wizard-panel.js 3, t_wizard_model.js 1, t_wizard_panel.js 1)
+- 세션 e103b334 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:13~01:16, 지시 1건
+- 세션 eb6fedd5 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:13~01:15, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 f27093cd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:13~01:16, 지시 1건, VM 파일 수정 8건(vm-tobe-propose.js 6, t_tobe_propose.js 1, t_tobe_propose_spec.js 1)
+- 세션 e6e93e00 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:20~01:23, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 80181106 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:29~01:33, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 33ed443b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:36~01:43, 지시 1건, VM 파일 수정 2건(t_gen_db.js 2)
+- 세션 0a688a9a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:49~01:56, 지시 1건, VM 파일 수정 3건(t_gen_db.js 3)
+- 세션 c1303c08 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 01:59~02:04, 지시 1건, VM 파일 수정 3건(t_gen_db.js 3)
+- 세션 7ce86825 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:00~02:05, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 f9ca855f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:00~02:03, 지시 1건, VM 파일 수정 1건(t_gen_scale_diff.js 1)
+- 세션 f68e0dd2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:05~02:10, 지시 1건
+- 세션 dbf0c1bf "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:15~02:21, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 392c4945 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:24~02:28, 지시 1건
+- 세션 8716e322 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:34~02:36, 지시 1건
+- 세션 cbe66d1e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:40~02:42, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 815c90dd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:45~02:49, 지시 1건, VM 파일 수정 2건(t_gen_flow.js 2)
+- 세션 35fe0813 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:57~02:58, 지시 1건, VM 파일 수정 1건(steps.json 1)
+- 세션 6f685495 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:57~03:00, 지시 1건
+- 세션 778332fd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 02:57~03:01, 지시 1건
+- 세션 038a68d4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:00~03:02, 지시 1건, 화면 SCP0104
+- 세션 155dda61 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:00~03:02, 지시 1건, 화면 SCP0104
+- 세션 34d2bde1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:00~03:03, 지시 1건, 화면 SCP0007, SCP0104
+- 세션 6222eb96 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:00~03:02, 지시 1건, 화면 SCP0104
+- 세션 17c506c5 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:02~03:04, 지시 1건
+- 세션 3ac70f84 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:02~03:09, 지시 1건
+- 세션 4e0cc4af "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:02~03:02, 지시 1건
+- 세션 79e95c27 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:02~03:03, 지시 1건
+- 세션 398a8229 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:03~03:03, 지시 1건
+- 세션 54366da5 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:03~03:03, 지시 1건
+- 세션 558e253c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:03~03:04, 지시 1건
+- 세션 bf852282 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:03~03:06, 지시 1건
+- 세션 10c628ab "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:04~03:04, 지시 1건, 화면 SCP0007
+- 세션 d0c08472 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:04~03:05, 지시 1건
+- 세션 af3dfc3b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:05~03:06, 지시 1건, 화면 DMF0020, SCP0104
+- 세션 b855c53d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:05~03:06, 지시 1건, VM 파일 수정 1건(orch-roles.js 1)
+- 세션 1d792d3f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:06~03:06, 지시 1건
+- 세션 59369589 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:06~03:11, 지시 1건
+- 세션 9a316e64 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:06~03:06, 지시 1건
+- 세션 d18db81e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:06~03:06, 지시 1건
+- 세션 fc7ba572 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:06~03:07, 지시 1건, 화면 SCP0096
+- 세션 5ee6c4e2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:07~03:07, 지시 1건
+- 세션 a40c0fca "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:07~03:08, 지시 1건
+- 세션 bd8ee3fa "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:07~03:09, 지시 1건
+- 세션 e714f954 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:07~03:07, 지시 1건
+- 세션 70b984d3 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:08~03:09, 지시 1건
+- 세션 cf849df7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:08~03:20, 지시 1건, 화면 SCP0096
+- 세션 ba87aed2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:09~03:09, 지시 1건, 화면 SCP0007
+- 세션 27dbbbd9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:09~03:10, 지시 1건
+- 세션 4c031f2a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:09~03:11, 지시 1건
+- 세션 6be3a081 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:09~03:10, 지시 1건, 화면 SCP0007
+- 세션 23eb9e56 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:10~03:10, 지시 1건
+- 세션 7e3f6d8b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:10~03:18, 지시 1건
+- 세션 ee40ef01 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:10~03:15, 지시 1건, 화면 SCP0007
+- 세션 fdb145ba "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:10~03:10, 지시 1건, 화면 SCP0007
+- 세션 91a0748d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:14~03:14, 지시 1건
+- 세션 918309fd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:15~03:16, 지시 1건
+- 세션 ca550053 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:15~03:15, 지시 1건
+- 세션 e813f192 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:15~03:16, 지시 1건
+- 세션 122e7598 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:16~03:17, 지시 1건
+- 세션 90362dd3 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:16~03:16, 지시 1건
+- 세션 c0f1e3f6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:16~03:17, 지시 1건
+- 세션 eca9e069 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:16~03:17, 지시 1건
+- 세션 fbf52db2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:16~03:16, 지시 1건
+- 세션 0c95ee61 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:17~03:17, 지시 1건
+- 세션 1d9614a1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:17~03:17, 지시 1건, 화면 SCP0104
+- 세션 c85a8064 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:17~03:18, 지시 1건, 화면 SCP0104
+- 세션 fa8d2af6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:17~03:20, 지시 1건
+- 세션 946a4492 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:18~03:20, 지시 1건
+- 세션 ab5981c6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:18~03:19, 지시 1건, 화면 DMF0020
+- 세션 fcccdfa6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:18~03:18, 지시 1건
+- 세션 424bb02c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:19~03:24, 지시 1건, 화면 DMF0020
+- 세션 1c69d3ea "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:20~03:21, 지시 1건, 화면 SCP0104
+- 세션 40bd1102 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:20~03:22, 지시 1건, 화면 SCP0104
+- 세션 52ac032a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:20~03:21, 지시 1건, 화면 SCP0104
+- 세션 bcda7ede "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:20~03:20, 지시 1건
+- 세션 965a1f1b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:21~03:26, 지시 1건
+- 세션 999ac9a2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:21~03:24, 지시 1건
+- 세션 bbc80935 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:21~03:22, 지시 1건
+- 세션 edf60d07 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:21~03:22, 지시 1건
+- 세션 029f28a9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:22~03:24, 지시 1건
+- 세션 655c9cc8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:22~03:24, 지시 1건
+- 세션 847a9da0 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:22~03:22, 지시 1건
+- 세션 a0df8361 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:22~03:24, 지시 1건
+- 세션 cc195784 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:22~03:22, 지시 1건
+- 세션 1912dc29 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:24~03:25, 지시 1건, 화면 DMF0020, SCP0104
+- 세션 2f33aa11 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:24~03:24, 지시 1건, 화면 DMF0020, SCP0104
+- 세션 7793a13d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:24~03:24, 지시 1건
+- 세션 999490ed "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:24~03:27, 지시 1건
+- 세션 a4479f4a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:24~03:27, 지시 1건
+- 세션 c700907a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:24~03:24, 지시 1건
+- 세션 0389277f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:25~03:29, 지시 1건, 화면 DMF0003
+- 세션 753790b4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:25~03:25, 지시 1건, 화면 DMF0003
+- 세션 7e91d399 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:25~03:28, 지시 1건, 화면 DMF0003
+- 세션 c1bb7117 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:25~03:25, 지시 1건, 화면 DMF0003
+- 세션 e2e795a8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:27~03:28, 지시 1건, 화면 DMF0020, SCP0104
+- 세션 e0db8b9a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:28~03:31, 지시 1건
+- 세션 2e0a6b3b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:36~03:45, 지시 1건
+- 세션 03e89e1f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:51~03:55, 지시 1건
+- 세션 5b16d79c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 03:58~04:01, 지시 1건
+- 세션 7b5abdea "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:01~04:02, 지시 1건
+- 세션 101d9175 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:07~04:18, 지시 1건
+- 세션 f7a54b66 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:24~04:27, 지시 1건
+- 세션 f441f731 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:29~04:31, 지시 1건, 화면 SCP0028, SSP0014, SCP0111, SCP0005, SSP0046
+- 세션 d5763dde "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:31~04:33, 지시 1건, 화면 SCP0028, SSP0014, SCP0111, SCP0005, SSP0046
+- 세션 2d88584d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:33~04:35, 지시 1건, 화면 SCP0028, SSP0014, SCP0111, SCP0005, SSP0046
+- 세션 1cb428e4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:35~04:37, 지시 1건
+- 세션 38ffbb3d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:37~04:39, 지시 1건
+- 세션 7b8d7229 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:39~04:42, 지시 1건
+- 세션 ea67a9bc "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:43~04:43, 지시 1건
+- 세션 a8866929 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:44~04:45, 지시 1건
+- 세션 c5f6ad46 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:45~04:46, 지시 1건
+- 세션 0eaede5e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:46~04:47, 지시 1건
+- 세션 52bfc0dc "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:47~04:48, 지시 1건
+- 세션 a0364949 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:49~04:51, 지시 1건, 화면 SCP0037, SCP0122, SCP0084, SCP0131, SSP0024, SSP0060
+- 세션 28b42e8b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 04:57~04:59, 지시 1건
+- 세션 db71c19b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:00~05:01, 지시 1건
+- 세션 00f62a91 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:05~05:07, 지시 1건
+- 세션 23a2aee9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:05~05:06, 지시 1건
+- 세션 23ace30f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:05~05:08, 지시 1건
+- 세션 eb8dedcd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:05~05:09, 지시 1건
+- 세션 37c62bf2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:06~05:08, 지시 1건, VM 파일 수정 8건(t_project_create.js 3, vm-project-create.js 2, t_wizard_panel.js 2, vm-wizard-panel.js 1)
+- 세션 edde2625 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:32~05:33, 지시 1건
+- 세션 77d41f76 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:44~05:48, 지시 1건
+- 세션 6b7fd56c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:51~05:52, 지시 1건
+- 세션 359786bf "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:52~05:53, 지시 1건, VM 파일 수정 1건(t_wizard_panel.js 1)
+- 세션 d8078449 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 05:52~05:54, 지시 1건, VM 파일 수정 4건(t_gen_flow.js 4)
+- 세션 d7339299 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:00~06:02, 지시 1건
+- 세션 e8112684 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:00~06:01, 지시 1건
+- 세션 05810b43 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:06~06:07, 지시 1건
+- 세션 50afaae9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:11~06:14, 지시 1건
+- 세션 4c156c83 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:23~06:24, 지시 1건
+- 세션 af589da8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:23~06:25, 지시 1건
+- 세션 5a377e8f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:27~06:28, 지시 1건
+- 세션 692eb57f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:31~06:33, 지시 1건
+- 세션 225d325a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:39~06:41, 지시 1건
+- 세션 48db3cb4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:45~06:53, 지시 1건
+- 세션 d302f774 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 06:59~07:00, 지시 1건
+- 세션 429d1910 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:00~07:02, 지시 1건, 화면 SCP0104
+- 세션 28b387b4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:01~07:03, 지시 1건, 화면 SCP0096, SCP0007, SCP0104
+- 세션 c7d8bc5d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:01~07:03, 지시 1건, 화면 SCP0104
+- 세션 ec5d65ad "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:01~07:02, 지시 1건, 화면 SCP0104
+- 세션 35af58da "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:02~07:03, 지시 1건
+- 세션 59e053e8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:02~07:05, 지시 1건
+- 세션 82637b59 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:02~07:02, 지시 1건
+- 세션 b6046d16 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:02~07:03, 지시 1건
+- 세션 56f87b4e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:03~07:05, 지시 1건
+- 세션 766633b8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:03~07:04, 지시 1건, 화면 SCP0007
+- 세션 b53eba55 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:03~07:09, 지시 1건
+- 세션 b98658e6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:03~07:04, 지시 1건
+- 세션 c09b3d85 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:03~07:03, 지시 1건
+- 세션 759e5e6a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:04~07:05, 지시 1건
+- 세션 b64a5209 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:04~07:05, 지시 1건, 화면 DMF0042, DMF0005
+- 세션 fc99bd63 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:04~07:04, 지시 1건, 화면 SCP0007
+- 세션 1f0b520c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:06, 지시 1건
+- 세션 2dd6731a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:05, 지시 1건
+- 세션 a315ecb7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:07, 지시 1건
+- 세션 b2706b68 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:05, 지시 1건
+- 세션 c79263c6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:05, 지시 1건, 화면 DMF0035
+- 세션 ecf8d7c8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:09, 지시 1건
+- 세션 f8fb5dd3 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:05~07:07, 지시 1건, 화면 DMF0035
+- 세션 22cad438 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:06~07:07, 지시 1건
+- 세션 7db46d21 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:07~07:08, 지시 1건
+- 세션 01e39a4e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:08~07:09, 지시 1건
+- 세션 29e0048e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:08~07:10, 지시 1건
+- 세션 4cff4e74 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:08~07:22, 지시 1건
+- 세션 87c47c8f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:08~07:08, 지시 1건
+- 세션 314c9f30 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:09~07:09, 지시 1건
+- 세션 779dce7c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:09~07:10, 지시 1건
+- 세션 c5fda084 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:09~07:09, 지시 1건
+- 세션 cc96e1de "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:09~07:09, 지시 1건
+- 세션 3d4a4c30 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:10~07:11, 지시 1건
+- 세션 dca5d208 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:14~07:17, 지시 1건
+- 세션 81361da1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:17~07:19, 지시 1건
+- 세션 be4b4e73 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:19~07:20, 지시 1건
+- 세션 9a37527d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:20~07:21, 지시 1건, 화면 DMF0006, SCP0007, SSP0023, DMF0003, DMF0020, DMF0044
+- 세션 ce196a64 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:20~07:21, 지시 1건, 화면 DMF0006, SCP0007, SSP0023, DMF0003, DMF0020, DMF0044
+- 세션 d734066a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:20~07:22, 지시 1건, 화면 SCP0104, DMF0003, DMF0006, SCP0007, SSP0023, DMF0020
+- 세션 ee087693 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:20~07:23, 지시 1건
+- 세션 0788e462 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:21~07:22, 지시 1건
+- 세션 52af9c24 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:21~07:22, 지시 1건
+- 세션 1f4290fd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:22~07:23, 지시 1건, 화면 DMF0082, SCP0016, SSP0060
+- 세션 44a5fca8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:22~07:22, 지시 1건, 화면 DMF0082
+- 세션 4b328e83 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:22~07:22, 지시 1건, 화면 SCP0016, SSP0060
+- 세션 c8eab2d7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:22~07:24, 지시 1건
+- 세션 e731eaa0 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:22~07:22, 지시 1건
+- 세션 fbb0251d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:22~07:26, 지시 1건
+- 세션 1c6b43bb "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:23~07:24, 지시 1건
+- 세션 8861894c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:23~07:25, 지시 1건, 화면 DMF0082, SCP0016, SSP0060
+- 세션 08cb43a4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:24~07:25, 지시 1건
+- 세션 b4b3bc43 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:30~07:31, 지시 1건, 화면 DMF0020, SCP0104, DMF0006, SCP0007, SSP0023, DMF0003
+- 세션 84a1d568 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:31~07:39, 지시 1건
+- 세션 c2c8da45 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:31~07:31, 지시 1건
+- 세션 e3cf3c25 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:31~07:31, 지시 1건
+- 세션 ef5138fe "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:31~07:34, 지시 1건
+- 세션 203c55a1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:35~07:37, 지시 1건, 화면 SCP0028, SCP0005, SSP0046
+- 세션 8b86c76e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:37~07:38, 지시 1건
+- 세션 5bf27590 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:39~07:43, 지시 1건
+- 세션 eb97c91a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:43~07:44, 지시 1건
+- 세션 a206f07e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:44~07:45, 지시 1건
+- 세션 c94495e9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:45~07:47, 지시 1건
+- 세션 54f0d2a5 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:49~07:52, 지시 1건, 화면 SSP0046, SSP0045, SSP0014, SSP0020, SCP0005, DMF0068
+- 세션 b8dd56d2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 07:57~08:01, 지시 1건
+- 세션 a4b7dff9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:01~08:01, 지시 1건
+- 세션 532a307c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:05~08:06, 지시 1건
+- 세션 992ee36f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:05~08:06, 지시 1건
+- 세션 2255a505 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:10~08:14, 지시 1건
+- 세션 6490aba7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:20~08:21, 지시 1건
+- 세션 75f978da "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:20~08:24, 지시 1건
+- 세션 62a73403 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:27~08:30, 지시 1건
+- 세션 fa0f2279 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:27~08:29, 지시 1건
+- 세션 bd82151b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:29~08:33, 지시 1건
+- 세션 ee3b42b5 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:34~08:35, 지시 1건
+- 세션 0446f00e "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:39~08:41, 지시 1건
+- 세션 b7fd9da6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:39~08:40, 지시 1건
+- 세션 b8a60d22 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:43~08:45, 지시 1건
+- 세션 04ebaa02 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:45~08:47, 지시 1건
+- 세션 daf9769a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:48~08:49, 지시 1건
+- 세션 2d87ef16 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:49~08:50, 지시 1건
+- 세션 0144b5bc "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:52~08:57, 지시 1건
+- 세션 db2453e4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 08:52~08:57, 지시 1건
+- 세션 596686bd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:09~09:11, 지시 1건
+- 세션 616c79c8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:13~09:14, 지시 1건
+- 세션 bbdebf05 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:14~09:15, 지시 1건
+- 세션 0bc7ad3a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:16~09:17, 지시 1건
+- 세션 6991d2e4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:16~09:16, 지시 1건
+- 세션 6f49430c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:20~09:22, 지시 1건
+- 세션 99080c79 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:22~09:23, 지시 1건
+- 세션 66822bf2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:25~09:26, 지시 1건
+- 세션 077900ef "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:30~09:32, 지시 1건
+- 세션 0fb82c2d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:36~09:39, 지시 1건
+- 세션 fb2ed9dd "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:36~09:43, 지시 1건
+- 세션 6c8855e4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:44~09:46, 지시 1건
+- 세션 a67c5998 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:49~09:53, 지시 1건
+- 세션 3cbdaaef "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:56~09:59, 지시 1건
+- 세션 17af95e7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 09:59~10:00, 지시 1건
+- 세션 db45ae69 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:01~10:03, 지시 1건
+- 세션 7e327000 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:07~10:10, 지시 1건
+- 세션 c23b37ec "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:10~10:12, 지시 1건
+- 세션 4d8b6452 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:13~10:13, 지시 1건
+- 세션 721a4c67 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:14~10:15, 지시 1건
+- VM 실행 3건: 공통 claude 3
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg1 (acting)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (open)
+- 사건: 사건 R12 VM 자가진단 S17 토큰 낭비: 편집 없이 끝난 반영 세션 8개 (acting)
+- 사건: 사건 R6 서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 516초 (resolved)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (acting)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg2 (resolved)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 11분 (acting)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 545건 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 22분 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 13분 B20261202_110738xxxxxxxxxxxg1 (resolved)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (need-user)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (need-user)
+- 사건: 사건 R12 VM 자가진단 S5 실행 오류: workbench.jvDiag 오류 6회 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg1 (resolved)
+- 사건: 사건 R12 VM 자가진단 S17 토큰 낭비: 큰 도구 결과 반복: Read C:/Projects/NSCM/tools/packs/domain/_lib/domain_check.js(경고 3번 연속) (acting)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxxxxxxx (resolved)
+- 사건: 사건 R12 VM 자가진단 S5 실행 오류: workbench.jvDiag 오류 5회 (resolved)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (need-user)
+- 사건: 사건 R12 VM 자가진단 S3 설치본 차이: orch-roles.js 내용 다름 (acting)
+- 사건: 사건 R7 Claude 비정상 종료 (exit 1). 응답 중 종료 (need-user)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_wizard_panel.js 실패 (resolved)
+- 사건: 사건 R6 서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 191초 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 2건 (resolved)
+- 개선안: 개선안 U37 BATCH JOB 카드 id 검사가 gN 접미사 id 를 받도록 고침 (pending)
+- 개선안: 개선안 토큰 낭비 점검 T3 가 스크립트로 파일을 쓴 측정 반영 세션을 편집 없음으로 셈, 편집하지 않은 이유를 나누지 않음 (pending)
+- 개선안: 개선안 같은 증상 개선안이 대상 파일을 먼저 바꾼 뒤 남은 안을 띄우기 전에 앞선 반영을 알려 주기 (pending)
+- 개선안: 개선안 반영 세션 70b984d3 이 마지막 보고 없이 끝난 원인 확인 (pending)
+- 개선안: 개선안 결과 폴더 밖 변경 다시 셈 기록(20261209082421_SELF 반영 뒤, judge.py, g7_build.js 는 이미 123건 안) (applied)
+- 개선안: 개선안 생성 프로젝트 G8 판정에서 문구 코드 등록(I1), 같은 문구 중복(I4)을 DB 대신 msg_master.csv 스냅샷으로 판정 (applied)
+- 개선안: 개선안 g8_test.js 라벨 코드 결함 주석 갱신 (pending)
+- 개선안: 개선안 결정 목록에 P12 G8 라벨·메시지 코드 행 해소 방식 기록(판정 도구가 생성 프로젝트 FE 경로를 읽음) (applied)
+- 개선안: 개선안 MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조 다시 측정(20261209082421_SELF 반영 뒤) (superseded)
+- 개선안: 개선안 결과 폴더 밖 변경과 Git 동작 차이 다시 셈(judge.py, g7_build.js 포함) (superseded)
+- 개선안: 개선안 NSCM 게이트 1~6 다시 측정(judge.py 변경 뒤) (applied)
+- 개선안: 개선안 P12 GATE 판정과 GATE 파일 작성, REPORT 'GATE 판정' 절 갱신 (apply-failed)
+- 개선안: 개선안 결과 뒤 끊긴 반영 실행을 R7 로 올리지 않고, 반영 세션이 백그라운드 실행을 남긴 채 턴을 끝내지 않게 함 (pending)
+- 개선안: 개선안 VMO 감지기 오판을 고치는 개선안은 재취합 보류(focusPark)에서 빼기 (pending)
+- 개선안: 개선안 U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 보류(consult.hold)를 미기동 fail 로 올림(20261204191632_INC 와 같음) (pending)
+- 개선안: 개선안 MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조를 지금 도구로 다시 재고 G8 실패 사유(라벨·메시지 코드 행) 기록 (applied)
+- 개선안: 개선안 NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤) · 포그라운드 실행 (applied)
+- 개선안: 개선안 MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조 다시 측정(판정 도구 화면 소스 경로 개선안 반영 뒤) (superseded)
+- 개선안: 개선안 생성 프로젝트 화면 소스를 판정 도구가 찾지 못해 라벨·메시지 코드 2행이 미검증으로 남음 (applied)
+- 개선안: 개선안 G8 게이트의 E2E 아닌 미검증 행 분류(수동 검수 행, AS-IS 대조 행, 라벨·메시지 코드 행) (applied)
+- 개선안: 개선안 scale_compare.py audit.esign 점검이 보존 정책 표를 전자서명 근거로 셈 (applied)
+- 개선안: 개선안 결정 목록에 P12 GATE 관련 결정 3건 기록(D16 S 문구 팩 조정, G8 수동 검수 행 범위, audit.esign 판정 기준) (applied)
+- 개선안: 개선안 MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조 다시 측정 (superseded)
+- 개선안: 개선안 결과 폴더 밖 변경과 Git 동작 차이 다시 셈(BATCH JOB g1 20항목과 이번 항목 1~3 포함) (applied)
+- 개선안: 개선안 NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤) (superseded)
+- 개선안: 개선안 P12 GATE 판정과 GATE 파일 작성, REPORT 'GATE 판정' 절 (applied)
+- 개선안: 개선안 측정 추가: 집계 applyCost 에 고유 안 수, 같은 안 다시 반영 호출 수와 AI 초, 묶음 끝 되돌림 횟수를 더함 (pending)
+- 개선안: 개선안 끝 기록 없는 Claude 실행 중 주인 VM 이 다시 켜져 끊긴 것을 '다시 로드로 끊긴 실행'으로 셈 (pending)
+- 개선안: 개선안 측정 추가: 자가진단 끝 기록(selfcheck)에 지문 바뀜 여부, 바뀐 이유, 다시 잼 순번, 반영 중 안 id 를 남김 (pending)
+- 개선안: 개선안 사용자 지시 R429 같은 문제: tools/VibeManager/workbench.js:3075 CC 방식이 아닌 실행에서 AI 응답 중이면 4244줄 `th.classList.toggle('on',!!m.claude&&!(RUN&&RUN.cc&&!RUN.d (pending)
+- 개선안: 개선안 사용자 지시 R431 같은 문제: tools/VibeManager/workbench.js:1357 1357줄과 1423줄의 응답 중 경고가 VMA 창(this.free)에서도 'VMU#n' 으로 보임 (pending)
+- 개선안: 개선안 사용자 지시 R443 같은 문제: tools/VibeManager/orchestra.js:361 VMO 창 BATCH JOB 표의 고정 너비 5열 합 412px 과 3열 이후 nowrap(`.bj-t td:nth-child(n+3){white-space:no (pending)
+- 개선안: 개선안 실행 중 BATCH JOB 의 멈춤을 고치는 안을 그 BATCH JOB 마무리 뒤로 미루지 않음 (pending)
+- 개선안: 개선안 보류(park)를 개선안 상태 판정에 넣어 반영 줄, U3, BATCH JOB 끝 판정이 같은 기준으로 보류 안을 뺌 (pending)
+- 개선안: 개선안 사용자 지적 감지기 추가 U69 windowKindShown: VMA 실행이 VMO 상황판에 VMU #1 로 표시됨 (pending)
+- 개선안: 개선안 사용자 지적 감지기 추가 U70 webviewActionNoAck: 작업 고르기 단추를 눌러도 반응 없음 (pending)
+- 개선안: 개선안 사용자 지적 감지기 추가 U71 runningPromptShown: VMA 실행 중 VMO 상황판의 프롬프트 칸이 '-' 로 보임 (pending)
+- 개선안: 개선안 20261209_072444_R7_ALL 사건도 afterResultKill 종료인지 확인 (pending)
+- 개선안: 개선안 자가진단 S2 가 동시 실행에서만 실패한 시험(parRerun)과 게이트에서 흔들린다고 뺀 시험을 원장에 쌓고, 7일 안에 2번 이상이면 진단 항목으로 올림 (pending)
+- 개선안: 개선안 검증 도구 4종 main 시작에서 허용 옵션만 받고 모르는 '-' 인자는 사용법 출력 뒤 종료 (pending)
+- 개선안: 개선안 UAT 안내서 캡처 표시 도구 인자 검사 추가 (pending)
+- 개선안: 개선안 T6 탐지기가 main 에서 닿지 않는 쓰기와 명시 옵션 안의 쓰기를 결함으로 세는 오판 수정 (pending)
+- 개선안: 개선안 improve_discover_ignore.csv 에 세션 13282a52 끝난 미확인 4문장(SCP0005 해시, 수정 주체, 시험 파일 화면, 도메인 팩 작업) 예외 행 추가 (pending)
+- 개선안: 개선안 같은 문장의 다른 조건이 빠진 예외 행 5곳 보완(DMF0006 CELL, SCP0007 붙여넣은 칸 문구, SSP0023 SUM 칸 반복, DMF0003 chkColor, DMF0020 drpDateTime) (pending)
+- 개선안: 개선안 DMF0044 수정 버튼 이번 달 칸 위치 iCurCol 범위 예외 행 추가 (pending)
+- 개선안: 개선안 DMF0068 수정 버튼 짝수 번째 행 OrderStart~OrderEnd 잠금의 행 홀짝 조건 예외 행 추가 (pending)
+- 개선안: 개선안 U32 감지기가 BATCH JOB 때문에 미룬 컨설팅을 미기동 fail 로 올림 (pending)
+- 개선안: 개선안 U32 감지기 개선안 20261204044617_SELF 가 12-04 이후 5일 동안 반영되지 않아 같은 사건이 되풀이됨 (pending)
+- 개선안: 개선안 Role 작업이 tools/VibeManager 코드를 고치면 반영 게이트와 설치 폴더 복사로 넘김, 이번 orch-roles.js 설치본 맞춤 (pending)
+- 개선안: 개선안 12-03 S3 사건 2건(workbench.js, package.json) 원인이 같은 경로인지 대조 (pending)
+- 개선안: 개선안 10_RULES_KEEP.md A-13 4-1 정본 문구를 run-rule.js 와 같게 맞춤 (pending)
+- 개선안: 개선안 실행 룰 4-1 을 참조 읽기에도 적용: 300줄 넘는 소스를 고치지 않고 쓰는 법만 볼 때는 머리 주석과 code-map 목록, 필요한 함수 범위만 읽음 (pending)
+- 개선안: 개선안 새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨 (pending)
+- 개선안: 개선안 PULSE 진단 기록(pulse_diag.json) 쓰기의 일시 잠금 실패를 오류 기록에서 뺌 (pending)
+- 개선안: 개선안 P12 S, L 흐름 G8 실패(E2E 미실행 사람 결정, 미검증 455) 해소 (pending)
+- 개선안: 개선안 MES 등급 S, L 시험 흐름과 3.9.4 표 대조 다시 실행해 산출 json 2개 갱신(G8, audit.esign 은 다른 안 몫) (applied)
+- 개선안: 개선안 생성 흐름 G8 시험이 E2E 아닌 미검증 행으로 모든 화면 실패 (applied)
+- 개선안: 개선안 audit.esign 이 등급 L 에서 켜져 3.9.4 표와 다름 (pending)
+- 개선안: 개선안 P12 시험 폴더 vm_p12_mes_s 산출물을 바뀐 MES 팩 기준으로 다시 생성 (pending)
+- 개선안: 개선안 S 기본 범위에 재고 거래 엔터티 INV_TRANS 가 없음, S 재고 흐름 확인 필요 (pending)
+- 개선안: 개선안 scale_compare audit.esign 점검이 보관 정책 표를 전자서명 근거로 셈 (applied)
+- 개선안: 개선안 MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단(시험 ㉔ 막힘 표본 교체 포함) (applied)
+- 개선안: 개선안 MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728) (pending)
+- 개선안: 개선안 G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (applied)
+- 개선안: 개선안 참고 저장소 문구 복사 대조 측정(copy_check 미측정 해소) (applied)
+- 개선안: 개선안 MES 등급 S, L 시험 흐름 G1~G8 다시 실행과 3.9.4 표 다시 대조 (superseded)
+- 개선안: 개선안 NSCM 게이트 1~6 다시 측정 (applied)
+- 개선안: 개선안 t_wb_donemark ⑨ 이력 기록 검사식을 history.begin 호출로 좁힘 (pending)
+- 개선안: 개선안 t_spec_ctx.js N1 기대 키 목록에 12-08 추가 키 claudeModelSet, planModel 반영 (pending)
+- 개선안: 개선안 20261209044519_INC 진단 범위에서 t_spec_ctx 원인 확인됨 표시 (pending)
+- 개선안: 개선안 t_copilot_lm.js ④ askClaudeCore 검사를 '첫 줄' 고정에서 함수 범위 안 순서 검사로 바꿈 (pending)
+- 개선안: 개선안 askClaudeCore 소스 모양 검사(t_copilot_lm, t_ai_gate)를 공용 함수 범위 추출 도우미로 묶음 (pending)
+- 개선안: 개선안 t_ai_gate.js ② VMU, VMA 상한 검사 시험의 고정 3000자 범위를 askClaudeCore 시작 ~ copilotEligible 줄 범위로 바꿈 (pending)
+- 개선안: 개선안 t_copilot_lm, t_wb_donemark, t_spec_ctx 실패 원인 진단(2026-12-08부터 run_all 실패로 남음) (pending)
+- 개선안: 개선안 S17 T4 같은 호출 반복을 전체 입력 일치로 세고, 편집 뒤에는 명령 키를 지움 (pending)
+- 개선안: 개선안 workbench.js orch:handover 의 cwd 선언이 주석에 묻힌 결함 수정 (pending)
+- 개선안: 개선안 S1 정의 안 된 이름 검사를 커밋 전 게이트에 넣기 (pending)
+- 개선안: 개선안 진단 사다리: 앞 진단 개선안이 하나라도 반영 전이면 모든 L3, L4 묶음을 '구조 개선안 반영 대기'로 두고 다시 진단하지 않음 (pending)
+- 개선안: 개선안 사다리가 낸 L3, L4 구조 개선안을 재취합 보류(focusPark)에서 빼고, 이미 보류된 사다리 안은 보류를 풀어 반영 줄에 세움 (pending)
+- 개선안: 개선안 개념 재정립: VMO 판단 작업 실행 위치(확장 실행 프로세스 안 tick → 별도 VMO 엔진 프로세스), 12-09 근거 갱신 (pending)
+- 개선안: 개선안 개념 재정립: VMO CPU 사용량 측정 원천을 Windows 성능 카운터 하나로 모으고 1초 값과 30초 평균을 나눠 표시, 입장 판단은 평균 (pending)
+- 개선안: 개선안 생성 팩 그리드 tanstack-table-v8 화면 틀 추가 (pending)
+- 개선안: 개선안 t_wizard_panel.js 4-0 필요 기능 시험 실패(P12 항목 35 뒤) (applied)
+- 개선안: 개선안 게이트 3 paths() 모델 설정 키 4개 차이 원인 분류 (applied)
+- 개선안: 개선안 등급 L 파일 연동 표(TB_IF_FILE_LOG) 미생성 (applied)
+- 개선안: 개선안 NSCM 게이트 1~6 측정(앞쪽 실행 1번, 끝난 뒤 결과 JSON) (applied)
+- 개선안: 개선안 S, L 결과 DB·권한·화면 차이 대 3.9.4 표 대조표와 TO-BE 제안 차이(대조표 생성까지, 불일치 해소는 별도 안) (applied)
+- 개선안: 개선안 MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (superseded)
+- 개선안: 개선안 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (applied)
+- 개선안: 개선안 등급 L API 연동 산출물 없음(3.9.4 L '+ API 연동, 배치') (applied)
+- 개선안: 개선안 등급 S 범위에 마스터-디테일, 실적 입력 복합 화면 포함(3.9.4 S '단일 그리드, 기본 CRUD') (applied)
+- 개선안: 개선안 등급 L 개인화 저장 표, 보관 정책 표 미생성 (applied)
+- 개선안: 개선안 G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (applied)
+- 개선안: 개선안 P12 S 시험 흐름 G3 고아 엔터티 PROCESS 해소 뒤 S→L 테이블, 칸, 권한 대조 다시 실행 (applied)
+- 개선안: 개선안 scale_diff 원장에 원래 등급 G3 게이트 실패 표시 (pending)
+- 개선안: 개선안 시험 실행 MES 등급 S, L G1~G8 결과 기록(실행은 앞에서 기다림, 기대값은 측정값) (applied)
+- 개선안: 개선안 quick.json 항목에 kinds 거르기 추가 (pending)
+- 개선안: 개선안 생성 흐름 탐지기 genflow_scan.py 작성(GENWAIT, GENGATE covered 전환) (pending)
+- 개선안: 개선안 vmo_work_areas.csv GENCAND 행 kinds 열 빠짐 (pending)
+- 개선안: 개선안 마법사가 AI 생성 프로젝트 입력 5개를 project.json 에 쓰지 않음 (applied)
+- 개선안: 개선안 g3b_tobe.js CLI 에 --by 인자 추가 (pending)
+- 개선안: 개선안 gen.js 가 새 프로젝트에 harness.json 이 없으면 안내 없이 오류 원문과 종료 코드 1 로 끝남 (pending)
+- 개선안: 개선안 G4 컴파일 환경 결정과 시험 전용 DB 접속 등록 (pending)
+- 개선안: 개선안 G5 API 계약 생성을 생성 흐름 BATCH JOB 단계에 연결 (pending)
+- 개선안: 개선안 g4_db.js, g4_auth.js 출력 뒤 ddl_check.js 를 자동 실행해 db_design.json checks 에 정적 검사 건수 기록 (pending)
+- 개선안: 개선안 scale_profiles.json 이력·감사 gen 이름과 g4_db.js 생성 이름 맞추기 (pending)
+- 개선안: 개선안 결재 L 등급 헤더 승인 칸(APPR_STAT) 포함 여부 확인 (pending)
+- 개선안: 개선안 G4 DB 팩 컴파일 실행 연결 (pending)
+- 개선안: 개선안 MES S 등급 기준정보 모듈 선택 시 G3 고아 엔터티 PROCESS (applied)
+- 개선안: 개선안 업무 분야를 바꾸면 고른 모듈 값을 비움 (pending)
+- 개선안: 개선안 MES 팩 S 등급 공정(PROCESS) 고아 엔터티 해소 (applied)
+- 개선안: 개선안 마법사가 제안 엔진 needsFor 에 등급, 운영 형태, 모듈을 넘김 (pending)
+- 개선안: 개선안 도메인 팩 scm, mes 에 pack.json 없음 (pending)
+- 개선안: 개선안 SCM 도메인 팩 pack.json 추가 (pending)
+- 개선안: 개선안 domain_check.js rules/*.csv 형식 검사 추가 (pending)
+- 개선안: 개선안 domain_check.js 에 glossary 미등록 칸 이름, seed 키 참조 검사 추가 (pending)
+- 개선안: 개선안 MES 도메인 팩 pack.json 추가 (pending)
+- 개선안: 개선안 SCM 팩 modules.csv 만 먼저 생성(pack.json 은 나머지 파일과 selftest.js 뒤 마지막 조각으로 미룸) (applied)
+- 개선안: 개선안 MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸 (applied)
+
 ## 2026-12-08
 
-변경 26, 세션 10, VM 실행 17, Claude 호출 16, 사건 13
+변경 46, 세션 83, VM 실행 36, Claude 호출 101, 사건 25, 개선안 47
 
+- 23:51 [VMO] VMO 자가 보완 되돌림: MES 팩 pack.json, modules.csv(등급별 포함)
+- 23:51 [VMO] VMO 자가 보완 되돌림: gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음
+  - 파일 1개: tools/Harness/gen.js
+- 23:47 [VMO] VMO 자가 보완: MES 팩 pack.json, modules.csv(등급별 포함)
+  - 파일 1개: tools/packs/domain/mes/pack.json
+- 23:46 [VMO] VMO 자가 보완: gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음
+  - 파일 1개: tools/Harness/gen.js
+  - 되돌리기 태그: 20261208_self2338
+- 23:40 [VM 기타] t_orch_batch_yield 동시 실행 실패 보정
+  - 지시: "'시험에 대기 넣어서 고쳐주세요'"
+  - 파일 1개: test/t_orch_batch_yield.js
+- 23:32 [VMO] VMO 자가 보완: make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함
+  - 파일 1개: tools/Harness/verify/make_verify_docs.py
+  - 미확인 1건: 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트)
+  - 되돌리기 태그: 20261208_self2309
+- 23:32 [VMO] VMO 자가 보완: judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀
+  - 파일 1개: tools/Harness/verify/judge.py
+  - 되돌리기 태그: 20261208_self2309
+- 23:30 [VMO] PULSE 부하 보드 위치 = 지금 실행 중 칸 아래, 없으면 왼쪽 맨 위
+  - 지시: "'pules 모드에서 부하내역을 지금실행중이 있으면 그 밑으로 배치, 지금 실행중이 없으면 왼쪽 맨 위에 보이도록'"
+  - 파일 1개: orch-orbit.js
+  - 세션: 13282a52, a68c8a7b
+- 23:25 [VMO] VMO 자가 보완: 도메인 팩 공용 검사기와 selftest_all 연결
+  - 파일 2개: tools/packs/selftest_all.js, tools/packs/domain/_lib/domain_check.js
+  - 미확인 1건: 반영 뒤 확인 1건: selftest_all 대상 팩 수 반영 전 미측정 → 반영 뒤 +2(MES, SCM).
+  - 되돌리기 태그: 20261208_self2320
+- 23:23 [VMO] VMO 자가 보완: G1 요구 인터뷰 모듈
+  - 파일 2개: tools/Harness/generative/g1_interview.js, tools/VibeManager/test/t_gen_flow.js
+  - 세션: c875a379
+- 23:20 [VMO] VMO 자가 보완: 도메인 팩 계약 domainpack_v1.json
+  - 파일 2개: tools/packs/contract_v1.json, tools/packs/domainpack_v1.json
+  - 되돌리기 태그: 20261208_self2316
+- 23:20 [VMO] VMO 자가 보완: 실효 프로필 계산 모듈(등급 + 항목별 덮어쓰기)
+  - 파일 2개: tools/Harness/generative/profile.js, tools/VibeManager/test/t_gen_profile.js
+  - 세션: 3c0843ce
+- 23:18 [VMO] VMO 자가 보완: gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가
+  - 파일 2개: tools/Harness/templates.js, tools/Harness/gen.js
+  - 되돌리기 태그: 20261208_self2309
+- 23:18 [VMO] VMO 자가 보완: 규모 등급 프로필 생성 규칙과 D16 확정 표시
+  - 파일 1개: tools/catalog/scale_profiles.json
+  - 되돌리기 태그: 20261208_self2316
+- 23:15 [VMO] VMO 자가 보완: P12 결정 목록 L1~L8 작성
+  - 파일 1개: Doc/verify/_TWO_SCREENS_DECISIONS.md
+  - 되돌리기 태그: 20261208_self2309
+- 16:54 [VMO] PULSE 부하 보드 = 위로만 자연스럽게 흐름
+  - 지시: "'부하현황을 자연스럽게 위로 스크롤 되는 형태로'."
+  - 파일 1개: orch-orbit.js
+  - 세션: 13282a52, a68c8a7b
+- 16:47 [VMO] PULSE 부하 보드 글자 50% 키움, 3D 눌림 은은하게, 휠 확대·축소와 크기 동기화
+  - 지시: "'부하내역의 글자 크기를 지금보다 50% 크게', '3D 눌림이 너무 윤곽이 잘보이네요.. 은은하게', '부하내역의 전체 사이즈와 폰트는 스크롤 시 확대/축소 시 동기화'."
+  - 파일 1개: orch-orbit.js
+  - 세션: 13282a52, a68c8a7b
+- 16:37 [VMO] PULSE 모드 부하 = 가로 한 줄 3D 눌림 유리 보드, 항목 5개 세로로 넘김, 글자 1/2
+  - 지시: "'부하내역의 글자를 지금의 1/2 로 줄여 주세요. 부하를 1개로 내리지 않고 1개 row 로 만들고 세로로 scroll', '글자도 더 흐릿하게', '전체가 유리처럼 투명한 느낌', 이어서 '가로 1줄을 만들고 그 가로줄에 5개의 항목이 scroll 되는 방식', '가로 1줄은 3d 눌림으로 투명하게 보드'. 16:28 에 만든 세로 글자 띠(writin"
+  - 파일 1개: orch-orbit.js
+  - 세션: 13282a52, a68c8a7b
+- 16:24 [VMO] PULSE 모드 부하 띠 = 왼쪽 가운데 세로, 투명
+  - 지시: "'pulse 모드에서 부하를 왼쪽 가운데 투명하게 세로로 배치'."
+  - 파일 1개: orch-orbit.js
+  - 세션: 13282a52, a68c8a7b
 - 14:15 [VMU] Role 탭 Consultant 블록 정리: Overall Review 결과 목록 뺌
   - 지시: "'Role 컨설팅에 있는 항목이 실제 효과가 있는 것으로 보이는 유지하고, 지금 크게 의미가없으면 삭제'."
   - 파일 1개: orchestra.js
@@ -99,13 +828,13 @@
 - 13:42 [VMO] VMO 구조 정리(Overall Review, 알림 칸, Task 패널 뺌) · 메뉴 Module, 모듈 풀네임
   - 지시: "'Overall Review 보이는 항목이 어떤 의미가 있는지 잘 모르겠습니다. 계속 필요할지 확인' 뒤 '네', 'vmo 의 전체 구조를 확인해서 불필요한 부분이 있으면 삭제하고 재정리가 필요한 부분이 있으면 찾아서 보완'." / "'VM menu 에 VM 모듈을 Module 영문으로 하위 메뉴는 VMO - VibeMateOrchestra 와 같이 풀네임'. quick.json 묶음 'VM 모듈' → 'Module', 하위 = VMO - VibeMateOrchestra, VMW - VibeMateWork, VMU - VibeMateUI, VMA - VibeMateAgent(종전 괄호 "
   - 파일 1개: workbench.js
-  - 세션: 13282a52, 1124466c, a68c8a7b
+  - 세션: 13282a52, 1124466c, a68c8a7b, 6a2eb6a3
 - 13:33 [VMU] Overview Role 진행 현황 자리 = 부하와 오늘 흐름 사이
   - 지시: "'role 진행현황을 현재 위치가 아닌 부하 와 오늘 흐름 사이에 위치'. bRoleBox 칸을 서버, KPI 줄 아래에서 오른쪽 열 부하(bLoad)와 오늘 흐름(bFlow) 사이로 옮김. 열 안 칸 간격(gap 12px)을 쓰므로 .rboard 아래 여백 8px 뺌."
 - 13:28 [VMO] VMO 3D 보기 이름 ORBIT → PULSE
   - 지시: "'PULSE 로 할게요'(후보 DECK, PULSE, RADAR, SPACE, LENS 중)."
   - 파일 3개: BRAND.md, orch-orbit.js, orch-voice.js
-  - 세션: 13282a52
+  - 세션: 13282a52, a68c8a7b
 - 13:21 [VMO] 솔루션 이름 VIMOBIT → VIBEMATE
   - 지시: "'현재 솔루션의 이름을 바이브메이트로 변경', 'VIMOBIT 으로 되어 있던 모든 이름을 찾아서 VIBEMATE 로 변경', 'VMO, VMW, VMU, VMA 의 경우에도 VibeMate 뒤에 오케스트라, Work, UI, Agent 을 붙이는 것으로'."
   - 파일 9개: CLAUDE.md, package.json, tools/Docs/vm_intro.py, doc_style.py, BRAND.md, orch-dict.js, vm-orchestra.md, user_rules.json 외
@@ -151,20 +880,23 @@
   - 지시: "VMO 에 역할 부여(컨설턴트, DBA, Solution 엔지니어, FE 엔지니어, DB 엔지니어), 역할별 스킬 축적과 git 스킬 받기, 간단한 작업은 바로, 플랜 필요 작업은 BATCH JOB, 담당자 수 확장. 결정 D1 한도 90% 이상 = 역할 작업 전부 멈춤, D2 DB 엔지니어 = DB 배치(스케줄러 JOB, 배치 PKG). 플랜 Doc/VM" / "'큰그림 점검의 경우에 컨설팅 업무에 포함되므로 큰그림 점검은 하지 않도록'. orch-vision run() 첫머리에서 건너뜀(harness orch.visionRetired false 일 때만 실행). 컨설턴트 맡는 일에 큰 그림 점검 이어받기 적음." / "'컨설팅 업무라고 해서 vm 솔루션과 너무 동떨어진 컨설팅 내용을 이야기 하면 안됩니다'. orch-consult PERSONA 와 컨설턴트 역할 지시문 = VM(VIMOBIT) 솔루션 안 주제만, 일반론 금지."
   - 파일 6개: orch-roles.js, /tasks.json, orch-skills.js, /skills.json, /.agents/.skill-lock.json, skills.json
   - 미확인 1건: 실제 npx skills add 받기는 이 세션에서 실행하지 않음(미확인).
-  - 세션: 13282a52
+  - 세션: 13282a52, 3db17d4d
 - 07:47 [VMU] VMA, VMU 창 실행은 AI 한도 넘어도 실행 · 멈출 때 실행 시간 멈춤 · ORBIT 승인 팝업 · 옮기기 프로젝트
   - 지시: "'체인 단계, 메뉴 실행, 이어하기 - 실행 입니다.' → 07:32 항목의 '체인, 메뉴, 이어하기 멈춤'을 바꿈. workbench.js askClaudeCore 조건 = 창(headless, orch 아님)이면 출처(입력, 체인, 메뉴, 이어하기, 재로그인 재전송)와 관계없이 실행. 창 없는 실행(VMW, BATCH JOB 러너), VMO 는 멈춤. " / "'vma 창에서 실행중인 프롬프트의 경우에도 지금 멈춰있으면 그대로 중지되도록 해주고, 실행 시간이 올라가고 있는데 실행중이면 실제로 실행되도록'. 원인: 한도로 멈출 때 사용자 글(chat user)을 보내 화면 실행 칸(newRun)을 열고 끝 신호를 보내지 않아 실행 시간이 계속 올라감. 07:21:31 사건 ai.limit 'VMU#1'(이전 코드)" / "'옮기기 등 사용자 승인 대상의 경우 올빗 모드에서도 팝업으로 사용자 승인 받도록'. orchestra.js jvAsk: ORBIT 모드(body.jv)에서 새 긴 대화(옮기기), 사람 확인 필요(bNeed) 건을 팝업으로 띄움. 단추 = 새 대화로 옮기기(orch:handover, 일반 모드 단추와 같은 값) 또는 사건 보기(ORBIT 사건 객체), 나중"
 - 07:32 [VMU] VMA, VMU 에서 사람이 입력한 글은 AI 한도 넘어도 실행
   - 지시: "'vma 에서 주간 한도가 90%가 넘어도 사용자가 입력한 프롬프트는 실행이 되어야 합니다. 90% 넘어 때 실행 불가는 vmo 의 자가진단 및 자기보완, batch job 등에 대해서 입니다.'"
   - 파일 2개: workbench.js, ai-gate.js
-  - 세션: 13282a52, 1124466c, a68c8a7b
+  - 세션: 13282a52, 1124466c, a68c8a7b, 6a2eb6a3
 - 07:01 [VMO] 시험 실행기 사람용 출력에서 RESULT JSON 줄 뺌
   - 지시: "'토큰을 아끼기 위해서 할수 있는 보완 있으면 더 찾아주세요.'"
   - 파일 2개: test/run_all.js, user-settings.json
   - 미확인 1건: 바꾼 쪽 미확인.
   - 세션: 13282a52
+- 시각 없음 [VM 기타] 작업 고르기 시험을 routine_work.json 기준으로 맞춤
+  - 지시: "'t_task_pick 실패 routine_work.json 기준으로 시험 맞춰주세요'"
+  - 파일 3개: routine_work.json, test/t_task_pick.js, test/t_task_pick_edge.js
 - 세션 1124466c "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 08:04~11:44, 지시 14건, VM 파일 수정 15건(t_longsess_hold.js 3, t_autocompact.js 3, t_longsess.js 2, workbench.js 2, t_orch_batch_closeidle.js 1)
-- 세션 a68c8a7b "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 12:58~13:04, 지시 2건, VM 파일 수정 2건(orchestra.js 1, workbench.js 1)
+- 세션 a68c8a7b "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 12:58~15:17, 지시 6건, VM 파일 수정 10건(orch-orbit.js 6, workbench.js 2, orchestra.js 1, t_orbit_board_cover.js 1)
 - 세션 3c88554d "Reply" 13:50~13:50, 지시 1건
 - 세션 633ac303 "Reply" 13:50~13:50, 지시 1건
 - 세션 edd90445 "Reply" 13:50~13:51, 지시 1건
@@ -173,7 +905,92 @@
 - 세션 7ccf4995 "Reply" 13:54~13:54, 지시 1건
 - 세션 13082a81 "Run exactly this Bash command and report the result verbatim" 13:55~13:55, 지시 1건
 - 세션 bc4304ee "Run exactly this Bash command and report the result verbatim" 13:55~13:55, 지시 1건
-- VM 실행 17건: 공통 claude 16, 공통 menu_multi 1
+- 세션 6a2eb6a3 "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 15:21~15:24, 지시 2건, VM 파일 수정 6건(workbench.js 4, t_wb_free.js 2)
+- 세션 1a889fb1 "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 16:56~16:57, 지시 1건
+- 세션 3db17d4d "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 16:59~2026-12-09 09:43, 지시 11건, VM 파일 수정 8건(orch-batch.js 3, orch-roles.js 1, t_orch_roles.js 1, t_orch_skills.js 1, t_orch_batch_rolepark.js 1)
+- 세션 0e4073d6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:00~23:04, 지시 1건
+- 세션 3ba621d6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:00~23:01, 지시 1건, 화면 SCP0104
+- 세션 64048f9c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:00~23:01, 지시 1건, 화면 SCP0104
+- 세션 a875aff6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:00~23:02, 지시 1건, 화면 SCP0104
+- 세션 b622d1e9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:00~23:01, 지시 1건, 화면 SCP0104
+- 세션 2a23b9f8 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:01~23:01, 지시 1건
+- 세션 5a5a1184 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:01~23:02, 지시 1건
+- 세션 7109eb1f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:01~23:02, 지시 1건
+- 세션 c0404ee1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:01~23:02, 지시 1건
+- 세션 0a429ec7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:02~23:03, 지시 1건
+- 세션 1879eb9f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:02~23:02, 지시 1건
+- 세션 7da59564 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:02~23:03, 지시 1건
+- 세션 980417c9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:02~23:06, 지시 1건
+- 세션 f66cac05 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:02~23:03, 지시 1건, 화면 SCP0007
+- 세션 910cc207 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:03~23:03, 지시 1건
+- 세션 d84dbf9b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:03~23:05, 지시 1건
+- 세션 f9d29ed0 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:03~23:04, 지시 1건, 화면 SCP0007
+- 세션 fee2106c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:03~23:04, 지시 1건
+- 세션 6f895d2a "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:04~23:05, 지시 1건
+- 세션 907d3749 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:04~23:17, 지시 1건
+- 세션 cd5c4ebc "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:04~23:04, 지시 1건
+- 세션 7e8d91f7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:05~23:07, 지시 1건
+- 세션 3d1b1f66 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:06~23:07, 지시 1건, 화면 SCP0104
+- 세션 4183254c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:06~23:07, 지시 1건, 화면 SCP0104
+- 세션 9c2dc236 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:06~23:09, 지시 1건
+- 세션 196e1b22 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:09~23:10, 지시 1건
+- 세션 93bc3bc7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:09~23:10, 지시 1건
+- 세션 96ce6ddf "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:09~23:10, 지시 1건
+- 세션 7aa000ba "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:10~23:10, 지시 1건
+- 세션 9c5e85e3 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:10~23:12, 지시 1건
+- 세션 cb5ae39c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:10~23:41, 지시 1건
+- 세션 e9f12e57 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:10~23:13, 지시 1건
+- 세션 50e45356 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:12~23:14, 지시 1건
+- 세션 b2221a05 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:12~23:12, 지시 1건
+- 세션 1d03c404 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:13~23:14, 지시 1건
+- 세션 217839c7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:14~23:15, 지시 1건, 화면 SCP0005
+- 세션 2abafb71 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:14~23:18, 지시 1건
+- 세션 35990ced "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:14~23:14, 지시 1건
+- 세션 6237a1e6 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:14~23:16, 지시 1건, 화면 SCP0005
+- 세션 6e97f475 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:14~23:18, 지시 1건, 화면 SCP0005
+- 세션 f0bc5f95 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:14~23:15, 지시 1건, 화면 SCP0005
+- 세션 23a16a10 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:15~23:20, 지시 1건
+- 세션 87a26e65 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:15~23:15, 지시 1건
+- 세션 e74abcb4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:16~23:18, 지시 1건, 화면 SCP0005
+- 세션 ed636211 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:16~23:20, 지시 1건, 화면 SCP0005
+- 세션 06b7ed4b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:17~23:18, 지시 1건, 화면 SCP0104
+- 세션 19f854de "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:18~23:19, 지시 1건, 화면 SCP0104
+- 세션 3c0843ce "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:18~23:19, 지시 1건, VM 파일 수정 1건(t_gen_profile.js 1), 화면 SCP0005
+- 세션 506f38db "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:18~23:20, 지시 1건, 화면 SCP0104
+- 세션 6f69eb13 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:19~23:21, 지시 1건, 화면 SCP0104
+- 세션 634beb8f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:20~23:25, 지시 1건, 화면 SCP0005
+- 세션 c875a379 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:20~23:23, 지시 1건, VM 파일 수정 1건(t_gen_flow.js 1), 화면 SCP0005
+- 세션 47536f71 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:21~23:21, 지시 1건, 화면 SCP0104, SCP0111, SSP0200
+- 세션 596f63a1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:21~23:22, 지시 1건, 화면 DMF0020
+- 세션 7563b40c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:21~23:21, 지시 1건, 화면 DMF0003, DMF0005, DMF0042, SCP0007, SCP0016, SCP0020
+- 세션 909522cb "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:21~23:26, 지시 1건, 화면 SCP0104
+- 세션 98036ff2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:21~23:21, 지시 1건, 화면 SCP0104
+- 세션 b739f1bb "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:21~23:26, 지시 1건, 화면 SCP0104, SCP0111, SSP0200
+- 세션 0863e14f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:22~23:27, 지시 1건, 화면 DMF0020
+- 세션 1094e92d "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:26~23:27, 지시 1건, 화면 SCP0041, SCP0112
+- 세션 8f8c301b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:26~23:26, 지시 1건, 화면 SCP0104
+- 세션 dd798145 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:26~23:27, 지시 1건, 화면 SCP0104
+- 세션 b14e79f2 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:27~23:28, 지시 1건
+- 세션 d09390d4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:27~23:30, 지시 1건, 화면 SCP0041, SCP0112
+- 세션 40cd7f47 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:28~23:30, 지시 1건
+- 세션 036c1c0b "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:37~23:43, 지시 1건
+- 세션 c6c9df32 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:44~23:47, 지시 1건, 화면 SCP0005
+- 세션 61d655f9 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:45~23:47, 지시 1건, 화면 SCP0005
+- 세션 e17358e4 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:45~23:46, 지시 1건, 화면 SCP0005
+- 세션 92255a01 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 23:51~23:52, 지시 1건
+- VM 실행 36건: 공통 claude 31, 공통 menu_git-common-sync 2, 공통 menu_terminal 1, 공통 menu_git-upload 1, 공통 menu_multi 1
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 15분 (resolved)
+- 사건: 사건 R12 VM 자가진단 S1 구문: workbench.js 정의 안 된 이름 'cwd' (acting)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_ai_gate.js 실패 (acting)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_copilot_lm.js 실패 (acting)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_packs.js 실패 (resolved)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_spec_ctx.js 실패 (acting)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_task_pick.js 실패 (resolved)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_task_pick_edge.js 실패 (resolved)
+- 사건: 사건 R12 VM 자가진단 S2 시험: t_wb_donemark.js 실패 (acting)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 1건 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 367분 (resolved)
+- 사건: 사건 R12 VM 자가진단 S17 토큰 낭비: 같은 읽기, 명령 반복 30번(경고 3번 연속) (acting)
 - 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
@@ -187,6 +1004,53 @@
 - 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 개선안: 개선안 SCM 팩 pack.json, modules.csv(검증 기대값을 이 두 파일 오류로 한정) (superseded)
+- 개선안: 개선안 SCM 팩 selftest.js 없음 (pending)
+- 개선안: 개선안 MES 팩 selftest.js 작성(domain_check 호출) (pending)
+- 개선안: 개선안 t_packs.js R1 팩 수 기대값에 도메인 팩 반영 확인 (pending)
+- 개선안: 개선안 profile.js 가 확정된 규모 등급 원장을 읽게 연결 (pending)
+- 개선안: 개선안 gen.js 가 신규 프로젝트 harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 가 없으면 path.join(undefined) 오류로 멈춤 (pending)
+- 개선안: 개선안 ag-grid-enterprise 프로젝트용 공용 그리드, SubTitle 연결, 앱 진입점 Enterprise 모듈 등록 틀 없음 (pending)
+- 개선안: 개선안 도메인 팩 공용 검사기와 selftest_all 연결 (applied)
+- 개선안: 개선안 SmartMES·SmartHR 개념 3가지 참고 기록과 복사 없음 검사 (applied)
+- 개선안: 개선안 MES 팩 pack.json, modules.csv(등급별 포함) (superseded)
+- 개선안: 개선안 MES entities.csv, rules/ 상태 전이 (applied)
+- 개선안: 개선안 MES processes.md, ui_patterns/, needs.json, bundles.json (applied)
+- 개선안: 개선안 MES industry/, glossary.csv, seed/ (applied)
+- 개선안: 개선안 SCM 팩 pack.json, modules.csv (superseded)
+- 개선안: 개선안 SCM entities.csv, processes.md, rules/ (applied)
+- 개선안: 개선안 SCM ui_patterns/, needs.json, bundles.json, industry/, glossary.csv, seed/ (applied)
+- 개선안: 개선안 SCM 팩 회사 고유 값 금지어 검사 (applied)
+- 개선안: 개선안 규모 등급 프로필 생성 규칙과 D16 확정 표시 (applied)
+- 개선안: 개선안 실효 프로필 계산 모듈(등급 + 항목별 덮어쓰기) (applied)
+- 개선안: 개선안 제안 엔진 필요 기능 원천을 도메인 팩으로 (applied)
+- 개선안: 개선안 G1 요구 인터뷰 모듈 (applied)
+- 개선안: 개선안 G2 범위 원장 모듈(승인 지점 1) (applied)
+- 개선안: 개선안 G3 도메인 모델 모듈(승인 지점 2) (applied)
+- 개선안: 개선안 TO-BE 구성 확정 승인 지점 연결(승인 지점 3, D26) (applied)
+- 개선안: 개선안 G4 DB 설계 DDL 생성기(oracle19c, mssql 방언) (applied)
+- 개선안: 개선안 G4 권한·결재·감사 객체 생성(등급별) (applied)
+- 개선안: 개선안 G4 DDL 정적 검사(명명, NOT NULL·FK, 방언 금지어) (applied)
+- 개선안: 개선안 G4 DDL 컴파일 실행 경로 (applied)
+- 개선안: 개선안 G5 API 계약 생성과 DB 칸 대조 (applied)
+- 개선안: 개선안 G6 화면 설계 → 요구 원장 8종(승인 지점 4·5는 흐름에서) (applied)
+- 개선안: 개선안 G7 생성 연결(요구 원장 투영 → 화면, DB, API 파일) (applied)
+- 개선안: 개선안 G8 시험 연결(원장, 판정, CheckList 문서) (applied)
+- 개선안: 개선안 G9 보완 단계 정의(보완 BATCH JOB 요청 생성) (applied)
+- 개선안: 개선안 생성 흐름 실행기(단계 순서, 게이트, 승인 5곳, 시험용 자동 확정, 재개) (applied)
+- 개선안: 개선안 등급 변경 차이 원장과 재생성 BATCH JOB 초안 (applied)
+- 개선안: 개선안 마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음 (applied)
+- 개선안: 개선안 VM 메뉴·단계에 생성 흐름 작업 연결 (applied)
+- 개선안: 개선안 VMO 영역 표에 생성 흐름 영역(승인 대기 정체, 게이트 실패) (applied)
+- 개선안: 개선안 시험 러너 p12/flow_test.py (applied)
+- 개선안: 개선안 시험 실행 MES 등급 S, L G1~G8 결과 (superseded)
+- 개선안: 개선안 S, L 결과 DB·권한·화면 차이 대 3.9.4 표 대조와 TO-BE 제안 차이 (superseded)
+- 개선안: 개선안 등급 변경 차이 원장 예측 대 실제 차이 대조 (applied)
+- 개선안: 개선안 결과 폴더 밖 변경, Git 동작 차이 측정 (applied)
+- 개선안: 개선안 NSCM 게이트 1~6 측정 (superseded)
+- 개선안: 개선안 REPORT.md, 문장 규칙 검사, GATE_PASS 판정 (applied)
+- 개선안: 개선안 P12 결정 목록 L1~L8 작성 (applied)
+- 개선안: 개선안 도메인 팩 계약 domainpack_v1.json (applied)
 
 ## 2026-12-07
 
@@ -379,10 +1243,10 @@
 - 세션 64764b95 "답: OK 한 단어만" 18:50~18:50, 지시 1건
 - 세션 7c73558d "답: OK 한 단어만" 18:50~18:50, 지시 1건
 - 세션 c4cec5da "답: OK 한 단어만" 18:50~18:50, 지시 1건
-- 세션 13282a52 "VM 기능개선3" 20:03~2026-12-08 14:18, 지시 43건, VM 파일 수정 224건(orch-roles.js 43, orchestra.js 19, orch-longsess.js 18, CHANGELOG.md 18, workbench.js 17)
+- 세션 13282a52 "VM 기능개선3" 20:03~2026-12-09 00:55, 지시 58건, VM 파일 수정 253건(orch-roles.js 43, orch-orbit.js 20, orchestra.js 19, orch-longsess.js 18, CHANGELOG.md 18)
 - VM 실행 23건: 공통 claude 13, SSP0045 S2.probe 2, SSP0045 menu_work-mode 2, 공통 menu_work-mode 2, SSP0045 S7.probe 1, SSP0014 S7.probe 1, 공통 menu_multi 1, 공통 menu_git-upload 1
 - 사건: 사건 R5 창 다시 로드로 끊긴 실행 1건(알림) (resolved)
-- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 2239분 B20261202_110738xxxxxxxxxxg1 (open)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 2239분 B20261202_110738xxxxxxxxxxg1 (resolved)
 
 ## 2026-12-06
 
@@ -2055,9 +2919,9 @@
 - 개선안: 개선안 P11 게이트 6 자산 비교에서 P11 변경 파일이 원인인 차이 3건 분류 (applied)
 - 개선안: 개선안 게이트 1~6 측정(전경 실행, 생성 로그 대상 제외) (applied)
 - 개선안: 개선안 게이트 1~6 측정(전경 실행) (superseded)
-- 개선안: 개선안 gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가 (pending)
-- 개선안: 개선안 gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음 (pending)
-- 개선안: 개선안 judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀 (pending)
+- 개선안: 개선안 gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가 (applied)
+- 개선안: 개선안 gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음 (applied)
+- 개선안: 개선안 judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀 (applied)
 - 개선안: 개선안 vmo_work_areas.csv 에 SPEC 영역 행 추가(탐지기 spec_scan.py, 진단 지시 vmo_work_spec.md) (pending)
 - 개선안: 개선안 도구별 대상 아님 시험(AS-IS 파일 없는 프로젝트에서 82개 + 항목 11~16 도구 6개 실행, 오류 종료 도구는 원인과 처리 안 번호로 기록) (applied)
 - 개선안: 개선안 신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py, backlog_types.py, run_docs_batch.py 가 Traceback 으로 멈춤 (pending)
@@ -2068,7 +2932,7 @@
 - 개선안: 개선안 engine_selfcheck 전체 모드를 별도 도구 폴더(standalone) 신규 프로젝트에서 실행할 때 E2E 폴더, 생성기 시험 경로 (pending)
 - 개선안: 개선안 CheckList 미검증 시트 수치에서 프로젝트 종류 대상 아님 행 빼기 (pending)
 - 개선안: 개선안 make_ui_test_sheet.py 가 '조치 필요' 시트 'AS-IS 근거' 칸을 이름으로 읽음, 신규 프로젝트 칸 이름 '요구 원천(문서, 위치)'도 읽게 (pending)
-- 개선안: 개선안 make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함 (pending)
+- 개선안: 개선안 make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함 (applied)
 - 개선안: 개선안 CheckList 머리에 요구 원천 없는 행 수 표시(플랜 580줄) (pending)
 - 개선안: 개선안 맥락 해석기 expectDir 를 요구 원장 투영 위치와 맞춤 (pending)
 - 개선안: 개선안 맥락 해석기 expectDir 가 요구 원장 투영 폴더가 아닌 원천 문서 폴더(paths.spec)를 가리킴 (pending)

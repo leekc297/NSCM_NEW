@@ -1,0 +1,31 @@
+{
+  "id": "20261209071025_INC",
+  "at": "2026-12-09T07:10:25+09:00",
+  "ms": 1796767825308,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n n sn 사건 n건 workbench.js package.json 원인이 같은 경로인지 대조",
+  "title": "12-03 S3 사건 2건(workbench.js, package.json) 원인이 같은 경로인지 대조",
+  "evidence": ".vibe/orch/incidents/20261203_193526_R12_ALL_2.json, _3.json resolved",
+  "targets": [
+    ".vibe/orch/incidents"
+  ],
+  "before_after": "대조 결과에 따라 L3 묶음 여부 판정",
+  "verify": "반영 전 미측정",
+  "rollback": "읽기만 함",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_033056_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:11:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801951898089,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

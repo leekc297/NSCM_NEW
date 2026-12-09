@@ -1,0 +1,82 @@
+{
+  "id": "20261208230538_SELF",
+  "at": "2026-12-08T23:05:38+09:00",
+  "ms": 1796738738405,
+  "source": "self",
+  "status": "superseded",
+  "sig": "nscm 게이트 n n 측정",
+  "title": "NSCM 게이트 1~6 측정",
+  "evidence": "플랜 4.3(443~450줄). P11 측정 파일 p11/gate1_run_all.txt ~ gate6_assets.json",
+  "targets": [
+    "Doc/vm_multi_project/p12/gate1_run_all.txt (신규)",
+    "Doc/vm_multi_project/p12/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p12/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p12/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p12/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p12/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 구현 항목 전부 반영 뒤 실행 전 CheckList 실행 0건 확인, 게이트별 값, 시각, P11 대비 차이와 P12 원인 분류",
+  "verify": "6개 파일 pass 값. P11 대비 run_all 파일 수는 새 시험 파일만큼 늘어남",
+  "rollback": "결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T03:57:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T03:58:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0357"
+    },
+    {
+      "at": "2026-12-09T03:58:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T04:01:31+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-09T03-58-45_20261208230538SELF_claude_orch.log",
+      "sec": 163,
+      "costUsd": 1.4456100000000003,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T04:02:59+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209040258_SELF 로 다시 올림(자동 반영). 원인 반영 세션이 %TEMP%/p12_gates/run_p12.py 를 백그라운드로 띄우고 결과 JSON 없이 턴을 끝냄(.vibe/logs/2026-12-09T03-58-45_20261208230538SELF_claude_orch.log 끝 result '백그라운드로 측정하고 있습니다', terminal_reason completed, exit 1). 프로세스 종료와 함께 측정도 끊김(%TEMP%/p12_gates/gates.log 마지막 줄 04:01:06 '시작 1', 끝 줄 없음, run.log 0바이트, Doc/vm_multi_project/p12 에 gate 파일 0개). 2026-12-09 04:0x 확인 때 측정 프로세스 없음, 반영 세션이 남긴 tail -F 프로세스(PID 17280) 남음. P11 같은 측정 소요 222초(%TEMP%/p11_gates/gates.log 19:54:10, g6.log 끝 19:57:52)"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796756224346,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796756324164,
+  "aiEndMs": 1796756487872,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-09T04:02:58+09:00",
+    "decision": "revise",
+    "cause": "반영 세션이 %TEMP%/p12_gates/run_p12.py 를 백그라운드로 띄우고 결과 JSON 없이 턴을 끝냄(.vibe/logs/2026-12-09T03-58-45_20261208230538SELF_claude_orch.log 끝 result '백그라운드로 측정하고 있습니다', terminal_reason completed, exit 1). 프로세스 종료와 함께 측정도 끊김(%TEMP%/p12_gates/gates.log 마지막 줄 04:01:06 '시작 1', 끝 줄 없음, run.log 0바이트, Doc/vm_multi_project/p12 에 gate 파일 0개). 2026-12-09 04:0x 확인 때 측정 프로세스 없음, 반영 세션이 남긴 tail -F 프로세스(PID 17280) 남음. P11 같은 측정 소요 222초(%TEMP%/p11_gates/gates.log 19:54:10, g6.log 끝 19:57:52)",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T04-01-39_claude_orch.log",
+    "costUsd": 0.615256,
+    "sec": 78
+  },
+  "supersededBy": "20261209040258_SELF"
+}

@@ -1,0 +1,20 @@
+2026-12-09 10:23 P12 GATE_PASS 시험 프로젝트 MES 등급 S, L G1~G8 완주, 3.9.4 표 대조 일치, 게이트 1~6 P12 원인 실패 0(개선안 20261209101540_SELF)
+- 실행 전 확인: 10:19:18 프로세스 379개 중 CheckList, 검증 실행 0건(%TEMP%\p12_gates_re1020\out\gate1_run_all.txt 3줄)
+- 완료 조건 1 MES 등급 S: flow_test.json 09:51:56~09:52:40, G1~G8 done, G8 종료 코드 0
+- 완료 조건 1 MES 등급 L: flow_test.json 09:51:56~09:52:40, G1~G8 done, G8 종료 코드 0
+- 완료 조건 1 NSCM 쓰기 0건(flow_test.json summary.nscm_writes)
+- 완료 조건 2 3.9.4 표 대조: scale_compare.json 10:09:44(%TEMP%\p12_gates_re1010\out), 항목 10개 중 일치 10, 점검 38개 중 불일치 0
+- 완료 조건 2 등급 변경 차이 예측 대 실제: scale_diff_check.json 10:09, verdict match, 화면, 테이블, 권한 match
+- 게이트 1: 10:19:18~10:20:34, 파일 265/269, PASS 6927, FAIL 4. 실패 t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js 는 P12 시작 23:00:09 전 수정, P12 변경 파일 125건 밖. P12 원인 차이 0
+- 게이트 2: 10:20:34~10:21:09, inventory_check.py, engine_selfcheck.py 종료 코드 0, 검사 10종 0건
+- 게이트 3: 10:21:09, 3경우 종료 코드 1. 차이 키 rulesDir 는 P11 에 같은 차이. claudeModel, modelList, claudeModelSet, planModel 출처 vibe-ctx.js, model-list.js, package.json 은 12-08 08:06~13:40 수정, P12 변경 파일 밖. P12 원인 차이 0
+- 게이트 4: 10:21:09~10:21:23, pass true, 생성 차이 0, P12 원인 차이 0
+- 게이트 5: 10:21:23~10:21:38, pass true, 3화면 2회 행 차이 0
+- 게이트 6: 10:21:38, pass true, 해석기와 디스크 sha256 불일치 0, P12 원인 2건 의도한 자산, 미분류 0
+- 게이트 결과 파일: %TEMP%\p12_gates_re1020\out(포그라운드 측정, run_p12.py 두 스크립트 종료 코드 0)
+- 결과 폴더 밖 변경: changed_outside.md 10:02:34, changed_files 합 123건, 저장소 안 122건 중 git 시작 뒤 변경과 일치 120건, 차이 2건 = 만들지 않은 MES, SCM pack.json
+- Git 동작 차이: git_same.md 10:02:56, 설정 값 차이 0, 시작 뒤 커밋 0
+- 실패 항목 나눔 (가) P12 밖 원인 2건: 게이트 1 시험 파일 4개, 게이트 3 키 5개
+- 실패 항목 나눔 (나) 1건: 게이트 7(NSCM 화면 1개 CheckList 판정 건수 전후)은 사용자 확인 대기로 판정에서 뺌
+- 실패 항목 나눔 (다) P12 원인 실패 0건
+- 근거 상세: REPORT.md 'GATE 판정' 절

@@ -1,0 +1,117 @@
+{
+  "id": "20261209_094556_R12_ALL",
+  "at": "2026-12-09T09:45:56+09:00",
+  "ms": 1796777156383,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S17 토큰 낭비: 편집 없이 끝난 반영 세션 8개",
+  "screen": "",
+  "sig": "R12|S17|T3",
+  "count": 1,
+  "repeat": null,
+  "detail": "8개 10.9M 토큰. 안 20261209080108_SELF, 20261209013439_SELF, 20261209092210_SELF, 20261209032438_SELF, 20261209062826_SELF, 20261209080105_SELF. 세션 0446f00e, 05810b43, 0fb82c2d, 225d325a, 532a307c, 62a73403. 세션 끝 보고에서 편집하지 않은 이유(이미 반영, before_after 비어 있음, 시험 대기)를 보고 띄우기 전에 코드로 가를 수 있는 것을 찾음. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+  "evidence": {
+    "check": "S17",
+    "key": "S17|T3",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T10:10:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T10:13:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: T3 점검은 Edit, Write 도구 호출만 편집으로 센다(tools/VibeManager/orch-tokwatch.js:65, :107). 8개 가운데 4개(0fb82c2d, 225d325a, 62a73403, af589da8, 5.89M 토큰)는 측정 안이고, 스크립트로 Doc/vm_multi_project/p12/*.json 을 다시 썼으며 changed_files 가 비어 있지 않다. 남은 4개는 백그라운드 대기 뒤 턴 종료 2개(0446f00e, 532a307c), 마지막 보고 없이 끝남 1개(70b984d3, 원인 미확 · 개선안 등록 20261209101257_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209101258_INC, 20261209101259_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T10-10-28_claude_orch.log",
+      "sec": 146,
+      "turns": 25,
+      "costUsd": 1.2979428,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "T3 점검은 Edit, Write 도구 호출만 편집으로 센다(tools/VibeManager/orch-tokwatch.js:65, :107). 8개 가운데 4개(0fb82c2d, 225d325a, 62a73403, af589da8, 5.89M 토큰)는 측정 안이고, 스크립트로 Doc/vm_multi_project/p12/*.json 을 다시 썼으며 changed_files 가 비어 있지 않다. 남은 4개는 백그라운드 대기 뒤 턴 종료 2개(0446f00e, 532a307c), 마지막 보고 없이 끝남 1개(70b984d3, 원인 미확인), 이미 반영 1개(05810b43)다.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-tokwatch.sessions 로 T3 세션 8개를 다시 뽑고 마지막 보고와 결과 JSON 을 읽음(%TEMP%/t3_dump.json)",
+        "result": "측정 안 4개(changed_files 2~3개), 중간 종료 3개, already_applied 1개"
+      },
+      {
+        "grade": "A",
+        "what": "중간 종료 3개 세션의 마지막 12줄 확인(%TEMP%/t3_tail.txt)",
+        "result": "0446f00e = Monitor 뒤 턴 종료, 532a307c = Bash run_in_background 뒤 턴 종료, 70b984d3 = 도구 결과 뒤 마지막 보고 없음"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 에서 같은 증상 안 확인",
+        "result": "MES S G3 고아 엔터티 PROCESS 안 4개가 따로 반영됨(20261209053332_SELF 05:55:59, 20261209012340_SELF 06:04:32, 20261209013439_SELF 06:08:43, 20261209032438_SELF 세션 2개)"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 겹치는 안 확인",
+        "result": "백그라운드 대기 종료 = 20261209091730_INC, 20261204192004_INC 대기 중. 점검기 오판과 같은 안 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않았다. 지금 값: T3 8개 10.9M(selfcheck/result.json 2026-12-09 09:45:56). 반영 뒤 기대값은 같은 24시간 범위에서 4개 5.02M 이며, 경고 기준 3 이상 실패 기준 8 미만이라 경고로 내려간다.",
+    "status": "proposal",
+    "next_for_user": "",
+    "summary": "백그라운드 대기 뒤 턴을 끝내는 반영 세션 2개는 대기 중인 20261209091730_INC 와 원인, 대상이 같아 이번 안에서 뺐다.",
+    "proposal": {
+      "title": "토큰 낭비 점검 T3 가 스크립트로 파일을 쓴 측정 반영 세션을 편집 없음으로 셈, 편집하지 않은 이유를 나누지 않음",
+      "level": "L2",
+      "levelWhy": "오판 1종(T3 8개 중 4개, 5.89M 토큰). 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 아님",
+      "impact": "fix",
+      "evidence": "orch-tokwatch.js:65 Edit|Write|MultiEdit|NotebookEdit 만 edits++. :107 kind vmo-apply && !edits && resp>10. 세션 0fb82c2d changed_files 3개, 225d325a 1개, 62a73403 3개, af589da8 2개(Doc/vm_multi_project/p12/*.json). result.json S17|T3 8개 10.9M",
+      "targets": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ],
+      "before_after": "summarize 가 마지막 assistant 글의 json 블록을 읽어 applied, already_applied, changed_files 를 꺼내고 끝 상태를 정한다: result(결과 JSON 있음), noResult(없음), waitEnd(마지막 도구가 Monitor 또는 run_in_background 인데 결과 JSON 없음). T3 는 changed_files 가 1개 이상이면 편집으로 센다. detail 에 이유별 건수와 토큰을 적는다(이미 반영 n, 백그라운드 대기 종료 n, 결과 없이 끝남 n, 결과 있고 바뀐 파일 0 n). 변경 전 '8개 10.9M 토큰'만 나옴 → 변경 후 '4개 5.0M(이미 반영 1, 백그라운드 대기 종료 2, 결과 없이 끝남 1)'",
+      "verify": "node tools/VibeManager/test/t_tokwatch.js 에 표본 3개 추가: changed_files 있는 측정 세션 = T3 제외, Monitor 뒤 끝난 세션 = waitEnd, already_applied 세션 = 이미 반영. node tools/VibeManager/orch-tokwatch.js 같은 범위 재계산 시 T3 = 4개(지금 8개)",
+      "rollback": "orch-tokwatch.js, t_tokwatch.js 를 반영 전 .bak_<태그>_self 로 되돌림",
+      "plain": ""
+    },
+    "followups": [
+      {
+        "title": "같은 증상 개선안이 대상 파일을 먼저 바꾼 뒤 남은 안을 띄우기 전에 앞선 반영을 알려 주기",
+        "evidence": "MES S G3 고아 엔터티 PROCESS 안 4개가 따로 반영됨(events.jsonl 30241 20261209053332_SELF 05:55:59, 30262 20261209012340_SELF 06:04:32, 30275 20261209013439_SELF 06:08:43). 세션 05810b43 = already_applied(0.86M), 225d325a = g3_model.js 이미 들어 있음 보고. entities.csv 백업 7개(self0503~0604). approveHeld(orch-improve.js:835~) 에 띄우기 전 이 확인 없음",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_improve_prior.js"
+        ],
+        "before_after": "approveHeld 가 Claude 를 띄우기 전, 이 안이 만들어진 뒤 applied 된 다른 안 가운데 targets 가 겹치는 안 id 와 바뀐 파일을 찾아 지시문에 '앞선 반영 <id>: <파일>. 먼저 이 변경이 before_after 를 담는지 보고, 담으면 already_applied 로 검증만 실행' 1줄을 넣는다. 검증 단계는 그대로 두고 읽는 양만 줄인다",
+        "verify": "재현 시험: 20261209012340_SELF applied 뒤 20261209013439_SELF 를 넣으면 지시문에 앞선 반영 줄이 1개 들어감. 지금 값 = 그런 줄 0개. 세션당 응답 수 변화는 반영 전 미측정",
+        "rollback": "orch-improve.js 를 .bak 로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "반영 세션 70b984d3 이 마지막 보고 없이 끝난 원인 확인",
+        "evidence": "세션 끝이 도구 결과(18:09:19Z) 뒤 api-request 줄이고 assistant 글이 없음. events.jsonl 29661 20261208230534_SELF apply-failed 03:09:30. 그 실행의 orch 로그는 읽지 않음",
+        "targets": [
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "원인 미확인. orch 실행 로그(.vibe/logs)에서 03:09 종료 사유(시간 제한, 비용 한도, 강제 종료)를 확인한 뒤 정함",
+        "verify": "반영 전 미측정",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209101257_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209101257_INC",
+    "at": "2026-12-09T10:13:00+09:00"
+  },
+  "progressAt": "2026-12-09T10:13:00+09:00"
+}

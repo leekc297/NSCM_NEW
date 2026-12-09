@@ -1,0 +1,135 @@
+{
+  "id": "20261208230523_SELF",
+  "at": "2026-12-08T23:05:23+09:00",
+  "ms": 1796738723058,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn ddl 컴파일 실행 경로",
+  "title": "G4 DDL 컴파일 실행 경로",
+  "evidence": "3.9.6 G4 게이트 'DB 팩 컴파일'. oracle19c 팩 pack.json:23 'selftest 는 표본 문자열 검사만, 사내 DB 접속과 쓰기 없음'. 이 요청은 사내 DB 쓰기 금지. 로컬 DB 서비스 유무 미확인",
+  "targets": [
+    "tools/Harness/generative/ddl_compile.js (신규)"
+  ],
+  "before_after": "없음 → human 결정(G4 컴파일 환경)에 따른 실행. 미연결이면 결과에 '컴파일 미측정'과 사유를 남기고 게이트 판정을 통과로 쓰지 않음",
+  "verify": "반영 전 미측정. 결정 뒤 시험 DDL 컴파일 오류 0 또는 미측정 사유 1줄",
+  "rollback": "신규 파일 삭제, 만든 임시 스키마 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T02:05:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T02:05:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0205"
+    },
+    {
+      "at": "2026-12-09T02:05:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 02:10:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T02:10:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 02:10:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209021009_SELF"
+    },
+    {
+      "at": "2026-12-09T02:10:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 미측정(ddl_compile.js 없음, G4 compile 은 g4_db.js:380 run false 고정) → 반영 뒤: node --check 통과. node ddl_compile.js --selftest 결과 'ALL PASS 13'(C1 결정 없음 미측정 ~ C13 접속 실패 미측정, C10 run_sql.split_script 로 문장 2개 나눔은 python 실제 호출). CLI 표본 실행 2026-12-09 02:09:40 결과 '컴파일 미측정: 컴파일 환경 결정 없음' 1줄. 전체 시험(run_all.j · 변경 3개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-09T02-05-10_20261208230523SELF_claude_orch.log",
+      "sec": 294,
+      "costUsd": 1.2568659999999998,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/Harness/generative/ddl_compile.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T02:11:49+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6892, FAIL 5), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796749500921,
+  "autoFp": "f4f206ba63",
+  "applyStartMs": 1796749509963,
+  "aiEndMs": 1796749805326,
+  "verifyJudge": {
+    "at": "2026-12-09T02:10:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0205",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796749809355,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/Harness/generative/ddl_compile.js <임시 시험 프로젝트(oracle19c, CREATE TABLE ITEM 1문장)> 실행 2026-12-09 02:09:40 → 'G4 DDL 컴파일 미측정 · 컴파일 미측정: 컴파일 환경 결정 없음(vibe/gen/db/compile_env.json, project.json generative.compileEnv 둘 다 없음)', 0 아닌 종료(설계상 3). 시험 DDL 컴파일 오류 0 은 미측정이고 미측정 사유 1줄로 기대와 맞음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/ddl_compile.js"
+    ],
+    "verify_result": "반영 전: 미측정(ddl_compile.js 없음, G4 compile 은 g4_db.js:380 run false 고정) → 반영 뒤: node --check 통과. node ddl_compile.js --selftest 결과 'ALL PASS 13'(C1 결정 없음 미측정 ~ C13 접속 실패 미측정, C10 run_sql.split_script 로 문장 2개 나눔은 python 실제 호출). CLI 표본 실행 2026-12-09 02:09:40 결과 '컴파일 미측정: 컴파일 환경 결정 없음' 1줄. 전체 시험(run_all.js)은 같은 묶음의 다른 안 편집이 섞여 실행하지 않음. VMO 게이트가 실행함",
+    "note": "결정 파일 compile_env.json(mode none|conn, conn, schema, keep)이나 project.json generative.compileEnv 가 있을 때만 실행. 사내 DB 접속 'tobe' 와 AS-IS 'asis' 는 결정에 적어도 실행하지 않음. 요청 조건 '사내 DB 쓰기 금지'를 따름. 방언 mssql 실행기 없음. 임시 스키마는 만들지 않고 결정에 적은 스키마에서 이번에 만든 객체만 거꾸로 지움. 로컬 Oracle 서비스 유무는 서비스 조회가 권한 확인에 걸려 미확인. 실접속 경로(문장 실행, all_errors 조회, 만든 객체 지우기)는 가짜 접속 시험만 했고 실제 DB 실행은 미측정",
+    "followups": [
+      {
+        "title": "G4 컴파일 환경 결정과 시험 전용 DB 접속 등록",
+        "evidence": "tools/DbConn/dbconn.json 접속은 asis(읽기 전용), tobe(사내 ZIOUI1) 둘뿐. ddl_compile.js 는 두 접속을 실행 금지로 막아 지금 어느 프로젝트도 컴파일 미측정",
+        "targets": [
+          "tools/DbConn/dbconn.json",
+          ".env.asis",
+          "<프로젝트>/vibe/gen/db/compile_env.json",
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+        ],
+        "before_after": "결정 없음, 미측정 → 시험 전용 접속(예: gen_local)과 스키마를 등록하고 compile_env.json mode conn 기록",
+        "verify": "node tools/Harness/generative/ddl_compile.js <프로젝트> · 지금 값 '컴파일 미측정: 컴파일 환경 결정 없음' · 기대 '컴파일 오류 0 · 문장 N개 실행 N개' 또는 오류 건수",
+        "rollback": "compile_env.json 삭제, dbconn.json 에서 추가한 접속 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230523_SELF",
+  "earlyClosed": "2026-12-09T02:10:09+09:00"
+}

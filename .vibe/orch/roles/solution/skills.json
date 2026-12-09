@@ -1,0 +1,103 @@
+{
+ "have": {
+  "role-solution-forbidden-scan": {
+   "source": "installed",
+   "at": "2026-12-09 03:25:00",
+   "uses": 1,
+   "tasks": [
+    "RT20261209_032151_solution_33"
+   ],
+   "lastUse": "2026-12-09 03:25:00"
+  }
+ },
+ "need": [
+  {
+   "text": "application 설정 프로파일 파일 목록(application-*.yml) 미확인",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_12"
+   ],
+   "at": "2026-12-08 23:14:10",
+   "lastAt": "2026-12-08 23:14:10"
+  },
+  {
+   "text": "shared, foundation 패키지 alias 규약(tsconfig paths, vite resolve.alias) 확인 결과 정리 스킬 role-solution-fe-alias",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_13"
+   ],
+   "at": "2026-12-08 23:15:00",
+   "lastAt": "2026-12-08 23:15:00"
+  },
+  {
+   "text": "inline style → scss module, CSS 변수 이관 패턴 스킬 role-solution-scss-module",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_13"
+   ],
+   "at": "2026-12-08 23:15:00",
+   "lastAt": "2026-12-08 23:15:00"
+  },
+  {
+   "text": "금지 ⑧ 하드코딩 SQL ID, ⑪ asis-mapping 누락의 판정 기준(어떤 문자열을 위반으로 볼지) 원문 미확인",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_14"
+   ],
+   "at": "2026-12-08 23:15:15",
+   "lastAt": "2026-12-08 23:15:15"
+  },
+  {
+   "text": "환경별 SOAP 실주소, namespace 목록(MM0501_SSPX_SOService)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_12"
+   ],
+   "at": "2026-12-08 23:18:29",
+   "lesson": "config.web-service 설정 키는 config-*.yml 4개에 0건이라 WebServiceProperties 를 쓰는 가이드는 yml 추가 위치를 같이 적어야 함. 넓은 범위 grep 은 화면 폴더까지 좁혀서 씀",
+   "lastAt": "2026-12-08 23:18:29"
+  },
+  {
+   "text": ".claude/skills 쓰기 권한(역할 스킬 등록)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_14"
+   ],
+   "at": "2026-12-08 23:21:02",
+   "lesson": "점검 요약 숫자를 시험 기대값으로 쓰기 전에 그 점검의 원본 검색 결과 줄 수와 맞춰 봄(13 대 15 오기)",
+   "lastAt": "2026-12-08 23:21:02"
+  },
+  {
+   "text": "features 폴더 상대 import, __asis-mapping__.md 대상 화면 폴더 판정 기준",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_14"
+   ],
+   "at": "2026-12-08 23:21:02",
+   "lesson": "점검 요약 숫자를 시험 기대값으로 쓰기 전에 그 점검의 원본 검색 결과 줄 수와 맞춰 봄(13 대 15 오기)",
+   "lastAt": "2026-12-08 23:21:02"
+  },
+  {
+   "text": "하드코딩 SQL ID 판정 기준(ServiceImpl 의 'admin.x.y' 리터럴이 위반인지)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_solution_14"
+   ],
+   "at": "2026-12-08 23:21:02",
+   "lesson": "점검 요약 숫자를 시험 기대값으로 쓰기 전에 그 점검의 원본 검색 결과 줄 수와 맞춰 봄(13 대 15 오기)",
+   "lastAt": "2026-12-08 23:21:02"
+  },
+  {
+   "text": "Bash, PowerShell 에서 python 실행과 echo $? 를 한 명령에 묶으면 승인 요청으로 막히는 조건(단일 명령으로만 통과함)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032151_solution_33"
+   ],
+   "at": "2026-12-09 03:25:00",
+   "lesson": "FE 계층 검사 alias 는 지시 문구(@features, @web)만 보지 말고 configs/tsconfig.base.json paths 의 features/ 대상 alias 8개를 같이 넣어야 실제 import 를 잡음",
+   "lastAt": "2026-12-09 03:25:00"
+  }
+ ],
+ "cand": [],
+ "lastFind": 0
+}

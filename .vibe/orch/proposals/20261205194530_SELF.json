@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:45:30+09:00",
   "ms": 1796467530623,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/docs 에서 찾아 신규 프로젝트에서 반입 건너뜀",
   "title": "judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀",
   "evidence": "judge.py TST0001~3 출력 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(judge.py:2416 sys.path.insert(0, P('tools','Docs')), P = 프로젝트 루트). 종료 코드 0",
@@ -18,10 +18,100 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-08T23:09:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:14:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 257/264개 파일 통과(PASS 6607, FAIL 13)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2309"
+    },
+    {
+      "at": "2026-12-08T23:14:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08T23:16:32+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/judge.py, tools/harness/verify/judge.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-08T23:32:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08T23:32:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 23:15:50 python -m py_compile tools/Harness/verify/judge.py → COMPILE_OK. flow_test.py 재실행 출력 'TST0001 ... 판정 정상(1) ... 보강 6 · NSCM 쓰기 0 · 7.0초'. flow_test.json 집계 'gaps 6 judge 0'. 반영 전 → 반영 뒤 = judge.py 행 3 → 0 · 변경 12개 파일 · 대상 목록 밖 변경 8개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-08T23-14-49_20261205194530SELF_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.6912951999999999,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_verify_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+        "Doc/vm_multi_project/p11/_run_before.txt",
+        "tools/Role/dbeng/test_batch_orphan_check.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162011_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796738969170,
+  "autoFp": "c90e029d32",
+  "applyStartMs": 1796739288493,
+  "aiEndMs": 1796739387328,
+  "verifyJudge": {
+    "at": "2026-12-08T23:16:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261208_self2309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796740339468,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/flow_test.py (2026-12-08 23:15:50, 7.0초). flow_test.json gaps 중 tool 'tools/Harness/verify/judge.py' 행 3건(반영 전, 23:15:22 파일) → 0건(반영 뒤). 전체 gaps 12건 → 6건이고 남은 6건은 gen.js:29, gen.js:234 행(다른 안 대상)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/judge.py"
+    ],
+    "verify_result": "23:15:50 python -m py_compile tools/Harness/verify/judge.py → COMPILE_OK. flow_test.py 재실행 출력 'TST0001 ... 판정 정상(1) ... 보강 6 · NSCM 쓰기 0 · 7.0초'. flow_test.json 집계 'gaps 6 judge 0'. 반영 전 → 반영 뒤 = judge.py 행 3 → 0",
+    "note": "judge.py 2416줄 sys.path.insert(0, P('tools','Docs')) 를 저장소 tools/Docs(HERE/../../Docs)와 프로젝트 tools/Docs 를 둘 다 넣고 프로젝트 쪽을 먼저 쓰도록 고침. judge.py 에 --selftest 없음. 전체 시험은 지시대로 실행하지 않음(VMO 게이트가 실행). make_verify_docs.py 행 3건이 사라진 것은 같은 묶음 다른 안의 결과임"
+  },
+  "snap": "prop_20261205194530_SELF"
 }

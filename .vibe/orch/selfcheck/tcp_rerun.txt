@@ -1,0 +1,42 @@
+PASS ① 기본 접속 = claude 
+PASS ① 설정 목록에 aiProvider(claude, copilot), copilotModel 
+PASS ① 모델 자동 = 이름에 claude 든 첫 모델 
+PASS ① 모델 지정(family) = 그 모델 
+PASS ① 없는 모델 지정 = 오류, 고를 수 있는 목록 표시 설정한 Copilot 모델 없음: none-x. 고를 수 있는 모델 = gpt-4o, claude-sonnet-4, claude-opus-4
+PASS ① 모델 0개 = Copilot 설치, 로그인 안내 
+PASS ① vscode.lm 없음 = VS Code 1.90 이상 안내 
+PASS ① 모델 목록 = id, family, name 
+PASS ① 첨부 = 내용 붙임, 100KB 자름, 없는 파일 표시 
+PASS ① 질의 = 조각 받아 합침, 앞 대화 + 이번 글 
+PASS ① 오류 글 우리말 
+PASS ③ 대상 = VMU, VMA 채팅만(체인, VMW, VMO 아님) 
+PASS ③ 설정 바꾸면 provider = copilot 
+PASS ③ VMA 채팅 = Copilot 지정 모델로 보냄, claude.exe 안 띄움 {"code":0,"ok":true,"error":false,"resumeFail":false}
+PASS ③ 보낸 글 = 실행 조건 + 실행 룰 + 첨부 내용 + 프롬프트 
+PASS ③ 화면 표시 = 시작, 모델, 완료(Copilot), 끝 
+PASS ③ 같은 창 다음 질문 = 앞 대화 2개 같이 보냄 
+PASS ③ 오류 = 오류 띠(우리말), ok false, 창 잠김 풀림 
+PASS ③ 응답 중 = Copilot 표시 객체(프로세스 아님) 
+PASS ③ 중지 = 요청 취소, 중지 글 {"code":1,"ok":false,"error":true,"resumeFail":false}
+PASS ③ 체인 단계 = Copilot 안 부름(Claude Code 경로) 
+PASS ⑤ VMA 사람 입력 + 상한 넘음 = 실행(안내 글 1줄) [{"type":"chat","role":"meta","text":"AI 주간 한도 92%(멈춤 기준 90%). VMA 창에서 요청한 작업이라 실행합니다(VMO 자동 작업, BATCH JOB 은 멈춤 유지)"}]
+PASS ⑤ VMU 사람 입력 + 상한 넘음 = 실행 
+PASS ⑤ 사람 입력이라도 PC 메모리 부족 = 멈춤, 화면 끝 신호 
+PASS ⑤ 실행 허용 = 끝 신호를 미리 보내지 않음(실행 칸은 실제 실행이 끝낼 때까지 유지) 
+PASS ⑤ VMU 체인 단계 + 상한 넘음 = 실행(12-08 '체인 단계, 메뉴 실행, 이어하기 - 실행') null
+PASS ⑤ VMA 메뉴 + 상한 넘음 = 실행(12-08 '체인 단계, 메뉴 실행, 이어하기 - 실행') null
+PASS ⑤ VMU 이어하기 + 상한 넘음 = 실행(12-08 '체인 단계, 메뉴 실행, 이어하기 - 실행') null
+PASS ⑤ VMA 재로그인 재전송 + 상한 넘음 = 실행(12-08 '체인 단계, 메뉴 실행, 이어하기 - 실행') null
+PASS ⑤ 창 없는 실행(VMW, BATCH JOB 러너) 체인 + 상한 넘음 = 멈춤 {"code":-1,"ok":false,"error":true,"resumeFail":false,"limited":true,"why":"AI 주간 한도 92%(멈춤 기준 90%)"}
+PASS ⑤ 창 없는 실행(VMW, BATCH JOB 러너) 체인 멈춤 = 화면 실행 칸 끝 신호(claude end, code 없음 = 중지 표시, 12-08 '멈춰있으면 그대로 중지') 
+PASS ⑤ 창 없는 실행 입력 + 상한 넘음 = 멈춤 {"code":-1,"ok":false,"error":true,"resumeFail":false,"limited":true,"why":"AI 주간 한도 92%(멈춤 기준 90%)"}
+PASS ⑤ 창 없는 실행 입력 멈춤 = 화면 실행 칸 끝 신호(claude end, code 없음 = 중지 표시, 12-08 '멈춰있으면 그대로 중지') 
+PASS ⑤ VMO + 상한 넘음 = 멈춤 {"code":-1,"ok":false,"error":true,"resumeFail":false,"limited":true,"why":"AI 주간 한도 92%(멈춤 기준 90%)"}
+PASS ⑤ VMO 멈춤 = 화면 실행 칸 끝 신호(claude end, code 없음 = 중지 표시, 12-08 '멈춰있으면 그대로 중지') 
+PASS ⑤ 상한 안 넘음 = 체인도 실행 
+FAIL ④ askClaudeCore 첫 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore 
+PASS ④ 새 세션 = Copilot 앞 대화도 비움 
+PASS ④ 설정 화면 = AI 접속 묶음, Copilot 모델 목록 단추 
+(node:31208) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+SOME FAIL

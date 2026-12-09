@@ -14,12 +14,12 @@
 | features/shipping/src/pages/shipment-plan/components/ShipmentPlanDetailGrid.module.scss | component | 21 |
 | features/shipping/src/pages/shipment-plan/components/ShipmentPlanDetailGrid.tsx | component | 752 |
 | features/shipping/src/pages/shipment-plan/components/ShipmentPlanForm.tsx | component | 415 |
-| features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | component | 896 |
+| features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | component | 903 |
 | features/shipping/src/pages/shipment-plan/index.ts | index | 2 |
 | features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts | constants | 411 |
 | features/shipping/src/pages/shipment-plan/shipment-plan.types.ts | types | 48 |
 | features/shipping/src/pages/shipment-plan/ShipmentPlan.module.scss | style | 75 |
-| features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | page | 1374 |
+| features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | page | 1396 |
 | features/shipping/src/pages/shipment-plan/useShipmentPlanStore.ts | store | 485 |
 | features/shipping/src/pages/shipment-plan/utils/shipment-plan.calc.test.ts | test | 170 |
 | features/shipping/src/pages/shipment-plan/utils/shipment-plan.calc.ts | util | 337 |
@@ -39,22 +39,22 @@
 |---|---|---|---|---|
 | (useTabComboQueries) | hook | 5 | Y | RequestorModal.tsx:43 ShipmentPlanDetailBar.tsx:58 ShipmentPlanForm.tsx:129 ShipmentPlanForm.tsx:143 shipment-plan.lookups.ts:177 |
 | SSP0060/confirmDetail//call-proc | hook | 1 | Y | ShipmentRequestModal.tsx:93 |
-| /SSP0060/planDetail/SAVE/call-proc | http,propagated | 6 | Y | ShipmentRequestModal.tsx:277 ShipmentPlan.tsx:440 |
-| {?url} | http | 2 | N | ShipmentRequestModal.tsx:342 ShipmentPlan.tsx:481 |
-| {?params} | http | 2 | N | ShipmentRequestModal.tsx:343 ShipmentPlan.tsx:482 |
-| (useTabLookupQueries) | hook | 3 | Y | ShipmentPlanDetailBar.tsx:57 ShipmentPlan.tsx:305 shipment-plan.lookups.ts:82 |
+| /SSP0060/planDetail/SAVE/call-proc | http,propagated | 6 | Y | ShipmentRequestModal.tsx:277 ShipmentPlan.tsx:462 |
+| {?url} | http | 2 | N | ShipmentRequestModal.tsx:342 ShipmentPlan.tsx:503 |
+| {?params} | http | 2 | N | ShipmentRequestModal.tsx:343 ShipmentPlan.tsx:504 |
+| (useTabLookupQueries) | hook | 3 | Y | ShipmentPlanDetailBar.tsx:57 ShipmentPlan.tsx:327 shipment-plan.lookups.ts:82 |
 | SSP0060/division//call-proc | hook | 1 | Y | ShipmentPlanForm.tsx:107 |
-| /SSP0060/main/USER_CHECK/call-proc | http,propagated | 3 | Y | ShipmentPlan.tsx:162 |
-| SSP0060/main//call-proc | hook | 1 | Y | ShipmentPlan.tsx:227 |
-| SSP0060/calendar//call-proc | hook | 1 | Y | ShipmentPlan.tsx:234 |
-| SSP0060/planDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:241 |
-| SSP0060/stockDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:251 |
-| SSP0060/owmsDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:258 |
-| SSP0060/holdStock//call-proc | hook | 1 | Y | ShipmentPlan.tsx:265 |
-| SSP0060/mesStock//call-proc | hook | 1 | Y | ShipmentPlan.tsx:272 |
-| SSP0060/mesStockDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:279 |
-| SSP0060/shipmentResult//call-proc | hook | 1 | Y | ShipmentPlan.tsx:286 |
-| /SSP0060/main/SAVE/call-proc | http,propagated | 3 | Y | ShipmentPlan.tsx:418 |
+| /SSP0060/main/USER_CHECK/call-proc | http,propagated | 3 | Y | ShipmentPlan.tsx:184 |
+| SSP0060/main//call-proc | hook | 1 | Y | ShipmentPlan.tsx:249 |
+| SSP0060/calendar//call-proc | hook | 1 | Y | ShipmentPlan.tsx:256 |
+| SSP0060/planDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:263 |
+| SSP0060/stockDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:273 |
+| SSP0060/owmsDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:280 |
+| SSP0060/holdStock//call-proc | hook | 1 | Y | ShipmentPlan.tsx:287 |
+| SSP0060/mesStock//call-proc | hook | 1 | Y | ShipmentPlan.tsx:294 |
+| SSP0060/mesStockDetail//call-proc | hook | 1 | Y | ShipmentPlan.tsx:301 |
+| SSP0060/shipmentResult//call-proc | hook | 1 | Y | ShipmentPlan.tsx:308 |
+| /SSP0060/main/SAVE/call-proc | http,propagated | 3 | Y | ShipmentPlan.tsx:440 |
 | /admin/menu/SSP0060/column | http,propagated | 3 | Y | useShipmentPlanStore.ts:388 |
 | /admin/menu/SSP0060/search-conditions | http | 1 | Y | useShipmentPlanStore.ts:413 |
 | /admin/menu/SSP0060/measure | http,propagated | 3 | Y | useShipmentPlanStore.ts:462 |
@@ -139,34 +139,34 @@
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan/components/ShipmentPlanForm.tsx | 373 |
 | Button | onClick | onItemSearch | jsx | features/shipping/src/pages/shipment-plan/components/ShipmentPlanForm.tsx | 363 |
 | CustomDropdown | onChange | <arrow> set,str(picked).split(',').filter,str(picked).split,str | jsx | features/shipping/src/pages/shipment-plan/components/ShipmentPlanForm.tsx | 394 |
-| g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 546 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 576 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 590 |
-| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 691 |
-| g | pastingCell | pastingCellHandler | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 706 |
-| g | cellEditEnded | recalcCell | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 745 |
-| g | pastedCell | recalcCell | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 746 |
-| g.hostElement | keydown | deleteKeyHandler | addEventListener | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 808 |
-| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 827 |
-| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 841 |
-| ShipmentPlanForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1115 |
-| ShipmentPlanForm | onItemSearch | <arrow> setOpenItemMain | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1116 |
-| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1142 |
-| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1147 |
-| ShipmentPlanMainGrid | onDrilldown | handleMainDrilldown | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1176 |
-| ShipmentPlanDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1186 |
-| ShipmentPlanDetailBar | onNew | handleNew | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1187 |
-| ShipmentPlanDetailBar | onModelSearch | <arrow> setOpenItemDetailBar | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1188 |
-| ShipmentPlanDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1189 |
-| ShipmentPlanDetailGrid | onItemCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1201 |
-| ShipmentPlanDetailGrid | onProjectCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1202 |
-| ShipmentPlanDetailGrid | onConfirmDetail | setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1203 |
-| ShipmentPlanDetailGrid | onOrderDetail | setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1204 |
-| ModelByDivisionPopup | onClose | <arrow> setCellPopupKind | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1257 |
-| ModelByDivisionPopup | onSelect | <arrow> str,planDetailGridRef.current?.collectionView?.refresh | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1258 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN]??'',columnType:TITLESET_MEASURE_TYPE,rows:(codes??[]).map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,(codes??[]).map,setAlert,t | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1323 |
-| ConfirmDetailModal | onClose | <arrow> setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1356 |
-| OrderDetailModal | onClose | <arrow> setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1366 |
+| g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 553 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 583 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 597 |
+| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 698 |
+| g | pastingCell | pastingCellHandler | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 713 |
+| g | cellEditEnded | recalcCell | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 752 |
+| g | pastedCell | recalcCell | addHandler | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 753 |
+| g.hostElement | keydown | deleteKeyHandler | addEventListener | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 815 |
+| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 834 |
+| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 848 |
+| ShipmentPlanForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1137 |
+| ShipmentPlanForm | onItemSearch | <arrow> setOpenItemMain | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1138 |
+| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1164 |
+| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1169 |
+| ShipmentPlanMainGrid | onDrilldown | handleMainDrilldown | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1198 |
+| ShipmentPlanDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1208 |
+| ShipmentPlanDetailBar | onNew | handleNew | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1209 |
+| ShipmentPlanDetailBar | onModelSearch | <arrow> setOpenItemDetailBar | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1210 |
+| ShipmentPlanDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1211 |
+| ShipmentPlanDetailGrid | onItemCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1223 |
+| ShipmentPlanDetailGrid | onProjectCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1224 |
+| ShipmentPlanDetailGrid | onConfirmDetail | setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1225 |
+| ShipmentPlanDetailGrid | onOrderDetail | setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1226 |
+| ModelByDivisionPopup | onClose | <arrow> setCellPopupKind | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1279 |
+| ModelByDivisionPopup | onSelect | <arrow> str,planDetailGridRef.current?.collectionView?.refresh | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1280 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN]??'',columnType:TITLESET_MEASURE_TYPE,rows:(codes??[]).map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,(codes??[]).map,setAlert,t | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1345 |
+| ConfirmDetailModal | onClose | <arrow> setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1378 |
+| OrderDetailModal | onClose | <arrow> setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 1388 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -212,7 +212,7 @@
 | POPUP_COLUMNS | CODE | User ID | 140 |  |  |  | meta-shape | features/shipping/src/pages/shipment-plan/components/modals/RequestorModal.tsx | 29 |
 | POPUP_COLUMNS | NAME | User Name | 200 |  |  |  | meta-shape | features/shipping/src/pages/shipment-plan/components/modals/RequestorModal.tsx | 30 |
 | leaf | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER | header | width |  |  |  | object | features/shipping/src/pages/shipment-plan/components/modals/ShipmentRequestModal.tsx | 152 |
-| dynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 80 | isDynVisible(m.kind, bucketType, chkSum) |  |  | object | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 422 |
+| dynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 80 | isDynVisible(m.kind, bucketType, chkSum) |  |  | object | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 423 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -292,14 +292,14 @@
 | code | 필수: early return 보다 먼저 기록한다(Main 그리드 clickHandler 와 동일 이유). | features/shipping/src/pages/shipment-plan/components/ShipmentPlanDetailGrid.tsx | 361 |
 | code | 조기 return 뒤에 묻히는 실수를 막는다(oWMS 핸들러는 STOCK_STATUS 아니면 즉시 return 한다). | features/shipping/src/pages/shipment-plan/components/ShipmentPlanDetailGrid.tsx | 480 |
 | code | o = footerRows.getTotalSize(); n = rows.getTotalSize() + o; s = _heightBrowser + i - o; | features/shipping/src/pages/shipment-plan/components/ShipmentPlanDetailGrid.tsx | 605 |
-| code | private static Color m_InValidColor = Color.FromArgb(92, 209, 229); | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 154 |
-| code | string strTmp_ItemID = GetValue(i, ITEM_ID); | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 617 |
+| code | private static Color m_InValidColor = Color.FromArgb(92, 209, 229); | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 155 |
+| code | string strTmp_ItemID = GetValue(i, ITEM_ID); | features/shipping/src/pages/shipment-plan/components/ShipmentPlanMainGrid.tsx | 624 |
 | code | - 툴바 5버튼: Find/Save/Insert/Edit = 실동작, Delete = NO-OP `() => undefined` (00 §4d 확정 — 재판단 금지). | features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts | 11 |
 | code | 툴바: Find/Save/Insert/Edit=실동작, Delete=NO-OP `() => undefined` (00 §4d — 노출 유지, false 숨김 금지). | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 84 |
-| code | `bool isOK = GetSSPUserCheck(); if (isOK == false) { GMessageBox("MSG00251", UserId); return; }` | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 151 |
-| endpoint | ── mount — keep-alive 잔여 filters 무효화 + Main 컬럼 메타 1회 fetch (np §5-7) ── | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 549 |
-| endpoint | ── Detail 탭 전환 시 해당 sheet 컬럼 메타 lazy fetch (헤더 생성) ── | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 560 |
-| code | R2 — 경고 없이 조용히 return (AS-IS L2148) | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 969 |
+| code | `bool isOK = GetSSPUserCheck(); if (isOK == false) { GMessageBox("MSG00251", UserId); return; }` | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 173 |
+| endpoint | ── mount — keep-alive 잔여 filters 무효화 + Main 컬럼 메타 1회 fetch (np §5-7) ── | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 571 |
+| endpoint | ── Detail 탭 전환 시 해당 sheet 컬럼 메타 lazy fetch (헤더 생성) ── | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 582 |
+| code | R2 — 경고 없이 조용히 return (AS-IS L2148) | features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx | 991 |
 | endpoint | 1) admin SCM_MST_SHEET_COLUMNS fetch (mount + Search — ui-dynamic-property-management §2.3). | features/shipping/src/pages/shipment-plan/useShipmentPlanStore.ts | 382 |
 | code | 사용법: 클릭 핸들러에서 **early return 보다 먼저** track() 을 부른다(헤더·빈 영역 클릭도 null 로 | features/shipping/src/pages/shipment-plan/utils/shipment-plan.dblClickGuard.ts | 12 |
 | code | 더블클릭 시 handleMainDrilldown 의 `if (!sheet) return` 으로 무반응. | features/shipping/src/pages/shipment-plan/utils/shipment-plan.detailSheets.ts | 107 |

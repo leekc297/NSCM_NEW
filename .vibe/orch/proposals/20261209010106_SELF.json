@@ -1,0 +1,29 @@
+{
+  "id": "20261209010106_SELF",
+  "at": "2026-12-09T01:01:06+09:00",
+  "ms": 1796745666494,
+  "source": "self",
+  "status": "pending",
+  "sig": "scm 도메인 팩 pack.json 추가",
+  "title": "SCM 도메인 팩 pack.json 추가",
+  "evidence": "checkDomainPack(tools/packs/domain/scm) errors 'pack.json 없음'. open_proposals.md 에 tools/packs/domain/scm/pack.json 대상 안 없음(Grep 결과 0건)",
+  "targets": [
+    "tools/packs/domain/scm/pack.json (신규)"
+  ],
+  "before_after": "없음 → name domain-scm, axis domain, provides domainPack",
+  "verify": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm 의 'pack.json 없음' 오류 지금 1건 → 0건",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230508_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

@@ -30,6 +30,12 @@
   color: #1f2220;
 }
 
+.topBarActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* ---------- Layout ---------- */
 .panelGrid {
   display: grid;
@@ -202,6 +208,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* 첨부파일이 있는 공지의 제목 오른쪽 클립 아이콘 — 제목이 길어도 밀리지 않게 축소 방지. */
+.noticeAttachIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: #6b7280;
 }
 
 /* 내용이 없는 공지도 같은 높이를 차지하도록 한 줄 높이를 확보한다 */

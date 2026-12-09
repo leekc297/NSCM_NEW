@@ -1,0 +1,103 @@
+{
+  "id": "20261209013439_SELF",
+  "at": "2026-12-09T01:34:39+09:00",
+  "ms": 1796747679705,
+  "source": "self",
+  "status": "applied",
+  "sig": "mes s 등급 기준정보 모듈 선택 시 gn 고아 엔터티 process",
+  "title": "MES S 등급 기준정보 모듈 선택 시 G3 고아 엔터티 PROCESS",
+  "evidence": "g3_model.run MES S, 모듈 기준정보+작업지시+생산실적 = gate false, orphans PROCESS(엔터티 4개). 같은 모듈 M, L = 통과(7개, 10개)",
+  "targets": [
+    "tools/packs/domain/mes/entities.csv",
+    "tools/packs/domain/mes/modules.csv"
+  ],
+  "before_after": "S 등급에서 PROCESS 의 관계 대상 엔터티가 범위에 없어 고아 → S 범위에서 PROCESS 관계 대상 포함 또는 PROCESS min_grade 조정",
+  "verify": "node -e G3.run MES S 기준정보+작업지시+생산실적: 지금 gate false orphans PROCESS, 기대 gate true",
+  "rollback": "팩 CSV 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T06:04:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T06:06:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0604"
+    },
+    {
+      "at": "2026-12-09T06:06:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T06:07:12+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: entities.csv 는 05:53 에 이미 개선안 변경(PROD_RESULT 관계 대상에 PROCESS, PROC_CD 칸)이 들어가 있어 고치지 않음. modules.csv 는 변경 필요 없음(백업 0559, 0604 와 크기·시각 같음). tools/packs/domain/mes 는 git 미추적이라 git 으로 비교하지 못하고 .bak 파일과 di). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-09T06:08:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T06:08:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(개선안 근거, entities.csv.bak_20261209_self0550 52줄 PROD_RESULT rel_target WORK_ORDER;ITEM) gate false orphans PROCESS → 반영 뒤(현재 entities.csv 52줄 WORK_ORDER;ITEM;PROCESS, 56줄 PROC_CD 추가) S gate true orphans [] · M, L gate true · g3_model --selftest ALL PASS 7 · 2026-12-09 06:06:40 · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-09T06-06-21_20261209013439SELF_claude_orch.log",
+      "sec": 47,
+      "costUsd": 0.6928479999999999,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230519_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796763879463,
+  "autoFp": "e08d80a784",
+  "applyStartMs": 1796763980306,
+  "aiEndMs": 1796764028714,
+  "verifyJudge": {
+    "at": "2026-12-09T06:07:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0604",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796764122369,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 g3_model.build + analyze(MES, 모듈 기준정보+작업지시+생산실적) 실행 2026-12-09 06:06: S gate true orphans [] 엔터티 ITEM,PROCESS,WORK_ORDER,PROD_RESULT 관계 PROD_RESULT>PROCESS 포함 · M gate true 엔터티 7개 · L gate true 엔터티 10개. node g3_model.js --selftest = ALL PASS 7(S7 MES S 기준정보 포함 = PROCESS 관계 1건, 고아 0건)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전(개선안 근거, entities.csv.bak_20261209_self0550 52줄 PROD_RESULT rel_target WORK_ORDER;ITEM) gate false orphans PROCESS → 반영 뒤(현재 entities.csv 52줄 WORK_ORDER;ITEM;PROCESS, 56줄 PROC_CD 추가) S gate true orphans [] · M, L gate true · g3_model --selftest ALL PASS 7 · 2026-12-09 06:06:40",
+    "note": "entities.csv 는 05:53 에 이미 개선안 변경(PROD_RESULT 관계 대상에 PROCESS, PROC_CD 칸)이 들어가 있어 고치지 않음. modules.csv 는 변경 필요 없음(백업 0559, 0604 와 크기·시각 같음). tools/packs/domain/mes 는 git 미추적이라 git 으로 비교하지 못하고 .bak 파일과 diff 로 확인함."
+  },
+  "snap": "prop_20261209013439_SELF"
+}

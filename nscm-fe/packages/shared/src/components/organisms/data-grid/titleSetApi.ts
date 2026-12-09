@@ -193,6 +193,85 @@ export const parseGridLayout = (rows: Record<string, string>[]): GridLayoutRow[]
     })
     .filter(row => row.name !== '');
 
+/**
+ * 컬럼 폭 자동 저장 설정 — DataGrid `columnWidthAutoSave` prop. 헤더 경계 드래그로 바뀐 폭을
+ * 컬럼 설정 팝업(ColumnLayoutModal) OK 와 같은 개인화 저장소에 남긴다.
+ * 주의: menuId/sheetName/columnType 은 화면의 ColumnLayoutModal 저장값과 반드시 같아야 한다.
+ * sheetName 생략 시 DataGrid 의 sheetName prop(admin SHEET_NAME)을 쓴다.
+ */
+export type ColumnWidthAutoSave = Omit<GridLayoutKey, 'sheetName'> & { sheetName?: string };
+
+/**
+ * 드래그 자동 저장 폭 캐시(메모리, menuId+sheetName 단위).
+ * 화면 store 는 저장 전 폭을 들고 있어서 컬럼을 다시 넘겨줄 때(Division 변경 등) 예전 폭으로
+ * 되돌아간다. 화면마다 store 를 고치지 않도록 DataGrid(컬럼 적용)와 ColumnLayoutModal(팝업 표시)이
+ * 이 캐시를 덮어 쓴다. 팝업 OK 로 폭을 직접 정하면 그 값이 정본이므로 캐시를 비운다.
+ * 새로고침하면 사라지지만 그때는 화면이 서버 저장본을 다시 읽는다.
+ */
+const columnWidthCache = new Map<string, Record<string, number>>();
+const widthCacheKey = (menuId: string, sheetName: string): string => `${menuId}|${sheetName}`;
+
+export const getCachedColumnWidths = (
+  menuId: string,
+  sheetName: string
+): Record<string, number> | undefined => columnWidthCache.get(widthCacheKey(menuId, sheetName));
+
+export const clearCachedColumnWidths = (menuId: string, sheetName: string): void => {
+  columnWidthCache.delete(widthCacheKey(menuId, sheetName));
+};
+
+const cacheColumnWidths = (menuId: string, sheetName: string, widths: Record<string, number>) => {
+  const k = widthCacheKey(menuId, sheetName);
+  columnWidthCache.set(k, { ...columnWidthCache.get(k), ...widths });
+};
+
+/**
+ * 폭만 개인화에 반영한다 — 표시/순서/색은 저장된 값 그대로 둔다.
+ * 저장 SP 는 DELETE 후 INSERT 라 폭만 보낼 수 없으므로 현재 저장본을 읽어 폭만 바꿔 다시 저장한다.
+ * 저장본이 없으면(개인화 이력 없음) 그리드에 지금 보이는 컬럼(fallbackRows)을 그대로 저장한다.
+ */
+export const saveColumnWidths = async (params: {
+  key: GridLayoutKey;
+  widths: Record<string, number>;
+  fallbackRows: TitleSetSaveRow[];
+}): Promise<boolean> => {
+  const { key, widths, fallbackRows } = params;
+  const columnType = key.columnType ?? 'C';
+  const saved = await fetchTitleSet({
+    menuId: key.menuId,
+    sheetName: key.sheetName,
+    columnType,
+    divisionId: key.divisionId ?? '40',
+  });
+  if (saved === null) return false;
+  const orderOf = (r: Record<string, string>): number =>
+    Number(r.USER_SORT_ORDER_NO ?? r.SORT_ORDER_NO ?? 0);
+  const userRows = saved
+    .filter(r => String(r.USER_FLAG ?? '') === 'Y' && r.COLUMN_NAME)
+    .sort((a, b) => orderOf(a) - orderOf(b));
+  const base: TitleSetSaveRow[] =
+    userRows.length > 0
+      ? userRows.map(r => ({
+          name: String(r.COLUMN_NAME),
+          colWidth: toNumber(r.USER_COLUMN_WIDTH ?? r.COLUMN_WIDTH),
+          cellColor: String(r.CELL_COLOR ?? ''),
+          textColor: String(r.TEXT_COLOR ?? ''),
+        }))
+      : fallbackRows;
+  const ok = await saveTitleSet({
+    menuId: key.menuId,
+    sheetName: key.sheetName,
+    columnType,
+    rows: base.map((r, i) => ({
+      ...r,
+      sortOrderNo: i + 1,
+      colWidth: widths[r.name] ?? r.colWidth,
+    })),
+  });
+  if (ok) cacheColumnWidths(key.menuId, key.sheetName, widths);
+  return ok;
+};
+
 /** 저장된 레이아웃 조회 + 파싱. `null` = 없음/실패 → 적용하지 않음(admin 메타 그대로). */
 export const fetchGridLayout = async (key: GridLayoutKey): Promise<GridLayoutRow[] | null> => {
   const rows = await fetchTitleSet({

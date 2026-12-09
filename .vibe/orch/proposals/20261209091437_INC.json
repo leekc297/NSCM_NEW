@@ -1,0 +1,32 @@
+{
+  "id": "20261209091437_INC",
+  "at": "2026-12-09T09:14:37+09:00",
+  "ms": 1796775277349,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 창 로드 뒤 n분 첫 실행 대기와 batch job 보류 consult.hold 를 미기동 fail 로 올림 n_inc 와 같음",
+  "title": "U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 보류(consult.hold)를 미기동 fail 로 올림(20261204191632_INC 와 같음)",
+  "evidence": "orch-usercheck.js:975-976 from = 창 로드 + 10분, orch-consult.js:217 firstDelayMs 25분, orch-consult.js:158 BATCH JOB 보류, events.jsonl 30721행, 30826행 consult.hold, 사건 20261209_075928_R12_ALL",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-consult.js"
+  ],
+  "before_after": "20261204191632_INC 내용 그대로",
+  "verify": "20261204191632_INC 내용 그대로",
+  "rollback": "20261204191632_INC 내용 그대로",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "같은 서명 R12|S13|U32 사건이 12-04, 12-05, 12-09 07:11, 07:59 에 났으나 고친 뒤 재발이 아님. 같은 원인 안 5건이 12-04 부터 pending, park 상태로 미반영. L3 조건(고친 뒤 재발 2건 이상) 해당 없음",
+  "incident": "20261209_075928_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 09:18:19",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801959499485,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

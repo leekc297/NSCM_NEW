@@ -1,3 +1,685 @@
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 선행 단계 확인 기록 (2026-12-09 10:42)
+- 사용자(2026-12-09 10:42): 개선안 20261209103356_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxx). 근거 = Glob Doc/vm_multi_project/*/GATE_PASS 12-09 = p0~p6, p11, p12 만 있음. p8, p10, p13 폴더 없음. 플랜 :524 'P9 는 P8 이 끝난 뒤에 함'
+- 변경: 없음 → p8, p10, p11, p12, p13 의 GATE_PASS 유무, 작성 시각, 첫 줄 인용. 리허설 직전 CheckList, 검증 프로세스 0건 확인 결과(시각, 프로세스 수). 파일 Doc/vm_multi_project/p9/precheck.md.
+- 확인(10:42 실행): 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과. 개선안 확인: Glob GATE_PASS 9개(반영 전) → 9개(반영 뒤), precheck.md 확인 표 9행과 일치. python os.path: p8, p10, p13 폴더 없음, p11 20:45:37(12-05), p12 10:23:20(12-09). 프로세스 확인 2026-12-09 10:40:23 전체 376개 중 CheckList, 검증 0건
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P12 GATE 판정과 GATE_PASS 작성, REPORT 'GATE 판정' 절 갱신(게이트 다시 측정은 포그라운드로) (2026-12-09 10:25)
+- 사용자(2026-12-09 10:25): 개선안 20261209101540_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = REPORT.md:10-11 09:11 판정 (다) 1건 = G8 종료 코드 1. flow_test.json 09:52:40 갱신, 반영 로그 79줄 'G8 재측정 결과는 S, L 모두 종료 코드 0'. REPORT.md:36 권장안 = judge.py 변경 뒤 게이트 1~6 다시 측정. 지난 게이트 1~6 측정 08:52:30~08:56:47(REPORT.md:22-27). 실패 원인 = 백그라운드 측정과 Monitor 대기 뒤 턴 종료(반영 로그 130, 247, 258, 262줄). gate_blocked.jsonl 07:53:10 BQ20261202_110738xxxxxxxxxxxx 가 p12/GATE_PASS 를 기다림 (반영 실패한 20261209092212_SELF 를 고친 안 · 원인 반영 세
+- 변경: 전: GATE_PASS 없음. REPORT 판정 09:11, (다) 1건(G8). 후: 다음 순서로 고정함. 1) flow_test.json summary.step_status 로 S, L G8 값을 읽음. 2) 게이트 1~6 은 %TEMP%/p12_gates 스크립트를 출력 폴더만 %TEMP% 로 바꾼 사본으로 다시 측정함. 측정은 Bash 포그라운드로 돌리고 timeout 600000, 출력은 파일로 받음. run_in_background, Monitor, 백그라운드 대기는 쓰지 않음. 600초를 넘으면 게이트마다 포그라운드 1번씩 나눠 돌림. 3) 조건 13줄을 값, 시각, 출처, 분류 (가)/(나)/(다)로 다시 적음. 4) (다)가 0건이면 GATE_PASS 를 씀. 첫 줄은 시각, 다음 줄부터 근거임. (다)가 남으면 GATE_PASS 를 만들지 않고 항목, 근거, 권장안을 적음. 5) 09:11 판정은 '앞 판정' 절로 내림. 6) 결과 JSON 을 출력한 뒤에 턴을 끝. 파일 Doc/vm_multi_project/p12/REPORT.md, Doc/vm_multi_project/p12/GATE_PASS. 대상 밖 변경 1개(다른 작업).
+- 확인(10:25 실행): 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과. 개선안 확인: v1 Test-Path GATE_PASS False(10:18:10 ls) → True(10:23:14). v2 REPORT 'GATE 판정' 절 판정 시각 09:11 → 10:23(10:23:24 Grep 10줄). v3 run_in_background, Monitor 각 1건(10:07 로그) → 0건, 게이트 1~6 포그라운드 10:19:17~10:21:38 종료 코드 0. 판정 근거: flow_test.json 09:52:40 S, L G8 code 0. gate1 265/269 PASS 6927 FAIL 4(P12 밖 4파
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/REPORT.md.bak_20261209_self1016(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경 다시 셈 기록(20261209082421_SELF 반영 뒤, judge.py, g7_build.js 는 이미 123건 안) (2026-12-09 10:05)
+- 사용자(2026-12-09 10:05): 개선안 20261209100014_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = REPORT.md:28 changed_files 123건, 차이 2건(08:32:42). REPORT.md:36 은 judge.py 가 changed_files 에 들어가므로 게이트를 다시 재라고 적음. 09:57:49 p12_changed_r4.py 결과 20261209082421_SELF 가 더한 새 경로 0건, 합 123, 차이 2. 앞 안 20261209092211_SELF 는 기대값 124 로 잡아 실패함 (반영 실패한 20261209092211_SELF 를 고친 안 · 원인 검증 기대값 전제 오류. 기대값을 '123 + 20261209082421_SELF 가 고친 파일 수 = 124'로 잡았으나 그 안이 고친 judge.py 는 20261205194530_SELF, g7_build.js 는 202
+- 변경: 전: changed_outside.md 판정 절이 08:32:42 의 123건 기준이고 20261209082421_SELF 반영 뒤 다시 센 기록 없음. 후: changed_outside.md 에 다시 센 절 추가. 실행 = python -u %TEMP%/p12_gates_r2/p12_changed_r4.py. 적을 내용 = 20261209082421_SELF changed_files(judge.py)가 이미 123건 안(20261205194530_SELF)에 있음, g7_build.js 도 123건 안(20261208230525_SELF)에 있음, 새 경로 0건, 합 123, 차이 2건(MES, SCM pack.json). git_same.md 에는 p12_outside.py r4 의 git 동작 비교 결과(설정 sha16 5개, project.json sha256, remote_logs, commits)를 적음. %TEMP% 스크립트 실행은 2026-12-03 사용자 지시에 따름. 파일 Doc/vm_multi_project/p12/changed_outside.md, Doc/vm_multi_project/p12/git_same.md.
+- 확인(10:05 실행): 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 10:02:34 반영 전 p12_changed_r4.py total_cf 123, add_new_paths [], diff_inrepo 2 / 10:02:56 p12_outside.py r4 Git 설정 sha16 5개, project.json sha256, remote_logs, origin_main_tail 08:30:20 r3 과 같음, commits [] / 10:03:35 반영 뒤 total_cf 123, add_new_paths [], diff_inrepo 2, 절 개수 1, doc_style 두 파일
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/changed_outside.md.bak_20261209_self1000, Doc/vm_multi_project/p12/git_same.md.bak_20261209_self1000(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 프로젝트 G8 판정에서 문구 코드 등록(I1), 같은 문구 중복(I4)을 DB 대신 msg_master.csv 스냅샷으로 판정 (2026-12-09 09:55)
+- 사용자(2026-12-09 09:55): 개선안 20261209094609_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = tools/Harness/generative/g8_test.js:36 judge args ['--no-db']. tools/Harness/verify/judge.py:393-394, :421-422 use_db false 면 None. judge.py:1502, :1514 결과 None 이면 I1, I4 행 ERROR(:1509, :1521). 반영 실패 기록 2026-12-09 09:37:05 flow_test.py G8 미검증 S 10, L 48 전부 I1, I4 행(근거 'DB 미조회(--no-db) — 코드 1개', S 5화면, L 24화면). %TEMP%/vm_p12_mes_s 에 문구 원장 없음(db/02_history_lang.sql 다국어 표 없음, Doc/gen/*/msg_map.json m
+- 변경: 전: judge.py --no-db 면 I1, I4 가 판정 없이 ERROR(미검증). g8_test.js 는 생성 프로젝트를 --no-db 로만 부름. 후: judge.py 에 --msg-csv <경로> 인자 추가. 주어지면 meta_i1 은 msg_master.csv 형식 행(use_yn=Y)에서 코드별 KO/EN/CN 등록을, meta_i4 는 같은 msg_tp_cd, KO, EN 문구 묶음에서 중복을 DB 조회와 같은 규칙으로 판정하고 근거 끝에 '스냅샷 <파일명> 기준'을 적음. 인자가 없으면 종전 동작(DB 조회, --no-db 면 None) 그대로. g8_test.js:36 judge args 를 ['--no-db', '--msg-csv', <NSCM 루트>/Doc/tobefacts/db/msg_master.csv 절대 경로]로 바꿈. 파일이 없으면 인자를 붙이지 않음. 새 자기 시험 judge_msgcsv_selftest.py 는 임시 CSV 3종(3개 언어 등록 PA. 파일 tools/Harness/verify/judge.py, tools/Harness/generative/g8_test.js, tools/Harness/verify/judge_msgcsv_selftest.py. 대상 밖 변경 1개(다른 작업).
+- 확인(09:55 실행): 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-09 v1 judge_msgcsv_selftest.py: 파일 없음 → PASS 4 FAIL 0, 종료 코드 0. v2 flow_test.py: 반영 전 09:50:05 S 10, L 48(G8 종료 코드 1) → 반영 뒤 09:52:40 S 0, L 0(G8 종료 코드 0, 어긋남 0, 44.1초). v3 git diff: 기존 판정 줄 변경 0. 추가 node g8_test.js --selftest ALL PASS 22
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/judge.py.bak_20261209_self0947, tools/Harness/generative/g8_test.js.bak_20261209_self0947(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 게이트 1~6 다시 측정(judge.py 변경 뒤) (2026-12-09 09:43)
+- 사용자(2026-12-09 09:43): 개선안 20261209092211_SELF_2 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = judge.py 는 NSCM CheckList 판정에도 쓰임(judge.py:2647-2652, 3362 nscm-fe 경로). REPORT.md:36 '게이트 1~6 은 judge.py 가 P12 changed_files 에 들어가므로 다시 측정'
+- 변경: 전: 08:52:30~08:56:47 측정. 게이트 1 FAIL 4는 (가), 게이트 3 P12 원인 차이 0, 게이트 4, 5, 6 pass true. 후: %TEMP%\p12_gates\run_p12.py 포그라운드 재측정. 파일 Doc/vm_multi_project/p12/gate1_run_all.txt, Doc/vm_multi_project/p12/gate2_selfcheck.txt, Doc/vm_multi_project/p12/gate3_paths.json, Doc/vm_multi_project/p12/gate4_factpack.json, Doc/vm_multi_project/p12/gate5_ledger.json, Doc/vm_multi_project/p12/gate6_assets.json. 대상 밖 변경 8개(다른 작업).
+- 확인(09:43 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(08:52:31~08:56:47) → 반영 뒤(09:40:30~09:43:05, r3 러너): 게이트 1 264/268 FAIL 4, P12 변경 파일 안 실패 0 → 같음. 게이트 2 pass True, P12 원인 0 → 같음. 게이트 3 pass False, P12 원인 0 → 같음. 게이트 4 pass True, P12 원인 0 → 같음. 게이트 5 pass True, P12 원인 0 → 같음. 게이트 6 pass True, 해석기 불일치 0, 의도한 P12 원인 2, 미분류 0 → 같음. judge.py 마지막 수
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/gate1_run_all.txt.bak_20261209_self0935, Doc/vm_multi_project/p12/gate2_selfcheck.txt.bak_20261209_self0935, Doc/vm_multi_project/p12/gate3_paths.json.bak_20261209_self0935, Doc/vm_multi_project/p12/gate4_factpack.json.bak_20261209_self0935, Doc/vm_multi_project/p12/gate5_ledger.json.bak_20261209_self0935, Doc/vm_multi_project/p12/gate6_assets.json.bak_20261209_self0935(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 프로젝트 화면 소스를 판정 도구가 찾지 못해 라벨·메시지 코드 2행이 미검증으로 남음 (2026-12-09 09:34)
+- 사용자(2026-12-09 09:34): 개선안 20261209082421_SELF 승인(VM 자가진단 FU FU|20261209080102_SELF). 근거 = judge.py:310 P('nscm-fe','features',feat,'src','pages',...) 로 화면 폴더를 찾음. 생성 프로젝트 %TEMP%/vm_p12_mes_s/fe 는 .gitkeep, README 뿐이고 화면 소스는 Doc/gen/INV_STOCK/features/misc/src/pages/inv-stock/components/InvStockForm.tsx:17 t('LBL00112', '_Search') 에 있음. judge.py:362, 390 meta_i1, meta_i4 '화면 소스에 라벨/메시지 코드 호출 없음' = S 5화면 × 2행, L 24화면 × 2행
+- 변경: 전: 생성 프로젝트는 nscm-fe 폴더가 없어 화면 소스 0개로 보고 라벨·메시지 코드 행이 미검증. 후: VIBE_PROJECT 의 FE 폴더(fe/ 또는 G7 이 쓴 Doc/gen/<ID>/features 경로)에서 화면 소스를 읽거나, G7 이 생성 화면을 fe/src/features 에 배치함. 파일 tools/Harness/verify/judge.py.
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(09:34 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 → 반영 뒤: labelCodeRows 10 → 0, unverifiedGate 10 → 10(남은 사유는 'DB 미조회(--no-db)'), gate false → false. python -m py_compile judge.py 통과. 2026-12-09 09:31:29 ~ 09:32:22
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/judge.py.bak_20261209_self0928(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결정 목록에 P12 G8 라벨·메시지 코드 행 해소 방식 기록(판정 도구가 생성 프로젝트 FE 경로를 읽음) (2026-12-09 09:28)
+- 사용자(2026-12-09 09:28): 개선안 20261209092209_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = 20261209082421_SELF before_after 가 'judge.py 가 VIBE_PROJECT FE 폴더에서 읽음' 또는 'G7 이 fe/src/features 에 배치함' 두 방식을 적음. Doc/verify/_TWO_SCREENS_DECISIONS.md:676 L10 은 라벨·메시지 코드 2행을 게이트에 남기기로 정함
+- 변경: 전: 해소 방식 결정 기록 없음. 후: L11 행 추가. 선택 = judge.py 가 생성 프로젝트의 FE 경로(G7 산출 경로)에서 화면 소스를 읽음. 근거 = NSCM 경로(nscm-fe/features)는 바꾸지 않고 생성 프로젝트만 경로를 더함. 되돌리기 = judge.py 반영 전 백업 복원. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md.
+- 확인(09:28 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 09:26 grep 결과: 결정 행 0 → 1, 'L1[12] P12' 행은 677 L11(audit.esign), 678 L12(이번 결정). doc_style.py 는 명령의 변수를 실행 hook 이 막아 실행하지 못함(판정 항목 아님)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261209_self0924(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P12 GATE 판정과 GATE 파일 작성, REPORT 'GATE 판정' 절 (2026-12-09 09:13)
+- 사용자(2026-12-09 09:13): 개선안 20261209080109_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = Doc/vm_multi_project/p12/GATE_PASS 없음(07:59 Glob, p0~p6, p11 만 있음). REPORT.md:8-13 판정 2026-12-09 04:27 'GATE_PASS 만들지 않음' 그대로. .vibe/orch/gate_blocked.jsonl 2026-12-09 07:53:10 P9 요청(BQ20261202_110738xxxxxxxxxxxx)이 이 파일을 기다림. 20261205151600_SELF 는 대상이 p7 경로(batch g1.md:40)
+- 변경: 항목 4~6 값으로 마무리 조건을 한 줄씩 판정(값, 시각, 출처, (가)/(나)/(다)). (가), (나)만 남으면 GATE_PASS 작성(첫 줄 시각, 다음 줄부터 판정 근거). 게이트 7 은 사용자 확인 대기로 적고 판정에서 뺌(플랜 531줄). REPORT.md 에 'GATE 판정' 절 추가하고 04:27 판정 절은 '앞 판정'으로 남김. (다)가 남으면 GATE_PASS 를 만들지 않고 남은 항목, 근거, 권장안을 결과에 적음. 파일 Doc/vm_multi_project/p12/REPORT.md. 대상 밖 변경 1개(다른 작업).
+- 확인(09:13 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 09:11:17 test -e GATE_PASS = False(반영 전 False, (다) 1건이라 만들지 않음), doc_style.py REPORT.md '문장 111 | 위반 0'(반영 전 '문장 87 | 위반 0')
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/REPORT.md.bak_20261209_self0908(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤) · 포그라운드 실행 (2026-12-09 08:57)
+- 사용자(2026-12-09 08:57): 개선안 20261209084704_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = 앞 안 20261209080108_SELF 반영 2회(08:39:42, 08:43:13)가 측정을 run_in_background + Monitor 로 띄운 뒤 턴을 끝내 결과 JSON 없이 종료됨(.vibe/logs/2026-12-09T08-39-42_20261209080108SELF_claude_orch.log, .vibe/logs/2026-12-09T08-43-13_claude_orch.log 마지막 assistant 문장). %TEMP%/p12_gates_r3/gates.log 08:45:08 '시작 1' 에서 멈춤. 직전 측정 소요 4분 22초(%TEMP%/p12_gates_r2/gates.log 06:47:47~06:52:09). 측정 준비물(%TEMP%/p12_gates_r3/run_p12.py
+- 변경: 측정 명령은 Bash 도구 포그라운드 1회로 실행함: python -u C:/Users/LG/AppData/Local/Temp/p12_gates_r3/run_p12.py (timeout 600000). run_in_background, Monitor, 출력 돌리기(>), cd 연결, $TEMP 변수는 쓰지 않음. 종료 뒤 C:/Users/LG/AppData/Local/Temp/p12_gates_r3/gates.log, g6.log 와 게이트 파일 6개를 읽어 실패 파일, 키마다 (가)/(다) 분류 기록. 분류 기준 = p12_gates_r3/p12_changed.json files(g2 반영 6건 changed_files 포함, 08:44 chk_g2.py 확인). 10분 안에 끝나지 않으면 측정을 다시 띄우지 않고 끝난 게이트까지 결과 JSON 에 적고 종료함. 파일 Doc/vm_multi_project/p12/gate1_run_all.txt, Doc/vm_multi_project/p12/gate2_selfcheck.txt, Doc/vm_multi_project/p12/gate3_paths.json, Doc/vm_multi_project/p12/gate4_factpack.json, Doc/vm_multi_project/p12/gate5_ledger.json, Doc/vm_multi_project/p12/gate6_assets.json. 대상 밖 변경 5개(다른 작업).
+- 확인(08:57 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-09 08:52:25: (다) 0, cause_diff 0, gate2 pass True, gate5 작성 줄 0, g6.log 없음 → 측정 08:52:30~08:56:47(4분 17초) 포그라운드, 종료 코드 0/0 → 반영 뒤: (다) 0(기준 124건, (가) 4 = t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js), gate3 p12_cause_diff 0(차이 키 rulesDir, claudeModel, modelList, claude
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/gate1_run_all.txt.bak_20261209_self0850, Doc/vm_multi_project/p12/gate2_selfcheck.txt.bak_20261209_self0850, Doc/vm_multi_project/p12/gate3_paths.json.bak_20261209_self0850, Doc/vm_multi_project/p12/gate4_factpack.json.bak_20261209_self0850, Doc/vm_multi_project/p12/gate5_ledger.json.bak_20261209_self0850, Doc/vm_multi_project/p12/gate6_assets.json.bak_20261209_self0850(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조를 지금 도구로 다시 재고 G8 실패 사유(라벨·메시지 코드 행) 기록 (2026-12-09 08:57)
+- 사용자(2026-12-09 08:57): 개선안 20261209085024_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = 20261209083542_SELF 가 08:40:25, 08:49:28 두 번 선행 안 pending 으로 측정 없이 끝남. 선행 안 20261209082421_SELF 는 batchWait B20261202_110738xxxxxxxxxxxg2 이고 이 BATCH JOB 목록 1~11번에 없음(batches/B20261202_110738xxxxxxxxxxxg2.md:24-36). 그래서 이 BATCH JOB 안에서는 선행 조건이 채워지지 않음. flow_test.json 08:14 판 G8 S, L done 은 g8_test.js 08:22:26 변경(20261209080102_SELF) 전 값이고, 08:28:21 재측정은 G8 failed(flow_test.json.bak_prerestore_20261
+- 변경: 선행 조건 없이 지금 도구로 잼. python -u Doc/vm_multi_project/p12/flow_test.py(S, L), python -u Doc/vm_multi_project/p12/scale_compare.py, node %TEMP%/vmo_scale_diff_check/check.js C:/Projects/NSCM <S> <L> <출력> 을 차례로 돌려 json 3개를 갱신함. 각 실행은 시간 제한을 두고 출력은 파일로 받음. 측정 시각, 소요, 종료 코드를 기록함. G8 이 failed 면 %TEMP%/vm_p12_mes_s, vm_p12_mes_l 의 test.json 에서 실패 행 종류(라벨·메시지 코드 행 수)를 flow_test.json 실패 사유에 적고, 원인 = judge.py:310 (선행 안 20261209082421_SELF, 다음 BATCH JOB)으로 적음. 선행 안 반영 뒤 다시 재는 일은 이 안에서 하지 않음. CheckList 전체 재수행은. 파일 Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json, Doc/vm_multi_project/p12/scale_diff_check.json. 대상 밖 변경 7개(다른 작업).
+- 확인(08:57 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. flow_test.json started_at 08:13:34 → 08:53:03, G8 S/L done → failed(라벨·메시지 코드 행 S 10, L 48), scale_compare.json mismatch 0 → 0(at 2026-12-09 08:54:16), scale_diff_check.json actualFlow S/L blocked(G8) → blocked(G8), at 21:41:29Z → 23:54:21Z, verdict match → match. 2026-12-09 08:53~08:55
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/flow_test.json.bak_20261209_self0850, Doc/vm_multi_project/p12/scale_compare.json.bak_20261209_self0850, Doc/vm_multi_project/p12/scale_diff_check.json.bak_20261209_self0850(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경과 Git 동작 차이 다시 셈(BATCH JOB g1 20항목과 이번 항목 1~3 포함) (2026-12-09 08:33)
+- 사용자(2026-12-09 08:33): 개선안 20261209080106_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = changed_outside.md:136-161 06:52:20 측정은 대기 3개(20261209045959_SELF, 20261209042908_SELF, 20261205151600_SELF)를 빼고 셈. 그 뒤 042908 반영(gate3_paths.json.bak_20261209_self0658), 이번 항목 1~3 이 tools/Harness/generative/g8_test.js, scale_compare.py, _TWO_SCREENS_DECISIONS.md 를 고침. git_same.md 는 03:52:13 측정
+- 변경: changed_outside.md 끝에 'GATE 판정 전 다시 셈' 절 추가. 대상 = 앞 BATCH JOB 50개 + g1 반영 항목 + 이번 항목 changed_files. git_same.md 에 다시 잰 시각과 git 설정 차이, 커밋, push, fetch 건수 추가. 파일 Doc/vm_multi_project/p12/changed_outside.md, Doc/vm_multi_project/p12/git_same.md. 대상 밖 변경 2개(다른 작업).
+- 확인(08:33 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-09 08:30:01 p12_changed_r2.py 합 124(06:52 규칙 123). 반영 뒤 08:32:42 p12_changed_r3.py count_0652_rule 123 → changed_files 기준 123, targets 대체 포함 124, g2 새 경로 0, 차이 pack.json 2(+targets 대체 baseline.json). git 재측정 08:30:20 p12_outside.py r3: 설정 값 차이 0, 시작 뒤 커밋 0, remotes/HEAD 기록 0, FETCH_HEAD
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/changed_outside.md.bak_20261209_self0829, Doc/vm_multi_project/p12/git_same.md.bak_20261209_self0829(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결정 목록에 P12 GATE 관련 결정 3건 기록(D16 S 문구 팩 조정, G8 수동 검수 행 범위, audit.esign 판정 기준) (2026-12-09 08:29)
+- 사용자(2026-12-09 08:29): 개선안 20261209080104_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = .vibe/orch/batches/B20261202_110738xxxxxxxxxxxg1.md:40 '20261209033121_SELF, 20261209033117_SELF 는 결정 D16(3.9.4 S 문구)을 건드림 … _TWO_SCREENS_DECISIONS.md 에 항목, 선택, 근거, 되돌리는 방법을 적어야 함'. Doc/verify/_TWO_SCREENS_DECISIONS.md 에서 'D16' 0건(07:59 Grep). P12 절 663~674줄은 L1~L8 까지만 있음. 이 파일은 지금 세션 3db17d4d 가 고치고 있음
+- 변경: P12 절(663줄~)에 L9 D16 S 문구 팩 조정, L10 G8 수동 검수 행 범위(human 1 선택), L11 audit.esign 판정 기준 3행 추가. 각 행 = 항목, 선택, 근거, 되돌리는 방법. 고치기 직전 다시 읽고 이 3행만 추가. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md.
+- 확인(08:29 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 08:28:31 grep -cE 'L9 |L10 |L11 ' = 0 → 3. doc_style.py 출력 '_TWO_SCREENS_DECISIONS.md | 문장 540 | 위반 5 | 수식어 2 번역투 1 기호 1 소개·맺음 1'. style.csv 위치 L338, L358, L596, L605, L634 로 추가한 3행(L675~L677)은 위반 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261209_self0826(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G8 게이트의 E2E 아닌 미검증 행 분류(수동 검수 행, AS-IS 대조 행, 라벨·메시지 코드 행) (2026-12-09 08:24)
+- 사용자(2026-12-09 08:24): 개선안 20261209080102_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/test.json:14-18 counts.unverifiedNonE2E 100(화면 5/5 실패, 화면마다 'E2E 아닌 미검증 20행' :185). L 은 508(20261209062826_SELF evidence). INV_STOCK verify_ledger.csv E2E 아닌 ERROR 20행 = 93~109줄 'W4 검사기 구현 대상(수동 검수)' 17, 92줄 STATIC+META align_check.py(AS-IS grid 대조) 1, 16·19줄 META '화면 소스에 라벨/메시지 코드 호출 없음' 2. 게이트 규칙 g8_test.js:15, 215 'E2E 아닌 미검증 행 0'. 생성 프로젝트는 AS-IS 가 없음
+- 변경: 전: E2E 아닌 미검증 행은 종류와 상관없이 게이트 실패. 후: 사람 결정(human 1 권장안)대로 수동 검수(W4) 행은 E2E 처럼 사람 범위로 따로 세고(manualRows, 사유 기록), AS-IS 가 없는 생성 프로젝트의 AS-IS 대조 행은 대상 아님 사유를 붙여 따로 셈. 라벨·메시지 코드 2행은 생성 화면 틀(templates.js)이 메시지 코드를 부르지 않는 것인지 확인해 결함이면 followups 로 올리고 게이트에서 빼지 않음. test.json 에 종류별 건수를 남김. 시험 사례 추가(수동 검수 행 = 게이트 제외, 라벨 행 = 게이트 실패). 파일 tools/Harness/generative/g8_test.js. 대상 밖 변경 3개(다른 작업).
+- 확인(08:24 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: selftest 반영 전 ALL PASS 20 → 반영 뒤 ALL PASS 22(2026-12-09 08:22:34). test.json counts.unverifiedNonE2E S 100 → 10, L 508 → 48. 수동 검수 S 85, L 408, AS-IS 대조 대상 아님 S 5, L 52 로 따로 센 칸에 옮겨감(2026-12-09 08:22:55, 08:23:08 KST). flow_test.py 는 권한 차단으로 g8_test.js 단독 실행으로 대신 측정
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g8_test.js.bak_20261209_self0818(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: scale_compare.py audit.esign 점검이 보존 정책 표를 전자서명 근거로 셈 (2026-12-09 08:21)
+- 사용자(2026-12-09 08:21): 개선안 20261209080103_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg2). 근거 = Doc/vm_multi_project/p12/scale_compare.py:206-208 esign = SIGN_ID 칸 또는 SYS_RETENTION_POLICY, TB_ESIGN, TB_RETENTION_POLICY 표. scale_compare.json:299-310 L_actual True 근거 '서명 칸 없음, 보존·서명 표 SYS_RETENTION_POLICY'. 같은 표를 perf.retention(scale_compare.py:246-247, 305 L 기대 True)이 L 에 있어야 한다고 봄. g4_db.js:132-133 보존 정책 = audit E 또는 perf L 이상(20261209033122_SELF)
+- 변경: 전: 보존 정책 표만 있어도 전자서명·보존 정책 켬. 후: 전자서명은 SIGN_ID 칸 또는 TB_ESIGN 으로 판정하고, 보존 정책 표는 이력·감사 등급 E(g4_db.js:124 sign 칸과 같은 조건)일 때만 이 점검 근거로 셈. 파일 Doc/vm_multi_project/p12/scale_compare.py. 대상 밖 변경 1개(다른 작업).
+- 확인(08:21 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 python -u scale_compare.py: 반영 전 mismatch 0, check_mismatch 0 → 반영 뒤 mismatch 0, check_mismatch 0, perf.retention L_actual True 유지. python -u scale_compare.py --selftest: S1~S10 PASS, ALL PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/scale_compare.py.bak_20261209_self0818(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 흐름 G8 시험이 E2E 아닌 미검증 행으로 모든 화면 실패 (2026-12-09 08:16)
+- 사용자(2026-12-09 08:16): 개선안 20261209062826_SELF 승인(VM 자가진단 FU FU|20261209045958_SELF). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/test.json statusText '화면 5/5개 실패: INV_STOCK(E2E 아닌 미검증 20행)…' counts.unverifiedNonE2E 100, L 은 24/24 실패 unverifiedNonE2E 508
+- 변경: 전: 생성 직후 원장 행 대부분이 미검증이라 G8 gate false. 후: G8 이 생성 프로젝트에서 판정할 행을 판정하거나 미검증 기준을 시험 등급에 맞춤(원인 확인 뒤 결정). 파일 tools/Harness/generative/g8_test.js. 대상 밖 변경 1개(다른 작업).
+- 확인(08:16 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 node --check g8_test.js 통과. node g8_test.js --selftest = 'ALL PASS 20'(S19 엔진 범위 미검증 3행 게이트 통과, S20 근거 없는 ERROR 게이트 실패 추가). flow_test.py 반영 전 = S, L G8 failed 종료 코드 1, 어긋남 4 → 반영 뒤 = S, L G8 done 게이트 True 종료 코드 0, 어긋남 0. statusText L: '화면 24개 원장, 판정, CheckList 문서 끝 · E2E 아닌 미검증 0 · 엔진 범위 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: scale_compare audit.esign 점검이 보관 정책 표를 전자서명 근거로 셈 (2026-12-09 08:06)
+- 사용자(2026-12-09 08:06): 개선안 20261209060258_SELF 승인(VM 자가진단 FU FU|20261209033122_SELF). 근거 = Doc/vm_multi_project/p12/scale_compare.py:190 has_tables(['SYS_RETENTION_POLICY','TB_ESIGN','TB_RETENTION_POLICY']) 를 audit.esign 근거로 씀. scale_profiles perfOps.gen.L ops '보관 기간 정리 배치' 에 따라 L 에서 SYS_RETENTION_POLICY 가 생기므로 audit.esign L 실제 True 가 됨
+- 변경: audit.esign = 서명 칸 또는 보존·서명 표 3개 → 서명 칸(SIGN_ID) 또는 TB_ESIGN 만. 파일 Doc/vm_multi_project/p12/scale_compare.py. 대상 밖 변경 1개(다른 작업).
+- 확인(08:06 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: python -u Doc/vm_multi_project/p12/scale_compare.py: 반영 전 '기능 점검 38개 · 불일치 1'(audit.esign L 실제 True) → 반영 뒤 2026-12-09 08:05:56 '기능 점검 38개 · 불일치 0 · 빈 칸 0', '3.9.4 항목 10개 · 일치 10 · 불일치 0 (없음)'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/scale_compare.py.bak_20261209_self0803(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 게이트 3 paths() 모델 설정 키 4개 차이 원인 분류 (2026-12-09 07:02)
+- 사용자(2026-12-09 07:02): 개선안 20261209042908_SELF 승인(VM 자가진단 FU FU|20261208230539_SELF). 근거 = Doc/vm_multi_project/p12/gate3_paths.json diff_keys claudeModel, modelList, claudeModelSet, planModel p11_known false, cause 'P12 원인 확인 필요'. P12 개선안 changed_files 와 대조 안 함
+- 변경: 4키 원인 미분류 → 키를 넣은 개선안과 시각으로 P12 원인, P12 밖 분류. 파일 없음.
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(07:02 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 06:59:56 실행. node -e gate3_paths.json 요약 → p12_cause_diff 0(반영 전 0 → 반영 뒤 0, 개선안 작성 시점 4 는 06:50:58 후속 실행 20261209045959_SELF 가 이미 0 으로 갱신). p12_changed.json files 123 중 출처 3파일 0건. ls 수정 시각 vibe-ctx.js 2026-12-08 08:07:16, model-list.js 08:06:06, package.json 13:40:12. baseline.json git d
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 게이트 1~6 다시 측정 (2026-12-09 06:55)
+- 사용자(2026-12-09 06:55): 개선안 20261209045959_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = REPORT.md:22 게이트 1 은 P12 변경 파일 실패 1(t_wizard_panel.js). REPORT.md:24 게이트 3 은 차이 키 4개 원인 미확인. REPORT.md:113 %TEMP%\p12_gates\run_p12.py. include 반영으로 run_all 대상 파일이 바뀌므로 다시 측정함
+- 변경: 전: 04:12~04:15 측정값. 후: 다시 잰 값과 시각을 기록함. 결과 폴더 밖 변경도 include 반영분 changed_files 를 더해 다시 셈. 실패는 P12 changed_files 에 있으면 (다), 없으면 (가)로 나눠 적음. 파일 Doc/vm_multi_project/p12/gate1_run_all.txt, Doc/vm_multi_project/p12/gate2_selfcheck.txt, Doc/vm_multi_project/p12/gate3_paths.json, Doc/vm_multi_project/p12/gate4_factpack.json, Doc/vm_multi_project/p12/gate5_ledger.json, Doc/vm_multi_project/p12/gate6_assets.json, Doc/vm_multi_project/p12/changed_outside.md. 대상 밖 변경 1개(다른 작업).
+- 확인(06:55 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 06:47:48~06:52:07 run_p12.py 종료 코드 0. 게이트 1: P12 변경 파일 실패 1 → 0, 파일 263/268 FAIL 5 → 264/268 FAIL 4, (다) 0 (가) 4. 게이트 2 pass=True. 게이트 3: P12 원인 미확인(4) → 0, P11 에 없던 키 4. 게이트 4 pass=True P12 원인 0. 게이트 5 pass=True 행 차이 0. 게이트 6 pass=True 미분류 0, 의도한 자산 2. 06:52:20 outside_r2.py: changed_fil
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/gate1_run_all.txt.bak_20261209_self0643, Doc/vm_multi_project/p12/gate2_selfcheck.txt.bak_20261209_self0643, Doc/vm_multi_project/p12/gate3_paths.json.bak_20261209_self0643, Doc/vm_multi_project/p12/gate4_factpack.json.bak_20261209_self0643, Doc/vm_multi_project/p12/gate5_ledger.json.bak_20261209_self0643, Doc/vm_multi_project/p12/gate6_assets.json.bak_20261209_self0643, Doc/vm_multi_project/p12/changed_outside.md.bak_20261209_self0643(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P12 S 시험 흐름 G3 고아 엔터티 PROCESS 해소 뒤 S→L 테이블, 칸, 권한 대조 다시 실행 (2026-12-09 06:43)
+- 사용자(2026-12-09 06:43): 개선안 20261209032438_SELF 승인(VM 자가진단 FU FU|20261208230536_SELF). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail 'G3 게이트 실패 · 엔터티 6개 · 관계 5건 · 고아 엔터티 1건 (PROCESS)'. scale_diff_check.json parts.tables, parts.perm = blocked
+- 변경: S 흐름 G3 실패로 G4, G4A 미실행 → S 흐름 G8 완주, 테이블, 칸, 권한 S→L 예측 대 실제 대조 가능. 파일 Doc/vm_multi_project/p12/scale_diff_check.json. 대상 밖 변경 1개(다른 작업).
+- 확인(06:43 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: 반영 전 scale_diff_check.json(at 2026-12-08T18:24:02Z) parts tables blocked, perm blocked → 반영 뒤(at 2026-12-08T21:41:29Z = 2026-12-09 06:41 KST) verdict match, parts screens/tables/perm match, 예측에만 0, 실제에만 0. node tools/Harness/generative/g3_model.js --selftest = ALL PASS 7(S7 PROCESS 관계 1건, 고아 0건). fl
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/scale_diff_check.json.bak_20261209_self0638(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 등급 S, L 시험 흐름과 3.9.4 표 대조 다시 실행해 산출 json 2개 갱신(G8, audit.esign 은 다른 안 몫) (2026-12-09 06:34)
+- 사용자(2026-12-09 06:34): 개선안 20261209062822_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = repair_20261209045958_SELF.json result.verify_items[0]: 06:25:09 flow_test.py S, L G1~G7 종료 코드 0, G8 1. 06:25:24 scale_compare.py check_mismatch 1(audit.esign), disk_diffs 0. 현재 flow_test.json summary.cases ['P12_MES_S'] 뿐(05:53), scale_compare.json summary check_mismatch 3, mismatch 2, disk_diffs 5(06:13). G8 은 20261209050810_SELF, audit.esign 은 20261209060258_SELF 가 맡음(open_proposals.md:556, 557
+- 변경: 전: flow_test.json 에 P12_MES_S 만 있고 L 결과 없음. scale_compare.json check_mismatch 3, mismatch 2(audit, test), disk_diffs 5. 후: python -u Doc/vm_multi_project/p12/flow_test.py, python -u Doc/vm_multi_project/p12/scale_compare.py 를 다시 실행한 결과로 두 파일 갱신. G8 실패와 audit.esign 불일치는 남아도 이 안의 실패로 보지 않고 실패 단계와 출력을 남김. 파일 Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json.
+- 확인(06:34 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: 06:31:49 반영 전 측정: flow_test.json(05:53 판) cases ['P12_MES_S'], scale_compare.json(06:13 판) mismatch_items ['audit','test'], check_mismatch 3, disk_diffs 5. 06:32:47 flow_test.py 종료 후 cases ['P12_MES_S','P12_MES_L'], S, L 둘 다 G1~G7 done, G8 failed. 06:33:03 scale_compare.py 종료 후 summary {items 10, ma
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/flow_test.json.bak_20261209_self0630, Doc/vm_multi_project/p12/scale_compare.json.bak_20261209_self0630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 참고 저장소 문구 복사 대조 측정(copy_check 미측정 해소) (2026-12-09 06:24)
+- 사용자(2026-12-09 06:24): 개선안 20261209045956_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = Doc/vm_multi_project/p12/copy_check.json:14 status ref_missing, note '참고 파일 없음 ... 미측정'. REPORT.md:103 미해결. 결정 L7(_TWO_SCREENS_DECISIONS.md:673)은 '참고 저장소 문구 대조 검사 1회'를 정함. copy_check.py:13 에 --fetch(gh api, 읽기만, 임시 폴더) 있음. 맡은 대기 개선안 없음(open_proposals.md 검색 0건)
+- 변경: 전: ref_files 0, 판정 미측정. 후: python -u Doc/vm_multi_project/p12/copy_check.py --fetch 로 %TEMP%\vm_p12_smartmes 에 받아 팩 파일 59개와 대조한 결과(matches 건수, fetched_at)를 기록함. 받은 참고 파일은 저장소에 두지 않음. 파일 Doc/vm_multi_project/p12/copy_check.json.
+- 확인(06:24 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 06:23:57 python -u Doc/vm_multi_project/p12/copy_check.py --fetch, 출력 '팩 파일 59개, 참고 파일 11개, 일치 0건, 상태 ok', 종료 0. JSON 확인 결과 status ref_missing → ok, ref_files 0 → 11, matches 0건, fetched_at 2026-12-09T06:23:57
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p12/copy_check.json.bak_20261209_self0621(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 06:21)
+- 사용자(2026-12-09 06:21): 개선안 20261209033124_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/Harness/generative/g8_test.js grep 'grade|scale|대량|동시성|kinds' 0건. 카탈로그 test.gen.L kinds CRUD, 권한, 대량 데이터, 동시성
+- 변경: 등급 무관 시험 → 카탈로그 test.gen 종류별 시험 생성. scale_compare.py test 점검을 g8 결과로 판정하게 바꿈. 파일 tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py.
+- 확인(06:21 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 05:03~05:09. node --check g8_test.js 통과. node g8_test.js --selftest: 반영 전 'ALL PASS 13' → 반영 뒤 'ALL PASS 18'. python -m py_compile scale_compare.py 통과. python -u scale_compare.py --selftest: 반영 전 'ALL PASS'(S1~S8) → 반영 뒤 'ALL PASS'(S1~S10, S9 'PASS S9 등급 L 시험 점검 = g8_test.js planFor 종류(..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g8_test.js.bak_20261209_self0618, Doc/vm_multi_project/p12/scale_compare.py.bak_20261209_self0618(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 S 범위에 마스터-디테일, 실적 입력 복합 화면 포함(3.9.4 S '단일 그리드, 기본 CRUD') (2026-12-09 06:15)
+- 사용자(2026-12-09 06:15): 개선안 20261209033121_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/packs/domain/mes/modules.csv WO_EDIT(master_detail), PRD_INPUT, INV_RECEIPT(result_input) include_S 필수. 카탈로그 screen.gen.S patterns ['단일 그리드 CRUD']
+- 변경: 팩 S 등급 화면 패턴 조정 또는 3.9.4 S 화면 문구를 MES 현장 입력 반영으로 수정(결정 D16 사용자 판단). 파일 tools/packs/domain/mes/modules.csv, Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 2개(다른 작업).
+- 확인(06:15 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: scale_compare.py 반영 전: '3.9.4 항목 10개 · 일치 7 · 불일치 3 (audit, screen, test)', '기능 점검 38개 · 불일치 5', screen/scr.md 와 scr.composite 실제 S=True → 반영 뒤(2026-12-09 06:13:48): '3.9.4 항목 10개 · 일치 8 · 불일치 2 (audit, test)', '기능 점검 38개 · 불일치 3 · 빈 칸 0', S 화면 5개 패턴 ['query_grid'], scr.md S False, scr.composite S F
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/modules.csv.bak_20261209_self0609, Doc/VM_MULTI_PROJECT_PLAN_20261202.md.bak_20261209_self0609(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES S 등급 기준정보 모듈 선택 시 G3 고아 엔터티 PROCESS (2026-12-09 06:08)
+- 사용자(2026-12-09 06:08): 개선안 20261209013439_SELF 승인(VM 자가진단 FU FU|20261208230519_SELF). 근거 = g3_model.run MES S, 모듈 기준정보+작업지시+생산실적 = gate false, orphans PROCESS(엔터티 4개). 같은 모듈 M, L = 통과(7개, 10개)
+- 변경: S 등급에서 PROCESS 의 관계 대상 엔터티가 범위에 없어 고아 → S 범위에서 PROCESS 관계 대상 포함 또는 PROCESS min_grade 조정. 파일 없음.
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(06:08 실행): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과. 개선안 확인: 반영 전(개선안 근거, entities.csv.bak_20261209_self0550 52줄 PROD_RESULT rel_target WORK_ORDER;ITEM) gate false orphans PROCESS → 반영 뒤(현재 entities.csv 52줄 WORK_ORDER;ITEM;PROCESS, 56줄 PROC_CD 추가) S gate true orphans [] · M, L gate true · g3_model --selftest ALL PASS 7 · 2026-12-09 06:06:40
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 L 개인화 저장 표, 보관 정책 표 미생성 (2026-12-09 06:02)
+- 사용자(2026-12-09 06:02): 개선안 20261209033122_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = 카탈로그 screen.gen.L tables TB_USER_GRID_LAYOUT 생성기 참조 0건(grep GRID_LAYOUT generative/*.js = profile.js 문구만). g4_db.js:130 SYS_RETENTION_POLICY 는 audit E 에서만
+- 변경: L 에 TB_USER_GRID_LAYOUT 없음, 보관 정책 없음 → perf L 이상 보관 정책 표, screen L 이상 개인화 표 생성. 파일 tools/Harness/generative/g4_db.js. 대상 밖 변경 2개(다른 작업).
+- 확인(06:02 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 06:02. node --check g4_db.js = CHECK_OK. node g4_db.js --selftest = 'ALL PASS 6'. scale_compare.py 반영 전 → 반영 뒤 = 불일치 6 → 5, scr.personal L False → True, perf.retention L False → True. 새 불일치 1건 'audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True'. 원인은 scale_compare.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g4_db.js.bak_20261209_self0559(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 S 등급 공정(PROCESS) 고아 엔터티 해소 (2026-12-09 06:01)
+- 사용자(2026-12-09 06:01): 개선안 20261209012340_SELF 승인(VM 자가진단 FU FU|20261208230518_SELF). 근거 = tools/packs/domain/mes/modules.csv MD_PROCESS include_S 필수, entities.csv 에서 PROCESS 를 rel_target 으로 쓰는 엔터티 WORK_CENTER(M), ROUTING(L)뿐. g3_model.build MES S(기준정보, 작업지시, 생산실적, 재고) 결과 orphans = PROCESS
+- 변경: MES S 모델 고아 PROCESS 1건(G3 게이트 실패) → S 등급 엔터티(예: PROD_RESULT 또는 WORK_ORDER)에 PROCESS 관계 추가 또는 MD_PROCESS S 등급 선택으로 변경 → 고아 0. 파일 없음.
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(06:01 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 06:01:07 실행. node -e g3_model.build MES S: orphans 0 (반영 전 값은 이미 반영되어 있어 미측정, 개선안 기재값 1건 → 반영 뒤 0건). node tools/Harness/generative/g3_model.js --selftest: ALL PASS 7, S7 'MES S 기준정보 포함 = PROCESS 관계 1건, 고아 0건' PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단(시험 ㉔ 막힘 표본 교체 포함) (2026-12-09 05:54)
+- 사용자(2026-12-09 05:54): 개선안 20261209053332_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. 앞 반영(20261209033115_SELF) 게이트 newBad 'S2 t_gen_flow.js FAIL ㉔ G3 게이트 미통과 = 막힘'. t_gen_flow.js:177, 210-215 가 MES S + 기준정보 고아 PROCESS 를 막힘 표본으로 씀. g3b_tobe.js:132 는 팩 읽기(149줄) 전에 model.gate 로 blocked 판정하므로 TST 표본 팩(t_gen_flow.js:125-137, 고아 C)으로 막힘 시험 가능 (반영 실패한 20261209033115_SELF 를 고친 안 · 원인 tools/VibeManager/test/t_gen_flow.j
+- 변경: entities.csv: PROD_RESULT 행 rel_target 에 PROCESS 추가, PROC_CD 속성(ref, 필수 N, 등급 S) 추가 → MES S 기준정보 포함 범위 고아 0. g3_model.js: 자기 시험 S7(MES S 기본 범위 PROCESS 관계 1건, 고아 0) 추가. t_gen_flow.js: ㉔ 막힘 표본을 MES S + mesMods 에서 TST 표본 팩 프로젝트(Object.assign({}, tst, { modules: ['시험'], testMode: true }), runG3(dB, ['--packs', packs]))로 바꿈. 177줄 주석의 '기준정보 포함 시 고아 PROCESS' 문구 삭제. MES S + mesMods 시험 모드 = G3 통과, G3B 자동 확정 시험 1건 추가. 파일 tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js, tools/VibeManager/test/t_gen_flow.js. 대상 밖 변경 5개(다른 작업).
+- 확인(05:54 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.4초) · 6.9초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 실행. node --check g3_model.js, t_gen_flow.js 통과(처음 t_gen_flow.js 에서 'dS' 이름 중복 구문 오류, dMS 로 바꾼 뒤 통과). t_gen_flow.js 반영 전 ALL PASS 72 → 반영 뒤 ALL PASS 73. g3_model.js --selftest 반영 전 ALL PASS 6 → 반영 뒤 ALL PASS 7(S7 통과). flow_test.py --only S 반영 전 G3 failed → 반영 뒤 G3 done, G3B done, G4~G7 don
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/entities.csv.bak_20261209_self0550, tools/Harness/generative/g3_model.js.bak_20261209_self0550, tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0550(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: t_wizard_panel.js 4-0 필요 기능 시험 실패(P12 항목 35 뒤) (2026-12-09 05:53)
+- 사용자(2026-12-09 05:53): 개선안 20261209042906_SELF 승인(VM 자가진단 FU FU|20261208230539_SELF). 근거 = Doc/vm_multi_project/p12/gate1_run_all.txt 'FAIL t_wizard_panel.js PASS 85 FAIL 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28'. %TEMP%/p12_gates/work/g1.json p12_change true, 수정 2026-12-09 01:16:08
+- 변경: 도메인 팩 SCM 모듈 목록 읽기 뒤 4-0 기대값 불일치 → 원인 확인 뒤 시험 기대값 또는 마법사 코드 정정. 파일 tools/VibeManager/test/t_wizard_panel.js. 대상 밖 변경 7개(다른 작업).
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(05:53 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 2개 통과(0.6초), 문장 규칙 위반 0 · 1.2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 node tools/VibeManager/test/t_wizard_panel.js 반영 전 PASS 87, FAIL 1(4-0), 'SOME FAIL' → 반영 뒤 PASS 88, FAIL 0, 'ALL PASS'. node --check t_wizard_panel.js 출력 없음, 종료 0. python tools/Docs/doc_style.py tools/VibeManager/vm-wizard-panel.js --quiet 결과 'vm-wizard-panel.js | 문장 61 | 위반 0 |'(반영 전 0 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_wizard_panel.js.bak_20261209_self0550(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 L 파일 연동 표(TB_IF_FILE_LOG) 미생성 (2026-12-09 05:53)
+- 사용자(2026-12-09 05:53): 개선안 20261209042910_SELF 승인(VM 자가진단 FU FU|20261208230539_SELF). 근거 = Doc/vm_multi_project/p12/scale_compare.json mismatches if.file 기대 S false L true, 실제 L false. scale_profiles interface.gen.M TB_IF_FILE_LOG
+- 변경: L DB 설계에 파일 연동 표 없음 → M 이상 등급에서 TB_IF_FILE_LOG 생성. 파일 tools/Harness/generative/g4_db.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(05:53 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 반영 전 scale_compare.py: mismatches 7(if.file 1, L 실제 '파일 연동 표 없음') → 반영 뒤 05:52:40: mismatches 6(scr.md, scr.composite, scr.personal, perf.retention, test.auth, test.bulk), if.file 0, L_evidence '파일 연동 표 TB_IF_FILE_LOG'. node --check g4_db.js SYNTAX_OK. node g4_db.js --selftest ALL PASS 6
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g4_db.js.bak_20261209_self0550(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사가 AI 생성 프로젝트 입력 5개를 project.json 에 쓰지 않음 (2026-12-09 05:49)
+- 사용자(2026-12-09 05:49): 개선안 20261209030110_SELF 승인(VM 자가진단 FU FU|20261208230533_SELF). 근거 = tools/VibeManager/vm-project-create.js:51 generative 이면 domain, scale, tenancy 만 씀. tools/VibeManager/vm-wizard-panel.js:251 planInput 도 3개만 넘김. tools/Harness/generative/g1_interview.js:13~22 QUESTIONS 8개, 36~50 check 빈 입력이면 게이트 실패
+- 변경: 마법사 생성 project.json generative 칸 없음 → GENERATIVE_INPUTS 8개(industry, modules, langCurrency, regulation, tobeTech 포함)를 generative 칸에 씀. 파일 tools/VibeManager/vm-project-create.js, tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/test/t_project_create.js, tools/VibeManager/test/t_wizard_panel.js.
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(05:49 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6917, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-09 05:07:00(반영 전) → 05:07:52(반영 뒤). node --check 4파일 SYNTAX_OK. g1: exit=1, empty 5 → exit=0, empty 0, bad 0. t_project_create.js: 'ALL PASS 51' → 'ALL PASS 54'(C5-1, C5-2, C5-3 PASS). t_wizard_panel.js: PASS 85 FAIL 1 → PASS 87 FAIL 1, 남은 FAIL 은 반영 전부터 있던 '4-0 필요 기능 = 기능 전체 체크박스...'. 추가 PAS
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-project-create.js.bak_20261209_self0542, tools/VibeManager/vm-wizard-panel.js.bak_20261209_self0542, tools/VibeManager/test/t_project_create.js.bak_20261209_self0542, tools/VibeManager/test/t_wizard_panel.js.bak_20261209_self0542(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 L API 연동 산출물 없음(3.9.4 L '+ API 연동, 배치') (2026-12-09 05:48)
+- 사용자(2026-12-09 05:48): 개선안 20261209033119_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = g4_db.js, g4_auth.js 에 연동 표 없음. 카탈로그 interface.gen.L TB_IF_MASTER, TB_IF_LOG, TB_BATCH_JOB, TB_BATCH_LOG 미생성. G3B needs 에 api 없음
+- 변경: L 연동 표 0개 → 카탈로그 gen.L 표 생성, 필요 기능 api 추가. 파일 tools/Harness/generative/g4_db.js, tools/Harness/generative/g3b_tobe.js. 대상 밖 변경 5개(다른 작업).
+- 확인(05:48 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:46:20 → 05:47:28 scale_compare.py interface 점검 3(if.api) L false → true. node --check g4_db.js, g3b_tobe.js SYNTAX_OK. g4_db.js --selftest 'ALL PASS 6'(S6 인터페이스 L 이상 표 4개, S 없음, 게이트 통과). g3b_tobe.js --selftest 'ALL PASS 6'(S6 L 이상 API 연동 필수). scale_diff.js --selftest 'ALL PASS 5'. scal
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g4_db.js.bak_20261209_self0542, tools/Harness/generative/g3b_tobe.js.bak_20261209_self0542(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:41)
+- 사용자(2026-12-09 05:41): 개선안 20261209033117_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/packs/domain/mes/ui_patterns/query_grid.json, plan_edit.json excel_up min_grade M. scale_compare.json interface 점검 1 S 실제 false
+- 변경: excel_up min_grade M → S, 또는 3.9.4 S 문구 수정(결정 D16). 파일 tools/packs/domain/mes/ui_patterns/query_grid.json.
+- 확인(05:41 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/ui_patterns/query_grid.json.bak_20261209_self0538(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:28)
+- 사용자(2026-12-09 05:28): 개선안 20261209045955_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = tools/Harness/generative/g3b_tobe.js:124 시험 모드는 'rec' 권장안을 자동 확정함. Doc/verify/_TWO_SCREENS_DECISIONS.md:674 결정 L8 은 시험 TO-BE 기술을 지금 있는 팩 조합으로 고정함. Doc/vm_multi_project/p12/flow_test.py:7 은 'L8 ... wijmo-flexgrid' 고정을 전제로 함. REPORT.md:46 등급 L 의 G3B 확정 구성은 'NSCM+tanstack-table-v8+...'이고 G7 에서 화면 24개 중 0개 생성(REPORT.md:44). 20261209042905_SELF(tanstack 틀 추가)와는 원인이 다름
+- 변경: 전: --test 에서 권장안을 그대로 자동 확정함. 후: --test 이고 project.json packs 에 TO-BE 팩이 정해져 있으면 그 팩과 같은 안을 확정함. 같은 안이 없으면 packs 값으로 확정안을 만들고 statusText 에 '시험 모드: 결정 L8 고정 구성'을 적음. 실프로젝트(--test 없음)의 승인 대기 동작은 그대로임. 파일 tools/Harness/generative/g3b_tobe.js.
+- 확인(05:28 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g3b_tobe.js.bak_20261209_self0525(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 05:25)
+- 사용자(2026-12-09 05:25): 개선안 20261209033124_SELF 되돌리기 실행.
+- 복원: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:25)
+- 사용자(2026-12-09 05:25): 개선안 20261209033117_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/ui_patterns/query_grid.json. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (2026-12-09 05:25)
+- 사용자(2026-12-09 05:25): 개선안 20261209033115_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:25)
+- 사용자(2026-12-09 05:25): 개선안 20261209045955_SELF 되돌리기 실행.
+- 복원: tools/Harness/generative/g3b_tobe.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 05:22)
+- 사용자(2026-12-09 05:22): 개선안 20261209033124_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/Harness/generative/g8_test.js grep 'grade|scale|대량|동시성|kinds' 0건. 카탈로그 test.gen.L kinds CRUD, 권한, 대량 데이터, 동시성
+- 변경: 등급 무관 시험 → 카탈로그 test.gen 종류별 시험 생성. scale_compare.py test 점검을 g8 결과로 판정하게 바꿈. 파일 tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py.
+- 확인(05:22 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:03~05:09. node --check g8_test.js 통과. node g8_test.js --selftest: 반영 전 'ALL PASS 13' → 반영 뒤 'ALL PASS 18'. python -m py_compile scale_compare.py 통과. python -u scale_compare.py --selftest: 반영 전 'ALL PASS'(S1~S8) → 반영 뒤 'ALL PASS'(S1~S10, S9 'PASS S9 등급 L 시험 점검 = g8_test.js planFor 종류(..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g8_test.js.bak_20261209_self0522, Doc/vm_multi_project/p12/scale_compare.py.bak_20261209_self0522(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:22)
+- 사용자(2026-12-09 05:22): 개선안 20261209033117_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/packs/domain/mes/ui_patterns/query_grid.json, plan_edit.json excel_up min_grade M. scale_compare.json interface 점검 1 S 실제 false
+- 변경: excel_up min_grade M → S, 또는 3.9.4 S 문구 수정(결정 D16). 파일 tools/packs/domain/mes/ui_patterns/query_grid.json. 대상 밖 변경 2개(다른 작업).
+- 확인(05:22 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/ui_patterns/query_grid.json.bak_20261209_self0522(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (2026-12-09 05:22)
+- 사용자(2026-12-09 05:22): 개선안 20261209033115_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. scale_compare.json source.S.g3_orphans ['PROCESS']
+- 변경: S 범위(MD_PROCESS 포함)에서 PROCESS 관계 0건 → 관계 1건 이상 또는 독립 마스터 허용 규칙. 파일 tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js.
+- 확인(05:22 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:0x. node --check g3_model.js 통과. node g3_model.js --selftest: 'ALL PASS 7', 'PASS S7 MES S 기본 범위 PROCESS 관계 1건, 고아 0건'. flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행). 출력 .vibe/orch/ft_before_g3.txt, ft_after_g3_2.tx
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/entities.csv.bak_20261209_self0520, tools/Harness/generative/g3_model.js.bak_20261209_self0520(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:22)
+- 사용자(2026-12-09 05:22): 개선안 20261209045955_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = tools/Harness/generative/g3b_tobe.js:124 시험 모드는 'rec' 권장안을 자동 확정함. Doc/verify/_TWO_SCREENS_DECISIONS.md:674 결정 L8 은 시험 TO-BE 기술을 지금 있는 팩 조합으로 고정함. Doc/vm_multi_project/p12/flow_test.py:7 은 'L8 ... wijmo-flexgrid' 고정을 전제로 함. REPORT.md:46 등급 L 의 G3B 확정 구성은 'NSCM+tanstack-table-v8+...'이고 G7 에서 화면 24개 중 0개 생성(REPORT.md:44). 20261209042905_SELF(tanstack 틀 추가)와는 원인이 다름
+- 변경: 전: --test 에서 권장안을 그대로 자동 확정함. 후: --test 이고 project.json packs 에 TO-BE 팩이 정해져 있으면 그 팩과 같은 안을 확정함. 같은 안이 없으면 packs 값으로 확정안을 만들고 statusText 에 '시험 모드: 결정 L8 고정 구성'을 적음. 실프로젝트(--test 없음)의 승인 대기 동작은 그대로임. 파일 tools/Harness/generative/g3b_tobe.js. 대상 밖 변경 2개(다른 작업).
+- 확인(05:22 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g3b_tobe.js.bak_20261209_self0520(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 05:17)
+- 사용자(2026-12-09 05:17): 개선안 20261209033124_SELF 되돌리기 실행.
+- 복원: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:17)
+- 사용자(2026-12-09 05:17): 개선안 20261209033117_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/ui_patterns/query_grid.json. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (2026-12-09 05:17)
+- 사용자(2026-12-09 05:17): 개선안 20261209033115_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:17)
+- 사용자(2026-12-09 05:17): 개선안 20261209045955_SELF 되돌리기 실행.
+- 복원: tools/Harness/generative/g3b_tobe.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 05:15)
+- 사용자(2026-12-09 05:15): 개선안 20261209033124_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/Harness/generative/g8_test.js grep 'grade|scale|대량|동시성|kinds' 0건. 카탈로그 test.gen.L kinds CRUD, 권한, 대량 데이터, 동시성
+- 변경: 등급 무관 시험 → 카탈로그 test.gen 종류별 시험 생성. scale_compare.py test 점검을 g8 결과로 판정하게 바꿈. 파일 tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py.
+- 확인(05:15 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:03~05:09. node --check g8_test.js 통과. node g8_test.js --selftest: 반영 전 'ALL PASS 13' → 반영 뒤 'ALL PASS 18'. python -m py_compile scale_compare.py 통과. python -u scale_compare.py --selftest: 반영 전 'ALL PASS'(S1~S8) → 반영 뒤 'ALL PASS'(S1~S10, S9 'PASS S9 등급 L 시험 점검 = g8_test.js planFor 종류(..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g8_test.js.bak_20261209_self0514, Doc/vm_multi_project/p12/scale_compare.py.bak_20261209_self0514(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:15)
+- 사용자(2026-12-09 05:15): 개선안 20261209033117_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/packs/domain/mes/ui_patterns/query_grid.json, plan_edit.json excel_up min_grade M. scale_compare.json interface 점검 1 S 실제 false
+- 변경: excel_up min_grade M → S, 또는 3.9.4 S 문구 수정(결정 D16). 파일 tools/packs/domain/mes/ui_patterns/query_grid.json. 대상 밖 변경 2개(다른 작업).
+- 확인(05:15 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/ui_patterns/query_grid.json.bak_20261209_self0514(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (2026-12-09 05:14)
+- 사용자(2026-12-09 05:14): 개선안 20261209033115_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. scale_compare.json source.S.g3_orphans ['PROCESS']
+- 변경: S 범위(MD_PROCESS 포함)에서 PROCESS 관계 0건 → 관계 1건 이상 또는 독립 마스터 허용 규칙. 파일 tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js.
+- 확인(05:14 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:0x. node --check g3_model.js 통과. node g3_model.js --selftest: 'ALL PASS 7', 'PASS S7 MES S 기본 범위 PROCESS 관계 1건, 고아 0건'. flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행). 출력 .vibe/orch/ft_before_g3.txt, ft_after_g3_2.tx
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/entities.csv.bak_20261209_self0512, tools/Harness/generative/g3_model.js.bak_20261209_self0512(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:14)
+- 사용자(2026-12-09 05:14): 개선안 20261209045955_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = tools/Harness/generative/g3b_tobe.js:124 시험 모드는 'rec' 권장안을 자동 확정함. Doc/verify/_TWO_SCREENS_DECISIONS.md:674 결정 L8 은 시험 TO-BE 기술을 지금 있는 팩 조합으로 고정함. Doc/vm_multi_project/p12/flow_test.py:7 은 'L8 ... wijmo-flexgrid' 고정을 전제로 함. REPORT.md:46 등급 L 의 G3B 확정 구성은 'NSCM+tanstack-table-v8+...'이고 G7 에서 화면 24개 중 0개 생성(REPORT.md:44). 20261209042905_SELF(tanstack 틀 추가)와는 원인이 다름
+- 변경: 전: --test 에서 권장안을 그대로 자동 확정함. 후: --test 이고 project.json packs 에 TO-BE 팩이 정해져 있으면 그 팩과 같은 안을 확정함. 같은 안이 없으면 packs 값으로 확정안을 만들고 statusText 에 '시험 모드: 결정 L8 고정 구성'을 적음. 실프로젝트(--test 없음)의 승인 대기 동작은 그대로임. 파일 tools/Harness/generative/g3b_tobe.js. 대상 밖 변경 2개(다른 작업).
+- 확인(05:14 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g3b_tobe.js.bak_20261209_self0512(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 05:11)
+- 사용자(2026-12-09 05:11): 개선안 20261209033124_SELF 되돌리기 실행.
+- 복원: tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (2026-12-09 05:11)
+- 사용자(2026-12-09 05:11): 개선안 20261209033115_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:11)
+- 사용자(2026-12-09 05:11): 개선안 20261209045955_SELF 되돌리기 실행.
+- 복원: tools/Harness/generative/g3b_tobe.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:11)
+- 사용자(2026-12-09 05:11): 개선안 20261209033117_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/ui_patterns/query_grid.json. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성') (2026-12-09 05:09)
+- 사용자(2026-12-09 05:09): 개선안 20261209033124_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/Harness/generative/g8_test.js grep 'grade|scale|대량|동시성|kinds' 0건. 카탈로그 test.gen.L kinds CRUD, 권한, 대량 데이터, 동시성
+- 변경: 등급 무관 시험 → 카탈로그 test.gen 종류별 시험 생성. scale_compare.py test 점검을 g8 결과로 판정하게 바꿈. 파일 tools/Harness/generative/g8_test.js, Doc/vm_multi_project/p12/scale_compare.py. 대상 밖 변경 11개(다른 작업).
+- 확인(05:09 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:03~05:09. node --check g8_test.js 통과. node g8_test.js --selftest: 반영 전 'ALL PASS 13' → 반영 뒤 'ALL PASS 18'. python -m py_compile scale_compare.py 통과. python -u scale_compare.py --selftest: 반영 전 'ALL PASS'(S1~S8) → 반영 뒤 'ALL PASS'(S1~S10, S9 'PASS S9 등급 L 시험 점검 = g8_test.js planFor 종류(..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g8_test.js.bak_20261209_self0503, Doc/vm_multi_project/p12/scale_compare.py.bak_20261209_self0503(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단 (2026-12-09 05:08)
+- 사용자(2026-12-09 05:08): 개선안 20261209033115_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = %TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. scale_compare.json source.S.g3_orphans ['PROCESS']
+- 변경: S 범위(MD_PROCESS 포함)에서 PROCESS 관계 0건 → 관계 1건 이상 또는 독립 마스터 허용 규칙. 파일 tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js. 대상 밖 변경 10개(다른 작업).
+- 확인(05:08 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:0x. node --check g3_model.js 통과. node g3_model.js --selftest: 'ALL PASS 7', 'PASS S7 MES S 기본 범위 PROCESS 관계 1건, 고아 0건'. flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행). 출력 .vibe/orch/ft_before_g3.txt, ft_after_g3_2.tx
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/entities.csv.bak_20261209_self0503, tools/Harness/generative/g3_model.js.bak_20261209_self0503(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름 (2026-12-09 05:07)
+- 사용자(2026-12-09 05:07): 개선안 20261209045955_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxxg1). 근거 = tools/Harness/generative/g3b_tobe.js:124 시험 모드는 'rec' 권장안을 자동 확정함. Doc/verify/_TWO_SCREENS_DECISIONS.md:674 결정 L8 은 시험 TO-BE 기술을 지금 있는 팩 조합으로 고정함. Doc/vm_multi_project/p12/flow_test.py:7 은 'L8 ... wijmo-flexgrid' 고정을 전제로 함. REPORT.md:46 등급 L 의 G3B 확정 구성은 'NSCM+tanstack-table-v8+...'이고 G7 에서 화면 24개 중 0개 생성(REPORT.md:44). 20261209042905_SELF(tanstack 틀 추가)와는 원인이 다름
+- 변경: 전: --test 에서 권장안을 그대로 자동 확정함. 후: --test 이고 project.json packs 에 TO-BE 팩이 정해져 있으면 그 팩과 같은 안을 확정함. 같은 안이 없으면 packs 값으로 확정안을 만들고 statusText 에 '시험 모드: 결정 L8 고정 구성'을 적음. 실프로젝트(--test 없음)의 승인 대기 동작은 그대로임. 파일 tools/Harness/generative/g3b_tobe.js. 대상 밖 변경 11개(다른 작업).
+- 확인(05:07 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/generative/g3b_tobe.js.bak_20261209_self0503(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드') (2026-12-09 05:06)
+- 사용자(2026-12-09 05:06): 개선안 20261209033117_SELF 승인(VM 자가진단 FU FU|20261208230535_SELF). 근거 = tools/packs/domain/mes/ui_patterns/query_grid.json, plan_edit.json excel_up min_grade M. scale_compare.json interface 점검 1 S 실제 false
+- 변경: excel_up min_grade M → S, 또는 3.9.4 S 문구 수정(결정 D16). 파일 tools/packs/domain/mes/ui_patterns/query_grid.json. 대상 밖 변경 2개(다른 작업).
+- 확인(05:06 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/mes/ui_patterns/query_grid.json.bak_20261209_self0503(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md, 문장 규칙 검사, GATE_PASS 판정 (2026-12-09 04:29)
+- 사용자(2026-12-09 04:29): 개선안 20261208230539_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 요청 마무리 조건. 문장 규칙 검사 출력 위치 지시 '--out Doc/vm_multi_project/p12/_doc_style'
+- 변경: 없음 → 완료 조건, 게이트 1~6 값·시각·출처, 게이트 7 '사용자 확인 대기', 미해결, 걸린 시간. 전부 통과한 때만 GATE_PASS(시각 1줄), 아니면 human 에 실패 항목. 파일 Doc/vm_multi_project/p12/REPORT.md.
+- 확인(04:29 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전: REPORT.md 없음(미측정) → 반영 뒤: doc_style.py 문장 87 위반 0 (2026-12-09 04:28). _doc_style 폴더는 doc_style.py:685 가 위반·제외 행 있을 때만 쓰므로 위반 0 이라 생성 안 됨. GATE_PASS 는 판정 미통과라 만들지 않음(ls 결과 없음)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 게이트 1~6 측정(앞쪽 실행 1번, 끝난 뒤 결과 JSON) (2026-12-09 04:19)
+- 사용자(2026-12-09 04:19): 개선안 20261209040258_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 플랜 4.3(443~450줄). P11 측정 파일 Doc/vm_multi_project/p11/gate1_run_all.txt ~ gate6_assets.json. 앞 반영(20261208230538_SELF)이 만든 %TEMP%/p12_gates/run_p12.py, p12_gates.py, p12_gate6.py, p12_changed.json 있음(04:00~04:01 작성). 앞 반영은 백그라운드로 실행한 뒤 턴을 끝내 측정이 04:01:06 게이트 1 시작에서 끊김. P11 같은 측정 소요 222초 (반영 실패한 20261208230538_SELF 를 고친 안 · 원인 반영 세션이 %TEMP%/p12_gates/run_p12.py 를 백그라운드로 띄우고 결과 JSON 없이 턴을 끝냄(.vibe/lo
+- 변경: 없음 → 6개 gate 파일(게이트별 값, 시각, P11 대비 차이, P12 원인 분류). 실행 방법: %TEMP%/p12_gates 의 스크립트를 py_compile 로 확인하고, 'python -u %TEMP%/p12_gates/run_p12.py' 를 Bash 앞쪽 실행 1번(timeout 600000)으로 돌림. run_in_background, Monitor, tail -F 는 쓰지 않음. 출력은 gates.log, g6.log 로 받음. 실행이 끝나고 6개 파일을 확인한 뒤 결과 JSON 을 내고 턴을 끝냄. 실행 전 확인(Win32_Process 에서 CheckList 실행 0건)은 run_p12.py 가 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(04:19 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: py_compile run_p12.py, p12_gates.py, p12_gate6.py: COMPILE_OK. 1회차 python -u run_p12.py 04:07:42~04:12:05 rc 0/0, gate1 집계 '파일 0/0 PASS None'(run_all.js 마지막 줄이 RESULT_FILE 로 바뀌어 p4_bundle.gate1_result_json 이 못 읽음). p12_gates.py g1 에 RESULT_FILE 읽기 분기 추가 후 py_compile OK. 2회차 04:12:41~04:15:29 'p12_ga
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경, Git 동작 차이 측정 (2026-12-09 03:56)
+- 사용자(2026-12-09 03:56): 개선안 20261208230537_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 요청 '결과 폴더 밖 변경 판정'과 Git 계정 규칙 ②③④. P11 방식 p11/changed_outside.md, git_same.md
+- 변경: 없음 → 개선안 changed_files 합 대 git 변경 대조, 제외 목록(다른 세션, .vibe/orch, user_checks, user_rules, 검사 부산물) 따로. .git/config, NSCM project.json git sha256, 커밋·push·fetch 0, 시험 프로젝트 Git 설정 없음 → Git 작업 0. 파일 Doc/vm_multi_project/p12/changed_outside.md, Doc/vm_multi_project/p12/git_same.md.
+- 확인(03:56 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: 2026-12-09 03:52:13(반영 전) → 03:54:32(반영 뒤) p12_outside.py: status 47,780→47,782줄, 시작 뒤 1,107→1,109(self 2 증가, 나머지 묶음 변화 0), applied 108 vs changed 108 diff []. p12_who.py after: 5개 설정 파일 'diff {}', 'project.json git same True', 'commits 0', 'git_write sessions {}', 'logs total 56 missing 0', test_pr
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: S, L 결과 DB·권한·화면 차이 대 3.9.4 표 대조표와 TO-BE 제안 차이(대조표 생성까지, 불일치 해소는 별도 안) (2026-12-09 03:47)
+- 사용자(2026-12-09 03:47): 개선안 20261209033114_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = repair_20261208230535_SELF.json result.verify_items n1, verify_result 03:25:58 출력. 완료 조건 '두 프로젝트의 DB·권한·화면 차이가 3.9.4 표와 맞음' 을 판정할 대조표가 없음. 대조 결과 불일치 4건(interface, screen, perf, test)은 생성기, 팩 결함이라 heldFollowups 6건으로 따로 등록됨 (반영 실패한 20261208230535_SELF 를 고친 안 · 원인 반영 결과 verify_items n1(2026-12-09 03:25:58) 'python -u Doc/vm_multi_project/p12/scale_compare.py' exit 1, '3.9.4 항목 10개 · 일치 6 · 불일치 4 (int
+- 변경: 대조표 없음 → 3.9.4 항목 10종(조직 키 칸, 권한 테이블, 결재, 감사, 다국어, 번호 체계, 인터페이스, 화면 패턴, 인덱스, 시험)마다 기능 점검별 S 기대, L 기대, S 실제, L 실제, 일치, 근거 문구(why) 칸과 S, L TO-BE 권장안, 필요 기능 충족표 차이. 실제 값은 생성 모듈을 파일 쓰기 없이 불러 만들고 디스크 산출물이 있는 단계는 산출물과 대조. 불일치는 mismatches 목록과 원인 파일로 남기고 종료 코드 0, --strict 일 때만 불일치 있으면 1. 파일 Doc/vm_multi_project/p12/scale_compare.py. 대상 밖 변경 1개(다른 작업).
+- 확인(03:47 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전: Doc/vm_multi_project/p12 에 scale_compare.* 없음(ls, 03:3x). 반영 뒤: 03:44:34 --selftest ALL PASS(S1~S8) · 03:44:36 본 실행 exit 0, 항목 10, 일치 6, 불일치 4(interface, screen, perf, test), 점검 38개 중 불일치 9(if.excel S, if.file L, if.api L, scr.md S, scr.composite S, scr.personal L, perf.retention L, test.auth 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 변경 차이 원장 예측 대 실제 차이 대조 (2026-12-09 03:24)
+- 사용자(2026-12-09 03:24): 개선안 20261208230536_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.4 267줄 차이 원장. 실제 S, L 결과로 맞는지 확인할 수 있음
+- 변경: 없음 → scale_diff.js S→L 예측 테이블·칸·화면·권한 목록과 두 시험 결과 실제 차이 목록 대조. 파일 없음. 대상 밖 변경 9개(다른 작업).
+- 확인(03:24 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 대상 파일 없음(ls, 2026-12-09 03:23:06). 반영 뒤: node C:/Users/LG/AppData/Local/Temp/vmo_scale_diff_check/check.js 출력 {"verdict":"blocked","parts":{"screens":"match","tables":"blocked","perm":"blocked"},"predOnly":{"screens":0,"tables":null,"perm":null},"actOnly":{"screens":0,"tables":null,"perm":null
+- 미확인: 반영 뒤 확인 1건: 예측에만 있는 것 0, 실제에만 있는 것 0.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 시험 실행 MES 등급 S, L G1~G8 결과 기록(실행은 앞에서 기다림, 기대값은 측정값) (2026-12-09 03:19)
+- 사용자(2026-12-09 03:19): 개선안 20261209031104_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 완료 조건 506줄. 요청 '사람 확정 지점은 시험용 자동 확정으로 표시'. 앞 반영 20261208230534_SELF 실패 기록: .vibe/logs/2026-12-09T03-08-29_20261208230534SELF_claude_orch.log 88줄(run_in_background), 94줄(결과 JSON 없이 턴 끝), 117줄(exit 1), tools/VibeManager/orch-agent.js:370-374(결과 줄 뒤 15초에 끊음). 03:09 측정 S G3 failed, L G7 failed, 어긋남 21, NSCM 쓰기 0 (반영 실패한 20261208230534_SELF 를 고친 안 · 원인 1) 반영 세션이 03:09:02 flow_test.py 실행을 백그라운드로 넘기고(반영 
+- 변경: flow_test.json 없음 → python -u Doc/vm_multi_project/p12/flow_test.py 를 앞에서 실행(run_in_background 쓰지 않음, timeout 120000, 03:09 실측 3.3초)해 결과 파일을 남김. 두 프로젝트(P12_MES_S, P12_MES_L) 단계 10개(G1~G8, G3B, G4A) 상태, 자동 확정 지점(S [1], L [1~5]), 범위 화면 수(S 8, L 24), 실패 단계 목록, NSCM 쓰기 목록을 기록함. 스크립트 종료 코드 1은 어긋남이 있다는 표시이며 반영 실패로 보지 않음. flow_test.py 와 생성기는 고치지 않음. 파일 없음. 대상 밖 변경 9개(다른 작업).
+- 확인(03:19 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전(03:16:51) flow_test.json 없음, FileNotFoundError. python -u Doc/vm_multi_project/p12/flow_test.py 앞에서 실행(run_in_background 없음, timeout 120000), 출력 '어긋남 21 · NSCM 쓰기 0 · 3.9초 · 결과 → Doc/vm_multi_project/p12/flow_test.json', 종료 코드 1(어긋남 표시). 반영 뒤(03:17:09) verify 출력 ['P12_MES_S', 'P12_MES_L'] 0 {'P
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 영역 표에 생성 흐름 영역(승인 대기 정체, 게이트 실패) (2026-12-09 03:04)
+- 사용자(2026-12-09 03:04): 개선안 20261208230532_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = P11 이 같은 방식으로 SPECGAP, SPECOPEN, SPECNOSRC 3행 kinds greenfield 추가(p11/REPORT.md:54). orch-sessionwork.js:49 kindOk
+- 변경: 생성형 영역 0 → GENWAIT(승인 대기 정체), GENGATE(단계 게이트 실패) 2행 kinds generative와 진단 지시. 파일 tools/Harness/rules/vmo_work_areas.csv, tools/Harness/prompts/vmo_work_genflow.md. 대상 밖 변경 1개(다른 작업).
+- 확인(03:04 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-09 02:58~02:59. (1) 켜지는 행 수: conversion 29 → 29, 영역 목록 같음. (2) python csv.DictReader 34행, 모든 행 10열, path_regex 컴파일 오류 0. (3) python -u tools/Harness/verify/session_work_scan.py --selftest: 첫 실행 SOME FAIL 'FAIL 맡은 시각: 실제 영역 목록의 since 는 형식이 맞고 covered 행에만 있음'(이번에 넣은 since 칸 원인) → since 비운 뒤 AL
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/vmo_work_areas.csv.bak_20261209_self0254(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VM 메뉴·단계에 생성 흐름 작업 연결 (2026-12-09 03:04)
+- 사용자(2026-12-09 03:04): 개선안 20261208230531_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 플랜 5.3(471~475줄). extension.js:125~126 신규 종류 작업 분기. quick.json, steps.json 은 다른 작업이 함께 고치는 파일(필요한 줄만 Edit)
+- 변경: 생성 흐름 작업 0 → kinds generative 작업(생성 흐름 시작, 승인 지점 확인, 등급 변경 차이 원장). NSCM(conversion)에는 보이지 않음. 파일 tools/VibeManager/steps.json. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(03:04 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-09 02:58 kinds 별 작업 수: conversion 176 → 176, greenfield 142 → 142, generative 142 → 145. node -e require('./steps.json') 'json ok'. node test/t_chain_args.js 종료 0 'PASS 체인 단계 args 44곳 · 작업 정의 옵션을 모두 잃은 단계 0'. run_all.js 는 묶음 안내에 따라 미실행(VMO 게이트가 실행)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/steps.json.bak_20261209_self0253(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 시험 러너 p12/flow_test.py (2026-12-09 03:01)
+- 사용자(2026-12-09 03:01): 개선안 20261208230533_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 완료 조건 '시험 프로젝트 2개(MES 등급 S, MES 등급 L) G1~G8 완주'(506줄). P11 러너 Doc/vm_multi_project/p11/flow_test.py 구조
+- 변경: 없음 → 임시 폴더 2곳에 마법사 생성(vm-project-create.js), flow.js --test-confirm 로 G1~G8, 단계별 상태·산출 파일·게이트·종료 코드, NSCM 쓰기 0 확인. --selftest. 파일 Doc/vm_multi_project/p12/flow_test.py. 대상 밖 변경 3개(다른 작업).
+- 확인(03:01 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: python -u Doc/vm_multi_project/p12/flow_test.py --selftest → 파일 없음, 종료 코드 2. 반영 뒤 첫 실행 → KeyError 'scale'(generative_block 이 최상위 칸 값을 옮기지 않음). 고친 뒤 2026-12-09 03:00:44 → PASS 27건, 'selftest 27/27 통과'(단계 10개, 산출 파일 판정, 자동 확정 지점, 어긋남 집계, NSCM 쓰기 차이, 생성 입력 8키, 시험 폴더 L3, 지우는 폴더 제한, 마법사 생성 project.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 흐름 실행기(단계 순서, 게이트, 승인 5곳, 시험용 자동 확정, 재개) (2026-12-09 02:50)
+- 사용자(2026-12-09 02:50): 개선안 20261208230528_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 결정 D18(615줄) 승인 4곳 + D26 TO-BE 구성 확정 = 5곳. 3.9.6 표 단계별 게이트
+- 변경: 없음 → vibe/gen/state.json(단계, 상태, 게이트 결과), approvals.jsonl(지점, 확정한 사람, 시각, 시험용 자동 확정 표시). 승인 전 다음 단계 막음, --test-confirm 이면 자동 확정 표시 후 진행, 중단 지점에서 재개. 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/flow.js.
+- 확인(02:50 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과. 개선안 확인: 2026-12-09 반영 전 node tools/VibeManager/test/t_gen_flow.js = PASS 66, FAIL 0, 흐름 시험 없음(G4 진입, 자동 확정 기록 미측정) → 반영 뒤 ALL PASS 72(㉞ 승인 없음 G4 진입 0 통과, ㉟ 자동 확정 5곳 지점 1,2,3,4,5 auto true 통과). node tools/Harness/generative/flow.js --selftest = ALL PASS 11. node --check flow.js, t_gen_flow.js 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0244(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G9 보완 단계 정의(보완 BATCH JOB 요청 생성) (2026-12-09 02:44)
+- 사용자(2026-12-09 02:44): 개선안 20261208230527_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G9 '보완 BATCH JOB, 같은 게이트'. 이번 완주 범위는 G1~G8(플랜 506줄)
+- 변경: 없음 → G8 FAIL·미검증 행으로 보완 BATCH JOB 요청 초안(.vibe/orch/batch_requests.json 형식) 생성. 시험에서는 파일만 만들고 등록하지 않음. 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g9_fix.js.
+- 확인(02:44 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6906, FAIL 5), 정의 정합 통과. 개선안 확인: 2026-12-09 02:42. 반영 전 → 반영 뒤: t_gen_flow.js 'ALL PASS 63'(G9 항목 없음, g9_fix.js 없음) → 'ALL PASS 66'(㉝ 3건 추가). node --check g9_fix.js, t_gen_flow.js = SYNTAX_OK. node g9_fix.js --selftest = 'ALL PASS 8'. 실제 .vibe/orch/batch_requests.json 12건, G9 요청 0건(등록 안 함 확인)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0238(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G8 시험 연결(원장, 판정, CheckList 문서) (2026-12-09 02:38)
+- 사용자(2026-12-09 02:38): 개선안 20261208230526_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G8 '요구 원장 대비 CheckList, E2E 4종, 게이트 미검증 0'. P11 흐름 Doc/vm_multi_project/p11/flow_test.py:51 STEPS 원장, 판정, CheckList 문서. 결정 K2 E2E 행 미검증
+- 변경: 없음 → ledger.py, judge.py, make_verify_docs.py 를 프로젝트 맥락(VIBE_PROJECT)으로 호출, 판정 분포와 미검증 행 수 기록. E2E 처리는 human 결정 범위. 파일 tools/Harness/generative/g8_test.js.
+- 확인(02:38 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5), 정의 정합 통과. 개선안 확인: 2026-12-09 02:36:18 node --check g8_test.js → CHECK_OK · node g8_test.js --selftest → ALL PASS 13(첫 실행 02:36:06 S10 FAIL 1건 = 시험 기대값 오류. 두 화면 원장이 같아 PASS 합 2인데 1로 둠, 기대값만 고침) · 저장소 Doc/verify/ZZG8NONE 없음 확인(실물 ledger.py 는 임시 프로젝트에만 씀). 반영 전 = 신규 파일이라 미측정 → 반영 뒤 = 단계별 산출 파일 수 기록 확인
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G7 생성 연결(요구 원장 투영 → 화면, DB, API 파일) (2026-12-09 02:29)
+- 사용자(2026-12-09 02:29): 개선안 20261208230525_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G7 '하네스 게이트(gen, check), 빌드'. P11 투영 tools/packs/spec/doc-spec/gen/spec_project.py, tools/Harness/gen.js:24 tobe_stack 읽기. 그리드 틀은 wijmo-flexgrid 만(gen.js:30~31)
+- 변경: 없음 → 화면 단위로 spec_project.py(시험이면 --test-confirm) → gen.js → check.js 호출과 결과 기록. DB, API 파일을 프로젝트 폴더로 복사. 빌드는 human 결정 범위. 파일 tools/Harness/generative/g7_build.js.
+- 확인(02:29 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전 = 파일 없음, 측정 불가(신규 파일) → 반영 뒤 = node --check 통과, --selftest ALL PASS 12 (2026-12-09 02:27:35). 화면별 gen, check 종료 코드와 check 차단·경고 건수가 vibe/gen/build.json screens[] 에 기록됨
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G6 화면 설계 → 요구 원장 8종(승인 지점 4·5는 흐름에서) (2026-12-09 02:22)
+- 사용자(2026-12-09 02:22): 개선안 20261208230524_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G6 '= 요구 원장(Spec Pack, 3.8.1), 게이트 요구 원장 형식 검사'. 296줄 'G6 이후는 3.8절 흐름과 같은 코드'. 계약 tools/packs/specpack_v1.json(row_status 초안, 확정, 미해결)
+- 변경: 없음 → 범위 원장, 화면 패턴(ui_patterns), API 계약으로 Doc/spec/ 요구 원장 8종 생성(row_status 초안, source_id = 생성 근거). specpack_v1 형식 검사. 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g6_spec.js.
+- 확인(02:22 실행): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전 02:20:07 node tools/VibeManager/test/t_gen_flow.js tools/VibeManager → ALL PASS 52(G6 항목 없음, 형식 검사 필수 열 누락 미측정). 반영 뒤 02:20:39 node --check g6_spec.js, t_gen_flow.js 통과 · node g6_spec.js --selftest → ALL PASS 11 · t_gen_flow.js → ALL PASS 63(㉙ S, L 필수 열 누락 0, ㉚ 화면 수 차이 4 = 범위 원장 차이 4, ㉛ label 열
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0214(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G4 DDL 컴파일 실행 경로 (2026-12-09 02:10)
+- 사용자(2026-12-09 02:10): 개선안 20261208230523_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G4 게이트 'DB 팩 컴파일'. oracle19c 팩 pack.json:23 'selftest 는 표본 문자열 검사만, 사내 DB 접속과 쓰기 없음'. 이 요청은 사내 DB 쓰기 금지. 로컬 DB 서비스 유무 미확인
+- 변경: 없음 → human 결정(G4 컴파일 환경)에 따른 실행. 미연결이면 결과에 '컴파일 미측정'과 사유를 남기고 게이트 판정을 통과로 쓰지 않음. 파일 tools/Harness/generative/ddl_compile.js. 대상 밖 변경 2개(다른 작업).
+- 확인(02:10 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 미측정(ddl_compile.js 없음, G4 compile 은 g4_db.js:380 run false 고정) → 반영 뒤: node --check 통과. node ddl_compile.js --selftest 결과 'ALL PASS 13'(C1 결정 없음 미측정 ~ C13 접속 실패 미측정, C10 run_sql.split_script 로 문장 2개 나눔은 python 실제 호출). CLI 표본 실행 2026-12-09 02:09:40 결과 '컴파일 미측정: 컴파일 환경 결정 없음' 1줄. 전체 시험(run_all.j
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G5 API 계약 생성과 DB 칸 대조 (2026-12-09 02:05)
+- 사용자(2026-12-09 02:05): 개선안 20261208230523_SELF_2 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G5 '화면별 조회·저장 API, SP 목록, 게이트 계약과 DB 칸 대조'
+- 변경: 없음 → vibe/gen/api.csv(화면ID, API, 방식, 입력·출력 칸, SP 또는 SQL 이름). DDL 에 없는 칸 참조 목록. 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g5_api.js. 대상 밖 변경 5개(다른 작업).
+- 확인(02:05 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(3.3초) · 3.8초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: node tools/VibeManager/test/t_gen_flow.js tools/VibeManager = ALL PASS 43(G5 시험 없음) → ALL PASS 52(2026-12-09 02:04:32). 추가 9건: ㉕ MES S G3→G4→G5 게이트 통과 화면 4개 API 13개 SP 13개, ㉕ MES M 화면 12개 API 44개 SP 44개, api.csv 머리글 6칸, ㉖ 없는 칸 1개 표본 --check 실패(종료 코드 1, 목록 1건), ㉗ 되돌린 뒤 통과, ㉘ G4 없음 막힘, g5
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0158(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G4 DDL 정적 검사(명명, NOT NULL·FK, 방언 금지어) (2026-12-09 02:04)
+- 사용자(2026-12-09 02:04): 개선안 20261208230522_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G4 게이트 '명명 검사, NOT NULL·FK 검사'. oracle19c 팩 dbConvert check(pack.json:19) 금지어 목록
+- 변경: 없음 → 명명 규칙 위반, PK 없는 테이블, FK 대상 없음, NOT NULL 칸 기본값 없는 시드, oracle 방언에 MSSQL 금지어 건수. 파일 tools/VibeManager/test/t_gen_db.js, tools/Harness/generative/ddl_check.js. 대상 밖 변경 5개(다른 작업).
+- 확인(02:04 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1.7초) · 1.8초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. t_gen_db.js: ALL PASS 63, DDL 정적 검사 시험 0건, ddl_check.js 없음 → ALL PASS 100(⑪ 37건 추가), 2026-12-09 02:04:18. node --check ddl_check.js, t_gen_db.js 통과. node tools/Harness/generative/ddl_check.js --selftest → ALL PASS 8. 첫 실행 때 ItemNm 표본이 naming 1 + seedNotNull 1(시드 칸 이름 어긋남, 검사기 판단은 맞음)이라 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_db.js.bak_20261209_self0158(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 등급 변경 차이 원장과 재생성 BATCH JOB 초안 (2026-12-09 02:03)
+- 사용자(2026-12-09 02:03): 개선안 20261208230529_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.4 267줄 '등급을 올리면 차이 원장(추가되는 테이블·칸·화면·권한)을 먼저 보여 주고 재생성 BATCH JOB'. 3.11.5 385줄 확정 뒤 변경 차이 원장
+- 변경: 없음 → diff(현재 등급, 새 등급, overrides) = 추가·삭제 테이블, 칸, 화면, 권한, 영향 받는 생성 화면 수. Doc/gen/scale_diff_<from>_<to>.md 와 재생성 요청 초안. 파일 tools/Harness/generative/scale_diff.js, tools/VibeManager/test/t_gen_scale_diff.js. 대상 밖 변경 1개(다른 작업).
+- 확인(02:03 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.2초) · 0.6초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: ls tools/VibeManager/test/t_gen_scale_diff.js → No such file or directory(시험 없음). 반영 뒤: node --check scale_diff.js, t_gen_scale_diff.js 통과 · node tools/Harness/generative/scale_diff.js --selftest → ALL PASS 5(S1 S → L 테이블 추가 30개, S3 M → M 차이 0건) · node tools/VibeManager/test/t_gen_scale_diff.j
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G4 권한·결재·감사 객체 생성(등급별) (2026-12-09 01:57)
+- 사용자(2026-12-09 01:57): 개선안 20261208230521_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.4 권한, 결재, 이력·감사 행(256~258줄). 완료 조건 '권한 차이가 3.9.4 표와 맞음'(506줄)
+- 변경: 없음 → S 역할·메뉴, M + 버튼, L + 데이터 범위(사업장)와 다단계 결재 테이블, 시드 규칙(역할, 메뉴 권한). 파일 tools/VibeManager/test/t_gen_db.js, tools/Harness/generative/g4_auth.js.
+- 확인(01:57 실행): 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전 → 반영 뒤: t_gen_db.js ALL PASS 34(권한·결재 대조 없음) → ALL PASS 63(⑩ 29건 추가, 등급 S/M/L/E 표 목록 3/4/8/14개 = scale_profiles gen 블록). node --check g4_auth.js, t_gen_db.js 통과. node g4_auth.js --selftest → ALL PASS 6. 시각 2026-12-09 01:55:45
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_db.js.bak_20261209_self0148(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G4 DB 설계 DDL 생성기(oracle19c, mssql 방언) (2026-12-09 01:45)
+- 사용자(2026-12-09 01:45): 개선안 20261208230520_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G4 'DDL, 명명 규칙, 감사 칸, 인덱스, 시드 규칙, 확정 3'. tobe-db 팩 tools/packs/tobe-db/oracle19c/pack.json, mssql/pack.json 에 DDL 생성 기능 없음
+- 변경: 없음 → 모델과 실효 프로필(조직 키, 감사 칸, 이력 표, 다국어 표, 번호 규칙, 인덱스·파티션)로 vibe/gen/db/*.sql 와 시드 규칙. tobe_stack db 값으로 방언 선택. 파일 tools/Harness/generative/g4_db.js, tools/VibeManager/test/t_gen_db.js.
+- 확인(01:45 실행): 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6792, FAIL 5), 정의 정합 통과. 개선안 확인: 반영 전: g4_db.js, t_gen_db.js 없음(ls No such file) → 반영 뒤: node --check 2개 통과, g4_db.js --selftest 'ALL PASS 5', t_gen_db.js 'ALL PASS PASS 34'(01:41:43; 첫 실행 33/34 = 시험 정규식이 Oracle CHECK 값 'N' 을 MSSQL N' 접두어로 오인, 시험 검사식만 수정). run_all.js(01:43:13) '파일 262/267 PASS 6792 FAIL 5' = 반영 전부터 어긋난 t_ai_gate, t
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 구성 확정 승인 지점 연결(승인 지점 3, D26) (2026-12-09 01:34)
+- 사용자(2026-12-09 01:34): 개선안 20261208230519_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 결정 D26(613줄) 승인 지점 5곳. 플랜 422줄. 제안·확정 함수 vm-tobe-propose.js:129 propose, :358 commit 있음. 생성 흐름에서 부르는 곳 0
+- 변경: 없음 → G3 뒤 도메인 팩 needs + 실효 프로필 + 운영 형태로 propose, 시험 모드면 권장안 자동 확정 표시와 commit(vibe/tobe_stack.json, TO-BE RULE 초안). 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g3b_tobe.js. 대상 밖 변경 1개(다른 작업).
+- 확인(01:34 실행): 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6758, FAIL 5), 정의 정합 통과. 개선안 확인: 2026-12-09 반영 전 t_gen_flow.js ALL PASS 32(G3B 항목 없음) → 반영 뒤 ALL PASS 43. ㉑ MES S, L 시험 모드 자동 확정 + tobe_stack.json, TO-BE RULE 초안 13행, 17행 · ㉒ S, L 권장안과 충족표 다름 · ㉓ 승인 대기 → --commit 사람 확정 · ㉔ G3 미통과, model.json 없음 = 종료 코드 1. node --check g3b_tobe.js 통과, g3b_tobe.js --selftest ALL PASS 4
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0128(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음 (2026-12-09 01:25)
+- 사용자(2026-12-09 01:25): 개선안 20261208230530_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = tools/catalog/scale_profiles.json:43~49 modules values 빈 배열, valueSource '선택한 도메인 팩의 모듈 목록'. vm-wizard-panel.js:42 generative 입력. 대기 개선안 20261204212629_SELF 는 같은 파일의 설계 문서 신규 필요 기능 부분(일부만 같음)
+- 변경: 모듈 선택지 0 → 도메인 팩 modules.csv 의 모듈과 등급 기본 포함 표시. 업무 분야 목록에 팩 유무 표시. 파일 tools/VibeManager/vm-wizard-model.js, tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/test/t_wizard_model.js, tools/VibeManager/test/t_wizard_panel.js.
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(01:25 실행): 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6747, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-09 01:15:08 반영 전 → 01:16:11 반영 뒤. t_wizard_model exit 0 PASS 130 FAIL 0 → exit 0 PASS 136 FAIL 0. t_wizard_panel exit 1 PASS 81 FAIL 1 → exit 1 PASS 85 FAIL 1. 남은 FAIL 은 반영 전부터 있던 '4-0 필요 기능 = ... 업무 분야 SCM 6개 켬·필수 28' 1건으로, vm-tobe-propose.js 쪽 값이며 이번 변경과 관계없음. t_dblscroll_orbit exit 0 PASS
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-model.js.bak_20261209_self0119, tools/VibeManager/vm-wizard-panel.js.bak_20261209_self0119, tools/VibeManager/test/t_wizard_model.js.bak_20261209_self0119, tools/VibeManager/test/t_wizard_panel.js.bak_20261209_self0119(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G3 도메인 모델 모듈(승인 지점 2) (2026-12-09 01:23)
+- 사용자(2026-12-09 01:23): 개선안 20261208230518_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G3 '엔터티·관계, 상태 전이, 게이트 고아 엔터티 0, 순환 관계 표시'
+- 변경: 없음 → 범위 원장 모듈의 엔터티와 실효 프로필 추가 속성으로 vibe/gen/model.json. 고아 엔터티, 순환 관계 목록. 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g3_model.js. 대상 밖 변경 4개(다른 작업).
+- 확인(01:23 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1.3초) · 2.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-09 01:21:33 t_gen_flow.js ALL PASS 23(G3 시험 없음, g3_model.js 없음) → 반영 뒤 01:23:12 ALL PASS 32(G3 ⑯~⑳ 9건 추가). 첫 반영 뒤 ⑲ FAIL(--check 결과 mode 가 읽어 온 model.json 값 build 로 덮임) → Object.assign 순서 수정 뒤 통과. node --check g3_model.js, t_gen_flow.js 통과. g3_model.js --selftest ALL PASS 6, g2_scope.js
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0118(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SmartMES·SmartHR 개념 3가지 참고 기록과 복사 없음 검사 (2026-12-09 01:16)
+- 사용자(2026-12-09 01:16): 개선안 20261208230502_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 결정 D17(플랜 609줄) 개념 3가지(업종 3계층, 규모별 모듈 묶음, 업무 유형별 UI 패턴)만, 코드·문구 복사 없음. 3.9.1(223~229줄) 2026-12-02 GitHub API 읽기 기록
+- 변경: 없음 → 개념 3가지와 팩 반영 위치 표(읽은 파일 경로, 시각). 팩 파일과 SmartMES 참고 파일(12_INDUSTRY_CONFIG.sql, SAAS_STRATEGY.md, ui-patterns 9개) 문장 8어절 이상 일치 건수. 원격 파일은 임시 폴더에만 받고 저장소에 두지 않음. 파일 Doc/vm_multi_project/p12/copy_check.py, Doc/vm_multi_project/p12/smartmes_concepts.md. 대상 밖 변경 13개(다른 작업).
+- 확인(01:16 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 01:15:51. 반영 전: 대상 파일 없음, 미측정. 반영 뒤: copy_check.py --selftest 'selftest 8어절 일치 1건(기대 1, 줄 2), 7어절 일치 0건(기대 0) => PASS'. copy_check.py '팩 파일 59개, 참고 파일 0개, 일치 0건, 상태 ref_missing' exit 2(참고 파일 받기가 권한으로 막힘). tools/Docs/doc_style.py smartmes_concepts.md '문장 23 | 위반 0'
+- 미확인: 반영 뒤 확인 1건: python -u Doc/vm_multi_project/p12/copy_check.py 반영 전 미측정 → 반영 뒤 일치 0건.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCM 팩 회사 고유 값 금지어 검사 (2026-12-09 01:16)
+- 사용자(2026-12-09 01:16): 개선안 20261208230510_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.5 281줄 '회사 고유 값을 뺀 것'. NSCM 고유 값 목록 Doc/vm_multi_project/p0/nscm_constants.csv(플랜 499줄 인용), project.json screenId 식(플랜 123줄)
+- 변경: 검사 없음 → LGES, LG Energy, SCM_ADM, ZIOUI1, Division 코드, NSCM 화면ID 식에 맞는 값, 사내 서버 주소 등장 건수 검사. 파일 tools/packs/domain/_lib/domain_check.js, tools/packs/domain/_lib/forbid_project_values.csv. 대상 밖 변경 13개(다른 작업).
+- 확인(01:16 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-09 01:14:54): --forbid 옵션 없음. 같은 명령은 전체 검사로 돌아 'errors:[pack.json 없음]' fail 1, 금지어 건수 미측정 → 반영 뒤(01:15:45~01:16): node --check OK, --selftest 'ALL PASS PASS 31 FAIL 0', --forbid scm hits 0(파일 28), --forbid mes hits 0(파일 31), 표본 1건 넣은 복사본 hits 3 rc=1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/domain/_lib/domain_check.js.bak_20261209_self0111(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 제안 엔진 필요 기능 원천을 도메인 팩으로 (2026-12-09 01:16)
+- 사용자(2026-12-09 01:16): 개선안 20261208230514_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 결정 D27(614줄) '도메인 팩이 3.11.7 표 초안을 가짐'. tools/VibeManager/vm-tobe-propose.js:24~32 DOMAIN_NEEDS 상수, :78 needsFor(domain) 가 상수만 읽음. 등급, 운영 형태 반영 없음
+- 변경: 상수 → needsFor(domain, {scale, tenancy, modules, packsDir}) 가 tools/packs/domain/<이름>/needs.json 을 읽고 모듈과 등급으로 거름. 팩이 없으면 종전 상수. NSCM 형, SAMWON 형 결과 그대로. 파일 tools/VibeManager/vm-tobe-propose.js, tools/VibeManager/test/t_tobe_propose.js, tools/VibeManager/test/t_tobe_propose_spec.js. 대상 밖 변경 12개(다른 작업).
+- 확인(01:16 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.2초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 01:15:43. node --check 3파일 오류 0. t_tobe_propose.js PASS 147 → 160 ALL PASS. t_tobe_propose_spec.js PASS 20 → 21 ALL PASS. MES 필요 기능 S/L 5/5 → 3/12. --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0'(반영 전과 같은 안 id). doc_style: 'vm-tobe-propose.js | 문장 90 | 위반 0', 'vm-wizard-model.js | 문장 69 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-tobe-propose.js.bak_20261209_self0111, tools/VibeManager/test/t_tobe_propose.js.bak_20261209_self0111, tools/VibeManager/test/t_tobe_propose_spec.js.bak_20261209_self0111(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G2 범위 원장 모듈(승인 지점 1) (2026-12-09 01:15)
+- 사용자(2026-12-09 01:15): 개선안 20261208230517_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G2 '모듈·화면 목록(등급 반영), 화면 수, 확정 1, 게이트 도메인 팩 필수 화면 누락 0'
+- 변경: 없음 → vibe/gen/scope.csv(모듈, 화면ID, 이름, 패턴, 필수, 등급 출처), 화면 수. 필수 화면 누락 목록. 파일 tools/VibeManager/test/t_gen_flow.js, tools/Harness/generative/g2_scope.js. 대상 밖 변경 7개(다른 작업).
+- 확인(01:15 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1초) · 2.1초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 01:14:12 반영 전 t_gen_flow.js ALL PASS 13(G2 항목 없음) → 01:15:20 반영 뒤 ALL PASS 23. node --check g2_scope.js, t_gen_flow.js 통과. node g2_scope.js --selftest ALL PASS 5(S2 등급 L 화면 수 8 > S 4, 모듈 2개 기준)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_gen_flow.js.bak_20261209_self0111(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCM ui_patterns/, needs.json, bundles.json, industry/, glossary.csv, seed/ (2026-12-09 01:09)
+- 사용자(2026-12-09 01:09): 개선안 20261208230509_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.11.7-4 SCM 계획 행(406줄). 지금 SCM 필요 기능은 vm-tobe-propose.js:25, business_needs.json:21
+- 변경: 없음 → 계획 편집 그리드, 버전 비교, 시나리오 패턴, 필요 기능, 묶음, 업종 변형, 용어, 시드 규칙. 파일 없음. 대상 밖 변경 22개(다른 작업).
+- 확인(01:09 실행): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 01:07:01 domain_check.js tools/packs/domain/scm: 반영 전 errors 26, needsRefs 0 → 반영 뒤 errors 1('pack.json 없음', targets 밖, MES 팩도 같음), needsRefs 15 미등록 0, bundleRefs 37 미등록 0, patterns 6, bundles 6. 추가 대조 seed 행 entity_id.attr_id 와 group_id 참조 오류 0, industry entity_add 참조 오류 0. domain_check.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCM entities.csv, processes.md, rules/ (2026-12-09 01:01)
+- 사용자(2026-12-09 01:01): 개선안 20261208230508_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.5 구성. NSCM 분석 산출물 Doc/_analysis 는 원천 참고만
+- 변경: 없음 → 엔터티, 관계, 계획 버전 상태 전이, 계산 규칙. 파일 tools/packs/domain/scm/entities.csv, tools/packs/domain/scm/processes.md, tools/packs/domain/scm/rules/calculations.csv, tools/packs/domain/scm/rules/state_transitions.csv, tools/packs/domain/scm/rules/validations.csv.
+- 확인(01:01 실행): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 00:59 KST. 반영 전 node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm → entities 0, '필수 파일 없음 entities.csv', modules.csv entities 참조 없음 59건. 반영 뒤 checkDomainPack → counts {modules 5, screens 19, entities 16, relations 12, orphans 0}, 고아·엔터티·관계·값 목록 오류 0. 남은 오류 26건 = pack.jso
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES industry/, glossary.csv, seed/ (2026-12-09 00:51)
+- 사용자(2026-12-09 00:51): 개선안 20261208230506_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.5 industry/(세부 업종 변형), glossary.csv, seed/(값은 생성 때 사용자 확인). 3.9.6 297줄 기준 데이터를 먼저 만들고 그 키만 참조
+- 변경: 없음 → 업종 4종(금속가공, 전자부품, 식품, 의약품) 추적 단위, 공정 유형, 검사 항목, 규제 체크리스트. 용어(라벨, 칸 이름, 약어). 시드 생성 규칙(값 없음, 키 참조만). 파일 tools/packs/domain/mes/glossary.csv, tools/packs/domain/mes/seed/README.md. 대상 밖 변경 436개(다른 작업).
+- 확인(00:51 실행): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과. 개선안 확인: 2026-12-09 00:47:20 → 00:49:07. 미등록 칸 이름 105/105 → 0/110, seed 키 참조 오류 0파일 → 0건(7파일 39행). domain_check.js tools/packs/domain/mes 오류 = 반영 전 필수 파일 없음 3건 포함 → 반영 뒤 'pack.json 없음' 1건만(대상 밖, 20261209004406_SELF), orphans 0. domain_check.js --selftest 'ALL PASS PASS 20 FAIL 0'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES processes.md, ui_patterns/, needs.json, bundles.json (2026-12-09 00:44)
+- 사용자(2026-12-09 00:44): 개선안 20261208230505_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.5 processes.md '지시 → 실적 → 검사 → 입고', ui_patterns/ 8종. 3.11.7-4 MES 행(407줄), 3.11.7-5 화면 패턴별 컴포넌트 묶음(414~416줄). 지금 MES 필요 기능은 vm-tobe-propose.js:26 상수와 tools/catalog/business_needs.json:46 에만 있음
+- 변경: 없음 → 업무 흐름, 화면 패턴(지시, 실적 입력, 터치 실적, 모니터링, 대시보드)별 조회조건, 그리드, 버튼 틀, 필요 기능(필수, 선택), 패턴별 컴포넌트 묶음. 파일 tools/packs/domain/mes/processes.md. 대상 밖 변경 13개(다른 작업).
+- 확인(00:44 실행): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과. 개선안 확인: domain_check.js tools/packs/domain/mes: 기능표 밖 참조 0 → 0(needsRefs 0 → 12, bundleRefs 0 → 51), 전체 오류 36 → 4(pack.json, industry/, glossary.csv, seed/), 2026-12-09 00:39:35 → 00:42:01. modules.csv 28화면 ui_patterns screens 대응 28, 누락 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCM 팩 modules.csv 만 먼저 생성(pack.json 은 나머지 파일과 selftest.js 뒤 마지막 조각으로 미룸) (2026-12-09 00:33)
+- 사용자(2026-12-09 00:33): 개선안 20261209002337_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 실패 안 20261208235230_SELF 게이트 2026-12-09 00:22:04 'S2 t_packs.js 실패 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv ... / FAIL R1 팩 14/15'. tools/packs/selftest_all.js:61 pack.json 있는 폴더만 팩 목록에 넣음. tools/packs/domain/_lib/domain_check.js:229 저장소 도메인 팩 목록도 pack.json 있는 폴더만 셈. domain_check.js:136 은 pack.json 이 없어도 modules.csv 열, 값을 검사함(
+- 변경: 없음 → modules.csv(UTF-8 BOM) 생성. 내용은 실패 안 before_after 와 같음. 기준정보(MST) 6, 수요 계획(DP) 4, 공급 계획(SP) 3, 생산 계획(PP) 3, 재고(INV) 3, 화면 19행. include_S~E 는 필수, 선택, 제외. entities 는 엔터티 키 16개(ITEM, ITEM_SITE, SITE, CUSTOMER, BOM, LEAD_TIME, PLAN_CALENDAR, DEMAND_PLAN, PLAN_VERSION, SALES_ACTUAL, SUPPLY_PLAN, PLAN_SCENARIO, PRODUCTION_PLAN, CAPACITY, INVENTORY, SAFETY_STOCK)를 1번 이상씀. pattern 은 6개(master_detail, query_grid, calendar, plan_edit, dashboard, gantt). process_step 은 빈칸. pack.json, selftest.js, entit. 파일 tools/packs/domain/scm/modules.csv. 대상 밖 변경 4개(다른 작업).
+- 확인(00:33 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-09 반영 전후 실행. domain_check.js scm: 반영 전 errors 11('pack.json 없음' 1, '필수 파일 없음' 10, modules.csv 포함) → 반영 뒤 '필수 파일 없음 modules.csv' 0, modules.csv 열·필수 값·값 목록 오류 0, 'pack.json 없음' 1. 새로 나온 'entities.csv 에 없음', 'ui_patterns/<패턴>.json 없음' 은 entities.csv, ui_patterns/ 가 없어 생긴 참조 오류이고 대기 안 202612082
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES entities.csv, rules/ 상태 전이 (2026-12-09 00:33)
+- 사용자(2026-12-09 00:33): 개선안 20261208230504_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.5 entities.csv '개념 엔터티와 관계, 필수 속성, 등급별 추가 속성', rules/ '상태 전이, 계산, 검증'
+- 변경: 없음 → 엔터티, 관계, 필수 속성, 등급별 추가 속성(조직 키, 감사 칸 등 프로필 항목 참조). 지시·실적·검사 상태 전이. 파일 tools/packs/domain/mes/entities.csv, tools/packs/domain/mes/rules/state_transitions.csv, tools/packs/domain/mes/rules/validations.csv. 대상 밖 변경 1개(다른 작업).
+- 확인(00:33 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: node tools/packs/domain/_lib/domain_check.js tools/packs/domain/mes 실행 결과 entities 0, 'entities ... 가 entities.csv 에 없음' 76건, 필수 파일 없음 entities.csv. 반영 뒤 2026-12-09 00:32:43: checkDomainPack 실행 결과 counts {modules 7, screens 28, entities 17, relations 15, orphans 0}, entity-related errors 0. st
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸 (2026-12-09 00:27)
+- 사용자(2026-12-09 00:27): 개선안 20261209000121_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = selftest_all.js:54~65 pack.json 있는 폴더만 팩으로 셈. selftest_all.js:97, 133~139 도메인 팩 필수 파일 오류가 팩 FAIL. t_packs.js:74, 83 R1. repair_20261208230503_SELF.json gate.newBad 1건과 history 00:00:20. 지금 tools/packs/domain/mes 폴더 빔(ls 확인). 앞 반영 결과 modules.csv 28화면, 등급별 필수 S 8, M 15, L 24, E 28 (반영 실패한 20261208230503_SELF 를 고친 안 · 원인 첫 조각 20261208230503_SELF 가 tools/packs/domain/mes/pack.json 을 만듦. selftest_all.j
+- 변경: 없음 → modules.csv 만 만듦. 열 = module_id, module_name, screen_key, screen_name, pattern, entities, process_step, include_S, include_M, include_L, include_E, row_status, note. 모듈 기준정보, 작업 지시, 생산 실적, 품질 검사, 재고, 설비, 모니터링. include 값 = 필수, 선택, 제외. pack.json 은 만들지 않음. pack.json, selftest.js 는 entities.csv, processes.md, ui_patterns/, industry/ 조각이 다 반영된 뒤 MES 팩 마지막 조각에서 만듦. 그때까지 listPacks 에 domain-mes 가 들어가지 않으므로 t_packs.js R1 줄 수와 판정은 반영 전과 같음. 파일 tools/packs/domain/mes/modules.csv.
+- 확인(00:27 실행): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과. 개선안 확인: v1 반영 전 파일 없음 → 반영 뒤 S 필수 8 < L 필수 24(M 15, E 28, 28행). v2 'R1 팩 domain-mes' 0줄 → 0줄, t_packs.js 결과 PASS 27 FAIL 2 → PASS 27 FAIL 2(같음). 2026-12-09 00:10:17 → 00:11:26
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸 (2026-12-09 00:14)
+- 사용자(2026-12-09 00:14): 개선안 20261209000121_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/modules.csv(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: SCM 팩 pack.json, modules.csv(검증 기대값을 이 두 파일 오류로 한정) (2026-12-09 00:14)
+- 사용자(2026-12-09 00:14): 개선안 20261208235230_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/scm/pack.json(삭제), tools/packs/domain/scm/modules.csv(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 modules.csv(등급별 포함) 먼저 반영, pack.json 은 마지막 조각으로 미룸 (2026-12-09 00:11)
+- 사용자(2026-12-09 00:11): 개선안 20261209000121_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = selftest_all.js:54~65 pack.json 있는 폴더만 팩으로 셈. selftest_all.js:97, 133~139 도메인 팩 필수 파일 오류가 팩 FAIL. t_packs.js:74, 83 R1. repair_20261208230503_SELF.json gate.newBad 1건과 history 00:00:20. 지금 tools/packs/domain/mes 폴더 빔(ls 확인). 앞 반영 결과 modules.csv 28화면, 등급별 필수 S 8, M 15, L 24, E 28 (반영 실패한 20261208230503_SELF 를 고친 안 · 원인 첫 조각 20261208230503_SELF 가 tools/packs/domain/mes/pack.json 을 만듦. selftest_all.j
+- 변경: 없음 → modules.csv 만 만듦. 열 = module_id, module_name, screen_key, screen_name, pattern, entities, process_step, include_S, include_M, include_L, include_E, row_status, note. 모듈 기준정보, 작업 지시, 생산 실적, 품질 검사, 재고, 설비, 모니터링. include 값 = 필수, 선택, 제외. pack.json 은 만들지 않음. pack.json, selftest.js 는 entities.csv, processes.md, ui_patterns/, industry/ 조각이 다 반영된 뒤 MES 팩 마지막 조각에서 만듦. 그때까지 listPacks 에 domain-mes 가 들어가지 않으므로 t_packs.js R1 줄 수와 판정은 반영 전과 같음. 파일 tools/packs/domain/mes/modules.csv. 대상 밖 변경 4개(다른 작업).
+- 확인(00:11 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: v1 반영 전 파일 없음 → 반영 뒤 S 필수 8 < L 필수 24(M 15, E 28, 28행). v2 'R1 팩 domain-mes' 0줄 → 0줄, t_packs.js 결과 PASS 27 FAIL 2 → PASS 27 FAIL 2(같음). 2026-12-09 00:10:17 → 00:11:26
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCM 팩 pack.json, modules.csv(검증 기대값을 이 두 파일 오류로 한정) (2026-12-09 00:08)
+- 사용자(2026-12-09 00:08): 개선안 20261208235230_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 결정 D15 첫 팩 MES, SCM. 3.9.5 281줄 'SCM(NSCM 업무 지식에서 회사 고유 값을 뺀 것)'. 실패 안 20261208230507_SELF 검증 v1: 반영 전 오류 11 → 반영 뒤 75, 75건 모두 항목 11(20261208230508_SELF), 항목 12(20261208230509_SELF) 대상 파일 없음 때문. domain_check.js:116 'pack.json 없음', :120-126 pack.json 형식, :76/:83/:84 modules.csv 열·값 검사, :128-131 required_files, :155 entities 참조, :158 ui_patterns 참조 (반영 실패한 20261208230507_SELF 를 고친 안 · 원인 검증 기대값 'dom
+- 변경: 없음 → pack.json(name domain-scm, axis domain, provides domainPack, required_files, selftest selftest.js)과 modules.csv 생성. modules.csv 는 BOM 포함이고 기준정보(MST) 6, 수요 계획(DP) 4, 공급 계획(SP) 3, 생산 계획(PP) 3, 재고(INV) 3, 화면 19개를 담음. include_S~E 는 필수, 선택, 제외로 씀. entities 는 항목 11 이 맞출 엔터티 키 16개(ITEM, ITEM_SITE, SITE, CUSTOMER, BOM, LEAD_TIME, PLAN_CALENDAR, DEMAND_PLAN, PLAN_VERSION, SALES_ACTUAL, SUPPLY_PLAN, PLAN_SCENARIO, PRODUCTION_PLAN, CAPACITY, INVENTORY, SAFETY_STOCK)만 씀. pattern 은 항목 12 가 맞출 6개(master_. 파일 tools/packs/domain/scm/modules.csv, tools/packs/domain/scm/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(00:08 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-08T15:08Z UTC. domain_check.js tools/packs/domain/scm: 반영 전 오류 11('pack.json 없음' 1, '필수 파일 없음' 10) → 반영 뒤 오류 75(필수 파일 없음 9, entities.csv 에 없는 엔터티 47, ui_patterns 파일 없음 19, 모두 항목 11, 12 대상), exit 1 은 그대로임. 이 안의 대상 오류(v1~v4) 0. 경고 1 '업무 분야 키 scm 가 business_needs.json businesses 에 없음'. --selfte
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음 (2026-12-09 00:04)
+- 사용자(2026-12-09 00:04): 개선안 20261205194528_SELF 승인(VM 자가진단 FU FU|20261205162011_SELF). 근거 = 그리드를 바꾼 뒤 재실행 rc 1 TypeError ERR_INVALID_ARG_TYPE at tools/Harness/gen.js:234(genOutDir), 239(feRoot). 시험 프로젝트 vibe/harness.json = {}
+- 변경: 키 없음 → TypeError → 맥락 해석기 프로젝트 경로(Doc/gen, paths.fe, Doc/tobefacts, Doc) 기본값. 파일 tools/Harness/gen.js.
+- 확인(00:04 실행): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과. 개선안 확인: node --check tools/Harness/gen.js → syntax-ok. flow_test.py gen.js:234 gaps 3 → 0, 2026-12-08 23:46 → 23:46:33. 흐름 결과 끝줄 반영 전 '보강 3 · 실패 단계 0' → 반영 뒤 '보강 0 · 실패 단계 0'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/gen.js.bak_20261209_self0001(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: MES 팩 pack.json, modules.csv(등급별 포함) (2026-12-08 23:51)
+- 사용자(2026-12-08 23:51): 개선안 20261208230503_SELF 되돌리기 실행.
+- 복원: tools/packs/domain/mes/pack.json(삭제), tools/packs/domain/mes/modules.csv(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음 (2026-12-08 23:51)
+- 사용자(2026-12-08 23:51): 개선안 20261205194528_SELF 되돌리기 실행.
+- 복원: tools/Harness/gen.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: MES 팩 pack.json, modules.csv(등급별 포함) (2026-12-08 23:47)
+- 사용자(2026-12-08 23:47): 개선안 20261208230503_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.5 modules.csv '모듈, 화면 목록, 규모 등급별 포함 여부'. 3.9.1 규모별 모듈 묶음 개념. tools/packs/domain/mes 없음
+- 변경: 없음 → 모듈(기준정보, 작업 지시, 생산 실적, 품질 검사, 재고, 설비, 모니터링 등)마다 화면 목록, 필수 여부, S/M/L/E 포함 열. 파일 tools/packs/domain/mes/pack.json. 대상 밖 변경 422개(다른 작업).
+- 확인(23:47 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-08 23:46:24 반영 전 domain_check mes: pack.json 없음 등 오류 11건 → 23:47:13 반영 뒤: counts modules 7, screens 28, 오류 87건 전부 7~9번 안 대상 파일 대기(그 밖 0건). 등급별 필수 화면 S 8, M 15, L 24, E 28. domain_check --selftest: ALL PASS PASS 20 FAIL 0, 저장소 도메인 팩 2개(mes, scm). pack.json JSON 파싱 OK
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음 (2026-12-08 23:46)
+- 사용자(2026-12-08 23:46): 개선안 20261205194528_SELF 승인(VM 자가진단 FU FU|20261205162011_SELF). 근거 = 그리드를 바꾼 뒤 재실행 rc 1 TypeError ERR_INVALID_ARG_TYPE at tools/Harness/gen.js:234(genOutDir), 239(feRoot). 시험 프로젝트 vibe/harness.json = {}
+- 변경: 키 없음 → TypeError → 맥락 해석기 프로젝트 경로(Doc/gen, paths.fe, Doc/tobefacts, Doc) 기본값. 파일 tools/Harness/gen.js. 대상 밖 변경 3개(다른 작업).
+- 확인(23:46 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check tools/Harness/gen.js → syntax-ok. flow_test.py gen.js:234 gaps 3 → 0, 2026-12-08 23:46 → 23:46:33. 흐름 결과 끝줄 반영 전 '보강 3 · 실패 단계 0' → 반영 뒤 '보강 0 · 실패 단계 0'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/gen.js.bak_20261208_self2338(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) t_orch_batch_yield 동시 실행 실패 보정 (2026-12-08 23:40)
+- 사용자(2026-12-08): '시험에 대기 넣어서 고쳐주세요'
+- 원인: 앞 단계 agent.kick() 으로 꺼낸 R12 조치가 동시 8 실행에서 362~506ms 더 돎(단독 0~1ms). 그 사이 sc.tick 이 'AI 가 다른 일 중'으로 BATCH JOB 반영을 건너뛰고 정기 점검을 돌려 FAIL 3건.
+- 변경: test/t_orch_batch_yield.js 에서 sc.tick 전에 agent 가 한가해질 때까지 최대 20초 대기, 검사 1건 추가. 제품 코드 변경 없음.
+- 확인(23:39 실행): 단독 ALL PASS, 8개 동시 실행 8번 ALL PASS.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함 (2026-12-08 23:32)
+- 사용자(2026-12-08 23:32): 개선안 20261205181803_SELF 승인(VM 자가진단 FU FU|20261205161952_SELF). 근거 = make_verify_docs.py 54-55줄 sys.path.insert(0, P('tools','Docs')); import doc_archive. P = 프로젝트 ROOT. vm_p11_project 에 tools 폴더 없음
+- 변경: P('tools','Docs') → 이 파일 위치 기준 ../../Docs 를 먼저 넣음. 파일 tools/Harness/verify/make_verify_docs.py. 대상 밖 변경 11개(다른 작업).
+- 확인(23:32 실행): 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: python -m py_compile make_verify_docs.py → compile_ok. make_verify_docs.py TST0001(vm_p11_project, PYTHONPATH 없음): 반영 전 exit 1(doc_archive 없음, 2026-12-08 23:15:31) → 반영 뒤 exit 0(결과 FAIL 1, PASS 2, CheckList_v3/ActionItemList_v3 생성, 23:15:38). --selftest 없음. 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/make_verify_docs.py.bak_20261208_self2309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀 (2026-12-08 23:32)
+- 사용자(2026-12-08 23:32): 개선안 20261205194530_SELF 승인(VM 자가진단 FU FU|20261205162011_SELF). 근거 = judge.py TST0001~3 출력 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(judge.py:2416 sys.path.insert(0, P('tools','Docs')), P = 프로젝트 루트). 종료 코드 0
+- 변경: 신규 프로젝트 사용자판정 반입 건너뜀(경고) → 저장소 tools/Docs 에서 불러와 반입. 파일 tools/Harness/verify/judge.py. 대상 밖 변경 11개(다른 작업).
+- 확인(23:32 실행): 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 23:15:50 python -m py_compile tools/Harness/verify/judge.py → COMPILE_OK. flow_test.py 재실행 출력 'TST0001 ... 판정 정상(1) ... 보강 6 · NSCM 쓰기 0 · 7.0초'. flow_test.json 집계 'gaps 6 judge 0'. 반영 전 → 반영 뒤 = judge.py 행 3 → 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/judge.py.bak_20261208_self2309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 작업 고르기 시험을 routine_work.json 기준으로 맞춤 (2026-12-08)
+- 사용자(2026-12-08): 't_task_pick 실패 routine_work.json 기준으로 시험 맞춰주세요'
+- 원인: routine_work.json 에 문서 > 사용설명서 3개(UI 사용설명서(AS-ISvsTO-BE), 사용자 매뉴얼, 운영자 매뉴얼, VMA 에만)가 추가돼 Routine work 대분류가 1개 → 2개. 시험은 대분류 1개(DB)를 기대함.
+- 변경: test/t_task_pick.js ⑪ 대분류 2개, 문서 대분류 검사 1건 추가, VMA 흐름은 DB 를 고른 뒤 중분류. test/t_task_pick_edge.js VMA 는 DB 를 고른 뒤 속도개선(rwDb). 제품 코드 변경 없음.
+- 확인: t_task_pick ALL PASS 74, t_task_pick_edge ALL PASS.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) PULSE 부하 보드 위치 = 지금 실행 중 칸 아래, 없으면 왼쪽 맨 위 (2026-12-08 23:30)
+- 사용자(2026-12-08): 'pules 모드에서 부하내역을 지금실행중이 있으면 그 밑으로 배치, 지금 실행중이 없으면 왼쪽 맨 위에 보이도록'
+- 변경: 보드(jvBand.jvl) 왼쪽 세로 가운데(top 50%, translateY -50%) → top 지정(transform-origin 0 0). orch-orbit.js bandPlace: 실행 중 칸이 보이면 칸 아래 끝 + 6px, 안 보이면(body.runidle, 칸 닫음) --jvTop. dockScale(휠 확대·축소, 창 크기, 실행 중 카드 수 변경 때 jvDockLater)이 부름. BATCH JOB 칸 높이 계산은 보드 아래 끝 기준.
+- 확인(23:23~23:29 실행): t_orch_orbit ALL PASS 242. 미리보기(웹뷰 HTML, 127.0.0.1) 실행 중 칸 있음 = 칸 아래 끝 178px, 보드 top 184px. 없음 = 보드 top 51px(--jvTop 51.3px). 전체 시험 266파일 중 FAIL 8파일: 종전 FAIL 4(t_ai_gate, t_copilot_lm, t_spec_ctx, t_wb_donemark), t_packs(16:28부터), t_task_pick, t_task_pick_edge(routine_work.json 17:54 변경, 이번 변경과 무관), t_orch_batch_yield(단독 실행 통과).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 도메인 팩 공용 검사기와 selftest_all 연결 (2026-12-08 23:25)
+- 사용자(2026-12-08 23:25): 개선안 20261208230500_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 게이트 'G2 필수 화면 누락 0', 'G3 고아 엔터티 0'은 팩 자료가 맞아야 계산됨. tools/packs/selftest_all.js 에 domain 축 없음
+- 변경: 없음 → 계약 형식, modules→entities 참조, entities 관계 대상 존재, ui_patterns 참조, needs 의 기능 id 가 tools/catalog/components.json 에 있음을 검사. selftest_all 이 domain 팩마다 실행. 파일 tools/packs/selftest_all.js, tools/packs/domain/_lib/domain_check.js. 대상 밖 변경 14개(다른 작업).
+- 확인(23:25 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check 2개 파일 SYNTAX_OK. domain_check.js --selftest ALL PASS PASS 20 FAIL 0(23:24:01). selftest_all --no-run 반영 전 14팩, 도메인 팩 0 → 반영 뒤 14팩, 도메인 팩 0개 표시(23:22:03 → 23:24:01). t_packs.js 결과 PASS 26 FAIL 2, 반영 전부터 어긋난 R1 2건과 같음(23:25:07)
+- 미확인: 반영 뒤 확인 1건: selftest_all 대상 팩 수 반영 전 미측정 → 반영 뒤 +2(MES, SCM).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/selftest_all.js.bak_20261208_self2320(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: G1 요구 인터뷰 모듈 (2026-12-08 23:23)
+- 사용자(2026-12-08 23:23): 개선안 20261208230516_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.6 G1 '3.9.3 입력 질문과 결정 목록, 게이트 빈 입력 0'. 마법사 입력 검사 tools/VibeManager/vm-wizard-model.js:111 은 형식만 봄
+- 변경: 없음 → project.json generative 입력에서 vibe/gen/g1_input.json, 결정 목록 Doc/gen_decisions.md 생성. 빈 입력 목록이 있으면 게이트 실패. 파일 tools/Harness/generative/g1_interview.js, tools/VibeManager/test/t_gen_flow.js. 대상 밖 변경 6개(다른 작업).
+- 확인(23:23 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.5초) · 2.8초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: t_gen_flow.js, g1_interview.js 파일 없음(2026-12-08 23:22:12, Test-Path False 2건, 시험 실행할 수 없음) → 2026-12-08 23:23:15 node --check 2개 파일 통과, g1_interview.js --selftest 'ALL PASS 4', t_gen_flow.js 'ALL PASS 13'(빈 입력 1개 = 종료 코드 1, empty=langCurrency, 다 채움 = 종료 코드 0, gen_decisions.md 확정 8행)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 도메인 팩 계약 domainpack_v1.json (2026-12-08 23:20)
+- 사용자(2026-12-08 23:20): 개선안 20261208230456_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 플랜 3.9.5(269~281줄) 구성 8종 modules.csv, entities.csv, processes.md, ui_patterns/, industry/, glossary.csv, seed/, rules/. 3.11.7-4(402줄) '도메인 팩이 가짐'. tools/packs 아래 domain 폴더 0개(23:0x Glob)
+- 변경: 계약 없음 → 파일별 열 정의(필수, 값 목록), 등급별 포함 열(S, M, L, E), needs.json(필수, 선택 기능), bundles.json(화면 패턴별 컴포넌트 묶음). contract_v1.json 에 축 domain 추가. 파일 tools/packs/contract_v1.json, tools/packs/domainpack_v1.json. 대상 밖 변경 24개(다른 작업).
+- 확인(23:20 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-08 23:18:13 반영 전 domain 축 0 → 23:18:34 반영 뒤 domain 축 1, 파일 정의 10(플랜 8종 + needs.json, bundles.json). 추가 확인: node tools/packs/selftest_all.js --no-run → '계약 축 spec 대상 아님(conversion), domain 대상 아님(conversion)', 없는 팩 0건. 실패 6팩은 새 팩 이름 규칙 오류이고 반영 전부터 있었으며 t_packs.js 가 판정에서 뺌. node tools/VibeManag
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/contract_v1.json.bak_20261208_self2316(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 실효 프로필 계산 모듈(등급 + 항목별 덮어쓰기) (2026-12-08 23:20)
+- 사용자(2026-12-08 23:20): 개선안 20261208230513_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 3.9.4 266줄 '등급은 항목별로 덮어쓸 수 있음'. 덮어쓰기를 계산하는 코드 0(tools 아래 overrideRule 읽는 곳 0)
+- 변경: 없음 → effective(scale, overrides) = 항목별 값과 출처(등급, 덮어쓰기). 규제 GMP 면 audit 를 L 이상으로 올리는 규칙. 파일 tools/Harness/generative/profile.js, tools/VibeManager/test/t_gen_profile.js. 대상 밖 변경 8개(다른 작업).
+- 확인(23:20 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(3.2초) · 5.6초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-08 23:19 · node --check profile.js, t_gen_profile.js 출력 없음(오류 0) · node tools/VibeManager/test/t_gen_profile.js: 반영 전 'Error: Cannot find module ...t_gen_profile.js' → 반영 뒤 'PASS ④ M GMP = audit L, 출처 regulation', 'PASS ⑤ E audit=S 덮어쓰기 + GMP = audit L, 출처 regulation', 'ALL PASS PASS 31'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가 (2026-12-08 23:18)
+- 사용자(2026-12-08 23:18): 개선안 20261205194526_SELF 승인(VM 자가진단 FU FU|20261205162011_SELF). 근거 = flow_test.json gaps 개발 TST0001~3 첫 실행 rc 2 '생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦'(tools/Harness/gen.js:29). 시험 프로젝트 tobe_stack.json grid = ag-grid-enterprise(VMO 권장안 자동 확정 17:34:29)
+- 변경: ag-grid-enterprise 확정 프로젝트에서 gen.js rc 2, 산출 0 → ag-grid 틀로 Doc/gen/<ID> 생성. 파일 tools/Harness/templates.js, tools/Harness/gen.js. 대상 밖 변경 22개(다른 작업).
+- 확인(23:18 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-08 23:15~23:18. node --check gen.js, templates.js 결과 SYNTAX_OK. node tools/Harness/test/t_gen_check_smoke.js 결과 ALL PASS(DMF0005, gen.js 두 번 실행 결과 같음, check.js 새 BLOCK 0, 저장소 Doc/gen/DMF0005 변경 0건). NSCM wijmo 경로 비교: HEAD templates.js 와 지금 templates.js 로 DMF0005, SCP0104, SSP0020 생성, 종료 코드 6
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/templates.js.bak_20261208_self2309, tools/Harness/gen.js.bak_20261208_self2309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 규모 등급 프로필 생성 규칙과 D16 확정 표시 (2026-12-08 23:18)
+- 사용자(2026-12-08 23:18): 개선안 20261208230512_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = tools/catalog/scale_profiles.json:4 status 'draft', items 10종은 표시 문구만 있고 생성 규칙(테이블, 칸, 화면 패턴, 인덱스) 0. 결정 D16(608줄) 2026-12-02 10:59 권장안 확정
+- 변경: 문구만 → 항목마다 gen 블록(등급별 조직 키 칸, 권한 테이블, 결재 테이블, 감사 칸과 이력 표, 다국어 표, 번호 규칙, 인터페이스 표, 화면 패턴, 인덱스·파티션, 시험 종류). status confirmed(D16), statusNote 의 기준값 미확인 문장은 유지. 파일 tools/catalog/scale_profiles.json. 대상 밖 변경 120개(다른 작업).
+- 확인(23:18 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node -e gen 블록 수: 반영 전 0/10(14:16:38Z) → 반영 뒤 10/10, 등급 4개 값 있음 10/10(14:17:44Z). status draft → confirmed. 사용처 시험 t_wizard_model.js PASS 130/FAIL 0, t_wizard_panel.js PASS 82/FAIL 0(2026-12-08 23:18 KST)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/catalog/scale_profiles.json.bak_20261208_self2316(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P12 결정 목록 L1~L8 작성 (2026-12-08 23:15)
+- 사용자(2026-12-08 23:15): 개선안 20261208230452_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxx). 근거 = 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:422 'G2 도메인 모델 뒤'와 288줄 G3 도메인 모델 단계 번호 불일치. 도메인 팩 위치, 시험 폴더, AI 호출 범위, 화면ID 규칙 미정. 직전 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md:562~570 K1~K5
+- 변경: P12 절 없음 → L1 TO-BE 구성 확정 위치 = G3 도메인 모델 뒤, G4 DB 설계 전 / L2 도메인 팩 위치 tools/packs/domain/<이름> / L3 시험 폴더 %TEMP%/vm_p12_mes_s, vm_p12_mes_l / L4 G1~G6 산출은 도메인 팩과 프로필 규칙으로 생성, AI 는 빈 항목만 읽기 전용 / L5 시험용 자동 확정 표시(승인 지점 5곳) / L6 생성 프로젝트 화면ID 규칙 / L7 SmartMES 참고 범위 D17 / L8 시험 TO-BE 기술 고정 여부. 항목마다 선택, 근거, 되돌리는 방법. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 9개(다른 작업).
+- 확인(23:15 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-08 23:14:44 반영 전 grep -c '^| L[0-9]' = 5(P5 L1~L5). 23:15:31 반영 뒤 같은 명령 = 13, grep -c '^| L[0-9] P12' = 8
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261208_self2309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) PULSE 부하 보드 = 위로만 자연스럽게 흐름 (2026-12-08 16:54)
+- 사용자(2026-12-08): '부하현황을 자연스럽게 위로 스크롤 되는 형태로'.
+- orch-orbit.js: 종전 = 마지막 항목 다음 처음으로 거꾸로 뛰어내림, 이동은 브라우저 기본 smooth. 지금 = 끝에 첫 항목 사본(.jvdup, aria-hidden)을 두고 항상 위로만 이동, 사본에 닿으면 보이지 않게 0 으로 돌림(bandWrap). 이동 = 0.7초 ease-in-out(bandGlide, requestAnimationFrame), 이동 중 scroll-snap 끔(.jvanim). 음성 '부하' 읽기(loadText)는 사본 뺌. 일반 모드에서는 사본 숨김.
+- 확인(브라우저 창, 17.5초 관찰, 4초마다 값 다시 그림): scrollTop 0 → 16 → 32 → 48 → 64 → 80(사본) → 0, 3초 간격, 한 번 이동 약 0.35~0.5초 사이 값 변화 관찰, 거꾸로 움직임 0번, 처음으로 돌림 1번(사본 = 같은 CPU 항목).
+- 시험 t_orch_orbit 1건 바꾸고 1건 더함.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) PULSE 부하 보드 글자 50% 키움, 3D 눌림 은은하게, 휠 확대·축소와 크기 동기화 (2026-12-08 16:47)
+- 사용자(2026-12-08): '부하내역의 글자 크기를 지금보다 50% 크게', '3D 눌림이 너무 윤곽이 잘보이네요.. 은은하게', '부하내역의 전체 사이즈와 폰트는 스크롤 시 확대/축소 시 동기화'.
+- orch-orbit.js: 글자 이름 5.5px → 8.25px, 값 6px → 9px(칸 폭 30 → 45px, 보드 최소 폭 108 → 150px). 눌림 = 테두리 .16 → .06, 아래 밝은 테두리 .18 → .08, 안쪽 그림자 0 2px 4px .32 → 0 1px 3px .12, 밝은 선 .10/.08 → .05/.03, 배경 그라데이션 .06/.03 → .025/.02.
+- 휠 확대·축소 때 dockScale 이 보드 배율 --jvBs = 고정 칸 배율 / 0.8 로 맞춤(transform scale, 왼쪽 가운데 기준). 글자, 막대, 보드 크기가 같이 바뀜.
+- 확인(브라우저 창 1400x850, 휠 이벤트): 기본 배율 1.000(보드 150x16), 확대 5번 1.250(188x20, 고정 칸 1.00), 축소 10번 0.688(103x11, 고정 칸 0.55). 글자 8.25px, 9px, 테두리 rgba(0,0,0,.06).
+- 시험 t_orch_orbit 2건 바꾸고 1건 더함.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) PULSE 모드 부하 = 가로 한 줄 3D 눌림 유리 보드, 항목 5개 세로로 넘김, 글자 1/2 (2026-12-08 16:37)
+- 사용자(2026-12-08): '부하내역의 글자를 지금의 1/2 로 줄여 주세요. 부하를 1개로 내리지 않고 1개 row 로 만들고 세로로 scroll', '글자도 더 흐릿하게', '전체가 유리처럼 투명한 느낌', 이어서 '가로 1줄을 만들고 그 가로줄에 5개의 항목이 scroll 되는 방식', '가로 1줄은 3d 눌림으로 투명하게 보드'. 16:28 에 만든 세로 글자 띠(writing-mode)는 이 지시로 바꿈.
+- orch-orbit.js: 부하 보드(jvBand.jvl) = 왼쪽 세로 가운데, 항목 1개 높이 16px 가로 한 줄 창(폭 108px 이상). 항목 5개(CPU, 여유 메모리, TCP, AI 주간, 실행 중)는 창 안에서 위아래로 넘어감. 3초마다 다음 항목(bandStep), 마우스를 올리면 멈춤, 휠로도 넘김(항목 단위 맞춤 scroll-snap), 값을 다시 그려도 보던 항목 유지.
+- 글자 이름 11px → 5.5px, 값 12px → 6px, 막대 54x5 → 27x2.5px. 글자 불투명도 .5(마우스를 올리면 .85). 보드 = 3D 눌림(안쪽 그림자 0 2px 4px, 아래 밝은 테두리) + 반투명 유리(backdrop-filter blur 6px).
+- 확인(16:3x, 브라우저 창): 보드 left 12, 높이 16px, 항목 5개, scrollTop 0 → 16 → 32 → 48 → 처음으로, 다시 그린 뒤 16 유지. 창이 숨으면(visibilityState hidden) 넘기지 않음.
+- 시험 t_orch_orbit 2건 바꾸고 1건 더함.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) PULSE 모드 부하 띠 = 왼쪽 가운데 세로, 투명 (2026-12-08 16:24)
+- 사용자(2026-12-08): 'pulse 모드에서 부하를 왼쪽 가운데 투명하게 세로로 배치'.
+- orch-orbit.js: PULSE 모드에서 부하 띠(jvBand)를 상단 제목 줄로 옮기지 않고 class jvl 로 화면 왼쪽 세로 가운데에 고정(left 12px, top 50%). 배경, 테두리 없음. 항목(CPU, 여유 메모리, TCP, AI 주간, 실행 중)은 위에서 아래로 한 줄씩, 이름 칸 64px, 값 칸 58px 오른쪽 맞춤. 왼쪽 위 지금 실행 중 칸, 왼쪽 아래 BATCH JOB 칸 사이.
+- 보기 방식 라디오(BOARD, ZOOM)는 상단 오른쪽 빈칸 뒤(Normal 단추 왼쪽). 상단 빈칸(.sp) 숨김 규칙 뺌. 일반 모드는 둘 다 원래 자리.
+- 확인: Edge 기반 브라우저 창 1400x850 에서 띠 위치 left 12, top 362, 높이 127(화면 높이 850 가운데), 배경 투명, 세로. 일반 모드로 돌아가면 class 빠지고 원래 자리, 다시 PULSE 면 같은 배치.
+- 시험 t_orch_orbit 3건 바꿈.
+
 ## (판 번호 없음, VM 저장소 + 설치 폴더) Role 탭 Consultant 블록 정리: Overall Review 결과 목록 뺌 (2026-12-08 14:15)
 - 사용자(2026-12-08): 'Role 컨설팅에 있는 항목이 실제 효과가 있는 것으로 보이는 유지하고, 지금 크게 의미가없으면 삭제'.
 - 항목별 실측(14:0x, .vibe/orch 원장): 컨설팅 = 11-26~12-02 9번, 개선안 56건(반영 48, 대체 7, 대기 1) → 유지. 개념 재정립 문서 = 27건, 개선안 연결 23건, 반영된 안 있는 문서 12건, 12-07 까지 진단 사다리 L4 가 계속 만듦 → 유지. Overall Review 결과 = 10건, 개선안 108건(반영 79, 대체 16, 대기 13) 처리 끝, 기능은 12-08 중단 → 목록 뺌.

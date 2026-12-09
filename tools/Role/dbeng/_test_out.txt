@@ -1,0 +1,66 @@
+[PASS] full 괄호 짝 · 141/141
+[PASS] full MSSQL 키워드 0건
+[PASS] full 세미콜론 없음
+[PASS] full 표 이름 SCM_SYS_LOG_BATCH 1곳
+[PASS] full 쓴 CTE 정의됨
+[PASS] mem 괄호 짝 · 132/132
+[PASS] mem MSSQL 키워드 0건
+[PASS] mem 세미콜론 없음
+[PASS] mem 표 이름 SCM_SYS_LOG_BATCH 1곳
+[PASS] mem 쓴 CTE 정의됨
+[PASS] log 괄호 짝 · 132/132
+[PASS] log MSSQL 키워드 0건
+[PASS] log 세미콜론 없음
+[PASS] log 표 이름 SCM_SYS_LOG_BATCH 1곳
+[PASS] log 쓴 CTE 정의됨
+[PASS] log 모드 V$, DBA_HIST 없음
+[PASS] mem 모드 DBA_HIST 없음, GV$ASH 있음
+[PASS] JOB 없으면 JR 조건 1 = 0
+[PASS] 도메인
+[PASS] JUDGE 값이 머리 해석 규칙에 있음 · ['실행 중', 'JOB 비정상 종료(', '겹친 실행(END 수 맞음)', 'END 로그 없는 프로그램', 'JOB 정상 종료, END 누락', '세션 끊김', '근거 없음(다음 실행 시작됨)', 'JOB 비정상 종료(']
+[PASS] 머리에 클라우드 회신 해석 규칙
+[PASS] 겹친 실행 판정이 END 로그 없는 프로그램보다 앞
+[PASS] 결과 열 OVL_START, OVL_END_CNT
+[PASS] 일괄 파일 표지
+[PASS] 일괄 파일 줄 길이 2,000 이하 · 179
+사내 고정값 JOB ('JOB_PR_DM_PLN_MKT_FCST_WEEKLY_ROLLING_TUE_SCM_FCST_81', datetime.datetime(2026, 12, 1, 9, 15, 47)) · AWR ('PR_SCP_ANL_RTF_SIMULATION_FIXED', datetime.datetime(2026, 12, 7, 23, 19, 54), datetime.datetime(2026, 12, 7, 23, 39, 4))
+[PASS] full 실행 0.92초 · 10행
+[PASS] full T_NOEND 2026-12-07 03:07:56 → END 로그 없는 프로그램 · END 로그 없는 프로그램 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_NOEND 2026-12-08 03:07:56 → END 로그 없는 프로그램 · END 로그 없는 프로그램 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_NONE 2026-12-07 03:07:56 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_NONE 2026-12-08 03:07:56 → 근거 없음 · 근거 없음 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_OVL 2026-12-05 10:00:00 → 겹친 실행(END 수 맞음) · 겹친 실행(END 수 맞음) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_REAL 2026-12-05 10:00:00 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_CHAIN 2026-12-05 10:00:00 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_CHAIN 2026-12-05 10:00:10 → 겹친 실행(END 수 맞음) · 겹친 실행(END 수 맞음) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] full T_JOB 2026-12-01 09:15:50 → JOB 정상 종료, END 누락 · JOB 정상 종료, END 누락 · HIST_CNT=4 · JOB=JOB_PR_DM_PLN_MKT_FCST_WEEKLY_ROLLING_TUE_SCM_FCST_81/SUCCEEDED
+[PASS] full T_ASH 2026-12-07 23:19:49 → 세션 끊김 · 세션 끊김 · HIST_CNT=116 · JOB=(JOB 아님)/None
+[PASS] full 끝난 회차 행 없음 · 10/10
+[PASS] full 같은 초 END, START 회차 미종료 아님 T_SEQ,T_SAME,T_CASC · [('T_ASH', datetime.datetime(2026, 12, 7, 23, 19, 49)), ('T_CHAIN', datetime.datetime(2026, 12, 5, 10, 0)), ('T_CHAIN', datetime.datetime(2026, 12, 5, 10, 0, 10)), ('T_JOB', datetime.datetime(2026, 12, 1, 9, 15, 50)), ('T_NOEND', datetime.datetime(2026, 12, 7, 3, 7, 56)), ('T_NOEND', datetime.datetime(2026, 12, 8, 3, 7, 56)), ('T_NONE', datetime.datetime(2026, 12, 7, 3, 7, 56)), ('T_NONE', datetime.datetime(2026, 12, 8, 3, 7, 56)), ('T_OVL', datetime.datetime(2026, 12, 5, 10, 0)), ('T_REAL', datetime.datetime(2026, 12, 5, 10, 0))]
+[PASS] mem 실행 0.53초 · 10행
+[PASS] mem T_NOEND 2026-12-07 03:07:56 → END 로그 없는 프로그램 · END 로그 없는 프로그램 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_NOEND 2026-12-08 03:07:56 → END 로그 없는 프로그램 · END 로그 없는 프로그램 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_NONE 2026-12-07 03:07:56 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_NONE 2026-12-08 03:07:56 → 근거 없음 · 근거 없음 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_OVL 2026-12-05 10:00:00 → 겹친 실행(END 수 맞음) · 겹친 실행(END 수 맞음) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_REAL 2026-12-05 10:00:00 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_CHAIN 2026-12-05 10:00:00 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_CHAIN 2026-12-05 10:00:10 → 겹친 실행(END 수 맞음) · 겹친 실행(END 수 맞음) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem T_JOB 2026-12-01 09:15:50 → JOB 정상 종료, END 누락 · JOB 정상 종료, END 누락 · HIST_CNT=0 · JOB=JOB_PR_DM_PLN_MKT_FCST_WEEKLY_ROLLING_TUE_SCM_FCST_81/SUCCEEDED
+[PASS] mem T_ASH 2026-12-07 23:19:49 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] mem 끝난 회차 행 없음 · 10/10
+[PASS] mem 같은 초 END, START 회차 미종료 아님 T_SEQ,T_SAME,T_CASC · [('T_ASH', datetime.datetime(2026, 12, 7, 23, 19, 49)), ('T_CHAIN', datetime.datetime(2026, 12, 5, 10, 0)), ('T_CHAIN', datetime.datetime(2026, 12, 5, 10, 0, 10)), ('T_JOB', datetime.datetime(2026, 12, 1, 9, 15, 50)), ('T_NOEND', datetime.datetime(2026, 12, 7, 3, 7, 56)), ('T_NOEND', datetime.datetime(2026, 12, 8, 3, 7, 56)), ('T_NONE', datetime.datetime(2026, 12, 7, 3, 7, 56)), ('T_NONE', datetime.datetime(2026, 12, 8, 3, 7, 56)), ('T_OVL', datetime.datetime(2026, 12, 5, 10, 0)), ('T_REAL', datetime.datetime(2026, 12, 5, 10, 0))]
+[PASS] log 실행 0.27초 · 10행
+[PASS] log T_NOEND 2026-12-07 03:07:56 → END 로그 없는 프로그램 · END 로그 없는 프로그램 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_NOEND 2026-12-08 03:07:56 → END 로그 없는 프로그램 · END 로그 없는 프로그램 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_NONE 2026-12-07 03:07:56 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_NONE 2026-12-08 03:07:56 → 근거 없음 · 근거 없음 · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_OVL 2026-12-05 10:00:00 → 겹친 실행(END 수 맞음) · 겹친 실행(END 수 맞음) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_REAL 2026-12-05 10:00:00 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_CHAIN 2026-12-05 10:00:00 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_CHAIN 2026-12-05 10:00:10 → 겹친 실행(END 수 맞음) · 겹친 실행(END 수 맞음) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log T_JOB 2026-12-01 09:15:50 → JOB 정상 종료, END 누락 · JOB 정상 종료, END 누락 · HIST_CNT=0 · JOB=JOB_PR_DM_PLN_MKT_FCST_WEEKLY_ROLLING_TUE_SCM_FCST_81/SUCCEEDED
+[PASS] log T_ASH 2026-12-07 23:19:49 → 근거 없음(다음 실행 시작됨) · 근거 없음(다음 실행 시작됨) · HIST_CNT=0 · JOB=(JOB 아님)/None
+[PASS] log 끝난 회차 행 없음 · 10/10
+[PASS] log 같은 초 END, START 회차 미종료 아님 T_SEQ,T_SAME,T_CASC · [('T_ASH', datetime.datetime(2026, 12, 7, 23, 19, 49)), ('T_CHAIN', datetime.datetime(2026, 12, 5, 10, 0)), ('T_CHAIN', datetime.datetime(2026, 12, 5, 10, 0, 10)), ('T_JOB', datetime.datetime(2026, 12, 1, 9, 15, 50)), ('T_NOEND', datetime.datetime(2026, 12, 7, 3, 7, 56)), ('T_NOEND', datetime.datetime(2026, 12, 8, 3, 7, 56)), ('T_NONE', datetime.datetime(2026, 12, 7, 3, 7, 56)), ('T_NONE', datetime.datetime(2026, 12, 8, 3, 7, 56)), ('T_OVL', datetime.datetime(2026, 12, 5, 10, 0)), ('T_REAL', datetime.datetime(2026, 12, 5, 10, 0))]
+결과 : PASS

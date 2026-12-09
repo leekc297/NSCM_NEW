@@ -1,0 +1,27 @@
+{
+  "id": "20261209103422_SELF",
+  "at": "2026-12-09T10:34:22+09:00",
+  "ms": 1796780062219,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 n 합친 룰 hook 목록 이름 해시",
+  "title": "리허설 게이트 6(합친 룰·hook 목록 이름·해시)",
+  "evidence": "플랜 4.3 :450. 이동 뒤 목록은 CORE, PACK, PROJECT 3계층 합본(항목 8 assetLists 계층)",
+  "targets": [
+    "Doc/vm_multi_project/p9/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 이동 전 1계층 목록과 이동 뒤 3계층 합본의 이름, sha256 대조",
+  "verify": "불일치 0, 빠진 이름 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+}

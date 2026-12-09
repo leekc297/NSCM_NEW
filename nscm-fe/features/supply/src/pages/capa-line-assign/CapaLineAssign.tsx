@@ -844,6 +844,12 @@ export const CapaLineAssign = ({ tabId, title }: PageProps<MENU_ID>) => {
             <TabWrapper>
               <TabItem label={modeTabLabel}>
                 <CapaLineAssignGrid
+                  columnWidthAutoSave={{
+                    menuId: MENU_ID,
+                    sheetName: assignSheet,
+                    columnType: TITLESET_COLUMN_TYPE,
+                    divisionId: sc.divisionId,
+                  }}
                   sheet={assignSheet}
                   data={assignRows}
                   gridRef={assignGridRef}

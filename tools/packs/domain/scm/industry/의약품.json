@@ -1,0 +1,35 @@
+{
+  "key": "의약품",
+  "label": "의약품",
+  "trace_unit": "batch",
+  "process_type": "process",
+  "inspections": [],
+  "regulations": [
+    {
+      "code": "GMP",
+      "min_grade": "L",
+      "items": [
+        "계획 버전 확정 전자서명",
+        "계획 변경 감사 이력"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "INVENTORY",
+      "attr_id": "QC_STATUS",
+      "attr_name": "품질 판정 상태",
+      "attr_type": "code",
+      "min_grade": "M"
+    },
+    {
+      "entity_id": "INVENTORY",
+      "attr_id": "EXPIRE_DT",
+      "attr_name": "유효 기한",
+      "attr_type": "date",
+      "min_grade": "M"
+    }
+  ],
+  "note": "품질 판정 전 재고는 보류 수량(HOLD_QTY)으로 봄",
+  "row_status": "초안"
+}

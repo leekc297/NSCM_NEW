@@ -16,13 +16,19 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
       "at": "2026-12-07T10:09:37+09:00",
       "by": "VMO",
       "what": "AI 주간 한도 90%(멈춤 기준 90%), 재설정 2026-12-08 23:00. 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-08T23:05:45+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ]
 }

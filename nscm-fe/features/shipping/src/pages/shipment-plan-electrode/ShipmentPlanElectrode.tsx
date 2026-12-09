@@ -83,6 +83,25 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   // ── store ──
   const sc = useShipmentPlanElectrodeStore(s => s.searchCondition);
+  // F6 조회조건 저장 대상 = AS-IS 조건패널(usrLayoutControl2) 상단뿐. 하단 detail-bar(usrLayoutControl3:
+  //   txtNickName2·clbResultType·drpPeriod3·txtRequestor·txtItemId2·txtModel2·drpPeriod2·txtLotID)는 저장 제외.
+  //   planDateYyyymmdd 는 EXCLUDED_DATE_PARAM 로 이미 제외. [[ssp0021-plandate-restore-stale-breaks-default]]
+  const conditionSaveParam = useMemo(
+    () => ({
+      ...sc,
+      detailModelId: '',
+      detailItemId: '',
+      detailNickName: '',
+      detailLotId: '',
+      detailRequestor: '',
+      resultType: [],
+      planDetailShipFrom: '',
+      planDetailShipTo: '',
+      shipResultShipFrom: '',
+      shipResultShipTo: '',
+    }),
+    [sc]
+  );
   const setSearchCondition = useShipmentPlanElectrodeStore(s => s.setSearchCondition);
   const filters = useShipmentPlanElectrodeStore(s => s.filters);
   const setMainFilters = useShipmentPlanElectrodeStore(s => s.setMainFilters);
@@ -895,7 +914,7 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
         excelFileName='ShipmentPlanElectrode'
         useHotkey={true}
         hotkeyConfig={hotkeyConfig}
-        searchParam={sc}
+        searchParam={conditionSaveParam}
         customButtons={customButtons}
       />
 

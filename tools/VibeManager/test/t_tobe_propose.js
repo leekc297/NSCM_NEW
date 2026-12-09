@@ -146,4 +146,42 @@ chk('기본 기능표 전부 미확인(confirmed=false)', tp.CATALOG.every(c => 
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
+// 10) 2026-12-09 개선안 20261208230514_SELF: 필요 기능 원천 = 도메인 팩 needs.json(등급, 모듈, 운영 형태로 거름)
+{
+  const fs = require('fs'); const os = require('os');
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const cst = (d) => tp.DOMAIN_NEEDS[d].map(id => ({ id, required: true, label: tp.FEATURES[id] || id }));
+  chk('opts 없음 = 종전 상수(7종)', Object.keys(tp.DOMAIN_NEEDS).every(d => same(tp.needsFor(d), cst(d))));
+  const real = fs.existsSync(path.join(tp.PACKS_DIR, 'mes', 'needs.json'));
+  if (real) {
+    const s = tp.needsFor('MES', { scale: 'S' }); const l = tp.needsFor('MES', { scale: 'L' });
+    chk('저장소 MES 팩 = 등급 S 와 L 필요 기능 수 다름', s.length !== l.length && s.length < l.length, `S ${s.length}, L ${l.length}`);
+    chk('저장소 MES 팩 = 팩 원천 표시, ref 를 기능표 id 로', l.every(n => n.source === 'pack') && l.some(n => n.ref === 'fieldDevice' && n.id === 'terminal'));
+    for (const sc of ['S', 'L']) {
+      const r = tp.propose({ needs: tp.needsFor('MES', { scale: sc }), scale: sc, tenancy: 'single' });
+      chk(`저장소 MES 팩 ${sc} 안 3개, 필수 미충족 0`, r.plans.length === 3 && reqMiss(r) === 0, r.short || r.plans.map(p => `${p.id} ${p.coverage.text}`).join(' | '));
+    }
+  } else chk('저장소 MES 팩 없음 = 종전 상수', same(tp.needsFor('MES', { scale: 'S' }), cst('MES')));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 't_tobe_pack_'));
+  try {
+    fs.mkdirSync(path.join(tmp, 'mes'));
+    fs.writeFileSync(path.join(tmp, 'mes', 'needs.json'), '﻿' + JSON.stringify({
+      required: [{ ref: 'grid', min_grade: 'S' }, { ref: 'fieldDevice', min_grade: 'M', module: 'PRD' }, { ref: 'print', min_grade: 'L' }, { ref: 'schedule', min_grade: 'S', modules: ['WO'] }],
+      optional: [{ ref: 'grid.excelIO', min_grade: 'S' }, { ref: 'grid', min_grade: 'S' }, { ref: 'xyz.own', min_grade: 'E', tenancy: ['multi'] }],
+      required_app: [{ label: '업무 로직', min_grade: 'S' }] }));
+    const ids = (o) => tp.needsFor('MES', Object.assign({ packsDir: tmp }, o)).map(n => n.id + (n.required ? '*' : '')).join(',');
+    chk('팩 등급 S = min_grade S 행만', ids({ scale: 'S' }) === 'grid.basic*,gantt*,excel.io', ids({ scale: 'S' }));
+    chk('팩 등급 L = L 이하 행, 같은 id 는 필수 행만', ids({ scale: 'L' }) === 'grid.basic*,terminal*,label*,gantt*,excel.io', ids({ scale: 'L' }));
+    chk('팩 등급 없음 = 전 행, 업무 로직 행 제외', ids({}) === 'grid.basic*,terminal*,label*,gantt*,excel.io,xyz.own', ids({}));
+    chk('모듈 PRD = module 칸 있는 행 중 PRD 만', ids({ modules: ['PRD'] }) === 'grid.basic*,terminal*,label*,excel.io,xyz.own', ids({ modules: ['PRD'] }));
+    chk('운영 형태 single = tenancy multi 행 뺌', ids({ tenancy: 'single' }) === 'grid.basic*,terminal*,label*,gantt*,excel.io', ids({ tenancy: 'single' }));
+    chk('팩 폴더 없는 업무 = 종전 상수', same(tp.needsFor('ERP', { packsDir: tmp, scale: 'S' }), cst('ERP')));
+    fs.mkdirSync(path.join(tmp, 'qms')); fs.writeFileSync(path.join(tmp, 'qms', 'needs.json'), '{ 깨진 JSON');
+    chk('needs.json 못 읽음 = 종전 상수', same(tp.needsFor('QMS', { packsDir: tmp }), cst('QMS')));
+    const r = tp.propose({ needs: tp.needsFor('MES', { packsDir: tmp, scale: 'L' }), scale: 'L' });
+    chk('그리드 컴포넌트가 grid.basic 채움, 기능표 없는 ref = 직접 개발', r.plans.length === 3 && reqMiss(r) === 0 && !r.devOnly.some(x => x.id === 'grid.basic')
+      && tp.propose({ needs: tp.needsFor('MES', { packsDir: tmp }) }).devOnly.some(x => x.id === 'xyz.own'), r.plans.map(p => p.id).join(' | '));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -8,13 +8,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FlexGridColumnConfig } from '@foundation/models';
 import { CustomMergeManager, toGridNumber } from '@foundation/utils';
 import { DataGrid } from '@shared/components';
+import { isoWeeksOfMonth } from '@shared/lib/bucket-distribution';
 
 import {
   BUCKET_TYPE,
   DYN_RANK,
   FOOTER_FORMAT,
   kindOf,
+  MENU_ID,
   scaleOf,
+  TITLESET_SHEET,
   widthOf,
 } from '../cust-fcst-waterfall.constants';
 import type { SpreadTitleRow, WaterfallRow } from '../cust-fcst-waterfall.types';
@@ -235,10 +238,17 @@ export const CustFcstWaterfallGrid = ({
         _display: true,
       } as LeafCol);
     });
-    const subOrder = (k: string): number => {
-      if (k === 'SUM') return Number.NEGATIVE_INFINITY;
-      const n = Number(k.replace(/\D/g, '') || 0);
-      return k.trim().startsWith('+') ? n - 1000 : n;
+    // sub(주차) 정렬: 'SUM'(월합계) 먼저 -> '+' 이월 주차 -> 그 달의 실제 달력 순서.
+    //   SP(PKG_DMF0053)는 주차 라벨을 'W53' 처럼 '+' 없이 준다. 주차 숫자로 정렬하면 연초 W53
+    //   (예: 2027-01-01~03, ISO 주차 53)이 W01 뒤로 밀려 날짜순과 어긋난다. isoWeeksOfMonth 가 그 달의
+    //   주를 달력순으로 돌려주므로 그 인덱스로 정렬한다(Sales Monitoring 85e23c30 과 같은 처방).
+    const subOrder = (label: string, leafCols: LeafCol[]): number => {
+      if (label === 'SUM') return Number.NEGATIVE_INFINITY;
+      const week = Number(label.replace(/\D/g, '') || 0);
+      if (label.trim().startsWith('+')) return week - 1000;
+      const ym = leafCols[0]?.binding.slice(2, 8) ?? '';
+      const chronologicalIndex = isoWeeksOfMonth(ym).findIndex(item => item.isoWeek === week);
+      return chronologicalIndex >= 0 ? chronologicalIndex : week;
     };
     const leafKind = (b: string): 'M' | 'W' | 'D' => kindOf(b) ?? 'D';
     // UM-09 — ONLY_WEEKLY: 컬럼마다 월(LARGE) > 주차(SMALL) > 'SUM' 3단을 독립 그룹으로 세운다.
@@ -282,7 +292,7 @@ export const CustFcstWaterfallGrid = ({
         allowMerging: false,
         columns: dailyVisible
           ? [...group.subs.entries()]
-              .sort(([a], [b]) => subOrder(a) - subOrder(b))
+              .sort(([a, aCols], [b, bCols]) => subOrder(a, aCols) - subOrder(b, bCols))
               .map(([subLabel, leafCols]) => ({
                 header: subLabel,
                 align: 'center',
@@ -296,7 +306,7 @@ export const CustFcstWaterfallGrid = ({
                 ),
               }))
           : [...group.subs.entries()]
-              .sort(([a], [b]) => subOrder(a) - subOrder(b))
+              .sort(([a, aCols], [b, bCols]) => subOrder(a, aCols) - subOrder(b, bCols))
               .flatMap(([, leafCols]) =>
                 leafCols.sort((a, b) => a.binding.localeCompare(b.binding))
               ),
@@ -535,6 +545,13 @@ export const CustFcstWaterfallGrid = ({
     <DataGrid<WaterfallRow>
       gridRef={gridRef}
       gridFilterRef={gridFilterRef} // UM-07 — Filter(F4) 배선
+      // 헤더 드래그 폭 변경을 Column 설정 팝업과 같은 titleSet 키로 자동 저장
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        sheetName: TITLESET_SHEET,
+        columnType: 'C',
+        divisionId: searchParams.divisionId,
+      }}
       itemsSource={gridRows}
       staticColumns={staticColumns}
       dynamicColumns={dynamicColumns}

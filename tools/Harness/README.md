@@ -147,7 +147,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-05 19:35 · 도구 306개 · 손 실행 47개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-09 09:54 · 도구 310개 · 손 실행 47개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -206,7 +206,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 |---|---|---|
 | `asis_env_check.py` | VM S1.liveCheck | AS-IS 로컬 실행 환경 점검 (2026-11-12 · 승인 플랜 velvet-conjuring-lake P1) |
 | `asis_iis.cmd` | 다른 도구가 사용: asis_env_check.py, asis_live_auto.py, orch-mem.js | if not exist "%IIS%" ( echo [FAIL] IIS Express not found: %IIS% & exit /b 2 ) |
-| `audit_foxquery.py` | 손 실행(진입점 연결 없음) | AS-IS 소스가 호출하는 FoxQuery id ↔ FoxQuery/*.foxml 정의 대조 (2026-11-12) |
+| `audit_foxquery.py` | 다른 도구가 사용: orch-roles.js | AS-IS 소스가 호출하는 FoxQuery id ↔ FoxQuery/*.foxml 정의 대조 (2026-11-12) |
 | `force_asis_mssql.py` | 손 실행(진입점 연결 없음) | 로컬 AS-IS 실행 사본의 모든 DB 연결을 AS-IS MSSQL(.env.asis) 로만 강제 (2026-11-12 사용자 지시 "DB 연결은 AS-IS MSSQL 로만") |
 | `gen_foxquery_supplement.py` | 손 실행(진입점 연결 없음) | 코드는 호출하지만 FoxQuery 에 정의가 없고 DB 프로시저는 있는 id → 로컬 사본 foxml 에 보충 정의 생성 (2026-11-12) |
 | `make_local_wsl.py` | 손 실행(진입점 연결 없음) | AS-IS 웹 서비스(04.WSL) 로컬 실행용 사본 생성 (2026-11-12) |
@@ -221,7 +221,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `gen_golden_cases.py` | 체인 pre(prereq 안) / VM S4.goldgen | gen_golden_cases — 화면별 골든 케이스 초안 생성 (As-is SP ↔ To-Be PKG.PROC 짝 + 파라미터) |
 | `golden.py` | 체인 static / VM S4.golden | golden — As-is SP(MSSQL) 와 To-Be PKG.PROC(Oracle) 를 같은 파라미터로 실행해 결과셋을 대조한다. |
 | `list_asis_programs.py` | 다른 도구가 사용: jobs.js, workbench.js | list_asis_programs — AS-IS DB(.env.asis MSSQL) 접속해서 사용 중(UseYN='Y')인 프로그램 목록을 JSON stdout 으로 반환. |
-| `meta_apply.py` | VM S5.regrun·S5.regcommit | meta_apply — VIBEMATE 👀 META 미리보기 / ✅ META 커밋 (사용자 지시 2026-10-22: 사내 META 작업 때 PROCEDURE 도 같이) |
+| `meta_apply.py` | VM S5.regrun·S5.regcommit | meta_apply — Vibe_Manager 👀 META 미리보기 / ✅ META 커밋 (사용자 지시 2026-10-22: 사내 META 작업 때 PROCEDURE 도 같이) |
 | `probe.py` | 체인 pre(prereq 안) / VM S2.probe | probe — 등록된 모든 DB 접속을 시험하고 리포트(Doc\db\probe_<날짜>.md)를 남긴다. 비밀번호는 기록하지 않는다. |
 | `run_sql.py` | VM S5.revert·S5.revertcommit | run_sql — 하네스가 생성한 SQL*Plus 스타일 스크립트(<ID>_PKG.sql, <ID>_registration.sql)를 python-oracledb 로 실행한다 (SQL*Plus/SQLcl 불필요) |
 
@@ -229,7 +229,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 
 | 도구 | 진입 | 머리말 첫 줄 |
 |---|---|---|
-| `doc_archive.py` | 다른 도구가 사용: make_docs.py, make_test_report.py, make_testcases.py 외 2 | 버전 문서 공용 — 다음 버전 번호 · 이전 버전 old/ 이동 (2026-10-28 사용자 요청) |
+| `doc_archive.py` | 다른 도구가 사용: judge.py, make_docs.py, make_test_report.py 외 3 | 버전 문서 공용 — 다음 버전 번호 · 이전 버전 old/ 이동 (2026-10-28 사용자 요청) |
 | `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 12 | 문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13 |
 | `make_docs.py` | VM S3.xlsx | make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다. |
 | `make_testcases.py` | 다른 도구가 사용: doc_archive.py, make_docs.py | make_testcases — 단위테스트(TestCases4) 를 '실제 사용자 흐름' 으로 재구성해 생성한다 (2026-10-27 사용자 지시). |
@@ -292,6 +292,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `_tmp_new_sort.py` | 손 실행(진입점 연결 없음) | AS-IS 결과 정렬 사실 추출 — SQL(SP ORDER BY) 인지 그리드/코드 정렬인지 (2026-10-26 사용자 지시: "AS-IS 에서 정렬을 어떻게 수행하는지 확인해서 동일하게 SORT 적용") |
 | `a1_live.py` | 체인 post | 화면 실전송 인자로 AS-IS 조회 SP 실행 → 건수·키 대조(2026-11-01 엔진 갭 EG006) |
 | `active_policy.py` | 다른 도구가 사용: combo_oracle.py | 콤보 후보의 Active 정책 판정(2026-11-02 엔진 갭 EG055) |
+| `ai_gate.py` | 다른 도구가 사용: llm_call.py | AI 사용률 상한 검사(python 쪽) — VibeManager/ai-gate.js 와 같은 기준 |
 | `ai_usage.py` | 손 실행(진입점 연결 없음) | AI 사용량·효과 취합 — AI 적용 지점(tools/Harness/rules/ai_points.csv)별 호출 수·시간·토큰·반영 건수 (2026-11-20 사용자 지시 '불필요한 AI 사용 제거') |
 | `align_check.py` | 체인 static | H1 가로 정렬 정적 검사 — AS-IS 그리드 컬럼 정렬 ↔ TO-BE 컬럼 메타(HORIZONTAL_ALIGN_CODE) + 화면 FE 정렬 덮어쓰기 (2026-10-27) |
 | `all_cols_check.py` | 체인 post | 전 컬럼 선택 조회 SQL 오류(2026-11-03 엔진 갭 EG213 · GAP-340 Forecast Info All ORA-01722 유형) |
@@ -403,15 +404,16 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `judge.py` | 체인 post | 검증 항목 원장 판정 — Doc/verify/<ID>/verify_ledger.csv 의 result·evidence·tobe_ref 를 채운다. |
 | `judge_e4f1_selftest.py` | 손 실행(진입점 연결 없음) | judge.py 의 저장 성공 메시지(E4) ← F1(CRUD 실저장) 승계 규칙(T292) 변이 입증 |
 | `judge_lockfile_selftest.py` | 다른 도구가 사용: session_work_scan.py | judge.py lock_rule_file_ok(VMO 20261128162910_SELF · R275 · T688 소비처 일치) 입증 |
+| `judge_msgcsv_selftest.py` | 손 실행(진입점 연결 없음) | judge.py --msg-csv 자기 시험(20261209094609_SELF). |
 | `judge_popup_selftest.py` | 손 실행(진입점 연결 없음) | judge.py 의 팝업 문장 → 팝업 클래스 해석(T269) 변이 입증 |
 | `keyset_guard.py` | 손 실행(진입점 연결 없음) | 키 범위 스냅샷·복원 — 자동 복원기(restore_touched)가 못 되살리는 '지우고 다시 넣기·삭제' 저장 시험용 (2026-11-04 · GAP-175) |
 | `ledger.py` | 체인 facts | 화면 검증 항목 원장 생성 — Doc/verify/<ID>/verify_ledger.csv |
 | `ledger_diff.py` | 다른 도구가 사용: orch-vision.js, orch-worklist.js | 원장 전후 대조 (2026-11-20 CheckList 속도 개선 플랜 R0) |
 | `ledger_guard.py` | 다른 도구가 사용: _verify.spec.ts, cleanup_marker.py, crud.ts | 정합검증 CRUD 실제 저장 안전장치 — 저장 직전 빈 키 확인 · 공유 마스터 스냅샷 기록(2026-10-24) |
-| `llm_call.py` | 다른 도구가 사용: criteria_build.py, dedup_general.py, dedup_screen.py 외 8 | AI 검토 공용 호출기 — 검증 체인(Python)에서 Claude Code 를 읽기 전용으로 불러 JSON 답을 받는다 (2026-11-19 사용자 지시) |
+| `llm_call.py` | 다른 도구가 사용: ai-gate.js, copilot-agent.js, copilot-bridge.js 외 12 | AI 검토 공용 호출기 — 검증 체인(Python)에서 Claude Code 를 읽기 전용으로 불러 JSON 답을 받는다 (2026-11-19 사용자 지시) |
 | `llm_desc.py` | 다른 도구가 사용: make_verify_docs.py, run_verify.py | CheckList 설명 문장 작성 — '조치 필요'·'판정 필요' 시트의 설명 칸 정리 문장을 Claude 가 쓴다 (2026-11-19 사용자 지시 · 적용 단계 '설명 문장 작성') |
 | `llm_facts.py` | 다른 도구가 사용: judge.py, row_probe.py, row_run.py 외 1 | AS-IS 사실 추출 검토 — 검사엔진이 기대값으로 쓰는 AS-IS 사실 추출본을 Claude 가 화면 원문과 대조해 누락·오추출을 찾는다 (2026-11-19 사용자 지시 · 적용 단계 'AS-IS 사실 추출 검토') |
-| `llm_review.py` | 다른 도구가 사용: criteria_build.py, dedup_screen.py, judge.py 외 8 | AI 판정 검토 — 검사엔진이 FAIL·판정필요·미검증으로 남긴 행을 Claude 가 원문과 대조해 가린다 (2026-11-19 사용자 지시) |
+| `llm_review.py` | 다른 도구가 사용: criteria_build.py, dedup_screen.py, judge.py 외 9 | AI 판정 검토 — 검사엔진이 FAIL·판정필요·미검증으로 남긴 행을 Claude 가 원문과 대조해 가린다 (2026-11-19 사용자 지시) |
 | `lockfacts_scan.py` | 다른 도구가 사용: formscen_scan.py, orch-sessionwork.js | lockfacts_scan.py — AS-IS 잠금 사실 해석 결함 탐색 · 재생성 전후 비교(2026-11-27 사용자 지시 |
 | `lookup_check.py` | 체인 post | Lookup 기반 셀 편집 후보 판정(2026-11-01 엔진 갭 EG066) |
 | `make_test_report.py` | VM S8.report | 테스트결과서 — UI CheckList(run_verify) 결과를 사용자가 읽는 '테스트 내역 · 결과' Excel 로 (2026-10-30 사용자 요청) |
@@ -459,10 +461,12 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `scenario_env.py` | 체인 facts | scenario_env.py <ID> [...] — 화면별 데이터 전제 프로필(W8-5, 2026-11-05) → Doc/verify/<ID>/scenario_env.json |
 | `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 5 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |
 | `session_work_scan.py` | 다른 도구가 사용: improve_discover.py, orch-batch.js, orch-selfcheck.js 외 2 | session_work_scan.py — 사람이 진행한 Claude 세션(데스크톱·VS Code)의 보완 작업 수집(2026-11-27 사용자 지시 |
+| `set_ai_stop_pct.py` | VM S8.aiWeeklyStop·S8.aiSessionStop | AI 사용률 상한(멈춤 기준) — tools/Harness/harness.json orch.aiWeeklyStopPct, orch.aiSessionStopPct 를 읽고 쓴다 |
 | `set_auto_improve_scope.py` | VM S8.autoImproveScope | 작업 종료 뒤 개선안 이어 진행 대상 세션 범위 — tools/Harness/harness.json orch.autoImproveScope 를 읽고 쓴다 |
 | `set_harness_flag.py` | VM S8.flagSnapAutoApprove·S8.flagLlmReviewLean·S8.flagDedupGeneral·S8.flagDedupScreen 외 3 | harness.json 켜고 끄는 키 설정. 개선안 20261124040955_SELF_2, 사용자 지시 R131(harness.json 에서 켜고 끄는 기능 설정은 VM 환경설정 화면에 항목을 둠) |
 | `set_live_view.py` | VM S8.asisView·S8.tobeView | AS-IS·TO-BE 실측 화면 방식 설정 — tools/Harness/harness.json 의 asisLiveView · e2eView 를 읽고 쓴다(2026-11-20 사용자 지시 '환경설정에 AS-IS 설정 · TO-BE 설정 2개 · 창 없이 실행/창 띄우기/ |
 | `set_llm_review.py` | VM S8.llmReview | AI 검토 켜고 끄기 — tools/Harness/harness.json 의 llmReview 를 읽고 쓴다(단일 원천 · 2026-11-19 사용자 지시 'VM 환경설정에 AI 검토 켜고 끄는 항목') |
+| `set_role_use.py` | 다른 도구가 사용: orch-dict.js, vm-settings-env.js | VMO 에서 쓸 Role 고르기. tools/Harness/harness.json orch.roleUse 를 읽고 씀(2026-12-08 사용자 지시 '설정에서 사용할 Role 을 멀티로 선택') |
 | `set_scope.py` | VM S8.scope | 보완 범위 환경설정 — tools/Harness/harness.json 의 repairScope 를 읽고 쓴다(단일 원천) |
 | `set_vmo_rerun.py` | VM S8.vmoRerun | VMO 보완 뒤 재수행 — tools/Harness/harness.json orch.rerunAfterFix 를 읽고 쓴다(단일 원천 · 2026-11-20 사용자 지시) |
 | `sheet_data_cond.py` | 체인 diff | 시트별 데이터 조건 탐색(2026-11-17 SCP0104 SOP 탭 0행 미측정 대응). |

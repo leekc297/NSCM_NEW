@@ -1,0 +1,4 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+SCN_STATUS,작성,작성,10,M,고정,PLAN_SCENARIO,SCN_STATUS,초안,rules/state_transitions.csv SCN_STATUS. 코드 값 형식은 G4 DB 설계 때 확정
+SCN_STATUS,채택,채택,20,M,고정,PLAN_SCENARIO,SCN_STATUS,초안,
+SCN_STATUS,폐기,폐기,30,M,고정,PLAN_SCENARIO,SCN_STATUS,초안,

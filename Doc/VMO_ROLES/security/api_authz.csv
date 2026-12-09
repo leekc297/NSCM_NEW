@@ -1,0 +1,30 @@
+﻿file_line,controller,method,http,url,auth_check,authz,evidence,skip_uri,risk,note
+nscm-be/src/main/java/com/lgcns/nscm/admin/dynamicquery/DynamicQueryController.java:42,DynamicQueryController,executeQuery,POST,/admin/dynamic-query/execute,LOGIN,Y,checkMenuBtnAuth;AccessDeniedException,,낮음,
+nscm-be/src/main/java/com/lgcns/nscm/admin/dynamicquery/DynamicQueryController.java:60,DynamicQueryController,validateQuery,POST,/admin/dynamic-query/validate,LOGIN,Y,checkMenuBtnAuth;AccessDeniedException,,낮음,
+nscm-be/src/main/java/com/lgcns/nscm/admin/log/LogController.java:43,LogController,retrieveLog,POST,/admin/log/common,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/log/LogController.java:80,LogController,menuAccess,POST,/admin/log/menu-access,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupController.java:52,LookupController,retrieveLookkup,POST,/admin/lookup,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupController.java:67,LookupController,retrieveLookkupMuti,POST,/admin/lookup-muti,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupController.java:81,LookupController,retrieveCombo,POST,/admin/combo,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupController.java:92,LookupController,retrieveComboMuti,POST,/admin/combo-muti,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:85,MenuController,retrieveGridColumns,POST,/admin/menu/{mnuId}/column,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:91,MenuController,retrieveGridMeasures,POST,/admin/menu/{mnuId}/measure,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:97,MenuController,updateFavorite,POST,/admin/menu/favorite,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:118,MenuController,saveSearchConditions,POST,/admin/menu/{mnuId}/search-conditions,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:125,MenuController,saveTitleSet,POST,/admin/menu/{mnuId}/titleset,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:131,MenuController,retrieveTitleSet,POST,/admin/menu/{mnuId}/titleset/search,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/menu/MenuController.java:137,MenuController,resetSearchConditions,POST,/admin/menu/{mnuId}/search-conditions/reset,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/user/UserController.java:70,UserController,setLangCd,POST,/user/session/lang-cd,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/user/UserController.java:92,UserController,setTmzCd,POST,/user/session/tmz-cd,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/user/UserController.java:115,UserController,login,POST,/user/login,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/user/UserController.java:120,UserController,logout,POST,/user/logout,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/admin/webservice/WebServiceController.java:39,WebServiceController,sendWsdlData,POST,/api/wsdl/send,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/framework/webservice/WebServiceCommonController.java:36,WebServiceCommonController,call,POST,/common/web-service/{serviceKey}/call,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/framework/webservice/WebServiceCommonTestController.java:38,WebServiceCommonTestController,erpIfCallTest,POST,/common/web-service/erpIf/call-test,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/general/GeneralController.java:52,GeneralController,callProc,POST,/{mnuId}/{shtNm}/{mnuBtnCd}/call-proc,ALL,Y,@AuthCheck(ALL),,낮음,
+nscm-be/src/main/java/com/lgcns/nscm/general/GeneralController.java:77,GeneralController,callProc2,POST,/{mnuId}/{shtNm}/{mnuBtnCd}/call-proc2,ALL,Y,@AuthCheck(ALL),,낮음,"ALL 인데 call-proc, call-proc-stream, excel-upload 경로가 아니라 권한 관리자가 전부 거부함"
+nscm-be/src/main/java/com/lgcns/nscm/general/GeneralController.java:101,GeneralController,callProcStream,POST,/{mnuId}/{shtNm}/{mnuBtnCd}/call-proc-stream,ALL,Y,@AuthCheck(ALL),,낮음,
+nscm-be/src/main/java/com/lgcns/nscm/general/GeneralController.java:128,GeneralController,retrieveGeneral,POST,/{business}/{subBusiness}/retrieve-general,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/general/GeneralController.java:151,GeneralController,excuteGeneral,POST,/{business}/{subBusiness}/excute-general,LOGIN(기본),N,,,중간,"로그인만 확인, 메뉴 권한 없음"
+nscm-be/src/main/java/com/lgcns/nscm/general/file/FileController.java:48,FileController,excelFileUplad,POST,/{mnuId}/{shtNm}/{mnuBtnCd}/excel-upload,ALL,Y,@AuthCheck(ALL),,낮음,
+nscm-be/src/main/java/com/lgcns/nscm/general/file/FileController.java:75,FileController,imageUpload,POST,/file/image-upload,LOGIN,N,,,중간,"로그인만 확인, 메뉴 권한 없음"

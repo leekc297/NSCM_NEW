@@ -1,15 +1,25 @@
 {
   "version": 1,
   "source": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.3(240~250줄), 3.9.4(252~267줄), 결정 D16(608줄)",
-  "status": "draft",
+  "status": "confirmed",
+  "statusDecision": "D16 2026-12-02 10:59 권장안 확정(4단계 S, M, L, E · 3.9.4 표 · 항목별 덮어쓰기 허용)",
   "statusNote": "기준값은 결정 D16 에서 확정 전 권장안 초안임. SmartMES 플랜 표(인원, 모듈 수)와 일반 지식으로 만든 초안이고 고객·프로젝트 자료로 확인하지 않음(629줄)",
+  "genNote": "gen = 등급별 생성 규칙. 칸, 테이블 이름은 생성 기본값이고 TO-BE 기술 팩 명명 규칙이 있으면 그 규칙으로 바꿈. inherits 는 하위 등급 규칙을 포함함",
   "usedBy": "마법사 2번 신규(AI 생성) 선택 때 생성 입력과 등급 프로필 표 표시(5.2-2, 461줄)",
   "inputs": [
     {
       "key": "domain",
       "label": "업무 분야",
       "kind": "single",
-      "values": ["MES", "ERP(영업·구매·재고·회계)", "SCM", "WMS", "HR·급여", "QMS", "CRM"],
+      "values": [
+        "MES",
+        "ERP(영업·구매·재고·회계)",
+        "SCM",
+        "WMS",
+        "HR·급여",
+        "QMS",
+        "CRM"
+      ],
       "allowCustom": true,
       "impact": "도메인 팩 선택(모듈, 엔터티, 프로세스, 화면 패턴)"
     },
@@ -18,7 +28,12 @@
       "label": "세부 업종",
       "kind": "single",
       "valueSource": "KSIC 분류",
-      "values": ["금속가공", "전자부품", "식품", "의약품"],
+      "values": [
+        "금속가공",
+        "전자부품",
+        "식품",
+        "의약품"
+      ],
       "allowCustom": true,
       "impact": "업종 변형(추적 단위, 공정 유형, 품질 체계, 규제)"
     },
@@ -26,7 +41,12 @@
       "key": "scale",
       "label": "규모 등급",
       "kind": "single",
-      "values": ["S", "M", "L", "E"],
+      "values": [
+        "S",
+        "M",
+        "L",
+        "E"
+      ],
       "allowCustom": false,
       "valueRef": "grades",
       "impact": "DB 구조, 권한, 이력, 화면 구성, 성능 대책"
@@ -35,7 +55,11 @@
       "key": "tenancy",
       "label": "운영 형태",
       "kind": "single",
-      "values": ["단일 회사", "다중 회사·사업장", "SaaS 멀티테넌트"],
+      "values": [
+        "단일 회사",
+        "다중 회사·사업장",
+        "SaaS 멀티테넌트"
+      ],
       "allowCustom": false,
       "impact": "키 구조(회사·사업장 칸), 데이터 분리 방식"
     },
@@ -52,7 +76,11 @@
       "key": "localeCurrency",
       "label": "언어·통화",
       "kind": "single",
-      "values": ["한국어만", "다국어 n개", "다통화"],
+      "values": [
+        "한국어만",
+        "다국어 n개",
+        "다통화"
+      ],
       "allowCustom": false,
       "impact": "다국어 테이블, 통화 칸"
     },
@@ -60,7 +88,13 @@
       "key": "regulation",
       "label": "규제",
       "kind": "multi",
-      "values": ["GMP", "IATF16949", "HACCP", "ISO13485", "없음"],
+      "values": [
+        "GMP",
+        "IATF16949",
+        "HACCP",
+        "ISO13485",
+        "없음"
+      ],
       "allowCustom": true,
       "impact": "전자서명, 감사 이력, 변경 통제"
     },
@@ -75,10 +109,22 @@
     }
   ],
   "grades": [
-    { "key": "S", "label": "소규모" },
-    { "key": "M", "label": "중소" },
-    { "key": "L", "label": "중견" },
-    { "key": "E", "label": "엔터프라이즈" }
+    {
+      "key": "S",
+      "label": "소규모"
+    },
+    {
+      "key": "M",
+      "label": "중소"
+    },
+    {
+      "key": "L",
+      "label": "중견"
+    },
+    {
+      "key": "E",
+      "label": "엔터프라이즈"
+    }
   ],
   "overrideRule": "등급은 항목별로 덮어쓸 수 있음(예: M 등급인데 규제 때문에 감사는 L 수준). 등급을 올리면 차이 원장(추가되는 테이블·칸·화면·권한)을 먼저 보여 주고 재생성 BATCH JOB 으로 반영",
   "items": [
@@ -86,61 +132,520 @@
       "key": "orgKey",
       "label": "조직 키",
       "overridable": true,
-      "values": { "S": "회사 1", "M": "회사 1 + 사업장 n", "L": "회사 n + 사업장 n", "E": "그룹·법인·사업장, 테넌트" }
+      "values": {
+        "S": "회사 1",
+        "M": "회사 1 + 사업장 n",
+        "L": "회사 n + 사업장 n",
+        "E": "그룹·법인·사업장, 테넌트"
+      },
+      "gen": {
+        "S": {
+          "keyColumns": [
+            "COMP_CD"
+          ],
+          "tables": [
+            "TB_COMPANY"
+          ],
+          "note": "회사 칸 1개, 기본값 고정"
+        },
+        "M": {
+          "inherits": "S",
+          "keyColumns": [
+            "COMP_CD",
+            "PLANT_CD"
+          ],
+          "tables": [
+            "TB_COMPANY",
+            "TB_PLANT"
+          ],
+          "note": "업무 테이블 PK 앞에 사업장 칸"
+        },
+        "L": {
+          "inherits": "M",
+          "keyColumns": [
+            "COMP_CD",
+            "PLANT_CD"
+          ],
+          "tables": [
+            "TB_COMPANY",
+            "TB_PLANT",
+            "TB_COMP_PLANT_MAP"
+          ],
+          "note": "회사 n, 회사별 사업장 n, 조회 조건에 회사 선택"
+        },
+        "E": {
+          "inherits": "L",
+          "keyColumns": [
+            "TENANT_ID",
+            "GROUP_CD",
+            "COMP_CD",
+            "PLANT_CD"
+          ],
+          "tables": [
+            "TB_TENANT",
+            "TB_GROUP",
+            "TB_COMPANY",
+            "TB_PLANT"
+          ],
+          "note": "운영 형태 SaaS 면 TENANT_ID 를 모든 테이블 PK 맨 앞에 둠"
+        }
+      }
     },
     {
       "key": "auth",
       "label": "권한",
       "overridable": true,
-      "values": { "S": "역할(메뉴)", "M": "역할 + 버튼", "L": "역할 + 버튼 + 데이터 범위(사업장)", "E": "위 + 직무 분리, 위임, 결재선" }
+      "values": {
+        "S": "역할(메뉴)",
+        "M": "역할 + 버튼",
+        "L": "역할 + 버튼 + 데이터 범위(사업장)",
+        "E": "위 + 직무 분리, 위임, 결재선"
+      },
+      "gen": {
+        "S": {
+          "tables": [
+            "TB_ROLE",
+            "TB_ROLE_MENU",
+            "TB_USER_ROLE"
+          ],
+          "checks": [
+            "메뉴 진입"
+          ]
+        },
+        "M": {
+          "inherits": "S",
+          "tables": [
+            "TB_ROLE_BUTTON"
+          ],
+          "checks": [
+            "메뉴 진입",
+            "버튼 표시"
+          ]
+        },
+        "L": {
+          "inherits": "M",
+          "tables": [
+            "TB_ROLE_DATA_SCOPE"
+          ],
+          "columns": [
+            "SCOPE_TYPE",
+            "SCOPE_VALUE"
+          ],
+          "checks": [
+            "메뉴 진입",
+            "버튼 표시",
+            "사업장 데이터 범위 조회 조건"
+          ]
+        },
+        "E": {
+          "inherits": "L",
+          "tables": [
+            "TB_SOD_RULE",
+            "TB_AUTH_DELEGATE",
+            "TB_APPR_LINE_ROLE"
+          ],
+          "checks": [
+            "메뉴 진입",
+            "버튼 표시",
+            "데이터 범위",
+            "직무 분리 충돌",
+            "위임 기간"
+          ]
+        }
+      }
     },
     {
       "key": "approval",
       "label": "결재",
       "overridable": true,
-      "values": { "S": "없음", "M": "단순 승인", "L": "다단계 결재", "E": "결재 엔진, 외부 결재 연동" }
+      "values": {
+        "S": "없음",
+        "M": "단순 승인",
+        "L": "다단계 결재",
+        "E": "결재 엔진, 외부 결재 연동"
+      },
+      "gen": {
+        "S": {
+          "tables": [],
+          "columns": [],
+          "note": "결재 없음"
+        },
+        "M": {
+          "tables": [],
+          "columns": [
+            "APPR_STAT",
+            "APPR_USER_ID",
+            "APPR_DTTM"
+          ],
+          "note": "업무 헤더 테이블에 승인 칸 3개, 상태 요청 → 승인 또는 반려"
+        },
+        "L": {
+          "tables": [
+            "TB_APPR_DOC",
+            "TB_APPR_LINE",
+            "TB_APPR_HIST"
+          ],
+          "columns": [
+            "APPR_DOC_ID"
+          ],
+          "note": "업무 헤더에 결재 문서 번호, 결재선 단계 n"
+        },
+        "E": {
+          "inherits": "L",
+          "tables": [
+            "TB_APPR_TEMPLATE",
+            "TB_APPR_RULE",
+            "TB_APPR_IF"
+          ],
+          "note": "결재 규칙 표, 외부 결재 연동 송수신 표"
+        }
+      }
     },
     {
       "key": "audit",
       "label": "이력·감사",
       "overridable": true,
-      "values": { "S": "등록·수정 칸", "M": "+ 변경 이력 표", "L": "+ 감사 로그, 개인정보 접근 기록", "E": "+ 전자서명, 보존 정책" }
+      "values": {
+        "S": "등록·수정 칸",
+        "M": "+ 변경 이력 표",
+        "L": "+ 감사 로그, 개인정보 접근 기록",
+        "E": "+ 전자서명, 보존 정책"
+      },
+      "gen": {
+        "S": {
+          "columns": [
+            "REG_USER_ID",
+            "REG_DTTM",
+            "UPD_USER_ID",
+            "UPD_DTTM"
+          ],
+          "tables": []
+        },
+        "M": {
+          "inherits": "S",
+          "tables": [
+            "<업무테이블>_HIST"
+          ],
+          "histColumns": [
+            "HIST_SEQ",
+            "CHG_TYPE",
+            "CHG_USER_ID",
+            "CHG_DTTM"
+          ],
+          "note": "저장 때 변경 전 행을 이력 표에 기록"
+        },
+        "L": {
+          "inherits": "M",
+          "tables": [
+            "TB_AUDIT_LOG",
+            "TB_PRIVACY_ACCESS_LOG"
+          ],
+          "note": "개인정보 칸 조회, 내려받기 기록"
+        },
+        "E": {
+          "inherits": "L",
+          "tables": [
+            "TB_ESIGN",
+            "TB_RETENTION_POLICY"
+          ],
+          "columns": [
+            "ESIGN_ID"
+          ],
+          "note": "규제 대상 저장에 전자서명, 보존 기간별 정리 배치"
+        }
+      }
     },
     {
       "key": "localeCurrency",
       "label": "다국어·통화",
       "overridable": true,
-      "values": { "S": "고정", "M": "선택", "L": "다국어", "E": "다국어 + 다통화 + 시간대" }
+      "values": {
+        "S": "고정",
+        "M": "선택",
+        "L": "다국어",
+        "E": "다국어 + 다통화 + 시간대"
+      },
+      "gen": {
+        "S": {
+          "tables": [],
+          "columns": [],
+          "note": "문구 소스 고정, 통화 칸 없음"
+        },
+        "M": {
+          "tables": [
+            "TB_MSG"
+          ],
+          "columns": [
+            "LANG_CD"
+          ],
+          "note": "문구 표 1개, 언어 1개 선택"
+        },
+        "L": {
+          "inherits": "M",
+          "tables": [
+            "TB_MSG",
+            "TB_CODE_LANG",
+            "TB_MENU_LANG"
+          ],
+          "note": "코드명, 메뉴명 다국어 표"
+        },
+        "E": {
+          "inherits": "L",
+          "tables": [
+            "TB_CURRENCY",
+            "TB_EXCH_RATE",
+            "TB_TIMEZONE"
+          ],
+          "columns": [
+            "CUR_CD",
+            "AMT_LOC",
+            "AMT_DOC",
+            "TZ_CD"
+          ],
+          "note": "금액 칸은 거래 통화, 현지 통화 2개. 일시는 UTC 저장"
+        }
+      }
     },
     {
       "key": "codeNumbering",
       "label": "코드·번호 체계",
       "overridable": true,
-      "values": { "S": "단순 코드", "M": "공통 코드 그룹", "L": "번호 규칙 엔진", "E": "위 + 법인별 체계" }
+      "values": {
+        "S": "단순 코드",
+        "M": "공통 코드 그룹",
+        "L": "번호 규칙 엔진",
+        "E": "위 + 법인별 체계"
+      },
+      "gen": {
+        "S": {
+          "tables": [
+            "TB_CODE"
+          ],
+          "numbering": "시퀀스"
+        },
+        "M": {
+          "tables": [
+            "TB_CODE_GRP",
+            "TB_CODE"
+          ],
+          "numbering": "접두어 + 일자 + 시퀀스"
+        },
+        "L": {
+          "inherits": "M",
+          "tables": [
+            "TB_NUM_RULE",
+            "TB_NUM_SEQ"
+          ],
+          "numbering": "문서 유형별 번호 규칙 표 + 채번 함수"
+        },
+        "E": {
+          "inherits": "L",
+          "columns": [
+            "COMP_CD"
+          ],
+          "numbering": "법인별 번호 규칙(TB_NUM_RULE 키에 COMP_CD)"
+        }
+      }
     },
     {
       "key": "interface",
       "label": "인터페이스",
       "overridable": true,
-      "values": { "S": "엑셀 업로드", "M": "+ 파일 연동", "L": "+ API 연동, 배치", "E": "+ 메시지 큐, ERP·PLM·설비 연동" }
+      "values": {
+        "S": "엑셀 업로드",
+        "M": "+ 파일 연동",
+        "L": "+ API 연동, 배치",
+        "E": "+ 메시지 큐, ERP·PLM·설비 연동"
+      },
+      "gen": {
+        "S": {
+          "tables": [],
+          "channels": [
+            "엑셀 업로드"
+          ],
+          "note": "업로드 검증 뒤 저장"
+        },
+        "M": {
+          "inherits": "S",
+          "tables": [
+            "TB_IF_FILE_LOG"
+          ],
+          "channels": [
+            "엑셀 업로드",
+            "파일 연동"
+          ]
+        },
+        "L": {
+          "inherits": "M",
+          "tables": [
+            "TB_IF_MASTER",
+            "TB_IF_LOG",
+            "TB_BATCH_JOB",
+            "TB_BATCH_LOG"
+          ],
+          "channels": [
+            "엑셀 업로드",
+            "파일 연동",
+            "API",
+            "배치"
+          ]
+        },
+        "E": {
+          "inherits": "L",
+          "tables": [
+            "TB_IF_QUEUE",
+            "TB_IF_RETRY"
+          ],
+          "channels": [
+            "엑셀 업로드",
+            "파일 연동",
+            "API",
+            "배치",
+            "메시지 큐",
+            "ERP·PLM·설비 연동"
+          ]
+        }
+      }
     },
     {
       "key": "screen",
       "label": "화면",
       "overridable": true,
-      "values": { "S": "단일 그리드, 기본 CRUD", "M": "마스터-디테일, 팝업", "L": "복합 레이아웃, 개인화, 대시보드", "E": "위 + 화면 메타 구동(권한·컬럼 동적), 대량 처리" }
+      "values": {
+        "S": "단일 그리드, 기본 CRUD",
+        "M": "마스터-디테일, 팝업",
+        "L": "복합 레이아웃, 개인화, 대시보드",
+        "E": "위 + 화면 메타 구동(권한·컬럼 동적), 대량 처리"
+      },
+      "gen": {
+        "S": {
+          "patterns": [
+            "단일 그리드 CRUD"
+          ],
+          "note": "조회 조건 + 그리드 1개 + 저장"
+        },
+        "M": {
+          "inherits": "S",
+          "patterns": [
+            "단일 그리드 CRUD",
+            "마스터-디테일",
+            "선택 팝업"
+          ]
+        },
+        "L": {
+          "inherits": "M",
+          "patterns": [
+            "단일 그리드 CRUD",
+            "마스터-디테일",
+            "선택 팝업",
+            "복합 레이아웃",
+            "대시보드"
+          ],
+          "tables": [
+            "TB_USER_GRID_LAYOUT"
+          ],
+          "note": "개인화 = 그리드 칸 순서, 너비 저장"
+        },
+        "E": {
+          "inherits": "L",
+          "patterns": [
+            "단일 그리드 CRUD",
+            "마스터-디테일",
+            "선택 팝업",
+            "복합 레이아웃",
+            "대시보드",
+            "메타 구동 그리드",
+            "대량 처리"
+          ],
+          "tables": [
+            "TB_SCREEN_META",
+            "TB_COLUMN_META"
+          ],
+          "note": "칸, 권한을 메타 표에서 읽어 화면 구성. 대량 처리는 서버 페이징, 비동기 저장"
+        }
+      }
     },
     {
       "key": "perfOps",
       "label": "성능·운영",
       "overridable": true,
-      "values": { "S": "기본 인덱스", "M": "조회 인덱스 설계", "L": "이력 분리, 보관 정책", "E": "파티셔닝, 아카이빙, 읽기 분리, 모니터링" }
+      "values": {
+        "S": "기본 인덱스",
+        "M": "조회 인덱스 설계",
+        "L": "이력 분리, 보관 정책",
+        "E": "파티셔닝, 아카이빙, 읽기 분리, 모니터링"
+      },
+      "gen": {
+        "S": {
+          "indexes": "PK + 외래키 칸 인덱스",
+          "partition": "없음"
+        },
+        "M": {
+          "indexes": "PK + 외래키 + 조회 조건 칸 복합 인덱스",
+          "partition": "없음"
+        },
+        "L": {
+          "inherits": "M",
+          "indexes": "M 기준 + 이력 표 일자 인덱스",
+          "partition": "없음",
+          "ops": [
+            "이력 표 분리",
+            "보관 기간 정리 배치"
+          ]
+        },
+        "E": {
+          "inherits": "L",
+          "indexes": "L 기준 + 로컬 파티션 인덱스",
+          "partition": "일자 범위 파티션(거래 표, 이력 표)",
+          "ops": [
+            "아카이브 표",
+            "읽기 전용 복제 조회",
+            "성능 모니터링 표"
+          ]
+        }
+      }
     },
     {
       "key": "test",
       "label": "시험",
       "overridable": true,
-      "values": { "S": "CRUD", "M": "+ 권한", "L": "+ 대량 데이터, 동시성", "E": "+ 부하, 장애 복구" }
+      "values": {
+        "S": "CRUD",
+        "M": "+ 권한",
+        "L": "+ 대량 데이터, 동시성",
+        "E": "+ 부하, 장애 복구"
+      },
+      "gen": {
+        "S": {
+          "kinds": [
+            "CRUD"
+          ]
+        },
+        "M": {
+          "kinds": [
+            "CRUD",
+            "권한"
+          ]
+        },
+        "L": {
+          "kinds": [
+            "CRUD",
+            "권한",
+            "대량 데이터",
+            "동시성"
+          ]
+        },
+        "E": {
+          "kinds": [
+            "CRUD",
+            "권한",
+            "대량 데이터",
+            "동시성",
+            "부하",
+            "장애 복구"
+          ]
+        }
+      }
     }
   ]
 }

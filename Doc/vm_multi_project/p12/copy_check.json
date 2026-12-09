@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-09T06:23:57",
+ "rule": "같은 어절 8개 이상 연속 일치",
+ "pack_dir": "tools/packs/domain",
+ "pack_files": 59,
+ "ref_src": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_smartmes",
+ "ref_expected": [
+  "database/procedures/12_INDUSTRY_CONFIG.sql",
+  "docs/design/SAAS_STRATEGY.md",
+  "docs/design/ui-patterns/*"
+ ],
+ "ref_files": [
+  {
+   "path": "database/procedures/12_INDUSTRY_CONFIG.sql",
+   "sha1": "69033f5dc0b0c6c074597c0632625e667b42d285"
+  },
+  {
+   "path": "docs/design/SAAS_STRATEGY.md",
+   "sha1": "9907b6a8fa2ef45c38ecada076b11a4862c05c39"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_1_order_ui_patterns.html",
+   "sha1": "cadfc6ce78cbc66d0c8528e19e5ae67182337547"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_2_result_layout_patterns.html",
+   "sha1": "ba2febd962f3eeb55f2bc18ac7ac5b790f2d2abc"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_2_result_ui_patterns.html",
+   "sha1": "a88ca7b6389b43c1873ef4aefa6ac8a9acfc3eaa"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_3_Touch_result_ui_patterns.html",
+   "sha1": "a4f8328f083a567290a47f22255071a0cad64700"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_4_monitoring_layout_patterns.html",
+   "sha1": "10f82699364510cccb1fb91512d66aeb2a0203b7"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_4_monitoring_ui_patterns.html",
+   "sha1": "3897956a3e67f8960ed97e5d15e0ab552530a7b2"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_5_TVmonitoring_ui_patterns.html",
+   "sha1": "45861c3f72dedbcfaec3eb4f963597a9279581ad"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_6_composite_result_ui.html",
+   "sha1": "0b4aa9dc59be1de02508586aa4e5537a5573174d"
+  },
+  {
+   "path": "docs/design/ui-patterns/mes_production_7_composite_monitor_ui.html",
+   "sha1": "bb273bf3720f44ac48cc9932c651976b41cab33c"
+  }
+ ],
+ "matches": [],
+ "fetched_at": "2026-12-09T06:23:57",
+ "status": "ok"
+}

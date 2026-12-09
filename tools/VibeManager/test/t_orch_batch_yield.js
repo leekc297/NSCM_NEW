@@ -68,6 +68,8 @@ const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B
   { const zf = path.join(root, 'tools', 'VibeManager', 'zz_c.js'); fs.mkdirSync(path.dirname(zf), { recursive: true }); fs.writeFileSync(zf, '// 시험 대상\n'); } // 없으면 준비 확인에서 바로 반영 실패
   const c1 = im.add({ title: '배치 항목 c', evidence: '시험', targets: ['tools/VibeManager/zz_c.js'], sig: 'byield-c', before_after: '없음 → 있음' }, 'self');
   setBatch({ order: [c1.id] }); const HF = path.join(vibeDir, 'orch', 'selfcheck', 'history.jsonl'); const hist = () => { try { return fs.readFileSync(HF, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch { return []; } };
+  // 2026-12-08 전체 실행(동시 8)에서 앞 단계 kick 으로 꺼낸 R12 조치가 362~506ms 더 돌아 tick 이 'AI 가 다른 일 중'으로 반영을 건너뜀. 단독 실행은 0~1ms. 조치가 끝날 때까지(최대 20초) 기다린 뒤 tick
+  { const t0 = Date.now(); while (agent.status().busy && Date.now() - t0 < 20000) await new Promise(r => setTimeout(r, 20)); chk('tick 전 R12 조치 끝남(agent 한가)', !agent.status().busy, agent.status()); }
   const n0 = hist().length; await sc.tick(); const h1 = hist().slice(n0); const c1a = im.get(c1.id);
   chk('BATCH JOB 대기 항목 있음 = tick 이 정기 점검 없이 반영 시도', c1a.status !== 'pending' || c1a.autoTried === true || (c1a.history || []).some(x => /반영|게이트/.test(x.what)), { s: c1a.status, h: (c1a.history || []).map(x => x.what.slice(0, 60)) });
   chk('같은 tick 에 정기 점검 기록 없음', !h1.some(x => x.why === '정기' || x.why === 'VM 파일 변경'), h1.map(x => x.why));

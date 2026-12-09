@@ -1,0 +1,30 @@
+{
+  "id": "20261209061557_SELF",
+  "at": "2026-12-09T06:15:57+09:00",
+  "ms": 1796764557976,
+  "source": "self",
+  "status": "pending",
+  "sig": "s 기본 범위에 재고 거래 엔터티 inv_trans 가 없음 s 재고 흐름 확인 필요",
+  "title": "S 기본 범위에 재고 거래 엔터티 INV_TRANS 가 없음, S 재고 흐름 확인 필요",
+  "evidence": "반영 뒤 S 모델에 INV_TRANS 없음(INV_RECEIPT 선택 전환). INV_STOCK(INVENTORY;ITEM)만 남음",
+  "targets": [
+    "tools/packs/domain/mes/modules.csv",
+    "tools/packs/domain/mes/processes.md"
+  ],
+  "before_after": "S 입고, 출고 기록이 재고 현황만으로 맞는지 확인하고 필요하면 단일 그리드 입출고 화면을 S 필수로 추가",
+  "verify": "반영 전 미측정",
+  "rollback": "csv 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209033121_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

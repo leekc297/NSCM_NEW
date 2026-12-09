@@ -11,29 +11,29 @@
 | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | component | 326 |
 | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.module.scss | component | 17 |
 | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | component | 509 |
-| features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | component | 593 |
+| features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | component | 610 |
 | features/demand/src/pages/mkt-fcst-comparison/index.ts | index | 2 |
 | features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.constants.test.ts | test | 56 |
-| features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.constants.ts | constants | 106 |
+| features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.constants.ts | constants | 109 |
 | features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.types.ts | types | 47 |
-| features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | page | 300 |
+| features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | page | 301 |
 | features/demand/src/pages/mkt-fcst-comparison/useMktFcstComparisonStore.ts | store | 438 |
-| features/demand/src/pages/mkt-fcst-comparison/utils/mkt-fcst-comparison.api.ts | api | 51 |
+| features/demand/src/pages/mkt-fcst-comparison/utils/mkt-fcst-comparison.api.ts | api | 48 |
 | features/demand/src/pages/mkt-fcst-comparison/utils/mkt-fcst-comparison.searchCombos.ts | util | 70 |
 | features/demand/src/pages/mkt-fcst-comparison/__asis-mapping__.md | mapping | 188 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 4 | Y | ComparisonVersionModal.tsx:87 MktFcstComparisonForm.tsx:79 MktFcstComparisonForm.tsx:90 MktFcstComparison.tsx:94 |
+| (useTabComboQueries) | hook | 4 | Y | ComparisonVersionModal.tsx:87 MktFcstComparisonForm.tsx:79 MktFcstComparisonForm.tsx:90 MktFcstComparison.tsx:95 |
 | DMF0040/version//call-proc | hook | 1 | Y | ComparisonVersionModal.tsx:139 |
-| DMF0040/mktFcstComparison//call-proc | hook | 1 | Y | MktFcstComparison.tsx:65 |
-| DMF0040/spreadTitle//call-proc | hook | 1 | Y | MktFcstComparison.tsx:72 |
+| DMF0040/mktFcstComparison//call-proc | hook | 1 | Y | MktFcstComparison.tsx:66 |
+| DMF0040/spreadTitle//call-proc | hook | 1 | Y | MktFcstComparison.tsx:73 |
 | /admin/menu/DMF0040/search-conditions | http | 1 | Y | useMktFcstComparisonStore.ts:233 |
 | /admin/menu/DMF0040/column | http | 1 | Y | useMktFcstComparisonStore.ts:313 |
 | DMF0040/titleSet/SEARCH/call-proc | http | 1 | Y | useMktFcstComparisonStore.ts:342 |
 | /admin/menu/DMF0040/measure | http | 1 | Y | useMktFcstComparisonStore.ts:395 |
-| /DMF0040/titleSet/SAVE/call-proc | http | 1 | Y | mkt-fcst-comparison.api.ts:40 |
+| /DMF0040/titleSet/SAVE/call-proc | http | 1 | Y | mkt-fcst-comparison.api.ts:37 |
 
 ## 3. procedures.d.ts 등재 시트
 | sheet | request_keys | response_cursors | sp_hints |
@@ -71,15 +71,15 @@
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | 477 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | 483 |
 | ComparisonVersionModal | onApply | <arrow> setSearchParams | jsx | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | 497 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 371 |
-| g.hostElement? | dblclick | onDblClick | addEventListener | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 499 |
-| g | updatedView | resetFooterSums | addHandler | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 526 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 568 |
-| MktFcstComparisonForm | onSubmit | handleSubmit | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 219 |
-| MktFcstComparisonForm | onDivisionChange | handleDivisionChange | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 220 |
-| MktFcstComparisonForm | onBucketChange | handleBucketChange | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 221 |
-| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 254 |
-| MeasureSelectModal | onApply | <arrow> staticMeasures.map,saveTitleSet,selected.map,clearData | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 287 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 381 |
+| g.hostElement? | dblclick | onDblClick | addEventListener | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 509 |
+| g | updatedView | resetFooterSums | addHandler | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 536 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 578 |
+| MktFcstComparisonForm | onSubmit | handleSubmit | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 220 |
+| MktFcstComparisonForm | onDivisionChange | handleDivisionChange | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 221 |
+| MktFcstComparisonForm | onBucketChange | handleBucketChange | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 222 |
+| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 255 |
+| MeasureSelectModal | onApply | <arrow> staticMeasures.map,saveTitleSet,selected.map,clearData | jsx | features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx | 288 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -119,9 +119,9 @@
 | VERSION_COLUMNS | VERSION_TYPE | Type | 90 |  |  |  | meta-shape | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 56 |
 | VERSION_COLUMNS | CREATED_BY | Create By | 110 |  |  |  | meta-shape | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 57 |
 | VERSION_COLUMNS | CREATION_DATE | Create Date | 150 |  |  |  | meta-shape | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 58 |
-| dynColMetas | String(r.COLUMN_NAME) |  | widthOf(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 133 |
-| dynColMetas | b |  | widthOf('') |  |  |  | object | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 150 |
-| dynamicColumns | m.binding | isOnlyWeekly ? 'SUM' : dailyVisible ? m.kind === 'D' ? m.lea | m.width | dynVisible(m.binding) | true |  | object | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 217 |
+| dynColMetas | String(r.COLUMN_NAME) |  | widthOf(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 136 |
+| dynColMetas | b |  | widthOf('') |  |  |  | object | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 153 |
+| dynamicColumns | m.binding | isOnlyWeekly ? 'SUM' : dailyVisible ? m.kind === 'D' ? m.lea | m.width | dynVisible(m.binding) | true |  | object | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | 220 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -155,7 +155,7 @@
 
 ## 8. 주석 속 As-is 참조
 - 화면ID: DMF0040(14), DMF0035(9), DMF0082(4), DMF0053(3), DMF0003(2), DMF0048(2), DMF0021(1)
-- SP/PKG: DMF0040_GET_SPREAD_TITLE(5), PKG_DMF0040(5), P_DMF0040_GET_MKT_FCST_COMPARISON(3), PKG_SCM0002(1), P_SCM0002_GET_VERSIONBYWATERFALLPOPUP(1), DMF0003_GET_REPORT_BUCKET_TYPE_CODE(1), PR_GET_SHEET_COLUMN_LIST(1), SCM0002_GET_TITLESET_POPUP(1), SCM0002_SET_TITLESET_POPUP(1)
+- SP/PKG: PKG_DMF0040(6), DMF0040_GET_SPREAD_TITLE(5), P_DMF0040_GET_MKT_FCST_COMPARISON(3), PKG_SCM0002(1), P_SCM0002_GET_VERSIONBYWATERFALLPOPUP(1), DMF0003_GET_REPORT_BUCKET_TYPE_CODE(1), PR_GET_SHEET_COLUMN_LIST(1), SCM0002_GET_TITLESET_POPUP(1), SCM0002_SET_TITLESET_POPUP(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|

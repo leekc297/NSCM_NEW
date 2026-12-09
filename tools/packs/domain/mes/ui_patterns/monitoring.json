@@ -1,0 +1,74 @@
+{
+  "key": "monitoring",
+  "label": "모니터링(라인 현황판)",
+  "row_status": "초안",
+  "screens": [
+    "MON_LINE"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건(공장, 라인)"
+    },
+    {
+      "id": "status",
+      "kind": "card",
+      "role": "라인, 설비 상태 카드(가동, 비가동, 정지)"
+    },
+    {
+      "id": "progress",
+      "kind": "grid",
+      "role": "지시별 진행률 그리드"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLANT_CD",
+      "label": "공장",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "M"
+    },
+    {
+      "id": "LINE_CD",
+      "label": "라인",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "M"
+    },
+    {
+      "id": "REFRESH_SEC",
+      "label": "갱신 주기(초)",
+      "type": "number",
+      "required": "N",
+      "min_grade": "M"
+    }
+  ],
+  "grid": {
+    "source": "WORK_ORDER 별 PROD_RESULT 합계, EQUIPMENT 상태",
+    "row_select": "없음",
+    "edit": "조회 전용",
+    "refresh": "실시간 갱신(서버 알림 또는 주기 조회)"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "M"
+    },
+    {
+      "id": "auto",
+      "label": "자동 갱신 켜기, 끄기",
+      "min_grade": "M"
+    },
+    {
+      "id": "fullscreen",
+      "label": "전체 화면",
+      "min_grade": "M"
+    }
+  ],
+  "bundle": "mes_monitoring",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

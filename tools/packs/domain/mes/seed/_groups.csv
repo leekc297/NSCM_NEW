@@ -1,0 +1,16 @@
+﻿group_id,entity_id,attr_id,value_source,confirm,min_grade,row_status,note
+ITEM_TYPE,ITEM,ITEM_TYPE,생성 때 사용자 입력,사용자 확인,S,초안,후보 원자재 반제품 제품(entities.csv 비고)
+UNIT_CD,ITEM,UNIT_CD,생성 때 사용자 입력,사용자 확인,S,초안,
+WO_STATUS,WORK_ORDER,WO_STATUS,rules/state_transitions.csv WO_STATUS,고정,S,초안,
+PLAN_STATUS,PROD_PLAN,PLAN_STATUS,rules/state_transitions.csv PLAN_STATUS,고정,L,초안,
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,rules/state_transitions.csv RESULT_STATUS,고정,S,초안,
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,rules/state_transitions.csv INSP_STATUS,고정,M,초안,
+DEFECT_CD,DEFECT,DEFECT_CD,생성 때 사용자 입력,사용자 확인,M,초안,
+CAUSE_CD,DEFECT,CAUSE_CD,생성 때 사용자 입력,사용자 확인,L,초안,
+JUDGE_CD,INSPECT_RESULT,JUDGE_CD,rules/validations.csv IR_JUDGE,고정,M,초안,
+TRANS_TYPE,INV_TRANS,TRANS_TYPE,rules/validations.csv IT_STOCK_NEG,고정,S,초안,생산 입고는 RESULT_STATUS 확정 때 생성
+WH_CD,INV_TRANS,WH_CD,생성 때 사용자 입력,사용자 확인,M,초안,INVENTORY WH_CD 와 같은 그룹
+WH_CD,INVENTORY,WH_CD,생성 때 사용자 입력,사용자 확인,M,초안,INV_TRANS WH_CD 와 같은 그룹
+EQP_STATUS,EQUIPMENT,EQP_STATUS,생성 때 사용자 입력,사용자 확인,M,초안,후보 가동 비가동(entities.csv 비고)
+DOWN_CD,EQUIP_DOWN,DOWN_CD,생성 때 사용자 입력,사용자 확인,L,초안,
+PM_TYPE,EQUIP_PM,PM_TYPE,생성 때 사용자 입력,사용자 확인,E,초안,

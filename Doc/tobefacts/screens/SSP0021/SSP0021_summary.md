@@ -13,12 +13,12 @@
 | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssDetailGrid.module.scss | component | 21 |
 | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssDetailGrid.tsx | component | 551 |
 | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssForm.tsx | component | 396 |
-| features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | component | 536 |
+| features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | component | 558 |
 | features/shipping/src/pages/shipment-plan-auto-ess/index.ts | index | 2 |
 | features/shipping/src/pages/shipment-plan-auto-ess/shipment-plan-auto-ess.constants.ts | constants | 354 |
 | features/shipping/src/pages/shipment-plan-auto-ess/shipment-plan-auto-ess.types.ts | types | 34 |
 | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.module.scss | style | 60 |
-| features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | page | 1065 |
+| features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | page | 1084 |
 | features/shipping/src/pages/shipment-plan-auto-ess/useShipmentPlanAutoEssStore.ts | store | 460 |
 | features/shipping/src/pages/shipment-plan-auto-ess/utils/shipment-plan-auto-ess.calc.ts | util | 189 |
 | features/shipping/src/pages/shipment-plan-auto-ess/utils/shipment-plan-auto-ess.dblClickGuard.ts | util | 54 |
@@ -33,21 +33,21 @@
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
 | (useTabComboQueries) | hook | 4 | Y | RequestorModal.tsx:42 ShipmentPlanAutoEssDetailGrid.tsx:131 ShipmentPlanAutoEssDetailGrid.tsx:143 ShipmentPlanAutoEssForm.tsx:140 |
-| (useTabLookupQueries) | hook | 2 | Y | ShipmentPlanAutoEssDetailBar.tsx:50 ShipmentPlanAutoEss.tsx:287 |
+| (useTabLookupQueries) | hook | 2 | Y | ShipmentPlanAutoEssDetailBar.tsx:50 ShipmentPlanAutoEss.tsx:306 |
 | SSP0021/division//call-proc | hook | 1 | Y | ShipmentPlanAutoEssForm.tsx:119 |
-| /SSP0021/main/USER_CHECK/call-proc | http,propagated | 2 | Y | ShipmentPlanAutoEss.tsx:158 |
-| SSP0021/main//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:213 |
-| SSP0021/calendar//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:220 |
-| SSP0021/planDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:227 |
-| SSP0021/stockDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:237 |
-| SSP0021/owmsDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:244 |
-| SSP0021/holdStock//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:251 |
-| SSP0021/mesStock//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:258 |
-| SSP0021/mesStockDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:265 |
-| SSP0021/shipmentResult//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:272 |
-| /SSP0021/planDetail/SAVE/call-proc | http,propagated | 2 | Y | ShipmentPlanAutoEss.tsx:394 |
-| {?url} | http | 1 | N | ShipmentPlanAutoEss.tsx:590 |
-| {?params} | http | 1 | N | ShipmentPlanAutoEss.tsx:591 |
+| /SSP0021/main/USER_CHECK/call-proc | http,propagated | 2 | Y | ShipmentPlanAutoEss.tsx:177 |
+| SSP0021/main//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:232 |
+| SSP0021/calendar//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:239 |
+| SSP0021/planDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:246 |
+| SSP0021/stockDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:256 |
+| SSP0021/owmsDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:263 |
+| SSP0021/holdStock//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:270 |
+| SSP0021/mesStock//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:277 |
+| SSP0021/mesStockDetail//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:284 |
+| SSP0021/shipmentResult//call-proc | hook | 1 | Y | ShipmentPlanAutoEss.tsx:291 |
+| /SSP0021/planDetail/SAVE/call-proc | http,propagated | 2 | Y | ShipmentPlanAutoEss.tsx:413 |
+| {?url} | http | 1 | N | ShipmentPlanAutoEss.tsx:609 |
+| {?params} | http | 1 | N | ShipmentPlanAutoEss.tsx:610 |
 | /admin/menu/SSP0021/column | http,propagated | 2 | Y | useShipmentPlanAutoEssStore.ts:386 |
 | /admin/menu/SSP0021/measure | http,propagated | 2 | Y | useShipmentPlanAutoEssStore.ts:411 |
 | /admin/menu/SSP0021/search-conditions | http | 1 | Y | useShipmentPlanAutoEssStore.ts:437 |
@@ -104,28 +104,28 @@
 | PeriodField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssForm.tsx | 356 |
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssForm.tsx | 386 |
 | Button | onClick | onItemSearch | jsx | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssForm.tsx | 376 |
-| g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 337 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 367 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 382 |
-| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 421 |
-| g | pastingCell | pastingCellHandler | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 433 |
-| g.hostElement | keydown | deleteKeyHandler | addEventListener | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 463 |
-| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 481 |
-| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 493 |
-| ShipmentPlanAutoEssForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 847 |
-| ShipmentPlanAutoEssForm | onItemSearch | <arrow> setOpenItemMain | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 848 |
-| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 871 |
-| ShipmentPlanAutoEssMainGrid | onDrilldown | handleMainDrilldown | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 897 |
-| ShipmentPlanAutoEssDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 907 |
-| ShipmentPlanAutoEssDetailBar | onModelSearch | <arrow> setOpenItemDetailBar | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 908 |
-| ShipmentPlanAutoEssDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 909 |
-| ShipmentPlanAutoEssDetailGrid | onOrderDetail | setOrderDetail | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 912 |
-| ShipmentPlanAutoEssDetailGrid | onConfirmDetail | setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 913 |
-| ShipmentPlanAutoEssDetailGrid | onItemCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 922 |
-| ShipmentPlanAutoEssDetailGrid | onProjectCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 923 |
-| OrderDetailModal | onClose | <arrow> setOrderDetail | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 1016 |
-| ConfirmDetailModal | onClose | <arrow> setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 1026 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN]??'',columnType:TITLESET_MEASURE_TYPE,rows:(codes??[]).map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,(codes??[]).map,setAlert,t | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 1043 |
+| g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 344 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 374 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 389 |
+| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 443 |
+| g | pastingCell | pastingCellHandler | addHandler | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 455 |
+| g.hostElement | keydown | deleteKeyHandler | addEventListener | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 485 |
+| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 503 |
+| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 515 |
+| ShipmentPlanAutoEssForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 866 |
+| ShipmentPlanAutoEssForm | onItemSearch | <arrow> setOpenItemMain | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 867 |
+| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 890 |
+| ShipmentPlanAutoEssMainGrid | onDrilldown | handleMainDrilldown | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 916 |
+| ShipmentPlanAutoEssDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 926 |
+| ShipmentPlanAutoEssDetailBar | onModelSearch | <arrow> setOpenItemDetailBar | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 927 |
+| ShipmentPlanAutoEssDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 928 |
+| ShipmentPlanAutoEssDetailGrid | onOrderDetail | setOrderDetail | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 931 |
+| ShipmentPlanAutoEssDetailGrid | onConfirmDetail | setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 932 |
+| ShipmentPlanAutoEssDetailGrid | onItemCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 941 |
+| ShipmentPlanAutoEssDetailGrid | onProjectCellSearch | <arrow> openCellPopup | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 942 |
+| OrderDetailModal | onClose | <arrow> setOrderDetail | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 1035 |
+| ConfirmDetailModal | onClose | <arrow> setConfirmDetailNo | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 1045 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN]??'',columnType:TITLESET_MEASURE_TYPE,rows:(codes??[]).map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,(codes??[]).map,setAlert,t | jsx | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 1062 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -167,7 +167,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | POPUP_COLUMNS | CODE | User ID | 140 |  |  |  | meta-shape | features/shipping/src/pages/shipment-plan-auto-ess/components/modals/RequestorModal.tsx | 28 |
 | POPUP_COLUMNS | NAME | User Name | 200 |  |  |  | meta-shape | features/shipping/src/pages/shipment-plan-auto-ess/components/modals/RequestorModal.tsx | 29 |
-| dynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 80 | isDynVisible(m.kind, bucketType, chkSum) |  |  | object | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 267 |
+| dynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 80 | isDynVisible(m.kind, bucketType, chkSum) |  |  | object | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 268 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -218,19 +218,19 @@
 | MSG00704 | 1 |
 
 ## 8. 주석 속 As-is 참조
-- 화면ID: SSP0060(59), SSP0021(25), SSP0015(19), SSP0005(6), SSP0023(5), SSP0300(3), SCM0002(3), SCP0107(2), SSP0014(2), SSP0200(2), SSP0026(2), SCP0001(1), SCP0009(1), SSP0022(1), SSP0202(1), SCP0013(1), DMF0004(1), COM0013(1), SSP0201(1)
+- 화면ID: SSP0060(59), SSP0021(26), SSP0015(20), SSP0005(6), SSP0023(6), SSP0300(3), SCM0002(3), SCP0107(2), SSP0014(2), SSP0200(2), SSP0026(2), SCP0001(1), SCP0009(1), SSP0022(1), SSP0202(1), SCP0013(1), DMF0004(1), COM0013(1), SSP0201(1)
 - SP/PKG: PKG_SSP0021(17), P_SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM(4), P_USER_ID(4), P_SSP0003_SAVE_REQ_IF_CHECK(3), P_ACTIVE_FLAG(3), P_SSP0021_GET_SHIPMENT_DIVISION(2), P_ITEM_ID(2), P_SSP0021_SAVE_SHIPMENT_REQUEST_DRAFTING(2), PKG_SSP0003(2), P_SSP0300_GET_ORDER_DETAIL(2), PKG_SSP0002(2), P_SSP0002_GET_USER_INFO_LIST(2), P_TITLE(2), P_FROM_YYYYMMDD(1), PKG_COM0000(1), P_SCP0009_GET_SHEET_CALENDAR_3SPAN(1), P_SSP0060_GET_SHIPMENT_REQUEST_CONFIRM_DRAFTING(1), P_SSP0021_GET_SHIPMENT_STATUS(1), P_SSP0021_GET_ERP_SO_NO_CNT(1), PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH(1), P_SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM(1), P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM(1), P_SSP0200_USER_CHECK(1), SSP0002_GET_USER_INFO_LIST(1), PKG_SCM0002(1), P_SCM0002_GET_ITEM_BY_DIVISION_POPUP(1), P_REQUESTOR(1), DMF0002_GET_TITLESET_POPUP(1), SCP0009_GET_SHEET_CALENDAR_3SPAN(1), P_SSP0021_GET_SHIPMENT_PLAN(1), P_SSP0021_GET_SHIPMENT_PLAN_DETAIL(1), P_FROM(1), P_SSP0021_GET_HOLD_STOCK(1), P_SSP0021_GET_SHIPMENT_RESULT(1), P_SSP0021_GET_MES_STOCK_DETAIL(1), P_SSP0021_GET_STOCK_LOCATION_DETAIL(1), P_SHIPMENT_DATE(1), P_PROGRAM_ID(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | 그 외 measure 행은 확정구간(Frozen) BACK_COLOR 밴드를 칠한다(AS-IS Re_Design L4749~4758; | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 403 |
+| code | 그 외 measure 행은 확정구간(Frozen) BACK_COLOR 밴드를 칠한다(AS-IS Re_Design L4749~4758; | features/shipping/src/pages/shipment-plan-auto-ess/components/ShipmentPlanAutoEssMainGrid.tsx | 425 |
 | code | - 툴바 5버튼: Find/Save/Insert = 실동작, Delete = NO-OP `() => undefined`(design 01 §2 확정 — 재판단 금지), | features/shipping/src/pages/shipment-plan-auto-ess/shipment-plan-auto-ess.constants.ts | 15 |
 | code | 툴바: Find/Save/Insert=실동작, Delete=NO-OP `() => undefined`(design 01 §2 — 노출 유지, false·키생략 금지), | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 77 |
-| code | `bool isOK = GetSSPUserCheck(); if (isOK == false) { GMessageBox("MSG00251", UserId); return; }` | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 147 |
-| code | 2023-10-04(jilee)에 들어간 무조건 return 이라 그 아래 `bEdit_Auth` 분기와 unlock 로직은 | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 192 |
-| code | 연쇄의 마지막 단계(④ CONFIRM)라 await 할 수 있게 mutateAsync 로 쓴다. 성공·실패 처리(onSuccess 재조회 B7, | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 389 |
-| endpoint | ── mount — keep-alive 잔여 filters 무효화 + 컬럼 메타 1회 fetch (np §5-7) ── | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 438 |
-| code | 원본 행 STATUS 게이트 (AS-IS L2209/L2284 — RowCount>0 + SHIPMENT_STATUS!='C' return). | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 713 |
+| code | `bool isOK = GetSSPUserCheck(); if (isOK == false) { GMessageBox("MSG00251", UserId); return; }` | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 166 |
+| code | 2023-10-04(jilee)에 들어간 무조건 return 이라 그 아래 `bEdit_Auth` 분기와 unlock 로직은 | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 211 |
+| code | 연쇄의 마지막 단계(④ CONFIRM)라 await 할 수 있게 mutateAsync 로 쓴다. 성공·실패 처리(onSuccess 재조회 B7, | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 408 |
+| endpoint | ── mount — keep-alive 잔여 filters 무효화 + 컬럼 메타 1회 fetch (np §5-7) ── | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 457 |
+| code | 원본 행 STATUS 게이트 (AS-IS L2209/L2284 — RowCount>0 + SHIPMENT_STATUS!='C' return). | features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx | 732 |
 | endpoint | admin SCM_MST_SHEET_COLUMNS fetch (mount + Search — ui-dynamic-property-management). | features/shipping/src/pages/shipment-plan-auto-ess/useShipmentPlanAutoEssStore.ts | 380 |
 | code | 사용법: 클릭 핸들러에서 **early return 보다 먼저** track() 을 부른다(헤더·빈 영역 클릭도 null 로 | features/shipping/src/pages/shipment-plan-auto-ess/utils/shipment-plan-auto-ess.dblClickGuard.ts | 12 |
 | code | 더블클릭 시 handleMainDrilldown 의 `if (!sheet) return` 으로 무반응. | features/shipping/src/pages/shipment-plan-auto-ess/utils/shipment-plan-auto-ess.detailSheets.ts | 89 |

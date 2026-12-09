@@ -1,0 +1,119 @@
+// 생성 흐름 시험(개선안 20261208230516_SELF, 2026-12-08) · 대상 tools/Harness/generative/g1_interview.js
+//   사용: node test/t_gen_flow.js [VibeManager 폴더]
+//   G1 표본: 빈 입력 1개 = 게이트 실패, 다 채움 = 게이트 통과. 출력 파일 vibe/gen/g1_input.json, Doc/gen_decisions.md 확인
+//   G2 표본(개선안 20261208230517_SELF, g2_scope.js): MES S, L 화면 수 다름, 필수 화면 1개 빼면 게이트 실패
+'use strict';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const cp = require('child_process');
+const vm = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const g1Path = path.join(vm, '..', 'Harness', 'generative', 'g1_interview.js');
+const G1 = require(g1Path);
+const W = require(path.join(vm, 'vm-wizard-model.js'));
+let pass = 0, fail = 0;
+const ok = (c, name, detail) => { if (c) { pass++; console.log(`PASS ${name}`); } else { fail++; console.log(`FAIL ${name}${detail ? ' ' + detail : ''}`); } };
+
+// ① 질문 키 = 마법사 GENERATIVE_INPUTS(3.9.3 8종) 같은 순서
+ok(G1.QUESTIONS.map(q => q.key).join() === W.GENERATIVE_INPUTS.map(i => i.key).join(), '① G1 질문 키 8개 = 마법사 생성 입력 8종', G1.QUESTIONS.map(q => q.key).join());
+ok(G1.QUESTIONS.every(q => q.question && q.impact && q.examples), '① 질문마다 질문 문구, 값의 예, 영향 있음');
+
+const full = { domain: 'MES', industry: '금속가공', scale: 'S', tenancy: 'single', modules: ['작업지시', '생산실적'], langCurrency: '한국어만', regulation: ['없음'], tobeTech: 'react18-springboot3-oracle19c' };
+
+function mkProject(gen, extra) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't_gen_flow_'));
+  fs.mkdirSync(path.join(dir, 'vibe'));
+  fs.writeFileSync(path.join(dir, 'vibe', 'project.json'), JSON.stringify(Object.assign({ id: 'GENT', kind: 'generative', generative: gen }, extra || {}), null, 2));
+  return dir;
+}
+const runCli = dir => cp.spawnSync(process.execPath, [g1Path, dir], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+const dirs = [];
+try {
+  // ② 다 채움 = 통과
+  const d1 = mkProject(full); dirs.push(d1);
+  const c1 = runCli(d1);
+  ok(c1.status === 0, '② 다 채움 = 게이트 통과(종료 코드 0)', `status ${c1.status} ${c1.stdout}${c1.stderr}`);
+  const in1 = JSON.parse(fs.readFileSync(path.join(d1, 'vibe', 'gen', 'g1_input.json'), 'utf8'));
+  ok(in1.gate === true && in1.empty.length === 0 && in1.bad.length === 0 && in1.answers.domain === 'MES', '② g1_input.json gate true, 빈 입력 0, 값 오류 0');
+  const md1 = fs.readFileSync(path.join(d1, 'Doc', 'gen_decisions.md'), 'utf8');
+  ok(/게이트 통과/.test(md1) && (md1.match(/\| 확정 \|/g) || []).length === 8, '② gen_decisions.md 확정 8행');
+
+  // ③ 빈 입력 1개 = 실패
+  const d2 = mkProject(Object.assign({}, full, { langCurrency: '' })); dirs.push(d2);
+  const c2 = runCli(d2);
+  ok(c2.status === 1, '③ 빈 입력 1개(언어·통화) = 게이트 실패(종료 코드 1)', `status ${c2.status}`);
+  const in2 = JSON.parse(fs.readFileSync(path.join(d2, 'vibe', 'gen', 'g1_input.json'), 'utf8'));
+  ok(in2.gate === false && in2.empty.join() === 'langCurrency', '③ g1_input.json 빈 입력 목록 = langCurrency', in2.empty.join());
+  const md2 = fs.readFileSync(path.join(d2, 'Doc', 'gen_decisions.md'), 'utf8');
+  ok(/게이트 실패/.test(md2) && /답이 필요한 입력/.test(md2) && /언어·통화\(langCurrency\)/.test(md2), '③ gen_decisions.md 답이 필요한 입력에 언어·통화');
+
+  // ④ 빈 목록(모듈 []) 도 빈 입력
+  const r4 = G1.check(Object.assign({}, full, { modules: [] }));
+  ok(!r4.gate && r4.empty.join() === 'modules', '④ 모듈 빈 목록 = 빈 입력');
+  // ⑤ 값 오류(규모 등급 X) = 실패
+  const r5 = G1.check(Object.assign({}, full, { scale: 'X' }));
+  ok(!r5.gate && r5.bad.length === 1 && r5.bad[0].key === 'scale', '⑤ 규모 등급 X = 값 오류 실패');
+  // ⑥ generative 칸 없이 최상위 키, paths.doc 지정
+  const d3 = fs.mkdtempSync(path.join(os.tmpdir(), 't_gen_flow_')); dirs.push(d3);
+  fs.mkdirSync(path.join(d3, 'vibe'));
+  fs.writeFileSync(path.join(d3, 'vibe', 'project.json'), JSON.stringify(Object.assign({ id: 'GENT2', kind: 'generative', paths: { doc: 'Docs' } }, full)));
+  const r6 = G1.run(d3);
+  ok(r6.gate && fs.existsSync(path.join(d3, 'Docs', 'gen_decisions.md')), '⑥ 최상위 키 입력 + paths.doc = Docs/gen_decisions.md');
+  // ⑦ 종류가 generative 아니면 오류
+  const d4 = mkProject(full, { kind: 'conversion' }); dirs.push(d4);
+  let thrown = false; try { G1.run(d4); } catch (e) { thrown = /generative 아님/.test(e.message); }
+  ok(thrown, '⑦ 종류 conversion = 오류');
+  // ⑧ 모듈 자가 시험
+  const st = cp.spawnSync(process.execPath, [g1Path, '--selftest'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  ok(st.status === 0, '⑧ g1_interview.js --selftest 종료 코드 0', st.stdout);
+
+  // G2 범위 원장(개선안 20261208230517_SELF): MES S, L 화면 수 다름, 필수 화면 1개 빼면 게이트 실패
+  const g2Path = path.join(vm, '..', 'Harness', 'generative', 'g2_scope.js');
+  const G2 = require(g2Path);
+  const runG2 = (dir, more) => cp.spawnSync(process.execPath, [g2Path, dir].concat(more || []), { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  const mesMods = ['기준정보', '작업지시', '생산실적', '재고'];
+  const dS = mkProject(Object.assign({}, full, { scale: 'S', modules: mesMods })); dirs.push(dS);
+  const cS = runG2(dS);
+  ok(cS.status === 0, '⑨ G2 MES S = 게이트 통과(종료 코드 0)', `status ${cS.status} ${cS.stdout}${cS.stderr}`);
+  const jS = JSON.parse(fs.readFileSync(path.join(dS, 'vibe', 'gen', 'g2_scope.json'), 'utf8'));
+  const csvS = fs.readFileSync(path.join(dS, 'vibe', 'gen', 'scope.csv'), 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
+  ok(csvS[0] === '모듈,화면ID,이름,패턴,필수,등급 출처' && csvS.length - 1 === jS.screenCount, '⑨ scope.csv 머리글 6칸, 행 수 = g2_scope.json 화면 수', `${csvS[0]} rows ${csvS.length - 1} count ${jS.screenCount}`);
+  const dL = mkProject(Object.assign({}, full, { scale: 'L', modules: mesMods })); dirs.push(dL);
+  const cL = runG2(dL);
+  const jL = JSON.parse(fs.readFileSync(path.join(dL, 'vibe', 'gen', 'g2_scope.json'), 'utf8'));
+  ok(cL.status === 0 && jL.gate && jL.screenCount !== jS.screenCount && jL.screenCount > jS.screenCount, `⑩ MES L 화면 수 ${jL.screenCount} ≠ S ${jS.screenCount}`, `status ${cL.status}`);
+  // 팩 원장과 대조: 필수 수 = 고른 모듈의 include_<등급> '필수' 행 수
+  const packRows = G2.readCsv(path.join(G2.PACKS_DEFAULT, 'mes', 'modules.csv')).filter(r => ['MD', 'WO', 'PRD', 'INV'].includes(r.module_id));
+  ok(jS.requiredCount === packRows.filter(r => r.include_S === '필수').length && jL.requiredCount === packRows.filter(r => r.include_L === '필수').length, '⑩ 필수 수 = 팩 modules.csv include_S, include_L 필수 행 수', `${jS.requiredCount}/${jL.requiredCount}`);
+  // ⑪ 필수 화면 1개 빼면 실패(screensExclude)
+  const drop = packRows.find(r => r.include_S === '필수').screen_key;
+  const dX = mkProject(Object.assign({}, full, { scale: 'S', modules: mesMods, screensExclude: [drop] })); dirs.push(dX);
+  const cX = runG2(dX);
+  const jX = JSON.parse(fs.readFileSync(path.join(dX, 'vibe', 'gen', 'g2_scope.json'), 'utf8'));
+  ok(cX.status === 1 && jX.gate === false && jX.missing.join() === drop, `⑪ 필수 화면 ${drop} 뺌 = 게이트 실패, 누락 목록 = ${drop}`, `status ${cX.status} missing ${jX.missing.join()}`);
+  // ⑫ 사람이 scope.csv 에서 필수 행 1개 지운 뒤 --check = 실패
+  const pS = path.join(dS, 'vibe', 'gen', 'scope.csv');
+  fs.writeFileSync(pS, '﻿' + csvS.filter(l => !l.split(',')[1] || l.split(',')[1] !== drop).join('\r\n') + '\r\n', 'utf8');
+  const cC = runG2(dS, ['--check']);
+  const jC = JSON.parse(fs.readFileSync(path.join(dS, 'vibe', 'gen', 'g2_scope.json'), 'utf8'));
+  ok(cC.status === 1 && jC.mode === 'check' && jC.missing.join() === drop, `⑫ scope.csv 필수 행 ${drop} 지움 --check = 실패`, `status ${cC.status} ${cC.stdout}`);
+  // ⑬ 선택 화면은 screensAdd 에 있을 때만 들어감
+  const opt = packRows.find(r => r.include_S === '선택').screen_key;
+  const r13a = G2.build(Object.assign({}, full, { scale: 'S', modules: mesMods }), G2.loadPack('MES'));
+  const r13b = G2.build(Object.assign({}, full, { scale: 'S', modules: mesMods }), G2.loadPack('MES'), { screensAdd: [opt] });
+  ok(!r13a.rows.some(x => x['화면ID'] === opt) && r13b.rows.some(x => x['화면ID'] === opt) && r13b.rows.length === r13a.rows.length + 1, `⑬ 선택 화면 ${opt} = screensAdd 일 때만 범위`);
+  // ⑭ 팩에 없는 모듈 = 실패, SCM 팩도 읽힘
+  const r14 = G2.build(Object.assign({}, full, { modules: ['없는모듈'] }), G2.loadPack('MES'));
+  ok(!G2.check(r14.rows, r14.required, r14.badModules).gate && r14.badModules.join() === '없는모듈', '⑭ 팩에 없는 모듈 = 실패');
+  const scm = G2.loadPack('SCM');
+  const r14b = G2.build({ scale: 'S', modules: [scm.rows[0].module_name] }, scm);
+  ok(r14b.rows.length > 0 && G2.check(r14b.rows, r14b.required, r14b.badModules).gate, `⑭ SCM 팩 ${scm.rows[0].module_name} S = 통과 ${r14b.rows.length}개`);
+  // ⑮ 모듈 자가 시험
+  const st2 = cp.spawnSync(process.execPath, [g2Path, '--selftest'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  ok(st2.status === 0, '⑮ g2_scope.js --selftest 종료 코드 0', st2.stdout);
+} finally {
+  for (const d of dirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* 임시 폴더 */ } }
+}
+
+console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS ${pass}`);
+process.exit(fail ? 1 : 0);

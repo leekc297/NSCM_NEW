@@ -1,0 +1,7 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L114,기호,anged ✅ → 제외,이모지·장식 기호 삭제,| `<폴더>/__asis-mapping__.md` | 468 | cboAS_CheckedChanged ✅ → 제외 |,문장
+,L124,기호,idden — L553),줄표 삭제 — 문장을 나누거나 쉼표로,| C-124 | §0.2 [원문 무번호] cboAS_CheckedChanged L7069 / §1-4(hidden — L553) | mkt-fcst.types.ts:29 (AS 체크 — 토큰 `asYn`) |  | 구현 |,문장
+,L124,기호,AS 체크 — 토큰 `a,줄표 삭제 — 문장을 나누거나 쉼표로,| C-124 | §0.2 [원문 무번호] cboAS_CheckedChanged L7069 / §1-4(hidden — L553) | mkt-fcst.types.ts:29 (AS 체크 — 토큰 `asYn`) |  | 구현 |,문장
+,L125,기호,- **Color 체크박스 제거**: AS-I,굵은 글씨 표시 삭제,- **Color 체크박스 제거**: AS-IS chkColor 는 실행 UI 미표시·초기 false → false 경로 고정,문장
+,L126,기호,모드 전환 — TO-BE,줄표 삭제 — 문장을 나누거나 쉼표로,| HANDLER:chkColor_CheckedChanged | AS-IS `DMF0003_MktFcst.cs:5628` (라이브 6행) | features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx (formatItem 색 규칙 상시 적용) | AS-IS chkColor 토글 = 색 모드 전환 — TO-BE 단일 표준(과거 Gainsboro+당주 초록 상시) | 구현 |,문장
+,L132,기호,idden — L553),줄표 삭제 — 문장을 나누거나 쉼표로,| C-124 | §0.2 [원문 무번호] cboAS_CheckedChanged L7069 / §1-4(hidden — L553) | 제외 | E20260211-001189 cboAS 숨김(cs:552). W/S 그룹 p_as_yn 은 useMktFcstStore.ts:303 wsPlannerYn 이 대신함 | 제외 |,문장

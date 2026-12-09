@@ -3,7 +3,7 @@
 "demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/components/modals/ExchangeRateModal.tsx","85","object","ROW_KIND.USER","User Defined"
 "demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/components/modals/ExchangeRateModal.tsx","88","const","MONTH_PREFIX","M_"
 "demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/components/modals/ExchangeRateModal.tsx","91","const","EDIT_YN_KEY","__EDIT_YN"
-"demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx","61","const","DBLCLICK_MS","400"
+"demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx","63","const","DBLCLICK_MS","400"
 "demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/sales-price-model-group.constants.ts","5","const","MENU_ID","DMF0083"
 "demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/sales-price-model-group.constants.ts","6","type","#MENU_ID","@MENU_ID"
 "demand/sales-price-model-group","features/demand/src/pages/sales-price-model-group/sales-price-model-group.constants.ts","9","enumset","@SHEETS","main|priceBatch|titleSet|exchange"

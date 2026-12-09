@@ -4,7 +4,7 @@ import { type MutableRefObject, useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { GridUtils, type EditTracker } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   ADMIN_SHEET_NAME,
@@ -53,6 +53,8 @@ interface Props {
    * 페이지가 CHECK SP 로 Dummy 코드를 채번하고 클라 목록·`DUMMY_YN` 을 갱신한다.
    */
   onUnknownItemName: (binding: string, row: GridRow, name: string) => void;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 const str = (v: unknown): string =>
@@ -91,6 +93,7 @@ export const CapaLineAssignGrid = ({
   dummyCodes,
   onCellDblClick,
   onUnknownItemName,
+  columnWidthAutoSave,
 }: Props) => {
   const isEltr = sheet === SHEETS.ELTR;
 
@@ -320,6 +323,7 @@ export const CapaLineAssignGrid = ({
 
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       editTrackerRef={editTrackerRef}

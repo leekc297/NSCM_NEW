@@ -1,0 +1,76 @@
+{
+  "id": "20261209_075928_R12_ALL",
+  "at": "2026-12-09T07:59:28+09:00",
+  "ms": 1796770768349,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 11분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796770071620",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-09 07:47(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796770071620",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T09:13:43+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T09:14:37+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U32 감지기 consultCadence(tools/VibeManager/orch-usercheck.js:965-979)가 창 로드 뒤 10분부터 미기동 fail 로 셈. 첫 컨설팅은 orch-consult.js:217 firstDelayMs 가 lastMs 있으면 주기를 넘겨도 25분 뒤이고, 그 뒤에는 2026-12-03 사용자 지시대로 BATCH JOB B20261202_110738xxxxxxxxxxxg2 진행 중이라 보류됨(events.jsonl 30721행 08:12:54, 30826행 08:47:54 consult.hol · 개선안 등록 20261209091437_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T09-13-45_claude_orch.log",
+      "sec": 49,
+      "turns": 10,
+      "costUsd": 0.67765,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U32 감지기 consultCadence(tools/VibeManager/orch-usercheck.js:965-979)가 창 로드 뒤 10분부터 미기동 fail 로 셈. 첫 컨설팅은 orch-consult.js:217 firstDelayMs 가 lastMs 있으면 주기를 넘겨도 25분 뒤이고, 그 뒤에는 2026-12-03 사용자 지시대로 BATCH JOB B20261202_110738xxxxxxxxxxxg2 진행 중이라 보류됨(events.jsonl 30721행 08:12:54, 30826행 08:47:54 consult.hold). 감지기가 이 대기와 보류를 실패로 판정함.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "activations.jsonl, consult/meta.json, orch-consult.js 153-217행, orch-usercheck.js 950-979행, events.jsonl consult.* 기록, open_proposals.md 대조",
+        "result": "창 로드 07:47:51, 마지막 컨설팅 12-02 14:14:08, 창 로드 뒤 consult.hold 2건 확인. 같은 원인 대기 안 20261204191632_INC, 20261204044617_SELF, 20261204075515_INC, 20261209071131_INC, 20261209071132_INC 가 모두 pending, park(12-04 04:46 재취합 규칙)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단 사건이라 파일을 고치지 않음. 2026-12-09 09:14 기준 events.jsonl 에서 pid 17056 consult.hold 2건, consult.start 0건 확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261204191632_INC",
+      "level": "L2",
+      "levelWhy": "같은 서명 R12|S13|U32 사건이 12-04, 12-05, 12-09 07:11, 07:59 에 났으나 고친 뒤 재발이 아님. 같은 원인 안 5건이 12-04 부터 pending, park 상태로 미반영. L3 조건(고친 뒤 재발 2건 이상) 해당 없음",
+      "title": "U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 보류(consult.hold)를 미기동 fail 로 올림(20261204191632_INC 와 같음)",
+      "evidence": "orch-usercheck.js:975-976 from = 창 로드 + 10분, orch-consult.js:217 firstDelayMs 25분, orch-consult.js:158 BATCH JOB 보류, events.jsonl 30721행, 30826행 consult.hold, 사건 20261209_075928_R12_ALL",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-consult.js"
+      ],
+      "before_after": "20261204191632_INC 내용 그대로",
+      "verify": "20261204191632_INC 내용 그대로",
+      "rollback": "20261204191632_INC 내용 그대로"
+    },
+    "followups": []
+  },
+  "proposal": "20261209091437_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209091437_INC",
+    "at": "2026-12-09T09:14:37+09:00"
+  },
+  "progressAt": "2026-12-09T09:14:37+09:00"
+}

@@ -1,0 +1,19 @@
+kind,match,pattern,source,note
+회사 이름,word,LGES,Doc/VM_MULTI_PROJECT_PLAN_20261202.md 123줄 project.json name,대소문자 구분
+회사 이름,regex_i,LG\s*Energy,CLAUDE.md 0절 LG Energy Solution,LG Energy Solution 포함
+회사 이름,word,LGCE,Doc/vm_multi_project/p0/nscm_constants.csv DB 이름 33건,
+프로젝트 이름,literal_i,NSCM,Doc/VM_MULTI_PROJECT_PLAN_20261202.md 123줄 project.json id,경로 C:\Projects\NSCM 포함
+프로젝트 이름,literal_i,GSCM,Doc/vm_multi_project/p0/nscm_constants.csv 폴더 이름 486건,AS-IS 소스 폴더
+폴더 이름,literal_i,nscm-fe,Doc/vm_multi_project/p0/nscm_constants.csv 폴더 이름 440건,
+폴더 이름,literal_i,nscm-be,Doc/vm_multi_project/p0/nscm_constants.csv 폴더 이름 174건,
+DB 계정,literal_i,SCM_ADM,개선안 20261208230510_SELF before_after,
+DB 계정,literal_i,SCM_MGR,Doc/vm_multi_project/p0/nscm_constants.csv DB 이름 662건,
+DB 이름,literal_i,ZIOUI1,Doc/vm_multi_project/p0/nscm_constants.csv DB 이름 90건,사내 Oracle
+사용자 계정,literal_i,minyonglee1,Doc/vm_multi_project/p0/nscm_constants.csv 계정 149건,
+사용자 계정,literal_i,jaeuk.shin,Doc/vm_multi_project/p0/nscm_constants.csv 계정 30건,
+Division 코드,word,EE_UC,Doc/tobefacts/db/combo_sql.csv 514줄 DIVISION_EE,대소문자 구분
+Division 코드,word,EE,Doc/tobefacts/db/combo_sql.csv 514줄 DIVISION_EE,대소문자 구분 단어 단위
+화면 ID,regex,"\b(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\d{3,}\b",Doc/VM_MULTI_PROJECT_PLAN_20261202.md 123줄 project.json screenId,숫자 3자리 이상
+화면 ID,regex,\bGSCM_[A-Z]+\b,Doc/VM_MULTI_PROJECT_PLAN_20261202.md 123줄 project.json screenId,
+사내 서버 주소,literal_i,59.19.252.148,사내 Oracle 접속 주소,ZIOUI1 서버
+사내 서버 주소,literal_i,222.110.191.243,AS-IS DB 접속 주소 .env.asis,AS-IS MSSQL 서버

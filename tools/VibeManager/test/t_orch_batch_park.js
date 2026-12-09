@@ -43,5 +43,7 @@ chk('보류한 안은 대기 아님(자동 묶음, 미룬 항목에 서지 않�
   const src = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8');
   chk('자동 반영 대기 목록에서 보류 안 뺌', /p\.status === 'pending' && !p\.autoTried && !p\.park && \(/.test(src));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  { const pk = { id: '20261205151600_SELF', status: 'pending', park: { group: 'SAMWON·PB 상세' }, autoWaitMs: Date.now() + 9e9 }; const xx = Object.assign({}, x, { get: id => (id === pk.id ? pk : M.get(id)) });
+    chk('2026-12-09 보류 안 = BATCH JOB 끝 사유 = 보완 프로젝트로 보류(목록에 들어도 정체 안 함), 보류 풀리면 다시 끝 아님', B._ended(pk, xx) === '보완 프로젝트로 보류' && B._ended(Object.assign({}, pk, { park: undefined, autoWaitMs: 0 }), xx) === '', B._ended(pk, xx)); }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

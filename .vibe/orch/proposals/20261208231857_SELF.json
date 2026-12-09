@@ -1,0 +1,29 @@
+{
+  "id": "20261208231857_SELF",
+  "at": "2026-12-08T23:18:57+09:00",
+  "ms": 1796739537764,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen.js 가 신규 프로젝트 harness.json 에 genoutdir feroot tobeoutdir analysisroot 가 없으면 path.join undefined 오류로 멈춤",
+  "title": "gen.js 가 신규 프로젝트 harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 가 없으면 path.join(undefined) 오류로 멈춤",
+  "evidence": "flow_test.json gaps TST0001~3 tool 'tools/Harness/gen.js:234' first_rc 1 'ERR_INVALID_ARG_TYPE', 2026-12-08 23:18:21 실행",
+  "targets": [
+    "tools/Harness/gen.js"
+  ],
+  "before_after": "경로 키 없는 신규 프로젝트에서 gen.js rc 1 → 맥락 해석기(vibe-ctx) 프로젝트 폴더 기준 기본 경로로 생성",
+  "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 gaps 중 tool 'tools/Harness/gen.js:234' 행 수: 지금 3 → 기대 0",
+  "rollback": "gen.js 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205194526_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

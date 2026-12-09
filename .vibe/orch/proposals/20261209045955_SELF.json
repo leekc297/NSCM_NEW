@@ -1,0 +1,257 @@
+{
+  "id": "20261209045955_SELF",
+  "at": "2026-12-09T04:59:55+09:00",
+  "ms": 1796759995560,
+  "source": "self",
+  "status": "applied",
+  "sig": "gnb 시험 모드 자동 확정이 결정 ln 고정 구성 wijmo flexgrid 등 대신 권장안을 고름",
+  "title": "G3B 시험 모드 자동 확정이 결정 L8 고정 구성(wijmo-flexgrid 등) 대신 권장안을 고름",
+  "evidence": "tools/Harness/generative/g3b_tobe.js:124 시험 모드는 'rec' 권장안을 자동 확정함. Doc/verify/_TWO_SCREENS_DECISIONS.md:674 결정 L8 은 시험 TO-BE 기술을 지금 있는 팩 조합으로 고정함. Doc/vm_multi_project/p12/flow_test.py:7 은 'L8 ... wijmo-flexgrid' 고정을 전제로 함. REPORT.md:46 등급 L 의 G3B 확정 구성은 'NSCM+tanstack-table-v8+...'이고 G7 에서 화면 24개 중 0개 생성(REPORT.md:44). 20261209042905_SELF(tanstack 틀 추가)와는 원인이 다름",
+  "targets": [
+    "tools/Harness/generative/g3b_tobe.js"
+  ],
+  "before_after": "전: --test 에서 권장안을 그대로 자동 확정함. 후: --test 이고 project.json packs 에 TO-BE 팩이 정해져 있으면 그 팩과 같은 안을 확정함. 같은 안이 없으면 packs 값으로 확정안을 만들고 statusText 에 '시험 모드: 결정 L8 고정 구성'을 적음. 실프로젝트(--test 없음)의 승인 대기 동작은 그대로임",
+  "verify": "node tools/Harness/generative/g3b_tobe.js --selftest 를 실행해 L8 고정 표본 1건 추가로 시험 수 +1 을 확인함. node tools/Harness/generative/g3b_tobe.js %TEMP%\\vm_p12_mes_l --test --json 의 확정 구성 그리드는 반영 전 tanstack-table-v8(REPORT.md:46, 지금은 미측정)이고 반영 뒤 기대값은 wijmo-flexgrid 임",
+  "rollback": "g3b_tobe.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T05:03:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:05:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0503"
+    },
+    {
+      "at": "2026-12-09T05:05:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:07:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:07:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음 · 변경 12개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T05-05-38_20261209045955SELF_claude_orch.log",
+      "sec": 121,
+      "costUsd": 0.9750946,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-project-create.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "tools/Harness/generative/g3_model.js",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/Harness/generative/g8_test.js",
+        "tools/packs/domain/mes/entities.csv",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:11:30+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T05:11:30+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T05:12:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:14:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0512"
+    },
+    {
+      "at": "2026-12-09T05:14:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:14:23+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:11:30.817Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T05:14:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:14:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T05-05-38_20261209045955SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/generative/g3_model.js",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/packs/domain/mes/entities.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:17:37+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T05:17:37+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T05:20:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:21:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0520"
+    },
+    {
+      "at": "2026-12-09T05:21:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:22:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:17:37.368Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T05:22:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:22:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T05-05-38_20261209045955SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/generative/g3_model.js",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/packs/domain/mes/entities.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:25:10+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T05:25:10+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T05:25:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:27:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0525"
+    },
+    {
+      "at": "2026-12-09T05:27:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:27:08+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:25:10.490Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T05:28:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:28:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T05-05-38_20261209045955SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/generative/g3b_tobe.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796761526954,
+  "autoFp": "af95995f55",
+  "applyStartMs": 1796761627691,
+  "aiEndMs": 1796761629961,
+  "verifyJudge": {
+    "at": "2026-12-09T05:27:13+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0525",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/Harness/generative/g3b_tobe.js --selftest. 반영 전 'ALL PASS 4' → 반영 뒤 'PASS S5 시험 모드 = 결정 L8 packs 고정 구성 확정(같은 안 있으면 그 안, 없으면 packs 로 만듦, packs 없으면 권장안)', 'ALL PASS 5'. 시험 수 +1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/Harness/generative/g3b_tobe.js C:/Users/LG/AppData/Local/Temp/vm_p12_mes_l --test --json. 반영 전 확정 안 NSCM+tanstack-table-v8+...(grid tanstack-table-v8) → 반영 뒤 statusText '시험 모드: 결정 L8 고정 구성 NSCM+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+react-pivottable+javers+spring-batch 자동 확정(권장안 NSCM+tanstack-table-v8+...)', testFixed.how repropose, 확정 안 grid wijmo-flexgrid, 필요 기능 14개 중 13개. targets 밖 %TEMP% 시험 폴더에 결과 파일이 쓰임(사용자 상시 지시 2026-12-03)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g3b_tobe.js"
+    ],
+    "verify_result": "2026-12-09 05:07. node --check 통과. --selftest 반영 전 ALL PASS 4 → 반영 뒤 ALL PASS 5. --test --json 확정 그리드 반영 전 tanstack-table-v8 → 반영 뒤 wijmo-flexgrid(status confirmed, ok true). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음",
+    "note": "PACK_KEYS, packFixed, pickTestPlan 추가. 시험 모드 확정 순서는 제안 안 중 같은 안, 팩 값 고정 재제안, packs 값으로 만든 안(id 'L8:...', coverageFrom 기반 안). packs 없으면 종전 권장안. 승인 대기 경로는 그대로임. followups: [{\"title\":\"G3B 확정 안이 바뀌어도 이전 실행이 만든 tobe_stack.json, tobe_rule_registry.csv 를 덮지 않아 시험 폴더 그리드가 tanstack-table-v8 로 남음\",\"evidence\":\"반영 뒤 실행 confirmed.diffs = vibe/tobe_stack.json '있는 파일과 내용 다름(덮지 않음)', vibe/rules/tobe_rule_registry.csv 같음. %TEMP%/vm_p12_mes_l/vibe/tobe_stack.json grid tanstack-table-v8(2026-12-08T18:17 시험 모드 자동 확정)\",\"targets\":[\"tools/VibeManager/vm-tobe-propose.js\"],\"before_after\":\"전: commit 이 있는 파일과 내용이 다르면 덮지 않음. 후: by 가 '시험 모드 자동 확정'인 이전 파일이면 시험 모드에서 덮어씀\",\"verify\":\"node tools/Harness/generative/g3b_tobe.js %TEMP%\\\\vm_p12_mes_l --test 뒤 tobe_stack.json grid 값. 지금 tanstack-table-v8, 기대 wijmo-flexgrid\",\"rollback\":\"vm-tobe-propose.js 를 반영 전 백업으로 되돌림\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261209045955_SELF",
+  "earlyClosed": "2026-12-09T05:22:14+09:00",
+  "noWave": true,
+  "appliedMs": 1796761724251
+}

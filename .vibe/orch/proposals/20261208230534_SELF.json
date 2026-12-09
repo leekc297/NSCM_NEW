@@ -1,0 +1,84 @@
+{
+  "id": "20261208230534_SELF",
+  "at": "2026-12-08T23:05:34+09:00",
+  "ms": 1796738734550,
+  "source": "self",
+  "status": "superseded",
+  "sig": "시험 실행 mes 등급 s l gn gn 결과",
+  "title": "시험 실행 MES 등급 S, L G1~G8 결과",
+  "evidence": "완료 조건 506줄. 요청 '사람 확정 지점은 시험용 자동 확정으로 표시'",
+  "targets": [
+    "Doc/vm_multi_project/p12/flow_test.json (신규)"
+  ],
+  "before_after": "없음 → 두 프로젝트 단계 8개 상태, 승인 지점 5곳 자동 확정 기록, 화면 수, 판정 분포, 실패 단계 목록",
+  "verify": "flow_test.json summary 실패 단계 0, 산출 빠짐 0, NSCM 쓰기 0",
+  "rollback": "결과 파일과 임시 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T03:04:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T03:08:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0304"
+    },
+    {
+      "at": "2026-12-09T03:08:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T03:09:26+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 1개 복원 · 대상 밖 변경 Doc/PERF_점검/BATCH/SCM/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_외22_20261209_0308_검증.txt, tools/Role/pm/fail_cause.js, tools/Role/pm/role_tasks_scan.js, tools/Role/pm/skills/role-pm-resplit/SKILL.md, tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-09T03-08-29_20261208230534SELF_claude_orch.log",
+      "sec": 52,
+      "costUsd": 0.6025422000000001,
+      "files": [
+        "Doc/PERF_점검/BATCH/SCM/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_외22_20261209_0308_검증.txt",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/Role/pm/fail_cause.js",
+        "tools/Role/pm/role_tasks_scan.js",
+        "tools/Role/pm/skills/role-pm-resplit/SKILL.md",
+        "tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T03:11:06+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209031104_SELF 로 다시 올림(자동 반영). 원인 1) 반영 세션이 03:09:02 flow_test.py 실행을 백그라운드로 넘기고(반영 로그 88줄) 결과 JSON 없이 첫 턴을 끝냄(94줄). orch-agent.js:370-374 가 결과 줄을 받은 뒤 15초에 프로세스를 끊어, 03:09:06 실행 완료 알림 뒤 원인을 보던 세션이 exit 1 로 끝남(117줄). VMO 기록은 '결과 JSON 없음'임. 실행은 3.3초였음. 2) 검증 기대값 '실패 단계 0'은 결과 파일 기록 안으로 맞출 수 없음. 03:09 측정 결과 MES 등급 S 는 G3 실패(고아 엔터티 PROCESS 1건, G3B~G8 미실행), 등급 L 은 G7 실패(tanstack-table-v8 틀 없음, 24화면 gen 종료 코드 2), 어긋남 21건, NSCM 쓰기 0건임(반영 로그 101, 110, 115줄)."
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796753082892,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796753307543,
+  "aiEndMs": 1796753360981,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-09T03:11:04+09:00",
+    "decision": "revise",
+    "cause": "1) 반영 세션이 03:09:02 flow_test.py 실행을 백그라운드로 넘기고(반영 로그 88줄) 결과 JSON 없이 첫 턴을 끝냄(94줄). orch-agent.js:370-374 가 결과 줄을 받은 뒤 15초에 프로세스를 끊어, 03:09:06 실행 완료 알림 뒤 원인을 보던 세션이 exit 1 로 끝남(117줄). VMO 기록은 '결과 JSON 없음'임. 실행은 3.3초였음. 2) 검증 기대값 '실패 단계 0'은 결과 파일 기록 안으로 맞출 수 없음. 03:09 측정 결과 MES 등급 S 는 G3 실패(고아 엔터티 PROCESS 1건, G3B~G8 미실행), 등급 L 은 G7 실패(tanstack-table-v8 틀 없음, 24화면 gen 종료 코드 2), 어긋남 21건, NSCM 쓰기 0건임(반영 로그 101, 110, 115줄).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T03-09-40_claude_orch.log",
+    "costUsd": 1.0678332,
+    "sec": 84
+  },
+  "supersededBy": "20261209031104_SELF"
+}

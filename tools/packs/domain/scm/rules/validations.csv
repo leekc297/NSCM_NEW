@@ -1,0 +1,24 @@
+﻿rule_key,entity_id,field,check,message,min_grade,row_status,note
+VER_EDIT_LOCK,PLAN_VERSION,VER_STATUS,DEMAND_PLAN 수정은 VER_STATUS = 작성. SUPPLY_PLAN PRODUCTION_PLAN 수정은 VER_STATUS = 수요 확정,확정된 계획 버전은 수정할 수 없습니다.,S,초안,state_transitions.csv VER_STATUS
+VER_HORIZON,PLAN_VERSION,HORIZON_WEEKS,HORIZON_WEEKS > 0,계획 구간 주 수는 0보다 커야 합니다.,S,초안,
+VER_START_WEEK,PLAN_VERSION,PLAN_START_WEEK,PLAN_CALENDAR PLAN_WEEK 에 있음,계획 달력에 없는 주입니다.,S,초안,
+DP_QTY_NONNEG,DEMAND_PLAN,DEMAND_QTY,DEMAND_QTY >= 0,수요 수량은 0 이상이어야 합니다.,S,초안,
+DP_WEEK_RANGE,DEMAND_PLAN,PLAN_WEEK,PLAN_WEEK 가 버전 PLAN_START_WEEK 부터 HORIZON_WEEKS 안,계획 구간 밖의 주입니다.,S,초안,
+DP_ITEM_USE,DEMAND_PLAN,ITEM_CD,ITEM USE_YN = Y,사용하지 않는 품목입니다.,S,초안,
+DP_CUST_USE,DEMAND_PLAN,CUST_CD,CUSTOMER USE_YN = Y,사용하지 않는 고객입니다.,S,초안,
+SP_QTY_NONNEG,SUPPLY_PLAN,SUPPLY_QTY,SUPPLY_QTY >= 0,공급 수량은 0 이상이어야 합니다.,S,초안,
+SP_ITEM_SITE,SUPPLY_PLAN,SITE_CD,ITEM_SITE 에 품목 사이트 행 있고 PLAN_YN = Y,계획 대상이 아닌 품목 사이트입니다.,S,초안,
+SP_SCN_ADOPT,PLAN_SCENARIO,SCN_STATUS,버전당 SCN_STATUS = 채택 1건 이하,이미 채택된 시나리오가 있습니다.,M,초안,
+PP_QTY_POS,PRODUCTION_PLAN,PLAN_QTY,PLAN_QTY > 0,계획 수량은 0보다 커야 합니다.,S,초안,
+PP_WORK_DAY,PRODUCTION_PLAN,PLAN_DT,PLAN_CALENDAR WORK_YN = Y,근무일이 아닙니다.,S,초안,
+PP_OVER_CAPA,PRODUCTION_PLAN,LOAD_RATE,LOAD_RATE <= 100,생산 능력을 넘었습니다.,M,초안,경고. 초과 허용률은 L 부터 설정값
+PP_TIME,PRODUCTION_PLAN,END_DT,END_DT >= START_DT,종료 일시가 시작 일시보다 앞섭니다.,L,초안,
+CAPA_QTY_NONNEG,CAPACITY,CAPA_QTY,CAPA_QTY >= 0,능력 수량은 0 이상이어야 합니다.,S,초안,
+SS_QTY_NONNEG,SAFETY_STOCK,SS_QTY,SS_QTY >= 0,안전 재고 수량은 0 이상이어야 합니다.,S,초안,
+SS_DAYS_REQ,SAFETY_STOCK,SS_DAYS,SS_METHOD = 일수 이면 SS_DAYS > 0,안전 재고 일수를 입력하세요.,M,초안,
+LT_DAYS_NONNEG,LEAD_TIME,LT_DAYS,LT_DAYS >= 0,리드타임 일수는 0 이상이어야 합니다.,M,초안,
+LT_VALID,LEAD_TIME,VALID_TO,VALID_TO >= VALID_FROM,적용 종료일이 시작일보다 앞섭니다.,L,초안,
+BOM_SELF,BOM,CHILD_ITEM_CD,CHILD_ITEM_CD <> PARENT_ITEM_CD,상위 품목과 하위 품목이 같습니다.,M,초안,
+BOM_LOOP,BOM,CHILD_ITEM_CD,전개 경로에 PARENT_ITEM_CD 없음,BOM 이 순환합니다.,M,초안,
+BOM_QTY,BOM,QTY_PER,QTY_PER > 0,소요량은 0보다 커야 합니다.,M,초안,
+SA_QTY,SALES_ACTUAL,SALES_QTY,SALES_QTY <> 0,판매 수량을 입력하세요.,S,초안,반품은 음수

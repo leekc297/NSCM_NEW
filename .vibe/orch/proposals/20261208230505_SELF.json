@@ -1,0 +1,153 @@
+{
+  "id": "20261208230505_SELF",
+  "at": "2026-12-08T23:05:05+09:00",
+  "ms": 1796738705659,
+  "source": "self",
+  "status": "applied",
+  "sig": "mes processes.md ui_patterns/ needs.json bundles.json",
+  "title": "MES processes.md, ui_patterns/, needs.json, bundles.json",
+  "evidence": "3.9.5 processes.md '지시 → 실적 → 검사 → 입고', ui_patterns/ 8종. 3.11.7-4 MES 행(407줄), 3.11.7-5 화면 패턴별 컴포넌트 묶음(414~416줄). 지금 MES 필요 기능은 vm-tobe-propose.js:26 상수와 tools/catalog/business_needs.json:46 에만 있음",
+  "targets": [
+    "tools/packs/domain/mes/processes.md (신규)",
+    "tools/packs/domain/mes/ui_patterns/ (신규)",
+    "tools/packs/domain/mes/needs.json (신규)",
+    "tools/packs/domain/mes/bundles.json (신규)"
+  ],
+  "before_after": "없음 → 업무 흐름, 화면 패턴(지시, 실적 입력, 터치 실적, 모니터링, 대시보드)별 조회조건, 그리드, 버튼 틀, 필요 기능(필수, 선택), 패턴별 컴포넌트 묶음",
+  "verify": "domain_check.js needs 참조 중 components.json 에 없는 id 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T00:37:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T00:38:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0037"
+    },
+    {
+      "at": "2026-12-09T00:38:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 00:42:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T00:44:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 00:44:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209004406_SELF"
+    },
+    {
+      "at": "2026-12-09T00:44:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. domain_check.js tools/packs/domain/mes: 기능표 밖 참조 0 → 0(needsRefs 0 → 12, bundleRefs 0 → 51), 전체 오류 36 → 4(pack.json, industry/, glossary.csv, seed/), 2026-12-09 00:39:35 → 00:42:01. modules.csv 28화면 ui_patterns screens 대응 28, 누락 0 · 변경 14개 파일 · 대상 목록 밖 변경 11개: tools/packs/domain/mes/ui_patterns/calendar.json, tools/packs/domain/mes/ui_patterns/dashboard.json, tools/packs/domain/mes/ui_patterns/field_input.json, tools/packs/domain/mes/ui_patterns/gantt.json, tools/packs/domain/mes/ui_patterns/kanban.json, tools/packs/domain/mes/ui_patterns/master_detail.json",
+      "log": ".vibe\\logs\\2026-12-09T00-38-56_claude_orch.log",
+      "sec": 217,
+      "costUsd": 1.5530128000000005,
+      "files": [
+        "tools/packs/domain/mes/bundles.json",
+        "tools/packs/domain/mes/needs.json",
+        "tools/packs/domain/mes/processes.md",
+        "tools/packs/domain/mes/ui_patterns/calendar.json",
+        "tools/packs/domain/mes/ui_patterns/dashboard.json",
+        "tools/packs/domain/mes/ui_patterns/field_input.json",
+        "tools/packs/domain/mes/ui_patterns/gantt.json",
+        "tools/packs/domain/mes/ui_patterns/kanban.json",
+        "tools/packs/domain/mes/ui_patterns/master_detail.json",
+        "tools/packs/domain/mes/ui_patterns/monitoring.json",
+        "tools/packs/domain/mes/ui_patterns/plan_edit.json",
+        "tools/packs/domain/mes/ui_patterns/print.json",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json",
+        "tools/packs/domain/mes/ui_patterns/result_input.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796744235039,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796744335842,
+  "aiEndMs": 1796744553474,
+  "verifyJudge": {
+    "at": "2026-12-09T00:42:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0037",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796744645942,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/mes 를 반영 전후 실행. 반영 전 00:39:35 counts needsRefs 0, bundleRefs 0, 'components.json 에 없음' 0건(needs.json 없음). 반영 뒤 00:42:01 counts needsRefs 12, bundleRefs 51, patterns 11, bundles 11, 'components.json 에 없음' 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/processes.md",
+      "tools/packs/domain/mes/ui_patterns/query_grid.json",
+      "tools/packs/domain/mes/ui_patterns/master_detail.json",
+      "tools/packs/domain/mes/ui_patterns/plan_edit.json",
+      "tools/packs/domain/mes/ui_patterns/gantt.json",
+      "tools/packs/domain/mes/ui_patterns/result_input.json",
+      "tools/packs/domain/mes/ui_patterns/field_input.json",
+      "tools/packs/domain/mes/ui_patterns/monitoring.json",
+      "tools/packs/domain/mes/ui_patterns/dashboard.json",
+      "tools/packs/domain/mes/ui_patterns/kanban.json",
+      "tools/packs/domain/mes/ui_patterns/calendar.json",
+      "tools/packs/domain/mes/ui_patterns/print.json",
+      "tools/packs/domain/mes/needs.json",
+      "tools/packs/domain/mes/bundles.json"
+    ],
+    "verify_result": "domain_check.js tools/packs/domain/mes: 기능표 밖 참조 0 → 0(needsRefs 0 → 12, bundleRefs 0 → 51), 전체 오류 36 → 4(pack.json, industry/, glossary.csv, seed/), 2026-12-09 00:39:35 → 00:42:01. modules.csv 28화면 ui_patterns screens 대응 28, 누락 0",
+    "note": "ui_patterns 는 개선안 근거의 8종 대신 modules.csv 가 쓰는 11종(계약 pattern_keys 전부)으로 만듦. 8종이면 modules.csv 패턴 파일 없음 오류가 남음. 남은 오류 industry/, glossary.csv, seed/ 는 20261208230506_SELF 대상이라 followups 에서 뺌. 생성 스크립트와 측정 파일은 지움",
+    "followups": [
+      {
+        "title": "MES 도메인 팩 pack.json 추가",
+        "evidence": "domain_check.js 반영 뒤 오류 'pack.json 없음'. listDomainPacks(domain_check.js:226~231)가 pack.json 있는 폴더만 고르므로 --all 실행에서 mes 팩이 빠짐. open_proposals.md 에 mes pack.json 안 없음",
+        "targets": [
+          "tools/packs/domain/mes/pack.json (신규)"
+        ],
+        "before_after": "없음 → axis domain, name domain-mes, provides domainPack(modules, entities, processes, uiPatterns, industry, glossary, seed, rules, needs, bundles)",
+        "verify": "node tools/packs/domain/_lib/domain_check.js --all 의 RESULT packs 값. 지금 mes 는 pack.json 없음으로 대상 밖(반영 전 --all 미측정). 기대 = mes 가 packs 에 들어가고 'pack.json 없음' 오류 0",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230505_SELF"
+}

@@ -1,0 +1,203 @@
+{
+  "id": "20261208230535_SELF",
+  "at": "2026-12-08T23:05:35+09:00",
+  "ms": 1796738735498,
+  "source": "self",
+  "status": "superseded",
+  "sig": "s l 결과 db 권한 화면 차이 대 n.n 표 대조와 to be 제안 차이",
+  "title": "S, L 결과 DB·권한·화면 차이 대 3.9.4 표 대조와 TO-BE 제안 차이",
+  "evidence": "완료 조건 '두 프로젝트의 DB·권한·화면 차이가 3.9.4 표와 맞음'. 요청 'S, L 에서 제안 안이 등급에 따라 달라지는지 확인'",
+  "targets": [
+    "Doc/vm_multi_project/p12/scale_compare.py (신규)",
+    "Doc/vm_multi_project/p12/scale_compare.json (신규)"
+  ],
+  "before_after": "없음 → 3.9.4 항목 10종마다 S 기대, L 기대, S 실제, L 실제, 일치 여부. 대상 = 조직 키 칸, 권한 테이블, 결재, 감사, 다국어, 번호 체계, 인터페이스, 화면 패턴, 인덱스. TO-BE 권장안, 필요 기능 충족표 차이",
+  "verify": "scale_compare.json 불일치 0, 제안 차이 항목 1개 이상",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T03:19:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T03:21:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0319"
+    },
+    {
+      "at": "2026-12-09T03:21:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 03:26:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 6건 보관(지금 6건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T03:26:44+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 → 반영 뒤: scale_compare.json 없음 → 있음(불일치 4, 제안 차이 24). 2026-12-09 03:25:58 python -u Doc/vm_multi_project/p12/scale_compare.py exit 1 '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)' · '산출물 대조 차이 0건 · TO-BE 제안 차이 24건 · 0.2초'. 자기 시험 python -u Doc/vm_multi_proje · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T03-21-39_20261208230535SELF_claude_orch.log",
+      "sec": 301,
+      "costUsd": 2.26904,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/VibeManager/CHANGELOG.md",
+        ".claude/skills/role-solution-forbidden-scan/SKILL.md",
+        ".claude/skills/role-solution-layer-scan/SKILL.md",
+        "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md",
+        "Doc/VMO_ROLES/security/RT20261209_032211_permission_deny.md",
+        "Doc/VMO_ROLES/security/claude_perm.csv",
+        "Doc/VMO_ROLES/solution/BE_HARDCODED_SQLID_GUIDE_20261209.md",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_compare.py",
+        "Doc/vm_multi_project/p12/scale_diff_check.json",
+        "tools/Role/security/claude_perm.py",
+        "tools/Role/security/dep_audit.py",
+        "tools/Role/solution/forbidden_scan.py",
+        "tools/Role/solution/forbidden_scan_allow.json",
+        "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+        "tools/Role/solution/skills/role-solution-layer-scan/SKILL.md",
+        "tools/Role/solution/test_forbidden_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T03:31:15+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209033114_SELF 로 다시 올림(자동 반영). 원인 반영 결과 verify_items n1(2026-12-09 03:25:58) 'python -u Doc/vm_multi_project/p12/scale_compare.py' exit 1, '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)', '제안 차이 24건', 자기 시험 S1~S7 PASS. 검증 기대 '불일치 0' 은 대상 밖 생성기(g4_db.js, g8_test.js, g3b_tobe.js)와 MES 팩(modules.csv, ui_patterns/query_grid.json, entities.csv) 상태에 걸린 절대값이라 대상 2개 파일만 고치는 이 안으로는 맞출 수 없음. 불일치 4건 원인은 반영 세션이 followups 6건으로 따로 적음. 되돌림 뒤 Doc/vm_multi_project/p12 에 scale_compare.* 없음(ls 확인)."
+    },
+    {
+      "at": "2026-12-09 03:31:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 6건 등록(BATCH JOB 마무리 뒤 일괄): 20261209033115_SELF, 20261209033117_SELF, 20261209033119_SELF, 20261209033121_SELF, 20261209033122_SELF, 20261209033124_SELF"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796753967263,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796754097661,
+  "aiEndMs": 1796754399881,
+  "verifyJudge": {
+    "at": "2026-12-09T03:26:44+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py (2026-12-09 03:25:58) 출력 '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)', '산출물 대조 차이 0건 · TO-BE 제안 차이 24건'. 제안 차이 1개 이상은 충족, 불일치 0 은 미충족. 불일치 원인은 생성기·도메인 팩이 3.9.4 기능을 만들지 않은 것이고 이번 대상(scale_compare.py, json) 밖이라 followups 로 올림"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/scale_compare.py",
+      "Doc/vm_multi_project/p12/scale_compare.json"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: scale_compare.json 없음 → 있음(불일치 4, 제안 차이 24). 2026-12-09 03:25:58 python -u Doc/vm_multi_project/p12/scale_compare.py exit 1 '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)' · '산출물 대조 차이 0건 · TO-BE 제안 차이 24건 · 0.2초'. 자기 시험 python -u Doc/vm_multi_project/p12/scale_compare.py --selftest 'PASS S1~S7', 'ALL PASS'. S 권장안 SAMWON+react-hook-form+sheetjs, L 권장안 NSCM+tanstack-table-v8+...+spring-batch",
+    "note": "S 는 flow_test.json 기준 G3 게이트 실패(고아 엔터티 PROCESS)라 G3B 이후 산출물이 없음. 실제 값은 생성 모듈(g1~g4_auth, g3b_tobe, profile)을 파일 쓰기 없이 불러 만듦. 디스크 산출물이 있는 단계는 대조했고 차이 0(S 2건, L 7건). 판정 기준은 3.9.4 문구를 기능 점검 31개로 나눈 것이고 점검마다 근거 문구를 why 칸에 적음. 검사를 약하게 하지 않음. 실행 hook 차단 없음. 결정 목록(Doc/verify/_TWO_SCREENS_DECISIONS.md)은 대상 밖이라 쓰지 않음",
+    "followups": [
+      {
+        "title": "MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단",
+        "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. scale_compare.json source.S.g3_orphans ['PROCESS']",
+        "targets": [
+          "tools/packs/domain/mes/entities.csv",
+          "tools/Harness/generative/g3_model.js"
+        ],
+        "before_after": "S 범위(MD_PROCESS 포함)에서 PROCESS 관계 0건 → 관계 1건 이상 또는 독립 마스터 허용 규칙",
+        "verify": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 지금 G3 failed → 기대 G3 done",
+        "rollback": "팩 csv, g3_model.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')",
+        "evidence": "tools/packs/domain/mes/ui_patterns/query_grid.json, plan_edit.json excel_up min_grade M. scale_compare.json interface 점검 1 S 실제 false",
+        "targets": [
+          "tools/packs/domain/mes/ui_patterns/query_grid.json"
+        ],
+        "before_after": "excel_up min_grade M → S, 또는 3.9.4 S 문구 수정(결정 D16)",
+        "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py: 지금 interface 불일치 → 기대 엑셀 업로드 점검 일치",
+        "rollback": "min_grade 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "등급 L API 연동 산출물 없음(3.9.4 L '+ API 연동, 배치')",
+        "evidence": "g4_db.js, g4_auth.js 에 연동 표 없음. 카탈로그 interface.gen.L TB_IF_MASTER, TB_IF_LOG, TB_BATCH_JOB, TB_BATCH_LOG 미생성. G3B needs 에 api 없음",
+        "targets": [
+          "tools/Harness/generative/g4_db.js",
+          "tools/Harness/generative/g3b_tobe.js"
+        ],
+        "before_after": "L 연동 표 0개 → 카탈로그 gen.L 표 생성, 필요 기능 api 추가",
+        "verify": "scale_compare.py interface 점검 3: 지금 L false → 기대 true",
+        "rollback": "추가 코드 제거",
+        "impact": "fix"
+      },
+      {
+        "title": "등급 S 범위에 마스터-디테일, 실적 입력 복합 화면 포함(3.9.4 S '단일 그리드, 기본 CRUD')",
+        "evidence": "tools/packs/domain/mes/modules.csv WO_EDIT(master_detail), PRD_INPUT, INV_RECEIPT(result_input) include_S 필수. 카탈로그 screen.gen.S patterns ['단일 그리드 CRUD']",
+        "targets": [
+          "tools/packs/domain/mes/modules.csv",
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+        ],
+        "before_after": "팩 S 등급 화면 패턴 조정 또는 3.9.4 S 화면 문구를 MES 현장 입력 반영으로 수정(결정 D16 사용자 판단)",
+        "verify": "scale_compare.py screen 점검 2, 3: 지금 S true → 기대 false",
+        "rollback": "csv 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "등급 L 개인화 저장 표, 보관 정책 표 미생성",
+        "evidence": "카탈로그 screen.gen.L tables TB_USER_GRID_LAYOUT 생성기 참조 0건(grep GRID_LAYOUT generative/*.js = profile.js 문구만). g4_db.js:130 SYS_RETENTION_POLICY 는 audit E 에서만",
+        "targets": [
+          "tools/Harness/generative/g4_db.js"
+        ],
+        "before_after": "L 에 TB_USER_GRID_LAYOUT 없음, 보관 정책 없음 → perf L 이상 보관 정책 표, screen L 이상 개인화 표 생성",
+        "verify": "scale_compare.py screen 점검 5, perf 점검 4: 지금 L false → 기대 true",
+        "rollback": "g4_db.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "G8 시험 생성기 등급 분기 없음(3.9.4 L '+ 대량 데이터, 동시성')",
+        "evidence": "tools/Harness/generative/g8_test.js grep 'grade|scale|대량|동시성|kinds' 0건. 카탈로그 test.gen.L kinds CRUD, 권한, 대량 데이터, 동시성",
+        "targets": [
+          "tools/Harness/generative/g8_test.js",
+          "Doc/vm_multi_project/p12/scale_compare.py"
+        ],
+        "before_after": "등급 무관 시험 → 카탈로그 test.gen 종류별 시험 생성. scale_compare.py test 점검을 g8 결과로 판정하게 바꿈",
+        "verify": "반영 전 미측정(G8 미실행, S G3 중단, L G7 중단)",
+        "rollback": "g8_test.js 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-09T03:31:13+09:00",
+    "decision": "revise",
+    "cause": "반영 결과 verify_items n1(2026-12-09 03:25:58) 'python -u Doc/vm_multi_project/p12/scale_compare.py' exit 1, '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)', '제안 차이 24건', 자기 시험 S1~S7 PASS. 검증 기대 '불일치 0' 은 대상 밖 생성기(g4_db.js, g8_test.js, g3b_tobe.js)와 MES 팩(modules.csv, ui_patterns/query_grid.json, entities.csv) 상태에 걸린 절대값이라 대상 2개 파일만 고치는 이 안으로는 맞출 수 없음. 불일치 4건 원인은 반영 세션이 followups 6건으로 따로 적음. 되돌림 뒤 Doc/vm_multi_project/p12 에 scale_compare.* 없음(ls 확인).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T03-28-31_claude_orch.log",
+    "costUsd": 0.5161758,
+    "sec": 163
+  },
+  "supersededBy": "20261209033114_SELF"
+}

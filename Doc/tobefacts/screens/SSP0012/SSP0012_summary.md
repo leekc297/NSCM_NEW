@@ -11,12 +11,12 @@
 | features/shipping/src/pages/shipment-plan-confirm-detail/components/modals/ShipmentRequestDetailModal.tsx | component | 213 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailForm.tsx | component | 273 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.module.scss | component | 21 |
-| features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | component | 168 |
+| features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | component | 172 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/index.ts | index | 2 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/shipment-plan-confirm-detail.constants.ts | constants | 113 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/shipment-plan-confirm-detail.types.ts | types | 28 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.module.scss | style | 6 |
-| features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | page | 325 |
+| features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | page | 331 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/useShipmentPlanConfirmDetailStore.ts | store | 422 |
 | features/shipping/src/pages/shipment-plan-confirm-detail/__asis-mapping__.md | mapping | 77 |
 
@@ -48,13 +48,13 @@
 | PeriodField | onChange | <arrow> setPeriod | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailForm.tsx | 232 |
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailForm.tsx | 246 |
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailForm.tsx | 263 |
-| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | 95 |
-| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | 123 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | 136 |
+| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | 98 |
+| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | 126 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan-confirm-detail/components/ShipmentPlanConfirmDetailGrid.tsx | 139 |
 | ShipmentPlanConfirmDetailForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | 193 |
 | ShipmentPlanConfirmDetailForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | 194 |
-| ShipmentPlanConfirmDetailGrid | onDrilldown | setDrilldown | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | 218 |
-| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN],columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | 268 |
+| ShipmentPlanConfirmDetailGrid | onDrilldown | setDrilldown | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | 224 |
+| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN],columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map | jsx | features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx | 274 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

@@ -211,6 +211,12 @@ export const ShipmentPlanConfirmDetail = ({ tabId, title }: PageProps<MENU_ID>) 
 
       <div className={styles.grid}>
         <ShipmentPlanConfirmDetailGrid
+          columnWidthAutoSave={{
+            menuId: MENU_ID,
+            sheetName: ADMIN_SHEET_NAME[SHEETS.MAIN],
+            columnType: TITLESET_COLUMN_TYPE,
+            divisionId: titleSetDivisionId,
+          }}
           rows={rows}
           gridRef={gridRef}
           gridFilterRef={gridFilterRef}

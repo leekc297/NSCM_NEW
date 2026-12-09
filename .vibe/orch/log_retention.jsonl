@@ -3,3 +3,5 @@
 {"at":"2026-12-03T15:00:43.049Z","keepDays":7,"bytes":12338604008,"removed":[{"file":"nscm-be/logs/nscm.20261126.log","bytes":12338604008,"why":"로그 날짜 20261126"}],"failed":[]}
 {"at":"2026-12-04T15:44:51.676Z","keepDays":7,"bytes":7123745389,"removed":[{"file":"nscm-be/logs/nscm.20261127.log","bytes":7123745389,"why":"로그 날짜 20261127"}],"failed":[]}
 {"at":"2026-12-07T15:27:39.795Z","keepDays":7,"bytes":7444749908,"removed":[{"file":"nscm-be/logs/nscm.20261130.log","bytes":7444749908,"why":"로그 날짜 20261130"}],"failed":[]}
+{"at":"2026-12-08T15:44:10.833Z","keepDays":7,"bytes":2989103046,"removed":[{"file":"nscm-be/logs/nscm.20261201.log","bytes":2989103046,"why":"로그 날짜 20261201"}],"failed":[]}
+{"at":"2026-12-09T00:55:15.076Z","keepDays":7,"bytes":69372,"removed":[{"file":".vibe/logs/2026-11-23T11-24-48_NSCM_FE.log","bytes":69372,"why":"서버 출력 로그, 수정 2026-12-02"}],"failed":[]}

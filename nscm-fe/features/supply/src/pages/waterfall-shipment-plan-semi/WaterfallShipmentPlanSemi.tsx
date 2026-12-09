@@ -11,6 +11,12 @@ import { useTabProcQuery } from '@shared/hooks';
 import { Checkbox } from '@shared/lges';
 import { useMessageStore, useSessionStore } from '@shared/stores';
 
+import {
+  checkPeriodAgainstPlanHorizon,
+  FALLBACK_MAX_PERIOD_DAYS,
+  PLAN_HORIZON_MSG,
+} from '../../components/planHorizon';
+
 import { WaterfallShipmentPlanSemiForm } from './components/WaterfallShipmentPlanSemiForm';
 import { WaterfallShipmentPlanSemiGrid } from './components/WaterfallShipmentPlanSemiGrid';
 import { useWaterfallShipmentPlanSemiStore } from './useWaterfallShipmentPlanSemiStore';
@@ -136,7 +142,7 @@ export const WaterfallShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) 
   //   (과거 LBL01231 참조는 실제 "요청일"/"Date of Request" 오매핑이라 LBL01275 로 교정. AS-IS 는 full
   //   term 'Version' 이었으나 사용자 요청으로 화면 라벨 'Ver.' 에 맞춤.)
   //   Version 은 'ALL' sentinel(allOption 구버전 persist 잔존 가능)을 미선택으로 간주해 거른다.
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const selectedVersions = searchParams.versionNos.filter(v => v && v.toUpperCase() !== 'ALL');
     const missingField = !searchParams.divisionId
       ? t(LBL.DIVISION, 'Division')
@@ -167,13 +173,34 @@ export const WaterfallShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) 
       });
       return;
     }
-    // 최대 조회기간 — AS-IS GetDateAdd(from,1,'Y') + GetDateAdd(_,7,'D') = from + 1년 + 7일.
-    //   종료일이 그 이상이면(nDate2 >= nDate1After1Year) 차단, 메시지 인자는 AS-IS 하드코딩 '371'(364+7).
-    const maxEndExclusive = fromDate.add(1, 'year').add(7, 'day');
-    if (!toDate.isBefore(maxEndExclusive)) {
+    // 최대 조회기간 = 선택 버전의 계획 구간 끝(HORIZON_END_DATE) — 2026-12-03 사용자 결정으로 AS-IS 371일
+    //   고정 상한(from + 1년 + 7일)을 대체했다. 초과 시 Production Plan Line 과 같게 MSG00402 안내 + 종료일을
+    //   구간 끝으로 보정하고 이번 조회는 멈춘다. 계획 구간을 못 찾으면 기존 371일 상한(MSG01187)으로 폴백.
+    const limit = await checkPeriodAgainstPlanHorizon({
+      divisionId: searchParams.divisionId,
+      versionNos: selectedVersions,
+      fromYyyymmdd: searchParams.startYyyymmdd,
+      toYyyymmdd: searchParams.endYyyymmdd,
+    });
+    if (limit.kind === 'overHorizon') {
+      setSearchParams({ endYyyymmdd: limit.horizon.horizonEnd });
       void setAlert({
         type: 'alert',
-        content: t(MSG.MAX_PERIOD, '_Maximum Period is From Date + {0}.').replace('{0}', '371'),
+        content: t(PLAN_HORIZON_MSG, {
+          defaultValue: '_You can search plans within the SCP section\n(~planning week + {0} weeks = {1})',
+        })
+          .replace('{0}', limit.horizon.diffWeek)
+          .replace('{1}', limit.horizon.horizonEnd),
+      });
+      return;
+    }
+    if (limit.kind === 'overFallback') {
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.MAX_PERIOD, '_Maximum Period is From Date + {0}.').replace(
+          '{0}',
+          String(FALLBACK_MAX_PERIOD_DAYS)
+        ),
       });
       return;
     }
@@ -186,7 +213,7 @@ export const WaterfallShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) 
   //   AS-IS 는 Delete/Save 를 NO-OP 버튼으로 두지만, 읽기 전용이라 노출 불필요하므로 false 로 override).
   //   Insert/Upload/Manual 은 AS-IS 에 해당 컨트롤 자체가 없어(§1) 원래 false.
   const hotkeyConfig: HotkeyConfig = {
-    search: handleSubmit,
+    search: () => void handleSubmit(),
     insert: false,
     delete: false,
     save: false,
@@ -215,7 +242,7 @@ export const WaterfallShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) 
         openSearchArea={isOpenSearchArea}
         toggleOpenSearchArea={setOpenSearchArea}
       />
-      <WaterfallShipmentPlanSemiForm onSubmit={handleSubmit} />
+      <WaterfallShipmentPlanSemiForm onSubmit={() => void handleSubmit()} />
       <SubTitle
         menuId={MENU_ID}
         grid={gridRef}

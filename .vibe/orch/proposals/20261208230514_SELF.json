@@ -1,0 +1,172 @@
+{
+  "id": "20261208230514_SELF",
+  "at": "2026-12-08T23:05:14+09:00",
+  "ms": 1796738714027,
+  "source": "self",
+  "status": "applied",
+  "sig": "제안 엔진 필요 기능 원천을 도메인 팩으로",
+  "title": "제안 엔진 필요 기능 원천을 도메인 팩으로",
+  "evidence": "결정 D27(614줄) '도메인 팩이 3.11.7 표 초안을 가짐'. tools/VibeManager/vm-tobe-propose.js:24~32 DOMAIN_NEEDS 상수, :78 needsFor(domain) 가 상수만 읽음. 등급, 운영 형태 반영 없음",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js"
+  ],
+  "before_after": "상수 → needsFor(domain, {scale, tenancy, modules, packsDir}) 가 tools/packs/domain/<이름>/needs.json 을 읽고 모듈과 등급으로 거름. 팩이 없으면 종전 상수. NSCM 형, SAMWON 형 결과 그대로",
+  "verify": "node tools/VibeManager/test/t_tobe_propose.js. MES 등급 S 와 L 필요 기능 수 반영 전 같음(상수) → 반영 뒤 다름. 종전 시험 건수 유지",
+  "rollback": "두 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:11:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:13:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0111"
+    },
+    {
+      "at": "2026-12-09T01:13:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 01:16:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T01:16:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.2초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-09 01:16:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209011614_SELF"
+    },
+    {
+      "at": "2026-12-09T01:16:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-09 01:15:43. node --check 3파일 오류 0. t_tobe_propose.js PASS 147 → 160 ALL PASS. t_tobe_propose_spec.js PASS 20 → 21 ALL PASS. MES 필요 기능 S/L 5/5 → 3/12. --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0'(반영 전과 같은 안 id). doc_style: 'vm-tobe-propose.js | 문장 90 | 위반 0', 'vm-wizard-model.js | 문장 69  · 변경 15개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p12/copy_check.json, Doc/vm_multi_project/p12/copy_check.py, Doc/vm_multi_project/p12/smartmes_concepts.md, tools/packs/domain/_lib/forbid_project_values.csv",
+      "log": ".vibe\\logs\\2026-12-09T01-13-34_20261208230514SELF_claude_orch.log",
+      "sec": 154,
+      "costUsd": 1.2254188,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "Doc/vm_multi_project/p12/copy_check.json",
+        "Doc/vm_multi_project/p12/copy_check.py",
+        "Doc/vm_multi_project/p12/smartmes_concepts.md",
+        "tools/Harness/generative/g2_scope.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/_lib/forbid_project_values.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T01:18:34+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6738, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 5개 파일 1.9초(다시 실패 5) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_wizard_panel.js → 20261208230530_SELF)"
+    },
+    {
+      "at": "2026-12-09T07:48:42+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-09T07:47:51+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose_spec.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796746285792,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796746413416,
+  "aiEndMs": 1796746568302,
+  "verifyJudge": {
+    "at": "2026-12-09T01:16:12+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.2초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0111",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1796746574191,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tobe_propose.js → ALL PASS, PASS 160 FAIL 0(반영 전 PASS 147). 추가 13건: opts 없음 = 종전 상수 7종, 저장소 MES 팩 S 3/L 12, 임시 팩 등급·모듈·운영 형태 거르기, 팩 없음·깨진 JSON = 상수, grid.basic 충족"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node -e needsFor('MES',{scale:'S'|'L'}).length: 반영 전 S 5, L 5(상수, 같음) → 반영 뒤 S 3, L 12(다름)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "종전 시험 147건 전부 PASS 유지(t_tobe_propose 147 → 160). t_tobe_propose_spec 20 → 21 ALL PASS. vm-tobe-propose.js --selftest SELFTEST/AIFILL0/AIFILL2 PASS, 권장 3안 id 반영 전과 같음(NSCM+ag-grid-enterprise | NSCM+react-pivottable | NSCM+wijmo-olap)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js",
+      "tools/VibeManager/test/t_tobe_propose_spec.js"
+    ],
+    "verify_result": "2026-12-09 01:15:43. node --check 3파일 오류 0. t_tobe_propose.js PASS 147 → 160 ALL PASS. t_tobe_propose_spec.js PASS 20 → 21 ALL PASS. MES 필요 기능 S/L 5/5 → 3/12. --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0'(반영 전과 같은 안 id). doc_style: 'vm-tobe-propose.js | 문장 90 | 위반 0', 'vm-wizard-model.js | 문장 69 | 위반 0', 'vm-wizard-panel.js | 문장 60 | 위반 0'(반영 전 0, 0, 0). run_all.js 는 묶음 지시대로 미실행(VMO 게이트가 실행)",
+    "note": "needsFor(domain) 두 번째 인자 없음 = 종전 상수(종전 호출, NSCM 형, SAMWON 형 결과 그대로). opts 객체가 있으면 <packsDir 기본 tools/packs/domain>/<domain 소문자>/needs.json 을 읽음. min_grade 를 scale(S<M<L<E)로 거르고 module(s), tenancy 칸이 있는 행은 opts 와 겹칠 때만 남김. ref 는 PACK_REF 로 기능표 id 로 바꿈. 같은 id 는 먼저 나온 필수 행만 둠. required_app/optional_app 은 넣지 않음. 팩 없음·읽기 실패 = 상수. 팩 ref 'grid' 를 받으려고 FEATURES 에 grid.basic 을 더하고 CATALOG grid 종류 4개가 grid.basic 을 채우게 함(같은 대상 파일 안). 더하지 않으면 MES/SCM 조회 그리드가 '직접 개발'로 잘못 표시됨. path 를 쓰는 PACKS_DIR 계산이 모듈 로드 때 돌므로 fs, path require 를 파일 위로 옮김.",
+    "followups": [
+      {
+        "title": "마법사가 제안 엔진 needsFor 에 등급, 운영 형태, 모듈을 넘김",
+        "evidence": "tools/VibeManager/vm-wizard-panel.js:280 tp.needsFor(st.input.domain) 가 opts 없이 불러 종전 상수만 씀. 같은 묶음 안 '마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음' 이 이 파일을 고치는 중이라 이번 안에서 손대지 않음",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js"
+        ],
+        "before_after": "needsFor(domain) → needsFor(domain, { scale: st.input.scale, tenancy: st.input.tenancy, modules: 고른 모듈 })",
+        "verify": "node tools/VibeManager/test/t_wizard_panel.js. 지금 값 = 마법사 MES 필요 기능 5개(상수, 등급 무관), 반영 뒤 기대 = MES 등급 S 3개, L 12개. 반영 전 마법사 실측은 미측정",
+        "rollback": "vm-wizard-panel.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230514_SELF",
+  "earlyClosed": "2026-12-09T01:16:14+09:00",
+  "effectiveMs": 1796770071620,
+  "effectiveAt": "2026-12-09T07:47:51+09:00"
+}

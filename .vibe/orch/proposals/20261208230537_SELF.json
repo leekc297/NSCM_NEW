@@ -1,0 +1,104 @@
+{
+  "id": "20261208230537_SELF",
+  "at": "2026-12-08T23:05:37+09:00",
+  "ms": 1796738737418,
+  "source": "self",
+  "status": "applied",
+  "sig": "결과 폴더 밖 변경 git 동작 차이 측정",
+  "title": "결과 폴더 밖 변경, Git 동작 차이 측정",
+  "evidence": "요청 '결과 폴더 밖 변경 판정'과 Git 계정 규칙 ②③④. P11 방식 p11/changed_outside.md, git_same.md",
+  "targets": [
+    "Doc/vm_multi_project/p12/changed_outside.md (신규)",
+    "Doc/vm_multi_project/p12/git_same.md (신규)"
+  ],
+  "before_after": "없음 → 개선안 changed_files 합 대 git 변경 대조, 제외 목록(다른 세션, .vibe/orch, user_checks, user_rules, 검사 부산물) 따로. .git/config, NSCM project.json git sha256, 커밋·push·fetch 0, 시험 프로젝트 Git 설정 없음 → Git 작업 0",
+  "verify": "차이 0, Git 동작 차이 0",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T03:49:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T03:51:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0349"
+    },
+    {
+      "at": "2026-12-09T03:51:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T03:56:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T03:56:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 03:52:13(반영 전) → 03:54:32(반영 뒤) p12_outside.py: status 47,780→47,782줄, 시작 뒤 1,107→1,109(self 2 증가, 나머지 묶음 변화 0), applied 108 vs changed 108 diff []. p12_who.py after: 5개 설정 파일 'diff {}', 'project.json git same True', 'commits 0', 'git_write sessions {}', 'logs total 56 missing 0', test_pr · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-09T03-51-12_20261208230537SELF_claude_orch.log",
+      "sec": 241,
+      "costUsd": 2.0127431999999996,
+      "files": [
+        "Doc/vm_multi_project/p12/changed_outside.md",
+        "Doc/vm_multi_project/p12/git_same.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796755769563,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796755871179,
+  "aiEndMs": 1796756113179,
+  "verifyJudge": {
+    "at": "2026-12-09T03:55:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0349",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796756217039,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/p12_outside/p12_outside.py before/after + p12_who.py: 반영 전 03:52:13 applied changed_files 108 = git P12 변경 108 차이 0 → 반영 뒤 03:54:32 108 = 108 차이 0(늘어난 2줄은 이 문서 2개). Git: .git/config 5개 remote·credential·user 값 diff {} (P11 20:43:45 대비), project.json git sha256 d698f1c6… same True, 시작 뒤 remotes·HEAD·커밋 0, 반영 세션 git_write {}, 시험 프로젝트 git_dirs [] → Git 동작 차이 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/changed_outside.md",
+      "Doc/vm_multi_project/p12/git_same.md"
+    ],
+    "verify_result": "2026-12-09 03:52:13(반영 전) → 03:54:32(반영 뒤) p12_outside.py: status 47,780→47,782줄, 시작 뒤 1,107→1,109(self 2 증가, 나머지 묶음 변화 0), applied 108 vs changed 108 diff []. p12_who.py after: 5개 설정 파일 'diff {}', 'project.json git same True', 'commits 0', 'git_write sessions {}', 'logs total 56 missing 0', test_project git_dirs []. doc_style.py: changed_outside.md 문장 61 위반 0, git_same.md 문장 42 위반 0",
+    "note": "대조 스크립트는 저장소 밖 %TEMP%/p12_outside(p12_outside.py, p12_who.py, p12_attr.py), git 쓰기 명령 없음. 다른 작업 대상 .claude/hooks/attach-context.ps1 은 시작 뒤 수정 없음. superseded 개선안에만 있는 MES, SCM pack.json 2건은 대기 개선안 20261209004406_SELF, 20261209010106_SELF, 20261209011626_SELF 가 맡아 followup 없음"
+  },
+  "snap": "prop_20261208230537_SELF"
+}

@@ -9,11 +9,11 @@
 |---|---|---|
 | features/supply/src/pages/capa-loss-plan/capa-loss-plan.constants.ts | constants | 499 |
 | features/supply/src/pages/capa-loss-plan/capa-loss-plan.types.ts | types | 175 |
-| features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | page | 351 |
+| features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | page | 357 |
 | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanColumnModal.tsx | component | 111 |
 | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanForm.tsx | component | 451 |
 | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.module.scss | component | 26 |
-| features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | component | 451 |
+| features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | component | 455 |
 | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanItemPopup.tsx | component | 56 |
 | features/supply/src/pages/capa-loss-plan/hooks/useCapaLossPlanCellEdit.ts | hook | 162 |
 | features/supply/src/pages/capa-loss-plan/hooks/useCapaLossPlanCombos.ts | hook | 327 |
@@ -48,9 +48,9 @@
 |---|---|---|---|---|---|
 | CapaLossPlanForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 307 |
 | CapaLossPlanForm | onOpenItemPopup | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 308 |
-| CapaLossPlanGrid | onCellEditEnded | handleCellEditEnded | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 337 |
-| CapaLossPlanColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 342 |
-| CapaLossPlanItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 347 |
+| CapaLossPlanGrid | onCellEditEnded | handleCellEditEnded | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 343 |
+| CapaLossPlanColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 348 |
+| CapaLossPlanItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx | 353 |
 | ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,Number,String,clearFilters,settings.filter | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanColumnModal.tsx | 66 |
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanForm.tsx | 101 |
 | CustomDropdown | onChange | <arrow> setDivisionType,String | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanForm.tsx | 117 |
@@ -69,13 +69,13 @@
 | CustomDropdown | onChange | <arrow> setSearchCondition,String | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanForm.tsx | 389 |
 | CustomDropdown | onChange | <arrow> setSearchCondition,String | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanForm.tsx | 416 |
 | CustomDropdown | onChange | <arrow> setSearchCondition,String | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanForm.tsx | 440 |
-| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 234 |
-| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 253 |
-| grid | prepareCellForEdit | prepareCellForEditHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 282 |
-| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 293 |
-| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 314 |
-| grid.hostElement? | keydown | keyDownHandler | addEventListener | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 348 |
-| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 375 |
+| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 237 |
+| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 256 |
+| grid | prepareCellForEdit | prepareCellForEditHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 285 |
+| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 296 |
+| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 317 |
+| grid.hostElement? | keydown | keyDownHandler | addEventListener | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 351 |
+| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanGrid.tsx | 378 |
 | CapaItemPopup | onClose | onClose | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanItemPopup.tsx | 41 |
 | CapaItemPopup | onSelect | <arrow> selectedAll.map(item=>sc.divisionType===DIVISION_TYPE.ELTR?toStr(item.itemId):toStr(item.nickName)).filter,selectedAll.map,toStr,Array.from(newSet(values)).join,Array.from,setSearchCondition | jsx | features/supply/src/pages/capa-loss-plan/components/CapaLossPlanItemPopup.tsx | 43 |
 

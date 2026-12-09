@@ -1,0 +1,27 @@
+{
+  "id": "20261209103404_SELF",
+  "at": "2026-12-09T10:34:04+09:00",
+  "ms": 1796780044220,
+  "source": "self",
+  "status": "pending",
+  "sig": "이동 도구 목록 기준 복사 해시 원장 건너뛰기",
+  "title": "이동 도구(목록 기준 복사, 해시 원장, 건너뛰기)",
+  "evidence": "요청 '이동 계획(파일 목록, 참조 바꿀 곳, 되돌리기 절차)'. 다른 세션·VMO 가 고치는 파일 건너뛰기 = orch-busy.js",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_move.py (신규)"
+  ],
+  "before_after": "없음 → move_list.csv 를 읽어 대상 루트(인자)로 복사·삭제하고, 패치 적용 뒤 파일마다 sha256 원장을 씀. --dry 기본. 대상 루트가 C:\\Projects\\NSCM 이나 C:\\Projects\\VibeCore 이면 --real 없이 거부",
+  "verify": "python p9_move.py --selftest 통과. --dry 출력 파일 수 = move_list 행 수",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

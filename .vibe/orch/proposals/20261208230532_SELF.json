@@ -1,0 +1,145 @@
+{
+  "id": "20261208230532_SELF",
+  "at": "2026-12-08T23:05:32+09:00",
+  "ms": 1796738732660,
+  "source": "self",
+  "status": "applied",
+  "sig": "vmo 영역 표에 생성 흐름 영역 승인 대기 정체 게이트 실패",
+  "title": "VMO 영역 표에 생성 흐름 영역(승인 대기 정체, 게이트 실패)",
+  "evidence": "P11 이 같은 방식으로 SPECGAP, SPECOPEN, SPECNOSRC 3행 kinds greenfield 추가(p11/REPORT.md:54). orch-sessionwork.js:49 kindOk",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv",
+    "tools/Harness/prompts/vmo_work_genflow.md (신규)"
+  ],
+  "before_after": "생성형 영역 0 → GENWAIT(승인 대기 정체), GENGATE(단계 게이트 실패) 2행 kinds generative와 진단 지시",
+  "verify": "NSCM 에서 켜지는 행 수 반영 전 = 반영 뒤(kinds 열 대조)",
+  "rollback": ".bak 복원, 신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T02:53:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T02:57:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0254"
+    },
+    {
+      "at": "2026-12-09T02:57:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 03:00:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T03:00:21+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/vmo_work_areas.csv, tools/harness/rules/vmo_work_areas.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T03:04:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 03:04:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209030414_SELF, 20261209030416_SELF"
+    },
+    {
+      "at": "2026-12-09T03:04:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 02:58~02:59. (1) 켜지는 행 수: conversion 29 → 29, 영역 목록 같음. (2) python csv.DictReader 34행, 모든 행 10열, path_regex 컴파일 오류 0. (3) python -u tools/Harness/verify/session_work_scan.py --selftest: 첫 실행 SOME FAIL 'FAIL 맡은 시각: 실제 영역 목록의 since 는 형식이 맞고 covered 행에만 있음'(이번에 넣은 since 칸 원인) → since 비운 뒤 AL · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T02-57-29_20261208230532SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 1.3623498000000003,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/steps.json",
+        "tools/Harness/prompts/vmo_work_genflow.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796752432728,
+  "autoFp": "46dcc3ec6a",
+  "applyStartMs": 1796752648448,
+  "aiEndMs": 1796752817961,
+  "verifyJudge": {
+    "at": "2026-12-09T03:00:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261209_self0254",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796753054098,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/kc.js(orch-sessionwork.js 의 parseCsv, kindOk 그대로 사용). 반영 전 conversion 29(LOCKFACTS ~ CLAUDE), greenfield 28, generative 25, 전체 32행 → 반영 뒤 conversion 29(같은 영역 목록), greenfield 28, generative 27(GENWAIT, GENGATE 추가), 전체 34행. NSCM 종류 = conversion 이라 켜지는 행 29 = 29"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv",
+      "tools/Harness/prompts/vmo_work_genflow.md"
+    ],
+    "verify_result": "2026-12-09 02:58~02:59. (1) 켜지는 행 수: conversion 29 → 29, 영역 목록 같음. (2) python csv.DictReader 34행, 모든 행 10열, path_regex 컴파일 오류 0. (3) python -u tools/Harness/verify/session_work_scan.py --selftest: 첫 실행 SOME FAIL 'FAIL 맡은 시각: 실제 영역 목록의 since 는 형식이 맞고 covered 행에만 있음'(이번에 넣은 since 칸 원인) → since 비운 뒤 ALL PASS. (4) node tools/VibeManager/test/t_orch_sessionwork.js, t_engine_gate.js, t_orch_history.js 종료 코드 0(02:59:54 sessionwork 재확인). (5) python tools/Docs/doc_style.py vmo_work_genflow.md: 문장 28, 위반 0. (6) NSCM 저장소 vibe/gen/** Glob 0건이라 새 path_regex 가 NSCM 세션 작업 분류(session_work_scan.py 92~100줄, 처음 맞는 행)를 바꾸지 않음. run_all.js, engine_selfcheck.py 전체는 묶음 지시대로 미실행",
+    "note": "GENWAIT, GENGATE 는 SPECGAP 등 P11 3행과 같은 틀(status uncovered, detector, scan_cmd 비움, kinds generative)이고 hint = tools/Harness/prompts/vmo_work_genflow.md. scan_cmd 가 없어 orch-sessionwork.js areaOn 이 false 이므로 generative 프로젝트에서도 탐지기가 생기기 전까지 실행 0회. 진단 지시는 flow.js 줄 근거(8, 39~44, 90, 97~105, 146, 187~191)로 작성. 확정 지점 승인은 플랜 D18, D26 사람 확정이라 VMO 가 하지 않도록 적음. 반영 전부터 GENCAND 행 kinds 열이 빠져 있음(열 9개, csv 읽으면 None). 이번 안 범위 밖이라 고치지 않음. 표 끝 DOC 행 중복은 이번 확인에서 보지 못함. 묶음 다른 안 대상(quick.json, steps.json, p12/flow_test.py)은 읽거나 고치지 않음",
+    "followups": [
+      {
+        "title": "생성 흐름 탐지기 genflow_scan.py 작성(GENWAIT, GENGATE covered 전환)",
+        "evidence": "vmo_work_areas.csv GENWAIT, GENGATE 행 scan_cmd 빈칸, status uncovered. orch-sessionwork.js 50줄 areaOn 이 scan_cmd 없으면 false",
+        "targets": [
+          "tools/Harness/verify/genflow_scan.py (신규)",
+          "tools/Harness/rules/vmo_work_areas.csv"
+        ],
+        "before_after": "생성 흐름 정체, 실패 탐지 0 → <루트>/vibe/gen/state.json 의 waiting, blocked, failed 단계를 clusters 로 출력하고 두 행 covered, scan_cmd 채움",
+        "verify": "python -u tools/Harness/verify/genflow_scan.py --selftest ALL PASS. NSCM conversion 켜지는 행 29 유지(지금 29). 반영 전 미측정: 시험 프로젝트 state.json 기준 탐지 건수",
+        "rollback": "신규 파일 삭제, 두 행 status uncovered, scan_cmd 빈칸으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "vmo_work_areas.csv GENCAND 행 kinds 열 빠짐",
+        "evidence": "csv.DictReader 결과 GENCAND kinds = None(11줄 열 9개)",
+        "targets": [
+          "tools/Harness/rules/vmo_work_areas.csv"
+        ],
+        "before_after": "GENCAND 행 열 9개 → 끝에 빈 kinds 칸을 더해 10개(동작 같음, 빈칸 = 모든 종류)",
+        "verify": "python csv 로 34행 모두 kinds 키 값이 None 아님. conversion 켜지는 행 29 유지(지금 29)",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230532_SELF"
+}

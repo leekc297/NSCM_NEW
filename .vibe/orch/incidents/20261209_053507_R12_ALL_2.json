@@ -1,0 +1,84 @@
+{
+  "id": "20261209_053507_R12_ALL_2",
+  "at": "2026-12-09T05:35:07+09:00",
+  "ms": 1796762107650,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg1",
+  "screen": "",
+  "sig": "R12|S13|U37|card|B20261202_110738xxxxxxxxxxxg1",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxxxxxxxg1 VM 멀티 프로젝트 P12 AI 생성형 신규 GATE 판정 단계 run · 화면 보고 2026-12-09 05:33 카드 없음",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U37|card|B20261202_110738xxxxxxxxxxxg1",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T07:05:11+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T07:06:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: tools/VibeManager/orch-usercheck.js:1389 noteUi 가 BATCH JOB 카드 보고 id 를 /^B\\d{8}_\\d{6}x*$/ 로 검사함. 끝에 g1 이 붙은 B20261202_110738xxxxxxxxxxxg1 이 빈 값으로 저장되어 U37 batchRunShown 이 카드 없음으로 오판함. 화면에 카드가 실제로 그려졌는지는 미확인임 · 허용 범위 밖 파일 변경 2개: .claude/skills/role-consultant-noop-apply/SKILL.md, tools/Role/dbeng/batch_orphan_check.py · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209070612_INC · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T07-05-15_claude_orch.log",
+      "sec": 53,
+      "turns": 13,
+      "costUsd": 0.5531318000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T07:59:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-usercheck.js:1389 noteUi 가 BATCH JOB 카드 보고 id 를 /^B\\d{8}_\\d{6}x*$/ 로 검사함. 끝에 g1 이 붙은 B20261202_110738xxxxxxxxxxxg1 이 빈 값으로 저장되어 U37 batchRunShown 이 카드 없음으로 오판함. 화면에 카드가 실제로 그려졌는지는 미확인임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "id 검사식 재현(node -e)",
+        "result": "B20261202_110738xxxxxxxxxxxg1 false, B20261202_110738xxxxxxxxxxg1 false, B20261202_110738 true"
+      },
+      {
+        "grade": "A",
+        "what": "같은 오판 사건과 대기 개선안 대조",
+        "result": "events.jsonl U37 card 7줄, 사건 7건(20261204_035437 ~ 20261209_053507). 같은 원인 안 20261204191839_INC, 20261205160346_INC 둘 다 pending 이고 '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)' 규칙으로 보류됨"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-09 node -e 로 검사식 재현, 출력은 actions 첫 행. 고친 것이 없어 t_orch_usercheck.js 는 실행하지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261205160346_INC",
+    "level": "L3",
+    "levelWhy": "같은 규칙(U37 card)의 같은 원인 오판이 사건 7건(12-04 ~ 12-09)으로 2건 기준을 넘음. 같은 원인 개선안 2건이 보류된 채 반영되지 않음",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨",
+        "evidence": "20261204191839_INC, 20261205160346_INC 의 park.by 'VMO(재취합 규칙)', waitNote '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)'. 보류 뒤에도 U37 card 사건이 12-05 15:22, 12-09 05:35 에 다시 남",
+        "targets": [
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "변경 전: 새 대기 안은 출처와 상관없이 기능 추가 묶음으로 보류됨. 변경 후: 대상이 VM 감시 코드(orch-usercheck.js)뿐이고 사건 출처(INC)인 오판 수정 안은 보류하지 않고 자동 반영 대상에 둠",
+        "verify": "U37 card 사건 수를 셈(지금 7건). 이 변경만 반영하고 20261205160346_INC 가 반영된 뒤 B..._g1 id 로 새 사건 0건. 반영 전 미측정",
+        "rollback": "orch-batch.js 보류 조건을 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "shownAt": "2026-12-09T07:06:21+09:00",
+  "shownMs": 1796767581648
+}

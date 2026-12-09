@@ -1,0 +1,5 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+RESULT_STATUS,등록,등록,10,S,고정,PROD_RESULT,RESULT_STATUS,초안,rules/state_transitions.csv RESULT_STATUS. 코드 값 형식은 G4 DB 설계 때 확정
+RESULT_STATUS,확정,확정,20,S,고정,PROD_RESULT,RESULT_STATUS,초안,
+RESULT_STATUS,취소,취소,30,S,고정,PROD_RESULT,RESULT_STATUS,초안,
+RESULT_STATUS,검사 대기,검사 대기,40,M,고정,PROD_RESULT,RESULT_STATUS,초안,

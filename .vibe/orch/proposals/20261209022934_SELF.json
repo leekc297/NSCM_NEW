@@ -1,0 +1,30 @@
+{
+  "id": "20261209022934_SELF",
+  "at": "2026-12-09T02:29:34+09:00",
+  "ms": 1796750974383,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen.js 가 새 프로젝트에 harness.json 이 없으면 안내 없이 오류 원문과 종료 코드 n 로 끝남",
+  "title": "gen.js 가 새 프로젝트에 harness.json 이 없으면 안내 없이 오류 원문과 종료 코드 1 로 끝남",
+  "evidence": "tools/Harness/gen.js 15줄 JSON.parse(fs.readFileSync(HARNESS_JSON)) · 2026-12-09 02:2x 임시 generative 프로젝트 실행 결과 ENOENT vibe/harness.json, 종료 코드 1",
+  "targets": [
+    "tools/Harness/gen.js",
+    "tools/Harness/check.js"
+  ],
+  "before_after": "harness.json 없음 = ENOENT 오류 원문과 종료 코드 1 → '프로젝트 harness.json 없음: <경로>' 안내와 종료 코드 2(gen.js 오류 코드와 같게)",
+  "verify": "harness.json 없는 임시 generative 프로젝트에서 node tools/Harness/gen.js X: 지금 종료 코드 1, 기대 2",
+  "rollback": "두 파일 15줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230525_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

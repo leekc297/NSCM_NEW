@@ -1,0 +1,140 @@
+{
+  "id": "20261208230531_SELF",
+  "at": "2026-12-08T23:05:31+09:00",
+  "ms": 1796738731684,
+  "source": "self",
+  "status": "applied",
+  "sig": "vm 메뉴 단계에 생성 흐름 작업 연결",
+  "title": "VM 메뉴·단계에 생성 흐름 작업 연결",
+  "evidence": "플랜 5.3(471~475줄). extension.js:125~126 신규 종류 작업 분기. quick.json, steps.json 은 다른 작업이 함께 고치는 파일(필요한 줄만 Edit)",
+  "targets": [
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/steps.json"
+  ],
+  "before_after": "생성 흐름 작업 0 → kinds generative 작업(생성 흐름 시작, 승인 지점 확인, 등급 변경 차이 원장). NSCM(conversion)에는 보이지 않음",
+  "verify": "node 로 kinds 별 작업 수. conversion 작업 수 반영 전 = 반영 뒤, generative 작업 +3",
+  "rollback": "추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T02:53:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T02:57:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0253"
+    },
+    {
+      "at": "2026-12-09T02:57:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 02:59:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T02:59:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T03:04:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 03:04:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209030411_SELF"
+    },
+    {
+      "at": "2026-12-09T03:04:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 02:58 kinds 별 작업 수: conversion 176 → 176, greenfield 142 → 142, generative 142 → 145. node -e require('./steps.json') 'json ok'. node test/t_chain_args.js 종료 0 'PASS 체인 단계 args 44곳 · 작업 정의 옵션을 모두 잃은 단계 0'. run_all.js 는 묶음 안내에 따라 미실행(VMO 게이트가 실행) · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-09T02-57-22_20261208230531SELF_claude_orch.log",
+      "sec": 93,
+      "costUsd": 0.8826784,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/steps.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796752431746,
+  "autoFp": "46dcc3ec6a",
+  "applyStartMs": 1796752641788,
+  "aiEndMs": 1796752736429,
+  "verifyJudge": {
+    "at": "2026-12-09T02:59:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261209_self0253",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796753050872,
+  "synced": [
+    "steps.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/kc_20261208230531.js steps.json (applyStepKind 와 같은 거르기: naKinds, kinds, requiresAsis) 반영 전 02:58:06 {total 179, conversion 176, greenfield 142, generative 142} → 반영 뒤 02:58:25 {total 182, conversion 176, greenfield 142, generative 145}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "conversion 176 → 176 (같음), generative 142 → 145 (+3, genOnly = S5.gen_flow, S5.gen_approvals, S5.gen_scale_diff)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/steps.json"
+    ],
+    "verify_result": "2026-12-09 02:58 kinds 별 작업 수: conversion 176 → 176, greenfield 142 → 142, generative 142 → 145. node -e require('./steps.json') 'json ok'. node test/t_chain_args.js 종료 0 'PASS 체인 단계 args 44곳 · 작업 정의 옵션을 모두 잃은 단계 0'. run_all.js 는 묶음 안내에 따라 미실행(VMO 게이트가 실행)",
+    "note": "steps.json S5 끝(S5.dod 뒤)에 generative 전용 작업 3건을 넣음. gen_flow = tools/Harness/generative/flow.js <root>, 게이트 vibe/gen/state.json 있음. gen_approvals = flow.js <root> --status. gen_scale_diff = scale_diff.js <root> --to S|M|L|E(입력 선택). quick.json 은 targets 에 있으나 고치지 않음. quick.json 항목은 kinds 거르기가 없어서(종류별 거르기는 extension.js:131 applyStepKind 의 steps.json 작업에만 있음) 넣으면 NSCM 에도 보이고 before_after 'NSCM(conversion)에는 보이지 않음'과 어긋남. steps.json 은 필요한 줄만 Edit 로 고침. 다른 작업과 같이 쓰는 파일이라 전체를 다시 쓰지 않음.",
+    "followups": [
+      {
+        "title": "quick.json 항목에 kinds 거르기 추가",
+        "evidence": "extension.js:131 applyStepKind 는 steps.json 작업만 거름. quick.json 은 kinds 를 읽는 코드가 없음(grep kinds quick.json 0건)",
+        "targets": [
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/quick.json"
+        ],
+        "before_after": "quick.json 항목 전부가 모든 프로젝트 종류에 보임 → 항목 kinds 가 있으면 그 종류에서만 보임. 플랜 5.3 의 'CORE 공통, 팩 제공, 프로젝트 전용' 구분 전제임",
+        "verify": "node 로 종류별 quick 항목 수. 반영 전 미측정. 기대값 = kinds 없는 항목만 있으므로 conversion 수가 반영 전과 같음",
+        "rollback": "추가한 거르기 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230531_SELF"
+}

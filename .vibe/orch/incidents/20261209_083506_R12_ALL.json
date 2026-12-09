@@ -1,0 +1,90 @@
+{
+  "id": "20261209_083506_R12_ALL",
+  "at": "2026-12-09T08:35:06+09:00",
+  "ms": 1796772906754,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg2",
+  "screen": "",
+  "sig": "R12|S13|U37|card|B20261202_110738xxxxxxxxxxxg2",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxxxxxxxg2 VM 멀티 프로젝트 P9 VibeCore 분리 GATE 판정 단계 run · 화면 보고 2026-12-09 08:34 카드 없음",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U37|card|B20261202_110738xxxxxxxxxxxg2",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T09:14:38+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T09:15:55+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U37 감지기 오판임. orch-usercheck.js:1389 noteUi batch 가 id 를 /^B\\d{8}_\\d{6}x*$/ 로 검사해 GATE 재시도 id B20261202_110738xxxxxxxxxxxg2(orch-batch.js:128, 208 의 g<n> 접미사, 417 에서 BQ→B)를 빈 값으로 저장함. ui.json batch 는 id '', phase run, done 12, total 12(09:14:53)라 카드는 떠 있고 orch-usercheck.js:1112 가 빈 id 를 '카드 없음' 으로 판정 · 허용 범위 밖 파일 변경 1개: tools/VibeManager/WORKLOG.md · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209091555_INC · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T09-14-41_claude_orch.log",
+      "sec": 72,
+      "turns": 18,
+      "costUsd": 0.8116344,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T09:45:56+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U37 감지기 오판임. orch-usercheck.js:1389 noteUi batch 가 id 를 /^B\\d{8}_\\d{6}x*$/ 로 검사해 GATE 재시도 id B20261202_110738xxxxxxxxxxxg2(orch-batch.js:128, 208 의 g<n> 접미사, 417 에서 BQ→B)를 빈 값으로 저장함. ui.json batch 는 id '', phase run, done 12, total 12(09:14:53)라 카드는 떠 있고 orch-usercheck.js:1112 가 빈 id 를 '카드 없음' 으로 판정함.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "ui.json batch, batch.json, selfcheck/result.json 조회, orch-usercheck.js:1096-1132, 1389 읽기",
+        "result": "화면 보고 phase run 12/12, id 빈 값 확인. batch.json id B20261202_110738xxxxxxxxxxxg2 phase run"
+      },
+      {
+        "grade": "A",
+        "what": "현재 정규식과 대기 개선안 정규식에 이번 id 를 넣어 node 로 재현",
+        "result": "현재 false, 개선안 /^B\\d{8}_\\w{1,60}$/ true, 'x' '1' 'B' 는 false(2026-12-09 09:15)"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 같은 원인 안 찾기",
+        "result": "20261204191839_INC(같은 원인·대상), 20261205160346_INC(그 중복) 둘 다 pending, 대기 사유 '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)'"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node -e 정규식 재현(2026-12-09 09:15:32): 현재 검사 false, 개선안 검사 true, 형식 아닌 id 3개 false. 파일을 고치지 않아 자체 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261204191839_INC",
+    "level": "L2",
+    "levelWhy": "orch-usercheck.js:1389 정규식 결함 1건. 같은 원인 사건 3건(20261204191839_INC, 20261205160346_INC, 이번)은 고침이 보류되어 다시 난 것이고, 반영한 고침이 실패한 재발은 0건이라 L3 로 올리지 않음",
+    "summary": "U37 '지금 실행 중에 BATCH JOB 없음' 은 오판임. 카드는 떠 있음(12/12). 고칠 안은 20261204191839_INC 로 이미 있어 새 안을 올리지 않음",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "VMO 감지기 오판을 고치는 개선안은 재취합 보류(focusPark)에서 빼기",
+        "evidence": "20261204191839_INC 가 12-04 부터 '보완 프로젝트로 재취합' 으로 보류됨. 그동안 같은 U37 오판이 20261205160346_INC, 20261209_083506_R12_ALL 사건으로 다시 올라와 Claude 진단이 2번 더 돌았음",
+        "targets": [
+          "tools/VibeManager/orch-batch.js 재취합 보류(focusPark) 판정 함수(함수 위치 미확인)"
+        ],
+        "before_after": "변경 전: 새 대기 안이 대상과 상관없이 보류됨. 변경 후: 대상이 orch-usercheck.js 감지기뿐이고 사건 원인이 오판인 안은 보류하지 않고 반영 줄에 올림",
+        "verify": "같은 서명(S13|U37|card) 사건 수: 반영 전 미측정. 기대값 = 오판 고침 반영 뒤 같은 서명 사건 0건",
+        "rollback": "보류 예외 조건 줄 제거",
+        "impact": "fix"
+      }
+    ]
+  },
+  "shownAt": "2026-12-09T09:15:57+09:00",
+  "shownMs": 1796775357014
+}

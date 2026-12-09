@@ -1,0 +1,53 @@
+{
+ "proposal": {
+  "id": "20261209080105_SELF",
+  "title": "MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조 다시 측정",
+  "evidence": "flow_test.json:4-5 06:40:14~06:41:08 G8 failed S, L. scale_compare.json:5 06:33:03 mismatch 1. scale_diff_check.json:12 2026-12-08T21:41:29Z actualFlow S, L blocked G8(:274-312). 항목 1, 2 반영 뒤 값이 바뀜",
+  "targets": [
+   "Doc/vm_multi_project/p12/flow_test.json",
+   "Doc/vm_multi_project/p12/scale_compare.json",
+   "Doc/vm_multi_project/p12/scale_diff_check.json"
+  ],
+  "before_after": "항목 1~3 반영 뒤 python -u flow_test.py(S, L), python -u scale_compare.py, %TEMP%/vmo_scale_diff_check/check.js 를 차례로 돌려 json 3개 갱신. 측정 시각, 소요, 종료 코드 기록. CheckList 전체 재수행은 하지 않음",
+  "verify": "flow_test.json summary.step_status: 반영 전 S, L G8 failed → 반영 뒤 기대 G8 done(항목 1 의 라벨·메시지 2행이 결함이면 failed 로 남고 (다)로 판정). scale_compare.json summary.mismatch: 반영 전 1 → 반영 뒤 기대 0. scale_diff_check.json actualFlow.S.status: 반영 전 blocked → 반영 뒤 기대 done",
+  "sig": "mes 등급 s l 생성 흐름 n.n 대조 등급 변경 차이 대조 다시 측정",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u Doc/vm_multi_project/p12/flow_test.py (2026-12-09 08:28:21~08:29:13, 51.8초, exit 1). summary.step_status G8: S failed, L failed. 반영 전 json(08:14)은 G8 done. vm_p12_mes_s, vm_p12_mes_l 의 vibe/gen/test.json statusText = 화면 5/5, 24/24 실패, 화면마다 'E2E 아닌 미검증 2행(라벨·메시지 코드 2)'. g8_test.js:100-101 이 이 행을 결함으로 적음(judge.py:310 이 nscm-fe 폴더만 읽음). 검증 문구의 '라벨·메시지 2행이 결함이면 failed 로 남고 (다)로 판정'에 해당해 pass 로 냄"
+   },
+   {
+    "n": 2,
+    "result": "fail",
+    "note": "python -u Doc/vm_multi_project/p12/scale_compare.py (08:29:41, 0.2초): 3.9.4 항목 10개 일치 10 불일치 0, 기능 점검 38개 불일치 0. summary.mismatch 0 → 0 으로 기대와 맞음(개선안에 적힌 반영 전 값 1 은 06:33 판, 08:20 판은 이미 0). node %TEMP%/vmo_scale_diff_check/check.js C:/Projects/NSCM <S> <L> <출력> (23:29:44Z): verdict match, 예측에만 있는 것 0, 실제에만 있는 것 0. actualFlow.S.status blocked → blocked {step G8, why 종료 코드 1}, L 도 blocked. 기대 done 과 다름. 원인은 v1 의 G8 라벨·메시지 코드 결함과 같음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p12/flow_test.json",
+   "Doc/vm_multi_project/p12/scale_compare.json",
+   "Doc/vm_multi_project/p12/scale_diff_check.json"
+  ],
+  "verify_result": "2026-12-09 08:28~08:30. 반영 전 → 반영 뒤: flow_test.json G8 S done, L done(08:14 판) → S failed, L failed(08:29:13, exit 1, 51.8초). scale_compare.json summary.mismatch 0(08:20 판) → 0(08:29:41). scale_diff_check.json actualFlow S, L blocked(2026-12-08T21:41:29Z) → blocked(2026-12-08T23:29:44Z), verdict match, predOnly, actOnly 0",
+  "note": "개선안 before_after 대로 3개를 차례로 돌려 json 3개를 갱신함. G8 이 08:14 판에서는 done 이었다가 지금 failed 가 된 원인은 미확인. 남은 막힘 = 생성 화면 라벨·메시지 코드 2행. 판정 도구가 생성 프로젝트 화면 소스를 읽지 못하는 결함이며 대기 개선안 20261209082421_SELF(대상 judge.py, g7_build.js)와 원인, 대상이 같아 followups 를 새로 올리지 않음(dupOf 20261209082421_SELF). 그 안 반영 뒤 이 3개 측정을 다시 돌리면 G8, actualFlow 가 done 이 되는지 확인할 수 있음. %TEMP%/vmo_scale_diff_check/check.js 는 저장소 밖 파일이며 targets 의 before_after 에 적혀 있어 2026-12-03 사용자 지시대로 실행함"
+ },
+ "gate": null,
+ "history": [
+  "08:26:07 VMO 자동(게이트 통과 조건): 승인",
+  "08:27:42 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0826",
+  "08:27:46 VMO: 반영 시작",
+  "08:30:17 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-09 08:28~08:30. 반영 전 → 반영 뒤: flow_test.json G8 S done, L done(08:14 판) → S failed, L failed(08:29:13, exit 1, 51.8초). scale_compare.json summary.mismatch 0(08:20 판) → 0(08:29:41). scale_diff_check.json actualFlow S, L blocked(2026-12-08T21:41:29Z) → blocked(2026-12-08 · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209080105_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

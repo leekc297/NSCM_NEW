@@ -1,0 +1,303 @@
+{
+ "id": "B20261202_110738xxxxxxxxxxxx",
+ "at": "2026-12-09 10:35:36",
+ "targets": 49,
+ "n": 49,
+ "cut": false,
+ "rows": [
+  {
+   "path": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+   "exists": true,
+   "bytes": 69998,
+   "sha256": "aade3bb6003a68133ab0a1af46fad4f8cb10caea934edc05e29a1e289cb6f330"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv",
+   "exists": true,
+   "bytes": 661793,
+   "sha256": "70ea79dab8b310fc5f7983e0c249c07c262ff000adc67056eb917a96c9becb8c"
+  },
+  {
+   "path": "Doc/vm_multi_project/p5/pack_members.csv",
+   "exists": true,
+   "bytes": 351173,
+   "sha256": "39fafc3ae02a914ca34d846720c28efe3e6e6e3cedf65316acf6297831936b74"
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/GATE_PASS",
+   "exists": true,
+   "bytes": 2486,
+   "sha256": "31319522e18ef95ac8a50514f0456d8ad699bfdd4dbab5e63df37432581d5d8d"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/GATE_PASS",
+   "exists": true,
+   "bytes": 5216,
+   "sha256": "4692ca9737947dfe6d8bb7f1902b16981747ab9f6bb713a032879ed37b844073"
+  },
+  {
+   "path": "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "exists": true,
+   "bytes": 147062,
+   "sha256": "c2d70737613438faa3f3f749ce39092ac8550b182aa54e992a976f38d506b52b"
+  },
+  {
+   "path": "vibe/project.json",
+   "exists": true,
+   "bytes": 1791,
+   "sha256": "8fa6620369d72098de6a04314068ddfe802d77bfa22a314ccc1f0ed61e707273"
+  },
+  {
+   "path": "tools/VibeManager/vibe-ctx.js",
+   "exists": true,
+   "bytes": 30473,
+   "sha256": "a0a94a6a21fa5f2009eb0325222a26627b7c5f8c8b9b77810afbeb38074dbaf5"
+  },
+  {
+   "path": "tools/Harness/vibe_ctx.py",
+   "exists": true,
+   "bytes": 42972,
+   "sha256": "3d48afcea372aff6a84356797c7955415699c37e46a2453de3831d56f4227fcd"
+  },
+  {
+   "path": "tools/VibeManager/extension.js",
+   "exists": true,
+   "bytes": 143651,
+   "sha256": "0bc0c22ae9b8c1211b9080f4025e23d2fd42f7c3fd536486fc58b51098e2e03f"
+  },
+  {
+   "path": "tools/VibeManager/scripts/sync_install.js",
+   "exists": true,
+   "bytes": 3352,
+   "sha256": "97d1b38ad9a03dd85b204835a4cd94a855aaff9753f072eb68176c5648f67525"
+  },
+  {
+   "path": "tools/VibeManager/orch-selfcheck.js",
+   "exists": true,
+   "bytes": 215431,
+   "sha256": "369bab7ccb9394be6938decea2b25887e05541f085a1fb983e66dbd9c8644267"
+  },
+  {
+   "path": ".claude/settings.json",
+   "exists": true,
+   "bytes": 3950,
+   "sha256": "7292cb31673375124c872e830408a5285e7740d302fe0acd2995ec1e3d4d4fd9"
+  },
+  {
+   "path": ".claude/hooks/attach-context.ps1",
+   "exists": true,
+   "bytes": 12229,
+   "sha256": "b8ea6ce9ad41a5c080f39ad0823e1de2fea3b3361b6a6803021dc1700184662f"
+  },
+  {
+   "path": "tools/Harness/harness.json",
+   "exists": true,
+   "bytes": 6010,
+   "sha256": "4f06c90ba448409e58c0eeb50099bbf1f5cb22ce5a3d18f562f232372132cee7"
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/precheck.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/new_assets_class.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/move_list.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/stay_list.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/split_list.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/refs.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/refs_config.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/core_root_design.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/settings_draft.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/install_plan.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/git_plan.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/other_projects.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/runtime_impact.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/patches",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/patches/index.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/tools/p9_move.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/ROLLBACK.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/tools/p9_rollback.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/tools/p9_gates.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/rehearsal_env.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/rehearsal_move.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/gate1_run_all.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/gate2_selfcheck.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/gate3_paths.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/gate4_factpack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/gate5_ledger.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/gate6_assets.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/rollback_test.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/CUTOVER.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/REPORT.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/changed_outside.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/git_same.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p9/GATE_PASS",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

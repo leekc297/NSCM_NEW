@@ -29,5 +29,6 @@
  "orch-selfcheck.S1 | worker 멈춤": "2026-12-04T01:00:20+09:00",
  "orch-improve.restore | N_SELF REPORT.md AI 편집 N건만 되돌림(반영 전과 같음) / gateN_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/pN/gateN_assets.json.bak_prerestore_N_N / changed_outside.md AI 편집 N건만 되돌림(반영 전": "2026-12-04T03:43:26+09:00",
  "vma-restore.saveMeta | UNKNOWN: unknown error, open '<path>'": "2026-12-04T11:53:21+09:00",
- "orch-history.collect worker | worker 멈춤": "2026-12-04T15:21:12+09:00"
+ "orch-history.collect worker | worker 멈춤": "2026-12-04T15:21:12+09:00",
+ "workbench.jvDiag | UNKNOWN: unknown error, open '<path>'": "2026-12-08T16:21:22+09:00"
 }

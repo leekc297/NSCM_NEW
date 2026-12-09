@@ -1,0 +1,36 @@
+{
+  "id": "20261209071747_SELF",
+  "at": "2026-12-09T07:17:47+09:00",
+  "ms": 1796768267749,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn 수정 버튼 짝수 번째 행 orderstart orderend 잠금의 행 홀짝 조건 예외 행 추가",
+  "title": "DMF0068 수정 버튼 짝수 번째 행 OrderStart~OrderEnd 잠금의 행 홀짝 조건 예외 행 추가",
+  "evidence": "입력 key L2|(i + N) % N == N(DMF0068 EditButton:484). DMF0068_DemandManager40.cs:479~485 에서 조회 결과 행 i 마다 (i + 1) % 2 == 0 이면 OrderStart~OrderEnd 를 잠금. 477~478 주석은 '짝수 라인 날짜입력 비활성화 … SP에서 추가처리'임. 홀짝은 조회 결과 행 순서라 칸 값으로 평가할 수 없음. 평가기 문맥 CondCtx(condeval.ts:9)에는 group, admin, div, col, self, auth, sheet, rows 만 있고 행 번호가 없음.",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "lockfacts_scan_ignore.csv 에 행 1개 추가: DMF0068,EditButton:484,^\\(i \\+ 1\\) % 2 == 0$,\"i = 조회 결과 행 번호. SP 가 2행 1쌍으로 돌려주고 두 번째 행 날짜 칸을 잠금(DMF0068_DemandManager40.cs:477~485) · 행 순서 홀짝이라 칸 값으로 평가할 재료 없음, 평가기 문맥에 행 번호 없음(condeval.ts:9)\",2026-12-09 07:16,VMO 원문 확인. 반영 뒤 _checker_defects.md 와 _ENGINE_MASTER.md 에 기록을 씀.",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py 를 돌려 key L2|(i + N) % N == N 이 사라지는지 봄. 반영 전 = 2026-12-04 01:06 측정 count 1. 반영 뒤 기대 = key 없음, L2 는 1 줄어듦, 새 행 일치 1건이라 L5 0 유지.",
+  "rollback": "lockfacts_scan_ignore.csv 에서 DMF0068 새 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|(i + N) % N == N",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -9,12 +9,12 @@
 |---|---|---|
 | features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.module.scss | component | 71 |
 | features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx | component | 414 |
-| features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | component | 731 |
+| features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | component | 744 |
 | features/demand/src/pages/sales-monitoring/index.ts | index | 2 |
 | features/demand/src/pages/sales-monitoring/sales-monitoring.constants.ts | constants | 352 |
 | features/demand/src/pages/sales-monitoring/sales-monitoring.types.ts | types | 61 |
 | features/demand/src/pages/sales-monitoring/SalesMonitoring.module.scss | style | 35 |
-| features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | page | 437 |
+| features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | page | 443 |
 | features/demand/src/pages/sales-monitoring/useSalesMonitoringStore.ts | store | 504 |
 | features/demand/src/pages/sales-monitoring/utils/sales-monitoring.combos.test.ts | test | 36 |
 | features/demand/src/pages/sales-monitoring/utils/sales-monitoring.combos.ts | util | 18 |
@@ -54,16 +54,16 @@
 | ItemField | onChange | <arrow> set | jsx | features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx | 356 |
 | OwnerField | onChange | <arrow> set | jsx | features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx | 378 |
 | Checkbox | onChange | <arrow> set | jsx | features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx | 404 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 464 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 471 |
-| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 475 |
-| g | updatedLayout | onLayout | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 566 |
-| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 619 |
-| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 670 |
-| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 697 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 476 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 483 |
+| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 487 |
+| g | updatedLayout | onLayout | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 578 |
+| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 631 |
+| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 682 |
+| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 709 |
 | SalesMonitoringForm | onSearch | handleSearch | jsx | features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | 315 |
-| ColumnLayoutModal | onSave | <arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | 361 |
-| MeasureSelectModal | onApply | <arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).//필수:저장키는팝업조회와같은상수를써야한다(다르면재진입시개인화유실).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map | jsx | features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | 410 |
+| ColumnLayoutModal | onSave | <arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | 367 |
+| MeasureSelectModal | onApply | <arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).//필수:저장키는팝업조회와같은상수를써야한다(다르면재진입시개인화유실).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map | jsx | features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx | 416 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -90,11 +90,11 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| mergedColumns | c.key | c.header | c.width ?? 100 | c.visible !== false |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 133 |
-| mergedColumns | col.colNm | col.colLblNm \|\| fb?.header \|\| col.colNm | col.colWth ?? fb?.width ?? 100 | col.visible !== false |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 149 |
-| dynColMetas | r.COLUMN_NAME |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 203 |
-| mainStaticColumns | c.binding | c.header | c.width | true |  |  | meta-map | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 253 |
-| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | m.width ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 300 |
+| mergedColumns | c.key | c.header | c.width ?? 100 | c.visible !== false |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 136 |
+| mergedColumns | col.colNm | col.colLblNm \|\| fb?.header \|\| col.colNm | col.colWth ?? fb?.width ?? 100 | col.visible !== false |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 152 |
+| dynColMetas | r.COLUMN_NAME |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 206 |
+| mainStaticColumns | c.binding | c.header | c.width | true |  |  | meta-map | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 256 |
+| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | m.width ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 303 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -130,7 +130,7 @@
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | ⭐ 개인화 색 (ColumnLayoutModal 저장값) — 정적 컬럼만 대상 (동적 기간 컬럼은 위에서 return). | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 449 |
+| code | ⭐ 개인화 색 (ColumnLayoutModal 저장값) — 정적 컬럼만 대상 (동적 기간 컬럼은 위에서 return). | features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx | 461 |
 | endpoint | VISIBLE_FLAG='Y' 이면서 division 대표 컬럼). 정본은 admin 동적 fetch (fetchStaticColumns) — 본 | features/demand/src/pages/sales-monitoring/sales-monitoring.constants.ts | 97 |
 | code | 저장된 컬럼 개인화(titleSet) 복원 — fetchStaticColumns 가 await 후 메타에 적용. | features/demand/src/pages/sales-monitoring/useSalesMonitoringStore.ts | 94 |
 | endpoint | ⭐ ui-dynamic-property-management — Column 동적 fetch (SCM_MST_SHEET_COLUMNS 54행, admin 즉시 반영) | features/demand/src/pages/sales-monitoring/useSalesMonitoringStore.ts | 351 |

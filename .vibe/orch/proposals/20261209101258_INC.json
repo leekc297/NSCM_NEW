@@ -1,0 +1,27 @@
+{
+  "id": "20261209101258_INC",
+  "at": "2026-12-09T10:12:58+09:00",
+  "ms": 1796778778400,
+  "source": "incident",
+  "status": "pending",
+  "sig": "같은 증상 개선안이 대상 파일을 먼저 바꾼 뒤 남은 안을 띄우기 전에 앞선 반영을 알려 주기",
+  "title": "같은 증상 개선안이 대상 파일을 먼저 바꾼 뒤 남은 안을 띄우기 전에 앞선 반영을 알려 주기",
+  "evidence": "MES S G3 고아 엔터티 PROCESS 안 4개가 따로 반영됨(events.jsonl 30241 20261209053332_SELF 05:55:59, 30262 20261209012340_SELF 06:04:32, 30275 20261209013439_SELF 06:08:43). 세션 05810b43 = already_applied(0.86M), 225d325a = g3_model.js 이미 들어 있음 보고. entities.csv 백업 7개(self0503~0604). approveHeld(orch-improve.js:835~) 에 띄우기 전 이 확인 없음",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js"
+  ],
+  "before_after": "approveHeld 가 Claude 를 띄우기 전, 이 안이 만들어진 뒤 applied 된 다른 안 가운데 targets 가 겹치는 안 id 와 바뀐 파일을 찾아 지시문에 '앞선 반영 <id>: <파일>. 먼저 이 변경이 before_after 를 담는지 보고, 담으면 already_applied 로 검증만 실행' 1줄을 넣는다. 검증 단계는 그대로 두고 읽는 양만 줄인다",
+  "verify": "재현 시험: 20261209012340_SELF applied 뒤 20261209013439_SELF 를 넣으면 지시문에 앞선 반영 줄이 1개 들어감. 지금 값 = 그런 줄 0개. 세션당 응답 수 변화는 반영 전 미측정",
+  "rollback": "orch-improve.js 를 .bak 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_094556_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

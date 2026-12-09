@@ -3,7 +3,7 @@
   "at": "2026-12-05T18:18:03+09:00",
   "ms": 1796462283901,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "make_verify_docs.py 가 프로젝트 루트 tools/docs 에서 doc_archive 를 불러와 신규 프로젝트에서 pythonpath 없이 실행 못 함",
   "title": "make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함",
   "evidence": "make_verify_docs.py 54-55줄 sys.path.insert(0, P('tools','Docs')); import doc_archive. P = 프로젝트 ROOT. vm_p11_project 에 tools 폴더 없음",
@@ -23,11 +23,100 @@
       "at": "2026-12-05 19:45:29",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205162011_SELF): make_verify_docs.py 가 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 실행 못 함 / flow_test.json gaps CheckList 문서 TST0001~3 첫 실행 ModuleNotFoundError(make_verify_docs.py:61-62, P = 프로젝트 루트)"
+    },
+    {
+      "at": "2026-12-08T23:09:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:14:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 257/264개 파일 통과(PASS 6607, FAIL 13)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2309"
+    },
+    {
+      "at": "2026-12-08T23:14:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08T23:16:38+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/make_verify_docs.py, tools/harness/verify/make_verify_docs.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-08T23:32:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08T23:32:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -m py_compile make_verify_docs.py → compile_ok. make_verify_docs.py TST0001(vm_p11_project, PYTHONPATH 없음): 반영 전 exit 1(doc_archive 없음, 2026-12-08 23:15:31) → 반영 뒤 exit 0(결과 FAIL 1, PASS 2, CheckList_v3/ActionItemList_v3 생성, 23:15:38). --selftest 없음. 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트) · 변경 12개 파일 · 대상 목록 밖 변경 8개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-08T23-14-55_20261205181803SELF_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.6153561999999999,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_verify_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+        "Doc/vm_multi_project/p11/_run_before.txt",
+        "tools/Role/dbeng/test_batch_orphan_check.py"
+      ]
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161952_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796738969906,
+  "autoFp": "c90e029d32",
+  "applyStartMs": 1796739294900,
+  "aiEndMs": 1796739394067,
+  "verifyJudge": {
+    "at": "2026-12-08T23:16:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261208_self2309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796740341345,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "PYTHONPATH 제거, VIBE_PROJECT=%TEMP%\\vm_p11_project(이름 vm_p11_project 는 목록 id 가 아니라 NSCM 루트로 해석되어 폴더 경로로 지정), cwd=그 폴더, python tools/Harness/verify/make_verify_docs.py TST0001. 반영 전 23:15:31 exit 1 ModuleNotFoundError: No module named 'doc_archive' → 반영 뒤 23:15:38 exit 0, CheckList v3, ActionItemList v3 생성"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/make_verify_docs.py"
+    ],
+    "verify_result": "python -m py_compile make_verify_docs.py → compile_ok. make_verify_docs.py TST0001(vm_p11_project, PYTHONPATH 없음): 반영 전 exit 1(doc_archive 없음, 2026-12-08 23:15:31) → 반영 뒤 exit 0(결과 FAIL 1, PASS 2, CheckList_v3/ActionItemList_v3 생성, 23:15:38). --selftest 없음. 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "note": "61줄 P('tools','Docs') 유지, 그 뒤에 __file__ 기준 ../../Docs 를 sys.path 0번에 넣는 줄 추가(62-63줄). 검증 실행으로 %TEMP%\\vm_p11_project\\Doc\\UI_CHECKLIST 에 v3 파일 2개 생성, v1, v2 는 old 로 이동. 사용자 상시 지시(2026-12-03)대로 %TEMP% 시험 프로젝트에서 진행함"
+  },
+  "snap": "prop_20261205181803_SELF"
 }

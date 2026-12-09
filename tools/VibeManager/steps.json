@@ -2175,6 +2175,65 @@
             }
           ],
           "title_en": "Open Definition of Done — ID (DOD.md)"
+        },
+        {
+          "id": "S5.gen_flow",
+          "kinds": [
+            "generative"
+          ],
+          "title": "생성 흐름 시작·이어하기 G1~G9 (flow.js, 확정 지점에서 멈춤)",
+          "kind": "node",
+          "script": "${root}/tools/Harness/generative/flow.js",
+          "args": [
+            "${root}"
+          ],
+          "gate": {
+            "type": "fileExists",
+            "file": "${root}/vibe/gen/state.json",
+            "label": "생성 흐름 상태"
+          },
+          "title_en": "Start or resume generation flow G1~G9 (flow.js, stops at approval points)"
+        },
+        {
+          "id": "S5.gen_approvals",
+          "kinds": [
+            "generative"
+          ],
+          "title": "생성 흐름 승인 지점 확인 — 확정 5곳 상태, 대기 지점 (flow.js --status)",
+          "kind": "node",
+          "script": "${root}/tools/Harness/generative/flow.js",
+          "args": [
+            "${root}",
+            "--status"
+          ],
+          "title_en": "Check generation flow approval points — 5 points, waiting point (flow.js --status)"
+        },
+        {
+          "id": "S5.gen_scale_diff",
+          "kinds": [
+            "generative"
+          ],
+          "title": "규모 등급 변경 차이 원장 — 새 등급 (scale_diff.js, Doc/gen/scale_diff_*.md)",
+          "kind": "node",
+          "script": "${root}/tools/Harness/generative/scale_diff.js",
+          "args": [
+            "${root}",
+            "--to",
+            "${input:to}"
+          ],
+          "inputs": [
+            {
+              "name": "to",
+              "prompt": "새 규모 등급",
+              "options": [
+                { "value": "S", "description": "등급 S" },
+                { "value": "M", "description": "등급 M" },
+                { "value": "L", "description": "등급 L" },
+                { "value": "E", "description": "등급 E" }
+              ]
+            }
+          ],
+          "title_en": "Scale grade change diff ledger — new grade (scale_diff.js, Doc/gen/scale_diff_*.md)"
         }
       ]
     },

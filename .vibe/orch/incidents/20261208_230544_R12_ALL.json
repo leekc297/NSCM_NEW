@@ -1,0 +1,111 @@
+{
+  "id": "20261208_230544_R12_ALL",
+  "at": "2026-12-08T23:05:44+09:00",
+  "ms": 1796738744077,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_ai_gate.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_ai_gate.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 32 · FAIL 1 · FAIL ② VMU, VMA 대화, 체인 단계 = Claude, Copilot 갈림 전에 상한 검사  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_ai_gate.js",
+    "file": "t_ai_gate.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:44:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T04:45:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/t_ai_gate.js:53 이 askClaudeCore 시작에서 3000자만 잘라 검사함. 12-08 workbench.js 사람 입력 예외 줄 추가 뒤 this.copilotEligible(hmeta) 위치가 3144자로 밀려 indexOf -1 이 되어 FAIL. 상한 검사 위치 1641자 < 갈림 3144자로 소스 순서는 맞음. · 개선안 등록 20261209044517_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209044519_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T04-44-05_claude_orch.log",
+      "sec": 70,
+      "turns": 13,
+      "costUsd": 0.613849,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/t_ai_gate.js:53 이 askClaudeCore 시작에서 3000자만 잘라 검사함. 12-08 workbench.js 사람 입력 예외 줄 추가 뒤 this.copilotEligible(hmeta) 위치가 3144자로 밀려 indexOf -1 이 되어 FAIL. 상한 검사 위치 1641자 < 갈림 3144자로 소스 순서는 맞음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_ai_gate.js 재실행(2026-12-09)",
+        "result": "PASS 32, FAIL 1(② VMU, VMA 대화, 체인 단계), exit 1 재현"
+      },
+      {
+        "grade": "A",
+        "what": "node -e 로 workbench.js askClaudeCore 안 위치 측정",
+        "result": "ai-gate.check 1641, limited: true 2514, copilotEligible 3144(시험 범위 3000 밖)"
+      },
+      {
+        "grade": "A",
+        "what": "CHANGELOG.md, open_proposals.md, test 폴더 대조",
+        "result": "CHANGELOG 516행 범위 1500→3000 확대 이력 확인, 같은 안 없음, 고정 범위 시험은 t_ai_gate.js 1곳"
+      }
+    ],
+    "changed_files": [],
+    "verify": "재현만 실행(2026-12-09, t_ai_gate.js PASS 32 FAIL 1). 개선안 반영 전이라 수정 검증 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_ai_gate.js ② VMU, VMA 상한 검사 시험의 고정 3000자 범위를 askClaudeCore 시작 ~ copilotEligible 줄 범위로 바꿈",
+      "evidence": "test/t_ai_gate.js:53 slice(start, start + 3000). workbench.js askClaudeCore 안 copilotEligible 3144자. CHANGELOG.md:516 1500→3000 확대 뒤 재발",
+      "targets": [
+        "tools/VibeManager/test/t_ai_gate.js"
+      ],
+      "before_after": "전: const ac = wb.slice(s0, s0 + 3000). 후: const s0 = wb.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'); const s1 = s0 >= 0 ? wb.indexOf('this.copilotEligible(hmeta)', s0) : -1; const ac = s1 > s0 ? wb.slice(s0, s1 + 'this.copilotEligible(hmeta)'.length) : ''; chk 조건(gate > 0, gate < copilot 위치, limited: true)은 그대로 둠",
+      "verify": "node tools/VibeManager/test/t_ai_gate.js. 지금 PASS 32 FAIL 1, 반영 뒤 기대 PASS 33 FAIL 0. 반증: workbench.js 사본에서 ai-gate.check 줄을 copilotEligible 뒤로 옮기면 ② 가 FAIL 인지 확인. node tools/VibeManager/test/run_all.js 에서 t_ai_gate 통과",
+      "rollback": "t_ai_gate.js 53행을 slice(s0, s0 + 3000) 으로 되돌림",
+      "level": "L3",
+      "levelWhy": "같은 원인(고정 글자 수 범위) 재발 2건: CHANGELOG.md:516 1500→3000 확대, 2026-12-08 workbench.js 변경 뒤 3000 초과(20261208_230544_R12_ALL). 글자 수를 또 늘리는 안은 같은 결함 재발",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_ai_gate.js:② VMU, VMA 대화 상한 검사"
+        ],
+        "events": [
+          "S2|t_ai_gate.js FAIL ② VMU, VMA 대화"
+        ]
+      },
+      "impact": "fix",
+      "dupOf": ""
+    },
+    "followups": [
+      {
+        "title": "t_copilot_lm, t_wb_donemark, t_spec_ctx 실패 원인 진단(2026-12-08부터 run_all 실패로 남음)",
+        "evidence": "tools/VibeManager/CHANGELOG.md:429 '남은 실패 t_ai_gate, t_copilot_lm, t_wb_donemark(workbench.js 10:30 변경분, 12-08 사람 입력 예외), t_spec_ctx(vibe-ctx.js 08:07 변경분)', 378, 404, 414, 418, 424행 같은 4건",
+        "targets": [
+          "tools/VibeManager/test/t_copilot_lm.js",
+          "tools/VibeManager/test/t_wb_donemark.js",
+          "tools/VibeManager/test/t_spec_ctx.js"
+        ],
+        "before_after": "미확인. 이번 사건 밖이라 원인 미진단",
+        "verify": "node tools/VibeManager/test/run_all.js 실패 파일 수. 반영 전 미측정(CHANGELOG 기준 4파일), 이번 안만 반영하면 기대 3파일",
+        "rollback": "진단 단계라 해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209044517_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209044517_INC",
+    "at": "2026-12-09T04:45:20+09:00"
+  },
+  "progressAt": "2026-12-09T04:45:20+09:00"
+}

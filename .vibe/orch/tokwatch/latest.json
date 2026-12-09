@@ -1,38 +1,64 @@
 {
- "at": "2026-12-08T05:43:49.507Z",
+ "at": "2026-12-09T00:45:56.363Z",
  "items": [
   {
    "level": "fail",
-   "what": "같은 읽기, 명령 반복 30번(경고 3번 연속)",
-   "detail": "편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 Bash cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/exte 11번 / Bash cd /c/Projects/NSCM/tools/VibeManager; ext=~/.vscode/ex 7번 / Bash cd /c/Projects/NSCM/tools/VibeManager; sed -n #,#p orch 2번 / Bash cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' 2번 / Bash cd /c/Projects/NSCM/tools/VibeManager; timeout # node t 2번. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/packs/domain/_lib/domain_check.js(경고 6번 연속)",
+   "detail": "5번, 결과 109K 자, 뒤 응답이 다시 읽은 추정 1.1M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 0bfb22fc, 2704cc08, 45bd4434, 61d655f9, c6c9df32. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T2|169db30876",
+   "escalated": 6
+  },
+  {
+   "level": "fail",
+   "what": "편집 없이 끝난 반영 세션 8개",
+   "detail": "8개 10.9M 토큰. 안 20261209080108_SELF, 20261209013439_SELF, 20261209092210_SELF, 20261209032438_SELF, 20261209062826_SELF, 20261209080105_SELF. 세션 0446f00e, 05810b43, 0fb82c2d, 225d325a, 532a307c, 62a73403. 세션 끝 보고에서 편집하지 않은 이유(이미 반영, before_after 비어 있음, 시험 대기)를 보고 띄우기 전에 코드로 가를 수 있는 것을 찾음. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T3"
+  },
+  {
+   "level": "fail",
+   "what": "같은 읽기, 명령 반복 385번(경고 18번 연속)",
+   "detail": "편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 Bash cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/exte 11번 / Bash cd /c/Projects/NSCM/tools/VibeManager; ext=~/.vscode/ex 7번 / Bash cd \"$TEMP/uat_render\" && PYTHONPATH=\"$TEMP/pymupdf_lib\" 6번 / Bash cd /c/Projects/NSCM; timeout # python tools/Role/dbeng/ 5번 / Bash cd C:/Projects/NSCM; date '+%F %T'; node C:/Users/LG/Ap 4번. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
    "key": "S17|T4",
-   "escalated": 3
+   "escalated": 18
   }
  ],
  "info": {
   "hours": 24,
-  "sessions": 7,
-  "ctx": 38008350,
+  "sessions": 319,
+  "ctx": 421740866,
   "byKind": {
-   "vm": {
-    "sessions": 2,
-    "resp": 214,
-    "ctx": 37686254
+   "vmo-apply": {
+    "sessions": 88,
+    "resp": 1676,
+    "ctx": 139333820
    },
-   "other": {
-    "sessions": 5,
-    "resp": 5,
-    "ctx": 322096
+   "vmo-check": {
+    "sessions": 25,
+    "resp": 320,
+    "ctx": 30294545
+   },
+   "vm": {
+    "sessions": 177,
+    "resp": 2347,
+    "ctx": 230686763
+   },
+   "vmo-other": {
+    "sessions": 21,
+    "resp": 213,
+    "ctx": 15034996
+   },
+   "vmo-batch": {
+    "sessions": 8,
+    "resp": 90,
+    "ctx": 6390742
    }
   },
-  "bigResults": 2,
-  "firstMed": 0,
-  "firstN": 0,
-  "sameCalls": 30,
-  "cacheBreaks": 2,
-  "skipped": [
-   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 303MB"
-  ],
-  "ms": 876
+  "bigResults": 33,
+  "firstMed": 56306,
+  "firstN": 142,
+  "sameCalls": 385,
+  "cacheBreaks": 8,
+  "skipped": [],
+  "ms": 167
  }
 }

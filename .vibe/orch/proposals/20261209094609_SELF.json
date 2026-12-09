@@ -1,0 +1,128 @@
+{
+  "id": "20261209094609_SELF",
+  "at": "2026-12-09T09:46:09+09:00",
+  "ms": 1796777169112,
+  "source": "self",
+  "status": "applied",
+  "sig": "생성 프로젝트 gn in in no db 미검증 msg_master 스냅샷 판정 rn",
+  "title": "생성 프로젝트 G8 판정에서 문구 코드 등록(I1), 같은 문구 중복(I4)을 DB 대신 msg_master.csv 스냅샷으로 판정",
+  "evidence": "tools/Harness/generative/g8_test.js:36 judge args ['--no-db']. tools/Harness/verify/judge.py:393-394, :421-422 use_db false 면 None. judge.py:1502, :1514 결과 None 이면 I1, I4 행 ERROR(:1509, :1521). 반영 실패 기록 2026-12-09 09:37:05 flow_test.py G8 미검증 S 10, L 48 전부 I1, I4 행(근거 'DB 미조회(--no-db) — 코드 1개', S 5화면, L 24화면). %TEMP%/vm_p12_mes_s 에 문구 원장 없음(db/02_history_lang.sql 다국어 표 없음, Doc/gen/*/msg_map.json map 빈 배열). Doc/tobefacts/db/msg_master.csv 5271줄, 머리 msg_id,lang_cd,msg_nm,msg_desc,msg_tp_cd,use_yn,..., LBL00112 KO/EN/CN 326-328줄. 대기 개선안 목록에 같은 원인의 안 없음(no-db, I1, I4, msg_master 검색 0건). 20261209093449_SELF 는 g8_test.js 100~101줄 주석만 고치므로 이 안은 36줄만 고침. (반영 실패한 20261209092210_SELF 를 고친 안 · 원인 실패한 안 20261209092210_SELF 의 검증 기대값(G8 미검증 S 0, L 0)이 틀림. 선행 안 82421 반영 뒤 판정 단계가 화면 소스 t('LBL00112') 를 찾았으나 tools/Harness/generative/g8_test.js:36 이 judge.py 를 --no-db 로 부르고 tools/Harness/verify/judge.py:393-394(meta_i1), :421-422(meta_i4) 가 use_db false 면 None('DB 미조회(--no-db) — 코드 n개')을 냄. 같은 I1, I4 행이 미검증으로 남아 2026-12-09 09:37:05 측정 S 10, L 48, G8 종료 코드 1 그대로임. 생성 프로젝트 안에는 판정할 문구 원장이 없음(%TEMP%/vm_p12_mes_s/db/02_history_lang.sql 292바이트 '이 등급에서 만드는 이력·다국어 표 없음', Doc/gen/INV_STOCK/msg_map.json map []). 생성 화면이 부르는 코드는 NSCM 공용 코드이고 Doc/tobefacts/db/msg_master.csv:326-328 에 LBL00112 KO, EN, CN 이 )",
+  "targets": [
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/generative/g8_test.js",
+    "tools/Harness/verify/judge_msgcsv_selftest.py"
+  ],
+  "before_after": "전: judge.py --no-db 면 I1, I4 가 판정 없이 ERROR(미검증). g8_test.js 는 생성 프로젝트를 --no-db 로만 부름. 후: judge.py 에 --msg-csv <경로> 인자 추가. 주어지면 meta_i1 은 msg_master.csv 형식 행(use_yn=Y)에서 코드별 KO/EN/CN 등록을, meta_i4 는 같은 msg_tp_cd, KO, EN 문구 묶음에서 중복을 DB 조회와 같은 규칙으로 판정하고 근거 끝에 '스냅샷 <파일명> 기준'을 적음. 인자가 없으면 종전 동작(DB 조회, --no-db 면 None) 그대로. g8_test.js:36 judge args 를 ['--no-db', '--msg-csv', <NSCM 루트>/Doc/tobefacts/db/msg_master.csv 절대 경로]로 바꿈. 파일이 없으면 인자를 붙이지 않음. 새 자기 시험 judge_msgcsv_selftest.py 는 임시 CSV 3종(3개 언어 등록 PASS, CN 없음 FAIL, 앞선 같은 문구 코드 FAIL)과 인자 없음 None 을 확인함",
+  "verify": "1) python -u tools/Harness/verify/judge_msgcsv_selftest.py: 반영 전 파일 없음 → 반영 뒤 기대 사례 4개 통과, 종료 코드 0. 2) python -u Doc/vm_multi_project/p12/flow_test.py 후 %TEMP%/vm_p12_mes_s, vm_p12_mes_l 의 vibe/gen/test.json counts.unverifiedGate: 반영 전 S 10, L 48(2026-12-09 09:37:05, 전부 I1, I4 'DB 미조회(--no-db)') → 반영 뒤 기대 I1, I4 의 'DB 미조회(--no-db)' 근거 행 S 0, L 0. 그 행의 결과는 PASS 또는 FAIL 로 바뀜. 코드별 등록 여부는 반영 전 미측정. 3) NSCM 화면 판정 동작 유지: --msg-csv 없이 부르는 judge.py 경로의 I1, I4 판정 코드 줄 변경 0(git diff 로 확인)",
+  "rollback": "tools/Harness/verify/judge.py, tools/Harness/generative/g8_test.js 를 반영 전 백업(.bak_<yyyymmdd>_orch)으로 복원하고 tools/Harness/verify/judge_msgcsv_selftest.py 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09 09:46:09",
+      "by": "VMO",
+      "what": "반영 실패한 20261209092210_SELF 의 추가 항목 1건 포함됨: 생성 프로젝트 G8 에서 문구 코드 3개 언어 등록(I1)과 같은 문구 중복(I4) 판정이 DB 없이 미검증으로 남음"
+    },
+    {
+      "at": "2026-12-09T09:47:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T09:49:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0947"
+    },
+    {
+      "at": "2026-12-09T09:49:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T09:55:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T09:55:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-09 v1 judge_msgcsv_selftest.py: 파일 없음 → PASS 4 FAIL 0, 종료 코드 0. v2 flow_test.py: 반영 전 09:50:05 S 10, L 48(G8 종료 코드 1) → 반영 뒤 09:52:40 S 0, L 0(G8 종료 코드 0, 어긋남 0, 44.1초). v3 git diff: 기존 판정 줄 변경 0. 추가 node g8_test.js --selftest ALL PASS 22 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p12/flow_test.json",
+      "log": ".vibe\\logs\\2026-12-09T09-49-35_20261209094609SELF_claude_orch.log",
+      "sec": 217,
+      "costUsd": 1.197398,
+      "files": [
+        "tools/Harness/verify/judge.py",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/Harness/generative/g8_test.js",
+        "tools/Harness/verify/judge_msgcsv_selftest.py"
+      ]
+    }
+  ],
+  "newFiles": [
+    "tools/Harness/verify/judge_msgcsv_selftest.py"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "repairOf": "20261209092210_SELF",
+  "repairRoot": "20261209092210_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796777246632,
+  "autoFp": "893ae6c481",
+  "applyStartMs": 1796777375245,
+  "aiEndMs": 1796777592622,
+  "verifyJudge": {
+    "at": "2026-12-09T09:53:15+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261209_self0947",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796777713119,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/judge_msgcsv_selftest.py → 사례 1~4 PASS, 'PASS 4 FAIL 0', 종료 코드 0(반영 전 파일 없음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py → 반영 전 09:50:05 G8 종료 코드 1, 어긋남 4, unverifiedGate S 10, L 48 → 반영 뒤 09:52:40 G8 종료 코드 0, 어긋남 0, unverifiedGate S 0, L 0. 'DB 미조회(--no-db)' 근거 행 0. I1, I4 RULE_SCREEN 행 S PASS 10, L PASS 48 전부 스냅샷 근거"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "git diff -U0 tools/Harness/verify/judge.py → 이번 안 변경은 추가 줄뿐(_msgcsv_rows, _meta_i1_csv, _meta_i4_csv, meta_i1/meta_i4 안 'if MSG_CSV' 2줄씩, --msg-csv 인자). 기존 I1, I4 판정 줄과 호출부(1502, 1514) 삭제 0. page_dir, doc_archive hunk 는 이전 개선안 변경"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/judge.py",
+      "tools/Harness/generative/g8_test.js",
+      "tools/Harness/verify/judge_msgcsv_selftest.py"
+    ],
+    "verify_result": "2026-12-09 v1 judge_msgcsv_selftest.py: 파일 없음 → PASS 4 FAIL 0, 종료 코드 0. v2 flow_test.py: 반영 전 09:50:05 S 10, L 48(G8 종료 코드 1) → 반영 뒤 09:52:40 S 0, L 0(G8 종료 코드 0, 어긋남 0, 44.1초). v3 git diff: 기존 판정 줄 변경 0. 추가 node g8_test.js --selftest ALL PASS 22",
+    "note": "g8_test.js 는 msg_master.csv 가 없으면 종전대로 --no-db 만 넘김. 판정 근거 끝에 '스냅샷 msg_master.csv 기준'을 붙임. 반영 뒤 게이트 S1, S2, S4, G-ENG 는 VMO 가 실행"
+  },
+  "snap": "prop_20261209094609_SELF"
+}

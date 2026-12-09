@@ -1,0 +1,100 @@
+{
+  "id": "20261209092209_SELF",
+  "at": "2026-12-09T09:22:09+09:00",
+  "ms": 1796775729908,
+  "source": "self",
+  "status": "applied",
+  "sig": "결정 목록에 pn gn 라벨 메시지 코드 행 해소 방식 기록 판정 도구가 생성 프로젝트 fe 경로를 읽음",
+  "title": "결정 목록에 P12 G8 라벨·메시지 코드 행 해소 방식 기록(판정 도구가 생성 프로젝트 FE 경로를 읽음)",
+  "evidence": "20261209082421_SELF before_after 가 'judge.py 가 VIBE_PROJECT FE 폴더에서 읽음' 또는 'G7 이 fe/src/features 에 배치함' 두 방식을 적음. Doc/verify/_TWO_SCREENS_DECISIONS.md:676 L10 은 라벨·메시지 코드 2행을 게이트에 남기기로 정함",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "전: 해소 방식 결정 기록 없음. 후: L11 행 추가. 선택 = judge.py 가 생성 프로젝트의 FE 경로(G7 산출 경로)에서 화면 소스를 읽음. 근거 = NSCM 경로(nscm-fe/features)는 바꾸지 않고 생성 프로젝트만 경로를 더함. 되돌리기 = judge.py 반영 전 백업 복원",
+  "verify": "결정 목록에 L11 행 1건 추가(반영 전 0 → 반영 뒤 1)",
+  "rollback": "L11 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T09:24:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T09:25:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0924"
+    },
+    {
+      "at": "2026-12-09T09:25:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T09:28:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T09:28:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 09:26 grep 결과: 결정 행 0 → 1, 'L1[12] P12' 행은 677 L11(audit.esign), 678 L12(이번 결정). doc_style.py 는 명령의 변수를 실행 hook 이 막아 실행하지 못함(판정 항목 아님) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T09-25-58_20261209092209SELF_claude_orch.log",
+      "sec": 42,
+      "costUsd": 0.5769878,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796775871589,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796775957654,
+  "aiEndMs": 1796776000157,
+  "verifyJudge": {
+    "at": "2026-12-09T09:26:42+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0924",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796776082253,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'G8 라벨·메시지 코드 2행 해소 방식' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 0 → 반영 뒤 1(678줄, 2026-12-09 09:26:26). 행 번호는 L12. L11 은 반영 전부터 audit.esign 결정(677줄)이 쓰고 있어 반영 전 'L11 행' 수는 0이 아닌 1이었음. 번호가 겹치지 않도록 다음 빈 번호로 적음"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "2026-12-09 09:26 grep 결과: 결정 행 0 → 1, 'L1[12] P12' 행은 677 L11(audit.esign), 678 L12(이번 결정). doc_style.py 는 명령의 변수를 실행 hook 이 막아 실행하지 못함(판정 항목 아님)",
+    "note": "개선안의 L11 번호는 이미 audit.esign 결정(20261209060258_SELF, 20261209080103_SELF)이 쓰고 있어 L12로 적음. 관련 개선안 20261209082421_SELF 는 pending 상태이고 judge.py 에 VIBE_PROJECT 를 읽는 줄은 0건이라 반영 전으로 적음"
+  },
+  "snap": "prop_20261209092209_SELF"
+}

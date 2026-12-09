@@ -7,6 +7,7 @@
 //   validate(step, input, ctx) = { ok, skipped, errors:[{ field, code:'empty'|'format', msg }], derived }
 //     ctx.kind 로 단계 2 종류별 필수 입력과 건너뜀을 정함. 유지보수 빌드 도구 위치가 비면 소스 관리 방식 = 가이드만(derived.srcMode, 3.10.2 317줄)
 //   generative 입력 8종 키는 GENERATIVE_INPUTS. 값 목록(규모 등급 등)은 ctx.scaleProfiles(tools/catalog/scale_profiles.json 내용)를 넘기면 그 값으로 검사
+//   domainModules(domain, opt), domainChoices(profiles, packsDir) = 업무 분야, 모듈 선택지를 도메인 팩에서 읽음(개선안 20261208230530_SELF)
 'use strict';
 
 const KINDS = ['conversion', 'greenfield', 'generative', 'maintenance'];
@@ -296,6 +297,52 @@ function inheritPreview(packs, kind, opt) {
     tokensNoPack, files: { base: inherited.base.map(x => x.file), baseTpl: inherited.baseTpl.map(x => x.file), pack: inherited.pack.map(x => x.file) }, inherit };
 }
 
+// 2026-12-09 개선안 20261208230530_SELF: 2번 업무 분야, 모듈 선택지 = 도메인 팩(<packsDir>/domain/<팩>/modules.csv)
+//   업무 분야 값 → 팩 폴더 = 값 전체 소문자, 없으면 앞 영문 낱말 소문자('ERP(영업·구매·재고·회계)' → erp, 'HR·급여' → hr)
+//   modules.csv 열 module_id, module_name, screen_key, include_S~include_E(필수, 선택, 제외). 행 = 화면, 모듈 = module_id 묶음
+//   모듈 등급 기본 포함 = 그 등급에서 '필수' 화면이 1개 이상
+const GRADES = ['S', 'M', 'L', 'E'];
+function domainPackName(domain, packsDir) {
+  const fs = require('fs'); const path = require('path');
+  const d = String(domain == null ? '' : domain).trim(); if (!d) return null;
+  const head = (d.match(/^[A-Za-z][A-Za-z0-9_-]*/) || [''])[0];
+  for (const n of [...new Set([d.toLowerCase(), head.toLowerCase()])].filter(Boolean)) {
+    if (/^[a-z0-9_-]+$/.test(n) && fs.existsSync(path.join(packsDir, 'domain', n, 'modules.csv'))) return n;
+  }
+  return null;
+}
+function domainModules(domain, opt) {
+  const fs = require('fs'); const path = require('path');
+  const o = opt || {}; const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
+  const pack = domainPackName(domain, packsDir);
+  if (!pack) return { ok: false, domain: String(domain || ''), pack: null, file: '', rows: 0, modules: [], errors: [`도메인 팩 없음: ${domain || '(업무 분야 입력 없음)'}`] };
+  const file = path.join(packsDir, 'domain', pack, 'modules.csv');
+  let rows;
+  try { rows = parseCsv(fs.readFileSync(file, 'utf8')); } catch (e) { return { ok: false, domain: String(domain), pack, file, rows: 0, modules: [], errors: [`modules.csv 읽기 오류 ${e.message}`] }; }
+  const by = new Map();
+  for (const r of rows) {
+    const id = String(r.module_id || '').trim(); if (!id) continue;
+    if (!by.has(id)) by.set(id, { id, name: String(r.module_name || '').trim() || id, screens: 0, grade: Object.fromEntries(GRADES.map(g => [g, { 필수: 0, 선택: 0, 제외: 0 }])) });
+    const m = by.get(id); m.screens++;
+    for (const g of GRADES) { const v = String(r[`include_${g}`] || '').trim(); if (m.grade[g][v] !== undefined) m.grade[g][v]++; }
+  }
+  const modules = [...by.values()].map(m => Object.assign(m, { defaultIn: GRADES.filter(g => m.grade[g].필수 > 0) }));
+  return { ok: true, domain: String(domain), pack, file, rows: rows.length, modules, errors: [] };
+}
+// 업무 분야 목록 = scale_profiles 의 domain 값 + 도메인 팩 폴더(목록에 없는 팩). 값마다 팩 유무
+function domainChoices(profiles, packsDir) {
+  const fs = require('fs'); const path = require('path');
+  const pd = packsDir || path.join(__dirname, '..', 'packs');
+  const inp = profiles && Array.isArray(profiles.inputs) ? profiles.inputs.find(i => i && i.key === 'domain') : null;
+  const vals = inp && Array.isArray(inp.values) ? inp.values.filter(v => typeof v === 'string' && v) : [];
+  let folders = [];
+  try { folders = fs.readdirSync(path.join(pd, 'domain'), { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('_') && fs.existsSync(path.join(pd, 'domain', e.name, 'modules.csv'))).map(e => e.name).sort(); } catch { }
+  const out = vals.map(v => ({ value: v, pack: domainPackName(v, pd) }));
+  const used = new Set(out.map(x => x.pack).filter(Boolean));
+  folders.filter(f => !used.has(f)).forEach(f => out.push({ value: f.toUpperCase(), pack: f }));
+  return out;
+}
+
 // 미리보기 결과의 inherit 를 project.json 에 적음. 다른 키는 그대로 둠
 function writeInherit(projectFile, preview) {
   const fs = require('fs');
@@ -305,4 +352,4 @@ function writeInherit(projectFile, preview) {
   return pj;
 }
 
-module.exports = { KINDS, KIND_LABEL, STEPS, GENERATIVE_INPUTS, SRC_MODES, SRC_MODE_LABEL, DEV_MODES, WORK_MODES, ASIS_PACKS, PACK_TOKENS, steps, validate, hasAsis, scanAsis, parseCsv, inheritPreview, writeInherit };
+module.exports = { KINDS, KIND_LABEL, STEPS, GENERATIVE_INPUTS, SRC_MODES, SRC_MODE_LABEL, DEV_MODES, WORK_MODES, ASIS_PACKS, PACK_TOKENS, steps, validate, hasAsis, scanAsis, parseCsv, inheritPreview, writeInherit, domainPackName, domainModules, domainChoices };

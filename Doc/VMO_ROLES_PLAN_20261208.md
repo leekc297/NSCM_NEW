@@ -17,10 +17,10 @@
 
 | 역할 키 | 이름 | 맡는 일 | 쓰기 범위(작업 모드 따름) | 시작 스킬 |
 |---|---|---|---|---|
-| consultant | 컨설턴트 | VMO 전체 역할과 그림, 컨셉, 방향 컨설팅. 솔루션 문서(소개 자료, 매뉴얼, 플랜 문서) 작성. 다른 역할에 과제 배정 | Doc/, .vibe/orch/roles/ | writing-plans, baoyu-diagram, drawio, anthropic-skills:docx, anthropic-skills:pptx |
+| consultant | 컨설턴트 | VMO 전체 역할과 그림, 컨셉, 방향 컨설팅. 솔루션 문서(소개 자료, 매뉴얼, 플랜 문서) 작성. 다른 역할에 과제 배정 | Doc/VMO_ROLES/, Doc/ | writing-plans, baoyu-diagram, drawio, anthropic-skills:docx, anthropic-skills:pptx |
 | dba | DBA | DB 개선, 튜닝, 보완. 실행 계획, 인덱스, 통계, 잠금. 사내 ZIOUI1 적용, 클라우드 패키지 작성 | Doc/_analysis/, DB 객체(사내 상시 승인), 클라우드 .sql | db, systematic-debugging |
-| solution | Solution 엔지니어 | BE, FE 프레임워크 설계, 보완, 관리(foundation, shared, BaseService, 공통 규약) | nscm-fe/src/foundation·shared, nscm-be 공통(UI/DB MODE 만 수정, DB MODE = 가이드) | java-springboot, vercel-react-best-practices |
-| fe | FE 엔지니어 | 화면 상세 개발, 보완 | nscm-fe/src/features(UI/DB MODE 만 수정, DB MODE = 가이드) | vercel-react-best-practices, frontend-design, webapp-testing |
+| solution | Solution 엔지니어 | BE, FE 프레임워크 설계, 보완, 관리(foundation, shared, BaseService, 공통 규약) | nscm-fe/packages/foundation/, nscm-fe/packages/shared/, nscm-be/(UI/DB MODE 만 수정, DB MODE = 가이드) | java-springboot, vercel-react-best-practices |
+| fe | FE 엔지니어 | 화면 상세 개발, 보완 | nscm-fe/features/, nscm-fe/apps/web/(UI/DB MODE 만 수정, DB MODE = 가이드) | vercel-react-best-practices, frontend-design, webapp-testing |
 | dbeng | DB 엔지니어 | DB 배치 작업(스케줄러 JOB, 배치 PKG) 개발, 보완 | DB 객체, 배치 SQL | db |
 
 - 기존 감시, 사건 조치, 자가진단, 개선안 반영, BATCH JOB 은 바꾸지 않음. 역할 작업은 같은 runClaude 를 쓰되 에이전트 자리(busy)를 잡지 않음.
@@ -38,7 +38,7 @@
 | R6 | 스킬 축적 | 역할별 skills.json(이름, 출처, 설치 시각, 사용 횟수, 마지막 사용, 쓴 작업). 작업 끝 회고에서 부족했던 지식 → 스킬 후보. find-skills(npx skills find)로 검색. 프로젝트 지식은 역할 스킬 파일로 직접 작성(.claude/skills/role-<역할>-<주제>/SKILL.md) | orch-roles.js, orch-skills.js(새 파일) |
 | R7 | git 스킬 받기 | 허용 출처(orch.roleSkillSources, 기본 anthropics/skills, vercel-labs/agent-skills, dotnet/skills, oracle 공식 저장소)는 자동 설치. 그 밖 출처는 VMO 승인 팝업 1회. 설치 전 SKILL.md, 스크립트 파일 목록을 원장에 남김 | orch-skills.js |
 | R8 | 작업 발굴 | 사건, 개선안, 자가진단 결과를 역할에 배정(대상 경로, 규칙, 낱말 기준). 컨설턴트 정기 검토 결과의 과제를 역할 큐에 넣음. 감시와 사건 조치는 종전대로 에이전트가 함 | orch-roles.js, orch-consult.js |
-| R9 | 역할 창 | VMO 새 탭 '역할'. 역할 카드 5개: 담당자 수(＋, －), 진행 중, 대기, 완료, BATCH 이관 건수, 누적 스킬, 최근 작업 10건(로그 열기). 작업 넣기 입력칸(역할 고르기). ORBIT 모드 객체 '역할' 추가 | orchestra.js, orch-orbit.js, workbench.js(메시지) |
+| R9 | 역할 창 | VMO 새 탭 '역할'. 역할 카드 5개: 담당자 수(＋, －), 진행 중, 대기, 완료, BATCH 이관 건수, 누적 스킬, 최근 작업 10건(로그 열기). 작업 넣기 입력칸(역할 고르기). PULSE 보기 객체 '역할' 추가(파일 이름 orch-orbit.js 는 유지) | orchestra.js, orch-orbit.js, workbench.js(메시지) |
 | R10 | 시험, 문서 | 단위 시험(가짜 runClaude), 전체 시험, 사전(dict) 항목, CHANGELOG, 메모리 | test/t_orch_roles.js 외 |
 
 ## 3. 결정 항목(12-08 회신: D1 = 전부 멈춤, D2 = DB 배치 프로그램. 나머지 권장안)
@@ -50,7 +50,7 @@
 | D3 | git 스킬 설치 | 허용 출처 자동, 그 밖은 승인 팝업 | 전부 승인 팝업 |
 | D4 | 담당자 수 기본값 | 역할마다 1, 전체 상한 4. 역할 창에서 역할마다 최대 4까지 늘림 | 역할마다 2 |
 | D5 | 작업 모드 | FE, Solution 엔지니어는 DB MODE 에서 가이드만 씀(check-work-mode 와 같음) | 없음 |
-| D6 | 컨설턴트 문서 위치 | Doc/VMO_ROLES/consultant/ | Doc/ 바로 아래 |
+| D6 | 컨설턴트 문서 위치 | 확정: Doc/VMO_ROLES/, Doc/(orch-roles.js:18 write 값) | Doc/VMO_ROLES/consultant/(코드에 없음) |
 
 ## 4. 진행 순서와 확인 방법
 
@@ -71,3 +71,22 @@
 - 스스로 점검: 역할마다 240분에 1번 읽기 전용 점검 → 찾은 문제 3건 이하를 자기 큐에 넣고 종전 분류, 수행, BATCH JOB 이관으로 해결. 같은 문제 7일 안 다시 안 넣음.
 - Role 추가: Security Specialist, PM(여러 Role 에 걸친 작업을 나눔). Role 탭 = Role 마다 세로 줄.
 - 미확인: 실제 Claude 점검 실행(주간 한도 95%, 10:08 기록), 다시 로드 뒤 화면.
+
+## 7. 현재 정의(orch-roles.js 기준, 2026-12-08 23:01 소스 확인)
+
+- 근거: tools/VibeManager/orch-roles.js:16~36 ROLES 8개. 1절 표는 처음 플랜 5개이고 Role 정의는 이 절을 따름.
+- 3D 보기 이름은 PULSE(tools/VibeManager/BRAND.md:31). 예전 이름은 쓰지 않음.
+
+| 순서 | 키 | 이름 | 쓰기 폴더 | 스킬 | 코드 줄 |
+|---|---|---|---|---|---|
+| 1 | consultant | 컨설턴트 | Doc/VMO_ROLES/, Doc/ | writing-plans, baoyu-diagram, drawio | 17~18 |
+| 2 | pm | PM | Doc/VMO_ROLES/pm/ | writing-plans | 20~21 |
+| 3 | dba | DBA | _apply_corporate/, Doc/_analysis/, Doc/PERF_점검/, Doc/VMO_ROLES/dba/ | db, systematic-debugging | 22~23 |
+| 4 | dbeng | DB 엔지니어 | _apply_corporate/, Doc/_batch/, Doc/VMO_ROLES/dbeng/ | db | 24~25 |
+| 5 | security | 보안전문가 | Doc/VMO_ROLES/security/ | security-review, systematic-debugging | 27~28 |
+| 6 | solution | Solution 엔지니어 | nscm-fe/packages/foundation/, nscm-fe/packages/shared/, nscm-be/, Doc/VMO_ROLES/solution/ | java-springboot, vercel-react-best-practices | 29~30 |
+| 7 | fe | FE 엔지니어 | nscm-fe/features/, nscm-fe/apps/web/, Doc/VMO_ROLES/fe/ | vercel-react-best-practices, frontend-design, webapp-testing | 31~32 |
+| 8 | 4gl | 4GL 엔지니어 | GSCM/_asis_local/, GSCM/tools/AsisLocal/, GSCM/_build_logs/, Doc/VMO_ROLES/4gl/ | winforms-expert, csharp-expert, systematic-debugging | 34~35 |
+
+- 1절 표에서 바뀐 값: 컨설턴트 스킬에서 anthropic-skills:docx, anthropic-skills:pptx 빠짐. DBA, DB 엔지니어 쓰기 폴더는 위 표 값임.
+- 넘긴 과제(Solution 엔지니어): orch-roles.js:16 순서 주석에 pm, 4gl 이 없음. 코드 배열 순서는 consultant, pm, dba, dbeng, security, solution, fe, 4gl 임.

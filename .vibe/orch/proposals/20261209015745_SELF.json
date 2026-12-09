@@ -1,0 +1,29 @@
+{
+  "id": "20261209015745_SELF",
+  "at": "2026-12-09T01:57:45+09:00",
+  "ms": 1796749065921,
+  "source": "self",
+  "status": "pending",
+  "sig": "결재 l 등급 헤더 승인 칸 appr_stat 포함 여부 확인",
+  "title": "결재 L 등급 헤더 승인 칸(APPR_STAT) 포함 여부 확인",
+  "evidence": "scale_profiles.json approval.gen.L 에 inherits 없음, columns = APPR_DOC_ID 만. M = APPR_STAT, APPR_USER_ID, APPR_DTTM",
+  "targets": [
+    "tools/catalog/scale_profiles.json"
+  ],
+  "before_after": "L 헤더 = APPR_DOC_ID 만 → 의도면 유지, 아니면 inherits M 추가",
+  "verify": "node -e 로 approval.gen.L.inherits 조회. 지금 값 = 없음. 반영 전 미측정(의도 미확인)",
+  "rollback": "scale_profiles.json 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230521_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

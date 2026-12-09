@@ -1,6 +1,9 @@
 export const MENU_ID = 'DMF0053' as const;
 export type MENU_ID = typeof MENU_ID;
 
+// titleSet(SCM_MST_TITLESET_USER) 저장 시트명 — PKG_DMF0053 BODY L18·L310 실측 (SHEET_NAME 원문).
+export const TITLESET_SHEET = 'CUST Fcst Waterfall';
+
 /**
  * DMF0053 Customer FCST Waterfall — 읽기 전용 Waterfall 조회 리포트 (신규 생성 2026-08-27).
  * 정본 분석: Doc/화면분석서/DMF0053_CustFcstWaterfall_{주요이벤트_상세분석,제약매트릭스_상세,Cascade_Filter_전수}.md

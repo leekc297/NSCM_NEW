@@ -22,8 +22,11 @@ import {
   BUCKET_TYPE,
   GRID_CASCADE_CLEAR,
   MAIN_COLUMNS,
+  MENU_ID,
   MSG,
   SHEETS,
+  TITLESET_COLUMN_TYPE,
+  TITLESET_SHEET,
 } from '../sales-future-price.constants';
 import type { FuturePriceRow } from '../sales-future-price.types';
 import styles from '../SalesFuturePrice.module.scss';
@@ -1320,6 +1323,13 @@ export const SalesFuturePriceGrid = ({
       allowMerging={AllowMerging.All}
       // ⭐ 헤더 높이 — wrapper prop 미사용. 위 단일 useEffect(hook #93 P-B)가 전담
       //   (정적 48 잔여까지 정규화 필요 → prop 의 defaultSize 단독으로는 불가, height 조작 일원화).
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        sheetName: TITLESET_SHEET,
+        columnType: TITLESET_COLUMN_TYPE,
+        divisionId,
+      }}
     />
     // </div>
   );

@@ -1,0 +1,31 @@
+{
+  "id": "20261209075234_REVIEW",
+  "at": "2026-12-09T07:52:34+09:00",
+  "ms": 1796770354325,
+  "source": "review",
+  "status": "pending",
+  "sig": "digest|claude.unfinished|hostreplaced",
+  "title": "끝 기록 없는 Claude 실행 중 주인 VM 이 다시 켜져 끊긴 것을 '다시 로드로 끊긴 실행'으로 셈",
+  "evidence": "집계 claude.unfinished 6, cutByReload 17. unfinishedRows 의 pid 35332, 25592, 28184, 5296 은 activations.jsonl 에서 각각 12-02 13:29, 12-03 18:57, 12-05 09:47, 12-08 16:57 시작한 VM 이고 그 뒤 다른 PID activation 이 있음. events.jsonl 기준 pid 35332 마지막 기록 12-02 15:32 claude.start, 28184 마지막 12-05 10:16 claude.start. orch-improve.js:221 cCutRun 은 run.cut 기록(EK.cutMatchStart)만 맞추고, VMO 쪽(source orch) Claude 는 run.cut 을 남기지 않아 unfinishedRows 에 남음",
+  "targets": [
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "claude.start 짝이 없고 pid 가 지금 살아 있지 않으며 같은 pid 뒤에 다른 pid activation(activations.jsonl) 이 있으면 unfinished 로 셈 → cutByReload 에 더하고 unfinishedRows 에서 뺌(cutRows 에 by 'VM 다시 켜짐' 표시). 주인 pid 가 살아 있거나 뒤 activation 이 없는 것만 unfinished",
+  "verify": "node -e \"const d=require('./tools/VibeManager/orch-improve').digest(7);console.log(d.claude.unfinished,d.claude.cutByReload)\" 반영 전 6, 17(집계 07:49 값) → 반영 뒤 기대 0, 23(같은 기간이면). test/t_*.js 에 '주인 pid 다음 activation 있음 → cut' 표본과 '주인 pid 살아 있음 → unfinished' 표본 2개 추가",
+  "rollback": "orch-improve.js 를 .bak 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 분류 결함 1건. 6건 모두 주인 PID 다음에 새 activation 이 있는 같은 유형",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

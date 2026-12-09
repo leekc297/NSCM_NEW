@@ -1,0 +1,115 @@
+{
+  "id": "20261209033114_SELF",
+  "at": "2026-12-09T03:31:14+09:00",
+  "ms": 1796754674011,
+  "source": "self",
+  "status": "applied",
+  "sig": "s l 결과 db 권한 화면 차이 대 n.n 표 대조표 생성 불일치 별도 rn",
+  "title": "S, L 결과 DB·권한·화면 차이 대 3.9.4 표 대조표와 TO-BE 제안 차이(대조표 생성까지, 불일치 해소는 별도 안)",
+  "evidence": "repair_20261208230535_SELF.json result.verify_items n1, verify_result 03:25:58 출력. 완료 조건 '두 프로젝트의 DB·권한·화면 차이가 3.9.4 표와 맞음' 을 판정할 대조표가 없음. 대조 결과 불일치 4건(interface, screen, perf, test)은 생성기, 팩 결함이라 heldFollowups 6건으로 따로 등록됨 (반영 실패한 20261208230535_SELF 를 고친 안 · 원인 반영 결과 verify_items n1(2026-12-09 03:25:58) 'python -u Doc/vm_multi_project/p12/scale_compare.py' exit 1, '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)', '제안 차이 24건', 자기 시험 S1~S7 PASS. 검증 기대 '불일치 0' 은 대상 밖 생성기(g4_db.js, g8_test.js, g3b_tobe.js)와 MES 팩(modules.csv, ui_patterns/query_grid.json, entities.csv) 상태에 걸린 절대값이라 대상 2개 파일만 고치는 이 안으로는 맞출 수 없음. 불일치 4건 원인은 반영 세션이 followups 6건으로 따로 적음. 되돌림 뒤 Doc/vm_multi_project/p12 에 scale_compare.* 없음(ls 확인).)",
+  "targets": [
+    "Doc/vm_multi_project/p12/scale_compare.py",
+    "Doc/vm_multi_project/p12/scale_compare.json"
+  ],
+  "before_after": "대조표 없음 → 3.9.4 항목 10종(조직 키 칸, 권한 테이블, 결재, 감사, 다국어, 번호 체계, 인터페이스, 화면 패턴, 인덱스, 시험)마다 기능 점검별 S 기대, L 기대, S 실제, L 실제, 일치, 근거 문구(why) 칸과 S, L TO-BE 권장안, 필요 기능 충족표 차이. 실제 값은 생성 모듈을 파일 쓰기 없이 불러 만들고 디스크 산출물이 있는 단계는 산출물과 대조. 불일치는 mismatches 목록과 원인 파일로 남기고 종료 코드 0, --strict 일 때만 불일치 있으면 1",
+  "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py --selftest: 반영 전 파일 없음 → 반영 뒤 ALL PASS. python -u Doc/vm_multi_project/p12/scale_compare.py: 반영 전 scale_compare.json 없음 → 반영 뒤 exit 0, json items 10개, 항목마다 S·L 기대·실제·why 빈 칸 0, mismatches 항목마다 원인 파일 1개 이상, proposal_diff 1건 이상. 불일치 건수는 대상 밖 생성기 상태에 걸려 기대값으로 쓰지 않음(직전 측정 03:25:58 불일치 4, 제안 차이 24)",
+  "rollback": "Doc/vm_multi_project/p12/scale_compare.py, scale_compare.json 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T03:34:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T03:36:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0334"
+    },
+    {
+      "at": "2026-12-09T03:36:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T03:47:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T03:47:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: Doc/vm_multi_project/p12 에 scale_compare.* 없음(ls, 03:3x). 반영 뒤: 03:44:34 --selftest ALL PASS(S1~S8) · 03:44:36 본 실행 exit 0, 항목 10, 일치 6, 불일치 4(interface, screen, perf, test), 점검 38개 중 불일치 9(if.excel S, if.file L, if.api L, scr.md S, scr.composite S, scr.personal L, perf.retention L, test.auth  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-09T03-36-35_20261209033114SELF_claude_orch.log",
+      "sec": 525,
+      "costUsd": 2.5121770000000003,
+      "files": [
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_compare.py"
+      ]
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p12/scale_compare.py",
+    "Doc/vm_multi_project/p12/scale_compare.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261208230535_SELF",
+  "repairRoot": "20261208230535_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796754890149,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796754993834,
+  "aiEndMs": 1796755519844,
+  "verifyJudge": {
+    "at": "2026-12-09T03:45:25+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0334",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796755623812,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py --selftest (2026-12-09 03:44:34) 출력 'PASS S1 기대표 항목 10종 ...' ~ 'PASS S8 --strict 일 때만 불일치로 종료 코드 1', 'ALL PASS'. 반영 전 파일 없음 → 반영 뒤 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py (2026-12-09 03:44:36) exit 0, '3.9.4 항목 10개 · 일치 6 · 불일치 4 (interface, screen, perf, test)', '기능 점검 38개 · 불일치 9 · 빈 칸 0', '산출물 대조 차이 0건(S 대조 2개, L 대조 5개) · TO-BE 제안 차이 19건 · 0.2초'. json 검사 python -c: items 10, empty 0, mismatches 9 no_cause 0, proposal_diff 19. 반영 전 json 없음 → 반영 뒤 기대 조건 충족"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/scale_compare.py",
+      "Doc/vm_multi_project/p12/scale_compare.json"
+    ],
+    "verify_result": "반영 전: Doc/vm_multi_project/p12 에 scale_compare.* 없음(ls, 03:3x). 반영 뒤: 03:44:34 --selftest ALL PASS(S1~S8) · 03:44:36 본 실행 exit 0, 항목 10, 일치 6, 불일치 4(interface, screen, perf, test), 점검 38개 중 불일치 9(if.excel S, if.file L, if.api L, scr.md S, scr.composite S, scr.personal L, perf.retention L, test.auth L, test.bulk L), 빈 칸 0, 원인 파일 없는 불일치 0, 제안 차이 19, 산출물 대조 차이 0",
+    "note": "되돌린 이전 스크립트는 스냅샷(.vibe/orch/snap/prop_20261208230535_SELF)에 남지 않아 새로 작성함. 실제 값은 생성 모듈을 node 보조 코드(표준 입력 실행)로 파일 쓰기 없이 불러 만들고, G1 답은 %TEMP%/vm_p12_mes_s, vm_p12_mes_l 의 vibe/project.json(G1 collect)에서 읽음. 폴더가 없으면 flow_test.py GEN_FILL 과 같은 값을 씀. 디스크 산출물(scope.csv, model.json, db_design.json, auth_design.json, tobe_proposal.json)이 있는 단계는 이름 목록을 대조함. G8 시험 종류는 g8_test.js 에 kindsFor 가 생기면 그 값을 쓰고, 없으면 STEPS 기준 CRUD 만으로 판정함. 불일치 9개 점검의 원인 파일은 대상 밖(g4_db.js, g3b_tobe.js, g8_test.js, MES 팩 modules.csv, ui_patterns/query_grid.json, plan_edit.json, scale_profiles.json)이고 직전 안의 followups 6건과 원인·대상이 같아 새 followups 를 올리지 않음. 제안 차이 24 → 19 는 차이 항목 분류 방식이 이전 스크립트와 달라서이고 기대값이 아님(v3). 실행 hook 차단 없음. 다른 작업이 고치는 .claude/hooks/attach-context.ps1 은 건드리지 않음"
+  },
+  "snap": "prop_20261209033114_SELF"
+}

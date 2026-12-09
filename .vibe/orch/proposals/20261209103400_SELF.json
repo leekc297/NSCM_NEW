@@ -1,0 +1,27 @@
+{
+  "id": "20261209103400_SELF",
+  "at": "2026-12-09T10:34:00+09:00",
+  "ms": 1796780040745,
+  "source": "self",
+  "status": "pending",
+  "sig": "설정 메뉴 파일 안 경로 조사 steps.json quick.json package.json harness.json env.json ene.config.json tobefacts.json dbconn.json",
+  "title": "설정·메뉴 파일 안 경로 조사(steps.json, quick.json, package.json, harness.json, env.json, e2e.config.json, tobefacts.json, dbconn.json)",
+  "evidence": "steps.json 5곳, harness.json 13곳, e2e.config.json 6곳, tobefacts.json 5곳, env.json 3곳, dbconn.json 2곳 C:\\Projects\\NSCM 절대 경로(12-09 grep)",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs_config.csv (신규)"
+  ],
+  "before_after": "없음 → 설정 키, 현재 값, 이동 뒤 값(CORE 경로 또는 프로젝트 경로), 프로젝트 값이면 project.json 으로 옮길지 표시",
+  "verify": "refs_config.csv 행 수 = 대상 8파일의 경로 값 수. 반영 전 미측정",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

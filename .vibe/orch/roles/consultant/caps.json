@@ -1,0 +1,30 @@
+{
+ "items": [
+  {
+   "topic": "consult-followup",
+   "name": "지난 컨설팅 보고서 할 일 반영 상태 대조 도구",
+   "files": [
+    "tools/Role/consultant/consult_followup.js",
+    "tools/Role/consultant/skills/role-consultant-consult-followup/SKILL.md",
+    ".claude/skills/role-consultant-consult-followup/SKILL.md",
+    ".claude/skills/role-consultant-doc-drift/SKILL.md"
+   ],
+   "task": "RT20261209_030245_consultant_11",
+   "at": "2026-12-09 03:06:16",
+   "use": "consult_followup.js 로 컨설팅 보고서 10개(합계 9)의 개선안 50건을 대조함: applied 43, superseded 7, 파일 없음 0, open 목록 0. 로드맵 76행 중 id 없는 행 46행(확인 필요 12). selftest PASS, last.md 5건 applied 4·superseded 1 일치, 실행 0.04초. 쓰는 법: node tools/Role/consultant/consult_followup.js [--root 저장소] [--out 폴더] [--date YYYYMMDD], 자기 시험은 "
+  },
+  {
+   "topic": "noop-apply",
+   "name": "반영했지만 바뀐 파일이 없는 기록과 먼저 고친 같은 원인 안 대조 도구",
+   "files": [
+    "tools/Role/consultant/noop_apply.js",
+    "tools/Role/consultant/test_noop_apply.js",
+    "tools/Role/consultant/skills/role-consultant-noop-apply/SKILL.md",
+    ".claude/skills/role-consultant-noop-apply/SKILL.md"
+   ],
+   "task": "RT20261209_070239_consultant_40",
+   "at": "2026-12-09 07:05:26",
+   "use": "noop_apply.js 작성. 바뀐 파일 0건 반영과 같은 대상 파일을 먼저 고친 안을 짝지음. 오늘 기록에서 20261209012340_SELF, 20261209013439_SELF 가 20261209053332_SELF 짝(8.56분, 12.74분, 되돌리기 줄 빈칸)으로 나옴. 시험 4건, selftest 3건, node --check 통과. 쓰는 법: node tools/Role/consultant/noop_apply.js --date YYYYMMDD [--all] [--out 파일] [--root 폴더], 자기 시험 --"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07 10:09:00",
+ "at": "2026-12-09 07:20:26",
  "area": {
   "area": "GENCAND",
   "name": "생성기 추가와 속도 개선",
@@ -12,16 +12,16 @@
   "since": "2026-11-30 11:08",
   "kinds": ""
  },
- "scanAt": "2026-12-07 10:08:11",
+ "scanAt": "2026-12-09 07:14:35",
  "totals": {
-  "G1": 18,
-  "G2": 7,
-  "G3": 18
+  "G1": 15,
+  "G2": 5,
+  "G3": 25
  },
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 989,
-  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 8,
-  "VMO 작업 횟수 3회 미만": 4
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 947,
+  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 5,
+  "VMO 작업 횟수 3회 미만": 12
  },
  "items": [
   {
@@ -95,33 +95,128 @@
    "last": "2026-12-04 14:26"
   },
   {
-   "key": "G1|LOOKUP+에서+PR_DM_DNM_SALES_RESULT_IF+LOOKUP_TYPE+으로+데이터+조회+안되는데",
-   "what": "요청 작업: LOOKUP UI 에서 PR_DM_DNM_SALES_RESULT_IF 이 LOOKUP_TYPE 으로는 데이터가 조회가 안되는데, 어디에 데이터가 있다는 건가요?",
+   "key": "G1|차이분석+문서+작성+DOC+아래+언급된+부분+이외",
+   "what": "요청 작업: as-is vs to-be 차이분석 문서 작성해주세요. 문서는 doc 문서로 작성 요청 합니다. 아래의 언급된 부분 이외에도 to-be 사용에 도움이 될 내용들 ",
    "kind": "G1",
    "count": 1,
    "runs": 1,
-   "sec_avg": 285,
-   "sec_total": 285,
-   "screens": [
-    "DMF0082"
-   ],
+   "sec_avg": 2081,
+   "sec_total": 2081,
+   "screens": [],
    "tools": {
-    "Bash": 8
+    "Bash": 127,
+    "Skill": 1,
+    "TaskStop": 2,
+    "Grep": 8,
+    "Read": 34,
+    "PowerShell": 11,
+    "Write": 3,
+    "Edit": 4
    },
    "refs": [
-    ".vibe/logs/2026-11-23T10-09-58_claude_wb2.log"
+    ".vibe/logs/2026-12-08T16-59-37_claude_wb1.log",
+    ".vibe/logs/2026-12-08T17-22-31_claude_wb1.log",
+    ".vibe/logs/2026-12-08T17-45-06_claude_wb1.log",
+    ".vibe/logs/2026-12-08T23-11-14_claude_wb1.log"
+   ],
+   "samples": [
+    "Write build_doc.js",
+    "즉석 python 74회"
+   ],
+   "last": "2026-12-08 17:17"
+  },
+  {
+   "key": "G1|사용시+새창+열거나+기본적+모델+OPUS+최상위+사용하도록",
+   "what": "요청 작업: vm 사용시 새창을 열거나 할 때, 기본적으로 모델은 Opus의 최상위 모델을 사용하도록 해주세요. 하지만 플랜을 수립할 때는 일시적으로 플랜 수립시만 Fable",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1890,
+   "sec_total": 1890,
+   "screens": [],
+   "tools": {
+    "Grep": 2,
+    "Bash": 150,
+    "ToolSearch": 1,
+    "TaskStop": 2,
+    "Write": 10,
+    "Glob": 1,
+    "Read": 6,
+    "Edit": 7
+   },
+   "refs": [
+    ".vibe/logs/2026-12-08T08-04-55_claude_wb1.log",
+    ".vibe/logs/2026-12-08T08-48-44_claude_wb1.log",
+    ".vibe/logs/2026-12-08T09-04-05_claude_wb1.log",
+    ".vibe/logs/2026-12-08T09-41-54_claude_wb1.log"
+   ],
+   "samples": [
+    "Write t_orch_batch_closeidle.js",
+    "Write ls_patch.py",
+    "Write wb_patch.py",
+    "Write oc_patch.py",
+    "Write t_longsess_hold.js",
+    "Write ac_patch.py"
+   ],
+   "last": "2026-12-08 08:10"
+  },
+  {
+   "key": "G1|자가진단+이상+돌고+실제+무슨+진행하고+있나요",
+   "what": "요청 작업: 현재의 자가진단이 20분 이상 돌고 있습니다. 실제 무슨 작업을 진행하고 있나요?",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1370,
+   "sec_total": 1370,
+   "screens": [],
+   "tools": {
+    "Bash": 99,
+    "Read": 12,
+    "Edit": 9,
+    "Write": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-08T12-58-50_claude_wb1.log",
+    ".vibe/logs/2026-12-08T14-52-12_claude_wb1.log",
+    ".vibe/logs/2026-12-08T14-59-32_claude_wb1.log",
+    ".vibe/logs/2026-12-08T15-07-38_claude_wb1.log"
+   ],
+   "samples": [
+    "Write t_orbit_board_cover.js",
+    "즉석 python 26회"
+   ],
+   "last": "2026-12-08 15:05"
+  },
+  {
+   "key": "G1|세션+지우기+같이+진행되도록",
+   "what": "요청 작업: 새 세션 진행 시 지우기도 같이 진행되도록 해주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 130,
+   "sec_total": 130,
+   "screens": [],
+   "tools": {
+    "Bash": 9,
+    "Grep": 1,
+    "Read": 4,
+    "Edit": 6
+   },
+   "refs": [
+    ".vibe/logs/2026-12-08T15-21-59_claude_wb1.log",
+    ".vibe/logs/2026-12-08T15-24-04_claude_wb1.log"
    ],
    "samples": [],
-   "last": "2026-11-23 10:14"
+   "last": "2026-12-08 15:23"
   },
   {
    "key": "G3|BATCH JOB",
    "what": "VMO AI 작업: BATCH JOB",
    "kind": "G3",
    "count": 10,
-   "runs": 15,
-   "sec_avg": 308,
-   "sec_total": 4617,
+   "runs": 16,
+   "sec_avg": 306,
+   "sec_total": 4897,
    "screens": [],
    "tools": {
     "Bash": 136,
@@ -143,59 +238,42 @@
     "즉석 python 43회",
     "Write rt.py"
    ],
-   "last": "2026-12-05 16:19"
+   "last": "2026-12-08 23:04"
   },
   {
-   "key": "G3|반영 실패",
-   "what": "VMO AI 작업: 반영 실패",
-   "kind": "G3",
-   "count": 10,
-   "runs": 11,
-   "sec_avg": 146,
-   "sec_total": 1601,
-   "screens": [],
-   "tools": {
-    "Bash": 26,
-    "Grep": 30,
-    "Read": 10,
-    "Glob": 5,
-    "PowerShell": 6
-   },
-   "refs": [
-    ".vibe/logs/2026-11-25T07-29-10_claude_orch.log",
-    ".vibe/logs/2026-11-25T08-04-26_claude_orch.log",
-    ".vibe/logs/2026-11-29T21-27-42_claude_orch.log",
-    ".vibe/logs/2026-11-29T21-30-31_claude_orch.log"
-   ],
-   "samples": [],
-   "last": "2026-12-04 14:39"
-  },
-  {
-   "key": "G3|요청 BATCH",
-   "what": "VMO AI 작업: 요청 BATCH",
+   "key": "G3|DB 엔지니어",
+   "what": "VMO AI 작업: DB 엔지니어",
    "kind": "G3",
    "count": 3,
-   "runs": 3,
-   "sec_avg": 175,
-   "sec_total": 524,
+   "runs": 5,
+   "sec_avg": 401,
+   "sec_total": 2006,
    "screens": [],
    "tools": {
-    "Bash": 33,
-    "Read": 5,
-    "Grep": 23,
-    "Write": 1,
-    "Glob": 1
+    "Glob": 5,
+    "Read": 11,
+    "Grep": 5,
+    "Write": 13,
+    "Bash": 48,
+    "Edit": 24,
+    "PowerShell": 1
    },
    "refs": [
-    ".vibe/logs/2026-11-30T11-27-15_claude_orch.log",
-    ".vibe/logs/2026-12-01T01-51-09_claude_orch.log",
-    ".vibe/logs/2026-12-04T12-34-16_claude_orch.log"
+    ".vibe/logs/2026-12-08T23-06-03_roleRT20261208230158dbeng8x_claude_orch.log",
+    ".vibe/logs/2026-12-08T23-04-26_roleRT20261208230158dbeng7x_claude_orch.log",
+    ".vibe/logs/2026-12-09T03-02-48_roleRT20261209030203dbeng1x_claude_orch.log",
+    ".vibe/logs/2026-12-09T03-10-50_roleRT20261209030203dbeng3x_claude_orch.log"
    ],
    "samples": [
-    "즉석 python 3회",
-    "Write pv_plan_grep.py"
+    "Write test_batch_log_runs.py",
+    "Write batch_orphan_check.py",
+    "Write test_batch_orphan_check.py",
+    "Write _tmp_bo_cols.py",
+    "Write _tmp_bo_sum.py",
+    "Write _tmp_bo_one.py",
+    "즉석 python 8회"
    ],
-   "last": "2026-12-04 12:37"
+   "last": "2026-12-09 07:03"
   }
  ]
 }

@@ -1,0 +1,36 @@
+{
+  "id": "20261209071744_SELF",
+  "at": "2026-12-09T07:17:44+09:00",
+  "ms": 1796768264346,
+  "source": "self",
+  "status": "pending",
+  "sig": "같은 문장의 다른 조건이 빠진 예외 행 n곳 보완 dmfn cell scpn 붙여넣은 칸 문구 sspn sum 칸 반복 dmfn chkcolor dmfn drpdatetime",
+  "title": "같은 문장의 다른 조건이 빠진 예외 행 5곳 보완(DMF0006 CELL, SCP0007 붙여넣은 칸 문구, SSP0023 SUM 칸 반복, DMF0003 chkColor, DMF0020 drpDateTime)",
+  "evidence": "입력 key 5개: L2|popItem…\"CELL\", L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\", L3|SSP0023 EditButton 근사 칸 범위, L2|chkColor.Checked == true, L2|drpDateTime.ValueN < …. 원문은 아래와 같음. DMF0006_CustomerModelMapping.cs:1080 CELL 분기는 PACK 분기(1085~1088)의 앞 조건이고 popItem 은 팝업에서 고른 품목(1061~1072)임. 예외 행 34 는 MODULE, PACK 만 덮음. SCP0007_BOD.cs:1201 Cells[iRow,iCol].Text 는 붙여넣은 칸 문구(1197~1199 e.CellRange)이고 예외 행 24 는 iCol == 조건만 덮음. SSP0023_ShipmentPlanElectrode.cs:2142~2151 j 반복은 cboPlanDate 칸에서 drpPeriod 칸까지이고 칸마다 머리글 2단 SUM 여부로 잠금을 바꿈. 예외 행 5 는 ColumnHeader 조건만 덮고 LOOP~ 범위는 덮지 않음. DMF0003_MktFcst.cs:2795 chkColor 분기 안 2808 은 끝 칸 iResultCol 을 평가할 재료가 없음(예외 행 25). 같은 모양의 예외 행 6 은 chkColor 를 같이 덮음. DMF0020_SalesFuturePrice.cs:1137 drpDateTime 분기 안 1151 은 끝 칸 W_sLastWeek 를 평가할 재료가 없음(예외 행 38). 다섯 곳 모두 문장 전체가 평가 불가이고 남은 조건 하나만 RAW 로 남음.",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "lockfacts_scan_ignore.csv 를 아래처럼 바꿈. 행 34 pattern (?:MODULE|PACK) → (?:MODULE|CELL|PACK), reason 에 cs:1080 추가. 행 24 pattern 끝에 |^siMain\\.ActiveSheet\\.Cells\\[iRow, iCol\\]\\.Text != \"\"$ 추가(칸 전체를 큰따옴표로 감싸고 안의 따옴표는 두 번 씀), reason 에 SCP0007_BOD.cs:1201 붙여넣은 칸 문구 추가. 행 25 pattern 끝에 |^chkColor\\.Checked == true$ 추가, reason 에 DMF0003_MktFcst.cs:2795 추가. 행 38 pattern 끝에 |^drpDateTime\\.Value1 < System\\.DateTime\\.Now\\.AddDays\\(-7\\)$ 추가, reason 에 DMF0020_SalesFuturePrice.cs:1137 추가. 새 행 1개 추가: SSP0023,EditButton:(?:2146|2150),^LOOP~ siMain\\.LockRange\\(i, j, i, j, (?:true|false)\\)$, reason '칸 j = 조회조건 cboPlanDate 칸 ~ drpPeriod 칸 반복, 칸마다 머리글 2단 \"SUM\" 여부로 잠금(SSP0023_ShipmentPlanElectrode.cs:2138~2151, 제목 SP 근거 725~779 = 예외 행 5) · 평가 재료 없음', decided_at 2026-12-09 07:16, by VMO 원문 확인. 반영 뒤 _checker_defects.md 에 새 T번호 행, _ENGINE_MASTER.md 에 '- HH:MM 추가:' 한 줄을 씀.",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py 를 돌려 입력 key 5개가 사라지는지 봄. 반영 전 = 2026-12-04 01:06 측정 L2 80, L3 24, 이 5개 key 의 count 합 7(2+2+2+1+1). 반영 뒤 기대 = L2 74, L3 22, 이 5개 key 없음, L5 0 유지(예외 행 일치 0건이 새로 생기지 않음). 지금 시점은 다시 재지 않음. python tools/Harness/verify/lockfacts_scan.py --selftest 는 PASS 유지.",
+  "rollback": "lockfacts_scan_ignore.csv 를 반영 전 백업으로 되돌림(행 5, 24, 25, 34, 38 원래 값, SSP0023 새 행 삭제)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

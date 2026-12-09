@@ -1,0 +1,93 @@
+{
+  "key": "master_detail",
+  "label": "마스터-디테일",
+  "row_status": "초안",
+  "screens": [
+    "MD_BOM",
+    "MD_ROUTING",
+    "WO_EDIT",
+    "PRD_LOT",
+    "INV_COUNT"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "master",
+      "kind": "grid",
+      "role": "마스터 그리드"
+    },
+    {
+      "id": "detail",
+      "kind": "grid",
+      "role": "디테일 그리드 또는 디테일 폼"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLANT_CD",
+      "label": "공장",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "M"
+    },
+    {
+      "id": "FROM_TO_DT",
+      "label": "기간",
+      "type": "date",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "ITEM_CD",
+      "label": "품목",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    }
+  ],
+  "grid": {
+    "source": "마스터 = 머리 엔터티, 디테일 = 하위 엔터티(rel_kind 1:N)",
+    "row_select": "마스터 단일, 디테일 다중",
+    "edit": "디테일 행 편집",
+    "link": "마스터 행 선택 때 디테일 조회"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "S"
+    },
+    {
+      "id": "new",
+      "label": "신규",
+      "min_grade": "S"
+    },
+    {
+      "id": "detail_add",
+      "label": "디테일 행 추가",
+      "min_grade": "S"
+    },
+    {
+      "id": "detail_delete",
+      "label": "디테일 행 삭제",
+      "min_grade": "S"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "S"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "M"
+    }
+  ],
+  "bundle": "mes_master_detail",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

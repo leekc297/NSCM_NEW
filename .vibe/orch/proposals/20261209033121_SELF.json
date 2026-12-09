@@ -1,0 +1,141 @@
+{
+  "id": "20261209033121_SELF",
+  "at": "2026-12-09T03:31:21+09:00",
+  "ms": 1796754681011,
+  "source": "self",
+  "status": "applied",
+  "sig": "등급 s 범위에 마스터 디테일 실적 입력 복합 화면 포함 n.n s 단일 그리드 기본 crud",
+  "title": "등급 S 범위에 마스터-디테일, 실적 입력 복합 화면 포함(3.9.4 S '단일 그리드, 기본 CRUD')",
+  "evidence": "tools/packs/domain/mes/modules.csv WO_EDIT(master_detail), PRD_INPUT, INV_RECEIPT(result_input) include_S 필수. 카탈로그 screen.gen.S patterns ['단일 그리드 CRUD']",
+  "targets": [
+    "tools/packs/domain/mes/modules.csv",
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "팩 S 등급 화면 패턴 조정 또는 3.9.4 S 화면 문구를 MES 현장 입력 반영으로 수정(결정 D16 사용자 판단)",
+  "verify": "scale_compare.py screen 점검 2, 3: 지금 S true → 기대 false",
+  "rollback": "csv 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T06:08:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T06:11:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0609"
+    },
+    {
+      "at": "2026-12-09T06:11:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 06:14:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T06:15:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 06:15:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209061556_SELF, 20261209061557_SELF"
+    },
+    {
+      "at": "2026-12-09T06:15:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. scale_compare.py 반영 전: '3.9.4 항목 10개 · 일치 7 · 불일치 3 (audit, screen, test)', '기능 점검 38개 · 불일치 5', screen/scr.md 와 scr.composite 실제 S=True → 반영 뒤(2026-12-09 06:13:48): '3.9.4 항목 10개 · 일치 8 · 불일치 2 (audit, test)', '기능 점검 38개 · 불일치 3 · 빈 칸 0', S 화면 5개 패턴 ['query_grid'], scr.md S False, scr.composite S F · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T06-11-13_20261209033121SELF_claude_orch.log",
+      "sec": 189,
+      "costUsd": 1.370879,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "tools/packs/domain/mes/modules.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230535_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796764134777,
+  "autoFp": "e08d80a784",
+  "applyStartMs": 1796764272313,
+  "aiEndMs": 1796764462016,
+  "verifyJudge": {
+    "at": "2026-12-09T06:14:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0609",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796764556218,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p12/scale_compare.py 실행(2026-12-09 06:13:48). 반영 전 scr.md S 실제 True(WO_EDIT 1개), scr.composite S 실제 True(PRD_INPUT, INV_RECEIPT 2개) → 반영 뒤 scr.md S False(0개), scr.composite S False(0개). L 은 두 점검 모두 True 그대로. 3.9.4 불일치 3(audit, screen, test) → 2(audit, test)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/modules.csv",
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "scale_compare.py 반영 전: '3.9.4 항목 10개 · 일치 7 · 불일치 3 (audit, screen, test)', '기능 점검 38개 · 불일치 5', screen/scr.md 와 scr.composite 실제 S=True → 반영 뒤(2026-12-09 06:13:48): '3.9.4 항목 10개 · 일치 8 · 불일치 2 (audit, test)', '기능 점검 38개 · 불일치 3 · 빈 칸 0', S 화면 5개 패턴 ['query_grid'], scr.md S False, scr.composite S False, g3 게이트 True, orphans []. 생성기 자체 시험 15개(--selftest) 반영 전과 뒤 모두 ALL PASS, scale_compare --selftest ALL PASS(06:13:50).",
+    "note": "결정 D16 은 2026-12-03 상시 지시(사람 판단을 기다리지 않고 권장안으로 처리)를 따라 권장안으로 정함. 팩 S 등급 조정을 고름(3.9.4 문구만 고치면 scale_compare 기대값 S False 와 맞지 않음). WO_EDIT, PRD_INPUT, INV_RECEIPT include_S 필수 → 선택, 필요하면 screensAdd 로 넣음. 계획서 3.9.4 아래에 1줄, D16 행에 결정과 되돌리는 방법을 적음. 고치기 직전에 두 파일을 다시 읽고 이번 안의 줄만 Edit 함.",
+    "followups": [
+      {
+        "title": "P12 시험 폴더 vm_p12_mes_s 산출물을 바뀐 MES 팩 기준으로 다시 생성",
+        "evidence": "scale_compare.json disk_compare S: scope.csv disk_only [INV_RECEIPT, PRD_INPUT, WO_EDIT], model.json, db_design.json disk_only [INV_TRANS]. 산출물 대조 차이 2 → 5",
+        "targets": [
+          "%TEMP%/vm_p12_mes_s/vibe/gen"
+        ],
+        "before_after": "S 시험 폴더 G2~G4 산출물을 다시 생성해 바뀐 팩 범위와 맞춤",
+        "verify": "python Doc/vm_multi_project/p12/scale_compare.py 산출물 대조 차이: 지금 5 → 기대 2(S 쪽 3건 0)",
+        "rollback": "시험 폴더 산출물은 생성물이라 다시 생성하면 됨",
+        "impact": "fix"
+      },
+      {
+        "title": "S 기본 범위에 재고 거래 엔터티 INV_TRANS 가 없음, S 재고 흐름 확인 필요",
+        "evidence": "반영 뒤 S 모델에 INV_TRANS 없음(INV_RECEIPT 선택 전환). INV_STOCK(INVENTORY;ITEM)만 남음",
+        "targets": [
+          "tools/packs/domain/mes/modules.csv",
+          "tools/packs/domain/mes/processes.md"
+        ],
+        "before_after": "S 입고, 출고 기록이 재고 현황만으로 맞는지 확인하고 필요하면 단일 그리드 입출고 화면을 S 필수로 추가",
+        "verify": "반영 전 미측정",
+        "rollback": "csv 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209033121_SELF"
+}

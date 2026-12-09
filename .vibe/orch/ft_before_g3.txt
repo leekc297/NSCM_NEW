@@ -1,0 +1,31 @@
+P12_MES_S C:\Users\LG\AppData\Local\Temp\vm_p12_mes_s  생성 정상 · flow 종료 코드 1 · 0.3초
+  G1   done     게이트 True 종료 코드 0 71ms 산출 2 없음 0
+  G2   done     게이트 True 종료 코드 0 68ms 산출 2 없음 0
+  G3   failed   게이트 False 종료 코드 1 70ms 산출 1 없음 0 종료 코드 1
+  G3B  미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 1
+  G4   미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 3
+  G4A  미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 3
+  G5   미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 2
+  G6   미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 9
+  G7   미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 1
+  G8   미실행      게이트 None 종료 코드 None Nonems 산출 0 없음 1
+  범위 화면 8 · DB 표 None · 권한 표 None · 자동 확정 [1]
+  어긋남: flow 종료 코드 1
+  어긋남: G3 상태 failed
+  어긋남: G3B 상태 미실행
+  어긋남: G3B 산출 없음 vibe/gen/tobe_proposal.json
+  어긋남: G4 상태 미실행
+  어긋남: G4 산출 없음 vibe/gen/db/db_design.json, vibe/gen/db/seed_rules.json, vibe/gen/db/*.sql
+  어긋남: G4A 상태 미실행
+  어긋남: G4A 산출 없음 vibe/gen/auth/auth_design.json, vibe/gen/auth/seed_auth.json, vibe/gen/auth/*.sql
+  어긋남: G5 상태 미실행
+  어긋남: G5 산출 없음 vibe/gen/api.csv, vibe/gen/api_contract.json
+  어긋남: G6 상태 미실행
+  어긋남: G6 산출 없음 vibe/gen/spec_pack.json, Doc/spec/screens.csv, Doc/spec/controls.csv, Doc/spec/grid_columns.csv, Doc/spec/actions.csv, Doc/spec/validations.csv, Doc/spec/data.csv, Doc/spec/rules.csv, Doc/spec/sources.csv
+  어긋남: G7 상태 미실행
+  어긋남: G7 산출 없음 vibe/gen/build.json
+  어긋남: G8 상태 미실행
+  어긋남: G8 산출 없음 vibe/gen/test.json
+  어긋남: 자동 확정 지점 [1]
+어긋남 17 · NSCM 쓰기 0 · 0.4초
+결과 → Doc/vm_multi_project/p12/flow_test.json

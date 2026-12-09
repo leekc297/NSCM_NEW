@@ -1,0 +1,59 @@
+diff --git a/tools/VibeManager/orch-improve.js b/tools/VibeManager/orch-improve.js
+index d11a8aae6..106a90a77 100644
+--- a/tools/VibeManager/orch-improve.js
++++ b/tools/VibeManager/orch-improve.js
+@@ -990,9 +990,21 @@ function clRecord(o, pr) {
+   try {
+     const d = path.join(orchDir(), 'history'); fs.mkdirSync(d, { recursive: true });
+     const r = { head: o.head, id: pr.id, kind: require('./orch-history').fixKindOfProposal(pr), files: o.files, open: o.open, reverted: o.reverted };
++    if (o.noop) { r.noop = true; r.dupOf = o.dupOf || ''; } // 2026-12-09 RT20261209_070239_consultant_38: 바뀐 대상 0개 반영 = 이미 반영됨 표시 + 같은 대상을 마지막으로 고친 안 id
+     fs.appendFileSync(path.join(d, 'cl_records.jsonl'), JSON.stringify(r) + '\n', 'utf8');
+   } catch (ex) { errlog.note('orch-improve', 'clRecord', ex); }
+ }
++/** 2026-12-09 RT20261209_070239_consultant_38: 대상 목록(rels)을 마지막으로 고친 반영 기록 id. 되돌린 기록, noop 기록, 자기 id 는 뺌. 없으면 '' */
++function lastFixerOf(rels, selfId) {
++  try {
++    const lc = s => { const t = String(s || '').replace(/\\/g, '/').replace(/^\.\//, ''); return process.platform === 'win32' ? t.toLowerCase() : t; };
++    const want = new Set((rels || []).map(lc)); if (!want.size) return '';
++    const f = path.join(orchDir(), 'history', 'cl_records.jsonl'); if (!fs.existsSync(f)) return '';
++    const L = fs.readFileSync(f, 'utf8').split(/\r?\n/);
++    for (let i = L.length - 1; i >= 0; i--) { if (!L[i].trim()) continue; let r; try { r = JSON.parse(L[i]); } catch { continue; } if (!r || r.reverted || r.noop || !r.id || r.id === selfId) continue; if ((r.files || []).some(x => want.has(lc(x)))) return String(r.id); }
++  } catch (ex) { errlog.note('orch-improve', 'lastFixerOf', ex); }
++  return '';
++}
+ function changelogSelf(pr, out, files, g, sy, tag, reverted, scope) {
+   let text = '', at = '';
+   try {
+@@ -1000,7 +1012,7 @@ function changelogSelf(pr, out, files, g, sy, tag, reverted, scope) {
+     const now = nowLocal(); at = now; const one = x => String(x || '').replace(/\s+/g, ' ').trim();
+     const dDT = `${now.slice(0, 10)} ${now.slice(11, 16)}`; // 2026-11-30 개선안 20261130112708_SELF_2: 파일에 저장하는 일자 = yyyy-MM-dd HH:mm 고정(orch-history.js 가 이 형식만 읽음). Windows 형식은 화면 표시에만 씀
+     // scope = { kept: 대상 파일(사본 있음), ai: AI 실행 기록의 편집 파일 } → 파일 목록 = 대상 ∪ (변경 ∩ AI 편집) · 나머지는 개수만 · 되돌리기 줄 = .bak_<tag> 사본이 있는 대상만
+-    let outsideN = 0, sameN = 0, backs = (files || []).filter(x => !/\.bak_/.test(x));
++    let outsideN = 0, sameN = 0, backs = (files || []).filter(x => !/\.bak_/.test(x)), noop = false, dupOf = '';
+     if (scope && !reverted) {
+       const lc = s => { const t = String(s || '').replace(/\\/g, '/').replace(/^\.\//, ''); return process.platform === 'win32' ? t.toLowerCase() : t; };
+       let kept = (scope.kept || []).map(x => String(x).replace(/\\/g, '/')); const keptL = new Set(kept.map(lc)); const aiL = new Set((scope.ai || []).map(lc));
+@@ -1011,6 +1023,8 @@ function changelogSelf(pr, out, files, g, sy, tag, reverted, scope) {
+       if (same.length) { const sameL = new Set(same.map(lc)); kept = kept.filter(x => !sameL.has(lc(x))); sameN = same.length; }
+       files = [...kept, ...extra];
+       backs = kept.filter(x => { try { return fs.existsSync(path.join(P().root, `${x}.bak_${tag}`)); } catch { return false; } });
++      // 2026-12-09 RT20261209_070239_consultant_38: 바뀐 대상 0개(대상 전부 사본과 같고 AI 편집 대상 밖 변경도 없음) = 이미 반영됨. 같은 대상을 마지막으로 고친 안 id 를 dupOf 로(cl_records:1204~1205, 20261209012340_SELF 와 013439_SELF 가 053332_SELF 뒤 files [])
++      if (!files.length && sameN) { noop = true; dupOf = lastFixerOf(same, pr && pr.id); if (pr) { pr.noop = true; pr.dupOf = dupOf; } }
+     }
+     // 2026-11-29 개선안 20261129062846_SELF: '창 다시 로드 필요'는 설치 폴더에 test/ 밖 파일을 복사했거나 복사 실패가 있을 때만. 적을 것이 없으면 '- 미확인:' 줄을 뺌(orch-history 가 미확인으로 세지 않게)
+     const reloadNeed = !!(sy && ((sy.copied || []).some(x => !/^test[\\/]/i.test(String(x))) || (sy.fail && sy.fail.length)));
+@@ -1025,11 +1039,12 @@ function changelogSelf(pr, out, files, g, sy, tag, reverted, scope) {
+         `- 변경: ${one(pr.before_after).slice(0, 500)}. 파일 ${files.join(', ') || '없음'}.${outsideN ? ` 대상 밖 변경 ${outsideN}개(다른 작업).` : ''}`,
+         // 바꾸지 않은 대상 개수는 따로 한 줄(변경 줄 끝에 붙이면 orch-history '. 파일 <목록>.' 해석이 대상 밖 변경 문구 없을 때 깨짐)
+         ...(sameN ? [`- 바꾸지 않은 대상 ${sameN}개(반영 전 사본과 같음, 파일 목록에서 뺌).`] : []),
++        ...(noop ? [`- 이미 반영됨: 바뀐 대상 0개. 같은 대상을 마지막으로 고친 개선안 ${dupOf || '미확인'}.`] : []),
+         `- 확인(${now.slice(11, 16)} 실행): ${g.text}.${out && out.verify_result ? ` 개선안 확인: ${one(out.verify_result).slice(0, 300)}` : ''}`,
+         ...(unv ? [`- 미확인: ${unv}`] : []),
+-        `- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 ${backs.map(x => `${x}.bak_${tag}`).join(', ')}(설치 폴더는 같은 태그).`];
++        backs.length ? `- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 ${backs.map(x => `${x}.bak_${tag}`).join(', ')}(설치 폴더는 같은 태그).` : '- 되돌리기: 되돌릴 변경 없음.']; // 2026-12-09 RT20261209_070239_consultant_38: 사본 0개면 빈 목록 대신 문구
+     text = L.join('\n');
+-    clRecord({ head: L[0].slice(3).trim(), files: files || [], open, reverted: !!reverted }, pr);
++    clRecord({ head: L[0].slice(3).trim(), files: files || [], open, reverted: !!reverted, noop, dupOf }, pr);
+     const pend = clPendingRead().sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))); // 맨 위 = 최근 절
+     const old = fs.readFileSync(f, 'utf8'); const eol = old.includes('\r\n') ? '\r\n' : '\n';
+     const top = [text, ...pend.map(x => x.text)].map(s => String(s).replace(/\r?\n/g, eol)).join(eol + eol);

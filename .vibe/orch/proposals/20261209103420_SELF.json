@@ -1,0 +1,27 @@
+{
+  "id": "20261209103420_SELF",
+  "at": "2026-12-09T10:34:20+09:00",
+  "ms": 1796780060777,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 n 원장 ledger.py n회 행 대조",
+  "title": "리허설 게이트 5(원장 ledger.py 2회 행 대조)",
+  "evidence": "플랜 4.3 :449 ledger.py --out 임시 경로, verify_ledger.csv 는 비교 기준에서 뺌",
+  "targets": [
+    "Doc/vm_multi_project/p9/gate5_ledger.json (신규)"
+  ],
+  "before_after": "없음 → 3화면 이동 전후 ledger.py 출력 행 다중집합 차이",
+  "verify": "3화면 행 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+}

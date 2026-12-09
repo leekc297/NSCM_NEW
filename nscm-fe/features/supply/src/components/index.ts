@@ -6,5 +6,6 @@ export * from './VersionPopup';
 export * from './SalesReportPopup';
 export * from './SupplyPopupGallery';
 export * from './PlanVersionCascade';
+export * from './planHorizon';
 export * from './newPlanModal';
 export * from './bodMasterModal';

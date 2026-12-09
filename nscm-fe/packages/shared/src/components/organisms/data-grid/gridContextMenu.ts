@@ -42,6 +42,8 @@ export interface GridContextMenuOptions {
   getFilter: () => FlexGridFilter | undefined;
   /** Export 항목 동작 (GridAction.excelDownload 래핑) */
   onExport: (context: GridContextMenuContext) => void;
+  /** 색상 포함 Export 항목 동작 — 화면에 보이는 셀 배경·글자색 유지 (GridAction.excelDownloadStyled 래핑) */
+  onExportStyled: (context: GridContextMenuContext) => void;
   /** 화면 전용 추가 항목 (바디 메뉴 하단에 구분선과 함께 붙는다). 우클릭 지점 context 를 받아
    *   셀 조건부(예: 특정 measure 행에서만 항목 노출)로 반환할 수 있다. */
   getCustomItems?: (context: GridContextMenuContext) => GridContextMenuItem[] | undefined;
@@ -372,6 +374,11 @@ const buildBodyItems = (
       label: t('CTX_EXPORT', 'Export'),
       separatorBefore: true,
       action: context => options.onExport(context),
+    },
+    {
+      // 화면에 보이는 서식 그대로(셀 배경색·글자색) 내보내는 Export. 기존 Export(색 없음) 바로 아래.
+      label: t('CTX_EXPORT_STYLED', 'Export with Colors'),
+      action: context => options.onExportStyled(context),
     },
   ];
 

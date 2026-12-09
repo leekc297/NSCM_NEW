@@ -21,6 +21,8 @@
 //     = 요구 원장 screens.csv 의 화면 패턴별 화면 수(플랜 3.11.7-1). 패턴 → 기능 = vm-tobe-propose.needsFromSpec
 //     screens.csv 위치 = 2번 '요구 원천 문서 폴더'(specDir) 바로 아래. specDir 값이 .csv 파일이면 그 파일
 //     원장 기능은 켬. 쓰는 화면 수가 필수 기준 이상이면 필수. 업무 분야 기본 기능과 겹치면 켬, 필수. 파일이 없으면 업무 분야 기본값만
+//   2026-12-09 개선안 20261208230530_SELF: 2번 AI 생성 업무 분야 목록에 도메인 팩 유무, 모듈 선택지 = 도메인 팩 modules.csv(wm.domainModules)
+//     모듈 칸이 비었으면 고른 규모 등급의 기본 포함 모듈을 POPUP 값으로 미리 채움
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -208,6 +210,14 @@ function createController(opts) {
       const vals = key === 'scale' ? scaleValues() : (wm.GENERATIVE_INPUTS.find(g => g.key === key).values || []);
       return vals.map(v => lab(v));
     }
+    // 2026-12-09 개선안 20261208230530_SELF: 업무 분야 = 팩 유무, 모듈 = 도메인 팩 modules.csv 모듈과 등급 기본 포함
+    if (key === 'domain') return wm.domainChoices(scaleProfiles, packsDir).map(d => lab(d.value, d.value, d.pack ? `도메인 팩 있음(${d.pack})` : '도메인 팩 없음, 모듈 직접 입력'));
+    if (key === 'modules') {
+      const dm = wm.domainModules(st.input.domain, { packsDir }); const g = str(st.input.scale);
+      return dm.modules.map(m => lab(m.id, `${m.name} (${m.id})`, `화면 ${m.screens}개, ` + (g && m.grade[g]
+        ? `${g} 등급 ${m.defaultIn.includes(g) ? '기본 포함' : '기본 제외'}(필수 ${m.grade[g].필수}, 선택 ${m.grade[g].선택}, 제외 ${m.grade[g].제외})`
+        : `기본 포함 등급 ${m.defaultIn.join(', ') || '없음'}`)));
+    }
     if (key === 'asisLang') {
       const have = new Set(packFolders(packsDir, 'asis-lang'));
       const rec = st.scan && st.scan.recommend;
@@ -238,7 +248,8 @@ function createController(opts) {
     if (wm.hasAsis(kind, { alsoConversion: i.alsoConversion === true })) { p.packs.asisLang = str(i.asisLang); p.packs.asisDb = str(i.asisDb); p.paths.asisSrc = str(i.asisSrc); }
     if (kind === 'maintenance') { p.packs.maint = str(i.techPack); p.paths.maintSrc = str(i.maintSrc); }
     if (kind === 'greenfield') p.paths.spec = str(i.specDir);
-    if (kind === 'generative') Object.assign(p, { domain: str(i.domain), scale: str(i.scale), tenancy: str(i.tenancy) });
+    // AI 생성 입력 8개 전부(GENERATIVE_INPUTS). 목록 입력은 배열 그대로. project.json generative 칸으로 감(개선안 20261209030110_SELF)
+    if (kind === 'generative') for (const g of wm.GENERATIVE_INPUTS) p[g.key] = g.list ? (Array.isArray(i[g.key]) ? i[g.key].map(str).filter(Boolean) : str(i[g.key]).split(/[,\n]/).map(str).filter(Boolean)) : str(i[g.key]);
     if (st.preview && st.preview.inherit) p.inherit = st.preview.inherit;
     return p;
   }
@@ -453,7 +464,11 @@ function createController(opts) {
         }
         const f = fieldsOf(st.cur).find(x => x.key === m.field);
         if (!f) return post({ type: 'wiz:popup', field: m.field, error: `이 단계에 없는 칸: ${m.field}` });
-        return post({ type: 'wiz:popup', field: f.key, label: f.label, list: !!f.list, value: show(st.input[f.key]), options: optionsOf(f.key) });
+        const opts = optionsOf(f.key);
+        // 모듈 칸이 비었고 규모 등급이 있으면 그 등급 기본 포함 모듈을 미리 채움(개선안 20261208230530_SELF)
+        let pv = show(st.input[f.key]);
+        if (f.key === 'modules' && !pv && str(st.input.scale)) pv = wm.domainModules(st.input.domain, { packsDir }).modules.filter(x => x.defaultIn.includes(str(st.input.scale))).map(x => x.id).join(', ');
+        return post({ type: 'wiz:popup', field: f.key, label: f.label + (f.key === 'modules' && !opts.length ? ' (도메인 팩 없음, 직접 입력)' : ''), list: !!f.list, value: pv, options: opts });
       }
       case 'wiz:next': {
         if (st.busy) return send();

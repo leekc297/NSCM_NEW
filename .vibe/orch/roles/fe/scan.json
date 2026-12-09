@@ -1,0 +1,65 @@
+{
+ "lastAt": 1796768453678,
+ "lastEnd": "2026-12-09 07:22:02",
+ "lastN": 3,
+ "lastWhy": "FE 조치 대기 행 점검 결과 2건: DMF0082 근거 부족 8행이 FE 조치 대기로 남음, SCP0016 Version 초기값과 SSP0060 Plan Date 변경 2행은 측정 FAIL 인데 매핑서는 구현",
+ "lastOk": true,
+ "lastCap": 1,
+ "keys": {
+  "fixlist:SCP0104:V-73037cda,V-e38e474a": {
+   "ms": 1796739525896,
+   "at": "2026-12-08 23:18:45",
+   "title": "SCP0104 팝업 2행이 코드에는 반영됐고 fixlist 는 대기 상태임",
+   "task": "RT20261208_231845_fe_19"
+  },
+  "fe-guide-missing:20screens": {
+   "ms": 1796739525900,
+   "at": "2026-12-08 23:18:45",
+   "title": "FE 조치 대기 167행에 DB MODE 가이드 파일이 없음",
+   "task": "RT20261208_231845_fe_20"
+  },
+  "cap:fe:fe-backlog": {
+   "ms": 1796739525904,
+   "at": "2026-12-08 23:18:45",
+   "title": "FE 조치 대기 행 분류 도구",
+   "task": "RT20261208_231845_fe_21"
+  },
+  "cap:fe:fe-guide": {
+   "ms": 1796739525907,
+   "at": "2026-12-08 23:18:45",
+   "title": "DB MODE FE 가이드 작성 스킬",
+   "task": "RT20261208_231845_fe_22"
+  },
+  "fixlist:DMF0003:mapping-mismatch:V-84383569,V-a1348885,V-c0760c00,T-3a6f97cf": {
+   "ms": 1796754111299,
+   "at": "2026-12-09 03:21:51",
+   "title": "DMF0003 조회조건 chkColor, cboAS, chkSum 4행이 매핑서 판정과 달리 FE 조치 대기로 남음",
+   "task": "RT20261209_032151_fe_30"
+  },
+  "cap:fe:fe-mapping-check": {
+   "ms": 1796754111304,
+   "at": "2026-12-09 03:21:51",
+   "title": "FE 조치 대기 행과 화면 __asis-mapping__.md 판정 대조 도구",
+   "task": "RT20261209_032151_fe_31"
+  },
+  "fixlist:DMF0082:insufficient-evidence:T-44442445,T-62b53f5b,T-20f1994f,T-7618544d,T-dfcf7638,T-9a904c00,T-762604a0,T-124c05e1": {
+   "ms": 1796768522566,
+   "at": "2026-12-09 07:22:02",
+   "title": "DMF0082 조회조건 8행이 근거 부족(재측정 필요)인데 FE 조치 대기로 남음",
+   "task": "RT20261209_072202_fe_56"
+  },
+  "mapping:SCP0016:T-d79b6bed,SSP0060:T-a94eb0c9": {
+   "ms": 1796768522570,
+   "at": "2026-12-09 07:22:02",
+   "title": "SCP0016 Version 초기값과 SSP0060 Plan Date 변경 2행: 측정 FAIL 인데 매핑서는 구현으로 닫힘",
+   "task": "RT20261209_072202_fe_57"
+  },
+  "cap:fe:fe-backlog-kind": {
+   "ms": 1796768522574,
+   "at": "2026-12-09 07:22:02",
+   "title": "FE 조치 대기 행을 증상 문구로 나누기(근거 부족 재측정, 사용자 판정 FAIL, 실측 차이)",
+   "task": "RT20261209_072202_fe_58"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-20-54_rolescanfe1796768453682_claude_orch.log"
+}

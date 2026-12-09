@@ -1,0 +1,28 @@
+{
+ "proposal": {
+  "id": "20261208230534_SELF",
+  "title": "시험 실행 MES 등급 S, L G1~G8 결과",
+  "evidence": "완료 조건 506줄. 요청 '사람 확정 지점은 시험용 자동 확정으로 표시'",
+  "targets": [
+   "Doc/vm_multi_project/p12/flow_test.json (신규)"
+  ],
+  "before_after": "없음 → 두 프로젝트 단계 8개 상태, 승인 지점 5곳 자동 확정 기록, 화면 수, 판정 분포, 실패 단계 목록",
+  "verify": "flow_test.json summary 실패 단계 0, 산출 빠짐 0, NSCM 쓰기 0",
+  "sig": "시험 실행 mes 등급 s l gn gn 결과",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "03:04:45 VMO 자동(게이트 통과 조건): 승인",
+  "03:08:22 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0304",
+  "03:08:27 VMO: 반영 시작",
+  "03:09:26 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 1개 복원 · 대상 밖 변경 Doc/PERF_점검/BATCH/SCM/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_외22_20261209_0308_검증.txt, tools/Role/pm/fail_cause.js, tools/Role/pm/role_tasks_scan.js, tools/Role/pm/skills/role-pm-resplit/SKILL.md, tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261208230534_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

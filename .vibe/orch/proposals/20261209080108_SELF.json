@@ -1,0 +1,107 @@
+{
+  "id": "20261209080108_SELF",
+  "at": "2026-12-09T08:01:08+09:00",
+  "ms": 1796770868102,
+  "source": "self",
+  "status": "superseded",
+  "sig": "nscm 게이트 n n 다시 측정 gn_test.js scale_compare.py 변경 뒤",
+  "title": "NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤)",
+  "evidence": "gate1~6 측정 06:47:48~06:50:58(gate1_run_all.txt:2, gate2_selfcheck.txt:2, gate3~6 json at). 항목 1 이 tools/Harness/generative/g8_test.js 를 고쳐 게이트 1(run_all), 게이트 2(engine_selfcheck SELFTEST_JS) 값이 바뀔 수 있음",
+  "targets": [
+    "Doc/vm_multi_project/p12/gate1_run_all.txt",
+    "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p12/gate3_paths.json",
+    "Doc/vm_multi_project/p12/gate4_factpack.json",
+    "Doc/vm_multi_project/p12/gate5_ledger.json",
+    "Doc/vm_multi_project/p12/gate6_assets.json"
+  ],
+  "before_after": "%TEMP%/p12_gates/run_p12.py 로 6개 다시 재고 실패 파일, 키마다 (가)/(다) 분류 기록. 분류 기준 = 항목 5 changed_files 합",
+  "verify": "gate1 실패 파일 (다) 수: 반영 전 0 → 반영 뒤 기대 0. gate3 p12_cause_diff: 반영 전 0 → 반영 뒤 기대 0. gate2 pass: 반영 전 True → 반영 뒤 기대 True",
+  "rollback": "p12 폴더 .bak 사본으로 게이트 파일 6개 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:38:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:39:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0838"
+    },
+    {
+      "at": "2026-12-09T08:39:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:41:29+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 결과 JSON 없음 · AI 편집만 되돌림(대상 파일 6개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T08-39-42_20261209080108SELF_claude_orch.log",
+      "sec": 103,
+      "costUsd": 1.1564864,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T08:41:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:43:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0841"
+    },
+    {
+      "at": "2026-12-09T08:43:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:45:35+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 6개 복원",
+      "log": ".vibe\\logs\\2026-12-09T08-43-13_claude_orch.log",
+      "sec": 137,
+      "costUsd": 1.0071466,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T08:47:05+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209084704_SELF 로 다시 올림(자동 반영). 원인 반영 Claude 가 두 번 모두 게이트 측정(run_p12.py)을 백그라운드로 띄우고 Monitor 를 건 뒤 턴을 끝냄. 반영 세션은 턴이 끝나면 종료되므로 결과 JSON 없이 exit 1 로 끝남. 1차 .vibe/logs/2026-12-09T08-39-42_20261209080108SELF_claude_orch.log 마지막 문장 'Monitor 결과를 기다립니다.' 08:41:10 종료. 2차 .vibe/logs/2026-12-09T08-43-13_claude_orch.log 'The gate measurement is running in the background.' 08:45:14 종료. 측정도 세션과 함께 끊김: %TEMP%/p12_gates_r3/gates.log 08:45:08 '시작 1' 뒤 기록 없음, run.log 0바이트, Doc/vm_multi_project/p12/gate*.{txt,json} 수정 시각 06:49~06:52 그대로임. 같은 측정 직전 소요는 %TEMP%/p12_gates_r2/gates.log 기준 06:47:47~06:52:09(4분 22초)로 포그라운드 상한 10분 안임. 권한 거부 기록: $TEMP 변수,"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796773297129,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796773392886,
+  "aiEndMs": 1796773531380,
+  "noWave": true,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-09T08:47:04+09:00",
+    "decision": "revise",
+    "cause": "반영 Claude 가 두 번 모두 게이트 측정(run_p12.py)을 백그라운드로 띄우고 Monitor 를 건 뒤 턴을 끝냄. 반영 세션은 턴이 끝나면 종료되므로 결과 JSON 없이 exit 1 로 끝남. 1차 .vibe/logs/2026-12-09T08-39-42_20261209080108SELF_claude_orch.log 마지막 문장 'Monitor 결과를 기다립니다.' 08:41:10 종료. 2차 .vibe/logs/2026-12-09T08-43-13_claude_orch.log 'The gate measurement is running in the background.' 08:45:14 종료. 측정도 세션과 함께 끊김: %TEMP%/p12_gates_r3/gates.log 08:45:08 '시작 1' 뒤 기록 없음, run.log 0바이트, Doc/vm_multi_project/p12/gate*.{txt,json} 수정 시각 06:49~06:52 그대로임. 같은 측정 직전 소요는 %TEMP%/p12_gates_r2/gates.log 기준 06:47:47~06:52:09(4분 22초)로 포그라운드 상한 10분 안임. 권한 거부 기록: $TEMP 변수,",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T08-45-42_claude_orch.log",
+    "costUsd": 0.776783,
+    "sec": 82
+  },
+  "supersededBy": "20261209084704_SELF"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261209103425_SELF",
+  "at": "2026-12-09T10:34:25+09:00",
+  "ms": 1796780065222,
+  "source": "self",
+  "status": "pending",
+  "sig": "실제 이동 절차서와 report gate_pass 판정 문장 규칙 검사 포함",
+  "title": "실제 이동 절차서와 REPORT, GATE_PASS 판정(문장 규칙 검사 포함)",
+  "evidence": "요청 마무리 조건. 게이트 7 은 '사용자 확인 대기'로 적고 판정에서 뺌. doc_style.py --out Doc/vm_multi_project/p9/_doc_style",
+  "targets": [
+    "Doc/vm_multi_project/p9/CUTOVER.md (신규)",
+    "Doc/vm_multi_project/p9/REPORT.md (신규)",
+    "Doc/vm_multi_project/p9/changed_outside.md (신규)",
+    "Doc/vm_multi_project/p9/git_same.md (신규)",
+    "Doc/vm_multi_project/p9/GATE_PASS (신규, 통과 때만)"
+  ],
+  "before_after": "없음 → CUTOVER.md(멈춤 → 이동 → 패치 → settings 적용(사람) → 설치 전환 → 게이트 1~6 → 사용자 CheckList 1화면(게이트 7) → 확정 또는 되돌림). REPORT.md 완료 조건과 게이트 1~6 값, 시각, 출처. 결과 폴더 밖 변경은 이 BATCH 항목 changed_files 만 셈. 전부 통과면 GATE_PASS 1줄, 아니면 human 에 실패 항목",
+  "verify": "python tools/Docs/doc_style.py <p9 md 파일> --out Doc/vm_multi_project/p9/_doc_style 위반 0. changed_outside.md 의 결과 폴더 밖 BATCH 변경 0",
+  "rollback": "p9 폴더 신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF"
+}

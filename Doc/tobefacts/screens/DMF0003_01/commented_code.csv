@@ -1,6 +1,6 @@
 ﻿"page_key","menu_id","file","line","kind","snippet"
-"demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx","1641","code","비어 있을 수 있다(캐시 hit 이면 fetchRowParamCombo 가 즉시 return 하므로 무해)."
-"demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx","2022","code","applyStaticCascade 는 비-insert('I' 아님) 행에서 즉시 return 하므로 EditTracker 에"
+"demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx","1644","code","비어 있을 수 있다(캐시 hit 이면 fetchRowParamCombo 가 즉시 return 하므로 무해)."
+"demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx","2025","code","applyStaticCascade 는 비-insert('I' 아님) 행에서 즉시 return 하므로 EditTracker 에"
 "demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/mkt-fcst-01.constants.ts","86","endpoint","⚠️ Phase 2 fallback 전용 — 정본은 admin SCM_MST_SHEET_COLUMNS 동적 fetch (fetchStaticColumns)."
 "demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx","332","endpoint","⭐ mount 시 1회 admin 메타 fetch (#42/#65 동적 속성관리 baseline)"
 "demand/mkt-fcst-01","DMF0003_01","features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx","497","endpoint","queryKey(filters) 갱신 → enabled 와 함께 react-query 자동 fetch (최신 payload)"

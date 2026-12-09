@@ -1,9 +1,9 @@
 {
  "proposal": "20261205162011_SELF",
  "generator": "Doc/vm_multi_project/p11/flow_test.py",
- "started_at": "2026-12-05 19:42:48",
- "finished_at": "2026-12-05 19:42:55",
- "sec": 7.2,
+ "started_at": "2026-12-08 23:46:27",
+ "finished_at": "2026-12-08 23:46:33",
+ "sec": 5.8,
  "project": {
   "root": "%TEMP%\\vm_p11_project",
   "copy": "%TEMP%\\vmo_flow_run",
@@ -44,33 +44,33 @@
    "TST0001": {
     "원천 문서": "정상",
     "요구 원장": "정상",
-    "개발": "보강 실행",
+    "개발": "정상",
     "원장": "정상",
     "판정": "정상",
-    "CheckList 문서": "보강 실행"
+    "CheckList 문서": "정상"
    },
    "TST0002": {
     "원천 문서": "정상",
     "요구 원장": "정상",
-    "개발": "보강 실행",
+    "개발": "정상",
     "원장": "정상",
     "판정": "정상",
-    "CheckList 문서": "보강 실행"
+    "CheckList 문서": "정상"
    },
    "TST0003": {
     "원천 문서": "정상",
     "요구 원장": "정상",
-    "개발": "보강 실행",
+    "개발": "정상",
     "원장": "정상",
     "판정": "정상",
-    "CheckList 문서": "보강 실행"
+    "CheckList 문서": "정상"
    }
   },
   "step_files": {
    "TST0001": {
     "원천 문서": 1,
     "요구 원장": 16,
-    "개발": 13,
+    "개발": 14,
     "원장": 9,
     "판정": 1,
     "CheckList 문서": 2
@@ -78,7 +78,7 @@
    "TST0002": {
     "원천 문서": 1,
     "요구 원장": 16,
-    "개발": 13,
+    "개발": 14,
     "원장": 9,
     "판정": 1,
     "CheckList 문서": 2
@@ -86,7 +86,7 @@
    "TST0003": {
     "원천 문서": 1,
     "요구 원장": 16,
-    "개발": 13,
+    "개발": 14,
     "원장": 9,
     "판정": 1,
     "CheckList 문서": 2
@@ -151,119 +151,10 @@
   },
   "e2eUnverified": 286,
   "e2e_in_unverified_sheet": 286,
-  "gaps": 12,
+  "gaps": 0,
   "nscm_writes": []
  },
- "gaps": [
-  {
-   "step": "개발",
-   "screen": "TST0001",
-   "tool": "tools/Harness/gen.js:29",
-   "cause": "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json 확정값) 틀 없음. templates.js 는 wijmo-flexgrid 만 만듦",
-   "workaround": "사본 tobe_stack.json grid 를 제안 others 값 wijmo-flexgrid 로 바꿔 생성, 생성 뒤 원래 값으로 되돌림",
-   "first_rc": 2,
-   "second_rc": 0
-  },
-  {
-   "step": "개발",
-   "screen": "TST0001",
-   "tool": "tools/Harness/gen.js:234",
-   "cause": "시험 프로젝트 vibe/harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError ERR_INVALID_ARG_TYPE",
-   "workaround": "--config 사본 vibe/_flow_gen_harness.json(빠진 키를 사본 안 경로로 채움)",
-   "first_rc": 2,
-   "second_rc": 0
-  },
-  {
-   "step": "판정",
-   "screen": "TST0001",
-   "tool": "tools/Harness/verify/judge.py",
-   "cause": "경고 줄 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(종료 코드 0, 판정 계속)",
-   "workaround": "없음(경고만)",
-   "first_rc": 0,
-   "second_rc": null
-  },
-  {
-   "step": "CheckList 문서",
-   "screen": "TST0001",
-   "tool": "tools/Harness/verify/make_verify_docs.py",
-   "cause": "ModuleNotFoundError: No module named 'doc_archive'(도구가 tools/Docs 를 프로젝트 폴더 기준으로 찾음)",
-   "workaround": "PYTHONPATH=<저장소>/tools/Docs 로 다시 실행",
-   "first_rc": 1,
-   "second_rc": 0
-  },
-  {
-   "step": "개발",
-   "screen": "TST0002",
-   "tool": "tools/Harness/gen.js:29",
-   "cause": "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json 확정값) 틀 없음. templates.js 는 wijmo-flexgrid 만 만듦",
-   "workaround": "사본 tobe_stack.json grid 를 제안 others 값 wijmo-flexgrid 로 바꿔 생성, 생성 뒤 원래 값으로 되돌림",
-   "first_rc": 2,
-   "second_rc": 0
-  },
-  {
-   "step": "개발",
-   "screen": "TST0002",
-   "tool": "tools/Harness/gen.js:234",
-   "cause": "시험 프로젝트 vibe/harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError ERR_INVALID_ARG_TYPE",
-   "workaround": "--config 사본 vibe/_flow_gen_harness.json(빠진 키를 사본 안 경로로 채움)",
-   "first_rc": 2,
-   "second_rc": 0
-  },
-  {
-   "step": "판정",
-   "screen": "TST0002",
-   "tool": "tools/Harness/verify/judge.py",
-   "cause": "경고 줄 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(종료 코드 0, 판정 계속)",
-   "workaround": "없음(경고만)",
-   "first_rc": 0,
-   "second_rc": null
-  },
-  {
-   "step": "CheckList 문서",
-   "screen": "TST0002",
-   "tool": "tools/Harness/verify/make_verify_docs.py",
-   "cause": "ModuleNotFoundError: No module named 'doc_archive'(도구가 tools/Docs 를 프로젝트 폴더 기준으로 찾음)",
-   "workaround": "PYTHONPATH=<저장소>/tools/Docs 로 다시 실행",
-   "first_rc": 1,
-   "second_rc": 0
-  },
-  {
-   "step": "개발",
-   "screen": "TST0003",
-   "tool": "tools/Harness/gen.js:29",
-   "cause": "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json 확정값) 틀 없음. templates.js 는 wijmo-flexgrid 만 만듦",
-   "workaround": "사본 tobe_stack.json grid 를 제안 others 값 wijmo-flexgrid 로 바꿔 생성, 생성 뒤 원래 값으로 되돌림",
-   "first_rc": 2,
-   "second_rc": 0
-  },
-  {
-   "step": "개발",
-   "screen": "TST0003",
-   "tool": "tools/Harness/gen.js:234",
-   "cause": "시험 프로젝트 vibe/harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError ERR_INVALID_ARG_TYPE",
-   "workaround": "--config 사본 vibe/_flow_gen_harness.json(빠진 키를 사본 안 경로로 채움)",
-   "first_rc": 2,
-   "second_rc": 0
-  },
-  {
-   "step": "판정",
-   "screen": "TST0003",
-   "tool": "tools/Harness/verify/judge.py",
-   "cause": "경고 줄 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(종료 코드 0, 판정 계속)",
-   "workaround": "없음(경고만)",
-   "first_rc": 0,
-   "second_rc": null
-  },
-  {
-   "step": "CheckList 문서",
-   "screen": "TST0003",
-   "tool": "tools/Harness/verify/make_verify_docs.py",
-   "cause": "ModuleNotFoundError: No module named 'doc_archive'(도구가 tools/Docs 를 프로젝트 폴더 기준으로 찾음)",
-   "workaround": "PYTHONPATH=<저장소>/tools/Docs 로 다시 실행",
-   "first_rc": 1,
-   "second_rc": 0
-  }
- ],
+ "gaps": [],
  "common_runs": {
   "요구 원장": [
    {
@@ -353,29 +244,20 @@
     }
    },
    "개발": {
-    "status": "보강 실행",
+    "status": "정상",
     "tool": "tools/Harness/gen.js",
     "runs": [
      {
-      "cmd": "node gen.js TST0001 --config vibe/_flow_gen_harness.json",
+      "cmd": "node gen.js TST0001",
       "rc": 0,
       "timeout": false,
       "sec": 0.1,
       "tail": [
-       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 8건",
+       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=ag-grid-enterprise(tobe_stack.json) · 금지 8건",
        "액션 대조표: 2행 · 의미 확인 필요 0",
-       "TST0001 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0001  (11 files)  page=features\\misc\\src\\pages\\tst0001  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
+       "TST0001 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0001  (12 files)  page=features\\misc\\src\\pages\\tst0001  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
       ],
-      "status": "보강 실행",
-      "first": {
-       "cmd": "node gen.js TST0001",
-       "rc": 2,
-       "timeout": false,
-       "sec": 0.1,
-       "tail": [
-        "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦. 생성하지 않음"
-       ]
-      }
+      "status": "정상"
      }
     ],
     "files": [
@@ -385,6 +267,7 @@
      "Doc/gen/TST0001/features/misc/src/pages/tst0001/__asis-actions__.md",
      "Doc/gen/TST0001/features/misc/src/pages/tst0001/__asis-mapping__.md",
      "Doc/gen/TST0001/features/misc/src/pages/tst0001/components/Tst0001Form.tsx",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/components/Tst0001Grid.module.scss",
      "Doc/gen/TST0001/features/misc/src/pages/tst0001/components/Tst0001Grid.tsx",
      "Doc/gen/TST0001/features/misc/src/pages/tst0001/index.ts",
      "Doc/gen/TST0001/features/misc/src/pages/tst0001/tst0001.constants.ts",
@@ -394,7 +277,7 @@
      "Doc/gen/TST0001/register.json"
     ],
     "rows": {
-     "files": 13
+     "files": 14
     }
    },
    "원장": {
@@ -499,33 +382,21 @@
     "e2e_unverified": 93
    },
    "CheckList 문서": {
-    "status": "보강 실행",
+    "status": "정상",
     "tool": "make_verify_docs.py",
     "runs": [
      {
       "cmd": "python.exe -u make_verify_docs.py TST0001",
       "rc": 0,
       "timeout": false,
-      "sec": 0.9,
+      "sec": 0.8,
       "tail": [
        "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0001_TST0001_ActionItemList_v1.xlsx (설정 DB_ONLY)",
        "UI 테스트 Sheet: 대상 아님(TST0001 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
        "   · 기계용 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0001\\fixlist.csv",
        "[설명 정리 필요] 0건"
       ],
-      "status": "보강 실행",
-      "first": {
-       "cmd": "python.exe -u make_verify_docs.py TST0001",
-       "rc": 1,
-       "timeout": false,
-       "sec": 0.3,
-       "tail": [
-        "  File \"C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py\", line 62, in <module>",
-        "    import doc_archive  # noqa: E402",
-        "    ^^^^^^^^^^^^^^^^^^",
-        "ModuleNotFoundError: No module named 'doc_archive'"
-       ]
-      }
+      "status": "정상"
      }
     ],
     "files": [
@@ -617,29 +488,20 @@
     }
    },
    "개발": {
-    "status": "보강 실행",
+    "status": "정상",
     "tool": "tools/Harness/gen.js",
     "runs": [
      {
-      "cmd": "node gen.js TST0002 --config vibe/_flow_gen_harness.json",
+      "cmd": "node gen.js TST0002",
       "rc": 0,
       "timeout": false,
       "sec": 0.1,
       "tail": [
-       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 8건",
+       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=ag-grid-enterprise(tobe_stack.json) · 금지 8건",
        "액션 대조표: 6행 · 의미 확인 필요 0",
-       "TST0002 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0002  (11 files)  page=features\\misc\\src\\pages\\tst0002  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
+       "TST0002 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0002  (12 files)  page=features\\misc\\src\\pages\\tst0002  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
       ],
-      "status": "보강 실행",
-      "first": {
-       "cmd": "node gen.js TST0002",
-       "rc": 2,
-       "timeout": false,
-       "sec": 0.1,
-       "tail": [
-        "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦. 생성하지 않음"
-       ]
-      }
+      "status": "정상"
      }
     ],
     "files": [
@@ -649,6 +511,7 @@
      "Doc/gen/TST0002/features/misc/src/pages/tst0002/__asis-actions__.md",
      "Doc/gen/TST0002/features/misc/src/pages/tst0002/__asis-mapping__.md",
      "Doc/gen/TST0002/features/misc/src/pages/tst0002/components/Tst0002Form.tsx",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/components/Tst0002Grid.module.scss",
      "Doc/gen/TST0002/features/misc/src/pages/tst0002/components/Tst0002Grid.tsx",
      "Doc/gen/TST0002/features/misc/src/pages/tst0002/index.ts",
      "Doc/gen/TST0002/features/misc/src/pages/tst0002/tst0002.constants.ts",
@@ -658,7 +521,7 @@
      "Doc/gen/TST0002/register.json"
     ],
     "rows": {
-     "files": 13
+     "files": 14
     }
    },
    "원장": {
@@ -763,33 +626,21 @@
     "e2e_unverified": 97
    },
    "CheckList 문서": {
-    "status": "보강 실행",
+    "status": "정상",
     "tool": "make_verify_docs.py",
     "runs": [
      {
       "cmd": "python.exe -u make_verify_docs.py TST0002",
       "rc": 0,
       "timeout": false,
-      "sec": 1.0,
+      "sec": 0.9,
       "tail": [
        "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0002_TST0002_ActionItemList_v1.xlsx (설정 DB_ONLY)",
        "UI 테스트 Sheet: 대상 아님(TST0002 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
        "   · 기계용 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0002\\fixlist.csv",
        "[설명 정리 필요] 0건"
       ],
-      "status": "보강 실행",
-      "first": {
-       "cmd": "python.exe -u make_verify_docs.py TST0002",
-       "rc": 1,
-       "timeout": false,
-       "sec": 0.3,
-       "tail": [
-        "  File \"C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py\", line 62, in <module>",
-        "    import doc_archive  # noqa: E402",
-        "    ^^^^^^^^^^^^^^^^^^",
-        "ModuleNotFoundError: No module named 'doc_archive'"
-       ]
-      }
+      "status": "정상"
      }
     ],
     "files": [
@@ -881,29 +732,20 @@
     }
    },
    "개발": {
-    "status": "보강 실행",
+    "status": "정상",
     "tool": "tools/Harness/gen.js",
     "runs": [
      {
-      "cmd": "node gen.js TST0003 --config vibe/_flow_gen_harness.json",
+      "cmd": "node gen.js TST0003",
       "rc": 0,
       "timeout": false,
       "sec": 0.1,
       "tail": [
-       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 8건",
+       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=ag-grid-enterprise(tobe_stack.json) · 금지 8건",
        "액션 대조표: 5행 · 의미 확인 필요 0",
-       "TST0003 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0003  (11 files)  page=features\\misc\\src\\pages\\tst0003  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
+       "TST0003 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0003  (12 files)  page=features\\misc\\src\\pages\\tst0003  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
       ],
-      "status": "보강 실행",
-      "first": {
-       "cmd": "node gen.js TST0003",
-       "rc": 2,
-       "timeout": false,
-       "sec": 0.1,
-       "tail": [
-        "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦. 생성하지 않음"
-       ]
-      }
+      "status": "정상"
      }
     ],
     "files": [
@@ -913,6 +755,7 @@
      "Doc/gen/TST0003/features/misc/src/pages/tst0003/__asis-actions__.md",
      "Doc/gen/TST0003/features/misc/src/pages/tst0003/__asis-mapping__.md",
      "Doc/gen/TST0003/features/misc/src/pages/tst0003/components/Tst0003Form.tsx",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/components/Tst0003Grid.module.scss",
      "Doc/gen/TST0003/features/misc/src/pages/tst0003/components/Tst0003Grid.tsx",
      "Doc/gen/TST0003/features/misc/src/pages/tst0003/index.ts",
      "Doc/gen/TST0003/features/misc/src/pages/tst0003/tst0003.constants.ts",
@@ -922,7 +765,7 @@
      "Doc/gen/TST0003/register.json"
     ],
     "rows": {
-     "files": 13
+     "files": 14
     }
    },
    "원장": {
@@ -1027,33 +870,21 @@
     "e2e_unverified": 96
    },
    "CheckList 문서": {
-    "status": "보강 실행",
+    "status": "정상",
     "tool": "make_verify_docs.py",
     "runs": [
      {
       "cmd": "python.exe -u make_verify_docs.py TST0003",
       "rc": 0,
       "timeout": false,
-      "sec": 0.9,
+      "sec": 1.1,
       "tail": [
        "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0003_TST0003_ActionItemList_v1.xlsx (설정 DB_ONLY)",
        "UI 테스트 Sheet: 대상 아님(TST0003 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
        "   · 기계용 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0003\\fixlist.csv",
        "[설명 정리 필요] 0건"
       ],
-      "status": "보강 실행",
-      "first": {
-       "cmd": "python.exe -u make_verify_docs.py TST0003",
-       "rc": 1,
-       "timeout": false,
-       "sec": 0.3,
-       "tail": [
-        "  File \"C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py\", line 62, in <module>",
-        "    import doc_archive  # noqa: E402",
-        "    ^^^^^^^^^^^^^^^^^^",
-        "ModuleNotFoundError: No module named 'doc_archive'"
-       ]
-      }
+      "status": "정상"
      }
     ],
     "files": [

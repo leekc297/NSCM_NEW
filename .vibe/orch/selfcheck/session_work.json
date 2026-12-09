@@ -1,9 +1,9 @@
 {
- "at": "2026-12-07 10:08:01",
+ "at": "2026-12-09 10:25:37",
  "days": 7.0,
- "sessions_read": 1557,
- "sessions_human": 26,
- "unresolved_cmds": 120,
+ "sessions_read": 1479,
+ "sessions_human": 27,
+ "unresolved_cmds": 152,
  "areas": [
   {
    "area": "VM",
@@ -11,56 +11,56 @@
    "status": "covered",
    "detector": "VMO 자가진단 S1~S15",
    "note": "",
-   "edits": 1255,
-   "cmd_edits": 563,
-   "old_edits": 1547,
+   "edits": 1942,
+   "cmd_edits": 738,
+   "old_edits": 313,
    "vmo_edits": 0,
    "pre_edits": 0,
-   "last_edit": "2026-12-04 15:30:47",
+   "last_edit": "2026-12-08 23:39:54",
    "sessions": [
     {
      "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
      ],
      "trows": {
       "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
@@ -77,112 +77,6 @@
       "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
      },
      "trows_total": 13
-    },
-    {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
-     "asks": [
-      {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
-      },
-      {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
-      },
-      {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
-      },
-      {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
-      }
-     ],
-     "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
-     ],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "f9277565-5923-4595-b429-c77756815b74",
-     "entry": "claude-vscode",
-     "title": "VM Workbench 검증쿼리 회신 체계",
-     "start": "2026-11-30 10:42",
-     "end": "2026-11-30 11:15",
-     "asks": [
-      {
-       "at": "2026-11-30 10:42",
-       "text": "VM WORKBENCH 에서 클라우드 실행 시 SQL ERROR 에 대한 검증 쿼리나, 속도개선을 위한 검증 쿼리 요청 시 기존의 작업분을 확인해서 빨리 회신 할 수 있도록 체계를 보완해주세요. 지금은 간단한 쿼리를 요청해서 시간을 너무 많이 소요하고 있습니다. 지금까지 작업했던 검증쿼리 요청에 대한 부분을 체계화 해서 앞으로 검증쿼리 요청 시 빠른 회신을 할 수 있도록 기능 개선 해주세요."
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "a734bd8c-4a3b-4c44-96a2-30b55d21e834",
-     "entry": "workbench",
-     "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-     "start": "2026-11-30 17:41",
-     "end": "2026-11-30 18:08",
-     "asks": [
-      {
-       "at": "2026-11-30 17:41",
-       "text": "오전에 APPROVAL 누락에 대하여 조치 하였는데, 지금도 클라우드 QA 에서 보이지 않습니다. 클라우드 점검 쿼리 제공해주세요."
-      },
-      {
-       "at": "2026-11-30 17:46",
-       "text": "CHECK QUERY 에 대한 회신 VQ|HEAD|SSP0003|VQ1|OCGSCMQ_P01|ocgscmq_p01|SCM_MGR|2026-11-30 17:41:48 [1] 화면 로그 오류 종류 (최근 30일) VQ|1|OK|0건 [1-1] 최근 오류 5건 원문과 화면이 보낸 값 VQ|1-1|OK|0건 [1-2] 프로시저가 남긴 오류 로그 (최근 30일) VQ|1-2|OK|0건 [1-3] BE 호출 로그 오류 (최근 200000행 범위) VQ|1-3|OK|0건 155.7초 [2] 참조 객체 122개 중 없음, INVALID VQ|2|"
-      },
-      {
-       "at": "2026-11-30 17:48",
-       "text": "갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요."
-      },
-      {
-       "at": "2026-11-30 17:55",
-       "text": "지금의 경우 CHECKLIST 와 아무 상관없는 작업을 진행하고 있는데 CHECKLIST 건수 현황이 나온 이유에 대해서 이해가 안됩니다."
-      },
-      {
-       "at": "2026-11-30 17:58",
-       "text": "CHECK 결과 회신 AP|0|OCGSCMQ_P01|SCM_MGR|2026-11-30 17:47:48 AP|1|R20261125542471|DIV=82|승인자=[chaeeunl]|부서=30318153|사용자ID=[chaeeunl]|이름=[Chaeeun Lee]|영문=[Chaeeun Lee]|USE_YN=[N]|변경=SYSTEM 2026-07-12 08:00:04|판정=D 사용 안 함 사용자 AP|1|R20261125542399|DIV=40|승인자=[zhouziqiang]|부서=30154470|사용자ID=[zhouziqiang]|이름"
-      },
-      {
-       "at": "2026-11-30 18:01",
-       "text": "AS-IS 도 동일하게 USE_YN = 'N' 이면 빈칸으로 나오나요? 정확하게 어떤 UI 에서 관리하는 TABLE 인가요?"
-      }
-     ],
-     "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/extensions/marisoft.vibe-manager-2.0.1 cp -p workbench.js workbench.js.bak_20261130_statusask; cp -p $E/workbench.js $E/workbench.js.bak_20261130_sta",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/ed.py; node --check workbench.js && echo syntax ok; node test/t_status_ask.js; timeout 100 node /c/Users/LG/AppData/Local/T",
-      "cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/extensions/marisoft.vibe-manager-2.0.1; python /c/Users/LG/AppData/Local/Temp/ed.py && node --check workbench.js && echo syntax ok; python -c \" for f",
-      "cd /c/Projects/NSCM/tools/VibeManager; L=$(grep -l \"t\\b\" /dev/null; grep -ln \"workbench\" test/t_*.js | sed 's#test/##;s#\\.js##' | grep -v \"_real$\\|_diag$\" | paste -sd,); (timeout 280 node test/run_all",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/ed2.py; node test/t_status_ask.js | grep -v \"^PASS\"; timeout 100 node /c/Users/LG/AppData/Local/Temp/replay.js > /tmp/rp3.t",
-      "cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/extensions/marisoft.vibe-manager-2.0.1; python /c/Users/LG/AppData/Local/Temp/ed3.py; cp status-ask.js $E/; cp test/t_status_ask.js $E/test/; for f i"
-     ],
-     "trows": {},
-     "trows_total": 0
     },
     {
      "id": "f0aafda2-52c0-4c64-afb3-f7c3a833b6cd",
@@ -446,7 +340,7 @@
      "entry": "workbench",
      "title": "마지막 세션 프롬프트와 작업 내용",
      "start": "2026-12-03 21:22",
-     "end": "2026-12-07 10:06",
+     "end": "2026-12-07 13:31",
      "asks": [
       {
        "at": "2026-12-04 14:32",
@@ -534,31 +428,78 @@
      ],
      "trows": {},
      "trows_total": 0
+    },
+    {
+     "id": "13282a52-8389-4805-ac55-363379705cab",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선3",
+     "start": "2026-12-07 20:03",
+     "end": "2026-12-09 00:55",
+     "asks": [
+      {
+       "at": "2026-12-08 23:36",
+       "text": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+      },
+      {
+       "at": "2026-12-08 23:39",
+       "text": "네, 시험에 대기 넣어서 고쳐주세요"
+      },
+      {
+       "at": "2026-12-08 23:41",
+       "text": "t_packs 실패 원인 확인해주세요"
+      },
+      {
+       "at": "2026-12-08 23:47",
+       "text": "네, 다시 추출하고 t_packs 다시 돌려주세요"
+      },
+      {
+       "at": "2026-12-09 00:47",
+       "text": "planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요"
+      },
+      {
+       "at": "2026-12-09 00:53",
+       "text": "옛 화면 폴더 4개도 지워주세요"
+      }
+     ],
+     "cmds": [
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_task_pick_edge.js','utf8'); const a=\\\"await pg.hover('.tpick [data-r=\\\\\\\"rw\\\\\\\"]'); await pg.hover",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick_edge.js 2>&1 | grep -c ^PASS; S=/c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad; cat > $S/cl_head10.md <<'EOF' ## (판 번호 없음,",
+      "cd /c/Projects/NSCM/tools/VibeManager; sed -n 72,90p test/t_orch_batch_yield.js | cut -c1-300; for i in 1 2 3; do node test/t_orch_batch_yield.js 2>&1 | grep -E \"^FAIL|ALL|SOME\"; done",
+      "cd /c/Projects/NSCM/tools/VibeManager; for i in $(seq 1 8); do (node test/t_orch_batch_yield.js > /tmp/by_$i.txt 2>&1; echo \"$i $(grep -cE '^FAIL' /tmp/by_$i.txt)\") & done; wait; grep -h \"^FAIL\" /tmp/",
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_orch_batch_yield.js','utf8');const a='const n0 = hist().length; await sc.tick();';if(s.split(a).le",
+      "cd /c/Projects/NSCM/tools/VibeManager; date +%H:%M:%S; node test/t_packs.js 2>&1 | grep -E \"^FAIL|ALL|SOME\" | cut -c1-300; date +%H:%M:%S",
+      "cd /c/Projects/NSCM; ls -la --time-style=+%m-%d_%H:%M tools/packs/domain/ tools/packs/domain/*/ 2>&1 | head -30; cd tools/VibeManager; node test/t_packs.js 2>&1 | grep -E \"^FAIL\" | head -1 | cut -c1-9",
+      "cd /c/Projects/NSCM; grep -rln \"classify\\|TobeFacts/src/fe\" tools --include=*.js --include=*.py 2>/dev/null | grep -v node_modules | grep -iv \"\\.bak\" | head; cd tools/VibeManager; node test/t_packs.js",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_packs.js > /c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad/tpacks.txt 2>&1; echo exit $?; grep -E \"FAIL|ALL|SOME\" /c/Users/LG/AppData",
+      "cd /c/Projects/NSCM; rm -rf Doc/tobefacts/screens/{DMD0001,DMF0005_01,DMF0021_01,DMF0035_01}; node -e \" const fs=require('fs');const {readCsv}=require('./tools/TobeFacts/src/util');const idx=readCsv('"
+     ],
+     "trows": {},
+     "trows_total": 0
     }
    ],
    "files": {
-    "tools/VibeManager/workbench.js": 251,
+    "tools/VibeManager/workbench.js": 304,
+    "tools/VibeManager/CHANGELOG.md": 162,
     "tools/VibeManager/orch-jarvis.js": 122,
-    "tools/VibeManager/CHANGELOG.md": 103,
-    "tools/VibeManager/orch-selfcheck.js": 72,
+    "tools/VibeManager/orchestra.js": 90,
+    "tools/VibeManager/orch-selfcheck.js": 74,
+    "tools/VibeManager/orch-orbit.js": 53,
+    "tools/VibeManager/vm-settings-panel.js": 53,
+    "tools/VibeManager/orch-roles.js": 53,
     "tools/VibeManager/scripts/prompt_catalog.py": 48,
     "tools/VibeManager/test/t_orch_jarvis.js": 41,
-    "tools/VibeManager/orch-batch.js": 40,
-    "tools/VibeManager/test/t_task_pick.js": 38,
-    "tools/VibeManager/orchestra.js": 37,
-    "tools/VibeManager/orch-improve.js": 29,
-    "tools/VibeManager/test/t_wb_free.js": 23,
-    "tools/VibeManager/orch-agent.js": 22,
-    "tools/VibeManager/test/t_wb_vma_style.js": 19,
-    "tools/VibeManager/test/t_wb_ccview.js": 18,
-    "tools/VibeManager/task-pick.js": 17
+    "tools/VibeManager/test/t_task_pick.js": 41,
+    "tools/VibeManager/orch-agent.js": 38,
+    "tools/VibeManager/orch-batch.js": 36,
+    "tools/VibeManager/test/t_orch_orbit.js": 35,
+    "tools/VibeManager/extension.js": 34
    },
    "days": [
-    "2026-11-30",
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
    ],
    "repeat": true
   },
@@ -568,80 +509,13 @@
    "status": "human",
    "detector": "",
    "note": "사내 DB 적용·클라우드 이관 묶음(DB 객체 승인 절차)",
-   "edits": 192,
-   "cmd_edits": 131,
+   "edits": 169,
+   "cmd_edits": 109,
    "old_edits": 27,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-04 10:34:30",
    "sessions": [
-    {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
-     "asks": [
-      {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
-      },
-      {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
-      },
-      {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
-      },
-      {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
-      }
-     ],
-     "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
-     ],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "a1e9e1e0-7a15-4b6e-83b8-a5f66ffd35b5",
-     "entry": "workbench",
-     "title": "SSP0046 AS-IS 액션 대조 및 DB 검증 쿼리",
-     "start": "2026-11-30 10:32",
-     "end": "2026-11-30 10:49",
-     "asks": [
-      {
-       "at": "2026-11-30 10:32",
-       "text": "클라우드, 개발에서 조회 시 SQL ERROR 발생합니다. 검증쿼리 제공해주세요."
-      },
-      {
-       "at": "2026-11-30 10:46",
-       "text": "다운로드 폴더 내 20260608_01.txt 파일에 결과 회신합니다."
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
     {
      "id": "d08eba8d-a371-4c6d-80e6-e0a22b9ba89d",
      "entry": "claude-vscode",
@@ -750,192 +624,304 @@
     "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/08_reset_run.py": 4,
     "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/10_compare_output.py": 4,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/12_build_cloud_pkg.py": 4,
-    "_artifacts/_ssp0046_err_20261130/run_CHECK.log": 3,
-    "_artifacts/_ssp0046_err_20261130/run_REPRO.log": 3,
     "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/02_mail_guard.py": 3,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/28_build_optparam_pkg.py": 3,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/30_new_sqlids.py": 3,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/30_new_sqlids.log": 3,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/33_probe.py": 3,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/33_probe.log": 3,
-    "_artifacts/_diagnostics/SSP0045_PERF_20261203/41_corp_ix06.py": 3
+    "_artifacts/_diagnostics/SSP0045_PERF_20261203/41_corp_ix06.py": 3,
+    "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/01_seed_today.py": 2,
+    "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/09_apply_tuning.py": 2
    },
    "days": [
-    "2026-11-30",
     "2026-12-03",
     "2026-12-04"
    ],
    "repeat": true
   },
   {
-   "area": "ANALYSIS",
-   "name": "분석 도구",
-   "status": "human",
-   "detector": "",
-   "note": "사용자 요청별 업무 산출물(세션 a18c192b 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항… 제시해주세요' · 25875bb6 'SSP_FLOW.html… 보기가 쉽지 않습니다') · 생성 쿼리 반복 결함은 S13 사용자 규칙 R221·R225·R226 이 맡음(VMO 진단 2026-11-27)",
-   "edits": 88,
-   "cmd_edits": 78,
-   "old_edits": 16,
+   "area": "VERIFY",
+   "name": "검증 도구(그 밖)",
+   "status": "covered",
+   "detector": "도구 결함(toolhealth_scan.py T1~T6)",
+   "note": "2026-11-30 사용자 지시 'VMO 로 옮기기'",
+   "edits": 54,
+   "cmd_edits": 3,
+   "old_edits": 90,
    "vmo_edits": 0,
    "pre_edits": 0,
-   "last_edit": "2026-12-04 15:10:31",
+   "last_edit": "2026-12-08 11:07:57",
    "sessions": [
     {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
+     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선",
+     "start": "2026-11-10 17:07",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
      ],
-     "trows": {},
-     "trows_total": 0
+     "trows": {
+      "T653": "run_verify 진행 표시 '[WARN] 단계 7 세부 실행 48 ≠ 예정 42' · '단계 8 0 ≠ 1'(SCP0005 3회 실행 모두)",
+      "T654": "DMF0005 등 G5 팝업 셀 33행 '팝업 셀 X 이 현재 그리드에 없음' 해당없음(USER_ID_82·PRJ_OWNR_ID 등 Division 한정 컬럼)",
+      "T656": "T655 와 같은 잘림이 남은 곳: mapping_trace.py 11곳(팝업 트리거 칸 trigger_cols·RX_ECOL·RX_ICOL·값 대입 칸 등)이 DM·SCM 원문의 NewDomExp·BizType 을 'N'·'B' 칸으로 만듦(DMF0003 등 11-04 추적표에 한 글자 칸 COL:N·COL:I 다수) · ledger.py 742 표 칸 대입 · _trace H8 bindi",
+      "T657": "미검증 W7 문구 누적: judge.py 가 지난 판의 W7 행을 NOT_RUN 으로 되돌린 뒤 남은 증거 뒤에 '[미검증] 검사기(…)가 이 대상을 실행하지 못함' 을 다시 붙여 판정마다 1개씩 쌓임(원장 20화면 1,028행 · SSP0015 등 2~4회 반복 · 증거가 '",
+      "T659": "재지 못한 행을 해당없음으로 분류: _trace.spec 5곳(E4 '위반 입력 자동 생성 불가' 602행 · 팝업 트리거 셀 못 찾음 22행 · Insert 기본값 식 해석 불가 17행 · 표시 조건 분기 미해석 15행 · 사이트 유형 미등록 0행)이 'NA' — 11-11 결정(T248 재지 못한 행 = 미검증) 위반 · E4 위반 입력 생성기가 그리드 칸 직접 읽기·원문 대입 변수(sD",
+      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
+      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
+      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
+      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
+      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
+      "T670": "CheckList 사전 작업(prereq.py P5)이 TobeFacts 실패를 'DONE'·'OK' 로 판정해 T669(11-13 ~ 11-26 Pack 정지)가 드러나지 않음",
+      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
+     },
+     "trows_total": 14
     },
     {
-     "id": "f9277565-5923-4595-b429-c77756815b74",
-     "entry": "claude-vscode",
-     "title": "VM Workbench 검증쿼리 회신 체계",
-     "start": "2026-11-30 10:42",
-     "end": "2026-11-30 11:15",
-     "asks": [
-      {
-       "at": "2026-11-30 10:42",
-       "text": "VM WORKBENCH 에서 클라우드 실행 시 SQL ERROR 에 대한 검증 쿼리나, 속도개선을 위한 검증 쿼리 요청 시 기존의 작업분을 확인해서 빨리 회신 할 수 있도록 체계를 보완해주세요. 지금은 간단한 쿼리를 요청해서 시간을 너무 많이 소요하고 있습니다. 지금까지 작업했던 검증쿼리 요청에 대한 부분을 체계화 해서 앞으로 검증쿼리 요청 시 빠른 회신을 할 수 있도록 기능 개선 해주세요."
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "b00b7562-614d-4891-b2a6-f282236e4d67",
-     "entry": "claude-vscode",
-     "title": "SSP WEEKLY 계획 수립 방식",
-     "start": "2026-12-02 09:47",
-     "end": "2026-12-03 18:38",
-     "asks": [
-      {
-       "at": "2026-12-02 09:47",
-       "text": "어제 SSP 의 CUTOFF, PLAN수립을 클라우드에서 ORACLE, MSSQL 둘다 진행했습니다. AS-IS 데이터를 확인하던 중 DAILY 가 아닌 WEEKLY 계획이 확인되는데 WEEKLY 계획이 어떻게 수립되는지 확인 해주세요."
-      },
-      {
-       "at": "2026-12-02 09:58",
-       "text": "결론적으로 SCP 에서 WEEKLY 계획을 만드는 것으로 이해가 되는데, PLAN_DATE 는 WEEKLY 생성하는 걸 SSP 가 진행하나요? 그것도 할 필요가 없나요? 아니면 SCP에서 생성한 WEEKLY 계획을 SSP에ㅐ서 PLAN_DATE 생성하고 이후 WEEKLY PLAN_ID 기준으로 SSP 의 PLAN 수립하는 작업이 있나요?"
-      },
-      {
-       "at": "2026-12-03 18:32",
-       "text": "SSP 의 KPI 실행 BATCH JOB SP 실행명령 (오라클) 쿼리 제공해주세요"
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "c7d620b8-f9c0-41b1-9643-39d56cd30538",
+     "id": "d352ef74-32a9-40c9-b84f-aa40d517aa08",
      "entry": "workbench",
-     "title": "",
-     "start": "2026-12-04 14:03",
-     "end": "2026-12-04 15:26",
+     "title": "마지막 세션 프롬프트와 작업 내용",
+     "start": "2026-12-03 21:22",
+     "end": "2026-12-07 13:31",
      "asks": [
       {
-       "at": "2026-12-04 14:57",
-       "text": "정형업무의 팝업에서 BATCH JOB 의 경우에는 PKG목록이 보이지 않습니다. 전체 DB 객체 중 PKG, SP, JOB 3개가 다 보이도록 해주세요. 정형업무의 팝업에서 UI 속도개선의 경우에 SSP 화면 목록이 보이지 않습니다. 확인 및 보완 요청 합니다."
+       "at": "2026-12-04 14:32",
+       "text": "VMA - 제목 확인했습니다."
       },
       {
-       "at": "2026-12-04 15:05",
-       "text": "작업고르기 시 POPUP 메뉴가 하위 LEVEL 에 따라 상단 고정이다 보니 하단이 많은 경우에 상단의 위치가 변경되고 있습니다. 제일 하단에서 출발하는 것이니, 세로 정렬에 대해서 상단 정렬이 아닌 하단 정렬로 처리해주면 위치 변경이 안될 것 같아요... 확인 후 보완해주세요."
+       "at": "2026-12-04 14:33",
+       "text": "VMO 에 아직 사람확인 필요 항목이 계속 노출되는데 사유가 무엇인가요? 승인대상은 지정하겠다고 했고 그이외에는 다 자동승인 대상으로 명명했는데 계속 사람승인 필요 항목이 도출되고 있습니다."
       },
       {
-       "at": "2026-12-04 15:08",
-       "text": "BATCH JOB 속도개선의 경우 멀티 선택을 한 경우에 클라우드에서 LOG 을 통한 목록별 소요시간을 먼저 확인 한 후 속도가 많이 걸리는 것 부터 우선순위를 잡아서 진행할 수 있도록 하고자 합니다. 이부분도 작업 로직에 추가해주세요."
+       "at": "2026-12-04 14:36",
+       "text": "orch-agent.js 의 사람 확인 경로 6곳에 권장안을 남기도록 고치고, 남은 R7 사건(20261204_111002_R7_ALL)은 새 세션으로 1회 재실행해 주세요."
       },
       {
-       "at": "2026-12-04 15:15",
-       "text": "BATCH JOB 속도개선에서 멀티 선택에 대해서 ',' 분리자를 사용하는데, 공백도 분리자로 같이 인식될 수 있도록 해주세요."
+       "at": "2026-12-04 14:58",
+       "text": "세션지우기을 하면 작업고르기나 HISTORY 에서 사라지나요? 저는 존속 되기를 바랍니다. 현재 어떻게 되어 있는지 확인해주세요."
       },
       {
-       "at": "2026-12-04 15:17",
-       "text": "정형 업무에 DB보완 을 DB 로만으로 변경해주세요."
+       "at": "2026-12-04 15:03",
+       "text": "VMA, VMU 에서 작업이 끝나면 현재는 완료 표시로 CHECK 을 추가 합니다. 완료되었을 때 표기하는 방식을 변경하고자 합니다. 완료가 되면 현재의 로고에 색감을 주어 깜빡이는 효과를 주도록 해주세요."
       },
       {
-       "at": "2026-12-04 15:23",
-       "text": "작업 고르기의 팝업 시 하단 정렬로 세로 정렬을 맞췄습니다. 무조건 맨밑으로 보내지 않고 자신의 상위 LEVEL 을 제일 하위 기준으로 맞춰서 보여주면 좋을 것 같습니다."
+       "at": "2026-12-04 15:29",
+       "text": "로고 초록색은 별로 네요... 다른 색으로 깜빡임 처리해주세요."
       }
      ],
      "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick.js | tail -1; node test/t_webview_syntax.js | tail -1; node test/t_webview_kit.js | tail -1; grep -c $'\\x08' workbench.js test/t_task_pick_",
-      "cd /c/Projects/NSCM; python - <<'EOF' p='tools/Analysis/perf_check/perf_check.py' s=open(p,encoding='utf-8',newline='').read() a=\"RANK() OVER (ORDER BY ROUND(AVG(R.ELAPSED_MIN), 1) DESC NULLS LAST)\" a",
-      "cd /c/Projects/NSCM; python /c/Users/LG/AppData/Local/Temp/rw_text.py && python -c \"import json;d=json.load(open('tools/VibeManager/routine_work.json',encoding='utf-8'));print(d['tree'][0]['subs'][0][",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/sp_sep.py && node --check workbench.js && grep -c $'\\x08' workbench.js; node test/t_task_pick.js > /tmp/tp.log 2>&1; tail -",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/t_sp.py && python -c \" p='test/t_task_pick.js'; s=open(p,encoding='utf-8',newline='').read(); a='tf:function(){return {item",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/ren_db.py; python -c \"import json;print(json.load(open('routine_work.json',encoding='utf-8'))['tree'][0]['cat1'])\"; node te",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/align.py && python /c/Users/LG/AppData/Local/Temp/align_t.py && node --check workbench.js && node --check test/t_task_pick_",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='test/t_task_pick_edge.js' s=open(p,encoding='utf-8',newline='').read() a=\"(f.top - r.top <= 6 && l.bottom <= pb + 1 ? 'full' : 'diff ' + Math",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='workbench.js' s=open(p,encoding='utf-8',newline='').read() a=\" const free=Math.floor(col.clientHeight-(l.getBoundingClientRect().bottom-f.get",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick.js > /tmp/tp.log 2>&1; tail -1 /tmp/tp.log; node test/t_webview_syntax.js > /tmp/ws.log 2>&1; tail -1 /tmp/ws.log; node test/t_webview_kit."
+      "timeout 60 node test/t_need_rec.js . 2>&1 | grep -E \"^(FAIL|ALL|SOME)\"; for t in t_need_user_auto t_need_asked t_orch_agent t_orch_worklist; do echo -n \"$t \"; timeout 120 node test/$t.js . 2>&1 | grep",
+      "date +%T; timeout 200 node test/t_orch_agent.js . > C:/Users/LG/AppData/Local/Temp/vmacheck/toa_new.txt 2>&1; grep -E \"^FAIL|^ALL|^SOME\" C:/Users/LG/AppData/Local/Temp/vmacheck/toa_new.txt | cut -c1-1",
+      "python - <<'EOF' import io p='orch-agent.js' s=io.open(p,encoding='utf-8',newline='').read() pairs=[(\" if (jo.mine.length) { status = 'need-user'; notes.push(\", \" if (jo.mine.length) { status = 'need-",
+      "python - <<'EOF' import io,re p='test/t_orch_agent.js' s=io.open(p,encoding='utf-8',newline='').read() n=0 for m in [\"agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1 } }));\",\"agentMaxAtte",
+      "date +%T && timeout 580 node test/run_all.js . > C:/Users/LG/AppData/Local/Temp/vmacheck/runall32.txt 2>&1; date +%T; grep -E '^(ALL|SOME)' C:/Users/LG/AppData/Local/Temp/vmacheck/runall32.txt | head ",
+      "python - <<'EOF' import io p='test/t_wb_donemark.js' s=io.open(p,encoding='utf-8',newline='').read() rep=[ (\"const mk = (free, inst, active) => ({ free, inst, freeTitle: '', getState: () => ({}), pane",
+      "cd /c/Projects/NSCM/tools/VibeManager && date +%T && timeout 580 node test/run_all.js . > C:/Users/LG/AppData/Local/Temp/vmacheck/runall33.txt 2>&1; date +%T; grep -E '^(ALL|SOME)' C:/Users/LG/AppData",
+      "timeout 120 node test/t_unv_gate.js . 2>&1 | grep -E \"^FAIL|^ALL|^SOME\" | cut -c1-150; git status --short test/t_unv_gate.js ../Harness/ 2>/dev/null | head -5; ls -l --time-style=+%T test/t_unv_gate.j",
+      "cd /c/Projects/NSCM/tools/VibeManager && date +%T && python - <<'EOF' import io for p,pairs in [('media/vibe-done.svg',[('<stop offset=\"0\" stop-color=\"#5BE38A\"/><stop offset=\"1\" stop-color=\"#16A34A\"/>",
+      "python - <<'EOF' import io for p,pairs in [('media/vibe-done.svg',[('<stop offset=\"0\" stop-color=\"#FFE08A\"/><stop offset=\"1\" stop-color=\"#F5A524\"/>','<stop offset=\"0\" stop-color=\"#C4B5FD\"/><stop offse"
+     ],
+     "trows": {},
+     "trows_total": 0
+    },
+    {
+     "id": "13282a52-8389-4805-ac55-363379705cab",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선3",
+     "start": "2026-12-07 20:03",
+     "end": "2026-12-09 00:55",
+     "asks": [
+      {
+       "at": "2026-12-08 23:36",
+       "text": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+      },
+      {
+       "at": "2026-12-08 23:39",
+       "text": "네, 시험에 대기 넣어서 고쳐주세요"
+      },
+      {
+       "at": "2026-12-08 23:41",
+       "text": "t_packs 실패 원인 확인해주세요"
+      },
+      {
+       "at": "2026-12-08 23:47",
+       "text": "네, 다시 추출하고 t_packs 다시 돌려주세요"
+      },
+      {
+       "at": "2026-12-09 00:47",
+       "text": "planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요"
+      },
+      {
+       "at": "2026-12-09 00:53",
+       "text": "옛 화면 폴더 4개도 지워주세요"
+      }
+     ],
+     "cmds": [
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_task_pick_edge.js','utf8'); const a=\\\"await pg.hover('.tpick [data-r=\\\\\\\"rw\\\\\\\"]'); await pg.hover",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick_edge.js 2>&1 | grep -c ^PASS; S=/c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad; cat > $S/cl_head10.md <<'EOF' ## (판 번호 없음,",
+      "cd /c/Projects/NSCM/tools/VibeManager; sed -n 72,90p test/t_orch_batch_yield.js | cut -c1-300; for i in 1 2 3; do node test/t_orch_batch_yield.js 2>&1 | grep -E \"^FAIL|ALL|SOME\"; done",
+      "cd /c/Projects/NSCM/tools/VibeManager; for i in $(seq 1 8); do (node test/t_orch_batch_yield.js > /tmp/by_$i.txt 2>&1; echo \"$i $(grep -cE '^FAIL' /tmp/by_$i.txt)\") & done; wait; grep -h \"^FAIL\" /tmp/",
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_orch_batch_yield.js','utf8');const a='const n0 = hist().length; await sc.tick();';if(s.split(a).le",
+      "cd /c/Projects/NSCM/tools/VibeManager; date +%H:%M:%S; node test/t_packs.js 2>&1 | grep -E \"^FAIL|ALL|SOME\" | cut -c1-300; date +%H:%M:%S",
+      "cd /c/Projects/NSCM; ls -la --time-style=+%m-%d_%H:%M tools/packs/domain/ tools/packs/domain/*/ 2>&1 | head -30; cd tools/VibeManager; node test/t_packs.js 2>&1 | grep -E \"^FAIL\" | head -1 | cut -c1-9",
+      "cd /c/Projects/NSCM; grep -rln \"classify\\|TobeFacts/src/fe\" tools --include=*.js --include=*.py 2>/dev/null | grep -v node_modules | grep -iv \"\\.bak\" | head; cd tools/VibeManager; node test/t_packs.js",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_packs.js > /c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad/tpacks.txt 2>&1; echo exit $?; grep -E \"FAIL|ALL|SOME\" /c/Users/LG/AppData",
+      "cd /c/Projects/NSCM; rm -rf Doc/tobefacts/screens/{DMD0001,DMF0005_01,DMF0021_01,DMF0035_01}; node -e \" const fs=require('fs');const {readCsv}=require('./tools/TobeFacts/src/util');const idx=readCsv('"
      ],
      "trows": {},
      "trows_total": 0
     }
    ],
    "files": {
-    "tools/Analysis/ssp_batch_vt/vt.py": 8,
-    "tools/Analysis/ssp_batch_vt/gen.py": 8,
-    "tools/Analysis/verify_query/verify_query.py": 8,
-    "tools/Analysis/ssp_batch_vt/fix6_gen.py": 4,
-    "tools/Analysis/verify_query/kinds.csv": 4,
-    "tools/Analysis/ssp_batch_vt/cases/CUTOFF.py": 3,
-    "tools/Analysis/ssp_batch_vt/cases/MAIL.py": 3,
-    "tools/Analysis/ssp_batch_vt/evidence_xlsx.py": 3,
-    "tools/Analysis/ssp_batch_vt/baseline.py": 2,
-    "tools/Analysis/ssp_batch_vt/cases/README.md": 2,
-    "tools/Analysis/ssp_batch_vt/facts/defect_asis.csv": 2,
-    "tools/Analysis/ssp_batch_vt/cases/ALLESS.py": 2,
-    "tools/Analysis/ssp_batch_vt/cases/ERP.py": 2,
-    "tools/Analysis/ssp_batch_vt/cases/P40.py": 2,
-    "tools/Analysis/ssp_batch_vt/cases/RCV_SCS.py": 2
+    "tools/Harness/verify/e2e_reuse.py": 17,
+    "tools/Harness/verify/diff_verify.py": 8,
+    "tools/Harness/verify/sheet_data_cond.py": 7,
+    "tools/Harness/verify/prereq.py": 6,
+    "tools/Harness/verify/e2e_suite.py": 4,
+    "tools/Harness/verify/query_limit.py": 3,
+    "tools/Harness/verify/cond_plan.py": 2,
+    "tools/Harness/verify/snap_expect.py": 2,
+    "tools/Harness/verify/diff_ingest.py": 2,
+    "tools/Harness/verify/set_ai_stop_pct.py": 1,
+    "tools/Harness/verify/ai_gate.py": 1,
+    "tools/Harness/verify/set_role_use.py": 1
    },
    "days": [
-    "2026-11-30",
+    "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-07",
+    "2026-12-08"
+   ],
+   "repeat": true
+  },
+  {
+   "area": "CHECKER",
+   "name": "CheckList 검사기 판정",
+   "status": "covered",
+   "detector": "S16 원장 판정 결함(checker_defect_scan.py · orch-checkerscan diagLedger)",
+   "note": "원장 판정 근거 탐지기 K1~K5 · 미검증 묶음",
+   "edits": 38,
+   "cmd_edits": 7,
+   "old_edits": 387,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "2026-12-07 16:08:57",
+   "sessions": [
+    {
+     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선",
+     "start": "2026-11-10 17:07",
+     "end": "2026-12-07 18:56",
+     "asks": [
+      {
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
+      },
+      {
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
+      },
+      {
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
+      },
+      {
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
+      },
+      {
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
+      },
+      {
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
+      }
+     ],
+     "cmds": [
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
+     ],
+     "trows": {
+      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
+      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
+      "T662": "상세 시트 진입 사실 없음: 메인 그리드 칸 더블클릭으로 채워지는 상세 시트(SSP0015 Shipment Confirm Detail 등)에 들어갈 방법이 sheet_nav.json(SCP0104 수작업 1건)에만 있어 검사기가 상세 시트 칸을 못 잼",
+      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
+      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
+      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
+      "T666": "연쇄(C2·C3·C6) 행이 '원천 칸 편집 불가'로 미검증인데 AS-IS 도 그 원천 칸을 모든 시트에서 잠금 = 사용자가 연쇄를 일으킬 수 없음(SCP0037 DIVISION_ID → SCM_SITE_ID 등 39행 · EditButton:280 LockColumn · InsertRow:403 LockRange)",
+      "T668": "신규행 조건부 잠금 평가에서 비운 칸 키가 행 데이터에 없어 'COL(X) 없음' 평가 불가(SCP0020 신규행 LANE_QTY ↔ OPERATION_GROUP_ID · 숨김 칸)",
+      "T669": "TO-BE 화면 사실 Pack 이 11-13 뒤 멈춤: TobeFacts 교차검증 불일치 1건(IntegrationPsi.tsx:555 '{/* … */}' JSX 주석 · fe.js 가 같은 줄 주석을 leading 범위로만 찾아 놓침)이면 run.ps1 이 Pack 전에 종료 → Doc/tobefacts/screens/<ID> 11-13 판 · _index.csv 에 dts_sheets",
+      "T673": "① 조회조건 컨트롤 값 직접 비교('cboBucketType.ControlValues == BucketType.Daily' DMF0003·DMF0042 88원자, 'clbDivision.ControlValues(.Substring(0,2)) == \"81\"') → RAW ② 가드 문자열에 'else if (조건)' 이 통째로 들어온 원자 → 조건 무시(SSP0015 InsertRow:7716",
+      "T677": "H13 음수 글자색: 음수 데이터 행이 없으면 (가) 해당없음 → 편집 가능 행도 없으면 최종 해당없음(재지 못한 행이 NA · S16 K3 · 16화면)",
+      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
+     },
+     "trows_total": 22
+    }
+   ],
+   "files": {
+    "tools/Harness/verify/run_verify.py": 13,
+    "tools/E2E/lib/pagereg.ts": 7,
+    "tools/E2E/fixtures/test.ts": 6,
+    "tools/Harness/verify/checklist_run.py": 2,
+    "tools/E2E/lib/writeguard.ts": 2,
+    "Doc/e2e/specs/_trace.spec.ts": 1,
+    "tools/Harness/verify/judge.py": 1,
+    "tools/Harness/verify/llm_call.py": 1,
+    "tools/Harness/verify/row_run.py": 1,
+    "tools/E2E/lib/probe.ts": 1,
+    "tools/E2E/lib/evalguard.ts": 1,
+    "tools/E2E/lib/evalguard.selftest.js": 1,
+    "tools/E2E/lib/pagereg.selftest.js": 1
+   },
+   "days": [
+    "2026-12-02",
+    "2026-12-07"
    ],
    "repeat": true
   },
@@ -945,217 +931,13 @@
    "status": "human",
    "detector": "",
    "note": "DB 객체는 T18 승인 절차",
-   "edits": 62,
-   "cmd_edits": 32,
+   "edits": 24,
+   "cmd_edits": 9,
    "old_edits": 5,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-04 10:18:45",
    "sessions": [
-    {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
-     "asks": [
-      {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
-      },
-      {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
-      },
-      {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
-      },
-      {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
-      }
-     ],
-     "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
-     ],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "a1e9e1e0-7a15-4b6e-83b8-a5f66ffd35b5",
-     "entry": "workbench",
-     "title": "SSP0046 AS-IS 액션 대조 및 DB 검증 쿼리",
-     "start": "2026-11-30 10:32",
-     "end": "2026-11-30 10:49",
-     "asks": [
-      {
-       "at": "2026-11-30 10:32",
-       "text": "클라우드, 개발에서 조회 시 SQL ERROR 발생합니다. 검증쿼리 제공해주세요."
-      },
-      {
-       "at": "2026-11-30 10:46",
-       "text": "다운로드 폴더 내 20260608_01.txt 파일에 결과 회신합니다."
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "f4cbc7c2-84c0-4ba6-b6cc-f9a2fd7ae3ab",
-     "entry": "workbench",
-     "title": "SSP0003 DB 객체 수정 및 FE·BE 가이드 작성",
-     "start": "2026-11-30 11:34",
-     "end": "2026-11-30 11:48",
-     "asks": [
-      {
-       "at": "2026-11-30 11:34",
-       "text": "Approval 담당자가 화면에 보이지 않음."
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "a734bd8c-4a3b-4c44-96a2-30b55d21e834",
-     "entry": "workbench",
-     "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-     "start": "2026-11-30 17:41",
-     "end": "2026-11-30 18:08",
-     "asks": [
-      {
-       "at": "2026-11-30 17:41",
-       "text": "오전에 APPROVAL 누락에 대하여 조치 하였는데, 지금도 클라우드 QA 에서 보이지 않습니다. 클라우드 점검 쿼리 제공해주세요."
-      },
-      {
-       "at": "2026-11-30 17:46",
-       "text": "CHECK QUERY 에 대한 회신 VQ|HEAD|SSP0003|VQ1|OCGSCMQ_P01|ocgscmq_p01|SCM_MGR|2026-11-30 17:41:48 [1] 화면 로그 오류 종류 (최근 30일) VQ|1|OK|0건 [1-1] 최근 오류 5건 원문과 화면이 보낸 값 VQ|1-1|OK|0건 [1-2] 프로시저가 남긴 오류 로그 (최근 30일) VQ|1-2|OK|0건 [1-3] BE 호출 로그 오류 (최근 200000행 범위) VQ|1-3|OK|0건 155.7초 [2] 참조 객체 122개 중 없음, INVALID VQ|2|"
-      },
-      {
-       "at": "2026-11-30 17:48",
-       "text": "갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요."
-      },
-      {
-       "at": "2026-11-30 17:55",
-       "text": "지금의 경우 CHECKLIST 와 아무 상관없는 작업을 진행하고 있는데 CHECKLIST 건수 현황이 나온 이유에 대해서 이해가 안됩니다."
-      },
-      {
-       "at": "2026-11-30 17:58",
-       "text": "CHECK 결과 회신 AP|0|OCGSCMQ_P01|SCM_MGR|2026-11-30 17:47:48 AP|1|R20261125542471|DIV=82|승인자=[chaeeunl]|부서=30318153|사용자ID=[chaeeunl]|이름=[Chaeeun Lee]|영문=[Chaeeun Lee]|USE_YN=[N]|변경=SYSTEM 2026-07-12 08:00:04|판정=D 사용 안 함 사용자 AP|1|R20261125542399|DIV=40|승인자=[zhouziqiang]|부서=30154470|사용자ID=[zhouziqiang]|이름"
-      },
-      {
-       "at": "2026-11-30 18:01",
-       "text": "AS-IS 도 동일하게 USE_YN = 'N' 이면 빈칸으로 나오나요? 정확하게 어떤 UI 에서 관리하는 TABLE 인가요?"
-      }
-     ],
-     "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/extensions/marisoft.vibe-manager-2.0.1 cp -p workbench.js workbench.js.bak_20261130_statusask; cp -p $E/workbench.js $E/workbench.js.bak_20261130_sta",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/ed.py; node --check workbench.js && echo syntax ok; node test/t_status_ask.js; timeout 100 node /c/Users/LG/AppData/Local/T",
-      "cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/extensions/marisoft.vibe-manager-2.0.1; python /c/Users/LG/AppData/Local/Temp/ed.py && node --check workbench.js && echo syntax ok; python -c \" for f",
-      "cd /c/Projects/NSCM/tools/VibeManager; L=$(grep -l \"t\\b\" /dev/null; grep -ln \"workbench\" test/t_*.js | sed 's#test/##;s#\\.js##' | grep -v \"_real$\\|_diag$\" | paste -sd,); (timeout 280 node test/run_all",
-      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/ed2.py; node test/t_status_ask.js | grep -v \"^PASS\"; timeout 100 node /c/Users/LG/AppData/Local/Temp/replay.js > /tmp/rp3.t",
-      "cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/extensions/marisoft.vibe-manager-2.0.1; python /c/Users/LG/AppData/Local/Temp/ed3.py; cp status-ask.js $E/; cp test/t_status_ask.js $E/test/; for f i"
-     ],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "cb30e3d5-45fb-4ec0-88a4-e1e66f52eb0c",
-     "entry": "claude-vscode",
-     "title": "Vmw 체크리스트 작업 오류",
-     "start": "2026-11-30 21:53",
-     "end": "2026-12-01 16:25",
-     "asks": [
-      {
-       "at": "2026-12-01 13:44",
-       "text": "아래 쿼리 MSQQL 로 변환 <붙여넣은 내용>"
-      },
-      {
-       "at": "2026-12-01 13:53",
-       "text": "클라우드, MSSQL 에서 PR_SSP_PLN_SHIP_PLAN_CUTOFF 실행 했는데 결과 데이터가 생성되지 않은 것 같습니다. 클라우드에서 원인확인할 수 있도록 점검 쿼리 생성해주세요."
-      },
-      {
-       "at": "2026-12-01 14:18",
-       "text": "클라우드 MSSQL 에서 실행하도록 쿼리 생성해주세요."
-      },
-      {
-       "at": "2026-12-01 15:23",
-       "text": "결과 회신 합니다. <붙여넣은 내용>"
-      },
-      {
-       "at": "2026-12-01 16:04",
-       "text": "클라우드 MSSQL 에서 PACKER 계획 SP 재수행 하려고 합니다. PR_SSP_ANL_SHIP_PLAN_P PR_SSP_ANL_SHIP_CONFIRM_P 2개를 재실행 할 때 당일 데이터 존재 시, SKIP 처리 될 수 있으니, 재실행에 문제 없도록 데이터 정리하는 쿼리 제공해주세요."
-      },
-      {
-       "at": "2026-12-01 16:21",
-       "text": "SSP_ANL_SHIP_PLAN_ALL TABLE 에 당일분 데이터가 존재하지 않습니다. 당일 수행한 데이터가 존재하도록 하려면 어떤 SP 을 수행해야 하나요?"
-      }
-     ],
-     "cmds": [
-      "cd /c/Projects/NSCM; ls -t .vibe/logs | head -8; for f in $(ls -t .vibe/logs | grep checklist -i | head -2); do echo \"=== $f\"; cat \".vibe/logs/$f\" | cut -c1-600; done; grep -n \"engine_selfcheck\\|엔진 변경",
-      "cd /c/Projects/NSCM; grep -n \"GEN_SMOKE\\|def gen_smoke\\|SMOKE\" tools/Harness/verify/engine_selfcheck.py | head -40; grep -rn \"MS1\\b\" tools/Harness --include=*.js --include=*.py --include=*.csv --inclu",
-      "cd /c/Projects/NSCM; python - <<'E' import json n=0 for l in open('.vibe/orch/events.jsonl',encoding='utf-8',errors='replace'): if 'S8.' in l and '\"step.end\"' in l: d=json.loads(l); print(d['at'],d.ge",
-      "cd /c/Projects/NSCM; date; python tools/Harness/verify/engine_selfcheck.py; echo rc=$?; date; python -c \" import json;d=json.load(open('Doc/verify/_engine_selfcheck.json',encoding='utf-8'));print(d['a",
-      "cd /c/Projects/NSCM; node tools/VibeManager/claim_proposal.js done 20261130215841_VISION \"t_gen_check_smoke.js 수정. 기본 실행 기준 화면 DMF0005 ALL PASS, --id DMF0004 기대값 없음 FAIL 문구 확인, engine_selfcheck 전체 PAS"
-     ],
-     "trows": {},
-     "trows_total": 0
-    },
-    {
-     "id": "3f9fd101-51cc-424d-8984-21c1920f05ee",
-     "entry": "claude-vscode",
-     "title": "MSSQL 준비 상태 점검 쿼리 변환",
-     "start": "2026-12-01 11:07",
-     "end": "2026-12-01 18:43",
-     "asks": [
-      {
-       "at": "2026-12-01 18:14",
-       "text": "클라우드 MSSQL 과 ORACLE 의 결과에 차이 가 발생 합니다. ORACLE <붙여넣은 내용>"
-      },
-      {
-       "at": "2026-12-01 18:27",
-       "text": "다운로드 폴더 20260608_01.txt 에 오라클, MSSQL 결과 회신 합니다."
-      },
-      {
-       "at": "2026-12-01 18:33",
-       "text": "다운로드 폴더 20260608_01.txt 에 20261130 기준 결과 회신 합니다."
-      },
-      {
-       "at": "2026-12-01 18:36",
-       "text": "다운로드 폴더 20260608_01.txt 에 [6], [7] 결과 회신 합니다."
-      },
-      {
-       "at": "2026-12-01 18:41",
-       "text": "다운로드 폴더 20260608_01.txt 에 EE 로그 결과 회신 합니다."
-      },
-      {
-       "at": "2026-12-01 18:43",
-       "text": "NB00 COMPANY 가 차이나는 원인이 81/82 가 아닌가요?"
-      }
-     ],
-     "cmds": [],
-     "trows": {},
-     "trows_total": 0
-    },
     {
      "id": "487ff169-1c56-4d61-b3fc-21c6bf07c5dc",
      "entry": "workbench",
@@ -1230,384 +1012,25 @@
     }
    ],
    "files": {
-    "tools/Analysis/ssp_batch_vt/engine.sql": 4,
     "Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_측정.sql": 4,
-    "Doc/verify/_common/CLOUD_SSP_KPI_PSI_RUN_PLANDATE_20261130.sql": 3,
-    "Doc/통합테스트_SSP/SSP_CUTOFF_미생성_점검쿼리_ORACLE_20261201.sql": 3,
     "Doc/PERF_점검/UI/SSP0045/UI_구간점검02_SSP0045_20261203_1527.sql": 3,
-    "Doc/verify/SSP0046/CLOUD_SEARCH_ERROR_REPRO_20261130.sql": 2,
-    "Doc/verify/SSP0003/CLOUD_CHECK_APPROVAL_SSP0003_20261130.sql": 2,
-    "Doc/통합테스트_SSP/SSP_CUTOFF_미생성_점검쿼리_MSSQL_20261201.sql": 2,
     "Doc/PERF_점검/UI/SSP0045/UI_구간별점검_SSP0045_20261203_1457.sql": 2,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/18_run/k.sql": 2,
     "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql": 2,
     "Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_원복.sql": 2,
-    "Doc/verify/_common/CLOUD_SSP_KPI_PSI_PLAN_CHECK_20261130.sql": 1,
-    "Doc/verify/_common/CLOUD_SSP_KPI_PSI_STEP1_20261130.sql": 1,
-    "Doc/verify/_common/CLOUD_SSP_KPI_WHY_CHECK_20261130.sql": 1
+    "_artifacts/_diagnostics/SSP0045_PERF_20261203/15_probe_81P.sql": 1,
+    "_artifacts/_diagnostics/SSP0045_PERF_20261203/16_TOBE_v1_backup.sql": 1,
+    "_artifacts/_diagnostics/SSP0045_PERF_20261203/18_run/_r.sql": 1,
+    "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r.sql": 1,
+    "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql": 1,
+    "Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_적용.sql": 1,
+    "Doc/PERF_점검/UI/SSP0045/UI_재지연점검_SSP0045_20261204_0945.sql": 1,
+    "Doc/PERF_점검/UI/SSP0045/FP_IX06_적용_SSP0045_20261204_1030.sql": 1,
+    "Doc/PERF_점검/UI/SSP0045/FP_IX06_원복_SSP0045_20261204_1030.sql": 1
    },
    "days": [
-    "2026-11-30",
-    "2026-12-01",
     "2026-12-03",
     "2026-12-04"
-   ],
-   "repeat": true
-  },
-  {
-   "area": "VERIFY",
-   "name": "검증 도구(그 밖)",
-   "status": "covered",
-   "detector": "도구 결함(toolhealth_scan.py T1~T6)",
-   "note": "2026-11-30 사용자 지시 'VMO 로 옮기기'",
-   "edits": 52,
-   "cmd_edits": 3,
-   "old_edits": 133,
-   "vmo_edits": 0,
-   "pre_edits": 1,
-   "last_edit": "2026-12-03 23:27:47",
-   "sessions": [
-    {
-     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
-     "entry": "claude-desktop",
-     "title": "VM 기능개선",
-     "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
-     "asks": [
-      {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
-      },
-      {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
-      },
-      {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
-      },
-      {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
-      },
-      {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
-      }
-     ],
-     "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
-     ],
-     "trows": {
-      "T653": "run_verify 진행 표시 '[WARN] 단계 7 세부 실행 48 ≠ 예정 42' · '단계 8 0 ≠ 1'(SCP0005 3회 실행 모두)",
-      "T654": "DMF0005 등 G5 팝업 셀 33행 '팝업 셀 X 이 현재 그리드에 없음' 해당없음(USER_ID_82·PRJ_OWNR_ID 등 Division 한정 컬럼)",
-      "T656": "T655 와 같은 잘림이 남은 곳: mapping_trace.py 11곳(팝업 트리거 칸 trigger_cols·RX_ECOL·RX_ICOL·값 대입 칸 등)이 DM·SCM 원문의 NewDomExp·BizType 을 'N'·'B' 칸으로 만듦(DMF0003 등 11-04 추적표에 한 글자 칸 COL:N·COL:I 다수) · ledger.py 742 표 칸 대입 · _trace H8 bindi",
-      "T657": "미검증 W7 문구 누적: judge.py 가 지난 판의 W7 행을 NOT_RUN 으로 되돌린 뒤 남은 증거 뒤에 '[미검증] 검사기(…)가 이 대상을 실행하지 못함' 을 다시 붙여 판정마다 1개씩 쌓임(원장 20화면 1,028행 · SSP0015 등 2~4회 반복 · 증거가 '",
-      "T659": "재지 못한 행을 해당없음으로 분류: _trace.spec 5곳(E4 '위반 입력 자동 생성 불가' 602행 · 팝업 트리거 셀 못 찾음 22행 · Insert 기본값 식 해석 불가 17행 · 표시 조건 분기 미해석 15행 · 사이트 유형 미등록 0행)이 'NA' — 11-11 결정(T248 재지 못한 행 = 미검증) 위반 · E4 위반 입력 생성기가 그리드 칸 직접 읽기·원문 대입 변수(sD",
-      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
-      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
-      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
-      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
-      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
-      "T670": "CheckList 사전 작업(prereq.py P5)이 TobeFacts 실패를 'DONE'·'OK' 로 판정해 T669(11-13 ~ 11-26 Pack 정지)가 드러나지 않음",
-      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
-     },
-     "trows_total": 14
-    },
-    {
-     "id": "d352ef74-32a9-40c9-b84f-aa40d517aa08",
-     "entry": "workbench",
-     "title": "마지막 세션 프롬프트와 작업 내용",
-     "start": "2026-12-03 21:22",
-     "end": "2026-12-07 10:06",
-     "asks": [
-      {
-       "at": "2026-12-04 14:32",
-       "text": "VMA - 제목 확인했습니다."
-      },
-      {
-       "at": "2026-12-04 14:33",
-       "text": "VMO 에 아직 사람확인 필요 항목이 계속 노출되는데 사유가 무엇인가요? 승인대상은 지정하겠다고 했고 그이외에는 다 자동승인 대상으로 명명했는데 계속 사람승인 필요 항목이 도출되고 있습니다."
-      },
-      {
-       "at": "2026-12-04 14:36",
-       "text": "orch-agent.js 의 사람 확인 경로 6곳에 권장안을 남기도록 고치고, 남은 R7 사건(20261204_111002_R7_ALL)은 새 세션으로 1회 재실행해 주세요."
-      },
-      {
-       "at": "2026-12-04 14:58",
-       "text": "세션지우기을 하면 작업고르기나 HISTORY 에서 사라지나요? 저는 존속 되기를 바랍니다. 현재 어떻게 되어 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-04 15:03",
-       "text": "VMA, VMU 에서 작업이 끝나면 현재는 완료 표시로 CHECK 을 추가 합니다. 완료되었을 때 표기하는 방식을 변경하고자 합니다. 완료가 되면 현재의 로고에 색감을 주어 깜빡이는 효과를 주도록 해주세요."
-      },
-      {
-       "at": "2026-12-04 15:29",
-       "text": "로고 초록색은 별로 네요... 다른 색으로 깜빡임 처리해주세요."
-      }
-     ],
-     "cmds": [
-      "timeout 60 node test/t_need_rec.js . 2>&1 | grep -E \"^(FAIL|ALL|SOME)\"; for t in t_need_user_auto t_need_asked t_orch_agent t_orch_worklist; do echo -n \"$t \"; timeout 120 node test/$t.js . 2>&1 | grep",
-      "date +%T; timeout 200 node test/t_orch_agent.js . > C:/Users/LG/AppData/Local/Temp/vmacheck/toa_new.txt 2>&1; grep -E \"^FAIL|^ALL|^SOME\" C:/Users/LG/AppData/Local/Temp/vmacheck/toa_new.txt | cut -c1-1",
-      "python - <<'EOF' import io p='orch-agent.js' s=io.open(p,encoding='utf-8',newline='').read() pairs=[(\" if (jo.mine.length) { status = 'need-user'; notes.push(\", \" if (jo.mine.length) { status = 'need-",
-      "python - <<'EOF' import io,re p='test/t_orch_agent.js' s=io.open(p,encoding='utf-8',newline='').read() n=0 for m in [\"agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1 } }));\",\"agentMaxAtte",
-      "date +%T && timeout 580 node test/run_all.js . > C:/Users/LG/AppData/Local/Temp/vmacheck/runall32.txt 2>&1; date +%T; grep -E '^(ALL|SOME)' C:/Users/LG/AppData/Local/Temp/vmacheck/runall32.txt | head ",
-      "python - <<'EOF' import io p='test/t_wb_donemark.js' s=io.open(p,encoding='utf-8',newline='').read() rep=[ (\"const mk = (free, inst, active) => ({ free, inst, freeTitle: '', getState: () => ({}), pane",
-      "cd /c/Projects/NSCM/tools/VibeManager && date +%T && timeout 580 node test/run_all.js . > C:/Users/LG/AppData/Local/Temp/vmacheck/runall33.txt 2>&1; date +%T; grep -E '^(ALL|SOME)' C:/Users/LG/AppData",
-      "timeout 120 node test/t_unv_gate.js . 2>&1 | grep -E \"^FAIL|^ALL|^SOME\" | cut -c1-150; git status --short test/t_unv_gate.js ../Harness/ 2>/dev/null | head -5; ls -l --time-style=+%T test/t_unv_gate.j",
-      "cd /c/Projects/NSCM/tools/VibeManager && date +%T && python - <<'EOF' import io for p,pairs in [('media/vibe-done.svg',[('<stop offset=\"0\" stop-color=\"#5BE38A\"/><stop offset=\"1\" stop-color=\"#16A34A\"/>",
-      "python - <<'EOF' import io for p,pairs in [('media/vibe-done.svg',[('<stop offset=\"0\" stop-color=\"#FFE08A\"/><stop offset=\"1\" stop-color=\"#F5A524\"/>','<stop offset=\"0\" stop-color=\"#C4B5FD\"/><stop offse"
-     ],
-     "trows": {},
-     "trows_total": 0
-    }
-   ],
-   "files": {
-    "tools/Harness/verify/e2e_reuse.py": 17,
-    "tools/Harness/verify/diff_verify.py": 8,
-    "tools/Harness/verify/sheet_data_cond.py": 7,
-    "tools/Harness/verify/prereq.py": 6,
-    "tools/Harness/verify/e2e_suite.py": 4,
-    "tools/Harness/verify/query_limit.py": 3,
-    "tools/Harness/verify/cond_plan.py": 2,
-    "tools/Harness/verify/snap_expect.py": 2,
-    "tools/Harness/verify/diff_ingest.py": 2,
-    "tools/Harness/prompts/vmo_work_toolhealth.md": 1
-   },
-   "days": [
-    "2026-11-30",
-    "2026-12-02",
-    "2026-12-03"
-   ],
-   "repeat": true
-  },
-  {
-   "area": "CHECKER",
-   "name": "CheckList 검사기 판정",
-   "status": "covered",
-   "detector": "S16 원장 판정 결함(checker_defect_scan.py · orch-checkerscan diagLedger)",
-   "note": "원장 판정 근거 탐지기 K1~K5 · 미검증 묶음",
-   "edits": 38,
-   "cmd_edits": 8,
-   "old_edits": 509,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "2026-12-02 16:53:53",
-   "sessions": [
-    {
-     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
-     "entry": "claude-desktop",
-     "title": "VM 기능개선",
-     "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
-     "asks": [
-      {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
-      },
-      {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
-      },
-      {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
-      },
-      {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
-      },
-      {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
-      }
-     ],
-     "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
-     ],
-     "trows": {
-      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
-      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
-      "T662": "상세 시트 진입 사실 없음: 메인 그리드 칸 더블클릭으로 채워지는 상세 시트(SSP0015 Shipment Confirm Detail 등)에 들어갈 방법이 sheet_nav.json(SCP0104 수작업 1건)에만 있어 검사기가 상세 시트 칸을 못 잼",
-      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
-      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
-      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
-      "T666": "연쇄(C2·C3·C6) 행이 '원천 칸 편집 불가'로 미검증인데 AS-IS 도 그 원천 칸을 모든 시트에서 잠금 = 사용자가 연쇄를 일으킬 수 없음(SCP0037 DIVISION_ID → SCM_SITE_ID 등 39행 · EditButton:280 LockColumn · InsertRow:403 LockRange)",
-      "T668": "신규행 조건부 잠금 평가에서 비운 칸 키가 행 데이터에 없어 'COL(X) 없음' 평가 불가(SCP0020 신규행 LANE_QTY ↔ OPERATION_GROUP_ID · 숨김 칸)",
-      "T669": "TO-BE 화면 사실 Pack 이 11-13 뒤 멈춤: TobeFacts 교차검증 불일치 1건(IntegrationPsi.tsx:555 '{/* … */}' JSX 주석 · fe.js 가 같은 줄 주석을 leading 범위로만 찾아 놓침)이면 run.ps1 이 Pack 전에 종료 → Doc/tobefacts/screens/<ID> 11-13 판 · _index.csv 에 dts_sheets",
-      "T673": "① 조회조건 컨트롤 값 직접 비교('cboBucketType.ControlValues == BucketType.Daily' DMF0003·DMF0042 88원자, 'clbDivision.ControlValues(.Substring(0,2)) == \"81\"') → RAW ② 가드 문자열에 'else if (조건)' 이 통째로 들어온 원자 → 조건 무시(SSP0015 InsertRow:7716",
-      "T677": "H13 음수 글자색: 음수 데이터 행이 없으면 (가) 해당없음 → 편집 가능 행도 없으면 최종 해당없음(재지 못한 행이 NA · S16 K3 · 16화면)",
-      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
-     },
-     "trows_total": 22
-    },
-    {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
-     "asks": [
-      {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
-      },
-      {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
-      },
-      {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
-      },
-      {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
-      }
-     ],
-     "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
-     ],
-     "trows": {
-      "T611": "저장 직후 화면 자체 검증 알림을 닫은 뒤 저장 응답을 60초씩 기다림(요청 0건) · SCP0005 crud 1회 202초 중 110초"
-     },
-     "trows_total": 1
-    }
-   ],
-   "files": {
-    "tools/Harness/verify/run_verify.py": 13,
-    "tools/E2E/lib/pagereg.ts": 7,
-    "tools/E2E/fixtures/test.ts": 6,
-    "tools/Harness/verify/checklist_run.py": 2,
-    "tools/E2E/lib/writeguard.ts": 2,
-    "Doc/e2e/specs/_trace.spec.ts": 1,
-    "tools/Harness/verify/judge.py": 1,
-    "tools/Harness/verify/row_run.py": 1,
-    "tools/E2E/lib/probe.ts": 1,
-    "tools/E2E/lib/evalguard.ts": 1,
-    "tools/E2E/lib/evalguard.selftest.js": 1,
-    "tools/E2E/lib/pagereg.selftest.js": 1,
-    "tools/E2E/lib/smoke-extra.ts": 1
-   },
-   "days": [
-    "2026-12-01",
-    "2026-12-02"
-   ],
-   "repeat": true
-  },
-  {
-   "area": "DOCS_TOOL",
-   "name": "문서 생성 도구",
-   "status": "human",
-   "detector": "",
-   "note": "사용자 요청별 문서 기능(세션 1a09d305 11-23 사용자 매뉴얼 작업 · 11-24 운영자메뉴얼 추가 · 근거 표기 문구 삭제 · MARISOFT 작성자) · 반복 규칙은 user_rules.json R190~R210(S13) · doc_style.py 는 S11 검사 도구(VMO 진단 2026-11-28)",
-   "edits": 38,
-   "cmd_edits": 31,
-   "old_edits": 125,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "2026-11-30 15:25:13",
-   "sessions": [
-    {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
-     "asks": [
-      {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
-      },
-      {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
-      },
-      {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
-      },
-      {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
-      }
-     ],
-     "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
-     ],
-     "trows": {},
-     "trows_total": 0
-    }
-   ],
-   "files": {
-    "tools/Docs/ui_design.py": 20,
-    "tools/Docs/test_ui_design.py": 7,
-    "tools/Docs/ui_design_design.md": 5,
-    "tools/Docs/ui_design_analysis.md": 4,
-    "tools/Docs/user_manual.py": 2
-   },
-   "days": [
-    "2026-11-30"
    ],
    "repeat": true
   },
@@ -1619,7 +1042,7 @@
    "note": "VMO 실행 기록(개선안, 사건, 요청 대기열, 사건 기록). 세션 편집 = 사용자 결정 등록(0af975be 12-02 04:21 'GATE_PASS 생성', 04:51 '권장안 확정' batch_requests.json)과 개선안 반영 세션의 기록 정정 1회성(dd2cfcda 11-27 recurSig, d1e7f3cd 11-26 사건 오판 종결, 43df20fa 11-26 시험 줄 삭제). 원장 직접 수정 금지 대상(VMO 진단 2026-12-03)",
    "edits": 24,
    "cmd_edits": 18,
-   "old_edits": 31,
+   "old_edits": 0,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-04 14:40:32",
@@ -1629,44 +1052,44 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
      ],
      "trows": {
       "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
@@ -1783,7 +1206,7 @@
      "entry": "workbench",
      "title": "마지막 세션 프롬프트와 작업 내용",
      "start": "2026-12-03 21:22",
-     "end": "2026-12-07 10:06",
+     "end": "2026-12-07 13:31",
      "asks": [
       {
        "at": "2026-12-04 14:32",
@@ -1851,138 +1274,6 @@
    "repeat": true
   },
   {
-   "area": "RULES",
-   "name": "하네스 규칙·프롬프트·설정",
-   "status": "human",
-   "detector": "",
-   "note": "사용자 설정(harness.json)과 사용자 확정 원장(confirmed_requirements, design_decisions 등). 세션 8a8d6c8b harness.json 설정 키 추가, 0af975be 11-27 11:03 요청(네, 만들어 주세요). 맡은 영역의 부속 파일은 그 영역 행으로 옮김(VMO 진단 2026-11-29)",
-   "edits": 11,
-   "cmd_edits": 9,
-   "old_edits": 56,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "2026-12-02 15:20:21",
-   "sessions": [
-    {
-     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
-     "entry": "claude-desktop",
-     "title": "VM 기능개선",
-     "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
-     "asks": [
-      {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
-      },
-      {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
-      },
-      {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
-      },
-      {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
-      },
-      {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
-      }
-     ],
-     "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
-     ],
-     "trows": {
-      "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
-      "T653": "run_verify 진행 표시 '[WARN] 단계 7 세부 실행 48 ≠ 예정 42' · '단계 8 0 ≠ 1'(SCP0005 3회 실행 모두)",
-      "T654": "DMF0005 등 G5 팝업 셀 33행 '팝업 셀 X 이 현재 그리드에 없음' 해당없음(USER_ID_82·PRJ_OWNR_ID 등 Division 한정 컬럼)",
-      "T656": "T655 와 같은 잘림이 남은 곳: mapping_trace.py 11곳(팝업 트리거 칸 trigger_cols·RX_ECOL·RX_ICOL·값 대입 칸 등)이 DM·SCM 원문의 NewDomExp·BizType 을 'N'·'B' 칸으로 만듦(DMF0003 등 11-04 추적표에 한 글자 칸 COL:N·COL:I 다수) · ledger.py 742 표 칸 대입 · _trace H8 bindi",
-      "T657": "미검증 W7 문구 누적: judge.py 가 지난 판의 W7 행을 NOT_RUN 으로 되돌린 뒤 남은 증거 뒤에 '[미검증] 검사기(…)가 이 대상을 실행하지 못함' 을 다시 붙여 판정마다 1개씩 쌓임(원장 20화면 1,028행 · SSP0015 등 2~4회 반복 · 증거가 '",
-      "T659": "재지 못한 행을 해당없음으로 분류: _trace.spec 5곳(E4 '위반 입력 자동 생성 불가' 602행 · 팝업 트리거 셀 못 찾음 22행 · Insert 기본값 식 해석 불가 17행 · 표시 조건 분기 미해석 15행 · 사이트 유형 미등록 0행)이 'NA' — 11-11 결정(T248 재지 못한 행 = 미검증) 위반 · E4 위반 입력 생성기가 그리드 칸 직접 읽기·원문 대입 변수(sD",
-      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
-      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
-      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
-      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
-      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
-      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
-     },
-     "trows_total": 13
-    },
-    {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
-     "asks": [
-      {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
-      },
-      {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
-      },
-      {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
-      },
-      {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
-      },
-      {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
-      }
-     ],
-     "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
-     ],
-     "trows": {},
-     "trows_total": 0
-    }
-   ],
-   "files": {
-    "tools/Harness/rules/vmw_screen_rules.csv": 6,
-    "tools/Harness/rules/ui_design_split.csv": 3,
-    "tools/Harness/harness.json": 2
-   },
-   "days": [
-    "2026-11-30",
-    "2026-12-02"
-   ],
-   "repeat": true
-  },
-  {
    "area": "CHKSPEED",
    "name": "CheckList 속도 저하",
    "status": "covered",
@@ -1990,8 +1281,8 @@
    "note": "2026-11-30 사용자 지시 '탐지기 넣기'. 종전: CheckList 시간 목적(목적 원장)만 봄, VMO 개선안 20261130092536_SELF",
    "edits": 10,
    "cmd_edits": 4,
-   "old_edits": 26,
-   "vmo_edits": 2,
+   "old_edits": 18,
+   "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-02 16:56:50",
    "sessions": [
@@ -2000,44 +1291,44 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
      ],
      "trows": {
       "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
@@ -2066,132 +1357,226 @@
    "repeat": true
   },
   {
-   "area": "GENCAND",
-   "name": "생성기 추가와 속도 개선",
-   "status": "covered",
-   "detector": "생성기 후보와 효과(gen_candidate_scan.py G1~G5)",
-   "note": "2026-11-30 사용자 지시 '필요하면 VMO 가 판단해서 생성기를 추가하여 한번 작업 한 이후에는 VM 이 자체적으로 속도개선'",
-   "edits": 4,
-   "cmd_edits": 4,
+   "area": "OTHER:tools/Erd",
+   "name": "그 밖(tools/Erd)",
+   "status": "uncovered",
+   "detector": "",
+   "note": "영역 목록에 없음",
+   "edits": 5,
+   "cmd_edits": 0,
    "old_edits": 0,
    "vmo_edits": 0,
-   "pre_edits": 2,
-   "last_edit": "2026-11-30 11:08:33",
+   "pre_edits": 0,
+   "last_edit": "2026-12-08 10:52:25",
    "sessions": [
     {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
+     "id": "13282a52-8389-4805-ac55-363379705cab",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선3",
+     "start": "2026-12-07 20:03",
+     "end": "2026-12-09 00:55",
      "asks": [
       {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
+       "at": "2026-12-08 23:36",
+       "text": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
       },
       {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
+       "at": "2026-12-08 23:39",
+       "text": "네, 시험에 대기 넣어서 고쳐주세요"
       },
       {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
+       "at": "2026-12-08 23:41",
+       "text": "t_packs 실패 원인 확인해주세요"
       },
       {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
+       "at": "2026-12-08 23:47",
+       "text": "네, 다시 추출하고 t_packs 다시 돌려주세요"
       },
       {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
+       "at": "2026-12-09 00:47",
+       "text": "planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요"
       },
       {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
+       "at": "2026-12-09 00:53",
+       "text": "옛 화면 폴더 4개도 지워주세요"
       }
      ],
      "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_task_pick_edge.js','utf8'); const a=\\\"await pg.hover('.tpick [data-r=\\\\\\\"rw\\\\\\\"]'); await pg.hover",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick_edge.js 2>&1 | grep -c ^PASS; S=/c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad; cat > $S/cl_head10.md <<'EOF' ## (판 번호 없음,",
+      "cd /c/Projects/NSCM/tools/VibeManager; sed -n 72,90p test/t_orch_batch_yield.js | cut -c1-300; for i in 1 2 3; do node test/t_orch_batch_yield.js 2>&1 | grep -E \"^FAIL|ALL|SOME\"; done",
+      "cd /c/Projects/NSCM/tools/VibeManager; for i in $(seq 1 8); do (node test/t_orch_batch_yield.js > /tmp/by_$i.txt 2>&1; echo \"$i $(grep -cE '^FAIL' /tmp/by_$i.txt)\") & done; wait; grep -h \"^FAIL\" /tmp/",
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_orch_batch_yield.js','utf8');const a='const n0 = hist().length; await sc.tick();';if(s.split(a).le",
+      "cd /c/Projects/NSCM/tools/VibeManager; date +%H:%M:%S; node test/t_packs.js 2>&1 | grep -E \"^FAIL|ALL|SOME\" | cut -c1-300; date +%H:%M:%S",
+      "cd /c/Projects/NSCM; ls -la --time-style=+%m-%d_%H:%M tools/packs/domain/ tools/packs/domain/*/ 2>&1 | head -30; cd tools/VibeManager; node test/t_packs.js 2>&1 | grep -E \"^FAIL\" | head -1 | cut -c1-9",
+      "cd /c/Projects/NSCM; grep -rln \"classify\\|TobeFacts/src/fe\" tools --include=*.js --include=*.py 2>/dev/null | grep -v node_modules | grep -iv \"\\.bak\" | head; cd tools/VibeManager; node test/t_packs.js",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_packs.js > /c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad/tpacks.txt 2>&1; echo exit $?; grep -E \"FAIL|ALL|SOME\" /c/Users/LG/AppData",
+      "cd /c/Projects/NSCM; rm -rf Doc/tobefacts/screens/{DMD0001,DMF0005_01,DMF0021_01,DMF0035_01}; node -e \" const fs=require('fs');const {readCsv}=require('./tools/TobeFacts/src/util');const idx=readCsv('"
      ],
      "trows": {},
      "trows_total": 0
     }
    ],
    "files": {
-    "tools/Harness/verify/gen_candidate_scan.py": 2,
-    "tools/Harness/rules/gen_candidate_ignore.csv": 1,
-    "tools/Harness/rules/vmo_generators.csv": 1
+    "tools/Erd/erd_da.py": 4,
+    "tools/Erd/test_erd_da.py": 1
    },
    "days": [
-    "2026-11-30"
+    "2026-12-08"
    ],
    "repeat": false
   },
   {
-   "area": "DISCOVER",
-   "name": "보완 대상 발굴",
-   "status": "covered",
-   "detector": "보완 대상 발굴(improve_discover.py D1~D8)",
-   "note": "2026-11-27 사용자 지시 '보완 대상을 도출하는 기능을 폭넓게'",
-   "edits": 2,
-   "cmd_edits": 2,
-   "old_edits": 22,
+   "area": "ANALYSIS",
+   "name": "분석 도구",
+   "status": "human",
+   "detector": "",
+   "note": "사용자 요청별 업무 산출물(세션 a18c192b 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항… 제시해주세요' · 25875bb6 'SSP_FLOW.html… 보기가 쉽지 않습니다') · 생성 쿼리 반복 결함은 S13 사용자 규칙 R221·R225·R226 이 맡음(VMO 진단 2026-11-27)",
+   "edits": 4,
+   "cmd_edits": 3,
+   "old_edits": 0,
    "vmo_edits": 0,
    "pre_edits": 0,
-   "last_edit": "2026-11-30 11:08:33",
+   "last_edit": "2026-12-04 15:10:31",
+   "sessions": [
+    {
+     "id": "b00b7562-614d-4891-b2a6-f282236e4d67",
+     "entry": "claude-vscode",
+     "title": "SSP WEEKLY 계획 수립 방식",
+     "start": "2026-12-02 09:47",
+     "end": "2026-12-03 18:38",
+     "asks": [
+      {
+       "at": "2026-12-02 09:47",
+       "text": "어제 SSP 의 CUTOFF, PLAN수립을 클라우드에서 ORACLE, MSSQL 둘다 진행했습니다. AS-IS 데이터를 확인하던 중 DAILY 가 아닌 WEEKLY 계획이 확인되는데 WEEKLY 계획이 어떻게 수립되는지 확인 해주세요."
+      },
+      {
+       "at": "2026-12-02 09:58",
+       "text": "결론적으로 SCP 에서 WEEKLY 계획을 만드는 것으로 이해가 되는데, PLAN_DATE 는 WEEKLY 생성하는 걸 SSP 가 진행하나요? 그것도 할 필요가 없나요? 아니면 SCP에서 생성한 WEEKLY 계획을 SSP에ㅐ서 PLAN_DATE 생성하고 이후 WEEKLY PLAN_ID 기준으로 SSP 의 PLAN 수립하는 작업이 있나요?"
+      },
+      {
+       "at": "2026-12-03 18:32",
+       "text": "SSP 의 KPI 실행 BATCH JOB SP 실행명령 (오라클) 쿼리 제공해주세요"
+      }
+     ],
+     "cmds": [],
+     "trows": {},
+     "trows_total": 0
+    },
+    {
+     "id": "c7d620b8-f9c0-41b1-9643-39d56cd30538",
+     "entry": "workbench",
+     "title": "",
+     "start": "2026-12-04 14:03",
+     "end": "2026-12-04 15:26",
+     "asks": [
+      {
+       "at": "2026-12-04 14:57",
+       "text": "정형업무의 팝업에서 BATCH JOB 의 경우에는 PKG목록이 보이지 않습니다. 전체 DB 객체 중 PKG, SP, JOB 3개가 다 보이도록 해주세요. 정형업무의 팝업에서 UI 속도개선의 경우에 SSP 화면 목록이 보이지 않습니다. 확인 및 보완 요청 합니다."
+      },
+      {
+       "at": "2026-12-04 15:05",
+       "text": "작업고르기 시 POPUP 메뉴가 하위 LEVEL 에 따라 상단 고정이다 보니 하단이 많은 경우에 상단의 위치가 변경되고 있습니다. 제일 하단에서 출발하는 것이니, 세로 정렬에 대해서 상단 정렬이 아닌 하단 정렬로 처리해주면 위치 변경이 안될 것 같아요... 확인 후 보완해주세요."
+      },
+      {
+       "at": "2026-12-04 15:08",
+       "text": "BATCH JOB 속도개선의 경우 멀티 선택을 한 경우에 클라우드에서 LOG 을 통한 목록별 소요시간을 먼저 확인 한 후 속도가 많이 걸리는 것 부터 우선순위를 잡아서 진행할 수 있도록 하고자 합니다. 이부분도 작업 로직에 추가해주세요."
+      },
+      {
+       "at": "2026-12-04 15:15",
+       "text": "BATCH JOB 속도개선에서 멀티 선택에 대해서 ',' 분리자를 사용하는데, 공백도 분리자로 같이 인식될 수 있도록 해주세요."
+      },
+      {
+       "at": "2026-12-04 15:17",
+       "text": "정형 업무에 DB보완 을 DB 로만으로 변경해주세요."
+      },
+      {
+       "at": "2026-12-04 15:23",
+       "text": "작업 고르기의 팝업 시 하단 정렬로 세로 정렬을 맞췄습니다. 무조건 맨밑으로 보내지 않고 자신의 상위 LEVEL 을 제일 하위 기준으로 맞춰서 보여주면 좋을 것 같습니다."
+      }
+     ],
+     "cmds": [
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick.js | tail -1; node test/t_webview_syntax.js | tail -1; node test/t_webview_kit.js | tail -1; grep -c $'\\x08' workbench.js test/t_task_pick_",
+      "cd /c/Projects/NSCM; python - <<'EOF' p='tools/Analysis/perf_check/perf_check.py' s=open(p,encoding='utf-8',newline='').read() a=\"RANK() OVER (ORDER BY ROUND(AVG(R.ELAPSED_MIN), 1) DESC NULLS LAST)\" a",
+      "cd /c/Projects/NSCM; python /c/Users/LG/AppData/Local/Temp/rw_text.py && python -c \"import json;d=json.load(open('tools/VibeManager/routine_work.json',encoding='utf-8'));print(d['tree'][0]['subs'][0][",
+      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/sp_sep.py && node --check workbench.js && grep -c $'\\x08' workbench.js; node test/t_task_pick.js > /tmp/tp.log 2>&1; tail -",
+      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/t_sp.py && python -c \" p='test/t_task_pick.js'; s=open(p,encoding='utf-8',newline='').read(); a='tf:function(){return {item",
+      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/ren_db.py; python -c \"import json;print(json.load(open('routine_work.json',encoding='utf-8'))['tree'][0]['cat1'])\"; node te",
+      "cd /c/Projects/NSCM/tools/VibeManager; python /c/Users/LG/AppData/Local/Temp/align.py && python /c/Users/LG/AppData/Local/Temp/align_t.py && node --check workbench.js && node --check test/t_task_pick_",
+      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='test/t_task_pick_edge.js' s=open(p,encoding='utf-8',newline='').read() a=\"(f.top - r.top <= 6 && l.bottom <= pb + 1 ? 'full' : 'diff ' + Math",
+      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='workbench.js' s=open(p,encoding='utf-8',newline='').read() a=\" const free=Math.floor(col.clientHeight-(l.getBoundingClientRect().bottom-f.get",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick.js > /tmp/tp.log 2>&1; tail -1 /tmp/tp.log; node test/t_webview_syntax.js > /tmp/ws.log 2>&1; tail -1 /tmp/ws.log; node test/t_webview_kit."
+     ],
+     "trows": {},
+     "trows_total": 0
+    }
+   ],
+   "files": {
+    "tools/Analysis/ssp_it_precheck/gen_kpi_all_sql.py": 2,
+    "tools/Analysis/perf_check/perf_check.py": 2
+   },
+   "days": [
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "repeat": true
+  },
+  {
+   "area": "HARNESS",
+   "name": "하네스 공통 도구",
+   "status": "covered",
+   "detector": "도구 결함(VERIFY 영역 toolhealth_scan.py 가 함께 봄)",
+   "note": "2026-11-30 사용자 지시 'VMO 로 옮기기'",
+   "edits": 2,
+   "cmd_edits": 2,
+   "old_edits": 2,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "2026-12-07 16:09:14",
    "sessions": [
     {
      "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
      ],
      "trows": {
       "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
@@ -2208,131 +1593,247 @@
       "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
      },
      "trows_total": 13
-    },
+    }
+   ],
+   "files": {
+    "tools/Harness/e2e-judge.js": 1,
+    "tools/Harness/repair-loop.js": 1
+   },
+   "days": [
+    "2026-12-07"
+   ],
+   "repeat": false
+  },
+  {
+   "area": "HOOKS",
+   "name": "실행 hook·Claude 설정",
+   "status": "human",
+   "detector": "",
+   "note": "실행 hook·settings 는 VMO 자동 수정 금지(사용자 승인)",
+   "edits": 2,
+   "cmd_edits": 0,
+   "old_edits": 3,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "2026-12-07 18:07:35",
+   "sessions": [
     {
-     "id": "1a09d305-77b0-4b44-9014-2c212ef299f2",
-     "entry": "claude-vscode",
-     "title": "VMO TAGPAGE VM 기능 아이콘",
-     "start": "2026-11-23 13:15",
-     "end": "2026-12-02 06:54",
+     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선",
+     "start": "2026-11-10 17:07",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-01 08:55",
-       "text": "BATCH JOB 반영 끝났는지 확인해주세요"
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-01 08:40",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Completed and reported earlier in this session: HTML→Excel evidence linkage; VMO BATCH JOB concurrency up to"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-01 09:02",
-       "text": "VMO 의 BATCH JOB 동시진행 10개 설정으로 BATCH JOB 진행 중인지 확인해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-01 09:18",
-       "text": "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-01 23:10",
-       "text": "ssp0005 관련해서 checklist 작업중인데 무슨 작업 하고 있는지 확인해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-01 23:20",
-       "text": "찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf vmcopy; mkdir -p vmcopy/tools/VibeManager/test; cp /c/Projects/NSCM/tools/VibeManage",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; python - <<'E' s=open('parnow.py',encoding='utf-8').read() a=\"title: `즉시 ${n} ${stamp}`\"; b",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; ls -la --time-style=+%T /c/Projects/NSCM/tools/VibeManager/orch-*.js | sort -k6 | tail -4; ",
-      "cd /c/Projects/NSCM/tools/VibeManager; date '+%F %T'; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/ra.txt\" 2>&1; dat",
-      "cd /c/Projects/NSCM; grep -n \"async fillRequired\" -A45 tools/E2E/lib/nscm.ts | cut -c1-260; grep -n \"async setDivision\" -A30 tools/E2E/lib/nscm.ts | cut -c1-200; grep -n \"VERIFY_RUN\\|VERIFY_VRUN\\|VERI",
-      "cd /c/Projects/NSCM; date +%T; grep -n \"rowsSure\" tools/E2E/lib/nscm.ts | cut -c1-420 | head; grep -n \"loginUser\\|curUser\\|loginAs(\" tools/E2E/lib/nscm.ts | cut -c1-200 | head; grep -n \"type ProcCall\\",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad\"; rm -rf cc; mkdir -p cc/tools/E2E/lib cc/Doc cc/nscm-fe; cp /c/Projects/NSCM/tools/E2E/lib/*",
-      "cd /c/Projects/NSCM; grep -n \"def chk_tsc\" -A16 tools/Harness/verify/engine_selfcheck.py | cut -c1-200; cat tools/E2E/tsconfig.json | head -30",
-      "cd \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/1a09d305-77b0-4b44-9014-2c212ef299f2/scratchpad/cc/tools/E2E\"; cp -r /c/Projects/NSCM/tools/E2E/fixtures .; cp /c/Projects/NSCM/tools/E2E/pla",
-      "cd /c/Projects/NSCM; sed -n 803,835p tools/Harness/verify/run_verify.py | cut -c1-330; grep -n \"RS_SKIP_FILES\" tools/Harness/verify/*.py | cut -c1-200; grep -n \"rmtree\" tools/Harness/verify/run_verify"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
+     ],
+     "trows": {
+      "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
+      "T653": "run_verify 진행 표시 '[WARN] 단계 7 세부 실행 48 ≠ 예정 42' · '단계 8 0 ≠ 1'(SCP0005 3회 실행 모두)",
+      "T654": "DMF0005 등 G5 팝업 셀 33행 '팝업 셀 X 이 현재 그리드에 없음' 해당없음(USER_ID_82·PRJ_OWNR_ID 등 Division 한정 컬럼)",
+      "T656": "T655 와 같은 잘림이 남은 곳: mapping_trace.py 11곳(팝업 트리거 칸 trigger_cols·RX_ECOL·RX_ICOL·값 대입 칸 등)이 DM·SCM 원문의 NewDomExp·BizType 을 'N'·'B' 칸으로 만듦(DMF0003 등 11-04 추적표에 한 글자 칸 COL:N·COL:I 다수) · ledger.py 742 표 칸 대입 · _trace H8 bindi",
+      "T657": "미검증 W7 문구 누적: judge.py 가 지난 판의 W7 행을 NOT_RUN 으로 되돌린 뒤 남은 증거 뒤에 '[미검증] 검사기(…)가 이 대상을 실행하지 못함' 을 다시 붙여 판정마다 1개씩 쌓임(원장 20화면 1,028행 · SSP0015 등 2~4회 반복 · 증거가 '",
+      "T659": "재지 못한 행을 해당없음으로 분류: _trace.spec 5곳(E4 '위반 입력 자동 생성 불가' 602행 · 팝업 트리거 셀 못 찾음 22행 · Insert 기본값 식 해석 불가 17행 · 표시 조건 분기 미해석 15행 · 사이트 유형 미등록 0행)이 'NA' — 11-11 결정(T248 재지 못한 행 = 미검증) 위반 · E4 위반 입력 생성기가 그리드 칸 직접 읽기·원문 대입 변수(sD",
+      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
+      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
+      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
+      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
+      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
+      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
+     },
+     "trows_total": 13
+    }
+   ],
+   "files": {
+    ".claude/hooks/attach-context.ps1": 2
+   },
+   "days": [
+    "2026-12-07"
+   ],
+   "repeat": false
+  },
+  {
+   "area": "RULES",
+   "name": "하네스 규칙·프롬프트·설정",
+   "status": "human",
+   "detector": "",
+   "note": "사용자 설정(harness.json)과 사용자 확정 원장(confirmed_requirements, design_decisions 등). 세션 8a8d6c8b harness.json 설정 키 추가, 0af975be 11-27 11:03 요청(네, 만들어 주세요). 맡은 영역의 부속 파일은 그 영역 행으로 옮김(VMO 진단 2026-11-29)",
+   "edits": 2,
+   "cmd_edits": 0,
+   "old_edits": 28,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "2026-12-02 15:20:21",
+   "sessions": [
+    {
+     "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선",
+     "start": "2026-11-10 17:07",
+     "end": "2026-12-07 18:56",
+     "asks": [
+      {
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
+      },
+      {
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
+      },
+      {
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
+      },
+      {
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
+      },
+      {
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
+      },
+      {
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
+      }
+     ],
+     "cmds": [
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
+     ],
+     "trows": {
+      "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
+      "T653": "run_verify 진행 표시 '[WARN] 단계 7 세부 실행 48 ≠ 예정 42' · '단계 8 0 ≠ 1'(SCP0005 3회 실행 모두)",
+      "T654": "DMF0005 등 G5 팝업 셀 33행 '팝업 셀 X 이 현재 그리드에 없음' 해당없음(USER_ID_82·PRJ_OWNR_ID 등 Division 한정 컬럼)",
+      "T656": "T655 와 같은 잘림이 남은 곳: mapping_trace.py 11곳(팝업 트리거 칸 trigger_cols·RX_ECOL·RX_ICOL·값 대입 칸 등)이 DM·SCM 원문의 NewDomExp·BizType 을 'N'·'B' 칸으로 만듦(DMF0003 등 11-04 추적표에 한 글자 칸 COL:N·COL:I 다수) · ledger.py 742 표 칸 대입 · _trace H8 bindi",
+      "T657": "미검증 W7 문구 누적: judge.py 가 지난 판의 W7 행을 NOT_RUN 으로 되돌린 뒤 남은 증거 뒤에 '[미검증] 검사기(…)가 이 대상을 실행하지 못함' 을 다시 붙여 판정마다 1개씩 쌓임(원장 20화면 1,028행 · SSP0015 등 2~4회 반복 · 증거가 '",
+      "T659": "재지 못한 행을 해당없음으로 분류: _trace.spec 5곳(E4 '위반 입력 자동 생성 불가' 602행 · 팝업 트리거 셀 못 찾음 22행 · Insert 기본값 식 해석 불가 17행 · 표시 조건 분기 미해석 15행 · 사이트 유형 미등록 0행)이 'NA' — 11-11 결정(T248 재지 못한 행 = 미검증) 위반 · E4 위반 입력 생성기가 그리드 칸 직접 읽기·원문 대입 변수(sD",
+      "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
+      "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
+      "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
+      "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
+      "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
+      "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
+     },
+     "trows_total": 13
+    }
+   ],
+   "files": {
+    "tools/Harness/harness.json": 2
+   },
+   "days": [
+    "2026-12-02"
+   ],
+   "repeat": false
+  },
+  {
+   "area": "OTHER:tools/TobeFacts",
+   "name": "그 밖(tools/TobeFacts)",
+   "status": "uncovered",
+   "detector": "",
+   "note": "영역 목록에 없음",
+   "edits": 1,
+   "cmd_edits": 0,
+   "old_edits": 3,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "2026-12-09 00:47:45",
+   "sessions": [
+    {
+     "id": "13282a52-8389-4805-ac55-363379705cab",
+     "entry": "claude-desktop",
+     "title": "VM 기능개선3",
+     "start": "2026-12-07 20:03",
+     "end": "2026-12-09 00:55",
+     "asks": [
+      {
+       "at": "2026-12-08 23:36",
+       "text": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+      },
+      {
+       "at": "2026-12-08 23:39",
+       "text": "네, 시험에 대기 넣어서 고쳐주세요"
+      },
+      {
+       "at": "2026-12-08 23:41",
+       "text": "t_packs 실패 원인 확인해주세요"
+      },
+      {
+       "at": "2026-12-08 23:47",
+       "text": "네, 다시 추출하고 t_packs 다시 돌려주세요"
+      },
+      {
+       "at": "2026-12-09 00:47",
+       "text": "planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요"
+      },
+      {
+       "at": "2026-12-09 00:53",
+       "text": "옛 화면 폴더 4개도 지워주세요"
+      }
+     ],
+     "cmds": [
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_task_pick_edge.js','utf8'); const a=\\\"await pg.hover('.tpick [data-r=\\\\\\\"rw\\\\\\\"]'); await pg.hover",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick_edge.js 2>&1 | grep -c ^PASS; S=/c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad; cat > $S/cl_head10.md <<'EOF' ## (판 번호 없음,",
+      "cd /c/Projects/NSCM/tools/VibeManager; sed -n 72,90p test/t_orch_batch_yield.js | cut -c1-300; for i in 1 2 3; do node test/t_orch_batch_yield.js 2>&1 | grep -E \"^FAIL|ALL|SOME\"; done",
+      "cd /c/Projects/NSCM/tools/VibeManager; for i in $(seq 1 8); do (node test/t_orch_batch_yield.js > /tmp/by_$i.txt 2>&1; echo \"$i $(grep -cE '^FAIL' /tmp/by_$i.txt)\") & done; wait; grep -h \"^FAIL\" /tmp/",
+      "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_orch_batch_yield.js','utf8');const a='const n0 = hist().length; await sc.tick();';if(s.split(a).le",
+      "cd /c/Projects/NSCM/tools/VibeManager; date +%H:%M:%S; node test/t_packs.js 2>&1 | grep -E \"^FAIL|ALL|SOME\" | cut -c1-300; date +%H:%M:%S",
+      "cd /c/Projects/NSCM; ls -la --time-style=+%m-%d_%H:%M tools/packs/domain/ tools/packs/domain/*/ 2>&1 | head -30; cd tools/VibeManager; node test/t_packs.js 2>&1 | grep -E \"^FAIL\" | head -1 | cut -c1-9",
+      "cd /c/Projects/NSCM; grep -rln \"classify\\|TobeFacts/src/fe\" tools --include=*.js --include=*.py 2>/dev/null | grep -v node_modules | grep -iv \"\\.bak\" | head; cd tools/VibeManager; node test/t_packs.js",
+      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_packs.js > /c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad/tpacks.txt 2>&1; echo exit $?; grep -E \"FAIL|ALL|SOME\" /c/Users/LG/AppData",
+      "cd /c/Projects/NSCM; rm -rf Doc/tobefacts/screens/{DMD0001,DMF0005_01,DMF0021_01,DMF0035_01}; node -e \" const fs=require('fs');const {readCsv}=require('./tools/TobeFacts/src/util');const idx=readCsv('"
      ],
      "trows": {},
      "trows_total": 0
     }
    ],
    "files": {
-    "tools/Harness/rules/vmo_work_areas.csv": 2
+    "tools/TobeFacts/src/fe.js": 1
    },
    "days": [
-    "2026-11-30"
-   ],
-   "repeat": true
-  },
-  {
-   "area": "FACTS",
-   "name": "AS-IS 사실 추출기(잠금 외)",
-   "status": "covered",
-   "detector": "AS-IS 사실 미해결 묶음(facts_scan.py)",
-   "note": "2026-11-28 VMO 개선안 20261128093534_SELF(세션 2 · 편집 25 반복 이관)",
-   "edits": 1,
-   "cmd_edits": 1,
-   "old_edits": 82,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "2026-11-30 10:43:47",
-   "sessions": [
-    {
-     "id": "43df20fa-96ac-4aec-996e-85d6cc357c12",
-     "entry": "claude-desktop",
-     "title": "VMO 개선안 보완 S-A 검사 하네스 12건",
-     "start": "2026-11-26 15:37",
-     "end": "2026-11-30 10:44",
-     "asks": [
-      {
-       "at": "2026-11-26 17:26",
-       "text": "메모리에 저장해줘"
-      },
-      {
-       "at": "2026-11-28 17:38",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - 이 세션은 조정 세션(local_68989a01 'VM 기능개선2', 조정 3acd3c)이 시작한 하위 세션 S-A. 공유 checkout C:\\Projects\\NSCM. - 최초 과제(11"
-      },
-      {
-       "at": "2026-11-30 09:00",
-       "text": "재추출 실행"
-      },
-      {
-       "at": "2026-11-29 08:41",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - 이 세션은 조정 세션(local_68989a01-8a5f-4908-82ac-e35a6fd1f9e3 'VM 기능개선2', 3acd3c)이 시작한 하위 세션 S-A. 공유 checkout C:\\"
-      },
-      {
-       "at": "2026-11-30 09:53",
-       "text": "순서 고치기"
-      },
-      {
-       "at": "2026-11-30 09:56",
-       "text": "재추출 다시 실행"
-      }
-     ],
-     "cmds": [
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; python tools/Harness/verify/facts_scan.py --out $S/fs_after.json; python ",
-      "cd /c/Projects/NSCM; grep -n 'actions.csv\\|read_text\\|\\.cs' tools/Harness/verify/facts_lockrules.py | grep -nE \"open|glob|csv'\" | head -15; tail -5 Doc/verify/_checker_defects.md | cut -c1-260; grep -",
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; cat > $S/act.py <<'E' import csv,collections,os S=os.path.dirname(os.path",
-      "cd /c/Projects/NSCM; grep -rn \"regen.compare\" tools/Harness/verify/*.py | head -5; git -C . status --short Doc/asisfacts/screens | head -3; sed -n 1140,1160p tools/Harness/verify/facts_lockrules.py | ",
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; sed -n 300,345p tools/Harness/verify/lockfacts_scan.py | cut -c1-220; dat",
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; for f in Doc/verify/_checker_defects.md Doc/verify/_ENGINE_MASTER.md tool",
-      "$o='C:\\Users\\LG\\AppData\\Local\\Temp\\claude\\47795e279550c665\\43df20fa-96ac-4aec-996e-85d6cc357c12\\tasks\\b83rfykkc.output'; $S='C:\\Users\\LG\\AppData\\Local\\Temp\\claude\\47795e279550c665\\43df20fa-96ac-4aec-9",
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; python tools/Harness/verify/facts_scan.py --out $S/fs3.json; python tools",
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; python tools/Harness/verify/lockfacts_scan.py --regen-compare --out $S/rc",
-      "S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/43df20fa-96ac-4aec-996e-85d6cc357c12/scratchpad; cd /c/Projects/NSCM; grep -E 'EXIT|mismatches' $S/../tasks/bicbhl0tl.output; diff <(sort $S/ca"
-     ],
-     "trows": {
-      "T730": "AsisFacts 가 생성자 인자로 정해지는 인스턴스 필드를 모든 생성 지점 값의 합집합으로 풀어 호출 지점마다 다른 화면 경로가 붙음(endpoint_usage.csv 2026-11-29 07:07 판 via DataNoSql 지점 37, NOT_IN_FOXQUERY 631, MATCH 2행 지점 6). 컴파일 목록에 없는 CallSapPi.cs 의 Sql 호출은 이름이 같은 DataNoS"
-     },
-     "trows_total": 1
-    }
-   ],
-   "files": {
-    "tools/AsisFacts/README.md": 1
-   },
-   "days": [
-    "2026-11-30"
+    "2026-12-08"
    ],
    "repeat": false
   },
@@ -2344,7 +1845,7 @@
    "note": "사용자 측정 지시 작업(세션 43df20fa 'SCP0005 CheckList 로 sqllog_calls 소요 확인' · VMO 진단 2026-11-27)",
    "edits": 1,
    "cmd_edits": 1,
-   "old_edits": 20,
+   "old_edits": 1,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-02 15:12:38",
@@ -2354,44 +1855,44 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-12-04 14:26",
+     "end": "2026-12-07 18:56",
      "asks": [
       {
-       "at": "2026-12-03 12:01",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Earlier work in this session is all done: - Jarvis docks. - The two-galaxy layout. - English object names."
+       "at": "2026-12-07 18:37",
+       "text": "안 떴요"
       },
       {
-       "at": "2026-12-03 13:38",
-       "text": "처음 구현했던 둘다를 같이 보여줄 때 축을 다르게 했던 그방식 맞나요? 아니면 다른 방식인가요?"
+       "at": "2026-12-07 18:40",
+       "text": "1번, 2번 둘 다 떴어요."
       },
       {
-       "at": "2026-12-03 13:39",
-       "text": "처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
+       "at": "2026-12-07 18:40",
+       "text": "저는 VMO 상단에 띄워주는 것으로 생각을 했는데 VMO 에는 안뜨고, 클로드 데스크탑의 첫화면으로만 뜹니다."
       },
       {
-       "at": "2026-12-04 12:00",
-       "text": "지금 VM 을 VSCODE에서 확장팩으로 설치해서 사용중입니다. 별도의 실행파일로 분리했을 때 와 현재는 어떤 장단점이 있는지 확인해주세요."
+       "at": "2026-12-07 18:41",
+       "text": "300K 그대로"
       },
       {
-       "at": "2026-12-04 12:54",
-       "text": "한눈에 보이도록 대쉬보드 형으로 생성해주세요."
+       "at": "2026-12-07 18:42",
+       "text": "클로드데스크탑에서의 입력은 자동으로 옮기기가 진행 되나요?"
       },
       {
-       "at": "2026-12-04 14:25",
-       "text": "이중관절아이콘의 움직임은 어떻게 구현을 한건가요?"
+       "at": "2026-12-07 18:43",
+       "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
       }
      ],
      "cmds": [
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/run_all.js . > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/runall.log\" 2>&1; tail -4 \"C:/Us",
-      "cd /c/Projects/NSCM/tools/VibeManager; for f in t_reap_orphans.js t_job_par.js; do timeout 400 node test/$f . 2>&1 | grep -E \"^FAIL|ALL PASS|SOME FAIL\" | head -5; echo \"== $f\"; done; date '+%H:%M'",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | tail -4; grep -n \"ZOOM\\|jvZb\" test/t_orch_jarvis.js | head -20",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -c \"^PASS\"; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\" | head; ls \"C:/Users/LG/AppData/Local/Temp/claude/47795e2795",
-      "rm -f /c/Projects/NSCM/.claude/launch.json; cd /c/Projects/NSCM/tools/VibeManager; date '+%H:%M:%S'; node test/run_all.js > \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8",
-      "cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' p='orch-jarvis.js'; s=open(p,encoding='utf-8',newline='').read() R=[(\"body.jv.jvgm-obj #jvCore2,body.jv.jvgm-obj #jvRing,\",\"body.jv.jvgm-obj #jv",
-      "cd /c/Projects/NSCM/tools/VibeManager; grep -n \"한 은하(같은 핵\\|jvgm-both\" test/t_orch_jarvis.js | cut -c1-120; node test/t_orch_jarvis.js | grep \"은하\" ",
-      "cd /c/Projects/NSCM/tools/VibeManager; node test/t_orch_jarvis.js 2>&1 | grep -v \"^PASS\"; node test/t_orch_jarvis.js | grep -c ^PASS; node \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af97",
-      "cd /c/Projects/NSCM/tools/VibeManager; T=$(date '+%H:%M'); echo $T; sed -i \"s/13:4x/$T/\" \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring.p",
-      "cd /c/Projects/NSCM/tools/VibeManager; python \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad/gring_t.py\" && node test/t_orch_jarvis.js 2>&1 | g"
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\" ; node test/t_longsess.js | grep -c \"^PASS\"",
+      "node test/t_longsess.js 2>&1 | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node code-map.js orch-agent.js runClaude",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; stat -c '%y' ~/.vibe-manager/user-settings.json; date '+%H:%M:%S'; timeout 590 node test/run_a",
+      "node -e \" const fs=require('fs');const f='test/t_longsess.js';let s=fs.readFileSync(f,'utf8'); const rep=(a,b)=>{if(s.split(a).length!==2)throw new Error('miss '+a);s=s.replace(a,()=>b);}; rep(\\\"asst(",
+      "node test/t_longsess.js | grep -v \"^PASS\"; node test/t_longsess.js | grep -c \"^PASS\"; node --check workbench.js && node --check orchestra.js && echo syn-ok; for f in orch-longsess.js orchestra.js work",
+      "node test/t_longsess.js | tail -1; node -e \"console.log(require('./orch-longsess').openLink({entrypoint:'claude-desktop',cwd:'C:\\\\\\\\Projects\\\\\\\\NSCM',prompt:'VM 시험 링크입니다. 보내지 말고 닫아 주세요. 경로 C:/Projects",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full10.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; tail ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\"; node test/t_tokwatch.js | grep -c \"^PASS\"",
+      "S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad; timeout 590 node test/run_all.js > \"$S/full11.txt\" 2>&1; echo exit=$?; date '+%H:%M:%S'; grep ",
+      "node test/t_tokwatch.js | grep -v \"^PASS\" | cut -c1-600; node test/t_tokwatch.js | grep -c \"^PASS\""
      ],
      "trows": {
       "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
@@ -2426,24 +1927,7 @@
    "note": "2026-11-28 세션 0af975be(11-14~15 잠금 갱신·cT/cF·수정 모드 셀 클릭), fb1fbaaf(11-26 메뉴 0건 warm_menu) 이관",
    "edits": 0,
    "cmd_edits": 0,
-   "old_edits": 378,
-   "vmo_edits": 1,
-   "pre_edits": 0,
-   "last_edit": "",
-   "sessions": [],
-   "files": {},
-   "days": [],
-   "repeat": false
-  },
-  {
-   "area": "CLOUDPKG",
-   "name": "클라우드 이관 묶음 도구",
-   "status": "human",
-   "detector": "",
-   "note": "사용자 요청별 클라우드 이관 묶음 작업(세션 1a09d305 cloud_pkg.py, 83b3c64c 11-26 14:03 patchgen.py 'DMF0082 클라우드 20 실행 오류'). DB 객체 적용 묶음이라 ARTIFACT 와 같은 사람 영역. VMO 개선안 20261201130153_SELF",
-   "edits": 0,
-   "cmd_edits": 0,
-   "old_edits": 1,
+   "old_edits": 368,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "",
@@ -2453,14 +1937,48 @@
    "repeat": false
   },
   {
-   "area": "FE",
-   "name": "TO-BE 화면(FE)",
+   "area": "DISCOVER",
+   "name": "보완 대상 발굴",
    "status": "covered",
-   "detector": "UI/DB MODE 기준선 이후 바뀐 화면 게이트 막힘(fe_gate_scan.py)",
-   "note": "작업 모드(harness.json repairScope)를 따름. DB MODE 는 재지 않음(묶음 0건), 화면 소스 수정은 UI/DB MODE 에서만. VMO 개선안 20261201160654_VISION",
+   "detector": "보완 대상 발굴(improve_discover.py D1~D8)",
+   "note": "2026-11-27 사용자 지시 '보완 대상을 도출하는 기능을 폭넓게'",
    "edits": 0,
    "cmd_edits": 0,
-   "old_edits": 3,
+   "old_edits": 23,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "",
+   "sessions": [],
+   "files": {},
+   "days": [],
+   "repeat": false
+  },
+  {
+   "area": "DOCS_TOOL",
+   "name": "문서 생성 도구",
+   "status": "human",
+   "detector": "",
+   "note": "사용자 요청별 문서 기능(세션 1a09d305 11-23 사용자 매뉴얼 작업 · 11-24 운영자메뉴얼 추가 · 근거 표기 문구 삭제 · MARISOFT 작성자) · 반복 규칙은 user_rules.json R190~R210(S13) · doc_style.py 는 S11 검사 도구(VMO 진단 2026-11-28)",
+   "edits": 0,
+   "cmd_edits": 0,
+   "old_edits": 5,
+   "vmo_edits": 0,
+   "pre_edits": 0,
+   "last_edit": "",
+   "sessions": [],
+   "files": {},
+   "days": [],
+   "repeat": false
+  },
+  {
+   "area": "FACTS",
+   "name": "AS-IS 사실 추출기(잠금 외)",
+   "status": "covered",
+   "detector": "AS-IS 사실 미해결 묶음(facts_scan.py)",
+   "note": "2026-11-28 VMO 개선안 20261128093534_SELF(세션 2 · 편집 25 반복 이관)",
+   "edits": 0,
+   "cmd_edits": 0,
+   "old_edits": 47,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "",
@@ -2477,41 +1995,7 @@
    "note": "2026-11-27 세션 28b90713 form_scen_gen 1~8차 이관",
    "edits": 0,
    "cmd_edits": 0,
-   "old_edits": 20,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "",
-   "sessions": [],
-   "files": {},
-   "days": [],
-   "repeat": false
-  },
-  {
-   "area": "HARNESS",
-   "name": "하네스 공통 도구",
-   "status": "covered",
-   "detector": "도구 결함(VERIFY 영역 toolhealth_scan.py 가 함께 봄)",
-   "note": "2026-11-30 사용자 지시 'VMO 로 옮기기'",
-   "edits": 0,
-   "cmd_edits": 0,
-   "old_edits": 2,
-   "vmo_edits": 3,
-   "pre_edits": 0,
-   "last_edit": "",
-   "sessions": [],
-   "files": {},
-   "days": [],
-   "repeat": false
-  },
-  {
-   "area": "HARNESS_DOC",
-   "name": "계획 기록과 하네스 README",
-   "status": "human",
-   "detector": "",
-   "note": "사용자 지시로 만든 계획 기록 도구(세션 1a09d305 2026-11-25 20:30 요청, 필요한 작업이 있으면 먼저 전체를 진행하고 테스트)와 실행 hook 등록 기록(세션 4f30164e README 18:29 등록, 18:37 해제). VMO 진단 2026-11-29",
-   "edits": 0,
-   "cmd_edits": 0,
-   "old_edits": 2,
+   "old_edits": 15,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "",
@@ -2538,23 +2022,6 @@
    "repeat": false
   },
   {
-   "area": "HOOKS",
-   "name": "실행 hook·Claude 설정",
-   "status": "human",
-   "detector": "",
-   "note": "실행 hook·settings 는 VMO 자동 수정 금지(사용자 승인)",
-   "edits": 0,
-   "cmd_edits": 0,
-   "old_edits": 24,
-   "vmo_edits": 3,
-   "pre_edits": 0,
-   "last_edit": "",
-   "sessions": [],
-   "files": {},
-   "days": [],
-   "repeat": false
-  },
-  {
    "area": "LOCKFACTS",
    "name": "AS-IS 잠금 사실 해석",
    "status": "covered",
@@ -2562,24 +2029,7 @@
    "note": "2026-11-27 세션 T678~T686 이관",
    "edits": 0,
    "cmd_edits": 0,
-   "old_edits": 106,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "",
-   "sessions": [],
-   "files": {},
-   "days": [],
-   "repeat": false
-  },
-  {
-   "area": "OTHER:.gitignore",
-   "name": "그 밖(.gitignore)",
-   "status": "uncovered",
-   "detector": "",
-   "note": "영역 목록에 없음",
-   "edits": 0,
-   "cmd_edits": 0,
-   "old_edits": 2,
+   "old_edits": 94,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "",
@@ -2606,23 +2056,6 @@
    "repeat": false
   },
   {
-   "area": "OTHER:tools/TobeFacts",
-   "name": "그 밖(tools/TobeFacts)",
-   "status": "uncovered",
-   "detector": "",
-   "note": "영역 목록에 없음",
-   "edits": 0,
-   "cmd_edits": 0,
-   "old_edits": 3,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "",
-   "sessions": [],
-   "files": {},
-   "days": [],
-   "repeat": false
-  },
-  {
    "area": "TOOLS",
    "name": "환경·DB 접속·동기화·로컬 도구",
    "status": "covered",
@@ -2630,7 +2063,7 @@
    "note": "2026-11-30 사용자 지시 'VMO 로 옮기기'",
    "edits": 0,
    "cmd_edits": 0,
-   "old_edits": 22,
+   "old_edits": 17,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "",
@@ -2644,54 +2077,54 @@
   {
    "key": "G|VM",
    "kind": "G",
-   "what": "VM·VMO 코드 세션 12개 · 편집 1255회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
-   "count": 1255,
-   "cmd_edits": 563,
-   "old_edits": 1547,
+   "what": "VM·VMO 코드 세션 10개 · 편집 1942회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
+   "count": 1942,
+   "cmd_edits": 738,
+   "old_edits": 313,
    "vmo_edits": 0,
    "pre_edits": 0,
-   "last_edit": "2026-12-04 15:30:47",
+   "last_edit": "2026-12-08 23:39:54",
    "screens": [],
    "refs": [
     "0af975be VM 기능개선",
-    "1a09d305 VMO TAGPAGE VM 기능 아이콘",
-    "f9277565 VM Workbench 검증쿼리 회신 체계",
-    "a734bd8c SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
     "f0aafda2 VMO 상단 빈 노란 BOX",
-    "e0cb01f9 VMO 배치 잡 진행 중단"
+    "e0cb01f9 VMO 배치 잡 진행 중단",
+    "a02a1add Vmo 배치 gate pass 실패",
+    "a9515d79 VMO 배치 GATE PASS 실패 세션",
+    "299f0809 이전 작업 내용 확인"
    ],
    "samples": [
     {
      "file": "tools/VibeManager/workbench.js",
-     "n": 251
+     "n": 304
+    },
+    {
+     "file": "tools/VibeManager/CHANGELOG.md",
+     "n": 162
     },
     {
      "file": "tools/VibeManager/orch-jarvis.js",
      "n": 122
     },
     {
-     "file": "tools/VibeManager/CHANGELOG.md",
-     "n": 103
+     "file": "tools/VibeManager/orchestra.js",
+     "n": 90
     },
     {
      "file": "tools/VibeManager/orch-selfcheck.js",
-     "n": 72
+     "n": 74
     },
     {
-     "file": "tools/VibeManager/scripts/prompt_catalog.py",
-     "n": 48
+     "file": "tools/VibeManager/orch-orbit.js",
+     "n": 53
     },
     {
-     "file": "tools/VibeManager/test/t_orch_jarvis.js",
-     "n": 41
+     "file": "tools/VibeManager/vm-settings-panel.js",
+     "n": 53
     },
     {
-     "file": "tools/VibeManager/orch-batch.js",
-     "n": 40
-    },
-    {
-     "file": "tools/VibeManager/test/t_task_pick.js",
-     "n": 38
+     "file": "tools/VibeManager/orch-roles.js",
+     "n": 53
     }
    ],
    "area": "VM"
@@ -2699,17 +2132,18 @@
   {
    "key": "G|VERIFY",
    "kind": "G",
-   "what": "검증 도구(그 밖) 세션 2개 · 편집 52회 · 파일 10개 · 맡은 점검 도구 결함(toolhealth_scan.py T1~T6)",
-   "count": 52,
+   "what": "검증 도구(그 밖) 세션 3개 · 편집 54회 · 파일 12개 · 맡은 점검 도구 결함(toolhealth_scan.py T1~T6)",
+   "count": 54,
    "cmd_edits": 3,
-   "old_edits": 133,
+   "old_edits": 90,
    "vmo_edits": 0,
-   "pre_edits": 1,
-   "last_edit": "2026-12-03 23:27:47",
+   "pre_edits": 0,
+   "last_edit": "2026-12-08 11:07:57",
    "screens": [],
    "refs": [
     "0af975be VM 기능개선",
-    "d352ef74 마지막 세션 프롬프트와 작업 내용"
+    "d352ef74 마지막 세션 프롬프트와 작업 내용",
+    "13282a52 VM 기능개선3"
    ],
    "samples": [
     {
@@ -2750,17 +2184,16 @@
   {
    "key": "G|CHECKER",
    "kind": "G",
-   "what": "CheckList 검사기 판정 세션 2개 · 편집 38회 · 파일 13개 · 맡은 점검 S16 원장 판정 결함(checker_defect_scan.py · orch-checkerscan diagLedger)",
+   "what": "CheckList 검사기 판정 세션 1개 · 편집 38회 · 파일 13개 · 맡은 점검 S16 원장 판정 결함(checker_defect_scan.py · orch-checkerscan diagLedger)",
    "count": 38,
-   "cmd_edits": 8,
-   "old_edits": 509,
+   "cmd_edits": 7,
+   "old_edits": 387,
    "vmo_edits": 0,
    "pre_edits": 0,
-   "last_edit": "2026-12-02 16:53:53",
+   "last_edit": "2026-12-07 16:08:57",
    "screens": [],
    "refs": [
-    "0af975be VM 기능개선",
-    "1a09d305 VMO TAGPAGE VM 기능 아이콘"
+    "0af975be VM 기능개선"
    ],
    "samples": [
     {
@@ -2792,7 +2225,7 @@
      "n": 1
     },
     {
-     "file": "tools/Harness/verify/row_run.py",
+     "file": "tools/Harness/verify/llm_call.py",
      "n": 1
     }
    ],
@@ -2804,8 +2237,8 @@
    "what": "CheckList 속도 저하 세션 1개 · 편집 10회 · 파일 2개 · 맡은 점검 CheckList 속도 저하 묶음(chkspeed_scan.py P1~P7)",
    "count": 10,
    "cmd_edits": 4,
-   "old_edits": 26,
-   "vmo_edits": 2,
+   "old_edits": 18,
+   "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-02 16:56:50",
    "screens": [],
@@ -2823,32 +2256,111 @@
     }
    ],
    "area": "CHKSPEED"
-  },
-  {
-   "key": "G|DISCOVER",
-   "kind": "G",
-   "what": "보완 대상 발굴 세션 2개 · 편집 2회 · 파일 1개 · 맡은 점검 보완 대상 발굴(improve_discover.py D1~D8)",
-   "count": 2,
-   "cmd_edits": 2,
-   "old_edits": 22,
-   "vmo_edits": 0,
-   "pre_edits": 0,
-   "last_edit": "2026-11-30 11:08:33",
-   "screens": [],
-   "refs": [
-    "0af975be VM 기능개선",
-    "1a09d305 VMO TAGPAGE VM 기능 아이콘"
-   ],
-   "samples": [
-    {
-     "file": "tools/Harness/rules/vmo_work_areas.csv",
-     "n": 2
-    }
-   ],
-   "area": "DISCOVER"
   }
  ],
  "open_items": [
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 16:47",
+   "text": "원인은 아직 확인하지 못했습니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 16:54",
+   "text": "이번 화면 변경과는 관계없는 팩 시험이고, 원인은 아직 확인하지 못했습니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 23:29",
+   "text": "VS Code 실제 창은 다시 로드한 뒤 봐야 해서 미확인입니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 23:29",
+   "text": "원인은 SCP0005 해시 불일치이고 미확인입니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 23:45",
+   "text": "Doc/tobefacts 의 SCP0005 파일은 12-02 05:15 UTC 에 만든 뒤 다시 추출하지 않았습니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 23:45",
+   "text": "수정 주체는 미확인입니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 23:49",
+   "text": "시험 파일까지 화면으로 잡는 게 의도인지는 미확인입니다."
+  },
+  {
+   "session": "13282a52",
+   "title": "VM 기능개선3",
+   "at": "2026-12-08 23:49",
+   "text": "23:25 CHANGELOG 의 '도메인 팩 공용 검사기' 작업과 이어지는 것으로 보는데, 같은 작업인지는 미확인입니다."
+  },
+  {
+   "session": "7ccf4995",
+   "title": "",
+   "at": "2026-12-08 13:54",
+   "text": "메시지에 요청 내용이 없어서 아직 작업을 시작하지 않았습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 17:40",
+   "text": "무엇이 바꿨는지는 확인하지 못했습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 17:49",
+   "text": "커밋은 하지 않았습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 18:18",
+   "text": "VS Code 쪽에 그런 명령이 있는지는 미확인입니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 18:18",
+   "text": "확인 못 한 것:** 실제 토큰이 얼마나 줄었는지는 아직 측정하지 않았습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 18:27",
+   "text": "보내지 말고 닫아 주세요.\"가 채워졌는지는 제가 볼 수 없어 미확인입니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 18:38",
+   "text": "새 대화가 안 뜬 원인은 아직 미확인입니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 18:40",
+   "text": "그 경로에서 왜 막혔는지는 확인하지 못했습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-07 18:56",
+   "text": "이번 보완으로 토큰이 얼마나 줄었는지는 아직 측정하지 않았습니다."
+  },
   {
    "session": "d352ef74",
    "title": "마지막 세션 프롬프트와 작업 내용",
@@ -2944,54 +2456,6 @@
    "title": "",
    "at": "2026-12-04 15:26",
    "text": "Edge 시험은 통과했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-03 11:06",
-   "text": "동시 실행 부하 탓으로 보지만 원인은 따로 확인하지 않았습니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-03 11:06",
-   "text": "아직 확인하지 못한 것"
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-03 13:37",
-   "text": "아직 확인하지 못한 것"
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-03 13:37",
-   "text": "VS Code 실제 화면은 창을 다시 로드해야 볼 수 있어 아직 확인하지 않았습니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-03 13:44",
-   "text": "아직 확인하지 못한 것"
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-03 13:44",
-   "text": "VS Code 실제 화면은 아직 확인하지 않았습니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-04 12:03",
-   "text": "작업 시간은 측정하지 않았습니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-12-04 12:03",
-   "text": "분석은 아직 하지 않았습니다."
   },
   {
    "session": "e1e427b2",
@@ -3370,213 +2834,15 @@
    "title": "VMO 상단 빈 노란 BOX",
    "at": "2026-12-02 14:11",
    "text": "14:11:23~14:11:38 사이에 다른 화면의 FE 측정이 끊겼는지는 확인하지 않았습니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 07:26",
-   "text": "체인이 실행 중이어서 로드는 하지 않았습니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 07:26",
-   "text": "실제 Claude 10건 동시 반영과 상황판 실화면은 미확인입니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 07:38",
-   "text": "창 로드로 끊긴 것인지는 미확인입니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 07:46",
-   "text": "토스트와 단추의 실화면은 창을 다시 로드하지 않아 미확인입니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 09:44",
-   "text": "실화면은 창을 다시 로드하지 않아 미확인입니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 23:19",
-   "text": "시간 초과 12개의 원인이 전부 이 대기인지는 시험별로 대조하지 않아 미확인입니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 23:40",
-   "text": "실제 화면에서 조건이 재사용되는 것은 아직 미확인입니다."
-  },
-  {
-   "session": "1a09d305",
-   "title": "VMO TAGPAGE VM 기능 아이콘",
-   "at": "2026-12-01 23:40",
-   "text": "EG022 의 'Div 선택 실패' ERROR 7건은 이번에 고치지 않은 authprobe.ts 의 selectDiv 에서 나왔고 원인은 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:27",
-   "text": "클라우드 실행 결과는 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:34",
-   "text": "20270117 확정 6건을 어느 프로그램이 만들었는지, 두 DB에서 실행 순서가 왜 달랐는지는 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:37",
-   "text": "근거는 AS-IS 원문이고, 클라우드와 MSSQL의 EE 로그는 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:37",
-   "text": "운영 일정에서 두 SP의 순서가 어느 쪽인지는 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:37",
-   "text": "그 사이에 무엇을 고쳤는지는 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:41",
-   "text": "보내주신 차이 표에는 NB00만 있어 다른 4개 법인은 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:41",
-   "text": "운영 일정에서 81/82 일마감과 EE 중 어느 쪽이 먼저인지는 미확인입니다."
-  },
-  {
-   "session": "3f9fd101",
-   "title": "MSSQL 준비 상태 점검 쿼리 변환",
-   "at": "2026-12-01 18:43",
-   "text": "운영에서 81/82와 EE 중 어느 쪽이 먼저 도는지는 미확인입니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 15:27",
-   "text": "운영 DB 이름이 SP에 남은 것으로 판정합니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 15:27",
-   "text": "STEP-4는 실행하지 않았습니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 15:27",
-   "text": "1차 실행에서 메일이 나갔는지는 미확인입니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 15:27",
-   "text": "클라우드 Oracle 결과는 회신에 없어 Oracle 쪽 원인은 미확인입니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 16:08",
-   "text": "SCS I/F 삭제는 시험 자료가 0건이라 확인하지 못했습니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 16:08",
-   "text": "백업 테이블 중복 중단과 `@FORCE` = 'Y'도 시험하지 않았습니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 16:08",
-   "text": "SP 재실행과 클라우드 실행은 하지 않았으며, 클라우드 SP 원문이 개발 원문과 같은지는 미확인입니다."
-  },
-  {
-   "session": "cb30e3d5",
-   "title": "Vmw 체크리스트 작업 오류",
-   "at": "2026-12-01 16:25",
-   "text": "SP와 위 확인 쿼리는 실행하지 않았고, 클라우드 원문과 LOOKUP 값은 미확인입니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 17:47",
-   "text": "원문이 다른 나머지 객체 25개(PKG_SSP0003 2건 제외)의 이관 여부 비교는 이번 요청 밖이라 하지 않았습니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 17:58",
-   "text": "실제 창 동작은 다시 로드 전이라 미확인입니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 17:59",
-   "text": "로그인, 권한 영향과 배치가 값을 되돌리는지는 미확인입니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 18:08",
-   "text": "AS-IS 실화면은 미확인입니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 18:08",
-   "text": "| 메뉴 | Admin > Admin Menu > User | 메뉴 이름 미확인(조회 시간 초과) |"
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 18:08",
-   "text": "2026-07-12의 배치 실행 로그는 조회하지 않아 그날 이 배치가 바꿨는지는 미확인입니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 18:08",
-   "text": "배치의 클라우드 실행 일정은 미확인입니다."
-  },
-  {
-   "session": "a734bd8c",
-   "title": "SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
-   "at": "2026-11-30 18:08",
-   "text": "이번 턴에 띄운 백그라운드 작업(AS-IS 프로시저 실행)은 110초 제한을 걸어 두었고, AS-IS 서버 쪽 세션 종료는 확인하지 않았습니다."
-  },
-  {
-   "session": "d1e7f3cd",
-   "title": "VM 기능개선2",
-   "at": "2026-11-29 16:15",
-   "text": "SCP0005, SCP0028 이 AS-IS 사실 잡음 16화면에 드는지는 확인하지 않았습니다."
   }
  ],
- "cluster_count": 5,
+ "cluster_count": 4,
  "totals": {
   "W": 0,
-  "G": 5,
-  "trows_dropped": 18
+  "G": 4,
+  "trows_dropped": 19
  },
  "ignored": {},
  "tool": "tools/Harness/verify/session_work_scan.py",
- "fingerprint": "01bfe428e8d37d1fd8ed2986dd929bf8ae72da42"
+ "fingerprint": "715df6de58a305e9cb1ad0543844603001fc9c3f"
 }

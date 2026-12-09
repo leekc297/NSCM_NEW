@@ -1,3 +1,4 @@
+import { FileAttatchIcon } from '@lges/design-system/icon';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Menu } from '@foundation/models';
@@ -8,6 +9,7 @@ import { useSessionStore } from '@shared/stores';
 import { useMDIStore } from '../mdi/useMDIStore';
 
 import styles from './Home.module.scss';
+import { useHomeNoticeAttachmentIds } from './noticeAttachments';
 import { getNoticeTextPreview } from './noticeContent';
 import { NoticePreviewModal } from './NoticePreviewModal';
 import {
@@ -78,6 +80,8 @@ export const HomeSpms = () => {
   const today = getTodayKey();
   // 목록: 게시기간(오늘 ∈ START~END) 내 공지 전체(최신순). 많으면 패널 안에서 스크롤된다
   const listNotices = notices.filter(notice => isNoticeInPeriod(notice, today));
+  // 목록에 뜬 공지들의 첨부 유무(클립 아이콘용) — 활성·기간 내 공지만 대상이라 호출 수가 적다.
+  const attachmentNoticeIds = useHomeNoticeAttachmentIds(listNotices.map(notice => notice.NOTICE_ID));
 
   useEffect(() => {
     if (popupSeededRef.current || notices.length === 0) return;
@@ -193,6 +197,13 @@ export const HomeSpms = () => {
                             <span className={styles.noticeBadge}>{notice.MODULE_NM}</span>
                           )}
                           <span className={styles.noticeTitle}>{notice.NOTICE_TITLE}</span>
+                          {attachmentNoticeIds.has(notice.NOTICE_ID) && (
+                            <FileAttatchIcon
+                              sx={{ fontSize: 18 }}
+                              className={styles.noticeAttachIcon}
+                              aria-label='첨부파일 있음'
+                            />
+                          )}
                         </div>
                         {/* 요약이 없어도 카드 높이가 들쭉날쭉하지 않도록 줄 자체는 항상 렌더 */}
                         <p className={styles.noticeSummary}>{summary}</p>

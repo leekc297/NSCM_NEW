@@ -210,7 +210,9 @@ export const useGlobalPsiReportStore = createPersistedStoreWithTab<State & Actio
           bucket: orEmpty(c.bucket), // 11 P_BUCKET
           cellGroup: str(c.cellGroup), // 12 P_CELL_GROUP
           project: str(c.project), // 13 P_PROJECT
-          searchLevel: orEmpty(c.searchLevel), // 14 P_SEARCH_LEVEL
+          // 14 P_SEARCH_LEVEL — Detail 모드면 콤보값 무시하고 'DETAIL'(AS-IS getSearchLevel cs:416, SP 'DETAIL' 분기)
+          searchLevel:
+            state.searchMode === SEARCH_MODE.DETAIL ? SEARCH_MODE.DETAIL : orEmpty(c.searchLevel),
           chkCellQty: c.chkCellQty ? 'Y' : 'N', // 15 P_CHK_CELL_QTY
           chkAs: c.chkAs ? 'Y' : 'N', // 16 P_CHK_AS
           debugMode: 'N', // 17 DEBUG_MODE

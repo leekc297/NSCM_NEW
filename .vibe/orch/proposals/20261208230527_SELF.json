@@ -1,0 +1,104 @@
+{
+  "id": "20261208230527_SELF",
+  "at": "2026-12-08T23:05:27+09:00",
+  "ms": 1796738727857,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn 보완 단계 정의 보완 batch job 요청 생성",
+  "title": "G9 보완 단계 정의(보완 BATCH JOB 요청 생성)",
+  "evidence": "3.9.6 G9 '보완 BATCH JOB, 같은 게이트'. 이번 완주 범위는 G1~G8(플랜 506줄)",
+  "targets": [
+    "tools/Harness/generative/g9_fix.js (신규)",
+    "tools/VibeManager/test/t_gen_flow.js"
+  ],
+  "before_after": "없음 → G8 FAIL·미검증 행으로 보완 BATCH JOB 요청 초안(.vibe/orch/batch_requests.json 형식) 생성. 시험에서는 파일만 만들고 등록하지 않음",
+  "verify": "t_gen_flow.js FAIL 2행 표본 → 요청 항목 2건",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T02:38:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T02:40:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6903, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0238"
+    },
+    {
+      "at": "2026-12-09T02:40:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T02:44:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6906, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T02:44:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 02:42. 반영 전 → 반영 뒤: t_gen_flow.js 'ALL PASS 63'(G9 항목 없음, g9_fix.js 없음) → 'ALL PASS 66'(㉝ 3건 추가). node --check g9_fix.js, t_gen_flow.js = SYNTAX_OK. node g9_fix.js --selftest = 'ALL PASS 8'. 실제 .vibe/orch/batch_requests.json 12건, G9 요청 0건(등록 안 함 확인) · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-09T02-40-10_20261208230527SELF_claude_orch.log",
+      "sec": 140,
+      "costUsd": 1.1554626,
+      "files": [
+        "tools/Harness/generative/g9_fix.js",
+        "tools/VibeManager/test/t_gen_flow.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796751508630,
+  "autoFp": "c4b14b44c1",
+  "applyStartMs": 1796751609131,
+  "aiEndMs": 1796751750031,
+  "verifyJudge": {
+    "at": "2026-12-09T02:42:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6906, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0238",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796751844240,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_flow.js tools/VibeManager: 'PASS ㉝ G9 FAIL 2행 표본 = 요청 항목 2건(E2E 미검증 1행 제외)', 'PASS ㉝ 요청 = batch_requests.json 형식, 끝난 기준 = 같은 G8 게이트, 등록 안 함', 'PASS ㉝ g9_fix.js --selftest 종료 코드 0', 'ALL PASS 66'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g9_fix.js",
+      "tools/VibeManager/test/t_gen_flow.js"
+    ],
+    "verify_result": "2026-12-09 02:42. 반영 전 → 반영 뒤: t_gen_flow.js 'ALL PASS 63'(G9 항목 없음, g9_fix.js 없음) → 'ALL PASS 66'(㉝ 3건 추가). node --check g9_fix.js, t_gen_flow.js = SYNTAX_OK. node g9_fix.js --selftest = 'ALL PASS 8'. 실제 .vibe/orch/batch_requests.json 12건, G9 요청 0건(등록 안 함 확인)",
+    "note": "g9_fix.js = G8 test.json + 화면별 verify_ledger.csv 의 FAIL 행, E2E 아닌 미검증 행마다 요청 1건, G8 단계 실패 화면마다 요청 1건을 batch_requests.json 형식으로 vibe/gen/fix_requests.json 에 씀. 끝난 기준 = 'g8_test.js <루트> --screens <ID>' 게이트 통과(같은 게이트). E2E 미검증은 사람 결정 범위라 세기만 함. --register <파일> 을 줄 때만 붙이고 같은 id 는 두 번 붙이지 않음. '다른 작업이 고치는 파일' 목록의 g9_fix.js 는 이번 안 자체라 해당 없음. 설치 폴더와 CHANGELOG 는 건드리지 않음. followups 없음"
+  },
+  "snap": "prop_20261208230527_SELF"
+}

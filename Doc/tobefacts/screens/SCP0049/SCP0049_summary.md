@@ -9,10 +9,10 @@
 |---|---|---|
 | features/supply/src/pages/capa/capa.constants.ts | constants | 227 |
 | features/supply/src/pages/capa/Capa.module.scss | style | 34 |
-| features/supply/src/pages/capa/Capa.tsx | page | 563 |
+| features/supply/src/pages/capa/Capa.tsx | page | 569 |
 | features/supply/src/pages/capa/capa.types.ts | types | 72 |
 | features/supply/src/pages/capa/components/CapaForm.tsx | component | 385 |
-| features/supply/src/pages/capa/components/CapaGrid.tsx | component | 364 |
+| features/supply/src/pages/capa/components/CapaGrid.tsx | component | 368 |
 | features/supply/src/pages/capa/components/modals/CapaExcelUploadModal.module.scss | component | 41 |
 | features/supply/src/pages/capa/components/modals/CapaExcelUploadModal.tsx | component | 192 |
 | features/supply/src/pages/capa/components/modals/NewVersionConfirmModal.tsx | component | 180 |
@@ -57,8 +57,8 @@
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
 | CapaForm | onSearch | <arrow> handleSearch | jsx | features/supply/src/pages/capa/Capa.tsx | 450 |
-| VersionInfoModal | onClose | <arrow> setVersionInfoOpen | jsx | features/supply/src/pages/capa/Capa.tsx | 501 |
-| ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,index)=>({name:s.COLUMN_NAME,sortOrderNo:index+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,setAlert,t | jsx | features/supply/src/pages/capa/Capa.tsx | 532 |
+| VersionInfoModal | onClose | <arrow> setVersionInfoOpen | jsx | features/supply/src/pages/capa/Capa.tsx | 507 |
+| ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,index)=>({name:s.COLUMN_NAME,sortOrderNo:index+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,setAlert,t | jsx | features/supply/src/pages/capa/Capa.tsx | 538 |
 | CustomDropdown | onChange | <arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String,v.toUpperCase | jsx | features/supply/src/pages/capa/components/CapaForm.tsx | 134 |
 | InputField | onChange | <arrow> onChange | jsx | features/supply/src/pages/capa/components/CapaForm.tsx | 174 |
 | Button | onClick | onOpenPopup | jsx | features/supply/src/pages/capa/components/CapaForm.tsx | 170 |
@@ -74,12 +74,12 @@
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/supply/src/pages/capa/components/CapaForm.tsx | 340 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/supply/src/pages/capa/components/CapaForm.tsx | 345 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/supply/src/pages/capa/components/CapaForm.tsx | 350 |
-| g | beginningEdit | beginningEdit | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 314 |
-| g | pastingCell | pastingCell | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 315 |
-| g | cellEditEnded | cellEditEnded | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 316 |
-| g | formatItem | formatItem | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 317 |
-| g.hostElement | dblclick | dblclick | addEventListener | features/supply/src/pages/capa/components/CapaGrid.tsx | 318 |
-| g.hostElement | click | click | addEventListener | features/supply/src/pages/capa/components/CapaGrid.tsx | 319 |
+| g | beginningEdit | beginningEdit | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 317 |
+| g | pastingCell | pastingCell | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 318 |
+| g | cellEditEnded | cellEditEnded | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 319 |
+| g | formatItem | formatItem | addHandler | features/supply/src/pages/capa/components/CapaGrid.tsx | 320 |
+| g.hostElement | dblclick | dblclick | addEventListener | features/supply/src/pages/capa/components/CapaGrid.tsx | 321 |
+| g.hostElement | click | click | addEventListener | features/supply/src/pages/capa/components/CapaGrid.tsx | 322 |
 | FileUploader | onFileChange | <arrow> setAlert,t,setFiles,value.slice,resetResult | jsx | features/supply/src/pages/capa/components/modals/CapaExcelUploadModal.tsx | 133 |
 | Button | onClick | <arrow> handleUpload | jsx | features/supply/src/pages/capa/components/modals/CapaExcelUploadModal.tsx | 157 |
 | Button | onClick | handleClose | jsx | features/supply/src/pages/capa/components/modals/CapaExcelUploadModal.tsx | 161 |
@@ -129,7 +129,7 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| dynamicColumns | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER | c.COLUMN_LABEL_NAME | 70 | isDay ? drilledMonthsRef.current.has(month) : true |  |  | object | features/supply/src/pages/capa/components/CapaGrid.tsx | 140 |
+| dynamicColumns | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER | c.COLUMN_LABEL_NAME | 70 | isDay ? drilledMonthsRef.current.has(month) : true |  |  | object | features/supply/src/pages/capa/components/CapaGrid.tsx | 143 |
 | INFO_COLUMN_DEFS | VERSION_ID | Version Id | 90 |  |  |  | meta-shape | features/supply/src/pages/capa/components/modals/VersionInfoModal.tsx | 28 |
 | INFO_COLUMN_DEFS | DIVISION_ID | Div | 60 |  |  |  | meta-shape | features/supply/src/pages/capa/components/modals/VersionInfoModal.tsx | 29 |
 | INFO_COLUMN_DEFS | VERSION_WEEK | Week | 60 |  |  |  | meta-shape | features/supply/src/pages/capa/components/modals/VersionInfoModal.tsx | 30 |

@@ -1,0 +1,29 @@
+{
+  "id": "20261209020522_SELF",
+  "at": "2026-12-09T02:05:22+09:00",
+  "ms": 1796749522759,
+  "source": "self",
+  "status": "pending",
+  "sig": "gn api 계약 생성을 생성 흐름 batch job 단계에 연결",
+  "title": "G5 API 계약 생성을 생성 흐름 BATCH JOB 단계에 연결",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:290 G5 행 '(G6 와 같이)'. g5_api.js 는 단독 CLI 로만 실행되고 G4 뒤 자동 호출 경로 없음(이번 안 targets 밖)",
+  "targets": [
+    "G1~G4 를 부르는 생성 흐름 러너(위치 미확인)"
+  ],
+  "before_after": "G4 통과 뒤 사람이 node g5_api.js <루트> 실행 → G4 통과 뒤 G5 자동 실행, api_contract.json 게이트 결과를 G6 확정 4 화면에 표시",
+  "verify": "생성 흐름 러너로 MES S 표본 실행 뒤 vibe/gen/api_contract.json 생성 여부. 반영 전 미측정",
+  "rollback": "러너의 G5 호출 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230523_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

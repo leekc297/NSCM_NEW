@@ -9,10 +9,10 @@
 |---|---|---|
 | features/supply/src/pages/capa-lob-report/capa-lob-report.constants.ts | constants | 272 |
 | features/supply/src/pages/capa-lob-report/capa-lob-report.types.ts | types | 119 |
-| features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | page | 322 |
+| features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | page | 329 |
 | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | component | 460 |
 | features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.module.scss | component | 24 |
-| features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.tsx | component | 190 |
+| features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.tsx | component | 194 |
 | features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportColumnModal.tsx | component | 110 |
 | features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportItemPopup.tsx | component | 50 |
 | features/supply/src/pages/capa-lob-report/hooks/useCapaLobReportCombos.ts | hook | 351 |
@@ -27,9 +27,9 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| SCP0108/CURRENT//call-proc | hook | 1 | Y | CapaLobReport.tsx:85 |
-| SCP0108/CUTOFF//call-proc | hook | 1 | Y | CapaLobReport.tsx:92 |
-| SCP0108/spreadTitle//call-proc | hook | 1 | Y | CapaLobReport.tsx:103 |
+| SCP0108/CURRENT//call-proc | hook | 1 | Y | CapaLobReport.tsx:87 |
+| SCP0108/CUTOFF//call-proc | hook | 1 | Y | CapaLobReport.tsx:94 |
+| SCP0108/spreadTitle//call-proc | hook | 1 | Y | CapaLobReport.tsx:105 |
 | (useTabComboQueryResults) | hook | 1 | Y | useCapaLobReportCombos.ts:93 |
 | /admin/menu/SCP0108/search-conditions | http | 1 | Y | useCapaLobReportStore.ts:297 |
 | /admin/menu/SCP0108/column | http | 1 | Y | useCapaLobReportStore.ts:432 |
@@ -44,10 +44,10 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| CapaLobReportForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 280 |
-| CapaLobReportForm | onOpenItemPopup | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 281 |
-| CapaLobReportColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 312 |
-| CapaLobReportItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 317 |
+| CapaLobReportForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 282 |
+| CapaLobReportForm | onOpenItemPopup | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 283 |
+| CapaLobReportColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 319 |
+| CapaLobReportItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-lob-report/CapaLobReport.tsx | 324 |
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | 133 |
 | CustomDropdown | onChange | <arrow> handleDivisionTypeChange,String | jsx | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | 156 |
 | InputField | onChange | <arrow> setSearchParams | jsx | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | 178 |
@@ -62,8 +62,8 @@
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | 396 |
 | CustomDropdown | onChange | <arrow> handleOperationChange,String | jsx | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | 424 |
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/capa-lob-report/components/CapaLobReportForm.tsx | 447 |
-| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.tsx | 111 |
-| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.tsx | 134 |
+| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.tsx | 114 |
+| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-lob-report/components/CapaLobReportGrid.tsx | 137 |
 | ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,Number,String,clearFilters,settings.filter | jsx | features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportColumnModal.tsx | 64 |
 | CapaItemPopup | onClose | onClose | jsx | features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportItemPopup.tsx | 35 |
 | CapaItemPopup | onSelect | <arrow> selectedAll.map(item=>toStr(item.nickName)).filter,selectedAll.map,toStr,Array.from(newSet(values)).join,Array.from,setSearchParams | jsx | features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportItemPopup.tsx | 38 |

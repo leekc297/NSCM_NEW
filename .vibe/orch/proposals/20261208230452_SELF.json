@@ -1,0 +1,115 @@
+{
+  "id": "20261208230452_SELF",
+  "at": "2026-12-08T23:04:52+09:00",
+  "ms": 1796738692085,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 결정 목록 ln ln 작성",
+  "title": "P12 결정 목록 L1~L8 작성",
+  "evidence": "플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:422 'G2 도메인 모델 뒤'와 288줄 G3 도메인 모델 단계 번호 불일치. 도메인 팩 위치, 시험 폴더, AI 호출 범위, 화면ID 규칙 미정. 직전 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md:562~570 K1~K5",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "P12 절 없음 → L1 TO-BE 구성 확정 위치 = G3 도메인 모델 뒤, G4 DB 설계 전 / L2 도메인 팩 위치 tools/packs/domain/<이름> / L3 시험 폴더 %TEMP%/vm_p12_mes_s, vm_p12_mes_l / L4 G1~G6 산출은 도메인 팩과 프로필 규칙으로 생성, AI 는 빈 항목만 읽기 전용 / L5 시험용 자동 확정 표시(승인 지점 5곳) / L6 생성 프로젝트 화면ID 규칙 / L7 SmartMES 참고 범위 D17 / L8 시험 TO-BE 기술 고정 여부. 항목마다 선택, 근거, 되돌리는 방법",
+  "verify": "grep -c '^| L[0-9]' Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 0 → 반영 뒤 8",
+  "rollback": "추가한 P12 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-08T23:09:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:14:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 257/264개 파일 통과(PASS 6607, FAIL 13)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2309"
+    },
+    {
+      "at": "2026-12-08T23:14:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08T23:15:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08T23:15:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-08 23:14:44 반영 전 grep -c '^| L[0-9]' = 5(P5 L1~L5). 23:15:31 반영 뒤 같은 명령 = 13, grep -c '^| L[0-9] P12' = 8 · 변경 10개 파일 · 대상 목록 밖 변경 7개: Doc/vm_multi_project/p11/flow_test.json, Doc/PERF_점검/BATCH/SCM/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_외22_20261208_2314_검증.txt, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt, Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-08T23-14-35_20261208230452SELF_claude_orch.log",
+      "sec": 69,
+      "costUsd": 0.7334242000000001,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_verify_docs.py",
+        "Doc/PERF_점검/BATCH/SCM/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_외22_20261208_2314_검증.txt",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+        "Doc/vm_multi_project/p11/_run_before.txt"
+      ]
+    },
+    {
+      "at": "2026-12-08T23:32:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796738967660,
+  "autoFp": "c90e029d32",
+  "applyStartMs": 1796739274858,
+  "aiEndMs": 1796739344847,
+  "verifyJudge": {
+    "at": "2026-12-08T23:15:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261208_self2309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796739349690,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c '^| L[0-9]' Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 5(23:14:44) → 반영 뒤 13(23:15:31). 반영 전 5는 기존 P5 결정 L1~L5(344~348줄)라 개선안의 반영 전 0은 잘못 잰 값임. 새 P12 행만 센 grep -c '^| L[0-9] P12' = 8로 기대한 8행 추가와 맞음"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "2026-12-08 23:14:44 반영 전 grep -c '^| L[0-9]' = 5(P5 L1~L5). 23:15:31 반영 뒤 같은 명령 = 13, grep -c '^| L[0-9] P12' = 8",
+    "note": "파일 끝 N47 뒤에 P12 결정 절(L1~L8)을 붙임. 다른 반영 작업이 같은 파일을 고치고 있어 편집 직전 파일 끝을 다시 읽고 새 절만 붙임. L1은 플랜 422줄(G2)과 288줄(G3)의 번호가 어긋나 표 번호를 따라 G3 뒤, G4 전으로 정함. L5 승인 지점 5곳 = D18 4곳 + D26 TO-BE 구성 확정. 후속 제안: 이 안의 검증 명령은 P5 L1~L5 행까지 세므로 '^| L[0-9] P12' 로 바꾸기를 권함. doc_style.py 검사는 셸 제한으로 실행 못 했고 검증 항목이 아니라 다시 돌리지 않음"
+  },
+  "snap": "prop_20261208230452_SELF",
+  "earlyClosed": "2026-12-08T23:15:49+09:00"
+}

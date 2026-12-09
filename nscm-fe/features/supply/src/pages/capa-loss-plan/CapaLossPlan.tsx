@@ -9,7 +9,7 @@ import { MainTitle, SubTitle } from '@shared/components';
 import { useTabBtnPermissions } from '@shared/hooks';
 import { useMessageStore } from '@shared/stores';
 
-import { MENU_ID, MSG } from './capa-loss-plan.constants';
+import { ADMIN_SHEET_NAME, MENU_ID, MSG, TITLESET_COLUMN_TYPE } from './capa-loss-plan.constants';
 import { CapaLossPlanColumnModal } from './components/CapaLossPlanColumnModal';
 import { CapaLossPlanForm } from './components/CapaLossPlanForm';
 import { CapaLossPlanGrid } from './components/CapaLossPlanGrid';
@@ -321,6 +321,12 @@ export const CapaLossPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
         customButtons={customButtons}
       />
       <CapaLossPlanGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME[sheetName],
+          columnType: TITLESET_COLUMN_TYPE,
+          divisionId: sc.divisionId,
+        }}
         sheetName={sheetName}
         rows={rows}
         staticColumns={staticColumns[sheetName] ?? []}

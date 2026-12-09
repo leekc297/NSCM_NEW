@@ -17,8 +17,15 @@ import { DataGrid } from '@shared/components';
 import { useTabComboQueries } from '@shared/hooks';
 import { isoWeeksOfMonth } from '@shared/lib/bucket-distribution';
 
-import { BUCKET_TYPE, EDITABLE_MEASURE, INPUT_MEASURE_WHITELIST, MENU_ID } from '../shipment-request.constants';
+import {
+  BUCKET_TYPE,
+  EDITABLE_MEASURE,
+  INPUT_MEASURE_WHITELIST,
+  MENU_ID,
+  TITLESET_COLUMN_TYPE,
+} from '../shipment-request.constants';
 import type { ActiveSheet, ShipmentRequestRow, SpreadTitleRow } from '../shipment-request.types';
+import { isDiv40 } from '../utils/shipment-request.division';
 import {
   dynKindOf,
   evalShipmentDynCell,
@@ -1094,6 +1101,13 @@ export const ShipmentRequestGrid = ({
       comboParams={{ divisionId: `'${division || 'ALL'}'`, mnuId: `'${MENU_ID}'` }}
       // 셀 콤보에 시트 스코프 sheetName 을 함께 실어 @sheetName 을 해소한다(mnuId 와 짝).
       sheetName={activeSheet}
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+      //   시트별(activeSheet) 저장, divisionId 는 모달과 같은 식(40 계열은 '40').
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        columnType: TITLESET_COLUMN_TYPE,
+        divisionId: isDiv40(divisionId) ? '40' : divisionId,
+      }}
       itemsSource={rows as unknown as WijmoRowItem[]}
       autoGenerateColumns={false}
       allowMerging={AllowMerging.All}

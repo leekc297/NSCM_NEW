@@ -1,0 +1,29 @@
+{
+  "id": "20261209030416_SELF",
+  "at": "2026-12-09T03:04:16+09:00",
+  "ms": 1796753056325,
+  "source": "self",
+  "status": "pending",
+  "sig": "vmo_work_areas.csv gencand 행 kinds 열 빠짐",
+  "title": "vmo_work_areas.csv GENCAND 행 kinds 열 빠짐",
+  "evidence": "csv.DictReader 결과 GENCAND kinds = None(11줄 열 9개)",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "GENCAND 행 열 9개 → 끝에 빈 kinds 칸을 더해 10개(동작 같음, 빈칸 = 모든 종류)",
+  "verify": "python csv 로 34행 모두 kinds 키 값이 None 아님. conversion 켜지는 행 29 유지(지금 29)",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230532_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

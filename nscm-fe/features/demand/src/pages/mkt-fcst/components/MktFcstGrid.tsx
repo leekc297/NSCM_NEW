@@ -18,7 +18,7 @@ import dayjs from '@foundation/dayjs';
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { rebindFilterColumns } from '@foundation/utils';
 import type { EditTracker } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { DataGrid, type ColumnWidthAutoSave } from '@shared/components';
 import { useTabComboQueries } from '@shared/hooks';
 import { useMessageStore, useSessionStore } from '@shared/stores';
 
@@ -207,6 +207,7 @@ interface Props {
   // ⭐ division 편집허용(메타 구동, MktFcst.tsx isEditableDivision). false = 편집제약 division →
   //   전 동적 셀 잠금(편집불가). Insert/Delete/Save 버튼은 부모(hotkeyConfig)에서 함께 미표시.
   editable?: boolean;
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 // FlexGridColumn 렌더링용 통합 column meta
@@ -257,6 +258,7 @@ export const MktFcstGrid = ({
   bucketInfo,
   currentWeekInfo,
   editable = true,
+  columnWidthAutoSave,
 }: Props) => {
   const { t } = useTranslation();
   const bucketPrefix =
@@ -2306,6 +2308,7 @@ export const MktFcstGrid = ({
         // 결정적(집계형) cascade 화면 — 셀 하나 수정이 W/D/M 집계 셀을 함께 set 하므로, undo 시 cellEditEnded 를
         //   재발화해 그 연동 셀들도 되돌린 값으로 재계산·복원한다(DataGrid reapplyEditOnUndo 주석 참고).
         reapplyEditOnUndo
+        columnWidthAutoSave={columnWidthAutoSave}
         staticColumns={mainStaticColumns}
         dynamicColumns={mainDynamicColumns}
         comboParams={gridComboParams}

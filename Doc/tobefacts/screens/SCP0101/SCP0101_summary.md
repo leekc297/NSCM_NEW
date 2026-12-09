@@ -8,11 +8,11 @@
 | file | role | lines |
 |---|---|---|
 | features/supply/src/pages/inventory-trend/components/InventoryTrendForm.tsx | component | 258 |
-| features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | component | 299 |
+| features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | component | 309 |
 | features/supply/src/pages/inventory-trend/index.ts | index | 2 |
 | features/supply/src/pages/inventory-trend/inventory-trend.constants.ts | constants | 207 |
 | features/supply/src/pages/inventory-trend/inventory-trend.types.ts | types | 16 |
-| features/supply/src/pages/inventory-trend/InventoryTrend.tsx | page | 228 |
+| features/supply/src/pages/inventory-trend/InventoryTrend.tsx | page | 234 |
 | features/supply/src/pages/inventory-trend/useInventoryTrendStore.ts | store | 169 |
 | features/supply/src/pages/inventory-trend/__asis-mapping__.md | mapping | 80 |
 
@@ -38,17 +38,17 @@
 | CustomDropdown | onChange | <arrow> set | jsx | features/supply/src/pages/inventory-trend/components/InventoryTrendForm.tsx | 218 |
 | InputField | onChange | <arrow> set | jsx | features/supply/src/pages/inventory-trend/components/InventoryTrendForm.tsx | 247 |
 | Button | onClick | onItemSearch | jsx | features/supply/src/pages/inventory-trend/components/InventoryTrendForm.tsx | 243 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 120 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 138 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 183 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 208 |
-| g | formatItem | handler | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 237 |
-| g | formatItem | handler | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 275 |
-| DataGrid | initialized | handleInitialized | jsx | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 284 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 129 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 147 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 192 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 217 |
+| g | formatItem | handler | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 246 |
+| g | formatItem | handler | addHandler | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 284 |
+| DataGrid | initialized | handleInitialized | jsx | features/supply/src/pages/inventory-trend/components/InventoryTrendGrid.tsx | 294 |
 | InventoryTrendForm | onSearch | handleSearch | jsx | features/supply/src/pages/inventory-trend/InventoryTrend.tsx | 135 |
 | InventoryTrendForm | onItemSearch | <arrow> setOpenItem | jsx | features/supply/src/pages/inventory-trend/InventoryTrend.tsx | 135 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/supply/src/pages/inventory-trend/InventoryTrend.tsx | 152 |
-| ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN],columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,setAlert,t | jsx | features/supply/src/pages/inventory-trend/InventoryTrend.tsx | 200 |
+| ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN],columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,setAlert,t | jsx | features/supply/src/pages/inventory-trend/InventoryTrend.tsx | 206 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

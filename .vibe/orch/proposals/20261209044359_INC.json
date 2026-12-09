@@ -1,0 +1,31 @@
+{
+  "id": "20261209044359_INC",
+  "at": "2026-12-09T04:43:59+09:00",
+  "ms": 1796759039922,
+  "source": "incident",
+  "status": "pending",
+  "sig": "sn 정의 안 된 이름 검사를 커밋 전 게이트에 넣기",
+  "title": "S1 정의 안 된 이름 검사를 커밋 전 게이트에 넣기",
+  "evidence": "결함이 든 줄이 커밋 94402ce51(2026-12-08 15:20)에 들어갔고, S1 은 2026-12-09 04:27 자가진단에서야 잡음. 반영 게이트(구문 검사, run_all.js)는 주석 안 선언을 잡지 못함(node --check 는 통과하는 형태)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js"
+  ],
+  "before_after": "변경 전: S1 undef 검사는 자가진단 주기에만 돎. 변경 후: 자가 반영 게이트(구문 검사 단계)에서 고친 파일의 S1 undef 검사도 돌림",
+  "verify": "반영 전 미측정. 확인 방법: 주석 안에 const 를 넣은 표본 파일로 게이트를 돌려 fail 이 나오는지 확인",
+  "rollback": "게이트 단계 추가 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261208_230541_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

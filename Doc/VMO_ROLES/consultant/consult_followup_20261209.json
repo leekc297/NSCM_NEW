@@ -1,0 +1,2050 @@
+{
+ "at": "2026-12-08T18:05:39.383Z",
+ "root": "C:\\Projects\\NSCM",
+ "openListExists": true,
+ "openListCount": 542,
+ "linkRule": "로드맵 행에 id 가 있으면 그 id, 없으면 같은 보고서 개선안 제목과 글자 2개 묶음 Dice 0.35 이상인 1건. 0.2~0.35 은 확인 필요(후보 id), 0.2 미만은 없음",
+ "files": 10,
+ "totals": {
+  "reports": 9,
+  "proposals": 50,
+  "byStatus": {
+   "applied": 43,
+   "superseded": 7
+  },
+  "missingFile": 0,
+  "inOpenList": 0,
+  "roadmapRows": 76,
+  "roadmapNoId": 46,
+  "roadmapReview": 12
+ },
+ "reports": [
+  {
+   "file": ".vibe/orch/consult/20261126_164446.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 6
+   },
+   "proposals": [
+    {
+     "line": 32,
+     "id": "20261126164445_VISION",
+     "kind": "fix",
+     "title": "VM 파일 쓰기 재시도(fs-retry)를 남은 orch 모듈 쓰기 함수에 적용",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: VM 파일 쓰기 재시도(fs-retry)를 남은 orch 모듈 쓰기 함수에 적용"
+    },
+    {
+     "line": 33,
+     "id": "20261126164445_VISION_2",
+     "kind": "core",
+     "title": "VM 이 띄운 서버(NSCM_BE, NSCM_FE) 출력 로그를 정한 크기마다 새 파일로 바꾸고 오래된 파일을 지움",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: VM 이 띄운 서버(NSCM_BE, NSCM_FE) 출력 로그를 정한 크기마다 새 파일로 바꾸고 오래된 파일을 지움"
+    },
+    {
+     "line": 34,
+     "id": "20261126164445_VISION_3",
+     "kind": "fix",
+     "title": "VMO 알림을 한곳에서 내보내고 반영 완료 알림을 묶음, 알림 기록을 events.jsonl 에 남김",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: VMO 알림을 한곳에서 내보내고 반영 완료 알림을 묶음, 알림 기록을 events.jsonl 에 남김"
+    },
+    {
+     "line": 35,
+     "id": "20261126164445_VISION_4",
+     "kind": "fix",
+     "title": "UI MODE 전환 전 생성기 시험: 기준 화면으로 gen.js 생성, check.js 검사를 임시 폴더에서 돌리는 자체 시험 추가와 engine_selfcheck 등록",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: UI MODE 전환 전 생성기 시험: 기준 화면으로 gen.js 생성, check.js 검사를 임시 폴더에서 돌리는 자체 시험 추가와 engine_selfcheck 등록"
+    },
+    {
+     "line": 36,
+     "id": "20261126164445_VISION_5",
+     "kind": "fix",
+     "title": "harness-gen-context hook(UserPromptSubmit)이 VMO, 컨설팅 프롬프트에 신규 화면 절차를 붙이지 않게 하고 '없음' 판정을 폴더 기준으로 고침",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: harness-gen-context hook(UserPromptSubmit)이 VMO, 컨설팅 프롬프트에 신규 화면 절차를 붙이지 않게 하고 '없음' 판정을 폴더 기준으로 고침"
+    },
+    {
+     "line": 37,
+     "id": "20261126164446_VISION",
+     "kind": "fix",
+     "title": "Source Backup push 실패 사건(77시간 need-user)에 원인 분류와 다음 행동을 붙여 VMO 창 요약 맨 위에 보임",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: Source Backup push 실패 사건(77시간 need-user)에 원인 분류와 다음 행동을 붙여 VMO 창 요약 맨 위에 보임"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 22,
+     "when": "지금",
+     "item": "VM 파일 쓰기 재시도를 남은 orch 모듈 전체에 적용",
+     "linkedId": "20261126164445_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.68,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 23,
+     "when": "지금",
+     "item": "VM 이 받는 서버 출력 로그에 크기 상한과 교체 넣기",
+     "linkedId": null,
+     "candidateId": "20261126164445_VISION_2",
+     "state": "확인 필요",
+     "score": 0.21,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "VMO 알림을 묶어 보내고 알림 기록을 events.jsonl 에 남김",
+     "linkedId": "20261126164445_VISION_3",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.74,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "다음",
+     "item": "UI MODE 전환 전 gen.js, check.js 자체 시험 1벌을 기준 화면으로 만들고 engine_selfcheck 에 넣음",
+     "linkedId": "20261126164445_VISION_4",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.66,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "다음",
+     "item": "harness-gen-context hook 발동 조건을 실제 신규 개발 지시로 좁힘",
+     "linkedId": "20261126164445_VISION_5",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.38,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI MODE 반영 범위(repairScope DB_FE) 전환 날 VMO 자동 반영 대상에 FE·BE 소스가 들어가는 경로 점검",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.11,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "나중",
+     "item": "CHANGELOG.md(1,285,448바이트) 월 단위 분리",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.08,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "SSP 4화면 신규행 Insert 전제 미측정 687행 해소",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.1,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 23,
+     "when": "지금",
+     "item": "VM 이 받는 서버 출력 로그에 크기 상한과 교체 넣기",
+     "linkedId": null,
+     "candidateId": "20261126164445_VISION_2",
+     "state": "확인 필요",
+     "score": 0.21,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI MODE 반영 범위(repairScope DB_FE) 전환 날 VMO 자동 반영 대상에 FE·BE 소스가 들어가는 경로 점검",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.11,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "나중",
+     "item": "CHANGELOG.md(1,285,448바이트) 월 단위 분리",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.08,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "SSP 4화면 신규행 Insert 전제 미측정 687행 해소",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.1,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261126_180323.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 6
+   },
+   "proposals": [
+    {
+     "line": 33,
+     "id": "20261126180319_VISION",
+     "kind": "core",
+     "title": "VM 시험 전체 실행 중 소스가 바뀐 실패 파일만 단독 1회 다시 실행하고 결과를 따로 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: VM 시험 전체 실행 중 소스가 바뀐 실패 파일만 단독 1회 다시 실행하고 결과를 따로 표시"
+    },
+    {
+     "line": 34,
+     "id": "20261126180320_VISION",
+     "kind": "fix",
+     "title": "개선안을 맡을 때 다른 세션이 맡은 안과 대상 파일이 겹치면 경고하고 개선안 이력에 남김",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 개선안을 맡을 때 다른 세션이 맡은 안과 대상 파일이 겹치면 경고하고 개선안 이력에 남김"
+    },
+    {
+     "line": 35,
+     "id": "20261126180321_VISION",
+     "kind": "fix",
+     "title": "자가진단 미확인 추적(S6)을 종류와 경과일로 묶어 요약을 먼저 보여 줌",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 자가진단 미확인 추적(S6)을 종류와 경과일로 묶어 요약을 먼저 보여 줌"
+    },
+    {
+     "line": 36,
+     "id": "20261126180321_VISION_2",
+     "kind": "fix",
+     "title": "반영 지시문(IMPACT_RULE)의 사용자 승인 목록을 실제 자동 반영 기준에서 만들어 씀",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 반영 지시문(IMPACT_RULE)의 사용자 승인 목록을 실제 자동 반영 기준에서 만들어 씀"
+    },
+    {
+     "line": 37,
+     "id": "20261126180322_VISION",
+     "kind": "fix",
+     "title": "작업 모드 전환 도구(set_scope.py)가 전환 기록을 events.jsonl 에 남기고 UI/DB MODE 전환 전 점검 결과를 출력",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 작업 모드 전환 도구(set_scope.py)가 전환 기록을 events.jsonl 에 남기고 UI/DB MODE 전환 전 점검 결과를 출력"
+    },
+    {
+     "line": 38,
+     "id": "20261126180323_VISION",
+     "kind": "core",
+     "title": "UI/DB MODE 에서 FE 화면 폴더를 고치는 개선안의 반영 게이트에 화면 게이트(check.js, 타입 검사와 린트 제외) 추가",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: UI/DB MODE 에서 FE 화면 폴더를 고치는 개선안의 반영 게이트에 화면 게이트(check.js, 타입 검사와 린트 제외) 추가"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 22,
+     "when": "지금",
+     "item": "시험 전체 실행 중 소스가 바뀐 실패를 따로 표시하고 그 파일만 단독으로 1회 다시 실행",
+     "linkedId": "20261126180319_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.78,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 23,
+     "when": "지금",
+     "item": "세션이 개선안을 맡을 때 다른 세션이 맡은 안과 대상 파일이 겹치면 경고하고 기록",
+     "linkedId": "20261126180320_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.81,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "미확인 추적(S6)을 종류와 경과일로 묶어 요약을 먼저 보여 줌",
+     "linkedId": "20261126180321_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.92,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "반영 지시문(IMPACT_RULE)의 승인 목록을 autoEligible 실제 기준에서 만들어 씀",
+     "linkedId": "20261126180321_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.69,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "다음",
+     "item": "작업 모드 전환을 events.jsonl 에 기록하고 전환 전 점검(기준선 시각, 생성기 자체 시험 결과)을 출력",
+     "linkedId": "20261126180322_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.48,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 에서 FE 화면 폴더를 고치는 개선안의 반영 게이트에 화면 게이트(check.js, 타입 검사와 린트 제외) 연결",
+     "linkedId": "20261126180323_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.96,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "대조표 구현 위치 열과 제외 사유 서술 보강(문서 작성 대상)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.04,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "workbench.js 를 기능 단위 모듈로 나눔",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.06,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "BE 로컬 파일 로그 수준과 보관 일수 조정(사용자 승인 대상, UI/DB MODE 때 BE 설정 변경)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "대조표 구현 위치 열과 제외 사유 서술 보강(문서 작성 대상)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.04,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "workbench.js 를 기능 단위 모듈로 나눔",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.06,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "BE 로컬 파일 로그 수준과 보관 일수 조정(사용자 승인 대상, UI/DB MODE 때 BE 설정 변경)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261127_190522.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 5
+   },
+   "proposals": [
+    {
+     "line": 32,
+     "id": "20261127190517_VISION",
+     "kind": "core",
+     "title": "사용자 승인 반영(approveHeld)에도 반영 전 준비 확인 적용, DB MODE 에서 nscm-fe·nscm-be 대상이면 반영을 시작하지 않음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 사용자 승인 반영(approveHeld)에도 반영 전 준비 확인 적용, DB MODE 에서 nscm-fe·nscm-be 대상이면 반영을 시작하지 않음"
+    },
+    {
+     "line": 33,
+     "id": "20261127190518_VISION",
+     "kind": "core",
+     "title": "삭제 안은 반영 경로 코드(orch-improve.js, orch-selfcheck.js)가 창 로드 뒤 바뀌었으면 창 다시 로드 뒤로 반영을 미룸",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 삭제 안은 반영 경로 코드(orch-improve.js, orch-selfcheck.js)가 창 로드 뒤 바뀌었으면 창 다시 로드 뒤로 반영을 미룸"
+    },
+    {
+     "line": 34,
+     "id": "20261127190518_VISION_2",
+     "kind": "fix",
+     "title": "사용자 지적 U13 '판정 근거 없음' 경고를 기록 시각으로 나눠 옛 기록과 창 다시 로드 중단 기록 빠짐을 구분",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 사용자 지적 U13 '판정 근거 없음' 경고를 기록 시각으로 나눠 옛 기록과 창 다시 로드 중단 기록 빠짐을 구분"
+    },
+    {
+     "line": 35,
+     "id": "20261127190519_VISION",
+     "kind": "fix",
+     "title": "E2E 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: E2E 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록"
+    },
+    {
+     "line": 36,
+     "id": "20261127190521_VISION",
+     "kind": "fix",
+     "title": "자가진단 S4 가 도구 등록부 미등록만 찾았을 때 inventory_check.py --write-registry 로 tools/Harness/README.md 등록부를 갱신",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 자가진단 S4 가 도구 등록부 미등록만 찾았을 때 inventory_check.py --write-registry 로 tools/Harness/README.md 등록부를 갱신"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 22,
+     "when": "지금",
+     "item": "사용자 승인 반영에도 반영 전 준비 확인을 적용하고, DB MODE 에서 FE·BE 대상 안은 시작하지 않음",
+     "linkedId": "20261126223020_SELF_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 1,
+     "how": "행에 id"
+    },
+    {
+     "line": 23,
+     "when": "지금",
+     "item": "삭제 안은 반영 경로 코드가 창 로드 뒤 바뀌었으면 창 다시 로드 뒤로 미룸",
+     "linkedId": "20261127190518_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.6,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "E2E 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록",
+     "linkedId": "20261127190519_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 1,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "U13 '판정 근거 없음' 경고를 기록 시각으로 옛 기록과 중단 기록 빠짐으로 나눔",
+     "linkedId": "20261127190518_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.71,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "도구 등록부 미등록만 있을 때 자가진단이 등록부를 자동 갱신",
+     "linkedId": null,
+     "candidateId": "20261127190521_VISION",
+     "state": "확인 필요",
+     "score": 0.32,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 날 전환 기록과 FE 반영 게이트 실측 확인. E2E 작업자 기록이 쌓이면 부하 기준(verifyLoadMemFreeMinMB 3072)과 BE 서버 재기동(54.1GB 무상한 출력) 판단 자료 만들기",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.17,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "VMW, Workbench 진행 카드에 E2E 작업자 n/설정값과 부하 조절 사유 표시(E2E 작업자 기록이 쌓인 뒤)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.18,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "자가 시험이 없는 검증 도구 24건에 --selftest 추가, tools/VibeManager 아래 7일 넘은 .bak_ 사본 295개 정리",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "도구 등록부 미등록만 있을 때 자가진단이 등록부를 자동 갱신",
+     "linkedId": null,
+     "candidateId": "20261127190521_VISION",
+     "state": "확인 필요",
+     "score": 0.32,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 날 전환 기록과 FE 반영 게이트 실측 확인. E2E 작업자 기록이 쌓이면 부하 기준(verifyLoadMemFreeMinMB 3072)과 BE 서버 재기동(54.1GB 무상한 출력) 판단 자료 만들기",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.17,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "VMW, Workbench 진행 카드에 E2E 작업자 n/설정값과 부하 조절 사유 표시(E2E 작업자 기록이 쌓인 뒤)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.18,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "자가 시험이 없는 검증 도구 24건에 --selftest 추가, tools/VibeManager 아래 7일 넘은 .bak_ 사본 295개 정리",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261128_200416.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "superseded": 2,
+    "applied": 2
+   },
+   "proposals": [
+    {
+     "line": 34,
+     "id": "20261128200410_VISION",
+     "kind": "fix",
+     "title": "VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터)",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터)"
+    },
+    {
+     "line": 35,
+     "id": "20261128200411_VISION",
+     "kind": "fix",
+     "title": "자가진단 S8 에 창 다시 로드 대기 오래됨 경고(대기 개선안, 가장 오래된 반영 시각)를 넣고, 다시 로드 알림을 대기가 남아 있으면 다시 띄움",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 자가진단 S8 에 창 다시 로드 대기 오래됨 경고(대기 개선안, 가장 오래된 반영 시각)를 넣고, 다시 로드 알림을 대기가 남아 있으면 다시 띄움"
+    },
+    {
+     "line": 36,
+     "id": "20261128200412_VISION",
+     "kind": "fix",
+     "title": "Workbench, History 웹뷰 상태색을 VS Code 테마 변수로 모으고 History 목록 행과 링크를 Tab, Enter 로 고를 수 있게 함",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: Workbench, History 웹뷰 상태색을 VS Code 테마 변수로 모으고 History 목록 행과 링크를 Tab, Enter 로 고를 수 있게 함"
+    },
+    {
+     "line": 37,
+     "id": "20261128200415_VISION",
+     "kind": "core",
+     "title": "신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한(useTabBtnPermissions, hasButton) 생성과 검사 추가",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한(useTabBtnPermissions, hasButton) 생성과 검사 추가"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 22,
+     "when": "지금",
+     "item": "결과 JSON 해석 실패 때 같은 세션에 JSON 만 다시 요청 1회, 실패 위치를 meta 에 기록",
+     "linkedId": "20261128200410_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.63,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 23,
+     "when": "지금",
+     "item": "창 다시 로드 대기가 오래되면 자가진단 S8 경고와 재알림",
+     "linkedId": "20261128200411_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.39,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "T691 신규행 판정 보완분으로 SSP0015, SSP0021, SSP0023, SSP0060 원장 재판정(측정 없이 판정만)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.04,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "웹뷰 상태색을 테마 변수로 바꾸고 History 목록을 키보드로 고를 수 있게 함",
+     "linkedId": "20261128200412_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.49,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "다음",
+     "item": "신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한 생성과 검사 추가",
+     "linkedId": "20261128200415_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.62,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 날 전환 기록과 FE 게이트 차단 실측",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.08,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "11-28 큰 그림 점검에서 유실된 안 3건 근거 재확인(CheckList 시간 판정의 효력 시각, AS-IS 런처 실측과 E2E 동시 실행, 보완 뒤 화면 최종 게이트 단계)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.1,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "미확인 추적 중 '창 로드 뒤 화면 확인만 남음' 428건 처리 기준 정하기",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.02,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "7일 넘은 .bak_ 사본 정리가 돌지 않는 원인 확인",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "나중",
+     "item": "NSCM_BE.log 54.1GB 상한 없는 서버 출력 재기동 판단",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.04,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "T691 신규행 판정 보완분으로 SSP0015, SSP0021, SSP0023, SSP0060 원장 재판정(측정 없이 판정만)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.04,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 날 전환 기록과 FE 게이트 차단 실측",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.08,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "11-28 큰 그림 점검에서 유실된 안 3건 근거 재확인(CheckList 시간 판정의 효력 시각, AS-IS 런처 실측과 E2E 동시 실행, 보완 뒤 화면 최종 게이트 단계)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.1,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "미확인 추적 중 '창 로드 뒤 화면 확인만 남음' 428건 처리 기준 정하기",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.02,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "7일 넘은 .bak_ 사본 정리가 돌지 않는 원인 확인",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "나중",
+     "item": "NSCM_BE.log 54.1GB 상한 없는 서버 출력 재기동 판단",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.04,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261129_210412.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "superseded": 2,
+    "applied": 4
+   },
+   "proposals": [
+    {
+     "line": 39,
+     "id": "20261129210405_VISION",
+     "kind": "fix",
+     "title": "대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령(tools/Harness/plan_release.js) 추가와 1회 실행",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령(tools/Harness/plan_release.js) 추가와 1회 실행"
+    },
+    {
+     "line": 40,
+     "id": "20261129210406_VISION",
+     "kind": "core",
+     "title": "반영 전 게이트가 같은 파일 상태에서 이미 통과한 시험 결과(S1, S2, S4)를 기준선으로 다시 씀",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 반영 전 게이트가 같은 파일 상태에서 이미 통과한 시험 결과(S1, S2, S4)를 기준선으로 다시 씀"
+    },
+    {
+     "line": 41,
+     "id": "20261129210407_VISION",
+     "kind": "fix",
+     "title": "작업 모드 전환(set_scope.py)이 harness.json 의 repairScope 값만 바꾸고 다른 줄과 줄바꿈을 유지",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 작업 모드 전환(set_scope.py)이 harness.json 의 repairScope 값만 바꾸고 다른 줄과 줄바꿈을 유지"
+    },
+    {
+     "line": 42,
+     "id": "20261129210408_VISION",
+     "kind": "fix",
+     "title": "checker_scan_fixed.csv 에 화면, 대상 칸을 추가해 T691 보완분을 재측정 대기로 나누고, 읽지 못한 행을 출력에 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: checker_scan_fixed.csv 에 화면, 대상 칸을 추가해 T691 보완분을 재측정 대기로 나누고, 읽지 못한 행을 출력에 표시"
+    },
+    {
+     "line": 43,
+     "id": "20261129210410_VISION",
+     "kind": "fix",
+     "title": "재측정 대기 화면 순서(화면별 행 수, 측정 시각, 재측정 또는 재판정 구분)를 자가진단 S16 에 1줄로 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 재측정 대기 화면 순서(화면별 행 수, 측정 시각, 재측정 또는 재판정 구분)를 자가진단 S16 에 1줄로 표시"
+    },
+    {
+     "line": 44,
+     "id": "20261129210411_VISION",
+     "kind": "fix",
+     "title": "자가진단 S6 미확인 목록에서 같은 문구를 1줄로 묶고 다음 행동(창 다시 로드 1회로 풀리는 건수)을 먼저 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 자가진단 S6 미확인 목록에서 같은 문구를 1줄로 묶고 다음 행동(창 다시 로드 1회로 풀리는 건수)을 먼저 표시"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "대체된 안의 계획 기록 4건을 창 로드 없이 정리",
+     "linkedId": null,
+     "candidateId": "20261129210405_VISION",
+     "state": "확인 필요",
+     "score": 0.34,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "VS Code 창 다시 로드(사용자)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.14,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "지금",
+     "item": "재측정 대기 화면 순서 표시",
+     "linkedId": "20261129210410_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.35,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "지금",
+     "item": "반영 전 게이트 시험 재사용",
+     "linkedId": null,
+     "candidateId": "20261129210406_VISION",
+     "state": "확인 필요",
+     "score": 0.25,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "지금",
+     "item": "S6 같은 문구 묶음 표시",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.19,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "다음",
+     "item": "작업 모드 전환이 harness.json 다른 줄을 바꾸지 않게 함",
+     "linkedId": "20261129210407_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.46,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "다음",
+     "item": "생성 전 점검에서 '원문으로 값 결정 불가' 예외를 FAIL 과 나눠 표시",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.06,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 32,
+     "when": "다음",
+     "item": "UI/DB MODE 첫 화면에서 자동 보완 체인 화면 최종 게이트 실측",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.09,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 33,
+     "when": "다음",
+     "item": "정기 무거운 점검이 게이트에서 방금 잰 시험을 다시 돌리는지 확인",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 34,
+     "when": "나중",
+     "item": "S6 '창 로드 뒤 화면 확인만 남음' 428건 처리 기준",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.09,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 35,
+     "when": "나중",
+     "item": "7일 지난 .bak_ 사본 정리 경로",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.03,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 36,
+     "when": "나중",
+     "item": "BE 로그 사본 정리 안(20261126223020_SELF_2) 판단",
+     "linkedId": "20261126223020_SELF_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 1,
+     "how": "행에 id"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "대체된 안의 계획 기록 4건을 창 로드 없이 정리",
+     "linkedId": null,
+     "candidateId": "20261129210405_VISION",
+     "state": "확인 필요",
+     "score": 0.34,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "VS Code 창 다시 로드(사용자)",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.14,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "지금",
+     "item": "반영 전 게이트 시험 재사용",
+     "linkedId": null,
+     "candidateId": "20261129210406_VISION",
+     "state": "확인 필요",
+     "score": 0.25,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "지금",
+     "item": "S6 같은 문구 묶음 표시",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.19,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "다음",
+     "item": "생성 전 점검에서 '원문으로 값 결정 불가' 예외를 FAIL 과 나눠 표시",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.06,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 32,
+     "when": "다음",
+     "item": "UI/DB MODE 첫 화면에서 자동 보완 체인 화면 최종 게이트 실측",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.09,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 33,
+     "when": "다음",
+     "item": "정기 무거운 점검이 게이트에서 방금 잰 시험을 다시 돌리는지 확인",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 34,
+     "when": "나중",
+     "item": "S6 '창 로드 뒤 화면 확인만 남음' 428건 처리 기준",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.09,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 35,
+     "when": "나중",
+     "item": "7일 지난 .bak_ 사본 정리 경로",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.03,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261130_215843.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 6
+   },
+   "proposals": [
+    {
+     "line": 32,
+     "id": "20261130215841_VISION",
+     "kind": "fix",
+     "title": "생성기 시험(GEN_SMOKE) 기준 화면을 생성 산출(register.json)이 있는 화면으로 고르고, 기대값 없는 화면이면 원인을 적어 실패",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 생성기 시험(GEN_SMOKE) 기준 화면을 생성 산출(register.json)이 있는 화면으로 고르고, 기대값 없는 화면이면 원인을 적어 실패"
+    },
+    {
+     "line": 33,
+     "id": "20261130215841_VISION_2",
+     "kind": "fix",
+     "title": "엔진 점검 차단을 전용 종료 코드 13 으로 나누고, 차단이면 미검증 분류와 재측정을 하지 않음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 엔진 점검 차단을 전용 종료 코드 13 으로 나누고, 차단이면 미검증 분류와 재측정을 하지 않음"
+    },
+    {
+     "line": 34,
+     "id": "20261130215842_VISION",
+     "kind": "fix",
+     "title": "엔진 점검 실패 문구에 검사 이름과 첫 원인을 넣고, FULLRUN.md 의 원인 반복을 한 번으로 줄임",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 엔진 점검 실패 문구에 검사 이름과 첫 원인을 넣고, FULLRUN.md 의 원인 반복을 한 번으로 줄임"
+    },
+    {
+     "line": 35,
+     "id": "20261130215842_VISION_2",
+     "kind": "fix",
+     "title": "엔진 점검 실패가 남아 있으면 VMO 상황판과 사건에 'CheckList 시작 막힘' 1건으로 알림",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 엔진 점검 실패가 남아 있으면 VMO 상황판과 사건에 'CheckList 시작 막힘' 1건으로 알림"
+    },
+    {
+     "line": 36,
+     "id": "20261130215843_VISION",
+     "kind": "fix",
+     "title": "창 종료로 끊긴 사건 조치를 실패로 세지 않고 다시 대기열에 넣으며, 닫히는 창에서 새 조치를 시작하지 않음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 창 종료로 끊긴 사건 조치를 실패로 세지 않고 다시 대기열에 넣으며, 닫히는 창에서 새 조치를 시작하지 않음"
+    },
+    {
+     "line": 37,
+     "id": "20261130215843_VISION_2",
+     "kind": "fix",
+     "title": "컨설팅 대기 기록(consult.wait)을 사유가 바뀔 때와 5분마다만 남김",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 컨설팅 대기 기록(consult.wait)을 사유가 바뀔 때와 5분마다만 남김"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "생성기 시험 기준 화면 고정",
+     "linkedId": null,
+     "candidateId": "20261130215841_VISION",
+     "state": "확인 필요",
+     "score": 0.2,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "엔진 차단을 전용 종료 코드로 나누고 뒤 단계를 하지 않음",
+     "linkedId": "20261130215841_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.51,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "엔진 실패를 VMO 가 사용자보다 먼저 알림",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.18,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 전 엔진 점검 PASS 확인을 전환 점검표에 남김",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.12,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "Doc/gen/<ID> 폴더 존재를 생성 여부로 보는 다른 코드 점검",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.07,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "나중",
+     "item": "컨설팅 대기 기록을 상태가 바뀔 때만 남김",
+     "linkedId": "20261130215843_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.46,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "생성기 시험 기준 화면 고정",
+     "linkedId": null,
+     "candidateId": "20261130215841_VISION",
+     "state": "확인 필요",
+     "score": 0.2,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "엔진 실패를 VMO 가 사용자보다 먼저 알림",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.18,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 전 엔진 점검 PASS 확인을 전환 점검표에 남김",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.12,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "Doc/gen/<ID> 폴더 존재를 생성 여부로 보는 다른 코드 점검",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.07,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261130_233511.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 5,
+    "superseded": 1
+   },
+   "proposals": [
+    {
+     "line": 38,
+     "id": "20261130233508_VISION",
+     "kind": "fix",
+     "title": "E2E crud, auth, authcrud 실행이 실패하거나 결과가 갱신되지 않으면 지난 결과를 이번 판정에 넣지 않음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: E2E crud, auth, authcrud 실행이 실패하거나 결과가 갱신되지 않으면 지난 결과를 이번 판정에 넣지 않음"
+    },
+    {
+     "line": 39,
+     "id": "20261130233509_VISION",
+     "kind": "fix",
+     "title": "읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 5xx 로는 버리지 않고, 버린 사유에 주소를 남김",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 5xx 로는 버리지 않고, 버린 사유에 주소를 남김"
+    },
+    {
+     "line": 40,
+     "id": "20261130233509_VISION_2",
+     "kind": "fix",
+     "title": "언어 전환 시나리오를 '문서 시나리오 언어' 시험 1개로 모아 차례 실행에만 넣음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 언어 전환 시나리오를 '문서 시나리오 언어' 시험 1개로 모아 차례 실행에만 넣음"
+    },
+    {
+     "line": 41,
+     "id": "20261130233510_VISION",
+     "kind": "fix",
+     "title": "체인이 건너뛴 조건부 단계를 VMW 와 Workbench 에 '건너뜀'과 이유로 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 체인이 건너뛴 조건부 단계를 VMW 와 Workbench 에 '건너뜀'과 이유로 표시"
+    },
+    {
+     "line": 42,
+     "id": "20261130233510_VISION_2",
+     "kind": "fix",
+     "title": "CheckList 작업이 끝나면 카드, FULLRUN.md, SUMMARY.md 첫 부분에 이번 판정 건수와 다음 행동을 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: CheckList 작업이 끝나면 카드, FULLRUN.md, SUMMARY.md 첫 부분에 이번 판정 건수와 다음 행동을 표시"
+    },
+    {
+     "line": 43,
+     "id": "20261130233510_VISION_3",
+     "kind": "fix",
+     "title": "Workbench 단계 보드에서 보완이 시작되면 그 단계 카드를 펼치는 코드 복구",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: Workbench 단계 보드에서 보완이 시작되면 그 단계 카드를 펼치는 코드 복구"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 28,
+     "when": "지금",
+     "item": "실패한 E2E 종류의 지난 결과를 판정에서 뺌",
+     "linkedId": null,
+     "candidateId": "20261130233508_VISION",
+     "state": "확인 필요",
+     "score": 0.26,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "지금",
+     "item": "세션 공유를 화면 밖 공지 5xx 로 버리지 않음",
+     "linkedId": "20261130233509_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.55,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "지금",
+     "item": "언어 시나리오를 한 시험으로 모음",
+     "linkedId": "20261130233509_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.36,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "지금",
+     "item": "VMW 카드와 실행 기록에 판정 건수와 다음 행동 표시",
+     "linkedId": null,
+     "candidateId": "20261130233510_VISION_2",
+     "state": "확인 필요",
+     "score": 0.27,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 32,
+     "when": "다음",
+     "item": "GET notice/44/attachments 500 원인 확인과 BE 가이드",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.09,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 33,
+     "when": "다음",
+     "item": "확장 호스트 정지 구간의 실행 중 작업 이름 기록",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.06,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 34,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 전 CheckList 문서와 결과 봉투의 건수 차이 확인",
+     "linkedId": null,
+     "candidateId": "20261130233510_VISION_2",
+     "state": "확인 필요",
+     "score": 0.21,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 35,
+     "when": "나중",
+     "item": "저장 세부 시험의 원복 구간 검토",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.05,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 28,
+     "when": "지금",
+     "item": "실패한 E2E 종류의 지난 결과를 판정에서 뺌",
+     "linkedId": null,
+     "candidateId": "20261130233508_VISION",
+     "state": "확인 필요",
+     "score": 0.26,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "지금",
+     "item": "VMW 카드와 실행 기록에 판정 건수와 다음 행동 표시",
+     "linkedId": null,
+     "candidateId": "20261130233510_VISION_2",
+     "state": "확인 필요",
+     "score": 0.27,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 32,
+     "when": "다음",
+     "item": "GET notice/44/attachments 500 원인 확인과 BE 가이드",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.09,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 33,
+     "when": "다음",
+     "item": "확장 호스트 정지 구간의 실행 중 작업 이름 기록",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.06,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 34,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 전 CheckList 문서와 결과 봉투의 건수 차이 확인",
+     "linkedId": null,
+     "candidateId": "20261130233510_VISION_2",
+     "state": "확인 필요",
+     "score": 0.21,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 35,
+     "when": "나중",
+     "item": "저장 세부 시험의 원복 구간 검토",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.05,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261202_043221.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 5,
+    "superseded": 1
+   },
+   "proposals": [
+    {
+     "line": 37,
+     "id": "20261202043219_VISION",
+     "kind": "fix",
+     "title": "퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함"
+    },
+    {
+     "line": 38,
+     "id": "20261202043219_VISION_2",
+     "kind": "fix",
+     "title": "공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 하나씩 받게 하고, 잠금 충돌이면 다시 받음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 하나씩 받게 하고, 잠금 충돌이면 다시 받음"
+    },
+    {
+     "line": 39,
+     "id": "20261202043220_VISION",
+     "kind": "core",
+     "title": "실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청(resume) 추가",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청(resume) 추가"
+    },
+    {
+     "line": 40,
+     "id": "20261202043220_VISION_2",
+     "kind": "fix",
+     "title": "시험 시간 초과 연쇄를 실행 중에 알림(R17): 같은 위치에서 서로 다른 시험 3개 이상 시간 초과",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 시험 시간 초과 연쇄를 실행 중에 알림(R17): 같은 위치에서 서로 다른 시험 3개 이상 시간 초과"
+    },
+    {
+     "line": 41,
+     "id": "20261202043221_VISION",
+     "kind": "fix",
+     "title": "FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일"
+    },
+    {
+     "line": 42,
+     "id": "20261202043221_VISION_2",
+     "kind": "fix",
+     "title": "CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 27,
+     "when": "지금",
+     "item": "권장안 적용 행이 퇴행으로 나오지 않게 함",
+     "linkedId": null,
+     "candidateId": "20261202043219_VISION",
+     "state": "확인 필요",
+     "score": 0.32,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "지금",
+     "item": "공통 소스 받기 동시 실행 보호",
+     "linkedId": null,
+     "candidateId": "20261202043219_VISION_2",
+     "state": "확인 필요",
+     "score": 0.31,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "지금",
+     "item": "실패 단계부터 이어서 실행",
+     "linkedId": "20261202043220_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.41,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "지금",
+     "item": "시간 초과 연쇄 알림",
+     "linkedId": null,
+     "candidateId": "20261202043220_VISION_2",
+     "state": "확인 필요",
+     "score": 0.27,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "다음",
+     "item": "AI 호출 0건 WARN 을 대상 0건과 호출 누락으로 나눔",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 32,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 전 화면 소스 받기 실패 시 동작 결정",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 33,
+     "when": "다음",
+     "item": "SSP0005 퇴행 확인과 문서 갱신 마무리",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.17,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 34,
+     "when": "나중",
+     "item": "행만 다시 재는 실행의 저장 시험 범위 자동 확인",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.07,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 27,
+     "when": "지금",
+     "item": "권장안 적용 행이 퇴행으로 나오지 않게 함",
+     "linkedId": null,
+     "candidateId": "20261202043219_VISION",
+     "state": "확인 필요",
+     "score": 0.32,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "지금",
+     "item": "공통 소스 받기 동시 실행 보호",
+     "linkedId": null,
+     "candidateId": "20261202043219_VISION_2",
+     "state": "확인 필요",
+     "score": 0.31,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "지금",
+     "item": "시간 초과 연쇄 알림",
+     "linkedId": null,
+     "candidateId": "20261202043220_VISION_2",
+     "state": "확인 필요",
+     "score": 0.27,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 31,
+     "when": "다음",
+     "item": "AI 호출 0건 WARN 을 대상 0건과 호출 누락으로 나눔",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 32,
+     "when": "다음",
+     "item": "UI/DB MODE 전환 전 화면 소스 받기 실패 시 동작 결정",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.16,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 33,
+     "when": "다음",
+     "item": "SSP0005 퇴행 확인과 문서 갱신 마무리",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.17,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 34,
+     "when": "나중",
+     "item": "행만 다시 재는 실행의 저장 시험 범위 자동 확인",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.07,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/20261202_141411.md",
+   "sameContentAs": "",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 4,
+    "superseded": 1
+   },
+   "proposals": [
+    {
+     "line": 33,
+     "id": "20261202141408_VISION",
+     "kind": "fix",
+     "title": "진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음"
+    },
+    {
+     "line": 34,
+     "id": "20261202141409_VISION",
+     "kind": "fix",
+     "title": "Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음"
+    },
+    {
+     "line": 35,
+     "id": "20261202141409_VISION_2",
+     "kind": "fix",
+     "title": "CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀"
+    },
+    {
+     "line": 36,
+     "id": "20261202141410_VISION",
+     "kind": "fix",
+     "title": "작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1')",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1')"
+    },
+    {
+     "line": 37,
+     "id": "20261202141410_VISION_2",
+     "kind": "core",
+     "title": "run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "진입 확인 Not Found 는 같은 방법 재확인 안 함",
+     "linkedId": "20261202141408_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.54,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "Not Found 진입 실패 때 등록 대조 결과를 사유에 붙임",
+     "linkedId": "20261202141409_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.51,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "CheckList 체인 판정 줄과 다음 할 일을 진입 실패 사유로 채움",
+     "linkedId": "20261202141409_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.63,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "지금",
+     "item": "작업 목록 끝 표기를 화면 결과로 요약",
+     "linkedId": "20261202141410_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.56,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "진입 확인을 엔진 점검보다 먼저 실행",
+     "linkedId": null,
+     "candidateId": "20261202141410_VISION_2",
+     "state": "확인 필요",
+     "score": 0.23,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "다음",
+     "item": "측정 중 VMO 반영 게이트 동시 실행 영향 측정",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.03,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "nscm.ts openScreen 에서 404 를 찾으면 본문 대기를 건너뜀",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.13,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "진입 확인을 엔진 점검보다 먼저 실행",
+     "linkedId": null,
+     "candidateId": "20261202141410_VISION_2",
+     "state": "확인 필요",
+     "score": 0.23,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "다음",
+     "item": "측정 중 VMO 반영 게이트 동시 실행 영향 측정",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.03,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "nscm.ts openScreen 에서 404 를 찾으면 본문 대기를 건너뜀",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.13,
+     "how": "제목 비슷함"
+    }
+   ]
+  },
+  {
+   "file": ".vibe/orch/consult/last.md",
+   "sameContentAs": ".vibe/orch/consult/20261202_141411.md",
+   "hasPropSection": true,
+   "hasRoadmapSection": true,
+   "byStatus": {
+    "applied": 4,
+    "superseded": 1
+   },
+   "proposals": [
+    {
+     "line": 33,
+     "id": "20261202141408_VISION",
+     "kind": "fix",
+     "title": "진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음"
+    },
+    {
+     "line": 34,
+     "id": "20261202141409_VISION",
+     "kind": "fix",
+     "title": "Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음"
+    },
+    {
+     "line": 35,
+     "id": "20261202141409_VISION_2",
+     "kind": "fix",
+     "title": "CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀"
+    },
+    {
+     "line": 36,
+     "id": "20261202141410_VISION",
+     "kind": "fix",
+     "title": "작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1')",
+     "fileExists": true,
+     "status": "applied",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: 작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1')"
+    },
+    {
+     "line": 37,
+     "id": "20261202141410_VISION_2",
+     "kind": "core",
+     "title": "run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)",
+     "fileExists": true,
+     "status": "superseded",
+     "inOpenList": false,
+     "jsonTitle": "컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)"
+    }
+   ],
+   "roadmap": [
+    {
+     "line": 24,
+     "when": "지금",
+     "item": "진입 확인 Not Found 는 같은 방법 재확인 안 함",
+     "linkedId": "20261202141408_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.54,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 25,
+     "when": "지금",
+     "item": "Not Found 진입 실패 때 등록 대조 결과를 사유에 붙임",
+     "linkedId": "20261202141409_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.51,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 26,
+     "when": "지금",
+     "item": "CheckList 체인 판정 줄과 다음 할 일을 진입 실패 사유로 채움",
+     "linkedId": "20261202141409_VISION_2",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.63,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 27,
+     "when": "지금",
+     "item": "작업 목록 끝 표기를 화면 결과로 요약",
+     "linkedId": "20261202141410_VISION",
+     "candidateId": null,
+     "state": "연결",
+     "score": 0.56,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "진입 확인을 엔진 점검보다 먼저 실행",
+     "linkedId": null,
+     "candidateId": "20261202141410_VISION_2",
+     "state": "확인 필요",
+     "score": 0.23,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "다음",
+     "item": "측정 중 VMO 반영 게이트 동시 실행 영향 측정",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.03,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "nscm.ts openScreen 에서 404 를 찾으면 본문 대기를 건너뜀",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.13,
+     "how": "제목 비슷함"
+    }
+   ],
+   "roadmapNoId": [
+    {
+     "line": 28,
+     "when": "다음",
+     "item": "진입 확인을 엔진 점검보다 먼저 실행",
+     "linkedId": null,
+     "candidateId": "20261202141410_VISION_2",
+     "state": "확인 필요",
+     "score": 0.23,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 29,
+     "when": "다음",
+     "item": "측정 중 VMO 반영 게이트 동시 실행 영향 측정",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.03,
+     "how": "제목 비슷함"
+    },
+    {
+     "line": 30,
+     "when": "나중",
+     "item": "nscm.ts openScreen 에서 404 를 찾으면 본문 대기를 건너뜀",
+     "linkedId": null,
+     "candidateId": null,
+     "state": "없음",
+     "score": 0.13,
+     "how": "제목 비슷함"
+    }
+   ]
+  }
+ ],
+ "sec": 0.04
+}

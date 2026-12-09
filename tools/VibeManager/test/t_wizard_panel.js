@@ -147,6 +147,32 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     chk('규모 등급 POPUP 목록 있음', sp[sp.length - 1].options.length >= 1, sp[sp.length - 1].options.map(o => o.value).join());
     await c4.handle({ type: 'wiz:set', field: 'modules', value: '생산, 품질' });
     chk('목록 칸 = 쉼표로 나눠 배열', JSON.stringify(c4.state.input.modules) === '["생산","품질"]');
+    // 개선안 20261209030110_SELF: planInput 이 AI 생성 입력 8개를 넘기고 project.json generative 칸에 들어감
+    for (const [k, v] of [['domain', 'MES'], ['industry', '금속가공'], ['scale', 'S'], ['tenancy', 'single'], ['langCurrency', '한국어만'], ['regulation', '없음'], ['tobeTech', 'react18']]) await c4.handle({ type: 'wiz:set', field: k, value: v });
+    const pi8 = c4.planInput();
+    chk('AI 생성 planInput = 입력 8개', ['domain', 'industry', 'scale', 'tenancy', 'modules', 'langCurrency', 'regulation', 'tobeTech'].every(k => k in pi8) && JSON.stringify(pi8.regulation) === '["없음"]', JSON.stringify(pi8));
+    const pg8 = require(path.join(dir, 'vm-project-create')).projectJson(Object.assign({}, pi8, { id: 'WIZG' })).generative || {};
+    chk('AI 생성 project.json generative 칸 8개 채움', Object.keys(pg8).length === 8 && Object.values(pg8).every(v => Array.isArray(v) ? v.length : v), JSON.stringify(pg8));
+    // 2026-12-09 개선안 20261208230530_SELF: 업무 분야 팩 유무, 모듈 선택지 = 도메인 팩 modules.csv, 등급 기본 포함 미리 채움
+    {
+      const wmm = require(path.join(dir, 'vm-wizard-model'));
+      const realPacks = path.join(dir, '..', 'packs');
+      const dmw = wmm.domainModules('MES', { packsDir: realPacks });
+      const mp = []; const c7 = wp.createController({ post: m => mp.push(m), run }); c7.state.cur = 2;
+      for (const [k, v] of [['kind', 'generative'], ['domain', 'MES'], ['scale', 'S']]) await c7.handle({ type: 'wiz:set', field: k, value: v });
+      await c7.handle({ type: 'wiz:popup', field: 'domain' });
+      const dpop = mp[mp.length - 1];
+      chk('업무 분야 POPUP = 목록 + 도메인 팩 유무', dpop.options.length >= 2 && dpop.options.some(x => x.value === 'MES' && /도메인 팩 있음/.test(x.note)) && dpop.options.some(x => /도메인 팩 없음/.test(x.note)), dpop.options.map(x => x.value + ':' + x.note).join(' | '));
+      await c7.handle({ type: 'wiz:popup', field: 'modules' });
+      const mpop = mp[mp.length - 1];
+      const defS = dmw.modules.filter(x => x.defaultIn.includes('S')).map(x => x.id).join(', ');
+      chk(`MES 모듈 POPUP 선택지 ${mpop.options.length} = 도메인 팩 모듈 ${dmw.modules.length}, S 등급 포함 표시`, dmw.ok && mpop.options.length === dmw.modules.length && mpop.options.every(x => /S 등급 기본 (포함|제외)/.test(x.note)), mpop.options.map(x => x.value + ':' + x.note).join(' | '));
+      chk('모듈 칸 비었음 = S 등급 기본 포함 모듈 미리 채움', !!defS && mpop.value === defS, mpop.value);
+      await c7.handle({ type: 'wiz:set', field: 'domain', value: 'CRM' });
+      await c7.handle({ type: 'wiz:popup', field: 'modules' });
+      const npop = mp[mp.length - 1];
+      chk('도메인 팩 없는 업무 분야 = 모듈 선택지 0, 직접 입력 안내', npop.options.length === 0 && /도메인 팩 없음/.test(npop.label), npop.label);
+    }
 
     // 2026-12-04 개선안 20261204194550_SELF: 4번 TO-BE 하위 6화면
     chk('웹뷰 확정 단추 = 경고와 관계없이 canCommit 으로만 막음', /x\.disabled=!s\.tobe\.canCommit/.test(fakePanel.webview.html) && /wiz:tobeCommit/.test(fakePanel.webview.html));
@@ -156,7 +182,9 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     for (const [k, v] of [['id', 'WIZ5'], ['name', '시험5'], ['root', root5], ['kind', 'greenfield'], ['specDir', path.join(tmp, 'spec')], ['domain', 'SCM'], ['scale', 'L'], ['tenancy', 'single']]) await g5({ type: 'wiz:set', field: k, value: v });
     c5.state.cur = 4; c5.state.visited = [1, 2, 4];
     let v5 = await g5({ type: 'wiz:init' });
-    chk('4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수', v5.tobe.sub === 0 && v5.tobe.needs.length === 27 && v5.tobe.needs.filter(n => n.on && n.required).length === 6, `${v5.tobe.needs.length}, ${v5.tobe.needs.filter(n => n.on).map(n => n.id).join()}`);
+    // 2026-12-09 개선안 20261209042906_SELF: 기능 전체 수 = vm-tobe-propose FEATURES 키 수(12-09 grid.basic 추가로 27 → 28). 고정 숫자 대신 원장 수와 대조
+    const featN = Object.keys(require(path.join(dir, 'vm-tobe-propose.js')).FEATURES).length;
+    chk('4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수', v5.tobe.sub === 0 && v5.tobe.needs.length === featN && v5.tobe.needs.filter(n => n.on && n.required).length === 6, `${v5.tobe.needs.length}, ${v5.tobe.needs.filter(n => n.on).map(n => n.id).join()}`);
     v5 = await g5({ type: 'wiz:tobeNeed', id: 'excel.io', required: false });
     const ex = v5.tobe.needs.find(n => n.id === 'excel.io');
     chk('필수 끔 = 넣음 유지, 선택 기능', ex.on && !ex.required);

@@ -42,6 +42,7 @@ import {
 } from '../forecast-price.constants';
 import type { ForecastPriceRow, SpreadTitleRow } from '../forecast-price.types';
 import { useForecastPriceStore } from '../useForecastPriceStore';
+import { TITLESET_SHEET } from '../utils/forecast-price.api';
 import { isAsFromSiteEditable } from '../utils/forecast-price.asFromSite';
 import {
   cellProdSiteKey,
@@ -2146,6 +2147,13 @@ export const ForecastPriceGrid = ({
       //   이 화면은 MEASURE 가 fixed=Y 라 Div~Measure 가 고정된다. 수정자·수정일 병합만 끈 사본을 넘긴다.
       staticColumns={gridStaticColumns}
       dynamicColumns={dynamicColumns}
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal(TITLESET_SHEET, 'C')과 동일.
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        sheetName: TITLESET_SHEET,
+        columnType: 'C',
+        divisionId: searchParams.divisionId,
+      }}
       // ⭐ 메타 셀 콤보의 @토큰 해소 (정본 mkt-fcst MktFcstGrid — 2026-07-20 measure 코드 표시 사고 대응).
       //   `Measure` CMBO 는 `WHERE A.PROGRAM_ID = @mnuId` 라 미전달 시 '' 치환 → SHEET_MEASURE 0행 →
       //   CODE→NAME 매핑 부재 → 그리드가 measure **코드를 raw 로 표시**한다(DMF0082 measure 14종 전부).

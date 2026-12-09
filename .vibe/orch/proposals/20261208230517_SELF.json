@@ -1,0 +1,117 @@
+{
+  "id": "20261208230517_SELF",
+  "at": "2026-12-08T23:05:17+09:00",
+  "ms": 1796738717112,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn 범위 원장 모듈 승인 지점 n",
+  "title": "G2 범위 원장 모듈(승인 지점 1)",
+  "evidence": "3.9.6 G2 '모듈·화면 목록(등급 반영), 화면 수, 확정 1, 게이트 도메인 팩 필수 화면 누락 0'",
+  "targets": [
+    "tools/Harness/generative/g2_scope.js (신규)",
+    "tools/VibeManager/test/t_gen_flow.js"
+  ],
+  "before_after": "없음 → vibe/gen/scope.csv(모듈, 화면ID, 이름, 패턴, 필수, 등급 출처), 화면 수. 필수 화면 누락 목록",
+  "verify": "t_gen_flow.js MES S, L 화면 수 다름, 필수 화면 1개 빼면 게이트 실패",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:11:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:13:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0111"
+    },
+    {
+      "at": "2026-12-09T01:13:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T01:15:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1초) · 2.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T01:15:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 01:14:12 반영 전 t_gen_flow.js ALL PASS 13(G2 항목 없음) → 01:15:20 반영 뒤 ALL PASS 23. node --check g2_scope.js, t_gen_flow.js 통과. node g2_scope.js --selftest ALL PASS 5(S2 등급 L 화면 수 8 > S 4, 모듈 2개 기준) · 변경 9개 파일 · 대상 목록 밖 변경 1개: tools/packs/domain/_lib/forbid_project_values.csv",
+      "log": ".vibe\\logs\\2026-12-09T01-13-40_20261208230517SELF_claude_orch.log",
+      "sec": 117,
+      "costUsd": 0.9511626,
+      "files": [
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/Harness/generative/g2_scope.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/_lib/forbid_project_values.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T01:18:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6738, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 5개 파일 1.9초(다시 실패 5) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_wizard_panel.js → 20261208230530_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796746286588,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796746419659,
+  "aiEndMs": 1796746537544,
+  "verifyJudge": {
+    "at": "2026-12-09T01:15:42+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1초) · 2.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0111",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796746548145,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_flow.js tools/VibeManager → ALL PASS 23. ⑩ MES L 화면 수 17 ≠ S 8, ⑪ 필수 화면 MD_ITEM 뺌 = 게이트 실패(종료 코드 1, missing MD_ITEM), ⑫ scope.csv 필수 행 지운 뒤 --check = 실패"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g2_scope.js",
+      "tools/VibeManager/test/t_gen_flow.js"
+    ],
+    "verify_result": "2026-12-09 01:14:12 반영 전 t_gen_flow.js ALL PASS 13(G2 항목 없음) → 01:15:20 반영 뒤 ALL PASS 23. node --check g2_scope.js, t_gen_flow.js 통과. node g2_scope.js --selftest ALL PASS 5(S2 등급 L 화면 수 8 > S 4, 모듈 2개 기준)",
+    "note": "신규 g2_scope.js: 입력 = vibe/project.json generative(G1 collect 재사용) + tools/packs/domain/<분야>/modules.csv include_<등급>. 출력 = vibe/gen/scope.csv(모듈, 화면ID, 이름, 패턴, 필수, 등급 출처), vibe/gen/g2_scope.json(screenCount, byModule, requiredCount, missing, badModules, gate, confirmed false). 게이트 = 필수 누락 0, 팩에 없는 모듈 0. 확정 1 = 사람이 scope.csv 수정 뒤 --check 대조. 권장안 결정: 등급 값 '선택' 화면은 screensAdd 에 있을 때만 범위에 넣음(근거 플랜 584줄 과한 설계 검사). 되돌리기 = build 의 '선택' 조건. 결정 목록 파일은 범위 밖이라 기록하지 않음. run_all.js 전체는 묶음 지시대로 미실행."
+  },
+  "snap": "prop_20261208230517_SELF",
+  "earlyClosed": "2026-12-09T01:15:48+09:00"
+}

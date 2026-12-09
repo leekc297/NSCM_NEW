@@ -1,0 +1,28 @@
+{
+  "id": "20261209103402_SELF",
+  "at": "2026-12-09T10:34:02+09:00",
+  "ms": 1796780042579,
+  "source": "self",
+  "status": "pending",
+  "sig": "맥락 해석기 core 위치 설계와 패치 임시 복사본 전용",
+  "title": "맥락 해석기 CORE 위치 설계와 패치(임시 복사본 전용)",
+  "evidence": "vibe-ctx.js:306-311 packsDirOf = <root>/tools/packs 고정. :283-286 assetLists 계층이 프로젝트 1개뿐. vibe_ctx.py:604-610 tools_root 같은 식. project.json:6 core '>=3.0' 은 판 조건만 있고 위치 키 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/ctx_core_root.diff (신규)",
+    "Doc/vm_multi_project/p9/core_root_design.md (신규)"
+  ],
+  "before_after": "없음 → CORE 위치 읽는 순서(환경변수 VIBE_CORE, project.json core.root, 기본 C:\\Projects\\VibeCore). legacy-in-repo 이고 키가 없으면 종전 값. packsDirOf, tools_root, assetLists 계층 CORE → PACK → PROJECT. JS, Python 같은 키·값. 저장소에는 적용하지 않음",
+  "verify": "임시 복사본에서 node test/t_vibe_ctx.js 와 패치에 더한 시험 통과. 저장소 git diff tools/ 반영 전후 차이 0",
+  "rollback": "diff 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

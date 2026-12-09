@@ -1,0 +1,55 @@
+{
+ "items": [
+  {
+   "topic": "secret-scan",
+   "name": "비밀값 원문 검사 도구",
+   "files": [
+    "tools/Role/security/skills/role-security-secret-scan/SKILL.md",
+    ".claude/skills/role-security-secret-scan/SKILL.md"
+   ],
+   "task": "RT20261208_230950_security_17",
+   "at": "2026-12-08 23:43:36",
+   "use": "tools/Role/security/secret_scan.py 로 6개 폴더 검사 끝남(남은 파일 0, 시간 초과 없음, 393건, 원문 노출 0). 시험(가짜 3건 검출, 원문 0) 통과. 쓰는 법: python -u tools/Role/security/secret_scan.py [폴더...] [--timeout 초/폴더, 기본 180] [--workers N] [--max-bytes 바이트]. 결과는 Doc/VMO_ROLES/security/secret_scan.csv(file,line,type,key,head2,length,s"
+  },
+  {
+   "topic": "claude-perm",
+   "name": "VM Claude 실행 권한, 허용 도구, 차단 규칙 점검 도구",
+   "files": [
+    "tools/Role/security/claude_perm.py",
+    "tools/Role/security/test_claude_perm.py",
+    "tools/Role/security/skills/role-security-claude-perm/SKILL.md",
+    ".claude/skills/role-security-claude-perm/SKILL.md",
+    ".claude/skills/role-security-dep-audit/SKILL.md"
+   ],
+   "task": "RT20261209_032211_security_37",
+   "at": "2026-12-09 03:27:48",
+   "use": "tools/Role/security/claude_perm.py 를 추가했고 1회 실행해 Doc/VMO_ROLES/security/claude_perm.csv 42행(high 14, low 28)을 출력함. 지정 5행 확인, test_claude_perm.py PASS 6/6. 쓰는 법: python tools/Role/security/claude_perm.py [--root 저장소] [--out csv] 1회 실행 후 위험도 high 행을 봄. 시험은 python tools/Role/security/test_claude_perm.p"
+  },
+  {
+   "topic": "dep-audit",
+   "name": "의존 패키지 취약점 점검 도구",
+   "files": [
+    "tools/Role/security/dep_audit.py",
+    "tools/Role/security/test_dep_audit.py",
+    "tools/Role/security/osv/README.md",
+    "tools/Role/security/skills/role-security-dep-audit/SKILL.md"
+   ],
+   "task": "RT20261209_032211_security_36",
+   "at": "2026-12-09 03:27:53",
+   "use": "dep_audit.py, test_dep_audit.py, SKILL.md 작성. 시험 PASS, 실제 입력 3종 924개 0.155초 실행, dep_audit.csv 생성. OSV 원장 0개라 취약 0건은 점검 결과가 아님. 쓰는 법: osv/ 에 OSV all.zip 이나 json 을 두고 python tools/Role/security/dep_audit.py 실행, 결과 Doc/VMO_ROLES/security/dep_audit.csv(status VULN, VERSION_UNKNOWN) 와 dep_inventory.csv"
+  },
+  {
+   "topic": "inject-scan",
+   "name": "MyBatis ${} 와 FE HTML 삽입 위치 목록, 값 출처 표시 도구",
+   "files": [
+    "tools/Role/security/inject_scan.py",
+    "tools/Role/security/test_inject_scan.py",
+    "tools/Role/security/skills/role-security-inject-scan/SKILL.md",
+    ".claude/skills/role-security-inject-scan/SKILL.md"
+   ],
+   "task": "RT20261209_072157_security_55",
+   "at": "2026-12-09 07:26:50",
+   "use": "inject_scan.py 로 mapper ${} 5곳(6행)과 FE innerHTML 24행(시험 파일 3건 포함)의 값 출처를 판정해 inject_scan.csv 를 냄. 시험 9건 통과, sQuery=request, dynamicBlankCond=server-built, NoticePreviewModal=sanitized 재현. 쓰는 법: python -u tools/Role/security/inject_scan.py [--root 루트] [--out csv], 시험 python -u tools/Role/security/tes"
+  }
+ ]
+}

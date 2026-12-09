@@ -1,0 +1,84 @@
+{
+  "key": "master_detail",
+  "label": "마스터-디테일",
+  "row_status": "초안",
+  "screens": [
+    "MST_ITEM_SITE",
+    "MST_BOM"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "master",
+      "kind": "grid",
+      "role": "마스터 그리드(품목, 상위 품목)"
+    },
+    {
+      "id": "detail",
+      "kind": "grid",
+      "role": "디테일 그리드(품목 사이트와 리드타임, 하위 품목)"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "ITEM_CD",
+      "label": "품목",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "SITE_CD",
+      "label": "사이트",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "ITEM_TYPE",
+      "label": "품목 유형",
+      "type": "code",
+      "required": "N",
+      "min_grade": "S"
+    }
+  ],
+  "grid": {
+    "source": "마스터 ITEM, 디테일 ITEM_SITE, LEAD_TIME 또는 BOM",
+    "row_select": "마스터 단일, 디테일 다중",
+    "edit": "디테일 셀 편집"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "S"
+    },
+    {
+      "id": "new",
+      "label": "디테일 행 추가",
+      "min_grade": "S"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "S"
+    },
+    {
+      "id": "delete",
+      "label": "디테일 행 삭제",
+      "min_grade": "S"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "S"
+    }
+  ],
+  "bundle": "scm_master_detail",
+  "note": "",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀"
+}

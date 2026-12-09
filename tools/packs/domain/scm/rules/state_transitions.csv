@@ -1,0 +1,15 @@
+﻿rule_key,entity_id,status_field,from_status,to_status,action,role,min_grade,row_status,note
+VER_STATUS,PLAN_VERSION,VER_STATUS,,작성,버전 생성,수요 계획 담당,S,초안,최초 상태. 기준 버전 복사 생성 포함
+VER_STATUS,PLAN_VERSION,VER_STATUS,작성,수요 확정,수요 계획 확정,수요 계획 담당,S,초안,DEMAND_PLAN 수정 잠금
+VER_STATUS,PLAN_VERSION,VER_STATUS,수요 확정,작성,수요 확정 취소,수요 계획 담당,S,초안,SUPPLY_PLAN 행 0건일 때만
+VER_STATUS,PLAN_VERSION,VER_STATUS,수요 확정,확정,버전 확정,공급 계획 담당,S,초안,SUPPLY_PLAN PRODUCTION_PLAN 수정 잠금
+VER_STATUS,PLAN_VERSION,VER_STATUS,확정,수요 확정,확정 취소,공급 계획 담당,M,초안,외부 시스템 전송 전일 때만
+VER_STATUS,PLAN_VERSION,VER_STATUS,수요 확정,승인 요청,결재 상신,공급 계획 담당,L,초안,결재는 프로필 결재 행. L 부터 수요 확정 → 확정 대신 이 경로
+VER_STATUS,PLAN_VERSION,VER_STATUS,승인 요청,확정,결재 승인,승인자,L,초안,
+VER_STATUS,PLAN_VERSION,VER_STATUS,승인 요청,수요 확정,결재 반려,승인자,L,초안,
+VER_STATUS,PLAN_VERSION,VER_STATUS,확정,마감,버전 마감,공급 계획 담당,M,초안,다음 버전 확정 때 자동. 마감 버전은 조회만
+VER_STATUS,PLAN_VERSION,VER_STATUS,작성,취소,버전 취소,수요 계획 담당,S,초안,
+SCN_STATUS,PLAN_SCENARIO,SCN_STATUS,,작성,시나리오 생성,공급 계획 담당,M,초안,최초 상태
+SCN_STATUS,PLAN_SCENARIO,SCN_STATUS,작성,채택,시나리오 채택,공급 계획 담당,M,초안,버전당 채택 1건. 채택 SUPPLY_PLAN 이 생산 계획 입력
+SCN_STATUS,PLAN_SCENARIO,SCN_STATUS,채택,작성,채택 취소,공급 계획 담당,M,초안,VER_STATUS 확정 전일 때만
+SCN_STATUS,PLAN_SCENARIO,SCN_STATUS,작성,폐기,시나리오 폐기,공급 계획 담당,M,초안,

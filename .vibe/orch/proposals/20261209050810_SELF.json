@@ -1,0 +1,29 @@
+{
+  "id": "20261209050810_SELF",
+  "at": "2026-12-09T05:08:10+09:00",
+  "ms": 1796760490343,
+  "source": "self",
+  "status": "pending",
+  "sig": "mes 등급 s 흐름 gn 게이트 실패 ene 미실행으로 미검증 n",
+  "title": "MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728)",
+  "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G8 tail 'E2E 미실행(사람 결정) · E2E 행 744 · 미검증 728', gateRule '미검증 0'",
+  "targets": [
+    "tools/Harness/generative/g8_test.js"
+  ],
+  "before_after": "시험 모드(--test-confirm)에서 E2E 미실행 행 때문에 G8 failed → 시험 모드의 E2E 미실행 행 처리 기준을 정해 G8 판정을 정함",
+  "verify": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 지금 G8 failed(미검증 728) → 기대 G8 done 또는 미실행 사유가 분리된 판정",
+  "rollback": "g8_test.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209033115_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

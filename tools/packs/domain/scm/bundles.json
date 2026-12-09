@@ -1,0 +1,276 @@
+{
+  "pack": "domain-scm",
+  "row_status": "초안",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀",
+  "bundles": [
+    {
+      "key": "scm_query_grid",
+      "pattern": "query_grid",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "조회 결과",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "fileIO",
+          "role": "엑셀 입출력",
+          "required": "N"
+        },
+        {
+          "ref": "grid.virtualRows",
+          "role": "판매 실적, 재고 대량 행",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.frozen",
+          "role": "키 열 고정",
+          "required": "N"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기, 가져오기",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.cellEditors",
+          "role": "기준정보 셀 편집",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "필수",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "scm_master_detail",
+      "pattern": "master_detail",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "마스터, 디테일 그리드",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.frozen",
+          "role": "키 열 고정",
+          "required": "N"
+        },
+        {
+          "ref": "grid.cellEditors",
+          "role": "디테일 셀 편집",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기",
+          "required": "N"
+        },
+        {
+          "ref": "tree",
+          "role": "BOM 전개 보기",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "선택",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "scm_calendar",
+      "pattern": "calendar",
+      "components": [
+        {
+          "ref": "schedule",
+          "role": "월 달력",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건, 일자 상세",
+          "required": "Y"
+        }
+      ],
+      "grades": {
+        "S": "필수",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "scm_plan_edit",
+      "pattern": "plan_edit",
+      "components": [
+        {
+          "ref": "grid",
+          "role": "편집 그리드",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "fileIO",
+          "role": "엑셀 입출력",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.virtualRows",
+          "role": "대량 행",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.multiHeader",
+          "role": "계획 월, 주 다단 머리글",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.bulkEditPaste",
+          "role": "대량 편집, 붙여넣기",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.groupSubtotal",
+          "role": "품목 그룹, 사이트 소계",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.frozen",
+          "role": "품목 열 고정",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기, 가져오기",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.cellEditors",
+          "role": "수량 셀 편집",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.pivot",
+          "role": "버전 비교 피벗",
+          "required": "N"
+        },
+        {
+          "ref": "grid.mergeCells",
+          "role": "측정 행 품목 칸 병합",
+          "required": "N"
+        },
+        {
+          "ref": "chart",
+          "role": "시나리오 비교 차트",
+          "required": "N"
+        },
+        {
+          "ref": "approval",
+          "role": "버전 확정 결재",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "필수",
+        "M": "필수",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "scm_dashboard",
+      "pattern": "dashboard",
+      "components": [
+        {
+          "ref": "chart",
+          "role": "추이 차트, 지표 카드",
+          "required": "Y"
+        },
+        {
+          "ref": "pivot",
+          "role": "품목 그룹 x 계획 주 피벗",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        },
+        {
+          "ref": "grid.excelIO",
+          "role": "엑셀 내보내기",
+          "required": "N"
+        },
+        {
+          "ref": "realtime",
+          "role": "자동 새로 고침",
+          "required": "N"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "선택",
+        "L": "필수",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    },
+    {
+      "key": "scm_gantt",
+      "pattern": "gantt",
+      "components": [
+        {
+          "ref": "schedule",
+          "role": "간트 영역",
+          "required": "Y"
+        },
+        {
+          "ref": "grid",
+          "role": "자원 목록",
+          "required": "Y"
+        },
+        {
+          "ref": "form",
+          "role": "조회 조건",
+          "required": "Y"
+        }
+      ],
+      "grades": {
+        "S": "제외",
+        "M": "제외",
+        "L": "선택",
+        "E": "필수"
+      },
+      "row_status": "초안",
+      "note": "grades = modules.csv 이 패턴 화면 include_<등급> 중 가장 넓은 값"
+    }
+  ]
+}

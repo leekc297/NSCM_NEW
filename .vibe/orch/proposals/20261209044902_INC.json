@@ -1,0 +1,31 @@
+{
+  "id": "20261209044902_INC",
+  "at": "2026-12-09T04:49:02+09:00",
+  "ms": 1796759342749,
+  "source": "incident",
+  "status": "pending",
+  "sig": "t_wb_donemark 이력 기록 검사식을 history.begin 호출로 좁힘",
+  "title": "t_wb_donemark ⑨ 이력 기록 검사식을 history.begin 호출로 좁힘",
+  "evidence": "test/t_wb_donemark.js:64 전체 문구 개수 = 3 비교 · workbench.js:1414 evt(p, 'claude.autocompact', { ..., win: this.free ? 'vma' : 'vmu', ... }) 는 이력 기록 아님 · 이력 기록 = workbench.js:1438, 1733, 2332 · 2026-12-09 시험 결과 FAIL ⑨ 이력 기록 3곳 win · 같은 시험 파일 대기 안 20261209044519_INC 는 원인 미확인 상태라 dupOf 아님",
+  "targets": [
+    "tools/VibeManager/test/t_wb_donemark.js"
+  ],
+  "before_after": "64행 (src.match(/win: this\\.free \\? 'vma' : 'vmu'/g) || []).length === 3 → (src.match(/history\\.begin\\([^\\n]*win: this\\.free \\? 'vma' : 'vmu'/g) || []).length === 3",
+  "verify": "node tools/VibeManager/test/t_wb_donemark.js <VibeManager 폴더>: 지금 PASS 13, FAIL 1 · 기대 ALL PASS(PASS 14) · 새 식 개수 미리 실행 3",
+  "rollback": "64행을 종전 검사식으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "시험 검사식 1곳의 오판 1건. 같은 서명 과거 사건 0건이고 같은 원인 재발 없음",
+  "incident": "20261208_230544_R12_ALL_7",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

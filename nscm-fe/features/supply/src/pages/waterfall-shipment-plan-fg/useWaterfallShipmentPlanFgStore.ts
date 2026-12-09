@@ -157,12 +157,20 @@ export const useWaterfallShipmentPlanFgStore = createPersistedStoreWithTab<State
       }),
     setSearchParams: p =>
       set(state => {
+        const prevBucket = get().searchParams.bucket;
         state.searchParams = { ...get().searchParams, ...p };
-        // AS-IS cboBucketType_SelectedIndexChanged / dCalendar_ValueChanged → InitSpread_2 →
-        //   siMain.InitSheet()(RowCount=0)로 Bucket·Period 변경 시 그리드를 비운다(재조회 전까지 빈 상태).
-        //   TO-BE 도 등가로 bucket·period patch 면 filters 를 clear 한다(Version 은 setVersions 에서 처리).
-        if ('bucket' in p || 'fromYyyymmdd' in p || 'toYyyymmdd' in p) {
+        // Period 변경 = AS-IS dCalendar_ValueChanged → InitSpread_2 → InitSheet 등가로 그리드를 비운다.
+        if ('fromYyyymmdd' in p || 'toYyyymmdd' in p) {
           state.filters = {};
+        }
+        // Bucket 변경 — ALL 항상 켜짐 동작(테스트 이슈 #258, 사용자 결정 2026-12-03 — AS-IS 와 의도적 차이).
+        //   AS-IS 는 Bucket 변경마다 그리드를 비웠으나, 수정 가능 화면처럼 Daily/Weekly/Monthly 끼리는 데이터를
+        //   유지하고 그리드가 bucket 으로 열 표시만 다시 계산한다(조회 SP 는 bucket 을 받지 않아 D_/W_/M_ 전량
+        //   로드, 비ISO 캘린더는 세 버킷이 같은 열). WeeklyISO 진입/이탈만 캘린더가 달라(_ISO) 그리드를 비운다
+        //   — 자매 SCP0017 production-plan-waterfall setBucket 과 같은 규칙.
+        if ('bucket' in p && p.bucket !== prevBucket) {
+          const crossesIso = p.bucket === BUCKET_TYPE.WEEKLY_ISO || prevBucket === BUCKET_TYPE.WEEKLY_ISO;
+          if (crossesIso) state.filters = {};
         }
       }),
     setDivision: divisionId =>

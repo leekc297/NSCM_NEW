@@ -1,0 +1,30 @@
+{
+  "id": "20261209042905_SELF",
+  "at": "2026-12-09T04:29:05+09:00",
+  "ms": 1796758145090,
+  "source": "self",
+  "status": "pending",
+  "sig": "생성 팩 그리드 tanstack table vn 화면 틀 추가",
+  "title": "생성 팩 그리드 tanstack-table-v8 화면 틀 추가",
+  "evidence": "%TEMP%/vm_p12_mes_l/vibe/gen/build.json 2026-12-08T18:17:04Z counts genOk 0/24, 화면마다 gen code 2 '생성 팩 그리드 tanstack-table-v8(tobe_stack.json) 틀 없음'. state.json 승인 지점 3 plan 'NSCM+tanstack-table-v8+...'",
+  "targets": [
+    "tools/Harness/templates.js",
+    "tools/Harness/generative/g3b_tobe.js"
+  ],
+  "before_after": "templates.js 틀 wijmo-flexgrid, ag-grid-enterprise 2종 → tanstack-table-v8 틀 추가, 또는 G3B 가 틀 없는 그리드를 제안하지 않음",
+  "verify": "python -u Doc/vm_multi_project/p12/flow_test.py 뒤 L build.json counts.genOk. 지금 0/24, 기대 24/24, G7 status done",
+  "rollback": "templates.js, g3b_tobe.js 반영 전 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230539_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

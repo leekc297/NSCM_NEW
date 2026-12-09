@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:45:28+09:00",
   "ms": 1796467528180,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gen.js 가 프로젝트 harness.json 경로 키 genoutdir feroot tobeoutdir analysisroot 가 없으면 path.join undefined 로 죽음",
   "title": "gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음",
   "evidence": "그리드를 바꾼 뒤 재실행 rc 1 TypeError ERR_INVALID_ARG_TYPE at tools/Harness/gen.js:234(genOutDir), 239(feRoot). 시험 프로젝트 vibe/harness.json = {}",
@@ -18,10 +18,144 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-08T23:36:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:37:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-08T23:38:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:45:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6703, FAIL 6)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2338"
+    },
+    {
+      "at": "2026-12-08T23:45:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08T23:46:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08T23:46:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check tools/Harness/gen.js → syntax-ok. flow_test.py gen.js:234 gaps 3 → 0, 2026-12-08 23:46 → 23:46:33. 흐름 결과 끝줄 반영 전 '보강 3 · 실패 단계 0' → 반영 뒤 '보강 0 · 실패 단계 0' · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p11/flow_test.json, tools/Harness/gate_baseline.tsv, tools/packs/domain/mes/pack.json",
+      "log": ".vibe\\logs\\2026-12-08T23-45-11_20261205194528SELF_claude_orch.log",
+      "sec": 102,
+      "costUsd": 0.9270340000000002,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/gen.js",
+        "tools/packs/domain/mes/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-08T23:51:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-08T23:51:26+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-mes(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 1건씩 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T00:01:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T00:03:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0001"
+    },
+    {
+      "at": "2026-12-09T00:03:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T00:03:20+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T14:51:26.212Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T00:04:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T00:04:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check tools/Harness/gen.js → syntax-ok. flow_test.py gen.js:234 gaps 3 → 0, 2026-12-08 23:46 → 23:46:33. 흐름 결과 끝줄 반영 전 '보강 3 · 실패 단계 0' → 반영 뒤 '보강 0 · 실패 단계 0' · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-08T23-45-11_20261205194528SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/gen.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162011_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796742099386,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796742199262,
+  "aiEndMs": 1796742201940,
+  "verifyJudge": {
+    "at": "2026-12-09T00:03:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0001",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/flow_test.py. 반영 전 2026-12-08 23:46 실행: gaps 3건, 3건 모두 tool 'tools/Harness/gen.js:234'(원인 'genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError', first_rc 1). 반영 뒤 2026-12-08 23:46:33 실행: 'gaps 0 []', 'gen234 0', TST0001~TST0003 개발 단계 정상 rc [0], 끝줄 '보강 0 · NSCM 쓰기 0 · 5.8초'. 3 → 0, 기대 0 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/gen.js"
+    ],
+    "verify_result": "node --check tools/Harness/gen.js → syntax-ok. flow_test.py gen.js:234 gaps 3 → 0, 2026-12-08 23:46 → 23:46:33. 흐름 결과 끝줄 반영 전 '보강 3 · 실패 단계 0' → 반영 뒤 '보강 0 · 실패 단계 0'",
+    "note": "harness.json 에 키가 없을 때만 맥락 해석기 값(genDir, tobeDir, tobeOutDir, root/paths.doc)으로 채움. NSCM harness.json 은 4키가 모두 있어 값이 바뀌지 않음(node -e 로 확인: genOutDir C:\\Projects\\NSCM\\Doc\\gen, feRoot C:\\Projects\\NSCM\\nscm-fe, tobeOutDir C:\\Projects\\NSCM\\Doc\\tobefacts, analysisRoot C:\\Projects\\NSCM\\Doc\\_analysis). NSCM 화면으로 gen.js 를 실행하지 않음. 실행하면 Doc/gen/<ID> 를 지우고 다시 쓰기 때문임. run_all.js 는 지시대로 실행하지 않음(VMO 게이트가 실행). flow_test.json 은 도구 결과 파일이라 반영 뒤 실행 값으로 바뀜. 임시 로그 2개는 지움."
+  },
+  "snap": "prop_20261205194528_SELF",
+  "earlyClosed": "2026-12-08T23:46:59+09:00",
+  "noWave": true,
+  "appliedMs": 1796742294817
 }

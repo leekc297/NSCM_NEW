@@ -155,4 +155,26 @@ chk('없는 종류 = 예외', thrown);
   } else chk('실제 분류표 없음(건너뜀)', true, cf);
 }
 
+// 2026-12-09 개선안 20261208230530_SELF: 업무 분야, 모듈 선택지 = 도메인 팩 modules.csv
+{
+  const fs = require('fs');
+  const packsDir = path.join(dir, '..', 'packs');
+  const mf = path.join(packsDir, 'domain', 'mes', 'modules.csv');
+  if (fs.existsSync(mf)) {
+    const raw = wm.parseCsv(fs.readFileSync(mf, 'utf8'));
+    const ids = [...new Set(raw.map(r => r.module_id).filter(Boolean))];
+    const dm = wm.domainModules('MES', { packsDir });
+    const sum = dm.modules.reduce((s, m) => s + m.screens, 0);
+    chk(`MES 모듈 선택지 ${dm.modules.length} = modules.csv 모듈 ${ids.length}(행 ${raw.length})`, dm.ok && dm.pack === 'mes' && dm.modules.length === ids.length && ids.length > 0 && dm.modules.map(m => m.id).join() === ids.join(), dm.modules.map(m => m.id).join());
+    chk(`MES 모듈 화면 합계 ${sum} = modules.csv 행 ${raw.length}`, dm.rows === raw.length && sum === raw.length);
+    const md = dm.modules[0]; const want = ['S', 'M', 'L', 'E'].filter(g => raw.some(r => r.module_id === md.id && r[`include_${g}`] === '필수'));
+    chk(`${md.id} 기본 포함 등급 = 필수 화면 있는 등급 ${want.join(',')}`, md.defaultIn.join() === want.join());
+  } else chk('mes 도메인 팩 없음(건너뜀)', true, mf);
+  chk('도메인 팩 없는 업무 분야 = 선택지 0, 오류 문구', (r => !r.ok && r.modules.length === 0 && /도메인 팩 없음/.test(r.errors[0]))(wm.domainModules('CRM', { packsDir })));
+  chk('업무 분야 빈 값 = 팩 없음', wm.domainPackName('', packsDir) === null && wm.domainPackName('ERP(영업·구매·재고·회계)', path.join(dir, 'no-such')) === null);
+  const ch = wm.domainChoices({ inputs: [{ key: 'domain', values: ['MES', 'CRM'] }] }, packsDir);
+  const byV = Object.fromEntries(ch.map(c => [c.value, c.pack]));
+  chk('업무 분야 목록 = 팩 유무(MES 팩, CRM 없음), 목록 밖 팩 폴더 추가', byV.MES === (fs.existsSync(mf) ? 'mes' : null) && byV.CRM === null && ch.length >= 2, JSON.stringify(ch));
+}
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

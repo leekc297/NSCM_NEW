@@ -1,0 +1,31 @@
+{
+  "id": "20261209044747_INC",
+  "at": "2026-12-09T04:47:47+09:00",
+  "ms": 1796759267049,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n_inc 진단 범위에서 t_spec_ctx 원인 확인됨 표시",
+  "title": "20261209044519_INC 진단 범위에서 t_spec_ctx 원인 확인됨 표시",
+  "evidence": ".vibe/orch/open_proposals.md:559 20261209044519_INC 대상 t_copilot_lm, t_wb_donemark, t_spec_ctx, before_after '미확인'",
+  "targets": [
+    ".vibe/orch/proposals/20261209044519_INC.json"
+  ],
+  "before_after": "전: 3개 시험 원인 미확인. 후: t_spec_ctx 는 이 사건(20261208_230544_R12_ALL_4) 안으로 넘기고 나머지 2개만 진단",
+  "verify": "반영 전 미측정",
+  "rollback": "안 내용 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261208_230544_R12_ALL_4",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

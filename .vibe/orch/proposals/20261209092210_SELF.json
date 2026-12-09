@@ -1,0 +1,136 @@
+{
+  "id": "20261209092210_SELF",
+  "at": "2026-12-09T09:22:10+09:00",
+  "ms": 1796775730564,
+  "source": "self",
+  "status": "superseded",
+  "sig": "mes 등급 s l 생성 흐름 n.n 대조 등급 변경 차이 대조 다시 측정 n_self 반영 뒤",
+  "title": "MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조 다시 측정(20261209082421_SELF 반영 뒤)",
+  "evidence": "flow_test.json:46, 58 G8 failed, :539 at 08:53:03. REPORT.md:17-18 S 라벨·메시지 코드 10행, L 48행",
+  "targets": [
+    "Doc/vm_multi_project/p12/flow_test.json",
+    "Doc/vm_multi_project/p12/scale_compare.json",
+    "Doc/vm_multi_project/p12/scale_diff_check.json"
+  ],
+  "before_after": "전: S, L G8 종료 코드 1, 라벨·메시지 코드 미검증 S 10, L 48. 후: 82421 반영 뒤 python -u Doc/vm_multi_project/p12/flow_test.py, scale_compare.py 재실행 결과",
+  "verify": "flow_test.json g8_fail 라벨·메시지 코드 행: 반영 전 S 10, L 48(08:53:03) → 반영 뒤 기대 S 0, L 0. scale_compare.json 점검 38개 중 불일치 반영 전 0 → 반영 뒤 0 유지",
+  "rollback": "p12 폴더 .bak 의 flow_test.json, scale_compare.json, scale_diff_check.json 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T09:34:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T09:36:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0935"
+    },
+    {
+      "at": "2026-12-09T09:36:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 09:39:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T09:39:29+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-09 09:37~09:39. 반영 전 → 반영 뒤: G8 게이트 미검증 S 10(라벨·메시지 코드 10) → S 10(라벨·메시지 코드 0, 그 밖 10). L 48(라벨·메시지 코드 48) → L 48(라벨·메시지 코드 0, 그 밖 48). G8 종료 코드 1 → 1. scale_compare 점검 38개 중 불일치 0 → 0. scale_diff_check verdict match → match. NSCM 쓰기 0 · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T09-36-38_20261209092210SELF_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.2644946,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/gate1_run_all.txt",
+        "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p12/gate3_paths.json",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_diff_check.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T09:46:09+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209094609_SELF 로 다시 올림(자동 반영). 원인 실패한 안 20261209092210_SELF 의 검증 기대값(G8 미검증 S 0, L 0)이 틀림. 선행 안 82421 반영 뒤 판정 단계가 화면 소스 t('LBL00112') 를 찾았으나 tools/Harness/generative/g8_test.js:36 이 judge.py 를 --no-db 로 부르고 tools/Harness/verify/judge.py:393-394(meta_i1), :421-422(meta_i4) 가 use_db false 면 None('DB 미조회(--no-db) — 코드 n개')을 냄. 같은 I1, I4 행이 미검증으로 남아 2026-12-09 09:37:05 측정 S 10, L 48, G8 종료 코드 1 그대로임. 생성 프로젝트 안에는 판정할 문구 원장이 없음(%TEMP%/vm_p12_mes_s/db/02_history_lang.sql 292바이트 '이 등급에서 만드는 이력·다국어 표 없음', Doc/gen/INV_STOCK/msg_map.json map []). 생성 화면이 부르는 코드는 NSCM 공용 코드이고 Doc/tobefacts/db/msg_master.csv:326-328 에 LBL00112 KO, EN, CN 이 "
+    },
+    {
+      "at": "2026-12-09 09:46:09",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261209094609_SELF 에 포함됨(등록 안 함): 생성 프로젝트 G8 에서 문구 코드 3개 언어 등록(I1)과 같은 문구 중복(I4) 판정이 DB 없이 미검증으로 남음"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796776496407,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796776597367,
+  "aiEndMs": 1796776766882,
+  "verifyJudge": {
+    "at": "2026-12-09T09:39:29+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py(09:37:05~09:37:52, 47.2초, 종료 코드 1): S, L 모두 G8 failed. vibe/gen/test.json counts 에서 labelCodeRows 는 S 10 → 0, L 48 → 0 이 됨. unverifiedGate 는 S 10, L 48 그대로이고 그 밖(other) 행으로 옮겨감. 남은 행은 화면마다 I1, I4 2행이며 근거 'DB 미조회(--no-db) — 코드 1개'(S 5화면, L 24화면 집계). python -u scale_compare.py: 3.9.4 항목 10개 중 일치 10, 기능 점검 38개 중 불일치 0 → 0 유지(pass). check.js: verdict match, predOnly·actOnly 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/flow_test.json",
+      "Doc/vm_multi_project/p12/scale_compare.json",
+      "Doc/vm_multi_project/p12/scale_diff_check.json"
+    ],
+    "verify_result": "2026-12-09 09:37~09:39. 반영 전 → 반영 뒤: G8 게이트 미검증 S 10(라벨·메시지 코드 10) → S 10(라벨·메시지 코드 0, 그 밖 10). L 48(라벨·메시지 코드 48) → L 48(라벨·메시지 코드 0, 그 밖 48). G8 종료 코드 1 → 1. scale_compare 점검 38개 중 불일치 0 → 0. scale_diff_check verdict match → match. NSCM 쓰기 0",
+    "note": "선행 안 82421 반영 뒤 화면 소스를 찾게 되어 같은 행의 미검증 이유가 '라벨·메시지 코드 호출 없음'에서 'DB 미조회(--no-db)'로 바뀜. G8 은 계속 실패하고 GATE_PASS 는 만들지 않음. flow_test.py 가 지운 summary.g8_fail, remeasure 칸은 이번 측정 값으로 다시 채움. %TEMP% check.js 실행은 2026-12-03 사용자 지시에 따름. 같은 묶음에서 반영 중인 게이트 1~6 파일은 읽지도 고치지도 않음.",
+    "followups": [
+      {
+        "title": "생성 프로젝트 G8 에서 문구 코드 3개 언어 등록(I1)과 같은 문구 중복(I4) 판정이 DB 없이 미검증으로 남음",
+        "evidence": "tools/Harness/generative/g8_test.js:36 judge.py 를 --no-db 로 부름. tools/Harness/verify/judge.py:394, :422 는 use_db false 면 None 을 냄. %TEMP%/vm_p12_mes_s, vm_p12_mes_l verify_ledger.csv 에서 I1 S 5, L 24행, I4 S 5, L 24행이 근거 'DB 미조회(--no-db) — 코드 1개'로 남음(2026-12-09 09:38)",
+        "targets": [
+          "tools/Harness/verify/judge.py",
+          "tools/Harness/generative/g8_test.js"
+        ],
+        "before_after": "전: 생성 프로젝트(nscm-fe 없음)도 I1, I4 를 DB 로만 판정해 --no-db 면 미검증. 후: 생성 프로젝트는 생성 산출물의 문구 원장(db/02_history_lang.sql 또는 Doc/gen/<ID>/msg_map.json, 실제 문구가 들어 있는 쪽)에서 KO/EN/CN 등록 여부와 중복 문구를 판정",
+        "verify": "python -u Doc/vm_multi_project/p12/flow_test.py 후 vibe/gen/test.json counts.unverifiedGate. 지금 S 10, L 48(09:37:05) → 이 안만으로 기대 S 0, L 0, G8 종료 코드 0",
+        "rollback": "judge.py, g8_test.js 를 .bak 으로 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-09T09:46:08+09:00",
+    "decision": "revise",
+    "cause": "실패한 안 20261209092210_SELF 의 검증 기대값(G8 미검증 S 0, L 0)이 틀림. 선행 안 82421 반영 뒤 판정 단계가 화면 소스 t('LBL00112') 를 찾았으나 tools/Harness/generative/g8_test.js:36 이 judge.py 를 --no-db 로 부르고 tools/Harness/verify/judge.py:393-394(meta_i1), :421-422(meta_i4) 가 use_db false 면 None('DB 미조회(--no-db) — 코드 n개')을 냄. 같은 I1, I4 행이 미검증으로 남아 2026-12-09 09:37:05 측정 S 10, L 48, G8 종료 코드 1 그대로임. 생성 프로젝트 안에는 판정할 문구 원장이 없음(%TEMP%/vm_p12_mes_s/db/02_history_lang.sql 292바이트 '이 등급에서 만드는 이력·다국어 표 없음', Doc/gen/INV_STOCK/msg_map.json map []). 생성 화면이 부르는 코드는 NSCM 공용 코드이고 Doc/tobefacts/db/msg_master.csv:326-328 에 LBL00112 KO, EN, CN 이 ",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T09-44-56_claude_orch.log",
+    "costUsd": 0.7404619999999998,
+    "sec": 73
+  },
+  "supersededBy": "20261209094609_SELF"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261209044634_INC",
+  "at": "2026-12-09T04:46:34+09:00",
+  "ms": 1796759194535,
+  "source": "incident",
+  "status": "pending",
+  "sig": "t_copilot_lm.js askclaudecore 검사를 첫 줄 고정에서 함수 범위 안 순서 검사로 바꿈",
+  "title": "t_copilot_lm.js ④ askClaudeCore 검사를 '첫 줄' 고정에서 함수 범위 안 순서 검사로 바꿈",
+  "evidence": "test/t_copilot_lm.js:113 정규식이 'askClaudeCore(p, prompt, harness, hmeta = {}) {\\n    // ' 로 시작함. workbench.js:1412 선언 다음 1413-1416 이 자동 압축 블록(CHANGELOG.md:420, 2026-12-08 11:28). node -e 대조 결과 옛 정규식 false, 범위 한정 정규식 true",
+  "targets": [
+    "tools/VibeManager/test/t_copilot_lm.js"
+  ],
+  "before_after": "전: /askClaudeCore\\(p, prompt, harness, hmeta = \\{\\}\\) \\{\\n    \\/\\/ [^\\n]*\\n    \\/\\/ ...askCopilotCore/.test(wbs). 후: const s0 = wbs.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'); const s1 = s0 >= 0 ? wbs.indexOf('this.copilotEligible(hmeta)', s0) : -1; const body = s1 > s0 ? wbs.slice(s0, s1 + 200) : ''; 정규식 앞부분 'askClaudeCore(...) \\{' 를 '\\n' 으로 바꿔 body 에 적용. 주석 2줄, humanIn, 상한 검사 2줄, copilotEligible 순서 조건은 그대로 둠. chk 이름의 '첫 줄'은 '상한 검사 다음 줄'로 고침",
+  "verify": "node tools/VibeManager/test/t_copilot_lm.js. 지금 PASS 38, FAIL 1. 반영 뒤 기대 PASS 39, FAIL 0, ALL PASS. node tools/VibeManager/test/run_all.js 에서 t_copilot_lm 실패 없어짐",
+  "rollback": "tools/VibeManager/test/t_copilot_lm.js 를 반영 전 백업으로 되돌림. 시험 파일만 바뀌므로 VM 동작 영향 없음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "시험 1개 오판 1건. 같은 서명 과거 사건 0건. 같은 블록 때문에 생긴 t_ai_gate 결함(20261209044517_INC)은 별도 파일이라 재발 2건 조건 미충족",
+  "incident": "20261208_230544_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

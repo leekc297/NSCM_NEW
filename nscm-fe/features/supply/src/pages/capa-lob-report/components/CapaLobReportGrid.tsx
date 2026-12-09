@@ -3,7 +3,7 @@ import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { type MutableRefObject, useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   ADMIN_SHEET_NAME,
@@ -26,6 +26,8 @@ interface Props {
   bottleneckIndex: Map<string, CapaLobBottleneckRow>;
   gridRef: MutableRefObject<FlexGridType | undefined>;
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 /**
@@ -48,6 +50,7 @@ export const CapaLobReportGrid = ({
   bottleneckIndex,
   gridRef,
   gridFilterRef,
+  columnWidthAutoSave,
 }: Props) => {
   // 핸들러는 mount 후 1회 등록이라 최신값을 ref 로 본다(stale closure 방지).
   const bottleneckRef = useRef(bottleneckIndex);
@@ -169,6 +172,7 @@ export const CapaLobReportGrid = ({
    */
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       itemsSource={rows as unknown as WijmoRowItem[]}

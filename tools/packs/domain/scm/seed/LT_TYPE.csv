@@ -1,0 +1,4 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+LT_TYPE,생산,생산,10,M,고정,LEAD_TIME,LT_TYPE,초안,entities.csv 비고 생산 구매 운송. 코드 값 형식은 G4 DB 설계 때 확정
+LT_TYPE,구매,구매,20,M,고정,LEAD_TIME,LT_TYPE,초안,
+LT_TYPE,운송,운송,30,M,고정,LEAD_TIME,LT_TYPE,초안,

@@ -396,12 +396,9 @@ export const IntegrationPsiGrid = ({
     ) => {
       const row = sender.rows[e.row]?.dataItem as Record<string, unknown> | undefined;
       if (s(row?.CRUD_TYPE) === 'I' && lockCtxRef.current.auth.isAdmin) {
-        // admin 신규행: Model/Nick Name(INSERT_POPUP_COLS)은 인라인 편집이 아니라 Item 팝업(dblClick)으로
-        //   채우므로 두 컬럼만 인라인 편집을 막는다. 나머지는 isCellEditable(= DIVISION_ID 외 전체)대로 연다.
-        const binding = sender.columns[e.col]?.binding ?? '';
-        const editable =
-          isCellEditable(sender, e.row, e.col) && !INSERT_POPUP_COLS.has(binding);
-        e.cancel = !editable;
+        // admin 신규행: isCellEditable(= DIVISION_ID 외 전체)대로 연다. Model/Nick Name(INSERT_POPUP_COLS)도
+        //   키인 허용(사용자 지시 2026-12-04) — 더블클릭 Item 팝업은 그대로 병행한다.
+        e.cancel = !isCellEditable(sender, e.row, e.col);
         return;
       }
       if (!isCellEditable(sender, e.row, e.col)) e.cancel = true;
@@ -560,6 +557,12 @@ export const IntegrationPsiGrid = ({
       //   안 입힌다 → 편집은 되지만(applyEditGate override) 잠긴 것처럼 보이던 문제를 여기서 덮는다.
       //   DIVISION_ID 만 잠금(나머지 전 컬럼 edit — LINE 콤보/ Model·Nick Name 팝업 포함, AS-IS cs:976).
       //   pivot 경로가 남긴 인라인 배경색을 비워 클래스 배경이 그대로 뜨게 한다.
+      // Model/Nick Name 팝업 아이콘 — 더블클릭 Item 팝업이 열리는 셀(admin 신규행)에만 표준 wj-cell-popup
+      //   (공용 팝업 아이콘)을 붙인다(사용자 지시 2026-12-04). 셀 재사용 대비 그 외 행에서는 뗀다.
+      if (INSERT_POPUP_COLS.has(binding)) {
+        setClass(ev.cell, 'wj-cell-popup', s(row.CRUD_TYPE) === 'I' && ctx.auth.isAdmin);
+      }
+
       if (s(row.CRUD_TYPE) === 'I' && ctx.auth.isAdmin) {
         setStyle(ev.cell, 'backgroundColor', '');
         setClass(ev.cell, 'wj-cell-editable', binding !== '' && binding !== 'DIVISION_ID');
@@ -612,8 +615,8 @@ export const IntegrationPsiGrid = ({
     };
     g.formatItem.addHandler(formatHandler);
 
-    // admin 신규행 Model/Nick Name 셀 더블클릭 → Item 팝업(MaterialByDivisionModal). 인라인 편집은
-    //   applyEditGate 가 막으므로(INSERT_POPUP_COLS) 더블클릭이 유일한 입력 경로다. 팝업 선택이
+    // admin 신규행 Model/Nick Name 셀 더블클릭 → Item 팝업(MaterialByDivisionModal). 키인도 허용되므로
+    //   더블클릭으로 열린 인라인 편집기는 취소하고 팝업만 띄운다. 팝업 선택이
     //   ITEM_ID(Model)+NICK_NAME 을 함께 채운다(operation-lt 선례). Cell Model/CF 는 범위 밖(1단계).
     const dblclickHandler = (ev: MouseEvent) => {
       const grid = gridRef.current;
@@ -625,6 +628,7 @@ export const IntegrationPsiGrid = ({
       if (!row) return;
       if (s(row.CRUD_TYPE) !== 'I' || !lockCtxRef.current.auth.isAdmin) return;
       if (!INSERT_POPUP_COLS.has(binding)) return;
+      grid.finishEditing(true);
       setItemModalRow(ht.row);
       setOpenItemModal(true);
     };

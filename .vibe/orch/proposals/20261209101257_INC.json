@@ -1,0 +1,27 @@
+{
+  "id": "20261209101257_INC",
+  "at": "2026-12-09T10:12:57+09:00",
+  "ms": 1796778777424,
+  "source": "incident",
+  "status": "pending",
+  "sig": "토큰 낭비 점검 tn 가 스크립트로 파일을 쓴 측정 반영 세션을 편집 없음으로 셈 편집하지 않은 이유를 나누지 않음",
+  "title": "토큰 낭비 점검 T3 가 스크립트로 파일을 쓴 측정 반영 세션을 편집 없음으로 셈, 편집하지 않은 이유를 나누지 않음",
+  "evidence": "orch-tokwatch.js:65 Edit|Write|MultiEdit|NotebookEdit 만 edits++. :107 kind vmo-apply && !edits && resp>10. 세션 0fb82c2d changed_files 3개, 225d325a 1개, 62a73403 3개, af589da8 2개(Doc/vm_multi_project/p12/*.json). result.json S17|T3 8개 10.9M",
+  "targets": [
+    "tools/VibeManager/orch-tokwatch.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "summarize 가 마지막 assistant 글의 json 블록을 읽어 applied, already_applied, changed_files 를 꺼내고 끝 상태를 정한다: result(결과 JSON 있음), noResult(없음), waitEnd(마지막 도구가 Monitor 또는 run_in_background 인데 결과 JSON 없음). T3 는 changed_files 가 1개 이상이면 편집으로 센다. detail 에 이유별 건수와 토큰을 적는다(이미 반영 n, 백그라운드 대기 종료 n, 결과 없이 끝남 n, 결과 있고 바뀐 파일 0 n). 변경 전 '8개 10.9M 토큰'만 나옴 → 변경 후 '4개 5.0M(이미 반영 1, 백그라운드 대기 종료 2, 결과 없이 끝남 1)'",
+  "verify": "node tools/VibeManager/test/t_tokwatch.js 에 표본 3개 추가: changed_files 있는 측정 세션 = T3 제외, Monitor 뒤 끝난 세션 = waitEnd, already_applied 세션 = 이미 반영. node tools/VibeManager/orch-tokwatch.js 같은 범위 재계산 시 T3 = 4개(지금 8개)",
+  "rollback": "orch-tokwatch.js, t_tokwatch.js 를 반영 전 .bak_<태그>_self 로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "오판 1종(T3 8개 중 4개, 5.89M 토큰). 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 아님",
+  "incident": "20261209_094556_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

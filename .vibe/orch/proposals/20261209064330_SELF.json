@@ -1,0 +1,30 @@
+{
+  "id": "20261209064330_SELF",
+  "at": "2026-12-09T06:43:30+09:00",
+  "ms": 1796766210442,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn s l 흐름 gn 실패 ene 미실행 사람 결정 미검증 n 해소",
+  "title": "P12 S, L 흐름 G8 실패(E2E 미실행 사람 결정, 미검증 455) 해소",
+  "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G8 status failed code 1, tail 'E2E 미실행(사람 결정) · E2E 행 465 · 미검증 455'. flow_test.py 출력 S·L 모두 'G8 failed 게이트 False'",
+  "targets": [
+    "tools/Harness/generative/g8_test.js",
+    "Doc/vm_multi_project/p12/flow_test.py"
+  ],
+  "before_after": "S, L 흐름 G8 failed → 시험 프로젝트에서 E2E 결정을 정한 뒤 G8 완주 또는 미검증 0",
+  "verify": "python Doc/vm_multi_project/p12/flow_test.py. 지금 값 어긋남 4(S·L flow 종료 코드 1, G8 failed). 기대 어긋남 0",
+  "rollback": "g8_test.js, flow_test.py 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209032438_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L149,표지,lit(/ — |\\(/,"기호: 웹뷰 템플릿 안 코드(<script> 안 문자열 밖, <style>, <!-- -->)","<!doctype html><html><head><meta charset=""utf-8""><style> body{font-family:var(--vscode-font-family);font-size:13px;color:var(--vscode-foreground);padding:0;margin:0}                                                                                                          .mback{position:fixed;inset:0",표지

@@ -1,0 +1,78 @@
+{
+  "key": "print",
+  "label": "출력(성적서)",
+  "row_status": "초안",
+  "screens": [
+    "QC_REPORT"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "list",
+      "kind": "grid",
+      "role": "출력 대상 그리드"
+    },
+    {
+      "id": "preview",
+      "kind": "form",
+      "role": "미리 보기"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "FROM_TO_DT",
+      "label": "검사 기간",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "ITEM_CD",
+      "label": "품목",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "L"
+    },
+    {
+      "id": "LOT_NO",
+      "label": "로트",
+      "type": "text",
+      "required": "N",
+      "min_grade": "L"
+    }
+  ],
+  "grid": {
+    "source": "INSPECT_RESULT(INSP_STATUS 확정)",
+    "row_select": "다중",
+    "edit": "조회 전용"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "L"
+    },
+    {
+      "id": "preview",
+      "label": "미리 보기",
+      "min_grade": "L"
+    },
+    {
+      "id": "print",
+      "label": "출력",
+      "min_grade": "L"
+    },
+    {
+      "id": "pdf",
+      "label": "PDF 저장",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "mes_print",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

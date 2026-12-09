@@ -1,0 +1,107 @@
+{
+  "id": "20261209080104_SELF",
+  "at": "2026-12-09T08:01:04+09:00",
+  "ms": 1796770864204,
+  "source": "self",
+  "status": "applied",
+  "sig": "결정 목록에 pn gate 관련 결정 n건 기록 dn s 문구 팩 조정 gn 수동 검수 행 범위 audit.esign 판정 기준",
+  "title": "결정 목록에 P12 GATE 관련 결정 3건 기록(D16 S 문구 팩 조정, G8 수동 검수 행 범위, audit.esign 판정 기준)",
+  "evidence": ".vibe/orch/batches/B20261202_110738xxxxxxxxxxxg1.md:40 '20261209033121_SELF, 20261209033117_SELF 는 결정 D16(3.9.4 S 문구)을 건드림 … _TWO_SCREENS_DECISIONS.md 에 항목, 선택, 근거, 되돌리는 방법을 적어야 함'. Doc/verify/_TWO_SCREENS_DECISIONS.md 에서 'D16' 0건(07:59 Grep). P12 절 663~674줄은 L1~L8 까지만 있음. 이 파일은 지금 세션 3db17d4d 가 고치고 있음",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "P12 절(663줄~)에 L9 D16 S 문구 팩 조정, L10 G8 수동 검수 행 범위(human 1 선택), L11 audit.esign 판정 기준 3행 추가. 각 행 = 항목, 선택, 근거, 되돌리는 방법. 고치기 직전 다시 읽고 이 3행만 추가",
+  "verify": "Grep 'L9 |L10 |L11 ' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 0 → 반영 뒤 3. python tools/Docs/doc_style.py 로 추가한 3행 위반 0",
+  "rollback": "추가한 3행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:26:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:27:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0826"
+    },
+    {
+      "at": "2026-12-09T08:27:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:29:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T08:29:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 08:28:31 grep -cE 'L9 |L10 |L11 ' = 0 → 3. doc_style.py 출력 '_TWO_SCREENS_DECISIONS.md | 문장 540 | 위반 5 | 수식어 2 번역투 1 기호 1 소개·맺음 1'. style.csv 위치 L338, L358, L596, L605, L634 로 추가한 3행(L675~L677)은 위반 0 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T08-27-41_20261209080104SELF_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.9896690000000001,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T08:34:38+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796772361417,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796772460314,
+  "aiEndMs": 1796772543298,
+  "verifyJudge": {
+    "at": "2026-12-09T08:29:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0826",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796772547285,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -cE 'L9 |L10 |L11 ' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 0(편집 전 Grep 결과 없음) → 반영 뒤 3. python tools/Docs/doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md: '문장 540 | 위반 5'. 위반 위치 L338, L358, L596, L605, L634 는 기존 줄이고 추가한 675~677줄 위반 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "2026-12-09 08:28:31 grep -cE 'L9 |L10 |L11 ' = 0 → 3. doc_style.py 출력 '_TWO_SCREENS_DECISIONS.md | 문장 540 | 위반 5 | 수식어 2 번역투 1 기호 1 소개·맺음 1'. style.csv 위치 L338, L358, L596, L605, L634 로 추가한 3행(L675~L677)은 위반 0",
+    "note": "P12 절 674줄 L8 뒤에 L9(D16 S 문구 팩 조정, 근거 20261209033121_SELF, 20261209033117_SELF, 플랜 268줄, 609줄), L10(G8 수동 검수 행 범위 human 1 권장안, 근거 g8_test.js:97, 109, 285, 20261209080102_SELF), L11(audit.esign = SIGN_ID 칸 또는 TB_ESIGN, 보존 정책 표는 이력·감사 E 일 때만, 근거 scale_compare.py:206-212, 20261209060258_SELF, 20261209080103_SELF) 3행 추가. 세션 3db17d4d 가 같은 파일을 고치고 있어 편집 직전 663~674줄을 다시 읽고 3행만 덧붙임. 파일의 기존 문장 규칙 위반 5건은 이 안의 범위 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261209080104_SELF",
+  "earlyClosed": "2026-12-09T08:29:07+09:00"
+}

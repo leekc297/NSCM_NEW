@@ -122,7 +122,7 @@
     "by": "사용자",
     "ms": 1796336661005,
     "why": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-be/logs/nscm.20261114.log.bak_20261123_self1121, nscm-be/logs/nscm.20261114.log.bak_20261123_self1129, nscm-be/logs/nscm.20261115.log.bak_20261123_self1121 외 1개)",
-    "nextMs": 1796711050071,
+    "nextMs": 1796781104287,
     "tries": 1
   },
   "park": {

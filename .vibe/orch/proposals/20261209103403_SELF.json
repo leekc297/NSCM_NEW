@@ -1,0 +1,28 @@
+{
+  "id": "20261209103403_SELF",
+  "at": "2026-12-09T10:34:03+09:00",
+  "ms": 1796780043423,
+  "source": "self",
+  "status": "pending",
+  "sig": "참조 바꿈 패치 묶음 생성",
+  "title": "참조 바꿈 패치 묶음 생성",
+  "evidence": "refs.csv, refs_config.csv (항목 5, 6)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/ (신규)",
+    "Doc/vm_multi_project/p9/patches/index.csv (신규)"
+  ],
+  "before_after": "없음 → 묶음별 diff(VibeManager, Harness, E2E, Docs, packs, 기타 도구, 설정). index.csv 에 diff 와 refs 행 대응을 적음",
+  "verify": "index.csv 에 연결되지 않은 refs 행 수 기대 0. 임시 복사본 git apply --check 전 묶음 통과",
+  "rollback": "patches 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103359_SELF"
+}

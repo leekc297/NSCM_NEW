@@ -4,7 +4,6 @@ import { MaterialByDivisionModal, MeasureSelectModal } from 'features/master/src
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { IcGridColumnSetup, IcMeasureSelect } from '@foundation/assets';
-import dayjs from '@foundation/dayjs';
 import type { HotkeyConfig, PageProps } from '@foundation/models';
 import { useQueryClient } from '@foundation/query-client';
 import {
@@ -19,13 +18,18 @@ import { useTabProcQuery } from '@shared/hooks';
 import { Checkbox } from '@shared/lges';
 import { useMessageStore, useSessionStore } from '@shared/stores';
 
+import {
+  checkPeriodAgainstPlanHorizon,
+  FALLBACK_MAX_PERIOD_DAYS,
+  PLAN_HORIZON_MSG,
+} from '../../components/planHorizon';
+
 import { ProductionPlanWaterfallForm } from './components/ProductionPlanWaterfallForm';
 import { ProductionPlanWaterfallGrid } from './components/ProductionPlanWaterfallGrid';
 import {
   ADMIN_SHEET_NAME,
   GAP_VERSION_NO_LENGTH,
   LBL,
-  MAX_PERIOD_DAYS,
   MENU_ID,
   MSG,
   SHEETS,
@@ -178,20 +182,7 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
       });
       return false;
     }
-    // 최대 조회기간(AS-IS DateUtil.Check_PeriodDate cs:142~144, G7): to >= from + 1년 + 7일 이면 차단.
-    //   무제한 기간 → 대형 pivot 부하 방지. 정수 YYYYMMDD 비교로 AS-IS 그대로 재현.
-    //   안내 인자는 AS-IS 하드코딩 그대로 '371'(=364+7, days 접미 없음 — AS-IS "...From Date + 371." 파리티).
-    const maxToExclusive = dayjs(fromDigits, 'YYYYMMDD').add(1, 'year').add(7, 'day');
-    if (maxToExclusive.isValid() && Number(toDigits) >= Number(maxToExclusive.format('YYYYMMDD'))) {
-      void setAlert({
-        type: 'alert',
-        content: t(MSG.PERIOD_MAX, '_Maximum Period is From Date + {0}.').replace(
-          '{0}',
-          String(MAX_PERIOD_DAYS)
-        ),
-      });
-      return false;
-    }
+    // 최대 조회기간은 handleSearch 의 checkPeriodLimit(비동기, 계획 구간 조회)에서 판정한다.
     // Gap 체크 시 version 정확히 2건(version_no 길이 27) — design 02 §4e MSG01368.
     if (sc.chkGap) {
       const versionNo = sc.versionNos.join(',');
@@ -206,9 +197,46 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
     return true;
   };
 
-  const handleSearch = () => {
+  // 최대 조회기간 = 선택 버전의 계획 구간 끝(HORIZON_END_DATE) — 2026-12-03 사용자 결정으로 AS-IS 371일
+  //   고정 상한(DateUtil.Check_PeriodDate)을 대체했다. 초과 시 Production Plan Line 과 같게 MSG00402 안내 +
+  //   종료일을 구간 끝으로 보정하고 이번 조회는 멈춘다. 계획 구간을 못 찾으면 기존 371일 상한(MSG01187)으로 폴백.
+  //   Gap 모드(버전 2건)는 두 버전 중 더 긴 구간을 쓴다.
+  const checkPeriodLimit = async (): Promise<boolean> => {
+    const result = await checkPeriodAgainstPlanHorizon({
+      divisionId: sc.divisionId,
+      versionNos: sc.versionNos,
+      fromYyyymmdd: sc.fromYyyymmdd,
+      toYyyymmdd: sc.toYyyymmdd,
+    });
+    if (result.kind === 'overHorizon') {
+      setSearchParams({ toYyyymmdd: result.horizon.horizonEnd });
+      void setAlert({
+        type: 'alert',
+        content: t(PLAN_HORIZON_MSG, {
+          defaultValue: '_You can search plans within the SCP section\n(~planning week + {0} weeks = {1})',
+        })
+          .replace('{0}', result.horizon.diffWeek)
+          .replace('{1}', result.horizon.horizonEnd),
+      });
+      return false;
+    }
+    if (result.kind === 'overFallback') {
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.PERIOD_MAX, '_Maximum Period is From Date + {0}.').replace(
+          '{0}',
+          String(FALLBACK_MAX_PERIOD_DAYS)
+        ),
+      });
+      return false;
+    }
+    return true;
+  };
+
+  const handleSearch = async () => {
     if (noDivisionAuth) return; // 권한 Division 0건 = 조회 미발사(design 01 L1, G6)
     if (!validateSearch()) return;
+    if (!(await checkPeriodLimit())) return;
     setFilters({ userId: session.userId });
     void fetchStaticColumns();
   };
@@ -274,7 +302,7 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
   //   (근거 __asis-mapping__.md — self-check §3 예외 조항). search 는 무해하므로 항상 허용.
   const hotkeyConfig: HotkeyConfig = {
     // 조회는 무해하므로 허용하되, 권한 Division 0건이면 차단(design 01 L1, G6 — 자매 inventory-trend 선례).
-    search: noDivisionAuth ? false : handleSearch,
+    search: noDivisionAuth ? false : () => void handleSearch(),
     insert: false,
     delete: false,
     save: false,
@@ -292,7 +320,7 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
       />
       {openSearchArea && (
         <ProductionPlanWaterfallForm
-          onSearch={handleSearch}
+          onSearch={() => void handleSearch()}
           onModelSearch={() => setOpenModel(true)}
           onNickNameSearch={() => setOpenNickNamePopup(true)}
         />
@@ -335,6 +363,12 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
 
       <div className={styles.gridWrapper}>
         <ProductionPlanWaterfallGrid
+          columnWidthAutoSave={{
+            menuId: MENU_ID,
+            sheetName: titleSetSheet,
+            columnType: 'C',
+            divisionId: sc.divisionId,
+          }}
           gridRef={gridRef}
           gridFilterRef={gridFilterRef}
           data={visibleData}

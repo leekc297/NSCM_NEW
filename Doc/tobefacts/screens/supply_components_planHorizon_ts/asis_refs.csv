@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","screen_ids","sp_names","cs_lines","tables","comment"
+"supply/components/planHorizon.ts","","features/supply/src/components/planHorizon.ts","4","SCP0016","","","SCM_MST_PLAN","Waterfall 3화면(SCP0016/17/18) 조회 기간 상한 = 선택 버전의 계획 구간 끝(SCM_MST_PLAN.HORIZON_END_DATE)."

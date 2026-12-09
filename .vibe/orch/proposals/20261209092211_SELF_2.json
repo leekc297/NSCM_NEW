@@ -1,0 +1,135 @@
+{
+  "id": "20261209092211_SELF_2",
+  "at": "2026-12-09T09:22:11+09:00",
+  "ms": 1796775731808,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 게이트 n n 다시 측정 judge.py 변경 뒤",
+  "title": "NSCM 게이트 1~6 다시 측정(judge.py 변경 뒤)",
+  "evidence": "judge.py 는 NSCM CheckList 판정에도 쓰임(judge.py:2647-2652, 3362 nscm-fe 경로). REPORT.md:36 '게이트 1~6 은 judge.py 가 P12 changed_files 에 들어가므로 다시 측정'",
+  "targets": [
+    "Doc/vm_multi_project/p12/gate1_run_all.txt",
+    "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p12/gate3_paths.json",
+    "Doc/vm_multi_project/p12/gate4_factpack.json",
+    "Doc/vm_multi_project/p12/gate5_ledger.json",
+    "Doc/vm_multi_project/p12/gate6_assets.json"
+  ],
+  "before_after": "전: 08:52:30~08:56:47 측정. 게이트 1 FAIL 4는 (가), 게이트 3 P12 원인 차이 0, 게이트 4, 5, 6 pass true. 후: %TEMP%\\p12_gates\\run_p12.py 포그라운드 재측정",
+  "verify": "게이트 4, 5 의 P12 원인 차이 반영 전 0 → 반영 뒤 0 유지. 게이트 1 실패 중 P12 changed_files 파일 반영 전 0 → 반영 뒤 0 유지",
+  "rollback": "gate*.bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T09:35:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T09:36:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0935"
+    },
+    {
+      "at": "2026-12-09T09:36:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T09:43:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T09:43:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(08:52:31~08:56:47) → 반영 뒤(09:40:30~09:43:05, r3 러너): 게이트 1 264/268 FAIL 4, P12 변경 파일 안 실패 0 → 같음. 게이트 2 pass True, P12 원인 0 → 같음. 게이트 3 pass False, P12 원인 0 → 같음. 게이트 4 pass True, P12 원인 0 → 같음. 게이트 5 pass True, P12 원인 0 → 같음. 게이트 6 pass True, 해석기 불일치 0, 의도한 P12 원인 2, 미분류 0 → 같음. judge.py 마지막 수 · 변경 14개 파일 · 대상 목록 밖 변경 8개: Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/Harness/harness.json, tools/VibeManager/orch-batch.js",
+      "log": ".vibe\\logs\\2026-12-09T09-36-42_20261209092211SELF2_claude_orch.log",
+      "sec": 406,
+      "costUsd": 1.0074254000000002,
+      "files": [
+        "Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/harness.json",
+        "tools/VibeManager/orch-batch.js",
+        "Doc/vm_multi_project/p12/gate1_run_all.txt",
+        "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p12/gate3_paths.json",
+        "Doc/vm_multi_project/p12/gate4_factpack.json",
+        "Doc/vm_multi_project/p12/gate5_ledger.json",
+        "Doc/vm_multi_project/p12/gate6_assets.json",
+        "tools/VibeManager/scripts/role_batch_park.js",
+        "tools/VibeManager/test/t_orch_batch_rolepark.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T09:44:52+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796776497071,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796776601411,
+  "aiEndMs": 1796777008488,
+  "verifyJudge": {
+    "at": "2026-12-09T09:43:31+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0935",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796777011198,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/p12_gates_r3/run_p12.py 09:40:30~09:43:05 종료 코드 0. gate4_factpack.json p12_cause_diff 0 → 0, pass True. gate5_ledger.json p12_cause_diff 0 → 0, pass True(SCP0005 1357행, DMF0042 2685행, SSP0014 1068행 두 번 실행 차이 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "gate1_run_all.txt 09:40:30~09:41:51: 264/268 FAIL 4. 실패 4건 분류(124건 기준) P12 변경 파일 안 0 → 0, 밖 4 → 4. 4건 모두 반영 전부터 있던 실패"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/gate1_run_all.txt",
+      "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p12/gate3_paths.json",
+      "Doc/vm_multi_project/p12/gate4_factpack.json",
+      "Doc/vm_multi_project/p12/gate5_ledger.json",
+      "Doc/vm_multi_project/p12/gate6_assets.json"
+    ],
+    "verify_result": "반영 전(08:52:31~08:56:47) → 반영 뒤(09:40:30~09:43:05, r3 러너): 게이트 1 264/268 FAIL 4, P12 변경 파일 안 실패 0 → 같음. 게이트 2 pass True, P12 원인 0 → 같음. 게이트 3 pass False, P12 원인 0 → 같음. 게이트 4 pass True, P12 원인 0 → 같음. 게이트 5 pass True, P12 원인 0 → 같음. 게이트 6 pass True, 해석기 불일치 0, 의도한 P12 원인 2, 미분류 0 → 같음. judge.py 마지막 수정 09:32:11 로 측정 시작 전. 값 확인 = python %TEMP%/p12_gates/gate_vals.py",
+    "note": "개선안의 %TEMP%/p12_gates/run_p12.py 로 09:37:29~09:40:00 에 먼저 쟀으나 이 러너는 옛 판(변경 파일 112건, 출처 대조 없음)이라 게이트 3 이 'P12 원인 확인 필요' 4건으로 나옴. 반영 전 값을 만든 08:52 측정은 %TEMP%/p12_gates_r3/run_p12.py(124건, judge.py 포함, 출처 파일 대조)를 썼으므로 같은 방법인 r3 로 다시 재고 그 결과로 6개 파일을 덮음. 되돌리기 = gate*.bak_20261209_self0935 복원. 다른 안이 고치는 flow_test.json, scale_compare.json, scale_diff_check.json 은 건드리지 않음"
+  },
+  "snap": "prop_20261209092211_SELF_2",
+  "earlyClosed": "2026-12-09T09:43:31+09:00"
+}

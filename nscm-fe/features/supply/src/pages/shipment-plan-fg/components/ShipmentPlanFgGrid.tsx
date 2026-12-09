@@ -1,14 +1,15 @@
+import { Globalize } from '@mescius/wijmo';
 import { AllowMerging, CellType, type FlexGrid as FlexGridType } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { type MutableRefObject, useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { type EditTracker, paintNegativeText, toGridNumber } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 import { useMessageStore } from '@shared/stores';
 
 import { MAIN_COLUMNS, DIVISION_40_ONLY_COLUMNS, DIVISION_EE_ONLY_COLUMNS, FREEZE_ANCHOR_COLUMN } from '../shipment-plan-fg.columns';
-import { BUCKET_TYPE, MEASURE, MSG, QTY_MAX, WEEKEND_HEADER_COLOR } from '../shipment-plan-fg.constants';
+import { BUCKET_TYPE, ENERGY_MEASURES, MEASURE, MSG, QTY_MAX, WEEKEND_HEADER_COLOR } from '../shipment-plan-fg.constants';
 import type { FixInfoRow, MainColumnMeta, MainRow, PlanStatusRow } from '../shipment-plan-fg.types';
 import { buildColumns } from '../utils/shipment-plan-fg.buildColumns';
 import { computeDrillToggles } from '../utils/shipment-plan-fg.drilldown';
@@ -47,6 +48,8 @@ interface Props {
   planSeq: string;
   onFocus: () => void;
   onBodCellClick?: (row: MainRow) => void; // BOD Master 팝업 열기(TRANSPORT_MODE/FROM_SITE_NAME 셀 클릭)
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 const HEADER_TOTAL_HEIGHT = 48;
@@ -76,6 +79,7 @@ export const ShipmentPlanFgGrid = ({
   planSeq,
   onFocus,
   onBodCellClick,
+  columnWidthAutoSave,
 }: Props) => {
   const { t } = useTranslation();
   const setToast = useMessageStore.getState().setToast;
@@ -184,10 +188,12 @@ export const ShipmentPlanFgGrid = ({
       allowMerging: false,
       allowSorting: false,
       visible: l.visible,
-      // 소수자리(design 03 §2.2): SHIP_PLAN_ENERGY/_AMEND_ENERGY 행 3자리, 나머지 2자리 —
-      //   Wijmo 컬럼 format 은 컬럼 단위라 행(MEASURE)별 전환이 안 된다. 선택 3자리 포맷
-      //   '#,##0.###' 하나로 양쪽을 수용(트레일링 0 은 자동 생략되어 2자리 값도 그대로 표시).
-      format: '#,##0.###',
+      // 소수자리 — AS-IS SetSpreadColumn(.cs:4085~4155) 1:1: 기간셀 기본은 소수점 없음(FarPoint
+      //   NumberCellType 기본 DecimalPlaces=0, 정수). ENERGY 계열(SHIP_PLAN_ENERGY/_AMEND_ENERGY) 행만
+      //   DecimalPlaces=3 — 그 행은 읽기전용이라 컬럼 포맷을 정수로 둬도 편집 손실이 없고, 소수 3자리는
+      //   아래 formatItem 에서 행(MEASURE)별로 표시한다(Wijmo 컬럼 format 은 행별 전환 불가). 종전엔 전
+      //   컬럼에 '#,##0.###' 를 써서 비-ENERGY measure 에도 소수가 노출됐다(AS-IS 와 상이, 사용자 신고 2026-12-03).
+      format: '#,##0',
     });
     const largeMap = new Map<string, LargeBucket>();
     dynColMetas.forEach(m => {
@@ -362,6 +368,21 @@ export const ShipmentPlanFgGrid = ({
       //   떨어져 제외되고, 양수면 색을 원복한다(Wijmo 셀 DOM 재사용 색 누수 방지 — 공용 헬퍼 규약).
       if (e.panel?.cellType === CellType.Cell && dataItem) {
         paintNegativeText(e.cell, toGridNumber(dataItem[binding]));
+        // 기간셀 소수자리 — AS-IS SetSpreadColumn/SetCellType(.cs:4085~4155) 1:1을 행(MEASURE)별로 재현.
+        //   ENERGY 계열(SHIP_PLAN_ENERGY/_AMEND_ENERGY)=소수 3자리, 그 외 measure=정수(소수점 없음).
+        //   주의(2026-12-03 실측): 서버 pivot 값은 NUMBER(15,2)라 1499999.99 같은 소수를 가지는데,
+        //   Wijmo Globalize.format(n,'#,##0') 은 **소수부를 반올림/절삭하지 않고 그대로 붙인다**(컬럼 포맷도
+        //   동일). 그래서 비-ENERGY 는 Math.round 로 먼저 정수화한 뒤 포맷해야 소수가 사라진다. 값이 문자열로
+        //   와도 toGridNumber 가 콤마 제거+숫자화한다. 빈 셀은 미변경(AS-IS CheckDataEmpty).
+        if (kind) {
+          const raw = dataItem[binding];
+          if (raw !== null && raw !== undefined && raw !== '') {
+            const n = toGridNumber(raw);
+            e.cell.textContent = ENERGY_MEASURES.has(s(dataItem.MEASURE))
+              ? Globalize.format(Math.round(n * 1000) / 1000, '#,##0.000')
+              : Globalize.format(Math.round(n), '#,##0');
+          }
+        }
       }
       if (!dataItem || s(dataItem.MEASURE) !== MEASURE.SHIP_PLAN_AMEND || !kind) return;
       if ((kind === 'D' || (kind === 'W' && bucketType === BUCKET_TYPE.WEEKLY)) && isCellFixed(fixedCells, dataItem, binding)) {
@@ -527,6 +548,7 @@ export const ShipmentPlanFgGrid = ({
 
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       editTrackerRef={editTrackerRef}

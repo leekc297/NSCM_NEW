@@ -9,6 +9,8 @@
 //   컴포넌트 기능표 기본값은 일반 지식 초안. 팩 프로브로 확인하지 않아 confirmed=false(미확인). opts.catalog 로 CORE/catalog/components.json 내용을 넘기면 그 값을 씀
 //   사용: node vm-tobe-propose.js --selftest
 'use strict';
+const fs = require('fs');
+const path = require('path');
 
 // 필요 기능 id → 이름(3.11.7 표의 기능)
 const FEATURES = {
@@ -18,6 +20,7 @@ const FEATURES = {
   'terminal': '현장 단말 입력(터치, 스캐너)', 'mobile': '모바일 화면', 'label': '라벨·바코드 출력', 'report': '보고서 출력',
   'approval': '결재', 'multiCurrency': '다통화', 'i18n': '다국어', 'form': '폼 중심 입력', 'masking': '개인정보 마스킹',
   'esign': '전자서명', 'audit': '감사 이력', 'attach': '첨부', 'periodCompare': '기간 비교', 'batch': '계산 배치',
+  'grid.basic': '조회 그리드',
 };
 
 // 업무 유형별 필요 기능 초안(3.11.7-4 표). 전부 필수로 시작, 마법사에서 넣거나 빼고 필수·선택을 바꿈
@@ -57,7 +60,8 @@ const CATALOG = [
   { id: 'uppy', kind: 'file', paid: false, pack: false, features: ['attach'] },
   { id: 'javers', kind: 'audit', paid: false, pack: false, features: ['audit'] },
   { id: 'dinero.js', kind: 'money', paid: false, pack: false, features: ['multiCurrency'] },
-].map(c => Object.assign({ confirmed: false }, c));
+].map(c => Object.assign({ confirmed: false }, c, c.kind === 'grid' && !c.features.includes('grid.basic') ? { features: ['grid.basic'].concat(c.features) } : {}));
+// 2026-12-09 20261208230514_SELF: 그리드 컴포넌트는 도메인 팩 ref 'grid'(조회 그리드 기본)를 채움 → grid.basic
 
 // 검증된 팩 조합(3.11.3 원천 1). 게이트 통과한 팩 묶음
 const PACK_STACKS = [
@@ -75,7 +79,49 @@ const SRC_ORDER = { pack: 0, project: 1, variant: 2, ai: 3 };
 const normNeeds = (needs) => (needs || []).map(n => typeof n === 'string' ? { id: n, required: true } : { id: n.id, required: n.required !== false })
   .filter(n => n.id).map(n => Object.assign(n, { label: FEATURES[n.id] || n.id }));
 
-function needsFor(domain) { return (DOMAIN_NEEDS[String(domain || '').toUpperCase()] || []).map(id => ({ id, required: true, label: FEATURES[id] || id })); }
+const constNeeds = (domain) => (DOMAIN_NEEDS[String(domain || '').toUpperCase()] || []).map(id => ({ id, required: true, label: FEATURES[id] || id }));
+
+// 2026-12-09 개선안 20261208230514_SELF: 필요 기능 원천 = 도메인 팩(결정 D27 '도메인 팩이 3.11.7 표 초안을 가짐')
+//   needsFor(domain) = 종전 상수(DOMAIN_NEEDS). 종전 호출, NSCM 형, SAMWON 형 결과 그대로
+//   needsFor(domain, { scale, tenancy, modules, packsDir }) = <packsDir>/<domain 소문자>/needs.json 의 required, optional 을 읽음
+//     scale(S, M, L, E) 보다 min_grade 가 높은 행은 뺌. 행에 module(s), tenancy 칸이 있으면 opts 값과 겹치는 행만 남김. 칸이 없는 행은 남김
+//     ref 는 기능표 id 로 바꿈(PACK_REF). 기능표에 없는 ref 는 그대로 두어 '직접 개발'로 표시됨. 같은 id 는 먼저 나온 행(필수 먼저)만
+//     required_app, optional_app(업무 로직)은 컴포넌트 기능이 아니라 넣지 않음
+//     팩 폴더나 needs.json 이 없거나 읽지 못하면 종전 상수
+const GRADES = ['S', 'M', 'L', 'E'];
+const PACK_REF = { fieldDevice: 'terminal', print: 'label', schedule: 'gantt', grid: 'grid.basic', 'grid.virtualRows': 'grid.virtual', 'grid.bulkEditPaste': 'grid.bulkEdit',
+  'grid.pivot': 'pivot', 'grid.groupSubtotal': 'grid.group', 'grid.excelIO': 'excel.io', 'grid.frozen': 'grid.freeze', 'grid.mergeCells': 'grid.merge' };
+const PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain');
+function readPackNeeds(domain, packsDir) {
+  const f = path.join(packsDir || PACKS_DIR, String(domain || '').toLowerCase(), 'needs.json');
+  try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; }
+}
+function needsFor(domain, opts) {
+  if (opts == null || typeof opts !== 'object') return constNeeds(domain);
+  const j = readPackNeeds(domain, opts.packsDir);
+  if (!j || (!Array.isArray(j.required) && !Array.isArray(j.optional))) return constNeeds(domain);
+  const g = GRADES.indexOf(String(opts.scale || '').toUpperCase());
+  const mods = Array.isArray(opts.modules) && opts.modules.length ? new Set(opts.modules.map(String)) : null;
+  const list = (v) => (Array.isArray(v) ? v : (v == null || v === '' ? [] : [v])).map(String);
+  const keep = (r) => {
+    if (g >= 0 && r.min_grade && GRADES.indexOf(String(r.min_grade).toUpperCase()) > g) return false;
+    const rm = list(r.modules != null ? r.modules : r.module);
+    if (mods && rm.length && !rm.some(m => mods.has(m))) return false;
+    const rt = list(r.tenancy);
+    if (opts.tenancy && rt.length && !rt.includes(String(opts.tenancy))) return false;
+    return true;
+  };
+  const out = []; const seen = new Set();
+  for (const [rows, required] of [[j.required, true], [j.optional, false]]) {
+    for (const r of rows || []) {
+      if (!r || !r.ref || !keep(r)) continue;
+      const id = PACK_REF[r.ref] || r.ref;
+      if (seen.has(id)) continue; seen.add(id);
+      out.push({ id, required, label: FEATURES[id] || r.label || id, ref: r.ref, minGrade: r.min_grade || '', source: 'pack' });
+    }
+  }
+  return out;
+}
 
 // 맞지 않는 조합 경고. 확정은 막지 않음
 function check(items) {
@@ -254,8 +300,6 @@ async function aiFill(emptyItems, opts) {
 //   choice = { plan(propose 안 또는 id), items(항목 조정 뒤 값), src({키: 'analysis'|'proposal'|'manual'}), plans(propose 안 3개), needs, by, at, why({키: 근거}) }
 //   만드는 것: vibe/project.json tobe, vibe/tobe_stack.json, vibe/rules/tobe_rule_registry.csv 초안, 계층 미리보기(layout) 폴더 틀
 //   있는 파일은 덮지 않음. 내용이 같으면 same, 다르면 diffs 에 차이만 적음. opts.dryRun = 쓰지 않고 결과만
-const fs = require('fs');
-const path = require('path');
 // TO-BE RULE 등록부 헤더(tools/Harness/rules/tobe_rule_registry.csv 와 같은 14열)
 const REG_HEADER = ['rule_id', 'kind', 'scope', 'detect_rules', 'title', 'requirement', 'phase', 'enforcers', 'declared_harness', 'origin', 'decided_at', 'status', 'source', 'integrity'];
 const SRC_LABEL = { analysis: '분석', proposal: '제안 선택', manual: '직접 입력' };
@@ -413,7 +457,7 @@ function commit(root, choice, opts) {
   return res;
 }
 
-module.exports = { propose, check, needsFor, needsFromSpec, aiFill, commit, layout, FEATURES, DOMAIN_NEEDS, CATALOG, PACK_STACKS, KEYS, REG_HEADER, PATTERNS };
+module.exports = { propose, check, needsFor, needsFromSpec, aiFill, commit, layout, FEATURES, DOMAIN_NEEDS, CATALOG, PACK_STACKS, KEYS, REG_HEADER, PATTERNS, PACK_REF, GRADES, PACKS_DIR };
 
 if (require.main === module && process.argv.includes('--selftest')) {
   const r = propose({ needs: needsFor('SCM'), scale: 'L', tenancy: 'single' });

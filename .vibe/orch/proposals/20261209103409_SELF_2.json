@@ -1,0 +1,27 @@
+{
+  "id": "20261209103409_SELF_2",
+  "at": "2026-12-09T10:34:09+09:00",
+  "ms": 1796780049944,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 이동과 패치 적용",
+  "title": "리허설 이동과 패치 적용",
+  "evidence": "항목 3, 9, 10",
+  "targets": [
+    "Doc/vm_multi_project/p9/rehearsal_move.json (신규)"
+  ],
+  "before_after": "없음 → 사본에서 p9_move.py 실행. 옮긴 파일 수, 패치 적용 결과, 실패 행",
+  "verify": "옮긴 파일 수 = move_list 행 수. 패치 실패 0",
+  "rollback": "사본 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103409_SELF"
+}

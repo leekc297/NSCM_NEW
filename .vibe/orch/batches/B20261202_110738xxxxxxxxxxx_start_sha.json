@@ -1,0 +1,561 @@
+{
+ "id": "B20261202_110738xxxxxxxxxxx",
+ "at": "2026-12-08 23:07:02",
+ "targets": 92,
+ "n": 92,
+ "cut": false,
+ "rows": [
+  {
+   "path": "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "exists": true,
+   "bytes": 127680,
+   "sha256": "d5a81fd562823aeb242eba49f3dd544724614df0753dc5899fc2feb09836d210"
+  },
+  {
+   "path": "tools/packs/contract_v1.json",
+   "exists": true,
+   "bytes": 9034,
+   "sha256": "d5d45b9aa538a3e5876fef785d2ede914e6963be207de266ea21379dda43cb43"
+  },
+  {
+   "path": "tools/packs/selftest_all.js",
+   "exists": true,
+   "bytes": 11832,
+   "sha256": "a9d1134a445435214eb7a84755d986c759b38f939172fc22f4f8e3d5d533ecee"
+  },
+  {
+   "path": "tools/catalog/scale_profiles.json",
+   "exists": true,
+   "bytes": 5545,
+   "sha256": "341086d187302a2cadb7520b4bd171a60652bb9358fe11db08b753a8b9fcaa5b"
+  },
+  {
+   "path": "tools/catalog/components.json",
+   "exists": true,
+   "bytes": 20091,
+   "sha256": "cfb2b29659e9240fd3c91fb7bc60b965f3638f16f6d57704c6053cc19b76273a"
+  },
+  {
+   "path": "tools/catalog/business_needs.json",
+   "exists": true,
+   "bytes": 11465,
+   "sha256": "872cb75c625c5bf4421c00b0cd7f3312b0adcc669d143a831a43faebcbae3c45"
+  },
+  {
+   "path": "tools/VibeManager/vm-tobe-propose.js",
+   "exists": true,
+   "bytes": 36471,
+   "sha256": "3c30cd44e2ffb3aafdfb957d91416173fc5002245470d9826e46a712794a44dc"
+  },
+  {
+   "path": "tools/VibeManager/test/t_tobe_propose.js",
+   "exists": true,
+   "bytes": 12038,
+   "sha256": "ed9b6134018b65d82beea6b1a95353a2ee3feeba2620ede40d815003e126d79a"
+  },
+  {
+   "path": "tools/VibeManager/test/t_tobe_propose_spec.js",
+   "exists": true,
+   "bytes": 5494,
+   "sha256": "4b51188dd81df9e866978ea096fcc06b41ff80fd6e2caf4332d47807635c348e"
+  },
+  {
+   "path": "tools/VibeManager/vm-wizard-model.js",
+   "exists": true,
+   "bytes": 20272,
+   "sha256": "e09a8753ddca7ac6a100bd986de18d5649d6e9fdd86d42f6df60c37c5e63f804"
+  },
+  {
+   "path": "tools/VibeManager/vm-wizard-panel.js",
+   "exists": true,
+   "bytes": 58430,
+   "sha256": "c0a590c37bdbe04b913bab57c440d8ce8662f9d1834c54ad6167b16252458985"
+  },
+  {
+   "path": "tools/VibeManager/vm-project-create.js",
+   "exists": true,
+   "bytes": 26204,
+   "sha256": "102ee01c57532eff268f5860e5acf78f63de0404c4863801decac8df087ea81c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wizard_model.js",
+   "exists": true,
+   "bytes": 12340,
+   "sha256": "1cbb2412b474962a96f3efe6143a1287d2ded95f2c68f8ec5038f5905bb43312"
+  },
+  {
+   "path": "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "exists": true,
+   "bytes": 7721,
+   "sha256": "0d2cc445c50f38fc5a2eb3673f5d6888015ac69ca389be18923776bcbea3a31b"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wizard_panel.js",
+   "exists": true,
+   "bytes": 34485,
+   "sha256": "8ce48acf264fc1218e45e01e8b43fb55ef7b2a3713c34f4e8570417af2d32c86"
+  },
+  {
+   "path": "tools/VibeManager/quick.json",
+   "exists": true,
+   "bytes": 209648,
+   "sha256": "f6fdab3cf1cabec77e3233e7229459503e9fabea233025af6411510248cefd07"
+  },
+  {
+   "path": "tools/VibeManager/steps.json",
+   "exists": true,
+   "bytes": 135962,
+   "sha256": "52c3e08d22f8e0f4d781c12c6795dd520c177a4f78fa74d20887b87f5a7d1c71"
+  },
+  {
+   "path": "tools/Harness/gen.js",
+   "exists": true,
+   "bytes": 35087,
+   "sha256": "e7a6952b3ab0235ce2e6c34696c6b26f9e1a76a096af3d7b1c32ae28ce9595aa"
+  },
+  {
+   "path": "tools/Harness/templates.js",
+   "exists": true,
+   "bytes": 71197,
+   "sha256": "66ea1794b33b43baef081d28bdb2187710d9eaad2467fb8d9ed91eb121e5dad2"
+  },
+  {
+   "path": "tools/Harness/verify/judge.py",
+   "exists": true,
+   "bytes": 386716,
+   "sha256": "724cbe7784fb977a876c617d1ccc8e08508e679d2c382b09da0678cb3a67e42d"
+  },
+  {
+   "path": "tools/Harness/verify/make_verify_docs.py",
+   "exists": true,
+   "bytes": 108080,
+   "sha256": "0c5dbd86021cab20b23c2c0986ccef39a9aa5a0b286f28ec787e13b432cd5e2c"
+  },
+  {
+   "path": "tools/Harness/rules/vmo_work_areas.csv",
+   "exists": true,
+   "bytes": 9487,
+   "sha256": "6f3c8d664aa0c5c27bfb58bc3f2d61ad2120d7c0ad09341ee94498db235c9ecc"
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/gen/spec_project.py",
+   "exists": true,
+   "bytes": 26505,
+   "sha256": "fe8477f9862d33d16fc78c03e7b3eb917e987c574d40ecab47fccfbe04449def"
+  },
+  {
+   "path": "tools/packs/specpack_v1.json",
+   "exists": true,
+   "bytes": 9907,
+   "sha256": "a509c93ac0046268e9969ca1d8435a49ae2763dd5e008363783790b39616e500"
+  },
+  {
+   "path": "vibe/project.json",
+   "exists": true,
+   "bytes": 1791,
+   "sha256": "8fa6620369d72098de6a04314068ddfe802d77bfa22a314ccc1f0ed61e707273"
+  },
+  {
+   "path": ".git/config",
+   "exists": true,
+   "bytes": 504,
+   "sha256": "e64ab13d06398481c08c9cb0b22cd1291657a8fa413dc6edd0e562eded5f6dca"
+  },
+  {
+   "path": "tools/packs/domainpack_v1.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/_lib/domain_check.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/profile.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_gen_profile.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/modules.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/entities.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/rules/state_transitions.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/rules/validations.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/processes.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/ui_patterns",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/needs.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/bundles.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/industry",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/glossary.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/mes/seed",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/modules.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/entities.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/processes.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/rules",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/ui_patterns",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/needs.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/bundles.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/industry",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/glossary.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/scm/seed",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/domain/_lib/forbid_project_values.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/smartmes_concepts.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/copy_check.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/copy_check.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g1_interview.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_gen_flow.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g2_scope.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g3_model.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g3b_tobe.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g4_db.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_gen_db.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g4_auth.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/ddl_check.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/ddl_compile.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g5_api.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g6_spec.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g7_build.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g8_test.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/g9_fix.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/flow.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/generative/scale_diff.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_gen_scale_diff.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/prompts/vmo_work_genflow.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/flow_test.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/flow_test.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/scale_compare.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/scale_compare.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/scale_diff_check.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/changed_outside.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/git_same.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/gate1_run_all.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/gate3_paths.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/gate4_factpack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/gate5_ledger.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/gate6_assets.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/REPORT.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/_doc_style",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p12/GATE_PASS",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

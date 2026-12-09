@@ -1,0 +1,20 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-09T10:42:38+09:00",
+  "end": null,
+  "exit": null,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "BATCH JOB에서 VM 멀티 프로젝트 P9 VibeCore 분리  프로젝트 진행 중 상세 완료 후 게이트에서 다시 상세 목록을 생성해서 작업하고 완료 후 게이트에서 상세 목록을 생성해서 작업하는 걸 반복하고 있습니다. 이부분이 맞는 작업이면 아무 문제 없습니다. 혹시. 오류로 반복 작업을 하고 있는 것이면 찾아서 보완 조치 해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-09T10-42-38_claude_wb1.log"
+  ]
+}

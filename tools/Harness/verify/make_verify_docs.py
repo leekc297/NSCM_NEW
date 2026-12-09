@@ -59,6 +59,8 @@ OLD_CHECKLIST_DIRS = [_abs(d) for d in (_HP.get('legacyChecklistDirs') or []) if
 LEGACY_DIR = P('Doc', '화면분석서')            # 2026-10-28 이전 위치 — 사용자 의견 누적·번호 이어가기용으로만 읽는다
 DOC_KIND = {'CheckList': ('CheckList', '정합검증서'), 'ActionItemList': ('ActionItemList', '보완대상')}  # 2026-10-28 보완대상 → ActionItemList  # 종류 → (새 이름, 이전 이름)
 sys.path.insert(0, P('tools', 'Docs'))
+# 개선안 20261205181803_SELF: 이 파일 위치 기준 ../../Docs 를 먼저 둠(프로젝트 루트에 tools 가 없는 새 프로젝트)
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Docs')))
 import doc_archive  # noqa: E402
 
 LAYER_BY_RULE = {}

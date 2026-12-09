@@ -1,0 +1,222 @@
+{
+  "id": "20261208230530_SELF",
+  "at": "2026-12-08T23:05:30+09:00",
+  "ms": 1796738730693,
+  "source": "self",
+  "status": "applied",
+  "sig": "마법사 업무 분야 모듈 목록을 도메인 팩에서 읽음",
+  "title": "마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음",
+  "evidence": "tools/catalog/scale_profiles.json:43~49 modules values 빈 배열, valueSource '선택한 도메인 팩의 모듈 목록'. vm-wizard-panel.js:42 generative 입력. 대기 개선안 20261204212629_SELF 는 같은 파일의 설계 문서 신규 필요 기능 부분(일부만 같음)",
+  "targets": [
+    "tools/VibeManager/vm-wizard-model.js",
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_wizard_model.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "모듈 선택지 0 → 도메인 팩 modules.csv 의 모듈과 등급 기본 포함 표시. 업무 분야 목록에 팩 유무 표시",
+  "verify": "t_wizard_model.js MES 선택 때 모듈 선택지 반영 전 0 → 반영 뒤 modules.csv 행 수. 웹뷰 바꾸면 t_webview_syntax.js",
+  "rollback": "세 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:11:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:13:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0111"
+    },
+    {
+      "at": "2026-12-09T01:13:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 01:16:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T01:16:59+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_wizard_panel.js 실패: exit 1 · PASS 85 · FAIL 1 · FAIL 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28, grid.virtual,grid.multiHeader,grid.bulkEdit,grid.group,pivot,excel.io / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T01:18:32+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js, t_wizard_panel.js 1.9초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-09T01:18:32+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 5개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T01:18:32+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_wizard_panel.js 실패: exit 1 · PASS 85 · FAIL 1 · FAIL 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28, grid.virtual,grid.multiHeader,grid.bulkEdit,grid.group,pivot,excel.io / SOME FAIL · AI 편집만 되돌림(대상 파일 5개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T01-13-48_20261208230530SELF_claude_orch.log",
+      "sec": 184,
+      "costUsd": 1.6440574000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "Doc/vm_multi_project/p12/copy_check.json",
+        "Doc/vm_multi_project/p12/copy_check.py",
+        "Doc/vm_multi_project/p12/smartmes_concepts.md",
+        "tools/Harness/generative/g2_scope.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/_lib/forbid_project_values.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T01:18:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:20:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6728, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0119"
+    },
+    {
+      "at": "2026-12-09T01:20:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T01:20:44+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T16:18:32.554Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 5개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T01:20:54+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_wizard_panel.js 실패: exit 1 · PASS 85 · FAIL 1 · FAIL 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28, grid.virtual,grid.multiHeader,grid.bulkEdit,grid.group,pivot,excel.io / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T01:25:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6747, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-model.js, vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-09 01:25:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209012512_SELF"
+    },
+    {
+      "at": "2026-12-09T01:25:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 01:15:08 반영 전 → 01:16:11 반영 뒤. t_wizard_model exit 0 PASS 130 FAIL 0 → exit 0 PASS 136 FAIL 0. t_wizard_panel exit 1 PASS 81 FAIL 1 → exit 1 PASS 85 FAIL 1. 남은 FAIL 은 반영 전부터 있던 '4-0 필요 기능 = ... 업무 분야 SCM 6개 켬·필수 28' 1건으로, vm-tobe-propose.js 쪽 값이며 이번 변경과 관계없음. t_dblscroll_orbit exit 0 PASS · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-09T01-13-48_20261208230530SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T07:48:41+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-09T07:47:51+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796746729817,
+  "autoFp": "a6810afd65",
+  "applyStartMs": 1796746842982,
+  "aiEndMs": 1796746845043,
+  "verifyJudge": {
+    "at": "2026-12-09T01:20:48+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6747, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self0119",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-model.js",
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1796747112000,
+  "synced": [
+    "vm-wizard-model.js",
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_wizard_model.js: 반영 전 MES 모듈 POPUP 선택지 0(01:15:08 측정) → 반영 뒤 7. 'PASS MES 모듈 선택지 7 = modules.csv 모듈 7(행 28) MD,WO,PRD,QC,INV,EQP,MON', 'PASS MES 모듈 화면 합계 28 = modules.csv 행 28'. modules.csv 의 행은 화면 단위라서 선택지는 module_id 단위 7개로 만들었고, 행 수 28은 모듈별 화면 수 합계로 맞춤. t_wizard_model exit 0 PASS 136 FAIL 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node test/t_webview_syntax.js: 반영 전 exit 0 PASS 126 FAIL 0 → 반영 뒤 exit 0 PASS 126 FAIL 0. 웹뷰 스크립트는 고치지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-model.js",
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_model.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "2026-12-09 01:15:08 반영 전 → 01:16:11 반영 뒤. t_wizard_model exit 0 PASS 130 FAIL 0 → exit 0 PASS 136 FAIL 0. t_wizard_panel exit 1 PASS 81 FAIL 1 → exit 1 PASS 85 FAIL 1. 남은 FAIL 은 반영 전부터 있던 '4-0 필요 기능 = ... 업무 분야 SCM 6개 켬·필수 28' 1건으로, vm-tobe-propose.js 쪽 값이며 이번 변경과 관계없음. t_dblscroll_orbit exit 0 PASS 21 → 21. t_webview_syntax PASS 126 → 126. MES 모듈 POPUP 선택지 0 → 7, 업무 분야 POPUP 선택지 0 → 7(MES·SCM 도메인 팩 있음, 나머지 5개 없음). S 등급 기본 포함 미리 채움 'MD, WO, PRD, INV'. node --check 2개 파일 SYNTAX_OK. doc_style: 'vm-wizard-model.js | 문장 69 | 위반 0', 'vm-wizard-panel.js | 문장 61 | 위반 0'(반영 전 0, 0)",
+    "note": "업무 분야 값과 팩 폴더 대응 = 값 전체 소문자, 없으면 앞 영문 낱말 소문자(MES → mes, ERP(영업·구매·재고·회계) → erp 없음). 모듈 선택지 값 = module_id, 표시 = '이름 (ID)', 메모 = 화면 수와 고른 등급 기본 포함 여부(필수·선택·제외 수). 규모 등급이 있고 모듈 칸이 비었으면 POPUP 값을 그 등급 기본 포함 모듈로 미리 채움. t_dblscroll_orbit.js 는 검사 대상(마법사 웹뷰 HTML)이 바뀌지 않아 고치지 않음(21건 통과). vm-tobe-propose.js, g2_scope.js 는 읽거나 고치지 않음. 확인용 임시 스크립트(%TEMP%/wiz_check.js)는 지움.",
+    "followups": [
+      {
+        "title": "업무 분야를 바꾸면 고른 모듈 값을 비움",
+        "evidence": "vm-wizard-panel.js setField: key === 'domain' 이면 st.tobe 값만 지우고 st.input.modules 는 그대로 둠. MES 모듈(MD, WO 등)을 고른 뒤 SCM 으로 바꾸면 MES 모듈 ID 가 남음",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js",
+          "tools/VibeManager/test/t_wizard_panel.js"
+        ],
+        "before_after": "업무 분야 변경 뒤 모듈 값 유지 → 새 팩 모듈 목록에 없는 값은 빼고 안내 문구 표시",
+        "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: MES 모듈 MD 설정 → domain SCM 변경 → state.input.modules 에 MD 없음. 반영 전 미측정",
+        "rollback": "vm-wizard-panel.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230530_SELF",
+  "effectiveMs": 1796770071620,
+  "effectiveAt": "2026-12-09T07:47:51+09:00"
+}

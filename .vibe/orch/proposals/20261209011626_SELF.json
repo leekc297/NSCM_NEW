@@ -1,0 +1,30 @@
+{
+  "id": "20261209011626_SELF",
+  "at": "2026-12-09T01:16:26+09:00",
+  "ms": 1796746586030,
+  "source": "self",
+  "status": "pending",
+  "sig": "도메인 팩 scm mes 에 pack.json 없음",
+  "title": "도메인 팩 scm, mes 에 pack.json 없음",
+  "evidence": "domain_check.js tools/packs/domain/scm → errors ['pack.json 없음']. --selftest INFO '저장소 도메인 팩 0개(없음)'. listDomainPacks 는 pack.json 있는 폴더만 찾음(domain_check.js listDomainPacks)",
+  "targets": [
+    "tools/packs/domain/scm/pack.json",
+    "tools/packs/domain/mes/pack.json"
+  ],
+  "before_after": "pack.json 없음, --all 대상 0개 → axis domain, name domain-scm/domain-mes, provides domainPack 인 pack.json 추가, --all 대상 2개",
+  "verify": "node tools/packs/domain/_lib/domain_check.js --all: 지금 RESULT packs 0 → 기대 packs 2, 금지어 0건",
+  "rollback": "pack.json 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230510_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

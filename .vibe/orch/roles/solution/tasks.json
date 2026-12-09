@@ -1,0 +1,463 @@
+[
+ {
+  "id": "RT20261208_230950_solution_11",
+  "role": "solution",
+  "title": "BE 프레임워크 @Autowired 필드 주입 6파일",
+  "text": "필드 주입: BaseService.java:58 ncommondao, NCommonDAO.java:29 ndbconnection, LogInterceptor.java:43 ncommondao, SystemLogAspect.java:36 logInterceptor, WsdlCommonService.java:20 webServiceTemplate, WebServiceController.java:36 wsdlCommonService. 고칠 방향: 일반 클래스는 @RequiredArgsConstructor + private final 로 바꿈. BaseService 는 하위 ServiceImpl 전체가 상속하므로 생성자 주입 대신 setter 주입(@Autowired setNcommondao) 으로 바꿔 하위 클래스 생성자 변경 0건으로 맞춤. DB MODE 라 Doc/VMO_ROLES/solution/ 에 가이드로 작성. 끝난 기준: nscm-be/src/main 에서 필드 위 @Autowired 0건, ./gradlew build 통과\n\n[스스로 점검 solution · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:solution:solution:be:autowired-field",
+  "status": "fail",
+  "at": "2026-12-08 23:09:50",
+  "files": [
+   "Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md"
+  ],
+  "log": [
+   "2026-12-08 23:12:27 분류 small: 필드 주입 6건(BaseService.java:58, NCommonDAO.java:29, LogInterceptor.java:43, SystemLogAspect.java:36, WsdlCommonService.java:20, WebServiceController.java:36) 확인, 직접 선언한 생성자 0건, 상속·new 사용 0건, DB MODE 라 가이드 문서 1개만 작성해 한 번에 끝남",
+   "2026-12-08 23:14:17 실패"
+  ],
+  "startAt": "2026-12-08 23:12:07",
+  "worker": 1,
+  "updatedAt": "2026-12-08 23:14:17",
+  "cls": {
+   "size": "small",
+   "reason": "필드 주입 6건(BaseService.java:58, NCommonDAO.java:29, LogInterceptor.java:43, SystemLogAspect.java:36, WsdlCommonService.java:20, WebServiceController.java:36) 확인, 직접 선언한 생성자 0건, 상속·new 사용 0건, DB MODE 라 가이드 문서 1개만 작성해 한 번에 끝남",
+   "files": [
+    "Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md"
+   ],
+   "plan": [
+    "6파일 필드 선언부와 import 확인(Lombok 사용 여부)",
+    "파일마다 파일:라인, 변경 전, 변경 후, 이유, 검증법 작성(일반 5파일 = @RequiredArgsConstructor + private final, BaseService = @Autowired setNcommondao setter 주입)",
+    "SystemLogAspect·LogInterceptor 순환 참조 여부 확인 결과를 가이드에 기록",
+    "검증법에 nscm-be/src/main @Autowired 필드 위 0건 grep, ./gradlew build 명령 기재(DB MODE 라 빌드 미실행으로 표기)"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-08 23:14:17",
+  "sec": 130,
+  "result": "@Autowired 필드 주입 6파일 전환 가이드 작성(문장 규칙 위반 0, 순환 참조 없음은 코드 확인만). DB MODE라 소스 반영과 gradlew build는 미실행이고 끝 기준(필드 @Autowired 0건, 빌드 통과)은 담당자 반영 뒤 확인함",
+  "changed": [
+   "Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-12-27_roleRT20261208230950solution11x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_230950_solution_12",
+  "role": "solution",
+  "title": "BE System.out.println 잔존, Controller ResponseEntity 직접 반환",
+  "text": "DynamicQueryServiceImpl.java:60 System.out.println(\"111\") 디버그 출력 남음. WebServiceController.java:49 return ResponseEntity.ok(new BaseResponse(\"200\",\"SUCCESS\",resultXml)) 로 공용 응답 코드(0/success)와 다른 코드 200 을 돌려줌. 같은 파일 42-44행 호출 주소 http://xxx.com/service 하드코딩. 고칠 방향: 60행 삭제 또는 log.debug, 49행 successResponseEntity(resultXml), 주소는 application 설정 값으로 옮김. 끝난 기준: src/main 에 System.out 0건, Controller 의 ResponseEntity.ok 0건(FileController 이미지 바이트 응답 제외)\n\n[스스로 점검 solution · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:solution:solution:be:println-responseentity",
+  "status": "done",
+  "at": "2026-12-08 23:09:50",
+  "files": [
+   "nscm-be/src/main/java/com/lgcns/nscm/admin/dynamicquery/DynamicQueryServiceImpl.java",
+   "nscm-be/src/main/java/com/lgcns/nscm/admin/webservice/WebServiceController.java",
+   "nscm-be/src/main/java/com/lgcns/nscm/framework/aspect/SystemLogAspect.java",
+   "nscm-be/src/main/resources/application.yml",
+   "Doc/VMO_ROLES/solution/BE_SYSOUT_RESPONSEENTITY_GUIDE_20261208.md"
+  ],
+  "log": [
+   "2026-12-08 23:14:10 분류 small: BE 파일 4개(소스 3, 설정 1) 한 번에 처리, 화면·DB 순서·플랜 불필요, DB MODE 라 가이드 1개만 작성",
+   "2026-12-08 23:18:29 완료"
+  ],
+  "startAt": "2026-12-08 23:13:52",
+  "worker": 2,
+  "updatedAt": "2026-12-08 23:18:29",
+  "cls": {
+   "size": "small",
+   "reason": "BE 파일 4개(소스 3, 설정 1) 한 번에 처리, 화면·DB 순서·플랜 불필요, DB MODE 라 가이드 1개만 작성",
+   "files": [
+    "nscm-be/src/main/java/com/lgcns/nscm/admin/dynamicquery/DynamicQueryServiceImpl.java",
+    "nscm-be/src/main/java/com/lgcns/nscm/admin/webservice/WebServiceController.java",
+    "nscm-be/src/main/java/com/lgcns/nscm/framework/aspect/SystemLogAspect.java",
+    "nscm-be/src/main/resources/application.yml",
+    "Doc/VMO_ROLES/solution/BE_SYSOUT_RESPONSEENTITY_GUIDE_20261208.md"
+   ],
+   "plan": [
+    "DynamicQueryServiceImpl.java:60 System.out.println 삭제 또는 log.debug 로 바꾸는 가이드 작성",
+    "SystemLogAspect.java:64 주석 처리된 System.out 줄 삭제 가이드 작성",
+    "WebServiceController.java:49 successResponseEntity(resultXml) 로 바꾸고 BaseController 상속 확인하는 가이드 작성",
+    "WebServiceController.java:42 주소를 application 설정 키와 @Value 또는 설정 클래스 생성자 주입으로 옮기는 가이드 작성, 설정 파일별 키 추가 위치 표기",
+    "검증법 적기: src/main Grep System.out 0건, Controller 의 ResponseEntity.ok 0건(BaseController 헬퍼, FileController 제외), gradlew compileJava",
+    "BaseController 헬퍼를 제외 대상으로 두는 판단을 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md 에 적기"
+   ],
+   "need_skills": [
+    "application 설정 프로파일 파일 목록(application-*.yml) 미확인"
+   ]
+  },
+  "endAt": "2026-12-08 23:18:29",
+  "sec": 278,
+  "result": "DB MODE 라 소스는 고치지 않고 System.out 2건, WebServiceController 응답과 하드코딩 주소 보완 가이드 1개와 결정 N48 을 작성함. 반영과 컴파일은 개발 담당 몫",
+  "changed": [
+   "Doc/VMO_ROLES/solution/BE_SYSOUT_RESPONSEENTITY_GUIDE_20261208.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-14-10_roleRT20261208230950solution12x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_230950_solution_13",
+  "role": "solution",
+  "title": "FE shared, foundation 상대경로 import 13줄, inline style 31곳, as any 2곳",
+  "text": "상대경로 import: foundation axios.ts:13, sessionTimeZone.ts:1, shared ColumnLayoutList.tsx:5, DataGrid.tsx:92-94, ColumnLayoutModal.tsx:10,11,15,16,22, columnLayoutModal.utils.ts:3-4, useClearAppData.ts:5(테스트 파일 1줄 별도). inline style style={{: shared 14파일 31곳, 많은 곳 CascadeDropdown.tsx 10곳(265,277,286,292행 등), ColorPickerButton.tsx 4, PeriodRangePicker.tsx 4. as any: CustomDropdown.tsx:718, CustomDropdownMui.tsx:44. 고칠 방향: 패키지 alias import 로 바꿈, style 은 scss module 클래스로 옮김(동적 값은 CSS 변수), props 는 정확한 타입(Omit<AutocompleteProps,...>) 으로 좁힘. 끝난 기준: 세 패턴 Grep 결과 0건(vitest.config.ts 제외), fe-check.ps1 통과\n\n[스스로 점검 solution · 위험도 low]",
+  "from": "self",
+  "ref": "scan:solution:solution:fe:shared-relative-import-inline-style-any",
+  "status": "batch",
+  "at": "2026-12-08 23:09:50",
+  "files": [
+   "nscm-fe/packages/foundation/src/apis/axios.ts",
+   "nscm-fe/packages/foundation/src/utils/sessionTimeZone.ts",
+   "nscm-fe/packages/shared/src/components/molecules/columnLayoutList/ColumnLayoutList.tsx",
+   "nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+   "nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx",
+   "nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.ts",
+   "nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.test.ts",
+   "nscm-fe/packages/shared/src/hooks/useClearAppData.ts",
+   "nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/colorPickerButton/ColorPickerButton.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/columnSelectDualList/ColumnSelectDualList.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdown.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdownMui.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/customDropdown/components/CustomListbox.tsx",
+   "nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx",
+   "nscm-fe/packages/shared/src/components/organisms/column-button/components/ColumnGrids.tsx",
+   "nscm-fe/packages/shared/src/components/organisms/column-button/components/ControlButtonGroup.tsx",
+   "nscm-fe/packages/shared/src/components/organisms/olap-pivot-grid/OlapPivotGrid.tsx",
+   "nscm-fe/packages/shared/src/components/organisms/result-area/ResultArea.tsx",
+   "nscm-fe/packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+   "Doc/VMO_ROLES/solution/FE_SHARED_IMPORT_STYLE_ANY_GUIDE_20261208.md"
+  ],
+  "log": [
+   "2026-12-08 23:15:00 분류 batch: 상대경로 import 7파일 13줄, inline style 14파일 31곳, as any 2곳으로 고칠 파일이 21개라 5개를 넘고 scss module 신규와 alias 설정 확인이 필요함. DB MODE라 FE 직접 수정 없이 가이드만 씀",
+   "2026-12-08 23:15:00 BATCH JOB 요청 BQ20261208_231500"
+  ],
+  "startAt": "2026-12-08 23:14:17",
+  "worker": 2,
+  "updatedAt": "2026-12-08 23:15:00",
+  "cls": {
+   "size": "batch",
+   "reason": "상대경로 import 7파일 13줄, inline style 14파일 31곳, as any 2곳으로 고칠 파일이 21개라 5개를 넘고 scss module 신규와 alias 설정 확인이 필요함. DB MODE라 FE 직접 수정 없이 가이드만 씀",
+   "files": [
+    "nscm-fe/packages/foundation/src/apis/axios.ts",
+    "nscm-fe/packages/foundation/src/utils/sessionTimeZone.ts",
+    "nscm-fe/packages/shared/src/components/molecules/columnLayoutList/ColumnLayoutList.tsx",
+    "nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx",
+    "nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.ts",
+    "nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.test.ts",
+    "nscm-fe/packages/shared/src/hooks/useClearAppData.ts",
+    "nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/colorPickerButton/ColorPickerButton.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/columnSelectDualList/ColumnSelectDualList.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdown.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdownMui.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/customDropdown/components/CustomListbox.tsx",
+    "nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx",
+    "nscm-fe/packages/shared/src/components/organisms/column-button/components/ColumnGrids.tsx",
+    "nscm-fe/packages/shared/src/components/organisms/column-button/components/ControlButtonGroup.tsx",
+    "nscm-fe/packages/shared/src/components/organisms/olap-pivot-grid/OlapPivotGrid.tsx",
+    "nscm-fe/packages/shared/src/components/organisms/result-area/ResultArea.tsx",
+    "nscm-fe/packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "Doc/VMO_ROLES/solution/FE_SHARED_IMPORT_STYLE_ANY_GUIDE_20261208.md"
+   ],
+   "plan": [
+    "1. foundation, shared tsconfig paths와 vite alias에서 패키지 내부 alias 이름을 확인함. 미확인이며 alias가 없으면 범위 밖 필요로 적음",
+    "2. 상대경로 import 13줄과 테스트 1줄을 alias로 바꾸는 가이드를 씀(파일:라인, 변경 전, 변경 후)",
+    "3. inline style 31곳을 파일별 *.module.scss 클래스로 옮기는 가이드를 씀. 동적 값은 CSS 변수로 넘김",
+    "4. as any 2곳을 Omit<AutocompleteProps,...> 정확한 타입으로 좁히는 가이드를 씀",
+    "5. 검증법을 적음: 세 패턴 Grep 0건(eslint.config.mjs, vitest.config.ts 제외), fe-check.ps1 통과. UI/DB MODE 전환 뒤 적용함"
+   ],
+   "need_skills": [
+    "shared, foundation 패키지 alias 규약(tsconfig paths, vite resolve.alias) 확인 결과 정리 스킬 role-solution-fe-alias",
+    "inline style → scss module, CSS 변수 이관 패턴 스킬 role-solution-scss-module"
+   ]
+  },
+  "batchId": "BQ20261208_231500",
+  "result": "BATCH JOB 요청 BQ20261208_231500"
+ },
+ {
+  "id": "RT20261208_230950_solution_14",
+  "role": "solution",
+  "title": "[기능] 프레임워크 절대 금지 11종 일괄 검사 도구",
+  "text": "만들 것: tools/Role/solution/forbidden_scan.py. 입력: 대상 경로(기본 nscm-fe/packages/foundation, nscm-fe/packages/shared, nscm-be/src/main). 출력: Doc/VMO_ROLES/solution/forbidden_scan_<일자>.csv(규칙, 파일, 라인, 원문) 과 규칙별 건수. 허용 예외 목록(BaseController, GlobalExceptionHandler, 바이트 응답)은 json 으로 분리. 지금 있는 check-fe-import 는 쓰기 직전 파일 1개만 검사해 이미 있는 위반을 모으지 못함. 시험: 이번 점검 값(필드 주입 6파일, println 1, 상대 import 13줄, inline style 31, as any 2)과 같은 건수가 나오는지 확인. 끝난 기준: 11종 전부 규칙 있음, 위 기대 건수 일치, 실행 10초 이내\n\n[Role 기능 구현 solution · 주제 forbidden-scan] 쓰기 범위에 tools/Role/solution/, .claude/skills/role-solution-forbidden-scan/ 포함. 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:solution:forbidden-scan",
+  "status": "fail",
+  "at": "2026-12-08 23:09:50",
+  "files": [
+   "tools/Role/solution/forbidden_scan.py",
+   "tools/Role/solution/forbidden_scan_allow.json",
+   "tools/Role/solution/test_forbidden_scan.py",
+   ".claude/skills/role-solution-forbidden-scan/SKILL.md",
+   "Doc/VMO_ROLES/solution/forbidden_scan_20261208.csv"
+  ],
+  "log": [
+   "2026-12-08 23:15:15 분류 small: 새 파일 4개와 결과 CSV 1개로 끝나고 화면, DB 적용, 단계 나눔이 없음",
+   "2026-12-08 23:21:02 실패"
+  ],
+  "startAt": "2026-12-08 23:15:00",
+  "worker": 2,
+  "updatedAt": "2026-12-08 23:21:02",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 4개와 결과 CSV 1개로 끝나고 화면, DB 적용, 단계 나눔이 없음",
+   "files": [
+    "tools/Role/solution/forbidden_scan.py",
+    "tools/Role/solution/forbidden_scan_allow.json",
+    "tools/Role/solution/test_forbidden_scan.py",
+    ".claude/skills/role-solution-forbidden-scan/SKILL.md",
+    "Doc/VMO_ROLES/solution/forbidden_scan_20261208.csv"
+   ],
+   "plan": [
+    "check-fe-import.ps1 패턴과 GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md 근거 읽기",
+    "금지 11종 정규식, 허용 예외 json 작성(BaseController, GlobalExceptionHandler, 바이트 응답)",
+    "forbidden_scan.py 작성(기본 경로 3곳, CSV 규칙/파일/라인/원문, 규칙별 건수 출력, 실행 시간 출력)",
+    "test_forbidden_scan.py 로 기대 건수 확인(필드 주입 6파일, println 1, 상대 import 13줄, inline style 31, as any 2), 실행 10초 이내 확인",
+    "SKILL.md 에 사용법, 근거 파일 정리"
+   ],
+   "need_skills": [
+    "금지 ⑧ 하드코딩 SQL ID, ⑪ asis-mapping 누락의 판정 기준(어떤 문자열을 위반으로 볼지) 원문 미확인"
+   ]
+  },
+  "endAt": "2026-12-08 23:21:02",
+  "sec": 361,
+  "result": "tools/Role/solution/forbidden_scan.py(11종, 허용 예외 forbidden_scan_allow.json) 작성, 시험 3건 통과, 기본 경로 300파일 0.62초. 실측 필드 주입 6파일, println 1, 상대 import 15줄(기대 13은 23:06 점검 요약 집계 오기, 원본 검색 결과 15줄), inline style 31, as any 2, ResponseEntity 직접 1, 하드코딩 SQL ID 16. 사용법: python tools/Role/solution/forbidden_scan.py [경로...] [--out csv] [--no-csv] [--json], 기본 CSV Doc/VMO_ROLES/solution/forbidden_scan_<일자>.csv, 시험 python tools/Role/solution/test_forbidden_scan.py. 남은 항목: .claude/skills/role-solution-forbidden-scan/SKILL.md 쓰기 권한 거부로 Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md 에 초안만 둠",
+  "changed": [
+   "tools/Role/solution/forbidden_scan_allow.json",
+   "tools/Role/solution/forbidden_scan.py",
+   "tools/Role/solution/test_forbidden_scan.py",
+   ".claude/skills/role-solution-forbidden-scan/SKILL.md",
+   "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-15-15_roleRT20261208230950solution14x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030450_solution_20",
+  "role": "solution",
+  "title": "solution forbidden-scan 스킬 게시 자리 이동",
+  "text": "할 일: Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md 를 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 로 옮김. 근거 tools/Role/solution/forbidden_scan.py, forbidden_scan_allow.json, test_forbidden_scan.py. 주제는 solution/tasks.json solution_14 의 ref 와 맞춤. 끝난 기준: SKILL.md 에 name, description 머리가 있음, 근거 경로 Glob 결과가 1건 이상, test_forbidden_scan.py 통과\n\n[PM RT20261209_030232_pm_4 나눔 6/7] 스킬 파일 쓰기 거부로 실패한 기능 작업 10건(7개 역할), 초안이 게시 자리 밖에 있고 만든 기능 기록이 없음",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_4#5",
+  "status": "done",
+  "at": "2026-12-09 03:04:50",
+  "files": [
+   "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+   "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md"
+  ],
+  "log": [
+   "2026-12-09 03:16:42 분류 small: 초안 1개를 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 로 옮기는 단일 작업이며 머리(name, description)와 근거 파일 3개가 이미 있음",
+   "2026-12-09 03:17:14 완료"
+  ],
+  "parent": "RT20261209_030232_pm_4",
+  "startAt": "2026-12-09 03:16:12",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:17:14",
+  "cls": {
+   "size": "small",
+   "reason": "초안 1개를 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 로 옮기는 단일 작업이며 머리(name, description)와 근거 파일 3개가 이미 있음",
+   "files": [
+    "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+    "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md"
+   ],
+   "plan": [
+    "초안 내용을 SKILL.md 로 복사하고 .claude/skills 안내 주석(6줄)을 뺌",
+    "solution_14 의 ref 를 읽어 주제를 맞춤",
+    "근거 경로 3개를 Glob 으로 다시 확인",
+    "python tools/Role/solution/test_forbidden_scan.py 실행해 통과 확인"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:17:14",
+  "sec": 62,
+  "result": "forbidden-scan 스킬 초안을 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 로 옮김(안내 주석 1줄 뺌). ref cap:solution:forbidden-scan 일치, 근거 파일 3건 Glob 확인, test_forbidden_scan.py 3건 통과",
+  "changed": [
+   ".claude/skills/role-solution-forbidden-scan/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-16-42_roleRT20261209030450solution20x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030613_solution_26",
+  "role": "solution",
+  "title": "solution_11 역할 몫 확인과 BE 반영 뒤 검증 절차 기록",
+  "text": "할 일: RT20261208_230950_solution_11 의 가이드 Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md 에 6파일(BaseService.java:58, NCommonDAO.java:29, LogInterceptor.java:43, SystemLogAspect.java:36, WsdlCommonService.java:20, WebServiceController.java:36)마다 파일:라인, 변경 전, 변경 후, 이유, 검증법이 있는지 확인함. 지금 nscm-be/src/main 에서 필드 위 @Autowired 건수를 Grep 으로 세어 반영 전 값으로 가이드에 적음. 반영 뒤 할 검증(필드 위 @Autowired 0건 Grep, gradlew.bat build)을 담당자 절차로 정리함. 작업 모드가 DB MODE(tools/Harness/harness.json repairScope)라 nscm-be 소스는 고치지 않음. 근거 파일: .vibe/orch/roles/solution/tasks.json:9,37. 끝난 기준: 6파일 항목이 가이드에 있고 반영 전 건수가 적히면 결과 JSON done true. 소스 반영과 빌드는 사용자 몫으로 summary 에 적음\n\n[PM RT20261209_030232_pm_6 나눔 3/4] 끝난 기준에 사용자 조치가 남은 3건(4gl, FE, Solution)이 역할 작업 실패로 기록됨",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_6#2",
+  "status": "done",
+  "at": "2026-12-09 03:06:13",
+  "files": [
+   "Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md"
+  ],
+  "log": [
+   "2026-12-09 03:16:44 분류 small: 가이드 1파일만 고침(반영 전 건수 6건, 0건 Grep 확인 절차). 6파일 항목과 빌드 확인 행은 가이드에 있고 소스 반영과 빌드는 사용자 몫",
+   "2026-12-09 03:17:17 완료"
+  ],
+  "parent": "RT20261209_030232_pm_6",
+  "startAt": "2026-12-09 03:16:18",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:17:17",
+  "cls": {
+   "size": "small",
+   "reason": "가이드 1파일만 고침(반영 전 건수 6건, 0건 Grep 확인 절차). 6파일 항목과 빌드 확인 행은 가이드에 있고 소스 반영과 빌드는 사용자 몫",
+   "files": [
+    "Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md"
+   ],
+   "plan": [
+    "가이드 4-1~4-6 절에 변경 전, 변경 후, 이유가 있는지 확인",
+    "가이드에 반영 전 필드 위 @Autowired 6건(6파일, 2026-12-09 Grep)을 적음",
+    "5절 검증법에 필드 위 @Autowired 0건 Grep 행이 있는지 확인하고 없으면 넣음. 빌드 행과 함께 담당자 절차로 정리",
+    "결과 JSON done true, summary에 소스 반영과 빌드는 사용자 몫으로 적음"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:17:17",
+  "sec": 60,
+  "result": "가이드 4-1~4-6 절에 6파일 항목(파일:라인, 변경 전, 변경 후, 이유) 있음을 확인하고, 파일별 검증, 반영 전 필드 위 @Autowired 6건(2026-12-09 Grep), 반영 뒤 담당자 절차 7단계(0건 Grep, gradlew.bat build 포함)를 5-1~5-3 절에 넣음. DB MODE라 nscm-be 소스 반영과 빌드는 사용자 몫임",
+  "changed": [
+   "Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-16-44_roleRT20261209030613solution26x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_032151_solution_32",
+  "role": "solution",
+  "title": "BE admin, general, framework 하드코딩 SQL ID 8파일 16줄",
+  "text": "01-be.md:24 규약은 nameSpace + \"method\" 형태인데 SQL ID 를 문자열 리터럴로 넘기는 줄이 있음. 근거: admin/lookup/LookupServiceImpl.java:55,75,104(\"admin.lookup.retrieveLookup\", \"admin.lookup.getQuery\"), admin/message/MessageServiceImpl.java:33,49(\"admin.message.retrieveMessage\"), admin/test/SuccessTestService.java:64, framework/handler/FileHandler.java:57(\"admin.file.saveFile\"), framework/handler/FileUploadTest.java:65, framework/handler/MailHandler.java:120(\"admin.file.selectFileInfo\"), general/file/FileServiceImpl.java:50,99,103,109,185(\"admin.excel.*\"), general/file/ImageFileServiceImpl.java:54 외 1줄. BaseService.java:69,115,189,212,235 는 javadoc 예시라 제외함. 같은 패키지의 AuthServiceImpl, MenuServiceImpl 은 private final String nameSpace 를 씀. 고칠 방향: 클래스마다 private final String nameSpace = \"admin.lookup.\" 처럼 상수를 두고 selectList(nameSpace + \"retrieveLookup\", ...) 로 바꿈. DB MODE 라 Doc/VMO_ROLES/solution/ 에 파일:라인, 변경 전후 가이드로 씀. 끝난 기준: python tools/Role/solution/forbidden_scan.py nscm-be/src/main 결과 하드코딩 SQL ID 0건(javadoc 제외), ./gradlew build 통과.\n\n[스스로 점검 solution · 위험도 low]",
+  "from": "self",
+  "ref": "scan:solution:solution:be:hardcoded-sql-id",
+  "status": "fail",
+  "at": "2026-12-09 03:21:51",
+  "files": [
+   "Doc/VMO_ROLES/solution/BE_HARDCODED_SQLID_GUIDE_20261209.md"
+  ],
+  "log": [
+   "2026-12-09 03:22:13 분류 small: DB MODE라 Java 8파일 16줄을 nameSpace 상수 방식으로 바꾸는 가이드 1개만 쓰는 1단계 작업임. gradle build와 forbidden_scan 0건 확인은 가이드 반영 뒤 가능함",
+   "2026-12-09 03:24:12 실패"
+  ],
+  "startAt": "2026-12-09 03:21:51",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:24:12",
+  "cls": {
+   "size": "small",
+   "reason": "DB MODE라 Java 8파일 16줄을 nameSpace 상수 방식으로 바꾸는 가이드 1개만 쓰는 1단계 작업임. gradle build와 forbidden_scan 0건 확인은 가이드 반영 뒤 가능함",
+   "files": [
+    "Doc/VMO_ROLES/solution/BE_HARDCODED_SQLID_GUIDE_20261209.md"
+   ],
+   "plan": [
+    "8파일 16줄 위치와 원문 확인(LookupServiceImpl 55,75,104 / MessageServiceImpl 33,49 / SuccessTestService 64 / FileHandler 57 / FileUploadTest 65 / MailHandler 120 / FileServiceImpl 50,99,103,109,185 / ImageFileServiceImpl 54,78)",
+    "클래스마다 nameSpace 상수 선언 위치와 변경 전후를 가이드에 씀. AuthServiceImpl 선언 방식을 기준으로 함",
+    "매퍼 XML namespace와 호출 문자열 대조 결과를 가이드에 적음",
+    "검증법 기재: python tools/Role/solution/forbidden_scan.py nscm-be/src/main 하드코딩 SQL ID 0건, ./gradlew build 통과(가이드 반영 뒤 확인)",
+    "doc_style.py로 문장 규칙 검사"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:24:12",
+  "sec": 141,
+  "result": "하드코딩 SQL ID 8파일 16줄의 nameSpace 상수 변경 가이드를 Doc/VMO_ROLES/solution 에 씀(반영 전 측정 16건, 매퍼 id 14종 일치, 문장 위반 0). DB MODE라 소스를 고치지 않아 끝난 기준인 스캔 0건과 gradlew build 는 반영 뒤 확인이 남음",
+  "changed": [
+   "Doc/VMO_ROLES/solution/BE_HARDCODED_SQLID_GUIDE_20261209.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-22-13_roleRT20261209032151solution32x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_032151_solution_33",
+  "role": "solution",
+  "title": "[기능] FE, BE 계층 의존 방향 검사 규칙 추가",
+  "text": "forbidden_scan.py 는 R01~R11 만 있고 계층 의존 방향 검사가 없음. 근거: forbidden_scan.py:18~24 규칙 목록, :39 대상 경로. 만들 것: tools/Role/solution/forbidden_scan.py 에 R12 규칙 추가. FE 에서 foundation 이 @shared, @features, @web 를 import 하거나 shared 가 @features, @web 를 import 하면 위반. BE 에서 *Controller.java 가 *ServiceImpl, *Mapper, *Dao 를 import 하거나 주입받으면 위반. 입력: 기존 targets 인자. 출력: 기존 CSV 에 R12 행, 규칙별 건수. 시험: test_forbidden_scan.py 에 위반 예시 3개, 정상 예시 2개 넣어 통과 확인. 끝난 기준: 시험 통과, 현재 저장소 실행 시 R12 0건(2026-12-09 Grep 측정값 0건과 같음).\n\n[Role 기능 구현 solution · 주제 layer-scan] 쓰기 범위에 tools/Role/solution/ 포함. 스킬은 tools/Role/solution/skills/role-solution-layer-scan/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-solution-layer-scan/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:solution:layer-scan",
+  "status": "done",
+  "at": "2026-12-09 03:21:51",
+  "files": [
+   "tools/Role/solution/forbidden_scan.py",
+   "tools/Role/solution/test_forbidden_scan.py",
+   "tools/Role/solution/skills/role-solution-layer-scan/SKILL.md",
+   "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md"
+  ],
+  "log": [
+   "2026-12-09 03:22:09 분류 small: tools/Role/solution 아래 파일 4개 수정·생성, DB·화면 없음, 한 번에 끝남",
+   "2026-12-09 03:25:00 완료"
+  ],
+  "startAt": "2026-12-09 03:21:53",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:25:00",
+  "cls": {
+   "size": "small",
+   "reason": "tools/Role/solution 아래 파일 4개 수정·생성, DB·화면 없음, 한 번에 끝남",
+   "files": [
+    "tools/Role/solution/forbidden_scan.py",
+    "tools/Role/solution/test_forbidden_scan.py",
+    "tools/Role/solution/skills/role-solution-layer-scan/SKILL.md",
+    "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md"
+   ],
+   "plan": [
+    "forbidden_scan.py RULES 에 R12_LAYER_DIRECTION 추가, FE 검사(foundation 이 @shared/@features/@web import, shared 가 @features/@web import)와 BE 검사(*Controller.java 가 *ServiceImpl/*Mapper/*Dao import 또는 필드, 생성자 주입) 구현, R02 와 겹치는 줄 처리를 정해 결정 목록에 기록",
+    "test_forbidden_scan.py 에 위반 예시 3개, 정상 예시 2개 추가 후 실행",
+    "기본 targets 로 저장소 실행, R12 0건 확인(--no-csv --json)",
+    "role-solution-layer-scan/SKILL.md 작성, role-solution-forbidden-scan/SKILL.md 규칙 목록에 R12 추가",
+    "결과 summary 에 쓰는 법 기록"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:25:00",
+  "sec": 187,
+  "result": "forbidden_scan.py 에 R12(계층 의존 방향) 추가, 시험 9건 통과, 기본 경로 3곳 R12 0건(12-09 Grep 측정 0건과 같음). 쓰는 법: python tools/Role/solution/forbidden_scan.py [경로...] --no-csv --json 으로 규칙별 건수 확인, CSV 에서 규칙 열 R12_LAYER_DIRECTION 행의 세부 열로 방향 확인(foundation → @shared, Controller 주입 BarMapper 등), 시험은 python tools/Role/solution/test_forbidden_scan.py. R02 의 packages → @features/@web 줄은 R12 와 겹쳐 두 행으로 나옴. 결정 목록(Doc/verify/_TWO_SCREENS_DECISIONS.md) 기록은 쓰기 범위 밖이라 SKILL.md 에만 적음(범위 밖 필요)",
+  "changed": [
+   "tools/Role/solution/forbidden_scan.py",
+   "tools/Role/solution/forbidden_scan_allow.json",
+   "tools/Role/solution/test_forbidden_scan.py",
+   "tools/Role/solution/skills/role-solution-layer-scan/SKILL.md",
+   "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+   ".claude/skills/role-solution-forbidden-scan/SKILL.md",
+   ".claude/skills/role-solution-layer-scan/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-22-09_roleRT20261209032151solution33x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070427_solution_49",
+  "role": "solution",
+  "title": "Doc/VMO_ROLES/solution forbidden-scan 초안 삭제",
+  "text": "할 일: Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md 를 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 와 대조함. 빠진 내용은 tools/Role 쪽에 옮긴 뒤 Doc 초안을 지움. 근거: solution_20(.vibe/orch/roles/solution/tasks.json:244) done. 끝난 기준: Glob Doc/VMO_ROLES/solution/*SKILL* 0개\n\n[PM RT20261209_070241_pm_42 나눔 2/3] 스킬 초안 이동 BATCH JOB 요청이 이미 끝난 PM 하위 작업 3건과 같은 일임",
+  "from": "pm",
+  "ref": "RT20261209_070241_pm_42#1",
+  "status": "done",
+  "at": "2026-12-09 07:04:27",
+  "files": [
+   "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md"
+  ],
+  "log": [
+   "2026-12-09 07:09:18 분류 small: tools/Role SKILL.md 가 초안 내용을 다 담고 있어(초안에만 있는 6행 권한 거부 메모, 16행 옛 시험 3건은 옮길 대상 아님) 초안 1개 삭제만 남음",
+   "2026-12-09 07:09:40 완료"
+  ],
+  "parent": "RT20261209_070241_pm_42",
+  "startAt": "2026-12-09 07:09:02",
+  "worker": 1,
+  "updatedAt": "2026-12-09 07:09:40",
+  "cls": {
+   "size": "small",
+   "reason": "tools/Role SKILL.md 가 초안 내용을 다 담고 있어(초안에만 있는 6행 권한 거부 메모, 16행 옛 시험 3건은 옮길 대상 아님) 초안 1개 삭제만 남음",
+   "files": [
+    "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md"
+   ],
+   "plan": [
+    "초안 삭제 직전 두 파일 다시 대조",
+    "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md 삭제",
+    "Glob Doc/VMO_ROLES/solution/*SKILL* 0개 확인"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 07:09:40",
+  "sec": 38,
+  "result": "tools/Role forbidden-scan SKILL.md 가 초안 내용을 전부 담고 있어 옮길 것 없음. 초안 삭제, Glob Doc/VMO_ROLES/solution/*SKILL* 0개 확인",
+  "changed": [],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-09-18_roleRT20261209070427solution49x_claude_orch.log"
+ }
+]

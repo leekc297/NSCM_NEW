@@ -1,0 +1,89 @@
+PASS 입력 = 창 안 POPUP. 상단 입력 상자 호출 코드 없음 
+PASS 패널 열림, 웹뷰 스크립트 nonce, 첫 메시지 wiz:init 
+PASS init → 1번 기본, 종류 고르기 전 단계 9개 1,2,3,4,5,6,7,8,9
+PASS 1번 빈 입력 다음 = 머묾, 오류 3건 [{"field":"id","code":"empty","msg":"프로젝트 id 입력 없음"},{"field":"name","code":"empty","msg":"이름 입력 없음"},{"field":"root","code":"empty","msg":"루트 폴더 입력 없음"}]
+PASS 1번 → 2번 이동 
+PASS 종류 POPUP = 직접 입력 값 + 목록 4개 conversion,greenfield,generative,maintenance
+PASS 이 단계에 없는 칸 POPUP = 오류 문구 
+PASS 신규 고름 → 단계 목록에 3번 없음, 건너뛴 단계 [3] 1,2,4,5,6,7,8,9
+PASS 신규 2번 요구 원천 문서 폴더 빈 값 = 머묾 
+PASS 신규 2번 → 4번(3번 건너뜀) 4
+PASS 이전 → 2번 
+PASS 가지 않은 6번 goto = 이동 안 함 
+PASS 전환 고름 → 3번 있음, 4번 방문 기록 지움 
+PASS 전환 2번 → 3번 
+PASS 3번 훑기 = 진행 표시 뒤 결과(자식 프로세스) 
+PASS 훑기 결과 파일 6개, .cs 3개, 추천 csharp-winforms {"files":6,"rec":"csharp-winforms","err":[]}
+PASS 언어·UI POPUP 첫 줄 = 훑기 추천 팩 팩 있음, 훑기 추천
+PASS 3번 → 4번, 하위 0 필요 기능 화면(칸 = TO-BE 소스 폴더) tobeSrc
+PASS FE POPUP 목록 = tools/packs/tobe-fe 폴더 react18-nscm,react19-vite-tailwind
+PASS 4번 → 5번 
+PASS 작업 모드 POPUP = 업무 이름(DB MODE, UI/DB MODE) 
+PASS 5번 → 6번 상속 미리보기 건수 {"base":1,"baseTpl":1,"pack":1,"dropProject":1,"dropPack":0,"included":0,"excluded":0}
+PASS 6번 뺄 항목 입력 = 미리보기 다시 셈(팩 룰 1 → 0) 
+PASS 6번 → 7번 스킬 표(입력 칸 없음) []
+PASS 7번 → 8번 파일 계획 = 새로 씀 6, 건너뜀 0 {"new":6,"skip":0,"diff":0,"dirsNew":8}
+PASS 생성 전 파일 쓰지 않음 
+PASS 생성 안 하고 다음 = 머묾 
+PASS 생성 = 6개 씀, project.json 종류 전환, 상속 뺌 반영 새로 씀 6, 건너뜀 0(내용 다름 0), 새 폴더 8
+PASS 8번 → 9번(마지막 단계, 다음 단추 없음) 
+PASS 9번 점검 = project.json 읽고 결과 요약 도구 0/0 있음, 팩 selftest 실행 0(종료 코드 0 0), 대상 아님 7, 파서 대상 아님
+PASS 상단 입력 상자 호출 0회 
+PASS 신규 다음 경로 = 1,2,4,5,6,7,8(3번 없음) 1,2,4,5,6,7,8,9
+PASS 신규 6번 = 요구 원장 판 집계 있음(AS-IS 의존 1건 → 판 없음 1) 
+PASS 있는 루트 계획 = 건너뜀 6, 내용 다른 파일 차이 표시, 새로 씀 0 {"new":0,"skip":6,"diff":3,"dirsNew":1}
+PASS 새로 쓸 파일 0 = 생성 없이 9번 
+PASS 유지보수 = 3번 없음 
+PASS 유지보수 + 전환 겸함 = 3번 있음 
+PASS AI 생성 = 3번 없음, 2번 생성 입력 8칸 9
+PASS 규모 등급 POPUP 목록 있음 S,M,L,E
+PASS 목록 칸 = 쉼표로 나눠 배열 
+PASS AI 생성 planInput = 입력 8개 {"root":"","id":"","name":"","kind":"generative","packs":{"tobeFe":"","tobeGrid":"","tobeBe":"","tobeDb":"","devMode":""},"paths":{},"screenId":"","domain":"MES","industry":"금속가공","scale":"S","tenancy":"single","modules":["생산","품질"],"langCurrency":"한국어만","regulation":["없음"],"tobeTech":"react18"}
+PASS AI 생성 project.json generative 칸 8개 채움 {"domain":"MES","industry":"금속가공","scale":"S","tenancy":"single","modules":["생산","품질"],"langCurrency":"한국어만","regulation":["없음"],"tobeTech":"react18"}
+PASS 업무 분야 POPUP = 목록 + 도메인 팩 유무 MES:도메인 팩 있음(mes) | ERP(영업·구매·재고·회계):도메인 팩 없음, 모듈 직접 입력 | SCM:도메인 팩 있음(scm) | WMS:도메인 팩 없음, 모듈 직접 입력 | HR·급여:도메인 팩 없음, 모듈 직접 입력 | QMS:도메인 팩 없음, 모듈 직접 입력 | CRM:도메인 팩 없음, 모듈 직접 입력
+PASS MES 모듈 POPUP 선택지 7 = 도메인 팩 모듈 7, S 등급 포함 표시 MD:화면 5개, S 등급 기본 포함(필수 2, 선택 1, 제외 2) | WO:화면 4개, S 등급 기본 포함(필수 2, 선택 0, 제외 2) | PRD:화면 5개, S 등급 기본 포함(필수 2, 선택 1, 제외 2) | QC:화면 4개, S 등급 기본 제외(필수 0, 선택 1, 제외 3) | INV:화면 4개, S 등급 기본 포함(필수 2, 선택 1, 제외 1) | EQP:화면 3개, S 등급 기본 제외(필수 0, 선택 0, 제외 3) | MON:화면 3개, S 등급 기본 제외(필수 0, 선택 0, 제외 3)
+PASS 모듈 칸 비었음 = S 등급 기본 포함 모듈 미리 채움 MD, WO, PRD, INV
+PASS 도메인 팩 없는 업무 분야 = 모듈 선택지 0, 직접 입력 안내 모듈 선택 (도메인 팩 없음, 직접 입력)
+PASS 웹뷰 확정 단추 = 경고와 관계없이 canCommit 으로만 막음 
+PASS 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28, grid.virtual,grid.multiHeader,grid.bulkEdit,grid.group,pivot,excel.io
+PASS 필수 끔 = 넣음 유지, 선택 기능 
+PASS 다음 = 4-1 안 카드 3, 권장안 기본 선택 NSCM+ag-grid-enterprise(6개 중 6개) | NSCM+react-pivottable(6개 중 6개) | NSCM+wijmo-olap(6개 중 6개)
+PASS 안 2 고름 NSCM+react-pivottable
+PASS 4-2 항목별 라디오 = 항목 7개, 후보 있음, 출처 제안 선택 
+PASS 직접 입력 POPUP = 후보 목록 + 직접 입력 react18-nscm
+PASS 직접 입력 1개 = 출처 직접 입력, 팩 없음 {"v":"my-fe-x","s":"직접 입력","p":"팩 없음"}
+PASS 4-3 조합 경고 1개(메타 구동 + 다른 그리드) ["메타 구동 FE 템플릿과 그리드 ag-grid-enterprise"]
+PASS 4-4 계층 미리보기 = TO-BE RULE 목록에 직접 입력 값 TO-BE FE = my-fe-x / TO-BE 그리드 = ag-grid-enterprise / TO-BE BE = springboot35-mybatis / TO-BE DB = oracle19c
+PASS 4-5 확정 화면 = 경고 1개, 확정 버튼 사용 가능(canCommit) 
+PASS 확정 전 다음 = 4번 머묾, 칸 오류 
+PASS 경고 1개 상태 확정 = 결과 tobe fe 출처 직접 입력, 경고 1건 기록 {"value":"my-fe-x","src":"manual","srcText":"직접 입력"}
+PASS 확정 뒤 다음 = 5번 5
+PASS 생성 = project.json tobe fe 출처 직접 입력, 구성 원장 같은 값, project.json 같음 {"t":{"ok":true,"projectJson":"tobe 넣음","written":["vibe/tobe_stack.json","vibe/rules/tobe_rule_registry.csv","be/src/main/java/app/controller/.gitkeep","be/src/main/java/app/service/.gitkeep","be/src/main/java/app/service/impl/.gitkeep","be/src/main/java/app/base/.gitkeep","be/src/main/java/app/mapper/.gitkeep","be/src/main/resources/mapper/.gitkeep","be/README.md"],"same":["vibe/project.json"],"diffs":[],"rules":11},"fe":{"value":"my-fe-x","src":"manual","srcText":"직접 입력"}}
+PASS 요구 원장 화면 패턴 → 필요 기능 켬 6, 필수 4(조회 그리드 기능), 마스터-디테일, 간트 선택 grid.virtual*(3),grid.multiHeader*(3),grid.freeze*(3),grid.masterDetail(1),excel.io*(3),gantt(1)
+PASS 요구 원장 요약 = 화면 6, 패턴 빈 화면 1, 기능표에 없는 패턴 칸반 1, 필수 기준 2 {"file":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\spec10\\screens.csv","found":true,"error":"","total":6,"requiredMin":2,"noPattern":1,"patterns":[{"pattern":"조회 그리드","screens":3},{"pattern":"마스터-디테일","screens":1},{"pattern":"간트","screens":1}],"unknown":[{"pattern":"칸반","screens":1}],"needs":6}
+PASS 업무 분야 SCM 더함 = 켬 9, 필수 7(SCM 6 + 고정 열·행) grid.virtual*,grid.multiHeader*,grid.bulkEdit*,grid.freeze*,grid.group*,grid.masterDetail,pivot*,excel.io*,gantt
+PASS 다음 = 안 카드 충족 수 분모 9(원장 기능이 제안 입력에 들어감) 9개 중 9개 | 9개 중 9개 | 9개 중 9개
+PASS 요구 원천 값이 .csv 파일 = 그 파일을 읽음, 바꾸면 기본값 다시 만듦 {"file":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\spec10\\screens.csv","found":true,"error":"","total":6,"requiredMin":2,"noPattern":1,"patterns":[{"pattern":"조회 그리드","screens":3},{"pattern":"마스터-디테일","screens":1},{"pattern":"간트","screens":1}],"unknown":[{"pattern":"칸반","screens":1}],"needs":6}
+PASS screens.csv 없음 = 업무 분야 기본값만(켬 6), 없음 표시 {"file":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\nospec10\\screens.csv","found":false,"error":"","total":0,"requiredMin":0,"noPattern":0,"patterns":[],"unknown":[],"needs":0}
+PASS 전환 종류 = 요구 원장 읽지 않음(켬 0) null
+PASS 웹뷰 스크립트 구문 정상, 요구 원장 요약 줄과 화면 수 표시 있음 
+PASS TO-BE 소스 분석 = 진행 표시 뒤 값 FE react 18, 그리드 tanstack table {"ok":true,"errors":[],"present":{"fe":true,"be":false,"db":false},"values":{"fe":"react 18","grid":"tanstack table 8"},"unread":35}
+PASS 안을 만든 뒤에도 분석 값 우선(출처 분석), 라디오 후보 첫 줄 = 분석 ["fe=react 18(분석)","grid=tanstack table 8(분석)","be=springboot35-mybatis(제안 선택)","db=oracle19c(제안 선택)","logic=sp(제안 선택)","dataAccess=mybatis(제안 선택)","feTemplate=meta(제안 선택)"]
+PASS 7번 표 행 수 = vm-skills.table 결과 행 수(3) 3 / 3
+PASS sk-a 필수 설치됨 판 1.2 단계 TO-BE 개발, sk-b 필수 없음, sk-c 권장 없음 [{"name":"sk-a","need":"필수","status":"설치됨","where":"사용자","version":"1.2","steps":"TO-BE 개발","from":"팩 tobeFe/fe7","cands":null},{"name":"sk-b","need":"필수","status":"없음","where":"","version":"","steps":"","from":"팩 tobeFe/fe7","cands":null},{"name":"sk-c","need":"권장","status":"없음","where":"","version":"","steps":"","from":"팩 tobeFe/fe7","cands":null}]
+PASS 승인 버튼 누르기 전 설치 호출 0 
+PASS 후보 보기 = sk-b 후보 줄, 설치 호출 0 ["sk-b (선언)"]
+PASS 설치 승인 2번 = 승인 기록 2줄, 설치 호출 2, 내려받기 없이 계획만 [{"name":"sk-b","approvedBy":"시험자","at":"2026-12-08T20:52:47.502Z","ok":true,"planned":true,"reason":""},{"name":"sk-b","approvedBy":"시험자","at":"2026-12-08T20:52:47.503Z","ok":true,"planned":true,"reason":""}]
+PASS 7번 밖에서 승인 메시지 = 설치 호출 없음 
+PASS 환경설정 스킬 표 행 수 = vm-skills.table 행 수, 설치 호출 그대로 3
+PASS 환경설정 설치 승인 = 승인 기록 1줄 더, 설치 호출 3 
+PASS 웹뷰 2곳 같은 표 그리기(SKILL_JS), 승인 버튼 메시지 skill:approve 
+PASS 기본 승인 기록 = 파일 1줄(스킬, 승인한 사람, 시각) [{"name":"sk-c","approvedBy":"시험자","at":"2026-12-08T20:52:47.505Z","ok":true,"planned":true,"reason":""}]
+PASS workbench 환경설정 연결 = ／ 메뉴 스킬 표, VMO 환경설정 그룹 항목, openSkills 
+PASS opts 없음 = 종전 경로(마법사 파일 기준 ../packs, ../catalog, 저장소 .vibe) {"root":"C:\\Projects\\NSCM","packsDir":"C:\\Projects\\NSCM\\tools\\packs","scaleFile":"C:\\Projects\\NSCM\\tools\\catalog\\scale_profiles.json","approvalLog":"C:\\Projects\\NSCM\\.vibe\\skill_approvals.jsonl","cwd":"C:\\Projects\\NSCM"}
+PASS extension opts = 프로젝트 루트 tools/packs, tools/catalog/scale_profiles.json, .vibe/skill_approvals.jsonl, 하위 실행 위치 루트 {"root":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\ROOT9","packsDir":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\ROOT9\\tools\\packs","scaleFile":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\ROOT9\\tools\\catalog\\scale_profiles.json","approvalLog":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\ROOT9\\.vibe\\skill_approvals.jsonl","cwd":"C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\ROOT9"}
+PASS opts 팩 폴더의 팩이 4번 FE 목록에 보임 {"type":"wiz:popup","field":"fe","label":"FE","list":false,"value":"","options":[{"value":"fe9","label":"fe9","note":"팩 있음"}]}
+PASS opts 승인 기록 = 프로젝트 루트 .vibe/skill_approvals.jsonl 1줄 
+PASS 하위 실행 위치 = 넘긴 루트 "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_t_wizpanel_0CvvFu\\ROOT9"
+PASS extension newProject = wp.open(ctx, wizardOpts(wp)), 팩 폴더 = vibe-ctx packsDirOf(paths()) 
+ALL PASS

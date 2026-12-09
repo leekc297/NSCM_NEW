@@ -1,0 +1,29 @@
+{
+  "id": "20261208231859_SELF",
+  "at": "2026-12-08T23:18:59+09:00",
+  "ms": 1796739539679,
+  "source": "self",
+  "status": "pending",
+  "sig": "ag grid enterprise 프로젝트용 공용 그리드 subtitle 연결 앱 진입점 enterprise 모듈 등록 틀 없음",
+  "title": "ag-grid-enterprise 프로젝트용 공용 그리드, SubTitle 연결, 앱 진입점 Enterprise 모듈 등록 틀 없음",
+  "evidence": "tobe_stack.json warnings '메타 구동 템플릿은 wijmo-flexgrid 기준으로 만든 공용 그리드를 씀. 다른 그리드면 공용 그리드를 새로 만들어야 함'. 이번 생성 틀은 toColDefs 를 화면 파일 안에 두고 SubTitle 엑셀 연결을 TODO(공용)로 남김",
+  "targets": [
+    "tools/Harness/templates.js"
+  ],
+  "before_after": "화면마다 toColDefs, TODO(공용) → 공용 ag-grid DataGrid 와 SubTitle 어댑터를 쓰는 틀",
+  "verify": "반영 전 미측정. 생성 결과 Tst0001Grid.tsx 의 'TODO(공용)' 건수: 기대 0",
+  "rollback": "templates.js 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205194526_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

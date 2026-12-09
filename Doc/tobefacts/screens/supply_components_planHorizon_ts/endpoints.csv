@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","in_function","kind","callee","menu","sheet","action","url","resolved","args","commented"
+"supply/components/planHorizon.ts","","features/supply/src/components/planHorizon.ts","53","fetchHorizon","http","apiClient.getCombo","","","","{?{comboId:PLAN_HORIZON_COMBO_ID,planName,divisionId}}","N","","0"

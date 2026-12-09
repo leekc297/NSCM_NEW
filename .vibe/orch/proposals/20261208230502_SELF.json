@@ -1,0 +1,139 @@
+{
+  "id": "20261208230502_SELF",
+  "at": "2026-12-08T23:05:02+09:00",
+  "ms": 1796738702637,
+  "source": "self",
+  "status": "applied",
+  "sig": "smartmes smarthr 개념 n가지 참고 기록과 복사 없음 검사",
+  "title": "SmartMES·SmartHR 개념 3가지 참고 기록과 복사 없음 검사",
+  "evidence": "결정 D17(플랜 609줄) 개념 3가지(업종 3계층, 규모별 모듈 묶음, 업무 유형별 UI 패턴)만, 코드·문구 복사 없음. 3.9.1(223~229줄) 2026-12-02 GitHub API 읽기 기록",
+  "targets": [
+    "Doc/vm_multi_project/p12/smartmes_concepts.md (신규)",
+    "Doc/vm_multi_project/p12/copy_check.py (신규)",
+    "Doc/vm_multi_project/p12/copy_check.json (신규)"
+  ],
+  "before_after": "없음 → 개념 3가지와 팩 반영 위치 표(읽은 파일 경로, 시각). 팩 파일과 SmartMES 참고 파일(12_INDUSTRY_CONFIG.sql, SAAS_STRATEGY.md, ui-patterns 9개) 문장 8어절 이상 일치 건수. 원격 파일은 임시 폴더에만 받고 저장소에 두지 않음",
+  "verify": "python -u Doc/vm_multi_project/p12/copy_check.py 반영 전 미측정 → 반영 뒤 일치 0건",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:11:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:13:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0111"
+    },
+    {
+      "at": "2026-12-09T01:13:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T01:16:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T01:16:34+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 python -u Doc/vm_multi_project/p12/copy_check.py 반영 전 미측정 → 반영 뒤 일치 0건 (python -u Doc/vm_multi_project/p12/copy_check.py 실행(2026-12-)"
+    },
+    {
+      "at": "2026-12-09T01:16:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-09 01:15:51. 반영 전: 대상 파일 없음, 미측정. 반영 뒤: copy_check.py --selftest 'selftest 8어절 일치 1건(기대 1, 줄 2), 7어절 일치 0건(기대 0) => PASS'. copy_check.py '팩 파일 59개, 참고 파일 0개, 일치 0건, 상태 ref_missing' exit 2(참고 파일 받기가 권한으로 막힘). tools/Docs/doc_style.py smartmes_concepts.md '문장 23 | 위반 0' · 변경 15개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-09T01-13-28_20261208230502SELF_claude_orch.log",
+      "sec": 182,
+      "costUsd": 0.9761764,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "Doc/vm_multi_project/p12/copy_check.json",
+        "Doc/vm_multi_project/p12/copy_check.py",
+        "Doc/vm_multi_project/p12/smartmes_concepts.md",
+        "tools/Harness/generative/g2_scope.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/_lib/forbid_project_values.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T01:18:36+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6738, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 5개 파일 1.9초(다시 실패 5) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_wizard_panel.js → 20261208230530_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796746284984,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796746407069,
+  "aiEndMs": 1796746590474,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "python -u Doc/vm_multi_project/p12/copy_check.py 반영 전 미측정 → 반영 뒤 일치 0건",
+      "why": "python -u Doc/vm_multi_project/p12/copy_check.py 실행(2026-12-09 01:15) 출력 '팩 파일 59개, 참고 파일 0개, 일치 0건, 상태 ref_missing', exit 2. 비공개 저장소 leekc297/SmartMES 읽기에 쓰는 gh api, git ls-remote 가 이 세션에서 'This comm",
+      "status": "open",
+      "at": "2026-12-09T01:16:33+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-09T01:16:33+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0111",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796746593982,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "python -u Doc/vm_multi_project/p12/copy_check.py 실행(2026-12-09 01:15) 출력 '팩 파일 59개, 참고 파일 0개, 일치 0건, 상태 ref_missing', exit 2. 비공개 저장소 leekc297/SmartMES 읽기에 쓰는 gh api, git ls-remote 가 이 세션에서 'This command requires approval' 로 막혀 참고 파일을 받지 못함. 권한 승인 뒤 --fetch 로 실행해야 일치 건수를 잴 수 있음. 반영 전 미측정 → 반영 뒤 미측정. 검사 로직 자기 시험 --selftest PASS(8어절 일치 1건 기대 1, 7어절 0건 기대 0)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/smartmes_concepts.md",
+      "Doc/vm_multi_project/p12/copy_check.py",
+      "Doc/vm_multi_project/p12/copy_check.json"
+    ],
+    "verify_result": "2026-12-09 01:15:51. 반영 전: 대상 파일 없음, 미측정. 반영 뒤: copy_check.py --selftest 'selftest 8어절 일치 1건(기대 1, 줄 2), 7어절 일치 0건(기대 0) => PASS'. copy_check.py '팩 파일 59개, 참고 파일 0개, 일치 0건, 상태 ref_missing' exit 2(참고 파일 받기가 권한으로 막힘). tools/Docs/doc_style.py smartmes_concepts.md '문장 23 | 위반 0'",
+    "note": "원격 파일은 저장소에 두지 않고 --fetch 때만 %TEMP%/vm_p12_smartmes 에 받도록 함(저장소 안 경로를 --src 로 주면 exit 3). gh 를 python 하위 프로세스로 돌려 권한 승인을 돌아가지 않으려고 --fetch 는 실행하지 않음. 사용자 할 일: gh 사용 승인 뒤 python -u Doc/vm_multi_project/p12/copy_check.py --fetch 실행, 일치 0건 확인"
+  },
+  "snap": "prop_20261208230502_SELF",
+  "earlyClosed": "2026-12-09T01:16:34+09:00"
+}

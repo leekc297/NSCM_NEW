@@ -3304,7 +3304,8 @@
    "fixedIn": "Claude Code 2026-11-26T18:14 orch-consult.js, orchestra.js, tools/VibeManager/orchestra.js, workbench.js",
    "status": "active",
    "also": [
-    "2026-11-26T18:05:55+09:00 컨설팅 버턴을 눌러도 주제를 입력할 수있는 창이 없습니다."
+    "2026-11-26T18:05:55+09:00 컨설팅 버턴을 눌러도 주제를 입력할 수있는 창이 없습니다.",
+    "2026-12-04T02:14:00+09:00 작업 고르기 를 눌러도 아무 반응이 없습니다."
    ]
   },
   {
@@ -4447,12 +4448,14 @@
    "category": "flow",
    "scope": "tools/VibeManager/orch-batch.js, orch-agent.js, orch-selfcheck.js, 차례 실행을 쓰는 job-runner.js, chain-runner.js",
    "check": "orch-batch.js, orch-agent.js 에서 항목 완료 처리 뒤 다음 항목 시작이 감시 주기 타이머(setInterval, setTimeout)를 기다리는 곳을 찾음. batch_history.jsonl 에서 앞 항목 종료 시각과 다음 항목 시작 시각 사이가 감시 주기보다 긴 행을 셈",
-   "fixedIn": "Claude Code 2026-12-02T16:55 orch-batch.js, tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-agent.js, orch-agent.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T11:22 tools/VibeManager/orch-selfcheck.js / Claude Code 2026-12-03T12:05 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-state.js / Claude Code 2026-12-03T16:17 tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js",
+   "fixedIn": "nager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-agent.js, orch-agent.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T11:22 tools/VibeManager/orch-selfcheck.js / Claude Code 2026-12-03T12:05 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-state.js / Claude Code 2026-12-03T16:17 tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js / Claude Code 2026-12-04T06:50 tools/VibeManager/workbench.js / Claude Code 2026-12-04T07:15 tools/VibeManager/workbench.js, tools/VibeManager/orch-improve.js",
    "status": "active",
    "also": [
     "2026-12-03T11:22:59+09:00 현재의 작업이 완료되면 VMO BATCH JOB 에서 다음 작업이 진행되고 있지 않는데, 이부분도 확인해서 보완해주세요.",
     "2026-12-03T12:05:57+09:00 BATCH JOB 이 진행중이지 않은데 다음 작업이 바로 시작을 하지 못하고 있습니다. 이부분은 계속 지적했던 부분인데 원인 확인해서 근본적인 조치 요청 합니다.",
-    "2026-12-03T16:17:56+09:00 VMO BATCH JOB 이 멈춰 있는지 확인해주세요."
+    "2026-12-03T16:17:56+09:00 VMO BATCH JOB 이 멈춰 있는지 확인해주세요.",
+    "2026-12-04T06:50:51+09:00 vmo 에서 다음 Batch job 이 진행되도록 진행시켜 주세요.",
+    "2026-12-04T07:15:03+09:00 VMO BATCH JOB 의 진행현황을 확인해주세요. 제대로 진행하고 있는지? 아니면 멈춰 있는지? 혹시 멈춰 있으면 원인을 확인해서 보완하고, 앞으로는 동일 사유로 멈추지 않도록 해주세요."
    ]
   },
   {
@@ -4464,7 +4467,10 @@
    "scope": "tools/VibeManager/orch-batch.js, orch-agent.js, orchestra.js(BATCH JOB 카드)",
    "check": "orch-batch.js 에서 STEP 완료 판정 뒤 다음 STEP 으로 넘기는 분기를 찾고, 마지막 항목 완료 이벤트에서 그 분기가 불리는지 확인함",
    "fixedIn": "",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-04T09:56:53+09:00 현재 작업에 앞서서 작업 추가요청분으로 현재 BATCH JOB 이 다음 STEP 으로 진행이 안되는 것 같습니다. 며칠 째 계속 BATCH JOB 이 진행이 안되서 수정 요청을 진행하고 있는 상황입니다. 근본적인 원인을 해결해서 멈춤현상이 없도록 해주세요."
+   ]
   },
   {
    "id": "R355",
@@ -4738,7 +4744,10 @@
    "scope": "tools/VibeManager/orch-orbit.js, orchestra.js 객체 이름 표",
    "check": "orch-orbit.js 객체 라벨이 언어 설정 함수(t(), lang) 를 거쳐 한글로 바뀌는지 확인",
    "fixedIn": "Claude Code 2026-12-03T09:35 orch-orbit.js, tools/VibeManager/orch-orbit.js, tools/VibeManager/orchestra.js, orchestra.js",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-04T12:53:04+09:00 블랙홀의 홀 가운데 V 로고를 짙은 회색으로 은은하고 추가해주세요. 그리고 TOOLTIP 으로 MOUSE 올라가면 블랙홀 을 영문으로 보여주세요."
+   ]
   },
   {
    "id": "R378",
@@ -4861,12 +4870,13 @@
    "category": "flow",
    "scope": "tools/VibeManager/orch-batch.js, orch-improve.js, orch-selfcheck.js, orch-proptarget.js, 사람확인 상자를 만드는 orchestra.js",
    "check": "proposals/*.json, batch.json 에서 상태가 사람 판단 대기, 승인 대기인 항목 중 대상이 승인 예외(저장소 밖, .claude/settings, 실행 hook, 작업 모드, DB MODE FE·BE, AS-IS 소스)가 아닌 항목을 찾음",
-   "fixedIn": "Claude Code 2026-12-03T11:40 tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-improve.js / Claude Code 2026-12-03T11:44 orch-proptarget.js, tools/VibeManager/orch-proptarget.js, orch-selfcheck.js, tools/VibeManager/orch-improve.js, orch-improve.js",
+   "fixedIn": "Claude Code 2026-12-03T11:40 tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-improve.js / Claude Code 2026-12-03T11:44 orch-proptarget.js, tools/VibeManager/orch-proptarget.js, orch-selfcheck.js, tools/VibeManager/orch-improve.js, orch-improve.js / Claude Code 2026-12-04T07:29 tools/VibeManager/orch-selfcheck.js, orch-agent.js, orch-worklist.js",
    "status": "active",
    "also": [
     "2026-12-03T11:40:19+09:00 그리고 사람 판단으로 인해서 정지가 되어 버리면 큰 작업을 돌리고 사람이 계속 보고 있어야 하는데, 그건 VMO 의 취지에 맞지 않습니다.",
     "2026-12-03T11:43:44+09:00 사람 승인이 필요한 부분은 권장안으로 처리해주세요. 무조건 반려하고 차후 보여주는 것 보다는 처리 가능한 부분은 최대한 권장안으로 처리될 수 있도록 해주세요",
-    "2026-12-03T11:44:06+09:00 방금의 3건도 2건은 처리 가능하고 한건만 반려대상이였습니다."
+    "2026-12-03T11:44:06+09:00 방금의 3건도 2건은 처리 가능하고 한건만 반려대상이였습니다.",
+    "2026-12-04T07:29:04+09:00 저는 VMO 가 말 그대로 오케스트라 역활을 해주면 좋겠습니다. 그리고 사용자 판단은 진짜 최소화 하고 자동진행이 될 수 있도록 하면 좋겠어요. VMO 의 목적은 일정 기간 켜놓으면 토근은 소모하더라도 VM 자체를 오류없이, 잘 실행되는 시스템으로 스스로 발전시키는 것을 목적으로 합니다. 근데 계속 사용자가 눌러줘야 한다면 진정한 오케스트라 역활을 못한다고"
    ]
   },
   {
@@ -5142,8 +5152,12 @@
    "category": "flow",
    "scope": "workbench.js(VMA, VMU) FREE_MERGE_PRE, prompt-panel.js, orchestra.js 입력창",
    "check": "작업 중 프롬프트를 합치는 경로마다 순서 목록을 먼저 내라는 지시문(FREE_MERGE_PRE)이 붙는지 찾음",
-   "fixedIn": "Claude Code 2026-12-03T21:02 tools/VibeManager/workbench.js, .vibe/orch/_vmamerge_cl.py, workbench.js",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-03T21:02 tools/VibeManager/workbench.js, .vibe/orch/_vmamerge_cl.py, workbench.js / Claude Code 2026-12-04T10:09 workbench.js, tools/VibeManager/CHANGELOG.md",
+   "status": "active",
+   "also": [
+    "2026-12-04T10:09:02+09:00 지금과 같이 작업중에 계속 프롬프트를 입력하는 경우에, 변경된 전체 작업목록을 보여주고 계속 작업을 진행하도록 해주세요. (VMA, VMU 공통 적용)",
+    "2026-12-04T11:48:41+09:00 작업 중 프롬프트를 추가로 입력했을 때, 작업순서를 정리해서 보여주는 부분이 안보이네요. 기능 확인 요청 합니다."
+   ]
   },
   {
    "id": "R411",
@@ -5164,8 +5178,11 @@
    "category": "ui-space",
    "scope": "workbench.js(VMA, VMU) CONSOLE, orchestra.js LOG, FE LOG 탭",
    "check": "줄을 덧붙이는 함수 뒤에 scrollTop = scrollHeight 처리가 없는 영역을 찾음",
-   "fixedIn": "",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-04T11:37 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-04T11:37:50+09:00 리로드 후 vma 선택하면 scroll 이 한참 되네요. 바로 맨 마지막으로 향해 있도록 해주세요."
+   ]
   },
   {
    "id": "R413",
@@ -5175,10 +5192,12 @@
    "category": "ui-look",
    "scope": "workbench.js VMA, VMU 분기 전체",
    "check": "workbench.js 에서 VMA 전용 분기(isVma 등)로만 적용한 양식, 동작을 찾음",
-   "fixedIn": "Claude Code 2026-12-03T21:28 tools/VibeManager/workbench.js, workbench.js",
+   "fixedIn": "Claude Code 2026-12-03T21:28 tools/VibeManager/workbench.js, workbench.js / Claude Code 2026-12-04T10:05 extension.js, tools/VibeManager/extension.js, tools/VibeManager/package.json, workbench.js",
    "status": "active",
    "also": [
-    "2026-12-03T22:49:53+09:00 VMU Console 에도 VMA 와 같은 색, 글자 크기, 스크롤을 적용해주세요. 그 상태에서 단계에 대한 채인의 경우도 조금 더 심플한 형태로 변경되면 좋을 것 같아요."
+    "2026-12-03T22:49:53+09:00 VMU Console 에도 VMA 와 같은 색, 글자 크기, 스크롤을 적용해주세요. 그 상태에서 단계에 대한 채인의 경우도 조금 더 심플한 형태로 변경되면 좋을 것 같아요.",
+    "2026-12-04T09:50:37+09:00 어제부터 오늘 까지 VMA 에 적용한 내용중 아래 내용은 VMU 에도 적용해주세요. - 동작 스피너 - 이중관절 애니메이션 아이콘 대체 - 입력 프롬프트 - 상단 TABPAGE 에 위치, 더블클릭 시 액션 - CONSOLE 창의 FONT 사이즈, BOLD, 윤곽 등 스타일 - 프롬프트 하단 작업 고르기 추가 - 작업 고리기 중 UI 전용에 대해서 사용 가능",
+    "2026-12-04T10:05:16+09:00 VMA 에서 프롬프트에 대한 작업 완료 시 TAGPAGE 명에 CHECK 추가하는 기능도 VMU 에 추가해주세요. 이 이외에도 지금까지 VMA에 추가된 부분이 있으면 누락없이 추가해주세요. VMU 와 VMA 는 쌍둥이로 VMA는 BATCH JOB 이나 일반적인 작업, VMU 는 UI 종속 작업이라는 특징만 있고 나머지 인터페이스나 UI/UX 등은 공통으로 "
    ]
   },
   {
@@ -5215,10 +5234,12 @@
    "category": "ui-look",
    "scope": "workbench.js, orchestra.js, history.js 의 CSS 와 마크다운 렌더",
    "check": "font-weight bold, 600 이상, strong, b 태그가 결론 블록 밖에 쓰인 곳을 찾음",
-   "fixedIn": "Claude Code 2026-12-03T22:53 tools/VibeManager/workbench.js / Claude Code 2026-12-03T22:53 tools/VibeManager/workbench.js, workbench.js",
+   "fixedIn": "Claude Code 2026-12-03T22:53 tools/VibeManager/workbench.js / Claude Code 2026-12-03T22:53 tools/VibeManager/workbench.js, workbench.js / Claude Code 2026-12-04T01:52 tools/VibeManager/workbench.js, tools/VibeManager/task-pick.js, workbench.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-04T06:50 tools/VibeManager/orch-agent.js, orch-agent.js, tools/VibeManager/extension.js",
    "status": "active",
    "also": [
-    "2026-12-03T22:53:48+09:00 Bold 는 최종 결론쪽에만 적용하느 걸루 해주세요."
+    "2026-12-03T22:53:48+09:00 Bold 는 최종 결론쪽에만 적용하느 걸루 해주세요.",
+    "2026-12-04T01:52:30+09:00 VMA 의 FONT 에 BOLD가 계속 적용되어 있는 것으로 보이는데, 결론을 제외하고는 BOLD 처리를 제거해주세요.",
+    "2026-12-04T06:50:07+09:00 Bash 의 In/out 이나 Exedit 내 font bold 해제해주세요."
    ]
   },
   {
@@ -5323,8 +5344,11 @@
    "category": "ui-look",
    "scope": "workbench.js(VMA, VMU), orchestra.js, prompt-panel.js 대기 표시",
    "check": "spinner, @keyframes spin 이 남은 대기 표시를 찾음",
-   "fixedIn": "Claude Code 2026-12-04T00:17 workbench.js",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-04T00:17 workbench.js / Claude Code 2026-12-04T06:59 workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-04T06:59:54+09:00 vma 가 일때도 표현되는 현재의 눈과 같은 아이콘을 이중진자운동 아이콘으로 대체하고자 하는 것 입니다."
+   ]
   },
   {
    "id": "R426",
@@ -5335,7 +5359,10 @@
    "scope": "workbench.js(VMA, VMU), prompt-panel.js, orchestra.js 입력창, next-prompt.js",
    "check": "입력창마다 남은 항목 권장 문구 표시와 Tab, ArrowRight 처리기가 있는지 찾음",
    "fixedIn": "Claude Code 2026-12-04T00:48 tools/VibeManager/workbench.js",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-04T09:55:13+09:00 위의 작업에 더해서 하나더 추가할게요. CONSOLE 결과에 남은 항목이나 추가 조치사항이 나오면 프롬프트에 연하게 보이게 하고, 화살표나 TAB을 입력하면 프롬프트가 입력되도록 해주세요. 이것도 VMA 에 기능 추가되어 있으니 동일 기능으로 VMU 에 기능 추가해주세요."
+   ]
   },
   {
    "id": "R427",
@@ -5356,6 +5383,372 @@
    "category": "ui-look",
    "scope": "workbench.js 이중 진자, orchestra.js, orch-orbit.js 회전, 대기 표시",
    "check": "애니메이션 계산에 감쇠만 있고 에너지 보충이나 시작 조건 재설정이 없는 곳을 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R429",
+   "at": "2026-12-04 01:12",
+   "quote": "ai aGNET 응답 중 글자는 제거해주세요.",
+   "rule": "응답 대기 표시는 애니메이션 하나로 두고 '응답 중' 같은 글자를 덧붙이지 않음",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/workbench.js 의 VMA, VMU 대기 표시, orchestra.js, prompt-panel.js 의 프롬프트 입력창 대기 표시",
+   "check": "웹뷰 스크립트에서 대기 표시 요소 옆 '응답 중', 'responding', 'Thinking' 고정 문구 검색",
+   "fixedIn": "Claude Code 2026-12-04T01:12 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R430",
+   "at": "2026-12-04 01:21",
+   "quote": "VMA 의 기능으로 현재까지 클로드코드를 통해서 작업했던 프롬프트의 목록을 취합해서 사용자가 직접 입력하지 않아도 되도록 작업을 선택할 수 있도록 하고자 합니다. 이를 위해서 먼저 클로드코드를 통해서 작업했던 목록을 취합하고 분류하는 작업이 필요해 보입니다. 이작업을 먼저 진행해주세요. 자주 했던 작업의 경우 작업을 선택하면 답을 얻기까지의 과정까지를 기억해서 바로 답을 낼 수 있도록 하기 위함 입니다. 플랜이 필요하면 플랜 수립 후 작업을 진행해주세요.",
+   "rule": "자주 한 작업은 지난 프롬프트와 답을 얻은 과정을 기록해 두고 작업 창에서 골라 바로 실행할 수 있게 함",
+   "category": "speed",
+   "scope": "tools/VibeManager/scripts/prompt_catalog.py, task-pick.js, workbench.js(VMA, VMU)",
+   "check": "작업 창 입력 경로에 지난 프롬프트 목록 선택(task-pick) 연결이 있는지, 목록 항목에 과정 기록 필드가 있는지 확인",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R431",
+   "at": "2026-12-04 01:23",
+   "quote": "VMA 에서의 작업이 VMO 의 모니터링에 VMU #1 으로 보이는 것 같습니다. 이게 맞으면 VMA 로 정정되도록 해주세요.",
+   "rule": "화면 ID 없는 작업 창 실행은 VMO 상황판, JARVIS, 알림 등 모든 현황 표시에서 VMA 로 표시하고 VMU 번호를 붙이지 않음",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-state.js, orchestra.js, orch-jarvis.js, workbench.js 의 창 종류 표기",
+   "check": "창 종류를 정하는 코드에서 화면 ID 유무로 VMA, VMU 를 가르는지 검색하고 'VMU #' 문자열을 만드는 곳을 확인",
+   "fixedIn": "Claude Code 2026-12-04T01:23 Doc/VM_PROMPT_CATALOG_PLAN_20261204.md, tools/VibeManager/scripts/prompt_catalog.py",
+   "status": "active"
+  },
+  {
+   "id": "R432",
+   "at": "2026-12-04 01:26",
+   "quote": "프롬프트 취합후에 분류는 대분류 5개에서 7개, 하위에 중분류 최대 5개에서 7개, 그 하위에 실제 프롬프트의 상세 분류을 기재할 수 있도록 했으면 합니다.",
+   "rule": "프롬프트 목록 분류는 대분류 5~7개, 대분류마다 중분류 최대 7개, 그 아래 상세 항목의 3단계로 둠",
+   "category": "output",
+   "scope": "tools/VibeManager/scripts/prompt_catalog.py, prompt_catalog_ai.py, task-pick.js, orchestra.js 목록 표시",
+   "check": "생성된 분류 JSON 에서 대분류 수, 대분류별 중분류 수를 세어 범위를 넘는지 확인",
+   "fixedIn": "Claude Code 2026-12-04T01:26 tools/VibeManager/scripts/prompt_catalog.py, Doc/VM_PROMPT_CATALOG_PLAN_20261204.md, orchestra.js",
+   "status": "active"
+  },
+  {
+   "id": "R433",
+   "at": "2026-12-04 02:16",
+   "quote": "작업 고르기 선택시 선택 하단에 POPUP 으로 대분류 보이고 이후에 선택된 대분류의 중분류 그리고 중분류에서 상세목록까지 보이도록 해주세요. 상단에서 지금처럼 고르는것은 너무 어려워 보입니다.",
+   "rule": "값 선택은 VS Code 상단 선택 상자 대신 누른 단추 옆 웹뷰 POPUP 에서 단계별(대분류 → 중분류 → 상세)로 고름",
+   "category": "input",
+   "scope": "tools/VibeManager/task-pick.js, workbench.js, extension.js, prompt-panel.js 의 showQuickPick, showInputBox 호출",
+   "check": "vscode.window.showQuickPick, showInputBox 호출 위치를 검색해 웹뷰 POPUP(vm-popup.js)로 바뀌지 않은 곳 확인",
+   "fixedIn": "Claude Code 2026-12-04T02:16 tools/VibeManager/task-pick.js, workbench.js, tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R434",
+   "at": "2026-12-04 02:19",
+   "quote": "그리고 위치도 상단이 아닌 프롬프트 하단의 MODE 선택 박스 옆에 위치 시켜주세요",
+   "rule": "프롬프트 입력을 돕는 단추는 상단이 아닌 프롬프트 창 하단 보조 컨트롤 줄(MODE 옆)에 둠",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/workbench.js(VMA, VMU), prompt-panel.js, orchestra.js 의 프롬프트 입력창",
+   "check": "프롬프트 입력 보조 단추의 HTML 위치가 하단 보조 컨트롤 줄 안에 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-04T02:19 workbench.js, tools/VibeManager/CHANGELOG.md",
+   "status": "active"
+  },
+  {
+   "id": "R435",
+   "at": "2026-12-04 02:30",
+   "quote": "이 PC 의 클로드코드로만 한정하지 말고 제 클로드계정에서 사용했던 목록을 모아주세요. 단순작업과 반복이 거의 없던 작업도 빼지말고 보이도록 해주세요.",
+   "rule": "사용자 작업 이력을 모으는 기능은 이 PC 기록에 한정하지 않고 계정 범위 기록을 모으며 단순, 반복 없는 작업도 거르지 않음",
+   "category": "omission",
+   "scope": "tools/VibeManager/scripts/prompt_catalog.py, orch-sessionwork.js 등 세션 기록 취합 도구",
+   "check": "취합 스크립트의 입력 경로가 로컬 ~/.claude/projects 만인지, 빈도 하한 거르기 조건이 남아 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-04T02:30 tools/VibeManager/scripts/prompt_catalog.py, workbench.js, tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R436",
+   "at": "2026-12-04 02:42",
+   "quote": "작업 고르기 클릭 시 \"목록 읽는 중\"에 시간이 많이 소요 됩니다. 사전에 당일 이전까지의 목록은 취합해서 바로 사용할 수 있도록 JSON 파일로 생성해 놓고, 당일 프롬프트만 추가로 반영될 수 있도록 해주세요. 아니면 당일 프롬프트도 JSON 파일에 바로 바로 취합/분류 할 수 있도록 해주세요.",
+   "rule": "열 때마다 다시 모으는 목록은 전날까지 분을 미리 JSON 으로 만들어 두고 당일 분만 더해 읽음",
+   "category": "speed",
+   "scope": "tools/VibeManager/task-pick.js, scripts/prompt_catalog.py, 세션 기록을 스캔하는 VM 웹뷰 목록(history.js, orch-sessionwork.js)",
+   "check": "웹뷰 열기 처리기 안에서 전체 세션 기록 스캔이나 python 취합 실행을 부르는지 검색",
+   "fixedIn": "Claude Code 2026-12-04T02:42 tools/VibeManager/task-pick.js, tools/VibeManager/scripts/prompt_catalog.py, tools/VibeManager/workbench.js, workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R437",
+   "at": "2026-12-04 06:45",
+   "quote": "위와 같이 사용이 안될 때는 클로드 로그인 처리를 할 수 있도록 해주세요.",
+   "rule": "Claude 호출이 로그인 만료로 실패하면 로그인 절차를 띄우고 로그인 확인 뒤 실패한 요청을 다시 보냄",
+   "category": "flow",
+   "scope": "tools/VibeManager/claude-login.js, workbench.js(VMA, VMU), orch-agent.js 등 Claude 를 부르는 모든 실행 경로",
+   "check": "Claude 실행 결과에서 인증 실패 문구를 판정하는 곳과 claude-login.js 호출 연결이 있는지 검색",
+   "fixedIn": "Claude Code 2026-12-04T06:48 tools/VibeManager/claude-login.js, workbench.js, tools/VibeManager/workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-04T06:48:38+09:00 가능하면 VMO 가 클로드 로그인이 안되서 오류가 반복해서 발생하는 경우에 이 로그인 액션을 진행해주어야 할 것 입니다."
+   ]
+  },
+  {
+   "id": "R438",
+   "at": "2026-12-04 06:59",
+   "quote": "VMA 의 이중진자운동 아이콘을 상단에서 제고하고 CONSOLE 의 제일 하단에 현재 표기되고 있는 Crafting 왼쪽의 움직이는 아이콘의 자리에 이중진자운동 움직이는 아이콘을 넣어주세요.",
+   "rule": "응답 대기 표시는 상단에 두지 않고 CONSOLE 맨 아래 진행 문구 왼쪽 자리 1곳에 둠",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/workbench.js(VMA, VMU), orchestra.js, prompt-panel.js",
+   "check": "대기 애니메이션 요소가 상단 헤더와 CONSOLE 하단에 둘 다 있는지 검색",
+   "fixedIn": "Claude Code 2026-12-04T06:59 tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R439",
+   "at": "2026-12-04 07:06",
+   "quote": "VMA 에서 실행 중일 때, VMO 에는 아래와 같이 보입니다.  프롬프트 자리에 - 가 들어가서 어떤 작업을 하고 있는지 보이지 않습니다. 마지막 프롬프트의 첫줄의 앞부분만 잘라서 보여주던지, 마지막 작업중인 프롬프트의 개요를 보여줄 수 있도록 해주세요. ('-' >> 프롬프트 요약)\n\n-\nprompt\nVMA",
+   "rule": "실행 중 작업을 보이는 목록은 작업 창 실행의 마지막 프롬프트 첫 줄 요약을 보이고 '-' 로 비워 두지 않음",
+   "category": "omission",
+   "scope": "tools/VibeManager/orch-state.js, orchestra.js, orch-jarvis.js, workbench.js",
+   "check": "실행 중 항목을 만드는 코드에서 prompt 값이 없을 때 '-' 를 넣는 곳 검색",
+   "fixedIn": "Claude Code 2026-12-04T07:06 tools/VibeManager/orch-state.js, tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js, workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R440",
+   "at": "2026-12-04 07:13",
+   "quote": "VMA 의 프롬프트 결과에 대해서 BOLD 처리했는데 BOLD는 빼도 될 것 같아요. BOLD 을 빼던지, 윤곽을 빼던지 하나는 빼주세요. 지금 너무 찐하게 보입니다.",
+   "rule": "작업 창 결과 글자는 굵은 글씨와 윤곽(text-shadow, stroke)을 겹쳐 쓰지 않고 굵은 글씨는 최종 결론에만 씀",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/workbench.js(VMA, VMU), orch-agent.js, extension.js, orchestra.js 의 결과 블록 CSS",
+   "check": "웹뷰 CSS 에서 font-weight 와 text-shadow 또는 -webkit-text-stroke 를 같은 선택자에 쓰는 곳 검색",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R441",
+   "at": "2026-12-04 07:25",
+   "quote": "저장소 밖 스크립트의 경우 권한이 없다고 나오는데, 권한을 부여해줄 수 없나요?",
+   "rule": "VMO 가 만든 임시 폴더(%TEMP%) 스크립트 대상 개선안은 저장소 밖이어도 승인 없이 반영함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-selfcheck.js autoEligible, orch-agent.js 반영 대상 판정",
+   "check": "자동 반영 판정에서 저장소 밖 경로를 막는 조건에 %TEMP% 예외가 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-04T07:25 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-agent.js",
+   "status": "active"
+  },
+  {
+   "id": "R442",
+   "at": "2026-12-04 07:27",
+   "quote": "VMO 개선안에 사용자 승인의 경우에는 필요하면 사용자가 승인 하도록 할게요. \nVMO 사건(EVENT) 창에 뜬 목록은 사용자가 승인하지 않아도 AGENT 가 자동 진행할 수 있도록 해주세요.",
+   "rule": "VMO 사건 창에 올라온 사건은 사용자 승인 없이 에이전트가 자동 진행하고 사용자 승인은 승인 대상 개선안에만 둠",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-selfcheck.js, orch-agent.js, orch-worklist.js, orchestra.js 사건 탭",
+   "check": "사건 처리 경로에서 사용자 승인 대기 상태로 넘기는 조건 검색",
+   "fixedIn": "Claude Code 2026-12-04T07:27 tools/VibeManager/orch-selfcheck.js",
+   "status": "active"
+  },
+  {
+   "id": "R443",
+   "at": "2026-12-04 07:32",
+   "quote": "JARVIS 모드에서 첨부 처럼 BATCH JOB 목록의 COLUMN 사이즈 배분이 적당하지 않습니다.",
+   "rule": "웹뷰 표 열 폭은 내용 길이에 맞춰 배분하고 짧은 값 열은 좁게, 긴 글 열에 남는 폭을 줌",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js, workbench.js 의 표, 목록 CSS",
+   "check": "표 CSS 에서 열마다 같은 폭(고정 %)을 주는 곳, table-layout fixed 사용 위치 검색",
+   "fixedIn": "Claude Code 2026-12-04T07:32 tools/VibeManager/orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R444",
+   "at": "2026-12-04 08:09",
+   "quote": "블랙홀의 색감을 조금만 은은하게 하고 천천히 회전하게 해주세요. \n그리고 유형의 속도도 천천히 이동하게 해주세요.",
+   "rule": "JARVIS 장식 효과는 색을 낮추고 회전, 이동 속도를 느리게 해 작업 객체보다 눈에 띄지 않게 함",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orch-jarvis.js(장식 색, 속도 상수)",
+   "check": "장식 효과의 색, 불투명도, 회전, 이동 속도 상수가 상수 1곳(R371)에 있는지와 값 확인",
+   "fixedIn": "Claude Code 2026-12-04T09:02 tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-04T10:02 tools/VibeManager/orch-decide.js, extension.js",
+   "status": "active",
+   "also": [
+    "2026-12-04T08:11:47+09:00 자비스의 객체도 가운데에서 왼쪽으로 조금 이동시켜주세요. 블랙홀이 지금처럼 선명할 필요 없습니다. 은은하게 보이도록 해주세요.",
+    "2026-12-04T08:14:19+09:00 블랙홀의 이미지 느낌은 현재 V 로 구성된 핵 정도의 느낌을 블랙 계열로 생성해주면 좋을 것 같아요.. 지금은 너무 화려해서 넘칩니다.",
+    "2026-12-04T09:02:11+09:00 블랙홀의 위치를 조금더 오른쪽 상단에 위치시키고, 별똥별의 유형을 지금보다 2배 느리게 해주세요. 그리고 별똥별의 색상이 너무 튀네요. 은은하게 변경해주세요.",
+    "2026-12-04T09:02:58+09:00 유형의 괴적을 더 크게해서 천천히 돌아서 가는 느낌이면 좋겠어요.",
+    "2026-12-04T09:04:24+09:00 블랙홀의 가운데 서클을 지금의 1/3 정도로 줄여주세요.",
+    "2026-12-04T10:02:03+09:00 블랙홀의 위치를 우측 상단에 바짝 더 붙여 주세요. 조금 더 작게 보여도 좋을 것 같아요. 제가 생각하는 느낌은 그냥 보면 거의 보이지 않지만 자세히 보면 보이는 정도의 느낌이면 좋을 것 같아요."
+   ]
+  },
+  {
+   "id": "R445",
+   "at": "2026-12-04 09:11",
+   "quote": "블랙홀의 위치가 내가 볼때는 평면에서 보이지만 3d 입장에서는 저 뒷쪽에 있는 것으로 설정을 하고, 별똥별의 유형이 곡선을 크게 그리며 왼쪽에서 오른쪽으로 오다가 오른쪽에 어느정도 오면 계속 진행하면서 뒤쪽으로 가면서 작아지는 느낌이 들도록 해주세요.",
+   "rule": "JARVIS 장식 효과는 3D 깊이 좌표를 써서 멀어질수록 작고 흐리게 그림",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orch-jarvis.js, orch-orbit.js 장식 효과와 배경 객체",
+   "check": "장식 효과 그리기 함수에서 z(깊이) 값으로 크기, 불투명도를 계산하는지 봄. 고정 크기로 그리는 효과를 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R446",
+   "at": "2026-12-04 09:25",
+   "quote": "유형을 시작할 때 각지게 꺽어지는 부분은 없도록 해주세요. 나머지는 만족 스럽습니다.",
+   "rule": "웹뷰 애니메이션 궤적은 시작, 전환 지점에서 꺾이지 않고 곡선으로 이어짐",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orch-jarvis.js, orch-orbit.js 와 웹뷰 애니메이션(대기 진자, 자동 스크롤 전환)",
+   "check": "궤적 계산에서 구간 시작 방향 벡터가 앞 구간 끝 방향과 다른 곳(직선 보간, 각도 즉시 대입)을 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R447",
+   "at": "2026-12-04 09:35",
+   "quote": "별똥별의 퀘적을 불규칙하도록 해주세요. 재미를 위해서... ^^",
+   "rule": "JARVIS 장식 효과 궤적은 매 회차 다른 불규칙 경로로 그림",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orch-jarvis.js 별똥별, 같은 종류 장식 효과",
+   "check": "장식 효과 경로 생성에 고정 좌표만 쓰고 난수 요소가 없는 곳을 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R448",
+   "at": "2026-12-04 09:55",
+   "quote": "남은 항목이나 추가 조치사항이 없을 때도 VMA, VMU 둘다 추천 프롬프트를 제안해주는 것도 기능으로 추가해주세요.",
+   "rule": "남은 항목이 없을 때도 작업 창 입력칸에 AI 가 할 다음 작업 추천 프롬프트를 흐린 글로 보임",
+   "category": "input",
+   "scope": "tools/VibeManager/next-prompt.js, workbench.js VMA, VMU 입력칸",
+   "check": "next-prompt.js 에서 남은 항목 0건이면 빈 값을 돌려주는 분기를 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R449",
+   "at": "2026-12-04 09:58",
+   "quote": "혹시 사용자 판단이 필요해서 멈춰있는 경우라면 자비스 모드라도 팝업이나 바로 의사결정 할 수 있도록 선택 창을 띄워주세요. 일반 모드에서도 팝업이나 바로 의사결정 할 수 있도록 선택 창 띄워주세요. \n그리고 이전에도 이야기 했지만 사용자 판단은 최소화 합니다. 이점 반드시 유념해주세요.",
+   "rule": "사람 판단으로 멈춘 대기는 보기 모드와 관계없이 그 자리에서 고르는 선택 팝업을 띄우고 권장안을 첫 선택지로 둠",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-decide.js, decide-popup.js, orch-jarvis.js, orchestra.js 사람확인 상자",
+   "check": "need-user 상태를 만드는 곳(orch-agent.js, orch-batch.js)에서 선택 팝업 호출 없이 상자 표시만 하는 경로를 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R450",
+   "at": "2026-12-04 10:20",
+   "quote": "3. 추천 프롬프트의 뜻은 추천 프롬프트를 추천해서 넣어달라는 이야기 입니다. 추천해 주세요 가 아닌 추천받은 프롬프트을 제안해달라는 의미 입니다. \n5. 사람 승인 필요 시 투명 팝업으로 띄워주고 바로 선택 받을 수 있도록 해주세요.  그리고 승인이 필요한 개선안이 지금까지 제가 볼때는 제가 승인한 항목중에는 없었습니다. 자동승인의 폭을 지금보다 훨씬 더 커게 가져가도록 해주세요. 제가 일주일동안 볼 수 없는 환경이라도 알아서 돌아가도록 하고 싶습니다. 지금은 사용자 승인이 너무 많습니다.",
+   "rule": "추천 프롬프트는 되묻는 글 대신 그대로 보낼 수 있는 작업 지시문으로 채움",
+   "category": "text",
+   "scope": "tools/VibeManager/next-prompt.js, workbench.js 추천 문구 생성",
+   "check": "next-prompt.js 결과 문구 중 '추천', '제안해' 로 끝나는 요청형 문장을 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R451",
+   "at": "2026-12-04 10:23",
+   "quote": "자동승인의 경우, 추가하거나 보완하는 모든 작업은 자동승인 대상, 삭제의 경우에도 VM과 선택 프로젝트 내라면 삭제가능, 휴지통이나 TEMP TABLE 도 삭제가능 입니다. \nVM 은 권한을 이양 받아서 자동으로 결제를 하거나 메일 회신하는 등의 기능은 아직 없습니다. 그렇다면 현재의 모든 작업에 대해서는 자동승인 으로 처리해도 별 문제가 없다고 판단됩니다.  이에 대한 의견 회신해주세요.",
+   "rule": "VMO 자동 승인은 추가, 보완 전부와 VM, 선택 프로젝트 안의 삭제(휴지통, TEMP TABLE 포함)를 대상으로 함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-selfcheck.js autoEligible, orch-agent.js, harness.json orch.autoDenyKeys",
+   "check": "autoEligible 에서 삭제 대상을 무조건 승인 대기로 보내는 조건을 찾음",
+   "fixedIn": "Claude Code 2026-12-04T10:23 tools/VibeManager/next-prompt.js, workbench.js, tools/VibeManager/workbench.js, tools/VibeManager/decide-popup.js",
+   "status": "active"
+  },
+  {
+   "id": "R452",
+   "at": "2026-12-04 10:33",
+   "quote": "사람 선택  시 여려개의 선택이 필요한 경우 클로드코드에서 처럼 STEP 별로 회신을 받을 수 있도록 하면 좋을 것 같아요.",
+   "rule": "사람 선택이 여러 개 필요하면 질문을 STEP 별로 나눠 하나씩 회신받음",
+   "category": "input",
+   "scope": "tools/VibeManager/decide-popup.js, orch-decide.js, vm-popup.js",
+   "check": "선택 팝업이 질문 여러 개를 한 화면에 나열하는 경로를 찾음",
+   "fixedIn": "Claude Code 2026-12-04T10:33 tools/VibeManager/CHANGELOG.md",
+   "status": "active"
+  },
+  {
+   "id": "R453",
+   "at": "2026-12-04 10:57",
+   "quote": "VMO 에 방금도 사용자 확인 나온 정도의 작업은 권장안으로 자동승인 해주세요. \n자동승인의 경우 해서는 안되는 것만 제가 별도로 지정하고, 그게 아니면 자동승인 대상으로 할게요. 지금 현재의 범위에서는 전체 자동승인 대상입니다.",
+   "rule": "VMO 는 사용자가 지정한 자동 승인 금지 대상만 승인을 기다리고 나머지는 사람 확인 항목까지 권장안으로 자동 승인함",
+   "category": "flow",
+   "scope": "orch-selfcheck.js autoEligible, orch-agent.js need-user 처리, harness.json orch.autoDenyKeys",
+   "check": "need-user, 승인 대기로 보내는 조건 중 autoDenyKeys 와 관계없는 분기를 찾음",
+   "fixedIn": "Claude Code 2026-12-04T10:57 orch-selfcheck.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-04T11:40 tools/VibeManager/orch-agent.js, orch-agent.js",
+   "status": "active",
+   "also": [
+    "2026-12-04T11:40:00+09:00 VMO 의 사람 확인 필요도 미승인 대상 지정이 아니면 권장안으로 자동승인되도록 해주세요."
+   ]
+  },
+  {
+   "id": "R454",
+   "at": "2026-12-04 11:18",
+   "quote": "VMU 의 상단 프롬프트 고정은 log 오른쪽에 위치시켜 주세요.",
+   "rule": "작업 창 고정 프롬프트는 탭 줄 마지막 탭 오른쪽 한 줄 눌림 상자에 둠",
+   "category": "ui-space",
+   "scope": "workbench.js VMA, VMU 탭 줄",
+   "check": "고정 프롬프트 요소를 탭 줄 중간(HISTORY 옆)에 끼워 넣는 HTML 을 찾음",
+   "fixedIn": "Claude Code 2026-12-04T11:18 workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R455",
+   "at": "2026-12-04 11:23",
+   "quote": "작업고르기 에  대분류 제일 하단에 TimeLine 을 추가하고, 전체 목록에 대해서 시간순으로 정렬한 목록을 보여주도록 해주세요. 이때 수행했던 일자 시간까지 표기하도록 해주세요.(vma, vmw 공통적용)",
+   "rule": "분류로 고르는 목록 팝업은 맨 아래에 전체 항목을 수행 일시와 함께 시간순으로 보이는 Timeline 을 둠",
+   "category": "ui-space",
+   "scope": "workbench.js 작업 고르기 팝업(VMA, VMU), prompt_catalog.py pick.json",
+   "check": "단계별 선택 팝업 대분류 목록에 Timeline 항목과 일시 표기가 있는지 봄",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R456",
+   "at": "2026-12-04 11:23",
+   "quote": "Timeline 추가할 때 상단과 Timeline 사이에 구분선 하나 추가해주세요.",
+   "rule": "선택 팝업에서 분류 목록과 성격이 다른 보기(Timeline, History)는 구분선으로 나눔",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/workbench.js 작업 고르기 팝업, vm-popup.js",
+   "check": "팝업 목록 렌더링에서 Timeline 앞 구분선 요소 유무를 봄",
+   "fixedIn": "Claude Code 2026-12-04T11:23 tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R457",
+   "at": "2026-12-04 11:43",
+   "quote": "작업 고르기 클릭 시 팝업메뉴 제일 상단에 현재 범위 하위의 모든 범위 내에서 검색할 수 있는 검색 기능을 추가해주세요. (VMA,VMU 공통 적용, 두개에 모두 있는 기능의 경우 앞으로 생략해도 항상 공통적용되도록 해주세요.)",
+   "rule": "단계별 선택 팝업은 맨 위에 현재 단계 하위 전체 항목을 찾는 검색칸을 둠",
+   "category": "input",
+   "scope": "workbench.js 작업 고르기 팝업, vm-popup.js 단계별 선택",
+   "check": "단계별 선택 팝업 HTML 에 검색 input 이 있는지, 검색이 하위 단계까지 도는지 봄",
+   "fixedIn": "Claude Code 2026-12-04T11:43 workbench.js, tools/VibeManager/rules/10_RULES_KEEP.md",
+   "status": "active"
+  },
+  {
+   "id": "R458",
+   "at": "2026-12-04 11:50",
+   "quote": "추천 프롬프트 색상은 BLOCK THEME 일 때 옅은 회색으로 해주세요.",
+   "rule": "입력칸 흐린 글(추천 프롬프트, placeholder)은 테마 밝기를 따르고 어두운 테마에서 옅은 회색으로 보임",
+   "category": "ui-look",
+   "scope": "workbench.js, tools/VibeManager/workbench.js, prompt-panel.js 입력칸 CSS",
+   "check": "추천 문구 요소 color 가 고정색인지, vscode 테마 변수(--vscode-input-placeholderForeground)를 쓰는지 봄",
+   "fixedIn": "Claude Code 2026-12-04T11:50 workbench.js, tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R459",
+   "at": "2026-12-04 11:55",
+   "quote": "JARVIS 모드에서 스크롤로 크기를 축소/확대 할때 은하의 핵과 객체들에 대해서 폰트사이즈도 동기화 될 수 있도록 해주세요. 이부분은 선택해서 BOARD 가 표기될 때 왼쪽으로 축소된 형태에서도 동일하게 FONT 사이즈가 같이 축소되도록 해주세요.",
+   "rule": "JARVIS 확대, 축소 때 객체, 은하 핵, 고정 패널 글자 크기도 같은 배율을 따름",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orch-jarvis.js, orch-orbit.js 휠 처리, workbench.js",
+   "check": "휠 배율 변수를 도형 크기에만 곱하고 font-size 에 곱하지 않는 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-04T11:55 workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R460",
+   "at": "2026-12-04 12:54",
+   "quote": "한눈에 보이도록 대쉬보드 형으로 생성해주세요.",
+   "rule": "VMO 가 보이는 디자인 확인, 시안 결과는 항목을 한 화면에 모은 대시보드 배치로 보임",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orchestra.js 탭, 컨셉 시안 HTML 생성(R141)",
+   "check": "디자인 확인 결과를 목록 나열이나 파일 열기만으로 보이는 경로를 찾음",
    "fixedIn": "",
    "status": "active"
   }

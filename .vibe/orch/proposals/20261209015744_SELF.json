@@ -1,0 +1,30 @@
+{
+  "id": "20261209015744_SELF",
+  "at": "2026-12-09T01:57:44+09:00",
+  "ms": 1796749064677,
+  "source": "self",
+  "status": "pending",
+  "sig": "scale_profiles.json 이력 감사 gen 이름과 gn_db.js 생성 이름 맞추기",
+  "title": "scale_profiles.json 이력·감사 gen 이름과 g4_db.js 생성 이름 맞추기",
+  "evidence": "scale_profiles.json audit.gen L tables = TB_AUDIT_LOG, TB_PRIVACY_ACCESS_LOG, S columns = REG_USER_ID, REG_DTTM, UPD_USER_ID, UPD_DTTM. g4_db.js 36~41줄 AUDIT_COLS = REG_ID, REG_DT, UPD_ID, UPD_DT, 123~131줄 SYS_AUDIT_LOG, SYS_PRIV_ACCESS_LOG, SYS_RETENTION_POLICY",
+  "targets": [
+    "tools/catalog/scale_profiles.json",
+    "tools/Harness/generative/g4_db.js"
+  ],
+  "before_after": "프로필 표 이름과 생성 표 이름 다름 → 한쪽 기준으로 같은 이름",
+  "verify": "t_gen_db.js 에 audit gen 표 목록 = g4_db 생성 표 대조 추가. 지금 값 = 불일치 3표(TB_AUDIT_LOG/SYS_AUDIT_LOG 등), 기대 = 0",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230521_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

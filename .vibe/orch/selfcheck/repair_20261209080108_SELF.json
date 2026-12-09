@@ -1,0 +1,37 @@
+{
+ "proposal": {
+  "id": "20261209080108_SELF",
+  "title": "NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤)",
+  "evidence": "gate1~6 측정 06:47:48~06:50:58(gate1_run_all.txt:2, gate2_selfcheck.txt:2, gate3~6 json at). 항목 1 이 tools/Harness/generative/g8_test.js 를 고쳐 게이트 1(run_all), 게이트 2(engine_selfcheck SELFTEST_JS) 값이 바뀔 수 있음",
+  "targets": [
+   "Doc/vm_multi_project/p12/gate1_run_all.txt",
+   "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+   "Doc/vm_multi_project/p12/gate3_paths.json",
+   "Doc/vm_multi_project/p12/gate4_factpack.json",
+   "Doc/vm_multi_project/p12/gate5_ledger.json",
+   "Doc/vm_multi_project/p12/gate6_assets.json"
+  ],
+  "before_after": "%TEMP%/p12_gates/run_p12.py 로 6개 다시 재고 실패 파일, 키마다 (가)/(다) 분류 기록. 분류 기준 = 항목 5 changed_files 합",
+  "verify": "gate1 실패 파일 (다) 수: 반영 전 0 → 반영 뒤 기대 0. gate3 p12_cause_diff: 반영 전 0 → 반영 뒤 기대 0. gate2 pass: 반영 전 True → 반영 뒤 기대 True",
+  "sig": "nscm 게이트 n n 다시 측정 gn_test.js scale_compare.py 변경 뒤",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "08:38:05 VMO 자동(게이트 통과 조건): 승인",
+  "08:39:38 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0838",
+  "08:39:41 VMO: 반영 시작",
+  "08:41:29 VMO: 병렬 반영에서 합격하지 못함: 결과 JSON 없음 · AI 편집만 되돌림(대상 파일 6개) · 1건씩 다시(실패로 세지 않음)",
+  "08:41:39 VMO 자동(게이트 통과 조건): 승인",
+  "08:43:09 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0841",
+  "08:43:12 VMO: 반영 시작",
+  "08:45:35 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 6개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209080108_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

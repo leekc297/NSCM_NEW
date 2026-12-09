@@ -18,6 +18,7 @@ import {
   toGridNumber,
 } from '@foundation/utils';
 import { DataGrid } from '@shared/components';
+import { isoWeeksOfMonth } from '@shared/lib/bucket-distribution';
 import { useMessageStore } from '@shared/stores';
 
 import { BUCKET_TYPE, MENU_ID, MSG } from '../shipment-plan.constants';
@@ -432,10 +433,16 @@ export const ShipmentPlanMainGrid = ({
         _display: true,
       });
     });
-    const subOrder = (k: string): number => {
-      if (k === 'SUM') return Number.NEGATIVE_INFINITY;
-      const n = Number(k.replace(/\D/g, '') || 0);
-      return k.trim().startsWith('+') ? n - 1000 : n;
+    // sub(주차) 정렬: 'SUM'(월합계) 먼저 → 그 달의 실제 달력 순서로. 주차 숫자로 정렬하면 연초 W53
+    //   (1~3일, ISO 주차 53)이 W01 뒤로 밀려 AS-IS 날짜순과 어긋난다(AS-IS InitSpreadDateColumn 은
+    //   SORT_ORDER_NO 선형이라 31→01→02→03→04 순서 유지). isoWeeksOfMonth 가 그 달의 주를 달력순으로
+    //   돌려주므로 그 인덱스로 정렬하면 W53 이 W01 앞으로 복원된다. ym = binding slice(2,8)=yyyymm.
+    const subOrder = (label: string, leafCols: LeafCol[]): number => {
+      if (label === 'SUM') return -1;
+      const ym = leafCols[0]?.binding.slice(2, 8) ?? '';
+      const week = Number(label.replace(/\D/g, '') || 0);
+      const chronologicalIndex = isoWeeksOfMonth(ym).findIndex(item => item.isoWeek === week);
+      return chronologicalIndex >= 0 ? chronologicalIndex : week;
     };
     const leafKind = (b: string): DynKind => kindOf(b) ?? 'D';
     return [...largeMap.values()]
@@ -447,7 +454,7 @@ export const ShipmentPlanMainGrid = ({
         allowSorting: false,
         allowMerging: false,
         columns: [...bucket.subs.entries()]
-          .sort(([a], [b]) => subOrder(a) - subOrder(b))
+          .sort(([a, aCols], [b, bCols]) => subOrder(a, aCols) - subOrder(b, bCols))
           .map(([subLabel, leafCols]) => ({
             header: subLabel,
             align: 'center',

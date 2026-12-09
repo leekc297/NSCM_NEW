@@ -1,0 +1,139 @@
+{
+  "id": "20261208230521_SELF",
+  "at": "2026-12-08T23:05:21+09:00",
+  "ms": 1796738721102,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn 권한 결재 감사 객체 생성 등급별",
+  "title": "G4 권한·결재·감사 객체 생성(등급별)",
+  "evidence": "3.9.4 권한, 결재, 이력·감사 행(256~258줄). 완료 조건 '권한 차이가 3.9.4 표와 맞음'(506줄)",
+  "targets": [
+    "tools/Harness/generative/g4_auth.js (신규)",
+    "tools/VibeManager/test/t_gen_db.js"
+  ],
+  "before_after": "없음 → S 역할·메뉴, M + 버튼, L + 데이터 범위(사업장)와 다단계 결재 테이블, 시드 규칙(역할, 메뉴 권한)",
+  "verify": "t_gen_db.js 등급별 권한 테이블 목록이 scale_profiles gen 블록과 같음",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:47:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:49:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6792, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0148"
+    },
+    {
+      "at": "2026-12-09T01:49:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 01:56:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T01:57:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 01:57:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209015744_SELF, 20261209015745_SELF"
+    },
+    {
+      "at": "2026-12-09T01:57:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: t_gen_db.js ALL PASS 34(권한·결재 대조 없음) → ALL PASS 63(⑩ 29건 추가, 등급 S/M/L/E 표 목록 3/4/8/14개 = scale_profiles gen 블록). node --check g4_auth.js, t_gen_db.js 통과. node g4_auth.js --selftest → ALL PASS 6. 시각 2026-12-09 01:55:45 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-09T01-49-36_20261208230521SELF_claude_orch.log",
+      "sec": 394,
+      "costUsd": 1.8014764,
+      "files": [
+        "tools/Harness/generative/g4_auth.js",
+        "tools/VibeManager/test/t_gen_db.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796748475723,
+  "autoFp": "c970a83a02",
+  "applyStartMs": 1796748575199,
+  "aiEndMs": 1796748970153,
+  "verifyJudge": {
+    "at": "2026-12-09T01:56:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0148",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796749064291,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_db.js → 'PASS ⑩ S 권한·결재 표 3개 = scale_profiles gen 블록', 'M 4개', 'L 8개', 'E 14개' 모두 PASS, 'ALL PASS  PASS 63'(2026-12-09 01:55:45). 반영 전 = ALL PASS 34, 권한·결재 시험 0건, g4_auth.js 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g4_auth.js",
+      "tools/VibeManager/test/t_gen_db.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_gen_db.js ALL PASS 34(권한·결재 대조 없음) → ALL PASS 63(⑩ 29건 추가, 등급 S/M/L/E 표 목록 3/4/8/14개 = scale_profiles gen 블록). node --check g4_auth.js, t_gen_db.js 통과. node g4_auth.js --selftest → ALL PASS 6. 시각 2026-12-09 01:55:45",
+    "note": "g4_auth.js 표 목록 원천 = tools/catalog/scale_profiles.json auth, approval gen 블록(inherits 펼침). 감사 로그 표는 g4_db.js 가 만들어 g4_auth.js 는 auditFrom 만 기록. 권한·결재 조직 칸 = g4_db ORG_COLS 에서 PLANT_CD 뺀 칸(사업장은 TB_ROLE_DATA_SCOPE 로 나눔). 설치 폴더, CHANGELOG 는 건드리지 않음.",
+    "followups": [
+      {
+        "title": "scale_profiles.json 이력·감사 gen 이름과 g4_db.js 생성 이름 맞추기",
+        "evidence": "scale_profiles.json audit.gen L tables = TB_AUDIT_LOG, TB_PRIVACY_ACCESS_LOG, S columns = REG_USER_ID, REG_DTTM, UPD_USER_ID, UPD_DTTM. g4_db.js 36~41줄 AUDIT_COLS = REG_ID, REG_DT, UPD_ID, UPD_DT, 123~131줄 SYS_AUDIT_LOG, SYS_PRIV_ACCESS_LOG, SYS_RETENTION_POLICY",
+        "targets": [
+          "tools/catalog/scale_profiles.json",
+          "tools/Harness/generative/g4_db.js"
+        ],
+        "before_after": "프로필 표 이름과 생성 표 이름 다름 → 한쪽 기준으로 같은 이름",
+        "verify": "t_gen_db.js 에 audit gen 표 목록 = g4_db 생성 표 대조 추가. 지금 값 = 불일치 3표(TB_AUDIT_LOG/SYS_AUDIT_LOG 등), 기대 = 0",
+        "rollback": "두 파일 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "결재 L 등급 헤더 승인 칸(APPR_STAT) 포함 여부 확인",
+        "evidence": "scale_profiles.json approval.gen.L 에 inherits 없음, columns = APPR_DOC_ID 만. M = APPR_STAT, APPR_USER_ID, APPR_DTTM",
+        "targets": [
+          "tools/catalog/scale_profiles.json"
+        ],
+        "before_after": "L 헤더 = APPR_DOC_ID 만 → 의도면 유지, 아니면 inherits M 추가",
+        "verify": "node -e 로 approval.gen.L.inherits 조회. 지금 값 = 없음. 반영 전 미측정(의도 미확인)",
+        "rollback": "scale_profiles.json 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230521_SELF"
+}

@@ -7,7 +7,7 @@
 "master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/ContributeViewForm.tsx","217","ContributeViewForm","InputField","onChange","<arrow> setSearchParams","jsx"
 "master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/ContributeViewForm.tsx","235","ContributeViewForm","CustomDropdown","onChange","<arrow> setSearchParams","jsx"
 "master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/ContributeViewForm.tsx","246","ContributeViewForm","Checkbox","onChange","<arrow> setSearchParams","jsx"
-"master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx","183","ContributeViewGrid","DataGrid","formatItem","onFormatItem","jsx"
+"master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx","189","ContributeViewGrid","DataGrid","formatItem","onFormatItem","jsx"
 "master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx","237","ContributeVersionModal","g.hostElement?","dblclick","onDbl","addEventListener"
 "master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx","267","ContributeVersionModal","SearchArea","onSearch","onSearch","jsx"
 "master/contribute-view","DMF0043","features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx","296","ContributeVersionModal","CustomDropdown","onChange","<arrow> setVersionType","jsx"

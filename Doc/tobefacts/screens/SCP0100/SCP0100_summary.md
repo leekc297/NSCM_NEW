@@ -9,13 +9,13 @@
 |---|---|---|
 | features/supply/src/pages/global-psi-report/components/GlobalPsiReportForm.module.scss | component | 13 |
 | features/supply/src/pages/global-psi-report/components/GlobalPsiReportForm.tsx | component | 610 |
-| features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | component | 345 |
+| features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | component | 349 |
 | features/supply/src/pages/global-psi-report/components/GlobalPsiReportModals.tsx | component | 138 |
 | features/supply/src/pages/global-psi-report/global-psi-report.constants.ts | constants | 278 |
 | features/supply/src/pages/global-psi-report/global-psi-report.types.ts | types | 30 |
-| features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | page | 335 |
+| features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | page | 343 |
 | features/supply/src/pages/global-psi-report/index.ts | index | 2 |
-| features/supply/src/pages/global-psi-report/useGlobalPsiReportStore.ts | store | 316 |
+| features/supply/src/pages/global-psi-report/useGlobalPsiReportStore.ts | store | 318 |
 | features/supply/src/pages/global-psi-report/utils/globalPsiReportColumns.ts | util | 179 |
 | features/supply/src/pages/global-psi-report/utils/globalPsiReportMerge.ts | util | 30 |
 | features/supply/src/pages/global-psi-report/__asis-mapping__.md | mapping | 129 |
@@ -28,13 +28,13 @@
 | SCP0100/site//call-proc | hook | 2 | Y | GlobalPsiReportForm.tsx:137 GlobalPsiReportForm.tsx:148 |
 | SCP0100/planDate//call-proc | hook | 1 | Y | GlobalPsiReportForm.tsx:165 |
 | {?{comboId:PLAN_END_DATE_COMBO_ID,divisionId:PLAN_END_DATE_DIVISION,planName:planS} | http | 1 | N | GlobalPsiReportForm.tsx:273 |
-| SCP0100/report//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:71 |
-| SCP0100/searchLevel//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:78 |
-| SCP0100/searchLevelDetail//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:85 |
-| SCP0100/calendar//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:138 |
+| SCP0100/report//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:73 |
+| SCP0100/searchLevel//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:80 |
+| SCP0100/searchLevelDetail//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:87 |
+| SCP0100/calendar//call-proc | hook | 1 | Y | GlobalPsiReport.tsx:140 |
 | /admin/menu/SCP0100/column | http | 1 | Y | useGlobalPsiReportStore.ts:150 |
-| /admin/menu/SCP0100/measure | http | 1 | Y | useGlobalPsiReportStore.ts:272 |
-| /admin/menu/SCP0100/search-conditions | http | 1 | Y | useGlobalPsiReportStore.ts:293 |
+| /admin/menu/SCP0100/measure | http | 1 | Y | useGlobalPsiReportStore.ts:274 |
+| /admin/menu/SCP0100/search-conditions | http | 1 | Y | useGlobalPsiReportStore.ts:295 |
 
 ## 3. procedures.d.ts 등재 시트
 (없음)
@@ -52,16 +52,16 @@
 | PeriodRangePicker | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportForm.tsx | 528 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportForm.tsx | 591 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportForm.tsx | 596 |
-| g | formatItem | formatHandler | addHandler | features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | 257 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | 314 |
-| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | 341 |
+| g | formatItem | formatHandler | addHandler | features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | 260 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | 317 |
+| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportGrid.tsx | 345 |
 | ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,alertSaveFailed,queryClient.invalidateQueries | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportModals.tsx | 81 |
 | MeasureSelectModal | onApply | <arrow> staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:MEASURE_SHEET_NAME,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,alertSaveFailed,fetchStaticMeasures | jsx | features/supply/src/pages/global-psi-report/components/GlobalPsiReportModals.tsx | 117 |
-| GlobalPsiReportForm | onSearch | handleSearch | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 242 |
-| GlobalPsiReportForm | onItemSearch | <arrow> setPopupTarget | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 243 |
-| GlobalPsiReportForm | onProjectSearch | <arrow> setPopupTarget | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 244 |
-| GlobalPsiReportGrid | onFocus | <arrow>  | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 277 |
-| GlobalPsiReportModals | onClose | <arrow> setPopupTarget | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 330 |
+| GlobalPsiReportForm | onSearch | handleSearch | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 244 |
+| GlobalPsiReportForm | onItemSearch | <arrow> setPopupTarget | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 245 |
+| GlobalPsiReportForm | onProjectSearch | <arrow> setPopupTarget | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 246 |
+| GlobalPsiReportGrid | onFocus | <arrow>  | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 285 |
+| GlobalPsiReportModals | onClose | <arrow> setPopupTarget | jsx | features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx | 338 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -122,7 +122,7 @@
 
 ## 8. 주석 속 As-is 참조
 - 화면ID: SCP0100(24), SCP0031(11), SCM0002(3), DMF0021(2), SCP0098(1), SCP0111(1), COM0013(1), COM0005(1), SCP0025(1), SCP0053(1), SCP0095(1)
-- SP/PKG: P_DIVISION_ID(7), P_SCP0100_GET_SITE(5), P_SCP0100_GET_PLAN_DATE(5), PKG_SCP0100(5), P_BUCKET(4), P_ITEM_ID(3), P_PROJECT(3), FN_SPLITSTRING(3), P_CHK_AS(2), P_CHK_CELL_QTY(2), P_CELL_GROUP(2), P_NICK_NAME(2), P_SITE_TPYE(2), P_PROGRAM_ID(2), P_START_YYYYMMDD(2), P_FROM_SITE(2), P_TO_SITE(2), PR_GET_SHEET_COLUMN_LIST(2), P_SCP0100_GET_GLOBAL_PSI_REPORT(1), P_END_YYYYMMDD(1), DM0003_GET_BUCKET_TYPE_CODE(1), P_FROM_YYYYMMDD(1), P_TO_YYYYMMDD(1), P_PLAN_START_YYYYMMDD(1), P_P_START_YYYYMMDD(1), PR_GET_SHEET_MEASURE_LIST(1), PKG_COM0000(1), P_SCP0009_GET_SHEET_CALENDAR_3SPAN(1)
+- SP/PKG: P_DIVISION_ID(7), P_SCP0100_GET_SITE(5), P_SCP0100_GET_PLAN_DATE(5), PKG_SCP0100(5), P_BUCKET(4), P_ITEM_ID(3), P_PROJECT(3), FN_SPLITSTRING(3), P_CHK_AS(2), P_CHK_CELL_QTY(2), P_CELL_GROUP(2), P_NICK_NAME(2), P_SITE_TPYE(2), P_PROGRAM_ID(2), P_START_YYYYMMDD(2), P_FROM_SITE(2), P_TO_SITE(2), PR_GET_SHEET_COLUMN_LIST(2), P_SCP0100_GET_GLOBAL_PSI_REPORT(1), P_END_YYYYMMDD(1), DM0003_GET_BUCKET_TYPE_CODE(1), P_FROM_YYYYMMDD(1), P_TO_YYYYMMDD(1), P_PLAN_START_YYYYMMDD(1), P_P_START_YYYYMMDD(1), P_SEARCH_LEVEL(1), PR_GET_SHEET_MEASURE_LIST(1), PKG_COM0000(1), P_SCP0009_GET_SHEET_CALENDAR_3SPAN(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|

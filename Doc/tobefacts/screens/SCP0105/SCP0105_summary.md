@@ -9,11 +9,11 @@
 |---|---|---|
 | features/supply/src/pages/capa-speed-plan/capa-speed-plan.constants.ts | constants | 294 |
 | features/supply/src/pages/capa-speed-plan/capa-speed-plan.types.ts | types | 108 |
-| features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | page | 333 |
+| features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | page | 341 |
 | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanColumnModal.tsx | component | 69 |
 | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanForm.tsx | component | 393 |
 | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.module.scss | component | 19 |
-| features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | component | 572 |
+| features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | component | 576 |
 | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanItemPopup.tsx | component | 38 |
 | features/supply/src/pages/capa-speed-plan/hooks/useCapaSpeedPlanCellEdit.ts | hook | 95 |
 | features/supply/src/pages/capa-speed-plan/hooks/useCapaSpeedPlanCombos.ts | hook | 319 |
@@ -34,9 +34,9 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| SCP0105/ASSEMBLY//call-proc | hook | 1 | Y | CapaSpeedPlan.tsx:109 |
-| SCP0105/ELTR//call-proc | hook | 1 | Y | CapaSpeedPlan.tsx:116 |
-| SCP0105/spreadTitle//call-proc | hook | 1 | Y | CapaSpeedPlan.tsx:124 |
+| SCP0105/ASSEMBLY//call-proc | hook | 1 | Y | CapaSpeedPlan.tsx:111 |
+| SCP0105/ELTR//call-proc | hook | 1 | Y | CapaSpeedPlan.tsx:118 |
+| SCP0105/spreadTitle//call-proc | hook | 1 | Y | CapaSpeedPlan.tsx:126 |
 | (useTabComboQueryResults) | hook | 1 | Y | useCapaSpeedPlanCombos.ts:80 |
 | /SCP0105/ASSEMBLY\|ELTR/SAVE/call-proc | http | 1 | Y | useCapaSpeedPlanSave.ts:74 |
 | /admin/menu/SCP0105/search-conditions | http | 1 | Y | useCapaSpeedPlanStore.ts:198 |
@@ -49,12 +49,12 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| CapaSpeedPlanForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 285 |
-| CapaSpeedPlanForm | onOpenItemPopup | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 286 |
-| CapaSpeedPlanGrid | onReadOnlyEditBlocked | notifyReadOnlyVersion | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 315 |
-| CapaSpeedPlanGrid | onCellEditEnded | handleCellEditEnded | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 319 |
-| CapaSpeedPlanColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 324 |
-| CapaSpeedPlanItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 329 |
+| CapaSpeedPlanForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 287 |
+| CapaSpeedPlanForm | onOpenItemPopup | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 288 |
+| CapaSpeedPlanGrid | onReadOnlyEditBlocked | notifyReadOnlyVersion | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 323 |
+| CapaSpeedPlanGrid | onCellEditEnded | handleCellEditEnded | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 327 |
+| CapaSpeedPlanColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 332 |
+| CapaSpeedPlanItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 337 |
 | ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,Number,String,clearFilters,onClose | jsx | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanColumnModal.tsx | 50 |
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanForm.tsx | 90 |
 | CustomDropdown | onChange | <arrow> guardDirty,setDivisionType,String | jsx | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanForm.tsx | 107 |
@@ -71,15 +71,15 @@
 | CustomDropdown | onChange | <arrow> setSearchCondition,String | jsx | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanForm.tsx | 332 |
 | CustomDropdown | onChange | <arrow> setSearchCondition,String | jsx | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanForm.tsx | 356 |
 | CustomDropdown | onChange | <arrow> setSearchCondition,String | jsx | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanForm.tsx | 380 |
-| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 238 |
-| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 281 |
-| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 328 |
-| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 375 |
-| grid | cellEditEnding | cellEditEndingHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 398 |
-| editor | beforeinput | <arrow> (editor.value.slice(0,start)+inputEvent.data+editor.value.slice(end)).replaceAll,editor.value.slice,/^-?\d*\.?\d*$/.test,inputEvent.preventDefault,integerDigitCount | addEventListener | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 419 |
-| editor | input | <arrow> editor.value.replace,integerDigitCount,clampIntegerDigits | addEventListener | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 441 |
-| grid | prepareCellForEdit | prepareCellForEditHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 450 |
-| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 537 |
+| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 241 |
+| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 284 |
+| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 331 |
+| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 378 |
+| grid | cellEditEnding | cellEditEndingHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 401 |
+| editor | beforeinput | <arrow> (editor.value.slice(0,start)+inputEvent.data+editor.value.slice(end)).replaceAll,editor.value.slice,/^-?\d*\.?\d*$/.test,inputEvent.preventDefault,integerDigitCount | addEventListener | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 422 |
+| editor | input | <arrow> editor.value.replace,integerDigitCount,clampIntegerDigits | addEventListener | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 444 |
+| grid | prepareCellForEdit | prepareCellForEditHandler | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 453 |
+| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanGrid.tsx | 540 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -141,15 +141,15 @@
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | const handleInsert = () => undefined; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 209 |
-| code | const handleDelete = () => { | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 211 |
-| code | if (!grid) return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 213 |
-| code | if (grid.rows.length === 0) return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 214 |
-| code | if (!grid.selectedRows?.length) return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 215 |
-| code | if (selected?.CRUD_TYPE !== 'I') return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 217 |
-| code | GridAction.removeRow(grid, true); | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 218 |
-| code | grid.invalidate(); | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 219 |
-| code | }; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 220 |
+| code | const handleInsert = () => undefined; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 211 |
+| code | const handleDelete = () => { | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 213 |
+| code | if (!grid) return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 215 |
+| code | if (grid.rows.length === 0) return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 216 |
+| code | if (!grid.selectedRows?.length) return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 217 |
+| code | if (selected?.CRUD_TYPE !== 'I') return; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 219 |
+| code | GridAction.removeRow(grid, true); | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 220 |
+| code | grid.invalidate(); | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 221 |
+| code | }; | features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx | 222 |
 | jsx | Model/Nickname 팝업 — 사용자 지시 2026-11-09: SCP0105 Material 조회조건을 SSP0014 Model/Nickname 조회조건으로 교체한다. 종전 도메인 공용 `CapaItemPopup`(SCM0002 CAPA item-by-division)을 공용 `MaterialByDivisionModal`(COM0013, PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION | features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanItemPopup.tsx | 11 |
 | endpoint | (1) 진입 — 자동조회 금지. keep-alive 잔여 filters 무효화 + 메타 1회 fetch(nscm-patterns §5-7). | features/supply/src/pages/capa-speed-plan/hooks/useCapaSpeedPlanConditionEffects.ts | 44 |
 | jsx | 개인화 조회조건 복원 (SubTitle F6 저장분 되불러오기, 1회) — 정본 `scp-bom`/자매 `capa-line-assign`. 저장측은 page 가 `<SubTitle searchParam={sc}>` 로 이미 배선돼 있으나([[f6-save-needs-searchparam-prop]]), 복원측이 없으면 저장은 되는데 **새로고침/재진입 시 조건이 사라진다**(basic-check #3 재발 함정, [[f6-re | features/supply/src/pages/capa-speed-plan/useCapaSpeedPlanStore.ts | 172 |

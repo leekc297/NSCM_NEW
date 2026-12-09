@@ -60,7 +60,7 @@ interface Props {
   adminColumns?: RawFlexGridColumnConfig[];
   // 행별 편집판정 서버원천 (M4c — CP_KEY→EDIT_INFO 엔트리). beginningEdit/pastingCell 가 소비.
   editInfoMap: EditInfoMap;
-  // fix 확정 셀 키 집합 (M4a/M2 — `${FIX_KEY}|${D_/W_ 컬럼키}`). formatHandler 가 진회색 판정.
+  // fix 확정 셀 키 집합 (M4a/M2 — `${FIX_KEY}|${D_/W_ 컬럼키}`). formatHandler 가 녹색 판정.
   fixCellSet: Set<string>;
   // SAVE 버튼 권한 — 편집가능 셀 연노랑은 권한 보유자에게만, 미보유자는 연회색(테스트 이슈 2026-11-25).
   canSave: boolean;
@@ -388,7 +388,7 @@ export const ProductionPlanLineGrid = ({
         if (isPastPivot(binding, planStartRef.current))
           ev.cell.style.backgroundColor = CELL_COLOR.PAST_GRAY;
         // 계획구간 Prod Plan(Amend) 행 연회색(테스트 이슈 "Prod Plan Amend Measure 색상" 2번, 2026-11-25).
-        //   편집가능 셀은 아래 노랑이, fix 셀은 진회색이 덮는다.
+        //   편집가능 셀은 아래 노랑이, fix 셀은 녹색이 덮는다.
         else if (s(dataItem.MEASURE) === EDITABLE_MEASURE)
           ev.cell.style.backgroundColor = CELL_COLOR.AMEND_PLAN_GRAY;
 
@@ -411,13 +411,13 @@ export const ProductionPlanLineGrid = ({
           ev.cell.style.backgroundColor = CELL_COLOR.EDIT_YELLOW;
         }
 
-        // fix 확정 셀 진회색 (M4a/M2 — design 03 §3.8 #62~64 / AS-IS Set_FixCellColor cs:3621~3653 는 녹색,
-        //   2026-11-25 진회색으로 변경). O_RC2(dtFix) FIX_KEY 8필드 + 기간키 매칭. PROD_PLAN_AMEND 행만(cs:3606).
+        // fix 확정 셀 녹색 (M4a/M2 — design 03 §3.8 #62~64 / AS-IS Set_FixCellColor cs:3621~3653).
+        //   O_RC2(dtFix) FIX_KEY 8필드 + 기간키 매칭. PROD_PLAN_AMEND 행만(cs:3606).
         //   과거회색·연회색·편집노랑보다 우선. Daily=D_·W_, Weekly=W_ 셀(fixCellSet 이 두 키를 모두 담음).
         if (s(dataItem.MEASURE) === EDITABLE_MEASURE) {
           const fixKey = buildFixKey(dataItem);
           if (fixSetRef.current.has(`${fixKey}|${binding}`)) {
-            ev.cell.style.backgroundColor = CELL_COLOR.FIX_DARK_GRAY;
+            ev.cell.style.backgroundColor = CELL_COLOR.FIX_GREEN;
           }
         }
 

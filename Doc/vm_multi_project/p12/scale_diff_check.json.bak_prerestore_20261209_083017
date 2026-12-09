@@ -1,0 +1,316 @@
+{
+  "proposal": "20261208230536_SELF",
+  "title": "등급 변경 차이 원장 예측 대 실제 차이 대조",
+  "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4 267줄 등급을 올리면 차이 원장(추가되는 테이블·칸·화면·권한)을 먼저 보여 줌",
+  "generator": "C:/Users/LG/AppData/Local/Temp/vmo_scale_diff_check/check.js (저장소 밖 작업 파일)",
+  "predictor": "tools/Harness/generative/scale_diff.js diff(S, L) 를 S 시험 프로젝트 입력으로 호출(파일 쓰기 없음)",
+  "actual": {
+    "S": "C:/Users/LG/AppData/Local/Temp/vm_p12_mes_s",
+    "L": "C:/Users/LG/AppData/Local/Temp/vm_p12_mes_l",
+    "from": "Doc/vm_multi_project/p12/flow_test.json 시험 결과"
+  },
+  "at": "2026-12-08T23:29:44.769Z",
+  "sec": 0,
+  "inputSame": {
+    "exceptScale": true,
+    "diffKeys": [],
+    "dialect": "oracle19c"
+  },
+  "verdict": "match",
+  "parts": {
+    "screens": "match",
+    "tables": "match",
+    "perm": "match"
+  },
+  "verify": {
+    "rule": "예측에만 있는 것 0, 실제에만 있는 것 0",
+    "predOnly": {
+      "screens": 0,
+      "tables": 0,
+      "perm": 0
+    },
+    "actOnly": {
+      "screens": 0,
+      "tables": 0,
+      "perm": 0
+    },
+    "note": "null = 실제 S 산출이 없어 재지 못함"
+  },
+  "predicted": {
+    "counts": {
+      "profileItems": 10,
+      "tablesAdded": 50,
+      "tablesRemoved": 0,
+      "colsAdded": 20,
+      "colsRemoved": 0,
+      "screensAdded": 19,
+      "screensRemoved": 0,
+      "permChanged": 15,
+      "affectedScreens": 5
+    },
+    "total": 119,
+    "gates": {
+      "from": {
+        "scope": true,
+        "model": true,
+        "db": true,
+        "auth": true
+      },
+      "to": {
+        "scope": true,
+        "model": true,
+        "db": true,
+        "auth": true
+      }
+    }
+  },
+  "screens": {
+    "status": "match",
+    "predOnly": 0,
+    "actOnly": 0,
+    "added": {
+      "predOnly": [],
+      "actOnly": [],
+      "predCount": 19,
+      "actCount": 19
+    },
+    "removed": {
+      "predOnly": [],
+      "actOnly": [],
+      "predCount": 0,
+      "actCount": 0
+    },
+    "patternChanged": {
+      "predOnly": [],
+      "actOnly": [],
+      "predCount": 0,
+      "actCount": 0
+    },
+    "counts": {
+      "predFrom": 5,
+      "predTo": 24,
+      "actS": 5,
+      "actL": 24
+    }
+  },
+  "tables": {
+    "status": "match",
+    "predOnly": 0,
+    "actOnly": 0,
+    "items": {
+      "tablesAdded": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 50,
+        "actCount": 50
+      },
+      "tablesRemoved": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 0,
+        "actCount": 0
+      },
+      "colsAdded": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 20,
+        "actCount": 20
+      },
+      "colsRemoved": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 0,
+        "actCount": 0
+      }
+    }
+  },
+  "perm": {
+    "status": "match",
+    "predOnly": 0,
+    "actOnly": 0,
+    "items": {
+      "tablesAdded": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 5,
+        "actCount": 5
+      },
+      "tablesRemoved": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 0,
+        "actCount": 0
+      },
+      "rolesAdded": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 2,
+        "actCount": 2
+      },
+      "rolesRemoved": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 0,
+        "actCount": 0
+      },
+      "buttonsAdded": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 7,
+        "actCount": 7
+      },
+      "buttonsRemoved": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 0,
+        "actCount": 0
+      },
+      "dataScope": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 1,
+        "actCount": 1
+      }
+    }
+  },
+  "sideCheck": {
+    "L": {
+      "status": "match",
+      "predOnly": 0,
+      "actOnly": 0,
+      "tables": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 58,
+        "actCount": 58
+      },
+      "cols": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 707,
+        "actCount": 707
+      },
+      "screens": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 24,
+        "actCount": 24
+      },
+      "permTables": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 8,
+        "actCount": 8
+      },
+      "roles": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 4,
+        "actCount": 4
+      },
+      "buttons": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 7,
+        "actCount": 7
+      },
+      "dataScope": {
+        "pred": true,
+        "act": true
+      }
+    },
+    "S": {
+      "status": "match",
+      "predOnly": 0,
+      "actOnly": 0,
+      "tables": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 8,
+        "actCount": 8
+      },
+      "cols": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 74,
+        "actCount": 74
+      },
+      "screens": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 5,
+        "actCount": 5
+      },
+      "permTables": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 3,
+        "actCount": 3
+      },
+      "roles": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 2,
+        "actCount": 2
+      },
+      "buttons": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 0,
+        "actCount": 0
+      },
+      "dataScope": {
+        "pred": false,
+        "act": false
+      },
+      "screensOnly": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 5,
+        "actCount": 5
+      }
+    }
+  },
+  "actualFlow": {
+    "S": {
+      "status": "blocked",
+      "blocked": {
+        "step": "G8",
+        "why": "종료 코드 1"
+      },
+      "steps": {
+        "G1": "done",
+        "G2": "done",
+        "G3": "done",
+        "G3B": "done",
+        "G4": "done",
+        "G4A": "done",
+        "G5": "done",
+        "G6": "done",
+        "G7": "done",
+        "G8": "failed"
+      }
+    },
+    "L": {
+      "status": "blocked",
+      "blocked": {
+        "step": "G8",
+        "why": "종료 코드 1"
+      },
+      "steps": {
+        "G1": "done",
+        "G2": "done",
+        "G3": "done",
+        "G3B": "done",
+        "G4": "done",
+        "G4A": "done",
+        "G5": "done",
+        "G6": "done",
+        "G7": "done",
+        "G8": "failed"
+      }
+    },
+    "S_G3": "G3 게이트 통과 · 엔터티 5개 · 관계 5건 · 상태 전이 9건 · 고아 엔터티 0건 · 순환 관계 0건\n출력 vibe/gen/model.json"
+  },
+  "gaps": []
+}

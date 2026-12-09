@@ -1,33 +1,40 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { mapInventoryProjection } from './inventoryProjectionChart.map';
 
-// 실제 o_rc1 = Long(CATEGORY·SERIES·VALUE·LABEL). SERIES: onHand·demand·inbound·safety + shortageMark
-//   (부족 시작 마커 — VALUE 없음, LABEL 에 문구). FE 가 4개 수치 시리즈를 Wide 로 피벗 + 마커 추출.
-const ROWS = [
-  { CATEGORY: '2025-05', SERIES: 'onHand', VALUE: 1500, LABEL: null },
-  { CATEGORY: '2025-05', SERIES: 'demand', VALUE: 1500, LABEL: null },
-  { CATEGORY: '2025-05', SERIES: 'safety', VALUE: 400, LABEL: null },
-  { CATEGORY: '2025-07', SERIES: 'onHand', VALUE: 1286, LABEL: null },
-  { CATEGORY: '2026-03', SERIES: 'shortageMark', VALUE: null, LABEL: '예상 부족 시작\n2026-03' },
-];
-
 describe('mapInventoryProjection', () => {
-  test('4개 수치 시리즈 피벗(없는 값 null) + shortageMark 추출', () => {
-    expect(mapInventoryProjection(ROWS)).toEqual({
-      points: [
-        { x: '2025-05', onHand: 1500, demand: 1500, inbound: null, safety: 400 },
-        { x: '2025-07', onHand: 1286, demand: null, inbound: null, safety: null },
-      ],
-      shortageMark: { x: '2026-03', label: '예상 부족 시작\n2026-03' },
-    });
+  it('당월부터 12개월 연속 축을 만든다', () => {
+    const { points } = mapInventoryProjection([], '20261130');
+    expect(points.map(p => p.x)).toEqual([
+      '2026-11', '2026-12', '2027-01', '2027-02', '2027-03', '2027-04',
+      '2027-05', '2027-06', '2027-07', '2027-08', '2027-09', '2027-10',
+    ]);
   });
 
-  test('shortageMark 행 없으면 null, 그 category 로 빈 포인트 만들지 않음', () => {
-    const { points, shortageMark } = mapInventoryProjection([
-      { CATEGORY: '2025-05', SERIES: 'onHand', VALUE: 1500, LABEL: null },
-    ]);
-    expect(points).toEqual([{ x: '2025-05', onHand: 1500, demand: null, inbound: null, safety: null }]);
-    expect(shortageMark).toBeNull();
+  it('범위 밖 달·안전재고는 버리고 부족 마커는 범위 안일 때만 둔다', () => {
+    const vm = mapInventoryProjection(
+      [
+        { CATEGORY: '2026-11', SERIES: 'onHand', VALUE: 1056 },
+        { CATEGORY: '2026-12', SERIES: 'demand', VALUE: '100' },
+        { CATEGORY: '2026-12', SERIES: 'safety', VALUE: 50 },
+        { CATEGORY: '2027-11', SERIES: 'onHand', VALUE: 11 },
+        { CATEGORY: '2027-03', SERIES: 'shortageMark', VALUE: null, LABEL: '예상 부족 시작 2027-03' },
+      ],
+      '20261130'
+    );
+    expect(vm.points).toHaveLength(12);
+    expect(vm.points[0].onHand).toBe(1056);
+    expect(vm.points[1].demand).toBe(100);
+    expect(vm.points[1]).not.toHaveProperty('safety');
+    expect(vm.points.some(p => p.x === '2027-11')).toBe(false);
+    expect(vm.shortageMark).toEqual({ x: '2027-03', label: '예상 부족 시작 2027-03' });
+  });
+
+  it('부족 마커가 12개월 밖이면 표시하지 않는다', () => {
+    const vm = mapInventoryProjection(
+      [{ CATEGORY: '2027-11', SERIES: 'shortageMark', VALUE: null, LABEL: 'x' }],
+      '20261130'
+    );
+    expect(vm.shortageMark).toBeNull();
   });
 });

@@ -1,0 +1,222 @@
+{
+  "id": "20261209045959_SELF",
+  "gate": "3 paths() 전후 비교",
+  "command": "p4_bundle.gate3 = Doc/vm_multi_project/p1/p1_paths_diff.js main() 3경우, 결과 파일은 %TEMP%\\p12_gates\\work\\g3",
+  "p12_start": "2026-12-08 23:00:09",
+  "precheck": {
+    "at": "2026-12-09 06:47:48",
+    "method": "Win32_Process 명령줄에 checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve, engine_selfcheck, ledger.py 포함 여부",
+    "processes": 368,
+    "busy": [],
+    "ok": true
+  },
+  "p12_change_set": {
+    "count": 123,
+    "source": "P12 개선안 67건(앞 BATCH JOB 50, include BATCH JOB 17) 결과 changed_files 합(%TEMP%\\p12_gates_r2\\p12_changed.json)"
+  },
+  "started": "2026-12-09 06:50:58",
+  "finished": "2026-12-09 06:50:58",
+  "baseline": "Doc/vm_multi_project/p0/baseline.json paths.values",
+  "cases": [
+    {
+      "case": "(가) 목록 파일 없음",
+      "dir": "gate3/a_no_list",
+      "rc": 1,
+      "sec": 0.1,
+      "keys": 35,
+      "diff_vs_p0_calc": 3,
+      "diff_vs_baseline_non_env": 5,
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "root_source": "walkup",
+      "stdout": [
+        "[p1_paths_diff 2026-12-09 06:50:58] 키 35 · (1) 종전 계산 대비 같음 32/35, 차이 3 (claudeModel,claudeModelSet,planModel) · (2) baseline 대비 같음 28/35, 차이 7 (rulesDir,extDir:환경,claude:환경,claudeModel,modelList,claudeModelSet,planModel) · 루트 출처 walkup"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir",
+        "claudeModel",
+        "modelList",
+        "claudeModelSet",
+        "planModel"
+      ]
+    },
+    {
+      "case": "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+      "dir": "gate3/b_list_last",
+      "rc": 1,
+      "sec": 0.1,
+      "keys": 35,
+      "diff_vs_p0_calc": 3,
+      "diff_vs_baseline_non_env": 5,
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "root_source": "walkup",
+      "stdout": [
+        "[p1_paths_diff 2026-12-09 06:50:58] 키 35 · (1) 종전 계산 대비 같음 32/35, 차이 3 (claudeModel,claudeModelSet,planModel) · (2) baseline 대비 같음 28/35, 차이 7 (rulesDir,extDir:환경,claude:환경,claudeModel,modelList,claudeModelSet,planModel) · 루트 출처 walkup"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir",
+        "claudeModel",
+        "modelList",
+        "claudeModelSet",
+        "planModel"
+      ]
+    },
+    {
+      "case": "(다) VIBE_PROJECT = NSCM 루트",
+      "dir": "gate3/c_env",
+      "rc": 1,
+      "sec": 0.1,
+      "keys": 35,
+      "diff_vs_p0_calc": 3,
+      "diff_vs_baseline_non_env": 5,
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "root_source": "env:VIBE_PROJECT",
+      "stdout": [
+        "[p1_paths_diff 2026-12-09 06:50:58] 키 35 · (1) 종전 계산 대비 같음 32/35, 차이 3 (claudeModel,claudeModelSet,planModel) · (2) baseline 대비 같음 28/35, 차이 7 (rulesDir,extDir:환경,claude:환경,claudeModel,modelList,claudeModelSet,planModel) · 루트 출처 env:VIBE_PROJECT"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir",
+        "claudeModel",
+        "modelList",
+        "claudeModelSet",
+        "planModel"
+      ]
+    }
+  ],
+  "diff_vs_p0_calc_total": 9,
+  "diff_vs_baseline_non_env_total": 15,
+  "diff_keys": [
+    {
+      "key": "rulesDir",
+      "cases": [
+        "(가) 목록 파일 없음",
+        "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "(다) VIBE_PROJECT = NSCM 루트"
+      ],
+      "p11_known": true,
+      "p5_known": true,
+      "p7_known": true,
+      "source_files": [
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/vibe-ctx.js"
+      ],
+      "source_ref": "package.json rulesDir 기본값(개선안 20261202120659_SELF)",
+      "source_in_p12_changed": [],
+      "p12_cause": false,
+      "cause": "P12 밖(출처 파일 tools/VibeManager/package.json 수정 2026-12-08 13:40:12, tools/VibeManager/vibe-ctx.js 수정 2026-12-08 08:07:16 이 P12 changed_files 에 없음. P11 게이트 3 에 같은 차이)"
+    },
+    {
+      "key": "claudeModel",
+      "cases": [
+        "(가) 목록 파일 없음",
+        "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "(다) VIBE_PROJECT = NSCM 루트"
+      ],
+      "p11_known": false,
+      "p5_known": false,
+      "p7_known": false,
+      "source_files": [
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/model-list.js",
+        "tools/VibeManager/package.json"
+      ],
+      "source_ref": "vibe-ctx.js 222줄 get claudeModel() = model-list.defaultModel",
+      "source_in_p12_changed": [],
+      "p12_cause": false,
+      "cause": "P12 밖(출처 파일 tools/VibeManager/vibe-ctx.js 수정 2026-12-08 08:07:16, tools/VibeManager/model-list.js 수정 2026-12-08 08:06:06, tools/VibeManager/package.json 수정 2026-12-08 13:40:12 이 P12 changed_files 에 없음. 2026-12-08 사용자 지시 주석(비어 있으면 최상위 Opus), P12 시작 2026-12-08 23:00:09 전 수정)"
+    },
+    {
+      "key": "modelList",
+      "cases": [
+        "(가) 목록 파일 없음",
+        "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "(다) VIBE_PROJECT = NSCM 루트"
+      ],
+      "p11_known": false,
+      "p5_known": false,
+      "p7_known": false,
+      "source_files": [
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/model-list.js"
+      ],
+      "source_ref": "vibe-ctx.js 222줄 modelList: get('modelList')",
+      "source_in_p12_changed": [],
+      "p12_cause": false,
+      "cause": "P12 밖(출처 파일 tools/VibeManager/vibe-ctx.js 수정 2026-12-08 08:07:16, tools/VibeManager/package.json 수정 2026-12-08 13:40:12, tools/VibeManager/model-list.js 수정 2026-12-08 08:06:06 이 P12 changed_files 에 없음. 목록 값 차이(Fable 5.1 → Fable 5.2 순서 포함), P12 시작 전 수정)"
+    },
+    {
+      "key": "claudeModelSet",
+      "cases": [
+        "(가) 목록 파일 없음",
+        "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "(다) VIBE_PROJECT = NSCM 루트"
+      ],
+      "p11_known": false,
+      "p5_known": false,
+      "p7_known": false,
+      "source_files": [
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/package.json"
+      ],
+      "source_ref": "vibe-ctx.js 222줄 claudeModelSet: get('claudeModel')",
+      "source_in_p12_changed": [],
+      "p12_cause": false,
+      "cause": "P12 밖(출처 파일 tools/VibeManager/vibe-ctx.js 수정 2026-12-08 08:07:16, tools/VibeManager/package.json 수정 2026-12-08 13:40:12 이 P12 changed_files 에 없음. baseline(p0) 뒤 새 키, P12 시작 전 수정)"
+    },
+    {
+      "key": "planModel",
+      "cases": [
+        "(가) 목록 파일 없음",
+        "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "(다) VIBE_PROJECT = NSCM 루트"
+      ],
+      "p11_known": false,
+      "p5_known": false,
+      "p7_known": false,
+      "source_files": [
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/package.json"
+      ],
+      "source_ref": "vibe-ctx.js 222줄 planModel: get('planModel')",
+      "source_in_p12_changed": [],
+      "p12_cause": false,
+      "cause": "P12 밖(출처 파일 tools/VibeManager/vibe-ctx.js 수정 2026-12-08 08:07:16, tools/VibeManager/package.json 수정 2026-12-08 13:40:12 이 P12 changed_files 에 없음. baseline(p0) 뒤 새 키, P12 시작 전 수정)"
+    }
+  ],
+  "p1_result_sha256_after": {
+    "paths_after.json": "f1867e9a9c98b61e548cd0ded831fd6859dee1289cb85979d94ace23b032e992",
+    "paths_diff.json": "97cf659096184f24fd5c4186f05a43ac4e080815784ac61177de7e6d6a1100c8"
+  },
+  "p12_cause_diff": 0,
+  "p12_cause_rule": "차이 키마다 값을 만드는 출처 파일을 P12 changed_files(123건)와 대조. 출처 파일이 있으면 P12 원인, 없으면 P12 밖, 출처 미확인이면 P12 원인으로 셈",
+  "p11_new_keys": 4,
+  "tool_pass": false,
+  "exit_codes": [
+    1,
+    1,
+    1
+  ],
+  "p11_compare": {
+    "p11_diff_vs_p0_calc_total": 0,
+    "p11_diff_vs_baseline_non_env_total": 3,
+    "p11_pass": false
+  },
+  "exit_code": [
+    1,
+    1,
+    1
+  ],
+  "p11_diff_count": 25,
+  "p11_diff_rule": "P11 결과(pass=False)에 없는 차이 키 수 + 종전 계산식 대비 차이 합 차 + 기준 대비 차이 합 차",
+  "pass": false,
+  "pass_rule": "3경우 종료 코드 0, 종전 계산식 대비 차이 0, 기준 대비 차이 중 P12 원인 0(P11 게이트 3 에 같은 차이는 P12 밖)"
+}

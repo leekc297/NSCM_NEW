@@ -1,0 +1,54 @@
+﻿term_id,label_ko,label_en,abbr,kind,row_status,note
+ITEM,품목,Item,ITEM,업무 용어,초안,엔터티 ITEM
+SITE,사이트,Site,SITE,업무 용어,초안,엔터티 SITE
+CUST,고객,Customer,CUST,업무 용어,초안,엔터티 CUSTOMER
+BOM,자재 명세,Bill of Materials,BOM,업무 용어,초안,엔터티 BOM
+LT,리드타임,Lead Time,LT,업무 용어,초안,엔터티 LEAD_TIME
+CAL,달력,Calendar,CAL,업무 용어,초안,엔터티 PLAN_CALENDAR
+PLAN,계획,Plan,PLAN,업무 용어,초안,
+VER,버전,Version,VER,업무 용어,초안,엔터티 PLAN_VERSION
+SCENARIO,시나리오,Scenario,SCENARIO,업무 용어,초안,엔터티 PLAN_SCENARIO. 상태 칸 약어 SCN
+SCN,시나리오,Scenario,SCN,업무 용어,초안,SCN_STATUS 에만 씀
+DEMAND,수요,Demand,DEMAND,업무 용어,초안,엔터티 DEMAND_PLAN
+FCST,예측,Forecast,FCST,업무 용어,초안,
+SALES,판매,Sales,SALES,업무 용어,초안,엔터티 SALES_ACTUAL
+SUPPLY,공급,Supply,SUPPLY,업무 용어,초안,엔터티 SUPPLY_PLAN
+CAPA,능력,Capacity,CAPA,업무 용어,초안,엔터티 CAPACITY
+RESOURCE,자원,Resource,RESOURCE,업무 용어,초안,
+PROCURE,조달,Procurement,PROCURE,업무 용어,초안,
+BOH,기초 재고,Beginning on Hand,BOH,업무 용어,초안,
+EOH,기말 재고,Ending on Hand,EOH,업무 용어,초안,
+NET_REQ,순 소요,Net Requirement,NET_REQ,업무 용어,초안,
+SHORT,부족,Shortage,SHORT,업무 용어,초안,
+STOCK,재고,Stock,STOCK,업무 용어,초안,엔터티 INVENTORY
+SS,안전 재고,Safety Stock,SS,업무 용어,초안,엔터티 SAFETY_STOCK
+INTRANSIT,운송 중,In Transit,INTRANSIT,업무 용어,초안,
+HOLD,보류,Hold,HOLD,업무 용어,초안,
+HORIZON,계획 구간,Horizon,HORIZON,업무 용어,초안,
+LOAD,부하,Load,LOAD,업무 용어,초안,
+_CD,코드,Code,CD,칸 접미사,초안,
+_NM,이름,Name,NM,칸 접미사,초안,
+_QTY,수량,Quantity,QTY,칸 접미사,초안,
+_AMT,금액,Amount,AMT,칸 접미사,초안,
+_DT,일자,Date,DT,칸 접미사,초안,
+_YN,여부,Yes/No,YN,칸 접미사,초안,
+_RATE,비율,Rate,RATE,칸 접미사,초안,
+_DAYS,일수,Days,DAYS,칸 접미사,초안,
+_TYPE,유형,Type,TYPE,칸 접미사,초안,
+_STATUS,상태,Status,STATUS,칸 접미사,초안,
+_WEEK,주,Week,WEEK,칸 접미사,초안,
+_MONTH,월,Month,MONTH,칸 접미사,초안,
+ITEM_TYPE,품목 유형,Item Type,ITEM_TYPE,코드 그룹,초안,생성 때 사용자 입력
+ITEM_GRP_CD,품목 그룹,Item Group,ITEM_GRP_CD,코드 그룹,초안,생성 때 사용자 입력
+UNIT_CD,단위,Unit,UNIT_CD,코드 그룹,초안,생성 때 사용자 입력
+SITE_TYPE,사이트 유형,Site Type,SITE_TYPE,코드 그룹,초안,생성 때 사용자 입력
+REGION_CD,지역,Region,REGION_CD,코드 그룹,초안,생성 때 사용자 입력
+CUST_GRP_CD,고객 그룹,Customer Group,CUST_GRP_CD,코드 그룹,초안,생성 때 사용자 입력
+PROCURE_TYPE,조달 유형,Procurement Type,PROCURE_TYPE,코드 그룹,초안,seed/PROCURE_TYPE.csv
+LT_TYPE,리드타임 유형,Lead Time Type,LT_TYPE,코드 그룹,초안,seed/LT_TYPE.csv
+PLAN_TYPE,계획 유형,Plan Type,PLAN_TYPE,코드 그룹,초안,seed/PLAN_TYPE.csv
+VER_STATUS,버전 상태,Version Status,VER_STATUS,코드 그룹,초안,seed/VER_STATUS.csv
+SCN_STATUS,시나리오 상태,Scenario Status,SCN_STATUS,코드 그룹,초안,seed/SCN_STATUS.csv
+DEMAND_TYPE,수요 유형,Demand Type,DEMAND_TYPE,코드 그룹,초안,seed/DEMAND_TYPE.csv
+SS_METHOD,안전 재고 산정 방식,Safety Stock Method,SS_METHOD,코드 그룹,초안,seed/SS_METHOD.csv
+RESOURCE_CD,자원,Resource,RESOURCE_CD,코드 그룹,초안,생성 때 사용자 입력

@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | component | 337 |
-| features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | component | 706 |
+| features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | component | 710 |
 | features/supply/src/pages/integration-psi/index.ts | index | 2 |
 | features/supply/src/pages/integration-psi/integration-psi.constants.ts | constants | 236 |
 | features/supply/src/pages/integration-psi/integration-psi.types.ts | types | 34 |
@@ -22,7 +22,7 @@
 | features/supply/src/pages/integration-psi/utils/integrationPsiEditLock.ts | util | 206 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiSave.test.ts | test | 383 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiSave.ts | util | 300 |
-| features/supply/src/pages/integration-psi/__asis-mapping__.md | mapping | 384 |
+| features/supply/src/pages/integration-psi/__asis-mapping__.md | mapping | 385 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
@@ -50,14 +50,14 @@
 | InputField | onChange | <arrow> set | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 284 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 327 |
 | g | updatedLayout | apply | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 336 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 416 |
-| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 428 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 537 |
-| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 538 |
-| g | formatItem | formatHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 613 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 631 |
-| g.hostElement | keydown | blockNonIntegerKey | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 644 |
-| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 679 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 413 |
+| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 425 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 534 |
+| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 535 |
+| g | formatItem | formatHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 616 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 635 |
+| g.hostElement | keydown | blockNonIntegerKey | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 648 |
+| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 683 |
 | IntegrationPsiForm | onSearch | handleSearch | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 527 |
 | IntegrationPsiForm | onItemSearch | <arrow> setOpenItemModal | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 528 |
 | IntegrationPsiGrid | onDerivMismatch | <arrow> t,setAlert | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 581 |

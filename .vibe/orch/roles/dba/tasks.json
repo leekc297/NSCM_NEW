@@ -1,0 +1,351 @@
+[
+ {
+  "id": "RT20261208_230248_dba_10",
+  "role": "dba",
+  "title": "SCP0007 BOD 조회 비교 시험이 ORA-03120 으로 실패함, 원인은 시험 도구 CLOB 인자 처리(PKG 수정 대상 아님)",
+  "text": "문제: 2026-11-14 09:25 SCP0007 bod/SEARCH 호출 #12 비교 시험에서 TO-BE PKG_SCP0007.P_SCP0007_GET_BOD 가 'ORA-03120: two-task conversion routine: integer overflow' 로 실패함(Doc/verify/SCP0007/diff/P_SCP0007_GET_BOD__12.md:8, diff_summary.csv:10, e2e_results.json:15273-15275 result FAIL). CheckList 조치 행 FX-SCP0007-023 은 layer DB_OBJECT, 적용 예정, 대기임(Doc/verify/SCP0007/fixlist.csv:24). 근거: P_TO_SITE 인자는 CLOB임(Doc/verify/_vq/src/SCP0007/PKG_SCP0007.PACKAGE.sql:31 '전체 선택 시 32,767자 초과 대비'). 시험 도구 tools/DbConn/golden.py:72-84 run_tobe 는 DATA_TYPE 을 REF CURSOR(74행)와 NUMBER(82행)만 나눠 처리하고 CLOB 인자도 str 로 callproc 에 넘김. 같은 SP 의 실제 화면 경로는 2026-11-25 15:38 사내 ZIOUI1 속도 점검 결과 PASS, 실패 0건임(Doc/PERF_점검/UI/SCP0007/UI_속도점검_SCP0007_20261125_1538_검증.txt:24). To Site 문자열 길이는 미측정(md 에 잘린 값만 있음). 32,767자 초과 VARCHAR2 바인드가 원인이라는 판단은 재현 미측정. 고칠 방향: golden.py run_tobe 에서 DATA_TYPE='CLOB' 인 IN 인자를 cur.var(oracledb.DB_TYPE_CLOB) 로 묶어 setvalue 로 넘김. FX-SCP0007-023 의 layer 를 DB_OBJECT 에서 검증 도구로 바꿈. 범위 밖 필요(tools/DbConn, Doc/verify 는 DBA 쓰기 범위 밖). 끝난 기준: python tools/Harness/verify/run_verify.py SCP0007 --only A1 재실행 뒤 diff_summary.csv 호출 #12 판정이 ERR_TOBE 가 아니고 FX-SCP0007-023 이 DB 객체 수정 대상에서 빠짐. 지금 값 = ERR_TOBE(2026-11-14 09:25)\n\n[스스로 점검 dba · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:dba:diff:SCP0007:P_SCP0007_GET_BOD:ORA-03120",
+  "status": "fail",
+  "at": "2026-12-08 23:02:48",
+  "files": [
+   "tools/DbConn/golden.py",
+   "Doc/verify/SCP0007/fixlist.csv"
+  ],
+  "log": [
+   "2026-12-08 23:03:04 분류 small: tools/DbConn/golden.py run_tobe 의 CLOB IN 인자 바인드 1곳(72~83행)과 Doc/verify/SCP0007/fixlist.csv 24행 layer 변경, 파일 2개로 한 번에 끝남. 화면 1개, DB 적용 없음. 두 파일 모두 DBA 쓰기 범위 밖이라 '범위 밖 필요'로 넘김",
+   "2026-12-08 23:04:10 실패"
+  ],
+  "startAt": "2026-12-08 23:02:52",
+  "worker": 1,
+  "updatedAt": "2026-12-08 23:04:10",
+  "cls": {
+   "size": "small",
+   "reason": "tools/DbConn/golden.py run_tobe 의 CLOB IN 인자 바인드 1곳(72~83행)과 Doc/verify/SCP0007/fixlist.csv 24행 layer 변경, 파일 2개로 한 번에 끝남. 화면 1개, DB 적용 없음. 두 파일 모두 DBA 쓰기 범위 밖이라 '범위 밖 필요'로 넘김",
+   "files": [
+    "tools/DbConn/golden.py",
+    "Doc/verify/SCP0007/fixlist.csv"
+   ],
+   "plan": [
+    "golden.py run_tobe 82행 뒤에 dt=='CLOB' 이고 val 이 None 이 아니면 cur.var(oracledb.DB_TYPE_CLOB) 생성, setvalue(0, str(val)) 로 call 에 넣음(범위 밖 필요, 검증 도구 담당)",
+    "fixlist.csv 24행 FX-SCP0007-023 layer 를 DB_OBJECT 에서 검증 도구로 변경(범위 밖 필요)",
+    "python tools/Harness/verify/run_verify.py SCP0007 --only A1 재실행 후 diff_summary.csv 호출 #12 판정 확인. 지금 값 ERR_TOBE(2026-11-14 09:25), 기대값 ERR_TOBE 아님. 반영 전 미측정"
+   ],
+   "need_skills": [
+    "python-oracledb CLOB 바인드(cur.var DB_TYPE_CLOB, 32,767자 초과 VARCHAR2 바인드 시 ORA-03120 재현 조건) 미확인"
+   ]
+  },
+  "endAt": "2026-12-08 23:04:10",
+  "sec": 78,
+  "result": "원인은 golden.py run_tobe 가 CLOB IN 인자를 문자열로 바인드하는 것으로 확인함. 고칠 파일 2개가 DBA 쓰기 범위 밖이라 수정 가이드만 만듦. run_verify 재실행 결과 없음, 지금 판정 ERR_TOBE(2026-11-14 09:25).",
+  "changed": [
+   "tools/Role/dba/ts_len.py",
+   "Doc/VMO_ROLES/dba/RT20261208_230248_dba_10_SCP0007_CLOB_가이드.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-03-04_roleRT20261208230248dba10x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030322_dba_12",
+  "role": "dba",
+  "title": "SCP0096 출하 작업일 조회 기간이 989일을 넘으면 TO-BE 조회 실패",
+  "text": "문제: PKG_SCP0096.P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP 는 기간 안의 일자마다 D_yyyymmdd 칸을 1개씩 동적 SQL 로 붙이고, 고정 칸 6개(DIVISION_ID, PLANT_SITE_ID, PLANT_SITE_NAME, WORKING_TIME_DEFAULT, LAST_INPUT_DATE, MEASURE)가 더 붙음. _artifacts/_diagnostics/SCP0096_SUPP2_20261020/DB_PKG_SCP0096_PACKAGE_BODY.sql:271-279, 281-290. 실측(Doc/verify/SCP0096/_unverified_decisions.md:21, 2026-11-18 사내 ZIOUI1, Div 81, Plant ALL, 끝 20271114): 989일은 칸 995개로 성공, 1048일과 1092일은 ORA-00604/ORA-01003 으로 실패. AS-IS SCP0096_GET_SHIPMENT_WORKING_DAY_OSP 는 같은 인자로 조회됨. 11-18 이후 _artifacts/_apply_corporate 에 SCP0096 적용 기록 없음. 지금 사내 원문 LAST_DDL 은 미확인. 고칠 방향: 착수 때 ALL_SOURCE 를 새로 조회한 원문 기준. 1) 칸 수가 1000 을 넘으면 결과를 세로(행) 형태로 돌려주는 PKG 수정, 2) 조회 기간 상한과 안내 문구 추가. 둘 중 하나를 결정 목록에 올림(AS-IS 화면의 기간 제한 여부는 미확인). 끝난 기준: 시작 20241118, 끝 20271114(1092일) 인자로 TO-BE 조회가 오류 없이 끝나고, AS-IS 와 같은 인자로 차등 검증 KEYSET, COLSET 이 PASS 이며, ALL_ERRORS 0건.\n\n[스스로 점검 dba · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:dba:pivotcol:SCP0096:P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP:1000COL",
+  "status": "batch",
+  "at": "2026-12-09 03:03:22",
+  "files": [
+   "_artifacts/_diagnostics/SCP0096_SUPP2_20261020/DB_PKG_SCP0096_PACKAGE_BODY.sql",
+   "Doc/verify/SCP0096/_unverified_decisions.md",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "_apply_corporate/SCP0096_WORKING_DAY_OSP_<yyyymmdd>/APPLIED_OPERATIONS.md",
+   "nscm-fe/features/supply/src/pages/shipment-working-day-osp/shipment-working-day-osp.dynamic-columns.ts",
+   "nscm-fe/features/supply/src/pages/shipment-working-day-osp/useShipmentWorkingDayOspStore.ts",
+   "nscm-fe/features/supply/src/pages/shipment-working-day-osp/ShipmentWorkingDayOsp.tsx"
+  ],
+  "log": [
+   "2026-12-09 03:07:20 분류 batch: 방식 결정(세로 결과 또는 기간 상한)과 FE 동적 칸 화면 연동이 걸리고, 사내 원문 새로 조회 → PKG 수정 → ZIOUI1 적용 → AS-IS 차등 검증 → 클라우드 이관 순서로 단계가 4개 넘음",
+   "2026-12-09 03:07:20 BATCH JOB 요청 BQ20261209_030720"
+  ],
+  "startAt": "2026-12-09 03:06:46",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:07:20",
+  "cls": {
+   "size": "batch",
+   "reason": "방식 결정(세로 결과 또는 기간 상한)과 FE 동적 칸 화면 연동이 걸리고, 사내 원문 새로 조회 → PKG 수정 → ZIOUI1 적용 → AS-IS 차등 검증 → 클라우드 이관 순서로 단계가 4개 넘음",
+   "files": [
+    "_artifacts/_diagnostics/SCP0096_SUPP2_20261020/DB_PKG_SCP0096_PACKAGE_BODY.sql",
+    "Doc/verify/SCP0096/_unverified_decisions.md",
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+    "_apply_corporate/SCP0096_WORKING_DAY_OSP_<yyyymmdd>/APPLIED_OPERATIONS.md",
+    "nscm-fe/features/supply/src/pages/shipment-working-day-osp/shipment-working-day-osp.dynamic-columns.ts",
+    "nscm-fe/features/supply/src/pages/shipment-working-day-osp/useShipmentWorkingDayOspStore.ts",
+    "nscm-fe/features/supply/src/pages/shipment-working-day-osp/ShipmentWorkingDayOsp.tsx"
+   ],
+   "plan": [
+    "1. 사내 ZIOUI1 ALL_SOURCE, LAST_DDL_TIME 으로 PKG_SCP0096 원문 새로 조회, 11-18 이후 변경 여부 확인",
+    "2. 20241118~20271114 인자로 TO-BE 재실행해 ORA-01003 재현, 칸 수 1000 한도가 원인인지 확인(지금 미확인)",
+    "3. AS-IS 화면의 기간 제한 여부 확인 뒤 결정 목록에 등록. 권장안은 칸 1000 이하 구간은 지금처럼 가로, 넘으면 세로 행 결과(FE 연동 필요) 또는 기간 상한 + 안내 문구 중 하나",
+    "4. PKG 수정, 컴파일 후 ALL_ERRORS 0건 확인",
+    "5. 사내 ZIOUI1 적용 직전 원문 다시 조회, 적용 후 APPLIED_OPERATIONS.md 기록",
+    "6. 1092일 인자로 TO-BE 조회 성공 확인, AS-IS 와 차등 검증 KEYSET, COLSET PASS 확인",
+    "7. FE 변경이 필요하면 범위 밖 가이드 작성(파일:라인, 변경 전후, 검증법), 클라우드 이관 .sql 작성"
+   ],
+   "need_skills": [
+    "Oracle 동적 SQL 커서 칸 수 1000 한도와 ORA-01003 발생 조건(미확인)",
+    "AS-IS SCP0096 화면 조회 기간 제한 여부 확인 방법"
+   ]
+  },
+  "batchId": "BQ20261209_030720",
+  "result": "BATCH JOB 요청 BQ20261209_030720"
+ },
+ {
+  "id": "RT20261209_030322_dba_13",
+  "role": "dba",
+  "title": "PR_SCP_ANL_PSI_GLOBAL_ESS 클라우드 5회차가 END, ERROR 로그 없이 끝남, 끊긴 회차 점검 대상에서 빠짐",
+  "text": "문제: 2026-11-30 ~ 12-04 클라우드 SCM_SYS_LOG_BATCH 에서 START 5회, END 0회, 오류 회차 0회, 미종료 5회(Doc/PERF_점검/BATCH/SCP/PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_진행순서_20261204.md:38, _대상목록_SCP_BATCH.md:35, 상태 '대기'). SP 는 본문 예외 때 ERROR 로그를 남기고 RETURN 하며, 정상이면 END 로그를 남김(_artifacts/_apply_corporate/CELLPROD_SLASH_20261027/sources/PR_SCP_ANL_PSI_GLOBAL_ESS.PROCEDURE.sql:1069-1090, 10-27 사본). 둘 다 없으면 세션이 끊겼거나 안쪽 BEGIN 블록 밖(99-113줄)에서 예외가 났다는 뜻인데, 어느 쪽인지 확인한 근거가 없음. 끊긴 배치 회차 점검 쿼리 3판(Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_*_20261208_2312~2315, SCM/..._2314)의 대상에 이 SP 가 0건. 클라우드 원문 LAST_DDL 은 2026-11-26 19:26:32(BATCH_속도점검_PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_20261204_1545.sql:19)로 로컬 사본과 같은지 미확인. 고칠 방향: python tools/Role/dbeng/batch_orphan_check.py gen --programs PR_SCP_ANL_PSI_GLOBAL_ESS --days 14 --domain SCP 로 점검 쿼리를 만들고 verify 로 사내에서 조회만 실행한 뒤, 클라우드 회신을 받아 마지막 로그 줄, ASH, JOB 결과로 원인을 정함. 끝난 기준: 5회차마다 판정 칸(JUDGE)과 마지막 로그 줄이 채워진 회신 정리가 있고, _대상목록_SCP_BATCH.md:35 의 상태가 원인과 함께 갱신됨.\n\n[스스로 점검 dba · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:dba:batchorphan:SCP:PR_SCP_ANL_PSI_GLOBAL_ESS",
+  "status": "batch",
+  "at": "2026-12-09 03:03:22",
+  "files": [
+   "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_ANL_PSI_GLOBAL_ESS_<yyyymmdd_hhmm>.sql",
+   "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_ANL_PSI_GLOBAL_ESS_회신정리_<yyyymmdd>.md",
+   "Doc/PERF_점검/BATCH/SCP/_대상목록_SCP_BATCH.md",
+   "Doc/PERF_점검/BATCH/SCP/PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_진행순서_20261204.md"
+  ],
+  "log": [
+   "2026-12-09 03:07:43 분류 batch: 점검 쿼리 생성, 사내 조회 검증, 클라우드 회신 대기, 원인 판정, 대상목록 갱신의 다단계 작업이고 클라우드 회신을 받아야 다음 단계로 넘어감",
+   "2026-12-09 03:07:43 BATCH JOB 요청 BQ20261209_030743"
+  ],
+  "startAt": "2026-12-09 03:07:20",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:07:43",
+  "cls": {
+   "size": "batch",
+   "reason": "점검 쿼리 생성, 사내 조회 검증, 클라우드 회신 대기, 원인 판정, 대상목록 갱신의 다단계 작업이고 클라우드 회신을 받아야 다음 단계로 넘어감",
+   "files": [
+    "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_ANL_PSI_GLOBAL_ESS_<yyyymmdd_hhmm>.sql",
+    "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_ANL_PSI_GLOBAL_ESS_회신정리_<yyyymmdd>.md",
+    "Doc/PERF_점검/BATCH/SCP/_대상목록_SCP_BATCH.md",
+    "Doc/PERF_점검/BATCH/SCP/PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_진행순서_20261204.md"
+   ],
+   "plan": [
+    "1. python tools/Role/dbeng/batch_orphan_check.py gen --programs PR_SCP_ANL_PSI_GLOBAL_ESS --days 14 --domain SCP 로 점검 쿼리를 만들고, SCM_SYS_LOG_BATCH 마지막 로그 줄, ASH, DBA_SCHEDULER_JOB_RUN_DETAILS, 클라우드 원문 LAST_DDL과 해시 조회를 넣음",
+    "2. batch_orphan_check.py verify <meta> 로 사내 ZIOUI1 에서 조회만 실행해 문법 오류 0과 전체 F5 실행을 확인하고, 산출물 링크를 알림",
+    "3. 클라우드 회신을 받음(외부 대기)",
+    "4. 5회차마다 JUDGE 칸과 마지막 로그 줄을 채움. 세션 끊김과 99-113줄 바깥 BEGIN 예외 중 원인을 정하고, 로컬 10-27 사본과 클라우드 원문이 같은지 판정함",
+    "5. _대상목록_SCP_BATCH.md:35 상태와 진행순서 문서 38줄을 원인과 함께 갱신함",
+    "6. 끊긴 회차 점검 3판(20261208_2312~2315)에 이 SP 가 0건 잡힌 대상 선정 누락은 followups 로 적음"
+   ],
+   "need_skills": [
+    "role-dba-batch-orphan-check(batch_orphan_check.py gen/verify 사용법과 회신 JUDGE 판정 기준 정리 필요)"
+   ]
+  },
+  "batchId": "BQ20261209_030743",
+  "result": "BATCH JOB 요청 BQ20261209_030743"
+ },
+ {
+  "id": "RT20261209_030322_dba_14",
+  "role": "dba",
+  "title": "[기능] 동적 피벗 칸 수 1000 한도 정적 검사 도구",
+  "text": "만들 것: tools/Role/dba/pivot_col_limit.py. 입력: --owner SCM_MGR [--like PKG_%] 로 사내 ZIOUI1 ALL_SOURCE 를 읽거나 --file <PKG 본문 .sql>. LOOP 안에서 칸 목록 변수에 'AS ' 별칭을 덧붙이는 동적 SQL(예: PKG_SCP0096 271-279줄의 V_COL_SQL)을 찾아, LOOP 를 도는 원천(달력 BETWEEN 기간, 코드 목록)과 고정 칸 수를 적음. 출력: Doc/VMO_ROLES/dba/pivot_col_limit_<yyyymmdd>.csv(객체, 프로시저, 줄, 고정 칸 수, 반복 원천, 1000 을 넘는 기간 또는 건수). 시험: tools/Role/dba/test_pivot_col_limit.py 에서 _artifacts/_diagnostics/SCP0096_SUPP2_20261020/DB_PKG_SCP0096_PACKAGE_BODY.sql 을 넣으면 P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP 1행, 고정 칸 6, 한도 기간 994일이 나와야 함(실측 989일 성공, 1048일 실패와 맞음). 끝난 기준: 시험 통과, 사내 SCM_MGR 전체 PKG 를 실행해 건수와 실행 초를 기록함. tools/Harness/verify 에는 이 한도를 보는 검사가 0건(ORA-01792, 1000 칸 검색 0건).\n\n[Role 기능 구현 dba · 주제 pivotcol] 쓰기 범위에 tools/Role/dba/ 포함. 스킬은 tools/Role/dba/skills/role-dba-pivotcol/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-dba-pivotcol/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:dba:pivotcol",
+  "status": "done",
+  "at": "2026-12-09 03:03:22",
+  "files": [
+   "tools/Role/dba/pivot_col_limit.py",
+   "tools/Role/dba/test_pivot_col_limit.py",
+   "tools/Role/dba/skills/role-dba-pivotcol/SKILL.md",
+   "Doc/VMO_ROLES/dba/pivot_col_limit_20261209.csv"
+  ],
+  "log": [
+   "2026-12-09 03:08:03 분류 small: 새 파일 4개(검사 도구, 시험, 스킬, 결과 CSV)를 한 번에 만들고 DB는 ALL_SOURCE 읽기만 함. 화면, DB 적용 순서, 플랜 나눔 없음",
+   "2026-12-09 03:20:38 완료"
+  ],
+  "startAt": "2026-12-09 03:07:44",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:20:38",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 4개(검사 도구, 시험, 스킬, 결과 CSV)를 한 번에 만들고 DB는 ALL_SOURCE 읽기만 함. 화면, DB 적용 순서, 플랜 나눔 없음",
+   "files": [
+    "tools/Role/dba/pivot_col_limit.py",
+    "tools/Role/dba/test_pivot_col_limit.py",
+    "tools/Role/dba/skills/role-dba-pivotcol/SKILL.md",
+    "Doc/VMO_ROLES/dba/pivot_col_limit_20261209.csv"
+   ],
+   "plan": [
+    "pivot_col_limit.py 작성: --file 또는 --owner/--like 로 ALL_SOURCE 읽기(_artifacts/_diagnostics/ora.py 접속 재사용), PROCEDURE 경계 분리, FOR..LOOP 안 칸 변수 := 칸 변수 || ... AS 패턴 탐지, LOOP 원천(BETWEEN 달력 또는 코드 테이블) 추출, 동적 SELECT 고정 칸 수 계산, 한도 = 1000 - 고정 칸",
+    "test_pivot_col_limit.py 작성 후 실행: SCP0096 PKG 본문 입력 시 P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP 1행, 고정 칸 6, 한도 994일 단언",
+    "사내 ZIOUI1 SCM_MGR PKG_% 전체 실행 후 Doc/VMO_ROLES/dba/pivot_col_limit_20261209.csv 의 건수와 실행 초 기록",
+    "tools/Harness/verify 의 ORA-01792, 1000 칸 검사 0건 재확인(Grep) 후 결과 summary 에 적음",
+    "SKILL.md 작성(사용법, 근거 파일 경로, 확인한 사실만)"
+   ],
+   "need_skills": [
+    "SCP0096 동적 SELECT 고정 칸 수 6 계산 기준(IA.* 펼침 칸 포함 여부) 미확인, 구현 때 281줄 이후 V_SQL 전체를 읽고 확인"
+   ]
+  },
+  "endAt": "2026-12-09 03:20:38",
+  "sec": 774,
+  "result": "동적 피벗 칸 1000 한도 검사 pivot_col_limit.py 와 시험 4건 통과(SCP0096 = P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP 1행, 고정 칸 6, 최대 994일). 사내 ZIOUI1 SCM_MGR PKG_% 179개 실행 10.1초, 탐지 170행(객체 55, 프로시저 88), 한도 계산 109행, 미확인 61행. verify 폴더 ORA-01792 검사 0건. 쓰는 법: python tools/Role/dba/pivot_col_limit.py --file <PKG.sql> 또는 --owner SCM_MGR [--like PKG_%] [--out csv], 시험 python tools/Role/dba/test_pivot_col_limit.py",
+  "changed": [
+   "tools/Role/dba/pivot_col_limit.py",
+   "tools/Role/dba/test_pivot_col_limit.py",
+   "tools/Role/dba/skills/role-dba-pivotcol/SKILL.md",
+   ".claude/skills/role-dba-pivotcol/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-08-03_roleRT20261209030322dba14x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030500_dba_22",
+  "role": "dba",
+  "title": "dba_10 golden.py CLOB 인자 바인드를 VMO 개선안으로 넘김",
+  "text": "할 일: 소스는 고치지 않음. 결과 JSON followups 1건을 씀. title = 'golden.py run_tobe 가 CLOB IN 인자를 문자열로 바인드해 SCP0007 호출 #12 가 ORA-03120 으로 실패함', evidence = tools/DbConn/golden.py:72-84(DATA_TYPE 이 REF CURSOR, NUMBER 일 때만 따로 처리함), Doc/verify/_vq/src/SCP0007/PKG_SCP0007.PACKAGE.sql:31(P_TO_SITE 가 CLOB 임), Doc/verify/SCP0007/diff/P_SCP0007_GET_BOD__12.md:8, targets = [tools/DbConn/golden.py], before_after = 'CLOB IN 인자를 str 로 callproc 에 넘김 → cur.var(oracledb.DB_TYPE_CLOB) 로 만들고 setvalue(0, str(val)) 로 넘김', verify = 'python tools/Harness/verify/run_verify.py SCP0007 --only A1 실행 뒤 diff_summary.csv 호출 #12 확인. 지금 값 ERR_TOBE(2026-11-14 09:25). 기대값 ERR_TOBE 아님. 반영 전 미측정. 32,767자 초과 바인드가 원인이라는 재현 미측정', rollback = 'golden.py run_tobe 의 CLOB 분기 삭제', impact = 'fix'. 근거 파일: .vibe/orch/roles/dba/tasks.json:6,30-35, Doc/VMO_ROLES/dba/RT20261208_230248_dba_10_SCP0007_CLOB_가이드.md. 이번 작업에서는 run_verify 를 돌리지 않음(시험은 반영 뒤에 함). 끝난 기준: 결과 JSON 에 followups 1건이 있고 verify 에 지금 값과 기대값이 적혀 있음. open_proposals.md 에서 golden.py 를 찾은 결과 0건이라 dupOf 없음\n\n[PM RT20261209_030232_pm_5 나눔 1/2] 쓰기 범위 밖 대상이라 실패한 3건(컨설턴트, 보안, DBA)이 가이드만 남고 넘겨받은 곳이 없음",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_5#0",
+  "status": "done",
+  "at": "2026-12-09 03:05:00",
+  "files": [
+   "tools/DbConn/golden.py",
+   "Doc/verify/_vq/src/SCP0007/PKG_SCP0007.PACKAGE.sql",
+   "Doc/verify/SCP0007/diff/P_SCP0007_GET_BOD__12.md",
+   ".vibe/orch/roles/dba/tasks.json",
+   "Doc/VMO_ROLES/dba/RT20261208_230248_dba_10_SCP0007_CLOB_가이드.md"
+  ],
+  "log": [
+   "2026-12-09 03:09:47 분류 small: 소스를 고치지 않고 결과 JSON 에 followups 1건(golden.py run_tobe CLOB 바인드)만 적는 작업이고, 대상 파일 1개, 한 번에 끝남",
+   "2026-12-09 03:10:08 완료"
+  ],
+  "parent": "RT20261209_030232_pm_5",
+  "startAt": "2026-12-09 03:09:10",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:10:08",
+  "cls": {
+   "size": "small",
+   "reason": "소스를 고치지 않고 결과 JSON 에 followups 1건(golden.py run_tobe CLOB 바인드)만 적는 작업이고, 대상 파일 1개, 한 번에 끝남",
+   "files": [
+    "tools/DbConn/golden.py",
+    "Doc/verify/_vq/src/SCP0007/PKG_SCP0007.PACKAGE.sql",
+    "Doc/verify/SCP0007/diff/P_SCP0007_GET_BOD__12.md",
+    ".vibe/orch/roles/dba/tasks.json",
+    "Doc/VMO_ROLES/dba/RT20261208_230248_dba_10_SCP0007_CLOB_가이드.md"
+   ],
+   "plan": [
+    "golden.py:72-84 에 CLOB 분기가 없는 것과 PKG_SCP0007.PACKAGE.sql:31 의 P_TO_SITE CLOB 을 근거로 인용함",
+    "결과 JSON followups 1건 작성: title, evidence, targets=[tools/DbConn/golden.py], before_after, verify(지금 값 ERR_TOBE 2026-11-14 09:25, 기대값 ERR_TOBE 아님, 반영 전 미측정), rollback, impact=fix",
+    "dupOf 없음 기록(open_proposals.md 에서 golden.py 0건), run_verify 는 실행하지 않음"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:10:08",
+  "sec": 58,
+  "result": "golden.py run_tobe 가 CLOB IN 인자를 문자열로 넘기는 결함을 개선안 1건으로 넘김. 근거 3곳을 직접 읽어 확인했고 dupOf 없음. 소스 수정과 run_verify 는 하지 않음",
+  "changed": [],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-09-47_roleRT20261209030500dba22x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070355_dba_46",
+  "role": "dba",
+  "title": "SiteByEndCustomer, SiteByEndCustomer40 콤보 SQL을 DB에서 다시 실행하면 ORA-00911, CheckList 확인 대상 9건이 남음",
+  "text": "문제: 콤보 후보 최신성 검사가 SCM_MGR.SCM_ADM_CMBO_SQL_M 에서 SQL_ID SiteByEndCustomer, SiteByEndCustomer40 의 SQL_DTL_CTN 을 읽고 @키를 바꿔 실행하면 ORA-00911(invalid character after)로 실패함. 근거: Doc/verify/DMF0042/combo_live.csv:4,14,27,34,45(BE 응답 1163, 1211, 2555, 2555, 1163건, DB 쪽 ERROR, 치환 못 한 키 []), Doc/verify/DMF0005/combo_live.csv:37,39,42,46(BE 응답 2546, 2546, 5, 455건, ERROR), Doc/verify/DMF0042/verify_ledger.csv:5130(11-27 00:27 ERROR). 같은 화면의 다른 콤보 EndCustomerByDivision40, EndCustomerByDivisionDeptAuth 는 PASS(DMF0042/combo_live.csv:3,26). 검사 도구 tools/Harness/verify/combo_live_check.py:100 은 BE 와 같은 4000자 SUBSTR 로 읽고, 33~46행 치환은 BaseService.java:755~769 makeComboQuery 와 같은 @(\\w+) 규칙임. SQL 4000자 초과 표시가 없으므로(combo_live_check.py:108) 4000자에서 잘린 것은 원인이 아님. 오류 문구의 문자 자리가 비어 있어 원인 문자는 미확인. 고칠 방향: 사내 ZIOUI1 에서 SELECT SQL_ID, DBMS_LOB.GETLENGTH(SQL_DTL_CTN), ASCIISTR(DBMS_LOB.SUBSTR(SQL_DTL_CTN,4000,1)) FROM SCM_MGR.SCM_ADM_CMBO_SQL_M WHERE SQL_ID IN ('SiteByEndCustomer','SiteByEndCustomer40') 로 제어 문자, 끝 세미콜론, 전각 문자를 찾음. 메타 SQL 문자가 원인이면 메타 행을 고치고 클라우드 이관 .sql 을 만듦(DB 객체 우선). 메타가 정상이면 python-oracledb 와 JDBC 의 처리 차이이므로 검사 도구 결함으로 followup 에 넘김(범위 밖). 끝난 기준: python -I tools/Harness/verify/combo_live_check.py DMF0042, DMF0005 재실행 뒤 combo_live.csv ERROR 9건 → 0건, BE 응답 건수와 DB 건수 일치\n\n[스스로 점검 dba · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:dba:combolive:SiteByEndCustomer:ORA-00911",
+  "status": "batch",
+  "at": "2026-12-09 07:03:55",
+  "files": [
+   "_apply_corporate/CMBO_SiteByEndCustomer_FIX_20261209.sql",
+   "_apply_corporate/CMBO_SiteByEndCustomer_FIX_CLOUD_20261209.sql",
+   "Doc/verify/DMF0042/combo_live.csv",
+   "Doc/verify/DMF0005/combo_live.csv",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "log": [
+   "2026-12-09 07:05:19 분류 batch: 사내 ZIOUI1 메타 SQL 원문 조회로 원인 문자를 찾은 뒤 메타 행 수정, 클라우드 이관 .sql 작성, DMF0042와 DMF0005 2화면 재검증 순서로 진행해야 함. 원인 문자는 미확인이고, 메타가 정상이면 검사 도구 결함으로 followup에 넘기는 갈림길이 있음",
+   "2026-12-09 07:05:19 BATCH JOB 요청 BQ20261209_070519"
+  ],
+  "startAt": "2026-12-09 07:04:52",
+  "worker": 1,
+  "updatedAt": "2026-12-09 07:05:19",
+  "cls": {
+   "size": "batch",
+   "reason": "사내 ZIOUI1 메타 SQL 원문 조회로 원인 문자를 찾은 뒤 메타 행 수정, 클라우드 이관 .sql 작성, DMF0042와 DMF0005 2화면 재검증 순서로 진행해야 함. 원인 문자는 미확인이고, 메타가 정상이면 검사 도구 결함으로 followup에 넘기는 갈림길이 있음",
+   "files": [
+    "_apply_corporate/CMBO_SiteByEndCustomer_FIX_20261209.sql",
+    "_apply_corporate/CMBO_SiteByEndCustomer_FIX_CLOUD_20261209.sql",
+    "Doc/verify/DMF0042/combo_live.csv",
+    "Doc/verify/DMF0005/combo_live.csv",
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+   ],
+   "plan": [
+    "1. 사내 ZIOUI1에서 SCM_MGR.SCM_ADM_CMBO_SQL_M SQL_ID SiteByEndCustomer, SiteByEndCustomer40의 GETLENGTH와 ASCIISTR(SUBSTR 4000)를 조회함. 같은 화면에서 PASS가 나온 SiteByEndCustomerAuth, EndCustomerByDivision40과 대조해 제어 문자, 끝 세미콜론, 전각 문자, 줄바꿈 뒤 '/'를 찾음",
+    "2. 갈림길: 메타 문자가 원인이면 3으로 감. 메타가 정상이면 python-oracledb와 JDBC의 처리 차이로 보고 combo_live_check.py:107~111 결함을 followup에 적고 끝냄(tools/Harness 수정은 범위 밖)",
+    "3. 사내 메타 행 UPDATE 스크립트를 _apply_corporate/에 작성함. 최신 원문을 다시 읽어 기준으로 삼고, 변경 전 원문을 백업 INSERT로 남겨 되돌릴 수 있게 함. ZIOUI1에 적용한 뒤 치환 SQL을 직접 실행해 건수를 확인함",
+    "4. 클라우드 이관 .sql을 작성함. 파일 전체를 F5로 실행해 오류 0건인지 확인하고 [산출물 완성] 링크를 출력함",
+    "5. python -I tools/Harness/verify/combo_live_check.py DMF0042, DMF0005를 재실행함. 기대값은 ERROR 9건 → 0건, BE 응답 건수(1163, 1211, 2555, 2555, 1163, 2546, 2546, 5, 455)와 DB 건수 일치",
+    "6. 결정 목록에 수정 방식(메타 수정 또는 followup)과 되돌리는 방법을 적음"
+   ],
+   "need_skills": [
+    "콤보 메타 SQL(SCM_ADM_CMBO_SQL_M) 문자 점검 절차: ASCIISTR 대조, ORA-00911 원인 문자 찾기. 이번 작업이 2번째로 나오면 role-dba-cmbo-sql-char 스킬로 정리"
+   ]
+  },
+  "batchId": "BQ20261209_070519",
+  "result": "BATCH JOB 요청 BQ20261209_070519"
+ },
+ {
+  "id": "RT20261209_070355_dba_47",
+  "role": "dba",
+  "title": "[기능] 콤보 메타 SQL 전체 문법 검사 도구",
+  "text": "만들 것: tools/Role/dba/combo_sql_lint.py. 입력: --conn tobe [--like SQL_ID 조건]. SCM_MGR.SCM_ADM_CMBO_SQL_M 전체 SQL_DTL_CTN 을 읽고 BaseService.makeComboQuery 와 같은 규칙으로 @키를 '' 로 바꾼 뒤 DBMS_SQL.PARSE 로 문법만 확인함(실행 없음, DB 쓰기 없음). 길이 4000자 초과, 제어 문자(CHR 0~31 중 탭, 줄바꿈 제외), 끝 세미콜론, 전각 문자 위치를 함께 적음. 출력: Doc/VMO_ROLES/dba/combo_sql_lint.csv(SQL_ID, 길이, 4000자 초과, 문법 오류 코드, 문제 문자와 위치). 지금 combo_live_check.py 는 화면 시험에서 모은 콤보만 실행해 화면 시험 밖 콤보는 보지 않음. 시험: tools/Role/dba/test_combo_sql_lint.py 에서 끝 세미콜론, CHR(1), 4000자 초과, 정상 SQL 4종 문자열 판정 자기 시험과, 사내 ZIOUI1 에서 SiteByEndCustomer 를 검사한 결과 비교. 끝난 기준: 자기 시험 4종 통과, ZIOUI1 전체 검사 결과 csv 생성, SiteByEndCustomer 행에 ORA-00911 원인 문자 위치 표시\n\n[Role 기능 구현 dba · 주제 combosql] 쓰기 범위에 tools/Role/dba/ 포함. 스킬은 tools/Role/dba/skills/role-dba-combosql/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-dba-combosql/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:dba:combosql",
+  "status": "done",
+  "at": "2026-12-09 07:03:55",
+  "files": [
+   "tools/Role/dba/combo_sql_lint.py",
+   "tools/Role/dba/test_combo_sql_lint.py",
+   "tools/Role/dba/skills/role-dba-combosql/SKILL.md",
+   "Doc/VMO_ROLES/dba/combo_sql_lint.csv"
+  ],
+  "log": [
+   "2026-12-09 07:05:45 분류 small: 새 파일 3개(도구, 시험, 스킬)와 결과 csv 1개를 한 번에 만듦. 화면, DB 적용 순서, 플랜 없음. DB는 읽기와 DBMS_SQL.PARSE 만 씀",
+   "2026-12-09 07:09:16 완료"
+  ],
+  "startAt": "2026-12-09 07:05:21",
+  "worker": 1,
+  "updatedAt": "2026-12-09 07:09:16",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 3개(도구, 시험, 스킬)와 결과 csv 1개를 한 번에 만듦. 화면, DB 적용 순서, 플랜 없음. DB는 읽기와 DBMS_SQL.PARSE 만 씀",
+   "files": [
+    "tools/Role/dba/combo_sql_lint.py",
+    "tools/Role/dba/test_combo_sql_lint.py",
+    "tools/Role/dba/skills/role-dba-combosql/SKILL.md",
+    "Doc/VMO_ROLES/dba/combo_sql_lint.csv"
+   ],
+   "plan": [
+    "combo_sql_lint.py 작성: SCM_MGR.SCM_ADM_CMBO_SQL_M 에서 SQL_ID, DBMS_LOB.GETLENGTH, 원문 읽기 → BaseService.makeComboQuery 와 같은 @(\\w+) → '' 치환 → 순수 문자열 검사(4000자 초과, CHR 0~31 중 9·10·13 제외, 끝 세미콜론, 전각 문자 위치) → DBMS_SQL.OPEN_CURSOR/PARSE/CLOSE_CURSOR 익명 블록으로 문법 오류 코드 수집 → csv 출력",
+    "test_combo_sql_lint.py 작성: 끝 세미콜론, CHR(1), 4000자 초과, 정상 SQL 4종 문자열 판정 자기 시험 + ZIOUI1 SiteByEndCustomer ORA-00911 원인 위치 비교",
+    "자기 시험 실행 → ZIOUI1 전체 검사로 Doc/VMO_ROLES/dba/combo_sql_lint.csv 생성 → SiteByEndCustomer 행 확인",
+    "SKILL.md 작성(근거: BaseService.java:755-770, combo_live_check.py:100)"
+   ],
+   "need_skills": [
+    "DBMS_SQL.PARSE 를 다건 SQL 에 실행 없이 반복하는 PL/SQL 블록 형태와 ZIOUI1 접속 계정의 DBMS_SQL 실행 권한(미확인)"
+   ]
+  },
+  "endAt": "2026-12-09 07:09:16",
+  "sec": 235,
+  "result": "tools/Role/dba/combo_sql_lint.py 신설. ZIOUI1 SCM_ADM_CMBO_SQL_M 751건을 앞 4000자, @키→'' 로 바꿔 DBMS_SQL.PARSE 로 파싱만 함: 정상 737, 오류 13, 주의 1(22.0초) → Doc/VMO_ROLES/dba/combo_sql_lint.csv. SiteByEndCustomer ORA-00911 원인 = 원문 230자(10줄 11칸) '#'(MyBatis #{endCustomer}, makeComboQuery 가 바꾸지 않음). 쓰는 법: python tools/Role/dba/combo_sql_lint.py --conn tobe [--like \"SiteBy%\"] [--out 경로], 자기 시험 python tools/Role/dba/test_combo_sql_lint.py [--db](10건 PASS). 판정 '주의' 행(끝 세미콜론 RevisionNo_SCP)은 PARSE 오류가 없어 문자 검사에서만 잡힘.",
+  "changed": [
+   "tools/Role/dba/combo_sql_lint.py",
+   "tools/Role/dba/test_combo_sql_lint.py",
+   "tools/Role/dba/skills/role-dba-combosql/SKILL.md",
+   ".claude/skills/role-dba-combosql/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-05-45_roleRT20261209070355dba47x_claude_orch.log"
+ }
+]

@@ -101,13 +101,16 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
 //   Routine work = 정형업무(DB > 속도개선 > BATCH JOB 속도개선, UI 속도개선)'
 { const rw = tp.routine();
   const sub = rw[0] && rw[0].subs[0]; const labels = sub ? sub.items.map(x => x.label) : [];
-  chk('⑪ routine_work.json = DB > 속도개선 > BATCH JOB 속도개선(VMA), UI 속도개선(VMA, VMU · 화면 ID 자리)', rw.length === 1 && rw[0].cat1 === 'DB' && rw[0].n === 2 && sub.cat2 === '속도개선' && labels.join() === 'BATCH JOB 속도개선,UI 속도개선' && sub.items[0].ui === false && sub.items[1].ui === true && sub.items[1].text.startsWith('{화면ID} '), JSON.stringify(labels));
+  // 2026-12-08 사용자 지시로 문서 > 사용설명서 3개 등록(routine_work.json, VMA 에만 보임). 시험 기준 = routine_work.json
+  const doc = rw[1] && rw[1].subs[0];
+  chk('⑪ routine_work.json 문서 > 사용설명서 > UI 사용설명서(AS-ISvsTO-BE), 사용자 매뉴얼, 운영자 매뉴얼(VMA 에만)', rw[1] && rw[1].cat1 === '문서' && rw[1].n === 3 && doc.cat2 === '사용설명서' && doc.items.map(x => x.label).join() === 'UI 사용설명서(AS-ISvsTO-BE),사용자 매뉴얼,운영자 매뉴얼' && doc.items.every(x => x.ui === false), JSON.stringify(rw.map(c => c.cat1 + ':' + c.n)));
+  chk('⑪ routine_work.json = DB > 속도개선 > BATCH JOB 속도개선(VMA), UI 속도개선(VMA, VMU · 화면 ID 자리)', rw.length === 2 && rw[0].cat1 === 'DB' && rw[0].n === 2 && sub.cat2 === '속도개선' && labels.join() === 'BATCH JOB 속도개선,UI 속도개선' && sub.items[0].ui === false && sub.items[1].ui === true && sub.items[1].text.startsWith('{화면ID} '), JSON.stringify(labels));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tpr-')); const f = path.join(tmp, 'r.json');
   fs.writeFileSync(f, '{깨짐'); const bad = tp.routine(f);
   fs.writeFileSync(f, '﻿' + JSON.stringify({ tree: [{ cat1: 'A', subs: [{ cat2: 'B', items: [{ text: '  글  ' }, { label: '빈 글' }] }, { cat2: 'C', items: [] }] }, { cat1: 'D', subs: [] }] })); const r2 = tp.routine(f);
   fs.rmSync(tmp, { recursive: true, force: true });
   chk('⑪ routine 깨진 파일 = 빈 목록, BOM 읽음, 글 없는 상세·빈 중분류·빈 대분류 뺌, label 없으면 글', bad.length === 0 && r2.length === 1 && r2[0].subs.length === 1 && r2[0].n === 1 && r2[0].subs[0].items[0].label === '글' && r2[0].subs[0].items[0].text === '글' && r2[0].subs[0].items[0].desc === '정형업무', JSON.stringify(r2));
-  chk('⑪ pickJson, 확장 쪽 보냄(pickTask, pickPost) = routine 포함', Array.isArray(tp.pickJson(null).routine) && body.includes('{ routine: tp.routine(p.root) }') && wb.includes("Object.assign({}, j, { routine: require('./task-pick').routine(pickRoot) }, extra || {})") && tp.routine(path.resolve(dir, '..', '..')).length === 1 && tp.routine(os.tmpdir()).length === 1);
+  chk('⑪ pickJson, 확장 쪽 보냄(pickTask, pickPost) = routine 포함', Array.isArray(tp.pickJson(null).routine) && body.includes('{ routine: tp.routine(p.root) }') && wb.includes("Object.assign({}, j, { routine: require('./task-pick').routine(pickRoot) }, extra || {})") && tp.routine(path.resolve(dir, '..', '..')).length === 2 && tp.routine(os.tmpdir()).length === 2);
 }
 // 웹뷰 고르기 코드를 그대로 떼어 가짜 화면에서 돌림(첫 메뉴 → 대분류 → 중분류 → 상세, 검색 범위, VMU 거름)
 { const a = wb.indexOf('let tpEl=null,tpData=null'); const b = wb.indexOf('function tpOpen(){', a); const src = wb.slice(a, b);
@@ -123,7 +126,9 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
   v.pick({ r: 'hist' }, true); g = v.get();
   chk('⑪ History = 기존 대분류 전부(Timeline 밖)', g.R === 'hist' && (g.html.match(/data-i="/g) || []).length === data.tree.length && data.tree.every(t => g.html.includes('>' + t.cat1 + '<')) && !g.html.includes('data-r="tl" ') , String((g.html.match(/data-i="/g) || []).length));
   v.pick({ r: 'rw' }, true); g = v.get();
-  chk('⑪ Routine work = 대분류 1개면 바로 중분류 열(DB › 속도개선)', g.R === 'rw' && g.I === 0 && g.html.includes('>DB<') && g.html.includes('>속도개선<'));
+  chk('⑪ Routine work = 대분류 2개(DB, 문서)면 대분류 열부터', g.R === 'rw' && g.I === -1 && g.html.includes('>DB<') && g.html.includes('>문서<'));
+  v.pick({ i: '0' }, true); g = v.get();
+  chk('⑪ Routine work › DB = 중분류 열(속도개선)', g.R === 'rw' && g.I === 0 && g.html.includes('>속도개선<'));
   v.pick({ j: '0' }, true); g = v.get();
   chk('⑪ 속도개선 → 상세 2개(BATCH JOB 속도개선, UI 속도개선)', g.J === 0 && g.html.includes('>BATCH JOB 속도개선<') && g.html.includes('>UI 속도개선<'));
   v.set(data); g = v.get(); chk('⑪ 새 목록이 와도 Routine work › DB › 속도개선 유지', g.R === 'rw' && g.I === 0 && g.J === 0);
@@ -147,7 +152,7 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
   chk('⑫ 구분 바꾸면 대상 부분 선택 지움, 저장 버튼만', t.vals['대상부분'].length === 0 && g.html.includes('P_SSP0045_SAVE') && !g.html.includes('P_SSP0045_GET'));
   u.pick({ f: 'rad', key: '구분', v: '조회' }, false); u.pick({ f: 'tog', key: '대상부분', v: 'main SEARCH(P_SSP0045_GET)' }, false); u.typ('상황', 'Division 82 조회 9초'); u.pick({ f: 'ok' }, false); g = u.get(); t = u.tf();
   chk('⑫ 채우기 = 화면 ID, 구분, 대상 부분, 자세한 부분, 매뉴얼 경로가 든 글 · POPUP 닫힘', !t.item && g.ta.startsWith('SSP0045 화면 조회 속도를 개선합니다.') && g.ta.includes('대상 부분: main SEARCH(P_SSP0045_GET)') && g.ta.includes('자세한 부분: Division 82 조회 9초') && g.ta.includes('Doc/routine/UI_속도개선_작업매뉴얼.md') && !/[{}]/.test(g.ta), g.ta.slice(0, 120));
-  const w = run(true, ''); w.set(data); w.pick({ r: 'rw' }, true); w.pick({ j: '0' }, true); w.pick({ k: '0' }, false); w.opts(O); g = w.get(); t = w.tf();
+  const w = run(true, ''); w.set(data); w.pick({ r: 'rw' }, true); w.pick({ i: '0' }, true); w.pick({ j: '0' }, true); w.pick({ k: '0' }, false); w.opts(O); g = w.get(); t = w.tf();
   chk('⑫ VMA BATCH JOB 속도개선 = 입력 POPUP, 목록에 JOB, PKG, SP', t.item && t.item.label === 'BATCH JOB 속도개선' && g.html.includes('[JOB] JOB_PR_SSP_PLN_SHIP_PLAN_40') && g.html.includes('[PKG] PKG_DMF0082') && g.html.includes('[SP] PR_SSP_ANL_SHIP_PLAN_40'));
   w.pick({ f: 'add', key: '대상', v: 'JOB_PR_SSP_PLN_SHIP_PLAN_40' }, false); w.enter('대상', 'pr_a, PKG_B.P_C  pr_a'); g = w.get(); t = w.tf();
   chk('⑫ 목록 누름 + 직접 입력(쉼표, 띄어쓰기로 여러 개, 대문자, 중복 1번) = 여러 개 · 고른 것은 목록에서 빠짐', t.vals['대상'].join() === 'JOB_PR_SSP_PLN_SHIP_PLAN_40,PR_A,PKG_B.P_C' && !g.html.includes('[JOB] JOB_PR_SSP_PLN_SHIP_PLAN_40') && g.html.includes('data-f="rm"'), t.vals['대상'].join());
@@ -159,7 +164,7 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
   ['PR_X', 'PR_Y', 'PKG_Z'].forEach(v => w.pick({ f: 'rm', key: '대상', v }, false)); w.typ('대상', 'shiP_plan');
   w.pick({ f: 'ok' }, false); g = w.get();
   chk('⑫ 채우기 = 대상 여러 개(입력 중 글자 포함), 상황 빈 줄 뺌', g.ta.startsWith('BATCH JOB 속도를 개선합니다.') && g.ta.includes('대상: JOB_PR_SSP_PLN_SHIP_PLAN_40, PKG_B.P_C, SHIP_PLAN') && !g.ta.includes('상황:') && g.ta.includes('Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md'), g.ta.split('\n')[1]);
-  const x = run(true, ''); x.set(data); x.pick({ r: 'rw' }, true); x.pick({ j: '0' }, true); x.pick({ k: '1' }, false); x.opts(O); x.typ('화면ID', 'ssp0045'); t = x.tf(); g = x.get();
+  const x = run(true, ''); x.set(data); x.pick({ r: 'rw' }, true); x.pick({ i: '0' }, true); x.pick({ j: '0' }, true); x.pick({ k: '1' }, false); x.opts(O); x.typ('화면ID', 'ssp0045'); t = x.tf(); g = x.get();
   chk('⑫ VMA UI 속도개선 = 화면 ID 직접 입력(대문자) + 목록 거름, Esc = 목록으로', t.vals['화면ID'] === 'SSP0045' && g.html.includes('SSP0045  Shipment Plan'));
   x.esc(); t = x.tf(); g = x.get(); chk('⑫ Esc 뒤 = 첫 메뉴 목록, 입력 POPUP 닫힘', !t.item && !t.on && g.html.includes('data-r="rw"'));
   const vals = { 대상: ['A', 'B'], 상황: '', 화면ID: 'X' };

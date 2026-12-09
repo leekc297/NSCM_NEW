@@ -1,0 +1,119 @@
+{
+ "proposal": {
+  "id": "20261208230503_SELF",
+  "title": "MES 팩 pack.json, modules.csv(등급별 포함)",
+  "evidence": "3.9.5 modules.csv '모듈, 화면 목록, 규모 등급별 포함 여부'. 3.9.1 규모별 모듈 묶음 개념. tools/packs/domain/mes 없음",
+  "targets": [
+   "tools/packs/domain/mes/pack.json (신규)",
+   "tools/packs/domain/mes/modules.csv (신규)"
+  ],
+  "before_after": "없음 → 모듈(기준정보, 작업 지시, 생산 실적, 품질 검사, 재고, 설비, 모니터링 등)마다 화면 목록, 필수 여부, S/M/L/E 포함 열",
+  "verify": "domain_check.js mes. 반영 전 팩 없음 → 반영 뒤 등급 S 화면 수 < 등급 L 화면 수",
+  "sig": "mes 팩 pack.json modules.csv 등급별 포함",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/mes · 반영 전 23:46:24 오류 11건(pack.json 없음 + 필수 파일 10개 없음) → 반영 뒤 23:47:13 오류 87건, RESULT {\"packs\":1,\"pass\":0,\"fail\":1}, 종료 코드 1. 87건은 필수 파일 없음 9건과, 아직 없는 entities.csv, ui_patterns 파일을 가리키는 78건. 모두 묶음 7~9번 안(20261208230504~06_SELF)이 만들 파일이고 그 밖 오류 0건(pack.json 형식, include 값 목록, 필수 열, 패턴 키 위반 없음). 묶음 전체 통과는 7~9번 반영 뒤 확인. --selftest ALL PASS 20/0"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "modules.csv 28화면 · S 필수 8(필수+선택 12), M 15(22), L 24(28), E 28(28). 반영 전 팩 없음 → 반영 뒤 S 8 < L 24"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/domain/mes/pack.json",
+   "tools/packs/domain/mes/modules.csv"
+  ],
+  "verify_result": "2026-12-08 23:46:24 반영 전 domain_check mes: pack.json 없음 등 오류 11건 → 23:47:13 반영 뒤: counts modules 7, screens 28, 오류 87건 전부 7~9번 안 대상 파일 대기(그 밖 0건). 등급별 필수 화면 S 8, M 15, L 24, E 28. domain_check --selftest: ALL PASS PASS 20 FAIL 0, 저장소 도메인 팩 2개(mes, scm). pack.json JSON 파싱 OK",
+  "note": "pack.json selftest 키는 selftest.js 로 적음(검사기 표본 팩과 같음). 파일은 이번 targets 밖이라 만들지 않음. modules.csv entities 키 17개(ITEM, PROCESS, BOM, WORK_CENTER, ROUTING, WORK_ORDER, PROD_PLAN, PROD_RESULT, DEFECT, LOT, INSPECT_RESULT, INSPECT_ITEM, INV_TRANS, INVENTORY, EQUIPMENT, EQUIP_DOWN, EQUIP_PM)는 7번 안 entities.csv 가 같은 키로 정의해야 G3 고아 0, 참조 0 오류가 됨. process_step 1~5 = 기준정보, 작업 지시, 생산 실적, 품질 검사, 입고·재고(8번 안 processes.md 단계 번호와 맞춤 필요). verification-before-completion 스킬은 불러오지 않았고 검증 명령을 직접 실행해 출력을 인용함",
+  "followups": [
+   {
+    "title": "MES 팩 selftest.js 작성(domain_check 호출)",
+    "evidence": "pack.json selftest = selftest.js, tools/packs/selftest_all.js:97 'selftest 파일 없음' 오류 대상. 묶음 7~9번 안 targets 에 selftest.js 없음",
+    "targets": [
+     "tools/packs/domain/mes/selftest.js (신규)"
+    ],
+    "before_after": "없음 → domain_check.checkDomainPack(팩 폴더) 결과로 PASS/FAIL 줄 출력, 오류 0이면 종료 코드 0",
+    "verify": "node tools/packs/selftest_all.js --only domain-mes · 지금 미측정(반영 전) · 기대 selftest 파일 없음 오류 0",
+    "rollback": "파일 삭제",
+    "impact": "fix"
+   },
+   {
+    "title": "t_packs.js R1 팩 수 기대값에 도메인 팩 반영 확인",
+    "evidence": "t_packs.js 반영 전부터 FAIL R1 '팩 13/14'. selftest_all listPacks 가 tools/packs/domain/mes 를 팩으로 셈(selftest_all.js:54~65)",
+    "targets": [
+     "tools/VibeManager/test/t_packs.js"
+    ],
+    "before_after": "도메인 팩 추가 뒤 R1 팩 수, 실패 팩 목록에 domain-mes 가 새로 들어가는지 확인하고 필요하면 도메인 팩을 별도 판정",
+    "verify": "node tools/VibeManager/test/t_packs.js · 반영 전 미측정(묶음 끝 게이트에서 측정)",
+    "rollback": "t_packs.js 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6704, FAIL 6), 정의 정합 통과, 시험 다시 실행 1개 파일 66.8초(다시 실패 1)",
+  "newBad": [
+   "S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-mes(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드"
+  ]
+ },
+ "history": [
+  "23:51:27 VMO: 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-mes(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드 · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 0개 · 1건씩 다시(실패로 세지 않음)",
+  "23:55:24 VMO 자동(게이트 통과 조건): 승인",
+  "23:56:56 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261208_self2355",
+  "23:57:00 VMO: 반영 시작",
+  "23:57:02 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T14:51:27.353Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "23:57:07 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "00:00:18 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 66.8초 · 다시 실패 1건",
+  "00:00:20 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-mes(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드 · 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6704, FAIL 6), 정의 정합 통과, 시험 다시 실행 1개 파일 66.8초(다시 실패 1) · 대상 파일 2개 복원"
+ ],
+ "tries": 2,
+ "depth": 0,
+ "root": "20261208230503_SELF",
+ "heldFollowups": [
+  {
+   "title": "MES 팩 selftest.js 작성(domain_check 호출)",
+   "evidence": "pack.json selftest = selftest.js, tools/packs/selftest_all.js:97 'selftest 파일 없음' 오류 대상. 묶음 7~9번 안 targets 에 selftest.js 없음",
+   "targets": [
+    "tools/packs/domain/mes/selftest.js (신규)"
+   ]
+  },
+  {
+   "title": "t_packs.js R1 팩 수 기대값에 도메인 팩 반영 확인",
+   "evidence": "t_packs.js 반영 전부터 FAIL R1 '팩 13/14'. selftest_all listPacks 가 tools/packs/domain/mes 를 팩으로 셈(selftest_all.js:54~65)",
+   "targets": [
+    "tools/VibeManager/test/t_packs.js"
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "id": "20261208234802_SELF",
+   "title": "t_packs.js R1 팩 수 기대값에 도메인 팩 반영 확인",
+   "before_after": "도메인 팩 추가 뒤 R1 팩 수, 실패 팩 목록에 domain-mes 가 새로 들어가는지 확인하고 필요하면 도메인 팩을 별도 판정",
+   "verify": "node tools/VibeManager/test/t_packs.js · 반영 전 미측정(묶음 끝 게이트에서 측정)",
+   "targets": [
+    "tools/VibeManager/test/t_packs.js"
+   ]
+  },
+  {
+   "id": "20261208234800_SELF",
+   "title": "MES 팩 selftest.js 작성(domain_check 호출)",
+   "before_after": "없음 → domain_check.checkDomainPack(팩 폴더) 결과로 PASS/FAIL 줄 출력, 오류 0이면 종료 코드 0",
+   "verify": "node tools/packs/selftest_all.js --only domain-mes · 지금 미측정(반영 전) · 기대 selftest 파일 없음 오류 0",
+   "targets": [
+    "tools/packs/domain/mes/selftest.js (신규)"
+   ]
+  }
+ ]
+}

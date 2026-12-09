@@ -85,6 +85,13 @@ const VALUE_PROPAGATION = new Set<string>(SO_PROPAGATE_VALUE_COLUMNS);
 const STATUS_PROPAGATION = new Set<string>(SO_PROPAGATE_STATUS_COLUMNS);
 // chkSingleProcess 를 보지 않는 경로(AS-IS SpdMain_ComboSelChange 에 체크박스 조건이 없다).
 const IGNORE_SINGLE_PROCESS = new Set<string>(SO_PROPAGATE_IGNORE_SINGLE_COLUMNS);
+// 편집이 끝나도 값이 그대로면 후처리를 건너뛰는 컬럼 — 하위 열(INCOTERMS/TRANSPORT_MODE/BOD_ID)을
+//   비우는 cascade 라 콤보를 열었다 닫기만 해도 값이 지워졌다(사용자 보고 2026-12-03).
+const VALUE_CHANGE_ONLY_COLUMNS = new Set<string>([
+  COLUMN.FROM_SITE_DESCRIPTION,
+  COLUMN.TO_SITE_DESCRIPTION,
+  COLUMN.INCOTERMS,
+]);
 
 // dataMap 을 컬럼 config 에 굽지 않고 effect 로 col.dataMap 부착하는 콤보(깜빡임 방지).
 //   columns util 의 EFFECT_ATTACHED_COMBOS 와 반드시 동기 — 거기서 cellCtrlObjTpCd=COMBO 로만 두고
@@ -295,10 +302,22 @@ export const ShipmentChangeRequestPlanMainGrid = ({
 
     // 편집 후 파생 — §3.2 R-14~R-24 / CP-10~CP-12.
     //   파생·전파도 EditTracker 를 경유한다(직접 대입하면 그 셀만 "원복 시 M 해제" 가 안 된다).
-    const onCellEditEnded = (sender: FlexGridType, e: { row: number; col: number }) => {
+    const onCellEditEnded = (
+      sender: FlexGridType,
+      e: { row: number; col: number; cancel?: boolean; data?: unknown }
+    ) => {
       const binding = sender.columns[e.col]?.binding ?? '';
       const row = GridUtils.getRow(sender, e.row) as GridRowData | undefined;
       if (!row) return;
+      // cellEditEnded 는 값이 그대로여도(콤보를 열었다 닫기만 해도) 발생한다. e.data 는 Wijmo 가 커밋
+      //   직전에 담는 이전 셀 값이다. 하위 열을 비우는 cascade 컬럼은 값이 실제로 바뀐 경우에만
+      //   처리한다(AS-IS 는 값 변경 이벤트 shtMain_Change 에서만 동작).
+      if (
+        VALUE_CHANGE_ONLY_COLUMNS.has(binding) &&
+        (e.cancel || str(e.data) === str(row[binding]))
+      ) {
+        return;
+      }
       const all = (sender.collectionView?.sourceCollection ?? []) as GridRowData[];
       const write = trackedWriter(editTrackerRef.current);
       // SHIPMENT_DATE 파생값은 **편집 행에서 한 번** 구해 전파 대상에도 그대로 쓴다(cs:6354~6361).

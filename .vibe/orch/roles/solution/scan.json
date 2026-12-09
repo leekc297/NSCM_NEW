@@ -1,0 +1,47 @@
+{
+ "lastAt": 1796768452762,
+ "lastEnd": "2026-12-09 07:21:41",
+ "lastN": 0,
+ "lastWhy": "FE foundation, shared, BE 프레임워크 금지 11종과 계층 방향 점검 결과 새 문제 0건. 위반은 큐에 있거나 7일 내 찾은 건(상대경로 import, ResponseEntity 직접, 하드코딩 SQL ID 11파일 31줄)이고, 검사 도구와 스킬이 있어 모자란 기능 0건",
+ "lastOk": true,
+ "lastCap": 0,
+ "keys": {
+  "solution:be:autowired-field": {
+   "ms": 1796738990630,
+   "at": "2026-12-08 23:09:50",
+   "title": "BE 프레임워크 @Autowired 필드 주입 6파일",
+   "task": "RT20261208_230950_solution_11"
+  },
+  "solution:be:println-responseentity": {
+   "ms": 1796738990635,
+   "at": "2026-12-08 23:09:50",
+   "title": "BE System.out.println 잔존, Controller ResponseEntity 직접 반환",
+   "task": "RT20261208_230950_solution_12"
+  },
+  "solution:fe:shared-relative-import-inline-style-any": {
+   "ms": 1796738990639,
+   "at": "2026-12-08 23:09:50",
+   "title": "FE shared, foundation 상대경로 import 13줄, inline style 31곳, as any 2곳",
+   "task": "RT20261208_230950_solution_13"
+  },
+  "cap:solution:forbidden-scan": {
+   "ms": 1796738990644,
+   "at": "2026-12-08 23:09:50",
+   "title": "프레임워크 절대 금지 11종 일괄 검사 도구",
+   "task": "RT20261208_230950_solution_14"
+  },
+  "solution:be:hardcoded-sql-id": {
+   "ms": 1796754111309,
+   "at": "2026-12-09 03:21:51",
+   "title": "BE admin, general, framework 하드코딩 SQL ID 8파일 16줄",
+   "task": "RT20261209_032151_solution_32"
+  },
+  "cap:solution:layer-scan": {
+   "ms": 1796754111315,
+   "at": "2026-12-09 03:21:51",
+   "title": "FE, BE 계층 의존 방향 검사 규칙 추가",
+   "task": "RT20261209_032151_solution_33"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-20-52_rolescansolution1796768452763_claude_orch.log"
+}

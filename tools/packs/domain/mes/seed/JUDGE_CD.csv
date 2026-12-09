@@ -1,0 +1,3 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+JUDGE_CD,합격,합격,10,M,고정,INSPECT_RESULT,JUDGE_CD,초안,"rules/validations.csv IR_JUDGE, entities.csv 비고"
+JUDGE_CD,불합격,불합격,20,M,고정,INSPECT_RESULT,JUDGE_CD,초안,

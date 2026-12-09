@@ -191,6 +191,17 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
     const sd = R.scanDue({ force: true }); chk('roleUse = 쓰는 Role 만 스스로 점검', sd.every(k => ['dba', 'fe'].includes(k)), sd.join()); await until(() => !R.view().roles.some(r => r.scan.running)); await wait(50);
     for (const k of ['dba', 'fe']) for (const t of R.tasks(k)) if (/^self/.test(t.from) && !/^(done|fail|stop)$/.test(t.status)) R.stopTask(k, t.id);
     hj({ orch: { roleUse: [] } }); chk('roleUse 빈 목록 = 전부', R.roles().length === 8); hj({}); }
+  // 2026-12-08 실패 9건 점검 보완: 역할 스킬은 tools/Role/<역할>/skills/ 에 쓰고 VM 이 .claude/skills/ 로 복사(acceptEdits 가 .claude/ 쓰기를 막음), PM 이 나눈 작업은 PM 도구 자리도 범위 안
+  { const sd = path.join(root, 'tools', 'Role', 'dbeng', 'skills', 'role-dbeng-runs'); fs.mkdirSync(sd, { recursive: true }); fs.writeFileSync(path.join(sd, 'SKILL.md'), '# runs'); fs.mkdirSync(path.join(root, 'tools', 'Role', 'dbeng', 'skills', 'other-x'), { recursive: true }); fs.writeFileSync(path.join(root, 'tools', 'Role', 'dbeng', 'skills', 'other-x', 'SKILL.md'), 'x');
+    plan['스킬 게시'] = { writes: ['tools/Role/dbeng/skills/role-dbeng-runs/SKILL.md'] }; const s0 = R.add({ role: 'dbeng', title: '스킬 게시', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('dbeng', s0.id).status));
+    const st = T('dbeng', s0.id); const dst = path.join(root, '.claude', 'skills', 'role-dbeng-runs', 'SKILL.md');
+    chk('역할 스킬 게시 = tools/Role/dbeng/skills/role-dbeng-* 를 .claude/skills/ 로 복사, 다른 이름 폴더는 안 함, 고친 파일 목록에 남음', st.status === 'done' && fs.existsSync(dst) && fs.readFileSync(dst, 'utf8') === '# runs' && !fs.existsSync(path.join(root, '.claude', 'skills', 'other-x')) && st.changed.includes('.claude/skills/role-dbeng-runs/SKILL.md') && !(st.outside || []).length, JSON.stringify([st.status, st.changed, st.outside]));
+    chk('같은 내용 = 다시 복사 안 함', R.publishSkills('dbeng').length === 0);
+    chk('역할 지시문 = 스킬은 tools/Role/<역할>/skills/ 에 씀, .claude/ 직접 쓰지 않음', /tools\/Role\/dbeng\/skills\/role-dbeng-/.test(R.persona(R.roleOf('dbeng'))) && /\.claude\/ 는 Claude Code 가 쓰기를 막으므로/.test(R.persona(R.roleOf('dbeng'))));
+    plan['PM 도구'] = { writes: ['tools/Role/pm/scan.js', 'tools/Role/dba/x.py'] }; const p0 = R.add({ role: 'consultant', title: 'PM 도구', text: 'x', from: 'pm', parent: 'RTPM1' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', p0.id).status));
+    const pt = T('consultant', p0.id); chk('PM 이 나눈 작업 = tools/Role/pm/ 는 범위 안, 다른 역할 도구는 범위 밖', pt.outside.join() === 'tools/Role/dba/x.py', JSON.stringify(pt.outside));
+    plan['직접 PM'] = { writes: ['tools/Role/pm/scan.js'] }; const p1 = R.add({ role: 'consultant', title: '직접 PM', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', p1.id).status));
+    chk('PM 이 나누지 않은 작업 = tools/Role/pm/ 는 범위 밖', T('consultant', p1.id).outside.join() === 'tools/Role/pm/scan.js'); }
   // 화면 자료
   const v = R.view(); const fe = v.roles.find(r => r.k === 'fe');
   chk('R9 자료 = 역할 8개, 담당자 수, 건수, 최근 작업(최대 15건, 진행 중 먼저, 최신 먼저)', v.roles.length === 8 && fe.workerMax === 4 && fe.n.done >= 5 && fe.recent.length === Math.min(15, R.tasks('fe').length) && fe.recent[0].id === (R.tasks('fe').filter(t => !/^(done|fail|stop|batch)$/.test(t.status)).slice(-1)[0] || R.tasks('fe').slice(-1)[0]).id && !/^(done|fail|stop|batch)$/.test(fe.recent[0].status) && /^(done|fail|stop|batch)$/.test(fe.recent[1].status) && fe.recent[0].statusKo, JSON.stringify(fe.n) + ' ' + fe.recent.length + ' ' + fe.recent.map(x => x.status).join() + ' ' + R.tasks('fe').map(x => x.status).join());

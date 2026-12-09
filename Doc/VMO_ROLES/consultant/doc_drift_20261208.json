@@ -1,0 +1,85 @@
+{
+ "at": "2026-12-08 23:05:07",
+ "root": "C:/Projects/NSCM",
+ "roles": "tools/VibeManager/orch-roles.js",
+ "roleKeys": [
+  "consultant",
+  "pm",
+  "dba",
+  "dbeng",
+  "security",
+  "solution",
+  "fe",
+  "4gl"
+ ],
+ "brand": "tools/VibeManager/BRAND.md",
+ "oldNameList": [
+  "VIMOBIT",
+  "Vibe_Manager",
+  "ORBIT",
+  "JARVIS"
+ ],
+ "docs": [
+  "Doc/VMO_ROLES_PLAN_20261208.md",
+  "Doc/VM_MEMORY_PLAN_20261202.md",
+  "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+  "Doc/VM_PROMPT_CATALOG_20261204.md",
+  "Doc/VM_PROMPT_CATALOG_PLAN_20261204.md"
+ ],
+ "roleKeyMissing": [],
+ "roleKeyExtra": [],
+ "roleMentionOnly": [],
+ "writeDiff": [],
+ "writeCodeOnly": [
+  {
+   "file": "Doc/VMO_ROLES_PLAN_20261208.md",
+   "line": 21,
+   "key": "dba",
+   "codeOnly": [
+    "_apply_corporate/",
+    "Doc/PERF_점검/",
+    "Doc/VMO_ROLES/dba/"
+   ]
+  },
+  {
+   "file": "Doc/VMO_ROLES_PLAN_20261208.md",
+   "line": 22,
+   "key": "solution",
+   "codeOnly": [
+    "Doc/VMO_ROLES/solution/"
+   ]
+  },
+  {
+   "file": "Doc/VMO_ROLES_PLAN_20261208.md",
+   "line": 23,
+   "key": "fe",
+   "codeOnly": [
+    "Doc/VMO_ROLES/fe/"
+   ]
+  },
+  {
+   "file": "Doc/VMO_ROLES_PLAN_20261208.md",
+   "line": 24,
+   "key": "dbeng",
+   "codeOnly": [
+    "_apply_corporate/",
+    "Doc/_batch/",
+    "Doc/VMO_ROLES/dbeng/"
+   ]
+  }
+ ],
+ "oldNames": [],
+ "docsNoRoleTable": [
+  "Doc/VM_MEMORY_PLAN_20261202.md",
+  "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+  "Doc/VM_PROMPT_CATALOG_20261204.md",
+  "Doc/VM_PROMPT_CATALOG_PLAN_20261204.md"
+ ],
+ "counts": {
+  "roleKeyMissing": 0,
+  "roleKeyExtra": 0,
+  "writeDiff": 0,
+  "oldNames": 0
+ },
+ "total": 0
+}

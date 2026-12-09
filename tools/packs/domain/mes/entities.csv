@@ -1,0 +1,124 @@
+﻿entity_id,entity_name,attr_id,attr_name,attr_type,attr_required,min_grade,rel_target,rel_kind,status_rule,row_status,note
+ITEM,품목,,,,,S,,,,초안,조직 키와 감사 칸은 규모 등급 프로필(플랜 3.9.4 조직 키 · 이력·감사 행) 공통 칸으로 붙임
+ITEM,품목,ITEM_CD,품목 코드,code,Y,S,,,,초안,
+ITEM,품목,ITEM_NM,품목 이름,text,Y,S,,,,초안,
+ITEM,품목,ITEM_TYPE,품목 유형,code,Y,S,,,,초안,원자재 반제품 제품
+ITEM,품목,UNIT_CD,단위,code,Y,S,,,,초안,
+ITEM,품목,SPEC,규격,text,N,S,,,,초안,
+ITEM,품목,SAFETY_QTY,안전 재고,qty,N,M,,,,초안,
+ITEM,품목,LOT_CTRL_YN,로트 관리 여부,flag,N,L,,,,초안,
+ITEM,품목,USE_YN,사용 여부,flag,Y,S,,,,초안,
+PROCESS,공정,,,,,S,,,,초안,조직 키와 감사 칸은 규모 등급 프로필(플랜 3.9.4) 공통 칸
+PROCESS,공정,PROC_CD,공정 코드,code,Y,S,,,,초안,
+PROCESS,공정,PROC_NM,공정 이름,text,Y,S,,,,초안,
+PROCESS,공정,PROC_SEQ,공정 순서,number,N,S,,,,초안,
+PROCESS,공정,INSPECT_YN,검사 공정 여부,flag,N,M,,,,초안,
+PROCESS,공정,USE_YN,사용 여부,flag,Y,S,,,,초안,
+BOM,자재 명세,,,,,M,ITEM,N:1,,초안,상위 품목과 하위 품목 둘 다 ITEM 참조. 공통 칸 = 플랜 3.9.4
+BOM,자재 명세,PARENT_ITEM_CD,상위 품목,ref,Y,M,,,,초안,ITEM 참조
+BOM,자재 명세,CHILD_ITEM_CD,하위 품목,ref,Y,M,,,,초안,ITEM 참조
+BOM,자재 명세,QTY_PER,소요량,qty,Y,M,,,,초안,
+BOM,자재 명세,LOSS_RATE,손실률,number,N,L,,,,초안,
+BOM,자재 명세,VALID_FROM,적용 시작일,date,N,L,,,,초안,
+BOM,자재 명세,VALID_TO,적용 종료일,date,N,L,,,,초안,
+WORK_CENTER,작업장,,,,,M,PROCESS,N:1,,초안,공통 칸 = 플랜 3.9.4. 사업장 칸은 M 부터
+WORK_CENTER,작업장,WC_CD,작업장 코드,code,Y,M,,,,초안,
+WORK_CENTER,작업장,WC_NM,작업장 이름,text,Y,M,,,,초안,
+WORK_CENTER,작업장,PROC_CD,공정,ref,Y,M,,,,초안,PROCESS 참조
+WORK_CENTER,작업장,CAPA_QTY,일 생산 능력,qty,N,L,,,,초안,
+WORK_CENTER,작업장,USE_YN,사용 여부,flag,Y,M,,,,초안,
+ROUTING,공정 경로,,,,,L,ITEM;PROCESS;WORK_CENTER,N:1,,초안,공통 칸 = 플랜 3.9.4
+ROUTING,공정 경로,ITEM_CD,품목,ref,Y,L,,,,초안,ITEM 참조
+ROUTING,공정 경로,ROUT_SEQ,경로 순서,number,Y,L,,,,초안,
+ROUTING,공정 경로,PROC_CD,공정,ref,Y,L,,,,초안,PROCESS 참조
+ROUTING,공정 경로,WC_CD,작업장,ref,N,L,,,,초안,WORK_CENTER 참조
+ROUTING,공정 경로,STD_TIME,표준 시간,number,N,L,,,,초안,분 단위
+WORK_ORDER,작업 지시,,,,,S,ITEM,N:1,,초안,작업장 참조는 M 부터 WC_CD 속성. 공통 칸 = 플랜 3.9.4
+WORK_ORDER,작업 지시,WO_NO,지시 번호,code,Y,S,,,,초안,번호 체계는 프로필 코드·번호 체계 행
+WORK_ORDER,작업 지시,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+WORK_ORDER,작업 지시,WO_QTY,지시 수량,qty,Y,S,,,,초안,
+WORK_ORDER,작업 지시,WO_DATE,지시 일자,date,Y,S,,,,초안,
+WORK_ORDER,작업 지시,WO_STATUS,지시 상태,code,Y,S,,,state_transitions.csv WORK_ORDER,초안,
+WORK_ORDER,작업 지시,WC_CD,작업장,ref,N,M,,,,초안,WORK_CENTER 참조
+WORK_ORDER,작업 지시,PLAN_START_DT,계획 시작 일시,datetime,N,L,,,,초안,작업 일정 화면 기준
+WORK_ORDER,작업 지시,PLAN_END_DT,계획 종료 일시,datetime,N,L,,,,초안,
+WORK_ORDER,작업 지시,PLAN_NO,생산 계획 번호,ref,N,L,,,,초안,PROD_PLAN 참조
+PROD_PLAN,생산 계획,,,,,L,ITEM,N:1,,초안,공통 칸 = 플랜 3.9.4. 결재 칸은 프로필 결재 행
+PROD_PLAN,생산 계획,PLAN_NO,계획 번호,code,Y,L,,,,초안,
+PROD_PLAN,생산 계획,PLAN_MONTH,계획 월,text,Y,L,,,,초안,YYYYMM
+PROD_PLAN,생산 계획,ITEM_CD,품목,ref,Y,L,,,,초안,ITEM 참조
+PROD_PLAN,생산 계획,PLAN_QTY,계획 수량,qty,Y,L,,,,초안,
+PROD_PLAN,생산 계획,PLAN_STATUS,계획 상태,code,Y,L,,,state_transitions.csv PROD_PLAN,초안,
+PROD_RESULT,생산 실적,,,,,S,WORK_ORDER;ITEM;PROCESS,N:1,,초안,공통 칸 = 플랜 3.9.4
+PROD_RESULT,생산 실적,RESULT_NO,실적 번호,code,Y,S,,,,초안,
+PROD_RESULT,생산 실적,WO_NO,작업 지시,ref,Y,S,,,,초안,WORK_ORDER 참조
+PROD_RESULT,생산 실적,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+PROD_RESULT,생산 실적,PROC_CD,공정,ref,N,S,,,,초안,PROCESS 참조
+PROD_RESULT,생산 실적,GOOD_QTY,양품 수량,qty,Y,S,,,,초안,
+PROD_RESULT,생산 실적,DEFECT_QTY,불량 수량,qty,N,S,,,,초안,
+PROD_RESULT,생산 실적,RESULT_DATE,실적 일자,date,Y,S,,,,초안,
+PROD_RESULT,생산 실적,RESULT_STATUS,실적 상태,code,Y,S,,,state_transitions.csv PROD_RESULT,초안,
+PROD_RESULT,생산 실적,WORKER_ID,작업자,code,N,M,,,,초안,
+PROD_RESULT,생산 실적,START_DT,작업 시작 일시,datetime,N,M,,,,초안,
+PROD_RESULT,생산 실적,END_DT,작업 종료 일시,datetime,N,M,,,,초안,
+PROD_RESULT,생산 실적,LOT_NO,로트 번호,ref,N,L,,,,초안,LOT 참조
+DEFECT,불량 실적,,,,,M,PROD_RESULT,N:1,,초안,공통 칸 = 플랜 3.9.4
+DEFECT,불량 실적,DEFECT_NO,불량 번호,code,Y,M,,,,초안,
+DEFECT,불량 실적,RESULT_NO,생산 실적,ref,Y,M,,,,초안,PROD_RESULT 참조
+DEFECT,불량 실적,DEFECT_CD,불량 유형,code,Y,M,,,,초안,공통 코드
+DEFECT,불량 실적,DEFECT_QTY,불량 수량,qty,Y,M,,,,초안,
+DEFECT,불량 실적,CAUSE_CD,불량 원인,code,N,L,,,,초안,
+LOT,로트,,,,,L,ITEM;PROD_RESULT,N:1,,초안,공통 칸 = 플랜 3.9.4. 추적 단위는 industry trace_unit
+LOT,로트,LOT_NO,로트 번호,code,Y,L,,,,초안,
+LOT,로트,ITEM_CD,품목,ref,Y,L,,,,초안,ITEM 참조
+LOT,로트,RESULT_NO,생산 실적,ref,N,L,,,,초안,PROD_RESULT 참조
+LOT,로트,LOT_QTY,로트 수량,qty,Y,L,,,,초안,
+LOT,로트,PARENT_LOT_NO,투입 로트,ref,N,E,,,,초안,LOT 참조. 정·역 추적
+INSPECT_ITEM,검사 항목,,,,,M,ITEM,N:1,,초안,공통 칸 = 플랜 3.9.4
+INSPECT_ITEM,검사 항목,INSP_ITEM_CD,검사 항목 코드,code,Y,M,,,,초안,
+INSPECT_ITEM,검사 항목,INSP_ITEM_NM,검사 항목 이름,text,Y,M,,,,초안,
+INSPECT_ITEM,검사 항목,ITEM_CD,품목,ref,Y,M,,,,초안,ITEM 참조
+INSPECT_ITEM,검사 항목,LSL,하한,number,N,M,,,,초안,
+INSPECT_ITEM,검사 항목,USL,상한,number,N,M,,,,초안,
+INSPECT_ITEM,검사 항목,INSP_METHOD,검사 방법,text,N,L,,,,초안,
+INSPECT_RESULT,검사 결과,,,,,M,INSPECT_ITEM;PROD_RESULT,N:1,,초안,공통 칸 = 플랜 3.9.4. 규제 GMP 면 전자서명 칸(프로필 E)
+INSPECT_RESULT,검사 결과,INSP_NO,검사 번호,code,Y,M,,,,초안,
+INSPECT_RESULT,검사 결과,RESULT_NO,생산 실적,ref,Y,M,,,,초안,PROD_RESULT 참조
+INSPECT_RESULT,검사 결과,INSP_ITEM_CD,검사 항목,ref,Y,M,,,,초안,INSPECT_ITEM 참조
+INSPECT_RESULT,검사 결과,MEAS_VALUE,측정값,number,N,M,,,,초안,
+INSPECT_RESULT,검사 결과,JUDGE_CD,판정,code,Y,M,,,,초안,합격 불합격
+INSPECT_RESULT,검사 결과,INSP_STATUS,검사 상태,code,Y,M,,,state_transitions.csv INSPECT_RESULT,초안,
+INSPECT_RESULT,검사 결과,INSP_DT,검사 일시,datetime,Y,M,,,,초안,
+INSPECT_RESULT,검사 결과,SIGN_ID,전자서명,code,N,E,,,,초안,프로필 이력·감사 E 행
+INV_TRANS,재고 수불,,,,,S,ITEM,N:1,,초안,공통 칸 = 플랜 3.9.4
+INV_TRANS,재고 수불,TRANS_NO,수불 번호,code,Y,S,,,,초안,
+INV_TRANS,재고 수불,TRANS_TYPE,수불 유형,code,Y,S,,,,초안,입고 출고 조정
+INV_TRANS,재고 수불,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+INV_TRANS,재고 수불,TRANS_QTY,수불 수량,qty,Y,S,,,,초안,
+INV_TRANS,재고 수불,TRANS_DATE,수불 일자,date,Y,S,,,,초안,
+INV_TRANS,재고 수불,RESULT_NO,생산 실적,ref,N,S,,,,초안,PROD_RESULT 참조. 생산 입고
+INV_TRANS,재고 수불,WH_CD,창고,code,N,M,,,,초안,
+INV_TRANS,재고 수불,LOT_NO,로트 번호,ref,N,L,,,,초안,LOT 참조
+INVENTORY,재고,,,,,S,ITEM,N:1,,초안,공통 칸 = 플랜 3.9.4
+INVENTORY,재고,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+INVENTORY,재고,STOCK_QTY,재고 수량,qty,Y,S,,,,초안,
+INVENTORY,재고,WH_CD,창고,code,N,M,,,,초안,
+INVENTORY,재고,LOT_NO,로트 번호,ref,N,L,,,,초안,LOT 참조
+EQUIPMENT,설비,,,,,M,WORK_CENTER,N:1,,초안,공통 칸 = 플랜 3.9.4
+EQUIPMENT,설비,EQP_CD,설비 코드,code,Y,M,,,,초안,
+EQUIPMENT,설비,EQP_NM,설비 이름,text,Y,M,,,,초안,
+EQUIPMENT,설비,WC_CD,작업장,ref,Y,M,,,,초안,WORK_CENTER 참조
+EQUIPMENT,설비,EQP_STATUS,설비 상태,code,Y,M,,,,초안,가동 비가동
+EQUIPMENT,설비,INSTALL_DATE,설치일,date,N,L,,,,초안,
+EQUIP_DOWN,비가동,,,,,L,EQUIPMENT,N:1,,초안,공통 칸 = 플랜 3.9.4
+EQUIP_DOWN,비가동,DOWN_NO,비가동 번호,code,Y,L,,,,초안,
+EQUIP_DOWN,비가동,EQP_CD,설비,ref,Y,L,,,,초안,EQUIPMENT 참조
+EQUIP_DOWN,비가동,DOWN_CD,비가동 유형,code,Y,L,,,,초안,
+EQUIP_DOWN,비가동,START_DT,시작 일시,datetime,Y,L,,,,초안,
+EQUIP_DOWN,비가동,END_DT,종료 일시,datetime,N,L,,,,초안,
+EQUIP_PM,보전 계획,,,,,E,EQUIPMENT,N:1,,초안,공통 칸 = 플랜 3.9.4
+EQUIP_PM,보전 계획,PM_NO,보전 번호,code,Y,E,,,,초안,
+EQUIP_PM,보전 계획,EQP_CD,설비,ref,Y,E,,,,초안,EQUIPMENT 참조
+EQUIP_PM,보전 계획,PM_TYPE,보전 유형,code,Y,E,,,,초안,
+EQUIP_PM,보전 계획,PLAN_DATE,계획 일자,date,Y,E,,,,초안,
+EQUIP_PM,보전 계획,DONE_DATE,완료 일자,date,N,E,,,,초안,

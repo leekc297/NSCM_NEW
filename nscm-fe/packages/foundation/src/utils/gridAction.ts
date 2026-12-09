@@ -22,7 +22,7 @@ import {
 import dayjs from 'dayjs';
  
 import { apiClient } from '@foundation/apis';
-import { CELL_CONTROL_TYPE, CRUD_TYPE } from '@foundation/constants';
+import { CELL_CONTROL_TYPE, CELL_INPUT_EDIT_TYPE, CRUD_TYPE } from '@foundation/constants';
 import type { FlexGridColumnConfig } from '@foundation/models';
  
 import type { EditTracker } from './editTracker';
@@ -177,7 +177,36 @@ export const restoreGridFilter = <T extends WijmoRowItem = WijmoRowItem>(
   gridFilter.filterDefinition = JSON.stringify({ ...parsed, filters });
   return true;
 };
- 
+
+/**
+ * 그리드에 붙어 있는 FlexGridFilter 들을 찾는다 (엑셀 다운로드의 필터 보존용).
+ *
+ * excelDownload 는 grid 만 받는데, 이를 부르는 화면이 공용 2곳 외에도 20곳이 넘어 필터를
+ * 인자로 넘기게 바꾸기 어렵다. FlexGridFilter 는 생성 시 `grid.columns.collectionChanged` 에
+ * 자기 자신을 self 로 핸들러를 건다(_adjustBindingColumns). 그 핸들러 목록에서 필터를 찾는다.
+ * 화면이 안전망으로 두 번째 인스턴스를 만드는 경우가 있어(DemandManagerGrid 등) 전부 돌려준다.
+ * wijmo 내부 필드(_handlers, _filters)를 읽으므로 판정은 모양으로만 한다 — 못 찾으면 빈 배열이고,
+ * 그 경우 excelDownload 는 종전과 똑같이 동작한다.
+ */
+const findAttachedGridFilters = <T extends WijmoRowItem = WijmoRowItem>(
+  grid: FlexGrid<T>
+): FlexGridFilter[] => {
+  const handlers = (
+    grid.columns?.collectionChanged as unknown as { _handlers?: { self?: unknown }[] } | undefined
+  )?._handlers;
+  if (!Array.isArray(handlers)) return [];
+  const filters = handlers
+    .map(handler => handler?.self)
+    .filter(
+      self =>
+        self != null &&
+        typeof self === 'object' &&
+        Array.isArray((self as { _filters?: unknown })._filters) &&
+        typeof (self as { filterDefinition?: unknown }).filterDefinition === 'string'
+    ) as FlexGridFilter[];
+  return [...new Set(filters)];
+};
+
 /** `captureGridSort` 가 뜬 정렬 한 항목. */
 interface GridSortSnapshot {
   property: string;
@@ -658,6 +687,50 @@ export const installInsertPinConverter = <T extends WijmoRowItem = WijmoRowItem>
 };
  
 const EXCLUDED_DATE_PARAM = /(yyyymmdd|yyyymm|^yyyy$|^period(from|to)?$|date(fr|to))$/i;
+
+// SubTitle(F2 Excel)과 DataGrid(우클릭 Export)가 같은 파일명을 쓰도록 공유하는 레지스트리.
+//   화면이 excelFileName 을 SubTitle 에만 넘기는 경우가 많아, 그 이름을 그리드 인스턴스에 매달아
+//   우클릭 Export(excelFileName prop 미지정)도 F2 와 같은 파일명으로 받게 한다.
+const gridExportNames = new WeakMap<FlexGrid, string>();
+export const setGridExportName = (
+  grid: FlexGrid | null | undefined,
+  name: string | null | undefined
+): void => {
+  if (grid && name) gridExportNames.set(grid, name);
+};
+export const getGridExportName = (grid: FlexGrid | null | undefined): string | undefined =>
+  grid ? gridExportNames.get(grid) : undefined;
+
+// fill 색이 "실제 화면색"인지(흰색/투명/빈값이 아닌지) 판정한다. includeStyles 는 공용 규칙
+//   `.wj-cell{background:white}` 때문에 모든 셀에 흰 fill 을 넣으므로, 편집 노란색을 덮을지 가릴 때
+//   흰색을 실색으로 오인하면 안 된다. rgb()/rgba()·#rgb·#rrggbb·#aarrggbb·키워드 전 형식을 흰색으로 환원.
+const isMeaningfulFillColor = (color: string | null | undefined): boolean => {
+  if (!color) return false;
+  let value = color.trim().toLowerCase();
+  const rgbMatch = /^rgba?\(([^)]+)\)$/.exec(value);
+  if (rgbMatch) {
+    const parts = rgbMatch[1].split(',').map(part => part.trim());
+    const alpha = parts.length > 3 ? Number(parts[3]) : 1;
+    if (alpha === 0) return false;
+    value =
+      '#' +
+      parts
+        .slice(0, 3)
+        .map(n =>
+          Math.max(0, Math.min(255, Math.round(Number(n))))
+            .toString(16)
+            .padStart(2, '0')
+        )
+        .join('');
+  }
+  if (value.startsWith('#')) {
+    let hex = value.slice(1);
+    if (hex.length === 8) hex = hex.slice(2); // wijmo ARGB(AARRGGBB) → RRGGBB
+    else if (hex.length === 3) hex = hex.replace(/./g, ch => ch + ch);
+    return hex.length === 6 && hex !== 'ffffff';
+  }
+  return value !== 'white' && value !== 'transparent';
+};
  
 export const GridAction = {
   GridAction: {},
@@ -1134,10 +1207,30 @@ export const GridAction = {
     grid: FlexGrid<T>,
     menuName: string,
     setProgress?: (progress: number) => void,
-    headerCellStyle?: { border?: boolean; fillColor?: string; bold?: boolean }
+    headerCellStyle?: { border?: boolean; fillColor?: string; bold?: boolean },
+    options?: { captureCellColors?: boolean }
   ) => {
     const fileName = `${menuName}_${dayjs().format('YYYYMMDD_hhmmss')}`;
- 
+    // 색상 포함 Export(우클릭 "Export (with Colors)") — 본문 셀의 화면 배경·글자색을 그대로 담는다.
+    //   기본 off = 기존 Export 와 100% 동일(2026-07-01 BACKCOLOR 제외 정책 유지).
+    const captureCellColors = options?.captureCellColors ?? false;
+
+    // 다운로드 뒤에도 사용자가 건 컬럼 필터를 유지한다 (2026-12-02 요청 — 전체 화면 공통).
+    //   아래 컬럼 재구성과 원복은 grid.columns.clear() 를 부르는데, 그때 FlexGridFilter 가
+    //   binding 으로 컬럼을 다시 찾다가(_adjustBindingColumns, Reset) 빈 컬럼 목록에서 못 찾은
+    //   필터를 지운다. 그래서 다운로드 직후 다음 갱신 때 필터가 풀렸다.
+    //   -> 재구성 전에 필터 조건을 떠 두고, 원복(resetGridProps) 직후 다시 적용한다.
+    //   필터 예외로 보이게 해 둔 신규행(keepRowVisibleUnderFilter)도 함께 보존한다 —
+    //   필터 재적용(apply)이 그 Set 을 비우기 때문이다(rebindFilterColumns 와 같은 처리).
+    //   걸린 필터가 없는 그리드는 스냅샷이 비어 원복 때 아무것도 하지 않는다(종전 동작 그대로).
+    const filterSnapshots = findAttachedGridFilters(grid)
+      .map(gridFilter => ({ gridFilter, definition: captureGridFilter(gridFilter) }))
+      .filter(snapshot => snapshot.definition != null);
+    const gridWithExcludedSet = grid as FlexGrid<T> & {
+      _newAddedRowsSet?: WeakSet<object> | null;
+    };
+    const excludedRowsBeforeExport = gridWithExcludedSet._newAddedRowsSet;
+
     const clonedAllowMerging = grid.allowMerging;
     // 일부 그리드(React FlexGrid + columnGroups 조합)는 control.columnGroups 가 export 시점에 비어 있고
     //   실제 컬럼은 grid.columns(평탄 leaf)에만 산다 — SCP0055 피벗 리포트 실측 2026-11-03: grid.columns 는
@@ -1388,7 +1481,10 @@ export const GridAction = {
     };
  
     const convertOptions: IFlexGridXlsxOptions = {
-      includeStyles: false,
+      // 색상 포함 Export 는 wijmo 네이티브 스타일 복사(화면 formatItem 의 배경·글자색 포함). quickCellStyles
+      //   기본 캐시가 "인라인+셀/행 클래스" 시그니처별로 1회만 계산해 대형 그리드도 얼지 않는다.
+      //   기본 Export(색 없음)는 종전처럼 스타일 제외(2026-07-01 BACKCOLOR 제외 정책).
+      includeStyles: captureCellColors,
       includeColumnHeaders: headerDepth === 1,
       includeRowHeaders: false,
       formatItem: (xlsxFormatItemEventArgs: XlsxFormatItemEventArgs) => {
@@ -1403,13 +1499,46 @@ export const GridAction = {
          */
  
         if (cellType === CellType.ColumnHeader)
-          xlsxCell.style = { ...xlsxCell.style, ...columnHeaderStyle };
+          // 색상 포함 Export 는 화면 헤더색(예 요일 파랑/빨강)을 보존 — 공용 헤더스타일은 빈 속성만 보강.
+          xlsxCell.style = captureCellColors
+            ? { ...columnHeaderStyle, ...xlsxCell.style }
+            : { ...xlsxCell.style, ...columnHeaderStyle };
         else if (cellType === CellType.Cell) {
-          // BACKCOLOR 처리 제외 (2026-07-01 사용자 요구 — 전체 화면 공통): fill 미설정 → 셀 배경색 없음.
-          xlsxCell.style = {
-            ...xlsxCell.style,
-            ...cellStyle,
-          };
+          if (captureCellColors) {
+            // 색상 포함 Export: wijmo includeStyles 가 복사한 화면 셀 스타일(배경·글자색·폰트)을 그대로
+            //   보존하고 vAlign 만 보강한다. 공용 cellStyle(폰트)로 덮으면 화면 글자색까지 사라진다.
+            xlsxCell.style = { vAlign: VAlign.Center, ...xlsxCell.style };
+
+            // 수정가능 셀 노란 배경(화면 wj-cell-editable, #fff8cd) — export 는 columnGroups 를 비워
+            //   isEditableCell 이 죽으므로(클래스 미적용), 보존한 flatColumnGroups 메타로 직접 판정해
+            //   칠한다. 화면 formatItem 이 이미 실색을 칠한 셀(흰색 외 fill)은 그 색을 우선(조건부색 > 편집색).
+            if (!grid.isReadOnly) {
+              const inputEditType = flatColumnGroups[col]?._inputEditType;
+              const rowItem = xlsxFormatItemEventArgs.panel.rows[xlsxFormatItemEventArgs.row]
+                ?.dataItem as WijmoRowItem | undefined;
+              const editFlag = rowItem?.EDIT_FLAG;
+              const editable =
+                inputEditType === CELL_INPUT_EDIT_TYPE.MANDATORY ||
+                inputEditType === CELL_INPUT_EDIT_TYPE.OPTIONAL
+                  ? editFlag !== 'N'
+                  : (inputEditType === CELL_INPUT_EDIT_TYPE.MANDATORY_INSERT_ONLY ||
+                      inputEditType === CELL_INPUT_EDIT_TYPE.OPTIONAL_INSERT_ONLY) &&
+                    editFlag !== 'N' &&
+                    rowItem?.CRUD_TYPE === CRUD_TYPE.INSERT;
+              const hasRealFill = isMeaningfulFillColor(xlsxCell.style.fill?.color);
+              if (editable && !hasRealFill) {
+                const editFill = new WorkbookFill();
+                editFill.color = '#fff8cd';
+                xlsxCell.style = { ...xlsxCell.style, fill: editFill };
+              }
+            }
+          } else {
+            // BACKCOLOR 처리 제외 (2026-07-01 사용자 요구 — 전체 화면 공통): fill 미설정 → 셀 배경색 없음.
+            xlsxCell.style = {
+              ...xlsxCell.style,
+              ...cellStyle,
+            };
+          }
  
           const dataType = flatColumnGroups[col]._ctrlType;
           // 날짜 컬럼(FPDate)이라도 셀 값이 실제 Date 객체일 때만 isDate 를 켠다.
@@ -1456,6 +1585,15 @@ export const GridAction = {
         restoredHeaderRows[i].height = clonedColumnHeaderHeights[i];
       }
       grid.endUpdate();
+      // 컬럼 재구성으로 지워진 필터를 되돌린다 (함수 초입 filterSnapshots 주석 참조).
+      //   some 이 아니라 map 으로 전부 복원한 뒤 판정한다 — 앞 필터가 성공해도 뒤 필터를 건너뛰지 않게.
+      const restoredAny = filterSnapshots
+        .map(({ gridFilter, definition }) => restoreGridFilter(grid, gridFilter, definition))
+        .includes(true);
+      if (restoredAny && excludedRowsBeforeExport) {
+        gridWithExcludedSet._newAddedRowsSet = excludedRowsBeforeExport;
+        grid.collectionView?.refresh();
+      }
     };
  
     const settleProgress = () => setProgress?.(100);
@@ -1599,5 +1737,13 @@ export const GridAction = {
       saveFlat(resolve, reject);
     });
   },
+
+  // 색상 포함 Export — 우클릭 "Export (with Colors)" 전용. excelDownload 와 동일하되 화면에 보이는
+  //   셀 배경색·글자색을 그대로 담는다(captureCellColors). 기존 excelDownload(색 없음)는 그대로 둔다.
+  excelDownloadStyled: <T extends WijmoRowItem = WijmoRowItem>(
+    grid: FlexGrid<T>,
+    menuName: string,
+    setProgress?: (progress: number) => void
+  ) => GridAction.excelDownload(grid, menuName, setProgress, undefined, { captureCellColors: true }),
 };
  

@@ -1,0 +1,52 @@
+{
+  "key": "전자부품",
+  "label": "전자 부품",
+  "trace_unit": "serial",
+  "process_type": "discrete",
+  "inspections": [
+    {
+      "id": "APPEAR",
+      "name": "외관 검사",
+      "min_grade": "S"
+    },
+    {
+      "id": "ELEC",
+      "name": "전기 특성 검사",
+      "min_grade": "M"
+    },
+    {
+      "id": "SOLDER",
+      "name": "납땜 검사",
+      "min_grade": "L"
+    }
+  ],
+  "regulations": [
+    {
+      "code": "IATF16949",
+      "min_grade": "L",
+      "items": [
+        "시리얼 추적",
+        "공정 변경 승인 기록",
+        "불량 원인 분석 기록"
+      ]
+    },
+    {
+      "code": "RoHS",
+      "min_grade": "E",
+      "items": [
+        "품목별 유해 물질 성적서 보관"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "LOT",
+      "attr_id": "SERIAL_NO",
+      "attr_name": "시리얼 번호",
+      "attr_type": "code",
+      "min_grade": "L"
+    }
+  ],
+  "row_status": "초안",
+  "note": "제품 1개 단위 시리얼 추적. 부품 투입은 로트 단위"
+}

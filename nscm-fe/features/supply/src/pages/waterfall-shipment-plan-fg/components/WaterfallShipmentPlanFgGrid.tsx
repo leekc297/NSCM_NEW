@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { paintNegativeText, toGridNumber } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 
 import { useWaterfallShipmentPlanFgStore } from '../useWaterfallShipmentPlanFgStore';
@@ -40,6 +40,8 @@ interface WaterfallShipmentPlanFgGridProps {
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
   data: Record<string, string | number>[];
   tabId: string;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 export const WaterfallShipmentPlanFgGrid = ({
@@ -47,6 +49,7 @@ export const WaterfallShipmentPlanFgGrid = ({
   gridFilterRef,
   data,
   tabId,
+  columnWidthAutoSave,
 }: WaterfallShipmentPlanFgGridProps) => {
   const filters = useWaterfallShipmentPlanFgStore(state => state.filters);
   const searchParams = useWaterfallShipmentPlanFgStore(state => state.searchParams);
@@ -333,6 +336,7 @@ export const WaterfallShipmentPlanFgGrid = ({
 
   return (
     <DataGrid<Record<string, string | number>>
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       // 조회 전용 화면 — 전 컬럼 Lock(design 03 R1). CUD 상태(CRUD_TYPE) rowHeader 미생성.

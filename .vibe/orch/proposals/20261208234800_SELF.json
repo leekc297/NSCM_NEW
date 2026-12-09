@@ -1,0 +1,29 @@
+{
+  "id": "20261208234800_SELF",
+  "at": "2026-12-08T23:48:00+09:00",
+  "ms": 1796741280236,
+  "source": "self",
+  "status": "pending",
+  "sig": "mes 팩 selftest.js 작성 domain_check 호출",
+  "title": "MES 팩 selftest.js 작성(domain_check 호출)",
+  "evidence": "pack.json selftest = selftest.js, tools/packs/selftest_all.js:97 'selftest 파일 없음' 오류 대상. 묶음 7~9번 안 targets 에 selftest.js 없음",
+  "targets": [
+    "tools/packs/domain/mes/selftest.js (신규)"
+  ],
+  "before_after": "없음 → domain_check.checkDomainPack(팩 폴더) 결과로 PASS/FAIL 줄 출력, 오류 0이면 종료 코드 0",
+  "verify": "node tools/packs/selftest_all.js --only domain-mes · 지금 미측정(반영 전) · 기대 selftest 파일 없음 오류 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230503_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

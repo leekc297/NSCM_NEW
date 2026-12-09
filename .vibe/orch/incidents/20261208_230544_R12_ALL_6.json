@@ -1,0 +1,29 @@
+{
+  "id": "20261208_230544_R12_ALL_6",
+  "at": "2026-12-08T23:05:44+09:00",
+  "ms": 1796738744806,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_task_pick_edge.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_task_pick_edge.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 4 · FAIL 1 · FAIL 실행 page.hover: Timeout 30000ms exceeded. | Call log: | \u001b[2m  - waiting for locator('.tpick [data-j=\"0\"]')\u001b[22m | ",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_task_pick_edge.js",
+    "file": "t_task_pick_edge.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-08T23:44:47+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

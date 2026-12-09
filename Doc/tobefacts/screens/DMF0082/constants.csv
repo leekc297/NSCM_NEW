@@ -1,5 +1,5 @@
 ﻿"page_key","file","line","kind","name","value"
-"demand/forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx","179","const","DYN_COL_DEFAULT_WIDTH","90"
+"demand/forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx","180","const","DYN_COL_DEFAULT_WIDTH","90"
 "demand/forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.ts","33","const","DEFAULT_BUCKET_40","0100000"
 "demand/forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.ts","34","const","DEFAULT_BUCKET_ETC","0000010"
 "demand/forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.ts","60","const","LOC_BUCKET_BITS","0100000"

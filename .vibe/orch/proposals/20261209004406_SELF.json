@@ -1,0 +1,35 @@
+{
+  "id": "20261209004406_SELF",
+  "at": "2026-12-09T00:44:06+09:00",
+  "ms": 1796744646304,
+  "source": "self",
+  "status": "pending",
+  "sig": "mes 도메인 팩 pack.json 추가",
+  "title": "MES 도메인 팩 pack.json 추가",
+  "evidence": "domain_check.js 반영 뒤 오류 'pack.json 없음'. listDomainPacks(domain_check.js:226~231)가 pack.json 있는 폴더만 고르므로 --all 실행에서 mes 팩이 빠짐. open_proposals.md 에 mes pack.json 안 없음",
+  "targets": [
+    "tools/packs/domain/mes/pack.json (신규)"
+  ],
+  "before_after": "없음 → axis domain, name domain-mes, provides domainPack(modules, entities, processes, uiPatterns, industry, glossary, seed, rules, needs, bundles)",
+  "verify": "node tools/packs/domain/_lib/domain_check.js --all 의 RESULT packs 값. 지금 mes 는 pack.json 없음으로 대상 밖(반영 전 --all 미측정). 기대 = mes 가 packs 에 들어가고 'pack.json 없음' 오류 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09 00:51:17",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261208230506_SELF): MES 팩 pack.json 없음 / domain_check.js tools/packs/domain/mes 출력 errors ['pack.json 없음']"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230505_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

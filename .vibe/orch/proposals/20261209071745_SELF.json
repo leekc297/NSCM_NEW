@@ -1,0 +1,36 @@
+{
+  "id": "20261209071745_SELF",
+  "at": "2026-12-09T07:17:45+09:00",
+  "ms": 1796768265789,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn 수정 버튼 이번 달 칸 위치 icurcol 범위 예외 행 추가",
+  "title": "DMF0044 수정 버튼 이번 달 칸 위치 iCurCol 범위 예외 행 추가",
+  "evidence": "입력 key L3|DMF0044 EditButton 근사 칸 범위(EditButton:337, 359). DMF0044_Sales_Reports.cs:287 sCurMonth = 오늘 yyyyMM, 288 iStartCol = MEASURE 다음 칸. 295~315 에서 iCurCol 을 정함: 첫 M_ 칸이 이번 달 이상이거나 clbType REPORT_BP_M 이면 시작 칸, 마지막 M_ 칸이 이번 달 미만이면 마지막 칸, 그 밖에는 M_<이번 달> 칸. M_ 칸 목록은 제목 SP DM.DMF0044_GET_SPREAD_TITLE(cs:225) 결과임. 337 LockRange(iRow, iStartCol, iRow, iCurCol - 1), 359 LockRange(iRow, iCurCol, iRow, GetMaxColumnIndex()) 는 이 칸 순서로 정해짐. 같은 구조의 DMF0003 예외 행 20, 25 와 같은 근거임.",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "lockfacts_scan_ignore.csv 에 행 1개 추가: DMF0044,EditButton:(?:337|359),\"^LOOP~ siMain\\.LockRange\\(iRow, (?:iStartCol, iRow, iCurCol - 1|iCurCol, iRow, siMain\\.GetMaxColumnIndex\\(\\)), true\\)$\",\"이번 달 칸 iCurCol = 제목 SP DM.DMF0044_GET_SPREAD_TITLE 결과 M_ 칸 순서에서 오늘 yyyyMM 칸, 사업계획(REPORT_BP_M)이면 시작 칸(DMF0044_Sales_Reports.cs:225, 287~315, 337, 359) · 칸 순서로 평가할 재료 없음\",2026-12-09 07:16,VMO 원문 확인. 반영 뒤 _checker_defects.md 와 _ENGINE_MASTER.md 에 기록을 씀.",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py 를 돌려 key L3|DMF0044 EditButton 근사 칸 범위가 사라지는지 봄. 반영 전 = 2026-12-04 01:06 측정 count 2. 반영 뒤 기대 = key 없음, L3 은 2 줄어듦, 새 행 일치 2건이라 L5 0 유지.",
+  "rollback": "lockfacts_scan_ignore.csv 에서 DMF0044 새 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L3|DMF0044 EditButton 근사 칸 범위",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

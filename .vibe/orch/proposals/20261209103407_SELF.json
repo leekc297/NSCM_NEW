@@ -1,0 +1,27 @@
+{
+  "id": "20261209103407_SELF",
+  "at": "2026-12-09T10:34:07+09:00",
+  "ms": 1796780047192,
+  "source": "self",
+  "status": "pending",
+  "sig": "다른 프로젝트 samwon pn pn 시험 프로젝트 참조 영향 조사",
+  "title": "다른 프로젝트(SAMWON, P11·P12 시험 프로젝트) 참조 영향 조사",
+  "evidence": "플랜 :524 'SAMWON 은 그 위치(NSCM 안 CORE)를 참조'. P12 시험 프로젝트 MES 등급 S, L(p12/GATE_PASS:3-4)",
+  "targets": [
+    "Doc/vm_multi_project/p9/other_projects.md (신규)"
+  ],
+  "before_after": "없음 → 프로젝트별 project.json paths.tools, 팩 경로, 이동 뒤 고칠 값. SAMWON 저장소는 읽기만",
+  "verify": "~/.vibe-manager/projects.json 등록 프로젝트 수 = 조사 행 수",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103400_SELF"
+}

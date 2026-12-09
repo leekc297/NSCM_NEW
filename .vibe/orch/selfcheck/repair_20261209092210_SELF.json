@@ -1,0 +1,72 @@
+{
+ "proposal": {
+  "id": "20261209092210_SELF",
+  "title": "MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조 다시 측정(20261209082421_SELF 반영 뒤)",
+  "evidence": "flow_test.json:46, 58 G8 failed, :539 at 08:53:03. REPORT.md:17-18 S 라벨·메시지 코드 10행, L 48행",
+  "targets": [
+   "Doc/vm_multi_project/p12/flow_test.json",
+   "Doc/vm_multi_project/p12/scale_compare.json",
+   "Doc/vm_multi_project/p12/scale_diff_check.json"
+  ],
+  "before_after": "전: S, L G8 종료 코드 1, 라벨·메시지 코드 미검증 S 10, L 48. 후: 82421 반영 뒤 python -u Doc/vm_multi_project/p12/flow_test.py, scale_compare.py 재실행 결과",
+  "verify": "flow_test.json g8_fail 라벨·메시지 코드 행: 반영 전 S 10, L 48(08:53:03) → 반영 뒤 기대 S 0, L 0. scale_compare.json 점검 38개 중 불일치 반영 전 0 → 반영 뒤 0 유지",
+  "sig": "mes 등급 s l 생성 흐름 n.n 대조 등급 변경 차이 대조 다시 측정 n_self 반영 뒤",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u Doc/vm_multi_project/p12/flow_test.py(09:37:05~09:37:52, 47.2초, 종료 코드 1): S, L 모두 G8 failed. vibe/gen/test.json counts 에서 labelCodeRows 는 S 10 → 0, L 48 → 0 이 됨. unverifiedGate 는 S 10, L 48 그대로이고 그 밖(other) 행으로 옮겨감. 남은 행은 화면마다 I1, I4 2행이며 근거 'DB 미조회(--no-db) — 코드 1개'(S 5화면, L 24화면 집계). python -u scale_compare.py: 3.9.4 항목 10개 중 일치 10, 기능 점검 38개 중 불일치 0 → 0 유지(pass). check.js: verdict match, predOnly·actOnly 0"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p12/flow_test.json",
+   "Doc/vm_multi_project/p12/scale_compare.json",
+   "Doc/vm_multi_project/p12/scale_diff_check.json"
+  ],
+  "verify_result": "2026-12-09 09:37~09:39. 반영 전 → 반영 뒤: G8 게이트 미검증 S 10(라벨·메시지 코드 10) → S 10(라벨·메시지 코드 0, 그 밖 10). L 48(라벨·메시지 코드 48) → L 48(라벨·메시지 코드 0, 그 밖 48). G8 종료 코드 1 → 1. scale_compare 점검 38개 중 불일치 0 → 0. scale_diff_check verdict match → match. NSCM 쓰기 0",
+  "note": "선행 안 82421 반영 뒤 화면 소스를 찾게 되어 같은 행의 미검증 이유가 '라벨·메시지 코드 호출 없음'에서 'DB 미조회(--no-db)'로 바뀜. G8 은 계속 실패하고 GATE_PASS 는 만들지 않음. flow_test.py 가 지운 summary.g8_fail, remeasure 칸은 이번 측정 값으로 다시 채움. %TEMP% check.js 실행은 2026-12-03 사용자 지시에 따름. 같은 묶음에서 반영 중인 게이트 1~6 파일은 읽지도 고치지도 않음.",
+  "followups": [
+   {
+    "title": "생성 프로젝트 G8 에서 문구 코드 3개 언어 등록(I1)과 같은 문구 중복(I4) 판정이 DB 없이 미검증으로 남음",
+    "evidence": "tools/Harness/generative/g8_test.js:36 judge.py 를 --no-db 로 부름. tools/Harness/verify/judge.py:394, :422 는 use_db false 면 None 을 냄. %TEMP%/vm_p12_mes_s, vm_p12_mes_l verify_ledger.csv 에서 I1 S 5, L 24행, I4 S 5, L 24행이 근거 'DB 미조회(--no-db) — 코드 1개'로 남음(2026-12-09 09:38)",
+    "targets": [
+     "tools/Harness/verify/judge.py",
+     "tools/Harness/generative/g8_test.js"
+    ],
+    "before_after": "전: 생성 프로젝트(nscm-fe 없음)도 I1, I4 를 DB 로만 판정해 --no-db 면 미검증. 후: 생성 프로젝트는 생성 산출물의 문구 원장(db/02_history_lang.sql 또는 Doc/gen/<ID>/msg_map.json, 실제 문구가 들어 있는 쪽)에서 KO/EN/CN 등록 여부와 중복 문구를 판정",
+    "verify": "python -u Doc/vm_multi_project/p12/flow_test.py 후 vibe/gen/test.json counts.unverifiedGate. 지금 S 10, L 48(09:37:05) → 이 안만으로 기대 S 0, L 0, G8 종료 코드 0",
+    "rollback": "judge.py, g8_test.js 를 .bak 으로 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "09:34:58 VMO 자동(게이트 통과 조건): 승인",
+  "09:36:34 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0935",
+  "09:36:37 VMO: 반영 시작",
+  "09:39:29 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:39:29 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-09 09:37~09:39. 반영 전 → 반영 뒤: G8 게이트 미검증 S 10(라벨·메시지 코드 10) → S 10(라벨·메시지 코드 0, 그 밖 10). L 48(라벨·메시지 코드 48) → L 48(라벨·메시지 코드 0, 그 밖 48). G8 종료 코드 1 → 1. scale_compare 점검 38개 중 불일치 0 → 0. scale_diff_check verdict match → match. NSCM 쓰기 0 · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209092210_SELF",
+ "heldFollowups": [
+  {
+   "title": "생성 프로젝트 G8 에서 문구 코드 3개 언어 등록(I1)과 같은 문구 중복(I4) 판정이 DB 없이 미검증으로 남음",
+   "evidence": "tools/Harness/generative/g8_test.js:36 judge.py 를 --no-db 로 부름. tools/Harness/verify/judge.py:394, :422 는 use_db false 면 None 을 냄. %TEMP%/vm_p12_mes_s, vm_p12_mes_l verify_ledger.csv 에서 I1 S 5, L 24행, I4 S 5, L 24행이 근거 'DB 미조회(--no-db) — 코드 1개'로 남음(2026-12-09 09:38)",
+   "targets": [
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/generative/g8_test.js"
+   ]
+  }
+ ],
+ "followups": []
+}

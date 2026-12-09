@@ -17,7 +17,7 @@ const S = require(path.join(dir, 'orch-skills')); S.init({ paths: () => ({ root,
   const L = S.list('dba', ['db', 'none-skill']);
   chk('R6 목록 = 시작 스킬(설치 여부) + 역할 자체 스킬', L.find(x => x.name === 'db').installed && !L.find(x => x.name === 'none-skill').installed && L.find(x => x.name === 'role-dba-ix-check').own);
   const pn = S.promptNote('dba', ['db', 'none-skill']);
-  chk('R6 지시문 = 설치된 스킬, 설치 안 됨, role-dba-<주제> 정리 규칙', /쓸 수 있는 스킬: db, role-dba-ix-check/.test(pn) && /설치 안 됨: none-skill/.test(pn) && /\.claude\/skills\/role-dba-<주제>\/SKILL\.md/.test(pn), pn);
+  chk('R6 지시문 = 설치된 스킬, 설치 안 됨, role-dba-<주제> 정리 규칙', /쓸 수 있는 스킬: db, role-dba-ix-check/.test(pn) && /설치 안 됨: none-skill/.test(pn) && /tools\/Role\/dba\/skills\/role-dba-<주제>\/SKILL\.md/.test(pn) && /VM 이 \.claude\/skills\/ 로 복사/.test(pn), pn); // 2026-12-08 .claude/ 직접 쓰기 막힘 → 역할 도구 폴더에 쓰고 VM 이 복사
   chk('R6 쓴 스킬 누적', S.noteUse('dba', ['db'], 'T1') === 1 && S.noteUse('dba', ['db'], 'T2') === 1 && S.led('dba').have.db.uses === 2);
   S.noteNeed('dba', ['Oracle tuning hints'], 'T1'); S.noteNeed('dba', ['oracle  TUNING hints'], 'T1');
   chk('R6 같은 작업의 같은 부족 지식 = 1번', S.led('dba').need[0].n === 1);

@@ -119,6 +119,25 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   // ── store ──
   const sc = useShipmentPlanAutoEssStore(s => s.searchCondition);
+  // F6 조회조건 저장 대상 = AS-IS 조건패널(usrConditionPanel1 → usrLayoutControl2) 상단 조건뿐.
+  //   하단 detail-bar(usrLayoutControl3: txtModel2·drpPeriod2/3·clbResultType·txtBoxID·txtRequestor)는
+  //   조건패널 밖이라 AS-IS 저장 집합이 아니다 → 빈값으로 넘겨 제외(personalizeCondition 이 빈값 skip).
+  //   planDateYyyymmdd 는 EXCLUDED_DATE_PARAM 로 이미 제외. [[ssp0021-plandate-restore-stale-breaks-default]]
+  const conditionSaveParam = useMemo(
+    () => ({
+      ...sc,
+      model: '',
+      period2From: '',
+      period2To: '',
+      period3From: '',
+      period3To: '',
+      resultTypes: [],
+      boxId: '',
+      requestorId: '',
+      requestorName: '',
+    }),
+    [sc]
+  );
   const set = useShipmentPlanAutoEssStore(s => s.setSearchCondition);
   const filters = useShipmentPlanAutoEssStore(s => s.filters);
   const setMainFilters = useShipmentPlanAutoEssStore(s => s.setMainFilters);
@@ -463,7 +482,7 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   const handleSearch = () => {
     // 필수 4종 (design 02 §4.1 — Division*/Company*/Period*/Plan Date*)
-    if (!sc.divisionId || !sc.companyId || !sc.planDate || !sc.periodFrom) {
+    if (!sc.divisionId || !sc.companyId || !sc.planDateYyyymmdd || !sc.periodFrom) {
       void setAlert({
         type: 'alert',
         content: t(MSG.REQUIRED_FIELDS, '__Please enter the required fields.'),
@@ -860,7 +879,7 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
         excelFileName='ShipmentPlan'
         useHotkey={true}
         hotkeyConfig={hotkeyConfig}
-        searchParam={sc}
+        searchParam={conditionSaveParam}
         searchDirtyKey={mainDirtyKey}
         customButtons={customButtons}
         // Sum(chkSum, SUM 컬럼 토글)을 그리드 건수 오른쪽(afterCount)으로 배치(사용자 지시 2026-11-18, SCP0013 동형).
@@ -893,7 +912,7 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
               bucketType={sc.bucketType}
               chkSum={sc.chkSum}
               editable={mainEditable}
-              curPlanDate={sc.planDate}
+              curPlanDate={sc.planDateYyyymmdd}
               onDrilldown={handleMainDrilldown}
             />
           </div>

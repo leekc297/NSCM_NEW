@@ -4,7 +4,7 @@ import { type MutableRefObject, useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import type { EditTracker } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   COLUMN,
@@ -45,6 +45,8 @@ interface Props {
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
   editTrackerRef: MutableRefObject<EditTracker | undefined>;
   onCellEditEnded: (rowIndex: number, binding: string) => void;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 /**
@@ -82,6 +84,7 @@ export const CapaLossPlanGrid = ({
   gridFilterRef,
   editTrackerRef,
   onCellEditEnded,
+  columnWidthAutoSave,
 }: Props) => {
   // 셀 콤보 @토큰(@mnuId) 해소 — 인용은 getCombo funnel 이 처리한다(nscm-patterns §3.3).
   //   주의: 이 화면은 셀 콤보를 **배선하지 않는다**. 메타에 `OperationByLine` 이 있지만 대상 컬럼
@@ -431,6 +434,7 @@ export const CapaLossPlanGrid = ({
   //   min-height:0 을 이미 갖고 있어 래퍼는 중복이다.
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       editTrackerRef={editTrackerRef}

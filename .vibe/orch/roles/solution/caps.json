@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "topic": "layer-scan",
+   "name": "FE, BE 계층 의존 방향 검사 규칙 추가",
+   "files": [
+    "tools/Role/solution/forbidden_scan.py",
+    "tools/Role/solution/forbidden_scan_allow.json",
+    "tools/Role/solution/test_forbidden_scan.py",
+    "tools/Role/solution/skills/role-solution-layer-scan/SKILL.md",
+    "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+    ".claude/skills/role-solution-forbidden-scan/SKILL.md",
+    ".claude/skills/role-solution-layer-scan/SKILL.md"
+   ],
+   "task": "RT20261209_032151_solution_33",
+   "at": "2026-12-09 03:25:00",
+   "use": "forbidden_scan.py 에 R12(계층 의존 방향) 추가, 시험 9건 통과, 기본 경로 3곳 R12 0건(12-09 Grep 측정 0건과 같음). 쓰는 법: python tools/Role/solution/forbidden_scan.py [경로...] --no-csv --json 으로 규칙별 건수 확인, CSV 에서 규칙 열 R12_LAYER_DIRECTION 행의 세부 열로 방향 확인(foundation → @shared, Controller 주입 BarMapper 등), 시험은 python tools/Role/solut"
+  }
+ ]
+}

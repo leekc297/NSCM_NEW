@@ -1,0 +1,34 @@
+{
+  "id": "20261209072305_SELF",
+  "at": "2026-12-09T07:23:05+09:00",
+  "ms": 1796768585610,
+  "source": "self",
+  "status": "pending",
+  "sig": "uat 안내서 캡처 표시 도구 인자 검사 추가",
+  "title": "UAT 안내서 캡처 표시 도구 인자 검사 추가",
+  "evidence": "T6 입력 1건(사람이 맡은 문서 도구 영역). annotate.py:6-7 CAP=argv[1], OUT=argv[2] 를 검사 없이 받고 7줄에서 OUT 폴더 생성, 22줄 im.save. '<캡처 폴더> --bogus' 면 '--bogus' 폴더를 만들고 캡처가 있으면 이미지 저장, 없으면 12줄 FileNotFoundError 후 빈 폴더가 남음. 호출자 검색 결과 0건.",
+  "targets": [
+    "tools/Docs/uat_guide/annotate.py"
+  ],
+  "before_after": "반영 전: 인자가 '-'로 시작해도 폴더를 만들고 이미지를 씀. 반영 뒤: 인자가 2개이고 둘 다 '-'로 시작하지 않을 때만 진행. --help/-h 는 사용법 출력 후 종료 코드 0, 그 밖은 사용법 출력 후 종료 코드 2, 폴더 생성 없음.",
+  "verify": "임시 폴더에서 '--help', '-h', '--bogus', '<cap> --bogus' 실행. 반영 전 미측정(원문 근거로 '<cap> --bogus' 는 새 폴더 1). 반영 뒤 기대: 새 폴더·파일 0, 종료 코드 0·0·2·2. 정상 '<cap> <out>' 은 종전과 같은 PNG 파일 이름·크기. toolhealth_scan.py 결과에서 이 키 없어짐(1 → 0).",
+  "rollback": ".bak_<yyyymmdd>_orch 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Docs/uat_guide/annotate.py|argv",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

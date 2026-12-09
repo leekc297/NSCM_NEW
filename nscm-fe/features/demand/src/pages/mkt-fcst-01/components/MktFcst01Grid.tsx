@@ -18,7 +18,7 @@ import dayjs from '@foundation/dayjs';
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { rebindFilterColumns } from '@foundation/utils';
 import type { EditTracker } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 import { useTabComboQueries } from '@shared/hooks';
 import { useMessageStore, useSessionStore } from '@shared/stores';
 
@@ -233,6 +233,8 @@ interface Props {
   // ⭐ division 편집허용(메타 구동, MktFcst01.tsx isEditableDivision). false = 편집제약 division →
   //   전 동적 셀 잠금(편집불가). Insert/Delete/Save 버튼은 부모(hotkeyConfig)에서 함께 미표시.
   editable?: boolean;
+  // 헤더 경계 드래그 폭 자동 개인화 저장 — 공용 DataGrid 로 그대로 전달.
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 // FlexGridColumn 렌더링용 통합 column meta
@@ -282,6 +284,7 @@ export const MktFcst01Grid = ({
   bucketInfo,
   currentWeekInfo,
   editable = true,
+  columnWidthAutoSave,
 }: Props) => {
   const { t } = useTranslation();
   const bucketPrefix =
@@ -2341,6 +2344,7 @@ export const MktFcst01Grid = ({
         reapplyEditOnUndo
         staticColumns={mainStaticColumns}
         dynamicColumns={mainDynamicColumns}
+        columnWidthAutoSave={columnWidthAutoSave}
         comboParams={gridComboParams}
         // 이 그리드의 셀 콤보에 시트 스코프 sheetName 을 함께 실어 @sheetName 을 해소한다(mnuId 와 짝).
         sheetName={SHEETS.MAIN}

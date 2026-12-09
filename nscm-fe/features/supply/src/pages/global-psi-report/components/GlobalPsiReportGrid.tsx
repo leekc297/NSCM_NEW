@@ -9,7 +9,7 @@ import { type MutableRefObject, useEffect, useMemo, useRef } from 'react';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
 import { type EditTracker, paintNegativeText, toGridNumber } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   MEASURE_NAME_BG,
@@ -59,6 +59,8 @@ interface Props {
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
   editTrackerRef: MutableRefObject<EditTracker | undefined>;
   onFocus: () => void;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 // AS-IS GSCM.SCP.Forms.UIL/Report/SCP0100_Global_PSI_Report spdDetail/spdSearchLevel/spdSearchLevelDetail —
@@ -76,6 +78,7 @@ export const GlobalPsiReportGrid = ({
   gridFilterRef,
   editTrackerRef,
   onFocus,
+  columnWidthAutoSave,
 }: Props) => {
   const fixedColumns = useMemo(() => buildFixedColumns(adminColumns), [adminColumns]);
 
@@ -324,6 +327,7 @@ export const GlobalPsiReportGrid = ({
 
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       editTrackerRef={editTrackerRef}

@@ -1,0 +1,31 @@
+{
+  "id": "20261209071132_INC",
+  "at": "2026-12-09T07:11:32+09:00",
+  "ms": 1796767892721,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기 개선안 n_self 가 n n 이후 n일 동안 반영되지 않아 같은 사건이 되풀이됨",
+  "title": "U32 감지기 개선안 20261204044617_SELF 가 12-04 이후 5일 동안 반영되지 않아 같은 사건이 되풀이됨",
+  "evidence": "open_proposals.md:196, :204, :421, :432 에서 같은 원인 안 pending. 20261205145112_INC 가 쌓임을 이미 지적함",
+  "targets": [
+    ".vibe/orch/proposals/20261204044617_SELF.json"
+  ],
+  "before_after": "반영 대기가 멈춘 사유 미확인. BATCH JOB 중 자동 보류 여부를 확인한 뒤 반영 차례에 올림",
+  "verify": "반영 전 미측정. 반영 뒤 node tools/VibeManager/test/t_orch_usercheck.js 에 보류 기록 표본 통과 확인",
+  "rollback": "반영한 orch-usercheck.js 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261208_235254_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:11:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801951898089,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

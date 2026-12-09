@@ -1,0 +1,34 @@
+{
+  "id": "20261209012512_SELF",
+  "at": "2026-12-09T01:25:12+09:00",
+  "ms": 1796747112370,
+  "source": "self",
+  "status": "pending",
+  "sig": "업무 분야를 바꾸면 고른 모듈 값을 비움",
+  "title": "업무 분야를 바꾸면 고른 모듈 값을 비움",
+  "evidence": "vm-wizard-panel.js setField: key === 'domain' 이면 st.tobe 값만 지우고 st.input.modules 는 그대로 둠. MES 모듈(MD, WO 등)을 고른 뒤 SCM 으로 바꾸면 MES 모듈 ID 가 남음",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_wizard_panel.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js"
+  ],
+  "before_after": "업무 분야 변경 뒤 모듈 값 유지 → 새 팩 모듈 목록에 없는 값은 빼고 안내 문구 표시",
+  "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: MES 모듈 MD 설정 → domain SCM 변경 → state.input.modules 에 MD 없음. 반영 전 미측정",
+  "rollback": "vm-wizard-panel.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230530_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

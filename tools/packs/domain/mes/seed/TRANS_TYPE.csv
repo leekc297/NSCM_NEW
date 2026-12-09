@@ -1,0 +1,4 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+TRANS_TYPE,입고,입고,10,S,고정,INV_TRANS,TRANS_TYPE,초안,"entities.csv 비고, rules/validations.csv IT_STOCK_NEG"
+TRANS_TYPE,출고,출고,20,S,고정,INV_TRANS,TRANS_TYPE,초안,
+TRANS_TYPE,조정,조정,30,S,고정,INV_TRANS,TRANS_TYPE,초안,

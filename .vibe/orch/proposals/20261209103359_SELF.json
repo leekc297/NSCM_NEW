@@ -1,0 +1,27 @@
+{
+  "id": "20261209103359_SELF",
+  "at": "2026-12-09T10:33:59+09:00",
+  "ms": 1796780039769,
+  "source": "self",
+  "status": "pending",
+  "sig": "참조 바꿀 곳 조사 코드 안 루트 계산 폴더 간 require/import 절대 경로",
+  "title": "참조 바꿀 곳 조사(코드 안 루트 계산, 폴더 간 require/import, 절대 경로)",
+  "evidence": "tools/*.{py,js,ps1} 에서 parents[n], ../.., dirname 3중 패턴 729곳 667파일(_verify_next/_orig 포함, 12-09 grep). C:\\Projects\\NSCM 절대 경로 48파일 109곳(harness.json 13, steps.json 5, e2e.config.json 6 등). CHANGELOG.md:6830 'make_docs.py:19 ROOT = 도구 자산, :21 ROOT = 프로젝트 자료, P9 뒤 갈라짐'",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs.csv (신규)"
+  ],
+  "before_after": "없음 → 행마다 파일:줄, 참조 종류(루트 계산, 폴더 간 참조, 절대 경로, 설정값), 가리키는 것(CORE 자산, 프로젝트 자료 Doc/.vibe/nscm-fe), 바꿀 식",
+  "verify": "refs.csv 행 수가 같은 grep 패턴 건수(_orig, .bak 제외 기준)와 같음. 반영 전 미측정(제외 기준 grep 미실행)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

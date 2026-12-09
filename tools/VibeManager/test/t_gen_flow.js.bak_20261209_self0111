@@ -1,0 +1,73 @@
+// 생성 흐름 시험(개선안 20261208230516_SELF, 2026-12-08) · 대상 tools/Harness/generative/g1_interview.js
+//   사용: node test/t_gen_flow.js [VibeManager 폴더]
+//   G1 표본: 빈 입력 1개 = 게이트 실패, 다 채움 = 게이트 통과. 출력 파일 vibe/gen/g1_input.json, Doc/gen_decisions.md 확인
+'use strict';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const cp = require('child_process');
+const vm = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const g1Path = path.join(vm, '..', 'Harness', 'generative', 'g1_interview.js');
+const G1 = require(g1Path);
+const W = require(path.join(vm, 'vm-wizard-model.js'));
+let pass = 0, fail = 0;
+const ok = (c, name, detail) => { if (c) { pass++; console.log(`PASS ${name}`); } else { fail++; console.log(`FAIL ${name}${detail ? ' ' + detail : ''}`); } };
+
+// ① 질문 키 = 마법사 GENERATIVE_INPUTS(3.9.3 8종) 같은 순서
+ok(G1.QUESTIONS.map(q => q.key).join() === W.GENERATIVE_INPUTS.map(i => i.key).join(), '① G1 질문 키 8개 = 마법사 생성 입력 8종', G1.QUESTIONS.map(q => q.key).join());
+ok(G1.QUESTIONS.every(q => q.question && q.impact && q.examples), '① 질문마다 질문 문구, 값의 예, 영향 있음');
+
+const full = { domain: 'MES', industry: '금속가공', scale: 'S', tenancy: 'single', modules: ['작업지시', '생산실적'], langCurrency: '한국어만', regulation: ['없음'], tobeTech: 'react18-springboot3-oracle19c' };
+
+function mkProject(gen, extra) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't_gen_flow_'));
+  fs.mkdirSync(path.join(dir, 'vibe'));
+  fs.writeFileSync(path.join(dir, 'vibe', 'project.json'), JSON.stringify(Object.assign({ id: 'GENT', kind: 'generative', generative: gen }, extra || {}), null, 2));
+  return dir;
+}
+const runCli = dir => cp.spawnSync(process.execPath, [g1Path, dir], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+const dirs = [];
+try {
+  // ② 다 채움 = 통과
+  const d1 = mkProject(full); dirs.push(d1);
+  const c1 = runCli(d1);
+  ok(c1.status === 0, '② 다 채움 = 게이트 통과(종료 코드 0)', `status ${c1.status} ${c1.stdout}${c1.stderr}`);
+  const in1 = JSON.parse(fs.readFileSync(path.join(d1, 'vibe', 'gen', 'g1_input.json'), 'utf8'));
+  ok(in1.gate === true && in1.empty.length === 0 && in1.bad.length === 0 && in1.answers.domain === 'MES', '② g1_input.json gate true, 빈 입력 0, 값 오류 0');
+  const md1 = fs.readFileSync(path.join(d1, 'Doc', 'gen_decisions.md'), 'utf8');
+  ok(/게이트 통과/.test(md1) && (md1.match(/\| 확정 \|/g) || []).length === 8, '② gen_decisions.md 확정 8행');
+
+  // ③ 빈 입력 1개 = 실패
+  const d2 = mkProject(Object.assign({}, full, { langCurrency: '' })); dirs.push(d2);
+  const c2 = runCli(d2);
+  ok(c2.status === 1, '③ 빈 입력 1개(언어·통화) = 게이트 실패(종료 코드 1)', `status ${c2.status}`);
+  const in2 = JSON.parse(fs.readFileSync(path.join(d2, 'vibe', 'gen', 'g1_input.json'), 'utf8'));
+  ok(in2.gate === false && in2.empty.join() === 'langCurrency', '③ g1_input.json 빈 입력 목록 = langCurrency', in2.empty.join());
+  const md2 = fs.readFileSync(path.join(d2, 'Doc', 'gen_decisions.md'), 'utf8');
+  ok(/게이트 실패/.test(md2) && /답이 필요한 입력/.test(md2) && /언어·통화\(langCurrency\)/.test(md2), '③ gen_decisions.md 답이 필요한 입력에 언어·통화');
+
+  // ④ 빈 목록(모듈 []) 도 빈 입력
+  const r4 = G1.check(Object.assign({}, full, { modules: [] }));
+  ok(!r4.gate && r4.empty.join() === 'modules', '④ 모듈 빈 목록 = 빈 입력');
+  // ⑤ 값 오류(규모 등급 X) = 실패
+  const r5 = G1.check(Object.assign({}, full, { scale: 'X' }));
+  ok(!r5.gate && r5.bad.length === 1 && r5.bad[0].key === 'scale', '⑤ 규모 등급 X = 값 오류 실패');
+  // ⑥ generative 칸 없이 최상위 키, paths.doc 지정
+  const d3 = fs.mkdtempSync(path.join(os.tmpdir(), 't_gen_flow_')); dirs.push(d3);
+  fs.mkdirSync(path.join(d3, 'vibe'));
+  fs.writeFileSync(path.join(d3, 'vibe', 'project.json'), JSON.stringify(Object.assign({ id: 'GENT2', kind: 'generative', paths: { doc: 'Docs' } }, full)));
+  const r6 = G1.run(d3);
+  ok(r6.gate && fs.existsSync(path.join(d3, 'Docs', 'gen_decisions.md')), '⑥ 최상위 키 입력 + paths.doc = Docs/gen_decisions.md');
+  // ⑦ 종류가 generative 아니면 오류
+  const d4 = mkProject(full, { kind: 'conversion' }); dirs.push(d4);
+  let thrown = false; try { G1.run(d4); } catch (e) { thrown = /generative 아님/.test(e.message); }
+  ok(thrown, '⑦ 종류 conversion = 오류');
+  // ⑧ 모듈 자가 시험
+  const st = cp.spawnSync(process.execPath, [g1Path, '--selftest'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  ok(st.status === 0, '⑧ g1_interview.js --selftest 종료 코드 0', st.stdout);
+} finally {
+  for (const d of dirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* 임시 폴더 */ } }
+}
+
+console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS ${pass}`);
+process.exit(fail ? 1 : 0);

@@ -14,7 +14,8 @@ import { CELL_CONTROL_TYPE, CELL_INPUT_EDIT_TYPE } from '@foundation/constants';
 import dayjs from '@foundation/dayjs';
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { toGridNumber } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { DataGrid, type ColumnWidthAutoSave } from '@shared/components';
+import { isoWeeksOfMonth } from '@shared/lib/bucket-distribution';
 
 import {
   BUCKET_PREFIX,
@@ -68,6 +69,7 @@ interface Props {
   spreadTitle?: SpreadTitleRow[];
   // 메인 SP o_rc2 — 현재 월/주 binding (THIS_YYYYMM/THIS_YYYYMMWW) — 헤더 강조/과거 판정
   currentWeekInfo?: CurrentWeekInfo | null;
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 // FlexGridColumn 렌더링용 통합 column meta
@@ -104,6 +106,7 @@ export const SalesMonitoringGrid = ({
   staticColumns,
   spreadTitle,
   currentWeekInfo,
+  columnWidthAutoSave,
 }: Props) => {
   const bucketPrefix = BUCKET_PREFIX[bucketType];
 
@@ -314,7 +317,16 @@ export const SalesMonitoringGrid = ({
         _display: true,
       });
     });
-    const subOrder = (k: string): number => (k === 'SUM' ? -1 : Number(k.replace(/\D/g, '') || 0));
+    // sub(주차) 정렬: 'SUM'(월합계) 먼저 → 그 달의 실제 달력 순서로. 주차 숫자로 정렬하면 연초 W53
+    //   (1~3일, ISO 주차 53)이 W01 뒤로 밀려 날짜순과 어긋난다. isoWeeksOfMonth 가 그 달의 주를 달력순으로
+    //   돌려주므로 그 인덱스로 정렬하면 W53 이 W01 앞으로 복원된다(SSP 선적계획 계열과 동일 처방).
+    const subOrder = (label: string, leafCols: LeafCol[]): number => {
+      if (label === 'SUM') return -1;
+      const ym = leafCols[0]?.binding.slice(2, 8) ?? '';
+      const week = Number(label.replace(/\D/g, '') || 0);
+      const chronologicalIndex = isoWeeksOfMonth(ym).findIndex(item => item.isoWeek === week);
+      return chronologicalIndex >= 0 ? chronologicalIndex : week;
+    };
     const leafKind = (b: string): 'M' | 'W' | 'D' =>
       /^M_/.test(b) ? 'M' : /^W_/.test(b) ? 'W' : 'D';
     return [...largeMap.values()]
@@ -323,7 +335,7 @@ export const SalesMonitoringGrid = ({
         header: bucket.label,
         align: 'center',
         columns: [...bucket.subs.entries()]
-          .sort(([a], [b]) => subOrder(a) - subOrder(b))
+          .sort(([a, aCols], [b, bCols]) => subOrder(a, aCols) - subOrder(b, bCols))
           .map(([subLabel, leafCols]) => ({
             header: subLabel,
             align: 'center',
@@ -712,6 +724,7 @@ export const SalesMonitoringGrid = ({
       gridRef={gridRef as never}
       // 필수: gridFilterRef 를 넘겨 FlexGridFilter 를 DataGrid 가 만들게 한다 — 재조회 시 필터 유지가 여기 걸려 있다.
       gridFilterRef={gridFilterRef}
+      columnWidthAutoSave={columnWidthAutoSave}
       staticColumns={mainStaticColumns}
       dynamicColumns={mainDynamicColumns}
       comboParams={COMBO_PARAMS}

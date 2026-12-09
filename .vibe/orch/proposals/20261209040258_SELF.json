@@ -1,0 +1,142 @@
+{
+  "id": "20261209040258_SELF",
+  "at": "2026-12-09T04:02:58+09:00",
+  "ms": 1796756578485,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 게이트 n n 측정 rn",
+  "title": "NSCM 게이트 1~6 측정(앞쪽 실행 1번, 끝난 뒤 결과 JSON)",
+  "evidence": "플랜 4.3(443~450줄). P11 측정 파일 Doc/vm_multi_project/p11/gate1_run_all.txt ~ gate6_assets.json. 앞 반영(20261208230538_SELF)이 만든 %TEMP%/p12_gates/run_p12.py, p12_gates.py, p12_gate6.py, p12_changed.json 있음(04:00~04:01 작성). 앞 반영은 백그라운드로 실행한 뒤 턴을 끝내 측정이 04:01:06 게이트 1 시작에서 끊김. P11 같은 측정 소요 222초 (반영 실패한 20261208230538_SELF 를 고친 안 · 원인 반영 세션이 %TEMP%/p12_gates/run_p12.py 를 백그라운드로 띄우고 결과 JSON 없이 턴을 끝냄(.vibe/logs/2026-12-09T03-58-45_20261208230538SELF_claude_orch.log 끝 result '백그라운드로 측정하고 있습니다', terminal_reason completed, exit 1). 프로세스 종료와 함께 측정도 끊김(%TEMP%/p12_gates/gates.log 마지막 줄 04:01:06 '시작 1', 끝 줄 없음, run.log 0바이트, Doc/vm_multi_project/p12 에 gate 파일 0개). 2026-12-09 04:0x 확인 때 측정 프로세스 없음, 반영 세션이 남긴 tail -F 프로세스(PID 17280) 남음. P11 같은 측정 소요 222초(%TEMP%/p11_gates/gates.log 19:54:10, g6.log 끝 19:57:52))",
+  "targets": [
+    "Doc/vm_multi_project/p12/gate1_run_all.txt",
+    "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p12/gate3_paths.json",
+    "Doc/vm_multi_project/p12/gate4_factpack.json",
+    "Doc/vm_multi_project/p12/gate5_ledger.json",
+    "Doc/vm_multi_project/p12/gate6_assets.json",
+    "%TEMP%/p12_gates/run_p12.py",
+    "%TEMP%/p12_gates/p12_gates.py",
+    "%TEMP%/p12_gates/p12_gate6.py"
+  ],
+  "before_after": "없음 → 6개 gate 파일(게이트별 값, 시각, P11 대비 차이, P12 원인 분류). 실행 방법: %TEMP%/p12_gates 의 스크립트를 py_compile 로 확인하고, 'python -u %TEMP%/p12_gates/run_p12.py' 를 Bash 앞쪽 실행 1번(timeout 600000)으로 돌림. run_in_background, Monitor, tail -F 는 쓰지 않음. 출력은 gates.log, g6.log 로 받음. 실행이 끝나고 6개 파일을 확인한 뒤 결과 JSON 을 내고 턴을 끝냄. 실행 전 확인(Win32_Process 에서 CheckList 실행 0건)은 run_p12.py 가 함",
+  "verify": "ls Doc/vm_multi_project/p12/gate*.{txt,json}: 반영 전 0개 → 반영 뒤 기대 6개. %TEMP%/p12_gates/gates.log 와 g6.log 에 '# 끝 … 종료 코드' 줄: 반영 전 0줄 → 반영 뒤 기대 2줄. gate1_run_all.txt 시험 파일 수: P11 240개 대비 이번 BATCH JOB 에서 새로 생긴 test/t_*.js 수만큼 늘어남",
+  "rollback": "Doc/vm_multi_project/p12/gate1~6 파일 6개를 지움. %TEMP%/p12_gates 는 측정용 임시 폴더라 그대로 둬도 됨",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T04:05:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T04:07:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0405"
+    },
+    {
+      "at": "2026-12-09T04:07:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T04:19:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T04:19:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. py_compile run_p12.py, p12_gates.py, p12_gate6.py: COMPILE_OK. 1회차 python -u run_p12.py 04:07:42~04:12:05 rc 0/0, gate1 집계 '파일 0/0 PASS None'(run_all.js 마지막 줄이 RESULT_FILE 로 바뀌어 p4_bundle.gate1_result_json 이 못 읽음). p12_gates.py g1 에 RESULT_FILE 읽기 분기 추가 후 py_compile OK. 2회차 04:12:41~04:15:29 'p12_ga · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-09T04-07-21_20261209040258SELF_claude_orch.log",
+      "sec": 661,
+      "costUsd": 1.0079698,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p12/gate1_run_all.txt",
+        "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p12/gate3_paths.json",
+        "Doc/vm_multi_project/p12/gate4_factpack.json",
+        "Doc/vm_multi_project/p12/gate5_ledger.json",
+        "Doc/vm_multi_project/p12/gate6_assets.json"
+      ]
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p12/gate1_run_all.txt",
+    "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p12/gate3_paths.json",
+    "Doc/vm_multi_project/p12/gate4_factpack.json",
+    "Doc/vm_multi_project/p12/gate5_ledger.json",
+    "Doc/vm_multi_project/p12/gate6_assets.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261208230538_SELF",
+  "repairRoot": "20261208230538_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796756737682,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796756840340,
+  "aiEndMs": 1796757502265,
+  "verifyJudge": {
+    "at": "2026-12-09T04:18:26+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0405",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796757597035,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls -la Doc/vm_multi_project/p12/gate*: 반영 전 0개 → 반영 뒤 6개(gate1_run_all.txt 04:14, gate2_selfcheck.txt 04:14, gate3_paths.json 04:14, gate4_factpack.json 04:15, gate5_ledger.json 04:15, gate6_assets.json 04:15)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep '# 끝' gates.log g6.log: 반영 전 0줄(g6.log 없음) → 반영 뒤 2줄 'gates.log:# 끝 2026-12-09 04:15:29 종료 코드 0', 'g6.log:# 끝 2026-12-09 04:15:29 종료 코드 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "gate1_run_all.txt 헤더 '파일 263/268 PASS 6912 FAIL 5 ... 파일 수 268 대 P11 240, 새 시험 파일 28'. 실행 목록 대조(python): P11 실행 240개, P12 실행 268개, 새로 실행된 파일 29개(t_agent_lean.js~t_vm_settings_env.js), 빠진 파일 t_orch_jarvis.js 1개(12-07 ORBIT 이름 변경), 순증 28. skipped 2개(t_orch_agent_real.js, t_orch_agent_diag.js)는 P11과 같은 제외"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/gate1_run_all.txt",
+      "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p12/gate3_paths.json",
+      "Doc/vm_multi_project/p12/gate4_factpack.json",
+      "Doc/vm_multi_project/p12/gate5_ledger.json",
+      "Doc/vm_multi_project/p12/gate6_assets.json",
+      "%TEMP%/p12_gates/p12_gates.py"
+    ],
+    "verify_result": "py_compile run_p12.py, p12_gates.py, p12_gate6.py: COMPILE_OK. 1회차 python -u run_p12.py 04:07:42~04:12:05 rc 0/0, gate1 집계 '파일 0/0 PASS None'(run_all.js 마지막 줄이 RESULT_FILE 로 바뀌어 p4_bundle.gate1_result_json 이 못 읽음). p12_gates.py g1 에 RESULT_FILE 읽기 분기 추가 후 py_compile OK. 2회차 04:12:41~04:15:29 'p12_gates.py rc 0', 'p12_gate6.py rc 0'. v1 0개 → 6개, v2 0줄 → 2줄, v3 240 → 268(새 29, 이름 변경으로 빠짐 1). 게이트 판정: 1 pass=False(FAIL 5, 반영 전부터 어긋난 5개 파일과 같음), 2 pass=True, 3 pass=False(P11 차이 25, 키 rulesDir, claudeModel, modelList, claudeModelSet, planModel), 4 pass=True, 5 pass=True, 6 pass=True(P11 차이 1)",
+    "note": "앞쪽 실행 1번 방식(timeout 600000)으로 돌렸고 run_in_background, Monitor, tail -F 는 쓰지 않음. 1회차 게이트 1 집계 결함은 대상 파일 p12_gates.py 에서만 고쳐 같은 방법으로 2회차를 잼. p4_bundle.py(대상 밖)의 gate1_result_json 은 RESULT_FILE 줄을 읽지 못하므로 다음 P 측정 전에 같은 보완 필요(추가 확인 후보). 게이트 1, 3 의 pass=False 는 측정 결과이고 이번 안의 측정 실패가 아님. 지난 반영 세션이 남긴 tail -F(PID 17280)는 대상 밖이라 종료하지 않음. 걸린 시간 04:07~04:16 약 9분, 오래 걸린 단계 측정 2회(263초, 168초)"
+  },
+  "snap": "prop_20261209040258_SELF"
+}

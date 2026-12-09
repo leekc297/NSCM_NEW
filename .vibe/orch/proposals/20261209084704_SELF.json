@@ -1,0 +1,134 @@
+{
+  "id": "20261209084704_SELF",
+  "at": "2026-12-09T08:47:04+09:00",
+  "ms": 1796773624390,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 게이트 n n 다시 측정 gn_test.js scale_compare.py 변경 뒤 포그라운드 rn",
+  "title": "NSCM 게이트 1~6 다시 측정(g8_test.js, scale_compare.py 변경 뒤) · 포그라운드 실행",
+  "evidence": "앞 안 20261209080108_SELF 반영 2회(08:39:42, 08:43:13)가 측정을 run_in_background + Monitor 로 띄운 뒤 턴을 끝내 결과 JSON 없이 종료됨(.vibe/logs/2026-12-09T08-39-42_20261209080108SELF_claude_orch.log, .vibe/logs/2026-12-09T08-43-13_claude_orch.log 마지막 assistant 문장). %TEMP%/p12_gates_r3/gates.log 08:45:08 '시작 1' 에서 멈춤. 직전 측정 소요 4분 22초(%TEMP%/p12_gates_r2/gates.log 06:47:47~06:52:09). 측정 준비물(%TEMP%/p12_gates_r3/run_p12.py, p12_gates.py, p12_gate6.py, p12_changed.json, 080108_SELF 로 바꾼 사본)은 08:41:01 에 이미 만들어져 있음 (반영 실패한 20261209080108_SELF 를 고친 안 · 원인 반영 Claude 가 두 번 모두 게이트 측정(run_p12.py)을 백그라운드로 띄우고 Monitor 를 건 뒤 턴을 끝냄. 반영 세션은 턴이 끝나면 종료되므로 결과 JSON 없이 exit 1 로 끝남. 1차 .vibe/logs/2026-12-09T08-39-42_20261209080108SELF_claude_orch.log 마지막 문장 'Monitor 결과를 기다립니다.' 08:41:10 종료. 2차 .vibe/logs/2026-12-09T08-43-13_claude_orch.log 'The gate measurement is running in the background.' 08:45:14 종료. 측정도 세션과 함께 끊김: %TEMP%/p12_gates_r3/gates.log 08:45:08 '시작 1' 뒤 기록 없음, run.log 0바이트, Doc/vm_multi_project/p12/gate*.{txt,json} 수정 시각 06:49~06:52 그대로임. 같은 측정 직전 소요는 %TEMP%/p12_gates_r2/gates.log 기준 06:47:47~06:52:09(4분 22초)로 포그라운드 상한 10분 안임. 권한 거부 기록: $TEMP 변수,)",
+  "targets": [
+    "Doc/vm_multi_project/p12/gate1_run_all.txt",
+    "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p12/gate3_paths.json",
+    "Doc/vm_multi_project/p12/gate4_factpack.json",
+    "Doc/vm_multi_project/p12/gate5_ledger.json",
+    "Doc/vm_multi_project/p12/gate6_assets.json"
+  ],
+  "before_after": "측정 명령은 Bash 도구 포그라운드 1회로 실행함: python -u C:/Users/LG/AppData/Local/Temp/p12_gates_r3/run_p12.py (timeout 600000). run_in_background, Monitor, 출력 돌리기(>), cd 연결, $TEMP 변수는 쓰지 않음. 종료 뒤 C:/Users/LG/AppData/Local/Temp/p12_gates_r3/gates.log, g6.log 와 게이트 파일 6개를 읽어 실패 파일, 키마다 (가)/(다) 분류 기록. 분류 기준 = p12_gates_r3/p12_changed.json files(g2 반영 6건 changed_files 포함, 08:44 chk_g2.py 확인). 10분 안에 끝나지 않으면 측정을 다시 띄우지 않고 끝난 게이트까지 결과 JSON 에 적고 종료함",
+  "verify": "gate1_run_all.txt 7줄 (다) 수: 반영 전 0 → 반영 뒤 기대 0. gate3_paths.json p12_cause_diff: 반영 전 0 → 반영 뒤 기대 0. gate2_selfcheck.txt 4줄 pass: 반영 전 True → 반영 뒤 기대 True. %TEMP%/p12_gates_r3/gates.log 에 '작성 Doc/vm_multi_project/p12/gate5_ledger.json' 줄과 g6.log '# 끝 … 종료 코드' 줄: 반영 전 0줄 → 반영 뒤 기대 각 1줄",
+  "rollback": "게이트 파일 6개를 같은 폴더 .bak_20261209_self0841 사본으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:50:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:52:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0850"
+    },
+    {
+      "at": "2026-12-09T08:52:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:57:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T08:57:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 2026-12-09 08:52:25: (다) 0, cause_diff 0, gate2 pass True, gate5 작성 줄 0, g6.log 없음 → 측정 08:52:30~08:56:47(4분 17초) 포그라운드, 종료 코드 0/0 → 반영 뒤: (다) 0(기준 124건, (가) 4 = t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js), gate3 p12_cause_diff 0(차이 키 rulesDir, claudeModel, modelList, claude · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-09T08-52-16_20261209084704SELF_claude_orch.log",
+      "sec": 314,
+      "costUsd": 0.7010866,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/gate1_run_all.txt",
+        "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p12/gate3_paths.json",
+        "Doc/vm_multi_project/p12/gate4_factpack.json",
+        "Doc/vm_multi_project/p12/gate5_ledger.json",
+        "Doc/vm_multi_project/p12/gate6_assets.json",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_diff_check.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T08:59:32+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "repairOf": "20261209080108_SELF",
+  "repairRoot": "20261209080108_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796773833097,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796773935057,
+  "aiEndMs": 1796774250098,
+  "verifyJudge": {
+    "at": "2026-12-09T08:57:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0850",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796774254121,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "sed -n 7p gate1_run_all.txt: '(다) 0, (가) 4' (반영 전 0 → 반영 뒤 0). gate3_paths.json p12_cause_diff 0 → 0. sed -n 4p gate2_selfcheck.txt '# 판정 pass=True' True → True"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u C:/Users/LG/AppData/Local/Temp/p12_gates_r3/run_p12.py 포그라운드 실행, 출력 'p12_gates.py rc 0', 'p12_gate6.py rc 0'. gates.log '[2026-12-09 08:56:46] 작성 Doc/vm_multi_project/p12/gate5_ledger.json pass=True' 0줄 → 1줄. g6.log '# 끝 2026-12-09 08:56:47 종료 코드 0' 반영 전 파일 없음(0줄) → 1줄"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/gate1_run_all.txt",
+      "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p12/gate3_paths.json",
+      "Doc/vm_multi_project/p12/gate4_factpack.json",
+      "Doc/vm_multi_project/p12/gate5_ledger.json",
+      "Doc/vm_multi_project/p12/gate6_assets.json"
+    ],
+    "verify_result": "반영 전 2026-12-09 08:52:25: (다) 0, cause_diff 0, gate2 pass True, gate5 작성 줄 0, g6.log 없음 → 측정 08:52:30~08:56:47(4분 17초) 포그라운드, 종료 코드 0/0 → 반영 뒤: (다) 0(기준 124건, (가) 4 = t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js), gate3 p12_cause_diff 0(차이 키 rulesDir, claudeModel, modelList, claudeModelSet, planModel 모두 P12 밖), gate2 pass True(selfcheck 100.8초 전 항목 0), gate4 pass True cause 0, gate5 pass True 행 차이 0, gate6 pass True(P12 원인 2건 모두 의도한 자산, 미분류 0), gate5 작성 줄 1, g6 끝 줄 1",
+    "note": "게이트 파일 6개는 측정 스크립트가 다시 썼음(수정 시각 08:53~08:56). gate3_paths.json 파일 판정 pass=False 는 종전 계산 대비 차이 3건(claudeModel, claudeModelSet, planModel) 때문이며 출처 파일이 P12 시작(12-08 23:00:09) 전에 고쳐져 P12 밖으로 분류됨. P12 원인 차이는 0. 기준값 갱신 여부는 이번 범위 밖이라 추가 확인 후보로 남김."
+  },
+  "snap": "prop_20261209084704_SELF",
+  "earlyClosed": "2026-12-09T08:57:34+09:00"
+}

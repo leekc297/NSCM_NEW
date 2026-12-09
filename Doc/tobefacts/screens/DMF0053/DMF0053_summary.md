@@ -8,27 +8,27 @@
 | file | role | lines |
 |---|---|---|
 | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx | component | 392 |
-| features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | component | 552 |
+| features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | component | 569 |
 | features/demand/src/pages/cust-fcst-waterfall/cust-fcst-waterfall.constants.test.ts | test | 48 |
-| features/demand/src/pages/cust-fcst-waterfall/cust-fcst-waterfall.constants.ts | constants | 101 |
+| features/demand/src/pages/cust-fcst-waterfall/cust-fcst-waterfall.constants.ts | constants | 104 |
 | features/demand/src/pages/cust-fcst-waterfall/cust-fcst-waterfall.types.ts | types | 46 |
-| features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | page | 304 |
+| features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | page | 305 |
 | features/demand/src/pages/cust-fcst-waterfall/index.ts | index | 2 |
 | features/demand/src/pages/cust-fcst-waterfall/useCustFcstWaterfallStore.ts | store | 282 |
-| features/demand/src/pages/cust-fcst-waterfall/utils/cust-fcst-waterfall.api.ts | api | 49 |
+| features/demand/src/pages/cust-fcst-waterfall/utils/cust-fcst-waterfall.api.ts | api | 46 |
 | features/demand/src/pages/cust-fcst-waterfall/utils/cust-fcst-waterfall.searchCombos.ts | util | 68 |
 | features/demand/src/pages/cust-fcst-waterfall/__asis-mapping__.md | mapping | 182 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 3 | Y | CustFcstWaterfallForm.tsx:65 CustFcstWaterfallForm.tsx:76 CustFcstWaterfall.tsx:93 |
-| DMF0053/custFcstWaterfall//call-proc | hook | 1 | Y | CustFcstWaterfall.tsx:64 |
-| DMF0053/spreadTitle//call-proc | hook | 1 | Y | CustFcstWaterfall.tsx:71 |
+| (useTabComboQueries) | hook | 3 | Y | CustFcstWaterfallForm.tsx:65 CustFcstWaterfallForm.tsx:76 CustFcstWaterfall.tsx:94 |
+| DMF0053/custFcstWaterfall//call-proc | hook | 1 | Y | CustFcstWaterfall.tsx:65 |
+| DMF0053/spreadTitle//call-proc | hook | 1 | Y | CustFcstWaterfall.tsx:72 |
 | /admin/menu/DMF0053/search-conditions | http | 1 | Y | useCustFcstWaterfallStore.ts:143 |
 | /admin/menu/DMF0053/column | http | 1 | Y | useCustFcstWaterfallStore.ts:221 |
 | /admin/menu/DMF0053/measure | http | 1 | Y | useCustFcstWaterfallStore.ts:239 |
-| /DMF0053/titleSet/SAVE/call-proc | http | 1 | Y | cust-fcst-waterfall.api.ts:38 |
+| /DMF0053/titleSet/SAVE/call-proc | http | 1 | Y | cust-fcst-waterfall.api.ts:35 |
 
 ## 3. procedures.d.ts 등재 시트
 | sheet | request_keys | response_cursors | sp_hints |
@@ -51,14 +51,14 @@
 | OwnerField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx | 350 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx | 367 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx | 382 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 370 |
-| g.hostElement? | dblclick | onDblClick | addEventListener | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 496 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 526 |
-| CustFcstWaterfallForm | onSubmit | handleSubmit | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 223 |
-| CustFcstWaterfallForm | onDivisionChange | handleDivisionChange | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 224 |
-| CustFcstWaterfallForm | onBucketChange | handleBucketChange | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 225 |
-| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 258 |
-| MeasureSelectModal | onApply | <arrow> staticMeasures.map,saveTitleSet,selected.map,clearData | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 291 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 380 |
+| g.hostElement? | dblclick | onDblClick | addEventListener | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 506 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 536 |
+| CustFcstWaterfallForm | onSubmit | handleSubmit | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 224 |
+| CustFcstWaterfallForm | onDivisionChange | handleDivisionChange | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 225 |
+| CustFcstWaterfallForm | onBucketChange | handleBucketChange | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 226 |
+| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 259 |
+| MeasureSelectModal | onApply | <arrow> staticMeasures.map,saveTitleSet,selected.map,clearData | jsx | features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx | 292 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -85,9 +85,9 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| dynColMetas | String(r.COLUMN_NAME) |  | widthOf(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 132 |
-| dynColMetas | b |  | widthOf('') |  |  |  | object | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 149 |
-| dynamicColumns | m.binding | isOnlyWeekly ? 'SUM' : dailyVisible ? m.kind === 'D' ? m.lea | m.width | dynVisible(m.binding) | true |  | object | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 216 |
+| dynColMetas | String(r.COLUMN_NAME) |  | widthOf(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 135 |
+| dynColMetas | b |  | widthOf('') |  |  |  | object | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 152 |
+| dynamicColumns | m.binding | isOnlyWeekly ? 'SUM' : dailyVisible ? m.kind === 'D' ? m.lea | m.width | dynVisible(m.binding) | true |  | object | features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx | 219 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -114,7 +114,7 @@
 
 ## 8. 주석 속 As-is 참조
 - 화면ID: DMF0040(15), DMF0053(11), DMF0035(2), DMF0048(2), DMF0021(1)
-- SP/PKG: P_DMF0053_GET_SPREAD_TITLE(5), PKG_DMF0053(4), P_DMF0053_GET_CUST_FCST_WATERFALL(2), DMF0003_GET_REPORT_BUCKET_TYPE_CODE(1), PR_GET_DAY_RANGE(1), P_USER_DEPT_ID(1), P_GROUP_ID(1), P_USER_ID(1), P_MENU_ID(1), SCM0002_SET_TITLESET_POPUP(1)
+- SP/PKG: P_DMF0053_GET_SPREAD_TITLE(5), PKG_DMF0053(5), P_DMF0053_GET_CUST_FCST_WATERFALL(2), DMF0003_GET_REPORT_BUCKET_TYPE_CODE(1), PR_GET_DAY_RANGE(1), P_USER_DEPT_ID(1), P_GROUP_ID(1), P_USER_ID(1), P_MENU_ID(1), SCM0002_SET_TITLESET_POPUP(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 (없음)
 

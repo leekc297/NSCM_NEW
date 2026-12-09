@@ -1,6 +1,6 @@
 ﻿"page_key","file","line","kind","name","value"
 "supply/shipment-plan-fg","features/supply/src/pages/shipment-plan-fg/components/modals/FixReasonModal.tsx","10","const","MAX_REASON_LENGTH","100"
-"supply/shipment-plan-fg","features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx","52","const","HEADER_TOTAL_HEIGHT","48"
+"supply/shipment-plan-fg","features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx","55","const","HEADER_TOTAL_HEIGHT","48"
 "supply/shipment-plan-fg","features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.columns.ts","76","const","FREEZE_ANCHOR_COLUMN","MEASURE_LABEL"
 "supply/shipment-plan-fg","features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.constants.ts","1","const","MENU_ID","SCP0009"
 "supply/shipment-plan-fg","features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.constants.ts","2","type","#MENU_ID","@MENU_ID"

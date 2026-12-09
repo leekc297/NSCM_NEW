@@ -1,0 +1,29 @@
+{
+  "id": "20261209062829_SELF",
+  "at": "2026-12-09T06:28:29+09:00",
+  "ms": 1796765309627,
+  "source": "self",
+  "status": "pending",
+  "sig": "audit.esign 이 등급 l 에서 켜져 n.n 표와 다름",
+  "title": "audit.esign 이 등급 L 에서 켜져 3.9.4 표와 다름",
+  "evidence": "scale_compare.py 출력 '불일치 audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True · 원인 파일 tools/Harness/generative/g4_db.js'",
+  "targets": [
+    "tools/Harness/generative/g4_db.js"
+  ],
+  "before_after": "전: L 등급 DB 설계에 전자서명·보존 정책이 들어감. 후: 3.9.4 표 대로 regulation 입력이 있을 때만 켬(원인 줄 확인 뒤)",
+  "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py. 지금 check_mismatch 1. 기대 0",
+  "rollback": "g4_db.js 를 git 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209045958_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

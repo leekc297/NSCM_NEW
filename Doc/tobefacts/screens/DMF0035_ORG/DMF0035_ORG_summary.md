@@ -9,7 +9,7 @@
 |---|---|---|
 | features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.module.scss | component | 17 |
 | features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx | component | 513 |
-| features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx | component | 458 |
+| features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx | component | 465 |
 | features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.module.scss | component | 652 |
 | features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx | component | 617 |
 | features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/olapFieldRail.utils.ts | component | 155 |

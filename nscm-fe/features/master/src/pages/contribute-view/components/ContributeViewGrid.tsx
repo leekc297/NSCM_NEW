@@ -8,7 +8,13 @@ import type { FlexGridColumnConfig } from '@foundation/models';
 import { DataGrid } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 
-import { MENU_ID, SHEETS } from '../contribute-view.constants';
+import {
+  MENU_ID,
+  SHEETS,
+  TITLESET_COLUMN_TYPE,
+  TITLESET_DIVISION,
+  TITLESET_SHEET,
+} from '../contribute-view.constants';
 import { buildColumnMeta, type ColumnMeta } from '../hooks/useContributeViewExpression';
 import type { SalesViewRow, SpreadTitleRow } from '../types';
 import { useContributeViewStore } from '../useContributeViewStore';
@@ -181,6 +187,13 @@ export const ContributeViewGrid = ({ gridRef, gridFilterRef, data }: Props) => {
       isReadOnly
       allowMerging={AllowMerging.All}
       formatItem={onFormatItem}
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        sheetName: TITLESET_SHEET,
+        columnType: TITLESET_COLUMN_TYPE,
+        divisionId: TITLESET_DIVISION,
+      }}
     />
   );
 };

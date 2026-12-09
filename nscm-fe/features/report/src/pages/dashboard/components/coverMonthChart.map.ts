@@ -2,6 +2,8 @@
 //   멀티라인 Wide 로 피벗한다. SERIES = 모델코드(동적). 바인딩 키는 인덱스(v0·v1…)를 쓰고
 //   표시명만 모델코드로 둔다('N2.2A' 처럼 점 포함 코드가 wijmo 바인딩 경로로 분해되는 것을 피함).
 
+import { buildMonths } from '../month-axis';
+
 export type CoverTrendApiRow = Record<string, string | number | null | undefined>;
 
 export interface CoverTrendSeries {
@@ -20,23 +22,22 @@ const num = (v: string | number | null | undefined): number | null => {
   return Number.isNaN(n) ? null : n;
 };
 
-export const mapCoverTrend = (rows: CoverTrendApiRow[]): CoverTrendVm => {
-  // 1패스: 시리즈(모델코드)와 카테고리를 최초 등장 순서로 수집.
+export const mapCoverTrend = (rows: CoverTrendApiRow[], yyyymmdd: string): CoverTrendVm => {
+  // 카테고리 = 당월부터 12개월 고정 축(재고 전망과 동일). 범위 밖 데이터는 표시하지 않는다.
+  const categories = buildMonths(yyyymmdd, 0, 11);
+  if (!categories.length) return { series: [], points: [] };
+  const inRange = new Set(categories);
+
+  // 1패스: 시리즈(모델코드)를 최초 등장 순서(SP 정렬 = 대상 품목 순서)로 수집.
   const keyByName = new Map<string, string>();
   const series: CoverTrendSeries[] = [];
-  const categories: string[] = [];
-  const seen = new Set<string>();
   for (const r of rows) {
+    if (!inRange.has(r.CATEGORY == null ? '' : String(r.CATEGORY))) continue;
     const name = String(r.SERIES);
     if (!keyByName.has(name)) {
       const key = `v${series.length}`;
       keyByName.set(name, key);
       series.push({ key, name });
-    }
-    const category = r.CATEGORY == null ? '' : String(r.CATEGORY);
-    if (!seen.has(category)) {
-      seen.add(category);
-      categories.push(category);
     }
   }
 

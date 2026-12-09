@@ -1,0 +1,132 @@
+{
+  "id": "20261209085024_SELF",
+  "at": "2026-12-09T08:50:24+09:00",
+  "ms": 1796773824249,
+  "source": "self",
+  "status": "applied",
+  "sig": "mes 등급 s l 생성 흐름 n.n 대조 등급 변경 차이 대조 지금 도구 다시 측정 gn 실패 사유 라벨 메시지 코드 행 기록 rn",
+  "title": "MES 등급 S, L 생성 흐름, 3.9.4 대조, 등급 변경 차이 대조를 지금 도구로 다시 재고 G8 실패 사유(라벨·메시지 코드 행) 기록",
+  "evidence": "20261209083542_SELF 가 08:40:25, 08:49:28 두 번 선행 안 pending 으로 측정 없이 끝남. 선행 안 20261209082421_SELF 는 batchWait B20261202_110738xxxxxxxxxxxg2 이고 이 BATCH JOB 목록 1~11번에 없음(batches/B20261202_110738xxxxxxxxxxxg2.md:24-36). 그래서 이 BATCH JOB 안에서는 선행 조건이 채워지지 않음. flow_test.json 08:14 판 G8 S, L done 은 g8_test.js 08:22:26 변경(20261209080102_SELF) 전 값이고, 08:28:21 재측정은 G8 failed(flow_test.json.bak_prerestore_20261209_083017:46,58,116-118)였음. 9번 항목 20261209080109_SELF GATE 판정은 지금 도구 기준 값이 있어야 함 (반영 실패한 20261209083542_SELF 를 고친 안 · 원인 before_after 가 선행 안 20261209082421_SELF applied 를 조건으로 걸었는데, 그 안은 pending(.vibe/orch/proposals/20261209082421_SELF.json:6)이고 batchWait 가 이번 BATCH JOB B20261202_110738xxxxxxxxxxxg2(:28)임. 이번 BATCH JOB 11개 목록(.vibe/orch/batches/B20261202_110738xxxxxxxxxxxg2.md:24-36)에 그 안이 없어 이 BATCH JOB 이 끝나야 들어감. 그래서 10번 항목인 이 안은 몇 번을 돌려도 08:40:25, 08:49:28 처럼 대기로 끝남. 지금 flow_test.json(08:14 판)은 G8 S, L done 이고, 지금 g8_test.js 로 잰 08:28:21 판(flow_test.json.bak_prerestore_20261209_083017:4,46,58,116)은 G8 failed, flow_status blocked 임. 9번 항목 GATE 판정이 지난 값을 읽게 됨)",
+  "targets": [
+    "Doc/vm_multi_project/p12/flow_test.json",
+    "Doc/vm_multi_project/p12/scale_compare.json",
+    "Doc/vm_multi_project/p12/scale_diff_check.json"
+  ],
+  "before_after": "선행 조건 없이 지금 도구로 잼. python -u Doc/vm_multi_project/p12/flow_test.py(S, L), python -u Doc/vm_multi_project/p12/scale_compare.py, node %TEMP%/vmo_scale_diff_check/check.js C:/Projects/NSCM <S> <L> <출력> 을 차례로 돌려 json 3개를 갱신함. 각 실행은 시간 제한을 두고 출력은 파일로 받음. 측정 시각, 소요, 종료 코드를 기록함. G8 이 failed 면 %TEMP%/vm_p12_mes_s, vm_p12_mes_l 의 test.json 에서 실패 행 종류(라벨·메시지 코드 행 수)를 flow_test.json 실패 사유에 적고, 원인 = judge.py:310 (선행 안 20261209082421_SELF, 다음 BATCH JOB)으로 적음. 선행 안 반영 뒤 다시 재는 일은 이 안에서 하지 않음. CheckList 전체 재수행은 하지 않음. %TEMP% 스크립트 실행은 2026-12-03 사용자 지시(저장소 밖 파일도 권장안으로 진행)에 따름",
+  "verify": "flow_test.json started_at: 반영 전 2026-12-09 08:13:34 → 반영 뒤 기대 반영 시각. flow_test.json step_status G8(S, L): 반영 전 done(08:14 판) → 반영 뒤 기대 failed(08:28:21 같은 도구 측정 flow_test.json.bak_prerestore_20261209_083017:46,58 과 같은 값), 실패 사유에 라벨·메시지 코드 행 수 기록. scale_compare.json summary.mismatch: 반영 전 0(08:20 판) → 반영 뒤 기대 0. scale_diff_check.json actualFlow.S.status, L.status: 반영 전 blocked(G8, 2026-12-08T21:41:29Z) → 반영 뒤 기대 blocked(G8), 시각 갱신, verdict match 유지",
+  "rollback": "백업 태그 .bak_<yyyymmdd>_self<hhmm> 의 flow_test.json, scale_compare.json, scale_diff_check.json 3개를 원래 이름으로 복사함",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:50:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:52:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0850"
+    },
+    {
+      "at": "2026-12-09T08:52:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:57:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T08:57:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 → 반영 뒤. flow_test.json started_at 08:13:34 → 08:53:03, G8 S/L done → failed(라벨·메시지 코드 행 S 10, L 48), scale_compare.json mismatch 0 → 0(at 2026-12-09 08:54:16), scale_diff_check.json actualFlow S/L blocked(G8) → blocked(G8), at 21:41:29Z → 23:54:21Z, verdict match → match. 2026-12-09 08:53~08:55 · 변경 10개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-09T08-52-21_20261209085024SELF_claude_orch.log",
+      "sec": 299,
+      "costUsd": 1.1471364000000002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/gate1_run_all.txt",
+        "Doc/vm_multi_project/p12/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p12/gate3_paths.json",
+        "Doc/vm_multi_project/p12/gate4_factpack.json",
+        "Doc/vm_multi_project/p12/gate5_ledger.json",
+        "Doc/vm_multi_project/p12/gate6_assets.json",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_diff_check.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T08:59:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "repairOf": "20261209083542_SELF",
+  "repairRoot": "20261209080105_SELF",
+  "repairDepth": 2,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796773834306,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796773941144,
+  "aiEndMs": 1796774241255,
+  "verifyJudge": {
+    "at": "2026-12-09T08:57:25+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0850",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796774245614,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py (2026-12-09 08:53:02~08:54:01, 58.2초, 종료 코드 1, 300초 제한). flow_test.json started_at 2026-12-09 08:13:34 → 2026-12-09 08:53:03"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "summary.step_status G8: P12_MES_S done → failed(code 1, 8326ms), P12_MES_L done → failed(code 1, 39781ms). 08:28:21 판(flow_test.json.bak_prerestore_20261209_083017:46,58) failed 와 같음. cases[].g8_fail, summary.g8_fail 기록: S 'G8 게이트 미검증 10행 중 라벨·메시지 코드 행 10행, 그 밖 0행', L '48행 중 48행, 그 밖 0행', 원인 judge.py:306-310 page_dir 의 nscm-fe 경로, 선행 안 20261209082421_SELF"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u scale_compare.py (08:54:16, 종료 코드 0, 0.2초): '3.9.4 항목 10개 · 일치 10 · 불일치 0', summary.mismatch 0 → 0. node %TEMP%/vmo_scale_diff_check/check.js C:/Projects/NSCM <S> <L> scale_diff_check.json (08:54:21, 종료 코드 0): verdict match, actualFlow.S/L status blocked(G8, '종료 코드 1'), at 2026-12-08T21:41:29.808Z → 2026-12-08T23:54:21.477Z"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/flow_test.json",
+      "Doc/vm_multi_project/p12/scale_compare.json",
+      "Doc/vm_multi_project/p12/scale_diff_check.json"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. flow_test.json started_at 08:13:34 → 08:53:03, G8 S/L done → failed(라벨·메시지 코드 행 S 10, L 48), scale_compare.json mismatch 0 → 0(at 2026-12-09 08:54:16), scale_diff_check.json actualFlow S/L blocked(G8) → blocked(G8), at 21:41:29Z → 23:54:21Z, verdict match → match. 2026-12-09 08:53~08:55",
+    "note": "%TEMP% 스크립트(check.js) 실행과 %TEMP%/vm_p12_mes_s, vm_p12_mes_l 재생성은 2026-12-03 사용자 지시(저장소 밖 파일도 권장안으로 진행)에 따름. flow_test.json 에 remeasure(명령, 시작, 끝, 소요, 종료 코드) 추가. 선행 안 20261209082421_SELF 반영 뒤 재측정은 이 안에서 하지 않음. 구문 검사, 전체 시험, 정의 정합 검사는 묶음 끝 VMO 게이트가 실행. CheckList 전체 재수행 안 함."
+  },
+  "snap": "prop_20261209085024_SELF",
+  "earlyClosed": "2026-12-09T08:57:25+09:00"
+}

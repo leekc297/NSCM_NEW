@@ -33,14 +33,12 @@ export const LBL = {
   seriesOnHand: ['LBL01312', '_재고 (On Hand)'],
   seriesDemand: ['LBL01313', '_예상 수요'],
   seriesInbound: ['LBL01314', '_예상 입고'],
-  seriesSafety: ['LBL01315', '_안전재고'],
   // 정적 라벨
   mapeAvg: ['LBL01316', '_전체 평균'],
   mapeNote: ['LBL01317', '_MAPE (Mean Absolute Percentage Error)'],
   excessTotal: ['LBL01318', '_합계'],
   excessRiskLabel: ['LBL01319', '_예상 폐기 위험 금액'],
   productStatusFootNote: ['LBL01320', '_Inventory Cover = 현재 재고 / 월평균 수요(예측)'],
-  more: ['LBL01321', '_더보기'],
   // 조회조건 헤더 필드
   div: ['LBL00001', '_Div'], // 재사용(기존 코드)
   baseYear: ['LBL00086', '_Year'], // 재사용(기존 코드)
@@ -51,4 +49,6 @@ export const LBL = {
   all: ['LBL01326', '_전체'], // 콤보 선두 '전체'(ALL) 옵션
   refresh: ['LBL01327', '_새로고침'], // 조회조건 새로고침 버튼 aria-label
   search: ['LBL00112', '_Search(F5)'], // 조회 버튼(표준 SearchArea 와 동일 라벨)
+  close: ['LBL00627', '_Close'], // 팝업 닫기. 재사용(기존 코드)
+  measure: ['LBL00310', '_Measure'], // AI Model 조정 그리드 Measure. 재사용(기존 코드)
 } as const satisfies Record<string, readonly [string, string]>;

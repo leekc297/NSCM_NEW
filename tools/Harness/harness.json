@@ -35,6 +35,8 @@
   "llmReviewTimeoutMin": 20,
   "llmReviewLean": true,
   "orch": {
+    "roleEnabled": false,
+    "roleBatchPark": true,
     "autoImproveScope": "improve",
     "selfUndefCheck": true,
     "aiWeeklyStopPct": 90,

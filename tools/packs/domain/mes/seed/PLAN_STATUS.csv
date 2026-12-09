@@ -1,0 +1,5 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+PLAN_STATUS,작성,작성,10,L,고정,PROD_PLAN,PLAN_STATUS,초안,rules/state_transitions.csv PLAN_STATUS. 코드 값 형식은 G4 DB 설계 때 확정
+PLAN_STATUS,승인 요청,승인 요청,20,L,고정,PROD_PLAN,PLAN_STATUS,초안,
+PLAN_STATUS,확정,확정,30,L,고정,PROD_PLAN,PLAN_STATUS,초안,
+PLAN_STATUS,지시 전개,지시 전개,40,L,고정,PROD_PLAN,PLAN_STATUS,초안,

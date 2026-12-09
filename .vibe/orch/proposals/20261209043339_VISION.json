@@ -1,0 +1,76 @@
+{
+  "id": "20261209043339_VISION",
+  "at": "2026-12-09T04:33:39+09:00",
+  "ms": 1796758419233,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|useraxis|exthostblock",
+  "title": "개념 재정립: VMO 판단 작업 실행 위치(확장 실행 프로세스 안 tick → 별도 VMO 엔진 프로세스), 12-09 근거 갱신",
+  "evidence": ".vibe/orch/host_block.jsonl 일별 집계(12-09 04:3x): 12-05 1,040건 18,332초 60초 이상 63건, 12-06 81건 259초 0건, 12-07 175건 1,379초 0건, 12-08 241건 2,555초 4건, 12-09 214건 3,675초 14건(S1 67, S2 46). orch-selfcheck.js:1486~1489 AI 한도 멈춤 때 자가진단 건너뜀, 1487 줄 주석 12-07 10:08 뒤 하루 넘게 안 돎. ai_usage.json 주간 8%, resetsAt 기준 12-08 23:00 초기화 뒤 12-08 23시부터 시간당 18~63건. tools/VibeManager/*.js engineProcess, vmo-engine, fork Grep 0건. 12-05 안 20261205150557_VISION status pending · 진단 사다리 묶음 L4|useraxis|extHostBlock · 문서 .vibe/orch/vision/concept_20261209_L4_useraxis_extHostBlock.md",
+  "targets": [
+    "tools/VibeManager/vmo-engine.js",
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/host-lag.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/CONCEPT.md"
+  ],
+  "before_after": "지금: VMO 감시, 자가진단, 사전 진단, 이력 취합을 VS Code 확장 실행 프로세스 안 타이머로 돌리고 멈추면 함수를 하나씩 worker 로 옮김. 새 개념: VMO 판단 작업 전부를 별도 VMO 엔진 프로세스에서 돌리고 확장 실행 프로세스는 화면, 명령, VS Code API 중계만 함",
+  "verify": "python 일별 집계(host_block.jsonl, 날짜별 건수, 합계 초, 60초 이상, 이름 있는 구간). 지금 값 12-09 00:00~04:29 214건 3,675초 60초 이상 14건, '자가진단 S1' 67건, '자가진단 S2' 46건. 기대값: 단계 2 뒤 확장 쪽 기록의 '자가진단 S1', '자가진단 S2' 0건, 단계 4 뒤 AI 한도 아래인 날 60초 이상 0건. 반영 전후 node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "vibeManager.orch.engineProcess false 로 확장 안 tick 방식으로 돌아감. 단계 4 전까지 확장 안 경로를 지우지 않음. vmo-engine.js 삭제와 변경 파일 .bak 복원",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "같은 목적 키 extHostBlock 사용자 지적 3건(U62, U63, U64, 7일 안). 12-03 L3 조치(affinity, worker 이전 3곳) 뒤 12-04 1,096건, 12-05 1,040건으로 줄지 않았고 12-09 00:00~04:29 214건, 60초 이상 14건으로 다시 남",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/vmo-engine.js"
+  ],
+  "plain": {
+    "what": "VMO 가 스스로 점검하는 일을 VS Code 와 떨어진 별도 프로그램에서 돌려, 점검이 길어져도 VMA, VMU 입력창과 Claude Code 창이 멈추지 않게 함",
+    "risk": "별도 프로그램이 멈추거나 두 개 뜨면 VMO 상황판의 사건, BATCH JOB 상태가 늦게 바뀌거나 두 번 처리됨",
+    "undo": "환경설정 엔진 분리 항목을 끄면 지금처럼 VS Code 안에서 돎"
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "tick"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "run"
+      },
+      {
+        "file": "host-lag.js",
+        "fn": "tick"
+      },
+      {
+        "file": "extension.js",
+        "fn": "activate"
+      }
+    ],
+    "events": [
+      {
+        "type": "host_block",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

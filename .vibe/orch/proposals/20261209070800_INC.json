@@ -1,0 +1,31 @@
+{
+  "id": "20261209070800_INC",
+  "at": "2026-12-09T07:08:00+09:00",
+  "ms": 1796767680833,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n_rules_keep.md a n n n 정본 문구를 run rule.js 와 같게 맞춤",
+  "title": "10_RULES_KEEP.md A-13 4-1 정본 문구를 run-rule.js 와 같게 맞춤",
+  "evidence": "tools/VibeManager/rules/10_RULES_KEEP.md:43 에 '함수 위치를 찾을 때는' 문구가 그대로 있음. run-rule.js 는 이 문서를 정본으로 가리킴(run-rule.js:1)",
+  "targets": [
+    "tools/VibeManager/rules/10_RULES_KEEP.md"
+  ],
+  "before_after": "43줄 4-1 앞: '300줄 넘는 소스에서 함수 위치를 찾을 때는' 뒤: '300줄 넘는 소스는 통째로 Read 하지 않는다. 함수 위치를 찾거나 쓰는 법을 볼 때는 … 머리 주석(앞 30줄)과 그 범위만'",
+  "verify": "grep -n '쓰는 법을 볼 때' tools/VibeManager/rules/10_RULES_KEEP.md 1건. 지금 0건(반영 전 측정 2026-12-09 07:07)",
+  "rollback": "43줄 원래 문구로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_053507_R12_ALL_3",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:11:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801951898089,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

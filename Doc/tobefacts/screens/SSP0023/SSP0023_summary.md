@@ -14,13 +14,13 @@
 | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeDetailGrid.tsx | component | 373 |
 | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.module.scss | component | 29 |
 | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | component | 450 |
-| features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | component | 693 |
+| features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | component | 700 |
 | features/shipping/src/pages/shipment-plan-electrode/index.ts | index | 2 |
 | features/shipping/src/pages/shipment-plan-electrode/shipment-plan-electrode.constants.ts | constants | 477 |
 | features/shipping/src/pages/shipment-plan-electrode/shipment-plan-electrode.excelForm.ts | other | 39 |
 | features/shipping/src/pages/shipment-plan-electrode/shipment-plan-electrode.types.ts | types | 77 |
 | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.module.scss | style | 103 |
-| features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | page | 1107 |
+| features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | page | 1126 |
 | features/shipping/src/pages/shipment-plan-electrode/useShipmentPlanElectrodeStore.ts | store | 524 |
 | features/shipping/src/pages/shipment-plan-electrode/utils/shipment-plan-electrode.dblClickGuard.ts | util | 49 |
 | features/shipping/src/pages/shipment-plan-electrode/utils/shipment-plan-electrode.editLock.ts | util | 134 |
@@ -34,19 +34,19 @@
 |---|---|---|---|---|
 | /SSP0023/{ADMIN_SHEET_NAME[SHEETS.MAIN]}/UPLOAD/excel-upload | http | 1 | N | ExcelUploadModal.tsx:159 |
 | /SSP0023/main/GET_ORDER_DETAIL/call-proc | http,propagated | 2 | Y | OrderDetailModal.tsx:112 |
-| (useTabLookupQueries) | hook | 2 | Y | ShipmentPlanElectrodeDetailBar.tsx:61 ShipmentPlanElectrode.tsx:201 |
+| (useTabLookupQueries) | hook | 2 | Y | ShipmentPlanElectrodeDetailBar.tsx:61 ShipmentPlanElectrode.tsx:220 |
 | (useTabComboQueries) | hook | 1 | Y | ShipmentPlanElectrodeForm.tsx:73 |
-| SSP0023/main//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:141 |
-| SSP0023/calendar//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:148 |
-| SSP0023/planDetail//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:155 |
-| SSP0023/stockDetail//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:165 |
-| SSP0023/shipmentResult//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:172 |
-| /SSP0023/planDetail/SAVE/call-proc | http,propagated | 2 | Y | ShipmentPlanElectrode.tsx:307 |
-| /SSP0023/main/SAVE_SHIPMENT_PLAN_SIMU/call-proc | http,propagated | 2 | Y | ShipmentPlanElectrode.tsx:327 |
-| {?url} | http | 1 | N | ShipmentPlanElectrode.tsx:579 |
-| {?params} | http | 1 | N | ShipmentPlanElectrode.tsx:580 |
-| /SSP0023/main/GET_SHIPMENT_PLAN_DETAIL_EXCEL/call-proc | http,propagated | 2 | Y | ShipmentPlanElectrode.tsx:741 |
-| /SSP0023/{ADMIN_SHEET_NAME[SHEETS.MAIN]}/UPLOAD_SAVE/call-proc | http | 1 | N | ShipmentPlanElectrode.tsx:788 |
+| SSP0023/main//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:160 |
+| SSP0023/calendar//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:167 |
+| SSP0023/planDetail//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:174 |
+| SSP0023/stockDetail//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:184 |
+| SSP0023/shipmentResult//call-proc | hook | 1 | Y | ShipmentPlanElectrode.tsx:191 |
+| /SSP0023/planDetail/SAVE/call-proc | http,propagated | 2 | Y | ShipmentPlanElectrode.tsx:326 |
+| /SSP0023/main/SAVE_SHIPMENT_PLAN_SIMU/call-proc | http,propagated | 2 | Y | ShipmentPlanElectrode.tsx:346 |
+| {?url} | http | 1 | N | ShipmentPlanElectrode.tsx:598 |
+| {?params} | http | 1 | N | ShipmentPlanElectrode.tsx:599 |
+| /SSP0023/main/GET_SHIPMENT_PLAN_DETAIL_EXCEL/call-proc | http,propagated | 2 | Y | ShipmentPlanElectrode.tsx:760 |
+| /SSP0023/{ADMIN_SHEET_NAME[SHEETS.MAIN]}/UPLOAD_SAVE/call-proc | http | 1 | N | ShipmentPlanElectrode.tsx:807 |
 | /admin/menu/SSP0023/column | http,propagated | 2 | Y | useShipmentPlanElectrodeStore.ts:442 |
 | /admin/menu/SSP0023/measure | http,propagated | 2 | Y | useShipmentPlanElectrodeStore.ts:469 |
 | /admin/menu/SSP0023/search-conditions | http | 1 | Y | useShipmentPlanElectrodeStore.ts:501 |
@@ -99,27 +99,27 @@
 | Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | 431 |
 | Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | 436 |
 | Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | 441 |
-| g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 340 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 369 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 392 |
-| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 548 |
-| g | pastingCell | pastingCellHandler | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 567 |
-| g | cellEditEnded | onEdited | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 572 |
-| g | pastedCell | onEdited | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 573 |
-| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 633 |
-| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 643 |
-| ShipmentPlanElectrodeForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 882 |
-| ShipmentPlanElectrodeForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 883 |
-| ShipmentPlanElectrodeForm | onModelSearch | <arrow> setOpenModel | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 884 |
-| ShipmentPlanElectrodeMainGrid | onConfirmDrilldown | handleConfirmDrilldown | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 925 |
-| ShipmentPlanElectrodeDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 935 |
-| ShipmentPlanElectrodeDetailBar | onItemSearch2 | <arrow> setOpenDetailItem | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 936 |
-| ShipmentPlanElectrodeDetailBar | onModelSearch2 | <arrow> setOpenDetailModel | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 937 |
-| ShipmentPlanElectrodeDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 938 |
-| ShipmentPlanElectrodeDetailGrid | onOrderDetail | setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 957 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN]??'',columnType:TITLESET_MEASURE_TYPE,rows:(codes??[]).map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,(codes??[]).map,setAlert,t | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1068 |
-| ExcelUploadModal | onSave | handleExcelUploadSave | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1095 |
-| OrderDetailModal | onClose | <arrow> setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1102 |
+| g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 347 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 376 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 399 |
+| g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 555 |
+| g | pastingCell | pastingCellHandler | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 574 |
+| g | cellEditEnded | onEdited | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 579 |
+| g | pastedCell | onEdited | addHandler | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 580 |
+| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 640 |
+| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 650 |
+| ShipmentPlanElectrodeForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 901 |
+| ShipmentPlanElectrodeForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 902 |
+| ShipmentPlanElectrodeForm | onModelSearch | <arrow> setOpenModel | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 903 |
+| ShipmentPlanElectrodeMainGrid | onConfirmDrilldown | handleConfirmDrilldown | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 944 |
+| ShipmentPlanElectrodeDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 954 |
+| ShipmentPlanElectrodeDetailBar | onItemSearch2 | <arrow> setOpenDetailItem | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 955 |
+| ShipmentPlanElectrodeDetailBar | onModelSearch2 | <arrow> setOpenDetailModel | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 956 |
+| ShipmentPlanElectrodeDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 957 |
+| ShipmentPlanElectrodeDetailGrid | onOrderDetail | setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 976 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,saveTitleSet({menuId:MENU_ID,sheetName:ADMIN_SHEET_NAME[SHEETS.MAIN]??'',columnType:TITLESET_MEASURE_TYPE,rows:(codes??[]).map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,(codes??[]).map,setAlert,t | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1087 |
+| ExcelUploadModal | onSave | handleExcelUploadSave | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1114 |
+| OrderDetailModal | onClose | <arrow> setOrderDetailCtx | jsx | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1121 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -174,7 +174,7 @@
 | ORDER_DETAIL_COLUMNS | DO_ITEM_NO | DO Item No. | 100 | true |  |  | meta-shape | features/shipping/src/pages/shipment-plan-electrode/components/modals/OrderDetailModal.tsx | 69 |
 | ORDER_DETAIL_COLUMNS | DO_ITEM_QTY | DO Item Qty. | 110 | true |  |  | meta-shape | features/shipping/src/pages/shipment-plan-electrode/components/modals/OrderDetailModal.tsx | 77 |
 | ORDER_DETAIL_COLUMNS | CONFIRM_ID | Confirm ID | 130 | true |  |  | meta-shape | features/shipping/src/pages/shipment-plan-electrode/components/modals/OrderDetailModal.tsx | 85 |
-| dynamicColumns | m.binding | m.bucket === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 80 | isDynColVisible( m.binding, m.span, bucketType, chkSumRef.cu |  |  | object | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 215 |
+| dynamicColumns | m.binding | m.bucket === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 80 | isDynColVisible( m.binding, m.span, bucketType, chkSumRef.cu |  |  | object | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 216 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -271,27 +271,27 @@
 | jsx | <Grid size={6}> | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | 363 |
 | code | onChange={checked => setChkSum(checked)} | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | 379 |
 | code | onChange={checked => setChkPastPeriod(checked)} | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeForm.tsx | 384 |
-| code | 코드가 없다. 정본 paintNegativeText). 필수: 색 분기 return 앞에서 전 셀에 1회 적용해야 재활용 잔상이 | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 412 |
-| code | 더블클릭 가드 기록은 early return 보다 먼저 한다(헤더·빈 영역 클릭도 null 로 남겨야 오인이 없다). | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 636 |
+| code | 코드가 없다. 정본 paintNegativeText). 필수: 색 분기 return 앞에서 전 셀에 1회 적용해야 재활용 잔상이 | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 419 |
+| code | 더블클릭 가드 기록은 early return 보다 먼저 한다(헤더·빈 영역 클릭도 null 로 남겨야 오인이 없다). | features/shipping/src/pages/shipment-plan-electrode/components/ShipmentPlanElectrodeMainGrid.tsx | 643 |
 | code | (AS-IS MSG00292) Simulation 저장 시 최신 Plan 아님 경고 — AS-IS 는 경고만 띄우고 저장은 계속 진행(cs:5949~5955, return 없음). | features/shipping/src/pages/shipment-plan-electrode/shipment-plan-electrode.constants.ts | 320 |
-| endpoint | useTabProcQuery(→apiClient.callProc)는 response.result 를 키 정규화 없이 그대로 반환하므로 | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 181 |
-| endpoint | ── mount — keep-alive 잔여 filters 무효화 + 컬럼/measure 메타 1회 fetch (np §5-7) ── | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 219 |
-| code | MSG00292 경고 후 저장을 진행하나(cs:5949~5955 return 없음), TO-BE 는 과거 Plan 편집을 editLock 으로 | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 336 |
-| code | void (async () => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 379 |
-| code | for (const row of payload) { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 381 |
-| endpoint | const res = await apiClient.post( | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 382 |
-| code | ); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 385 |
-| code | }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 391 |
-| code | mainEditTrackerRef.current?.clearChanges(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 395 |
-| code | setToast({ type: 'success', message: t(MSG.SAVED, '__Saved successfully.') }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 396 |
-| code | if (filters[SHEETS.MAIN]) void refetchMain(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 397 |
-| code | })(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 401 |
-| code | setSelectedValue={(items, _itemName, _itemClassName, nickName) => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 988 |
-| code | if (items) setSearchCondition({ modelId: items, nickName: nickName ?? '' }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 989 |
-| code | setSelectedValue={(items, _itemName, _itemClassName, nickName) => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1025 |
-| code | if (items) setSearchCondition({ detailModelId: items, detailNickName: nickName ?? '' }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1026 |
-| code | onUploaded={() => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1092 |
-| code | if (filters[SHEETS.MAIN]) void refetchMain(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1093 |
+| endpoint | useTabProcQuery(→apiClient.callProc)는 response.result 를 키 정규화 없이 그대로 반환하므로 | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 200 |
+| endpoint | ── mount — keep-alive 잔여 filters 무효화 + 컬럼/measure 메타 1회 fetch (np §5-7) ── | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 238 |
+| code | MSG00292 경고 후 저장을 진행하나(cs:5949~5955 return 없음), TO-BE 는 과거 Plan 편집을 editLock 으로 | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 355 |
+| code | void (async () => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 398 |
+| code | for (const row of payload) { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 400 |
+| endpoint | const res = await apiClient.post( | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 401 |
+| code | ); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 404 |
+| code | }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 410 |
+| code | mainEditTrackerRef.current?.clearChanges(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 414 |
+| code | setToast({ type: 'success', message: t(MSG.SAVED, '__Saved successfully.') }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 415 |
+| code | if (filters[SHEETS.MAIN]) void refetchMain(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 416 |
+| code | })(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 420 |
+| code | setSelectedValue={(items, _itemName, _itemClassName, nickName) => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1007 |
+| code | if (items) setSearchCondition({ modelId: items, nickName: nickName ?? '' }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1008 |
+| code | setSelectedValue={(items, _itemName, _itemClassName, nickName) => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1044 |
+| code | if (items) setSearchCondition({ detailModelId: items, detailNickName: nickName ?? '' }); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1045 |
+| code | onUploaded={() => { | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1111 |
+| code | if (filters[SHEETS.MAIN]) void refetchMain(); | features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx | 1112 |
 | endpoint | admin SCM_MST_SHEET_COLUMNS fetch (mount + Search — ui-dynamic-property-management §2.3). | features/shipping/src/pages/shipment-plan-electrode/useShipmentPlanElectrodeStore.ts | 436 |
 | code | 사용법: 클릭 핸들러에서 **early return 보다 먼저** track() 을 부른다(헤더·빈 영역 클릭도 null 로 | features/shipping/src/pages/shipment-plan-electrode/utils/shipment-plan-electrode.dblClickGuard.ts | 12 |
 | code | if (!tag \|\| tag.span !== ctx.activeSpan \|\| tag.bucket !== 'D') return; | features/shipping/src/pages/shipment-plan-electrode/utils/shipment-plan-electrode.save.ts | 58 |

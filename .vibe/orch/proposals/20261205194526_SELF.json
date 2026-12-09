@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:45:26+09:00",
   "ms": 1796467526995,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gen.js 생성 팩 그리드 ag grid enterprise 틀 없음 신규 프로젝트 확정 조합으로 개발 단계 생성 불가",
   "title": "gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가",
   "evidence": "flow_test.json gaps 개발 TST0001~3 첫 실행 rc 2 '생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦'(tools/Harness/gen.js:29). 시험 프로젝트 tobe_stack.json grid = ag-grid-enterprise(VMO 권장안 자동 확정 17:34:29)",
@@ -19,10 +19,148 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-08T23:09:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:14:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 257/264개 파일 통과(PASS 6607, FAIL 13)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2309"
+    },
+    {
+      "at": "2026-12-08T23:14:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08 23:18:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-08T23:18:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08 23:19:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261208231857_SELF, 20261208231859_SELF"
+    },
+    {
+      "at": "2026-12-08T23:19:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-08 23:15~23:18. node --check gen.js, templates.js 결과 SYNTAX_OK. node tools/Harness/test/t_gen_check_smoke.js 결과 ALL PASS(DMF0005, gen.js 두 번 실행 결과 같음, check.js 새 BLOCK 0, 저장소 Doc/gen/DMF0005 변경 0건). NSCM wijmo 경로 비교: HEAD templates.js 와 지금 templates.js 로 DMF0005, SCP0104, SSP0020 생성, 종료 코드 6 · 변경 24개 파일 · 대상 목록 밖 변경 17개: Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv, Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-roles.js, tools/VibeManager/orch-skills.js, tools/VibeManager/test/t_orch_roles.js",
+      "log": ".vibe\\logs\\2026-12-08T23-14-43_20261205194526SELF_claude_orch.log",
+      "sec": 250,
+      "costUsd": 1.7329800000000002,
+      "files": [
+        "Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/gen.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_verify_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-skills.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_orch_skills.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/contract_v1.json",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315.sql",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_statements.json",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_검증.txt",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_미종료점검_PR_SCP_XLS_PSI_GLOBAL_외4_20261208_2315_일괄.sql",
+        "Doc/VMO_ROLES/dbeng/role-dbeng-batch-orphan_SKILL.md",
+        "Doc/VMO_ROLES/solution/BE_SYSOUT_RESPONSEENTITY_GUIDE_20261208.md",
+        "tools/Role/dbeng/test_batch_orphan_check.py",
+        "tools/Role/solution/forbidden_scan.py",
+        "tools/Role/solution/forbidden_scan_allow.json",
+        "tools/packs/domainpack_v1.json"
+      ]
+    },
+    {
+      "at": "2026-12-08T23:32:27+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162011_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796738968441,
+  "autoFp": "c90e029d32",
+  "applyStartMs": 1796739282191,
+  "aiEndMs": 1796739532759,
+  "verifyJudge": {
+    "at": "2026-12-08T23:18:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261208_self2309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796739537313,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/flow_test.py: 반영 전 23:15:22 실행에서 gaps 중 tool 'tools/Harness/gen.js:29' 3건, 반영 뒤 23:18:21 실행에서 0건. TST0001 개발 단계 출력 '생성 팩 fe=react18-nscm grid=ag-grid-enterprise(tobe_stack.json)', '(12 files)', Tst0001Grid.module.scss 생성. 남은 gaps 3건은 모두 gen.js:234(설정 경로 키 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/templates.js",
+      "tools/Harness/gen.js"
+    ],
+    "verify_result": "2026-12-08 23:15~23:18. node --check gen.js, templates.js 결과 SYNTAX_OK. node tools/Harness/test/t_gen_check_smoke.js 결과 ALL PASS(DMF0005, gen.js 두 번 실행 결과 같음, check.js 새 BLOCK 0, 저장소 Doc/gen/DMF0005 변경 0건). NSCM wijmo 경로 비교: HEAD templates.js 와 지금 templates.js 로 DMF0005, SCP0104, SSP0020 생성, 종료 코드 6개 모두 0, 파일 51개 대 51개, 내용 다른 파일 0개. flow_test.py gen.js:29 gaps 3 → 0",
+    "note": "templates.js: isAg(c)(genPack.grid === 'ag-grid-enterprise')일 때만 ag-grid 틀을 씀. gridTplAg 는 AgGridReact, 메타 컬럼을 ColDef 로 바꾸는 toColDefs, onGridReady 로 GridApi 를 ref 에 넣음, 셀 클릭과 더블클릭은 onCellClicked, onCellDoubleClicked. 페이지는 GridApi ref, 행 추가와 삭제는 applyTransaction, SubTitle 과 renderLayout 에 grid, gridFilter 를 넘기지 않음(공용 SubTitle 이 wijmo 기준, TODO(공용) 주석). 모달은 AgGridReact. 그리드마다 높이 SCSS Module 생성. gen.js: GEN_GRIDS 에 ag-grid-enterprise 추가. 비교와 측정에 쓴 임시 파일(Doc/vm_multi_project/p11/_tmp_cmp, _run_*.txt, _smoke_after.txt)은 지움. flow_test.json 은 검증 실행으로 갱신됨.",
+    "followups": [
+      {
+        "title": "gen.js 가 신규 프로젝트 harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 가 없으면 path.join(undefined) 오류로 멈춤",
+        "evidence": "flow_test.json gaps TST0001~3 tool 'tools/Harness/gen.js:234' first_rc 1 'ERR_INVALID_ARG_TYPE', 2026-12-08 23:18:21 실행",
+        "targets": [
+          "tools/Harness/gen.js"
+        ],
+        "before_after": "경로 키 없는 신규 프로젝트에서 gen.js rc 1 → 맥락 해석기(vibe-ctx) 프로젝트 폴더 기준 기본 경로로 생성",
+        "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 gaps 중 tool 'tools/Harness/gen.js:234' 행 수: 지금 3 → 기대 0",
+        "rollback": "gen.js 변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "ag-grid-enterprise 프로젝트용 공용 그리드, SubTitle 연결, 앱 진입점 Enterprise 모듈 등록 틀 없음",
+        "evidence": "tobe_stack.json warnings '메타 구동 템플릿은 wijmo-flexgrid 기준으로 만든 공용 그리드를 씀. 다른 그리드면 공용 그리드를 새로 만들어야 함'. 이번 생성 틀은 toColDefs 를 화면 파일 안에 두고 SubTitle 엑셀 연결을 TODO(공용)로 남김",
+        "targets": [
+          "tools/Harness/templates.js"
+        ],
+        "before_after": "화면마다 toColDefs, TODO(공용) → 공용 ag-grid DataGrid 와 SubTitle 어댑터를 쓰는 틀",
+        "verify": "반영 전 미측정. 생성 결과 Tst0001Grid.tsx 의 'TODO(공용)' 건수: 기대 0",
+        "rollback": "templates.js 변경 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205194526_SELF",
+  "earlyClosed": "2026-12-08T23:18:57+09:00"
 }

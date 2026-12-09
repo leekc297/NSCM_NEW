@@ -1,0 +1,65 @@
+{
+ "lastAt": 1796767239028,
+ "lastEnd": "2026-12-09 07:02:39",
+ "lastN": 3,
+ "lastWhy": "문제 2건(같은 원인 개선안이 바뀐 파일 0개로 applied 처리되고 되돌리기 줄이 빔, 12-02 컨설팅 로드맵 nscm.ts 404 대기 행 미연결), 기능 1건(반영했지만 바뀐 파일이 없는 기록 대조 도구)",
+ "lastOk": true,
+ "lastCap": 1,
+ "keys": {
+  "doc:VMO_ROLES_PLAN_20261208:roles": {
+   "ms": 1796738493040,
+   "at": "2026-12-08 23:01:33",
+   "title": "Role 플랜 문서의 Role 목록, 쓰기 폴더, 3D 보기 이름이 코드와 다름",
+   "task": "RT20261208_230133_consultant_2"
+  },
+  "vision:retired-msg:overall-review-button": {
+   "ms": 1796738493043,
+   "at": "2026-12-08 23:01:33",
+   "title": "큰 그림 점검 중단 안내가 없어진 Overall Review 컨설팅 단추를 가리킴",
+   "task": "RT20261208_230133_consultant_3"
+  },
+  "cap:consultant:doc-drift": {
+   "ms": 1796738493047,
+   "at": "2026-12-08 23:01:33",
+   "title": "VM 문서와 코드 정의 대조 도구",
+   "task": "RT20261208_230133_consultant_4"
+  },
+  "bug:workbench.js:handover-cwd-undef": {
+   "ms": 1796752965571,
+   "at": "2026-12-09 03:02:45",
+   "title": "세션 이어받기에서 cwd 선언이 주석 안에 들어가 ReferenceError",
+   "task": "RT20261209_030245_consultant_9"
+  },
+  "flow:role-skill-drafts-unpublished": {
+   "ms": 1796752965577,
+   "at": "2026-12-09 03:02:45",
+   "title": "Role 스킬 초안 5개가 Doc/VMO_ROLES 에 있어 .claude/skills 로 게시되지 않음",
+   "task": "RT20261209_030245_consultant_10"
+  },
+  "cap:consultant:consult-followup": {
+   "ms": 1796752965582,
+   "at": "2026-12-09 03:02:45",
+   "title": "지난 컨설팅 보고서 할 일 반영 상태 대조 도구",
+   "task": "RT20261209_030245_consultant_11"
+  },
+  "flow:orch-improve:noop-apply-dup": {
+   "ms": 1796767359815,
+   "at": "2026-12-09 07:02:39",
+   "title": "같은 원인 개선안이 바뀐 파일 0개로 반영 처리되고 변경 기록 되돌리기 줄이 빔",
+   "task": "RT20261209_070239_consultant_38"
+  },
+  "consult:20261202_141411:nscm-404-body-wait": {
+   "ms": 1796767359821,
+   "at": "2026-12-09 07:02:39",
+   "title": "12-02 컨설팅 로드맵 '나중' 행(404 화면 본문 대기 건너뜀)이 개선안으로 이어지지 않음",
+   "task": "RT20261209_070239_consultant_39"
+  },
+  "cap:consultant:noop-apply": {
+   "ms": 1796767359827,
+   "at": "2026-12-09 07:02:39",
+   "title": "반영했지만 바뀐 파일이 없는 기록과 먼저 고친 같은 원인 안 대조 도구",
+   "task": "RT20261209_070239_consultant_40"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-00-39_rolescanconsultant1796767239030_claude_orch.log"
+}

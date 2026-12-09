@@ -19,6 +19,7 @@ import {
   MSG,
   PERIOD_LIMIT_YEARS,
   SHEETS,
+  TITLESET_SHEET,
 } from './mkt-fcst-comparison.constants';
 import type { ComparisonRow, SpreadTitleRow } from './mkt-fcst-comparison.types';
 import { useMktFcstComparisonStore } from './useMktFcstComparisonStore';
@@ -244,7 +245,7 @@ export const MktFcstComparison = ({ tabId, title }: PageProps<MENU_ID>) => {
         open={columnModalOpen}
         modalClose={() => setColumnModalOpen(false)}
         menuId={MENU_ID}
-        sheetName='Mkt Fcst Waterfall'
+        sheetName={TITLESET_SHEET}
         columnType='C'
         divisionId={searchParams.divisionId}
         leftTitle={t('LBL00764', 'Invisible')}

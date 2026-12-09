@@ -1,0 +1,75 @@
+{
+  "key": "gantt",
+  "label": "간트(생산 일정)",
+  "row_status": "초안",
+  "screens": [
+    "PP_GANTT"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "list",
+      "kind": "grid",
+      "role": "자원 목록"
+    },
+    {
+      "id": "gantt",
+      "kind": "chart",
+      "role": "간트 영역(자원 행 x 일자 축)"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLAN_VER",
+      "label": "계획 버전",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "SITE_CD",
+      "label": "사이트",
+      "type": "ref",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "RESOURCE_CD",
+      "label": "자원",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "L"
+    },
+    {
+      "id": "FROM_TO_DT",
+      "label": "기간",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "L"
+    }
+  ],
+  "grid": {
+    "source": "PRODUCTION_PLAN START_DT, END_DT, CAPACITY",
+    "row_select": "단일",
+    "edit": "조회 전용(PP_GANTT 화면 이름 생산 일정 조회). 막대 색 = 부하율(LOAD_RATE) 구간"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "L"
+    },
+    {
+      "id": "zoom",
+      "label": "시간 단위 변경",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "scm_gantt",
+  "note": "START_DT, END_DT 는 L 부터(entities.csv PRODUCTION_PLAN)",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀"
+}

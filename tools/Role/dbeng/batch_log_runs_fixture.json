@@ -1,0 +1,9 @@
+{
+  "source": "Doc/PERF_점검/BATCH/SCP/PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_진행순서_20261204.md:13,20,36",
+  "rows": [
+    {"rank": 1, "target": "PR_SCP_XLS_PSI_GLOBAL_SMALL", "end_desc": ["40:00", "38:02"], "expect": {"avg": "39.0", "max": "40.0", "recent": "38.0"}},
+    {"rank": 8, "target": "PR_SCP_XLS_PSI_GLOBAL_SMALL_S", "end_desc": ["02:19", "04:59", "02:20", "05:18"], "expect": {"avg": "3.7", "max": "5.3", "recent": "5.3"}},
+    {"rank": 22, "target": "PR_SCP_RPT_GLOBAL_PSI_STD_DIO", "end_desc_values": ["00:00", "00:01"], "runs": 7, "expect": {"avg": "0.0", "max": "0.0", "recent": "0.0"},
+     "note": "회차별 값 순서 미기재. 7회차에 두 값이 1번 이상씩 나오는 경우 126가지 전부 계산함"}
+  ]
+}

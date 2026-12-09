@@ -1,0 +1,305 @@
+{
+  "proposal": "20261208230536_SELF",
+  "title": "등급 변경 차이 원장 예측 대 실제 차이 대조",
+  "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4 267줄 등급을 올리면 차이 원장(추가되는 테이블·칸·화면·권한)을 먼저 보여 줌",
+  "generator": "C:/Users/LG/AppData/Local/Temp/vmo_scale_diff_check/check.js (저장소 밖 작업 파일)",
+  "predictor": "tools/Harness/generative/scale_diff.js diff(S, L) 를 S 시험 프로젝트 입력으로 호출(파일 쓰기 없음)",
+  "actual": {
+    "S": "C:/Users/LG/AppData/Local/Temp/vm_p12_mes_s",
+    "L": "C:/Users/LG/AppData/Local/Temp/vm_p12_mes_l",
+    "from": "Doc/vm_multi_project/p12/flow_test.json 시험 결과"
+  },
+  "at": "2026-12-08T18:24:02.083Z",
+  "sec": 0,
+  "inputSame": {
+    "exceptScale": true,
+    "diffKeys": [],
+    "dialect": "oracle19c"
+  },
+  "verdict": "blocked",
+  "parts": {
+    "screens": "match",
+    "tables": "blocked",
+    "perm": "blocked"
+  },
+  "verify": {
+    "rule": "예측에만 있는 것 0, 실제에만 있는 것 0",
+    "predOnly": {
+      "screens": 0,
+      "tables": null,
+      "perm": null
+    },
+    "actOnly": {
+      "screens": 0,
+      "tables": null,
+      "perm": null
+    },
+    "note": "null = 실제 S 산출이 없어 재지 못함"
+  },
+  "predicted": {
+    "counts": {
+      "profileItems": 10,
+      "tablesAdded": 42,
+      "tablesRemoved": 0,
+      "colsAdded": 23,
+      "colsRemoved": 0,
+      "screensAdded": 16,
+      "screensRemoved": 0,
+      "permChanged": 15,
+      "affectedScreens": 8
+    },
+    "total": 114,
+    "gates": {
+      "from": {
+        "scope": true,
+        "model": false,
+        "db": true,
+        "auth": true
+      },
+      "to": {
+        "scope": true,
+        "model": true,
+        "db": true,
+        "auth": true
+      }
+    }
+  },
+  "screens": {
+    "status": "match",
+    "predOnly": 0,
+    "actOnly": 0,
+    "added": {
+      "predOnly": [],
+      "actOnly": [],
+      "predCount": 16,
+      "actCount": 16
+    },
+    "removed": {
+      "predOnly": [],
+      "actOnly": [],
+      "predCount": 0,
+      "actCount": 0
+    },
+    "patternChanged": {
+      "predOnly": [],
+      "actOnly": [],
+      "predCount": 0,
+      "actCount": 0
+    },
+    "counts": {
+      "predFrom": 8,
+      "predTo": 24,
+      "actS": 8,
+      "actL": 24
+    }
+  },
+  "tables": {
+    "status": "blocked",
+    "why": "실제 S 산출 없음: vibe/gen/db/db_design.json, vibe/gen/auth/auth_design.json, vibe/gen/auth/seed_auth.json",
+    "predCount": 65,
+    "pred": {
+      "tablesAdded": [
+        "SYS_CODE_GRP",
+        "SYS_CODE",
+        "SYS_NUM_RULE",
+        "SYS_AUDIT_LOG",
+        "SYS_PRIV_ACCESS_LOG",
+        "SYS_LANG",
+        "BOM",
+        "WORK_CENTER",
+        "ROUTING",
+        "PROD_PLAN",
+        "DEFECT",
+        "LOT",
+        "INSPECT_RESULT",
+        "INSPECT_ITEM",
+        "EQUIPMENT",
+        "EQUIP_DOWN",
+        "ITEM_HIST",
+        "PROCESS_HIST",
+        "BOM_HIST",
+        "WORK_CENTER_HIST",
+        "ROUTING_HIST",
+        "WORK_ORDER_HIST",
+        "PROD_PLAN_HIST",
+        "PROD_RESULT_HIST",
+        "DEFECT_HIST",
+        "LOT_HIST",
+        "INSPECT_RESULT_HIST",
+        "INSPECT_ITEM_HIST",
+        "INV_TRANS_HIST",
+        "INVENTORY_HIST",
+        "EQUIPMENT_HIST",
+        "EQUIP_DOWN_HIST",
+        "ITEM_LANG",
+        "PROCESS_LANG",
+        "WORK_CENTER_LANG",
+        "INSPECT_ITEM_LANG",
+        "EQUIPMENT_LANG",
+        "TB_ROLE_BUTTON",
+        "TB_ROLE_DATA_SCOPE",
+        "TB_APPR_DOC",
+        "TB_APPR_LINE",
+        "TB_APPR_HIST"
+      ],
+      "tablesRemoved": [],
+      "colsAdded": [
+        "ITEM.PLANT_CD",
+        "ITEM.SAFETY_QTY",
+        "ITEM.LOT_CTRL_YN",
+        "PROCESS.PLANT_CD",
+        "PROCESS.INSPECT_YN",
+        "WORK_ORDER.PLANT_CD",
+        "WORK_ORDER.WC_CD",
+        "WORK_ORDER.PLAN_START_DT",
+        "WORK_ORDER.PLAN_END_DT",
+        "WORK_ORDER.PLAN_NO",
+        "WORK_ORDER.APPR_DOC_ID",
+        "PROD_RESULT.PLANT_CD",
+        "PROD_RESULT.WORKER_ID",
+        "PROD_RESULT.START_DT",
+        "PROD_RESULT.END_DT",
+        "PROD_RESULT.LOT_NO",
+        "PROD_RESULT.APPR_DOC_ID",
+        "INV_TRANS.PLANT_CD",
+        "INV_TRANS.WH_CD",
+        "INV_TRANS.LOT_NO",
+        "INVENTORY.PLANT_CD",
+        "INVENTORY.WH_CD",
+        "INVENTORY.LOT_NO"
+      ],
+      "colsRemoved": []
+    }
+  },
+  "perm": {
+    "status": "blocked",
+    "why": "실제 S 산출 없음: vibe/gen/auth/auth_design.json, vibe/gen/auth/seed_auth.json",
+    "predCount": 15,
+    "pred": {
+      "tablesAdded": [
+        "TB_ROLE_BUTTON",
+        "TB_ROLE_DATA_SCOPE",
+        "TB_APPR_DOC",
+        "TB_APPR_LINE",
+        "TB_APPR_HIST"
+      ],
+      "tablesRemoved": [],
+      "rolesAdded": [
+        "VIEWER",
+        "APPROVER"
+      ],
+      "rolesRemoved": [],
+      "buttonsAdded": [
+        "SEARCH",
+        "SAVE",
+        "DELETE",
+        "EXCEL",
+        "APPR_REQ",
+        "APPROVE",
+        "REJECT"
+      ],
+      "buttonsRemoved": [],
+      "dataScope": [
+        "추가"
+      ]
+    }
+  },
+  "sideCheck": {
+    "L": {
+      "status": "match",
+      "predOnly": 0,
+      "actOnly": 0,
+      "tables": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 51,
+        "actCount": 51
+      },
+      "cols": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 634,
+        "actCount": 634
+      },
+      "screens": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 24,
+        "actCount": 24
+      },
+      "permTables": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 8,
+        "actCount": 8
+      },
+      "roles": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 4,
+        "actCount": 4
+      },
+      "buttons": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 7,
+        "actCount": 7
+      },
+      "dataScope": {
+        "pred": true,
+        "act": true
+      }
+    },
+    "S": {
+      "status": "blocked",
+      "why": "실제 산출 없음: vibe/gen/db/db_design.json, vibe/gen/auth/auth_design.json, vibe/gen/auth/seed_auth.json",
+      "screensOnly": {
+        "predOnly": [],
+        "actOnly": [],
+        "predCount": 8,
+        "actCount": 8
+      }
+    }
+  },
+  "actualFlow": {
+    "S": {
+      "status": "blocked",
+      "blocked": {
+        "step": "G3",
+        "why": "종료 코드 1"
+      },
+      "steps": {
+        "G1": "done",
+        "G2": "done",
+        "G3": "failed"
+      }
+    },
+    "L": {
+      "status": "blocked",
+      "blocked": {
+        "step": "G7",
+        "why": "종료 코드 1"
+      },
+      "steps": {
+        "G1": "done",
+        "G2": "done",
+        "G3": "done",
+        "G3B": "done",
+        "G4": "done",
+        "G4A": "done",
+        "G5": "done",
+        "G6": "done",
+        "G7": "failed"
+      }
+    },
+    "S_G3": "G3 게이트 실패 · 엔터티 6개 · 관계 5건 · 상태 전이 9건 · 고아 엔터티 1건 (PROCESS) · 순환 관계 0건\n출력 vibe/gen/model.json"
+  },
+  "gaps": [
+    {
+      "what": "테이블, 칸, 권한 S→L 실제 차이를 잴 수 없음",
+      "why": "S 시험 흐름이 G3 에서 멈춤(종료 코드 1). G3 출력 'G3 게이트 실패 · 엔터티 6개 · 관계 5건 · 상태 전이 9건 · 고아 엔터티 1건 (PROCESS) · 순환 관계 0건'. G4, G4A 미실행",
+      "predictorGap": "scale_diff.snapshot 은 G3 게이트를 보지 않고 S 테이블을 만듦. 예측 게이트 S model=false",
+      "next": "S 시험 흐름 G3 고아 엔터티 PROCESS 해소 뒤 이 대조 다시 실행"
+    }
+  ]
+}

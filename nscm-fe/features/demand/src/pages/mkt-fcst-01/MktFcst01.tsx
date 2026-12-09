@@ -916,6 +916,12 @@ export const MktFcst01 = ({ tabId, title }: PageProps<MENU_ID>) => {
         bucketType={sc.bucketType}
         sumYn={sc.sumYn}
         staticColumns={staticColumns[SHEETS.MAIN]}
+        // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal onSave 의 saveTitleSet 과 동일.
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          columnType: 'C',
+          divisionId: sc.divisionId,
+        }}
         staticMeasures={staticMeasures[SHEETS.MAIN]}
         spreadTitle={spreadTitleRows}
         bucketInfo={bucketInfo}

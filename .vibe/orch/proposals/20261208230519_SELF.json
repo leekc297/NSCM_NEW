@@ -1,0 +1,129 @@
+{
+  "id": "20261208230519_SELF",
+  "at": "2026-12-08T23:05:19+09:00",
+  "ms": 1796738719146,
+  "source": "self",
+  "status": "applied",
+  "sig": "to be 구성 확정 승인 지점 연결 승인 지점 n dn",
+  "title": "TO-BE 구성 확정 승인 지점 연결(승인 지점 3, D26)",
+  "evidence": "결정 D26(613줄) 승인 지점 5곳. 플랜 422줄. 제안·확정 함수 vm-tobe-propose.js:129 propose, :358 commit 있음. 생성 흐름에서 부르는 곳 0",
+  "targets": [
+    "tools/Harness/generative/g3b_tobe.js (신규)",
+    "tools/VibeManager/test/t_gen_flow.js"
+  ],
+  "before_after": "없음 → G3 뒤 도메인 팩 needs + 실효 프로필 + 운영 형태로 propose, 시험 모드면 권장안 자동 확정 표시와 commit(vibe/tobe_stack.json, TO-BE RULE 초안)",
+  "verify": "t_gen_flow.js MES S 와 L 권장안 또는 필요 기능 충족표 다름",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:28:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:29:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6747, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0128"
+    },
+    {
+      "at": "2026-12-09T01:29:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 01:33:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T01:34:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6758, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 01:34:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209013439_SELF"
+    },
+    {
+      "at": "2026-12-09T01:34:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 반영 전 t_gen_flow.js ALL PASS 32(G3B 항목 없음) → 반영 뒤 ALL PASS 43. ㉑ MES S, L 시험 모드 자동 확정 + tobe_stack.json, TO-BE RULE 초안 13행, 17행 · ㉒ S, L 권장안과 충족표 다름 · ㉓ 승인 대기 → --commit 사람 확정 · ㉔ G3 미통과, model.json 없음 = 종료 코드 1. node --check g3b_tobe.js 통과, g3b_tobe.js --selftest ALL PASS 4 · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/Harness/plan_state.json",
+      "log": ".vibe\\logs\\2026-12-09T01-29-54_20261208230519SELF_claude_orch.log",
+      "sec": 191,
+      "costUsd": 1.4857064000000002,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/VibeManager/test/t_gen_flow.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796747288336,
+  "autoFp": "81e0eb8184",
+  "applyStartMs": 1796747393011,
+  "aiEndMs": 1796747585363,
+  "verifyJudge": {
+    "at": "2026-12-09T01:33:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6758, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0128",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796747679315,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_flow.js tools/VibeManager → ALL PASS 43(반영 전 ALL PASS 32, G3B 시험 없음). PASS ㉒ MES S 와 L 권장안 또는 필요 기능 충족표 다름(S SAMWON+react-hook-form+sheetjs 기능 3개, L NSCM+tanstack-table-v8+...+javers+spring-batch 기능 14개)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g3b_tobe.js",
+      "tools/VibeManager/test/t_gen_flow.js"
+    ],
+    "verify_result": "2026-12-09 반영 전 t_gen_flow.js ALL PASS 32(G3B 항목 없음) → 반영 뒤 ALL PASS 43. ㉑ MES S, L 시험 모드 자동 확정 + tobe_stack.json, TO-BE RULE 초안 13행, 17행 · ㉒ S, L 권장안과 충족표 다름 · ㉓ 승인 대기 → --commit 사람 확정 · ㉔ G3 미통과, model.json 없음 = 종료 코드 1. node --check g3b_tobe.js 통과, g3b_tobe.js --selftest ALL PASS 4",
+    "note": "g3b_tobe.js = 승인 지점 3(D26) TO-BE 구성 확정. G3 게이트 통과 뒤 도메인 팩 needs + 실효 프로필(approval, audit, i18n, interface, screen 등급) + tenancy 로 vm-tobe-propose.propose, 시험 모드면 권장안 commit, 아니면 pending 과 --commit <안 id>. plan_state 2항목 done.",
+    "followups": [
+      {
+        "title": "MES S 등급 기준정보 모듈 선택 시 G3 고아 엔터티 PROCESS",
+        "evidence": "g3_model.run MES S, 모듈 기준정보+작업지시+생산실적 = gate false, orphans PROCESS(엔터티 4개). 같은 모듈 M, L = 통과(7개, 10개)",
+        "targets": [
+          "tools/packs/domain/mes/entities.csv",
+          "tools/packs/domain/mes/modules.csv"
+        ],
+        "before_after": "S 등급에서 PROCESS 의 관계 대상 엔터티가 범위에 없어 고아 → S 범위에서 PROCESS 관계 대상 포함 또는 PROCESS min_grade 조정",
+        "verify": "node -e G3.run MES S 기준정보+작업지시+생산실적: 지금 gate false orphans PROCESS, 기대 gate true",
+        "rollback": "팩 CSV 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230519_SELF"
+}

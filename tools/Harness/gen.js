@@ -17,7 +17,14 @@ const R = cfg.rulesDir || path.join(__dirname, 'rules');
 //   기대값 원천 = 신규(greenfield, generative) 면 project.expectDir(요구 원장 Doc/spec), 그 밖(NSCM 전환) = 종전 cfg.asisOutDir(Doc/asisfacts)
 //   생성 팩 = project.tobeStack(vibe/tobe_stack.json) items fe, grid. 없으면 project.json packs tobeFe, tobeGrid. 금지 목록 = project.tobeRules detect_rules 'forbid.*'
 const VC = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); } catch (_) { return null; } })();
-const PCTX = (() => { try { const r = VC && VC.resolve({ cwd: process.cwd() }); return r && r.project ? r.project : null; } catch (_) { return null; } })();
+const RCTX = (() => { try { const r = VC && VC.resolve({ cwd: process.cwd() }); return r && r.project ? r : null; } catch (_) { return null; } })();
+const PCTX = RCTX ? RCTX.project : null;
+// 2026-12-08 VMO 20261205194528_SELF: harness.json 에 경로 키가 없으면(새 프로젝트 vibe/harness.json = {}) 맥락 해석기 프로젝트 경로로 채움. 있으면 종전 값(NSCM 변화 없음)
+//   genOutDir = genDir(Doc/gen), feRoot = tobeDir(paths.fe), tobeOutDir = Doc/tobefacts, analysisRoot = paths.doc(Doc). 종전 = path.join(undefined) TypeError
+if (RCTX) {
+  const pathDef = { genOutDir: RCTX.genDir, feRoot: RCTX.tobeDir, tobeOutDir: RCTX.tobeOutDir, analysisRoot: RCTX.root && path.join(RCTX.root, (PCTX.paths && PCTX.paths.doc) || 'Doc') };
+  for (const [k, v] of Object.entries(pathDef)) if (!cfg[k] && v) cfg[k] = v;
+}
 const isNewKind = !!(PCTX && VC && (VC.NEW_KINDS || []).includes(PCTX.kind));
 if (isNewKind && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir; else if (!cfg.asisOutDir && PCTX && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir;
 const readFiles = [];
@@ -27,7 +34,8 @@ const genPack = (() => {
   const pk = (PCTX && PCTX.packs) || {};
   return tobeStack ? { fe: it('fe'), grid: it('grid'), feTemplate: it('feTemplate'), src: 'tobe_stack.json' } : { fe: pk.tobeFe || '', grid: pk.tobeGrid || '', feTemplate: '', src: 'project.json packs' };
 })();
-const GEN_GRIDS = ['wijmo-flexgrid']; // templates.js 가 만드는 그리드 틀(@mescius/wijmo.grid)
+// templates.js 가 만드는 그리드 틀. wijmo-flexgrid = @mescius/wijmo.grid(@shared DataGrid) · 2026-12-08 VMO 20261205194526_SELF: ag-grid-enterprise = ag-grid-react AgGridReact(templates.js gridTplAg)
+const GEN_GRIDS = ['wijmo-flexgrid', 'ag-grid-enterprise'];
 if (genPack.grid && !GEN_GRIDS.includes(genPack.grid)) { console.error(`생성 팩 그리드 ${genPack.grid}(${genPack.src}) 틀 없음 — templates.js 는 ${GEN_GRIDS.join(', ')} 만 만듦. 생성하지 않음`); process.exit(2); }
 const tobeForbid = (() => { const f = PCTX && PCTX.tobeRules; if (!f || !fs.existsSync(f)) return []; const rows = readCsv(f); readFiles.push(f); return rows.filter(r => /(^|;)\s*forbid\./.test(r.detect_rules || '')).map(r => ({ rule_id: r.rule_id, forbid: (r.detect_rules.match(/forbid\.[\w.]+/) || [''])[0].slice(7), title: r.title, status: r.status })); })();
 if (readFiles.length) console.log(`읽은 TO-BE 원장: ${readFiles.map(f => path.basename(f)).join(', ')} · 생성 팩 fe=${genPack.fe || '-'} grid=${genPack.grid || '-'}(${genPack.src}) · 금지 ${tobeForbid.length}건`);

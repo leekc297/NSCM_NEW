@@ -9,10 +9,10 @@
 |---|---|---|
 | features/supply/src/pages/capa-teep-report/capa-teep-report.constants.ts | constants | 348 |
 | features/supply/src/pages/capa-teep-report/capa-teep-report.types.ts | types | 133 |
-| features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | page | 348 |
+| features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | page | 355 |
 | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | component | 380 |
 | features/supply/src/pages/capa-teep-report/components/CapaTeepReportGrid.module.scss | component | 28 |
-| features/supply/src/pages/capa-teep-report/components/CapaTeepReportGrid.tsx | component | 178 |
+| features/supply/src/pages/capa-teep-report/components/CapaTeepReportGrid.tsx | component | 182 |
 | features/supply/src/pages/capa-teep-report/components/modals/CapaTeepReportColumnModal.tsx | component | 120 |
 | features/supply/src/pages/capa-teep-report/hooks/useCapaTeepReportCombos.ts | hook | 304 |
 | features/supply/src/pages/capa-teep-report/hooks/useCapaTeepReportConditionEffects.ts | hook | 70 |
@@ -26,9 +26,9 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| SCP0107/ASSEMBLY//call-proc | hook | 1 | Y | CapaTeepReport.tsx:84 |
-| SCP0107/ELTR//call-proc | hook | 1 | Y | CapaTeepReport.tsx:91 |
-| SCP0107/spreadTitle//call-proc | hook | 1 | Y | CapaTeepReport.tsx:103 |
+| SCP0107/ASSEMBLY//call-proc | hook | 1 | Y | CapaTeepReport.tsx:86 |
+| SCP0107/ELTR//call-proc | hook | 1 | Y | CapaTeepReport.tsx:93 |
+| SCP0107/spreadTitle//call-proc | hook | 1 | Y | CapaTeepReport.tsx:105 |
 | (useTabComboQueryResults) | hook | 1 | Y | useCapaTeepReportCombos.ts:87 |
 | /admin/menu/SCP0107/search-conditions | http | 1 | Y | useCapaTeepReportStore.ts:256 |
 | /admin/menu/SCP0107/column | http | 1 | Y | useCapaTeepReportStore.ts:368 |
@@ -44,8 +44,8 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| CapaTeepReportForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 311 |
-| CapaTeepReportColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 341 |
+| CapaTeepReportForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 313 |
+| CapaTeepReportColumnModal | onClose | <arrow> setOpenColumnSetting | jsx | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 348 |
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | 103 |
 | CustomDropdown | onChange | <arrow> setSearchParamsWithLineTypeRefresh,String | jsx | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | 124 |
 | CustomDropdown | onChange | <arrow> setSearchParamsWithLineTypeRefresh,String | jsx | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | 152 |
@@ -57,7 +57,7 @@
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | 314 |
 | CustomDropdown | onChange | <arrow> setSearchParamsWithLineTypeRefresh,String | jsx | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | 342 |
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/capa-teep-report/components/CapaTeepReportForm.tsx | 367 |
-| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-teep-report/components/CapaTeepReportGrid.tsx | 132 |
+| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-teep-report/components/CapaTeepReportGrid.tsx | 135 |
 | ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,Number,String,clearFilters,settings.filter | jsx | features/supply/src/pages/capa-teep-report/components/modals/CapaTeepReportColumnModal.tsx | 73 |
 
 ## 5. 컴포넌트 사용 집계
@@ -116,8 +116,8 @@
 | kind | snippet | file | line |
 |---|---|---|---|
 | code | enum 이 아니라 const 객체다 — `procedures.d.ts` 의 `SheetName<'SCP0107'>`(문자열 리터럴 유니온)에 | features/supply/src/pages/capa-teep-report/capa-teep-report.constants.ts | 23 |
-| jsx | AS-IS GSCM.SCP.Forms.UIL Report/SCP0107_CAPA_TEEP_Report — CAPA TEEP Report(메뉴 Title "TEEP Report"). 설계: .atlas/gscm-design/SCP0107/design/00~03. 확정 결정: convert-flow/goal.md ⑥-1. 상세 매핑: __asis-mapping__.md. 도메인 SCP -> features/supply. 라우트는  | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 29 |
-| code | 조회(F5) — AS-IS `FindButton()`(cs:1338~1351) 가드 2건을 재현한다. 단 **평가 순서는 AS-IS 와 반대다(의도적 차이)**: AS-IS 는 진행상태(`MSG00423`) -> 권한(`MSG00097`) 순이고 여기서는 권한 -> 진행상태 순이다. 권한 0건 사용자는 Version 후보도 0건이라 진행상태가 `'0'` 으로 파생돼 두 가드가 동시에 성립하는데, 그 경우 설계 `01 §4 V- | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 195 |
+| jsx | AS-IS GSCM.SCP.Forms.UIL Report/SCP0107_CAPA_TEEP_Report — CAPA TEEP Report(메뉴 Title "TEEP Report"). 설계: .atlas/gscm-design/SCP0107/design/00~03. 확정 결정: convert-flow/goal.md ⑥-1. 상세 매핑: __asis-mapping__.md. 도메인 SCP -> features/supply. 라우트는  | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 31 |
+| code | 조회(F5) — AS-IS `FindButton()`(cs:1338~1351) 가드 2건을 재현한다. 단 **평가 순서는 AS-IS 와 반대다(의도적 차이)**: AS-IS 는 진행상태(`MSG00423`) -> 권한(`MSG00097`) 순이고 여기서는 권한 -> 진행상태 순이다. 권한 0건 사용자는 Version 후보도 0건이라 진행상태가 `'0'` 으로 파생돼 두 가드가 동시에 성립하는데, 그 경우 설계 `01 §4 V- | features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx | 197 |
 | endpoint | admin 컬럼 메타 fetch(2시트) — mount 1회 + **매 Search** refetch(CLAUDE.md §2 체크3 / 03 §4.1). `divisionId` 는 넘기지 않는다: 메타 50행의 `DIVISION_ID` 가 전건 NULL = division 별 컬럼 분기가 없다(03 §1 공통, hook #92/#113 미해당). | features/supply/src/pages/capa-teep-report/useCapaTeepReportStore.ts | 358 |
 | endpoint | Measure 메타 fetch(PIVOT 화면 의무, 2시트) — mount 1회 + 매 Search(CLAUDE.md §2 체크3 / hook #66). 메타 실측 56행(ASSEMBLY 28 / ELTR 28)이라 코드 하드코딩 배열을 두지 않는다. 주의: 렌더 자체는 GET SP 가 measure 행을 이미 조인해 내려주므로 이 메타에 의존하지 않는다 (03 §4.3 — ELTR 은 메타 28행인데 lookup 교집합으로 | features/supply/src/pages/capa-teep-report/useCapaTeepReportStore.ts | 398 |
 | code | 상위 축 조건을 AND 로 건 마스터 부분집합. `divisionId` 가 ALL/빈 값이면 **필터를 통째로 걸지 않는다** — AS-IS 6개 `GetFilterXxx` 전부 `if (string.IsNullOrEmpty(division)) return "";` 이라 무필터(전건)가 되고, 그때는 `SHOP_GROUP_ID IN (...)` 절조차 생성되지 않는다(02 §3.4-1 / §4.3-1). 이 가드를 빼면 미선택 | features/supply/src/pages/capa-teep-report/utils/capaTeepReport.combos.ts | 294 |

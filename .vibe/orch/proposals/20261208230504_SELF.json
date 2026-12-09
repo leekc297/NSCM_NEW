@@ -1,0 +1,114 @@
+{
+  "id": "20261208230504_SELF",
+  "at": "2026-12-08T23:05:04+09:00",
+  "ms": 1796738704615,
+  "source": "self",
+  "status": "applied",
+  "sig": "mes entities.csv rules/ 상태 전이",
+  "title": "MES entities.csv, rules/ 상태 전이",
+  "evidence": "3.9.5 entities.csv '개념 엔터티와 관계, 필수 속성, 등급별 추가 속성', rules/ '상태 전이, 계산, 검증'",
+  "targets": [
+    "tools/packs/domain/mes/entities.csv (신규)",
+    "tools/packs/domain/mes/rules/state_transitions.csv (신규)",
+    "tools/packs/domain/mes/rules/validations.csv (신규)"
+  ],
+  "before_after": "없음 → 엔터티, 관계, 필수 속성, 등급별 추가 속성(조직 키, 감사 칸 등 프로필 항목 참조). 지시·실적·검사 상태 전이",
+  "verify": "domain_check.js 고아 엔터티 0, 관계 대상 없는 이름 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T00:28:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T00:30:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0028"
+    },
+    {
+      "at": "2026-12-09T00:30:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T00:33:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T00:33:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: node tools/packs/domain/_lib/domain_check.js tools/packs/domain/mes 실행 결과 entities 0, 'entities ... 가 entities.csv 에 없음' 76건, 필수 파일 없음 entities.csv. 반영 뒤 2026-12-09 00:32:43: checkDomainPack 실행 결과 counts {modules 7, screens 28, entities 17, relations 15, orphans 0}, entity-related errors 0. st · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-09T00-30-27_20261208230504SELF_claude_orch.log",
+      "sec": 160,
+      "costUsd": 1.1878234,
+      "files": [
+        "tools/packs/domain/mes/entities.csv",
+        "tools/packs/domain/mes/rules/state_transitions.csv",
+        "tools/packs/domain/mes/rules/validations.csv",
+        "tools/packs/domain/scm/modules.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T00:34:52+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796743721387,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796743826580,
+  "aiEndMs": 1796743987421,
+  "verifyJudge": {
+    "at": "2026-12-09T00:33:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0028",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796743991669,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "checkDomainPack(tools/packs/domain/mes) 실행 결과 counts entities 17, relations 15, orphans 0. 고아, rel_target, entities.csv 열·값, modules→entities 오류 0건(반영 전 엔터티 참조 오류 76건, 엔터티 0). 나머지 36건은 pack.json, processes.md, ui_patterns 등 이번 대상 밖 파일 없음 오류. rules CSV 2개 entity_id 없음 0, min_grade 범위 밖 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/entities.csv",
+      "tools/packs/domain/mes/rules/state_transitions.csv",
+      "tools/packs/domain/mes/rules/validations.csv"
+    ],
+    "verify_result": "반영 전: node tools/packs/domain/_lib/domain_check.js tools/packs/domain/mes 실행 결과 entities 0, 'entities ... 가 entities.csv 에 없음' 76건, 필수 파일 없음 entities.csv. 반영 뒤 2026-12-09 00:32:43: checkDomainPack 실행 결과 counts {modules 7, screens 28, entities 17, relations 15, orphans 0}, entity-related errors 0. state_transitions.csv 29행, validations.csv 21행 entity 없음 0, grade 밖 0, BOM true. entities.csv BOM true",
+    "note": "entities.csv 엔터티 17개는 modules.csv entities 열 17개와 1:1. 관계는 엔터티 정의 행에만 N:1로 적었고, 등급별 속성은 min_grade S, M, L, E. 조직 키와 감사 칸은 정의 행 note 에 플랜 3.9.4 규모 등급 프로필 참조로 적음. 상태 전이 = WORK_ORDER, PROD_PLAN, PROD_RESULT, INSPECT_RESULT. 묶음의 SCM modules.csv 와 attach-context.ps1 은 읽지도 고치지도 않음. followups: [{\"title\":\"domain_check.js 와 domainpack_v1.json rules/ 를 CSV 형식(state_transitions.csv, validations.csv)도 검사\",\"evidence\":\"domainpack_v1.json files['rules/'].file = '<규칙 키>.json 1개 = 규칙 1개', domain_check.js rules/ 단계가 .json 파일만 읽음. 개선안 targets 는 CSV 2개\",\"targets\":[\"tools/packs/domain/_lib/domain_check.js\",\"tools/packs/domainpack_v1.json\"],\"before_after\":\"rules CSV 의 entity_id, min_grade, status_rule 참조 검사 없음 → CSV 열과 엔터티 참조 검사, 자체 시험 실패 표본 추가\",\"verify\":\"node tools/packs/domain/_lib/domain_check.js --selftest 에 rules CSV 실패 표본 PASS. 지금 잰 값 = rules CSV 검사 0건(반영 전 미측정 아님, 코드상 .json 만 읽음)\",\"rollback\":\"두 파일 .bak 복원\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261208230504_SELF",
+  "earlyClosed": "2026-12-09T00:33:11+09:00"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "20261209060258_SELF",
+  "at": "2026-12-09T06:02:58+09:00",
+  "ms": 1796763778259,
+  "source": "self",
+  "status": "applied",
+  "sig": "scale_compare audit.esign 점검이 보관 정책 표를 전자서명 근거로 셈",
+  "title": "scale_compare audit.esign 점검이 보관 정책 표를 전자서명 근거로 셈",
+  "evidence": "Doc/vm_multi_project/p12/scale_compare.py:190 has_tables(['SYS_RETENTION_POLICY','TB_ESIGN','TB_RETENTION_POLICY']) 를 audit.esign 근거로 씀. scale_profiles perfOps.gen.L ops '보관 기간 정리 배치' 에 따라 L 에서 SYS_RETENTION_POLICY 가 생기므로 audit.esign L 실제 True 가 됨",
+  "targets": [
+    "Doc/vm_multi_project/p12/scale_compare.py"
+  ],
+  "before_after": "audit.esign = 서명 칸 또는 보존·서명 표 3개 → 서명 칸(SIGN_ID) 또는 TB_ESIGN 만",
+  "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py. 지금 audit.esign L 실제 True(불일치 5건). 기대 = audit.esign 일치, 불일치 4건",
+  "rollback": "scale_compare.py 190줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:03:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:05:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0803"
+    },
+    {
+      "at": "2026-12-09T08:05:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:06:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T08:06:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -u Doc/vm_multi_project/p12/scale_compare.py: 반영 전 '기능 점검 38개 · 불일치 1'(audit.esign L 실제 True) → 반영 뒤 2026-12-09 08:05:56 '기능 점검 38개 · 불일치 0 · 빈 칸 0', '3.9.4 항목 10개 · 일치 10 · 불일치 0 (없음)' · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T08-05-30_20261209060258SELF_claude_orch.log",
+      "sec": 38,
+      "costUsd": 0.4936034,
+      "files": [
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_compare.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T08:08:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209033122_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796771023921,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796771130070,
+  "aiEndMs": 1796771168883,
+  "verifyJudge": {
+    "at": "2026-12-09T08:06:12+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0803",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796771172578,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py 반영 전후 실행, 오류 없이 0.2초에 끝남, 결과 Doc/vm_multi_project/p12/scale_compare.json"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 출력 '불일치 audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True' 로 L 실제 True 확인. 반영 전 기능 점검 불일치는 1건이었음(개선안 작성 때 5건에서 다른 반영으로 줄어듦)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 '기능 점검 38개 · 불일치 0 · 빈 칸 0', '3.9.4 항목 10개 · 일치 10 · 불일치 0'. audit.esign 일치. 건수는 기대 5→4 와 같이 1건 줄어 1→0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/scale_compare.py"
+    ],
+    "verify_result": "python -u Doc/vm_multi_project/p12/scale_compare.py: 반영 전 '기능 점검 38개 · 불일치 1'(audit.esign L 실제 True) → 반영 뒤 2026-12-09 08:05:56 '기능 점검 38개 · 불일치 0 · 빈 칸 0', '3.9.4 항목 10개 · 일치 10 · 불일치 0 (없음)'",
+    "note": "207-208줄의 has_tables 대상을 ['SYS_RETENTION_POLICY','TB_ESIGN','TB_RETENTION_POLICY'] → ['TB_ESIGN'] 로 바꾸고 문구를 '보존·서명 표' → '서명 표' 로 바꿈. SIGN_ID 칸 판정은 그대로 둠. 되돌리기 = 207-208줄을 원래 목록과 문구로 복원"
+  },
+  "snap": "prop_20261209060258_SELF",
+  "earlyClosed": "2026-12-09T08:06:12+09:00"
+}

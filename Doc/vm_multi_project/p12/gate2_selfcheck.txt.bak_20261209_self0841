@@ -1,0 +1,25 @@
+# P12 게이트 2 engine_selfcheck.py, inventory_check.py (개선안 20261209045959_SELF)
+# 측정 2026-12-09 06:49:15 ~ 2026-12-09 06:50:58
+# 실행 전 CheckList, 검증 실행 확인 2026-12-09 06:47:48 실행 중 0건
+# 판정 pass=True inventory_check 종료 코드 0 PASS 줄 True, engine_selfcheck 종료 코드 0 PASS 줄 True [selfcheck] full · 101.8초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0) · selftest JS 49개·PY 102개 실행(DB 필요 4개 미실행) P12 원인 차이 0
+# P11 대조: P11 게이트 2 inventory_check 종료 코드 0 PASS 줄 True, engine_selfcheck 종료 코드 0 PASS 줄 True (Doc/vm_multi_project/p11/gate2_selfcheck.txt)
+# P11 대비 차이 건수 0 (종료 코드 2개, PASS 줄 2개 대조)
+# 명령: C:\Python3.11.5\python.exe -u scripts/rules/inventory_check.py
+# 종료 코드 0, 0.3초
+== 룰·hook·하네스 등록 정합 점검 · 2026-12-09 06:49:15 ==
+[OK] HOOK_WIRING: settings.json 연결 14 · 없는 스크립트 0
+[OK] HOOK_COUNT: 디스크 157 · MASTER 상단 157 · MASTER §4 헤더 157 · MASTER §4 표 행 157 · CLAUDE.md §3 157 · hooks README 157
+[OK] HOOK_CATALOG: hook 157 · 어느 한 곳이라도 미등재 0 · 표에만 있고 파일 없는 이름 0
+[OK] ROUTER_REFS: 핵심 Hook 열 이름 99 · 파일 없는 것 0 · build_router --check rc 0
+[OK] VM_JSON: 단계 10 · 작업 182 · 메뉴 항목 90 · 체인 19 · 깨진 참조 0
+[OK] CHAIN_FILES: 체인 3개 파일의 도구 참조 169 · 없는 파일 0
+[OK] GATE_SCOPE: run_verify 가 직접 부르는 Python 폴더 ['tools/AsisLive', 'tools/CommonSync', 'tools/DbConn', 'tools/Harness/verify'] · 변경 게이트 감시 밖 0
+[OK] STAGE_WARN: run_verify.py 수정(12-08 13:18) 뒤 로그 0개 · 단계 예정 수 경고 0줄 (그 뒤 실행 로그 없음 = 미측정)
+[OK] REGISTRY: 도구 309 · 등록부에 없는 도구 0 · 등록부에만 있고 파일 없는 것 0
+== PASS ==
+
+# 명령: C:\Python3.11.5\python.exe -u tools/Harness/verify/engine_selfcheck.py
+# 종료 코드 0, 102.0초
+[selfcheck] full · 101.8초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0) · selftest JS 49개·PY 102개 실행(DB 필요 4개 미실행)
+[selfcheck] PASS → Doc/verify/_engine_selfcheck.json
+

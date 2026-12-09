@@ -159,12 +159,16 @@
   "S16|A|DISCOVER|D7|session:d08eba8d": {
    "rows": 3,
    "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:13282a52": {
+   "rows": 5,
+   "at": "2026-12-09 07:19:19"
   }
  },
- "lastMs": 1796324665811,
- "lastAt": "2026-12-04 04:04:25",
- "lastResult": "개선안 2건",
- "summary": "항목 7개 = 원인 6개. (가) 자가 시험 없는 검증 도구 64건(D4|selftest) = 자가 시험 영역 신설안 1건. (나) 세션 d352ef74 02:29 '남은 것은 작업 8개' = 작업 고르기 목록 건수 설명(세션 기록 5627행)이라 예외 행 1건. (다) 사람 확인 대상: ① D2 SSP0005 A6 조회 결과 행 순서, D6 Insert 위치 시간 초과(_test_timing.jsonl:884·885, 12-01 21:12·21:16 실행) = probe.ts:66 0행 대기 7회 × 25초 상한(rows 사유)이고 12-02 S3 수정(pagereg.ts:34 대상 시트 응답만 봄) 전 실행. 수정 뒤 A6, D6 재실행 기록 없음 → SSP0005 CheckList 또는 해당 2행 재측정 뒤 확인. ② VS Code 창 다시 로드 뒤 실화면 확인이 세션 4개에서 반복(d352ef74 01:07·02:04·02:52 작업 고르기 pick.json, 4f313de0 23:17, 299f0809 21:07, a02a1add 18:06·18:49·18:54). ③ d352ef74 02:38 claude.ai 내보내기 zip 없음 → 사용자가 내",
+ "lastMs": 1796768359925,
+ "lastAt": "2026-12-09 07:19:19",
+ "lastResult": "개선안 1건",
+ "summary": "항목 1개 = 원인 4개. D7|session:13282a52 문장 5건: (나) SCP0005 해시 불일치·procedures.d.ts 수정 주체 미확인(같은 원인, 23:47 TO-BE 사실 재추출 뒤 12-09 00:50:30 t_packs PASS 28 FAIL 0, 세션 줄 10239·10332), (나) 시험 파일 화면 잡힘(줄 10332 files.csv role test, _index.csv test.ts 0개, 폴더 3개 삭제), (나) 도메인 팩 같은 작업 여부(domain-mes FAIL 통과, 줄 10332), (다) 세션 13282a52 12-08 23:29 VS Code 창 다시 로드 뒤 VMO PULSE 보드 위치(top 184px, 51px) 실화면 확인은 사람 몫이라 예외에 넣지 않음. 진행 중인 attach-context.ps1(20261201113001_SELF)과 겹치지 않음. improve_discover.py 반영 전 실행은 셸 승인 대기로 못 함.",
  "left": {},
  "remaining": []
 }

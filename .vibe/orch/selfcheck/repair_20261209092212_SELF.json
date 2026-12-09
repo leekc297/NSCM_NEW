@@ -1,0 +1,29 @@
+{
+ "proposal": {
+  "id": "20261209092212_SELF",
+  "title": "P12 GATE 판정과 GATE 파일 작성, REPORT 'GATE 판정' 절 갱신",
+  "evidence": "Doc/vm_multi_project/p12/GATE_PASS 없음. gate_blocked.jsonl 2026-12-09 07:53:10 BQ20261202_110738xxxxxxxxxxxx 대기. REPORT.md:8-36 09:11 판정 (다) 1건",
+  "targets": [
+   "Doc/vm_multi_project/p12/GATE_PASS (신규)",
+   "Doc/vm_multi_project/p12/REPORT.md"
+  ],
+  "before_after": "전: GATE_PASS 없음, REPORT 판정 09:11 (다) 1건. 후: 조건 13줄을 값, 시각, 출처, 분류 (가)/(나)/(다)로 다시 적음. (다) 0이면 GATE_PASS 작성(첫 줄 시각, 다음 줄부터 근거). (다)가 남으면 GATE_PASS 를 만들지 않고 human 에 항목, 근거, 권장안을 적음. 앞 판정은 '앞 판정' 절로 내림",
+  "verify": "Test-Path Doc/vm_multi_project/p12/GATE_PASS 반영 전 False → (다) 0이면 True. REPORT 'GATE 판정' 절 시각이 09:11 보다 뒤",
+  "sig": "pn gate 판정과 gate 파일 작성 report gate 판정 절 갱신",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "10:06:28 VMO 자동(게이트 통과 조건): 승인",
+  "10:07:48 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1006",
+  "10:07:51 VMO: 반영 시작",
+  "10:10:24 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 1개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209092212_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

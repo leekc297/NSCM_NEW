@@ -2,7 +2,9 @@ import { type FlexGrid } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { useEffect, useRef } from 'react';
 
-// import { apiClient } from '@foundation/apis'; // AFTER_SAVE 호출 비활성과 함께 주석 (mutateDetail.onSuccess 참고)
+// AFTER_SAVE 호출은 비활성(mutateDetail.onSuccess 참고). apiClient 는 상단 저장 전 중복 검사 조회에 쓴다.
+import { apiClient } from '@foundation/apis';
+import { BUTTON_TYPE } from '@foundation/constants';
 import _ from '@foundation/lodash';
 import type { HotkeyConfig, PageProps } from '@foundation/models';
 import { useQueryClient } from '@foundation/query-client';
@@ -31,8 +33,10 @@ import {
   EMPTY_LOOKUP_MASTER_ROW,
   findDuplicateDetailRow,
   findDuplicateMasterRow,
+  hasMasterKeyWrite,
   pickSaveTarget,
   toDetailSaveRow,
+  toMasterKeySet,
 } from './lookup.utils';
 import { useLookupStore } from './useLookupStore';
 
@@ -182,9 +186,12 @@ export const Lookup = ({ tabId, title }: PageProps<MENU_ID>) => {
   };
 
   // 삭제 — 신규행은 그리드에서 빼고, 기존행은 D 표시 후 저장 때 삭제한다(다시 누르면 D 해제).
-  //   AS-IS SCM0003 DeleteButton(L261~268) 과 같다. 2026-09-14 신규행 전용으로 막았던 것을
-  //   2026-11-25 요청으로 되돌림. 저장 SP 는 CRUD_TYPE 'D' 를 DELETE 로 처리한다.
+  //   AS-IS SCM0003 DeleteButton(L261~268) 과 같다. 저장 SP 는 CRUD_TYPE 'D' 를 DELETE 로 처리한다.
+  //   이력: 2026-09-14 신규행 전용 → 2026-11-25 기존행 D 삭제 허용 → 2026-12-03 오전 다시 신규행 전용
+  //   → 2026-12-03 반영 결정으로 기존행 D 삭제 허용.
   //   주의: 상단(Lookup Type) 삭제는 P_SYS0010_SAVE_LOOKUP_MASTER 가 그 타입의 하단 값까지 함께 지운다.
+  //   같은 저장에서 D 로 지운 키를 다시 추가하면 중복 검사가 막는다(lookup.utils 의 find*Duplicate* 주석) —
+  //   삭제를 먼저 저장한 뒤 추가한다.
   const onDelete = () => {
     if (activeGrid === 'sub') {
       if (!detailGridRef.current) return;
@@ -195,22 +202,61 @@ export const Lookup = ({ tabId, title }: PageProps<MENU_ID>) => {
     GridAction.removeRow(masterGridRef.current);
   };
 
+  // 저장 전 키 중복 알림. 서버는 키 중복도 "Sql Error" 로만 돌려주므로 저장 전에 화면에서 거른다.
   const alertDuplicate = () => {
-    void setAlert({ type: 'alert', content: t('MSG00060', '_동일한 {0}이(가) 존재합니다.') });
+    void setAlert({ type: 'alert', content: t('MSG00060', '_중복된 키가 존재합니다.') });
   };
 
-  const saveMaster = (rows: ResponseData<MENU_ID, SHEETS.LOOKUP_MASTER, RESPONSE_SET.SAVE>[]) => {
-    if (findDuplicateMasterRow(rows)) return alertDuplicate();
+  /**
+   * 상단 저장 전 중복 검사용 DB 전체 Lookup Type 키.
+   *   상단 그리드는 검색 조건으로 거른 목록이라 화면에 없는 기존 Lookup Type 이 있을 수 있다.
+   *   그래서 조회 SP 를 조건 없이(빈 값 = 전체) 한 번 더 불러 비교한다. 실패하면 null.
+   */
+  const fetchAllMasterKeys = async (): Promise<Set<string> | null> => {
+    try {
+      const res = await apiClient.callProc<MENU_ID, SHEETS.LOOKUP_MASTER>(
+        MENU_ID,
+        SHEETS.LOOKUP_MASTER,
+        BUTTON_TYPE.SEARCH,
+        { lookupType: '', lookupGroup: '', validYn: '' }
+      );
+      if (res.code !== '0') {
+        void setAlert({ type: 'alert', content: res.message ?? t('', '_데이터 조회 실패.') });
+        return null;
+      }
+      return toMasterKeySet(res.result?.o_rc ?? []);
+    } catch {
+      // 요청 실패 알림은 공통 인터셉터가 띄운다 — 여기서는 저장만 멈춘다.
+      return null;
+    }
+  };
+
+  const saveMaster = async (
+    gridRows: ResponseData<MENU_ID, SHEETS.LOOKUP_MASTER, RESPONSE_SET.SAVE>[],
+    rows: ResponseData<MENU_ID, SHEETS.LOOKUP_MASTER, RESPONSE_SET.SAVE>[]
+  ) => {
+    // 키가 새로 생기는 행(신규, 이름 변경)이 있을 때만 DB 전체 목록을 조회한다.
+    if (hasMasterKeyWrite(rows)) {
+      const dbKeys = await fetchAllMasterKeys();
+      if (!dbKeys) return;
+      if (findDuplicateMasterRow(gridRows, dbKeys)) return alertDuplicate();
+    }
     // 상단은 UPDATE 키(LOOKUP_TYPE_KEY)를 조회 SP 가 LOOKUP_TYPE AS LOOKUP_TYPE_KEY 로 함께
     // 내려준다. 그래서 응답 행을 그대로 보내면 개명한 행도 원래 이름으로 대상을 찾는다 —
     // 하단(SEGMENT1_KEY~5)과 달리 화면이 키를 만들지 않는다.
     saveWithValidation(rows, masterStaticColumns, mutateMaster);
   };
 
-  const saveDetail = (rows: ResponseData<MENU_ID, SHEETS.LOOKUP_DETAIL, RESPONSE_SET.SAVE>[]) => {
-    if (findDuplicateDetailRow(rows)) return alertDuplicate();
-    // 세그먼트를 수정한 행도 원래 값으로 대상을 찾도록 SEGMENT1_KEY~5 를 함께 싣는다.
+  const saveDetail = (
+    gridRows: ResponseData<MENU_ID, SHEETS.LOOKUP_DETAIL, RESPONSE_SET.SAVE>[],
+    rows: ResponseData<MENU_ID, SHEETS.LOOKUP_DETAIL, RESPONSE_SET.SAVE>[]
+  ) => {
     const originalValues = detailEditTrackerRef.current?.getOriginalValues();
+    // 변경 행끼리가 아니라 그리드 전체 행(= 그 Lookup Type 의 DB 행 전부)과 비교한다.
+    if (findDuplicateDetailRow(gridRows, row => originalValues?.get(row))) {
+      return alertDuplicate();
+    }
+    // 세그먼트를 수정한 행도 원래 값으로 대상을 찾도록 SEGMENT1_KEY~5 를 함께 싣는다.
     saveWithValidation(
       rows.map(row => toDetailSaveRow(row, originalValues?.get(row))),
       detailStaticColumns,
@@ -235,15 +281,20 @@ export const Lookup = ({ tabId, title }: PageProps<MENU_ID>) => {
    * 주의: Insert/Delete 는 선택 행에 작용하므로 종전대로 activeGrid 를 따른다. 저장만 다르다.
    */
   const onSave = () => {
-    const masterRows = masterData?.o_rc?.filter(item => item.CRUD_TYPE) ?? [];
-    const detailRows = detailData?.o_rc?.filter(item => item.CRUD_TYPE) ?? [];
+    const masterGridRows = masterData?.o_rc ?? [];
+    const detailGridRows = detailData?.o_rc ?? [];
+    const masterRows = masterGridRows.filter(item => item.CRUD_TYPE);
+    const detailRows = detailGridRows.filter(item => item.CRUD_TYPE);
 
     const { target, otherHasChanges } = pickSaveTarget(
       masterRows.length,
       detailRows.length,
       activeGrid
     );
-    const run = () => (target === 'sub' ? saveDetail(detailRows) : saveMaster(masterRows));
+    const run = () =>
+      target === 'sub'
+        ? saveDetail(detailGridRows, detailRows)
+        : void saveMaster(masterGridRows, masterRows);
 
     if (!otherHasChanges) return run();
 

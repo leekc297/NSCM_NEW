@@ -1,0 +1,31 @@
+{
+  "id": "20261209091555_INC",
+  "at": "2026-12-09T09:15:55+09:00",
+  "ms": 1796775355162,
+  "source": "incident",
+  "status": "pending",
+  "sig": "vmo 감지기 오판을 고치는 개선안은 재취합 보류 focuspark 에서 빼기",
+  "title": "VMO 감지기 오판을 고치는 개선안은 재취합 보류(focusPark)에서 빼기",
+  "evidence": "20261204191839_INC 가 12-04 부터 '보완 프로젝트로 재취합' 으로 보류됨. 그동안 같은 U37 오판이 20261205160346_INC, 20261209_083506_R12_ALL 사건으로 다시 올라와 Claude 진단이 2번 더 돌았음",
+  "targets": [
+    "tools/VibeManager/orch-batch.js 재취합 보류(focusPark) 판정 함수(함수 위치 미확인)"
+  ],
+  "before_after": "변경 전: 새 대기 안이 대상과 상관없이 보류됨. 변경 후: 대상이 orch-usercheck.js 감지기뿐이고 사건 원인이 오판인 안은 보류하지 않고 반영 줄에 올림",
+  "verify": "같은 서명(S13|U37|card) 사건 수: 반영 전 미측정. 기대값 = 오판 고침 반영 뒤 같은 서명 사건 0건",
+  "rollback": "보류 예외 조건 줄 제거",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_083506_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 09:18:19",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801959499485,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "20261209071023_INC",
+  "at": "2026-12-09T07:10:23+09:00",
+  "ms": 1796767823063,
+  "source": "incident",
+  "status": "pending",
+  "sig": "role 작업이 tools/vibemanager 코드를 고치면 반영 게이트와 설치 폴더 복사로 넘김 이번 orch roles.js 설치본 맞춤",
+  "title": "Role 작업이 tools/VibeManager 코드를 고치면 반영 게이트와 설치 폴더 복사로 넘김, 이번 orch-roles.js 설치본 맞춤",
+  "evidence": "tools/VibeManager/orch-roles.js:238 outside 계산, :241-242 기록만 함. .vibe/orch/roles/consultant/tasks.json RT20261209_030450_consultant_15 outside=[tools/VibeManager/orch-roles.js]. 사건 20261209_033056_R12_ALL 크기 54938 대 54285",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_orch_roles.js"
+  ],
+  "before_after": "전: Role 작업이 tools/VibeManager/*.js 를 고치면 작업 로그에 '범위 밖 수정'만 남고 설치본은 옛 코드로 돌며 S3 사건이 남. 후: work() 끝에서 outside 가운데 tools/VibeManager, tools/Harness, tools/E2E, tools/Docs 코드 파일이 있으면 자가진단 개선안 반영과 같은 게이트(구문 검사, test/run_all.js, 정의 정합)를 부르고, 통과하면 설치 폴더로 복사하고 CHANGELOG 절을 씀. 실패하면 Role 백업(.bak_*)으로 되돌리고 작업을 fail 로 바꿈. 이번 건은 반영 때 같은 게이트를 거쳐 orch-roles.js 를 설치 폴더로 복사함. 게이트 함수 이름은 미확인이라 orch-selfcheck.js 에서 찾아 씀",
+  "verify": "1) node tools/VibeManager/test/run_all.js 통과. 2) t_orch_roles.js 에 outside=[tools/VibeManager/x.js] 표본을 넣어 게이트 호출과 실패 때 되돌림 확인. 3) VM 자가진단 S3 에서 orch-roles.js 차이 0건. 지금 값 = 차이 1건(653바이트), 기대값 = 0건",
+  "rollback": "orch-roles.js 를 반영 전 백업으로 되돌리고 설치 폴더에 같은 파일을 복사함",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "Role 작업 경로가 VM 코드를 게이트 없이 바꾼 사례 1건(RT20261209_030450_consultant_15). 12-03 S3 2건은 원인 대조를 안 해서 재발 묶음으로 세지 않음",
+  "incident": "20261209_033056_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-roles.js",
+        "fn": "work"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "R12|S3 설치본 차이, 저장소 변경이 Role 작업 outside 에 있음"
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:11:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801951898089,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

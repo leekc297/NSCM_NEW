@@ -1,0 +1,58 @@
+{
+  "key": "의약품",
+  "label": "의약품",
+  "trace_unit": "batch",
+  "process_type": "process",
+  "inspections": [
+    {
+      "id": "ASSAY",
+      "name": "함량 시험",
+      "min_grade": "M"
+    },
+    {
+      "id": "PURITY",
+      "name": "순도 시험",
+      "min_grade": "M"
+    },
+    {
+      "id": "DISSOL",
+      "name": "용출 시험",
+      "min_grade": "L"
+    },
+    {
+      "id": "STERILE",
+      "name": "무균 시험",
+      "min_grade": "L"
+    }
+  ],
+  "regulations": [
+    {
+      "code": "GMP",
+      "min_grade": "E",
+      "items": [
+        "제조 기록서",
+        "시험 기록서",
+        "전자서명과 변경 이력",
+        "일탈 관리 기록"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "LOT",
+      "attr_id": "MFG_DATE",
+      "attr_name": "제조 일자",
+      "attr_type": "date",
+      "min_grade": "M"
+    },
+    {
+      "entity_id": "LOT",
+      "attr_id": "EXP_DATE",
+      "attr_name": "사용 기한",
+      "attr_type": "date",
+      "min_grade": "M"
+    }
+  ],
+  "row_status": "초안",
+  "note": "제조 번호(배치) 단위 추적. 검사 확정은 전자서명"
+}

@@ -1,8 +1,8 @@
 {
- "at": "2026-12-07 10:08:08",
+ "at": "2026-12-09 10:25:38",
  "days": 3,
  "totals": {
-  "D1": 2,
+  "D1": 1,
   "D4": 1,
   "D7": 2
  },
@@ -53,145 +53,93 @@
    ]
   },
   {
-   "key": "D1|CHANGELOG",
-   "kind": "D1",
-   "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 2,
-   "screens": [],
-   "refs": [
-    "tools/VibeManager/CHANGELOG.md:60",
-    "tools/VibeManager/CHANGELOG.md:68"
-   ],
-   "samples": [
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:60",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 영역 표 프로젝트 종류 열과 요구 원장 영역 3행, 영역 고르기 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:68",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 업무 작업 화면에 AS-IS 없음 항목 해당없음 표시 (2026-12-0] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    }
-   ]
-  },
-  {
    "key": "D4|selftest",
    "kind": "D4",
    "what": "자가 시험 없는 검증 도구(최근 바뀜)",
-   "count": 13,
+   "count": 3,
    "screens": [],
    "refs": [
-    "tools/Harness/verify/coverage.py",
-    "tools/Harness/verify/doc_proof.py",
-    "tools/Harness/verify/facts_append_tables.py",
-    "tools/Harness/verify/facts_cellclear.py",
-    "tools/Harness/verify/facts_combovalues.py",
-    "tools/Harness/verify/facts_prereq.py",
     "tools/Harness/verify/judge.py",
-    "tools/Harness/verify/make_ui_test_sheet.py",
     "tools/Harness/verify/make_verify_docs.py",
-    "tools/Harness/verify/pattern_coverage.py"
+    "tools/Harness/verify/verify_if_stale.py"
    ],
    "samples": [
     {
-     "ref": "tools/Harness/verify/coverage.py",
-     "text": "tools/Harness/verify/coverage.py 161줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/judge.py",
+     "text": "tools/Harness/verify/judge.py 4230줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/doc_proof.py",
-     "text": "tools/Harness/verify/doc_proof.py 227줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/make_verify_docs.py",
+     "text": "tools/Harness/verify/make_verify_docs.py 1328줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/facts_append_tables.py",
-     "text": "tools/Harness/verify/facts_append_tables.py 107줄 · --selftest 없음"
-    },
-    {
-     "ref": "tools/Harness/verify/facts_cellclear.py",
-     "text": "tools/Harness/verify/facts_cellclear.py 104줄 · --selftest 없음"
-    },
-    {
-     "ref": "tools/Harness/verify/facts_combovalues.py",
-     "text": "tools/Harness/verify/facts_combovalues.py 104줄 · --selftest 없음"
-    },
-    {
-     "ref": "tools/Harness/verify/facts_prereq.py",
-     "text": "tools/Harness/verify/facts_prereq.py 126줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/verify_if_stale.py",
+     "text": "tools/Harness/verify/verify_if_stale.py 180줄 · --selftest 없음"
     }
    ]
   },
   {
-   "key": "D7|session:c7d620b8",
+   "key": "D7|session:13282a52",
    "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 c7d620b8 ",
-   "count": 7,
+   "what": "사람 세션 미확인·남은 일 13282a52 VM 기능개선3",
+   "count": 5,
    "screens": [],
    "refs": [
-    "세션 c7d620b8 2026-12-04 15:02",
-    "세션 c7d620b8 2026-12-04 15:07",
-    "세션 c7d620b8 2026-12-04 15:11",
-    "세션 c7d620b8 2026-12-04 15:17",
-    "세션 c7d620b8 2026-12-04 15:19",
-    "세션 c7d620b8 2026-12-04 15:26"
+    "세션 13282a52 2026-12-08 23:29",
+    "세션 13282a52 2026-12-08 23:45",
+    "세션 13282a52 2026-12-08 23:49"
    ],
    "samples": [
     {
-     "ref": "세션 c7d620b8 2026-12-04 15:02",
-     "text": "VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
+     "ref": "세션 13282a52 2026-12-08 23:29",
+     "text": "VS Code 실제 창은 다시 로드한 뒤 봐야 해서 미확인입니다."
     },
     {
-     "ref": "세션 c7d620b8 2026-12-04 15:07",
-     "text": "수정본은 15:07에 설치 폴더로 복사했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
+     "ref": "세션 13282a52 2026-12-08 23:29",
+     "text": "원인은 SCP0005 해시 불일치이고 미확인입니다."
     },
     {
-     "ref": "세션 c7d620b8 2026-12-04 15:11",
-     "text": "순위를 매기는 쿼리는 사내 DB(ZIOUI1)에서 오류 없이 돌았고, 클라우드 회신으로는 아직 확인하지 못했습니다(미확인)."
+     "ref": "세션 13282a52 2026-12-08 23:45",
+     "text": "수정 주체는 미확인입니다."
     },
     {
-     "ref": "세션 c7d620b8 2026-12-04 15:11",
-     "text": "회신 정리 엑셀에서 [L2-0]이 별도 시트로 나오는지는 실제 회신 파일로 보지 않았습니다(미확인)."
+     "ref": "세션 13282a52 2026-12-08 23:49",
+     "text": "시험 파일까지 화면으로 잡는 게 의도인지는 미확인입니다."
     },
     {
-     "ref": "세션 c7d620b8 2026-12-04 15:17",
-     "text": "시험은 통과했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
-    },
-    {
-     "ref": "세션 c7d620b8 2026-12-04 15:19",
-     "text": "시험은 통과했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
+     "ref": "세션 13282a52 2026-12-08 23:49",
+     "text": "23:25 CHANGELOG 의 '도메인 팩 공용 검사기' 작업과 이어지는 것으로 보는데, 같은 작업인지는 미확인입니다."
     }
    ]
   },
   {
-   "key": "D7|session:d352ef74",
+   "key": "D7|session:0af975be",
    "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 d352ef74 마지막 세션 프롬프트와 작업 내용",
-   "count": 4,
+   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
+   "count": 3,
    "screens": [],
    "refs": [
-    "세션 d352ef74 2026-12-04 14:05",
-    "세션 d352ef74 2026-12-04 14:25",
-    "세션 d352ef74 2026-12-04 14:32",
-    "세션 d352ef74 2026-12-04 15:08"
+    "세션 0af975be 2026-12-07 18:18",
+    "세션 0af975be 2026-12-07 18:27",
+    "세션 0af975be 2026-12-07 18:38"
    ],
    "samples": [
     {
-     "ref": "세션 d352ef74 2026-12-04 14:05",
-     "text": "VM 코드가 아니어서 다시 로드 시점과의 관계는 미확인입니다."
+     "ref": "세션 0af975be 2026-12-07 18:18",
+     "text": "VS Code 쪽에 그런 명령이 있는지는 미확인입니다."
     },
     {
-     "ref": "세션 d352ef74 2026-12-04 14:25",
-     "text": "아직 미확인인 VMA, VMU 작업 목록 세로 배열"
+     "ref": "세션 0af975be 2026-12-07 18:27",
+     "text": "보내지 말고 닫아 주세요.\"가 채워졌는지는 제가 볼 수 없어 미확인입니다."
     },
     {
-     "ref": "세션 d352ef74 2026-12-04 14:32",
-     "text": "앞서 요청하신 VMA, VMU 작업 목록 세로 배열은 아직 실제 화면에서 보지 못했습니다(미확인)."
-    },
-    {
-     "ref": "세션 d352ef74 2026-12-04 15:08",
-     "text": "VS Code 창을 다시 로드해야 적용되고, 실제 VS Code 탭에서는 아직 보지 못했습니다(미확인)."
+     "ref": "세션 0af975be 2026-12-07 18:38",
+     "text": "새 대화가 안 뜬 원인은 아직 미확인입니다."
     }
    ]
   }
  ],
- "cluster_count": 5,
+ "cluster_count": 4,
  "ignored": {
   "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
@@ -271,5 +219,5 @@
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "88ab86a2812e43f3fa240e8aa3db23df6afc3ee5"
+ "fingerprint": "b482d9edd3433decf58f894154eeedb4c17077f7"
 }

@@ -115,6 +115,8 @@ chk('VMU HTML: Log 탭 단추, Revision 하위 탭 보임(종전)', /data-t="log
   chk('화면 ID 메뉴 = 일반 창으로 넘김', /if \(wb\.free && item && item\.needsId\) \{\s*const nw = open\(api, \{\}\)/.test(src));
   chk('열기: 같은 종류 창만 재사용', /\[lastWB, \.\.\.panels\]\.find\(w => w && w\.panel && panels\.has\(w\) && !!w\.free === free\)/.test(src));
   chk('프롬프트 처리 = VMA 첫 프롬프트 이름, 새 세션 = 자동 이름 지움, free:rename', /if \(wb\.free\) freeTitleStart\(wb, p, ptxt\);/.test(src) && /case 'newSession':.*if \(wb\.free && wb\.freeTitleBy !== 'user'\) freeTitleClear\(wb\)/.test(src) && /case 'free:rename': \{ if \(!wb\.free\) break;/.test(src));
+  chk('새 세션 단추 = 지우기 먼저(화면 대화·로그·복원 기록 비움) 뒤 newSession', /\$\('newS'\)\.onclick=\(\)=>\{if\(\$\('clear'\)\.onclick\)\$\('clear'\)\.onclick\(\);vscode\.postMessage\(\{type:'newSession'\}\);\};/.test(src)); // 2026-12-08
+  chk('긴 대화 넘겨주기, 긴 대화 지우기 = 창을 새 세션으로 바꿀 때 화면도 비움(clearView)', src.includes("else if(m.type==='clearView'){if($('clear').onclick)$('clear').onclick();}") && (src.match(/w\.post\(\{ type: 'clearView' \}\); w\.claudeSession = null;/g) || []).length === 2); // 2026-12-08
   chk('BATCH JOB 요청 = orch-batch.request(확인 창 뒤)', /case 'free:batch':[\s\S]{0,900}showInformationMessage\([\s\S]{0,300}\{ modal: true \}, '등록'[\s\S]{0,200}bt\.request\(\{ text, confirm: a !== '등록' \}\)/.test(src));
   const ext = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'); const pk = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
   { // 2026-12-03 20:0x 사용자 지시: 메뉴 순서 VMO, VMW, VMU, VMA(사이드바 제목줄, 트리 Overview & Reports)

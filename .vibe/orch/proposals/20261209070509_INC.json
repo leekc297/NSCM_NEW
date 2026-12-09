@@ -1,0 +1,45 @@
+{
+  "id": "20261209070509_INC",
+  "at": "2026-12-09T07:05:09+09:00",
+  "ms": 1796767509359,
+  "source": "incident",
+  "status": "pending",
+  "sig": "pulse 진단 기록 pulse_diag.json 쓰기의 일시 잠금 실패를 오류 기록에서 뺌",
+  "title": "PULSE 진단 기록(pulse_diag.json) 쓰기의 일시 잠금 실패를 오류 기록에서 뺌",
+  "evidence": "tools/VibeManager/workbench.js:4852 writeFileSync 실패 시 catch 가 orch-errlog.note('workbench','jvDiag',ex) 로 기록함. .vibe/orch/vm_errors.jsonl jvDiag 31건 모두 code UNKNOWN(12-08 16:21:22 ~ 12-09 06:32:34). 같은 파일은 2초마다 다시 써지며 07:02 쓰기는 성공함. orch-orbit.js:393 에 회전 원인이 이미 확인돼 있어 이 파일은 진단 보조 기록임",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_jvdiag_write.js"
+  ],
+  "before_after": "전: 2초 간격 쓰기에서 한 번이라도 열기가 실패하면 vm_errors.jsonl 에 1줄을 남기고 VM 자가진단 S5 사건이 생김. 후: code 가 UNKNOWN, EBUSY, EPERM, EACCES 이면 그 표본 1개를 건너뛰고 연속 실패 횟수(wb._jvDiagFail)만 셈. 5번 연속 실패할 때만 orch-errlog.note 로 기록함. 성공하면 횟수를 0으로 되돌림. 다른 code 는 지금처럼 바로 기록함. 쓰기와 바뀔 때 pulse_diag.jsonl 추가는 그대로 둠",
+  "verify": "node --check tools/VibeManager/workbench.js 통과. 새 test/t_jvdiag_write.js 에서 쓰기 함수를 UNKNOWN 예외로 바꿔 1~4번 실패하면 기록 0건, 5번째 실패에 1건, 성공 뒤 횟수가 0이 되는지 확인. node tools/VibeManager/test/run_all.js 통과. 지금 값 = vm_errors.jsonl jvDiag 31건. 반영 뒤 24시간 동안 기대값 = 새 jvDiag UNKNOWN 0건, 그 기간 S5 jvDiag 사건 0건",
+  "rollback": "workbench.js 를 VMO 백업(.bak)으로 되돌리고 test/t_jvdiag_write.js 를 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "서명 1개 결함임. 지난 사건 20261209_040202 는 고치지 않고 'S5 항목에서 사라짐'으로 닫힘. 그 뒤 05:06 ~ 06:32 에 7건이 다시 쌓여 재발함. 원인을 고친 이력은 없어 L3 조건(고친 뒤 재발 2건 이상)에 해당하지 않음",
+  "incident": "20261209_053507_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [],
+    "events": [
+      {
+        "type": "vm_errors.jsonl",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:11:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801951898089,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -29,6 +29,7 @@ import {
   META_PROGRAM_ID,
   MSG,
   SHEETS,
+  TITLESET_COLUMN_TYPE,
 } from '../sales-plan-01.constants';
 import type {
   CalendarInfo,
@@ -1333,6 +1334,12 @@ export const SalesPlan01Grid = ({
       sheetName={SHEETS.MAIN}
       // 읽기전용 자동 잠금을 Sales Plan 시트 SAVE 권한으로 판정(메뉴 단위면 titleSet SAVE 와 섞임)
       saveAuth={{ sheetName: SHEETS.MAIN }}
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+      columnWidthAutoSave={{
+        menuId: META_PROGRAM_ID,
+        columnType: TITLESET_COLUMN_TYPE,
+        divisionId: division,
+      }}
       itemsSource={rows as unknown as WijmoRowItem[]}
       autoGenerateColumns={false}
       // allowSorting prop 은 넘기지 않는다 - grid.allowSorting 이 truthy 면 wijmo

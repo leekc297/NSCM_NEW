@@ -1,0 +1,81 @@
+{
+ "proposal": {
+  "id": "20261208235230_SELF",
+  "title": "SCM 팩 pack.json, modules.csv(검증 기대값을 이 두 파일 오류로 한정)",
+  "evidence": "결정 D15 첫 팩 MES, SCM. 3.9.5 281줄 'SCM(NSCM 업무 지식에서 회사 고유 값을 뺀 것)'. 실패 안 20261208230507_SELF 검증 v1: 반영 전 오류 11 → 반영 뒤 75, 75건 모두 항목 11(20261208230508_SELF), 항목 12(20261208230509_SELF) 대상 파일 없음 때문. domain_check.js:116 'pack.json 없음', :120-126 pack.json 형식, :76/:83/:84 modules.csv 열·값 검사, :128-131 required_files, :155 entities 참조, :158 ui_patterns 참조 (반영 실패한 20261208230507_SELF 를 고친 안 · 원인 검증 기대값 'domain_check.js scm 반영 뒤 통과'는 이 안의 대상 2개(pack.json, modules.csv)만으로는 닿을 수 없음. domain_check.js:128-131 은 계약 required_files 전체(entities.csv, processes.md, rules/, ui_patterns/, needs.json, bundles.json, industry/, glossary.csv, seed/)가 없으면 '필수 파일 없음' 오류를 냄. :155 는 modules.csv entities 가 entities.csv 에 없으면 오류를, :158 은 modules.csv pattern 의 ui_patterns/<패턴>.json 이 없으면 오류를 냄. 이 파일들은 같은 묶음 항목 11(20261208230508_SELF, status pending)과 항목 12(20261208230509_SELF, status pending)의 대상임. 반영 세션 측정(2026-12-08 14:47Z)은 오류 11 → 75이고, 75건은 필수 파일 없음 9, entities.csv 에 엔터티 없음 47, ui_patterns 파일 없음 19로 모두 항)",
+  "targets": [
+   "tools/packs/domain/scm/pack.json",
+   "tools/packs/domain/scm/modules.csv"
+  ],
+  "before_after": "없음 → pack.json(name domain-scm, axis domain, provides domainPack, required_files, selftest selftest.js)과 modules.csv 생성. modules.csv 는 BOM 포함이고 기준정보(MST) 6, 수요 계획(DP) 4, 공급 계획(SP) 3, 생산 계획(PP) 3, 재고(INV) 3, 화면 19개를 담음. include_S~E 는 필수, 선택, 제외로 씀. entities 는 항목 11 이 맞출 엔터티 키 16개(ITEM, ITEM_SITE, SITE, CUSTOMER, BOM, LEAD_TIME, PLAN_CALENDAR, DEMAND_PLAN, PLAN_VERSION, SALES_ACTUAL, SUPPLY_PLAN, PLAN_SCENARIO, PRODUCTION_PLAN, CAPACITY, INVENTORY, SAFETY_STOCK)만 씀. pattern 은 항목 12 가 맞출 6개(master_detail, query_grid, calendar, plan_edit, dashboard, gantt)만 씀. entities.csv, ui_patterns/ 등 항목 11, 12 대상 파일은 만들지 않음",
+  "verify": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm 출력에서 아래 오류 건수를 셈. (1) 'pack.json 없음' 반영 전 1 → 반영 뒤 기대 0. (2) pack.json 형식 오류('axis', 'domain-<업무 분야 키> 형식 아님', 'domainPack 없음') 반영 전 0(pack.json 없음으로 검사 안 함) → 반영 뒤 기대 0. (3) 'modules.csv 필수 열 없음', 'modules.csv:<줄> 필수 값 빈칸', '값 ... 목록 밖' 반영 전 0(파일 없음) → 반영 뒤 기대 0. (4) '필수 파일 없음 modules.csv' 반영 전 1 → 반영 뒤 기대 0. 전체 오류 건수와 exit 코드는 항목 11, 12 반영 전까지 통과하지 않으므로 기대값에 넣지 않음. 반영 전 값은 2026-12-08 14:47Z 반영 세션 측정값(오류 11, 'pack.json 없음' 1, '필수 파일 없음' 10)이고, 이번 진단에서는 명령 실행 승인이 없어 다시 재지 못함. node tools/packs/domain/_lib/domain_check.js --selftest 출력의 'INFO 저장소 도메인 팩' 반영 전 1개(mes) → 반영 뒤 기대 2개(mes, scm)",
+  "sig": "scm 팩 pack.json modules.csv rn",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm · 'pack.json 없음' 반영 전 1 → 반영 뒤 0"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "같은 명령 · pack.json 형식 오류(axis, domain-<키> 형식, domainPack 없음) 반영 전 0 → 반영 뒤 0. 이름 domain-scm 인식"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "같은 명령 · modules.csv 필수 열 없음, 필수 값 빈칸, 값 목록 밖 반영 전 0 → 반영 뒤 0(화면 19행, 모듈 5)"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "같은 명령 · '필수 파일 없음 modules.csv' 반영 전 1 → 반영 뒤 0. --selftest 'INFO 저장소 도메인 팩' 반영 전 0개(없음) → 반영 뒤 1개(scm), ALL PASS 20/0. 개선안의 반영 전 1개(mes)는 mes/pack.json 이 없어(같은 묶음 MES 안이 pack.json 을 미룸) 실제 0개였음. 이 안이 더하는 +1(scm)은 기대와 같음"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/domain/scm/pack.json",
+   "tools/packs/domain/scm/modules.csv"
+  ],
+  "verify_result": "2026-12-08T15:08Z UTC. domain_check.js tools/packs/domain/scm: 반영 전 오류 11('pack.json 없음' 1, '필수 파일 없음' 10) → 반영 뒤 오류 75(필수 파일 없음 9, entities.csv 에 없는 엔터티 47, ui_patterns 파일 없음 19, 모두 항목 11, 12 대상), exit 1 은 그대로임. 이 안의 대상 오류(v1~v4) 0. 경고 1 '업무 분야 키 scm 가 business_needs.json businesses 에 없음'. --selftest 반영 전후 ALL PASS 20/0, INFO 0개 → 1개(scm)",
+  "note": "modules.csv 는 UTF-8 BOM 이고 화면 19개(MST 6, DP 4, SP 3, PP 3, INV 3)임. 엔터티 키 16개, 패턴 6개만 쓰고 16개 엔터티를 모두 1번 이상 써서 항목 11 반영 뒤 고아 엔터티가 생기지 않게 함. process_step 은 processes.md(항목 11)와 어긋나지 않게 빈칸으로 둠. followups: [{\"title\":\"SCM 팩 selftest.js 생성\",\"evidence\":\"pack.json selftest 'selftest.js' 를 지정했으나 파일 없음. selftest_all.js:97 'selftest 파일 없음' 오류\",\"targets\":[\"tools/packs/domain/scm/selftest.js\"],\"before_after\":\"없음 → domain_check.checkDomainPack(팩 폴더) 를 불러 오류 0 이면 exit 0 인 selftest.js\",\"verify\":\"node tools/packs/selftest_all.js --only domain-scm 의 'selftest 파일 없음' 반영 전 미측정 → 반영 뒤 0\",\"rollback\":\"selftest.js 삭제\",\"impact\":\"fix\"},{\"title\":\"business_needs.json 에 업무 분야 키 scm 추가 여부\",\"evidence\":\"domain_check.js:123 경고 '업무 분야 키 scm 가 business_needs.json businesses 에 없음'\",\"targets\":[\"tools/catalog/business_needs.json\"],\"before_after\":\"businesses 에 scm 없음 → 키 scm 추가 또는 팩 이름을 기존 키로 맞춤\",\"verify\":\"domain_check.js tools/packs/domain/scm 경고 1 → 0\",\"rollback\":\"추가한 항목 삭제\",\"impact\":\"fix\"}]"
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6704, FAIL 6), 정의 정합 통과, 시험 다시 실행 1개 파일 66.9초(다시 실패 1)",
+  "newBad": [
+   "S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드"
+  ]
+ },
+ "history": [
+  "00:14:55 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "00:14:55 VMO: 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드 · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 0개 · 1건씩 다시(실패로 세지 않음)",
+  "00:17:10 VMO 자동(게이트 통과 조건): 승인",
+  "00:18:42 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0017",
+  "00:18:46 VMO: 반영 시작",
+  "00:18:47 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T15:14:55.030Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "00:22:01 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 66.9초 · 다시 실패 1건",
+  "00:22:04 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 실행 안 함 오류 selftest 파일 없음 selftest.js / 도메인 검사 필수 파일 없음 entities.csv / 도메인 검사 필수 파일 없음 processes.md / 도메인 검사 필수 파일 없음 ui_patterns/ / 도메인 검사 필수 파일 없음 industry/ / FAIL R1 팩 14/15(NSCM 7, 새 팩 8) · 기대 NSCM 7팩 · 종료 코드 · 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6704, FAIL 6), 정의 정합 통과, 시험 다시 실행 1개 파일 66.9초(다시 실패 1) · 대상 파일 2개 복원"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261208230507_SELF",
+ "heldFollowups": [],
+ "followups": [
+  {
+   "id": "20261208235232_SELF",
+   "title": "SCM 팩 selftest.js 없음",
+   "before_after": "없음 → domain_check.js 의 checkDomainPack 을 이 폴더에 돌려 오류 0이면 exit 0",
+   "verify": "node tools/packs/selftest_all.js --only domain-scm: 반영 전 미측정 → 반영 뒤 'selftest 파일 없음' 0건",
+   "targets": [
+    "tools/packs/domain/scm/selftest.js (신규)"
+   ]
+  }
+ ]
+}

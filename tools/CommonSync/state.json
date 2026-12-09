@@ -1,8 +1,8 @@
 {
- "baseline": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
- "baselineInfo": "1b0e34c7f 2026-12-01 17:55 eunjoo_hwang fix(MessageModal): Message Popup 검색 입력에 allowHangul 추가",
- "applied": "2026-12-02T09:10:25",
- "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261202\\README.md",
+ "baseline": "390b405f4d842c86097a8b21806cfd9415ace9f8",
+ "baselineInfo": "390b405f4 2026-12-07 16:51 youngeynParkk feat(DMF0084): AI Model조정 팝업 조회·저장 SP 연동 + 예측 정확도 꺾은선 연결",
+ "applied": "2026-12-08T16:23:50",
+ "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261208\\README.md",
  "baselineBeApplied": "2026-11-12T10:30:49",
  "reportBe": "_artifacts\\_backup\\NSCMBE_PRE_COMMON_20261112\\README.md",
  "baselineBe": "3e1e0a081018e7121c5e7c323c3785532097f201",
@@ -140,6 +140,12 @@
    "from": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
    "applied": "2026-12-02T09:10:25",
    "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261202\\README.md"
+  },
+  {
+   "baseline": "390b405f4d842c86097a8b21806cfd9415ace9f8",
+   "from": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
+   "applied": "2026-12-08T16:23:50",
+   "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261208\\README.md"
   }
  ]
 }

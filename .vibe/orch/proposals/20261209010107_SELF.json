@@ -1,0 +1,30 @@
+{
+  "id": "20261209010107_SELF",
+  "at": "2026-12-09T01:01:07+09:00",
+  "ms": 1796745667928,
+  "source": "self",
+  "status": "pending",
+  "sig": "domain_check.js rules/ .csv 형식 검사 추가",
+  "title": "domain_check.js rules/*.csv 형식 검사 추가",
+  "evidence": "domain_check.js:213-220 이 rules/*.json 만 읽음. MES, SCM 팩 rules 는 csv 라 entity_id 참조가 검사되지 않음",
+  "targets": [
+    "tools/packs/domain/_lib/domain_check.js",
+    "tools/packs/domainpack_v1.json"
+  ],
+  "before_after": "rules/*.json 만 검사 → rules/*.csv entity_id 도 entities.csv 와 대조",
+  "verify": "node tools/packs/domain/_lib/domain_check.js --selftest 에 csv 실패 표본 추가 뒤 ALL PASS. 지금 csv 규칙 검사 건수 0 → MES 2개, SCM 3개 파일 검사",
+  "rollback": "백업 파일로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230508_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

@@ -175,9 +175,10 @@ gap-resolve iter-1(2026-09-23) 재검증 결과. 각 항목 뒤 분류는 R3 사
     - **AS-IS 실측(roslyn)**: SCP0111 그리드 셀은 FPText/평문이고 `SCM0002_ItembyDivisionPopup` 은 **조회영역
       버튼(BtnNickName/BtnItemId/BtnCellItem)에만** 붙는다(그리드 셀클릭은 LINE_ID 콤보 세팅뿐). 즉 AS-IS 는
       그리드에서 타이핑이었다 — TO-BE 는 관례에 맞춰 팝업으로 **의도적 개선**(사용자 결정).
-    - **구현(IntegrationPsiGrid)**: `INSERT_POPUP_COLS={ITEM_ID,NICK_NAME}` 를 admin 신규행에서 인라인 편집 차단
-      (applyEditGate) + 셀 더블클릭 → `MaterialByDivisionModal` → 선택결과(itemId=Model, nickName)를 그 행에
+    - **구현(IntegrationPsiGrid)**: `INSERT_POPUP_COLS={ITEM_ID,NICK_NAME}` 는 admin 신규행에서 키인 허용(AS-IS
+      타이핑 등가 복원, 사용자 지시 2026-12-04 — 종전 인라인 차단 폐기) + 셀 더블클릭(인라인 편집기 취소) → `MaterialByDivisionModal` → 선택결과(itemId=Model, nickName)를 그 행에
       채우고 refreshRow(operation-lt applyItemSelect 선례와 동형). 저장은 baseCell 이 행에서 직접 읽어 반영.
+      팝업 가능 셀(admin 신규행의 두 컬럼)에는 표준 `wj-cell-popup` 아이콘을 표시(formatHandler, 사용자 지시 2026-12-04).
     - **범위 밖(후속)**: Cell Model(CELL_ITEM_ID)·Cell Model Nick Name·Cell CF 는 이 Model 팝업 반환에 없다
       (반환계약=itemId/itemName/itemClassName/nickName). 코드성 컬럼(Operation/Company/Plant/ValuationType/
       Incoterms/Measure)의 셀 콤보화도 각 콤보 원천 DB 실측 확정 후 2단계.

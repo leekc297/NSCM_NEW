@@ -1,0 +1,27 @@
+{
+  "id": "20261209103411_SELF",
+  "at": "2026-12-09T10:34:11+09:00",
+  "ms": 1796780051960,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 n engine_selfcheck.py inventory_check.py",
+  "title": "리허설 게이트 2(engine_selfcheck.py, inventory_check.py)",
+  "evidence": "플랜 4.3 :446",
+  "targets": [
+    "Doc/vm_multi_project/p9/gate2_selfcheck.txt (신규)"
+  ],
+  "before_after": "없음 → 두 도구 종료 코드와 검사 10종 건수",
+  "verify": "종료 코드 0, 이동 전 대비 새 건수 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+}

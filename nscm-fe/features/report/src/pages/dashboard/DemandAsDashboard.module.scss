@@ -14,7 +14,7 @@ $muted: #8a94a6;
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.9fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
   gap: 8px;
   padding: 10px 12px;
   box-sizing: border-box;
@@ -290,6 +290,10 @@ $accent-indigo: #3949ab;
     background: #fff;
   }
 }
+// 차트 제품 다중선택(CustomDropdown) 폭.
+.chartToolMulti {
+  width: 160px;
+}
 
 // ----- 제품별 현황 / Excess FlexGrid 호스트 -----
 .gridHost {
@@ -367,12 +371,6 @@ $accent-indigo: #3949ab;
 .dotOrange { background: #f0a21b; }
 .dotRed { background: #e53935; }
 
-.moreLink {
-  font-size: $font-size-sm;
-  color: #5b6478;
-  cursor: default;
-}
-
 // ----- 리스크 Heat Map -----
 .heatLegend {
   display: flex;
@@ -384,14 +382,36 @@ $accent-indigo: #3949ab;
   i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 }
 
+// 패널 본문을 확정 높이로 채우는 스크롤 컨테이너 — 내용이 넘치면 세로 스크롤.
+.scrollFill {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+}
+
 .heatTable {
   width: 100%;
-  height: 100%; // 행이 적어도 패널 높이를 꽉 채운다(행이 균등 분배되어 아래 여백 제거).
-  border-collapse: collapse;
+  height: 100%; // 행이 적어도 패널 높이를 꽉 채운다(행이 많으면 scrollFill 안에서 스크롤).
+  // 주의: collapse 면 테두리가 셀이 아닌 테이블 소유라 sticky 헤더 위 테두리가 같이 스크롤되며
+  //   헤더 위로 틈이 생기고 본문 행이 비친다. separate + 셀별 테두리(우·하, 첫 행 상단, 첫 열 좌측)로 그린다.
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: $font-size-sm;
 
+  // 스크롤해도 헤더가 보이도록 고정.
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-top: 1px solid $border;
+  }
+  th:first-child, td:first-child {
+    border-left: 1px solid $border;
+  }
+
   th, td {
-    border: 1px solid $border;
+    border-right: 1px solid $border;
+    border-bottom: 1px solid $border;
     text-align: center;
     // 전역 reset 이 td 에 vertical-align:baseline 을 걸어, height:100% 로 늘어난 키 큰 행에서
     //   제품명이 세로 중앙에 오지 않는다. middle 로 되돌려 세로 중앙 정렬.
@@ -434,7 +454,7 @@ $accent-indigo: #3949ab;
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 1.6fr 0.5fr; // 예상 폐기 위험 금액 박스 폭 추가 축소(약 -50px)
+  grid-template-columns: 1.6fr 0.38fr; // 예상 폐기 위험 금액 박스 폭 추가 축소(그리드 폭 확보)
   grid-template-rows: minmax(0, 1fr);
   gap: 10px;
   min-height: 0;
@@ -450,9 +470,9 @@ $accent-indigo: #3949ab;
   background: #fdf1f1;
   border: 1px solid #f6d6d6;
   border-radius: 8px;
-  padding: 10px;
+  padding: 10px 6px;
 
-  .riskBoxLabel { font-size: $font-size-sm; color: #b4524f; line-height: 1.4; }
+  .riskBoxLabel { font-size: $font-size-sm; color: #b4524f; line-height: 1.4; word-break: keep-all; }
   .riskBoxValue { font-size: $font-size-2xl; font-weight: 800; color: #d32f2f; }
   .riskBoxUnit { font-size: $font-size-sm; color: #b4524f; }
 }
@@ -483,16 +503,27 @@ $accent-indigo: #3949ab;
   .mapeAvgValue { font-size: $font-size-2xl; font-weight: 800; color: #1565c0; }
 }
 
+// MAPE 꺾은선 칸 — chartHost(absolute inset:0)의 기준 박스. grid 셀 높이를 그대로 채운다.
+.mapeChartCell {
+  position: relative;
+  min-width: 0;
+}
+
 // MAPE 가로 막대(HTML) — 제품별 1행. 컨테이너 높이에 맞춰 flex 로 균등 분배.
 .mapeBars {
+  height: 100%;
+  min-width: 0;
+  overflow-y: auto; // 막대가 많으면 세로 스크롤
+}
+.mapeBarsInner {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 12px;
-  height: 100%;
-  min-width: 0;
+  min-height: 100%;
   padding-right: 6px;
+  box-sizing: border-box;
 
   // x 시작선(막대 0 지점 = 라벨 46px + gap 8px) 옅은 회색 세로 축선.
   &::before {
@@ -539,11 +570,13 @@ $accent-indigo: #3949ab;
 
 // ----- Forecast Logic & Info -----
 .logicWrap {
+  // panelBody 높이 불확정 회피 — absolute inset:0 으로 확정 높이를 잡아야 자식 스크롤이 동작한다.
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   gap: 12px;
-  height: 100%;
-  min-height: 0;
 }
 .logicList {
   margin: 0;
@@ -551,7 +584,10 @@ $accent-indigo: #3949ab;
   padding-left: 2px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  // safe: 넘칠 때 위쪽이 잘리지 않고 스크롤로 내려가게 한다.
+  justify-content: safe center;
+  min-height: 0;
+  overflow-y: auto;
   gap: 6px;
   list-style: none;
 
@@ -578,8 +614,11 @@ $accent-indigo: #3949ab;
   flex-direction: column;
   border: 1px solid $border;
   border-radius: 6px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto; // 행이 많으면 세로 스크롤
   align-self: center;
+  max-height: 100%;
+  box-sizing: border-box;
 
   .infoRow {
     display: grid;

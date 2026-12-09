@@ -202,12 +202,22 @@ body.jv #jvBand{overflow-x:auto;scrollbar-width:none}body.jv #jvBand::-webkit-sc
 .jvb[data-c=warn] i u{background:var(--warn,#d29922)}.jvb[data-c=bad] i u{background:var(--bad,#f85149)}.jvb[data-c=na] b{color:var(--mut,var(--vscode-descriptionForeground))}
 .jvb[data-c=warn] b{color:var(--warn,#d29922)}.jvb[data-c=bad] b{color:var(--bad,#f85149)}
 #jvBand .sp{flex:1}
-/* 2026-12-02 사용자 지시: 부하 띠 = 상단 VMO 글자와 Normal 단추 사이, 투명(뒤 배경 보임) */
-body.jv .top #jvBand{flex:1 1 auto;min-width:0;height:24px;padding:0 6px;gap:12px;border:none;background:transparent;z-index:auto}
-body.jv .top #jvBand .sp{flex:0 0 4px}
-/* 2026-12-02 사용자 지시: 부하 항목은 상단 오른쪽(Normal 단추 왼쪽)에 붙임. 넘치면 앞쪽부터 가로 스크롤 */
-body.jv .top #jvBand>.jvb:first-child{margin-left:auto}
-body.jv .top>.sp{display:none}
+/* 2026-12-08 사용자 지시 'pulse 모드에서 부하를 왼쪽 가운데 투명하게 세로로': 부하 띠 = 화면 왼쪽 세로 가운데 고정(왼쪽 위 jvDockRun, 왼쪽 아래 jvDockBj 사이), 배경, 테두리 없음. 항목은 위에서 아래로 한 줄씩. 종전(12-02) = 상단 VMO 글자와 Normal 단추 사이 가로. 12-08 위치 변경 = 지금 실행 중 칸이 보이면 그 아래, 없으면 왼쪽 맨 위(bandPlace) */
+/* 2026-12-08 같은 날 사용자 지시 '글자 1/2, 가로 1줄을 만들고 그 가로줄에 5개의 항목이 scroll, 글자 더 흐릿하게, 가로 1줄은 3d 눌림으로 투명하게 보드': 보드 = 항목 1개 높이(16px)의 가로 한 줄 창.
+   항목 5개(CPU, 여유 메모리, TCP, AI 주간, 실행 중)는 그 창 안에서 위아래로 넘어감(3초마다 다음 항목, 마우스를 올리면 멈춤, 휠로도 넘김, 항목 단위 맞춤).
+   글자 = 이름 11px → 5.5px, 값 12px → 6px, 막대 54x5 → 27x2.5px. 글자 불투명도 .5(마우스를 올리면 .85). 보드 = 3D 눌림(안쪽 그림자, 아래 밝은 테두리) + 반투명 유리(흐림) */
+/* 2026-12-08 같은 날 사용자 지시 '글자 크기를 지금보다 50% 크게, 3D 눌림 윤곽이 너무 잘 보임, 은은하게': 글자 5.5px → 8.25px, 6px → 9px. 눌림 = 테두리 .16 → .06, 안쪽 그림자 0 2px 4px .32 → 0 1px 3px .12, 밝은 선 .10/.08 → .05/.03 */
+body.jv #jvBand.jvl{position:fixed;left:12px;top:var(--jvTop,48px);transform:scale(var(--jvBs,1));transform-origin:0 0;flex-direction:column;align-items:stretch;width:auto;min-width:150px;height:16px;padding:0 8px;gap:0;
+  border:1px solid rgba(0,0,0,.06);border-bottom-color:rgba(255,255,255,.08);border-radius:6px;background:linear-gradient(180deg,rgba(0,0,0,.025),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(6px) saturate(1.1);backdrop-filter:blur(6px) saturate(1.1);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.12),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.03);overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;z-index:70}
+body.jv #jvBand.jvl::-webkit-scrollbar{display:none}
+body.jv #jvBand.jvl .sp{display:none}
+body.jv #jvBand.jvl .jvb{height:16px;flex:none;gap:4px;scroll-snap-align:start;opacity:.5;transition:opacity .2s}
+body.jv #jvBand.jvl:hover .jvb{opacity:.85}
+body.jv #jvBand.jvl .jvb s{font-size:8.25px;min-width:45px}
+body.jv #jvBand.jvl .jvb b{font-size:9px;font-weight:500;min-width:45px;text-align:right}
+body.jv #jvBand.jvl .jvb i{width:27px;height:2.5px}
+#jvBand .jvdup{display:none!important}body.jv #jvBand.jvl .jvdup{display:flex!important}body.jv #jvBand.jvl.jvanim{scroll-snap-type:none}
 /* 2026-12-03 사용자 지시: 상세 보기 방식 라디오(오른쪽 칸 / ZOOM). ZOOM = 고른 객체 안으로 확대해 들어가고, 안의 영역을 누르면 한 단계 더 확대, ZOOM OUT 으로 한 단계씩 나옴 */
 #jvView{display:none}
 body.jv .top #jvView{display:inline-flex;flex:none;align-items:center;gap:2px;padding:2px;border-radius:999px;border:1px solid var(--gxb,rgba(128,128,128,.35));font-size:11px;margin:0 4px}
@@ -604,6 +614,24 @@ function client() {
 
   // 부하 띠. aLoad(d) 가 부름. 기준 = 상황판 부하 고리와 같음
   function bar(lbl, val, pct, c, tip, id) { return '<span class="jvb"' + (id ? ' data-k="' + id + '"' : '') + ' data-c="' + c + '" title="' + esc(tip || '') + '"><s>' + lbl + '</s><b>' + val + '</b>' + (pct == null ? '' : '<i><u style="width:' + Math.max(0, Math.min(100, pct)).toFixed(0) + '%"></u></i>') + '</span>'; }
+  // 2026-12-08 사용자 지시 '가로 1줄에 5개 항목이 scroll': PULSE 부하 보드(jvl) = 한 줄 창 안에서 3초마다 다음 항목(마우스를 올리면 멈춤). 휠로 넘긴 자리는 bIdx 로 따라감. 값을 다시 그려도 보던 항목 유지
+  let bIdx = 0, bHover = false, bScrollT = 0;
+  band.addEventListener('mouseenter', function () { bHover = true; });
+  band.addEventListener('mouseleave', function () { bHover = false; });
+  function bandH() { const e = band.querySelector('.jvb'); return (e && e.offsetHeight) || band.clientHeight; } // 항목 높이(보드 안쪽 높이는 테두리만큼 작음)
+  // 2026-12-08 사용자 지시 '부하현황을 자연스럽게 위로 스크롤': 항상 위로만 흐름. 끝에 첫 항목 사본(.jvdup)을 두고, 사본까지 올라가면 보이지 않게 처음 자리(0)로 돌림(종전 = 마지막 다음 처음으로 거꾸로 뛰어내림).
+  //   이동 = 0.7초 부드러운 가속·감속(ease-in-out), 이동 중에는 항목 맞춤(scroll-snap)을 꺼서 끊기지 않게 함
+  let bAnim = 0;
+  function bandReal() { return band.querySelectorAll('.jvb:not(.jvdup)').length; }
+  function bandWrap() { const n = bandReal(), h = bandH(); if (n && h && bIdx >= n) { band.scrollTop = 0; bIdx = 0; } }
+  band.addEventListener('scroll', function () { if (bAnim) return; clearTimeout(bScrollT); bScrollT = setTimeout(function () { const h = bandH(); if (h) bIdx = Math.round(band.scrollTop / h); bandWrap(); }, 150); });
+  function bandGlide(to) {
+    const from = band.scrollTop, d = to - from, t0 = performance.now(), dur = 700; cancelAnimationFrame(bAnim); band.classList.add('jvanim');
+    const ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    (function f(now) { const x = Math.min(1, (now - t0) / dur); band.scrollTop = from + d * ease(x); if (x < 1) bAnim = requestAnimationFrame(f); else { bAnim = 0; band.classList.remove('jvanim'); bandWrap(); } })(t0);
+  }
+  function bandStep() { if (!on || !band.classList.contains('jvl') || bHover || document.visibilityState === 'hidden') return false; const n = bandReal(), h = bandH(); if (!n || !h) return false; bIdx = Math.min(bIdx, n - 1) + 1; bandGlide(bIdx * h); return true; }
+  setInterval(bandStep, 3000);
   window.jvLoad = function (L) {
     L = L || {}; const na = KO ? '미측정' : 'n/a';
     const cpuC = L.cpu == null ? 'na' : L.cpu >= 80 ? 'bad' : L.cpu >= 65 ? 'warn' : '';
@@ -615,6 +643,8 @@ function client() {
       + bar('TCP', L.tcp == null ? na : L.tcp.toLocaleString(), L.tcp == null ? null : 100 * L.tcp / 16000, tcpC, KO ? '경고 12,000 · 중단 14,000' : 'warn 12,000 · stop 14,000')
       + bar(KO ? 'AI 주간' : 'AI weekly', w ? w.pct + '%' : na, w ? w.pct : null, w ? w.cls : 'na', w ? w.title : '')
       + '<span class="sp"></span>' + bar(KO ? '실행 중' : 'Running', String(r) + (KO ? '건' : ''), null, r ? '' : 'na', '', 'run');
+    const c0 = band.querySelector('.jvb'); if (c0) { const cp = c0.cloneNode(true); cp.classList.add('jvdup'); cp.setAttribute('aria-hidden', 'true'); band.appendChild(cp); } // 위로 이어 흐르기용 첫 항목 사본
+    if (band.classList.contains('jvl') && !bAnim) band.scrollTop = Math.min(bIdx, bandReal() - 1) * bandH();
   };
 
   // 조작
@@ -677,7 +707,7 @@ function client() {
     const hot = O.map(function (o) { return { o: o, s: stat(o) }; }).filter(function (x) { return x.s.t && (x.s.l === 'bad' || x.s.l === 'warn'); });
     return hot.length ? hot.map(function (x) { return nameOf(x.o) + ' ' + x.s.t; }).join(', ') : (KO ? '확인할 항목 없음' : 'Nothing to check');
   }
-  function loadText() { const t = String(band.innerText || '').replace(/\s+/g, ' ').trim(); return t || (KO ? '부하 값 없음' : 'No load data'); }
+  function loadText() { const t = [...band.querySelectorAll('.jvb:not(.jvdup)')].map(function (e) { return e.textContent; }).join(' ').replace(/\s+/g, ' ').trim(); /* 2026-12-08 사본(.jvdup) 빼고 읽음 */ return t || (KO ? '부하 값 없음' : 'No load data'); }
   function runCmd(text, spoken) {
     const c = jvParse(text); let reply = '';
     if (c.act === 'pick') { const i = O.findIndex(function (o) { return o.k === c.k; }); if (i >= 0) { if (view === 'zoom') zOpen(i); else pick(i); const s = stat(O[i]); reply = nameOf(O[i]) + (s.t ? ', ' + s.t : ''); } }
@@ -719,6 +749,12 @@ function client() {
   //   BATCH JOB = 아래(힌트 줄 위)에 붙임, 보이는 높이 = 화면 높이 30% 이하(내용이 적으면 내용만큼), 막대 없이 자동 스크롤(bjAuto)
   //   지금 실행 중이 길어 닿으면 BATCH JOB 을 6px 띄워 줄임
   let distT = 0; const DOCK_GAP = 6, BJ_PCT = 0.30;
+  // 2026-12-08 사용자 지시 '부하내역을 지금 실행 중이 있으면 그 밑으로, 없으면 왼쪽 맨 위': 부하 보드(jvl) top = 실행 중 칸 아래 끝 + 간격, 칸이 없으면 --jvTop. 돌려주는 값 = 보드 아래 끝(보드가 없으면 0, BATCH JOB 칸 높이 계산용)
+  function bandPlace(T, run) {
+    if (!band.classList.contains('jvl') || getComputedStyle(band).display === 'none') { band.style.top = ''; return 0; }
+    const top = run ? Math.round(run.getBoundingClientRect().bottom + DOCK_GAP) : Math.round(T); band.style.top = top + 'px';
+    return top + band.getBoundingClientRect().height;
+  }
   function dockScale() {
     const W = window.innerWidth, H = window.innerHeight; const narrow = W <= 760;
     // 2026-12-03 사용자 지시: 두 칸은 화면 왼쪽에 두고 은하가 움직이면(휠 확대·축소) 은하 왼쪽 끝까지만 차지하게 배율을 맞춤. 기본 배율 0.8, 0.55~1.2
@@ -728,14 +764,16 @@ function client() {
     const sc = Math.max(0.55, Math.min(1.2, 0.8 * dist, gRoom / 440));
     const T = parseFloat(getComputedStyle(document.body).getPropertyValue('--jvTop')) || 48; const B = H - JV_BOT;
     const vw = Math.min(440 * sc, narrow ? W - 24 : W * 0.4);
-    const run = $('jvDockRun'), bj = $('jvDockBj'); if (!run || !bj) return;
+    // 2026-12-08 사용자 지시 '부하내역의 전체 사이즈와 폰트는 스크롤 시 확대/축소 시 동기화': 부하 보드(jvl) 배율 = 고정 칸 배율 / 기본 0.8(기본 크기 1, 0.69~1.5). 글자, 막대, 보드 크기가 같이 바뀜
+    band.style.setProperty('--jvBs', (sc / 0.8).toFixed(3));
+    const run = $('jvDockRun'), bj = $('jvDockBj'); if (!run || !bj) { bandPlace(T, null); return; }
     [run, bj].forEach(function (b) { b.style.transform = 'scale(' + sc.toFixed(3) + ')'; b.style.width = (vw / sc).toFixed(0) + 'px'; b.dataset.sc = sc.toFixed(2); });
     const vis = function (b) { return getComputedStyle(b).display !== 'none'; };
     const rOn = vis(run), bOn = vis(bj);
     const rNat = rOn ? run.scrollHeight * sc : 0, bNat = bOn ? bj.scrollHeight * sc : 0;
     const rVis = rOn ? rNat : 0;
     run.style.maxHeight = 'none';
-    const room = B - (rOn ? T + rVis + DOCK_GAP : T);
+    const bTop = bandPlace(T, rOn ? run : null); const room = B - (bTop ? bTop + DOCK_GAP : (rOn ? T + rVis + DOCK_GAP : T));
     bj.style.top = 'auto'; bj.style.bottom = JV_BOT + 'px';
     bj.style.maxHeight = (Math.max(40, Math.min(bNat, H * BJ_PCT, room)) / sc).toFixed(0) + 'px';
   }
@@ -791,7 +829,8 @@ function client() {
   function undockAll() { if (dockRO) dockRO.disconnect(); docked.splice(0).forEach(function (m) { if (m.mark.parentNode) { m.mark.parentNode.insertBefore(m.el, m.mark); m.mark.parentNode.removeChild(m.mark); } }); }
 
   const bandMark = document.createComment('jv:band'); band.parentNode.insertBefore(bandMark, band);
-  function bandTop(v) { const h1 = document.querySelector('.top h1'); if (v && h1) h1.parentNode.insertBefore(band, h1.nextSibling); else if (!v && bandMark.parentNode) bandMark.parentNode.insertBefore(band, bandMark); const vw = $('jvView'); if (vw && band.parentNode) band.parentNode.insertBefore(vw, band.nextSibling); } // 2026-12-03 보기 방식 라디오 = 부하 띠 바로 옆
+  // 2026-12-08 사용자 지시: PULSE 모드 부하 띠 = 원래 자리에 두고 왼쪽 가운데 세로 고정(class jvl). 보기 방식 라디오(jvView) = 상단 오른쪽(Normal 단추 왼쪽, 빈칸 .sp 뒤). 일반 모드 = 둘 다 원래 자리
+  function bandTop(v) { if (bandMark.parentNode && band.previousSibling !== bandMark) bandMark.parentNode.insertBefore(band, bandMark.nextSibling); band.classList.toggle('jvl', !!v); const vw = $('jvView'); const sp = document.querySelector('.top>.sp'); if (!vw) return; if (v && sp) sp.parentNode.insertBefore(vw, sp.nextSibling); else if (band.parentNode) band.parentNode.insertBefore(vw, band.nextSibling); }
   // 2026-12-08 사용자 'pulse 모드에서 음성인식 아이콘을 왼쪽 VMO 오른쪽으로': PULSE 모드 = 음성 단추를 제목(VMO) 바로 뒤, 부하 띠 앞에 둠. 일반 모드 = 원래 자리(Pulse 단추 옆, 숨김)
   const micEl = $('jvMic'), micMark = document.createComment('jv:mic'); if (micEl && micEl.parentNode) micEl.parentNode.insertBefore(micMark, micEl);
   function micTop(v) { const h1 = document.querySelector('.top h1'); if (!micEl) return; if (v && h1) h1.parentNode.insertBefore(micEl, h1.nextSibling); else if (!v && micMark.parentNode) micMark.parentNode.insertBefore(micEl, micMark.nextSibling); }

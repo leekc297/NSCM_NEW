@@ -1,0 +1,41 @@
+{
+  "id": "20261209044517_INC",
+  "at": "2026-12-09T04:45:17+09:00",
+  "ms": 1796759117928,
+  "source": "incident",
+  "status": "pending",
+  "sig": "t_ai_gate.js vmu vma 상한 검사 시험의 고정 n자 범위를 askclaudecore 시작 copiloteligible 줄 범위로 바꿈",
+  "title": "t_ai_gate.js ② VMU, VMA 상한 검사 시험의 고정 3000자 범위를 askClaudeCore 시작 ~ copilotEligible 줄 범위로 바꿈",
+  "evidence": "test/t_ai_gate.js:53 slice(start, start + 3000). workbench.js askClaudeCore 안 copilotEligible 3144자. CHANGELOG.md:516 1500→3000 확대 뒤 재발",
+  "targets": [
+    "tools/VibeManager/test/t_ai_gate.js"
+  ],
+  "before_after": "전: const ac = wb.slice(s0, s0 + 3000). 후: const s0 = wb.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'); const s1 = s0 >= 0 ? wb.indexOf('this.copilotEligible(hmeta)', s0) : -1; const ac = s1 > s0 ? wb.slice(s0, s1 + 'this.copilotEligible(hmeta)'.length) : ''; chk 조건(gate > 0, gate < copilot 위치, limited: true)은 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_ai_gate.js. 지금 PASS 32 FAIL 1, 반영 뒤 기대 PASS 33 FAIL 0. 반증: workbench.js 사본에서 ai-gate.check 줄을 copilotEligible 뒤로 옮기면 ② 가 FAIL 인지 확인. node tools/VibeManager/test/run_all.js 에서 t_ai_gate 통과",
+  "rollback": "t_ai_gate.js 53행을 slice(s0, s0 + 3000) 으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(고정 글자 수 범위) 재발 2건: CHANGELOG.md:516 1500→3000 확대, 2026-12-08 workbench.js 변경 뒤 3000 초과(20261208_230544_R12_ALL). 글자 수를 또 늘리는 안은 같은 결함 재발",
+  "incident": "20261208_230544_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [],
+    "events": [],
+    "unparsed": [
+      "S2|t_ai_gate.js FAIL ② VMU, VMA 대화"
+    ]
+  },
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

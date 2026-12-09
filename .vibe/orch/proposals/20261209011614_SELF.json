@@ -1,0 +1,35 @@
+{
+  "id": "20261209011614_SELF",
+  "at": "2026-12-09T01:16:14+09:00",
+  "ms": 1796746574568,
+  "source": "self",
+  "status": "pending",
+  "sig": "마법사가 제안 엔진 needsfor 에 등급 운영 형태 모듈을 넘김",
+  "title": "마법사가 제안 엔진 needsFor 에 등급, 운영 형태, 모듈을 넘김",
+  "evidence": "tools/VibeManager/vm-wizard-panel.js:280 tp.needsFor(st.input.domain) 가 opts 없이 불러 종전 상수만 씀. 같은 묶음 안 '마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음' 이 이 파일을 고치는 중이라 이번 안에서 손대지 않음",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "needsFor(domain) → needsFor(domain, { scale: st.input.scale, tenancy: st.input.tenancy, modules: 고른 모듈 })",
+  "verify": "node tools/VibeManager/test/t_wizard_panel.js. 지금 값 = 마법사 MES 필요 기능 5개(상수, 등급 무관), 반영 뒤 기대 = MES 등급 S 3개, L 12개. 반영 전 마법사 실측은 미측정",
+  "rollback": "vm-wizard-panel.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230514_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

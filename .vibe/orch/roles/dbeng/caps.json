@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "topic": "batch-duration-rank",
+   "name": "배치 회차 소요 순위표 생성기",
+   "files": [
+    "tools/Role/dbeng/batch_duration_rank.py",
+    "C:/Users/LG/AppData/Local/Temp/mkfx_dbeng.py",
+    "tools/Role/dbeng/test_batch_duration_rank.py",
+    "tools/Role/dbeng/batch_duration_rank_fixture_20261204_1545.json",
+    "tools/Role/dbeng/skills/role-dbeng-batch-duration-rank/SKILL.md",
+    ".claude/skills/role-dbeng-batch-duration-rank/SKILL.md"
+   ],
+   "task": "RT20261209_030203_dbeng_3",
+   "at": "2026-12-09 03:18:36",
+   "use": "tools/Role/dbeng/batch_duration_rank.py 작성, 1545 고정 입력으로 진행순서_20261204.md 1~13위 9칸 13/13 일치, 규칙 시험 9건 PASS, doc_style 위반 0. 실행: python tools/Role/dbeng/batch_duration_rank.py --json <고정 입력> 또는 --runs/--end-desc/--summary/--targets --domain --date --name, 시험: python tools/Role/dbeng/test_batch_durati"
+  },
+  {
+   "topic": "batch-chain",
+   "name": "배치 진입 SP 의 호출 선후 관계 추출기",
+   "files": [
+    "tools/Role/dbeng/batch_chain.py",
+    "tools/Role/dbeng/batch_chain_fixture_nested.sql",
+    "tools/Role/dbeng/batch_chain_fixture_if.sql",
+    "tools/Role/dbeng/test_batch_chain.py",
+    "C:/Users/LG/AppData/Local/Temp/bc/patch_render.py",
+    "C:/Users/LG/AppData/Local/Temp/bc/try_render.py",
+    "tools/Role/dbeng/skills/role-dbeng-batch-chain/SKILL.md",
+    ".claude/skills/role-dbeng-batch-chain/SKILL.md"
+   ],
+   "task": "RT20261209_070333_dbeng_45",
+   "at": "2026-12-09 07:22:25",
+   "use": "tools/Role/dbeng/batch_chain.py 로 PR_SCP_ENG_CONTROL 호출 순서 1,058행(md, csv)을 만들었고 원문 'PR_SCP_|PKG_SCP' 호출 줄 25 = 추출기 25 일치, 시험 36건 FAIL 0. 쓰는 법: python tools/Role/dbeng/batch_chain.py <진입SP|PKG|PKG.PROC> [--src-dir 폴더] [--depth 8] [--log-sp PR_SCM_SYS_LOG_BATCH,PR_SCP_SYS_LOG_BATCH] [--with-log], 시험 "
+  }
+ ]
+}

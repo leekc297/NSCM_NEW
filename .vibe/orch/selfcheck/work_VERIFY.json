@@ -1,8 +1,8 @@
 {
- "at": "2026-12-07 10:08:18",
- "fingerprint": "84ba0f252873c060285f02d8749b622c6f5a0ff6",
+ "at": "2026-12-09 10:12:03",
+ "fingerprint": "4ec2618ceace22af1155483b1804f26f43205b59",
  "totals": {
-  "T6": 85
+  "T6": 88
  },
  "clusters": [
   {
@@ -115,6 +115,20 @@
    ],
    "samples": [
     "argv tools/Docs/md2xlsx.py:32, 쓰기 tools/Docs/md2xlsx.py:124"
+   ]
+  },
+  {
+   "key": "T6|tools/Docs/uat_guide/annotate.py|argv",
+   "kind": "T6",
+   "what": "옵션 이름 검사 없음: tools/Docs/uat_guide/annotate.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "count": 1,
+   "screens": [],
+   "area": "DOCS_TOOL",
+   "refs": [
+    "tools/Docs/uat_guide/annotate.py:6"
+   ],
+   "samples": [
+    "argv tools/Docs/uat_guide/annotate.py:6, 쓰기 tools/Docs/uat_guide/annotate.py:22"
    ]
   },
   {
@@ -713,10 +727,10 @@
    "screens": [],
    "area": "CHECKER",
    "refs": [
-    "tools/Harness/verify/llm_call.py:345"
+    "tools/Harness/verify/llm_call.py:354"
    ],
    "samples": [
-    "argv tools/Harness/verify/llm_call.py:345, 쓰기 tools/Harness/verify/llm_call.py:90"
+    "argv tools/Harness/verify/llm_call.py:354, 쓰기 tools/Harness/verify/llm_call.py:90"
    ]
   },
   {
@@ -958,6 +972,20 @@
    ]
   },
   {
+   "key": "T6|tools/Harness/verify/set_ai_stop_pct.py|argv",
+   "kind": "T6",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_ai_stop_pct.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "count": 1,
+   "screens": [],
+   "area": "VERIFY",
+   "refs": [
+    "tools/Harness/verify/set_ai_stop_pct.py:132"
+   ],
+   "samples": [
+    "argv tools/Harness/verify/set_ai_stop_pct.py:132, 쓰기 tools/Harness/verify/set_ai_stop_pct.py:163"
+   ]
+  },
+  {
    "key": "T6|tools/Harness/verify/set_auto_improve_scope.py|argv",
    "kind": "T6",
    "what": "옵션 이름 검사 없음: tools/Harness/verify/set_auto_improve_scope.py 모르는 옵션을 막는 분기 없이 쓰기",
@@ -997,6 +1025,20 @@
    ],
    "samples": [
     "argv tools/Harness/verify/set_llm_review.py:70, 쓰기 tools/Harness/verify/set_llm_review.py:98"
+   ]
+  },
+  {
+   "key": "T6|tools/Harness/verify/set_role_use.py|argv",
+   "kind": "T6",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_role_use.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "count": 1,
+   "screens": [],
+   "area": "VERIFY",
+   "refs": [
+    "tools/Harness/verify/set_role_use.py:121"
+   ],
+   "samples": [
+    "argv tools/Harness/verify/set_role_use.py:121, 쓰기 tools/Harness/verify/set_role_use.py:93"
    ]
   },
   {
@@ -1196,9 +1238,8 @@
    ]
   }
  ],
- "cluster_count": 85,
+ "cluster_count": 88,
  "ignored": {
-  "다른 영역이나 저장소 밖 오류": 1,
   "자체 시험 안 돌림(DB 접속 문구 있음)": 2,
   "설계된 종료 코드 asis_live_auto.py rc=3: 미측정: 건너뜀(--mode off), 대상 아님, 환경 미비(실측 도구의 3, 5 포함)": 1,
   "설계된 종료 코드 asis_live_rows.py rc=3: 판정 안 함: AS-IS 실구동 기록 없음, AS-IS 조회 시간 초과, 조건 다름, 건수 한쪽 없음": 4

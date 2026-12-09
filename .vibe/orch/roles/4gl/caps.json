@@ -1,0 +1,17 @@
+{
+ "items": [
+  {
+   "topic": "asis-measure-fail",
+   "name": "AS-IS 실측(런처) 실패 기록 모음 도구",
+   "files": [
+    "tools/Role/4gl/asis_measure_fail.py",
+    "tools/Role/4gl/test_asis_measure_fail.py",
+    "tools/Role/4gl/skills/role-4gl-asis-measure-fail/SKILL.md",
+    ".claude/skills/role-4gl-asis-measure-fail/SKILL.md"
+   ],
+   "task": "RT20261209_073122_4gl_60",
+   "at": "2026-12-09 07:39:55",
+   "use": "asis_measure_fail.py(입력 fixlist.csv, verify_ledger.csv, Doc/verify/<ID>/*.log, .vibe/logs asis·iis 로그, Doc/asislive/_summary.csv, screen_bundle.json)로 27화면 실패 17건 수집함. 서버 미기동, IIS 미등록 앱, FoxQuery 미정의, DB 연결 각 0건, 기타 17건(100%). 따로 센 17건과 일치. 시험 전부 PASS. 쓰는 법: python tools/Role/4gl/asis_measure_fail.p"
+  }
+ ]
+}

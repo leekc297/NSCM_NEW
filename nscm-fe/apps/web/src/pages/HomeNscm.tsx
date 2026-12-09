@@ -1,8 +1,8 @@
-import { CommunicationBookmarkIcon } from '@lges/design-system/icon';
+import { CommunicationBookmarkIcon, FileAttatchIcon } from '@lges/design-system/icon';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 import type { Menu } from '@foundation/models';
-import { useClearAppData } from '@shared/hooks';
+import { useClearAppData, useTabComboQueries } from '@shared/hooks';
 import { InputField, Button } from '@shared/lges';
 import { useSessionStore } from '@shared/stores';
 
@@ -10,6 +10,7 @@ import { goSsoLogin, IS_SSO_ONLY } from '../core/ssoLogin';
 import { useMDIStore } from '../mdi/useMDIStore';
 
 import styles from './Home.module.scss';
+import { useHomeNoticeAttachmentIds } from './noticeAttachments';
 import { getNoticeTextPreview } from './noticeContent';
 import { NoticePreviewModal } from './NoticePreviewModal';
 import {
@@ -117,6 +118,30 @@ export const HomeNscm = () => {
   };
   const admins = useSystemAdmins();
 
+  // Plan X 링크 노출 조건: SCP Planner 권한 보유 + 권한 Division 에 '40' 또는 'EE'로 시작하는 Division 포함.
+  //   권한 Division 전체는 세션에 없다(session.div = 대표 div 1개뿐) → 콤보로 조회한다.
+  //   MyDivisionInEE_SCP 는 @sesUserId(세션 유저)로 권한 Division 을 돌려주며 EE 계열(EE/EE_HD/EE_UC)을 포함한다.
+  //   admin/combo 는 버튼/메뉴 권한 게이트(@AuthCheck)가 없어 Home 에서도 호출된다(SYS0014 call-proc 경로와 달리 권한 차단 없음).
+  //   mnuId='ALL' 명시 필수: Home 탭은 MenuIdContext 로 mnuId='home' 을 주입(ViewContainer)하는데, 콤보 SQL 이
+  //   `NVL(TRIM(@mnuId),'ALL')='ALL' OR (MNU_ID=@mnuId 로 그룹 좁힘)` 구조라 'home' 이면 메뉴-스코프 strict 분기를
+  //   타 권한 Division 이 0건이 된다. 'ALL' 을 넘겨 전체 권한 Division 분기를 강제한다(DB 실측: 'home'→0건, 'ALL'→전체).
+  const isScpPlanner = (session?.groups ?? []).includes('SCP Planner');
+  const [planXDivisions] = useTabComboQueries({
+    filters: [{ comboId: 'MyDivisionInEE_SCP', mnuId: 'ALL' }],
+    enabled: isScpPlanner,
+  });
+  const showPlanX =
+    isScpPlanner &&
+    (planXDivisions ?? []).some(div => div.CODE === '40' || div.CODE.startsWith('EE'));
+
+  const openPlanX = () => {
+    window.open(
+      'http://10.99.60.58:8090/login',
+      'planX',
+      'width=1280,height=860,resizable=yes,scrollbars=yes'
+    );
+  };
+
   // 목록 클릭 상세 팝업(항상 열림, 체크박스 없음). listNotices 기준 인덱스 — 이전/다음 이동용
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   // 로드 시 자동 팝업 대상(POPUP_YN='Y' + 게시기간 내 + 당일 미차단)과 현재 노출 위치
@@ -126,6 +151,8 @@ export const HomeNscm = () => {
   const today = getTodayKey();
   // 목록: 게시기간(오늘 ∈ START~END) 내 공지 전체(최신순). 많으면 패널 안에서 스크롤된다
   const listNotices = notices.filter(notice => isNoticeInPeriod(notice, today));
+  // 목록에 뜬 공지들의 첨부 유무(클립 아이콘용) — 활성·기간 내 공지만 대상이라 호출 수가 적다.
+  const attachmentNoticeIds = useHomeNoticeAttachmentIds(listNotices.map(notice => notice.NOTICE_ID));
 
   useEffect(() => {
     if (popupSeededRef.current || notices.length === 0) return;
@@ -180,9 +207,17 @@ export const HomeNscm = () => {
     <div className={styles.homeWrapper}>
       <div className={styles.topBar}>
         <span className={styles.welcome}>Hello! {session.userNm}</span>
-        {/* 운영(SSO 전용)은 Logout 버튼을 두지 않는다. /user/logout 은 NSCM 세션만 끊고
-            SSO(NLS) 세션은 남아 SSO Login 한 번에 같은 계정으로 다시 들어온다(core/ssoLogin.ts). */}
-        {!IS_SSO_ONLY && <Button onClick={() => void handleLogout()}>Logout</Button>}
+        <div className={styles.topBarActions}>
+          {/* Plan X — SCP Planner + Division 40/EE* 권한자에게만 노출. 클릭 시 외부 로그인 화면을 팝업으로 연다. */}
+          {showPlanX && (
+            <Button appearance='outlined' priority='normal' onClick={openPlanX}>
+              Plan X
+            </Button>
+          )}
+          {/* 운영(SSO 전용)은 Logout 버튼을 두지 않는다. /user/logout 은 NSCM 세션만 끊고
+              SSO(NLS) 세션은 남아 SSO Login 한 번에 같은 계정으로 다시 들어온다(core/ssoLogin.ts). */}
+          {!IS_SSO_ONLY && <Button onClick={() => void handleLogout()}>Logout</Button>}
+        </div>
       </div>
 
       {/* 게스트는 대시보드(즐겨찾기/공지/권한/관리자) 숨김 — 권한요청만 하면 되므로 */}
@@ -263,6 +298,13 @@ export const HomeNscm = () => {
                             <span className={styles.noticeBadge}>{notice.MODULE_NM}</span>
                           )}
                           <span className={styles.noticeTitle}>{notice.NOTICE_TITLE}</span>
+                          {attachmentNoticeIds.has(notice.NOTICE_ID) && (
+                            <FileAttatchIcon
+                              sx={{ fontSize: 18 }}
+                              className={styles.noticeAttachIcon}
+                              aria-label='첨부파일 있음'
+                            />
+                          )}
                         </div>
                         {/* 요약이 없어도 카드 높이가 들쭉날쭉하지 않도록 줄 자체는 항상 렌더 */}
                         <p className={styles.noticeSummary}>{summary}</p>

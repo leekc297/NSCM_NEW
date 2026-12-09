@@ -1,0 +1,146 @@
+{
+  "id": "20261208230508_SELF",
+  "at": "2026-12-08T23:05:08+09:00",
+  "ms": 1796738708994,
+  "source": "self",
+  "status": "applied",
+  "sig": "scm entities.csv processes.md rules/",
+  "title": "SCM entities.csv, processes.md, rules/",
+  "evidence": "3.9.5 구성. NSCM 분석 산출물 Doc/_analysis 는 원천 참고만",
+  "targets": [
+    "tools/packs/domain/scm/entities.csv (신규)",
+    "tools/packs/domain/scm/processes.md (신규)",
+    "tools/packs/domain/scm/rules/ (신규)"
+  ],
+  "before_after": "없음 → 엔터티, 관계, 계획 버전 상태 전이, 계산 규칙",
+  "verify": "domain_check.js 고아 엔터티 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T00:54:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T00:56:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0054"
+    },
+    {
+      "at": "2026-12-09T00:56:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 00:59:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T01:01:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 01:01:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209010106_SELF, 20261209010107_SELF"
+    },
+    {
+      "at": "2026-12-09T01:01:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 00:59 KST. 반영 전 node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm → entities 0, '필수 파일 없음 entities.csv', modules.csv entities 참조 없음 59건. 반영 뒤 checkDomainPack → counts {modules 5, screens 19, entities 16, relations 12, orphans 0}, 고아·엔터티·관계·값 목록 오류 0. 남은 오류 26건 = pack.jso · 변경 5개 파일 · 대상 목록 밖 변경 3개: tools/packs/domain/scm/rules/calculations.csv, tools/packs/domain/scm/rules/state_transitions.csv, tools/packs/domain/scm/rules/validations.csv",
+      "log": ".vibe\\logs\\2026-12-09T00-56-10_claude_orch.log",
+      "sec": 203,
+      "costUsd": 1.5234775999999999,
+      "files": [
+        "tools/packs/domain/scm/entities.csv",
+        "tools/packs/domain/scm/processes.md",
+        "tools/packs/domain/scm/rules/calculations.csv",
+        "tools/packs/domain/scm/rules/state_transitions.csv",
+        "tools/packs/domain/scm/rules/validations.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796745262409,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796745369281,
+  "aiEndMs": 1796745573722,
+  "verifyJudge": {
+    "at": "2026-12-09T00:59:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0054",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796745666118,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "domain_check.js checkDomainPack(tools/packs/domain/scm): counts entities 16, relations 12, orphans 0, 엔터티·고아 관련 오류 0. 반영 전 entities.csv 없음(entities 0, modules.csv entities 참조 없음 오류 59건)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/scm/entities.csv",
+      "tools/packs/domain/scm/processes.md",
+      "tools/packs/domain/scm/rules/state_transitions.csv",
+      "tools/packs/domain/scm/rules/calculations.csv",
+      "tools/packs/domain/scm/rules/validations.csv"
+    ],
+    "verify_result": "2026-12-09 00:59 KST. 반영 전 node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm → entities 0, '필수 파일 없음 entities.csv', modules.csv entities 참조 없음 59건. 반영 뒤 checkDomainPack → counts {modules 5, screens 19, entities 16, relations 12, orphans 0}, 고아·엔터티·관계·값 목록 오류 0. 남은 오류 26건 = pack.json 없음, ui_patterns/ industry/ glossary.csv seed/ needs.json bundles.json 없음과 pattern 파일 없음(범위 밖). 규칙 3개 파일 entity_id 누락 0, processes.md 엔터티·module_id 누락 0, CSV 4개 열 수 불일치 0, BOM 있음. doc_style.py processes.md 문장 37 위반 0",
+    "note": "rules/ 는 MES 팩 rules/*.csv 형식(state_transitions, validations)을 따랐고 calculations.csv 를 더함. domainpack_v1.json 은 rules/<키>.json 형식이라 domain_check.js 가 csv 규칙 entity_id 를 검사하지 않음. 별도 스크립트로 대조함. 다른 작업 대상 파일(attach-context.ps1, TobeFacts fe.js)은 건드리지 않음",
+    "followups": [
+      {
+        "title": "SCM 도메인 팩 pack.json 추가",
+        "evidence": "checkDomainPack(tools/packs/domain/scm) errors 'pack.json 없음'. open_proposals.md 에 tools/packs/domain/scm/pack.json 대상 안 없음(Grep 결과 0건)",
+        "targets": [
+          "tools/packs/domain/scm/pack.json (신규)"
+        ],
+        "before_after": "없음 → name domain-scm, axis domain, provides domainPack",
+        "verify": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm 의 'pack.json 없음' 오류 지금 1건 → 0건",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "domain_check.js rules/*.csv 형식 검사 추가",
+        "evidence": "domain_check.js:213-220 이 rules/*.json 만 읽음. MES, SCM 팩 rules 는 csv 라 entity_id 참조가 검사되지 않음",
+        "targets": [
+          "tools/packs/domain/_lib/domain_check.js",
+          "tools/packs/domainpack_v1.json"
+        ],
+        "before_after": "rules/*.json 만 검사 → rules/*.csv entity_id 도 entities.csv 와 대조",
+        "verify": "node tools/packs/domain/_lib/domain_check.js --selftest 에 csv 실패 표본 추가 뒤 ALL PASS. 지금 csv 규칙 검사 건수 0 → MES 2개, SCM 3개 파일 검사",
+        "rollback": "백업 파일로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230508_SELF"
+}

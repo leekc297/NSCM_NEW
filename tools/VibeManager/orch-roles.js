@@ -132,7 +132,7 @@ function skillLine(r) { let s = ''; try { const sk = mod('orch-skills'); if (sk 
 const ERD_DIR = 'Doc/VMO_ROLES/dba/erd';
 function erdNote(r) { return r.k !== 'dba' ? '' : [`ERD(DA#): 생성 자료 = python tools/Erd/erd_da.py export --conn tobe --owner SCM_MGR [--like TB_DM_%] --name <업무 영역> --out ${ERD_DIR}/<yyyymmdd> (DDL, 표 CSV, 스냅샷).`,
   `보완 점검 = python tools/Erd/erd_da.py diff --model <DA# 에서 내보낸 .sql/.csv/.xlsx> --out ${ERD_DIR}/diff. DA# 모델 파일 자리 = ${ERD_DIR}/model/. DB 에 쓰지 않음. DA# 반영은 사람이 하므로 결과에 반영할 파일과 순서를 적음.`].join('\n'); }
-function persona(r) { return [`역할: 너는 VIBEMATE VMO 의 ${r.ko}(${r.en})다. 맡는 일: ${r.duty}.`, `프로젝트: LG Energy Solution NSCM(C:\\Projects\\NSCM). AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. 규칙은 CLAUDE.md 를 따름.`, `쓰기 범위: ${r.write.join(', ')}, 역할 도구 tools/Role/${r.k}/, 역할 스킬 .claude/skills/role-${r.k}-*/. 범위 밖 파일은 고치지 않고 결과에 '범위 밖 필요'로 적음.`, modeNote(r), erdNote(r), skillLine(r)].filter(Boolean).join('\n'); }
+function persona(r) { return [`역할: 너는 VIBEMATE VMO 의 ${r.ko}(${r.en})다. 맡는 일: ${r.duty}.`, `프로젝트: LG Energy Solution NSCM(C:\\Projects\\NSCM). AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. 규칙은 CLAUDE.md 를 따름.`, `쓰기 범위: ${r.write.join(', ')}, 역할 도구 tools/Role/${r.k}/, 역할 스킬 tools/Role/${r.k}/skills/role-${r.k}-<주제>/SKILL.md(.claude/ 는 Claude Code 가 쓰기를 막으므로 직접 쓰지 않음. 작업이 끝나면 VM 이 .claude/skills/ 로 복사함). 범위 밖 파일은 고치지 않고 결과에 '범위 밖 필요'로 적음.`, modeNote(r), erdNote(r), skillLine(r)].filter(Boolean).join('\n'); }
 function classifyPrompt(r, t) {
   return [persona(r), '', `[작업 ${t.id}] ${t.title}`, t.text, '',
     '이번 실행은 읽기 전용 분류임. 파일을 고치지 않음. Read, Glob, Grep, Skill 만 씀.',
@@ -187,6 +187,17 @@ function schedule() {
   }
   return started;
 }
+/** 2026-12-08 역할 스킬 게시: tools/Role/<역할>/skills/role-<역할>-<주제> 폴더 → .claude/skills/ 복사. Claude Code acceptEdits 가 .claude/ 쓰기를 승인 대기로 막아 역할 실행이 SKILL.md 를 못 쓰던 결함 보완. 반환 = 복사한 저장소 기준 경로 */
+function publishSkills(k) {
+  const out = []; const src = path.join(P().root, 'tools', 'Role', k, 'skills'); let ds = []; try { ds = fs.readdirSync(src, { withFileTypes: true }).filter(d => d.isDirectory() && d.name.toLowerCase().startsWith(`role-${k}-`)); } catch { return out; }
+  for (const d of ds) {
+    const from = path.join(src, d.name); const to = path.join(P().root, '.claude', 'skills', d.name);
+    try { if (!fs.existsSync(path.join(from, 'SKILL.md'))) continue; fs.mkdirSync(to, { recursive: true });
+      for (const f of fs.readdirSync(from)) { const a = path.join(from, f); if (!fs.statSync(a).isFile()) continue; const b = path.join(to, f); const buf = fs.readFileSync(a); let same = false; try { same = fs.readFileSync(b).equals(buf); } catch { same = false; } if (!same) { fs.writeFileSync(b, buf); out.push(`.claude/skills/${d.name}/${f}`); } }
+    } catch (e) { errlog.note('orch-roles', 'publishSkills', e); }
+  }
+  return out;
+}
 function logAdd(t, s) { t.log = (t.log || []).concat([`${nowLocal()} ${s}`]).slice(-30); }
 async function work(r, t0) {
   const run = runnerOf(); const ag = mod('orch-agent'); if (!run) throw new Error('runClaude 없음');
@@ -223,7 +234,9 @@ async function work(r, t0) {
   let out = null; try { out = ag && ag.jsonOrRetry ? (await ag.jsonOrRetry(res, { runner: run, wave: `${wave}r` })).out : null; } catch { out = null; }
   const writes = [...new Set(((res && res.writes) || []).map(slash))]; const root = slash(P().root).toLowerCase();
   const rel = writes.map(w => { const l = w.toLowerCase(); return l.startsWith(root + '/') ? w.slice(root.length + 1) : w; });
-  const outside = rel.filter(w => !r.write.some(p => w.toLowerCase().startsWith(slash(p).toLowerCase())) && !/^\.vibe\//i.test(w) && !w.toLowerCase().startsWith(`.claude/skills/role-${k}-`) && !w.toLowerCase().startsWith(`tools/role/${k}/`)); // 역할 자체 스킬(R6), 역할 도구(기능 구현)는 범위 안
+  const own = [k].concat(t.from === 'pm' && t.parent ? ['pm'] : []); // 2026-12-08 PM 이 나눈 작업은 PM 도구, 스킬 자리도 범위 안(PM 은 나누기만 하고 직접 수행하지 않음)
+  const outside = rel.filter(w => !r.write.some(p => w.toLowerCase().startsWith(slash(p).toLowerCase())) && !/^\.vibe\//i.test(w) && !own.some(o => w.toLowerCase().startsWith(`.claude/skills/role-${o}-`) || w.toLowerCase().startsWith(`tools/role/${o}/`))); // 역할 자체 스킬(R6), 역할 도구(기능 구현)는 범위 안
+  for (const o of own) { const cp = publishSkills(o); if (cp.length) rel.push(...cp); } // 2026-12-08 역할 스킬 게시
   const ok = !!(res && res.ok) && !!(out && out.done !== false);
   t = tasks(k).find(x => x.id === t.id) || t; logAdd(t, `${ok ? '완료' : '실패'}${outside.length ? ` · 범위 밖 수정 ${outside.join(', ')}` : ''}`);
   upd(k, t.id, { status: ok ? 'done' : 'fail', endAt: nowLocal(), sec: Math.round((Date.now() - (running.get(t.id) || {}).t0) / 1000) || 0, result: String((out && out.summary) || (res && res.text) || '').slice(0, 600), changed: rel.slice(0, 40), outside, log: t.log, logFile: (res && res.log) || '' });
@@ -260,7 +273,9 @@ function syncPm() {
   const all = new Map(allTasks().map(x => [x.id, x])); const a = tasks('pm'); let ch = false;
   for (const t of a) { if (t.status !== 'split' || !Array.isArray(t.children) || !t.children.length) continue;
     const ss = t.children.map(id => (all.get(id) || {}).status || 'lost'); const left = ss.filter(s => !/^(done|fail|stop|hold|lost)$/.test(s)).length; if (left) continue;
-    const okN = ss.filter(s => s === 'done').length; t.status = okN === ss.length ? 'done' : 'fail'; t.endAt = nowLocal(); t.result = `나눈 작업 끝 ${okN}/${ss.length}${okN < ss.length ? ` · 끝나지 않음 ${ss.length - okN}건` : ''}`; ch = true; }
+    const okN = ss.filter(s => s === 'done').length; t.status = okN === ss.length ? 'done' : 'fail'; t.endAt = nowLocal(); t.result = `나눈 작업 끝 ${okN}/${ss.length}${okN < ss.length ? ` · 끝나지 않음 ${ss.length - okN}건` : ''}`; ch = true;
+    if (t.status === 'done' && t.from === 'self-cap' && /^cap:/.test(t.ref || '')) { // 2026-12-09 PM 기능 작업은 하위 작업이 만들므로 work() :243 대신 여기서 기록
+      try { const kids = t.children.map(id => all.get(id)).filter(Boolean); capAdd('pm', { topic: t.ref.split(':').slice(2).join(':'), name: String(t.title || '').replace(/^\[기능\]\s*/, ''), files: [...new Set(kids.flatMap(c => Array.isArray(c.changed) ? c.changed : []))].slice(0, 10), task: t.id, at: nowLocal(), use: kids.map(c => String(c.result || '')).filter(Boolean).join(' / ').slice(0, 300) }); } catch (e) { errlog.note('orch-roles', 'capAdd pm', e); } } }
   if (ch) { saveTasks('pm', a); changed(); } return ch;
 }
 
@@ -315,7 +330,7 @@ function capPrompt(r) {
   const have = capsOf(r.k).map(x => `- ${x.topic}: ${x.name}${x.files && x.files.length ? ` (${x.files.slice(0, 4).join(', ')})` : ''}`);
   return ['[Role 기능 점검] 맡는 일 항목마다 지금 쓸 수 있는 도구, 스크립트, 스킬, VM 기능이 있는지 Glob, Read 로 확인함(tools/, .claude/skills/, 역할 스킬 목록).',
     `이미 만든 기능(다시 넣지 않음):\n${have.join('\n') || '- 없음'}`,
-    `없거나 모자라서 맡은 일을 못 하는 항목만 capabilities 에 2건 이하로 적음. 만들 자리 = tools/Role/${r.k}/<도구> 또는 .claude/skills/role-${r.k}-<주제>/SKILL.md. text 에 만들 것, 입력과 출력, 시험 방법, 끝난 기준을 적음. 외부 스킬이 필요하면 need_skills 에 이름을 적음.`].join('\n');
+    `없거나 모자라서 맡은 일을 못 하는 항목만 capabilities 에 2건 이하로 적음. 만들 자리 = tools/Role/${r.k}/<도구> 또는 tools/Role/${r.k}/skills/role-${r.k}-<주제>/SKILL.md(VM 이 .claude/skills/ 로 복사). text 에 만들 것, 입력과 출력, 시험 방법, 끝난 기준을 적음. 외부 스킬이 필요하면 need_skills 에 이름을 적음.`].join('\n');
 }
 function scanPrompt(r, extra) {
   const open = tasks(r.k).filter(t => !/^(done|fail|stop)$/.test(t.status)).map(t => `- ${t.title}`).slice(-30);
@@ -359,7 +374,7 @@ async function scanOne(r) {
   const have = new Set(capsOf(k).map(x => x.topic)); let nc = 0;
   for (const f of (Array.isArray(out.capabilities) ? out.capabilities : []).slice(0, 2)) { // 기능 점검: 없는 기능 = 만드는 작업(from self-cap)
     if (!f || !(f.text || f.title)) continue; const topic = capTopic(f.topic || f.title); const key = `cap:${k}:${topic}`; if (have.has(topic) || l.keys[key]) continue;
-    const t = add({ role: k, title: `[기능] ${f.title || topic}`.slice(0, 100), text: `${f.text || f.title}\n\n[Role 기능 구현 ${k} · 주제 ${topic}] 쓰기 범위에 tools/Role/${k}/, .claude/skills/role-${k}-${topic}/ 포함. 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.`, files: f.files, from: 'self-cap', ref: key, noKick: true });
+    const t = add({ role: k, title: `[기능] ${f.title || topic}`.slice(0, 100), text: `${f.text || f.title}\n\n[Role 기능 구현 ${k} · 주제 ${topic}] 쓰기 범위에 tools/Role/${k}/ 포함. 스킬은 tools/Role/${k}/skills/role-${k}-${topic}/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-${k}-${topic}/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.`, files: f.files, from: 'self-cap', ref: key, noKick: true });
     if (t && t.id) { l.keys[key] = { ms: Date.now(), at: nowLocal(), title: String(f.title || topic).slice(0, 100), task: t.id }; nc++; n++; }
     try { const sk = mod('orch-skills'); if (sk && sk.noteNeed && Array.isArray(f.need_skills) && f.need_skills.length) sk.noteNeed(k, f.need_skills.map(String), (t && t.id) || key, `기능 ${topic}`); } catch (e) { errlog.note('orch-roles', 'capSkill', e); }
   }
@@ -398,4 +413,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function kick() { if (!disposed && getPaths) setTimeout(() => { try { syncBatch(); syncPm(); schedule(); if (!opts.noScan) scanDue(); } catch (e) { errlog.note('orch-roles', 'kick', e); } }, 10); }
 function init(o) { opts = o || {}; getPaths = o.paths; disposed = false; if (!(opts.mods && opts.mods['orch-skills'])) { try { require('./orch-skills').init({ paths: o.paths }); } catch (e) { errlog.note('orch-roles', 'skillsInit', e); } } for (const k of KEYS) { const a = tasks(k); let ch = false; for (const t of a) if (/^(classify|run)$/.test(t.status)) { t.status = 'wait'; t.result = '창 다시 로드로 끊김. 다시 대기'; ch = true; } if (ch) saveTasks(k, a); } if (timer) clearInterval(timer); if (o.tickMs !== 0) timer = setInterval(kick, o.tickMs || 30000); kick(); }
 function dispose() { disposed = true; if (timer) clearInterval(timer); timer = null; listeners.clear(); }
-module.exports = { CAPS_BUILTIN, capsOf, capAdd, capTopic, erdScan, erdModel, ROLES, KEYS, STATUS_KO, roles, roleOf, setWorkers, tasks, add, stopTask, retry, route, routeAll, splitPrompt, syncPm, SCAN, scanDue, scanPrompt, scanLed, addFromConsult, schedule, syncBatch, view, on, kick, init, dispose, persona, classifyPrompt, execPrompt, _running: running, _cfg: cfg };
+module.exports = { publishSkills, CAPS_BUILTIN, capsOf, capAdd, capTopic, erdScan, erdModel, ROLES, KEYS, STATUS_KO, roles, roleOf, setWorkers, tasks, add, stopTask, retry, route, routeAll, splitPrompt, syncPm, SCAN, scanDue, scanPrompt, scanLed, addFromConsult, schedule, syncBatch, view, on, kick, init, dispose, persona, classifyPrompt, execPrompt, _running: running, _cfg: cfg };

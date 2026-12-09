@@ -5,8 +5,8 @@
    "at": "2026-11-30 09:25:36"
   },
   "S16|W|G|VM": {
-   "rows": 1023,
-   "at": "2026-12-04 04:20:35"
+   "rows": 1942,
+   "at": "2026-12-09 07:24:50"
   },
   "S16|W|W|ANALYSIS": {
    "rows": 79,
@@ -57,10 +57,10 @@
    "at": "2026-12-03 04:33:17"
   }
  },
- "lastMs": 1796325635680,
- "lastAt": "2026-12-04 04:20:35",
+ "lastMs": 1796768690449,
+ "lastAt": "2026-12-09 07:24:50",
  "lastResult": "개선안 1건",
- "summary": "입력 1건 S16|W|G|VM(kind G, 세션 14개, 편집 1023회) 판정. 맡은 점검(사용자 지적 학습, S13)이 12-03 11:20 뒤 세션이 고친 VM 결함을 못 잡음. learn.json lastAt 2026-12-03T11:20:17, coveredUntil 2026-12-03T11:00:43, 사용자 지시 규칙 마지막 R386(12-03 11:00). 04:14:35 S13 결과 newPrompts 135, learnStarted true인데 학습 기록이 바뀌지 않음. 원인: orch-usercheck.js:1654 learn() 이 withLock 의 busy, yielded 를 받으면 learn.json 에 남기지 않고 돌아가고, orch-selfcheck.js:1151 batchYield 는 'usercheck' 를 BATCH JOB 양보 예외(BATCH_LOCKS, 1139줄)에 넣지 않음. BATCH JOB B20261203_045209 가 12-03 04:52~12-04 03:10(279건) 이어져 학습이 자리를 못 잡음. 양보 메모(yieldNote)는 메모리 feed 에만 있어 .vibe 기록 0건이라 증상이 안 보임. 학",
+ "summary": "입력 1건(S16|W|G|VM, G). 세션 10개, 편집 1942회. 대조 결과 놓친 유형 1건: 동시 실행에서만 실패하고 혼자 돌리면 통과하는 시험. run_all.js:77 은 이런 시험을 통과로 판정하고 parRerun 에만 남기고, 자가진단 S2(orch-selfcheck.js:111, :115)는 parRerun 을 읽지 않는다. 반영 게이트 flakyRecheck(orch-improve.js:502, :506)도 한 번만 실패한 시험을 빼고 개선안 기록 글에만 남긴다(개선안 기록 17건, t_orch_agent.js 13건). 그래서 세션 13282a52 't_orch_batch_yield 전체 실행 실패 원인 확인해주세요'(12-08 23:36)를 사람이 8번 동시 실행으로 재현하고 시험 대기로 고쳤다(CHANGELOG.md:487). 이 유형을 개선안 1건으로 올림. 이미 잡았거나 대기 중인 것: VMO 상단 빈 노란 상자(f0aafda2) = 20261202132550_SELF 대기, t_packs 실패 = 20261205054334_SELF, 20261208234802_SELF, 옛 화면 폴더 4개 = 세션 13282a52 가 12-09 ",
  "left": {},
  "remaining": []
 }

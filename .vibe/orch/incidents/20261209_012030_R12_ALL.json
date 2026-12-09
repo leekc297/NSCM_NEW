@@ -1,0 +1,34 @@
+{
+  "id": "20261209_012030_R12_ALL",
+  "at": "2026-12-09T01:20:30+09:00",
+  "ms": 1796746830883,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_wizard_panel.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_wizard_panel.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 81 · FAIL 1 · FAIL 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28, grid.virtual,grid.multiHeader,grid.bulkEdit,grid.group,pivot,excel.io / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_wizard_panel.js",
+    "file": "t_wizard_panel.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:49:06+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-09T06:00:37+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

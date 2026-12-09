@@ -75,6 +75,16 @@ try {
   ok(pjc.paths.asisSrc === 'src' && pjc.packs.asisLang === 'powerbuilder' && pjc.packs.asisDb === 'mssql' && !('maint' in pjc.packs), 'C5 conversion = asisSrc, asisLang, asisDb');
   const pjg = pc.projectJson({ id: 'GEN', kind: 'generative', domain: 'mes', scale: 'smb', tenancy: 'single' });
   ok(pjg.domain === 'mes' && pjg.scale === 'smb' && pjg.tenancy === 'single' && 'spec' in pjg.paths, 'C5 generative = domain, scale, tenancy, paths.spec');
+  // 개선안 20261209030110_SELF: generative 칸 = 입력 8개, 목록 입력 배열. g1_interview 게이트 통과
+  {
+    const g8 = { id: 'GEN8', kind: 'generative', domain: 'MES', industry: '금속가공', scale: 'S', tenancy: 'single', modules: '생산, 품질', langCurrency: '한국어만', regulation: ['없음'], tobeTech: 'react18' };
+    const pg = pc.projectJson(g8).generative || {};
+    ok(Object.keys(pg).join() === 'domain,industry,scale,tenancy,modules,langCurrency,regulation,tobeTech' && JSON.stringify(pg.modules) === '["생산","품질"]' && JSON.stringify(pg.regulation) === '["없음"]', 'C5-1 generative 칸 8개, 목록 배열 ' + JSON.stringify(pg));
+    const g1 = require(path.join(VM, '..', 'Harness', 'generative', 'g1_interview'));
+    const gr = g1.check(g1.collect(pc.projectJson(g8)));
+    ok(gr.gate && !gr.empty.length && !gr.bad.length, 'C5-2 G1 게이트 통과(빈 입력 0, 값 오류 0) ' + JSON.stringify({ empty: gr.empty, bad: gr.bad }));
+    ok(!('generative' in pjc), 'C5-3 generative 아닌 종류 = generative 칸 없음');
+  }
   const pjm = pc.projectJson({ id: 'MNT', kind: 'maintenance', packs: { maint: 'powerbuilder-2025' }, paths: { maintSrc: 'pb' } });
   ok(pjm.packs.maint === 'powerbuilder-2025' && pjm.paths.maintSrc === 'pb' && !('domain' in pjm), 'C5 maintenance = packs.maint, paths.maintSrc');
   ok('defaultScreen' in pjc && Array.isArray(pjc.domains), 'C5 defaultScreen, domains 키(vm-projects 양식)');

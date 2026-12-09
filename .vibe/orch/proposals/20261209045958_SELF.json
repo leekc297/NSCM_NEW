@@ -1,0 +1,141 @@
+{
+  "id": "20261209045958_SELF",
+  "at": "2026-12-09T04:59:58+09:00",
+  "ms": 1796759998052,
+  "source": "self",
+  "status": "superseded",
+  "sig": "mes 등급 s l 시험 흐름 gn gn 다시 실행과 n.n 표 다시 대조",
+  "title": "MES 등급 S, L 시험 흐름 G1~G8 다시 실행과 3.9.4 표 다시 대조",
+  "evidence": "REPORT.md:17~20 S 는 G3 종료 코드 1, L 은 G7 종료 코드 1, 3.9.4 점검 38개 중 불일치 9. REPORT.md:110~113 다시 판정 방법 2, 3. include 개선안과 항목 1 반영 뒤에 실행함(A-16)",
+  "targets": [
+    "Doc/vm_multi_project/p12/flow_test.json",
+    "Doc/vm_multi_project/p12/scale_compare.json"
+  ],
+  "before_after": "전: flow_test.json step_status 가 S 는 G3 실패, L 은 G7 실패이고 scale_compare 불일치는 9. 후: python -u Doc/vm_multi_project/p12/flow_test.py, python -u Doc/vm_multi_project/p12/scale_compare.py 를 다시 실행한 결과로 갱신함. 결과가 실패이면 실패 단계와 출력을 남김",
+  "verify": "flow_test.json step_status.P12_MES_S, P12_MES_L 의 G1~G8 종료 코드가 반영 전 S G3=1, L G7=1 → 반영 뒤 기대 G1~G8 모두 0. scale_compare.json summary 불일치가 반영 전 9 → 반영 뒤 기대 0. scale_diff_check.json verdict 는 20261209032438_SELF 가 맡음",
+  "rollback": "산출 json 만 다시 쓰는 일이라 이전 파일을 git 기준으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T06:21:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T06:23:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0622"
+    },
+    {
+      "at": "2026-12-09T06:23:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 06:25:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T06:25:58+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 → 반영 뒤. flow_test.json: 반영 전(05:53 판, --only S) S G1~G7 done, G8 failed, flow_rc 1, L 결과 없음(개선안 근거 S G3=1, L G7=1 은 이미 그 뒤 판에서 바뀌어 있었음) → 반영 뒤(06:25:09) S, L 모두 G1~G7 종료 코드 0, G8 종료 코드 1(E2E 아닌 미검증 행, S 5/5 화면, L 24/24 화면), NSCM 쓰기 0. scale_compare.json summary: 반영 전(06: · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T06-23-43_20261209045958SELF_claude_orch.log",
+      "sec": 131,
+      "costUsd": 0.7821452000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p12/copy_check.json",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/scale_compare.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T06:28:25+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209062822_SELF 로 다시 올림(자동 반영). 원인 안의 대상은 산출 json 2개 갱신뿐인데, 검증 기대값을 대상 밖 원인에 걸린 절대값(G1~G8 모두 0, 불일치 0)으로 적었다. 06:24:16~06:25:09 flow_test.py 실행에서 S, L 모두 G1~G7 은 0 이고 G8 만 1 이다(E2E 아닌 미검증 행 S 100, L 508). 06:25:24 scale_compare.py 실행에서 check_mismatch 1(audit.esign), mismatch 1, disk_diffs 0 이다. G8 은 대기 안 20261209050810_SELF(tools/Harness/generative/g8_test.js), audit.esign 은 20261209060258_SELF(Doc/vm_multi_project/p12/scale_compare.py:208 점검식)가 맡는다(.vibe/orch/open_proposals.md:556, 557). 반영 기록 06:25:58 검증 실패로 AI 편집을 되돌렸고, 지금 flow_test.json 은 05:53 판(S 만, G8 failed, L 없음), scale_compare.json 은 06:13 판(check_mismatch 3, mismatch"
+    },
+    {
+      "at": "2026-12-09 06:28:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209062826_SELF, 20261209062829_SELF"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796764910158,
+  "autoFp": "e08d80a784",
+  "applyStartMs": 1796765021874,
+  "aiEndMs": 1796765153963,
+  "verifyJudge": {
+    "at": "2026-12-09T06:25:58+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py (2026-12-09 06:24:16~06:25:09, 53.0초, 종료 코드 1): P12_MES_S, P12_MES_L 둘 다 G1~G7 done 종료 코드 0, G8 failed 종료 코드 1(S 7578ms, L 35289ms). G8 test.json statusText S '화면 5/5개 실패: INV_STOCK(E2E 아닌 미검증 20행)…', L '화면 24/24개 실패'. python -u Doc/vm_multi_project/p12/scale_compare.py (06:25:24, 종료 코드 0): summary check_mismatch 1(audit/audit.esign 기대 L=False 실제 L=True, 원인 파일 g4_db.js), mismatch 1(audit), disk_diffs 0. 기대 G1~G8 모두 0, 불일치 0 과 다름"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/flow_test.json",
+      "Doc/vm_multi_project/p12/scale_compare.json"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. flow_test.json: 반영 전(05:53 판, --only S) S G1~G7 done, G8 failed, flow_rc 1, L 결과 없음(개선안 근거 S G3=1, L G7=1 은 이미 그 뒤 판에서 바뀌어 있었음) → 반영 뒤(06:25:09) S, L 모두 G1~G7 종료 코드 0, G8 종료 코드 1(E2E 아닌 미검증 행, S 5/5 화면, L 24/24 화면), NSCM 쓰기 0. scale_compare.json summary: 반영 전(06:13 판) check_mismatch 3, mismatch 2(audit, test), disk_diffs 5(개선안 근거 9 와 다름) → 반영 뒤(06:25:24) check_mismatch 1(audit.esign), mismatch 1(audit), disk_diffs 0, proposal_diff 20. 기대 G8 0, 불일치 0 에 못 미침",
+    "note": "before_after '결과가 실패이면 실패 단계와 출력을 남김' 대로 두 산출 json 을 다시 실행한 결과로 갱신함. 남은 실패는 이번 안의 대상(산출 json 2개) 밖이라 고치지 않음. followups: (1) G8 시험이 E2E 아닌 미검증 행(S 100행, L 508행) 때문에 모든 화면을 실패로 판정함. 대상은 tools/Harness/generative 의 G8 단계와 생성 프로젝트 판정 원장. 확인은 flow_test.py 의 G8 종료 코드이고 지금 S, L 모두 1, 기대 0. (2) audit.esign 이 등급 L 에서 켜짐. 기대는 S=False L=False. 대상은 tools/Harness/generative/g4_db.js. 확인은 scale_compare.py 의 check_mismatch 이고 지금 1, 기대 0. 두 후속 모두 원인 소스 줄은 미확인. 되돌리기는 git 으로 두 json 을 되돌림. 반영 전 백업 flow_test.json.bak_20261209_self0622, scale_compare.json.bak_20261209_self0622 은 VMO 가 만들어 둠",
+    "followups": [
+      {
+        "title": "생성 흐름 G8 시험이 E2E 아닌 미검증 행으로 모든 화면 실패",
+        "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/test.json statusText '화면 5/5개 실패: INV_STOCK(E2E 아닌 미검증 20행)…' counts.unverifiedNonE2E 100, L 은 24/24 실패 unverifiedNonE2E 508",
+        "targets": [
+          "tools/Harness/generative (G8 단계, 원인 줄 미확인)"
+        ],
+        "before_after": "전: 생성 직후 원장 행 대부분이 미검증이라 G8 gate false. 후: G8 이 생성 프로젝트에서 판정할 행을 판정하거나 미검증 기준을 시험 등급에 맞춤(원인 확인 뒤 결정)",
+        "verify": "python -u Doc/vm_multi_project/p12/flow_test.py. 지금 S, L G8 종료 코드 1. 기대 0",
+        "rollback": "고친 G8 파일을 git 으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "audit.esign 이 등급 L 에서 켜져 3.9.4 표와 다름",
+        "evidence": "scale_compare.py 출력 '불일치 audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True · 원인 파일 tools/Harness/generative/g4_db.js'",
+        "targets": [
+          "tools/Harness/generative/g4_db.js"
+        ],
+        "before_after": "전: L 등급 DB 설계에 전자서명·보존 정책이 들어감. 후: 3.9.4 표 대로 regulation 입력이 있을 때만 켬(원인 줄 확인 뒤)",
+        "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py. 지금 check_mismatch 1. 기대 0",
+        "rollback": "g4_db.js 를 git 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-09T06:28:22+09:00",
+    "decision": "revise",
+    "cause": "안의 대상은 산출 json 2개 갱신뿐인데, 검증 기대값을 대상 밖 원인에 걸린 절대값(G1~G8 모두 0, 불일치 0)으로 적었다. 06:24:16~06:25:09 flow_test.py 실행에서 S, L 모두 G1~G7 은 0 이고 G8 만 1 이다(E2E 아닌 미검증 행 S 100, L 508). 06:25:24 scale_compare.py 실행에서 check_mismatch 1(audit.esign), mismatch 1, disk_diffs 0 이다. G8 은 대기 안 20261209050810_SELF(tools/Harness/generative/g8_test.js), audit.esign 은 20261209060258_SELF(Doc/vm_multi_project/p12/scale_compare.py:208 점검식)가 맡는다(.vibe/orch/open_proposals.md:556, 557). 반영 기록 06:25:58 검증 실패로 AI 편집을 되돌렸고, 지금 flow_test.json 은 05:53 판(S 만, G8 failed, L 없음), scale_compare.json 은 06:13 판(check_mismatch 3, mismatch",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T06-27-37_claude_orch.log",
+    "costUsd": 0.5203654,
+    "sec": 45
+  },
+  "supersededBy": "20261209062822_SELF"
+}

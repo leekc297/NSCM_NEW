@@ -1,0 +1,244 @@
+{
+  "id": "20261209033117_SELF",
+  "at": "2026-12-09T03:31:17+09:00",
+  "ms": 1796754677264,
+  "source": "self",
+  "status": "applied",
+  "sig": "등급 s 엑셀 업로드 버튼 없음 n.n s 인터페이스 엑셀 업로드",
+  "title": "등급 S 엑셀 업로드 버튼 없음(3.9.4 S 인터페이스 '엑셀 업로드')",
+  "evidence": "tools/packs/domain/mes/ui_patterns/query_grid.json, plan_edit.json excel_up min_grade M. scale_compare.json interface 점검 1 S 실제 false",
+  "targets": [
+    "tools/packs/domain/mes/ui_patterns/query_grid.json"
+  ],
+  "before_after": "excel_up min_grade M → S, 또는 3.9.4 S 문구 수정(결정 D16)",
+  "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py: 지금 interface 불일치 → 기대 엑셀 업로드 점검 일치",
+  "rollback": "min_grade 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T05:03:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:05:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0503"
+    },
+    {
+      "at": "2026-12-09T05:05:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:06:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:06:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T05-05-51_20261209033117SELF_claude_orch.log",
+      "sec": 47,
+      "costUsd": 0.6301782,
+      "files": [
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:11:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T05:11:29+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T05:14:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:14:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0514"
+    },
+    {
+      "at": "2026-12-09T05:15:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:15:02+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:11:29.598Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T05:15:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:15:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T05-05-51_20261209033117SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p12/scale_compare.py",
+        "tools/Harness/generative/g8_test.js",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:17:39+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T05:17:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T05:22:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:22:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0522"
+    },
+    {
+      "at": "2026-12-09T05:22:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:22:37+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:17:39.528Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T05:22:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T05-05-51_20261209033117SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p12/scale_compare.py",
+        "tools/Harness/generative/g8_test.js",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:25:12+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T05:25:12+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T05:38:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:40:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0538"
+    },
+    {
+      "at": "2026-12-09T05:40:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:40:06+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:25:12.433Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T05:41:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:41:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T05-05-51_20261209033117SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/packs/domain/mes/ui_patterns/query_grid.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230535_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796762301437,
+  "autoFp": "af95995f55",
+  "applyStartMs": 1796762405266,
+  "aiEndMs": 1796762408031,
+  "verifyJudge": {
+    "at": "2026-12-09T05:40:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0538",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py 반영 전: '불일치 interface/if.excel 엑셀 업로드 등급 S · 기대 S=True L=True · 실제 S=False L=True', 기능 점검 불일치 9. 반영 뒤 2026-12-09 05:06:23: scale_compare.json if.excel match true, S_actual true(S 등급 엑셀 업로드 열린 화면 5개 MD_ITEM,MD_PROCESS,WO_LIST,PRD_LIST,INV_STOCK), 불일치 8"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/ui_patterns/query_grid.json"
+    ],
+    "verify_result": "scale_compare.py 반영 전 if.excel 불일치(S 실제 False), 불일치 9건 → 반영 뒤 if.excel 일치(S 실제 True, 화면 5개), 불일치 8건. JSON 구문 확인 json ok. 2026-12-09 05:06:23",
+    "note": "query_grid.json excel_up min_grade M → S 1줄만 수정. 남은 불일치 8건(if.file, if.api, scr.md, scr.composite, scr.personal, perf.retention, test.auth, test.bulk)은 원인 파일이 g4_db.js, g8_test.js, modules.csv, scale_profiles.json 이라 이번 안 범위 밖임. plan_edit.json excel_up min_grade M 남음, targets 밖이라 고치지 않음. 전체 시험은 묶음 끝 VMO 게이트가 실행함."
+  },
+  "snap": "prop_20261209033117_SELF",
+  "earlyClosed": "2026-12-09T05:22:53+09:00",
+  "noWave": true,
+  "appliedMs": 1796762503133
+}

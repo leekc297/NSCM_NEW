@@ -939,3 +939,33 @@
 {"at":"2026-12-08T11:40:13+09:00","by":"VMA","files":["workbench.js"],"why":"ctx pie donut, pct text hidden"}
 {"at":"2026-12-08T11:42:13+09:00","by":"VMA","files":["workbench.js"],"why":"ctxPost after vmaReplay"}
 {"at":"2026-12-08T11:43:40+09:00","by":"VMA","files":["workbench.js","package.json"],"why":"ctx live update, autoCompact default 90pct"}
+{"at":"2026-12-08T23:20:15+09:00","by":"VMO 자가 보완","tag":"20261208_self2318","copied":[],"fail":[]}
+{"at":"2026-12-08T23:23:37+09:00","by":"VMO 자가 보완","tag":"20261208_self2320","copied":[],"fail":[]}
+{"at":"2026-12-09T00:24:14+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0024","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T01:15:48+09:00","by":"VMO 자가 보완","tag":"20261209_self0111","copied":[],"fail":[]}
+{"at":"2026-12-09T01:16:14+09:00","by":"VMO 자가 보완","tag":"20261209_self0111","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-09T01:23:39+09:00","by":"VMO 자가 보완","tag":"20261209_self0118","copied":[],"fail":[]}
+{"at":"2026-12-09T01:25:11+09:00","by":"VMO 자가 보완","tag":"20261209_self0119","copied":["vm-wizard-model.js","vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-09T01:34:39+09:00","by":"VMO 자가 보완","tag":"20261209_self0128","copied":[],"fail":[]}
+{"at":"2026-12-09T01:45:09+09:00","by":"VMO 자가 보완","tag":"20261209_self0135","copied":[],"fail":[]}
+{"at":"2026-12-09T01:57:44+09:00","by":"VMO 자가 보완","tag":"20261209_self0148","copied":[],"fail":[]}
+{"at":"2026-12-09T02:03:37+09:00","by":"VMO 자가 보완","tag":"20261209_self0158","copied":[],"fail":[]}
+{"at":"2026-12-09T02:04:55+09:00","by":"VMO 자가 보완","tag":"20261209_self0158","copied":[],"fail":[]}
+{"at":"2026-12-09T02:05:22+09:00","by":"VMO 자가 보완","tag":"20261209_self0158","copied":[],"fail":[]}
+{"at":"2026-12-09T02:22:47+09:00","by":"VMO 자가 보완","tag":"20261209_self0214","copied":[],"fail":[]}
+{"at":"2026-12-09T02:44:04+09:00","by":"VMO 자가 보완","tag":"20261209_self0238","copied":[],"fail":[]}
+{"at":"2026-12-09T02:50:54+09:00","by":"VMO 자가 보완","tag":"20261209_self0244","copied":[],"fail":[]}
+{"at":"2026-12-09T03:04:10+09:00","by":"VMO 자가 보완","tag":"20261209_self0253","copied":["steps.json"],"fail":[]}
+{"at":"2026-12-09T03:30:56+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0330","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T04:02:02+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0402","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T04:29:30+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0429","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T05:35:07+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0535","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T05:49:50+09:00","by":"VMO 자가 보완","tag":"20261209_self0542","copied":["vm-project-create.js","vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-09T05:53:12+09:00","by":"VMO 자가 보완","tag":"20261209_self0550","copied":[],"fail":[]}
+{"at":"2026-12-09T05:54:24+09:00","by":"VMO 자가 보완","tag":"20261209_self0550","copied":[],"fail":[]}
+{"at":"2026-12-09T06:29:43+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0629","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T07:02:59+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0702","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T08:35:06+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0835","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T09:13:55+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync0913","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T10:12:03+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync1012","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-09T10:25:40+09:00","by":"VMO 자동(기록 문서)","tag":"20261209_sync1025","copied":["CHANGELOG.md"],"fail":[]}

@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, type MutableRefObject } from 'react';
 import { CELL_CONTROL_TYPE } from '@foundation/constants';
 import dayjs from '@foundation/dayjs';
 import { CustomMergeManager, ensureTopLeftMergeManager, GridUtils } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   AMOUNT_FOCUS_MONTH_COLUMN,
@@ -40,6 +40,8 @@ interface Props {
   month: string;
   // Detail 체크 — 상세 22컬럼 show/hide(chkDetail, cs:425~448). 기본 false=숨김.
   detail: boolean;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 // YYYYMM → yy.MM (AS-IS GetYYMM(today, n)) — n 개월 오프셋 적용.
@@ -81,7 +83,14 @@ class InventoryTrendMergeManager extends CustomMergeManager<InventoryTrendRow> {
   }
 }
 
-export const InventoryTrendGrid = ({ gridRef, gridFilterRef, data, month, detail }: Props) => {
+export const InventoryTrendGrid = ({
+  gridRef,
+  gridFilterRef,
+  data,
+  month,
+  detail,
+  columnWidthAutoSave,
+}: Props) => {
   const staticColumns = useInventoryTrendStore(state => state.staticColumns);
 
   // 공백 경계에서 끊는 세로병합 매니저 주입 — DataGrid 내부 설정(기본 CustomMergeManager + TopLeft 래핑)이
@@ -279,6 +288,7 @@ export const InventoryTrendGrid = ({ gridRef, gridFilterRef, data, month, detail
 
   return (
     <DataGrid<InventoryTrendRow>
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       initialized={handleInitialized}

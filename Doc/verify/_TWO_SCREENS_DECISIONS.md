@@ -652,3 +652,98 @@ Doc/vm_multi_project/p4/root_usage.csv 238파일 1,578행 중 미정 571행. rec
 - 선택: 자동 회전은 움직임 줄이기 설정과 관계없이 돎. 확대 고리, 운석, 블랙홀 움직임은 움직임 줄이기면 그대로 끔. 음성 단추는 PULSE 모드에서 제목 바로 뒤, 일반 모드에서 원래 자리
 - 근거: 실제 창 기록 .vibe/orch/pulse_diag.jsonl 18줄 전부 움직임 줄이기 켜짐, 회전을 막는 다른 조건 0개, 끌기 뒤 그린 횟수 0. Edge 에서 움직임 줄이기를 켜면 설치본은 그린 횟수 0 으로 같은 모습, 고친 코드는 돎. Windows 애니메이션 설정은 켜짐, VS Code 설정에 움직임 줄이기 없음이라 켜진 출처는 미확인
 - 되돌리는 방법: orch-orbit.js tick 의 회전 두 조건에 '!reduce' 다시 넣음, micTop 줄과 호출 지움, t_orch_orbit.js 두 패턴 되돌림. node scripts/sync_install.js orch-orbit.js
+
+## N47 (2026-12-08 17:50) Routine work 문서 명칭 변경 대상
+- 항목: "문서명칭은 UI 사용설명서(AS-ISvsTO-BE) 로" 지시의 대상
+- 선택: Routine work 항목 이름(문서 > 사용설명서)과 작업 매뉴얼 파일 이름, 제목을 UI 사용설명서(AS-ISvsTO-BE) 로 바꿈. Doc/UAT_화면변경안내 Word 파일 2개의 자료명(NSCM 사용설명서)과 파일 이름은 그대로 둠
+- 근거: 바로 앞 요청이 Routine work 등록이었고, Word 자료명은 같은 날 사용자가 NSCM 사용설명서로 정함
+- 되돌리는 방법: tools/VibeManager/routine_work.json.bak_20261208_uatdoc 를 기준으로 label 을 AS-IS VS TO-BE 사용설명서 로, 매뉴얼 파일을 AS-IS_VS_TO-BE_사용설명서_작업매뉴얼.md 로 되돌린 뒤 node tools/VibeManager/task-pick.js --build C:/Projects/NSCM. Word 파일에도 적용하려면 build_doc.js, build_short.js 의 표지 제목을 바꿔 다시 만듦
+
+
+## VM 멀티 프로젝트 P12 AI 생성형 신규 결정 목록 (2026-12-08 23:15, 개선안 20261208230452_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| L1 P12 TO-BE 구성 확정 위치 | G3 도메인 모델 확정 뒤, G4 DB 설계 전 | 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:422 'G2 도메인 모델 뒤, DB 생성 전'과 288줄 생성 흐름 표 G3 도메인 모델, 289줄 G4 DB 설계가 단계 번호로 어긋남. 표 번호를 기준으로 맞춤 | 승인 지점 위치를 G2 범위 원장 뒤로 옮기고 플랜 422줄 문구 그대로 둠 |
+| L2 P12 도메인 팩 위치 | tools/packs/domain/<이름>(첫 팩 mes, scm). P9 에서 다른 팩과 함께 VibeCore/packs 로 옮김 | 23:14 기준 tools/packs 아래 축 폴더 asis-db, asis-lang, dev-mode, spec, tobe-be, tobe-db, tobe-fe, tobe-grid 있음, domain 없음. 플랜 269줄 도메인 팩 = PACK 의 새 축 '업무 분야'. 결정 P5 L1 팩 폴더 = tools/packs/<축>/<이름>. 결정 W2 업무 유형 필요 기능 초안 tools/catalog/business_needs.json 은 이 팩 생성 때 팩 안으로 옮김 | tools/packs/domain 폴더 삭제, business_needs.json 을 tools/catalog 로 되돌림 |
+| L3 P12 시험 프로젝트 폴더 | %TEMP%/vm_p12_mes_s(MES 등급 S), %TEMP%/vm_p12_mes_l(MES 등급 L) | 플랜 506줄 완료 조건 '시험 프로젝트 2개(MES 등급 S, MES 등급 L)를 생성해 G1~G8 완주'. 저장소 밖에 두어 NSCM 게이트 1~6 과 파일이 섞이지 않음 | 두 폴더 삭제, 프로젝트 목록에서 두 항목 제거 |
+| L4 P12 G1~G6 산출 방식과 AI 호출 범위 | 도메인 팩(modules.csv 등)과 규모 등급 프로필 규칙으로 생성함. AI 는 규칙으로 채우지 못한 빈 항목만 읽기 전용 호출로 채우고 후보마다 근거 표시 | 플랜 367줄 TO-BE 구성 'AI 제안: 읽기 전용 호출. 1, 2 로 채우지 못한 항목만'과 같은 규칙. 사용자 상시 지시(2026-11-20) AI 는 판단·정리 필요한 곳만 | 생성기에서 규칙 단계를 끄고 G1~G6 전체를 AI 호출로 생성 |
+| L5 P12 시험 프로젝트 승인 지점 처리 | 승인 지점 5곳(G2 범위 원장, G3 도메인 모델, TO-BE 구성 확정, G4 DB 설계, G6 화면 설계)을 시험에서만 '시험용 자동 확정'으로 표시. 실프로젝트는 사람 확정 전까지 멈춤 | 플랜 615줄 D18 승인 지점 4곳과 613줄 D26 'TO-BE 구성 확정' 추가(5곳). 시험 프로젝트는 확정할 담당자가 없음. P11 K4 와 같은 표시 | '시험용 자동 확정' 표시 줄 삭제, 시험 프로젝트를 승인 대기로 되돌림 |
+| L6 P12 생성 프로젝트 화면ID 규칙 | 도메인 팩 modules.csv 모듈 코드 3자 + 4자리 번호(예: PRD0001). 마법사 5번에서 프로젝트마다 덮어쓰기 허용 | 플랜 464줄 마법사 5번 '화면 ID 규칙'을 받는다고만 적고 기본값 없음. 137줄 해석기가 화면 ID 규칙을 돌려줌. NSCM 규칙(DMF0004 형태)과 같은 길이라 원장, CheckList 코드가 그대로 읽음 | 기본값 줄 삭제, 마법사에서 매번 입력받음 |
+| L7 P12 SmartMES 참고 범위 | 결정 D17 그대로. 개념 3가지(업종 3계층, 규모별 모듈 묶음, 업무 유형별 UI 패턴)만 참고하고 코드, 규칙 문구 복사 없음. 생성 결과와 참고 저장소 문구 대조 검사 1회 | 플랜 609줄 D17(2026-12-02 10:59 사용자 확정), 585줄 위험 대책 | D17 다른 안(UI 패턴 HTML 을 팩 재료로 가져옴)으로 바꿈 |
+| L8 P12 시험 TO-BE 기술 고정 여부 | 시험 2개는 TO-BE 구성 확정 단계를 돌리되 고른 안을 지금 있는 팩 조합(tobe-fe react18-nscm, tobe-be springboot35-mybatis, tobe-db oracle19c, tobe-grid)으로 고정. 등급 S, L 차이는 DB·권한·화면 구성으로만 비교 | 플랜 506줄 완료 조건 '두 프로젝트의 DB·권한·화면 차이가 3.9.4 표와 맞음'. 기술이 달라지면 차이 원인이 등급인지 기술인지 나눌 수 없음. 팩이 없는 기술은 생성 단계를 돌릴 수 없음 | 고정 줄 삭제, 시험에서도 AI 제안 1순위 구성을 씀 |
+| L9 P12 D16 등급 S 화면, 엑셀 업로드 범위 | 3.9.4 S 문구는 그대로 두고 MES 팩을 맞춤. WO_EDIT, PRD_INPUT, INV_RECEIPT 는 S 에서 선택(screensAdd 로 넣음). ui_patterns query_grid.json excel_up min_grade M → S | 개선안 20261209033121_SELF, 20261209033117_SELF 가 D16(3.9.4 S '단일 그리드, 기본 CRUD', 인터페이스 '엑셀 업로드')을 건드림. orch.noHumanStop(2026-12-03)에 따라 권장안인 팩 조정으로 진행. 플랜 268줄, 609줄 D16 행에 12-09 권장안 반영 | modules.csv 세 화면 include_S 필수로 되돌림, excel_up min_grade M 으로 되돌림 |
+| L10 P12 G8 '미검증 0' 판정의 수동 검수 행 범위 | 사람 결정 1번 권장안. 수동 검수(작업 원장 W4) 행과 AS-IS 없는 프로젝트의 AS-IS 대조 행은 G8 게이트에서 빼고 따로 셈. 라벨·메시지 코드 2행은 게이트에 남김 | 시험 프로젝트 G8 이 화면마다 수동 검수 17행, AS-IS 그리드 대조 1행으로 실패(S 5/5, L 24/24 화면). 검수할 사람과 AS-IS 가 없음. P11 K2 의 E2E 행 기준과 같음. 반영 = 개선안 20261209080102_SELF, g8_test.js:97, 109, 285 | g8_test.js 의 manual, asisNA 분류를 지우고 두 종류 행을 게이트 미검증 수에 다시 넣음 |
+| L11 P12 3.9.4 대조 audit.esign 판정 기준 | 서명 칸(SIGN_ID) 또는 TB_ESIGN 표로 판정. 보존 정책 표(SYS_RETENTION_POLICY, TB_RETENTION_POLICY)는 이력·감사 등급 E 일 때만 근거로 셈 | 등급 L 은 '보관 기간 정리 배치'로 SYS_RETENTION_POLICY 가 생겨 전자서명 L 실제 True 로 3.9.4 표(L False)와 어긋났음. 같은 표를 perf.retention 이 L 에 있어야 한다고 봄. 반영 = 개선안 20261209060258_SELF, 20261209080103_SELF, scale_compare.py:206-212 | scale_compare.py audit.esign 근거에 보존 정책 표를 등급과 상관없이 다시 넣음 |
+| L12 P12 G8 라벨·메시지 코드 2행 해소 방식 | judge.py 가 생성 프로젝트(VIBE_PROJECT)의 FE 경로, G7 산출 경로에서 화면 소스를 읽음. NSCM 경로(nscm-fe/features)는 바꾸지 않고 생성 프로젝트만 경로를 더함. G7 이 fe/src/features 로 옮겨 놓는 안은 쓰지 않음 | 개선안 20261209082421_SELF before_after 가 두 방식(판정 도구가 VIBE_PROJECT FE 폴더에서 읽음, G7 이 fe/src/features 에 배치)을 적음. 생성 프로젝트는 nscm-fe 폴더가 없어 화면 소스 0개로 보고 두 행이 미검증. L10 은 두 행을 게이트에 남기기로 정함. 12-09 09:26 judge.py 에 VIBE_PROJECT 읽기 0건이라 반영 전. 번호 L11 은 audit.esign 결정이 먼저 씀. 반영 = 개선안 20261209092209_SELF | judge.py 반영 전 백업 복원, 이 행 삭제 |
+
+## N48 (2026-12-08 23:18) BE 응답 규약 끝난 기준의 제외 대상, WebServiceController 주소 설정 위치
+- 항목: Controller 의 ResponseEntity.ok 0건 기준에서 BaseController.java:30~50 6건을 셀지, WebServiceController.java:42~44 주소를 어느 설정에 둘지
+- 선택: BaseController 6건은 successResponseEntity 본체라 제외함. FileController.java:103 이미지 바이트 응답도 제외함. 주소는 새 @Value 키를 만들지 않고 기존 WebServiceProperties(config.web-service.endpoints.mm0501So)에 넣음
+- 근거: 모든 Controller 가 BaseController 헬퍼를 거쳐 응답하므로 헬퍼 본체는 남아야 함. WebServiceProperties 는 환경별 SOAP 주소용 공용 설정 클래스이고 WebServiceCommonService 가 이미 씀. 가이드 Doc/VMO_ROLES/solution/BE_SYSOUT_RESPONSEENTITY_GUIDE_20261208.md
+- 되돌리는 방법: 가이드 5절을 반영하지 않거나, 반영 뒤면 WebServiceController.java 와 config-local/dev/qa/prd.yml 을 git checkout 으로 되돌림
+
+## N49 (2026-12-08 23:40) VMO Role 실패 9건 분류와 보완 범위
+- 항목: roles/*/tasks.json status fail 9건 중 시스템 결함으로 볼 건과 정상 실패로 둘 건
+- 선택: 결함 2종만 고침. 역할 스킬을 tools/Role/<역할>/skills/role-<역할>-<주제>/ 에 쓰고 orch-roles.js publishSkills 가 .claude/skills/ 로 복사함. PM 이 나눈 작업(from pm, parent 있음)은 tools/Role/pm/, .claude/skills/role-pm-* 를 범위 안으로 셈. 쓰기 범위 밖, DB MODE 때문에 가이드만 남긴 5건은 그대로 둠
+- 근거: 실행 로그 4개(consultant_4, consultant_9, dbeng_8, security_18)에 "Claude requested permissions to write to .claude/skills/role-*/SKILL.md, but you haven't granted it yet" 문구 각 1건. 역할 실행 permissionMode acceptEdits 가 .claude/ 쓰기를 승인 대기로 막음. PM 부모 pm_1 은 하위 consultant_9 실패를 따라 실패함
+ole-*SKILL.md, but you haven't granted it yet" 각 1건. 실행 permissionMode acceptEdits 는 .claude/ 쓰기를 승인 대기로 막음. 같은 원인 실패 4건(consultant_4, consultant_9, dbeng_8, security_18)과 PM 부모 pm_1 1건
+- 되돌리는 방법: tools/VibeManager/orch-roles.js.bak_20261208_rolefail, orch-skills.js.bak_20261208_rolefail, test/t_orch_skills.js.bak_20261208_rolefail 로 덮어쓰고 scripts/sync_install.js 로 설치 폴더에 복사
+
+## N50 (2026-12-09 03:20) security_16 개선안 반영 세션의 .claude/ 대상 승인
+- 항목: 개선안 반영 세션이 .claude/settings.json, .claude/settings.local.json, .claude/hooks/ 를 고치는 안이면 사용자 승인으로 멈출지 여부
+- 선택: .claude/settings*.json 과 .claude/hooks/ 대상만 사용자 승인으로 둠. 그 밖의 .claude/ 대상(skills 등)은 bypassPermissions 를 쓰지 않고 대상 경로만 허용해 반영함
+- 근거: tools/VibeManager/orch-improve.js:514 applyPerm 은 대상에 .claude/ 가 1개라도 있으면 permissionMode 를 bypassPermissions 로 띄움. 647-650행은 settings, hooks 대상이어도 orch-selfcheck allowSession() 이 참이면 승인 없이 반영함. 보안 검토 Doc/VMO_ROLES/security/RT20261208_230950_security_16_반영세션_권한.md. 2026-12-04 지시(금지 목록 orch.autoDenyKeys 만 승인, 나머지 자동)와 겹침. settings, hooks 는 실행 hook 과 권한을 바꾸는 파일이라 금지 목록에 넣는 쪽으로 맞춤. acceptEdits 에서 allowedTools 경로 규칙이 .claude/ 보호 경로 쓰기 거부를 푸는지는 미확인
+- 되돌리는 방법: orch.autoDenyKeys 와 orch-improve.js 647-650행 allowSession 판정을 반영 전으로 되돌림
+
+## N51 (2026-12-09 03:20) SCP0007 FX-SCP0007-023 조치 계층 값
+- 항목: Doc/verify/SCP0007/fixlist.csv 24행 FX-SCP0007-023 의 layer 를 검증 도구 값으로 바꿀지
+- 선택: layer 는 DB_OBJECT 그대로 둠. layer_reason 끝에 원인 검증 도구(golden.py CLOB 인자 바인드)와 넘긴 followup 제목을 적음
+- 근거: 전 화면 Doc/verify/*/fixlist.csv layer 값 6종(FE 1605, HUMAN 1212, DB_META 343, DB_OBJECT 265, COMMON 139, DB_FE 1, 2026-12-09 03:15 집계)에 검증 도구 값 없음. tools/Harness/verify/make_verify_docs.py:73 LAYER_NAME 에 없는 값을 넣으면 LAYER_NAME[layer] 조회가 실패함
+- 되돌리는 방법: Doc/verify/SCP0007/fixlist.csv.bak_20261209_fx023 로 덮어씀. 검증 도구 계층을 새로 두려면 make_verify_docs.py LAYER_NAME 에 값을 추가한 뒤 24행 layer 를 그 값으로 바꿈
+
+## 2026-12-09 역할 작업 사용자 몫 3건
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 확인 상태 |
+|---|---|---|---|---|
+| U1 IIS Express 기동 승인. DM0007 조회, DMF0020 저장을 런처로 확인 | 승인 뒤 4gl 역할이 Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md 절차로 확인함 | .vibe/orch/roles/4gl/tasks.json:45 DM0007_GET_SPREAD_TITLE, DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL 을 로컬 사본 foxml 에 보충함. 런처 확인은 IIS Express 기동 승인을 받지 못해 미측정 | DMF0020 시험 행은 절차 문서 95줄 저장 뒤 원복 SQL 로 지움. foxml 보충은 _asis_local 사본이라 원본 영향 없음 | 사용자 승인 대기 |
+| U2 SCP0104 두 행 재판정. FX-SCP0104-002 V-73037cda(CAPA Line 팝업), FX-SCP0104-003 V-e38e474a(SOP 모델 팝업) | 현재 사용자 FAIL(2026-11-18 11:01) 유지, 사용자에게 재판정 요청 | .vibe/orch/roles/fe/tasks.json:41 코드상 AS-IS 인자 5개, 10개를 넘기지만 사용자 FAIL 판정이 덮고 재는 시험이 없어 재판정으로만 닫을 수 있음. 같은 파일 :101-102, :154. 재판정 방법은 Doc/VMO_ROLES/fe/SCP0104_popup_condition_guide.md | Doc/verify/_user_verdicts_direct.csv 125행, 126행을 재판정 전 값(FAIL, 2026-11-18)으로 되돌림 | 사용자 재판정 대기 |
+| U3 UI/DB MODE 전환 뒤 BE 반영. @Autowired 필드 주입 6파일 | DB MODE 유지, 가이드만 둠 | .vibe/orch/roles/solution/tasks.json:37 DB MODE 라 소스 반영과 gradlew build 미실행. 끝 기준(필드 @Autowired 0건, 빌드 통과)은 담당자 반영 뒤 확인. 가이드 Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md | 반영 뒤면 6파일 반영 커밋을 git revert | 작업 모드 전환 대기 |
+
+## N52 (2026-12-09 03:30) DMF0003 조회조건 Color 체크
+- 항목: fixlist FX-DMF0003-002(3줄), FX-DMF0003-188(192줄) 'Color 칸 없음' 을 사문으로 닫을지
+- 선택: 닫지 않음. ADMIN, DM ADMIN 그룹에 Color 체크를 표시하고 켬 상태 색(헤더 기본색, 오늘 이전 칸 회색, 당월 흰색)을 구현하는 안으로 둠. 가이드 Doc/VMO_ROLES/fe/DMF0003_FE_GUIDE_20261209.md G1
+- 근거: AS-IS GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs:578~597 그룹이 ADMIN, DM ADMIN 이면 Color 칸 표시. 매핑서 532줄 '실행 UI 미표시' 는 그 밖의 그룹에만 맞음. 켬 경로 cs:1283~1290, 5879~5883
+- 선택지: 구현으로 두면 2행은 FE 반영 전까지 대기로 남음. 제외로 바꾸면 2행을 닫고 ADMIN, DM ADMIN 계정의 Color 켬 화면은 TO-BE 에 없음
+- 되돌리는 방법: 제외로 정하면 매핑서 532줄에 '사용자 결정 제외' 와 일자를 적고 fixlist 3, 192줄 action_needed 를 N 으로 바꿈
+
+## N53 (2026-12-09 03:30) DMF0003 조회조건 AS 체크
+- 항목: fixlist FX-DMF0003-003(4줄) 'cboAS 칸 없음'
+- 선택: 해당없음으로 닫는 안. fixlist 반영은 FE 역할 쓰기 범위 밖이라 변경안만 가이드 G3 에 적음
+- 근거: AS-IS DMF0003_MktFcst.cs:552 lciASCheck.ContentVisible = false, cs:336~344 주석, cs:7034~7037, 7059~7062 "" 전송(E20260211-001189). 매핑서 118줄 해당없음, 606줄 제외. 72, 468줄 구현 표시는 가이드 G2 에서 제외로 정리
+- 되돌리는 방법: fixlist 4줄 action_needed 를 Y 로, status 를 대기로 되돌림
+
+## N54 (2026-12-09 03:30) DMF0003 조회조건 Sum 체크
+- 항목: fixlist FX-DMF0003-006(7줄) 'chkSum 칸 없음'
+- 선택: 구현 확인으로 닫는 안. 배치 차이 없음(조회조건 패널에 있음). fixlist 반영은 범위 밖이라 변경안만 가이드 G4 에 적음
+- 근거: AS-IS Designer.cs:1305 조회조건 패널 Sum. TO-BE MktFcstForm.tsx:427~431 Sum 체크(LBL00687), 2026-07-08 커밋 e2bc91878 부터 있음. E2E 10-30 05:36 '칸 없음' 판정 원인은 미확인
+- 되돌리는 방법: fixlist 7줄 action_needed 를 Y 로, status 를 대기로 되돌림
+
+## N55 (2026-12-09 07:20) 작업 겹침 비교에서 .claude/skills 경로와 tools/Role 스킬 경로를 같은 파일로 볼지
+- 항목: role_tasks_scan.js --overlap 이 .claude/skills/role-X/SKILL.md 와 tools/Role/<역할>/skills/role-X/SKILL.md 를 다른 경로로 비교함
+- 선택: 같은 파일로 맞추는 안(권장). role-<역할>-<주제> 이름에서 역할 키를 떼어 .claude/skills 경로를 tools/Role 경로로 바꾼 뒤 비교함. 이번 작업(RT20261209_070519_consultant_52)은 경로를 바꾸지 않고 문자열 그대로 비교함
+- 근거: 2026-12-09 07:18 실행 node tools/Role/pm/role_tasks_scan.js . --overlap 에서 RT20261209_030245_consultant_10 coveredBy 4건 = consultant_15, dbeng_17, security_19, solution_33. RT20261209_030450_solution_20 은 빠짐. solution_20 changed 는 .claude/skills/role-solution-forbidden-scan/SKILL.md 1개뿐이고 consultant_10 files 에는 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 만 있음. dbeng_17 changed 3개 중 .claude/skills 2개도 같은 이유로 겹침에 들지 않아 겹침 1개(.vibe/orch/roles/dbeng/tasks.json:422~426). orch-roles.js publishSkills 가 tools/Role 원본을 .claude/skills 로 복사하므로 두 경로는 같은 내용임
+- 선택지: 맞추면 consultant_10 coveredBy 에 solution_20 이 들고 dbeng_17 겹침이 2개(batch-orphan, batch-log-runs)로 늘어 coverPct 가 45 → 54 가 됨(대상 11개 중 6개, 손 계산이고 실행 미측정). 맞추지 않으면 출력이 지금과 같고 .claude/skills 만 고친 작업은 겹침에서 빠짐
+- 되돌리는 방법: 맞춘 뒤 되돌리려면 role_tasks_scan.js normPath 에서 .claude/skills 바꿈 1줄을 지움
+
+## N56 (2026-12-09 07:45) BATCH JOB B20261202_110738xxxxxxxxxxxg1 18번 정체 처리
+- 항목: 18번 20261205151600_SELF(GATE 판정과 GATE 파일 작성)가 12-05 사용자 보류(SAMWON·PB 상세, 대기 끝 2027-02-03)인 채 목록에 들어 07:11 뒤 다음 항목이 시작되지 않음
+- 선택: 보류를 풀지 않음. orch-batch.js ended 가 보류 안에 '보완 프로젝트로 보류' 끝 사유를 돌려줘 20/20 을 끝난 항목으로 세고 BATCH JOB 을 닫는 단계로 넘김. 닫는 단계가 GATE 판정을 하므로 18번 몫은 그 단계에서 처리됨. 개선안 20261209073902_INC 중 이 부분만 반영하고 나머지(상태 판정 함수, 반영 줄, 대기 수)는 개선안에 남김
+- 근거: 실데이터로 새 ended 실행 결과 20/20 끝(19건 반영, 1건 보완 프로젝트로 보류). 20261209073902_INC 는 이번 BATCH JOB 뒤 일괄 목록에 들어가 BATCH JOB 이 끝나야 반영되는 교착 상태였음
+- 되돌리는 방법: tools/VibeManager/orch-batch.js.bak_20261209_park, test/t_orch_batch_park.js.bak_20261209_park 로 덮어쓰고 scripts/sync_install.js 로 설치 폴더에 복사
+
+## N57 (2026-12-09 09:45) Role 작업 멈춤과 Role BATCH JOB 요청 보관
+- 항목: 사용자 지시 "role 에 대한 작업은 지금은 멈춰주세요. 차후에 일괄 batch job 수행 할 수 있도록 보관처리". Role BATCH JOB 은 프로젝트 생성, 보완 BATCH JOB 이 다 끝나고 프로젝트 완성도를 확인한 뒤 진행
+- 선택: harness.json orch.roleEnabled false(Role 작업, 스스로 점검 멈춤), orch.roleBatchPark true(새 Role 요청도 줄 대신 보관 파일로 감). 줄에 있던 Role 요청 16건을 .vibe/orch/roles/batch_parked.json 으로 옮김. Role 작업 큐의 상태는 바꾸지 않음(batch 19건, split 2건 그대로)
+- 근거: 09:42 기준 진행 중인 Role 실행 0건(tasks.json run, classify 0건, claude.exe 목록에 Role 실행 없음). 줄에 남은 7건은 프로젝트, 보완 요청
+- 되돌리는 방법: node tools/VibeManager/scripts/role_batch_park.js release 로 16건을 줄 끝에 되돌림. harness.json orch.roleEnabled true, orch.roleBatchPark false 로 바꿈. 코드 되돌림은 tools/VibeManager/orch-batch.js.bak_20261209_rolepark, 설정 되돌림은 tools/Harness/harness.json.bak_20261209_rolepark

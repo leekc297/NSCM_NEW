@@ -308,7 +308,37 @@ def page_dir(mid):
         if r['menu_id'].upper() == mid and '/components/' not in r['page_key']:
             feat, *rest = r['page_key'].split('/')
             return P('nscm-fe', 'features', feat, 'src', 'pages', *rest)
-    return ''
+    return '' if os.path.isdir(P('nscm-fe')) else gen_page_dir(mid)
+
+
+def gen_page_dir(mid):
+    """개선안 20261209082421_SELF: nscm-fe 가 없는 생성 프로젝트(VIBE_PROJECT)의 화면 폴더.
+    1) G7 기록 vibe/gen/build.json screens[].check.page 2) fe/src/features/*/src/pages/<이름>(이름 = <doc>/gen/<ID>/features/*/src/pages/* 첫 폴더) 3) <doc>/gen/<ID> 의 그 폴더 순서로 찾음"""
+    try:
+        doc = (json.load(open(P('vibe', 'project.json'), encoding='utf-8-sig')).get('paths') or {}).get('doc') or 'Doc'
+    except (OSError, ValueError):
+        doc = 'Doc'
+    try:
+        for s in json.load(open(P('vibe', 'gen', 'build.json'), encoding='utf-8-sig')).get('screens') or []:
+            pg = ((s or {}).get('check') or {}).get('page') or ''
+            if str(s.get('id', '')).upper() == mid and pg and os.path.isdir(P(*re.split(r'[\\/]', pg))):
+                return P(*re.split(r'[\\/]', pg))
+    except (OSError, ValueError, AttributeError):
+        pass
+    name = ''
+    feat = P(doc, 'gen', mid, 'features')
+    for f in (sorted(os.listdir(feat)) if os.path.isdir(feat) else []):
+        pages = os.path.join(feat, f, 'src', 'pages')
+        ds = sorted(d for d in os.listdir(pages) if os.path.isdir(os.path.join(pages, d))) if os.path.isdir(pages) else []
+        if ds:
+            name = ds[0]
+            break
+    fe = P('fe', 'src', 'features')
+    for f in (sorted(os.listdir(fe)) if name and os.path.isdir(fe) else []):
+        d = os.path.join(fe, f, 'src', 'pages', name)
+        if os.path.isdir(d):
+            return d
+    return os.path.join(pages, name) if name else ''
 
 
 def fe_sources(pdir):
@@ -355,11 +385,63 @@ def label_codes(srcs):
     return codes
 
 
+MSG_CSV = None  # 20261209094609_SELF: --msg-csv <msg_master.csv 형식 경로>. 주어지면 I1, I4 를 DB 대신 이 스냅샷으로 판정(생성 프로젝트 G8 = --no-db)
+
+
+def _msgcsv_rows(p):
+    """msg_master.csv 형식(msg_id,lang_cd,msg_nm,msg_tp_cd,use_yn,...) 중 use_yn=Y 행 = DB 조회 조건 USE_YN = 'Y' 와 같음"""
+    return [m for m in read_csv(p) if (m.get('use_yn') or '').strip().upper() == 'Y' and (m.get('msg_id') or '').strip()]
+
+
+def _meta_i1_csv(codes, p):
+    """meta_i1 DB 조회와 같은 규칙을 스냅샷 행으로 판정"""
+    have = {}
+    for m in _msgcsv_rows(p):
+        have.setdefault(m['msg_id'].strip(), set()).add((m.get('lang_cd') or '').strip().upper())
+    tag = f' · 스냅샷 {os.path.basename(p)} 기준'
+    miss = []
+    for c, (loc, fb) in sorted(codes.items()):
+        lacking = [l for l in ('KO', 'EN', 'CN') if l not in have.get(c, set())]
+        if lacking:
+            miss.append(f"{c}({'/'.join(lacking)} 없음, fallback '{fb}', {loc})")
+    return (not miss), ((f"t() 코드 {len(codes)}개 중 미등록 {len(miss)}: " + '; '.join(miss)) if miss else f't() 코드 {len(codes)}개 KO/EN/CN 전부 등록') + tag
+
+
+def _meta_i4_csv(codes, p):
+    """meta_i4 DB 조회(MSG_ID, MSG_TP_CD 묶음의 KO, EN TRIM 문구 MAX, 둘 다 있는 것)와 같은 규칙을 스냅샷 행으로 판정"""
+    t = {}
+    for m in _msgcsv_rows(p):
+        lang = (m.get('lang_cd') or '').strip().upper()
+        if lang not in ('KO', 'EN'):
+            continue
+        nm = (m.get('msg_nm') or '').strip() or None  # Oracle TRIM('') = NULL
+        k = (m['msg_id'].strip(), m.get('msg_tp_cd') or '')
+        d = t.setdefault(k, {})
+        if nm is not None and (d.get(lang) is None or nm > d[lang]):
+            d[lang] = nm
+    grp = {}
+    for (mid_, tp), d in t.items():
+        if d.get('KO') is not None and d.get('EN') is not None:
+            grp.setdefault((tp, d['KO'], d['EN']), []).append(mid_)
+    twin = {i: sorted(v) for v in grp.values() if len(v) > 1 for i in v}
+    tag = f' · 스냅샷 {os.path.basename(p)} 기준'
+    bad, other = [], []
+    for c in codes:
+        if c in twin:
+            ids = twin[c]
+            (bad if ids[0] != c else other).append(f"{c}↔{'/'.join(x for x in ids if x != c)}")
+    if bad:
+        return False, f"t() 코드 {len(codes)}개 중 같은 문구의 앞선 코드가 있는데 새로 채번 {len(bad)}: {'; '.join(bad)}" + (f" · (이 화면이 앞선 코드 사용 {len(other)}: {'; '.join(other)})" if other else '') + tag
+    return True, f"t() 코드 {len(codes)}개 — 같은 문구 다른 코드 중복 없음" + (f" · 이 화면이 앞선 코드를 쓰는 다른 곳 중복 {len(other)}: {'; '.join(other)}" if other else '') + tag
+
+
 def meta_i1(srcs, use_db):
     """FE t() 코드 → SCM_ADM_MSG_M 언어별 등록 여부"""
     codes = label_codes(srcs)
     if not codes:
         return None, '화면 소스에 라벨/메시지 코드 호출 없음'
+    if MSG_CSV:
+        return _meta_i1_csv(codes, MSG_CSV)
     if not use_db:
         return None, f'DB 미조회(--no-db) — 코드 {len(codes)}개'
     from dbconn import connect  # noqa: E402
@@ -388,6 +470,8 @@ def meta_i4(srcs, use_db):
     codes = sorted(label_codes(srcs))
     if not codes:
         return None, '화면 소스에 라벨/메시지 코드 호출 없음'
+    if MSG_CSV:
+        return _meta_i4_csv(codes, MSG_CSV)
     if not use_db:
         return None, f'DB 미조회(--no-db) — 코드 {len(codes)}개'
     from dbconn import connect  # noqa: E402
@@ -987,7 +1071,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     ap.add_argument('--no-db', action='store_true')
+    ap.add_argument('--msg-csv', default='', help='msg_master.csv 형식 스냅샷. 주어지면 I1, I4 를 DB 대신 이 파일로 판정(20261209094609_SELF)')
     a = ap.parse_args()
+    global MSG_CSV
+    if a.msg_csv:
+        if not os.path.isfile(a.msg_csv):
+            print(f'[ERROR] --msg-csv 파일 없음: {a.msg_csv}')
+            return 2
+        MSG_CSV = os.path.abspath(a.msg_csv)
     mid = a.menu_id.upper()
     asis_id = next((m['asis_id'].upper() for m in read_csv(P('tools', 'Harness', 'rules', 'map_screen.csv')) if m.get('tobe_id', '').upper() == mid), mid)
     led_p = P('Doc', 'verify', mid, 'verify_ledger.csv')
@@ -2413,7 +2504,11 @@ def main():
         import glob, openpyxl
         # 2026-10-28: 정합검증서 → CheckList. 사용자 의견은 CheckList 폴더, 옛 폴더, old, 이전 위치(Doc/화면분석서)의 전 버전에서 누적
         # 개선안 20261124012047_SELF_3(R83): 폴더 = harness.json paths.checklistDir + legacyChecklistDirs(make_verify_docs 와 같은 값)
-        sys.path.insert(0, P('tools', 'Docs')); import doc_archive
+        # 개선안 20261205194530_SELF: 신규 프로젝트는 루트에 tools/Docs 가 없음 → 저장소(이 파일 기준) tools/Docs 도 찾음. 프로젝트 쪽이 있으면 먼저
+        for _dd in (os.path.normpath(os.path.join(HERE, '..', '..', 'Docs')), P('tools', 'Docs')):
+            if os.path.isdir(_dd) and _dd not in sys.path:
+                sys.path.insert(0, _dd)
+        import doc_archive
         try:
             _hp = json.load(open(_harness_path(), encoding='utf-8-sig')).get('paths') or {}
         except (OSError, ValueError):

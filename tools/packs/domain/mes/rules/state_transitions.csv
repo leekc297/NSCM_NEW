@@ -1,0 +1,30 @@
+﻿rule_key,entity_id,status_field,from_status,to_status,action,role,min_grade,row_status,note
+WO_STATUS,WORK_ORDER,WO_STATUS,,대기,지시 등록,생산 관리자,S,초안,최초 상태
+WO_STATUS,WORK_ORDER,WO_STATUS,대기,확정,지시 확정,생산 관리자,S,초안,
+WO_STATUS,WORK_ORDER,WO_STATUS,확정,대기,확정 취소,생산 관리자,S,초안,실적 0건일 때만
+WO_STATUS,WORK_ORDER,WO_STATUS,확정,진행,첫 실적 등록,작업자,S,초안,PROD_RESULT 첫 행 저장 때 자동
+WO_STATUS,WORK_ORDER,WO_STATUS,진행,완료,지시 완료,생산 관리자,S,초안,
+WO_STATUS,WORK_ORDER,WO_STATUS,완료,진행,완료 취소,생산 관리자,M,초안,
+WO_STATUS,WORK_ORDER,WO_STATUS,대기,취소,지시 취소,생산 관리자,S,초안,
+WO_STATUS,WORK_ORDER,WO_STATUS,진행,보류,지시 보류,생산 관리자,L,초안,
+WO_STATUS,WORK_ORDER,WO_STATUS,보류,진행,보류 해제,생산 관리자,L,초안,
+PLAN_STATUS,PROD_PLAN,PLAN_STATUS,,작성,계획 등록,생산 계획 담당,L,초안,최초 상태
+PLAN_STATUS,PROD_PLAN,PLAN_STATUS,작성,승인 요청,결재 상신,생산 계획 담당,L,초안,결재는 프로필 결재 행
+PLAN_STATUS,PROD_PLAN,PLAN_STATUS,승인 요청,확정,결재 승인,승인자,L,초안,
+PLAN_STATUS,PROD_PLAN,PLAN_STATUS,승인 요청,작성,결재 반려,승인자,L,초안,
+PLAN_STATUS,PROD_PLAN,PLAN_STATUS,확정,지시 전개,작업 지시 생성,생산 관리자,L,초안,WORK_ORDER PLAN_NO 연결
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,,등록,실적 등록,작업자,S,초안,최초 상태
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,등록,확정,실적 확정,생산 관리자,S,초안,확정 때 INV_TRANS 생산 입고 생성
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,등록,취소,실적 취소,작업자,S,초안,
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,확정,등록,확정 취소,생산 관리자,M,초안,입고 수불 역처리
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,등록,검사 대기,검사 의뢰,작업자,M,초안,검사 공정(PROCESS INSPECT_YN = Y)
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,검사 대기,확정,검사 합격,품질 담당,M,초안,INSPECT_RESULT JUDGE_CD 합격
+RESULT_STATUS,PROD_RESULT,RESULT_STATUS,검사 대기,등록,검사 불합격,품질 담당,M,초안,DEFECT 등록
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,,대기,검사 의뢰,작업자,M,초안,최초 상태
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,대기,측정,측정값 입력,품질 담당,M,초안,
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,측정,판정,판정 입력,품질 담당,M,초안,
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,판정,확정,검사 확정,품질 책임자,M,초안,
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,판정,측정,재측정,품질 담당,M,초안,
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,확정,판정,확정 취소,품질 책임자,L,초안,변경 이력 기록
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,판정,서명 대기,전자서명 요청,품질 담당,E,초안,규제 GMP 등 프로필 이력·감사 E 행
+INSP_STATUS,INSPECT_RESULT,INSP_STATUS,서명 대기,확정,전자서명,품질 책임자,E,초안,

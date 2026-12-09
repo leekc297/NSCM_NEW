@@ -1,0 +1,28 @@
+{
+  "id": "20261209103358_SELF",
+  "at": "2026-12-09T10:33:58+09:00",
+  "ms": 1796780038591,
+  "source": "self",
+  "status": "pending",
+  "sig": "nscm 에 남는 목록과 섞인 파일 나눔 목록",
+  "title": "NSCM 에 남는 목록과 섞인 파일 나눔 목록",
+  "evidence": "p5/pack_members.csv 열 '섞인 파일(Y/N)' 예: .claude/hooks/attach-context.ps1 Y(2~3줄). PROJECT 분류 399행(asset_class_summary.md:16). 프로젝트 전용 폴더 AsisLive, AsisLocal, Analysis, CloudPkg, CommonSync 와 harness.json, user_rules.json",
+  "targets": [
+    "Doc/vm_multi_project/p9/stay_list.csv (신규)",
+    "Doc/vm_multi_project/p9/split_list.csv (신규)"
+  ],
+  "before_after": "없음 → 남는 파일과 사유. 섞인 파일은 CORE 쪽 틀, NSCM 값 파일로 나누는 방법(vibe-merge.js 계층)과 대상 줄",
+  "verify": "move_list 와 stay_list 에 같은 경로가 함께 있는 건수 기대 0. 섞인 파일 Y 행 수 = split_list 행 수",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF"
+}

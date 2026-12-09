@@ -1,0 +1,65 @@
+{
+ "lastAt": 1796767270783,
+ "lastEnd": "2026-12-09 07:03:33",
+ "lastN": 2,
+ "lastWhy": "DB 배치 점검: 신규 문제 1건(미종료 판정 도구가 로그 SP 의 소문자 'error' 기록을 종료로 세지 않음, 현재 회신 로그 0건), 기능 부족 1건(배치 선후 관계 추출 도구 없음). 미종료 회차, ORA-30926, 5095줄 MERGE 는 큐에 있어 제외. Doc/_batch 로그 3개, .vibe/logs 미확인",
+ "lastOk": true,
+ "lastCap": 1,
+ "keys": {
+  "batchlog:SCP_SSP:noend_runs": {
+   "ms": 1796738518792,
+   "at": "2026-12-08 23:01:58",
+   "title": "배치 로그 START 뒤 END, ERROR 없이 끊긴 회차가 6개 프로그램에 남음",
+   "task": "RT20261208_230158_dbeng_5"
+  },
+  "batcherr:SCP:PR_SCP_XLS_PSI_GLOBAL:2583:ORA-30926": {
+   "ms": 1796738518797,
+   "at": "2026-12-08 23:01:58",
+   "title": "PR_SCP_XLS_PSI_GLOBAL 2583줄 MERGE ORA-30926 5회, 원인 데이터 미확인",
+   "task": "RT20261208_230158_dbeng_6"
+  },
+  "cap:dbeng:batch-orphan": {
+   "ms": 1796738518802,
+   "at": "2026-12-08 23:01:58",
+   "title": "끊긴 배치 회차 판정 점검 쿼리 생성기",
+   "task": "RT20261208_230158_dbeng_7"
+  },
+  "cap:dbeng:batch-log-runs": {
+   "ms": 1796738518806,
+   "at": "2026-12-08 23:01:58",
+   "title": "배치 로그 회차 판정 역할 스킬",
+   "task": "RT20261208_230158_dbeng_8"
+  },
+  "batchtool:orphan_check:overlap_runs": {
+   "ms": 1796752923023,
+   "at": "2026-12-09 03:02:03",
+   "title": "미종료 회차 판정이 겹친 실행, 중첩 START 를 끊긴 회차로 셈",
+   "task": "RT20261209_030203_dbeng_1"
+  },
+  "batchperf:SCP:PR_SCP_XLS_PSI_GLOBAL:5095:MERGE": {
+   "ms": 1796752923028,
+   "at": "2026-12-09 03:02:03",
+   "title": "PR_SCP_XLS_PSI_GLOBAL 5095줄 MERGE 가 클라우드 계획 조건에서 남은 병목, 미착수",
+   "task": "RT20261209_030203_dbeng_2"
+  },
+  "cap:dbeng:batch-duration-rank": {
+   "ms": 1796752923034,
+   "at": "2026-12-09 03:02:03",
+   "title": "배치 회차 소요 순위표 생성기",
+   "task": "RT20261209_030203_dbeng_3"
+  },
+  "batchtool:orphan_check:lowercase_error": {
+   "ms": 1796767413294,
+   "at": "2026-12-09 07:03:33",
+   "title": "미종료 판정 도구가 로그 SP 예외 경로의 소문자 'error' 행을 종료로 세지 않음",
+   "task": "RT20261209_070333_dbeng_44"
+  },
+  "cap:dbeng:batch-chain": {
+   "ms": 1796767413299,
+   "at": "2026-12-09 07:03:33",
+   "title": "배치 진입 SP 의 호출 선후 관계 추출기",
+   "task": "RT20261209_070333_dbeng_45"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-01-11_rolescandbeng1796767270785_claude_orch.log"
+}

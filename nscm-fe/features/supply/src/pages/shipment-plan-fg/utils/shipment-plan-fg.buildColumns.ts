@@ -21,7 +21,9 @@ export const buildColumns = (
   const withDivisionOverlay = (col: RawFlexGridColumnConfig): RawFlexGridColumnConfig => {
     const visible = divisionOverlay.get(col.colNm);
     if (visible === undefined) return col;
-    return { ...col, visible, display: visible };
+    // division 조건은 숨기는 쪽으로만 적용한다 — 개인화로 제외한 컬럼(display=false)을 다시 켜지 않는다.
+    //   AS-IS 는 개인화 미선택 컬럼을 아예 만들지 않아 Visible=true 가 되살릴 대상이 없었다.
+    return { ...col, visible: col.visible !== false && visible, display: col.display !== false && visible };
   };
 
   if (adminCols && adminCols.length > 0) return adminCols.map(withDivisionOverlay);

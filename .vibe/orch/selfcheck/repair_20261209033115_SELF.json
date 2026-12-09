@@ -1,0 +1,87 @@
+{
+ "proposal": {
+  "id": "20261209033115_SELF",
+  "title": "MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단",
+  "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. scale_compare.json source.S.g3_orphans ['PROCESS']",
+  "targets": [
+   "tools/packs/domain/mes/entities.csv",
+   "tools/Harness/generative/g3_model.js"
+  ],
+  "before_after": "S 범위(MD_PROCESS 포함)에서 PROCESS 관계 0건 → 관계 1건 이상 또는 독립 마스터 허용 규칙",
+  "verify": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 지금 G3 failed → 기대 G3 done",
+  "sig": "mes 팩 gn 고아 엔터티 process 로 등급 s 흐름 gn 중단",
+  "check": "FU",
+  "selfKey": "FU|20261208230535_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u Doc/vm_multi_project/p12/flow_test.py --only S. 반영 전 'G3 failed 게이트 False 종료 코드 1' → 반영 뒤 'G3 done 게이트 True 종료 코드 0 71ms'. 반영 뒤 첫 실행은 마법사 생성 실패(vm-project-create.js:100, 같은 묶음 다른 안이 고치는 중)라 1회 다시 실행. 흐름 종료 코드 1 은 G8 failed(미검증 728, E2E 미실행) 때문이며 이 안의 기대값(G3 done) 밖"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/domain/mes/entities.csv",
+   "tools/Harness/generative/g3_model.js"
+  ],
+  "verify_result": "2026-12-09 05:0x. node --check g3_model.js 통과. node g3_model.js --selftest: 'ALL PASS 7', 'PASS S7 MES S 기본 범위 PROCESS 관계 1건, 고아 0건'. flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 G1~G7 done, G3 done 게이트 True, G8 failed(미검증 0 게이트, E2E 미실행). 출력 .vibe/orch/ft_before_g3.txt, ft_after_g3_2.txt",
+  "note": "원인: 등급 S 범위에 MD_PROCESS 가 들어 PROCESS 가 모델에 들어가지만 PROCESS 참조 엔터티(WORK_CENTER, ROUTING)는 등급 M, L 이라 관계 0건. 조치: 팩 PROD_RESULT rel_target 에 PROCESS 추가, PROC_CD 속성(ref, 필수 N, 등급 S) 추가. 독립 마스터 허용 규칙은 진짜 고아를 가리게 되어 쓰지 않음. g3_model.js 는 자기 시험 S7 만 추가함. 흐름 시험 첫 재실행이 마법사 생성 실패(vm-project-create.js:100)로 끝났고, 이 파일은 같은 묶음의 다른 안이 고치는 중이라 열지 않음. 1회 다시 실행해 생성 정상.",
+  "followups": [
+   {
+    "title": "MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728)",
+    "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G8 tail 'E2E 미실행(사람 결정) · E2E 행 744 · 미검증 728', gateRule '미검증 0'",
+    "targets": [
+     "tools/Harness/generative/g8_test.js"
+    ],
+    "before_after": "시험 모드(--test-confirm)에서 E2E 미실행 행 때문에 G8 failed → 시험 모드의 E2E 미실행 행 처리 기준을 정해 G8 판정을 정함",
+    "verify": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 지금 G8 failed(미검증 728) → 기대 G8 done 또는 미실행 사유가 분리된 판정",
+    "rollback": "g8_test.js 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 107개 파일 실패 1, 시험 262/268개 파일 통과(PASS 6911, FAIL 6), 정의 정합 통과, 시험 다시 실행 1개 파일 12초(다시 실패 1)",
+  "newBad": [
+   "S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1"
+  ]
+ },
+ "history": [
+  "05:25:11 VMO: 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+  "05:28:58 VMO 자동(게이트 통과 조건): 승인",
+  "05:30:31 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0529",
+  "05:30:35 VMO: 반영 시작",
+  "05:30:37 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-08T20:25:11.456Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "05:30:42 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "05:32:35 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_gen_flow.js 12초 · 다시 실패 1건",
+  "05:32:37 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_gen_flow.js 실패: exit 1 · PASS 71 · FAIL 1 · FAIL ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함 G3B 승인 지점 3 TO-BE 구성 확정 · 시험 모드: 권장안 SAMWON+react-hook-form+sheetjs 자동 확정 · 안 3개 · SAMWON+react-hook-form+sheetjs 필요 기능 3개 중 3개 충족 / SOME FAIL  PASS 71  FAIL 1 · 구문 검사 107개 파일 실패 1, 시험 262/268개 파일 통과(PASS 6911, FAIL 6), 정의 정합 통과, 시험 다시 실행 1개 파일 12초(다시 실패 1) · 대상 파일 2개 복원(entities.csv AI 편집 1건만 되돌림(반영 전과 같음) / g3_model.js AI 편집 2건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209033115_SELF",
+ "heldFollowups": [
+  {
+   "title": "MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728)",
+   "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G8 tail 'E2E 미실행(사람 결정) · E2E 행 744 · 미검증 728', gateRule '미검증 0'",
+   "targets": [
+    "tools/Harness/generative/g8_test.js"
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "id": "20261209050810_SELF",
+   "title": "MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728)",
+   "before_after": "시험 모드(--test-confirm)에서 E2E 미실행 행 때문에 G8 failed → 시험 모드의 E2E 미실행 행 처리 기준을 정해 G8 판정을 정함",
+   "verify": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 지금 G8 failed(미검증 728) → 기대 G8 done 또는 미실행 사유가 분리된 판정",
+   "targets": [
+    "tools/Harness/generative/g8_test.js"
+   ]
+  }
+ ]
+}

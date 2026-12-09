@@ -1,0 +1,172 @@
+{
+  "key": "plan_edit",
+  "label": "계획 편집",
+  "row_status": "초안",
+  "screens": [
+    "DP_EDIT",
+    "SP_EDIT",
+    "PP_EDIT"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건(계획 버전, 시나리오, 기간)"
+    },
+    {
+      "id": "main",
+      "kind": "grid",
+      "role": "편집 그리드(품목 행 x 계획 주 열 펼침)"
+    },
+    {
+      "id": "compare",
+      "kind": "tab",
+      "role": "버전 비교, 시나리오 비교 탭"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLAN_VER",
+      "label": "계획 버전",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "S"
+    },
+    {
+      "id": "SCENARIO_ID",
+      "label": "시나리오",
+      "type": "code",
+      "required": "N",
+      "min_grade": "M"
+    },
+    {
+      "id": "PLAN_FROM_TO",
+      "label": "계획 주 구간",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "S"
+    },
+    {
+      "id": "ITEM_GRP_CD",
+      "label": "품목 그룹",
+      "type": "code",
+      "required": "N",
+      "min_grade": "M"
+    },
+    {
+      "id": "SITE_CD",
+      "label": "사이트",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "CUST_CD",
+      "label": "고객",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    }
+  ],
+  "grid": {
+    "source": "DEMAND_PLAN, SUPPLY_PLAN, PRODUCTION_PLAN 품목 행 x PLAN_WEEK 열",
+    "row_select": "다중",
+    "edit": "수량 칸 편집, 붙여넣기. 계산 칸(BOH_QTY, NET_REQ_QTY, EOH_QTY, SHORT_QTY)은 읽기 전용",
+    "header": "다단 머리글(계획 월, 계획 주)",
+    "subtotal": "품목 그룹, 사이트 소계",
+    "measure_rows": "품목마다 수요, 기초 재고, 순 소요, 공급, 기말 재고, 부족 행을 펼침(SUPPLY_PLAN)"
+  },
+  "variants": [
+    {
+      "id": "edit",
+      "label": "계획 편집 그리드",
+      "min_grade": "S",
+      "desc": "선택한 버전 1개 편집. VER_STATUS 가 편집 가능 상태일 때만 저장(rules/validations.csv VER_EDIT_LOCK)"
+    },
+    {
+      "id": "version_compare",
+      "label": "버전 비교",
+      "min_grade": "M",
+      "desc": "기준 버전(BASE_VER)과 선택 버전을 같은 품목, 계획 주로 나란히 보임. 차이 칸 = 선택 - 기준, 차이 있는 칸 강조. 조회 전용",
+      "conditions": [
+        {
+          "id": "BASE_VER",
+          "label": "비교 버전",
+          "type": "code",
+          "required": "Y",
+          "min_grade": "M"
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "label": "시나리오 비교",
+      "min_grade": "M",
+      "desc": "같은 버전의 PLAN_SCENARIO 여러 건 공급 수량, 부족 수량을 나란히 보임. 채택 버튼으로 SCN_STATUS 작성 → 채택(rules/state_transitions.csv SCN_STATUS)",
+      "conditions": [
+        {
+          "id": "SCENARIO_IDS",
+          "label": "비교 시나리오",
+          "type": "code",
+          "required": "Y",
+          "min_grade": "M"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "S"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "S"
+    },
+    {
+      "id": "calc",
+      "label": "계획 계산",
+      "min_grade": "S"
+    },
+    {
+      "id": "excel_up",
+      "label": "엑셀 업로드",
+      "min_grade": "S"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "S"
+    },
+    {
+      "id": "copy_ver",
+      "label": "버전 복사",
+      "min_grade": "M"
+    },
+    {
+      "id": "compare",
+      "label": "버전 비교",
+      "min_grade": "M"
+    },
+    {
+      "id": "adopt",
+      "label": "시나리오 채택",
+      "min_grade": "M"
+    },
+    {
+      "id": "confirm",
+      "label": "확정",
+      "min_grade": "S"
+    },
+    {
+      "id": "request",
+      "label": "승인 요청",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "scm_plan_edit",
+  "note": "계획 계산은 DB 쪽 계산(SP) 또는 BE 배치(플랜 3.11.7-4 언어·사양 영향). 버전 비교, 시나리오 비교는 별도 패턴 키 없이 이 패턴의 variants(계약 pattern_keys 11종 안)",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀"
+}

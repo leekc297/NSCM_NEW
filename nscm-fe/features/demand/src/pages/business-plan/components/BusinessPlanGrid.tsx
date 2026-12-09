@@ -29,8 +29,10 @@ import {
   GRID_CASCADE_CLEAR,
   GRID_CASCADE_FILTERS,
   GRID_EDIT_COMBO,
+  MENU_ID,
   MSG,
   SHEETS,
+  TITLESET_COLUMN_TYPE,
 } from '../business-plan.constants';
 import type { BusinessPlanRow, SpreadTitleRow } from '../business-plan.types';
 import styles from '../BusinessPlan.module.scss';
@@ -1167,6 +1169,13 @@ export const BusinessPlanGrid = ({
       autoGenerateColumns={false}
       // 읽기전용 자동 잠금을 Biz Plan 시트 SAVE 권한으로 판정(메뉴 단위면 exchangeRate/titleSet SAVE 와 섞임)
       saveAuth={{ sheetName: SHEETS.MAIN }}
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        sheetName: SHEETS.MAIN,
+        columnType: TITLESET_COLUMN_TYPE,
+        divisionId: division,
+      }}
       // allowSorting prop 은 넘기지 않는다 - grid.allowSorting 이 truthy 면 wijmo
       //   _MouseHandler._mousedown 이 헤더 클릭 시 열 전체 선택(_mouseSelect)을 건너뛴다.
       //   공용 정렬(F3 스위치 + 헤더 클릭 + 아이콘)은 이 prop 없이도 그대로 동작한다.

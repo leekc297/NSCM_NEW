@@ -1,0 +1,99 @@
+{
+  "id": "20261208_230541_R12_ALL",
+  "at": "2026-12-08T23:05:41+09:00",
+  "ms": 1796738741784,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S1 구문: workbench.js 정의 안 된 이름 'cwd'",
+  "screen": "",
+  "sig": "R12|S1|undef|workbench.js|cwd",
+  "count": 1,
+  "repeat": null,
+  "detail": "4902, 4905줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
+  "evidence": {
+    "check": "S1",
+    "key": "S1|undef|workbench.js|cwd",
+    "file": "workbench.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:43:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T04:44:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/workbench.js:4901 에서 LS.handover 호출 뒤 주석(// 2026-12-08 데스크톱 = ...) 뒤에 const cwd 선언이 같은 줄로 붙어 선언이 주석이 됨. 4902줄 LS.openLink 의 cwd, 4905줄 알림 문구의 cwd 가 정의되지 않아 데스크톱, VS Code 넘겨주기 단추를 누르면 ReferenceError 가 나고 catch(4910줄)가 '넘겨주기를 하지 못했습니다' 경고를 띄움. 커밋 94402ce51 원문에도 같은 줄이 있음. · 개선안 등록 20261209044358_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209044359_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T04-43-07_claude_orch.log",
+      "sec": 47,
+      "turns": 6,
+      "costUsd": 0.4882354,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/workbench.js:4901 에서 LS.handover 호출 뒤 주석(// 2026-12-08 데스크톱 = ...) 뒤에 const cwd 선언이 같은 줄로 붙어 선언이 주석이 됨. 4902줄 LS.openLink 의 cwd, 4905줄 알림 문구의 cwd 가 정의되지 않아 데스크톱, VS Code 넘겨주기 단추를 누르면 ReferenceError 가 나고 catch(4910줄)가 '넘겨주기를 하지 못했습니다' 경고를 띄움. 커밋 94402ce51 원문에도 같은 줄이 있음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "workbench.js 4885~4915줄 읽기, selfcheck/result.json S1 항목 확인, HEAD 원문 대조, open_proposals.md 중복 검색, t_longsess.js 검사 범위 확인",
+        "result": "4901줄 주석 안에 const cwd 선언 확인. 같은 case 블록에 다른 cwd 선언 없음. 중복 개선안 없음. t_longsess.js 는 웹뷰 단추가 보내는 글만 검사함(111, 114줄)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 대상이 tools/VibeManager 라 이 사건 조치 등급은 C(수정하지 않음). 반영 뒤 확인 명령은 proposal.verify 에 적음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "workbench.js orch:handover 의 cwd 선언이 주석에 묻힌 결함 수정",
+      "level": "L2",
+      "levelWhy": "결함 1건(S1 undef cwd 1건, 같은 서명 과거 사건 0건). L3 조건인 재발 2건 이상에 해당하지 않음",
+      "evidence": "tools/VibeManager/workbench.js:4901 주석 '// 2026-12-08 데스크톱 = 새 세션이 작업 폴더를 먼저 옮기게 첫 줄에 적음' 뒤에 'const cwd = [r.folder, LS.winPath(m.cwd)].find(...) || '';' 가 붙어 있음. 사용처는 4902줄 LS.openLink({ entrypoint: ep, cwd, ... }) 와 4905줄 알림 문구. .vibe/orch/selfcheck/result.json S1 key S1|undef|workbench.js|cwd (2026-12-09T04:27:36). HEAD 94402ce51 원문 4900줄에도 같은 줄이 있음",
+      "targets": [
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_longsess.js"
+      ],
+      "before_after": "변경 전: 4901줄 = 'const r = await LS.handover({...}); // 2026-12-08 ... 첫 줄에 적음 const cwd = [...].find(...) || ''; // 2026-12-07 사용자 ...'. 변경 후: 4901줄 = 'const r = await LS.handover({...}); // 2026-12-08 데스크톱 = 새 세션이 작업 폴더를 먼저 옮기게 첫 줄에 적음', 4902줄 새로 넣음 = 'const cwd = [r.folder, LS.winPath(m.cwd)].find(d => { try { return d && fs.statSync(String(d)).isDirectory(); } catch { return false; } }) || ''; // 2026-12-07 사용자 ...'. Edit 로 이 줄만 나눔(workbench.js 는 다른 작업도 고치므로 전체를 다시 쓰지 않음). t_longsess.js 에 workbench.js 원문에서 case 'orch:handover' 블록을 찾아 '// ...' 주석 안에 'const cwd' 가 없고 줄 첫 문장으로 const cwd 선언이 있는지 보는 검사 1개 추가",
+      "verify": "1) node --check tools/VibeManager/workbench.js 통과 2) node tools/VibeManager/orch-selfcheck.js 를 실행하고 S1 결과에 key S1|undef|workbench.js|cwd 가 없는지 확인. 지금 잰 값은 S1 fail 1건(2026-12-09T04:27:36), 기대값은 이 key 0건 3) node tools/VibeManager/test/t_longsess.js 통과, 새 검사 포함 4) node tools/VibeManager/test/run_all.js 통과 5) 창 다시 로드 뒤 VMO 긴 대화 알림에서 데스크톱 넘겨주기 단추를 누르면 '넘겨주기를 하지 못했습니다' 경고 대신 새 대화가 열림(반영 전 미측정)",
+      "rollback": "workbench.js 반영 전 백업(.bak)으로 되돌리고 t_longsess.js 에 추가한 검사를 지움",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "workbench.js:orch:handover"
+        ],
+        "events": [
+          "S1 undef workbench.js cwd"
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "S1 정의 안 된 이름 검사를 커밋 전 게이트에 넣기",
+        "evidence": "결함이 든 줄이 커밋 94402ce51(2026-12-08 15:20)에 들어갔고, S1 은 2026-12-09 04:27 자가진단에서야 잡음. 반영 게이트(구문 검사, run_all.js)는 주석 안 선언을 잡지 못함(node --check 는 통과하는 형태)",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "변경 전: S1 undef 검사는 자가진단 주기에만 돎. 변경 후: 자가 반영 게이트(구문 검사 단계)에서 고친 파일의 S1 undef 검사도 돌림",
+        "verify": "반영 전 미측정. 확인 방법: 주석 안에 const 를 넣은 표본 파일로 게이트를 돌려 fail 이 나오는지 확인",
+        "rollback": "게이트 단계 추가 줄을 지움",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209044358_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209044358_INC",
+    "at": "2026-12-09T04:44:01+09:00"
+  },
+  "progressAt": "2026-12-09T04:44:01+09:00"
+}

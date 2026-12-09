@@ -1,0 +1,85 @@
+{
+  "key": "plan_edit",
+  "label": "계획 편집",
+  "row_status": "초안",
+  "screens": [
+    "WO_PLAN"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건(계획 버전, 기간)"
+    },
+    {
+      "id": "main",
+      "kind": "grid",
+      "role": "편집 그리드(기간 열 펼침)"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLAN_VER",
+      "label": "계획 버전",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "M"
+    },
+    {
+      "id": "PLAN_FROM_TO",
+      "label": "계획 기간",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "M"
+    },
+    {
+      "id": "ITEM_CD",
+      "label": "품목",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "M"
+    }
+  ],
+  "grid": {
+    "source": "PROD_PLAN 품목 행 x 기간 열",
+    "row_select": "다중",
+    "edit": "수량 칸 편집, 붙여넣기",
+    "header": "다단 머리글(월, 주, 일)",
+    "subtotal": "품목 그룹 소계"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "M"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "M"
+    },
+    {
+      "id": "excel_up",
+      "label": "엑셀 업로드",
+      "min_grade": "M"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "M"
+    },
+    {
+      "id": "request",
+      "label": "승인 요청",
+      "min_grade": "L"
+    },
+    {
+      "id": "release",
+      "label": "지시 전개",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "mes_plan_edit",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

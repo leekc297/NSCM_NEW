@@ -1,0 +1,3 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+PLAN_TYPE,주간,주간,10,S,고정,PLAN_VERSION,PLAN_TYPE,초안,entities.csv 비고 주간 월간. 코드 값 형식은 G4 DB 설계 때 확정
+PLAN_TYPE,월간,월간,20,S,고정,PLAN_VERSION,PLAN_TYPE,초안,

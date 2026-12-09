@@ -1,0 +1,27 @@
+{
+  "id": "20261209103405_SELF",
+  "at": "2026-12-09T10:34:05+09:00",
+  "ms": 1796780045684,
+  "source": "self",
+  "status": "pending",
+  "sig": "vibecore git 설계 leekcn 백업 nscm git 동작 차이 n",
+  "title": "VibeCore Git 설계(leekc297 백업, NSCM Git 동작 차이 0)",
+  "evidence": "플랜 :70 원칙 8. project.json:28-56 NSCM git 3용도. 요청 ①~④ 전역 git 설정, 기존 원격 변경 금지, push 는 사용자 지시 때만",
+  "targets": [
+    "Doc/vm_multi_project/p9/git_plan.md (신규)"
+  ],
+  "before_after": "없음 → VibeCore 로컬 저장소 초기화 절차, .gitignore, 백업 원격(leekc297, 이름은 사용자 결정) 설정 위치(VibeCore 로컬 설정만), NSCM 쪽 이동 파일 삭제 커밋의 영향(Source Backup NSCM_NEW 이력), NSCM 원격·자격 값 전후 비교 방법",
+  "verify": "git_plan.md 의 NSCM .git/config, nscm-fe .git/config sha256 이 리허설 전후로 같음(git_same.md 방식)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

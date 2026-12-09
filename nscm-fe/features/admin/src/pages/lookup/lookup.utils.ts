@@ -65,25 +65,138 @@ export const EMPTY_LOOKUP_DETAIL_ROW = {
   LAST_UPDATE_DATE: '',
 } as const satisfies DetailRow;
 
-export const findDuplicateMasterRow = (rows: MasterRow[]): MasterRow | null => {
-  const seen = new Set<string>();
-  for (const row of rows) {
-    const key = `${row.LOOKUP_TYPE}||${row.SEGMENT1}||${row.SEGMENT2}||${row.SEGMENT3}||${row.SEGMENT4}||${row.SEGMENT5}`;
-    if (seen.has(key)) return row;
-    seen.add(key);
+const SEGMENT_FIELDS = ['SEGMENT1', 'SEGMENT2', 'SEGMENT3', 'SEGMENT4', 'SEGMENT5'] as const;
+
+/*
+ * 저장 전 키 중복 검사.
+ *
+ * 키가 겹치면 저장 SP 의 INSERT/UPDATE 가 PK 위반(ORA-00001)으로 실패하는데, BE 공통 예외 처리는
+ * SQL 오류를 종류와 상관없이 "Sql Error"(-9994) 하나로 돌려준다. 그래서 응답으로는 중복인지 알 수
+ * 없고, 저장 요청 전에 화면에서 걸러야 한다.
+ *
+ * 비교 값은 저장 SP 가 쓰는 값과 같게 맞춘다(PKG_SYS0010).
+ *   - LOOKUP_TYPE: TRIM.
+ *   - SEGMENT1~5: TRIM 후 빈 값은 '/'.
+ *
+ * 중복 판정은 대소문자를 무시한다(2026-12-04 요청). SP 와 PK 는 대소문자를 구분해 'abc' 와 'ABC' 가
+ *   둘 다 들어가는데, 같은 정보로 보고 막는다. 그래서 중복 비교 키만 대문자로 바꾸고(toCompareKey),
+ *   "키를 바꾼 행인가" 판정(is*KeyWrite)은 원래 글자 그대로 둔다 — 'abc' -> 'ABC' 처럼 대소문자만 고친
+ *   수정도 저장 대상이 되고, 자기 원래 키와는 겹치지 않는 것으로 본다. 저장 값 자체는 바꾸지 않는다.
+ */
+const normalizeKeyValue = (value: WijmoPrimitive | null | undefined): string =>
+  value == null ? '' : String(value).trim();
+
+const normalizeSegment = (value: WijmoPrimitive | null | undefined): string => normalizeKeyValue(value) || '/';
+
+/** 중복 비교용 키 — 대소문자 무시 */
+const toCompareKey = (key: string): string => key.toUpperCase();
+
+/** 하단 PK(SCM_ADM_LOOKUP_MASTER_DETAIL) = LOOKUP_TYPE + SEGMENT1~5 */
+export const detailKeyOf = (row: DetailRow): string =>
+  [
+    normalizeKeyValue(row.LOOKUP_TYPE),
+    normalizeSegment(row.SEGMENT1),
+    normalizeSegment(row.SEGMENT2),
+    normalizeSegment(row.SEGMENT3),
+    normalizeSegment(row.SEGMENT4),
+    normalizeSegment(row.SEGMENT5),
+  ].join('||');
+
+/** 저장으로 키가 새로 생기는 행인가 — 신규(I)이거나, 기존 행인데 키 값을 바꾼(M) 행 */
+const isDetailKeyWrite = (
+  row: DetailRow,
+  originalValues?: Record<string, WijmoPrimitive>
+): boolean => {
+  if (row.CRUD_TYPE === 'I') return true;
+  if (row.CRUD_TYPE !== 'M' || originalValues == null) return false;
+  return SEGMENT_FIELDS.some(
+    field =>
+      field in originalValues &&
+      normalizeSegment(originalValues[field]) !== normalizeSegment(row[field])
+  );
+};
+
+/**
+ * 하단(Lookup Values) 키 중복 행을 찾는다.
+ *
+ * 하단 조회 SP 는 그 Lookup Type 의 행을 Valid 여부와 상관없이 전부 내려주므로, 그리드 전체 행이
+ * 곧 DB 에 있는 행이다. 그래서 변경 행끼리가 아니라 그리드 전체 행과 비교한다.
+ *
+ * 비교 범위
+ *   - 검사 대상: 키가 새로 생기는 행(신규 I, 세그먼트를 바꾼 M).
+ *   - 비교 상대: 그리드의 다른 모든 행. 삭제(D) 표시 행도 포함한다 — SP 는 행 순서대로 처리하므로
+ *     같은 저장에서 지우고 다시 넣으면 순서에 따라 PK 위반이 날 수 있다. 삭제를 먼저 저장하면 된다.
+ *   - 세그먼트를 바꾼 M 행은 원래 키를 비우므로, 다른 행과 비교할 때는 바뀐 키로 본다.
+ */
+export const findDuplicateDetailRow = (
+  allRows: DetailRow[],
+  getOriginalValues: (row: DetailRow) => Record<string, WijmoPrimitive> | undefined
+): DetailRow | null => {
+  const keyCount = new Map<string, number>();
+  for (const row of allRows) {
+    const key = toCompareKey(detailKeyOf(row));
+    keyCount.set(key, (keyCount.get(key) ?? 0) + 1);
+  }
+  for (const row of allRows) {
+    if (!isDetailKeyWrite(row, getOriginalValues(row))) continue;
+    if ((keyCount.get(toCompareKey(detailKeyOf(row))) ?? 0) > 1) return row;
   }
   return null;
 };
 
-export const findDuplicateDetailRow = (rows: DetailRow[]): DetailRow | null => {
-  const seen = new Set<string>();
-  for (const row of rows) {
-    const key = `${row.LOOKUP_TYPE}||${row.SEGMENT1}||${row.SEGMENT2}||${row.SEGMENT3}||${row.SEGMENT4}||${row.SEGMENT5}`;
-    if (seen.has(key)) return row;
-    seen.add(key);
+/** 상단 PK(SCM_ADM_LOOKUP_MASTER) = LOOKUP_TYPE */
+const masterKeyOf = (row: MasterRow): string => normalizeKeyValue(row.LOOKUP_TYPE);
+
+/** 조회 SP 가 LOOKUP_TYPE AS LOOKUP_TYPE_KEY 로 내려주는 원래 키(신규 행에는 없다) */
+const masterOriginalKeyOf = (row: MasterRow): string =>
+  normalizeKeyValue((row as MasterRow & { LOOKUP_TYPE_KEY?: string }).LOOKUP_TYPE_KEY);
+
+/** 저장으로 키가 새로 생기는 행인가 — 신규(I)이거나, Lookup Type 이름을 바꾼(M) 행 */
+const isMasterKeyWrite = (row: MasterRow): boolean => {
+  if (row.CRUD_TYPE === 'I') return true;
+  return row.CRUD_TYPE === 'M' && masterOriginalKeyOf(row) !== masterKeyOf(row);
+};
+
+/** 상단 저장 전 DB 전체 목록 조회가 필요한가 — 키가 새로 생기는 행이 있을 때만 */
+export const hasMasterKeyWrite = (rows: MasterRow[]): boolean => rows.some(isMasterKeyWrite);
+
+/**
+ * 상단(Lookup Type) 키 중복 행을 찾는다.
+ *
+ * 상단 그리드는 검색 조건(Lookup Type 부분일치, Group, Valid)으로 거른 목록이라 화면에 없는
+ * 기존 Lookup Type 이 있을 수 있다. 그래서 그리드 행에 더해 조건 없이 조회한 DB 전체 키(dbKeys)와도
+ * 비교한다.
+ *
+ * 비교 범위
+ *   - 검사 대상: 키가 새로 생기는 행(신규 I, 이름을 바꾼 M).
+ *   - 같은 저장 안의 다른 행과 겹치면 중복.
+ *   - DB 에 이미 있는 키와 겹치면 중복. 단 그 키가 이 행 자신의 원래 키면 제외한다.
+ *     같은 저장에서 다른 행이 지우거나(D) 이름을 바꿔 비우는 키도 중복으로 본다 — SP 가 행 순서대로
+ *     처리해 순서에 따라 PK 위반이 날 수 있다. 그 변경을 먼저 저장하면 된다.
+ */
+export const findDuplicateMasterRow = (
+  gridRows: MasterRow[],
+  dbKeys: ReadonlySet<string>
+): MasterRow | null => {
+  const keyCount = new Map<string, number>();
+  for (const row of gridRows) {
+    const key = toCompareKey(masterKeyOf(row));
+    keyCount.set(key, (keyCount.get(key) ?? 0) + 1);
+  }
+  for (const row of gridRows) {
+    if (!isMasterKeyWrite(row)) continue;
+    const key = toCompareKey(masterKeyOf(row));
+    // 빈 Lookup Type 은 중복이 아니라 필수값 누락이다 — 뒤의 필수값 검사(saveWithValidation)에 맡긴다.
+    if (key === '') continue;
+    if ((keyCount.get(key) ?? 0) > 1) return row;
+    if (dbKeys.has(key) && key !== toCompareKey(masterOriginalKeyOf(row))) return row;
   }
   return null;
 };
+
+/** DB 전체 Lookup Type 키 집합(대소문자 무시 비교용 대문자) — 조건 없이 조회한 상단 결과에서 만든다 */
+export const toMasterKeySet = (rows: MasterRow[]): Set<string> =>
+  new Set(rows.map(row => toCompareKey(masterKeyOf(row))).filter(key => key !== ''));
 
 /**
  * 저장 payload 정규화 — 비어 있거나 0 인 DISPLAY_SEQ 를 '0' 으로 채운다.
@@ -101,8 +214,6 @@ export const sanitizeDetailRow = (row: DetailRow): DetailRow => {
   };
 };
 
-const SEGMENT_FIELDS = ['SEGMENT1', 'SEGMENT2', 'SEGMENT3', 'SEGMENT4', 'SEGMENT5'] as const;
-
 type SegmentKeyField = `${(typeof SEGMENT_FIELDS)[number]}_KEY`;
 
 export type DetailSaveRow = DetailRow & Partial<Record<SegmentKeyField, string>>;
@@ -119,9 +230,8 @@ export type DetailSaveRow = DetailRow & Partial<Record<SegmentKeyField, string>>
  * 없다는 뜻이므로 현재 값이 곧 원본이다. 조회 SP(P_SYS0010_GET_LOOKUP_MASTER_DETAIL)는
  * SEGMENT*_KEY 를 내려주지 않으므로 원본은 클라이언트에서만 알 수 있다.
  *
- * 주의: 현재 P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL 의 V_SEGMENT1_KEY~5 선언이 주석 처리돼 있어
- * 이 값이 무시된다. SP 에서 주석을 풀고 UPDATE 의 WHERE 에 쓰기 전까지 세그먼트 수정은
- * 반영되지 않는다 (다른 컬럼 수정은 정상).
+ * P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL 은 UPDATE/DELETE 의 WHERE 에 NVL(SEGMENTn_KEY, SEGMENTn) 으로
+ * 이 값을 쓴다(2026-12-03 로컬 DB 저장 본문 확인).
  */
 export const toDetailSaveRow = (
   row: DetailRow,

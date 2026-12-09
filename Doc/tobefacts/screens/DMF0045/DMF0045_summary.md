@@ -10,7 +10,7 @@
 | features/demand/src/pages/shipment-request/components/modals/BodItemRouteModal.module.scss | component | 25 |
 | features/demand/src/pages/shipment-request/components/modals/BodItemRouteModal.tsx | component | 241 |
 | features/demand/src/pages/shipment-request/components/ShipmentRequestForm.tsx | component | 383 |
-| features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | component | 1104 |
+| features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | component | 1118 |
 | features/demand/src/pages/shipment-request/components/ShipmentRequestModals.tsx | component | 283 |
 | features/demand/src/pages/shipment-request/index.ts | index | 2 |
 | features/demand/src/pages/shipment-request/shipment-request.constants.ts | constants | 177 |
@@ -34,7 +34,7 @@
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
 | SCP0030/bodPopup//call-proc | hook | 1 | Y | BodItemRouteModal.tsx:105 |
-| (useTabComboQueries) | hook | 4 | Y | ShipmentRequestForm.tsx:87 ShipmentRequestGrid.tsx:399 ShipmentRequest.tsx:71 ShipmentRequest.tsx:172 |
+| (useTabComboQueries) | hook | 4 | Y | ShipmentRequestForm.tsx:87 ShipmentRequestGrid.tsx:406 ShipmentRequest.tsx:71 ShipmentRequest.tsx:172 |
 | (useTabLookupQueries) | hook | 1 | Y | ShipmentRequestForm.tsx:105 |
 | DMF0045/Pack Biz//call-proc | hook | 1 | Y | ShipmentRequest.tsx:113 |
 | DMF0045/Cell Biz//call-proc | hook | 1 | Y | ShipmentRequest.tsx:120 |
@@ -63,16 +63,16 @@
 | InputField | onChange | <arrow> setItemText,set,v.split(',').map(s=>s.trim()).filter,v.split(',').map,v.split,s.trim | jsx | features/demand/src/pages/shipment-request/components/ShipmentRequestForm.tsx | 312 |
 | Button | onClick | <arrow> setOpenItem | jsx | features/demand/src/pages/shipment-request/components/ShipmentRequestForm.tsx | 287 |
 | CustomDropdown | onChange | <arrow> onBucketChange | jsx | features/demand/src/pages/shipment-request/components/ShipmentRequestForm.tsx | 373 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 649 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 706 |
-| g | pastingCell | beginningEditHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 708 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 828 |
-| g | pastedCell | pastedCellHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 836 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 881 |
-| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 885 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 953 |
-| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 1001 |
-| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 1072 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 656 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 713 |
+| g | pastingCell | beginningEditHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 715 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 835 |
+| g | pastedCell | pastedCellHandler | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 843 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 888 |
+| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 892 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 960 |
+| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 1008 |
+| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 1079 |
 | ColumnLayoutModal | onSave | <arrow> onSettingChanged,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:activeSheet,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/demand/src/pages/shipment-request/components/ShipmentRequestModals.tsx | 213 |
 | MeasureSelectModal | onApply | <arrow> onSettingChanged,applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:activeSheet,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map | jsx | features/demand/src/pages/shipment-request/components/ShipmentRequestModals.tsx | 259 |
 | ShipmentRequestGrid | onPopupCellDblClick | handlePopupCellDblClick | jsx | features/demand/src/pages/shipment-request/ShipmentRequest.tsx | 575 |
@@ -134,7 +134,7 @@
 | POPUP_COLUMNS | LEAD_TIME | L/T(Day) | 80 | true |  |  | meta-shape | features/demand/src/pages/shipment-request/components/modals/BodItemRouteModal.tsx | 74 |
 | POPUP_COLUMNS | FROM_YYYYMMDD | From | 100 | true |  |  | meta-shape | features/demand/src/pages/shipment-request/components/modals/BodItemRouteModal.tsx | 75 |
 | POPUP_COLUMNS | TO_YYYYMMDD | To | 100 | true |  |  | meta-shape | features/demand/src/pages/shipment-request/components/modals/BodItemRouteModal.tsx | 76 |
-| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | 90 | true |  |  | object | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 444 |
+| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | 90 | true |  |  | object | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 451 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -186,8 +186,8 @@
 | kind | snippet | file | line |
 |---|---|---|---|
 | endpoint | 롤백: BOD_SRC_MENU 를 MENU_ID 로 되돌리고, 하드코딩 POPUP_COLUMNS 를 admin 메타 fetch(popupColumns)로 | features/demand/src/pages/shipment-request/components/modals/BodItemRouteModal.tsx | 54 |
-| code | 벗기면 원복: visibleColumns.map(c => ({ ...c, visible: true, display: true })). | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 236 |
-| code | 개인화 색 (ColumnLayoutModal 저장값) — 정적 컬럼만 (동적 기간 컬럼은 위에서 return). | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 603 |
+| code | 벗기면 원복: visibleColumns.map(c => ({ ...c, visible: true, display: true })). | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 243 |
+| code | 개인화 색 (ColumnLayoutModal 저장값) — 정적 컬럼만 (동적 기간 컬럼은 위에서 return). | features/demand/src/pages/shipment-request/components/ShipmentRequestGrid.tsx | 610 |
 | endpoint | mount 시 1회 admin 메타 fetch (동적 속성관리 baseline) + persist 된 이전 filters 무효화 + | features/demand/src/pages/shipment-request/ShipmentRequest.tsx | 196 |
 | jsx | AS-IS FpSpread SheetView(spdMain 2시트) 등가 — Pack Biz / Cell Biz 시트 탭. 캡션 = 배포 SHEET_NAME 리터럴(다국어 키 없음). 탭 전환 = handleSheetChange(시트 스왑 + 편집추적 초기화). [ROLLBACK:dmf0045-tab-grid-remount-flicker · 2026-10-29] ────────────────────────────────── 종 | features/demand/src/pages/shipment-request/ShipmentRequest.tsx | 608 |
 | code | 저장된 컬럼 개인화(titleSet) 복원 — fetchStaticColumns 가 await 후 메타에 적용. | features/demand/src/pages/shipment-request/useShipmentRequestStore.ts | 122 |

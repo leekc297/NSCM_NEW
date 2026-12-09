@@ -1,0 +1,84 @@
+{
+  "key": "field_input",
+  "label": "단말 입력(터치 실적)",
+  "row_status": "초안",
+  "screens": [
+    "PRD_TOUCH"
+  ],
+  "areas": [
+    {
+      "id": "header",
+      "kind": "card",
+      "role": "단말 머리글(작업장, 작업자, 현재 지시)"
+    },
+    {
+      "id": "scan",
+      "kind": "form",
+      "role": "스캔 입력칸(지시 번호, 로트 바코드)"
+    },
+    {
+      "id": "keys",
+      "kind": "form",
+      "role": "큰 버튼 영역(숫자 패드, 시작, 종료)"
+    },
+    {
+      "id": "recent",
+      "kind": "card",
+      "role": "최근 실적 카드"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "WC_CD",
+      "label": "작업장",
+      "type": "ref",
+      "required": "Y",
+      "min_grade": "M",
+      "note": "단말 로그인 때 고정"
+    },
+    {
+      "id": "WORKER_ID",
+      "label": "작업자",
+      "type": "ref",
+      "required": "Y",
+      "min_grade": "M",
+      "note": "사원증 스캔"
+    }
+  ],
+  "grid": {
+    "source": "그리드 없음. 최근 실적 카드 5건",
+    "row_select": "없음",
+    "edit": "스캔 입력 뒤 숫자 패드",
+    "touch": "버튼 높이 48px 이상, 한 화면 스크롤 없음"
+  },
+  "actions": [
+    {
+      "id": "start",
+      "label": "작업 시작",
+      "min_grade": "M"
+    },
+    {
+      "id": "end",
+      "label": "작업 종료",
+      "min_grade": "M"
+    },
+    {
+      "id": "good",
+      "label": "양품 수량 입력",
+      "min_grade": "M"
+    },
+    {
+      "id": "defect",
+      "label": "불량 수량 입력",
+      "min_grade": "M"
+    },
+    {
+      "id": "label_print",
+      "label": "라벨 출력",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "mes_field_input",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

@@ -1,0 +1,515 @@
+{
+ "id": "20261209045959_SELF",
+ "title": "P12 게이트 6 룰, hook, 프롬프트 목록 이름과 해시",
+ "made": "2026-12-09 06:52:07",
+ "command": "python -u %TEMP%\\p12_gates_r2\\p12_gate6.py",
+ "method": "P11 게이트 6 과 같은 비교(vibe-ctx.js assetLists 대 p0/baseline.json assets). 차이 파일마다 P12 변경 파일(p11_change), 해석기 원인(resolver_cause), P12 시작 뒤 수정(after_p11_start), P11 게이트 6 때 이미 차이(p4_known = P11 결과에 있음) 표시. 원인 = P12 변경 파일(p11_change 또는 resolver_cause) / P12 밖",
+ "p4_result": "Doc/vm_multi_project/p11/gate6_assets.json(2026-12-05 20:38:58, 비교 280, 이름 차이 5, 해시 차이 11)",
+ "baseline": {
+  "file": "Doc/vm_multi_project/p0/baseline.json",
+  "made": "2026-12-02 12:34"
+ },
+ "resolver": {
+  "file": "tools/VibeManager/vibe-ctx.js",
+  "sha256": "a0a94a6a21fa5f2009eb0325222a26627b7c5f8c8b9b77810afbeb38074dbaf5",
+  "modified": "2026-12-08 08:07:16",
+  "p11_change": false,
+  "layers": [
+   "NSCM"
+  ],
+  "call_ms": 1036
+ },
+ "p11_start": "2026-12-08 23:00:09",
+ "p11_change_set": {
+  "count": 123,
+  "rule": "P12 개선안 67건(앞 BATCH JOB 50, include BATCH JOB 17) 결과 changed_files 합(%TEMP%\\p12_gates_r2\\p12_changed.json)"
+ },
+ "rule": "이름 = 폴더 기준 상대 이름, 해시 = sha256 파일 바이트 전체. 합격 판정 = .bak 제외 파일과 하위 폴더 파일. .bak 포함 비교는 참고값",
+ "totals": {
+  "compared": 280,
+  "name_only_baseline": 0,
+  "name_only_resolver": 6,
+  "hash_diff": 11,
+  "resolver_vs_disk_mismatch": 0,
+  "bak_name_diff": 27,
+  "bak_hash_diff": 0,
+  "hash_diff_p11_change": 1,
+  "hash_diff_resolver_cause": 0,
+  "hash_diff_after_p11_start": 1,
+  "hash_diff_p4_known": 11,
+  "name_diff_p11_change": 1,
+  "name_diff_p4_known": 5,
+  "changed_after_p11_start": 1,
+  "p11_target_in_assets": 1
+ },
+ "merge_inputs": {
+  "files": {
+   "tools/Harness/vibe_merge.py": {
+    "sha256": "8af4bcec37bb7d4771fcdf7369ad4d9c2cec1b53b72df1196d16e8f806e932f4",
+    "modified": "2026-12-03 11:59:30",
+    "p3_sha256": "8af4bcec37bb7d4771fcdf7369ad4d9c2cec1b53b72df1196d16e8f806e932f4",
+    "same_as_p3": true,
+    "after_p11_start": false,
+    "p11_change": false
+   },
+   "tools/VibeManager/vibe-merge.js": {
+    "sha256": "10658a47403d07b9680eb1b7cc0f10e047bc44111b0fa4450bbf96193956e182",
+    "modified": "2026-12-05 17:01:22",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p11_start": false,
+    "p11_change": false
+   },
+   "Doc/vm_multi_project/p3/nscm_values.json": {
+    "sha256": "2f2e347947e5797d8c707dca830b1d71b35490974254242303045178860876c2",
+    "modified": "2026-12-03 15:31:44",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p11_start": false,
+    "p11_change": false
+   },
+   "Doc/vm_multi_project/p3/manifest.json": {
+    "sha256": "c4177f086cc4002c6c8b76bcbd0c5ab9a35b8415a9cd6ed74c5305bb926ab9d3",
+    "modified": "2026-12-03 22:21:32",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p11_start": false,
+    "p11_change": false
+   },
+   "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json": {
+    "sha256": "b359084e35c317e3d978da84caef5c096f2d0c66698d244a65be2a3c4c963ad8",
+    "modified": "2026-12-03 19:23:53",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p11_start": false,
+    "p11_change": false
+   }
+  },
+  "p11_change_count": 0
+ },
+ "verdict": {
+  "name_diff": 6,
+  "hash_diff": 11,
+  "name_diff_by_p11": 1,
+  "hash_diff_by_p11": 1,
+  "hash_diff_p4_known": 11,
+  "name_diff_p4_known": 5,
+  "resolver_vs_disk_mismatch": 0,
+  "p12_cause_intended": 2,
+  "p12_cause_resolver_defect": 0,
+  "p12_cause_unclassified": 0,
+  "pass": true,
+  "pass_rule": "P12 변경 파일 원인 차이 중 미분류 0, 해석기 결함 0, 해석기 sha256 과 디스크 sha256 불일치 0. 의도한 신규 자산, 의도한 자산 수정은 합격(개선안 20261205200008_SELF 분류 규칙). P12 밖 차이는 원인 분류만"
+ },
+ "p12_cause_judge": {
+  "rule": "해석기 결함 = 해석기 sha256 과 디스크 sha256 다름. 의도한 신규 자산(이름 차이, 해석기에만)/의도한 자산 수정(해시 차이) = 그 파일을 changed_files 에 적은 P12 개선안이 applied, verified true 이고 파일 수정 시각이 반영 구간(applyStartMs ~ aiEndMs, 앞뒤 60초) 안. 나머지 = 미분류",
+  "list": [
+   {
+    "dir": "tools/Harness/rules",
+    "name": "vmo_work_areas.csv",
+    "kind": "해시 차이",
+    "file": "tools/Harness/rules/vmo_work_areas.csv",
+    "judge": "의도한 자산 수정",
+    "why": "20261208230532_SELF 반영 구간 안 수정, 반영 완료, 검증 통과"
+   },
+   {
+    "dir": "tools/Harness/prompts",
+    "name": "vmo_work_genflow.md",
+    "kind": "이름 차이",
+    "file": "tools/Harness/prompts/vmo_work_genflow.md",
+    "judge": "의도한 신규 자산",
+    "why": "20261208230532_SELF 반영 구간 안 수정, 반영 완료, 검증 통과"
+   }
+  ]
+ },
+ "items": {
+  "Doc/_rules_v2/hooks": {
+   "label": "룰 hook 문서",
+   "dir": "Doc/_rules_v2/hooks",
+   "main": {
+    "baseline_count": 157,
+    "resolver_count": 157,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "name_diff": [],
+    "hash_diff_count": 1,
+    "hash_diff": [
+     {
+      "name": "request-ledger-and-subclause-mapping.md",
+      "file": "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+      "baseline_sha256": "bc9957686c386c3544b1d8ce85659a128aa3fa758539738e7a8813922ced4827",
+      "resolver_sha256": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
+      "disk_sha256": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
+      "modified": "2026-12-03 09:00:15",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     }
+    ],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p11_start": []
+   },
+   "bak_ref": {
+    "baseline": 3,
+    "resolver": 4,
+    "name_diff": [
+     "request-ledger-and-subclause-mapping.md.bak_20261203_self0859"
+    ],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/rules": {
+   "label": "하네스 규칙",
+   "dir": "tools/Harness/rules",
+   "main": {
+    "baseline_count": 51,
+    "resolver_count": 54,
+    "name_only_baseline": [],
+    "name_only_resolver": [
+     "fe_gate_scan_ignore.csv",
+     "open_text_rules.json",
+     "spec_scan_ignore.csv"
+    ],
+    "name_diff": [
+     {
+      "name": "fe_gate_scan_ignore.csv",
+      "side": "해석기에만",
+      "file": "tools/Harness/rules/fe_gate_scan_ignore.csv",
+      "modified": "2026-12-03 14:05:31",
+      "p11_change": false,
+      "p4_known": true,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "open_text_rules.json",
+      "side": "해석기에만",
+      "file": "tools/Harness/rules/open_text_rules.json",
+      "modified": "2026-12-04 00:53:08",
+      "p11_change": false,
+      "p4_known": true,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "spec_scan_ignore.csv",
+      "side": "해석기에만",
+      "file": "tools/Harness/rules/spec_scan_ignore.csv",
+      "modified": "2026-12-05 19:32:34",
+      "p11_change": false,
+      "p4_known": true,
+      "cause": "P12 밖"
+     }
+    ],
+    "hash_diff_count": 7,
+    "hash_diff": [
+     {
+      "name": "checker_scan_fixed.csv",
+      "file": "tools/Harness/rules/checker_scan_fixed.csv",
+      "baseline_sha256": "4c802d4e969d7ed526103c233762e5099b9788e90bb8d0528c83b4f401480ffd",
+      "resolver_sha256": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
+      "disk_sha256": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
+      "modified": "2026-12-03 13:03:47",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "improve_discover_ignore.csv",
+      "file": "tools/Harness/rules/improve_discover_ignore.csv",
+      "baseline_sha256": "17357fc589b44e6415d6efa172372223c646fb118cde1c521c5fedd5ef9f7a4a",
+      "resolver_sha256": "28636592298b5fe3089f2ea3e983dbc25f6d738464b90468a58fa5e1dfee90d6",
+      "disk_sha256": "28636592298b5fe3089f2ea3e983dbc25f6d738464b90468a58fa5e1dfee90d6",
+      "modified": "2026-12-04 16:57:46",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "lockfacts_scan_ignore.csv",
+      "file": "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "baseline_sha256": "5fff295a0069622d227d8d09f637ee992a4954871795e003661fa7cc7c977bdf",
+      "resolver_sha256": "b9df71dd3a25a207ddc2816db388774c402576fa5f0b82621869f042b0accb61",
+      "disk_sha256": "b9df71dd3a25a207ddc2816db388774c402576fa5f0b82621869f042b0accb61",
+      "modified": "2026-12-03 20:22:41",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "map_screen.csv",
+      "file": "tools/Harness/rules/map_screen.csv",
+      "baseline_sha256": "0de48ebf1db5939a812bd6e246b8ac15d6ed954a60f3011358292ce95012b6f1",
+      "resolver_sha256": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
+      "disk_sha256": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
+      "modified": "2026-12-03 14:05:14",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "tobe_catalog.csv",
+      "file": "tools/Harness/rules/tobe_catalog.csv",
+      "baseline_sha256": "71be296fdc52f6961a4d09dd3d19d90262abc0e4a9fa587d36233c1110bad336",
+      "resolver_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "disk_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "modified": "2026-12-02 14:16:02",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "ui_design_split.csv",
+      "file": "tools/Harness/rules/ui_design_split.csv",
+      "baseline_sha256": "0d1251c09374803c2e334655b850e82009006f00a1f7d4bdf98e5141f1c790a6",
+      "resolver_sha256": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
+      "disk_sha256": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
+      "modified": "2026-12-03 14:25:10",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "vmo_work_areas.csv",
+      "file": "tools/Harness/rules/vmo_work_areas.csv",
+      "baseline_sha256": "017cff36d8e8630c6f3379c502bfcd487b6d90da9c319371a0e49cec84389885",
+      "resolver_sha256": "1704d9ad7a9d0e6f48bbc9aec23051d30464135f09b227c5703ac57f73c7b0e0",
+      "disk_sha256": "1704d9ad7a9d0e6f48bbc9aec23051d30464135f09b227c5703ac57f73c7b0e0",
+      "modified": "2026-12-09 02:59:49",
+      "p4_known": true,
+      "p11_change": true,
+      "after_p11_start": true,
+      "resolver_cause": false,
+      "cause": "P12 변경 파일",
+      "judge": "의도한 자산 수정",
+      "judge_why": "20261208230532_SELF 반영 구간 안 수정, 반영 완료, 검증 통과",
+      "judge_evidence": {
+       "proposal": "20261208230532_SELF",
+       "title": "vmo 영역 표에 생성 흐름 영역 승인 대기 정체 게이트 실패",
+       "status": "applied",
+       "verified": true,
+       "apply_window": [
+        "2026-12-09 02:57:28",
+        "2026-12-09 03:00:17"
+       ],
+       "file_modified": "2026-12-09 02:59:49",
+       "in_window": true
+      }
+     }
+    ],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p11_start": [
+     {
+      "name": "vmo_work_areas.csv",
+      "modified": "2026-12-09 02:59:49",
+      "p11_change": true
+     }
+    ]
+   },
+   "bak_ref": {
+    "baseline": 93,
+    "resolver": 115,
+    "name_diff": [
+     "checker_scan_fixed.csv.bak_20261203_self1300",
+     "improve_discover_ignore.csv.bak_20261203_self1300",
+     "improve_discover_ignore.csv.bak_20261203_self1711",
+     "improve_discover_ignore.csv.bak_20261204_self1654",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1300",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1727",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1742",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1901",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1907",
+     "lockfacts_scan_ignore.csv.bak_20261203_self2018",
+     "map_screen.csv.bak_20261203_self1309",
+     "map_screen.csv.bak_20261203_self1357",
+     "toolhealth_rc.csv.bak_20261203_self1711",
+     "ui_design_split.csv.bak_20261203_self1413",
+     "vmo_work_areas.csv.bak_20261203_self0750",
+     "vmo_work_areas.csv.bak_20261203_self0916",
+     "vmo_work_areas.csv.bak_20261203_self0936",
+     "vmo_work_areas.csv.bak_20261203_self1357",
+     "vmo_work_areas.csv.bak_20261205_self1912",
+     "vmo_work_areas.csv.bak_20261209_self0254",
+     "vmo_work_areas.csv.bak_prerestore_20261203_092121",
+     "vmw_screen_rules.csv.bak_20261203_self1423"
+    ],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/prompts": {
+   "label": "프롬프트",
+   "dir": "tools/Harness/prompts",
+   "main": {
+    "baseline_count": 49,
+    "resolver_count": 52,
+    "name_only_baseline": [],
+    "name_only_resolver": [
+     "vmo_work_fegate.md",
+     "vmo_work_genflow.md",
+     "vmo_work_spec.md"
+    ],
+    "name_diff": [
+     {
+      "name": "vmo_work_fegate.md",
+      "side": "해석기에만",
+      "file": "tools/Harness/prompts/vmo_work_fegate.md",
+      "modified": "2026-12-03 14:05:50",
+      "p11_change": false,
+      "p4_known": true,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "vmo_work_genflow.md",
+      "side": "해석기에만",
+      "file": "tools/Harness/prompts/vmo_work_genflow.md",
+      "modified": "2026-12-09 02:59:00",
+      "p11_change": true,
+      "p4_known": false,
+      "cause": "P12 변경 파일",
+      "judge": "의도한 신규 자산",
+      "judge_why": "20261208230532_SELF 반영 구간 안 수정, 반영 완료, 검증 통과",
+      "judge_evidence": {
+       "proposal": "20261208230532_SELF",
+       "title": "vmo 영역 표에 생성 흐름 영역 승인 대기 정체 게이트 실패",
+       "status": "applied",
+       "verified": true,
+       "apply_window": [
+        "2026-12-09 02:57:28",
+        "2026-12-09 03:00:17"
+       ],
+       "file_modified": "2026-12-09 02:59:00",
+       "in_window": true
+      }
+     },
+     {
+      "name": "vmo_work_spec.md",
+      "side": "해석기에만",
+      "file": "tools/Harness/prompts/vmo_work_spec.md",
+      "modified": "2026-12-05 19:33:30",
+      "p11_change": false,
+      "p4_known": true,
+      "cause": "P12 밖"
+     }
+    ],
+    "hash_diff_count": 1,
+    "hash_diff": [
+     {
+      "name": "vmo_work_facts.md",
+      "file": "tools/Harness/prompts/vmo_work_facts.md",
+      "baseline_sha256": "9424c9ca8d4b5376f98c5579426fb23058ac1b570affdd7ecac5813c66cc8596",
+      "resolver_sha256": "68043532bef3b57b299347398dcab2873c3c566e91f087bef4f46bebeceafc45",
+      "disk_sha256": "68043532bef3b57b299347398dcab2873c3c566e91f087bef4f46bebeceafc45",
+      "modified": "2026-12-03 17:15:04",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     }
+    ],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p11_start": []
+   },
+   "bak_ref": {
+    "baseline": 19,
+    "resolver": 20,
+    "name_diff": [
+     "vmo_work_facts.md.bak_20261203_self1710"
+    ],
+    "hash_diff": []
+   }
+  },
+  ".claude/hooks": {
+   "label": "실행 hook",
+   "dir": ".claude/hooks",
+   "main": {
+    "baseline_count": 19,
+    "resolver_count": 19,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "name_diff": [],
+    "hash_diff_count": 2,
+    "hash_diff": [
+     {
+      "name": "attach-context.ps1",
+      "file": ".claude/hooks/attach-context.ps1",
+      "baseline_sha256": "6b6dda5cc059cb0d6c9272b14ca41279bf694ea423669f641f0fd3c19f37ce4b",
+      "resolver_sha256": "b8ea6ce9ad41a5c080f39ad0823e1de2fea3b3361b6a6803021dc1700184662f",
+      "disk_sha256": "b8ea6ce9ad41a5c080f39ad0823e1de2fea3b3361b6a6803021dc1700184662f",
+      "modified": "2026-12-07 18:07:36",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     },
+     {
+      "name": "auto-improve-on-stop.js",
+      "file": ".claude/hooks/auto-improve-on-stop.js",
+      "baseline_sha256": "ed29619b726c57ef7da21dd741029931291d91f8f0794edc293d4cea196382fa",
+      "resolver_sha256": "a49c9b17d59c453ce07b4992d17d3c949e61140877b51d8343d41cb6f90366e0",
+      "disk_sha256": "a49c9b17d59c453ce07b4992d17d3c949e61140877b51d8343d41cb6f90366e0",
+      "modified": "2026-12-04 11:17:52",
+      "p4_known": true,
+      "p11_change": false,
+      "after_p11_start": false,
+      "resolver_cause": false,
+      "cause": "P12 밖"
+     }
+    ],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p11_start": []
+   },
+   "bak_ref": {
+    "baseline": 9,
+    "resolver": 12,
+    "name_diff": [
+     "attach-context.ps1.bak_20261204_self1122",
+     "attach-context.ps1.bak_20261207",
+     "auto-improve-on-stop.js.bak_20261204_self1116"
+    ],
+    "hash_diff": []
+   }
+  },
+  ".claude/rules": {
+   "label": ".claude/rules",
+   "dir": ".claude/rules",
+   "main": {
+    "baseline_count": 4,
+    "resolver_count": 4,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "name_diff": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p11_start": []
+   },
+   "bak_ref": {
+    "baseline": 2,
+    "resolver": 2,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  }
+ },
+ "key_note": "키 이름은 P11 결과와 같게 둠. p11_change = P12 변경 파일 여부, after_p11_start = P12 시작(2026-12-08 23:00:09) 뒤 수정, p4_known = P11 게이트 6 결과에 이미 있던 차이, p4_result = P11 결과",
+ "p12_cause_diff": 2,
+ "pass": true,
+ "exit_code": 0,
+ "p11_diff_count": 1,
+ "p11_diff_rule": "P11 게이트 6 결과에 없던 해시 차이 수 + 이름 차이 수",
+ "seconds": 1.1
+}

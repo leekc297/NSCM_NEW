@@ -1,0 +1,16 @@
+P12_MES_S C:\Users\LG\AppData\Local\Temp\vm_p12_mes_s  생성 정상 · flow 종료 코드 1 · 16.0초
+  G1   done     게이트 True 종료 코드 0 67ms 산출 2 없음 0
+  G2   done     게이트 True 종료 코드 0 67ms 산출 2 없음 0
+  G3   done     게이트 True 종료 코드 0 71ms 산출 1 없음 0
+  G3B  done     게이트 True 종료 코드 0 98ms 산출 1 없음 0
+  G4   done     게이트 True 종료 코드 0 78ms 산출 6 없음 0
+  G4A  done     게이트 True 종료 코드 0 79ms 산출 6 없음 0
+  G5   done     게이트 True 종료 코드 0 74ms 산출 2 없음 0
+  G6   done     게이트 True 종료 코드 0 154ms 산출 9 없음 0
+  G7   done     게이트 True 종료 코드 0 2449ms 산출 1 없음 0
+  G8   failed   게이트 False 종료 코드 1 12763ms 산출 1 없음 0 종료 코드 1
+  범위 화면 8 · DB 표 6 · 권한 표 3 · 자동 확정 [1, 2, 3, 4, 5]
+  어긋남: flow 종료 코드 1
+  어긋남: G8 상태 failed
+어긋남 2 · NSCM 쓰기 0 · 16.0초
+결과 → Doc/vm_multi_project/p12/flow_test.json

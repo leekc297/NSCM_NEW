@@ -1,0 +1,27 @@
+{
+  "id": "20261209103423_SELF",
+  "at": "2026-12-09T10:34:23+09:00",
+  "ms": 1796780063749,
+  "source": "self",
+  "status": "pending",
+  "sig": "되돌리기 리허설",
+  "title": "되돌리기 리허설",
+  "evidence": "플랜 :505 '되돌리기 절차 시험'",
+  "targets": [
+    "Doc/vm_multi_project/p9/rollback_test.json (신규)"
+  ],
+  "before_after": "없음 → 사본에서 p9_rollback.py 실행 뒤 트리 해시를 항목 17 복사 직후 해시와 대조",
+  "verify": "파일 해시 차이 0, 남은 VibeCore 파일 0",
+  "rollback": "사본 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103404_SELF_2"
+}

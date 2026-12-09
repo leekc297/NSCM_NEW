@@ -299,7 +299,18 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
   //   (사용자 지시 2026-10-27, SSP0026 동일). 공용 personalizeCondition 이 빈 값(paramCtn='')을 저장에서
   //   거르므로 두 키를 빈값으로 넘겨 제외한다(상단 기간 fromYyyymmdd/toYyyymmdd 는 공용 EXCLUDED_DATE_PARAM 로 이미 제외).
   const conditionSaveParam = useMemo(
-    () => ({ ...searchParams, fromYyyymmdd2: '', toYyyymmdd2: '' }),
+    () => ({
+      ...searchParams,
+      planDate: '',
+      // 하단 detail-bar(AS-IS usrLayoutControl3: drpPeriod2·txtModelId2·textNickName2·txtItemld2·txtRequestor·txtLotID) 저장 제외
+      fromYyyymmdd2: '',
+      toYyyymmdd2: '',
+      modelId2: '',
+      itemId2: '',
+      nickName2: '',
+      requestor: '',
+      lotId: '',
+    }),
     [searchParams]
   );
 

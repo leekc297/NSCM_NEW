@@ -1,0 +1,28 @@
+{
+  "id": "20261209044519_INC",
+  "at": "2026-12-09T04:45:19+09:00",
+  "ms": 1796759119625,
+  "source": "incident",
+  "status": "pending",
+  "sig": "t_copilot_lm t_wb_donemark t_spec_ctx 실패 원인 진단 n n n부터 run_all 실패로 남음",
+  "title": "t_copilot_lm, t_wb_donemark, t_spec_ctx 실패 원인 진단(2026-12-08부터 run_all 실패로 남음)",
+  "evidence": "tools/VibeManager/CHANGELOG.md:429 '남은 실패 t_ai_gate, t_copilot_lm, t_wb_donemark(workbench.js 10:30 변경분, 12-08 사람 입력 예외), t_spec_ctx(vibe-ctx.js 08:07 변경분)', 378, 404, 414, 418, 424행 같은 4건",
+  "targets": [
+    "tools/VibeManager/test/t_copilot_lm.js",
+    "tools/VibeManager/test/t_wb_donemark.js",
+    "tools/VibeManager/test/t_spec_ctx.js"
+  ],
+  "before_after": "미확인. 이번 사건 밖이라 원인 미진단",
+  "verify": "node tools/VibeManager/test/run_all.js 실패 파일 수. 반영 전 미측정(CHANGELOG 기준 4파일), 이번 안만 반영하면 기대 3파일",
+  "rollback": "진단 단계라 해당 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261208_230544_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

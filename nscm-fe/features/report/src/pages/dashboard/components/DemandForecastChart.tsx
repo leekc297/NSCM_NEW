@@ -1,5 +1,11 @@
 import { Point } from '@mescius/wijmo';
-import { ChartType, FlexChart, Position, type RenderEventArgs } from '@mescius/wijmo.chart';
+import {
+  ChartType,
+  FlexChart,
+  OverlappingLabels,
+  Position,
+  type RenderEventArgs,
+} from '@mescius/wijmo.chart';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,9 +14,8 @@ import { useTabProcQuery } from '@shared/hooks';
 import { MENU_ID, SHEETS } from '../demand-as-dashboard.constants';
 import type { DashboardBaseFilters } from '../demand-as-dashboard.filters';
 import { LBL } from '../demand-as-dashboard.labels';
-import type { ProductKey } from '../demand-as-dashboard.types';
-import { PRODUCTS } from '../demand-as-dashboard.types';
 import styles from '../DemandAsDashboard.module.scss';
+import { monthIndex, quarterLabelFormatter } from '../month-axis';
 import { attachAutoSize } from '../wijmo-autosize';
 import { drawYUnitTop } from '../wijmo-axis-unit';
 import { styleLineLegend } from '../wijmo-legend';
@@ -19,8 +24,9 @@ import { applyCompactTooltip } from '../wijmo-tooltip';
 import { mapDemandTrend } from './demandForecastChart.map';
 
 interface Props {
-  product: ProductKey;
-  onProductChange: (p: ProductKey) => void;
+  product: string;
+  productOptions: string[];
+  onProductChange: (p: string) => void;
   tabId: string;
   filters: DashboardBaseFilters & { nickName: string };
 }
@@ -32,7 +38,13 @@ const AI_COLOR = '#2e7d32';
 // 실적→예측 경계 세로 구분선은 데이터 선과 섞이지 않게 중립 회색으로 둔다.
 const BOUNDARY_COLOR = '#90a4ae';
 
-export const DemandForecastChart = ({ product, onProductChange, tabId, filters }: Props) => {
+export const DemandForecastChart = ({
+  product,
+  productOptions,
+  onProductChange,
+  tabId,
+  filters,
+}: Props) => {
   const hostRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
@@ -41,17 +53,26 @@ export const DemandForecastChart = ({ product, onProductChange, tabId, filters }
     sheetName: SHEETS.DEMAND_TREND,
     tabId,
     filters,
-    enabled: !!filters,
+    // 제품 콤보가 시드되기 전(빈 제품)에는 조회하지 않는다.
+    enabled: !!filters?.nickName,
   });
 
-  const points = useMemo(() => mapDemandTrend(data?.o_rc1 ?? []), [data]);
+  const points = useMemo(
+    () => mapDemandTrend(data?.o_rc1 ?? [], filters.yyyymmdd),
+    [data, filters.yyyymmdd]
+  );
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
+    // 실적→예측 경계(예측 시리즈가 처음 생기는 지점) — 구분선과 X축 라벨 간격의 기준월.
+    const boundary = points.findIndex(d => d.mktFcst !== null || d.aiFcst !== null);
+    const anchor = monthIndex(points[boundary >= 0 ? boundary : 0]?.x ?? '');
     const chart = new FlexChart(hostRef.current, {
       itemsSource: points,
       bindingX: 'x',
       chartType: ChartType.LineSymbols,
+      // 데이터 없는 달(null)은 점 없이 앞뒤 점을 이어 꺾은선이 끊기지 않게 한다.
+      interpolateNulls: true,
       series: [
         { name: t(...LBL.seriesActual), binding: 'actual', symbolSize: 6 },
         { name: t(...LBL.seriesMkt), binding: 'mktFcst', symbolSize: 6, style: { strokeDasharray: '6 4' } },
@@ -59,7 +80,12 @@ export const DemandForecastChart = ({ product, onProductChange, tabId, filters }
       ],
       palette: [ACTUAL_COLOR, MKT_COLOR, AI_COLOR],
       legend: { position: Position.Top },
-      axisX: { labelAngle: 0 },
+      // X축 라벨은 기준월에서 3개월 간격인 달만 표시(자동 겹침 생략 대신 고정 간격).
+      axisX: {
+        labelAngle: 0,
+        overlappingLabels: OverlappingLabels.Show,
+        itemFormatter: quarterLabelFormatter(anchor),
+      },
       // 가로선(Y 주눈금 그리드)은 숨기고 Y축 선·눈금·라벨(0·500·…·2000, EA)은 표시.
       axisY: { min: 0, max: 2000, majorUnit: 500, majorGrid: false, axisLine: true },
     });
@@ -67,8 +93,7 @@ export const DemandForecastChart = ({ product, onProductChange, tabId, filters }
     styleLineLegend(chart);
     drawYUnitTop(chart, 'EA');
 
-    // 실적→예측 경계(예측 시리즈가 처음 생기는 지점)에 세로 구분선 + 'Forecast' 라벨.
-    const boundary = points.findIndex(d => d.mktFcst !== null || d.aiFcst !== null);
+    // 실적→예측 경계에 세로 구분선 + 'Forecast' 라벨.
     chart.rendered.addHandler((_s, e: RenderEventArgs) => {
       if (boundary < 0) return;
       const x = chart.axisX.convert(boundary);
@@ -99,8 +124,8 @@ export const DemandForecastChart = ({ product, onProductChange, tabId, filters }
         </span>
         <div className={styles.chartTool}>
           <label>{t(...LBL.product)}</label>
-          <select value={product} onChange={e => onProductChange(e.target.value as ProductKey)}>
-            {PRODUCTS.map(p => (
+          <select value={product} onChange={e => onProductChange(e.target.value)}>
+            {productOptions.map(p => (
               <option key={p} value={p}>
                 {p}
               </option>

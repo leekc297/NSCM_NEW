@@ -1,0 +1,163 @@
+{
+  "id": "20261208230539_SELF",
+  "at": "2026-12-08T23:05:39+09:00",
+  "ms": 1796738739339,
+  "source": "self",
+  "status": "applied",
+  "sig": "report.md 문장 규칙 검사 gate_pass 판정",
+  "title": "REPORT.md, 문장 규칙 검사, GATE_PASS 판정",
+  "evidence": "요청 마무리 조건. 문장 규칙 검사 출력 위치 지시 '--out Doc/vm_multi_project/p12/_doc_style'",
+  "targets": [
+    "Doc/vm_multi_project/p12/REPORT.md (신규)",
+    "Doc/vm_multi_project/p12/_doc_style/ (신규)",
+    "Doc/vm_multi_project/p12/GATE_PASS (신규, 조건부)"
+  ],
+  "before_after": "없음 → 완료 조건, 게이트 1~6 값·시각·출처, 게이트 7 '사용자 확인 대기', 미해결, 걸린 시간. 전부 통과한 때만 GATE_PASS(시각 1줄), 아니면 human 에 실패 항목",
+  "verify": "python tools/Docs/doc_style.py Doc/vm_multi_project/p12/REPORT.md --out Doc/vm_multi_project/p12/_doc_style 위반 0",
+  "rollback": "REPORT.md, GATE_PASS 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T04:23:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T04:24:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0423"
+    },
+    {
+      "at": "2026-12-09T04:24:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 04:27:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T04:29:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 04:29:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261209042905_SELF, 20261209042906_SELF, 20261209042908_SELF, 20261209042910_SELF"
+    },
+    {
+      "at": "2026-12-09T04:29:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: REPORT.md 없음(미측정) → 반영 뒤: doc_style.py 문장 87 위반 0 (2026-12-09 04:28). _doc_style 폴더는 doc_style.py:685 가 위반·제외 행 있을 때만 쓰므로 위반 0 이라 생성 안 됨. GATE_PASS 는 판정 미통과라 만들지 않음(ls 결과 없음) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T04-24-40_claude_orch.log",
+      "sec": 171,
+      "costUsd": 1.6953498,
+      "files": [
+        "Doc/vm_multi_project/p12/REPORT.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796757777573,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796757879118,
+  "aiEndMs": 1796758051152,
+  "verifyJudge": {
+    "at": "2026-12-09T04:27:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0423",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796758144658,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p12/REPORT.md --out Doc/vm_multi_project/p12/_doc_style 출력 'REPORT.md | 문장 87 | 위반 0 |' (2026-12-09 04:28). 반영 전 REPORT.md 없음, 반영 전 검사는 실행하지 않음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/REPORT.md"
+    ],
+    "verify_result": "반영 전: REPORT.md 없음(미측정) → 반영 뒤: doc_style.py 문장 87 위반 0 (2026-12-09 04:28). _doc_style 폴더는 doc_style.py:685 가 위반·제외 행 있을 때만 쓰므로 위반 0 이라 생성 안 됨. GATE_PASS 는 판정 미통과라 만들지 않음(ls 결과 없음)",
+    "note": "GATE_PASS 판정 미통과: 완료 조건 1(S G3 고아 엔터티 PROCESS, L G7 그리드 tanstack-table-v8 틀 없음 24화면 gen 종료 코드 2), 완료 조건 2(3.9.4 점검 38 중 불일치 9), 게이트 1(FAIL 5, P12 변경 파일 t_wizard_panel.js 1), 게이트 3(P11 에 없던 키 4개 원인 미확인). 게이트 2,4,5,6, 결과 폴더 밖 변경, Git 동작 차이 통과. 게이트 7 사용자 확인 대기. 대상 _doc_style/ 은 도구 동작상 위반 0 이면 생기지 않음. 대기 개선안이 맡은 항목(012340, 013439, 033115, 033117, 033119, 033121, 033122, 033124, 032438, 030110, 223435)은 followups 에서 뺌",
+    "followups": [
+      {
+        "title": "생성 팩 그리드 tanstack-table-v8 화면 틀 추가",
+        "evidence": "%TEMP%/vm_p12_mes_l/vibe/gen/build.json 2026-12-08T18:17:04Z counts genOk 0/24, 화면마다 gen code 2 '생성 팩 그리드 tanstack-table-v8(tobe_stack.json) 틀 없음'. state.json 승인 지점 3 plan 'NSCM+tanstack-table-v8+...'",
+        "targets": [
+          "tools/Harness/templates.js",
+          "tools/Harness/generative/g3b_tobe.js"
+        ],
+        "before_after": "templates.js 틀 wijmo-flexgrid, ag-grid-enterprise 2종 → tanstack-table-v8 틀 추가, 또는 G3B 가 틀 없는 그리드를 제안하지 않음",
+        "verify": "python -u Doc/vm_multi_project/p12/flow_test.py 뒤 L build.json counts.genOk. 지금 0/24, 기대 24/24, G7 status done",
+        "rollback": "templates.js, g3b_tobe.js 반영 전 사본 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "t_wizard_panel.js 4-0 필요 기능 시험 실패(P12 항목 35 뒤)",
+        "evidence": "Doc/vm_multi_project/p12/gate1_run_all.txt 'FAIL t_wizard_panel.js PASS 85 FAIL 4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수 28'. %TEMP%/p12_gates/work/g1.json p12_change true, 수정 2026-12-09 01:16:08",
+        "targets": [
+          "tools/VibeManager/test/t_wizard_panel.js",
+          "tools/VibeManager/vm-wizard-panel.js"
+        ],
+        "before_after": "도메인 팩 SCM 모듈 목록 읽기 뒤 4-0 기대값 불일치 → 원인 확인 뒤 시험 기대값 또는 마법사 코드 정정",
+        "verify": "node tools/VibeManager/test/t_wizard_panel.js. 지금 PASS 85 FAIL 1, 기대 FAIL 0",
+        "rollback": "두 파일 반영 전 사본 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "게이트 3 paths() 모델 설정 키 4개 차이 원인 분류",
+        "evidence": "Doc/vm_multi_project/p12/gate3_paths.json diff_keys claudeModel, modelList, claudeModelSet, planModel p11_known false, cause 'P12 원인 확인 필요'. P12 개선안 changed_files 와 대조 안 함",
+        "targets": [
+          "Doc/vm_multi_project/p12/gate3_paths.json",
+          "Doc/vm_multi_project/p0/baseline.json"
+        ],
+        "before_after": "4키 원인 미분류 → 키를 넣은 개선안과 시각으로 P12 원인, P12 밖 분류",
+        "verify": "gate3_paths.json p12_cause_diff. 지금 4, 기대 0(P12 밖이면)",
+        "rollback": "gate3_paths.json 반영 전 사본 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "등급 L 파일 연동 표(TB_IF_FILE_LOG) 미생성",
+        "evidence": "Doc/vm_multi_project/p12/scale_compare.json mismatches if.file 기대 S false L true, 실제 L false. scale_profiles interface.gen.M TB_IF_FILE_LOG",
+        "targets": [
+          "tools/Harness/generative/g4_db.js",
+          "tools/catalog/scale_profiles.json"
+        ],
+        "before_after": "L DB 설계에 파일 연동 표 없음 → M 이상 등급에서 TB_IF_FILE_LOG 생성",
+        "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py 뒤 if.file 불일치. 지금 1, 기대 0",
+        "rollback": "g4_db.js 반영 전 사본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230539_SELF"
+}

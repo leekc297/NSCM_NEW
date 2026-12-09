@@ -1,0 +1,77 @@
+{
+ "lastAt": 1796768422730,
+ "lastEnd": "2026-12-09 07:21:57",
+ "lastN": 3,
+ "lastWhy": "BE 설정 파일 6개 12곳에 DB, 메일 비밀번호 원문이 있고 .gitignore 패턴(config-prod.yml)이 실제 파일명(config-prd.yml)과 달라 운영 설정이 git 제외 대상에 없음. MyBatis ${} 3곳과 FE HTML 삽입은 서버 조립 값, 정제 HTML, 고정 문자열만 넣어 새 문제 없음",
+ "lastOk": true,
+ "lastCap": 2,
+ "keys": {
+  "sqli:LookupServiceImpl:makeComboQuery": {
+   "ms": 1796738990649,
+   "at": "2026-12-08 23:09:50",
+   "title": "공통 콤보 조회가 요청 값을 SQL에 그대로 끼워 실행함",
+   "task": "RT20261208_230950_security_15"
+  },
+  "perm:orch-improve:applyPerm-bypass-claude": {
+   "ms": 1796738990653,
+   "at": "2026-12-08 23:09:50",
+   "title": "개선안 반영 세션이 .claude 대상이면 권한 확인을 끄고 settings.json도 승인 없이 고칠 수 있음",
+   "task": "RT20261208_230950_security_16"
+  },
+  "cap:security:secret-scan": {
+   "ms": 1796738990658,
+   "at": "2026-12-08 23:09:50",
+   "title": "비밀값 원문 검사 도구",
+   "task": "RT20261208_230950_security_17"
+  },
+  "cap:security:api-authz": {
+   "ms": 1796738990663,
+   "at": "2026-12-08 23:09:50",
+   "title": "저장 API 권한 확인 목록 도구",
+   "task": "RT20261208_230950_security_18"
+  },
+  "secret:vibe-logs:claude-session-raw": {
+   "ms": 1796754131870,
+   "at": "2026-12-09 03:22:11",
+   "title": "VMO Claude 실행 로그가 비밀번호 원문을 그대로 저장하고 지우지 않음",
+   "task": "RT20261209_032211_security_34"
+  },
+  "perm:workbench:default-bypass-no-deny": {
+   "ms": 1796754131876,
+   "at": "2026-12-09 03:22:11",
+   "title": "VMU, VMA Claude 실행 기본값이 권한 확인 없음이고 차단 규칙이 없어 허용 도구 목록이 걸러내지 못함",
+   "task": "RT20261209_032211_security_35"
+  },
+  "cap:security:dep-audit": {
+   "ms": 1796754131883,
+   "at": "2026-12-09 03:22:11",
+   "title": "의존 패키지 취약점 점검 도구",
+   "task": "RT20261209_032211_security_36"
+  },
+  "cap:security:claude-perm": {
+   "ms": 1796754131888,
+   "at": "2026-12-09 03:22:11",
+   "title": "VM Claude 실행 권한, 허용 도구, 차단 규칙 점검 도구",
+   "task": "RT20261209_032211_security_37"
+  },
+  "secret:nscm-be:config-yml-plain-password": {
+   "ms": 1796768517004,
+   "at": "2026-12-09 07:21:57",
+   "title": "BE 설정 파일에 DB, 메일 비밀번호 원문이 있고 운영, QA 설정이 git 제외 대상에 없음",
+   "task": "RT20261209_072157_security_53"
+  },
+  "cap:security:secret-tracked": {
+   "ms": 1796768517009,
+   "at": "2026-12-09 07:21:57",
+   "title": "secret_scan.py 결과에 git 추적 여부와 .gitignore 일치 여부 열 추가",
+   "task": "RT20261209_072157_security_54"
+  },
+  "cap:security:inject-scan": {
+   "ms": 1796768517014,
+   "at": "2026-12-09 07:21:57",
+   "title": "MyBatis ${} 와 FE HTML 삽입 위치 목록, 값 출처 표시 도구",
+   "task": "RT20261209_072157_security_55"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-20-22_rolescansecurity1796768422731_claude_orch.log"
+}

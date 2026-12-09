@@ -1,0 +1,27 @@
+{
+  "id": "20261209103410_SELF",
+  "at": "2026-12-09T10:34:10+09:00",
+  "ms": 1796780050881,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 n run_all.js",
+  "title": "리허설 게이트 1(run_all.js)",
+  "evidence": "플랜 4.3 :445. P12 기준 265/269, P12 밖 실패 4(p12/GATE_PASS:8)",
+  "targets": [
+    "Doc/vm_multi_project/p9/gate1_run_all.txt (신규)"
+  ],
+  "before_after": "없음 → 사본 VibeCore 의 run_all.js 결과. 이동 전 같은 시각 저장소 결과와 실패 파일 대조",
+  "verify": "이동 전 대비 새 실패 파일 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+}

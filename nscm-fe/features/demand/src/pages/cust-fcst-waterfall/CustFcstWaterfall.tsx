@@ -19,6 +19,7 @@ import {
   MSG,
   PERIOD_LIMIT_YEARS,
   SHEETS,
+  TITLESET_SHEET,
 } from './cust-fcst-waterfall.constants';
 import type { SpreadTitleRow, WaterfallRow } from './cust-fcst-waterfall.types';
 import { useCustFcstWaterfallStore } from './useCustFcstWaterfallStore';
@@ -248,7 +249,7 @@ export const CustFcstWaterfall = ({ tabId, title }: PageProps<MENU_ID>) => {
         open={columnModalOpen}
         modalClose={() => setColumnModalOpen(false)}
         menuId={MENU_ID}
-        sheetName='CUST Fcst Waterfall'
+        sheetName={TITLESET_SHEET}
         columnType='C'
         divisionId={searchParams.divisionId}
         leftTitle={t('LBL00764', 'Invisible')}

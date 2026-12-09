@@ -1,15 +1,13 @@
-import dayjs from 'dayjs';
-import isoWeek from 'dayjs/plugin/isoWeek';
-import { FcstUploadModal } from 'features/demand/src/components';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { apiClient } from '@foundation/apis';
 import type { PageProps } from '@foundation/models';
 import { useMutation, useQueryClient } from '@foundation/query-client';
-import { GridAction } from '@foundation/utils';
-import { useTabBtnPermissions, useTabComboQueries } from '@shared/hooks';
+import { useTabBtnPermissions, useTabComboQueries, useTabProcQuery } from '@shared/hooks';
 import { useMessageStore, useSessionStore } from '@shared/stores';
 
+import { AiModelAdjModal } from './components/AiModelAdjModal';
+import { AiResultUploadModal } from './components/AiResultUploadModal';
 import { CoverMonthChart } from './components/CoverMonthChart';
 import { DashboardHeader } from './components/DashboardHeader';
 import { DemandForecastChart } from './components/DemandForecastChart';
@@ -20,13 +18,18 @@ import { KpiSummary } from './components/KpiSummary';
 import { MapeChart } from './components/MapeChart';
 import { ProductStatusGrid } from './components/ProductStatusGrid';
 import { RiskHeatMap } from './components/RiskHeatMap';
-import { COMBO, FIXED_DIVISION, MENU_ID } from './demand-as-dashboard.constants';
+import {
+  AI_UPLOAD_BTN,
+  AI_UPLOAD_DATE_COLUMNS,
+  AI_UPLOAD_SHEETS,
+  COMBO,
+  FIXED_DIVISION,
+  MENU_ID,
+  SHEETS,
+} from './demand-as-dashboard.constants';
 import { buildBaseFilters } from './demand-as-dashboard.filters';
-import type { ProductKey } from './demand-as-dashboard.types';
 import styles from './DemandAsDashboard.module.scss';
 import { useDemandAsDashboardStore } from './useDemandAsDashboardStore';
-
-dayjs.extend(isoWeek);
 
 // DMF0084 (Demand > Demand AS Dashboard) — 무스크롤 고정 레이아웃.
 //   조회조건(기준월/BizType/OEM)은 스토어가 들고, buildBaseFilters 로 proc 요청(baseFilters)을 만든다.
@@ -59,16 +62,24 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
     if (!draft.baseYear) setDraft(prev => ({ ...prev, baseYear: String(new Date().getFullYear()) }));
   }, [draft.baseYear]);
 
-  // 기준년도 = CALENDAR_YYYY, 기준주차 = DM_AS_FCST_BASE_WEEK(@year=기준년도).
+  // 기준년도 = DM_AS_FCST_BASE_YEAR(@divisionId), 기준주차 = DM_AS_FCST_BASE_WEEK(@year=기준년도).
   //   주차 콤보는 기준년도가 바뀌면 그 연도로 재조회된다(queryKey 에 year 포함).
   //   CODE=주차 월요일(YYYYMMDD), NAME='YYYY-MM-DD (W##)'. 라벨은 '기준주차'.
   const [yearRows, weekRows] = useTabComboQueries({
     filters: [
-      { comboId: COMBO.BASE_YEAR },
+      { comboId: COMBO.BASE_YEAR, divisionId: FIXED_DIVISION },
       { comboId: COMBO.BASE_WEEK, year: draft.baseYear },
     ],
     enabled: Boolean(draft.baseYear),
   });
+  // 수요 예측 추이·재고 전망·예측 정확도(단일)·Cover Month 추이(다중) 제품 콤보(DM_AS_FCST_NICK_NAME) — Div 고정 81.
+  const [nickNameRows] = useTabComboQueries({
+    filters: [{ comboId: COMBO.NICK_NAME, divisionId: FIXED_DIVISION }],
+  });
+  const nickNameOptions = useMemo(
+    () => (nickNameRows ?? []).map(r => str(r.CODE)).filter(Boolean),
+    [nickNameRows]
+  );
   const baseYearOptions = useMemo(
     () => (yearRows ?? []).map(r => ({ label: str(r.NAME) || str(r.CODE), value: str(r.CODE) })),
     [yearRows]
@@ -104,8 +115,15 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
   );
 
   // 차트별 제품 드롭다운(applied) → nickName 필터. 선택 즉시 여기에 반영돼 그 위젯만 재조회된다(방식 A).
-  const [demandProduct, setDemandProduct] = useState<ProductKey>('P30B');
-  const [invProduct, setInvProduct] = useState<ProductKey>('N2.2A');
+  const [demandProduct, setDemandProduct] = useState('');
+  const [invProduct, setInvProduct] = useState('');
+
+  // 수요 예측 추이·재고 전망 제품 기본값 = 콤보 첫 항목(DISPLAY_SEQ 순). 현재 선택이 목록에 없을 때만 시드한다.
+  useEffect(() => {
+    if (!nickNameOptions.length) return;
+    if (!nickNameOptions.includes(demandProduct)) setDemandProduct(nickNameOptions[0]);
+    if (!nickNameOptions.includes(invProduct)) setInvProduct(nickNameOptions[0]);
+  }, [nickNameOptions, demandProduct, invProduct]);
 
   const demandFilters = useMemo(
     () => ({ ...baseFilters, nickName: demandProduct }),
@@ -117,8 +135,40 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
     [baseFilters, invProduct]
   );
 
-  // cover/mape 는 제품 드롭다운이 없다 — nickName 빈값(전체 모델코드).
-  const allProductFilters = useMemo(() => ({ ...baseFilters, nickName: '' }), [baseFilters]);
+  // Cover Month 추이 제품 — 다중선택(콤마 CODE, 'ALL'=전체), 기본 ALL(화면설계서). 선택 즉시 그 위젯만 재조회.
+  const [coverProducts, setCoverProducts] = useState('ALL');
+  const coverFilters = useMemo(
+    () => ({ ...baseFilters, nickName: coverProducts }),
+    [baseFilters, coverProducts]
+  );
+
+  // 예측 정확도 제품 — 단일 선택(사용자 결정 2026-12-07). 기본값 = 콤보 첫 항목.
+  const [mapeProduct, setMapeProduct] = useState('');
+  useEffect(() => {
+    if (nickNameOptions.length && !nickNameOptions.includes(mapeProduct)) {
+      setMapeProduct(nickNameOptions[0]);
+    }
+  }, [nickNameOptions, mapeProduct]);
+  const mapeFilters = useMemo(
+    () => ({ ...baseFilters, nickName: mapeProduct }),
+    [baseFilters, mapeProduct]
+  );
+
+  // 「최근 업데이트」 — P_DMF0084_GET_LAST_UPDATE(사업부·기준주차): 집계 배치 일시·AI 수신 일시 중 늦은 값.
+  //   queryKey 선두가 tabId 라 조회(handleRefresh)·SYNC·업로드 저장 뒤 invalidateQueries([tabId]) 때 함께 다시 부른다.
+  const lastUpdateFilters = useMemo(
+    () => ({ divisionId: baseFilters.divisionId, yyyymmdd: baseFilters.yyyymmdd }),
+    [baseFilters.divisionId, baseFilters.yyyymmdd]
+  );
+  const { data: lastUpdateData } = useTabProcQuery<MENU_ID, typeof SHEETS.LAST_UPDATE>({
+    menuId: MENU_ID,
+    sheetName: SHEETS.LAST_UPDATE,
+    tabId,
+    filters: lastUpdateFilters,
+    enabled: Boolean(lastUpdateFilters.yyyymmdd),
+  });
+  // 그 기준주차에 집계·수신 기록이 없으면 '-'
+  const lastUpdated = str(lastUpdateData?.o_rc1?.[0]?.LAST_UPDATE_DTTM) || '-';
 
   // 새로고침 — 헤더 draft 선택을 applied 에 한 번에 반영하고, 이 탭의 모든 위젯 쿼리를 무효화해
   //   재조회한다(queryKey 선두가 tabId). 선택이 그대로여도(무변경 새로고침) invalidate 로 갱신된다.
@@ -129,55 +179,53 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
     void queryClient.invalidateQueries({ queryKey: [tabId] });
   }, [queryClient, tabId, draft, setSearchParams]);
 
-  // 버튼 권한(동적) — Sync(수신)=SYNC, Excel 업로드/폼=UPLOAD 로 게이트한다.
+  // 버튼 권한(동적) — Sync(집계 새로고침)=SYNC, Excel 업로드/폼=UPLOAD 로 게이트한다.
   const { hasButton } = useTabBtnPermissions({ menuId: MENU_ID });
 
-  // TEMP(테스트용): RMA 엑셀 업로드 + 업로드 후 송신(dryRun) 트리거. 로컬 테스트 전용.
-  const [openRmaUpload, setOpenRmaUpload] = useState(false);
-  const RMA_HEADERS = [
-    'PRODUCT_KEY', 'OEM_CD', 'PRODUCT_CD', 'MDM_CODE', 'UNIT_ID',
-    'PRODUCTION_DT', 'REPAIR_DT', 'TARGET_YM', 'CLAIM_TYPE_CD',
-    'DEFECT_LOC_CD', 'VOC_TXT', 'QTY', 'QTY_UNIT_CD',
-  ];
-  const handleRmaExcelForm = useCallback(async () => {
-    await GridAction.flatExcelDownload(
-      [],
-      RMA_HEADERS.map(h => ({ header: h, key: h })),
-      'DMF0084_RMA_Template'
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  // 송신(dryRun) — 공통 전역 로딩(useMutation mutationKey=[tabId])으로 감싼다. 결과 토스트는 미표시.
-  const rmaSendMutation = useMutation({
-    mutationKey: [tabId],
-    mutationFn: () => {
-      // 업로드 SP 가 ledger 를 DIVISION_ID='81' + YYYYMMDD=TRUNC(SYSDATE,'IW')(이번 주 월요일)로 적재 → 동일 키 전송.
-      const yyyymmdd = dayjs().startOf('isoWeek').format('YYYYMMDD');
-      return apiClient.post('/dm/s3if/send/run', { divisionId: '81', yyyymmdd, dryRun: true });
-    },
-    onError: (e: unknown) =>
-      void useMessageStore.getState().setAlert({
-        type: 'alert',
-        content: e instanceof Error ? e.message : 'RMA send failed.',
-      }),
-  });
+  // AI Model 조정 팝업 — 스펙: ADMIN · DM ADMIN 만 표시. 전용 버튼 권한이 없어(사용자 결정 2026-12-04,
+  //   DB 등록 없이) 같은 두 그룹에만 부여된 SYNC 권한으로 거른다. 전용 코드가 등록되면 그 코드로 바꾼다.
+  const [openAiModelAdj, setOpenAiModelAdj] = useState(false);
+  //   조회조건은 헤더에 지금 선택된 값(draft — 기준주차·Biz Type)을 그대로 들고 간다(사용자 지시 2026-12-07).
+  //   팝업에 OEM 조건은 없다(SP 인자 없음).
+  const aiModelAdjFilters = useMemo(
+    () => ({ divisionId: FIXED_DIVISION, yyyymmdd: draft.baseMonth }),
+    [draft.baseMonth]
+  );
 
-  // TEMP(테스트용): 수신 결과 CSV 3종 직접 업로드 → 3테이블 적재 → 위젯 재조회.
-  const receiveFileRef = useRef<HTMLInputElement>(null);
-  const receiveUploadMutation = useMutation({
-    mutationKey: [tabId],
-    mutationFn: (files: FileList) => {
-      const fd = new FormData();
-      Array.from(files).forEach(f => fd.append('files', f));
-      return apiClient.post('/dm/s3if/receive/upload', fd);
-    },
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: [tabId] }),
-    onError: (e: unknown) =>
+  // AI 결과 엑셀 업로드(3시트) 모달.
+  const [openAiUpload, setOpenAiUpload] = useState(false);
+
+  // Excel Form — 빈 3시트 양식(헤더만) 다운로드. BE 가 SCM_ADM_EXCEL_COLUMNS.HEADER_CONTENT 로 생성.
+  const handleExcelForm = useCallback(async () => {
+    try {
+      const res = await apiClient.get<Blob>(
+        `/${MENU_ID}/excel-template-multi`,
+        {
+          sheetNames: AI_UPLOAD_SHEETS.join(','),
+          // DIVISION_ID 는 화면 조회조건 Div 로 채우므로 양식에서 뺀다(고객 파일 형식 기준).
+          excludeColumns: 'DIVISION_ID',
+          // 날짜 칸(RUN_DT·ADJ_UPDATE)은 yyyy-mm-dd 서식으로 내려준다.
+          dateColumns: AI_UPLOAD_DATE_COLUMNS.join(','),
+          fileName: 'DMF0084_AI_Result_Template.xlsx',
+        },
+        { responseType: 'blob' }
+      );
+      const blob = res.data as unknown as Blob;
+      const url = globalThis.URL.createObjectURL(blob);
+      const a = globalThis.document.createElement('a');
+      a.href = url;
+      a.download = 'DMF0084_AI_Result_Template.xlsx';
+      globalThis.document.body.appendChild(a);
+      a.click();
+      a.remove();
+      globalThis.URL.revokeObjectURL(url);
+    } catch (e) {
       void useMessageStore.getState().setAlert({
         type: 'alert',
-        content: e instanceof Error ? e.message : '수신 업로드 실패',
-      }),
-  });
+        content: e instanceof Error ? e.message : 'Excel Form download failed.',
+      });
+    }
+  }, []);
 
   // Sync(새로고침) = PKG_DMF0084.P_DMF0084_SET_SYNC — 집계 배치 강제 실행 + 최근 업데이트 시각 반환.
   //   그다음 위젯 재조회. (S3 수신은 별개 상류 단계 — 이 버튼은 집계 갱신.)
@@ -218,9 +266,10 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
         onOemChange={value => setDraft(prev => ({ ...prev, oem: value }))}
         onSearch={handleRefresh}
         onSync={hasButton('SYNC') ? () => syncMutation.mutate() : undefined}
-        onRmaExcelForm={hasButton('UPLOAD') ? () => void handleRmaExcelForm() : undefined}
-        onRmaUpload={hasButton('UPLOAD') ? () => setOpenRmaUpload(true) : undefined}
-        onRmaReceiveUpload={hasButton('UPLOAD') ? () => receiveFileRef.current?.click() : undefined}
+        onAiModelAdj={hasButton('SYNC') ? () => setOpenAiModelAdj(true) : undefined}
+        lastUpdated={lastUpdated}
+        onExcelForm={hasButton('UPLOAD') ? () => void handleExcelForm() : undefined}
+        onExcelUpload={hasButton('UPLOAD') ? () => setOpenAiUpload(true) : undefined}
       />
 
       {/* 기준주차(COMBO.BASE_WEEK)가 시드되기 전(공란)엔 위젯이 빈 날짜로 proc 를 치지 않게 렌더를 보류한다. */}
@@ -236,68 +285,66 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
           <div className={styles.chartsRow}>
             <DemandForecastChart
               product={demandProduct}
+              productOptions={nickNameOptions}
               onProductChange={setDemandProduct}
               tabId={tabId}
               filters={demandFilters}
             />
             <InventoryProjectionChart
               product={invProduct}
+              productOptions={nickNameOptions}
               onProductChange={setInvProduct}
               tabId={tabId}
               filters={inventoryFilters}
             />
-            <CoverMonthChart tabId={tabId} filters={allProductFilters} />
+            <CoverMonthChart
+              products={coverProducts}
+              productOptions={nickNameOptions}
+              onProductsChange={setCoverProducts}
+              tabId={tabId}
+              filters={coverFilters}
+            />
           </div>
 
           <div className={styles.bottomRow}>
             <ExcessStatus tabId={tabId} filters={baseFilters} />
-            <MapeChart tabId={tabId} filters={allProductFilters} />
+            <MapeChart
+              product={mapeProduct}
+              productOptions={nickNameOptions}
+              onProductChange={setMapeProduct}
+              tabId={tabId}
+              filters={mapeFilters}
+            />
             <ForecastInfo tabId={tabId} filters={forecastFilters} />
           </div>
         </>
       )}
 
-      {/* TEMP(테스트용): RMA 엑셀 업로드 모달 — 업로드 성공 시 송신(dryRun) 트리거. */}
-      <FcstUploadModal
-        open={openRmaUpload}
-        modalClose={() => setOpenRmaUpload(false)}
-        menuId='DMF0084'
-        sheetName='rma'
-        disableScale
-        attributeHeaders={RMA_HEADERS}
-        confirmBeforeSave={false}
-        onSave={async () => {
-          const sesUserId = useSessionStore.getState().session.userId ?? '';
-          try {
-            const res = await apiClient.post<Record<string, unknown>>(
-              '/DMF0084/rma/UPLOAD_SAVE/call-proc',
-              { mode: 1, createdBy: sesUserId, programId: 'DMF0084', sheetName: 'rma' }
-            );
-            const code = Number((res.data as { code?: string })?.code ?? 0);
-            const inner = (
-              res.data?.result as { o_result_cursor?: { CODE?: string; MSG?: string }[] }
-            )?.o_result_cursor?.[0];
-            if (res.status >= 400 || code || (inner && inner.CODE !== '0')) {
-              return { ok: false, message: inner?.MSG };
-            }
-            return { ok: true };
-          } catch (e) {
-            return { ok: false, message: e instanceof Error ? e.message : undefined };
-          }
-        }}
-        onUploaded={() => rmaSendMutation.mutate()}
+      <AiModelAdjModal
+        open={openAiModelAdj}
+        modalClose={() => setOpenAiModelAdj(false)}
+        filters={aiModelAdjFilters}
+        weekLabel={weekOptions.find(o => o.value === draft.baseMonth)?.label ?? draft.baseMonth}
+        initialBizType={draft.bizType || 'ALL'}
+        productOptions={nickNameOptions}
       />
-      {/* TEMP(테스트용): 수신 결과 CSV 멀티 업로드 input(숨김) */}
-      <input
-        ref={receiveFileRef}
-        type='file'
-        accept='.csv'
-        multiple
-        style={{ display: 'none' }}
-        onChange={e => {
-          if (e.target.files?.length) receiveUploadMutation.mutate(e.target.files);
-          e.target.value = '';
-        }}
+
+      {/* AI 결과 엑셀 업로드(3시트: aiModelResult·aiModelAccuracy·aiModelInfo) — 2단계 + 전량 게이트.
+          저장 성공 시 SYNC(P_DMF0084_SET_SYNC → 집계 배치 PR_DM_ANL_DMD_AS_FCST)를 이어 실행한다 —
+          대부분 위젯이 집계(DM_ANL_DMD_AS_FCST_*)를 읽어 업로드만으로는 반영되지 않는다(사용자 결정 2026-12-07).
+          SYNC 권한이 없으면 call-proc 가 권한 오류로 실패하므로 재조회만 한다. syncMutation 은 끝나면 재조회한다. */}
+      <AiResultUploadModal
+        open={openAiUpload}
+        modalClose={() => setOpenAiUpload(false)}
+        menuId={MENU_ID}
+        mnuBtnCd={AI_UPLOAD_BTN}
+        sheetNames={[...AI_UPLOAD_SHEETS]}
+        divisionId={FIXED_DIVISION}
+        onUploaded={() =>
+          hasButton('SYNC')
+            ? syncMutation.mutate()
+            : void queryClient.invalidateQueries({ queryKey: [tabId] })
+        }
       />
     </div>
   );

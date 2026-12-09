@@ -1,0 +1,95 @@
+{
+  "id": "20261208_230544_R12_ALL_2",
+  "at": "2026-12-08T23:05:44+09:00",
+  "ms": 1796738744235,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_copilot_lm.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_copilot_lm.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 38 · FAIL 1 · FAIL ④ askClaudeCore 첫 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_copilot_lm.js",
+    "file": "t_copilot_lm.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:45:21+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T04:46:37+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: test/t_copilot_lm.js:113 정규식이 askClaudeCore 선언 바로 다음 줄을 12-07 주석으로 고정함. 2026-12-08 11:28 자동 압축 블록(workbench.js:1413-1416, CHANGELOG.md:420)이 함수 맨 앞에 들어가 정규식이 맞지 않음. 상한 검사(1420-1421) 뒤 Copilot 분기(1422) 순서는 그대로이고 동작 결함 없음 · 개선안 등록 20261209044634_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209044636_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T04-45-24_claude_orch.log",
+      "sec": 67,
+      "turns": 12,
+      "costUsd": 0.6366792000000001,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "test/t_copilot_lm.js:113 정규식이 askClaudeCore 선언 바로 다음 줄을 12-07 주석으로 고정함. 2026-12-08 11:28 자동 압축 블록(workbench.js:1413-1416, CHANGELOG.md:420)이 함수 맨 앞에 들어가 정규식이 맞지 않음. 상한 검사(1420-1421) 뒤 Copilot 분기(1422) 순서는 그대로이고 동작 결함 없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node test/t_copilot_lm.js 재실행, 출력 .vibe/orch/selfcheck/tcp_rerun.txt",
+        "result": "PASS 38, FAIL 1(④ askClaudeCore 첫 줄), 사건과 같음"
+      },
+      {
+        "grade": "A",
+        "what": "workbench.js askClaudeCore 시작 ~ copilotEligible 범위(3144자) 안에서 '첫 줄' 조건을 뺀 정규식 대조(반증 시도)",
+        "result": "옛 정규식 false, 범위 한정 정규식 true. 원인은 자동 압축 블록 끼어듦 1건으로 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-09 04:45:50 node test/t_copilot_lm.js 결과 FAIL 1(④). 이어서 node -e 범위 한정 정규식 대조 결과 old-regex false, new-in-range true, len 3144",
+    "status": "proposal",
+    "next_for_user": "",
+    "summary": "20261209044519_INC(3개 시험 원인 미진단)와 일부만 같아 dupOf 쓰지 않음. 이번 안은 t_copilot_lm 원인 확정과 수정안임. 20261209044517_INC(t_ai_gate)는 같은 자동 압축 블록 때문에 생긴 별건",
+    "proposal": {
+      "title": "t_copilot_lm.js ④ askClaudeCore 검사를 '첫 줄' 고정에서 함수 범위 안 순서 검사로 바꿈",
+      "level": "L2",
+      "levelWhy": "시험 1개 오판 1건. 같은 서명 과거 사건 0건. 같은 블록 때문에 생긴 t_ai_gate 결함(20261209044517_INC)은 별도 파일이라 재발 2건 조건 미충족",
+      "impact": "fix",
+      "evidence": "test/t_copilot_lm.js:113 정규식이 'askClaudeCore(p, prompt, harness, hmeta = {}) {\\n    // ' 로 시작함. workbench.js:1412 선언 다음 1413-1416 이 자동 압축 블록(CHANGELOG.md:420, 2026-12-08 11:28). node -e 대조 결과 옛 정규식 false, 범위 한정 정규식 true",
+      "targets": [
+        "tools/VibeManager/test/t_copilot_lm.js"
+      ],
+      "before_after": "전: /askClaudeCore\\(p, prompt, harness, hmeta = \\{\\}\\) \\{\\n    \\/\\/ [^\\n]*\\n    \\/\\/ ...askCopilotCore/.test(wbs). 후: const s0 = wbs.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'); const s1 = s0 >= 0 ? wbs.indexOf('this.copilotEligible(hmeta)', s0) : -1; const body = s1 > s0 ? wbs.slice(s0, s1 + 200) : ''; 정규식 앞부분 'askClaudeCore(...) \\{' 를 '\\n' 으로 바꿔 body 에 적용. 주석 2줄, humanIn, 상한 검사 2줄, copilotEligible 순서 조건은 그대로 둠. chk 이름의 '첫 줄'은 '상한 검사 다음 줄'로 고침",
+      "verify": "node tools/VibeManager/test/t_copilot_lm.js. 지금 PASS 38, FAIL 1. 반영 뒤 기대 PASS 39, FAIL 0, ALL PASS. node tools/VibeManager/test/run_all.js 에서 t_copilot_lm 실패 없어짐",
+      "rollback": "tools/VibeManager/test/t_copilot_lm.js 를 반영 전 백업으로 되돌림. 시험 파일만 바뀌므로 VM 동작 영향 없음"
+    },
+    "followups": [
+      {
+        "title": "askClaudeCore 소스 모양 검사(t_copilot_lm, t_ai_gate)를 공용 함수 범위 추출 도우미로 묶음",
+        "evidence": "자동 압축 블록 1개 추가(workbench.js:1413-1416)로 t_copilot_lm.js:113 과 t_ai_gate.js:53(20261209044517_INC) 2개 시험이 함께 깨짐. 두 시험 모두 askClaudeCore 시작 위치 기준 고정 모양에 기댐",
+        "targets": [
+          "tools/VibeManager/test/t_copilot_lm.js",
+          "tools/VibeManager/test/t_ai_gate.js",
+          "tools/VibeManager/test/_src_range.js"
+        ],
+        "before_after": "전: 시험마다 indexOf, slice 고정 길이나 첫 줄 정규식을 씀. 후: _src_range.js fnBody(src, '  askClaudeCore(', 'this.copilotEligible(hmeta)')로 함수 범위를 뽑고 각 시험은 그 범위 안 순서만 검사",
+        "verify": "node tools/VibeManager/test/run_all.js. 반영 전 t_ai_gate, t_copilot_lm 실패는 미측정(이번에는 t_copilot_lm 단독만 측정, FAIL 1). 기대값은 두 시험 ALL PASS",
+        "rollback": "세 파일을 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209044634_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209044634_INC",
+    "at": "2026-12-09T04:46:37+09:00"
+  },
+  "progressAt": "2026-12-09T04:46:37+09:00"
+}

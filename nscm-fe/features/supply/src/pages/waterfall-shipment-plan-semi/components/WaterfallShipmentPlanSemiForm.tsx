@@ -294,11 +294,20 @@ export const WaterfallShipmentPlanSemiForm = ({ onSubmit }: WaterfallShipmentPla
                     disabled={areaDisabled}
                     value={searchParams.bucket}
                     options={bucketOptions}
-                    // Bucket 변경 = AS-IS CboBucketType_SelectedIndexChanged → InitSpread_2(siMain) = 그리드
-                    //   데이터 클리어(재조회 필요, cs:1108~1120). 컬럼 visible 매트릭스는 그리드가 bucket 로 재계산.
+                    // Bucket 변경 — ALL 항상 켜짐 동작(테스트 이슈 #258, 사용자 결정 2026-12-03 — AS-IS 와
+                    //   의도적 차이). AS-IS 는 변경마다 그리드를 비웠으나(cs:1108~1120 InitSpread_2), 수정 가능
+                    //   화면처럼 Daily/Weekly/Monthly 끼리는 데이터를 유지하고 그리드가 bucket 으로 열 표시만 다시
+                    //   계산한다. WeeklyISO 진입/이탈만 캘린더(_ISO)가 달라 그리드를 비운다(자매 SCP0017 동일).
                     onChange={(_, option) => {
-                      setSearchParams({ bucket: String(option ?? BUCKET_TYPE.DAILY) });
-                      clearData();
+                      const next = String(option ?? BUCKET_TYPE.DAILY);
+                      const prev = searchParams.bucket;
+                      setSearchParams({ bucket: next });
+                      if (
+                        next !== prev &&
+                        (next === BUCKET_TYPE.WEEKLY_ISO || prev === BUCKET_TYPE.WEEKLY_ISO)
+                      ) {
+                        clearData();
+                      }
                     }}
                   />
                 )}

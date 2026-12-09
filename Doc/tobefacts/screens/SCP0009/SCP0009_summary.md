@@ -1,22 +1,23 @@
 # SCP0009 — To-Be Fact Pack 요약
 
 - page_key: `supply/shipment-plan-fg` · feature: supply · As-is Fact Pack 있음
-- 파일 22 · 엔드포인트 호출 16 (미해결 1, 주석 속 0) · 이벤트 36 · 컴포넌트 사용 44 · 하드코딩 컬럼 11 · 메시지 52
-- Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 11건
+- 파일 23 · 엔드포인트 호출 16 (미해결 1, 주석 속 0) · 이벤트 36 · 컴포넌트 사용 44 · 하드코딩 컬럼 12 · 메시지 52
+- Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 12건
 
 ## 1. 파일
 | file | role | lines |
 |---|---|---|
 | features/supply/src/pages/shipment-plan-fg/components/modals/FixReasonModal.tsx | component | 79 |
 | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgForm.tsx | component | 510 |
-| features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | component | 542 |
+| features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | component | 564 |
 | features/supply/src/pages/shipment-plan-fg/index.ts | index | 2 |
 | features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.columns.ts | other | 77 |
 | features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.constants.ts | constants | 178 |
 | features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.types.ts | types | 63 |
-| features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | page | 704 |
+| features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | page | 710 |
 | features/supply/src/pages/shipment-plan-fg/useShipmentPlanFgStore.ts | store | 262 |
-| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.ts | util | 42 |
+| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.test.ts | test | 36 |
+| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.ts | util | 44 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.drilldown.test.ts | test | 56 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.drilldown.ts | util | 34 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.editLock.test.ts | test | 229 |
@@ -61,29 +62,29 @@
 | Button | onClick | onItemSearch | jsx | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgForm.tsx | 437 |
 | PlanVersionCascade | onChange | <arrow> set,getDayRange,dayjs | jsx | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgForm.tsx | 470 |
 | PeriodRangePicker | onChange | <arrow> set | jsx | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgForm.tsx | 495 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 302 |
-| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 312 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 333 |
-| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 334 |
-| g | formatItem | formatItemHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 382 |
-| g | updatedLayout | applyDrill | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 433 |
-| g.hostElement | dblclick | dblClickHandler | addEventListener | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 449 |
-| g.hostElement | click | clickHandler | addEventListener | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 463 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 518 |
-| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 538 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 308 |
+| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 318 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 339 |
+| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 340 |
+| g | formatItem | formatItemHandler | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 403 |
+| g | updatedLayout | applyDrill | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 454 |
+| g.hostElement | dblclick | dblClickHandler | addEventListener | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 470 |
+| g.hostElement | click | clickHandler | addEventListener | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 484 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 539 |
+| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 560 |
 | ShipmentPlanFgForm | onSearch | handleSearch | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 546 |
 | ShipmentPlanFgForm | onChangeBucketType | handleChangeBucketType | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 547 |
 | ShipmentPlanFgForm | onItemSearch | <arrow> setOpenItem | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 548 |
 | ShipmentPlanFgForm | onProjectSearch | <arrow> setOpenProject | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 549 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 585 |
-| ShipmentPlanFgGrid | onFocus | <arrow>  | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 608 |
-| ShipmentPlanFgGrid | onBodCellClick | handleBodCellClick | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 609 |
-| BodMasterModal | onSelect | handleBodSelect | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 628 |
-| FixReasonModal | onClose | <arrow> setOpenFixReason | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 649 |
-| FixReasonModal | onConfirm | handleFixReasonConfirm | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 649 |
-| NewPlanModal | onSaved | handleNewPlanSaved | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 655 |
-| ColumnLayoutModal | onSave | handleSaveColumnLayout | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 667 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:MEASURE_SHEET_NAME,columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,setToast | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 682 |
+| ShipmentPlanFgGrid | onFocus | <arrow>  | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 614 |
+| ShipmentPlanFgGrid | onBodCellClick | handleBodCellClick | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 615 |
+| BodMasterModal | onSelect | handleBodSelect | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 634 |
+| FixReasonModal | onClose | <arrow> setOpenFixReason | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 655 |
+| FixReasonModal | onConfirm | handleFixReasonConfirm | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 655 |
+| NewPlanModal | onSaved | handleNewPlanSaved | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 661 |
+| ColumnLayoutModal | onSave | handleSaveColumnLayout | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 673 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:MEASURE_SHEET_NAME,columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,setToast | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 688 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -118,10 +119,11 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| toLeafConfig | l.binding | l.header | 90 | l.visible |  |  | object | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 178 |
-| leaf | m.binding | m.kind === 'D' ? m.leaf : 'SUM' |  | isDynVisible(m.kind) |  |  | object | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 202 |
-| dynCols | c.binding ?? '' |  |  | c.visible |  |  | object | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 445 |
-| buildColumns | c.key | c.header | c.width ?? 100 | c.visible !== false |  |  | meta-map | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.ts | 29 |
+| toLeafConfig | l.binding | l.header | 90 | l.visible |  |  | object | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 182 |
+| leaf | m.binding | m.kind === 'D' ? m.leaf : 'SUM' |  | isDynVisible(m.kind) |  |  | object | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 208 |
+| dynCols | c.binding ?? '' |  |  | c.visible |  |  | object | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 466 |
+| admin | colNm | colNm |  | display |  |  | meta-map | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.test.ts | 9 |
+| buildColumns | c.key | c.header | c.width ?? 100 | c.visible !== false |  |  | meta-map | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.ts | 31 |
 | col | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER |  |  | visible |  |  | object | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.drilldown.test.ts | 5 |
 | columns | MEASURE |  |  | true |  |  | object | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.fix.test.ts | 38 |
 | columns | W_20260209 |  |  | true |  |  | object | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.fix.test.ts | 39 |

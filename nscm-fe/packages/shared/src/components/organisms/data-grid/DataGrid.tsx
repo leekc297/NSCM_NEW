@@ -56,6 +56,7 @@ import {
   comboLookupType,
   findStaleRowParamComboCells,
   GridAction,
+  getGridExportName,
   insertComboId,
   installInsertPinConverter,
   isRowParamCombo,
@@ -102,7 +103,10 @@ import {
 import {
   applyGridLayout,
   fetchGridLayout,
+  getCachedColumnWidths,
+  saveColumnWidths,
   saveTitleSet,
+  type ColumnWidthAutoSave,
   type GridLayoutKey,
   type GridLayoutRow,
   type TitleSetSaveRow,
@@ -736,6 +740,11 @@ interface DataGridProps<T extends WijmoRowItem = WijmoRowItem> extends FlexGridP
    * ⚠️ titleSet 을 자체 구현한 화면(sales-future-price 등)은 지정하지 말 것 — 이중 적용된다.
    */
   layoutKey?: GridLayoutKey;
+  /**
+   * 헤더 경계 드래그로 바꾼 정적 컬럼 폭을 개인화(titleSet)에 자동 저장한다(opt-in).
+   * 키는 화면 ColumnLayoutModal 저장 키와 같아야 한다. 표시/순서/색은 저장본을 유지하고 폭만 바꾼다.
+   */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
   /** 컨텍스트 메뉴 하단에 붙는 화면 전용 항목. 배열이면 항상 노출, 함수면 우클릭 지점 context 로
    *   셀 조건부(예: 특정 measure 행에서만) 반환. */
   contextMenuItems?:
@@ -802,6 +811,20 @@ const clearGlobalSummaryIfOwner = (owner: unknown): void => {
   if (globalSummaryOwner === owner) setGlobalSummary(owner, '');
 };
 
+// 엑셀 내보내기는 동기 변환이 메인스레드를 수 초 막을 수 있다. 클릭 즉시 진행바를 켜고 한 프레임
+//   양보해 실제로 그려진 뒤 작업을 시작한다 — 안 그러면 바가 뜨기도 전에 화면이 멈춘 듯 보인다.
+//   진행바는 MDIContainer GlobalProgressBar(useUIStore.progress>0)가 그린다.
+const runGridExport = async (exec: () => Promise<void>): Promise<void> => {
+  const setProgress = useUIStore.getState().setProgress;
+  setProgress(1);
+  await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  try {
+    await exec();
+  } finally {
+    setProgress(100); // store 는 100 을 받으면 0 으로 리셋 → 진행바 숨김
+  }
+};
+
 const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
   gridFilterRef,
   gridRef,
@@ -828,6 +851,7 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
   contextMenuItems,
   excelFileName,
   layoutKey,
+  columnWidthAutoSave,
   comboParams = EMPTY_COMBO_PARAMS,
   sheetName,
   allowMerging = AllowMerging.ColumnHeaders,
@@ -983,8 +1007,28 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
     setHiddenColumns(new Set());
   }, [staticColumns]);
 
+  // 폭 자동 저장 키 — sheetName 을 생략하면 이 그리드의 sheetName prop 을 쓴다. 둘 다 없으면 저장하지 않는다.
+  const autoSaveSheetName = columnWidthAutoSave?.sheetName ?? sheetName;
+  const autoSaveKey: GridLayoutKey | undefined =
+    columnWidthAutoSave && autoSaveSheetName
+      ? { ...columnWidthAutoSave, sheetName: autoSaveSheetName }
+      : undefined;
+
   const layoutAppliedColumns = useMemo(() => {
-    const applied = applyGridLayout(staticColumns, layoutKey ? gridLayout : null);
+    const layoutApplied = applyGridLayout(staticColumns, layoutKey ? gridLayout : null);
+    // 드래그 자동 저장 폭 덮어쓰기 — 화면 store 가 저장 전 폭으로 컬럼을 다시 넘겨도 되돌아가지 않게
+    //   (titleSetApi columnWidthCache 주석). 캐시는 컬럼이 다시 넘어올 때만 읽으면 된다 —
+    //   저장 직후엔 그리드가 이미 드래그 폭으로 보이고 있다.
+    const cachedWidths = autoSaveKey
+      ? getCachedColumnWidths(autoSaveKey.menuId, autoSaveKey.sheetName)
+      : undefined;
+    const applied = cachedWidths
+      ? layoutApplied.map(column =>
+          cachedWidths[column.colNm] != null
+            ? { ...column, colWth: cachedWidths[column.colNm] }
+            : column
+        )
+      : layoutApplied;
     // 폭 0(또는 음수) 컬럼은 렌더하지 않는다. AS-IS(GSCM)에서 폭 0은 숨김 의도인데,
     //   표시한 채 폭만 0이면 셀이 겹쳐 보인다. VISIBLE_FLAG=N 으로 정비되지 못한 메타
     //   (개발 DB 다수)를 공용 단에서 숨김으로 흡수한다. display:false 로 접어 모든 렌더
@@ -996,7 +1040,16 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
       if (hiddenColumns.has(column.colNm)) return { ...column, visible: false };
       return column;
     });
-  }, [staticColumns, gridLayout, layoutKey, hiddenColumns]);
+    // columnWidthAutoSave 는 객체 리터럴로 넘어올 수 있어 문자열 필드만 deps 로 쓴다(참조가 바뀌면 컬럼 재생성).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    staticColumns,
+    gridLayout,
+    layoutKey,
+    hiddenColumns,
+    autoSaveKey?.menuId,
+    autoSaveKey?.sheetName,
+  ]);
   const layoutAppliedRef = useRef(layoutAppliedColumns);
   layoutAppliedRef.current = layoutAppliedColumns;
   const staticColumnsRef = useRef(staticColumns);
@@ -1040,6 +1093,68 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
   // 컬럼 설정 팝업 (컨텍스트 메뉴 Column Settings…) — 표시/숨김·순서·폭·색 편집
   const [columnSettingsOpen, setColumnSettingsOpen] = useState(false);
   const queryClient = useQueryClient();
+
+  /**
+   * 헤더 경계 드래그 폭 자동 개인화 저장(columnWidthAutoSave prop).
+   *   드래그가 연달아 일어날 수 있어 마지막 드래그 후 일정 시간 뒤 한 번에 저장한다.
+   *   정적 컬럼만 대상 — 동적(기간) 컬럼은 titleSet 저장 대상이 아니다.
+   *   initialized 1회 closure 에서 호출되므로 ref 만 읽는다.
+   */
+  const columnWidthAutoSaveRef = useRef(autoSaveKey);
+  columnWidthAutoSaveRef.current = autoSaveKey;
+  const widthSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flushColumnWidthSave = () => {
+    if (widthSaveTimerRef.current) clearTimeout(widthSaveTimerRef.current);
+    widthSaveTimerRef.current = null;
+    const config = columnWidthAutoSaveRef.current;
+    if (!config) return;
+    const visibleStatic = (staticColumnsRef.current ?? []).filter(
+      column => Boolean(column.display) && column.visible !== false
+    );
+    const widths: Record<string, number> = {};
+    for (const column of visibleStatic) {
+      const width = userColumnWidthsRef.current.get(column.colNm);
+      if (width != null) widths[column.colNm] = Math.round(width);
+    }
+    if (Object.keys(widths).length === 0) return;
+    const grid = internalGridRef.current;
+    const fallbackRows: TitleSetSaveRow[] = visibleStatic.map(column => ({
+      name: column.colNm,
+      colWidth:
+        widths[column.colNm] ??
+        (grid?.getColumn(column.colNm)
+          ? Math.round(grid.getColumn(column.colNm).renderWidth)
+          : column.colWth),
+      cellColor: column.cellColor ?? '',
+      textColor: column.textColor ?? '',
+    }));
+    void saveColumnWidths({ key: config, widths, fallbackRows }).then(ok => {
+      if (!ok) {
+        void useMessageStore.getState().setAlert({
+          type: 'alert',
+          content: t('MSG_LAYOUT_SAVE_FAILED', '_레이아웃 저장에 실패했습니다.'),
+        });
+        return;
+      }
+      // 컬럼 설정 팝업의 titleSet 캐시(staleTime Infinity) 무효화 — 팝업에 새 폭이 보이도록
+      void queryClient.invalidateQueries({ queryKey: [config.menuId] });
+    });
+  };
+  const scheduleColumnWidthSave = (binding: string) => {
+    if (!columnWidthAutoSaveRef.current) return;
+    if (!(staticColumnsRef.current ?? []).some(column => column.colNm === binding)) return;
+    if (widthSaveTimerRef.current) clearTimeout(widthSaveTimerRef.current);
+    widthSaveTimerRef.current = setTimeout(flushColumnWidthSave, 800);
+  };
+  const flushColumnWidthSaveRef = useRef(flushColumnWidthSave);
+  flushColumnWidthSaveRef.current = flushColumnWidthSave;
+  // 저장 대기 중에 화면을 닫으면 즉시 저장한다
+  useEffect(
+    () => () => {
+      if (widthSaveTimerRef.current) flushColumnWidthSaveRef.current();
+    },
+    []
+  );
 
   // 팝업 OK — titleSet 저장(표시 컬럼만 1..n) 후 레이아웃 재조회·적용
   const handleColumnSettingsSave = (settings: ColumnLayoutRow[]) => {
@@ -1679,7 +1794,7 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
             for (let c = leftCol; c <= rightCol; c++) {
               const binding = grid.columns[c]?.binding ?? '';
               if (!binding) continue;
-              const current = (item as WijmoRowItem)[binding] as WijmoPrimitive;
+              const current = (item as WijmoRowItem)[binding];
               editTracker.storeChange(item, binding, act._oldState as WijmoPrimitive, current);
               // 화면 cascade(한 편집이 다른 셀을 set 하는 연동 로직)도 함께 되돌린다 — 되돌린 셀의
               //   cellEditEnded 를 재발화해 화면 자신의 연동 로직이 되돌린 값으로 다시 전파하게 한다
@@ -1706,7 +1821,7 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
               item,
               binding,
               originals[binding],
-              (item as WijmoRowItem)[binding] as WijmoPrimitive
+              (item as WijmoRowItem)[binding]
             );
           }
         }
@@ -2159,10 +2274,20 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
       detachContextMenuRef.current = attachGridContextMenu(grid as TFlexGrid, {
         getFilter: () => gridFilterRef?.current ?? internalFilterRef.current,
         onExport: () =>
-          void GridAction.excelDownload(
-            grid,
-            excelFileNameRef.current ?? 'Excel File',
-            useUIStore.getState().setProgress
+          void runGridExport(() =>
+            GridAction.excelDownload(
+              grid,
+              excelFileNameRef.current ?? getGridExportName(grid) ?? 'Excel File',
+              useUIStore.getState().setProgress
+            )
+          ),
+        onExportStyled: () =>
+          void runGridExport(() =>
+            GridAction.excelDownloadStyled(
+              grid,
+              excelFileNameRef.current ?? getGridExportName(grid) ?? 'Excel File',
+              useUIStore.getState().setProgress
+            )
           ),
         getCustomItems: context => {
           const items = contextMenuItemsRef.current;
@@ -2184,6 +2309,7 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
       const column = e.getColumn();
       if (column?.binding == null) return;
       userColumnWidthsRef.current.set(column.binding, column.renderWidth);
+      scheduleColumnWidthSave(column.binding);
     });
     // 헤더 다중 선택(MultiRange) 상태에서 컬럼 하나를 리사이즈하면 선택된 다른 컬럼들도
     //   같은 비율로 함께 줄어들게 한다 (기본은 드래그한 컬럼 하나만 바뀜).

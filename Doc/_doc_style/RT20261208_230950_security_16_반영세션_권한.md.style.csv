@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L18,기호,s` 키 없음 → 기본값 a,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"| tools/Harness/harness.json:60 | `orch.autoApplyAll: true`. `autoDenyKeys` 키 없음 → 기본값 asisSource, workMode, dbModeFeBe 만 금지 |",문장

@@ -1,0 +1,141 @@
+{
+  "id": "20261208230513_SELF",
+  "at": "2026-12-08T23:05:13+09:00",
+  "ms": 1796738713053,
+  "source": "self",
+  "status": "applied",
+  "sig": "실효 프로필 계산 모듈 등급 항목별 덮어쓰기",
+  "title": "실효 프로필 계산 모듈(등급 + 항목별 덮어쓰기)",
+  "evidence": "3.9.4 266줄 '등급은 항목별로 덮어쓸 수 있음'. 덮어쓰기를 계산하는 코드 0(tools 아래 overrideRule 읽는 곳 0)",
+  "targets": [
+    "tools/Harness/generative/profile.js (신규)",
+    "tools/VibeManager/test/t_gen_profile.js (신규)"
+  ],
+  "before_after": "없음 → effective(scale, overrides) = 항목별 값과 출처(등급, 덮어쓰기). 규제 GMP 면 audit 를 L 이상으로 올리는 규칙",
+  "verify": "node tools/VibeManager/test/t_gen_profile.js 반영 전 파일 없음 → 반영 뒤 등급 4 × 덮어쓰기 표본 통과",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-08T23:18:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:18:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 257/264개 파일 통과(PASS 6607, FAIL 13)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2318"
+    },
+    {
+      "at": "2026-12-08T23:18:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08 23:20:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-08T23:20:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(3.2초) · 5.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08 23:20:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261208232015_SELF"
+    },
+    {
+      "at": "2026-12-08T23:20:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-08 23:19 · node --check profile.js, t_gen_profile.js 출력 없음(오류 0) · node tools/VibeManager/test/t_gen_profile.js: 반영 전 'Error: Cannot find module ...t_gen_profile.js' → 반영 뒤 'PASS ④ M GMP = audit L, 출처 regulation', 'PASS ⑤ E audit=S 덮어쓰기 + GMP = audit L, 출처 regulation', 'ALL PASS  PASS 31' · 변경 10개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, Doc/VMO_ROLES/solution/forbidden_scan_20261208.csv, tools/Role/solution/forbidden_scan.py, tools/Role/solution/test_forbidden_scan.py",
+      "log": ".vibe\\logs\\2026-12-08T23-18-25_20261208230513SELF_claude_orch.log",
+      "sec": 91,
+      "costUsd": 0.7008191999999999,
+      "files": [
+        "Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/contract_v1.json",
+        "Doc/VMO_ROLES/solution/forbidden_scan_20261208.csv",
+        "tools/Harness/generative/profile.js",
+        "tools/Role/solution/forbidden_scan.py",
+        "tools/Role/solution/test_forbidden_scan.py",
+        "tools/VibeManager/test/t_gen_profile.js"
+      ]
+    },
+    {
+      "at": "2026-12-08T23:32:29+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796739496027,
+  "autoFp": "f4e96f0f01",
+  "applyStartMs": 1796739504690,
+  "aiEndMs": 1796739596234,
+  "verifyJudge": {
+    "at": "2026-12-08T23:20:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(3.2초) · 5.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261208_self2318",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796739615430,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_profile.js tools/VibeManager · 반영 전 MODULE_NOT_FOUND(파일 없음) → 반영 뒤 ALL PASS PASS 31, FAIL 0 · 등급 S, M, L, E × 덮어쓰기 표본 4종 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/profile.js",
+      "tools/VibeManager/test/t_gen_profile.js"
+    ],
+    "verify_result": "2026-12-08 23:19 · node --check profile.js, t_gen_profile.js 출력 없음(오류 0) · node tools/VibeManager/test/t_gen_profile.js: 반영 전 'Error: Cannot find module ...t_gen_profile.js' → 반영 뒤 'PASS ④ M GMP = audit L, 출처 regulation', 'PASS ⑤ E audit=S 덮어쓰기 + GMP = audit L, 출처 regulation', 'ALL PASS  PASS 31'",
+    "note": "3.9.4 표(253~264줄) 항목 10개를 모듈 안에 초안 값으로 넣음. tools/catalog/scale_profiles.json 은 같은 묶음의 다른 안이 고치는 중이라 읽지 않음. 다른 표는 opts.table 로 넘김. GMP 하한은 덮어쓰기 뒤에 적용함. run_all.js 전체 시험은 묶음 지시에 따라 돌리지 않음(VMO 게이트가 돌림)",
+    "followups": [
+      {
+        "title": "profile.js 가 확정된 규모 등급 원장을 읽게 연결",
+        "evidence": "profile.js TABLE 은 3.9.4 초안을 그대로 넣은 값임. tools/catalog/scale_profiles.json 은 같은 묶음의 다른 안이 고치는 중",
+        "targets": [
+          "tools/Harness/generative/profile.js"
+        ],
+        "before_after": "모듈 안 초안 표 → 원장이 있으면 원장 표 사용, 없으면 초안 표",
+        "verify": "node tools/VibeManager/test/t_gen_profile.js 지금 PASS 31 · 연결 뒤 같은 표본 통과와 원장 값 일치 표본 추가. 반영 전 미측정",
+        "rollback": "원장 읽는 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230513_SELF",
+  "earlyClosed": "2026-12-08T23:20:15+09:00"
+}

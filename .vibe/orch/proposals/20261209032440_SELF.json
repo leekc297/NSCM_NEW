@@ -1,0 +1,29 @@
+{
+  "id": "20261209032440_SELF",
+  "at": "2026-12-09T03:24:40+09:00",
+  "ms": 1796754280546,
+  "source": "self",
+  "status": "pending",
+  "sig": "scale_diff 원장에 원래 등급 gn 게이트 실패 표시",
+  "title": "scale_diff 원장에 원래 등급 G3 게이트 실패 표시",
+  "evidence": "scale_diff.js:27-61 snapshot 은 G3 게이트 결과(gates.model)를 계산만 하고 테이블을 그대로 만듦. S→L 원장 gates.from.model=false 인데 테이블 추가 42건을 확정값처럼 보여 줌",
+  "targets": [
+    "tools/Harness/generative/scale_diff.js renderMd"
+  ],
+  "before_after": "게이트 실패 등급 기준 차이를 보통 원장처럼 표시 → 원장 머리에 'S 모델 게이트 실패, 실제 흐름에서 생성되지 않음' 표시",
+  "verify": "node tools/Harness/generative/scale_diff.js --selftest. 반영 전 미측정",
+  "rollback": "renderMd 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230536_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

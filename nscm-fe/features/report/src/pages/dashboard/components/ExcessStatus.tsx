@@ -13,6 +13,9 @@ import { useDashboardColumnLabels } from '../useDashboardColumnLabels';
 
 import { mapExcess } from './excessStatus.map';
 
+// 데이터 행 최소 높이(px) — 이보다 작게 나눠야 하면 높이 채우기 대신 스크롤한다.
+const MIN_ROW_HEIGHT = 24;
+
 interface ExcessStatusProps {
   tabId: string;
   filters: DashboardBaseFilters;
@@ -82,8 +85,13 @@ export const ExcessStatus = ({ tabId, filters }: ExcessStatusProps) => {
       //   컨트롤 하단 테두리를 제거한 탓에 분수 배율(Windows 125/150%)에서 host 가 커질 때 반올림으로
       //   잘린다. 1px 남겨 하단선을 항상 클립 안쪽에 둔다(ProductStatusGrid 와 동일 패턴).
       const avail = host.clientHeight - grid.columnHeaders.height - 1;
-      if (avail <= n) return;
       const base = Math.floor(avail / n);
+      // 행이 많아 최소 높이보다 작아지면 채우기를 포기하고 최소 높이로 두어 세로 스크롤을 띄운다.
+      if (base < MIN_ROW_HEIGHT) {
+        grid.rows.defaultSize = MIN_ROW_HEIGHT;
+        grid.rows[n - 1].height = MIN_ROW_HEIGHT;
+        return;
+      }
       grid.rows.defaultSize = base;
       grid.rows[n - 1].height = base + (avail - base * n);
     };

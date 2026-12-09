@@ -1,0 +1,117 @@
+{
+  "id": "20261209080106_SELF",
+  "at": "2026-12-09T08:01:06+09:00",
+  "ms": 1796770866789,
+  "source": "self",
+  "status": "applied",
+  "sig": "결과 폴더 밖 변경과 git 동작 차이 다시 셈 batch job gn n항목과 이번 항목 n n 포함",
+  "title": "결과 폴더 밖 변경과 Git 동작 차이 다시 셈(BATCH JOB g1 20항목과 이번 항목 1~3 포함)",
+  "evidence": "changed_outside.md:136-161 06:52:20 측정은 대기 3개(20261209045959_SELF, 20261209042908_SELF, 20261205151600_SELF)를 빼고 셈. 그 뒤 042908 반영(gate3_paths.json.bak_20261209_self0658), 이번 항목 1~3 이 tools/Harness/generative/g8_test.js, scale_compare.py, _TWO_SCREENS_DECISIONS.md 를 고침. git_same.md 는 03:52:13 측정",
+  "targets": [
+    "Doc/vm_multi_project/p12/changed_outside.md",
+    "Doc/vm_multi_project/p12/git_same.md"
+  ],
+  "before_after": "changed_outside.md 끝에 'GATE 판정 전 다시 셈' 절 추가. 대상 = 앞 BATCH JOB 50개 + g1 반영 항목 + 이번 항목 changed_files. git_same.md 에 다시 잰 시각과 git 설정 차이, 커밋, push, fetch 건수 추가",
+  "verify": "대조 스크립트(%TEMP%/p12_gates_r2/p12_changed_r2.py) 출력: changed_files 합 반영 전 123 → 반영 뒤 기대 123 + g1 042908, 이번 항목 1~3 의 새 경로 수. 차이 = 만들지 않은 pack.json 2건만 남음",
+  "rollback": "추가한 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:29:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:29:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0829"
+    },
+    {
+      "at": "2026-12-09T08:29:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T08:33:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T08:33:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 2026-12-09 08:30:01 p12_changed_r2.py 합 124(06:52 규칙 123). 반영 뒤 08:32:42 p12_changed_r3.py count_0652_rule 123 → changed_files 기준 123, targets 대체 포함 124, g2 새 경로 0, 차이 pack.json 2(+targets 대체 baseline.json). git 재측정 08:30:20 p12_outside.py r3: 설정 값 차이 0, 시작 뒤 커밋 0, remotes/HEAD 기록 0, FETCH_HEAD · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/git_same.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T08-29-21_20261209080106SELF_claude_orch.log",
+      "sec": 225,
+      "costUsd": 1.7293300000000005,
+      "files": [
+        "Doc/_doc_style/git_same.md.style.csv",
+        "Doc/vm_multi_project/p12/changed_outside.md",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/git_same.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T08:34:39+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796772552029,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796772560329,
+  "aiEndMs": 1796772786478,
+  "verifyJudge": {
+    "at": "2026-12-09T08:33:10+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0829",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796772790431,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python p12_changed_r2.py 반영 전 08:30:01: 합 파일 124(b0 50개 120, g1 19개 26). 이 중 06:52 규칙(대기 3개 제외) 123. p12_changed_r3.py 08:32:42: count_0652_rule 123, count_b0_g1 124, count_all 124, new_paths_g2 []. 증가 1건 = 042908 targets 대체 p0/baseline.json(042908 already_applied, changed_files [], 로그 Edit/Write 0, 파일 수정 2026-12-02). changed_files 기준 123 → 123 = 123 + 042908 0 + 항목 1~3 새 경로 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "p12_changed_r3.py 08:32:42 only_ledger: mes/pack.json(exists false), scm/pack.json(exists false), targets 대체 포함 시 p0/baseline.json(시작 전 수정, git 변경 없음). changed_files 기준 차이 = 만들지 않은 pack.json 2건. both_px 17, both_out 103"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/changed_outside.md",
+      "Doc/vm_multi_project/p12/git_same.md"
+    ],
+    "verify_result": "반영 전 2026-12-09 08:30:01 p12_changed_r2.py 합 124(06:52 규칙 123). 반영 뒤 08:32:42 p12_changed_r3.py count_0652_rule 123 → changed_files 기준 123, targets 대체 포함 124, g2 새 경로 0, 차이 pack.json 2(+targets 대체 baseline.json). git 재측정 08:30:20 p12_outside.py r3: 설정 값 차이 0, 시작 뒤 커밋 0, remotes/HEAD 기록 0, FETCH_HEAD 변동 없음, 시험 프로젝트 .git 0. doc_style.py 08:32:41 changed_outside.md 문장 111 위반 0, git_same.md 문장 59 위반 0",
+    "note": "042908 은 already_applied(changed_files 0)라 targets 대체 규칙으로는 124 가 나와 두 기준을 문서에 같이 적음. g2 항목 4(080103)도 반영된 안이라 셈에 넣음(새 경로 0). 반영 전 결과 사본(p12_changed_0652.json)은 cp, Copy-Item 권한 승인 필요로 만들지 못했고, p12_changed.json 은 08:30:01 실행 값으로 덮임. 06:52 값은 changed_outside.md 136-161줄에 남아 있음. 새 스크립트 %TEMP%/p12_gates_r2/p12_changed_r3.py, 결과 changed_r3.json, %TEMP%/p12_outside/p12_outside_r3.json. 그 밖 묶음이 측정 사이 40 → 41 로 1건 늘었고 P12 changed_files 밖임"
+  },
+  "snap": "prop_20261209080106_SELF",
+  "earlyClosed": "2026-12-09T08:33:10+09:00"
+}

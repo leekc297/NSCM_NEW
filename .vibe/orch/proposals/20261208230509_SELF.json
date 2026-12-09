@@ -1,0 +1,148 @@
+{
+  "id": "20261208230509_SELF",
+  "at": "2026-12-08T23:05:09+09:00",
+  "ms": 1796738709988,
+  "source": "self",
+  "status": "applied",
+  "sig": "scm ui_patterns/ needs.json bundles.json industry/ glossary.csv seed/",
+  "title": "SCM ui_patterns/, needs.json, bundles.json, industry/, glossary.csv, seed/",
+  "evidence": "3.11.7-4 SCM 계획 행(406줄). 지금 SCM 필요 기능은 vm-tobe-propose.js:25, business_needs.json:21",
+  "targets": [
+    "tools/packs/domain/scm/ui_patterns/ (신규)",
+    "tools/packs/domain/scm/needs.json (신규)",
+    "tools/packs/domain/scm/bundles.json (신규)",
+    "tools/packs/domain/scm/industry/ (신규)",
+    "tools/packs/domain/scm/glossary.csv (신규)",
+    "tools/packs/domain/scm/seed/ (신규)"
+  ],
+  "before_after": "없음 → 계획 편집 그리드, 버전 비교, 시나리오 패턴, 필요 기능, 묶음, 업종 변형, 용어, 시드 규칙",
+  "verify": "domain_check.js needs 참조 미등록 id 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:01:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:03:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0101"
+    },
+    {
+      "at": "2026-12-09T01:03:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T01:09:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T01:09:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 01:07:01 domain_check.js tools/packs/domain/scm: 반영 전 errors 26, needsRefs 0 → 반영 뒤 errors 1('pack.json 없음', targets 밖, MES 팩도 같음), needsRefs 15 미등록 0, bundleRefs 37 미등록 0, patterns 6, bundles 6. 추가 대조 seed 행 entity_id.attr_id 와 group_id 참조 오류 0, industry entity_add 참조 오류 0. domain_check. · 변경 22개 파일 · 대상 목록 밖 변경 19개: tools/packs/domain/scm/industry/금속가공.json, tools/packs/domain/scm/industry/식품.json, tools/packs/domain/scm/industry/의약품.json, tools/packs/domain/scm/industry/전자부품.json, tools/packs/domain/scm/seed/DEMAND_TYPE.csv, tools/packs/domain/scm/seed/LT_TYPE.csv",
+      "log": ".vibe\\logs\\2026-12-09T01-03-05_claude_orch.log",
+      "sec": 268,
+      "costUsd": 1.8484692,
+      "files": [
+        "tools/packs/domain/scm/bundles.json",
+        "tools/packs/domain/scm/glossary.csv",
+        "tools/packs/domain/scm/industry/금속가공.json",
+        "tools/packs/domain/scm/industry/식품.json",
+        "tools/packs/domain/scm/industry/의약품.json",
+        "tools/packs/domain/scm/industry/전자부품.json",
+        "tools/packs/domain/scm/needs.json",
+        "tools/packs/domain/scm/seed/DEMAND_TYPE.csv",
+        "tools/packs/domain/scm/seed/LT_TYPE.csv",
+        "tools/packs/domain/scm/seed/PLAN_TYPE.csv",
+        "tools/packs/domain/scm/seed/PROCURE_TYPE.csv",
+        "tools/packs/domain/scm/seed/README.md",
+        "tools/packs/domain/scm/seed/SCN_STATUS.csv",
+        "tools/packs/domain/scm/seed/SS_METHOD.csv",
+        "tools/packs/domain/scm/seed/VER_STATUS.csv",
+        "tools/packs/domain/scm/seed/_groups.csv",
+        "tools/packs/domain/scm/ui_patterns/calendar.json",
+        "tools/packs/domain/scm/ui_patterns/dashboard.json",
+        "tools/packs/domain/scm/ui_patterns/gantt.json",
+        "tools/packs/domain/scm/ui_patterns/master_detail.json",
+        "tools/packs/domain/scm/ui_patterns/plan_edit.json",
+        "tools/packs/domain/scm/ui_patterns/query_grid.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796745685673,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796745784175,
+  "aiEndMs": 1796746053654,
+  "verifyJudge": {
+    "at": "2026-12-09T01:07:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0101",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796746147010,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm (2026-12-09 01:07:01). 반영 전 errors 26건(pack.json 없음, 필수 파일 6종 없음, ui_patterns 파일 없음 19건), needsRefs 0 → 반영 뒤 errors 1건 'pack.json 없음'(targets 밖), needsRefs 15, bundleRefs 37, components.json 에 없는 기능 id 0. --selftest ALL PASS PASS 20 FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/scm/ui_patterns/query_grid.json",
+      "tools/packs/domain/scm/ui_patterns/master_detail.json",
+      "tools/packs/domain/scm/ui_patterns/calendar.json",
+      "tools/packs/domain/scm/ui_patterns/plan_edit.json",
+      "tools/packs/domain/scm/ui_patterns/dashboard.json",
+      "tools/packs/domain/scm/ui_patterns/gantt.json",
+      "tools/packs/domain/scm/needs.json",
+      "tools/packs/domain/scm/bundles.json",
+      "tools/packs/domain/scm/industry/금속가공.json",
+      "tools/packs/domain/scm/industry/전자부품.json",
+      "tools/packs/domain/scm/industry/식품.json",
+      "tools/packs/domain/scm/industry/의약품.json",
+      "tools/packs/domain/scm/glossary.csv",
+      "tools/packs/domain/scm/seed/_groups.csv",
+      "tools/packs/domain/scm/seed/README.md",
+      "tools/packs/domain/scm/seed/PROCURE_TYPE.csv",
+      "tools/packs/domain/scm/seed/LT_TYPE.csv",
+      "tools/packs/domain/scm/seed/PLAN_TYPE.csv",
+      "tools/packs/domain/scm/seed/VER_STATUS.csv",
+      "tools/packs/domain/scm/seed/SCN_STATUS.csv",
+      "tools/packs/domain/scm/seed/DEMAND_TYPE.csv",
+      "tools/packs/domain/scm/seed/SS_METHOD.csv"
+    ],
+    "verify_result": "2026-12-09 01:07:01 domain_check.js tools/packs/domain/scm: 반영 전 errors 26, needsRefs 0 → 반영 뒤 errors 1('pack.json 없음', targets 밖, MES 팩도 같음), needsRefs 15 미등록 0, bundleRefs 37 미등록 0, patterns 6, bundles 6. 추가 대조 seed 행 entity_id.attr_id 와 group_id 참조 오류 0, industry entity_add 참조 오류 0. domain_check.js --selftest ALL PASS PASS 20 FAIL 0",
+    "note": "needs.json business = scm_plan(business_needs.json 키, 팩 이름 domain-scm 과 다름). 버전 비교, 시나리오는 계약 pattern_keys 11종에 없어 plan_edit.json variants 로 넣음. entities.csv, processes.md, rules/ 는 다른 작업 파일이라 읽기만 함. 생성 스크립트 %TEMP%/scmgen/gen.js(저장소 밖). followups: [{\"title\":\"domain-scm, domain-mes pack.json 추가\",\"evidence\":\"domain_check.js 반영 뒤 scm, mes 둘 다 errors 'pack.json 없음' 1건. --all 은 pack.json 있는 폴더만 찾아 RESULT packs 0\",\"targets\":[\"tools/packs/domain/scm/pack.json\",\"tools/packs/domain/mes/pack.json\"],\"before_after\":\"없음 → {name: domain-scm|domain-mes, axis: domain, provides: [domainPack], selftest}\",\"verify\":\"node tools/packs/domain/_lib/domain_check.js --all 지금 packs 0 → 기대 packs 2 fail 0(scm 은 업무 분야 키 scm 경고 1건)\",\"rollback\":\"파일 삭제\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261208230509_SELF"
+}

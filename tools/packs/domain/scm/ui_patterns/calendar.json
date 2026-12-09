@@ -1,0 +1,66 @@
+{
+  "key": "calendar",
+  "label": "캘린더(계획 달력)",
+  "row_status": "초안",
+  "screens": [
+    "MST_CALENDAR"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "cal",
+      "kind": "chart",
+      "role": "월 달력(근무일 표시, 계획 주 구분)"
+    },
+    {
+      "id": "form",
+      "kind": "form",
+      "role": "일자 상세 폼"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "YM",
+      "label": "연월",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "S"
+    },
+    {
+      "id": "SITE_CD",
+      "label": "사이트",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "L"
+    }
+  ],
+  "grid": {
+    "source": "PLAN_CALENDAR",
+    "row_select": "일자 다중",
+    "edit": "근무일 여부 전환, 계획 주 다시 매김"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "S"
+    },
+    {
+      "id": "create_year",
+      "label": "연간 달력 생성",
+      "min_grade": "S"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "S"
+    }
+  ],
+  "bundle": "scm_calendar",
+  "note": "사이트별 근무일(SITE_CD)은 L 부터(entities.csv PLAN_CALENDAR SITE_CD min_grade)",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀"
+}

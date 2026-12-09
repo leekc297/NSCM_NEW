@@ -70,7 +70,19 @@ export const ScpBom = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   // 커서 읽기키 = PROC_M COL_NM 실측 'o_rc'(RESPONSE_KEY). o_rc1 아님 주의.
   //   행 잠금은 조회 시점 SCP YN 으로 고정(markRowLocks) — 편집 중 지운 행도 저장 대상(AS-IS 등가).
-  const rows = useMemo<ScpBomRow[]>(() => markRowLocks(data?.[RESPONSE_KEY] ?? []), [data]);
+  //   SI_ALT_PRIORITY 는 ALL 모드에서 '1.0000000000' 원값이 와서 SEQ_NUMBER 콤보 키('1'~'20')와 안 맞는다.
+  //   AS-IS 는 ALTER 모드 FLOOR 로만 정수 표시 — TO-BE 는 FE 에서 모드 무관 정수 문자열로 정규화(사용자 결정 2026-12-04).
+  const rows = useMemo<ScpBomRow[]>(
+    () =>
+      markRowLocks(
+        (data?.[RESPONSE_KEY] ?? []).map(r => {
+          const v = r.SI_ALT_PRIORITY;
+          const n = Number(v);
+          return v == null || v === '' || Number.isNaN(n) ? r : { ...r, SI_ALT_PRIORITY: String(Math.floor(n)) };
+        }),
+      ),
+    [data],
+  );
 
   // mount 1회 + Search 마다 admin 컬럼 메타 fetch. keep-alive 탭 stale filters 자동발사 방지(clearFilters).
   //   F6 저장 조회조건 복원도 mount 1회(conditionsRestored 가드). 새로고침 시 새 store → 재복원.

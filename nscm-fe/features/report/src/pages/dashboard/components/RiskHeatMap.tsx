@@ -68,26 +68,28 @@ export const RiskHeatMap = ({ tabId, filters }: RiskHeatMapProps) => {
         </div>
       </div>
       <div className={styles.panelBody}>
-        <table className={styles.heatTable}>
-          <thead>
-            <tr>
-              <th>{t(...LBL.product)}</th>
-              <th>{t(...LBL.m3)}</th>
-              <th>{t(...LBL.m6)}</th>
-              <th>{t(...LBL.m12)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(row => (
-              <tr key={row.product}>
-                <td>{row.product}</td>
-                <RiskCell level={row.m3} />
-                <RiskCell level={row.m6} />
-                <RiskCell level={row.m12} />
+        <div className={styles.scrollFill}>
+          <table className={styles.heatTable}>
+            <thead>
+              <tr>
+                <th>{t(...LBL.product)}</th>
+                <th>{t(...LBL.m3)}</th>
+                <th>{t(...LBL.m6)}</th>
+                <th>{t(...LBL.m12)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map(row => (
+                <tr key={row.product}>
+                  <td>{row.product}</td>
+                  <RiskCell level={row.m3} />
+                  <RiskCell level={row.m6} />
+                  <RiskCell level={row.m12} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

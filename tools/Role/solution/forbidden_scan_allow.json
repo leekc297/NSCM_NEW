@@ -1,0 +1,29 @@
+{
+  "_note": "forbidden_scan.py 허용 예외. files = 경로 끝부분 일치(슬래시 기준), method_return = Java 메서드 반환형 정규식, line = 원문 정규식. 근거: CLAUDE.md 절대 금지 9번(successResponseEntity 사용), BaseController 가 successResponseEntity 를 정의함",
+  "R09_RESPONSE_ENTITY": {
+    "files": [
+      "framework/base/BaseController.java",
+      "framework/handler/GlobalExceptionHandler.java"
+    ],
+    "method_return": [
+      "ResponseEntity\\s*<\\s*byte\\s*\\[\\s*\\]\\s*>",
+      "ResponseEntity\\s*<\\s*(\\? extends\\s+)?(Resource|InputStreamResource|ByteArrayResource|StreamingResponseBody)\\s*>"
+    ],
+    "line": []
+  },
+  "R06_CONTROLLER_SQL": {
+    "files": ["framework/base/BaseController.java"],
+    "method_return": [],
+    "line": []
+  },
+  "R03_CONSOLE_PRINTLN": {"files": [], "method_return": [], "line": []},
+  "R01_RELATIVE_IMPORT": {"files": [], "method_return": [], "line": []},
+  "R02_FEATURE_CROSS_IMPORT": {"files": [], "method_return": [], "line": []},
+  "R04_ANY": {"files": [], "method_return": [], "line": []},
+  "R05_INLINE_STYLE": {"files": [], "method_return": [], "line": []},
+  "R07_AUTOWIRED_FIELD": {"files": [], "method_return": [], "line": []},
+  "R08_HARDCODED_SQL_ID": {"files": [], "method_return": [], "line": []},
+  "R10_MSSQL_KEYWORD": {"files": [], "method_return": [], "line": []},
+  "R11_ASIS_MAPPING_MISSING": {"files": [], "method_return": [], "line": []},
+  "R12_LAYER_DIRECTION": {"files": [], "method_return": [], "line": []}
+}

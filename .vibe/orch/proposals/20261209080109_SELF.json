@@ -1,0 +1,108 @@
+{
+  "id": "20261209080109_SELF",
+  "at": "2026-12-09T08:01:09+09:00",
+  "ms": 1796770869467,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn gate 판정과 gate 파일 작성 report gate 판정 절",
+  "title": "P12 GATE 판정과 GATE 파일 작성, REPORT 'GATE 판정' 절",
+  "evidence": "Doc/vm_multi_project/p12/GATE_PASS 없음(07:59 Glob, p0~p6, p11 만 있음). REPORT.md:8-13 판정 2026-12-09 04:27 'GATE_PASS 만들지 않음' 그대로. .vibe/orch/gate_blocked.jsonl 2026-12-09 07:53:10 P9 요청(BQ20261202_110738xxxxxxxxxxxx)이 이 파일을 기다림. 20261205151600_SELF 는 대상이 p7 경로(batch g1.md:40)",
+  "targets": [
+    "Doc/vm_multi_project/p12/GATE_PASS (신규)",
+    "Doc/vm_multi_project/p12/REPORT.md"
+  ],
+  "before_after": "항목 4~6 값으로 마무리 조건을 한 줄씩 판정(값, 시각, 출처, (가)/(나)/(다)). (가), (나)만 남으면 GATE_PASS 작성(첫 줄 시각, 다음 줄부터 판정 근거). 게이트 7 은 사용자 확인 대기로 적고 판정에서 뺌(플랜 531줄). REPORT.md 에 'GATE 판정' 절 추가하고 04:27 판정 절은 '앞 판정'으로 남김. (다)가 남으면 GATE_PASS 를 만들지 않고 남은 항목, 근거, 권장안을 결과에 적음",
+  "verify": "Test-Path Doc/vm_multi_project/p12/GATE_PASS: 반영 전 False → 반영 뒤 기대 True((다) 0일 때). python tools/Docs/doc_style.py Doc/vm_multi_project/p12/REPORT.md 로 새 절 위반 0",
+  "rollback": "GATE_PASS 삭제, REPORT.md 'GATE 판정' 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T09:08:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T09:09:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0908"
+    },
+    {
+      "at": "2026-12-09T09:09:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T09:13:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T09:13:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 09:11:17 test -e GATE_PASS = False(반영 전 False, (다) 1건이라 만들지 않음), doc_style.py REPORT.md '문장 111 | 위반 0'(반영 전 '문장 87 | 위반 0') · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/REPORT.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T09-09-53_20261209080109SELF_claude_orch.log",
+      "sec": 105,
+      "costUsd": 1.0879265999999999,
+      "files": [
+        "Doc/_doc_style/REPORT.md.style.csv",
+        "Doc/vm_multi_project/p12/REPORT.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796774879451,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796774992541,
+  "aiEndMs": 1796775098382,
+  "verifyJudge": {
+    "at": "2026-12-09T09:11:40+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0908",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796775221988,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "test -e Doc/vm_multi_project/p12/GATE_PASS: 반영 전 False → 반영 뒤 False(2026-12-09 09:11:17). (다) 1건 남음(완료 조건 1 MES S, L G8 종료 코드 1, 라벨·메시지 코드 행 S 10, L 48, flow_test.json 08:53:03). 기대 True 는 (다) 0일 때만이고 before_after 의 '(다)가 남으면 GATE_PASS 를 만들지 않음' 대로 처리"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py Doc/vm_multi_project/p12/REPORT.md: 반영 전 '문장 87 | 위반 0' → 첫 반영 뒤 '위반 2 | 수식어 2'('모두') 고침 → 09:11:17 '문장 111 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/REPORT.md"
+    ],
+    "verify_result": "2026-12-09 09:11:17 test -e GATE_PASS = False(반영 전 False, (다) 1건이라 만들지 않음), doc_style.py REPORT.md '문장 111 | 위반 0'(반영 전 '문장 87 | 위반 0')",
+    "note": "판정 = (다) 1건: 완료 조건 1 MES 등급 S, L G8 실패(flow_test.json summary.g8_fail, 원인 judge.py:306-310 page_dir 가 nscm-fe/features 에서만 화면 소스를 찾음, 고칠 개선안 20261209082421_SELF 대기). (가) = 게이트 1 실패 4개(P12 changed_files 124건 밖), 게이트 3 P12 원인 차이 0. (나) = 게이트 7 사용자 확인 대기. 통과 = 3.9.4 대조 10/10, 등급 변경 차이 match, 게이트 2, 4, 5, 6, 결과 폴더 밖 변경, Git 동작 차이, NSCM 쓰기 0, 문구 복사 0. GATE_PASS 를 만들지 않았고 P9 요청 BQ20261202_110738xxxxxxxxxxxx 는 계속 대기. REPORT.md 에 'GATE 판정' 절 추가, 04:27 절은 '앞 판정'으로 바꿈. 권장안 = 20261209082421_SELF 반영 → flow_test.py G8 재측정 → judge.py 변경으로 P12 changed_files 가 늘어나므로 게이트 1~6 재측정 → (다) 0 이면 GATE_PASS 작성. 새 후속 안 없음(G8 원인은 20261209082421_SELF 가 맡음)."
+  },
+  "snap": "prop_20261209080109_SELF"
+}

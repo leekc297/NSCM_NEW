@@ -1,0 +1,33 @@
+{
+ "proposal": {
+  "id": "20261208230538_SELF",
+  "title": "NSCM 게이트 1~6 측정",
+  "evidence": "플랜 4.3(443~450줄). P11 측정 파일 p11/gate1_run_all.txt ~ gate6_assets.json",
+  "targets": [
+   "Doc/vm_multi_project/p12/gate1_run_all.txt (신규)",
+   "Doc/vm_multi_project/p12/gate2_selfcheck.txt (신규)",
+   "Doc/vm_multi_project/p12/gate3_paths.json (신규)",
+   "Doc/vm_multi_project/p12/gate4_factpack.json (신규)",
+   "Doc/vm_multi_project/p12/gate5_ledger.json (신규)",
+   "Doc/vm_multi_project/p12/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 구현 항목 전부 반영 뒤 실행 전 CheckList 실행 0건 확인, 게이트별 값, 시각, P11 대비 차이와 P12 원인 분류",
+  "verify": "6개 파일 pass 값. P11 대비 run_all 파일 수는 새 시험 파일만큼 늘어남",
+  "sig": "nscm 게이트 n n 측정",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "03:57:07 VMO 자동(게이트 통과 조건): 승인",
+  "03:58:40 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0357",
+  "03:58:44 VMO: 반영 시작",
+  "04:01:31 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261208230538_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

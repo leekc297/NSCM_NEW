@@ -1,0 +1,39 @@
+{
+  "id": "20261209103409_SELF",
+  "at": "2026-12-09T10:34:09+09:00",
+  "ms": 1796780049248,
+  "source": "self",
+  "status": "approved",
+  "sig": "리허설 환경 준비 임시 복사본 n개",
+  "title": "리허설 환경 준비(임시 복사본 2개)",
+  "evidence": "요청 '임시 복사본에서 이동 후 게이트 1~6'",
+  "targets": [
+    "Doc/vm_multi_project/p9/rehearsal_env.md (신규)"
+  ],
+  "before_after": "없음 → %TEMP%\\p9_rehearsal\\NSCM(저장소 사본), %TEMP%\\p9_rehearsal\\VibeCore(빈 폴더). 복사 시각, 파일 수, 사본 전체 해시. 실행 전 CheckList, 검증 프로세스 0건 확인",
+  "verify": "사본 파일 수 = 원본 파일 수(제외 목록 밖)",
+  "rollback": "%TEMP%\\p9_rehearsal 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T10:43:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796780596688,
+  "autoFp": "893ae6c481"
+}

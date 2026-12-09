@@ -1,0 +1,82 @@
+{
+  "key": "dashboard",
+  "label": "대시보드",
+  "row_status": "초안",
+  "screens": [
+    "DP_DASH",
+    "SP_DASH",
+    "INV_DASH"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "kpi",
+      "kind": "card",
+      "role": "지표 카드(수요 대비 공급률, 부족 품목 수, 재고 일수)"
+    },
+    {
+      "id": "trend",
+      "kind": "chart",
+      "role": "계획 주별 추이 차트"
+    },
+    {
+      "id": "pivot",
+      "kind": "grid",
+      "role": "품목 그룹 x 계획 주 피벗"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLAN_VER",
+      "label": "계획 버전",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "M"
+    },
+    {
+      "id": "BASE_VER",
+      "label": "비교 버전",
+      "type": "code",
+      "required": "N",
+      "min_grade": "L"
+    },
+    {
+      "id": "ITEM_GRP_CD",
+      "label": "품목 그룹",
+      "type": "code",
+      "required": "N",
+      "min_grade": "M"
+    },
+    {
+      "id": "SITE_CD",
+      "label": "사이트",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "M"
+    }
+  ],
+  "grid": {
+    "source": "DEMAND_PLAN, SUPPLY_PLAN, SALES_ACTUAL, INVENTORY, SAFETY_STOCK 집계",
+    "row_select": "없음",
+    "edit": "조회 전용"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "M"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "M"
+    }
+  ],
+  "bundle": "scm_dashboard",
+  "note": "대량 집계는 조회 전용 집계 테이블 또는 캐시(플랜 3.11.7-4 대시보드 행)",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "20261209103357_SELF_2",
+  "at": "2026-12-09T10:33:57+09:00",
+  "ms": 1796780037885,
+  "source": "self",
+  "status": "pending",
+  "sig": "이동 파일 목록 core pack vibecore",
+  "title": "이동 파일 목록(CORE, PACK → VibeCore)",
+  "evidence": "플랜 :78-79 CORE = C:\\Projects\\VibeCore, PACK = VibeCore/packs/<종류>/<이름>. :505 '약 900파일 이동'. tools 전체 3,500파일(.bak 제외, 12-09 측정), VibeManager 538, Harness 1,001, packs 135",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv (신규)"
+  ],
+  "before_after": "없음 → 행마다 현재 경로, 이동 뒤 경로(VibeCore 기준), 분류, 근거 원장(asset_class, pack_members, new_assets_class), sha256, 크기. node_modules, bin, obj, .bak, _scratch 는 '제외' 행으로 따로 적고 건수를 남김",
+  "verify": "move_list 행 수 + stay_list 행 수 + 제외 행 수 = tools 와 분류 대상 Doc 자산 전체 파일 수. 반영 전 미측정",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF"
+}

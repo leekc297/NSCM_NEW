@@ -1,0 +1,47 @@
+{
+ "lastAt": 1796769007918,
+ "lastEnd": "2026-12-09 07:31:22",
+ "lastN": 2,
+ "lastWhy": "4GL 점검: 빌드 로그 2건 오류 0, 런처 bin/Debug 주소 localhost:8086 정상, IIS 미등록 앱 중 QA.Common, SCP.Popup 은 화면 호출 없음, FoxQuery 보충 누락 1건(DM.UP_FX_GetUserInfoList) 확인, AS-IS 실측 실패 기록 건수는 미확인",
+ "lastOk": true,
+ "lastCap": 1,
+ "keys": {
+  "foxquery:supplement_missing:DM0007_GET_SPREAD_TITLE,DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL": {
+   "ms": 1796739662409,
+   "at": "2026-12-08 23:21:02",
+   "title": "DB 프로시저가 있는데 로컬 FoxQuery 보충 정의가 없는 호출 2건(DM0007, DMF0020)",
+   "task": "RT20261208_232102_4gl_23"
+  },
+  "asis_local:nobin_app:GSCM.XIF.DW.WSL:SCP0104": {
+   "ms": 1796739662412,
+   "at": "2026-12-08 23:21:02",
+   "title": "SCP0104 시험 IF 호출 대상 GSCM.XIF.DW.WSL이 로컬 IIS에 등록되지 않음",
+   "task": "RT20261208_232102_4gl_24"
+  },
+  "cap:4gl:asis-build": {
+   "ms": 1796739662424,
+   "at": "2026-12-08 23:21:02",
+   "title": "AS-IS 화면 하나를 MSBuild로 빌드하고 오류를 요약하는 도구",
+   "task": "RT20261208_232102_4gl_25"
+  },
+  "cap:4gl:asis-local": {
+   "ms": 1796739662429,
+   "at": "2026-12-08 23:21:02",
+   "title": "AS-IS 로컬 실행 환경 지식 스킬",
+   "task": "RT20261208_232102_4gl_26"
+  },
+  "foxquery:supplement_missing:UP_FX_GetUserInfoList": {
+   "ms": 1796769082970,
+   "at": "2026-12-09 07:31:22",
+   "title": "DB 프로시저가 있는데 로컬 FoxQuery 보충 정의가 없는 호출 1건(DM.UP_FX_GetUserInfoList)",
+   "task": "RT20261209_073122_4gl_59"
+  },
+  "cap:4gl:asis-measure-fail": {
+   "ms": 1796769082975,
+   "at": "2026-12-09 07:31:22",
+   "title": "AS-IS 실측(런처) 실패 기록 모음 도구",
+   "task": "RT20261209_073122_4gl_60"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-30-08_rolescan4gl1796769007924_claude_orch.log"
+}

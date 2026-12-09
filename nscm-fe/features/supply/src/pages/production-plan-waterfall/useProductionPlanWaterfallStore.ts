@@ -249,7 +249,12 @@ export const useProductionPlanWaterfallStore = createPersistedStoreWithTab<State
             gap: p.chkGap ? 'Y' : 'N', // 10 p_gap
             lineId: joinOrAll(p.lineIds.filter(v => v !== LINE_SENTINEL)), // 11 p_line_id ('-'→제외)
             programId: MENU_ID, // 12 p_program_id
-            sheetName: 'MODEL', // 13 p_sheet_name (14 p_user_id = 세션 자동)
+            sheetName: 'MODEL', // 13 p_sheet_name
+            // 14 p_user_id — 반드시 명시 전송한다. PROC_M 이 이 슬롯을 COL_NM='userId' 로 등록해 BE 세션주입
+            //   (sesUserId 이름으로만 주입)이 닿지 않는다. 빠지면 P_USER_ID=NULL → SP 가 사용자 컬럼설정
+            //   (TITLESET 'C')을 못 찾아 전체 컬럼으로 GROUP BY → 컬럼 설정에서 Line/Model 을 빼도 합산되지 않았다
+            //   (테스트 이슈 #262, 2026-12-03). 자매 SCP0018(Semi Waterfall)도 같은 이유로 userId 를 싣는다.
+            userId,
             debugMode: 'F', // 15 debug_mode
           },
           [SHEETS.TITLE]: {
@@ -259,7 +264,6 @@ export const useProductionPlanWaterfallStore = createPersistedStoreWithTab<State
             toYyyymmdd: to,
           },
         };
-        void userId; // 세션 user_id 는 BE @LoginUser 자동 주입 — payload 미전달
       });
     },
     // 날짜 헤더(TITLE) 선조회 — Division 이 실제 값(콤보 자동선택 후)일 때만 세팅한다. divisionId 가

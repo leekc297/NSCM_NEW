@@ -28,6 +28,18 @@ function envKeys(kind, packs) {
   return keys.join('\n') + '\n';
 }
 
+// AI 생성 입력 8개(vm-wizard-model.js GENERATIVE_INPUTS) → project.json generative 칸. g1_interview.js 가 이 칸을 읽음(개선안 20261209030110_SELF)
+//   목록 입력(modules, regulation)은 배열로 씀. 쉼표, 줄바꿈 글은 나눔. 입력이 generative 칸으로 와도 받음
+function generativeOf(i) {
+  const src = Object.assign({}, obj(i.generative), Object.fromEntries(Object.entries(i).filter(([, v]) => v !== undefined && v !== '')));
+  const out = {};
+  for (const g of require('./vm-wizard-model').GENERATIVE_INPUTS) {
+    const v = src[g.key];
+    out[g.key] = g.list ? (Array.isArray(v) ? v : str(v).split(/[,\n]/)).map(str).filter(Boolean) : str(v);
+  }
+  return out;
+}
+
 /** 입력 → project.json 객체(3.4절). 종류별 키를 넣고 없는 축은 넣지 않음 */
 function projectJson(input) {
   const i = obj(input); const kind = str(i.kind) || 'conversion';
@@ -48,7 +60,7 @@ function projectJson(input) {
     git: { remote: str(g.remote), branch: str(g.branch) },
     defaultScreen: str(i.defaultScreen), domains: i.domains,
   };
-  if (kind === 'generative') { p.domain = str(i.domain); p.scale = str(i.scale); p.tenancy = str(i.tenancy); }
+  if (kind === 'generative') { p.domain = str(i.domain); p.scale = str(i.scale); p.tenancy = str(i.tenancy); p.generative = generativeOf(i); }
   return projectTemplate(p); // id 확인, defaultScreen·domains 정리(vm-projects.js 와 같은 양식)
 }
 

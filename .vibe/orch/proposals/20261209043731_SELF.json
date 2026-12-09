@@ -1,0 +1,107 @@
+{
+  "id": "20261209043731_SELF",
+  "at": "2026-12-09T04:37:31+09:00",
+  "ms": 1796758651658,
+  "source": "self",
+  "status": "pending",
+  "sig": "ln|usercheck|un 구조 안 보류",
+  "title": "사다리가 낸 L3, L4 구조 개선안을 재취합 보류(focusPark)에서 빼고, 이미 보류된 사다리 안은 보류를 풀어 반영 줄에 세움",
+  "evidence": "orch-batch.js:34 urgent 정의, 191 urgent 이면 보류 안 함, 194 park 와 autoWaitMs 60일 · proposals/20261204030244_SELF.json:164, 20261204030245_SELF.json:184-191, 20261205140427_SELF.json:81-88 park by 'VMO(재취합 규칙)' · 20261205140427_SELF.json:31 level L3 · ladder 묶음 runs 2건(proposals 20261204030244_SELF, 20261204030245_SELF, 20261205140427_SELF) 뒤 세 번째 열림 · 진단 사다리 묶음 L3|usercheck|U3",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: urgent = selfKey S1, S2, S4 또는 approvedWait. 사다리 L3 안은 focusClass 'R' 로 분류되어 park 되고 autoWaitMs 가 60일 뒤로 잡힘. 후: (1) urgent 에 사다리 안(level 이 L3 또는 L4 이고 recurSig 가 있거나 근거에 사다리 묶음 key 'L3|' 가 있는 안)을 더해 focusPark 대상에서 뺌. (2) focusPark 가 돌 때 park.by 'VMO(재취합 규칙)' 이고 위 조건에 맞는 안은 park, autoWaitMs, waitNote 를 지우고 재취합 요청 ids 에서 뺌. 'ladder.unpark' 이벤트에 id 를 적음. 사용자가 직접 보류한 안(userHold)은 건드리지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_batch_park.js 에 재현 시험 추가. (가) 보완 재취합 요청(origin regroup, unpark true)이 있을 때 level L3, selfKey 빈 값인 새 대기 안 1건: 반영 전 park 1건 → 반영 뒤 park 0건. (나) 이미 park.by 'VMO(재취합 규칙)' 인 L3 안 3건(20261204030244_SELF, 20261204030245_SELF, 20261205140427_SELF 모양): 반영 전 보류 유지 3건 → 반영 뒤 보류 해제 3건, 요청 ids 에서 3건 빠짐. (다) level 없는 일반 보완 안 1건: 반영 전후 park 1건 유지. (라) userHold 인 L3 안: 반영 전후 변화 없음. 반영 전 시험 미실행(미측정)",
+  "rollback": "orch-batch.js 와 t_orch_batch_park.js 를 반영 전 사본으로 되돌림. 보류를 푼 안은 다음 focusPark 때 종전 규칙으로 다시 보류됨",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "U3 묶음이 2026-12-04 03:02, 12-05 14:04, 12-09 04:29 세 번 열림. 앞 두 진단의 구조 안 3건이 모두 재취합 규칙으로 보류되어 반영 0건. 보류 대상 분류 기준(자동 반영 차례)을 바꾸므로 core 로 둠",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "같은 문제가 되풀이될 때 VMO 가 낸 근본 수정안은 프로젝트 추가 작업을 기다리지 않고 바로 반영 차례에 섬",
+    "risk": "근본 수정안이 프로젝트 추가 작업과 같은 파일을 고치면 반영이 겹쳐 반영 줄에서 기다리는 시간이 늘어남",
+    "undo": "orch-batch.js 를 반영 전 사본으로 되돌리면 종전처럼 보류됨"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S13|U3|idleInc",
+      "R12|S13|U3|stuckProp"
+    ],
+    "funcs": [
+      {
+        "file": "orch-batch.js",
+        "fn": "focusPark"
+      },
+      {
+        "file": "orch-batch.js",
+        "fn": "urgent"
+      }
+    ],
+    "events": [
+      {
+        "type": "proposal",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "note": "U3 사건 재발은 dupOf 안 3건의 반영 여부에도 걸림. 이 안 효력 뒤 L3 안이 다시 보류되면 이 원인의 재발로 셈"
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

@@ -1,0 +1,989 @@
+[
+ {
+  "id": "RT20261208_230133_consultant_2",
+  "role": "consultant",
+  "title": "Role 플랜 문서의 Role 목록, 쓰기 폴더, 3D 보기 이름이 코드와 다름",
+  "text": "문서와 코드가 3곳에서 다름. 1) Doc/VMO_ROLES_PLAN_20261208.md:18~24 Role 표는 5개이고 72줄에 보안전문가, PM 만 더함. 코드 tools/VibeManager/orch-roles.js:16~35 ROLES 는 8개이고 4gl(34줄)이 문서에 없음. orch-roles.js:16 순서 주석에도 pm, 4gl 이 없음. 2) 쓰기 폴더: 문서 20줄 컨설턴트 'Doc/, .vibe/orch/roles/' ↔ 코드 18줄 'Doc/VMO_ROLES/', 'Doc/'. 문서 53줄 D6 'Doc/VMO_ROLES/consultant/' 는 코드에 없음. 문서 22~23줄 'nscm-fe/src/foundation·shared', 'nscm-fe/src/features' ↔ 코드 30·32줄 'nscm-fe/packages/foundation/', 'nscm-fe/features/'. 코드 30줄 주석에 'nscm-fe/src 없음'이 적혀 있음. 3) 문서 41줄 'ORBIT 모드 객체' ↔ tools/VibeManager/BRAND.md:31, CHANGELOG.md:64 에서 12-08 에 PULSE 로 바뀜. 고칠 방향: Doc/VMO_ROLES_PLAN_20261208.md 에 '7. 현재 정의(orch-roles.js 기준)' 절을 더함. 8개 Role 키, 이름, 쓰기 폴더, 스킬을 코드 값으로 적고 D6 는 코드 값으로 확정함. 41줄은 PULSE 로 바꿈. orch-roles.js:16 주석은 범위 밖이라 Solution 엔지니어 과제로 넘김. 끝난 기준: 문서 Role 표 키 8개가 orch-roles.js ROLES 키 8개와 같고, 문서에서 'ORBIT', 'nscm-fe/src' 를 grep 하면 0건\n\n[스스로 점검 consultant · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:consultant:doc:VMO_ROLES_PLAN_20261208:roles",
+  "status": "done",
+  "at": "2026-12-08 23:01:33",
+  "files": [
+   "Doc/VMO_ROLES_PLAN_20261208.md"
+  ],
+  "log": [
+   "2026-12-08 23:01:52 분류 small: Doc/VMO_ROLES_PLAN_20261208.md 1개 수정(7절 추가, D6 코드값 확정, 41줄 ORBIT→PULSE), 코드 대조 끝",
+   "2026-12-08 23:02:52 완료 · 범위 밖 수정 C:/Users/LG/AppData/Local/Temp/verify_roles_doc.js"
+  ],
+  "startAt": "2026-12-08 23:01:33",
+  "worker": 1,
+  "updatedAt": "2026-12-08 23:02:52",
+  "cls": {
+   "size": "small",
+   "reason": "Doc/VMO_ROLES_PLAN_20261208.md 1개 수정(7절 추가, D6 코드값 확정, 41줄 ORBIT→PULSE), 코드 대조 끝",
+   "files": [
+    "Doc/VMO_ROLES_PLAN_20261208.md"
+   ],
+   "plan": [
+    "문서 41줄 'ORBIT 모드 객체' → 'PULSE 보기 객체'(대상 파일 orch-orbit.js 이름은 유지)",
+    "53줄 D6 권장안 → 'Doc/VMO_ROLES/, Doc/(orch-roles.js:18 기준 확정)'",
+    "22~23줄 쓰기 범위 → nscm-fe/packages/foundation/, nscm-fe/packages/shared/, nscm-be/ 와 nscm-fe/features/, nscm-fe/apps/web/ 로 수정",
+    "20줄 컨설턴트 쓰기 범위 → Doc/VMO_ROLES/, Doc/",
+    "'7. 현재 정의(orch-roles.js 기준)' 절 추가: 8개 Role 키, 이름, 쓰기 폴더, 스킬 표(orch-roles.js:16-36 값)",
+    "자체 검증: 문서 7절 키 8개 = ROLES 키 8개, grep -c 'ORBIT' 0, grep -c 'nscm-fe/src' 0",
+    "범위 밖 필요: orch-roles.js:16 순서 주석에 pm, 4gl 추가 → Solution 엔지니어 과제"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-08 23:02:52",
+  "sec": 79,
+  "result": "Doc/VMO_ROLES_PLAN_20261208.md 에 7절(orch-roles.js 기준 Role 8개)을 더하고 1절 쓰기 폴더, D6, 41줄 ORBIT→PULSE 를 코드 값으로 고침. 키 8개 일치, ORBIT 0건, nscm-fe/src 0건 확인",
+  "changed": [
+   "Doc/VMO_ROLES_PLAN_20261208.md",
+   "C:/Users/LG/AppData/Local/Temp/verify_roles_doc.js"
+  ],
+  "outside": [
+   "C:/Users/LG/AppData/Local/Temp/verify_roles_doc.js"
+  ],
+  "logFile": ".vibe\\logs\\2026-12-08T23-01-52_roleRT20261208230133consultant2x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_230133_consultant_3",
+  "role": "consultant",
+  "title": "큰 그림 점검 중단 안내가 없어진 Overall Review 컨설팅 단추를 가리킴",
+  "text": "tools/VibeManager/orch-vision.js:208 의 skipped 문구는 'Overall Review 의 컨설팅 단추를 씀' 임. workbench.js:4809 가 이 문구를 VS Code 알림으로 띄움. CHANGELOG.md:53 에서 12-08 13:42 에 Overview Overall Review 칸을 뺐고, 56줄에서 컨설팅 안내 3곳을 'Role 탭 Consultant 블록'으로 바꿈. orchestra.js:916 기준으로 컨설팅 단추 자리는 Role 탭 Consultant 블록(rCons)이고, 208줄 문구만 바뀌지 않음. 고칠 방향: 208줄 문구를 'Role 탭 Consultant 블록의 컨설팅 단추를 씀'으로 바꿈. 같은 이유로 orch-dict.js:114 '_VISION' 설명에 '12-08 중단, 대기 안만 남음'을 더함. 끝난 기준: node tools/VibeManager/test/t_orch_vision.js 통과, orch-vision.js 에서 'Overall Review 의 컨설팅 단추' grep 0건. tools/VibeManager 는 컨설턴트 쓰기 범위 밖이라 '범위 밖 필요'로 넘김\n\n[스스로 점검 consultant · 위험도 low]",
+  "from": "self",
+  "ref": "scan:consultant:vision:retired-msg:overall-review-button",
+  "status": "fail",
+  "at": "2026-12-08 23:01:33",
+  "files": [
+   "tools/VibeManager/orch-vision.js",
+   "tools/VibeManager/orch-dict.js"
+  ],
+  "log": [
+   "2026-12-08 23:02:32 분류 small: orch-vision.js 208줄 안내 문구와 orch-dict.js 114줄 _VISION 설명 2줄 수정, 단계 나눔 없음, tools/VibeManager 는 컨설턴트 쓰기 범위 밖이라 범위 밖 필요로 넘김",
+   "2026-12-08 23:03:14 실패"
+  ],
+  "startAt": "2026-12-08 23:01:58",
+  "worker": 2,
+  "updatedAt": "2026-12-08 23:03:14",
+  "cls": {
+   "size": "small",
+   "reason": "orch-vision.js 208줄 안내 문구와 orch-dict.js 114줄 _VISION 설명 2줄 수정, 단계 나눔 없음, tools/VibeManager 는 컨설턴트 쓰기 범위 밖이라 범위 밖 필요로 넘김",
+   "files": [
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/orch-dict.js"
+   ],
+   "plan": [
+    "orch-vision.js:208 'Overall Review 의 컨설팅 단추를 씀' → 'Role 탭 Consultant 블록의 컨설팅 단추를 씀'",
+    "orch-dict.js:114 '_VISION' 설명 끝에 '12-08 중단, 대기 안만 남음' 추가",
+    "node tools/VibeManager/test/t_orch_vision.js 통과 확인, orch-vision.js 에서 'Overall Review 의 컨설팅 단추' grep 0건 확인"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-08 23:03:14",
+  "sec": 76,
+  "result": "orch-vision.js:208 문구와 orch-dict.js:114 _VISION 설명 2곳은 tools/VibeManager 가 컨설턴트 쓰기 범위 밖이라 고치지 않음. 고치기 전 t_orch_vision.js 51행 ALL PASS, 대상 문구 grep 1건(208줄). 시험 119줄은 /컨설팅에 포함/ 만 봐서 문구를 바꿔도 통과함",
+  "changed": [],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-02-33_roleRT20261208230133consultant3x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_230133_consultant_4",
+  "role": "consultant",
+  "title": "[기능] VM 문서와 코드 정의 대조 도구",
+  "text": "만들 것: tools/Role/consultant/doc_drift.js. 입력: Doc/VMO_ROLES_PLAN_*.md 와 Doc/VM_*.md 의 Role 표, tools/VibeManager/orch-roles.js ROLES(require 해서 k, write, skills 읽음), tools/VibeManager/BRAND.md '예전 이름' 칸(VIMOBIT, Vibe_Manager, ORBIT, JARVIS). 출력: Doc/VMO_ROLES/consultant/doc_drift_<일자>.md 와 JSON 1개. 담을 내용은 Role 키 차이, 쓰기 폴더 차이, 예전 이름이 남은 파일:라인 목록. 이번 점검은 이 대조를 Grep, Read 7회로 손으로 함. 시험: 지금 저장소에서 돌리면 4gl 누락 1건, 쓰기 폴더 차이 3건(consultant, solution, fe), ORBIT 1건(VMO_ROLES_PLAN 41줄)이 나와야 함. 임시 폴더에 맞는 문서를 두고 돌리면 0건이어야 함. 끝난 기준: node tools/Role/consultant/doc_drift.js --selftest 통과, 위 실측 건수와 출력 일치\n\n[Role 기능 구현 consultant · 주제 doc-drift] 쓰기 범위에 tools/Role/consultant/, .claude/skills/role-consultant-doc-drift/ 포함. 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:consultant:doc-drift",
+  "status": "fail",
+  "at": "2026-12-08 23:01:33",
+  "files": [
+   "tools/Role/consultant/doc_drift.js",
+   "Doc/VMO_ROLES/consultant/doc_drift_20261208.md",
+   "Doc/VMO_ROLES/consultant/doc_drift_20261208.json",
+   ".claude/skills/role-consultant-doc-drift/SKILL.md"
+  ],
+  "log": [
+   "2026-12-08 23:02:15 분류 small: 새 파일 1개(doc_drift.js, 자기 시험 --selftest 포함)를 만들고 출력 md와 JSON 2개, 스킬 1개까지 5개 이하로 한 번에 끝남. 화면, DB 적용 순서, 단계 나눔은 필요 없음",
+   "2026-12-08 23:06:20 실패"
+  ],
+  "startAt": "2026-12-08 23:02:01",
+  "worker": 3,
+  "updatedAt": "2026-12-08 23:06:20",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 1개(doc_drift.js, 자기 시험 --selftest 포함)를 만들고 출력 md와 JSON 2개, 스킬 1개까지 5개 이하로 한 번에 끝남. 화면, DB 적용 순서, 단계 나눔은 필요 없음",
+   "files": [
+    "tools/Role/consultant/doc_drift.js",
+    "Doc/VMO_ROLES/consultant/doc_drift_20261208.md",
+    "Doc/VMO_ROLES/consultant/doc_drift_20261208.json",
+    ".claude/skills/role-consultant-doc-drift/SKILL.md"
+   ],
+   "plan": [
+    "입력 확인: Doc/VMO_ROLES_PLAN_20261208.md와 Doc/VM_*.md의 Role 표 머리, tools/VibeManager/BRAND.md의 '예전 이름' 칸, orch-roles.js ROLES 8개(write 배열 18~35줄)",
+    "doc_drift.js 작성: require로 ROLES를 읽고 md 표를 파싱해 Role 키 차이, 쓰기 폴더 차이, 예전 이름(VIMOBIT, Vibe_Manager, ORBIT, JARVIS)이 남은 파일:라인을 뽑음. BRAND.md 자체와 이름 변경 이력 줄은 제외함",
+    "--selftest 작성: %TEMP% 아래 임시 폴더에 ROLES와 맞는 문서를 만들어 0건인지 확인함",
+    "저장소 실측: 4gl 누락 1건, 쓰기 폴더 차이 3건(consultant, solution, fe), ORBIT 1건(VMO_ROLES_PLAN 41줄)이 나오는지 출력과 대조함",
+    "md와 JSON 출력을 Doc/VMO_ROLES/consultant/에 저장하고 SKILL.md에 쓰는 법과 근거 파일 경로를 적음"
+   ],
+   "need_skills": [
+    "Doc/VM_*.md Role 표 열 이름 형식 미확인(파싱 기준 확정 필요)",
+    "BRAND.md에서 예전 이름을 정당하게 적은 줄을 거르는 기준 미확인"
+   ]
+  },
+  "endAt": "2026-12-08 23:06:20",
+  "sec": 259,
+  "result": "tools/Role/consultant/doc_drift.js 작성, --selftest 통과, HEAD 판 플랜에서 4gl 누락 1·쓰기 폴더 3(consultant, solution, fe)·ORBIT 41줄 1 일치, 현재 판 0건(23:01 문서 수정 반영). 쓰는 법: node tools/Role/consultant/doc_drift.js [--no-write] [--docs a.md,b.md] [--strict] [--selftest] → Doc/VMO_ROLES/consultant/doc_drift_<YYYYMMDD>.md/.json. .claude/skills/role-consultant-doc-drift/SKILL.md 는 쓰기 권한 거부로 Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md 에 초안만 둠(범위 밖 필요: 해당 위치 복사 승인)",
+  "changed": [
+   "tools/Role/consultant/doc_drift.js",
+   ".claude/skills/role-consultant-doc-drift/SKILL.md",
+   "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-02-15_roleRT20261208230133consultant4x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_230201_consultant_9",
+  "role": "consultant",
+  "title": "역할 작업 큐 모아 보기 도구 role_tasks_scan.js 구현, 시험, 스킬",
+  "text": "쓰기 범위(이 작업 한정, PM 위임): tools/Role/pm/, .claude/skills/role-pm-role-task-scan/. 그 밖의 파일은 고치지 않음. 만들 것: tools/Role/pm/role_tasks_scan.js. 입력은 저장소 루트(기본 현재 폴더)와 --hours(기본 24). 읽는 파일은 <루트>/.vibe/orch/roles/<역할>/tasks.json 전부(폴더 목록 기준, BOM 제거, 배열이 아니면 0건). 근거 파일은 tools/VibeManager/orch-roles.js 이고, :41 STATUS_KO, :50 readJson, :76 tasks, :165 allTasks, :173 afterWhy, :259 syncPm 을 봄. 출력 JSON 형식: {roles:{<역할>:{wait,run,done,fail,hold,batch,stop}}, fail:[{id,role,title,result,endAt}], hold:[같은 형식], stale:[status 가 wait 또는 wait-file 이고 updatedAt(없으면 at)이 hours 보다 오래된 작업], sameCause:[{cause:result 앞 80자, roles:[], ids:[]}](fail 중 같은 cause 가 2건 이상인 것), split:[{pmId, children:[{id,role,status,after,afterState}], verdict:done|fail|진행}]}. 상태 집계: wait-file 은 wait, classify 와 split 은 run 에 넣고, stop 은 칸을 따로 둠. afterState 는 afterWhy 규칙을 따름. 앞 작업 중 fail, stop, hold 가 있으면 보류이고, 나머지 중 done 이 아닌 것이 있으면 대기임. verdict 는 syncPm 규칙을 따름. 하위 작업이 모두 done 이면 done이고, 남은 작업 없이 하나라도 fail, stop, hold, lost 로 끝났으면 fail이며, 나머지는 진행임. 시각 형식은 'YYYY-MM-DD HH:mm:ss' 로컬 시각임(orch-roles.js:49 nowLocal). 종료 코드는 0이고, tasks.json 이 없으면 전 항목 0건을 출력함. 시험 파일 tools/Role/pm/role_tasks_scan.test.js 를 만듦. os.tmpdir 아래 임시 폴더에 역할 3개(dba, fe, solution)의 tasks.json 표본을 둠. 표본은 fail 2건(서로 다른 역할, 같은 result), hold 1건, updatedAt 이 25시간 전인 wait 1건, pm tasks.json 의 split 1건과 그 children 2건(after 사슬 1건)으로 구성함. 기대 건수는 fail 2, hold 1, stale 1, sameCause 1(ids 2), split 1과 verdict 임. 빈 폴더 실행 결과가 0건, 종료 코드 0인지도 확인함. 시험을 돌려 결과를 summary 에 적음. 지금 저장소에서 node tools/Role/pm/role_tasks_scan.js 를 실행해 .vibe/orch/roles/pm/tasks.json 실제 건수와 출력이 일치하는지 확인함(현재 pm 1개 파일만 있고 이 PM 작업이 들어 있어 0건이 아님). 스킬 .claude/skills/role-pm-role-task-scan/SKILL.md 에 name, description, 근거 파일 경로, 상태 규칙(위 집계, afterWhy, syncPm)을 저장소에서 확인한 사실만으로 적음. 끝난 기준: 표본 시험 기대 건수 일치, 빈 폴더 0건과 종료 코드 0, 실제 저장소 실행 결과와 tasks.json 건수 일치, summary 에 쓰는 법(명령, 옵션, 출력 키) 기재.\n\n[PM RT20261208_230117_pm_1 나눔 1/1] [기능] 역할 작업 큐 모아 보기 도구(PM 끝, 실패 판정용)",
+  "from": "pm",
+  "ref": "RT20261208_230117_pm_1#0",
+  "status": "fail",
+  "at": "2026-12-08 23:02:01",
+  "files": [
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/role_tasks_scan.test.js",
+   ".claude/skills/role-pm-role-task-scan/SKILL.md"
+  ],
+  "log": [
+   "2026-12-08 23:03:02 분류 small: 새 파일 3개(도구, 시험, 스킬)를 한 번에 만들며 화면, DB 적용 순서, 단계 나눔이 없음. tools/Role/pm 폴더는 아직 없고, 근거 함수 위치는 orch-roles.js:41 STATUS_KO, :165 allTasks, :259 syncPm에서 확인함. 지금 tasks.json은 dbeng, pm, consultant, dba 4개 역할에 있어 지시문의 'pm 1개 파일만 있음'과 다름. 실제 실행 결과는 4개 파일 건수 합계와 맞춰 봐야 함",
+   "2026-12-08 23:06:03 실패 · 범위 밖 수정 tools/Role/pm/role_tasks_scan.js, tools/Role/pm/role_tasks_scan.test.js, tools/Role/pm/_crosscheck.js, .claude/skills/role-pm-role-task-scan/SKILL.md"
+  ],
+  "parent": "RT20261208_230117_pm_1",
+  "startAt": "2026-12-08 23:02:48",
+  "worker": 4,
+  "updatedAt": "2026-12-08 23:06:03",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 3개(도구, 시험, 스킬)를 한 번에 만들며 화면, DB 적용 순서, 단계 나눔이 없음. tools/Role/pm 폴더는 아직 없고, 근거 함수 위치는 orch-roles.js:41 STATUS_KO, :165 allTasks, :259 syncPm에서 확인함. 지금 tasks.json은 dbeng, pm, consultant, dba 4개 역할에 있어 지시문의 'pm 1개 파일만 있음'과 다름. 실제 실행 결과는 4개 파일 건수 합계와 맞춰 봐야 함",
+   "files": [
+    "tools/Role/pm/role_tasks_scan.js",
+    "tools/Role/pm/role_tasks_scan.test.js",
+    ".claude/skills/role-pm-role-task-scan/SKILL.md"
+   ],
+   "plan": [
+    "orch-roles.js의 :41 STATUS_KO, :49 nowLocal, :50 readJson, :76 tasks, :165 allTasks, :173 afterWhy, :259 syncPm 범위를 읽고 규칙 확인",
+    "role_tasks_scan.js 작성: 루트와 --hours 인자, roles 폴더 목록, BOM 제거, 배열이 아니면 0건, 상태 집계와 fail, hold, stale, sameCause, split 출력, 종료 코드 0",
+    "role_tasks_scan.test.js 작성: os.tmpdir 아래 dba, fe, solution, pm 표본으로 fail 2, hold 1, stale 1, sameCause 1(ids 2), split 1과 verdict 확인, 빈 폴더 0건과 종료 코드 0 확인",
+    "시험 실행 후 저장소에서 실제로 실행해 4개 역할 tasks.json 건수와 출력 대조",
+    "SKILL.md에 name, description, 근거 경로, 상태 규칙 기재",
+    "summary에 명령, 옵션, 출력 키 기재"
+   ],
+   "need_skills": [
+    "afterWhy가 after 목록에서 없는 id(lost)를 어떻게 처리하는지는 orch-roles.js:173 범위를 읽어야 함(미확인)"
+   ]
+  },
+  "endAt": "2026-12-08 23:06:03",
+  "sec": 195,
+  "result": "role_tasks_scan.js 와 시험 12건 통과(fail 2, hold 1, stale 1, sameCause 1 ids 2, split 1 verdict 진행, 빈 폴더 0건 종료 코드 0). 저장소 실행(2026-12-08 23:04) 4개 역할 tasks.json 건수 일치. 쓰는 법: node tools/Role/pm/role_tasks_scan.js [루트] [--hours 24], 출력 키 roles.<역할>{wait,run,done,fail,hold,batch,stop(+other)}, fail, hold, stale, sameCause, split{pmId,status,children,verdict}, at, root, hours. 남은 항목: .claude/skills/role-pm-role-task-scan/SKILL.md 쓰기 권한 미승인으로 미작성",
+  "changed": [
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/role_tasks_scan.test.js",
+   "tools/Role/pm/_crosscheck.js",
+   ".claude/skills/role-pm-role-task-scan/SKILL.md"
+  ],
+  "outside": [
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/role_tasks_scan.test.js",
+   "tools/Role/pm/_crosscheck.js",
+   ".claude/skills/role-pm-role-task-scan/SKILL.md"
+  ],
+  "logFile": ".vibe\\logs\\2026-12-08T23-03-02_roleRT20261208230201consultant9x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030245_consultant_9",
+  "role": "consultant",
+  "title": "세션 이어받기에서 cwd 선언이 주석 안에 들어가 ReferenceError",
+  "text": "문제: tools/VibeManager/workbench.js:4901 줄 끝 주석 '// 2026-12-08 데스크톱 = ... 적음' 뒤에 'const cwd = [r.folder, LS.winPath(m.cwd)].find(...)' 가 붙어 선언이 주석 처리됨. 4902줄 LS.openLink({ cwd }), 4905줄 안내 문구가 정의 안 된 cwd 를 씀. 이어받기 실행 때 ReferenceError, 새 대화 링크 열기 실패. 근거: .vibe/orch/events.jsonl:28848 사건 20261208_230541_R12_ALL 'workbench.js 정의 안 된 이름 cwd'(4902, 4905줄), .vibe/orch/incidents/20261208_230541_R12_ALL.json:19 status open. tools/VibeManager/CHANGELOG.md 1~216줄 반영 기록 17건이 '구문 검사 107개 파일 실패 1' 인 채 통과함(게이트는 새 실패 키만 막음, orch-selfcheck.js:792). 고칠 방향: 4901줄 주석 뒤 'const cwd = ...' 를 독립 문장으로 꺼내 4902줄 앞에 둠. 4925줄 같은 패턴 비교. 끝난 기준: node tools/VibeManager/selfcheck-s1.js 기준 S1 '구문 검사 107개 파일 통과'(지금 실패 1), 사건 20261208_230541_R12_ALL 닫힘, 이어받기 1회 실행 오류 0\n\n[스스로 점검 consultant · 위험도 high]",
+  "from": "self",
+  "ref": "scan:consultant:bug:workbench.js:handover-cwd-undef",
+  "status": "fail",
+  "at": "2026-12-09 03:02:45",
+  "files": [
+   "tools/VibeManager/workbench.js"
+  ],
+  "log": [
+   "2026-12-09 03:03:01 분류 small: workbench.js 4901줄 한 줄에서 주석 뒤 const cwd 선언을 다음 줄로 꺼내는 수정 1곳이고 4925줄은 같은 결함 없음, 고칠 파일 1개, 플랜 불필요(컨설턴트 쓰기 범위 밖이라 반영은 VM 소스 담당 역할로 넘김)",
+   "2026-12-09 03:03:41 실패"
+  ],
+  "startAt": "2026-12-09 03:02:45",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:03:41",
+  "cls": {
+   "size": "small",
+   "reason": "workbench.js 4901줄 한 줄에서 주석 뒤 const cwd 선언을 다음 줄로 꺼내는 수정 1곳이고 4925줄은 같은 결함 없음, 고칠 파일 1개, 플랜 불필요(컨설턴트 쓰기 범위 밖이라 반영은 VM 소스 담당 역할로 넘김)",
+   "files": [
+    "tools/VibeManager/workbench.js"
+   ],
+   "plan": [
+    "4901줄을 고치기 직전 다시 읽고, 주석 '// 2026-12-08 데스크톱 = 새 세션이 작업 폴더를 먼저 옮기게 첫 줄에 적음' 뒤의 'const cwd = [r.folder, LS.winPath(m.cwd)].find(...) || '';' 와 그 뒤 주석을 4902줄 앞 독립 줄로 분리",
+    "node --check tools/VibeManager/workbench.js 로 구문 검사",
+    "node tools/VibeManager/selfcheck-s1.js 실행, S1 '구문 검사 107개 파일 통과' 확인(지금 실패 1)",
+    "사건 20261208_230541_R12_ALL 닫음, 이어받기 1회 실행 오류 0 확인"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:03:41",
+  "sec": 55,
+  "result": "workbench.js:4901 주석 뒤 const cwd 선언 결함 확인, S1 실패 1(03:02:59) 측정. 쓰기 범위 밖이라 수정하지 않고 VM 소스 담당 역할로 넘김",
+  "changed": [],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-03-01_roleRT20261209030245consultant9x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030245_consultant_10",
+  "role": "consultant",
+  "title": "Role 스킬 초안 5개가 Doc/VMO_ROLES 에 있어 .claude/skills 로 게시되지 않음",
+  "text": "문제: tools/VibeManager/orch-roles.js:191~199 publishSkills 는 tools/Role/<역할>/skills/role-<역할>-<주제>/SKILL.md 만 .claude/skills/ 로 복사함. 12-08 Role 작업 초안 5개가 게시 경로 밖에 있음: Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md, Doc/VMO_ROLES/dbeng/role-dbeng-batch-log-runs_SKILL_draft.md, Doc/VMO_ROLES/dbeng/role-dbeng-batch-orphan_SKILL.md, Doc/VMO_ROLES/security/role-security-api-authz_SKILL.md, Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md. 지금 게시된 Role 스킬은 .claude/skills/role-security-secret-scan 1개, tools/Role/*/skills 도 같은 1개. Role 지시문(orch-roles.js:135)은 지금 tools/Role 경로를 안내하므로 초안 5개는 경로를 고치기 전에 쓰인 잔여물임. 고칠 방향: 각 Role 이 초안을 tools/Role/<역할>/skills/role-<역할>-<주제>/SKILL.md 로 옮기고(머리 name, description, 근거 경로 확인) 다음 Role 실행 때 publishSkills 로 게시. 끝난 기준: .claude/skills/role-* 6개, Doc/VMO_ROLES 아래 SKILL 초안 0개\n\n[스스로 점검 consultant · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:consultant:flow:role-skill-drafts-unpublished",
+  "status": "batch",
+  "at": "2026-12-09 03:02:45",
+  "files": [
+   "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+   "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+   "Doc/VMO_ROLES/dbeng/role-dbeng-batch-log-runs_SKILL_draft.md",
+   "tools/Role/dbeng/skills/role-dbeng-batch-log-runs/SKILL.md",
+   "Doc/VMO_ROLES/dbeng/role-dbeng-batch-orphan_SKILL.md",
+   "tools/Role/dbeng/skills/role-dbeng-batch-orphan/SKILL.md",
+   "Doc/VMO_ROLES/security/role-security-api-authz_SKILL.md",
+   "tools/Role/security/skills/role-security-api-authz/SKILL.md",
+   "Doc/VMO_ROLES/security/SKILL_role-security-secret-scan.md",
+   "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md",
+   "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md"
+  ],
+  "log": [
+   "2026-12-09 03:04:06 분류 batch: 초안 6개(이미 게시된 secret-scan 사본 포함)가 dbeng, security, solution, consultant 4개 역할에 걸쳐 있고, publishSkills 는 작업을 맡은 역할 몫만 복사하며(orch-roles.js:239) 다른 역할의 tools/Role 경로는 컨설턴트 쓰기 범위 밖이라 역할별 단계 나눔이 필요함",
+   "2026-12-09 03:04:06 BATCH JOB 요청 BQ20261209_030406"
+  ],
+  "startAt": "2026-12-09 03:03:22",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:04:06",
+  "cls": {
+   "size": "batch",
+   "reason": "초안 6개(이미 게시된 secret-scan 사본 포함)가 dbeng, security, solution, consultant 4개 역할에 걸쳐 있고, publishSkills 는 작업을 맡은 역할 몫만 복사하며(orch-roles.js:239) 다른 역할의 tools/Role 경로는 컨설턴트 쓰기 범위 밖이라 역할별 단계 나눔이 필요함",
+   "files": [
+    "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+    "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+    "Doc/VMO_ROLES/dbeng/role-dbeng-batch-log-runs_SKILL_draft.md",
+    "tools/Role/dbeng/skills/role-dbeng-batch-log-runs/SKILL.md",
+    "Doc/VMO_ROLES/dbeng/role-dbeng-batch-orphan_SKILL.md",
+    "tools/Role/dbeng/skills/role-dbeng-batch-orphan/SKILL.md",
+    "Doc/VMO_ROLES/security/role-security-api-authz_SKILL.md",
+    "tools/Role/security/skills/role-security-api-authz/SKILL.md",
+    "Doc/VMO_ROLES/security/SKILL_role-security-secret-scan.md",
+    "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md",
+    "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md"
+   ],
+   "plan": [
+    "consultant: SKILL_role-consultant-doc-drift.md 머리(name, description), 근거 경로 확인 뒤 tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md 로 옮기고 Doc 초안 삭제, 실행 끝 publishSkills 로 게시",
+    "dbeng 작업 1건: batch-log-runs, batch-orphan 2개를 tools/Role/dbeng/skills/role-dbeng-<주제>/SKILL.md 로 옮기고 Doc 초안 삭제",
+    "security 작업 1건: api-authz 를 tools/Role/security/skills/role-security-api-authz/SKILL.md 로 옮김, 이미 게시된 secret-scan 의 Doc 사본은 tools/Role 원본과 비교한 뒤 삭제",
+    "solution 작업 1건: forbidden-scan 을 tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md 로 옮기고 Doc 초안 삭제",
+    "확인: Glob .claude/skills/role-*/SKILL.md 6개, Glob Doc/VMO_ROLES/**/*SKILL* 0개"
+   ],
+   "need_skills": [
+    "role-skill-publish: 역할 스킬 게시 경로(tools/Role/<역할>/skills/role-<역할>-<주제>/SKILL.md), publishSkills 는 실행한 역할 몫만 복사(orch-roles.js:191~199, 239)"
+   ]
+  },
+  "batchId": "BQ20261209_030406",
+  "result": "BATCH JOB 요청 BQ20261209_030406"
+ },
+ {
+  "id": "RT20261209_030245_consultant_11",
+  "role": "consultant",
+  "title": "[기능] 지난 컨설팅 보고서 할 일 반영 상태 대조 도구",
+  "text": "만들 것: tools/Role/consultant/consult_followup.js. 입력: .vibe/orch/consult/*.md 의 '## 이번에 올린 개선안' 목록 id(예 20261202141408_VISION), '## 개선 로드맵' 행. .vibe/orch/proposals/<id>.json 6줄 status(applied, superseded, open 등), .vibe/orch/open_proposals.md. 출력: Doc/VMO_ROLES/consultant/consult_followup_<YYYYMMDD>.md, .json(보고서별 id, 상태, 개선안 파일 없음, 로드맵 행 중 개선안 id 없는 행). 이번 점검에서 last.md:33~37 의 5건(applied 4, superseded 1)을 손으로 대조함. 시험: --selftest 에서 임시 폴더에 보고서 2개, 개선안 json 3개(applied, open, 없음) 를 두고 건수 1, 1, 1 확인. 실데이터는 last.md 5건 = applied 4, superseded 1 과 일치. 끝난 기준: selftest PASS, consult 보고서 10개 전체 대조 결과 파일 생성, 실행 30초 이내\n\n[Role 기능 구현 consultant · 주제 consult-followup] 쓰기 범위에 tools/Role/consultant/ 포함. 스킬은 tools/Role/consultant/skills/role-consultant-consult-followup/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-consultant-consult-followup/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:consultant:consult-followup",
+  "status": "done",
+  "at": "2026-12-09 03:02:45",
+  "files": [
+   "tools/Role/consultant/consult_followup.js",
+   "tools/Role/consultant/skills/role-consultant-consult-followup/SKILL.md",
+   "Doc/VMO_ROLES/consultant/consult_followup_20261209.md",
+   "Doc/VMO_ROLES/consultant/consult_followup_20261209.json"
+  ],
+  "log": [
+   "2026-12-09 03:03:56 분류 small: 새 파일 4개(도구 1, 스킬 1, 결과 md·json 2)이고 화면, DB 적용, 단계 나눔이 없어 한 번에 끝남",
+   "2026-12-09 03:06:16 완료"
+  ],
+  "startAt": "2026-12-09 03:03:41",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:06:16",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 4개(도구 1, 스킬 1, 결과 md·json 2)이고 화면, DB 적용, 단계 나눔이 없어 한 번에 끝남",
+   "files": [
+    "tools/Role/consultant/consult_followup.js",
+    "tools/Role/consultant/skills/role-consultant-consult-followup/SKILL.md",
+    "Doc/VMO_ROLES/consultant/consult_followup_20261209.md",
+    "Doc/VMO_ROLES/consultant/consult_followup_20261209.json"
+   ],
+   "plan": [
+    "consult/*.md 10개에서 '## 이번에 올린 개선안' id 와 '## 개선 로드맵' 행을 파싱함",
+    "proposals/<id>.json status 와 open_proposals.md 를 대조하고 개선안 파일 없음, 로드맵 행 중 개선안 id 없음을 분류함",
+    "--selftest 를 구현함(임시 폴더에 보고서 2개, 개선안 3개를 두고 applied 1, open 1, 없음 1 확인)",
+    "실데이터로 실행해 last.md 5건 = applied 4, superseded 1 일치와 실행 30초 이내를 확인함",
+    "SKILL.md 를 작성하고 summary 에 쓰는 법을 적음"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:06:16",
+  "sec": 155,
+  "result": "consult_followup.js 로 컨설팅 보고서 10개(합계 9)의 개선안 50건을 대조함: applied 43, superseded 7, 파일 없음 0, open 목록 0. 로드맵 76행 중 id 없는 행 46행(확인 필요 12). selftest PASS, last.md 5건 applied 4·superseded 1 일치, 실행 0.04초. 쓰는 법: node tools/Role/consultant/consult_followup.js [--root 저장소] [--out 폴더] [--date YYYYMMDD], 자기 시험은 --selftest. 출력 Doc/VMO_ROLES/consultant/consult_followup_<YYYYMMDD>.md, .json",
+  "changed": [
+   "tools/Role/consultant/consult_followup.js",
+   "tools/Role/consultant/skills/role-consultant-consult-followup/SKILL.md",
+   ".claude/skills/role-consultant-consult-followup/SKILL.md",
+   ".claude/skills/role-consultant-doc-drift/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-03-56_roleRT20261209030245consultant11x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030450_consultant_15",
+  "role": "consultant",
+  "title": "consultant 스킬 2건 게시 자리 이동과 PM 상위 작업 caps 기록 보완",
+  "text": "할 일 1: Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md 를 tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md 로 옮김. 근거 도구 tools/Role/consultant/doc_drift.js. 할 일 2: tools/Role/pm/skills/role-pm-role-task-scan/SKILL.md 를 새로 씀. 근거 tools/Role/pm/role_tasks_scan.js, tools/Role/pm/role_tasks_scan.test.js. 쓰는 법은 .vibe/orch/roles/pm/tasks.json RT20261208_230117_pm_1 text 의 입력, 출력 정의와 맞춤. 두 SKILL.md 모두 머리에 name, description 을 두고 본문 근거 경로가 실제로 있는지 Glob 으로 확인함. 할 일 3: tools/VibeManager/orch-roles.js:272 syncPm() 이 pm 상위 작업을 done 으로 바꿀 때 from==='self-cap' 이고 ref 가 cap: 로 시작하면 capAdd('pm', {topic, name, files, task, at, use}) 를 부르게 고침. topic 계산은 :243 과 같게 함. 백업 파일을 남기고, node -e 로 require 컴파일만 확인함. 끝난 기준: 두 SKILL.md 가 있고 머리 2개가 있음, 근거 경로 Glob 결과가 1건 이상, orch-roles.js 컴파일 오류 0, Doc/VMO_ROLES/consultant/ 초안은 이동했다는 1줄을 남기거나 지움\n\n[PM RT20261209_030232_pm_4 나눔 1/7] 스킬 파일 쓰기 거부로 실패한 기능 작업 10건(7개 역할), 초안이 게시 자리 밖에 있고 만든 기능 기록이 없음",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_4#0",
+  "status": "done",
+  "at": "2026-12-09 03:04:50",
+  "files": [
+   "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+   "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+   "tools/Role/pm/skills/role-pm-role-task-scan/SKILL.md",
+   "tools/VibeManager/orch-roles.js"
+  ],
+  "log": [
+   "2026-12-09 03:05:09 분류 small: 고칠 파일 4개(스킬 2개 새로 씀, 초안 1개 이동 표시, orch-roles.js 1곳)이고 화면, DB 적용, 단계 나눔이 없어 한 번에 끝남",
+   "2026-12-09 03:06:46 완료 · 범위 밖 수정 tools/VibeManager/orch-roles.js"
+  ],
+  "parent": "RT20261209_030232_pm_4",
+  "startAt": "2026-12-09 03:04:50",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:06:46",
+  "cls": {
+   "size": "small",
+   "reason": "고칠 파일 4개(스킬 2개 새로 씀, 초안 1개 이동 표시, orch-roles.js 1곳)이고 화면, DB 적용, 단계 나눔이 없어 한 번에 끝남",
+   "files": [
+    "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+    "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+    "tools/Role/pm/skills/role-pm-role-task-scan/SKILL.md",
+    "tools/VibeManager/orch-roles.js"
+   ],
+   "plan": [
+    "SKILL_role-consultant-doc-drift.md 를 읽고 머리 name, description 을 붙여 tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md 로 씀, 초안에는 이동했다는 1줄만 남김",
+    "role_tasks_scan.js, role_tasks_scan.test.js, .vibe/orch/roles/pm/tasks.json 의 RT20261208_230117_pm_1 text 를 읽고 tools/Role/pm/skills/role-pm-role-task-scan/SKILL.md 를 씀",
+    "두 SKILL.md 의 근거 경로를 Glob 으로 확인함",
+    "orch-roles.js 백업 뒤 syncPm() 이 done 으로 바꿀 때 from==='self-cap' 이고 ref 가 cap: 로 시작하면 capAdd('pm', {topic: ref.split(':').slice(2).join(':'), name, files, task, at, use}) 를 부르게 고침. files 는 자식 작업 changed 를 합쳐 씀",
+    "node -e \"require('./tools/VibeManager/orch-roles.js')\" 로 컴파일 오류 0 확인"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:06:46",
+  "sec": 116,
+  "result": "doc-drift 스킬을 tools/Role/consultant/skills 로 옮기고 초안에 이동 1줄을 남김. role-pm-role-task-scan SKILL.md 작성(시험 13건 통과). orch-roles.js syncPm() 이 self-cap PM 작업을 done 으로 바꿀 때 capAdd('pm') 를 부르게 고침(백업 .bak_20261209_rt15, require, node --check 통과).",
+  "changed": [
+   "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+   "tools/Role/pm/skills/role-pm-role-task-scan/SKILL.md",
+   "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+   "tools/VibeManager/orch-roles.js",
+   ".claude/skills/role-pm-role-task-scan/SKILL.md"
+  ],
+  "outside": [
+   "tools/VibeManager/orch-roles.js"
+  ],
+  "logFile": ".vibe\\logs\\2026-12-09T03-05-09_roleRT20261209030450consultant15x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030450_consultant_21",
+  "role": "consultant",
+  "title": "원 기능 작업 10건 retry 와 끝난 기준 4개 판정",
+  "text": "선행: 작업 0~5 done. 할 일 1: .vibe/orch/roles/<역할>/tasks.json 의 원 작업 10건(4gl_25, 4gl_26, consultant_4, dbeng_7, dbeng_8, fe_21, fe_22, security_18, solution_14, pm_1) text 에 남은 '.claude/skills/role-' 쓰기 지시를 orch-roles.js:375 문구(tools/Role/<역할>/skills/role-<역할>-<주제>/SKILL.md)로 바꿈. 고치지 않으면 retry 때 같은 쓰기 거부가 다시 남. 할 일 2: orch-roles.js:92 retry(k,id) 로 10건을 다시 실행함. VM 화면의 다시 실행 버튼 또는 같은 효과(status wait, result, endAt 비움)를 씀. 할 일 3: 판정. (1) 10건 status done (2) .vibe/orch/roles/<역할>/caps.json 에 topic 10건, Glob .vibe/orch/roles/*/caps.json 결과 7개 (3) Glob .claude/skills/role-*/SKILL.md 결과에서 이번 주제 10건 (4) 다음 PM 점검 지시의 '이미 만든 기능'(orch-roles.js:330)에 role-task-scan 이 나옴. 하나라도 빠지면 빠진 작업 id 와 result 앞 200자를 결과에 적고 fail 로 끝냄\n\n[PM RT20261209_030232_pm_4 나눔 7/7] 스킬 파일 쓰기 거부로 실패한 기능 작업 10건(7개 역할), 초안이 게시 자리 밖에 있고 만든 기능 기록이 없음",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_4#6",
+  "status": "batch",
+  "at": "2026-12-09 03:04:50",
+  "files": [
+   ".vibe/orch/roles/4gl/tasks.json",
+   ".vibe/orch/roles/consultant/tasks.json",
+   ".vibe/orch/roles/dbeng/tasks.json",
+   ".vibe/orch/roles/fe/tasks.json",
+   ".vibe/orch/roles/security/tasks.json",
+   ".vibe/orch/roles/solution/tasks.json",
+   ".vibe/orch/roles/pm/tasks.json"
+  ],
+  "log": [
+   "2026-12-09 03:20:47 분류 batch: 고칠 파일이 tasks.json 7개(4gl, consultant, dbeng, fe, security, solution, pm)라 5개를 넘고, 문구 교체 → retry 10건 실행 → 끝날 때까지 대기 → 판정 4개로 단계가 3개 이상임",
+   "2026-12-09 03:20:48 BATCH JOB 요청 BQ20261209_032048"
+  ],
+  "parent": "RT20261209_030232_pm_4",
+  "after": [
+   "RT20261209_030450_consultant_15",
+   "RT20261209_030450_4gl_16",
+   "RT20261209_030450_dbeng_17",
+   "RT20261209_030450_fe_18",
+   "RT20261209_030450_security_19",
+   "RT20261209_030450_solution_20"
+  ],
+  "result": "BATCH JOB 요청 BQ20261209_032048",
+  "updatedAt": "2026-12-09 03:20:48",
+  "startAt": "2026-12-09 03:20:30",
+  "worker": 1,
+  "cls": {
+   "size": "batch",
+   "reason": "고칠 파일이 tasks.json 7개(4gl, consultant, dbeng, fe, security, solution, pm)라 5개를 넘고, 문구 교체 → retry 10건 실행 → 끝날 때까지 대기 → 판정 4개로 단계가 3개 이상임",
+   "files": [
+    ".vibe/orch/roles/4gl/tasks.json",
+    ".vibe/orch/roles/consultant/tasks.json",
+    ".vibe/orch/roles/dbeng/tasks.json",
+    ".vibe/orch/roles/fe/tasks.json",
+    ".vibe/orch/roles/security/tasks.json",
+    ".vibe/orch/roles/solution/tasks.json",
+    ".vibe/orch/roles/pm/tasks.json"
+   ],
+   "plan": [
+    "1. 원 작업 10건(4gl_25, 4gl_26, consultant_4, dbeng_7, dbeng_8, fe_21, fe_22, security_18, solution_14, pm_1) text 에 남은 '.claude/skills/role-' 쓰기 지시를 orch-roles.js:375 문구(tools/Role/<역할>/skills/role-<역할>-<주제>/SKILL.md)로 바꿈. 같은 문구가 tasks.json 7개에 81건 있으므로 대상 10건 id 만 고침",
+    "2. orch-roles.js:92 retry(k,id) 와 같은 효과(status wait, result 비움, endAt 비움)로 10건을 다시 실행함",
+    "3. 10건이 끝날 때까지 기다림. 역할 실행 10회이며 걸리는 시간은 미측정",
+    "4. 판정 (1) 10건 status done (2) caps.json 에 topic 10건, Glob .vibe/orch/roles/*/caps.json 결과 7개 (3) Glob .claude/skills/role-*/SKILL.md 에서 이번 주제 10건(VM 복사 뒤) (4) orch-roles.js:330 '이미 만든 기능'에 role-task-scan 이 나옴",
+    "5. 하나라도 빠지면 빠진 작업 id 와 result 앞 200자를 적고 fail 로 끝냄"
+   ],
+   "need_skills": [
+    "role-pm-resplit(스킬 게시 자리와 caps.json 기록 조건 줄 근거)",
+    "role-pm-role-task-scan(10건 상태를 한 번에 판정)"
+   ]
+  },
+  "batchId": "BQ20261209_032048"
+ },
+ {
+  "id": "RT20261209_030500_consultant_23",
+  "role": "consultant",
+  "title": "fixlist.csv 행 바꾸기, security_16 결정 목록 항목, consultant_3 개선안 기록",
+  "text": "할 일 1: Doc/verify/SCP0007/fixlist.csv:24 FX-SCP0007-023 의 layer 를 DB_OBJECT 에서 검증 도구로 바꿈. 같은 파일과 다른 화면 fixlist.csv 에서 이미 쓰는 layer 값 중 검증 도구에 해당하는 값을 찾아 그대로 씀. 없으면 결과에 '값 미확인'으로 적음. 비고에 앞 작업(dba golden.py 넘김)의 followup 제목을 적음. 할 일 2: Doc/verify/_TWO_SCREENS_DECISIONS.md 에 security_16 항목 1건을 씀. 항목 = 개선안 반영 세션이 .claude/settings(.local).json, .claude/hooks/ 대상이면 사용자 승인으로 멈출지 여부. 선택 = 권장안은 .claude/settings*.json, .claude/hooks/ 대상만 사용자 승인으로 두고, 나머지 .claude/ 대상은 bypassPermissions 대신 대상 경로만 허용함. 근거 = tools/VibeManager/orch-improve.js:514 applyPerm, 647-650행 allowSession 분기, Doc/VMO_ROLES/security/RT20261208_230950_security_16_반영세션_권한.md, 2026-12-04 지시(금지 목록만 승인)와 겹치는 점. 되돌리는 방법 = orch.autoDenyKeys 와 allowSession 판정을 반영 전으로 되돌림. acceptEdits 에서 allowedTools 경로 규칙이 .claude/ 보호 경로 쓰기 거부를 푸는지는 미확인으로 적음. 할 일 3: consultant_3 은 결과 JSON followups 1건으로 씀. targets = [tools/VibeManager/orch-vision.js, tools/VibeManager/orch-dict.js], before_after = 'orch-vision.js:208 Overall Review 의 컨설팅 단추를 씀 → Role 탭 Consultant 블록의 컨설팅 단추를 씀, orch-dict.js:114 _VISION 설명 끝에 12-08 중단, 대기 안만 남음 추가', verify = 'node tools/VibeManager/test/t_orch_vision.js 지금 51행 ALL PASS. orch-vision.js 에서 Overall Review 의 컨설팅 단추를 찾으면 지금 1건이고 기대값 0건', rollback = '두 줄을 원문으로 되돌림', impact = 'fix'. open_proposals.md 의 orch-dict.js 안(20261202073300, 20261202121906, 20261202181545)과 orch-vision.js 안(20261202035715, 20261202053230)은 원인이 달라 dupOf 없음. 근거 파일: .vibe/orch/roles/consultant/tasks.json:54,86, .vibe/orch/roles/security/tasks.json:51,78-91, .vibe/orch/roles/dba/tasks.json:30-31. 끝난 기준: fixlist.csv:24 의 layer 가 DB_OBJECT 가 아님, 결정 목록에 security_16 항목 1건(항목, 선택, 근거, 되돌리는 방법)이 있음, 결과 JSON 에 consultant_3 followups 1건이 있고, 결과에 3건마다 넘긴 곳(followup 제목 또는 결정 목록 항목)을 적어 VM 이 tasks.json result 에 연결하고 상태를 넘김 완료로 바꿀 수 있음\n\n[PM RT20261209_030232_pm_5 나눔 2/2] 쓰기 범위 밖 대상이라 실패한 3건(컨설턴트, 보안, DBA)이 가이드만 남고 넘겨받은 곳이 없음",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_5#1",
+  "status": "fail",
+  "at": "2026-12-09 03:05:00",
+  "files": [
+   "Doc/verify/SCP0007/fixlist.csv",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "log": [
+   "2026-12-09 03:10:32 분류 small: 고칠 파일 2개(fixlist.csv 1행 변경, 결정 목록 1건 추가)와 결과 JSON followup 1건으로 한 번에 끝나고 화면, DB 적용 순서, 플랜이 필요 없음",
+   "2026-12-09 03:15:07 실패"
+  ],
+  "parent": "RT20261209_030232_pm_5",
+  "after": [
+   "RT20261209_030500_dba_22"
+  ],
+  "result": "security_16 결정 목록 N50, consultant_3 넘김 항목 1건을 끝냄. SCP0007 고침표 24행은 검증 도구 계층 값이 없어(값 미확인) DB_OBJECT 로 두고 비고와 결정 N51 만 적음. 끝난 기준 'DB_OBJECT 가 아님'은 채우지 못함. 넘긴 곳: dba=followup 'golden.py run_tobe 가 CLOB IN 인자를 문자열로 바인드해 SCP0007 호출 #12 가 ORA-03120 으로 실패함' 와 결정 N51, security_16=결정 N50, consultant_3=followup 'Overall Review 컨설팅 단추 안내를 Role 탭 Consultant 로 바꿈'",
+  "updatedAt": "2026-12-09 03:15:07",
+  "startAt": "2026-12-09 03:10:08",
+  "worker": 2,
+  "cls": {
+   "size": "small",
+   "reason": "고칠 파일 2개(fixlist.csv 1행 변경, 결정 목록 1건 추가)와 결과 JSON followup 1건으로 한 번에 끝나고 화면, DB 적용 순서, 플랜이 필요 없음",
+   "files": [
+    "Doc/verify/SCP0007/fixlist.csv",
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+   ],
+   "plan": [
+    "전체 Doc/verify/*/fixlist.csv layer 열 값을 모아 검증 도구에 해당하는 값을 찾음. 없으면 결과에 값 미확인으로 적음",
+    "fixlist.csv:24 FX-SCP0007-023 layer 를 DB_OBJECT 에서 그 값으로 바꾸고 비고에 dba golden.py 넘김 followup 제목을 적음",
+    "_TWO_SCREENS_DECISIONS.md 에 security_16 항목 1건(항목, 선택, 근거, 되돌리는 방법, acceptEdits 경로 규칙 미확인)을 씀",
+    "결과 JSON followups 에 consultant_3 1건을 지시 값대로 적고, dupOf 없음, 3건마다 넘긴 곳을 결과에 적음"
+   ],
+   "need_skills": [
+    "fixlist.csv layer 허용 값 목록(정본 생성기 위치 미확인)"
+   ]
+  },
+  "endAt": "2026-12-09 03:15:07",
+  "sec": 299,
+  "changed": [
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-10-33_roleRT20261209030500consultant23x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030613_consultant_27",
+  "role": "consultant",
+  "title": "사용자 몫 3건을 결정 목록에 기록",
+  "text": "할 일: Doc/verify/_TWO_SCREENS_DECISIONS.md 끝에 '## 2026-12-09 역할 작업 사용자 몫 3건' 절을 만들고 기존 결정 표와 같은 칸(항목, 선택, 근거, 되돌리는 방법, 확인 상태)으로 3행을 적음. (1) IIS Express 기동 승인: DM0007 조회, DMF0020 저장 런처 확인. 선택 = 승인 뒤 4gl 이 Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md 절차로 확인. 근거 = .vibe/orch/roles/4gl/tasks.json:45. 되돌리는 방법 = DMF0020 시험 행 원복 SQL, foxml 보충은 _asis_local 사본이라 원본 영향 없음. (2) SCP0104 두 행 재판정: FX-SCP0104-002 V-73037cda, FX-SCP0104-003 V-e38e474a. 선택 = 현재 사용자 FAIL(11-18 11:01) 유지, 재판정 요청. 근거 = .vibe/orch/roles/fe/tasks.json:41, 같은 파일 :101-102, :154, Doc/VMO_ROLES/fe/SCP0104_popup_condition_guide.md. 되돌리는 방법 = _user_verdicts_direct.csv 해당 2행 이전 값. (3) UI/DB MODE 전환 뒤 BE 반영: @Autowired 필드 주입 6파일. 선택 = DB MODE 유지, 가이드만. 근거 = .vibe/orch/roles/solution/tasks.json:37, Doc/VMO_ROLES/solution/GUIDE_BE_AUTOWIRED_FIELD_INJECTION_20261208.md. 되돌리는 방법 = 6파일 git revert. 쓰기 전에 파일 끝을 다시 읽고 같은 항목이 없을 때만 추가함. 문장 규칙(tools/VibeManager/rules/50_DOC_STYLE.md)을 지키고 python tools/Docs/doc_style.py 로 이 절 위반 0을 확인함. 범위 밖 필요 1건을 summary 에 적음: tools/VibeManager/orch-roles.js:240-242 결과 판정과 :272-276 syncPm 에 사용자 몫 남음 상태가 없음. 끝난 기준: 결정 목록에 3행이 항목, 선택, 근거, 되돌리는 방법과 함께 있고 문장 규칙 위반 0\n\n[PM RT20261209_030232_pm_6 나눔 4/4] 끝난 기준에 사용자 조치가 남은 3건(4gl, FE, Solution)이 역할 작업 실패로 기록됨",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_6#3",
+  "status": "done",
+  "at": "2026-12-09 03:06:13",
+  "files": [
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "log": [
+   "2026-12-09 03:24:15 분류 small: 결정 목록 파일 1개 끝에 절 1개와 표 3행을 추가하고 doc_style.py로 확인하는 1회 작업이며, 같은 항목 절은 아직 없음(2026-12-09 절은 N50, N51만 있음)",
+   "2026-12-09 03:25:20 완료"
+  ],
+  "parent": "RT20261209_030232_pm_6",
+  "after": [
+   "RT20261209_030613_4gl_24",
+   "RT20261209_030613_fe_25",
+   "RT20261209_030613_solution_26"
+  ],
+  "result": "결정 목록 _TWO_SCREENS_DECISIONS.md 701-707줄에 '2026-12-09 역할 작업 사용자 몫 3건' 절과 3행(IIS Express 기동 승인, SCP0104 두 행 재판정, @Autowired 6파일 BE 반영)을 추가함. doc_style.py 이 절 위반 0. 범위 밖 필요: tools/VibeManager/orch-roles.js:240-242 결과 판정(ok 아니면 fail)과 :272-276 syncPm(done 아니면 fail)에 '사용자 몫 남음' 상태가 없어 사용자 조치 대기 작업이 실패로 기록됨",
+  "updatedAt": "2026-12-09 03:25:20",
+  "startAt": "2026-12-09 03:24:02",
+  "worker": 1,
+  "cls": {
+   "size": "small",
+   "reason": "결정 목록 파일 1개 끝에 절 1개와 표 3행을 추가하고 doc_style.py로 확인하는 1회 작업이며, 같은 항목 절은 아직 없음(2026-12-09 절은 N50, N51만 있음)",
+   "files": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+   ],
+   "plan": [
+    "쓰기 직전 파일 끝과 기존 결정 표 칸 순서를 다시 읽음",
+    "'## 2026-12-09 역할 작업 사용자 몫 3건' 절과 3행(IIS Express 기동 승인, SCP0104 두 행 재판정, @Autowired 6파일 BE 반영)을 항목, 선택, 근거, 되돌리는 방법, 확인 상태 칸으로 추가함",
+    "python tools/Docs/doc_style.py 로 추가한 절의 위반 0을 확인함",
+    "summary 에 범위 밖 필요 1건을 적음: orch-roles.js:240-242 결과 판정, :272-276 syncPm 에 사용자 몫 남음 상태 없음"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:25:20",
+  "sec": 78,
+  "changed": [
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-24-16_roleRT20261209030613consultant27x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030637_consultant_28",
+  "role": "consultant",
+  "title": "역할 실패 작업 원인 분류 --causes 구현과 시험",
+  "text": "할 일: tools/Role/pm/role_tasks_scan.js 에 --causes 옵션을 추가함. 파일이 커지면 tools/Role/pm/fail_cause.js 로 분리하고 scan 에서 불러 씀. 출력 causes:[{cause:skill-write-denied|outside-scope|user-step|other, ids, roles, draft:[초안 경로], target:역할키|vmo|user}]. 판정 근거: fail 작업의 result 와 log 문구(쓰기 권한 거부, 범위 밖, 승인, DB MODE, 미측정), changed 중 .claude/skills 경로, 대상 파일이 orch-roles.js ROLES 의 어느 write 에도 없음, caps.json 에 topic 이 없는 self-cap fail. 판정 순서는 skill-write-denied → outside-scope → user-step → other 로 고정하고 1건은 1원인에만 넣음. 기존 sameCause(:53)와 출력 키는 그대로 둠. 쓰기 범위: tools/Role/pm/, tools/Role/pm/skills/role-pm-fail-cause/SKILL.md. 근거 파일: tools/Role/pm/role_tasks_scan.js:53, tools/VibeManager/orch-roles.js:18-35 ROLES write 와 :69 덮어쓰기, .vibe/orch/roles/*/tasks.json, .vibe/orch/roles/security/caps.json, .vibe/orch/roles/consultant/caps.json. 시험: tools/Role/pm/fail_cause.test.js 를 만들어 임시 폴더에 4종 표본 tasks.json, caps.json 을 쓰고 원인 4종이 각각 분류되는지 확인함. 실저장소에서 node tools/Role/pm/role_tasks_scan.js --causes 를 실행함. DB 는 읽지 않음. 끝난 기준: 표본 시험 통과, 실저장소 skill-write-denied 10건, outside-scope 3건, user-step 3건 일치, 종료 코드 0. 건수가 다르면 다른 작업 id 와 그 result 원문 앞부분을 결과에 적음. 결과 summary 에 쓰는 법(명령, 옵션, 출력 예)을 적고 SKILL.md 에 근거 파일 경로와 확인한 사실만 정리함. ROLES write 에 tools/Role/pm/ 이 없는 점은 '범위 밖 필요'로 적음.\n\n[PM RT20261209_030232_pm_7 나눔 1/1] [기능] 역할 실패 작업 원인 분류와 다시 나눌 곳 제안",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_7#0",
+  "status": "fail",
+  "at": "2026-12-09 03:06:37",
+  "files": [
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/fail_cause.js",
+   "tools/Role/pm/fail_cause.test.js",
+   "tools/Role/pm/skills/role-pm-fail-cause/SKILL.md"
+  ],
+  "log": [
+   "2026-12-09 03:06:54 분류 small: tools/Role/pm 아래 4개 파일, 단계 1개(fail_cause.js 분리, scan --causes 연결, 표본 시험, SKILL.md), 화면, DB 적용, 플랜 불필요",
+   "2026-12-09 03:14:43 실패 · 범위 밖 수정 C:/Users/LG/AppData/Local/Temp/dump_fails.js, C:/Users/LG/AppData/Local/Temp/dump_fails2.js, C:/Users/LG/AppData/Local/Temp/sum_causes.js"
+  ],
+  "parent": "RT20261209_030232_pm_7",
+  "startAt": "2026-12-09 03:06:37",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:14:43",
+  "cls": {
+   "size": "small",
+   "reason": "tools/Role/pm 아래 4개 파일, 단계 1개(fail_cause.js 분리, scan --causes 연결, 표본 시험, SKILL.md), 화면, DB 적용, 플랜 불필요",
+   "files": [
+    "tools/Role/pm/role_tasks_scan.js",
+    "tools/Role/pm/fail_cause.js",
+    "tools/Role/pm/fail_cause.test.js",
+    "tools/Role/pm/skills/role-pm-fail-cause/SKILL.md"
+   ],
+   "plan": [
+    "fail_cause.js 작성: fail 작업의 result, log 문구와 changed 경로, ROLES write, caps.json topic 으로 skill-write-denied → outside-scope → user-step → other 순서 판정, 1건 1원인",
+    "role_tasks_scan.js parseArgs 에 --causes 추가, 켜면 출력에 causes 키 추가(sameCause 와 기존 키 유지)",
+    "fail_cause.test.js: 임시 폴더에 4종 표본 tasks.json, caps.json 작성 후 원인 4종 분류 확인",
+    "실저장소 node tools/Role/pm/role_tasks_scan.js --causes 실행, 10/3/3 건수와 종료 코드 0 확인, 다르면 작업 id 와 result 앞부분 기록",
+    "SKILL.md 에 근거 파일 경로와 확인한 사실 정리, ROLES write 에 tools/Role/pm/ 없음을 범위 밖 필요로 기록"
+   ],
+   "need_skills": [
+    "orch-roles.js 쓰기 범위 판정 함수(roleOf, write 덮어쓰기) 재사용 방법"
+   ]
+  },
+  "endAt": "2026-12-09 03:14:43",
+  "sec": 485,
+  "result": "role_tasks_scan.js --causes 와 fail_cause.js 구현, 시험 9건+12건 통과, 실저장소 실행 종료 코드 0, skill-write-denied 10, user-step 3 일치. outside-scope 는 4건으로 기대값 3건과 다름. 추가 1건은 RT20261209_030245_consultant_9(result: 'workbench.js:4901 주석 뒤 const cwd 선언 결함 확인 ... 쓰기 범위 밖이라 수정하지 않고 VM 소스 담당 역할로 넘김')이고 03:03:41 실패라 PM 나눔 03:02:32 뒤에 생김. 쓰는 법: node tools/Role/pm/role_tasks_scan.js [루트] --causes → 출력에 causes[{cause,ids,roles,draft,target,count}], causeCount, causeItems[{id,role,cause,target,why}] 추가, 기존 키 유지. 예: causeCount {skill-write-denied:10, outside-scope:4, user-step:3, other:1}. 범위 밖 필요: orch-roles.js ROLES wr",
+  "changed": [
+   "C:/Users/LG/AppData/Local/Temp/dump_fails.js",
+   "C:/Users/LG/AppData/Local/Temp/dump_fails2.js",
+   "tools/Role/pm/fail_cause.js",
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/fail_cause.test.js",
+   "C:/Users/LG/AppData/Local/Temp/sum_causes.js",
+   "tools/Role/pm/skills/role-pm-fail-cause/SKILL.md",
+   "tools/Role/pm/skills/role-pm-role-task-scan/SKILL.md",
+   ".claude/skills/role-pm-fail-cause/SKILL.md",
+   ".claude/skills/role-pm-role-task-scan/SKILL.md"
+  ],
+  "outside": [
+   "C:/Users/LG/AppData/Local/Temp/dump_fails.js",
+   "C:/Users/LG/AppData/Local/Temp/dump_fails2.js",
+   "C:/Users/LG/AppData/Local/Temp/sum_causes.js"
+  ],
+  "logFile": ".vibe\\logs\\2026-12-09T03-06-55_roleRT20261209030637consultant28x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030659_consultant_29",
+  "role": "consultant",
+  "title": "[기능] PM 다시 나누기 기준 스킬 role-pm-resplit 작성과 시험",
+  "text": "할 일: tools/Role/pm/skills/role-pm-resplit/SKILL.md 를 씀. 머리에 name: role-pm-resplit 와 description 을 적음. 본문 항목은 다음과 같음. (1) 역할 8개 쓰기 범위 표. 근거 tools/VibeManager/orch-roles.js:16-36 ROLES 의 write 값(consultant Doc/VMO_ROLES/, Doc/ · pm Doc/VMO_ROLES/pm/ · dba _apply_corporate/, Doc/_analysis/, Doc/PERF_점검/, Doc/VMO_ROLES/dba/ · dbeng _apply_corporate/, Doc/_batch/, Doc/VMO_ROLES/dbeng/ · security Doc/VMO_ROLES/security/ · solution nscm-fe/packages/foundation/, nscm-fe/packages/shared/, nscm-be/, Doc/VMO_ROLES/solution/ · fe nscm-fe/features/, nscm-fe/apps/web/, Doc/VMO_ROLES/fe/ · 4gl GSCM/_asis_local/, GSCM/tools/AsisLocal/, GSCM/_build_logs/, Doc/VMO_ROLES/4gl/). (2) 어느 역할에도 없는 경로(tools/VibeManager/, tools/DbConn/, .claude/settings*, .claude/hooks/)는 VMO 개선안 또는 사용자 승인으로 넘김. (3) 범위 안으로 치는 경로는 .vibe/, .claude/skills/role-<역할>-, tools/Role/<역할>/ 이고 PM 이 나눈 작업(from=pm, parent 있음)은 pm 자리도 허용됨(:237-238). (4) 스킬 게시 규칙(publishSkills :190-200): tools/Role/<역할>/skills/role-<역할>-<주제>/ 안에 SKILL.md 가 있을 때만 .claude/skills/ 로 복사하고 내용이 같은 파일은 건너뜀. 역할 실행은 .claude/ 에 직접 쓰지 않음. (5) 끝, 실패 판정: res.ok 이고 out.done 이 false 가 아니면 done, 그 밖은 fail(:240-242). PM 은 나눈 작업이 모두 done 이면 done, 남은 작업 없이 fail, stop, hold, lost 가 섞이면 fail(syncPm :272-277). (6) caps.json 기록 조건: ok 이고 from=self-cap 이며 ref 가 cap: 으로 시작할 때만 capAdd(:243). 근거 파일 경로는 저장소에서 확인한 것만 적음. 같은 폴더에 시험 파일 resplit_check.test.js 를 만들어 돌림. 내용: 적힌 파일:라인을 열어 값 일치 확인, 이번 점검 16건(.vibe/orch/roles/pm/tasks.json RT20261209_030232_pm_4 스킬 파일 쓰기 거부 10건, pm_5 쓰기 범위 밖 3건, pm_6 사용자 조치 남음 3건, 근거 .vibe/orch/roles/pm/scan.json)을 스킬 규칙대로 넘길 곳에 배정해 각 작업 findings 의 배정과 비교. DB 는 쓰지 않음. 끝난 기준: SKILL.md 에 name, description 있음 / 근거 경로 전부 실제 있음 / 줄 번호와 값이 orch-roles.js 원문과 일치 / 16건 배정이 findings 와 16/16 일치 / 시험 통과 건수를 결과 summary 에 적고 쓰는 법(실행 명령)도 적음 / 범위 밖 수정 0건\n\n[PM RT20261209_030232_pm_8 나눔 1/1] [기능] PM 다시 나누기 기준 스킬",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_8#0",
+  "status": "done",
+  "at": "2026-12-09 03:06:59",
+  "files": [
+   "tools/Role/pm/skills/role-pm-resplit/SKILL.md",
+   "tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js"
+  ],
+  "log": [
+   "2026-12-09 03:07:17 분류 small: 새 파일 2개(SKILL.md, resplit_check.test.js)를 tools/Role/pm/skills/role-pm-resplit/ 에 한 번에 쓰고 시험 1회로 끝남. 화면, DB, 단계 나눔 없음. 작업 출처가 PM 나눔(from=pm, parent=RT20261209_030232_pm_8)이라 orch-roles.js:237 기준 pm 자리도 쓰기 범위 안임",
+   "2026-12-09 03:09:56 완료"
+  ],
+  "parent": "RT20261209_030232_pm_8",
+  "startAt": "2026-12-09 03:06:59",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:09:56",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 2개(SKILL.md, resplit_check.test.js)를 tools/Role/pm/skills/role-pm-resplit/ 에 한 번에 쓰고 시험 1회로 끝남. 화면, DB, 단계 나눔 없음. 작업 출처가 PM 나눔(from=pm, parent=RT20261209_030232_pm_8)이라 orch-roles.js:237 기준 pm 자리도 쓰기 범위 안임",
+   "files": [
+    "tools/Role/pm/skills/role-pm-resplit/SKILL.md",
+    "tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js"
+   ],
+   "plan": [
+    "orch-roles.js 16-36 ROLES write 값, 187-200 publishSkills, 235-245 끝 판정과 capAdd, 270-280 syncPm 원문을 Read 해 줄 번호 확정. 요청서는 publishSkills 를 :190-200 으로 적었고 Grep 으로 확인한 함수 시작 줄은 191임",
+    "SKILL.md 작성: name, description, 항목 (1)~(6), 확인한 근거 경로만 적음",
+    "resplit_check.test.js 작성: orch-roles.js 줄 값 대조, .vibe/orch/roles/pm/scan.json 과 tasks.json 의 RT20261209_030232_pm_4(10건), pm_5(3건), pm_6(3건) findings 를 넘길 곳에 배정해 16/16 비교",
+    "node tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js 실행, 통과 건수와 실행 명령을 summary 에 적음"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:09:56",
+  "sec": 177,
+  "result": "tools/Role/pm/skills/role-pm-resplit/SKILL.md, resplit_check.test.js 작성. 시험 PASS 113/113, 16건 배정 16/16 일치. 쓰는 법: node tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js (끝 줄 PASS n/n)",
+  "changed": [
+   "tools/Role/pm/skills/role-pm-resplit/SKILL.md",
+   "tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js",
+   ".claude/skills/role-pm-resplit/resplit_check.test.js",
+   ".claude/skills/role-pm-resplit/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-07-18_roleRT20261209030659consultant29x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070239_consultant_38",
+  "role": "consultant",
+  "title": "같은 원인 개선안이 바뀐 파일 0개로 반영 처리되고 변경 기록 되돌리기 줄이 빔",
+  "text": "문제: 20261209053332_SELF 가 05:55:59 에 tools/packs/domain/mes/entities.csv 를 고침(cl_records.jsonl:1204 files 3개). 같은 원인(MES S 등급 고아 엔터티 PROCESS)인 20261209012340_SELF(06:04:32, events.jsonl:30261)와 20261209013439_SELF(06:08:43, events.jsonl:30275)가 그 뒤 반영 실행되어 둘 다 status applied, cl_records.jsonl:1205 files [] 로 남음. CHANGELOG.md:52, :53, :55 와 :39, :40, :42 는 '파일 없음', '바꾸지 않은 대상 2개', '되돌리기: ... 또는 (설치 폴더는 같은 태그).' 임. 원인: orch-improve.js:1011 이 사본과 같은 대상을 빼고, :1013 backs 가 빈 배열이 되며, :1030 이 빈 목록을 그대로 씀. 바뀐 대상이 0개인 반영을 applied 로 두는 분기가 없음. 고칠 방향: changelogSelf 에서 kept 가 0개이면 '이미 반영됨' 상태로 기록하고, 같은 대상을 마지막으로 고친 개선안 id 를 cl_records 의 dupOf 에 적음. 되돌리기 줄은 backs 가 0개이면 '되돌릴 변경 없음'으로 씀. 반영 대기 줄에 세우기 전에 대상 파일의 최근 반영 기록을 대조해 같은 원인 안은 반영 실행 없이 닫음. 끝난 기준: 같은 입력(대상 파일이 이미 같은 내용)으로 시험했을 때 CHANGELOG 에 '또는 (설치 폴더' 문구 0건, cl_records 에 files [] 이면서 dupOf 없는 applied 0건, 시험 파일 test/t_changelog_noop.js 통과.\n\n[스스로 점검 consultant · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:consultant:flow:orch-improve:noop-apply-dup",
+  "status": "fail",
+  "at": "2026-12-09 07:02:39",
+  "files": [
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_changelog_noop.js",
+   "tools/VibeManager/orch-history.js",
+   "tools/VibeManager/orch-batch.js"
+  ],
+  "log": [
+   "2026-12-09 07:03:03 분류 small: orch-improve.js 한 파일(변경 기록 함수, 반영 실행 입구 대조)과 시험 파일 1개, 기록 읽는 쪽 확인 1곳으로 한 번에 끝남. 화면, DB, 플랜 없음",
+   "2026-12-09 07:09:02 실패 · 범위 밖 수정 C:/Users/LG/AppData/Local/Temp/vm_noop/orch-improve.js"
+  ],
+  "startAt": "2026-12-09 07:02:40",
+  "worker": 1,
+  "updatedAt": "2026-12-09 07:09:02",
+  "cls": {
+   "size": "small",
+   "reason": "orch-improve.js 한 파일(변경 기록 함수, 반영 실행 입구 대조)과 시험 파일 1개, 기록 읽는 쪽 확인 1곳으로 한 번에 끝남. 화면, DB, 플랜 없음",
+   "files": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_changelog_noop.js",
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/orch-batch.js"
+   ],
+   "plan": [
+    "orch-improve.js 변경 기록 함수: 바뀐 대상(kept) 0개이면 cl_records 에 noop 표시와 dupOf(같은 대상을 마지막으로 고친 안 id)를 기록함. 상태값은 applied 유지",
+    "되돌리기 줄: 사본 목록(backs) 0개이면 '되돌릴 변경 없음'으로 씀",
+    "반영 실행 입구(대기 줄 세우는 곳은 orch-batch.js 미확인): 대상 파일의 최근 cl_records 반영 기록과 같은 원인이면 실행 없이 닫고 dupOf 기록",
+    "orch-history.js:160 이 noop, dupOf 값을 읽는지 확인함",
+    "t_changelog_noop.js 작성: 대상 파일이 이미 같은 내용인 입력으로 CHANGELOG 의 '또는 (설치 폴더' 0건, files [] 이면서 dupOf 없는 applied 0건 확인. 기존 t_orch_improve.js 도 다시 돌림"
+   ],
+   "need_skills": [
+    "cl_records.jsonl 칸 정의와 이 칸을 읽는 곳 목록(orch-history.js 등). 정리된 문서 없음"
+   ]
+  },
+  "endAt": "2026-12-09 07:09:02",
+  "sec": 383,
+  "result": "orch-improve.js changelogSelf 에 바뀐 대상 0개 기록(noop, dupOf, '이미 반영됨' 줄)과 '되돌릴 변경 없음' 되돌리기 줄을 넣는 패치와 시험을 만듦. 패치 사본에서 t_changelog_noop.js 15건, t_orch_improve.js 99건 ALL PASS. orch-improve.js 와 test/ 는 범위 밖이라 반영 필요. 대기 줄 입구 같은 원인 닫기는 판정 기준이 정해지지 않아 남음",
+  "changed": [
+   "tools/Role/consultant/t_changelog_noop.js",
+   "C:/Users/LG/AppData/Local/Temp/vm_noop/orch-improve.js",
+   "Doc/VMO_ROLES/consultant/CHANGELOG_NOOP_FIX_20261209.md"
+  ],
+  "outside": [
+   "C:/Users/LG/AppData/Local/Temp/vm_noop/orch-improve.js"
+  ],
+  "logFile": ".vibe\\logs\\2026-12-09T07-03-03_roleRT20261209070239consultant38x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070239_consultant_39",
+  "role": "consultant",
+  "title": "12-02 컨설팅 로드맵 '나중' 행(404 화면 본문 대기 건너뜀)이 개선안으로 이어지지 않음",
+  "text": "문제: .vibe/orch/consult/last.md:30 로드맵 '나중' 행은 404 를 찾으면 openScreen 본문 대기를 건너뛰는 일임. tools/E2E/lib/nscm.ts:368 에서 notFound 를 확인한 뒤에도 373~376줄 본문 대기(최대 30초)와 382~387줄 주소 재확인(최대 8초)을 그대로 실행함. 같은 보고서의 개선안 5건은 applied 4건, superseded 1건으로 끝났고, proposals 에서 '본문 대기', 'open.body' 검색 결과 0건, open_proposals.md 에서 nscm.ts 검색 결과 0건임. 고칠 방향: notFound 가 true 이면 open.body 대기와 Home 재확인을 건너뛰고 바로 돌려줌. E2E 공용 함수라 404 화면만 분기함. 끝난 기준: 404 화면 openScreen 1회 소요의 tp 기록 open.body 값이 반영 전보다 줄어듦(반영 전 값 미측정, tp 기록으로 측정), 정상 화면 openScreen 결과(authorized, notFound) 변화 0건.\n\n[스스로 점검 consultant · 위험도 low]",
+  "from": "self",
+  "ref": "scan:consultant:consult:20261202_141411:nscm-404-body-wait",
+  "status": "fail",
+  "at": "2026-12-09 07:02:39",
+  "files": [
+   "tools/E2E/lib/nscm.ts"
+  ],
+  "log": [
+   "2026-12-09 07:02:56 분류 small: 고칠 파일은 tools/E2E/lib/nscm.ts 1개이고 openScreen 368~400줄 안에서 notFound=true 일 때 바로 돌려주는 분기 1곳만 넣으면 되며 DB 적용 순서, 화면 2개 이상, 플랜 수립이 필요 없음. 단 368줄 정규식 /404|Not Found|페이지를 찾을 수 없/ 이 정상 화면 본문의 '404' 글자에도 걸리면 정상 화면도 일찍 돌아가므로, 반영 전에 정상 화면에서 notFound 오탐 0건인지 확인 필요",
+   "2026-12-09 07:03:20 실패"
+  ],
+  "startAt": "2026-12-09 07:02:41",
+  "worker": 2,
+  "updatedAt": "2026-12-09 07:03:20",
+  "cls": {
+   "size": "small",
+   "reason": "고칠 파일은 tools/E2E/lib/nscm.ts 1개이고 openScreen 368~400줄 안에서 notFound=true 일 때 바로 돌려주는 분기 1곳만 넣으면 되며 DB 적용 순서, 화면 2개 이상, 플랜 수립이 필요 없음. 단 368줄 정규식 /404|Not Found|페이지를 찾을 수 없/ 이 정상 화면 본문의 '404' 글자에도 걸리면 정상 화면도 일찍 돌아가므로, 반영 전에 정상 화면에서 notFound 오탐 0건인지 확인 필요",
+   "files": [
+    "tools/E2E/lib/nscm.ts"
+   ],
+   "plan": [
+    "368~371줄 open.check 기록 뒤에 if (notFound) { this.tp('open.body', t0); return { authorized: !guest, notFound: true, beDown: false }; } 분기를 넣어 373~376줄 본문 대기(최대 30초)와 382~387줄 Home 재확인(최대 8초)을 건너뜀",
+    "tsc 컴파일 검사만 실행(구현 중 측정 금지 규칙)",
+    "반영 뒤 404 화면 openScreen 1회의 tp open.body 값과 정상 화면 openScreen 결과(authorized, notFound) 변화 0건을 측정(반영 전 값 미측정)"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 07:03:20",
+  "sec": 39,
+  "result": "tools/E2E/lib/nscm.ts 가 컨설턴트 쓰기 범위 밖이라 고치지 않음(범위 밖 필요). 368줄 notFound 뒤에도 373~387줄 대기(최대 30초+8초)가 실행되는 것을 원문으로 확인함, open_proposals.md 에 같은 안 0건.",
+  "changed": [],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-02-56_roleRT20261209070239consultant39x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070239_consultant_40",
+  "role": "consultant",
+  "title": "[기능] 반영했지만 바뀐 파일이 없는 기록과 먼저 고친 같은 원인 안 대조 도구",
+  "text": "만들 것: tools/Role/consultant/noop_apply.js 와 tools/Role/consultant/skills/role-consultant-noop-apply/SKILL.md. 입력: .vibe/orch/history/cl_records.jsonl, .vibe/orch/events.jsonl(selfcheck.autoapply), .vibe/orch/proposals/<id>.json targets, CHANGELOG.md. 출력: JSON 행마다 개선안 id, 반영 시각, files 건수, 같은 targets 를 앞서 고친 개선안 id, 시각 간격, CHANGELOG 되돌리기 줄이 비었는지. 시험: 오늘 기록으로 실행해 20261209012340_SELF, 20261209013439_SELF 2건이 20261209053332_SELF 짝으로 나오는지 확인하고, --selftest 표본 3건(빈 반영, 정상 반영, 되돌림) 통과. 끝난 기준: 손 대조 없이 1회 실행으로 이번 finding 과 같은 결과를 냄, node --check 통과.\n\n[Role 기능 구현 consultant · 주제 noop-apply] 쓰기 범위에 tools/Role/consultant/ 포함. 스킬은 tools/Role/consultant/skills/role-consultant-noop-apply/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-consultant-noop-apply/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:consultant:noop-apply",
+  "status": "done",
+  "at": "2026-12-09 07:02:39",
+  "files": [
+   "tools/Role/consultant/noop_apply.js",
+   "tools/Role/consultant/skills/role-consultant-noop-apply/SKILL.md",
+   "tools/Role/consultant/test_noop_apply.js"
+  ],
+  "log": [
+   "2026-12-09 07:03:35 분류 small: 새 파일 3개(도구, 스킬, 시험)만 만들고 기존 파일은 고치지 않으며 한 번에 끝나 단계 나눔이 필요 없음",
+   "2026-12-09 07:05:26 완료"
+  ],
+  "startAt": "2026-12-09 07:03:20",
+  "worker": 2,
+  "updatedAt": "2026-12-09 07:05:26",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 3개(도구, 스킬, 시험)만 만들고 기존 파일은 고치지 않으며 한 번에 끝나 단계 나눔이 필요 없음",
+   "files": [
+    "tools/Role/consultant/noop_apply.js",
+    "tools/Role/consultant/skills/role-consultant-noop-apply/SKILL.md",
+    "tools/Role/consultant/test_noop_apply.js"
+   ],
+   "plan": [
+    "consult_followup.js 틀을 따라 noop_apply.js 작성(cl_records.jsonl, events.jsonl selfcheck.autoapply 1546건, proposals/<id>.json targets, CHANGELOG.md 읽기 → 개선안 id, 반영 시각, files 건수, 같은 targets 를 앞서 고친 개선안 id, 시각 간격, 되돌리기 줄 빈칸 여부 JSON 행 출력)",
+    "--selftest 표본 3건(빈 반영, 정상 반영, 되돌림) 넣기",
+    "node --check 와 --selftest 실행",
+    "오늘 기록으로 실행해 20261209012340_SELF, 20261209013439_SELF 가 20261209053332_SELF 짝으로 나오는지 확인",
+    "SKILL.md 작성(name, description, 근거 파일 경로, 쓰는 법)"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 07:05:26",
+  "sec": 126,
+  "result": "noop_apply.js 작성. 바뀐 파일 0건 반영과 같은 대상 파일을 먼저 고친 안을 짝지음. 오늘 기록에서 20261209012340_SELF, 20261209013439_SELF 가 20261209053332_SELF 짝(8.56분, 12.74분, 되돌리기 줄 빈칸)으로 나옴. 시험 4건, selftest 3건, node --check 통과. 쓰는 법: node tools/Role/consultant/noop_apply.js --date YYYYMMDD [--all] [--out 파일] [--root 폴더], 자기 시험 --selftest, 시험 node tools/Role/consultant/test_noop_apply.js",
+  "changed": [
+   "tools/Role/consultant/noop_apply.js",
+   "tools/Role/consultant/test_noop_apply.js",
+   "tools/Role/consultant/skills/role-consultant-noop-apply/SKILL.md",
+   ".claude/skills/role-consultant-noop-apply/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-03-35_roleRT20261209070239consultant40x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070427_consultant_50",
+  "role": "consultant",
+  "title": "doc-drift 초안 삭제와 consultant_10 마감 근거 정리",
+  "text": "할 일: 1) Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md 를 tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md 와 대조하고 Doc 초안을 지움(근거 consultant_15, .vibe/orch/roles/consultant/tasks.json:362). 2) Glob Doc/VMO_ROLES/**/*SKILL* 남은 수와 tools/Role/*/skills/*/SKILL.md 수를 Doc/VMO_ROLES/consultant/ 결과 md 에 적음. 3) consultant_10(.vibe/orch/roles/consultant/tasks.json:245~301)이 dbeng_17, security_19, solution_20, consultant_15 로 끝났다는 연결과, BQ20261209_030406(.vibe/orch/batch_requests.json:502, sessions 0개) 취소 요청을 결과 JSON '범위 밖 필요'로 VMO 에 넘김. 끝난 기준: Doc/VMO_ROLES 아래 SKILL 초안 0개를 결과에 적음, 범위 밖 필요 항목에 consultant_10 상태 변경과 BQ20261209_030406 취소 2건이 있음\n\n[PM RT20261209_070241_pm_42 나눔 3/3] 스킬 초안 이동 BATCH JOB 요청이 이미 끝난 PM 하위 작업 3건과 같은 일임",
+  "from": "pm",
+  "ref": "RT20261209_070241_pm_42#2",
+  "status": "done",
+  "at": "2026-12-09 07:04:27",
+  "files": [
+   "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+   "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+   "Doc/VMO_ROLES/consultant/RT20261209_070427_consultant_50.md"
+  ],
+  "log": [
+   "2026-12-09 07:09:57 분류 small: Doc 초안 1개 삭제와 결과 md 1개 작성으로 한 번에 끝남, 범위 밖 2건은 결과 JSON 기록만 함",
+   "2026-12-09 07:10:45 완료"
+  ],
+  "parent": "RT20261209_070241_pm_42",
+  "after": [
+   "RT20261209_070427_security_48",
+   "RT20261209_070427_solution_49"
+  ],
+  "result": "doc-drift Doc 초안을 게시본과 대조한 뒤 지웠고 Doc/VMO_ROLES 아래 SKILL 0개, tools/Role 아래 SKILL.md 23개를 결과 md 에 적음. consultant_10 상태 변경과 BQ20261209_030406 취소를 범위 밖 필요로 넘김",
+  "updatedAt": "2026-12-09 07:10:45",
+  "startAt": "2026-12-09 07:09:40",
+  "worker": 1,
+  "cls": {
+   "size": "small",
+   "reason": "Doc 초안 1개 삭제와 결과 md 1개 작성으로 한 번에 끝남, 범위 밖 2건은 결과 JSON 기록만 함",
+   "files": [
+    "Doc/VMO_ROLES/consultant/SKILL_role-consultant-doc-drift.md",
+    "tools/Role/consultant/skills/role-consultant-doc-drift/SKILL.md",
+    "Doc/VMO_ROLES/consultant/RT20261209_070427_consultant_50.md"
+   ],
+   "plan": [
+    "초안과 게시본을 대조함",
+    "초안을 지움",
+    "Glob으로 Doc/VMO_ROLES 아래 SKILL 0개, tools/Role 아래 SKILL.md 23개를 결과 md에 적음",
+    "결과 JSON 범위 밖 필요에 consultant_10 상태 변경(dbeng_17, security_19, solution_20, consultant_15 연결)과 BQ20261209_030406 취소를 적음"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 07:10:45",
+  "sec": 65,
+  "changed": [
+   "Doc/VMO_ROLES/consultant/RT20261209_070427_consultant_50.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-09-57_roleRT20261209070427consultant50x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_070436_consultant_51",
+  "role": "consultant",
+  "title": "pm_7, pm_5 다시 판정: 건수 기준을 나눈 시각 기준으로 바꾸고 N51 연결",
+  "text": "근거: .vibe/orch/roles/consultant/tasks.json:574,577,615(consultant_28 결과 skill-write-denied 10, outside-scope 4, user-step 3, other 1. 추가 1건 RT20261209_030245_consultant_9 는 03:03:41 에 실패해 PM 나눔 03:02:32 뒤에 생김), :476,479,493(consultant_23 은 fixlist.csv:24 몫을 결정 N51 로 넘김), .vibe/orch/roles/pm/tasks.json:60,73(pm_5),110,122(pm_7, from self-cap, ref cap:pm:fail-cause), tools/VibeManager/orch-roles.js:240-242(out.done false 이면 fail), :274-278(syncPm 은 status split 만 판정, done 이고 self-cap 이면 capAdd pm), Doc/verify/_TWO_SCREENS_DECISIONS.md:695-699(N51, 확인 상태와 연결 작업 id 없음), Doc/verify/SCP0007/fixlist.csv:24(비고에 golden.py 넘김 내용이 이미 있음). 할 일 1: tools/Role/pm/fail_cause.js 와 role_tasks_scan.js --causes 에 --asof '<YYYY-MM-DD HH:MM:SS>' 옵션을 추가함. 켜면 endAt 이 그 시각 이하인 fail 작업만 세고, 그 뒤에 생긴 fail 작업은 출력 키 after 에 id, 원인으로 따로 적음. 기존 출력 키는 그대로 둠. fail_cause.test.js 에 asof 표본 시험을 추가하고 전체 시험을 통과시킴. 실저장소에서 node tools/Role/pm/role_tasks_scan.js --causes --asof '2026-12-09 03:02:32' 를 실행해 skill-write-denied 10, outside-scope 3, user-step 3 과 after 의 consultant_9 를 확인함. 값이 다르면 다시 고치지 않고 다른 id 와 그 result 원문 앞부분을 결과에 적음. tools/Role/pm/skills/role-pm-fail-cause/SKILL.md 에 --asof 쓰는 법을 적음. tools/Role/pm/skills/role-pm-resplit/SKILL.md 5절에 두 기준을 적음. 건수 기준은 나눈 시각 기준(--asof)으로 둠. 바꿀 값이 저장소에 없어 채울 수 없는 기준은 결정 목록에 사용자 몫으로 나눔. 그 뒤 node tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js 가 PASS 인지 확인함. 할 일 2: Doc/verify/_TWO_SCREENS_DECISIONS.md N51 절을 쓰기 직전에 다시 읽고 두 줄을 추가함. '- 확인 상태: 사용자 회신 대기' 와 '- 연결 작업: RT20261209_030232_pm_5, RT20261209_030500_consultant_23(fixlist.csv:24 몫)'. python tools/Docs/doc_style.py 로 N51 절 위반 0을 확인함. 할 일 3: .vibe/orch/roles/consultant/tasks.json 과 .vibe/orch/roles/pm/tasks.json 을 고치기 직전에 다시 읽음. 그 사이 VM 이 같은 항목을 바꿨으면 그 값을 기준으로 해당 키만 고침. consultant_28 은 status done 으로 바꾸고 result 끝에 '나눈 시각 03:02:32 기준 10/3/3 일치, 이후 consultant_9 는 after 로 분리(RT20261209_070241_pm_41 다시 판정)' 를 붙임. consultant_23 은 status done 으로 바꾸고 result 끝에 'fixlist.csv:24 몫은 결정 N51 사용자 회신 대기로 넘김(RT20261209_070241_pm_41)' 을 붙임. pm_7, pm_5 는 status 를 split 으로 바꾸고 endAt 을 지워 syncPm 이 다시 판정하게 함. 바꾼 뒤 VM 이 판정하면 다시 읽어 pm_7 done, pm_5 done, .vibe/orch/roles/pm/caps.json 의 topic fail-cause 1건을 확인함. VM 이 판정하지 않았으면 미확인으로 적음. 범위 밖 필요 1건을 결과 followups 에 적음. 대상은 tools/VibeManager/orch-roles.js:274 이고, fail 로 끝난 PM 작업을 하위 작업 상태가 바뀐 뒤 다시 판정하는 경로가 없음. open_proposals.md 에 원인과 대상이 같은 안이 있으면 dupOf 에 그 id 를 적음. .claude/ 는 쓰지 않음. 끝난 기준: fail_cause 시험 통과와 실저장소 --asof 결과 10/3/3 일치, resplit_check.test.js PASS, N51 에 확인 상태와 연결 작업 id 가 있고 doc_style 위반 0, pm_7 done, pm_5 done, .vibe/orch/roles/pm/caps.json 에 fail-cause 1건\n\n[PM RT20261209_070241_pm_41 나눔 1/1] PM 이 나눌 때 정한 끝난 기준을 채울 수 없어 하위 작업 2건과 PM 작업 2건이 실패로 남음",
+  "from": "pm",
+  "ref": "RT20261209_070241_pm_41#0",
+  "status": "batch",
+  "at": "2026-12-09 07:04:36",
+  "files": [
+   "tools/Role/pm/fail_cause.js",
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/fail_cause.test.js",
+   "tools/Role/pm/skills/role-pm-fail-cause/SKILL.md",
+   "tools/Role/pm/skills/role-pm-resplit/SKILL.md",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   ".vibe/orch/roles/consultant/tasks.json",
+   ".vibe/orch/roles/pm/tasks.json"
+  ],
+  "log": [
+   "2026-12-09 07:04:52 분류 batch: 고칠 파일 8개(5개 초과), 단계 3개(도구 --asof 추가와 시험, N51 결정 보강, tasks.json 다시 판정 뒤 VM 판정 확인)",
+   "2026-12-09 07:04:52 BATCH JOB 요청 BQ20261209_070452"
+  ],
+  "parent": "RT20261209_070241_pm_41",
+  "startAt": "2026-12-09 07:04:36",
+  "worker": 3,
+  "updatedAt": "2026-12-09 07:04:52",
+  "cls": {
+   "size": "batch",
+   "reason": "고칠 파일 8개(5개 초과), 단계 3개(도구 --asof 추가와 시험, N51 결정 보강, tasks.json 다시 판정 뒤 VM 판정 확인)",
+   "files": [
+    "tools/Role/pm/fail_cause.js",
+    "tools/Role/pm/role_tasks_scan.js",
+    "tools/Role/pm/fail_cause.test.js",
+    "tools/Role/pm/skills/role-pm-fail-cause/SKILL.md",
+    "tools/Role/pm/skills/role-pm-resplit/SKILL.md",
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+    ".vibe/orch/roles/consultant/tasks.json",
+    ".vibe/orch/roles/pm/tasks.json"
+   ],
+   "plan": [
+    "1. fail_cause.js, role_tasks_scan.js --causes 에 --asof 옵션 추가(endAt 이하 fail 만 셈, 그 뒤 fail 은 after 키), fail_cause.test.js 에 asof 표본 시험 추가 후 전체 시험 통과 확인",
+    "2. 실저장소에서 role_tasks_scan.js --causes --asof '2026-12-09 03:02:32' 실행, skill-write-denied 10, outside-scope 3, user-step 3 과 after 의 consultant_9 확인(다르면 다른 id 와 result 앞부분 기록)",
+    "3. role-pm-fail-cause SKILL.md 에 --asof 사용법, role-pm-resplit SKILL.md 5절에 두 기준(건수 기준 = 나눈 시각 기준) 기록, 채울 수 없는 기준은 결정 목록 사용자 몫으로 분리, resplit_check.test.js PASS 확인",
+    "4. _TWO_SCREENS_DECISIONS.md N51 절 다시 읽고 확인 상태, 연결 작업 2줄 추가, doc_style.py 로 N51 위반 0 확인",
+    "5. consultant/tasks.json(consultant_28, consultant_23 done 과 result 덧붙임), pm/tasks.json(pm_7, pm_5 status split, endAt 삭제)을 고치기 직전 다시 읽고 해당 키만 수정",
+    "6. VM 판정 뒤 pm_7 done, pm_5 done, pm/caps.json topic fail-cause 1건 확인(판정 없으면 미확인)",
+    "7. followups 에 orch-roles.js:274 fail 로 끝난 PM 작업을 다시 판정하는 경로 없음 기록, open_proposals.md 대조해 dupOf 기록"
+   ],
+   "need_skills": []
+  },
+  "batchId": "BQ20261209_070452",
+  "result": "BATCH JOB 요청 BQ20261209_070452"
+ },
+ {
+  "id": "RT20261209_070519_consultant_52",
+  "role": "consultant",
+  "title": "role_tasks_scan.js --overlap 옵션 추가와 표본, 실저장소 시험",
+  "text": "할 일: 1) tools/Role/pm/role_tasks_scan.js parseArgs(:21)에 --overlap 추가하고 scan(:40) 뒤에서 overlap 계산. 대상 = status wait, wait-file, batch 작업. 대상 files = t.files(없으면 t.cls.files). 비교 = 모든 역할의 done 작업 changed 경로. 경로는 \\ → / 로 맞추고 앞의 ./ 를 떼어 비교. 출력 overlap:[{id,role,status,batchId,files,coveredBy:[{id,role,changed(겹친 경로만)}],coverPct(겹친 대상 files 고유 수 / 대상 files 수 * 100, 정수)}], 겹침 0건 작업은 넣지 않음. .vibe/orch/batch_requests.json 을 읽어 batchId 가 있는 작업의 batch 요청 존재를 표시하고, 파일이 없거나 형식이 틀려도 종료 코드 0 유지. 기존 출력 키(roles, fail, hold, stale, sameCause, split, causes)는 바꾸지 않음. module.exports 에 overlap 함수 추가. 2) tools/Role/pm/role_tasks_scan.test.js 에 표본 추가: batch 1건(files 4개, batchId 있음) + done 2건(changed 를 합치면 그중 3개, 1건은 \\ 경로) → coverPct 75, coveredBy 2건 확인, --overlap 없으면 overlap 키 없음 확인. 3) 실저장소 실행: node tools/Role/pm/role_tasks_scan.js . --overlap. RT20261209_030245_consultant_10 행 1개와 coveredBy 에 dbeng_17, security_19, solution_20, consultant_15 가 있는지 확인. dbeng_17 changed 는 .claude/skills 경로 2개 + tools/Role 1개라 겹침 1개로 나옴(.vibe/orch/roles/dbeng/tasks.json:422~426). 4개 중 빠진 것이 있으면 원인(changed 에 tools/Role 경로 없음, .claude/skills 경로만 있음)을 결과에 적고, .claude/skills/role-X 와 tools/Role/<역할>/skills/role-X 를 같은 것으로 맞출지 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md 에 권장안으로 적음. 4) tools/Role/pm/skills/role-pm-overlap/SKILL.md 작성(머리 name role-pm-overlap, description, 실행 명령, 출력 키, 근거 파일 경로만). 근거 파일: tools/Role/pm/role_tasks_scan.js:21,40,81 / tools/Role/pm/role_tasks_scan.test.js:13~15 / .vibe/orch/roles/consultant/tasks.json:245~301 / .vibe/orch/roles/dbeng/tasks.json:379~428 / .vibe/orch/batch_requests.json. 끝난 기준: node tools/Role/pm/role_tasks_scan.test.js 통과(기존 시험 포함), 실저장소 --overlap 실행 종료 코드 0, consultant_10 overlap 1행, 결과 summary 에 쓰는 법(명령, 출력 키) 적음\n\n[PM RT20261209_070241_pm_43 나눔 1/1] [기능] 대기, batch 작업과 이미 끝난 작업의 대상 파일 겹침 찾기",
+  "from": "pm",
+  "ref": "RT20261209_070241_pm_43#0",
+  "status": "done",
+  "at": "2026-12-09 07:05:19",
+  "files": [
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/role_tasks_scan.test.js",
+   "tools/Role/pm/skills/role-pm-overlap/SKILL.md",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "log": [
+   "2026-12-09 07:05:35 분류 small: 고칠 파일 4개(스크립트 1, 시험 1, 스킬 1, 결정 목록 1건 조건부), 화면, DB 없음, 한 번에 끝남",
+   "2026-12-09 07:08:08 완료 · 범위 밖 수정 C:/Users/LG/AppData/Local/Temp/rt52/insp.js"
+  ],
+  "parent": "RT20261209_070241_pm_43",
+  "startAt": "2026-12-09 07:05:20",
+  "worker": 3,
+  "updatedAt": "2026-12-09 07:08:08",
+  "cls": {
+   "size": "small",
+   "reason": "고칠 파일 4개(스크립트 1, 시험 1, 스킬 1, 결정 목록 1건 조건부), 화면, DB 없음, 한 번에 끝남",
+   "files": [
+    "tools/Role/pm/role_tasks_scan.js",
+    "tools/Role/pm/role_tasks_scan.test.js",
+    "tools/Role/pm/skills/role-pm-overlap/SKILL.md",
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+   ],
+   "plan": [
+    "role_tasks_scan.js parseArgs(:21)에 --overlap 추가, overlap 함수 작성(대상 wait, wait-file, batch 작업과 done changed 경로 비교, 경로 \\ → / 와 ./ 제거, coverPct 정수, batch_requests.json 읽기 실패해도 종료 코드 0), scan(:40) 뒤에서 호출, exports(:81)에 overlap 추가",
+    "role_tasks_scan.test.js 에 batch 1건과 done 2건 표본 추가, coverPct 75, coveredBy 2건, 옵션 없을 때 overlap 키 없음 확인",
+    "node tools/Role/pm/role_tasks_scan.test.js 실행",
+    "node tools/Role/pm/role_tasks_scan.js . --overlap 실행, consultant_10 행 1개와 coveredBy 4건 확인, 빠진 작업이 있으면 원인을 적고 결정 목록에 .claude/skills 경로 동일 처리 권장안 기록",
+    "role-pm-overlap SKILL.md 작성"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 07:08:08",
+  "sec": 169,
+  "result": "role_tasks_scan.js --overlap 추가(출력 overlap:[{id,role,status,batchId,batchRequest,files,coveredBy[{id,role,changed}],coverPct}], 명령 node tools/Role/pm/role_tasks_scan.js . --overlap), 시험 18건 통과, 실저장소 종료 코드 0, consultant_10 1행 coverPct 45, coveredBy consultant_15, dbeng_17, security_19, solution_33. solution_20 은 changed 가 .claude/skills 경로뿐이라 빠지고 경로 맞춤 권장안은 결정 목록 N55에 적음. tools/Role/pm 3파일은 컨설턴트 쓰기 범위 밖이지만 PM 나눔 pm_43 지정으로 고침",
+  "changed": [
+   "C:/Users/LG/AppData/Local/Temp/rt52/insp.js",
+   "tools/Role/pm/role_tasks_scan.js",
+   "tools/Role/pm/role_tasks_scan.test.js",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "tools/Role/pm/skills/role-pm-overlap/SKILL.md",
+   ".claude/skills/role-pm-overlap/SKILL.md"
+  ],
+  "outside": [
+   "C:/Users/LG/AppData/Local/Temp/rt52/insp.js"
+  ],
+  "logFile": ".vibe\\logs\\2026-12-09T07-05-35_roleRT20261209070519consultant52x_claude_orch.log"
+ }
+]

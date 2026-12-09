@@ -10,9 +10,9 @@
   {
     "name": "NSCM FE",
     "port": 5173,
-    "pid": 6584,
-    "logF": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T10-03-14_NSCM_FE.log",
-    "t0": 1796691794003,
+    "pid": 2884,
+    "logF": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T23-09-57_NSCM_FE.log",
+    "t0": 1796738997824,
     "ready": true
   }
 ]

@@ -1,0 +1,31 @@
+{
+  "id": "20261209072554_INC",
+  "at": "2026-12-09T07:25:54+09:00",
+  "ms": 1796768754262,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n_n_rn_all 사건도 afterresultkill 종료인지 확인",
+  "title": "20261209_072444_R7_ALL 사건도 afterResultKill 종료인지 확인",
+  "evidence": "같은 서명 R7|응답 중 종료, 조치 기록 0건",
+  "targets": [
+    ".vibe/orch/events.jsonl"
+  ],
+  "before_after": "확인 뒤 같으면 dupOf 20261205142606_INC 로 해결 처리",
+  "verify": "events.jsonl 해당 claude.end 의 hasResult, afterResultKill 값. 반영 전 미측정",
+  "rollback": "해당 없음(조회만)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_065333_R7_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

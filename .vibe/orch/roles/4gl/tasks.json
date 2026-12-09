@@ -1,0 +1,401 @@
+[
+ {
+  "id": "RT20261208_232102_4gl_23",
+  "role": "4gl",
+  "title": "DB 프로시저가 있는데 로컬 FoxQuery 보충 정의가 없는 호출 2건(DM0007, DMF0020)",
+  "text": "GSCM/_build_logs/foxquery_missing.csv:2 DM.DM0007_GET_SPREAD_TITLE(db_proc_in=LGCE_SCMDEV, 호출 DM0007_CustFcstMaster.cs:1703), :9 DM_H.DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL(db_proc_in=LGCE_SCMDEV, 호출 3곳 DMF0020_SalesFuturePrice.cs). 로컬 사본 GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml에 id=\"DM0007_GET_SPREAD_TITLE\" 0건, DM_H.foxml에 id=\"DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL\" 0건(DM.foxml:2278에만 있음, 호출 접두어 DM_H와 다름). tools/AsisLocal/gen_foxquery_supplement.py 가 db_proc_in 있는 행을 보충하는데 이 2건은 적용되지 않았음. SKIP 사유(호출부 파라미터 형태 여러 개, 개수 불일치)는 실행 기록이 없어 미확인. 고칠 방향: gen_foxquery_supplement.py 를 적용 없이 실행해 2건의 판정 줄을 확인하고, SKIP이면 _asis_local 사본 foxml에 수동 보충 정의를 넣음(원본 GSCM/04.WSL은 고치지 않음). 끝난 기준: audit_foxquery.py 재실행 뒤 foxquery_missing.csv에서 db_proc_in이 비지 않은 행 중 이 2건 0건, AS-IS 런처로 DM0007 조회와 DMF0020 저장 호출이 미정의 오류 없이 응답함\n\n[스스로 점검 4gl · 위험도 mid]",
+  "from": "self",
+  "ref": "scan:4gl:foxquery:supplement_missing:DM0007_GET_SPREAD_TITLE,DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL",
+  "status": "fail",
+  "at": "2026-12-08 23:21:02",
+  "files": [
+   "GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml",
+   "GSCM/_asis_local/04.WSL/FoxQuery/DM_H.foxml",
+   "GSCM/_build_logs/foxquery_missing.csv"
+  ],
+  "log": [
+   "2026-12-08 23:22:18 분류 small: 고칠 파일은 _asis_local 사본 DM.foxml과 DM_H.foxml 2개와 다시 만드는 foxquery_missing.csv 1개임. 미리보기, 보충, 점검 재실행을 한 번에 끝낼 수 있고 DB 적용 순서나 플랜이 없음. DM0007, DMF0020 화면 소스는 고치지 않고 런처 확인에만 씀",
+   "2026-12-08 23:27:27 실패"
+  ],
+  "startAt": "2026-12-08 23:21:30",
+  "worker": 1,
+  "updatedAt": "2026-12-08 23:27:27",
+  "cls": {
+   "size": "small",
+   "reason": "고칠 파일은 _asis_local 사본 DM.foxml과 DM_H.foxml 2개와 다시 만드는 foxquery_missing.csv 1개임. 미리보기, 보충, 점검 재실행을 한 번에 끝낼 수 있고 DB 적용 순서나 플랜이 없음. DM0007, DMF0020 화면 소스는 고치지 않고 런처 확인에만 씀",
+   "files": [
+    "GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml",
+    "GSCM/_asis_local/04.WSL/FoxQuery/DM_H.foxml",
+    "GSCM/_build_logs/foxquery_missing.csv"
+   ],
+   "plan": [
+    "python tools/AsisLocal/gen_foxquery_supplement.py 를 --apply 없이 실행해 2건의 판정 줄을 확인하고, 함께 출력되는 SP 파라미터 목록과 호출부 키 목록을 기록함",
+    "판정이 OK면 --apply 로 보충함. 다른 대상 행도 함께 쓰이므로 실행 전에 미리보기에서 다른 행의 OK 건수를 확인함",
+    "판정이 SKIP이면 DM0007_CustFcstMaster.cs:1703 과 DMF0020_SalesFuturePrice.cs 호출 3곳의 Parameters 키를 DB 프로시저 파라미터와 이름으로 맞춤. 맞으면 _asis_local 사본 DM.foxml 에 DM0007_GET_SPREAD_TITLE 을 손으로 넣음. DMF0020 은 DM.foxml:2278 정의를 기준으로 DM_H.foxml 에 손으로 넣음. 원본 GSCM/04.WSL 은 고치지 않음",
+    "python tools/AsisLocal/audit_foxquery.py 를 다시 돌려 foxquery_missing.csv 에서 db_proc_in 이 있는 행 중 이 2건이 0건인지 확인함",
+    "AS-IS 런처로 DM0007 조회와 DMF0020 저장을 실행해 정의 없음 오류가 없는지 확인함. DMF0020 저장은 개발 DB(LGCE_SCMDEV)에 쓰므로 시험 행으로 실행하고 원복함"
+   ],
+   "need_skills": [
+    "role-4gl-foxquery-supplement: FoxQuery foxml procedure 정의 형식(inputType, parameters dbType, direction), 호출 접두어(DM 과 DM_H)와 foxml 파일 매핑 규칙, gen_foxquery_supplement.py 와 audit_foxquery.py 실제 위치 tools/AsisLocal",
+    "AS-IS 런처로 화면 하나를 열어 조회, 저장을 실행하는 절차"
+   ]
+  },
+  "endAt": "2026-12-08 23:27:27",
+  "sec": 357,
+  "result": "DM0007_GET_SPREAD_TITLE(DM.foxml), DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL(DM_H.foxml)을 로컬 사본에 수동 보충함. audit 재실행 결과 db_proc_in 행 4→2건, 대상 2건 0건. 런처로 DM0007 조회, DMF0020 저장 확인은 IIS Express 기동 승인을 받지 못해 미측정",
+  "changed": [
+   "GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml",
+   "GSCM/_asis_local/04.WSL/FoxQuery/DM_H.foxml",
+   ".claude/skills/role-4gl-foxquery-supplement/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-22-18_roleRT202612082321024gl23x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_232102_4gl_24",
+  "role": "4gl",
+  "title": "SCP0104 시험 IF 호출 대상 GSCM.XIF.DW.WSL이 로컬 IIS에 등록되지 않음",
+  "text": "GSCM/_asis_local/apps.txt:23 GSCM.XIF.DW.WSL 표시가 nobin(bin에 dll 없음)이고, applicationhost.config에 등록된 앱은 21개(루트 1개 + WSL 20개)라 XIF.DW, QA.Common, SCP.Popup 3개가 빠짐. SCP0104_CAPA_Line_Assign.cs:185, :6084가 이 서비스로 XIF_DW.DW0105_GET_RESULT를 부르므로 로컬 실측에서 이 호출은 응답을 받지 못함. 이 호출은 TestIFAssign 시험 기능이고 업무 조회, 저장 경로가 아니라 영향은 낮음. QA.Common(DataService.cs:592), SCP.Popup(BLUtils.cs:32 상수)은 이 화면 호출이 확인되지 않음. 고칠 방향: 3개 서비스를 측정 제외로 Doc/VMO_ROLES/4gl에 기록하거나 원본 bin 확보 여부를 확인함. 끝난 기준: SCP0104 AS-IS 측정 범위에서 시험 IF 호출의 처리(제외 또는 동작)가 기록됨\n\n[스스로 점검 4gl · 위험도 low]",
+  "from": "self",
+  "ref": "scan:4gl:asis_local:nobin_app:GSCM.XIF.DW.WSL:SCP0104",
+  "status": "done",
+  "at": "2026-12-08 23:21:02",
+  "files": [
+   "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_24_SCP0104_XIF_DW_측정제외.md"
+  ],
+  "log": [
+   "2026-12-08 23:26:42 분류 small: SCP0104 화면 1개의 시험 IF 호출(GSCM.XIF.DW.WSL, nobin) 처리를 Doc/VMO_ROLES/4gl 문서 1개에 기록하는 작업이고 DB 적용, 단계 나눔 없음",
+   "2026-12-08 23:27:59 완료"
+  ],
+  "startAt": "2026-12-08 23:26:22",
+  "worker": 2,
+  "updatedAt": "2026-12-08 23:27:59",
+  "cls": {
+   "size": "small",
+   "reason": "SCP0104 화면 1개의 시험 IF 호출(GSCM.XIF.DW.WSL, nobin) 처리를 Doc/VMO_ROLES/4gl 문서 1개에 기록하는 작업이고 DB 적용, 단계 나눔 없음",
+   "files": [
+    "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_24_SCP0104_XIF_DW_측정제외.md"
+   ],
+   "plan": [
+    "apps.txt 12, 19, 23행 nobin 3건과 applicationhost.config 등록 21개 대조 확인",
+    "GSCM 원본 폴더에서 GSCM.XIF.DW, QA.Common, SCP.Popup 빌드 산출 dll 유무 확인(Glob)",
+    "SCP0104_CAPA_Line_Assign.cs:185, :6084 호출이 TestIFAssign 시험 기능 경로인지 확인",
+    "측정 제외 3건을 문서로 기록: 서비스명, nobin 근거, SCP0104 호출 위치, 제외 이유, bin 확보 시 등록 방법"
+   ],
+   "need_skills": [
+    "role-4gl-asis-local-iis(로컬 IIS applicationhost.config 앱 등록, nobin 판정 기준)"
+   ]
+  },
+  "endAt": "2026-12-08 23:27:59",
+  "sec": 97,
+  "result": "SCP0104 시험 IF 호출(GSCM.XIF.DW.WSL, XIF_DW.DW0105_GET_RESULT)은 btnTest 미연결, TestIF 호출처 0건이라 화면 조작으로 실행되지 않음. 측정 제외로 Doc/VMO_ROLES/4gl 에 기록함. 문장 규칙 검사기는 실행 권한 미승인으로 돌리지 못함",
+  "changed": [
+   "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_24_SCP0104_XIF_DW_측정제외.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-26-43_roleRT202612082321024gl24x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_232102_4gl_25",
+  "role": "4gl",
+  "title": "[기능] AS-IS 화면 하나를 MSBuild로 빌드하고 오류를 요약하는 도구",
+  "text": "만들 것: tools/Role/4gl/asis_build.py. 지금은 화면별 빌드 명령이 없어 build10_scp0112.log, build11_scp0041.log 처럼 손으로 실행하고 로그만 남음(tools 안 msbuild 호출 0건, AsisLive는 csc.exe만 씀). 입력: 화면ID(예 SCP0041). 06.UIL 아래 csproj를 찾아 BuildTools MSBuild로 빌드(skip_licx.targets 포함), 시간 제한 300초. 출력: GSCM/_build_logs/build_<ID>_<시각>.log, 오류 코드별 건수, 참조 못 찾은 어셈블리 목록(MSB3245) JSON. 시험 방법: SCP0041, SCP0112 빌드 결과 오류 0개가 build12_scp0041.log:228, build10_scp0112.log:280과 같음. 끝난 기준: 두 화면 오류 0개 일치, 없는 화면ID는 오류 메시지로 끝남\n\n[Role 기능 구현 4gl · 주제 asis-build] 쓰기 범위에 tools/Role/4gl/, .claude/skills/role-4gl-asis-build/ 포함. 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:4gl:asis-build",
+  "status": "fail",
+  "at": "2026-12-08 23:21:02",
+  "files": [
+   "tools/Role/4gl/asis_build.py",
+   "tools/Role/4gl/test_asis_build.py",
+   ".claude/skills/role-4gl-asis-build/SKILL.md"
+  ],
+  "log": [
+   "2026-12-08 23:27:19 분류 small: 새 도구 1개와 시험 파일 1개, 스킬 문서 1개를 한 번에 만들고 DB 적용과 플랜 수립이 필요 없음",
+   "2026-12-08 23:30:48 실패"
+  ],
+  "startAt": "2026-12-08 23:26:56",
+  "worker": 3,
+  "updatedAt": "2026-12-08 23:30:48",
+  "cls": {
+   "size": "small",
+   "reason": "새 도구 1개와 시험 파일 1개, 스킬 문서 1개를 한 번에 만들고 DB 적용과 플랜 수립이 필요 없음",
+   "files": [
+    "tools/Role/4gl/asis_build.py",
+    "tools/Role/4gl/test_asis_build.py",
+    ".claude/skills/role-4gl-asis-build/SKILL.md"
+   ],
+   "plan": [
+    "화면ID로 GSCM/06.UIL/**/<ID>_*.csproj를 찾고 없으면 오류 메시지와 종료코드 1로 끝냄",
+    "BuildTools MSBuild를 /p:CustomAfterMicrosoftCommonTargets=tools/AsisLocal/skip_licx.targets 로 실행하고 시간 제한 300초, 출력은 GSCM/_build_logs/build_<ID>_<시각>.log에 저장",
+    "로그에서 '오류 N개', '경고 N개'와 error/warning 코드별 건수, MSB3245 참조 못 찾은 어셈블리 이름 목록을 JSON으로 출력",
+    "시험: SCP0041, SCP0112 오류 0개가 build12_scp0041.log:228, build10_scp0112.log:280과 같은지 확인하고 없는 화면ID는 오류로 끝나는지 확인",
+    "확인한 경로와 명령으로 role-4gl-asis-build SKILL.md 작성"
+   ],
+   "need_skills": [
+    "skip_licx.targets 주입 방식 미확인: CustomAfterMicrosoftCommonTargets와 /p:ImportProjectExtensionTargets 중 어느 것을 build10~12 때 썼는지 원래 명령 기록 없음",
+    "build10_scp0112.log:280 줄 내용 미열람"
+   ]
+  },
+  "endAt": "2026-12-08 23:30:48",
+  "sec": 232,
+  "result": "asis_build.py와 시험 파일을 만들었고 시험 10건 PASS(SCP0041, SCP0112 오류 0개가 build12_scp0041.log:228, build10_scp0112.log:280과 같음, SCP9999는 종료코드 2). SKILL.md는 쓰기 권한 거부로 만들지 못함. 쓰는 법: python tools/Role/4gl/asis_build.py <화면ID> [--list|--match 경로일부|--all|--timeout 초], python tools/Role/4gl/asis_build.py --parse <로그>, 시험 python tools/Role/4gl/test_asis_build.py [--no-build]. 종료코드 0 오류 0개, 1 빌드 오류 또는 시간 초과, 2 입력 오류.",
+  "changed": [
+   "tools/Role/4gl/asis_build.py",
+   "tools/Role/4gl/test_asis_build.py",
+   ".claude/skills/role-4gl-asis-build/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-27-19_roleRT202612082321024gl25x_claude_orch.log"
+ },
+ {
+  "id": "RT20261208_232102_4gl_26",
+  "role": "4gl",
+  "title": "[기능] AS-IS 로컬 실행 환경 지식 스킬",
+  "text": "만들 것: .claude/skills/role-4gl-asis-local/SKILL.md. 이번 점검에서 다시 확인해야 했던 사실을 이 저장소 근거와 함께 정리함. 실행본 ClientConfig 주소는 bin/Debug만 localhost:8086이고 원본은 165.244.95.186이며 PreserveNewest로 덮어쓸 수 있음(GSCM.Launcher.csproj:114). 로컬 사본은 make_local_wsl.py가 apps.txt를 만들고 nobin 3개(QA.Common, SCP.Popup, XIF.DW)는 IIS에 등록하지 않음. FoxQuery 미정의는 audit_foxquery.py → foxquery_missing.csv → gen_foxquery_supplement.py 순서(사본에만 보충). licx 빌드 실패는 skip_licx.targets로 피함(build11 → build12). 환경 점검은 asis_env_check.py(포트, 런처 주소, 사본 DB). 입력, 출력: 없음(지식 문서). 시험 방법: 적힌 파일:라인을 Read로 열어 값 일치 확인. 끝난 기준: 머리에 name, description이 있고 근거 경로가 모두 존재함\n\n[Role 기능 구현 4gl · 주제 asis-local] 쓰기 범위에 tools/Role/4gl/, .claude/skills/role-4gl-asis-local/ 포함. 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:4gl:asis-local",
+  "status": "fail",
+  "at": "2026-12-08 23:21:02",
+  "files": [
+   ".claude/skills/role-4gl-asis-local/SKILL.md",
+   "tools/Role/4gl/test_skill_asis_local.py"
+  ],
+  "log": [
+   "2026-12-08 23:28:04 분류 small: 새 파일 2개(SKILL.md, 근거 경로 존재와 값 일치 시험 스크립트), 화면, DB 적용, 단계 나눔 없음",
+   "2026-12-08 23:30:07 실패"
+  ],
+  "startAt": "2026-12-08 23:27:28",
+  "worker": 3,
+  "updatedAt": "2026-12-08 23:30:07",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 2개(SKILL.md, 근거 경로 존재와 값 일치 시험 스크립트), 화면, DB 적용, 단계 나눔 없음",
+   "files": [
+    ".claude/skills/role-4gl-asis-local/SKILL.md",
+    "tools/Role/4gl/test_skill_asis_local.py"
+   ],
+   "plan": [
+    "tools/AsisLocal/make_local_wsl.py, audit_foxquery.py, gen_foxquery_supplement.py, asis_env_check.py와 GSCM.Launcher.csproj:114, skip_licx.targets, ClientConfig(bin/Debug, 원본)를 Read로 열어 값 확인",
+    "SKILL.md 작성(name, description 머리, 사실별 파일:라인 근거)",
+    "시험 스크립트 작성 후 실행(근거 경로 존재, 머리 키, 인용 값 일치)"
+   ],
+   "need_skills": [
+    "GSCM.Launcher.csproj, skip_licx.targets 위치 미확인(GSCM/ 아래 좁힌 검색 필요)",
+    "쓰기 범위 경로 GSCM/tools/AsisLocal 와 실제 경로 tools/AsisLocal 불일치"
+   ]
+  },
+  "endAt": "2026-12-08 23:30:07",
+  "sec": 160,
+  "result": "근거 23줄 값 확인 후 SKILL 본문을 tools/Role/4gl/role-4gl-asis-local.SKILL.md 초안으로 쓰고 시험 47건 OK, FAIL 0건. .claude/skills/role-4gl-asis-local/SKILL.md 는 쓰기 권한 거부로 미생성(범위 밖 필요: 권한 허락 또는 초안 복사). 쓰는 법: python tools/Role/4gl/test_skill_asis_local.py [SKILL.md 경로], 기본은 .claude/skills 위치를 먼저 찾고 없으면 초안, 인용 값이 바뀌면 종료코드 1",
+  "changed": [
+   ".claude/skills/role-4gl-asis-local/SKILL.md",
+   "tools/Role/4gl/role-4gl-asis-local.SKILL.md",
+   "tools/Role/4gl/test_skill_asis_local.py"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-08T23-28-04_roleRT202612082321024gl26x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030450_4gl_16",
+  "role": "4gl",
+  "title": "4gl 스킬 2건(asis-local, asis-build) 게시 자리에 씀",
+  "text": "할 일: tools/Role/4gl/role-4gl-asis-local.SKILL.md 를 tools/Role/4gl/skills/role-4gl-asis-local/SKILL.md 로 옮김. tools/Role/4gl/skills/role-4gl-asis-build/SKILL.md 를 새로 씀. 근거 tools/Role/4gl/asis_build.py, tools/Role/4gl/test_asis_build.py, tools/Role/4gl/test_skill_asis_local.py. 폴더 이름의 주제는 .vibe/orch/roles/4gl/tasks.json 4gl_25, 4gl_26 의 ref(cap:4gl:<주제>)와 맞춤. test_skill_asis_local.py 가 옛 SKILL 경로를 읽으면 새 경로로 바꾸고 다시 돌림. AS-IS 원본 GSCM 01~06 은 고치지 않음. 끝난 기준: SKILL.md 2개에 name, description 머리가 있음, 근거 경로 Glob 결과가 1건 이상, 시험 2개 통과, 루트의 role-4gl-asis-local.SKILL.md 가 없음\n\n[PM RT20261209_030232_pm_4 나눔 2/7] 스킬 파일 쓰기 거부로 실패한 기능 작업 10건(7개 역할), 초안이 게시 자리 밖에 있고 만든 기능 기록이 없음",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_4#1",
+  "status": "done",
+  "at": "2026-12-09 03:04:50",
+  "files": [
+   "tools/Role/4gl/skills/role-4gl-asis-local/SKILL.md",
+   "tools/Role/4gl/skills/role-4gl-asis-build/SKILL.md",
+   "tools/Role/4gl/role-4gl-asis-local.SKILL.md",
+   "tools/Role/4gl/test_skill_asis_local.py"
+  ],
+  "log": [
+   "2026-12-09 03:18:53 분류 small: 쓰기 범위 tools/Role/4gl 안의 파일 4개(SKILL.md 2개 생성, 옛 SKILL 삭제, 시험 스크립트 CANDS 경로 1곳 수정)를 한 번에 처리하고 시험 2개를 돌리면 끝남. tasks.json ref 주제 asis-build(104행), asis-local(156행)이 폴더 이름과 일치함",
+   "2026-12-09 03:20:30 완료"
+  ],
+  "parent": "RT20261209_030232_pm_4",
+  "startAt": "2026-12-09 03:18:37",
+  "worker": 1,
+  "updatedAt": "2026-12-09 03:20:30",
+  "cls": {
+   "size": "small",
+   "reason": "쓰기 범위 tools/Role/4gl 안의 파일 4개(SKILL.md 2개 생성, 옛 SKILL 삭제, 시험 스크립트 CANDS 경로 1곳 수정)를 한 번에 처리하고 시험 2개를 돌리면 끝남. tasks.json ref 주제 asis-build(104행), asis-local(156행)이 폴더 이름과 일치함",
+   "files": [
+    "tools/Role/4gl/skills/role-4gl-asis-local/SKILL.md",
+    "tools/Role/4gl/skills/role-4gl-asis-build/SKILL.md",
+    "tools/Role/4gl/role-4gl-asis-local.SKILL.md",
+    "tools/Role/4gl/test_skill_asis_local.py"
+   ],
+   "plan": [
+    "role-4gl-asis-local.SKILL.md 내용을 skills/role-4gl-asis-local/SKILL.md 로 옮기고 루트 파일 삭제",
+    "asis_build.py, test_asis_build.py 에서 확인한 사실로 skills/role-4gl-asis-build/SKILL.md 작성(name, description 머리, 근거 경로)",
+    "test_skill_asis_local.py 16~17행 CANDS 의 옛 경로 tools/Role/4gl/role-4gl-asis-local.SKILL.md 를 tools/Role/4gl/skills/role-4gl-asis-local/SKILL.md 로 바꾸고 5행 주석도 맞춤",
+    "python tools/Role/4gl/test_skill_asis_local.py, python tools/Role/4gl/test_asis_build.py 실행, 근거 경로 Glob 1건 이상 확인"
+   ],
+   "need_skills": []
+  },
+  "endAt": "2026-12-09 03:20:30",
+  "sec": 114,
+  "result": "role-4gl-asis-local SKILL 을 tools/Role/4gl/skills/role-4gl-asis-local/SKILL.md 로 옮기고 role-4gl-asis-build SKILL 을 새로 씀. test_skill_asis_local.py 경로 수정 뒤 시험 2개 FAIL 0건, 옛 루트 파일 없음",
+  "changed": [
+   "tools/Role/4gl/test_skill_asis_local.py",
+   "tools/Role/4gl/skills/role-4gl-asis-build/SKILL.md",
+   ".claude/skills/role-4gl-asis-build/SKILL.md",
+   ".claude/skills/role-4gl-asis-local/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-18-53_roleRT202612090304504gl16x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_030613_4gl_24",
+  "role": "4gl",
+  "title": "4gl_23 역할 몫 확인과 런처 확인 절차 기록(DM0007, DMF0020)",
+  "text": "할 일: RT20261208_232102_4gl_23 의 역할 몫 결과를 다시 확인함. (1) GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml 에 id=\"DM0007_GET_SPREAD_TITLE\" 1건, DM_H.foxml 에 id=\"DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL\" 1건인지 Grep 으로 셈 (2) GSCM/_build_logs/foxquery_missing.csv 에서 db_proc_in 이 비지 않은 행 중 이 2건이 0건인지 셈. IIS Express 는 기동하지 않음. 사용자가 할 런처 확인 절차(IIS Express 기동 명령, DM0007 조회 조건, DMF0020 저장 시험 행과 원복 SQL, 확인할 오류 문구)를 Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md 에 씀. 근거 파일: .vibe/orch/roles/4gl/tasks.json:9,45, GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml, DM_H.foxml, GSCM/_build_logs/foxquery_missing.csv. 끝난 기준: 두 건수가 1과 0이고 절차 문서가 있으면 결과 JSON done true 로 끝냄. 런처 확인 미측정은 남은 사용자 몫으로 summary 에 적고 fail 사유로 삼지 않음\n\n[PM RT20261209_030232_pm_6 나눔 1/4] 끝난 기준에 사용자 조치가 남은 3건(4gl, FE, Solution)이 역할 작업 실패로 기록됨",
+  "from": "pm",
+  "ref": "RT20261209_030232_pm_6#0",
+  "status": "done",
+  "at": "2026-12-09 03:06:13",
+  "files": [
+   "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md"
+  ],
+  "log": [
+   "2026-12-09 03:19:04 분류 small: 두 건수는 1과 0으로 확인했고, 남은 일은 4gl 쓰기 범위 안의 절차 문서 1개를 한 번에 쓰는 것뿐이라 플랜이나 DB 적용 순서가 필요 없음",
+   "2026-12-09 03:24:02 완료"
+  ],
+  "parent": "RT20261209_030232_pm_6",
+  "startAt": "2026-12-09 03:18:44",
+  "worker": 2,
+  "updatedAt": "2026-12-09 03:24:02",
+  "cls": {
+   "size": "small",
+   "reason": "두 건수는 1과 0으로 확인했고, 남은 일은 4gl 쓰기 범위 안의 절차 문서 1개를 한 번에 쓰는 것뿐이라 플랜이나 DB 적용 순서가 필요 없음",
+   "files": [
+    "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md"
+   ],
+   "plan": [
+    "DM.foxml:4875, DM_H.foxml:1146 원문에서 SP명과 파라미터를 읽음",
+    "절차 문서 작성(IIS Express 기동 명령, DM0007 조회 조건, DMF0020 저장 시험 행과 원복 SQL, 확인할 오류 문구)",
+    "결과 JSON done true, 런처 확인 미측정은 사용자 몫으로 summary 에 적음"
+   ],
+   "need_skills": [
+    "role-4gl-asis-launcher-check: IIS Express 기동 명령과 런처 실행 경로(GSCM/tools/AsisLocal)를 정리한 스킬 없음"
+   ]
+  },
+  "endAt": "2026-12-09 03:24:02",
+  "sec": 317,
+  "result": "사본 DM.foxml DM0007_GET_SPREAD_TITLE 1건, DM_H.foxml DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL 1건, foxquery_missing.csv(41행, db_proc_in 비지 않은 행 2행)에서 두 건 0건을 확인하고 런처 확인 절차 문서를 씀. 런처 확인은 미측정으로 남은 사용자 몫이고, 문서의 doc_style.py 검사는 실행 승인이 막혀 돌리지 못함.",
+  "changed": [
+   "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T03-19-04_roleRT202612090306134gl24x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_073122_4gl_59",
+  "role": "4gl",
+  "title": "DB 프로시저가 있는데 로컬 FoxQuery 보충 정의가 없는 호출 1건(DM.UP_FX_GetUserInfoList)",
+  "text": "GSCM/_build_logs/foxquery_missing.csv:7 = DM.UP_FX_GetUserInfoList, foxml_exists Y, db_proc_in LGCE_SCMDEV, 호출 1곳 GSCM/06.UIL/GSCM.DM.Master.UIL/Sample.cs:36(37줄 Parameters[\"Search\"] 1개). GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml 에 procedure id 없음(5줄 methodName UP_FX_GetUserInfoList11 은 다른 id DMF0001_GET_SPREAD_TITLE). tools/AsisLocal/gen_foxquery_supplement.py 74-84줄 SKIP 조건 중 어디에 걸렸는지 미확인, Sample.cs 메뉴 등록 여부 미확인. 고칠 방향: gen_foxquery_supplement.py 미리보기(--apply 없이) 출력에서 이 행 status 확인, OK 면 --apply 로 사본 DM.foxml 에만 보충, SKIP 이면 SP 파라미터 이름 기준 수동 보충하거나 메뉴 밖 화면이면 제외 사유를 csv 옆 메모에 적음. 끝난 기준: audit_foxquery.py 재실행 뒤 foxquery_missing.csv 에서 db_proc_in 이 있는 행 0건, 또는 이 행 제외 사유 기록.\n\n[스스로 점검 4gl · 위험도 low]",
+  "from": "self",
+  "ref": "scan:4gl:foxquery:supplement_missing:UP_FX_GetUserInfoList",
+  "status": "done",
+  "at": "2026-12-09 07:31:22",
+  "files": [
+   "GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml",
+   "GSCM/_build_logs/foxquery_missing.csv",
+   "GSCM/_build_logs/foxquery_missing_note.md",
+   "tools/AsisLocal/gen_foxquery_supplement.py"
+  ],
+  "log": [
+   "2026-12-09 07:31:53 분류 small: 고칠 파일은 로컬 사본 DM.foxml 1개와 foxquery_missing.csv 옆 제외 사유 메모 1개이고, 미리보기 → 적용 또는 제외 기록 → audit_foxquery.py 재실행을 한 번에 끝낼 수 있음. 같은 SP의 TestSample 행(csv 41줄, foxml 파일 없음)도 제외 사유를 같이 적어야 db_proc_in 행 0건을 채움",
+   "2026-12-09 07:34:03 완료"
+  ],
+  "startAt": "2026-12-09 07:31:23",
+  "worker": 1,
+  "updatedAt": "2026-12-09 07:34:03",
+  "cls": {
+   "size": "small",
+   "reason": "고칠 파일은 로컬 사본 DM.foxml 1개와 foxquery_missing.csv 옆 제외 사유 메모 1개이고, 미리보기 → 적용 또는 제외 기록 → audit_foxquery.py 재실행을 한 번에 끝낼 수 있음. 같은 SP의 TestSample 행(csv 41줄, foxml 파일 없음)도 제외 사유를 같이 적어야 db_proc_in 행 0건을 채움",
+   "files": [
+    "GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml",
+    "GSCM/_build_logs/foxquery_missing.csv",
+    "GSCM/_build_logs/foxquery_missing_note.md",
+    "tools/AsisLocal/gen_foxquery_supplement.py"
+   ],
+   "plan": [
+    "python tools/AsisLocal/gen_foxquery_supplement.py 미리보기(--apply 없이)를 시간 제한을 걸고 파일로 받아 DM.UP_FX_GetUserInfoList, TestSample.UP_FX_GetUserInfoList 두 행의 status와 SP 파라미터 목록 확인",
+    "DM 행이 OK이고 TestSample 행이 SKIP이면 --apply 실행. TestSample 행도 OK이면 TestSample.foxml이 없어 --apply가 실패하므로 DM.foxml에 같은 틀(87-91줄)로 procedure를 직접 보충",
+    "DM 행이 SKIP이면 SP 파라미터 이름 기준으로 수동 보충하거나, Sample.cs가 메뉴 밖 시험 화면임을 확인한 뒤 제외 사유를 foxquery_missing_note.md에 기록",
+    "TestSample.UP_FX_GetUserInfoList 행(GSCM.Test.Master.UIL/Sample.cs, foxml 파일 없음)의 제외 사유를 메모에 기록",
+    "python tools/AsisLocal/audit_foxquery.py 재실행 뒤 foxquery_missing.csv에서 db_proc_in 있는 행이 0건이거나 남은 행이 메모의 제외 사유와 일치하는지 확인"
+   ],
+   "need_skills": [
+    "role-4gl-asis-local에 gen_foxquery_supplement.py 실제 경로(tools/AsisLocal, GSCM/tools 아님)와 foxml 파일이 없는 행에서 --apply가 실패한다는 사실 추가 필요",
+    "AS-IS 메뉴 등록 여부(Sample.cs 같은 시험 화면) 확인 방법 미정리"
+   ]
+  },
+  "endAt": "2026-12-09 07:34:03",
+  "sec": 160,
+  "result": "DM.UP_FX_GetUserInfoList 는 미리보기 SKIP(코드 1개 / SP 3개)이라 사본 DM.foxml 에 Search 1개만 수동 보충함(나머지 2개는 SP 기본값). TestSample 행은 foxml 파일이 없고 메뉴 미등록이라 제외 사유를 메모에 기록함. 재감사 결과 db_proc_in 행 2건 → 1건이고 남은 1건은 메모 사유와 일치함",
+  "changed": [
+   "GSCM/_asis_local/04.WSL/FoxQuery/DM.foxml",
+   "GSCM/_build_logs/foxquery_missing_note.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-31-53_roleRT202612090731224gl59x_claude_orch.log"
+ },
+ {
+  "id": "RT20261209_073122_4gl_60",
+  "role": "4gl",
+  "title": "[기능] AS-IS 실측(런처) 실패 기록 모음 도구",
+  "text": "만들 것: tools/Role/4gl/asis_measure_fail.py. 입력: Doc/verify/<화면ID>/ 의 CheckList, fixlist.csv 와 .vibe/logs 의 런처 실행 로그. 출력: Doc/VMO_ROLES/4gl/asis_measure_fail.csv(화면ID, 파일:라인, 실패 문구, 원인 분류 = 서버 미기동, IIS 미등록 앱, FoxQuery 미정의, DB 연결, 기타). 지금은 실패 행 문구 형식이 정해져 있지 않아 Grep 손 대조로 건수를 낼 수 없음(이번 점검 0건 일치, 미확인). 시험: tools/Role/4gl/test_asis_measure_fail.py 에 화면 2개 고정 표본 행으로 분류 결과 대조. 끝난 기준: 27화면 실행 1회로 csv 생성, 분류 기타 비율과 건수 출력, 스킬 tools/Role/4gl/skills/role-4gl-asis-measure-fail/SKILL.md 작성.\n\n[Role 기능 구현 4gl · 주제 asis-measure-fail] 쓰기 범위에 tools/Role/4gl/ 포함. 스킬은 tools/Role/4gl/skills/role-4gl-asis-measure-fail/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-4gl-asis-measure-fail/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.",
+  "from": "self-cap",
+  "ref": "cap:4gl:asis-measure-fail",
+  "status": "done",
+  "at": "2026-12-09 07:31:22",
+  "files": [
+   "tools/Role/4gl/asis_measure_fail.py",
+   "tools/Role/4gl/test_asis_measure_fail.py",
+   "tools/Role/4gl/skills/role-4gl-asis-measure-fail/SKILL.md",
+   "Doc/VMO_ROLES/4gl/asis_measure_fail.csv"
+  ],
+  "log": [
+   "2026-12-09 07:31:47 분류 small: 새 파일 4개(도구, 시험, 스킬, 출력 csv)가 쓰기 범위 tools/Role/4gl, Doc/VMO_ROLES/4gl 안에 있고 DB 적용, 화면 수정, 단계 나눔이 없음. .vibe/logs 런처 문구 0건, fixlist 실측 실패 문구 0건이라 입력 경로와 문구 형식은 구현 첫 단계에서 확인함",
+   "2026-12-09 07:39:55 완료"
+  ],
+  "startAt": "2026-12-09 07:31:24",
+  "worker": 2,
+  "updatedAt": "2026-12-09 07:39:55",
+  "cls": {
+   "size": "small",
+   "reason": "새 파일 4개(도구, 시험, 스킬, 출력 csv)가 쓰기 범위 tools/Role/4gl, Doc/VMO_ROLES/4gl 안에 있고 DB 적용, 화면 수정, 단계 나눔이 없음. .vibe/logs 런처 문구 0건, fixlist 실측 실패 문구 0건이라 입력 경로와 문구 형식은 구현 첫 단계에서 확인함",
+   "files": [
+    "tools/Role/4gl/asis_measure_fail.py",
+    "tools/Role/4gl/test_asis_measure_fail.py",
+    "tools/Role/4gl/skills/role-4gl-asis-measure-fail/SKILL.md",
+    "Doc/VMO_ROLES/4gl/asis_measure_fail.csv"
+   ],
+   "plan": [
+    "런처 실행 로그 위치(.vibe/logs, GSCM/_asis_local, GSCM/tools/AsisLocal)와 Doc/verify/<화면ID> CheckList, fixlist.csv 의 AS-IS 실측 실패 문구 표본 수집",
+    "asis_measure_fail.py 작성(화면ID, 파일:라인, 실패 문구, 원인 분류 5종 = 서버 미기동, IIS 미등록 앱, FoxQuery 미정의, DB 연결, 기타)",
+    "test_asis_measure_fail.py 에 화면 2개 고정 표본 행으로 분류 대조 시험 작성 후 실행",
+    "27화면 1회 실행으로 csv 생성, 기타 비율과 건수 출력",
+    "SKILL.md 작성(근거 파일 경로, 확인한 문구 패턴만)"
+   ],
+   "need_skills": [
+    "AS-IS 런처 실행 로그 저장 위치와 실패 문구 형식(role-4gl-asis-local 에 없음)"
+   ]
+  },
+  "endAt": "2026-12-09 07:39:55",
+  "sec": 511,
+  "result": "asis_measure_fail.py(입력 fixlist.csv, verify_ledger.csv, Doc/verify/<ID>/*.log, .vibe/logs asis·iis 로그, Doc/asislive/_summary.csv, screen_bundle.json)로 27화면 실패 17건 수집함. 서버 미기동, IIS 미등록 앱, FoxQuery 미정의, DB 연결 각 0건, 기타 17건(100%). 따로 센 17건과 일치. 시험 전부 PASS. 쓰는 법: python tools/Role/4gl/asis_measure_fail.py [화면ID...] [--json] [--no-asislive], 시험 python tools/Role/4gl/test_asis_measure_fail.py. 요청에 없던 Doc/asislive 두 곳을 입력에 넣은 결정은 쓰기 범위 밖이라 Doc/verify/_TWO_SCREENS_DECISIONS.md 에 기록하지 못함(범위 밖 필요).",
+  "changed": [
+   "tools/Role/4gl/asis_measure_fail.py",
+   "tools/Role/4gl/test_asis_measure_fail.py",
+   "tools/Role/4gl/skills/role-4gl-asis-measure-fail/SKILL.md",
+   ".claude/skills/role-4gl-asis-measure-fail/SKILL.md"
+  ],
+  "outside": [],
+  "logFile": ".vibe\\logs\\2026-12-09T07-31-47_roleRT202612090731224gl60x_claude_orch.log"
+ }
+]

@@ -128,6 +128,27 @@
         { "name": "project", "args": { "specPack": "Spec Pack 폴더", "screen": "화면ID" }, "returns": "Fact Pack 과 같은 요소 키의 기대값(factpack_v1.json kinds). 확정 전 행은 넣지 않음", "factpack_ref": "Doc/vm_multi_project/p0/factpack_v1.json", "when_missing": "미검증" },
         { "name": "crosscheck", "args": { "specSrc": "요구 원천 문서 폴더", "specPack": "Spec Pack 폴더" }, "returns": "불일치 목록 [{screen, kind(원천과 원장 다름, 미해결, 원천 없음), file, row, note}]", "when_missing": "미검증" }
       ]
+    },
+    {
+      "name": "domainPack",
+      "label": "도메인 팩(업무 분야)",
+      "axis": "domain",
+      "skipWhenKind": ["conversion", "greenfield", "maintenance"],
+      "nscm_impl": "없음(NSCM = conversion 이라 대상 아님). 2026-12-08 개선안 20261208230456_SELF 로 추가",
+      "note": "domain 축은 axes 7축에 넣지 않음(NSCM 팩 이름 없음, spec 축과 같은 방식). 생성형(generative) 프로젝트 project.json domain 값으로 팩을 고름. 파일 양식 = tools/packs/domainpack_v1.json. 근거 플랜 3.9.5절 269~281줄, 3.11.7-4 402줄",
+      "domainpack_ref": "tools/packs/domainpack_v1.json",
+      "functions": [
+        { "name": "modules", "args": { "grade": "규모 등급 S, M, L, E" }, "returns": "modules.csv 행 중 include_<등급> 이 필수, 선택인 행 [{module_id, screen_key, pattern, include}]", "when_missing": "미검증" },
+        { "name": "entities", "args": { "grade": "규모 등급", "modules": "고른 module_id 목록" }, "returns": "entities.csv 엔터티·속성 중 min_grade 이하 행과 관계", "when_missing": "미검증" },
+        { "name": "processes", "args": { "grade": "규모 등급" }, "returns": "processes.md 흐름 단계 목록", "when_missing": "미검증" },
+        { "name": "uiPatterns", "args": { "pattern": "패턴 키, 비우면 전체" }, "returns": "ui_patterns/<패턴>.json 내용", "when_missing": "미검증" },
+        { "name": "industry", "args": { "industry": "세부 업종 키" }, "returns": "industry/<업종>.json 변형(추적 단위, 공정 유형, 검사 항목, 규제)", "when_missing": "미검증" },
+        { "name": "glossary", "args": {}, "returns": "glossary.csv 행 목록", "when_missing": "미검증" },
+        { "name": "seed", "args": { "grade": "규모 등급" }, "returns": "seed/ 코드 그룹별 행. 값은 생성 때 사용자 확인", "when_missing": "미검증" },
+        { "name": "rules", "args": { "grade": "규모 등급", "entity": "엔터티 키, 비우면 전체" }, "returns": "rules/ 규칙 목록(상태 전이, 계산, 검증)", "when_missing": "미검증" },
+        { "name": "needs", "args": { "grade": "규모 등급" }, "returns": "needs.json 필수, 선택 기능 목록 {required:[], optional:[]}", "when_missing": "미검증" },
+        { "name": "bundles", "args": { "pattern": "패턴 키, 비우면 전체" }, "returns": "bundles.json 화면 패턴별 컴포넌트 묶음", "when_missing": "미검증" }
+      ]
     }
   ]
 }

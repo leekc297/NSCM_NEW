@@ -8,6 +8,8 @@ import { createMultilinePasteHandler } from '@shared/paste';
 import { LBL } from '../shipment-request-electrode.constants';
 import { useShipmentRequestElectrodeStore } from '../useShipmentRequestElectrodeStore';
 
+import styles from './ShipmentRequestElectrodeDetailBar.module.scss';
+
 interface Props {
   // btnSearch — 활성 Detail 탭(요청상세/재고상세) 재조회. AS-IS usrLayoutControl3 btnSearch.
   onDetailSearch: () => void;
@@ -43,31 +45,29 @@ export const ShipmentRequestElectrodeDetailBar = ({
   const activeDetailTab = useShipmentRequestElectrodeStore(state => state.activeDetailTab);
 
   return (
-    <Stack
-      direction='row'
-      alignItems='center'
-      justifyContent='space-between'
-      sx={{ px: 1, py: 0.5, gap: 2 }}
-    >
-      <Stack direction='row' alignItems='center' sx={{ gap: 2, flexWrap: 'nowrap' }}>
+    <Stack direction='row' alignItems='center' className={styles.detailBar}>
+      <div className={styles.detailBarFields}>
         {/* Shipment ETA — drpPeriod2 날짜범위(AS-IS usrLayoutControl3, layoutControlItem27.Text="Shipment ETA").
             Shipment Request Detail 탭일 때만 표시(AS-IS 토글). 편집 가능(AS-IS Enabled 미차단), Plan Date 선택 시
             자동 초기화(Form handlePlanDateChange). 요청상세 SP IN fromYyyymmdd/toYyyymmdd(= fromYyyymmdd2/toYyyymmdd2). */}
         {activeDetailTab === 'requestDetail' && (
-          <PeriodRangePicker
-            className={commonStyles.formItem}
-            label={t(LBL.SHIPMENT_ETA, 'Shipment ETA')}
-            start={sp.fromYyyymmdd2}
-            end={sp.toYyyymmdd2}
-            onChange={(start, end) => setSearchParams({ fromYyyymmdd2: start, toYyyymmdd2: end })}
-          />
+          <div className={`${styles.detailBarField} ${styles.detailBarDateField}`}>
+            <PeriodRangePicker
+              className={commonStyles.formItem}
+              label={t(LBL.SHIPMENT_ETA, 'Shipment ETA')}
+              start={sp.fromYyyymmdd2}
+              end={sp.toYyyymmdd2}
+              onChange={(start, end) => setSearchParams({ fromYyyymmdd2: start, toYyyymmdd2: end })}
+            />
+          </div>
         )}
         {/* Material — txtItemId2 + btnItemID2 팝업(MaterialByDivisionModal, page 소유). 빈 반환 시 기존값 유지. */}
-        <FormItem
-          className={commonStyles.formItem}
-          label={t(LBL.MATERIAL, '_Material')}
-          labelAlign='right'
-          render={() => (
+        <div className={styles.detailBarField}>
+          <FormItem
+            className={`${commonStyles.formItem} ${styles.detailBarFieldItem}`}
+            label={t(LBL.MATERIAL, '_Material')}
+            labelAlign='right'
+            render={() => (
             <InputField
               fullWidth
               className={commonStyles.popupSearchField}
@@ -91,15 +91,17 @@ export const ShipmentRequestElectrodeDetailBar = ({
               onChange={e => setSearchParams({ itemId2: e.target.value })}
             />
           )}
-        />
+          />
+        </div>
         {/* Model/Nickname — txtModelId2 + 돋보기(MaterialByDivisionModal, page 소유). Model + NickName 통합
             (사용자 지시 2026-10-22). 팝업 선택 → 품번(ITEM_ID)=modelId2 + 닉네임(NICK_NAME)=nickName2 둘 다 세팅
             (요청상세 SP p_model_id + p_nick_name). 직접입력은 품번(modelId2)만, nickName2 는 비운다. */}
-        <FormItem
-          className={commonStyles.formItem}
-          label={t(LBL.MODEL, '_Model/Nickname')}
-          labelAlign='right'
-          render={() => (
+        <div className={styles.detailBarField}>
+          <FormItem
+            className={`${commonStyles.formItem} ${styles.detailBarFieldItem}`}
+            label={t(LBL.MODEL, '_Model/Nickname')}
+            labelAlign='right'
+            render={() => (
             <InputField
               fullWidth
               className={commonStyles.popupSearchField}
@@ -123,16 +125,18 @@ export const ShipmentRequestElectrodeDetailBar = ({
               onChange={e => setSearchParams({ modelId2: e.target.value, nickName2: '' })}
             />
           )}
-        />
+          />
+        </div>
         {/* Requestor — txtRequestor + btnRequestor 팝업(SsoUserModal, page 소유, AS-IS UserInfoPopup).
             요청상세 탭 전용(AS-IS layoutControlItem26/28 Always/Never 토글, cs:1362-1374). 선택 사용자 "이름"을
             그대로 조회 파라미터(P_REQUESTOR_ID)로 쓴다(ID 아님 — design 02 §4.6). */}
         {activeDetailTab === 'requestDetail' && (
-          <FormItem
-            className={commonStyles.formItem}
-            label={t(LBL.REQUESTOR, '_Requestor')}
-            labelAlign='right'
-            render={() => (
+          <div className={styles.detailBarField}>
+            <FormItem
+              className={`${commonStyles.formItem} ${styles.detailBarFieldItem}`}
+              label={t(LBL.REQUESTOR, '_Requestor')}
+              labelAlign='right'
+              render={() => (
               <InputField
                 fullWidth
                 allowHangul
@@ -150,29 +154,35 @@ export const ShipmentRequestElectrodeDetailBar = ({
                 }}
                 onChange={e => setSearchParams({ requestor: e.target.value })}
               />
-            )}
-          />
+              )}
+            />
+          </div>
         )}
         {/* Lot ID — txtLotID. 재고상세 탭 전용(AS-IS layoutControlItem17 Always/Never 토글, cs:1364/1375).
             재고상세 SP p_lot_id. 요청상세 탭에서는 AS-IS 가 p_lot_id="" 로 미사용(cs:2291-2292). */}
         {activeDetailTab === 'stockDetail' && (
-          <FormItem
-            className={commonStyles.formItem}
-            label={t(LBL.LOT_ID, '_Lot ID')}
-            labelAlign='right'
-            render={() => (
-              <InputField
-                fullWidth
-                value={sp.lotId}
-                onChange={e => setSearchParams({ lotId: e.target.value })}
-              />
-            )}
-          />
+          <div className={styles.detailBarField}>
+            <FormItem
+              className={`${commonStyles.formItem} ${styles.detailBarFieldItem}`}
+              label={t(LBL.LOT_ID, '_Lot ID')}
+              labelAlign='right'
+              render={() => (
+                <InputField
+                  fullWidth
+                  value={sp.lotId}
+                  onChange={e => setSearchParams({ lotId: e.target.value })}
+                />
+              )}
+            />
+          </div>
         )}
+      </div>
+
+      <Stack direction='row' className={styles.detailBarButtons}>
+        <Button appearance='contained' priority='primary' onClick={onDetailSearch}>
+          {t(LBL.SEARCH_GRID, '_Search')}
+        </Button>
       </Stack>
-      <Button appearance='contained' priority='primary' onClick={onDetailSearch}>
-        {t(LBL.SEARCH_GRID, '_Search')}
-      </Button>
     </Stack>
   );
 };

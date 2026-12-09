@@ -1,5 +1,5 @@
 import { Button } from '@lges/design-system';
-import { FunctionSearchIcon } from '@lges/design-system/icon';
+import { FileExceluploadIcon, FunctionSearchIcon } from '@lges/design-system/icon';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import SyncIcon from '@mui/icons-material/Sync';
 import IconButton from '@mui/material/IconButton';
@@ -9,7 +9,12 @@ import { useTranslation } from 'react-i18next';
 import { CustomDropdown } from '@shared/components';
 import { useTabComboQueries } from '@shared/hooks';
 
-import { COMBO, FIXED_DIVISION, LAST_UPDATED, MENU_ID } from '../demand-as-dashboard.constants';
+import {
+  AI_MODEL_ADJ_LABEL,
+  COMBO,
+  FIXED_DIVISION,
+  MENU_ID,
+} from '../demand-as-dashboard.constants';
 import { LBL } from '../demand-as-dashboard.labels';
 import styles from '../DemandAsDashboard.module.scss';
 
@@ -32,11 +37,12 @@ interface DashboardHeaderProps {
   onOemChange: (value: string) => void;
   onBaseMonthChange: (value: string) => void;
   onSearch: () => void; // 조회 — draft 조회조건 반영 + 패키지 재조회
-  onSync?: () => void; // 인터페이스 연동(수신). 미연결이면 버튼 비활성
-  // TEMP(테스트용): RMA 송신 흐름 — Excel Form(양식 다운로드)·Excel Upload(업로드)·수신 결과 업로드.
-  onRmaExcelForm?: () => void;
-  onRmaUpload?: () => void;
-  onRmaReceiveUpload?: () => void;
+  onSync?: () => void; // 집계 새로고침(P_DMF0084_SET_SYNC). 미연결이면 버튼 비활성
+  onAiModelAdj?: () => void; // AI Model 조정 팝업. 미전달(권한 없음)이면 버튼을 그리지 않는다
+  lastUpdated: string; // 「최근 업데이트」 표시값 — 부모가 P_DMF0084_GET_LAST_UPDATE 로 조회해 내려준다
+  // AI 결과 엑셀 — Excel Form(빈 3시트 양식 다운로드) · Excel Upload(3시트 업로드 모달). 권한 없으면 미노출.
+  onExcelForm?: () => void;
+  onExcelUpload?: () => void;
 }
 
 const str = (v: unknown): string =>
@@ -57,6 +63,10 @@ export const DashboardHeader = ({
   onBaseMonthChange,
   onSearch,
   onSync,
+  onAiModelAdj,
+  lastUpdated,
+  onExcelForm,
+  onExcelUpload,
 }: DashboardHeaderProps) => {
   const { t } = useTranslation();
 
@@ -183,11 +193,37 @@ export const DashboardHeader = ({
       >
         {t(...LBL.search)}
       </Button>
+      {onAiModelAdj && (
+        <Button
+          size='medium'
+          appearance='outlined'
+          priority='normal'
+          // 헤더 폭이 좁으면 버튼 글자가 두 줄로 꺾인다 — 한 줄 유지.
+          sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+          onClick={onAiModelAdj}
+        >
+          {AI_MODEL_ADJ_LABEL}
+        </Button>
+      )}
       <div className={styles.updated}>
-        {/* Excel Form·Excel Upload·수신 업로드 버튼 임시 숨김 (DMF0084 엑셀 업로드 기능 제거, 2026-12-01).
-            복원 시: DashboardHeaderProps 의 onRmaExcelForm/onRmaUpload/onRmaReceiveUpload 를 destructure 에
-            다시 받고, FileExceluploadIcon import 복구 후 아래 버튼 블록을 되살린다. */}
-        {/* Sync — 인터페이스 연동(수신 결과 S3-pull). 미연결이면 비활성. */}
+        {/* AI 결과 엑셀 — Excel Form(빈 3시트 양식) · Excel Upload(3시트 업로드). 권한(UPLOAD) 있을 때만. */}
+        {onExcelForm && (
+          <Button size='medium' appearance='outlined' priority='normal' onClick={onExcelForm}>
+            {t('LBL00762', 'Excel Form')}
+          </Button>
+        )}
+        {onExcelUpload && (
+          <Button
+            size='medium'
+            appearance='outlined'
+            priority='normal'
+            iconComponent={<FileExceluploadIcon />}
+            onClick={onExcelUpload}
+          >
+            {t('LBL00346', 'Excel Upload')}
+          </Button>
+        )}
+        {/* Sync — 집계 새로고침(P_DMF0084_SET_SYNC). 미연결이면 비활성. */}
         <IconButton
           size='small'
           aria-label={t(...LBL.refresh)}
@@ -206,7 +242,7 @@ export const DashboardHeader = ({
         </IconButton>
         <InfoOutlined sx={{ fontSize: 14 }} />
         <span>{t(...LBL.lastUpdated)}</span>
-        <strong>{LAST_UPDATED}</strong>
+        <strong>{lastUpdated}</strong>
       </div>
     </div>
   );

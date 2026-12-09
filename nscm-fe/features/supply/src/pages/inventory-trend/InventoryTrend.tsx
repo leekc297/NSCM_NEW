@@ -154,6 +154,12 @@ export const InventoryTrend = ({ tabId, title }: PageProps<MENU_ID>) => {
         }
       />
       <InventoryTrendGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME[SHEETS.MAIN],
+          columnType: TITLESET_COLUMN_TYPE,
+          divisionId: searchParams.divisionId === 'ALL' ? '' : searchParams.divisionId,
+        }}
         gridRef={gridRef}
         gridFilterRef={gridFilterRef}
         data={rows}

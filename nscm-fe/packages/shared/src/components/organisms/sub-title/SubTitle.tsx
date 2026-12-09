@@ -15,7 +15,7 @@ import { memo, type ReactNode, type RefObject, useContext, useEffect, useRef } f
 
 import { IcSave } from '@foundation/assets';
 import { type HotkeyConfig, Hotkeys } from '@foundation/models';
-import { GridAction } from '@foundation/utils';
+import { GridAction, setGridExportName } from '@foundation/utils';
 import {
   formatTotalCases,
   useFilteredGridCount,
@@ -155,6 +155,13 @@ const SubTitleComp = ({
   // 건수 표기 언어(총/건 ↔ Total/rows) — 화면 언어를 따른다(useTitleAreaLanguage 주석).
   const titleAreaLanguage = useTitleAreaLanguage();
 
+  // 우클릭 Export(DataGrid 컨텍스트 메뉴)가 F2 Excel 과 같은 파일명을 쓰도록, 이 SubTitle 의
+  //   excelFileName 을 그리드 인스턴스에 등록한다(화면이 excelFileName 을 SubTitle 에만 넘기는 경우가 많다).
+  //   grid.current 는 하위 DataGrid 초기화 후 채워지므로 매 렌더 재등록한다(WeakMap set, 저렴).
+  useEffect(() => {
+    setGridExportName(grid?.current, excelFileName);
+  });
+
   // afterCount(옵션) — 건수 배지 오른쪽(좌측 클러스터)에 붙일 내용. 디자인시스템 SubTitleArea 의 좌측
   //   클러스터는 [title, count, helpertext] 뿐이고 count 뒤에 끼울 슬롯이 없다. 그래서 customCount 로
   //   'count + afterCount' 를 함께 그려 넣는다 — count 표기(총 N건 / Total N rows)를 디자인시스템과 동일한
@@ -181,7 +188,6 @@ const SubTitleComp = ({
 
   const DefaultButtonActions: HotkeyConfig = {
     [Hotkeys.F1]: () => GridAction.getManual(menuId),
-    [Hotkeys.F2]: () => console.error('F2 clicked'),
     [Hotkeys.F3]: () => grid.current && GridAction.toggleColumnSort(grid.current),
     [Hotkeys.F4]: () =>
       grid.current &&
@@ -248,7 +254,9 @@ const SubTitleComp = ({
           });
       })();
     },
-    [Hotkeys._Excel]: () =>
+    // Excel 다운로드 — F2 키 겸 툴바 Excel 버튼(Hotkeys.F2 === 'excel'). 다른 그리드 핫키처럼
+    //   그리드 포커스가 있을 때 F2 로 동작하고, 버튼 클릭은 포커스와 무관하게 동작한다.
+    [Hotkeys.F2]: () =>
       grid.current &&
       void GridAction.excelDownload(grid.current, excelFileName ?? 'Excel File', setProgress),
   };
@@ -554,6 +562,7 @@ const SubTitleComp = ({
                     appearance='outlined'
                     priority='normal'
                     size='small'
+                    buttonLabel='Excel(F2)'
                     onClick={buttonActions.excel}
                     iconComponent={<FileExceldownloadIcon />}
                   />

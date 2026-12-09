@@ -1,0 +1,79 @@
+{
+  "key": "dashboard",
+  "label": "대시보드(생산 KPI)",
+  "row_status": "초안",
+  "screens": [
+    "MON_KPI"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건(기간, 공장)"
+    },
+    {
+      "id": "kpi",
+      "kind": "card",
+      "role": "지표 카드(생산량, 달성률, 불량률, 설비 가동률)"
+    },
+    {
+      "id": "trend",
+      "kind": "chart",
+      "role": "추이 차트"
+    },
+    {
+      "id": "pivot",
+      "kind": "grid",
+      "role": "품목, 라인 피벗"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLANT_CD",
+      "label": "공장",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "FROM_TO_DT",
+      "label": "기간",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "PERIOD_UNIT",
+      "label": "집계 단위(일, 주, 월)",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "L"
+    }
+  ],
+  "grid": {
+    "source": "PROD_RESULT, DEFECT 집계",
+    "row_select": "없음",
+    "edit": "조회 전용",
+    "drill": "카드, 차트 클릭 때 조회 그리드 화면 열기"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "L"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "L"
+    },
+    {
+      "id": "auto",
+      "label": "자동 갱신",
+      "min_grade": "E"
+    }
+  ],
+  "bundle": "mes_dashboard",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

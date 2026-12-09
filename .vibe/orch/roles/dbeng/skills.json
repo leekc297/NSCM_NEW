@@ -1,0 +1,221 @@
+{
+ "have": {
+  "role-dbeng-batch-log-runs": {
+   "source": "installed",
+   "at": "2026-12-09 03:18:36",
+   "uses": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_3"
+   ],
+   "lastUse": "2026-12-09 03:18:36"
+  }
+ },
+ "need": [
+  {
+   "text": "role-dbeng-batch-log: PR_SCP_SYS_LOG_BATCH 로그 테이블 컬럼과 START/END/ERROR 기록 규약",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_5"
+   ],
+   "at": "2026-12-08 23:03:54",
+   "lastAt": "2026-12-08 23:03:54"
+  },
+  {
+   "text": "배치 PKG 원문 위치 색인(_apply_corporate 내 SCP, SSP 배치 SP 경로)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_5"
+   ],
+   "at": "2026-12-08 23:03:54",
+   "lastAt": "2026-12-08 23:03:54"
+  },
+  {
+   "text": "Oracle 스케줄러 JOB 실행 이력(DBA_SCHEDULER_JOB_RUN_DETAILS)과 ASH 보존 기간 확인 방법",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_5"
+   ],
+   "at": "2026-12-08 23:03:54",
+   "lastAt": "2026-12-08 23:03:54"
+  },
+  {
+   "text": "role-dbeng-batch-log-query: scp_batch 배치 로그 테이블에서 회차별 START, END, ERROR와 사업부, 계획 설명을 뽑는 방법(이번 저장소에서 테이블명 미확인)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_6"
+   ],
+   "at": "2026-12-08 23:04:24",
+   "lastAt": "2026-12-08 23:04:24"
+  },
+  {
+   "text": "role-dbeng-ora30926-merge-dup: MERGE USING 중복 키 점검 쿼리 틀과, AS-IS UPDATE FROM 마지막 행 반영 동작을 TO-BE에서 맞추는 기준",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_6"
+   ],
+   "at": "2026-12-08 23:04:24",
+   "lastAt": "2026-12-08 23:04:24"
+  },
+  {
+   "text": "SCM_SYS_LOG_BATCH 컬럼 목록과 LOG_TYPE 값 분포(ZIOUI1 실측)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_7"
+   ],
+   "at": "2026-12-08 23:04:26",
+   "lastAt": "2026-12-08 23:04:26"
+  },
+  {
+   "text": "ASH 조회 권한과 보존 기간(ZIOUI1, 클라우드 DBA_HIST 접근 가능 여부 미확인)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_7"
+   ],
+   "at": "2026-12-08 23:04:26",
+   "lastAt": "2026-12-08 23:04:26"
+  },
+  {
+   "text": "SCM_SYS_LOG_BATCH 열 이름과 로그 구분 값 확인 필요(1545 점검 SQL)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_8"
+   ],
+   "at": "2026-12-08 23:06:03",
+   "lastAt": "2026-12-08 23:06:03"
+  },
+  {
+   "text": "PR_SCP_XLS_PSI_GLOBAL_S END 설명 원값이 문서에 없어 순위 13 행은 시험 불가, 회신 원문 위치 미확인",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_8"
+   ],
+   "at": "2026-12-08 23:06:03",
+   "lastAt": "2026-12-08 23:06:03"
+  },
+  {
+   "text": "PR_SCP_XLS_PSI_GLOBAL_SMALL_S 의 4개 값 중 최근 회차 순서 확인 필요",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_8"
+   ],
+   "at": "2026-12-08 23:06:03",
+   "lastAt": "2026-12-08 23:06:03"
+  },
+  {
+   "text": ".claude/skills/ 쓰기 권한(VMO 역할 세션 settings 허용 목록)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_8"
+   ],
+   "at": "2026-12-08 23:09:54",
+   "lesson": ".claude/skills/role-dbeng-* 쓰기가 권한 승인 대기로 막힘. 역할 스킬 작업 전에 이 경로가 허용 목록에 있는지 확인함",
+   "lastAt": "2026-12-08 23:09:54"
+  },
+  {
+   "text": "클라우드 SCM_MGR 의 DBA_HIST, GV$ 조회 권한 보유 여부",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_7"
+   ],
+   "at": "2026-12-08 23:17:31",
+   "lesson": "DBA_HIST ASH 는 대상 표와 OR 조인하지 말고 객체 ID, JOB 이름 IN 조건으로 먼저 거른 뒤 조인(7.19초 → 1.09초)",
+   "lastAt": "2026-12-08 23:17:31"
+  },
+  {
+   "text": "사내에 FAILED, STOPPED JOB 회차가 없어 JOB 비정상 종료 판정을 시험할 고정 데이터",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230158_dbeng_7"
+   ],
+   "at": "2026-12-08 23:17:31",
+   "lesson": "DBA_HIST ASH 는 대상 표와 OR 조인하지 말고 객체 ID, JOB 이름 IN 조건으로 먼저 거른 뒤 조인(7.19초 → 1.09초)",
+   "lastAt": "2026-12-08 23:17:31"
+  },
+  {
+   "text": "SCM_SYS_LOG_BATCH 열 구성(세션 열 유무) 확인 기록 없음",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_1"
+   ],
+   "at": "2026-12-09 03:02:47",
+   "lastAt": "2026-12-09 03:02:47"
+  },
+  {
+   "text": "SCM_SYS_LOG_BATCH 기록 구조(세션 열 없음, 같은 초 다건 기록, ROWID 순서)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_1"
+   ],
+   "at": "2026-12-09 03:09:09",
+   "lesson": "SCM_SYS_LOG_BATCH 회차는 EVENT_DATE 가 초 단위라 같은 초 줄 순서를 LOG_TYPE 으로 정하면 END 가 다음 회차로 밀림. 기록 순서(ROWID)로 묶음",
+   "lastAt": "2026-12-09 03:09:09"
+  },
+  {
+   "text": "role-dbeng-psi-global-perf: PR_SCP_XLS_PSI_GLOBAL 측정 절차(동적 표본 0 재현, 81 MA 1470::MA::1, 결과 해시 비교, 09_apply_tuning.py 적용, 원복) 정리 필요. tools/Role/dbeng/skills 아래 스킬 0건",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_2"
+   ],
+   "at": "2026-12-09 03:10:24",
+   "lastAt": "2026-12-09 03:10:24"
+  },
+  {
+   "text": "쓰기 범위 확인 필요: 사내 적용 기록은 _artifacts/_apply_corporate/ 에 있고, 쓰기 범위에 적힌 _apply_corporate/ 와 경로가 다름. 클라우드 패키지 _artifacts/_deploy_packages/ 는 범위 밖임",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_2"
+   ],
+   "at": "2026-12-09 03:10:24",
+   "lastAt": "2026-12-09 03:10:24"
+  },
+  {
+   "text": "1545 회신 회차 단위 원문(대화 회신만 있고 저장소 txt, csv 없음)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_3"
+   ],
+   "at": "2026-12-09 03:10:50",
+   "lastAt": "2026-12-09 03:10:50"
+  },
+  {
+   "text": "[L2] 회차 짝 맞춤 결과 열 구성",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_3"
+   ],
+   "at": "2026-12-09 03:10:50",
+   "lastAt": "2026-12-09 03:10:50"
+  },
+  {
+   "text": "클라우드 속도점검 회신 원문(회차, END 행, 대상별 결과) 저장 위치와 형식 규칙",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030203_dbeng_3"
+   ],
+   "at": "2026-12-09 03:18:36",
+   "lesson": "클라우드 회신이 대화로만 와서 회차 원값이 없음. 회신 받을 때 회차, END 행, 대상별 결과를 txt 로 남겨야 생성기 시험을 회차부터 할 수 있음",
+   "lastAt": "2026-12-09 03:18:36"
+  },
+  {
+   "text": "ZIOUI1 ALL_SOURCE 에서 PKG BODY 와 PROCEDURE 원문을 줄 번호와 함께 읽는 공통 함수(TYPE 구분, OWNER SCM_MGR 여부 미확인)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_070333_dbeng_45"
+   ],
+   "at": "2026-12-09 07:08:14",
+   "lastAt": "2026-12-09 07:08:14"
+  },
+  {
+   "text": "SCP 하위 SP 가 쓰는 두 번째 로그 SP PR_SCP_SYS_LOG_BATCH 를 배치 로그 회차 스킬(role-dbeng-batch-log-runs)에 넣을지 여부",
+   "n": 1,
+   "tasks": [
+    "RT20261209_070333_dbeng_45"
+   ],
+   "at": "2026-12-09 07:22:25",
+   "lesson": "heredoc 안 python 치환 문자열의 \\1 은 제어 문자로 바뀌므로 정규식 치환 코드는 Write 로 만든 파일로 넣고, 식 원문은 정규식 대신 토큰 단위로 붙인다",
+   "lastAt": "2026-12-09 07:22:25"
+  }
+ ],
+ "cand": [],
+ "lastFind": 0
+}

@@ -1,0 +1,37 @@
+{
+  "_note": "작업 고르기 Routine work(정형업무) 목록. 2026-12-04 사용자 지시로 DB > 속도개선 아래(대분류 이름 DB보완 → DB, 같은 날 사용자 지시) BATCH JOB 속도개선, UI 속도개선 등록. 대분류(cat1) > 중분류(cat2) > 상세(items). text = 입력 칸에 채울 글, ui = VMU 창에도 보임. fields 가 있으면 누를 때 입력 POPUP(VS Code 상단 입력 상자 안 씀). fields 형식 = multi(여러 개 입력 또는 목록 선택), one(1개 입력 또는 목록 선택), radio(choices 중 1개), checks(src 목록 여러 개 선택, dep = 목록을 거르는 앞 칸), text(글). src = routine_options.json 의 batch, screens, parts(scripts/routine_options.py 가 사내 DB 에서 만듦). default CUR_ID = VMU 지금 화면. text 의 {칸 key} 자리에 값이 들어가고, 값이 빈 칸이 있는 줄은 빠짐. 고친 뒤 node task-pick.js --build <프로젝트 루트>",
+  "tree": [
+    {
+      "cat1": "DB",
+      "subs": [
+        {
+          "cat2": "속도개선",
+          "items": [
+            {
+              "label": "BATCH JOB 속도개선",
+              "desc": "정형업무 · JOB NAME, PKG, SP 1개 이상 입력 또는 선택",
+              "ui": false,
+              "fields": [
+                { "key": "대상", "label": "대상 JOB NAME, PKG, SP", "type": "multi", "src": "batch", "groups": "kind", "required": true, "placeholder": "이름 입력 후 Enter(쉼표 또는 공백으로 여러 개) 또는 아래 목록에서 누름" },
+                { "key": "상황", "label": "상황(없으면 비움)", "type": "text", "placeholder": "예: 클라우드 QA 12-03 실행 40분, 어제부터 늦어짐" }
+              ],
+              "text": "BATCH JOB 속도를 개선합니다.\n대상: {대상}\n상황: {상황}\n작업 매뉴얼 Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md 를 먼저 읽고 그 순서로 진행해 주세요.\n0. 대상이 2개 이상이면 먼저 클라우드 점검 쿼리를 만들어 로그로 대상별 소요를 확인하고, 오래 걸리는 대상부터 순서를 정해 그 순서로 아래 1~4를 진행해 주세요.\n1. 로컬(사내 ZIOUI1)에서 대상 프로시저 원문과 실행 로그로 단계별 걸린 시간을 재고 속도개선 요소를 찾아 주세요.\n2. 클라우드 점검 쿼리를 만들어 주세요. 회신 결과로 로그에 쌓인 단계별, 세션별 걸린 시간을 보고 병목 구간과 해결 방안을 적어 주세요.\n3. 사내에 먼저 적용하고 시험해 주세요. 개선 전후 결과 행 일치와 걸린 시간을 비교해 주세요.\n4. 개선이 확인되면 클라우드 이관 패키지를 만들어 주세요."
+            },
+            {
+              "label": "UI 속도개선",
+              "desc": "정형업무 · 화면 ID, 조회/저장, 대상 부분 입력 또는 선택",
+              "ui": true,
+              "fields": [
+                { "key": "화면ID", "label": "화면 ID", "type": "one", "src": "screens", "groups": "prefix", "required": true, "default": "CUR_ID", "placeholder": "예: SSP0045" },
+                { "key": "구분", "label": "구분", "type": "radio", "choices": ["조회", "저장", "기타"], "required": true },
+                { "key": "대상부분", "label": "대상 부분(시트, 버튼, 호출 프로시저)", "type": "checks", "src": "parts", "dep": ["화면ID", "구분"] },
+                { "key": "상황", "label": "자세한 부분(조회 조건, 탭, 걸린 시간. 없으면 비움)", "type": "text", "placeholder": "예: Division 82, 기간 3개월 조회 9초" }
+              ],
+              "text": "{화면ID} 화면 {구분} 속도를 개선합니다.\n대상 부분: {대상부분}\n자세한 부분: {상황}\n작업 매뉴얼 Doc/routine/UI_속도개선_작업매뉴얼.md 를 먼저 읽고 그 순서로 진행해 주세요.\n1. 대상 부분의 호출 프로시저를 로컬(사내 ZIOUI1)에서 먼저 실행해 걸린 시간과 병목 문장을 찾고 개선해 주세요. 개선 전후 결과 건수와 전체 행 일치를 확인해 주세요.\n2. 클라우드 UI 속도 점검 쿼리를 만들어 주세요. 회신 결과로 클라우드 개선 요소도 찾아 주세요.\n3. 개선이 확인되면 클라우드 이관 패키지를 만들어 주세요."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

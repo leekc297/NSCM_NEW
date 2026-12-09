@@ -1,0 +1,31 @@
+{
+  "id": "20261209075233_REVIEW",
+  "at": "2026-12-09T07:52:33+09:00",
+  "ms": 1796770353176,
+  "source": "review",
+  "status": "pending",
+  "sig": "digest|applycost|repeatapply",
+  "title": "측정 추가: 집계 applyCost 에 고유 안 수, 같은 안 다시 반영 호출 수와 AI 초, 묶음 끝 되돌림 횟수를 더함",
+  "evidence": "집계 2026-12-09T07:49 applyCost n 939, aiSec 200663.6. events.jsonl 12-02~12-09 개선안 반영 claude.end 939건 중 라벨 고유 668건(1회 603, 2회 51, 3회 7, 27~31회 7). 27~31회 7건(20261204230932_SELF, 20261204230921_SELF, 20261204230917_SELF, 20261204233545_SELF, 20261204233642_SELF, 20261204233833_SELF, 20261205000542_SELF) = 213회 호출, ms_run 합 46076초(반영 AI 시간의 23%). 이 7건 history 에 '먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남' 27~30줄. 12-09 05:25 에도 4건이 3번씩 되돌려짐(20261209033117_SELF 등)",
+  "targets": [
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "applyCost = { aiSec, gateSec, n, perApplySec } → 여기에 distinct(라벨 고유 안 수), repeatCalls(같은 안 2번째 이후 호출 수), repeatSec(그 AI 초 합), waveReverts(proposals history '묶음 끝 게이트에서 새로 어긋남' 줄 수, 기간 안), topRepeat(호출 많은 안 5건 id, 횟수) 를 더함",
+  "verify": "node -e \"const d=require('./tools/VibeManager/orch-improve').digest(7);console.log(JSON.stringify(d.applyCost))\" 반영 전 키 4개(aiSec, gateSec, n, perApplySec) → 반영 뒤 키 9개. 같은 7일 기간이면 distinct 668, repeatCalls 271 기대(반영 전 events.jsonl 직접 계산 값, 기간 경계에 따라 달라짐). test/t_*.js 에 표본 시험 1개 추가",
+  "rollback": "orch-improve.js 를 .bak 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 표시 누락 1건. 되돌림 반복 결함은 orch-improve.js:772 laterFix, :784 EARLY_REVERT_MAX 로 이미 고쳐졌고 재발 여부를 집계에서 볼 수단만 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

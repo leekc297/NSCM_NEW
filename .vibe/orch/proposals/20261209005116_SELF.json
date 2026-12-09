@@ -1,0 +1,29 @@
+{
+  "id": "20261209005116_SELF",
+  "at": "2026-12-09T00:51:16+09:00",
+  "ms": 1796745076446,
+  "source": "self",
+  "status": "pending",
+  "sig": "domain_check.js 에 glossary 미등록 칸 이름 seed 키 참조 검사 추가",
+  "title": "domain_check.js 에 glossary 미등록 칸 이름, seed 키 참조 검사 추가",
+  "evidence": "tools/packs/domain/_lib/domain_check.js:138 glossary.csv 는 계약 열만 검사함. seed/, industry/ 내용 검사 없음(107~223줄)",
+  "targets": [
+    "tools/packs/domain/_lib/domain_check.js"
+  ],
+  "before_after": "검사 없음 → entities.csv attr_id, industry entity_add attr_id 를 '_' 로 나눈 약어가 glossary abbr 에 다 있음. seed 행 entity_id, attr_id 가 entities.csv 에 있음. group_id 가 glossary 코드 그룹에 있음. industry key 가 파일 이름과 같음. 자체 시험에 실패 표본 3개 추가",
+  "verify": "node tools/packs/domain/_lib/domain_check.js --selftest(지금 PASS 20 FAIL 0, 기대 PASS 23 FAIL 0). 지금 MES 팩 값 = %TEMP%/vmo_mes_check.js unregistered 0, seedBadRefs 0. 기대 = domain_check 출력에 같은 0",
+  "rollback": "domain_check.js 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230506_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

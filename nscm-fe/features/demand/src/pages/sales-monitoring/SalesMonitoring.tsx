@@ -337,6 +337,12 @@ export const SalesMonitoring = ({ tabId, title }: PageProps<MENU_ID>) => {
         staticColumns={staticColumns[SHEETS.MAIN]}
         spreadTitle={spreadTitleRows}
         currentWeekInfo={currentWeekInfo}
+        // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          columnType: 'C',
+          divisionId: sc.divisionId,
+        }}
       />
 
       {/* Column 설정 (공용 ColumnLayoutModal — 표시/순서 + Width/Cell·Text Color 개인화).

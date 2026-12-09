@@ -3,7 +3,7 @@ import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { type MutableRefObject, useEffect } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   ADMIN_SHEET_NAME,
@@ -35,6 +35,8 @@ interface Props {
   periodColumns: FlexGridColumnConfig[];
   gridRef: MutableRefObject<FlexGridType | undefined>;
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 /**
@@ -60,6 +62,7 @@ export const CapaTeepReportGrid = ({
   periodColumns,
   gridRef,
   gridFilterRef,
+  columnWidthAutoSave,
 }: Props) => {
   useEffect(() => {
     const grid = gridRef.current;
@@ -161,6 +164,7 @@ export const CapaTeepReportGrid = ({
    */
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       itemsSource={rows as unknown as WijmoRowItem[]}

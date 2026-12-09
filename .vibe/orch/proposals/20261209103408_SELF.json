@@ -1,0 +1,27 @@
+{
+  "id": "20261209103408_SELF",
+  "at": "2026-12-09T10:34:08+09:00",
+  "ms": 1796780048564,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 실행기",
+  "title": "리허설 게이트 실행기",
+  "evidence": "게이트 실행기가 저장소에 없음. P12 는 %TEMP%\\p12_gates_re1020\\run_p12.py, p12_gates.py, p12_gate6.py, prep.py 사용(p12/REPORT.md:13, :173)",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py (신규)"
+  ],
+  "before_after": "없음 → 프로젝트 루트, CORE 루트를 인자로 받아 게이트 1~6 을 돌리고 out 폴더에 gate1~6 결과를 씀. P12 스크립트의 판정 식 재사용. 저장소 gate 결과 파일은 덮지 않음",
+  "verify": "저장소 그대로(이동 전)를 대상으로 1회 돌린 값이 p12 GATE_PASS 값과 같음(게이트 1 파일 수, 게이트 5 행 차이 0)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103402_SELF"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "20261209044745_INC",
+  "at": "2026-12-09T04:47:45+09:00",
+  "ms": 1796759265391,
+  "source": "incident",
+  "status": "pending",
+  "sig": "t_spec_ctx.js nn 기대 키 목록에 n n 추가 키 claudemodelset planmodel 반영",
+  "title": "t_spec_ctx.js N1 기대 키 목록에 12-08 추가 키 claudeModelSet, planModel 반영",
+  "evidence": "tools/VibeManager/vibe-ctx.js:222 claudeModelSet, planModel(2026-12-08 사용자 지시 주석) · test/t_spec_ctx.js:6, 33, 43 33키 고정 · 실행 결과 FAIL N1 NSCM 반환 키 35개 = 종전 33키 · CHANGELOG.md 378, 404, 414, 418행 12-08부터 남은 실패",
+  "targets": [
+    "tools/VibeManager/test/t_spec_ctx.js"
+  ],
+  "before_after": "전: KEYS33 33개, keys.length === 33, 문구 '종전 33키'. 후: KEYS35 = KEYS33 + claudeModelSet, planModel, keys.length === 35, 문구 '35키(12-08 모델 키 2개 포함)', 6행 주석 33키 → 35키. Edit 로 3줄만 고침",
+  "verify": "node tools/VibeManager/test/t_spec_ctx.js: 지금 PASS 18 FAIL 1 → 기대 ALL PASS 19. node test/run_all.js 의 종전 실패 4건 중 t_spec_ctx 빠짐",
+  "rollback": "test/t_spec_ctx.js 를 .bak 본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "실패 1건, 원인은 시험 기대값 갱신 누락. 같은 서명 과거 사건 0건, 33키를 고정한 다른 시험 t_project_roundtrip 은 실패하지 않아 되풀이 조건(2건 이상) 아님",
+  "incident": "20261208_230544_R12_ALL_4",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "t_spec_ctx.js",
+        "fn": "N1"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S2 t_spec_ctx.js 반환 키 수 불일치"
+    ]
+  },
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

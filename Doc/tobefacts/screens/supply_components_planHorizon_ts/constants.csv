@@ -1,0 +1,6 @@
+﻿"page_key","file","line","kind","name","value"
+"supply/components/planHorizon.ts","features/supply/src/components/planHorizon.test.ts","6","object","horizon.horizonEnd","20280402"
+"supply/components/planHorizon.ts","features/supply/src/components/planHorizon.test.ts","6","object","horizon.diffWeek","72"
+"supply/components/planHorizon.ts","features/supply/src/components/planHorizon.ts","11","const","PLAN_HORIZON_COMBO_ID","SCPPlanPeriod_SCP"
+"supply/components/planHorizon.ts","features/supply/src/components/planHorizon.ts","13","const","PLAN_HORIZON_MSG","MSG00402"
+"supply/components/planHorizon.ts","features/supply/src/components/planHorizon.ts","76","const","FALLBACK_MAX_PERIOD_DAYS","371"

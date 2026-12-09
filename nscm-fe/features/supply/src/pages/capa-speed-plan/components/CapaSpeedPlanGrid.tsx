@@ -4,7 +4,7 @@ import { type MutableRefObject, useEffect, useMemo, useRef } from 'react';
 
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import type { EditTracker } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   ASSEMBLY_SCALE_EDIT,
@@ -63,6 +63,8 @@ interface Props {
   gridFilterRef: MutableRefObject<FlexGridFilter | undefined>;
   editTrackerRef: MutableRefObject<EditTracker | undefined>;
   onCellEditEnded: (rowIndex: number, binding: string) => void;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 /**
@@ -91,6 +93,7 @@ export const CapaSpeedPlanGrid = ({
   gridFilterRef,
   editTrackerRef,
   onCellEditEnded,
+  columnWidthAutoSave,
 }: Props) => {
   // 셀 콤보 @토큰(@mnuId) 해소 — 인용은 getCombo funnel 이 처리한다(nscm-patterns §3.3).
   const comboParams = useMemo(() => ({ mnuId: `'${MENU_ID}'` }), []);
@@ -551,6 +554,7 @@ export const CapaSpeedPlanGrid = ({
   //   DemandManager)도 전부 해당 div 를 제거한 상태다.
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       editTrackerRef={editTrackerRef}

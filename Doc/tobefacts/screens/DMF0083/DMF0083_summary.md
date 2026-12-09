@@ -15,7 +15,7 @@
 | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | component | 105 |
 | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | component | 211 |
 | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.module.scss | component | 13 |
-| features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | component | 473 |
+| features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | component | 481 |
 | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | component | 207 |
 | features/demand/src/pages/sales-price-model-group/hooks/useSalesPriceModelGroupSave.ts | hook | 121 |
 | features/demand/src/pages/sales-price-model-group/index.ts | index | 2 |
@@ -86,13 +86,13 @@
 | PeriodField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 178 |
 | ModelGroupField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 182 |
 | BucketField | onChange | <arrow> useMessageStore.getState().setAlert,useMessageStore.getState,t,setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 194 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 423 |
-| g | beginningEdit | beginningEdit | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 424 |
-| g | pastingCell | pastingCell | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 425 |
-| g | cellEditEnded | cellEditEnded | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 426 |
-| g | pastedCell | cellEditEnded | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 427 |
-| g | scrollPositionChanged | onScroll | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 428 |
-| g.hostElement | click | clickHandler | addEventListener | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 429 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 425 |
+| g | beginningEdit | beginningEdit | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 426 |
+| g | pastingCell | pastingCell | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 427 |
+| g | cellEditEnded | cellEditEnded | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 428 |
+| g | pastedCell | cellEditEnded | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 429 |
+| g | scrollPositionChanged | onScroll | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 430 |
+| g.hostElement | click | clickHandler | addEventListener | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 431 |
 | ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,useMessageStore.getState().setAlert,useMessageStore.getState | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 132 |
 | PriceBatchInputModal | onSaved | onBatchSaved | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 193 |
 | ExchangeRateModal | onSavedClose | onExchangeSaved | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 202 |

@@ -3451,7 +3451,7 @@ $('t').addEventListener('paste',e=>{
   }
 });
 $('attach').onclick=()=>vscode.postMessage({type:'pickFiles'});
-$('newS').onclick=()=>vscode.postMessage({type:'newSession'});
+$('newS').onclick=()=>{if($('clear').onclick)$('clear').onclick();vscode.postMessage({type:'newSession'});}; // 2026-12-08 사용자 '새 세션 진행 시 지우기도 같이': 화면 대화·로그와 다시 로드 복원 기록을 먼저 비우고 새 세션
 $('idBtn').onclick=()=>vscode.postMessage(Object.assign({type:'pickId'},st()));
 $('wmode').addEventListener('change',()=>{const s=$('wmode');s.disabled=true;vscode.postMessage({type:'setWorkMode',code:s.value});}); // 2026-11-19 사용자: 작업 모드 = 드롭다운으로 선택
 $('remote').onclick=()=>vscode.postMessage({type:'remote'});
@@ -4228,6 +4228,7 @@ window.addEventListener('message',e=>{const m=e.data;if(m&&m.type==='ctxUse'){ct
  else if(m.type==='flow'){kfDraw($('flow'),m.html,bindFlow);}
  else if(m.type==='history'){kfDraw($(m.view==='task'?'thist':'hist'),m.html,()=>bindHist(m.view));}
  else if(m.type==='session'){$('sess').textContent=m.id?(UI_SESS+m.id.slice(0,8)):UI_NOSESS;}
+ else if(m.type==='clearView'){if($('clear').onclick)$('clear').onclick();} // 2026-12-08 사용자 '새 세션 진행 시 지우기도 같이': 긴 대화 넘겨주기, 긴 대화 지우기 = 창을 새 세션으로 바꿀 때 지우기 단추와 같이 비움
  else if(m.type==='workMode'){const s=$('wmode');if(s){if(m.code)s.value=m.code;s.disabled=false;}}
  else if(m.type==='model'){const el=$('modelName');if(el){el.textContent=mShort(m.name||'');el.title=m.name||'';}if(m.name)addModelOpt(m.name,mShort(m.name));syncModelInfo();}
  else if(m.type==='showTab'){if(m.auto)markNew(m.tab);else showTab(m.tab);}
@@ -4893,7 +4894,7 @@ function open(api, opts) {
               if (w.claudeProc) { vscode.window.showWarningMessage(`${nm} 가 응답 중입니다. 응답이 끝난 뒤 다시 누르세요.`); break; }
               const rv = await LS.handover({ file: src, outDir: path.join(wb.api.paths().vibeDir, 'orch', 'handover'), ctx: Number(m.ctx) || null, keepModel: false }); // 창 모델 설정은 새 세션에도 그대로
               if (w.claudeProc || w.claudeSession !== sid) { vscode.window.showWarningMessage(`${nm} 세션이 그 사이 바뀌었습니다. 넘겨주기 문서만 만들었습니다.`); break; }
-              w.claudeSession = null; w._cpHist = []; w.post({ type: 'session', id: '' }); vmaSaveMeta(w, {}); w.post({ type: 'chat', role: 'meta', text: `긴 대화 넘겨주기: 새 세션으로 바꿈. 입력칸의 이어받기 글을 보내면 이어서 진행(문서 ${rv.file.replace(/\\/g, '/')})` }); w.post({ type: 'prefill', text: rv.prompt }); try { w.panel.reveal(undefined, false); } catch { }
+              w.post({ type: 'clearView' }); w.claudeSession = null; w._cpHist = []; w.post({ type: 'session', id: '' }); vmaSaveMeta(w, {}); w.post({ type: 'chat', role: 'meta', text: `긴 대화 넘겨주기: 새 세션으로 바꿈. 입력칸의 이어받기 글을 보내면 이어서 진행(문서 ${rv.file.replace(/\\/g, '/')})` }); w.post({ type: 'prefill', text: rv.prompt }); try { w.panel.reveal(undefined, false); } catch { }
               wb.post({ type: 'longSess', items: await LS.scan({ root: wb.api.paths().root, vibeDir: wb.api.paths().vibeDir, vm: longVm() }) });
               vscode.window.showInformationMessage(`${nm} 입력칸에 이어받기 글을 채웠습니다(요청 ${rv.requests}건, 고친 파일 ${rv.edits}개). 글을 확인하고 보내면 새 세션에서 이어집니다.`); break; }
             const ep = m.entrypoint === 'claude-vscode' ? 'claude-vscode' : 'claude-desktop';
@@ -4914,7 +4915,7 @@ function open(api, opts) {
             if (m.entrypoint === 'vm') { const sid = path.basename(src, '.jsonl'); const w = [...panels].find(x => x && !x.orch && x.claudeSession === sid && (m.wb == null || x.inst === m.wb)); const nm = w ? (w.free ? 'VMA' : 'VMU') : 'VMA';
               if (!w) { vscode.window.showWarningMessage('이 세션을 쓰는 VMA, VMU 창이 없습니다. 이미 새 세션으로 바뀌었거나 창이 닫혔습니다.'); await rescan(); break; }
               if (w.claudeProc) { vscode.window.showWarningMessage(`${nm} 가 응답 중입니다. 응답이 끝난 뒤 다시 누르세요.`); break; }
-              if (clear) { w.claudeSession = null; w._cpHist = []; w.post({ type: 'session', id: '' }); vmaSaveMeta(w, {}); w.post({ type: 'chat', role: 'meta', text: '긴 대화 지우기: 이 창을 새 세션으로 바꿈. 앞 대화는 넘기지 않음(이력 탭에 남음)' }); try { w.panel.reveal(undefined, false); } catch { } }
+              if (clear) { w.post({ type: 'clearView' }); w.claudeSession = null; w._cpHist = []; w.post({ type: 'session', id: '' }); vmaSaveMeta(w, {}); w.post({ type: 'chat', role: 'meta', text: '긴 대화 지우기: 이 창을 새 세션으로 바꿈. 앞 대화는 넘기지 않음(이력 탭에 남음)' }); try { w.panel.reveal(undefined, false); } catch { } }
               else { open(wb.api, { free: true, fresh: true }); } // 12-08 fresh 없으면 열린 VMA 를 앞으로만 가져옴(4352줄)
               if (!clear) LS.snooze({ vibeDir: P0.vibeDir, file: src, ms: 24 * 3600000 }); // 새 세션 = 이전 창은 그대로라 같은 세션이 다시 뜨지 않게 하루 보류
               evt(P0, 'longsess.' + (clear ? 'clear' : 'new'), { file: path.basename(src), win: nm }); await rescan(); vscode.window.showInformationMessage(clear ? `${nm} 창을 새 세션으로 바꿨습니다. 앞 대화 내용은 넘기지 않았습니다.` : `새 VMA 창을 열었습니다. ${nm} 창의 이전 대화는 그대로 남아 있습니다.`); break; }

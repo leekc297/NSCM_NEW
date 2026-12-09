@@ -1,0 +1,35 @@
+{
+  "key": "금속가공",
+  "label": "금속 가공",
+  "trace_unit": "lot",
+  "process_type": "discrete",
+  "inspections": [],
+  "regulations": [
+    {
+      "code": "IATF16949",
+      "min_grade": "L",
+      "items": [
+        "고객 수요 변경 이력 보관",
+        "공급 능력 검토 기록"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "ITEM",
+      "attr_id": "MATERIAL_GRADE",
+      "attr_name": "재질 등급",
+      "attr_type": "code",
+      "min_grade": "M"
+    },
+    {
+      "entity_id": "SUPPLY_PLAN",
+      "attr_id": "WEIGHT_QTY",
+      "attr_name": "중량",
+      "attr_type": "qty",
+      "min_grade": "L"
+    }
+  ],
+  "note": "원자재 코일, 판재 중량 단위 계획. 수량과 중량 이중 단위",
+  "row_status": "초안"
+}

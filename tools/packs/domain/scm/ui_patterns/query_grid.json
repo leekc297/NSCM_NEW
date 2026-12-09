@@ -1,0 +1,98 @@
+{
+  "key": "query_grid",
+  "label": "조회 그리드",
+  "row_status": "초안",
+  "screens": [
+    "MST_ITEM",
+    "MST_SITE",
+    "MST_CUSTOMER",
+    "DP_VERSION",
+    "DP_SALES",
+    "SP_SCENARIO",
+    "PP_CAPA",
+    "INV_LIST",
+    "INV_SAFETY"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "main",
+      "kind": "grid",
+      "role": "조회 결과(편집 가능 화면은 행 추가, 삭제)"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "ITEM_CD",
+      "label": "품목",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "SITE_CD",
+      "label": "사이트",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "PLAN_VER",
+      "label": "계획 버전",
+      "type": "code",
+      "required": "N",
+      "min_grade": "S"
+    },
+    {
+      "id": "USE_YN",
+      "label": "사용 여부",
+      "type": "flag",
+      "required": "N",
+      "min_grade": "S"
+    }
+  ],
+  "grid": {
+    "source": "화면 엔터티 1개 행",
+    "row_select": "다중",
+    "edit": "기준정보 화면만 행 편집. 판매 실적, 재고 조회는 조회 전용"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "S"
+    },
+    {
+      "id": "new",
+      "label": "행 추가",
+      "min_grade": "S"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "S"
+    },
+    {
+      "id": "delete",
+      "label": "삭제",
+      "min_grade": "S"
+    },
+    {
+      "id": "excel_down",
+      "label": "엑셀 다운로드",
+      "min_grade": "S"
+    },
+    {
+      "id": "excel_up",
+      "label": "엑셀 업로드",
+      "min_grade": "M"
+    }
+  ],
+  "bundle": "scm_query_grid",
+  "note": "조건 칸은 화면 엔터티에 있는 것만 씀. 판매 실적(DP_SALES), 재고(INV_LIST)는 외부 수신 행이라 저장, 삭제 버튼 없음",
+  "source": "개선안 20261208230509_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-4 SCM 계획 행(406줄), 3.11.7-5. business_needs.json screen_patterns 틀"
+}

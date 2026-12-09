@@ -1,0 +1,7 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+WO_STATUS,대기,대기,10,S,고정,WORK_ORDER,WO_STATUS,초안,rules/state_transitions.csv WO_STATUS. 코드 값 형식은 G4 DB 설계 때 확정
+WO_STATUS,확정,확정,20,S,고정,WORK_ORDER,WO_STATUS,초안,
+WO_STATUS,진행,진행,30,S,고정,WORK_ORDER,WO_STATUS,초안,
+WO_STATUS,완료,완료,40,S,고정,WORK_ORDER,WO_STATUS,초안,
+WO_STATUS,취소,취소,50,S,고정,WORK_ORDER,WO_STATUS,초안,
+WO_STATUS,보류,보류,60,L,고정,WORK_ORDER,WO_STATUS,초안,

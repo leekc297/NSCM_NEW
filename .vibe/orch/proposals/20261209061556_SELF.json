@@ -1,0 +1,29 @@
+{
+  "id": "20261209061556_SELF",
+  "at": "2026-12-09T06:15:56+09:00",
+  "ms": 1796764556646,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 시험 폴더 vm_pn_mes_s 산출물을 바뀐 mes 팩 기준으로 다시 생성",
+  "title": "P12 시험 폴더 vm_p12_mes_s 산출물을 바뀐 MES 팩 기준으로 다시 생성",
+  "evidence": "scale_compare.json disk_compare S: scope.csv disk_only [INV_RECEIPT, PRD_INPUT, WO_EDIT], model.json, db_design.json disk_only [INV_TRANS]. 산출물 대조 차이 2 → 5",
+  "targets": [
+    "%TEMP%/vm_p12_mes_s/vibe/gen"
+  ],
+  "before_after": "S 시험 폴더 G2~G4 산출물을 다시 생성해 바뀐 팩 범위와 맞춤",
+  "verify": "python Doc/vm_multi_project/p12/scale_compare.py 산출물 대조 차이: 지금 5 → 기대 2(S 쪽 3건 0)",
+  "rollback": "시험 폴더 산출물은 생성물이라 다시 생성하면 됨",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209033121_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

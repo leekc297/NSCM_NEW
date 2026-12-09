@@ -1,0 +1,83 @@
+{
+  "id": "20261209_101203_R12_ALL",
+  "at": "2026-12-09T10:12:03+09:00",
+  "ms": 1796778723368,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg1",
+  "screen": "",
+  "sig": "R12|S13|U37|card|B20261202_110738xxxxxxxxxxxg1",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxxxxxxxg1 VM 멀티 프로젝트 P9 VibeCore 분리 GATE 판정 단계 run · 화면 보고 2026-12-09 10:11 카드 없음",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U37|card|B20261202_110738xxxxxxxxxxxg1",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T10:13:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T10:13:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/orch-usercheck.js:1389 noteUi 가 BATCH JOB 카드 id 를 /^B\\d{8}_\\d{6}x*$/ 로 검사함. 끝에 g1 이 붙은 B20261202_110738xxxxxxxxxxxg1 이 빈 값으로 저장되어 U37 이 카드 없음으로 오판함. 같은 원인의 개선안 20261204191839_INC 가 반영 대기 상태라 재발함. 화면에 카드가 그려졌는지는 미확인 · 개선안 등록 20261209101339_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T10-13-03_claude_orch.log",
+      "sec": 34,
+      "turns": 8,
+      "costUsd": 0.46862260000000006,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-usercheck.js:1389 noteUi 가 BATCH JOB 카드 id 를 /^B\\d{8}_\\d{6}x*$/ 로 검사함. 끝에 g1 이 붙은 B20261202_110738xxxxxxxxxxxg1 이 빈 값으로 저장되어 U37 이 카드 없음으로 오판함. 같은 원인의 개선안 20261204191839_INC 가 반영 대기 상태라 재발함. 화면에 카드가 그려졌는지는 미확인",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-usercheck.js 의 id 검사식 위치 Grep, open_proposals.md 대조, 대기 안 2건 상태 조회",
+        "result": "1389행 검사식 확인. 20261204191839_INC, 20261205160346_INC 둘 다 pending"
+      },
+      {
+        "grade": "A",
+        "what": "node -e 로 지금 식과 기존 안 식에 id 를 넣어 재현",
+        "result": "지금 식 false, 기존 안 식 true"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-09T01:13:20Z(KST 10:13) node -e 재현 결과 old false new true. 고친 파일이 없어 t_orch_usercheck.js 는 실행하지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261204191839_INC",
+    "proposal": {
+      "title": "U37 BATCH JOB 카드 id 검사가 gN 접미사 id 를 받도록 고침",
+      "dupOf": "20261204191839_INC",
+      "level": "L2",
+      "levelWhy": "같은 서명 4번(12-04, 12-05, 12-09 05:35, 12-09 10:12). 고친 적이 없어 고친 뒤 재발 조건(L3)에 해당하지 않음",
+      "evidence": "tools/VibeManager/orch-usercheck.js:1389. 2026-12-09 10:13 node -e 재현 old false, new true",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "1389행 /^B\\d{8}_\\d{6}x*$/ → /^B\\d{8}_\\w{1,60}$/. 시험 표본에 B20261202_110738xxxxxxxxxxxg1 추가",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 통과. 같은 id 카드 보고 뒤 S13 U37 판정 0건(반영 전 1건)",
+      "rollback": "orch-usercheck.js 1389행 검사식을 되돌림",
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261209101339_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209101339_INC",
+    "at": "2026-12-09T10:13:39+09:00"
+  },
+  "progressAt": "2026-12-09T10:13:39+09:00"
+}

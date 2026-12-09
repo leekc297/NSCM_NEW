@@ -16,7 +16,71 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "acting",
   "notice": false,
-  "actions": []
+  "actions": [
+    {
+      "at": "2026-12-09T04:39:08+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T04:43:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S17 T4 감지기 키가 명령 앞 80자와 숫자 치환으로 만들어져 서로 다른 Bash 명령을 같은 호출로 셈(tools/VibeManager/orch-tokwatch.js:26-30 callKey, :67). 편집 뒤에는 고친 파일의 Read 키만 지워(:65) 편집 뒤 시험 명령 재실행도 반복으로 셈. 사건 상위 키 3개(12/12, 8/8, 19/19)가 전체 명령으로는 모두 다름. · 개선안 등록 20261209044302_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T04-39-13_claude_orch.log",
+      "sec": 226,
+      "turns": 20,
+      "costUsd": 0.9188472000000001,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S17 T4 감지기 키가 명령 앞 80자와 숫자 치환으로 만들어져 서로 다른 Bash 명령을 같은 호출로 셈(tools/VibeManager/orch-tokwatch.js:26-30 callKey, :67). 편집 뒤에는 고친 파일의 Read 키만 지워(:65) 편집 뒤 시험 명령 재실행도 반복으로 셈. 사건 상위 키 3개(12/12, 8/8, 19/19)가 전체 명령으로는 모두 다름.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "S17 감지기 소스 확인 orch-tokwatch.js:1-123, orch-selfcheck.js:601-621",
+        "result": "T4 키 생성 callKey 와 편집 뒤 키 지우기 범위 확인"
+      },
+      {
+        "grade": "A",
+        "what": "최근 48시간 세션 기록에서 반복 상위 키의 전체 명령 대조(node %TEMP%/t4chk.js)",
+        "result": "세션 1124466c 12번 중 12개, 8번 중 8개가 다름. 세션 d352ef74 19번 중 19개가 다름"
+      },
+      {
+        "grade": "A",
+        "what": "최근 24시간 sdk-cli 세션 195개로 반복 건수 재계산(node %TEMP%/t4exact.js)",
+        "result": "지금 기준 269번, 전체 입력 일치와 편집 뒤 Bash, Grep 키 지움 기준 7번"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-08T19:42:22Z, 19:42:30Z node t4exact.js 결과 sessions 195, old 269, exact+editReset 7. latest.json(19:29:30Z) sameCalls 265. 감지기 자체 시험(test/t_tokwatch.js)은 코드 수정 전이라 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "S17 T4 같은 호출 반복을 전체 입력 일치로 세고, 편집 뒤에는 명령 키를 지움",
+      "evidence": "orch-tokwatch.js:26-30 callKey 가 Bash, PowerShell 명령을 앞 80자, 숫자 # 로 묶음. :65 편집 때 Read 키만 지움. :67 이 키로 반복을 셈. 사건 20261208_144349_R12_ALL 상위 키 전체 명령 대조 12/12, 8/8, 19/19 모두 다름. 24시간 195세션 재계산 269 → 7",
+      "targets": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ],
+      "before_after": "전: :67 에서 callKey(80자, 숫자 #) 로 반복 판정, :65 편집 때 Read 키만 지움. 후: T4 전용 키 = name + JSON.stringify(input) 전체(callKey 는 T2 생산자 묶음용으로 그대로 둠). 편집이 있으면 고친 파일의 Read 키와 Bash, PowerShell, Grep, Glob 키를 지움. 시험 t_tokwatch.js 에 1) 앞 80자가 같고 뒤가 다른 Bash 2개는 same 0 2) 같은 명령 사이에 Edit 가 있으면 same 0 3) 편집 없이 같은 Read 2번이면 same 1 표본 추가",
+      "verify": "node tools/VibeManager/test/t_tokwatch.js 통과. 반영 전 24시간 195세션 T4 sameCalls 269(19:42Z 측정), 반영 뒤 같은 기록으로 7 전후(경고 기준 20 미만)여서 S17|T4 경고와 연속 3번 올림이 사라짐. T2, T3, T5, T6 값은 바뀌지 않음(latest.json info 의 bigResults, cacheBreaks, firstMed 전후 비교)",
+      "rollback": "orch-tokwatch.js 를 반영 전 백업(.bak_<yyyymmdd>_orch)으로 되돌리고 t_tokwatch.js 추가 표본을 지움",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1건. 같은 서명 과거 사건 0건, 같은 규칙 오판 이력 미확인이라 L3 조건(재발 2건 이상) 해당 없음",
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261209044302_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209044302_INC",
+    "at": "2026-12-09T04:43:03+09:00"
+  },
+  "progressAt": "2026-12-09T04:43:03+09:00"
 }

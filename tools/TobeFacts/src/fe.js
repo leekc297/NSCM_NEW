@@ -14,6 +14,8 @@ function classify(feRoot, file) {
   let m = r.match(/^features\/([^/]+)\/src\/pages\/([^/]+)\/(.*)$/);
   if (m) return { scope: 'page', feature: m[1], pageDir: m[2], pageKey: `${m[1]}/${m[2]}`, sub: m[3] };
   m = r.match(/^features\/([^/]+)\/src\/components\/([^/]+)\/?(.*)$/);
+  // 2026-12-09 사용자 지시: components 바로 아래 시험 파일(planHorizon.test.ts)이 따로 화면으로 잡힘 → 대상 파일(planHorizon.ts)과 같은 묶음으로 넣음
+  if (m && !m[3]) { const t = m[2].replace(/\.(test|spec)(\.tsx?)$/, '$2'); if (t !== m[2]) return { scope: 'feature-component', feature: m[1], pageDir: t, pageKey: `${m[1]}/components/${t}`, sub: m[2] }; }
   if (m) return { scope: 'feature-component', feature: m[1], pageDir: m[2], pageKey: `${m[1]}/components/${m[2]}`, sub: m[3] };
   m = r.match(/^features\/([^/]+)\/src\/(.*)$/);
   if (m) return { scope: 'feature-misc', feature: m[1], pageDir: '', pageKey: `${m[1]}/_misc`, sub: m[2] };

@@ -28,6 +28,8 @@ CLOUDPKG,클라우드 이관 묶음 도구,^tools/CloudPkg/,human,,,,"사용자 
 SPECGAP,요구 원장과 원천 문서 불일치,^Doc/spec/,uncovered,,,,"신규 프로젝트 요구 원장 영역(플랜 3.8.3 213줄). 원천 문서와 원장 행 값이 다른 곳. 탐지기 미작성. VMO 개선안 20261205162004_SELF",,greenfield
 SPECOPEN,요구 원장 미해결 행,^Doc/spec/,uncovered,,,,"신규 프로젝트 요구 원장 영역(플랜 3.8.3 213줄). 행 상태 미해결로 남은 행. 탐지기 미작성. VMO 개선안 20261205162004_SELF",,greenfield
 SPECNOSRC,요구 원장 원천 없는 행,^Doc/spec/,uncovered,,,,"신규 프로젝트 요구 원장 영역(플랜 3.8.3 213줄). 요구 원천(문서, 위치)이 빈 행. 탐지기 미작성. VMO 개선안 20261205162004_SELF",,greenfield
+GENWAIT,생성 흐름 승인 대기 정체,^vibe/gen/approvals\.jsonl$,uncovered,,,tools/Harness/prompts/vmo_work_genflow.md,"AI 생성형 신규 프로젝트 생성 흐름(플랜 3.9.6 283줄, tools/Harness/generative/flow.js). state.json status waiting 이 확정 지점 1~5 에서 멈춘 채 남은 곳. 탐지기 미작성. VMO 개선안 20261208230532_SELF",,generative
+GENGATE,생성 흐름 단계 게이트 실패,^vibe/gen/,uncovered,,,tools/Harness/prompts/vmo_work_genflow.md,"AI 생성형 신규 프로젝트 생성 흐름(플랜 3.9.6 283줄, tools/Harness/generative/flow.js). state.json status blocked 또는 steps 의 status failed 인 단계 G1~G9. 탐지기 미작성. VMO 개선안 20261208230532_SELF",,generative
 ASIS,AS-IS 원문,^GSCM,ignore,,,,읽기 전용
 DOC,기록 문서,^Doc/,ignore,,,,작업 기록
 CLAUDE,Claude 설정·메모리,^\.claude/,ignore,,,,

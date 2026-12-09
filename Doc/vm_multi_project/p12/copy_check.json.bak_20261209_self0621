@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-09T01:15:50",
+ "rule": "같은 어절 8개 이상 연속 일치",
+ "pack_dir": "tools/packs/domain",
+ "pack_files": 59,
+ "ref_src": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_smartmes",
+ "ref_expected": [
+  "database/procedures/12_INDUSTRY_CONFIG.sql",
+  "docs/design/SAAS_STRATEGY.md",
+  "docs/design/ui-patterns/*"
+ ],
+ "ref_files": [],
+ "matches": [],
+ "status": "ref_missing",
+ "note": "참고 파일 없음. --fetch 로 받거나 --src 에 받은 폴더를 지정해야 함. 미측정"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "20261209091730_INC",
+  "at": "2026-12-09T09:17:30+09:00",
+  "ms": 1796775450680,
+  "source": "incident",
+  "status": "pending",
+  "sig": "결과 뒤 끊긴 반영 실행을 rn 로 올리지 않고 반영 세션이 백그라운드 실행을 남긴 채 턴을 끝내지 않게 함",
+  "title": "결과 뒤 끊긴 반영 실행을 R7 로 올리지 않고, 반영 세션이 백그라운드 실행을 남긴 채 턴을 끝내지 않게 함",
+  "evidence": "events.jsonl:30808, 로그 162줄 결과 끝 문장, orch-watch.js:354, open_proposals.md:255, :424",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-watch.js"
+  ],
+  "before_after": "대기 안 20261204192004_INC, 20261205142606_INC 내용과 같음",
+  "verify": "대기 안 반영 뒤 events.jsonl:30808 줄을 감시기에 넣어 R7 이 생기지 않는지 확인. 반영 전 미측정",
+  "rollback": "대상 파일 .bak 복원",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "같은 서명 R7 '응답 중 종료' 12-09 사건 5건(065333, 072444, 080646, 084125 발생, 08:45 마지막), 그중 백그라운드 실행을 띄운 채 턴을 끝낸 사례 2건(072444, 084125). 공통 원인은 대기 안 20261204192004_INC, 20261205142606_INC(orch-watch.js:354)가 다룸. 미반영이라 재발함",
+  "incident": "20261209_084125_R7_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 09:18:19",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801959499485,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

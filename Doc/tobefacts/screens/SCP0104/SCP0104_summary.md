@@ -10,9 +10,9 @@
 | features/supply/src/pages/capa-line-assign/capa-line-assign.constants.ts | constants | 547 |
 | features/supply/src/pages/capa-line-assign/capa-line-assign.types.ts | types | 56 |
 | features/supply/src/pages/capa-line-assign/CapaLineAssign.module.scss | style | 8 |
-| features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | page | 1020 |
+| features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | page | 1026 |
 | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | component | 393 |
-| features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | component | 357 |
+| features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | component | 361 |
 | features/supply/src/pages/capa-line-assign/components/CapaLineSopGrid.tsx | component | 148 |
 | features/supply/src/pages/capa-line-assign/components/modals/CapaLineAssignModals.module.scss | component | 46 |
 | features/supply/src/pages/capa-line-assign/components/modals/CapaLineAssignModelModal.tsx | component | 486 |
@@ -51,15 +51,15 @@
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
 | CapaLineAssignForm | onSearch | handleSearch | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 818 |
-| CapaLineAssignGrid | onCellDblClick | handleAssignCellDblClick | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 858 |
-| CapaLineAssignGrid | onUnknownItemName | handleUnknownItemName | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 859 |
-| CapaLineModal | onClose | <arrow> setOpenLinePopup | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 901 |
-| CapaLineModal | onConfirm | handleLinePopupConfirm | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 902 |
-| CapaLineAssignModelModal | onClose | <arrow> setOpenSopModelPopup | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 921 |
-| CapaLineAssignModelModal | onConfirm | handleSopModelConfirm | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 922 |
-| CapaItemPopup | onClose | <arrow> setItemPopupRow | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 948 |
-| CapaItemPopup | onSelect | <arrow> handleItemPopupSelect | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 949 |
-| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,clearAssignFilters,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:sheet,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((setting,index)=>({name:setting.COLUMN_NAME,sortOrderNo:index+1,colWidth:setting.COL_WIDTH,cellColor:setting.CELL_COLOR,textColor:setting.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 973 |
+| CapaLineAssignGrid | onCellDblClick | handleAssignCellDblClick | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 864 |
+| CapaLineAssignGrid | onUnknownItemName | handleUnknownItemName | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 865 |
+| CapaLineModal | onClose | <arrow> setOpenLinePopup | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 907 |
+| CapaLineModal | onConfirm | handleLinePopupConfirm | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 908 |
+| CapaLineAssignModelModal | onClose | <arrow> setOpenSopModelPopup | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 927 |
+| CapaLineAssignModelModal | onConfirm | handleSopModelConfirm | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 928 |
+| CapaItemPopup | onClose | <arrow> setItemPopupRow | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 954 |
+| CapaItemPopup | onSelect | <arrow> handleItemPopupSelect | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 955 |
+| ColumnLayoutModal | onSave | <arrow> applyColumnLayout,settings.map,clearAssignFilters,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:sheet,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((setting,index)=>({name:setting.COLUMN_NAME,sortOrderNo:index+1,colWidth:setting.COL_WIDTH,cellColor:setting.CELL_COLOR,textColor:setting.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx | 979 |
 | CustomDropdown | onChange | <arrow> onPick,String | jsx | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | 134 |
 | CustomDropdown | onChange | <arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String | jsx | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | 166 |
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | 184 |
@@ -70,12 +70,12 @@
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | 296 |
 | CapaItemPopup | onClose | <arrow> setOpenItemPopup | jsx | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | 375 |
 | CapaItemPopup | onSelect | <arrow> [...newSet(selectedAll.map(selection=>(isEltr?selection.itemId:(selection.nickName??''))).filter(Boolean)),].join,selectedAll.map(selection=>(isEltr?selection.itemId:(selection.nickName??''))).filter,selectedAll.map,setSearchParams | jsx | features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx | 376 |
-| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 158 |
-| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 193 |
-| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 225 |
-| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 234 |
-| grid.hostElement | dblclick | dblClickHandler | addEventListener | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 251 |
-| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 291 |
+| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 161 |
+| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 196 |
+| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 228 |
+| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 237 |
+| grid.hostElement | dblclick | dblClickHandler | addEventListener | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 254 |
+| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineAssignGrid.tsx | 294 |
 | grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineSopGrid.tsx | 102 |
 | grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineSopGrid.tsx | 111 |
 | grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/capa-line-assign/components/CapaLineSopGrid.tsx | 119 |

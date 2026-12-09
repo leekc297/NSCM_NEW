@@ -1,0 +1,78 @@
+term_id,label_ko,label_en,abbr,kind,row_status,note
+ITEM,품목,Item,ITEM,업무 용어,초안,엔터티 ITEM
+PROC,공정,Process,PROC,업무 용어,초안,엔터티 PROCESS
+INSPECT,검사,Inspection,INSPECT,업무 용어,초안,PROCESS INSPECT_YN 에만 씀. 새 칸은 INSP
+INSP,검사,Inspection,INSP,업무 용어,초안,엔터티 INSPECT_ITEM INSPECT_RESULT
+WC,작업장,Work Center,WC,업무 용어,초안,엔터티 WORK_CENTER
+WO,작업 지시,Work Order,WO,업무 용어,초안,엔터티 WORK_ORDER
+PLAN,계획,Plan,PLAN,업무 용어,초안,엔터티 PROD_PLAN
+RESULT,실적,Result,RESULT,업무 용어,초안,엔터티 PROD_RESULT
+DEFECT,불량,Defect,DEFECT,업무 용어,초안,엔터티 DEFECT
+LOT,로트,Lot,LOT,업무 용어,초안,엔터티 LOT
+TRANS,수불,Transaction,TRANS,업무 용어,초안,엔터티 INV_TRANS
+STOCK,재고,Stock,STOCK,업무 용어,초안,엔터티 INVENTORY
+EQP,설비,Equipment,EQP,업무 용어,초안,엔터티 EQUIPMENT
+DOWN,비가동,Downtime,DOWN,업무 용어,초안,엔터티 EQUIP_DOWN
+PM,보전,Preventive Maintenance,PM,업무 용어,초안,엔터티 EQUIP_PM
+ROUT,공정 경로,Routing,ROUT,업무 용어,초안,엔터티 ROUTING
+UNIT,단위,Unit,UNIT,업무 용어,초안,
+SPEC,규격,Specification,SPEC,업무 용어,초안,
+SAFETY,안전,Safety,SAFETY,업무 용어,초안,SAFETY_QTY 안전 재고
+CTRL,관리,Control,CTRL,업무 용어,초안,
+USE,사용,Use,USE,업무 용어,초안,
+PARENT,상위,Parent,PARENT,업무 용어,초안,
+CHILD,하위,Child,CHILD,업무 용어,초안,
+PER,단위당,Per,PER,업무 용어,초안,QTY_PER 소요량
+LOSS,손실,Loss,LOSS,업무 용어,초안,
+VALID,적용,Valid,VALID,업무 용어,초안,
+CAPA,능력,Capacity,CAPA,업무 용어,초안,
+STD,표준,Standard,STD,업무 용어,초안,
+GOOD,양품,Good,GOOD,업무 용어,초안,
+WORKER,작업자,Worker,WORKER,업무 용어,초안,
+START,시작,Start,START,업무 용어,초안,
+END,종료,End,END,업무 용어,초안,
+CAUSE,원인,Cause,CAUSE,업무 용어,초안,
+LSL,하한,Lower Spec Limit,LSL,업무 용어,초안,
+USL,상한,Upper Spec Limit,USL,업무 용어,초안,
+METHOD,방법,Method,METHOD,업무 용어,초안,
+MEAS,측정,Measurement,MEAS,업무 용어,초안,
+JUDGE,판정,Judgement,JUDGE,업무 용어,초안,
+SIGN,서명,Signature,SIGN,업무 용어,초안,전자서명
+WH,창고,Warehouse,WH,업무 용어,초안,
+INSTALL,설치,Installation,INSTALL,업무 용어,초안,
+DONE,완료,Done,DONE,업무 용어,초안,
+HEAT,용해,Heat,HEAT,업무 용어,초안,industry 금속가공 HEAT_NO
+SERIAL,시리얼,Serial,SERIAL,업무 용어,초안,industry 전자부품 SERIAL_NO
+EXP,유효,Expiry,EXP,업무 용어,초안,industry 식품 의약품 EXP_DATE
+MFG,제조,Manufacturing,MFG,업무 용어,초안,industry 의약품 MFG_DATE
+CD,코드,Code,CD,칸 접미사,초안,
+NM,이름,Name,NM,칸 접미사,초안,
+NO,번호,Number,NO,칸 접미사,초안,
+ID,아이디,ID,ID,칸 접미사,초안,
+YN,여부,Y/N,YN,칸 접미사,초안,Y N 값
+TYPE,유형,Type,TYPE,칸 접미사,초안,
+STATUS,상태,Status,STATUS,칸 접미사,초안,
+QTY,수량,Quantity,QTY,칸 접미사,초안,
+RATE,률,Rate,RATE,칸 접미사,초안,
+SEQ,순서,Sequence,SEQ,칸 접미사,초안,
+DATE,일자,Date,DATE,칸 접미사,초안,
+DT,일시,Date Time,DT,칸 접미사,초안,
+MONTH,월,Month,MONTH,칸 접미사,초안,YYYYMM
+TIME,시간,Time,TIME,칸 접미사,초안,
+VALUE,값,Value,VALUE,칸 접미사,초안,
+FROM,시작,From,FROM,칸 접미사,초안,VALID_FROM
+TO,종료,To,TO,칸 접미사,초안,VALID_TO
+ITEM_TYPE,품목 유형,Item Type,ITEM_TYPE,코드 그룹,초안,ITEM ITEM_TYPE
+UNIT_CD,단위,Unit,UNIT_CD,코드 그룹,초안,ITEM UNIT_CD
+WO_STATUS,지시 상태,Work Order Status,WO_STATUS,코드 그룹,초안,rules/state_transitions.csv WO_STATUS
+PLAN_STATUS,계획 상태,Plan Status,PLAN_STATUS,코드 그룹,초안,rules/state_transitions.csv PLAN_STATUS
+RESULT_STATUS,실적 상태,Result Status,RESULT_STATUS,코드 그룹,초안,rules/state_transitions.csv RESULT_STATUS
+INSP_STATUS,검사 상태,Inspection Status,INSP_STATUS,코드 그룹,초안,rules/state_transitions.csv INSP_STATUS
+DEFECT_CD,불량 유형,Defect Type,DEFECT_CD,코드 그룹,초안,DEFECT DEFECT_CD
+CAUSE_CD,불량 원인,Defect Cause,CAUSE_CD,코드 그룹,초안,DEFECT CAUSE_CD
+JUDGE_CD,판정,Judgement,JUDGE_CD,코드 그룹,초안,INSPECT_RESULT JUDGE_CD
+TRANS_TYPE,수불 유형,Transaction Type,TRANS_TYPE,코드 그룹,초안,INV_TRANS TRANS_TYPE
+WH_CD,창고,Warehouse,WH_CD,코드 그룹,초안,INV_TRANS INVENTORY WH_CD
+EQP_STATUS,설비 상태,Equipment Status,EQP_STATUS,코드 그룹,초안,EQUIPMENT EQP_STATUS
+DOWN_CD,비가동 유형,Downtime Type,DOWN_CD,코드 그룹,초안,EQUIP_DOWN DOWN_CD
+PM_TYPE,보전 유형,PM Type,PM_TYPE,코드 그룹,초안,EQUIP_PM PM_TYPE

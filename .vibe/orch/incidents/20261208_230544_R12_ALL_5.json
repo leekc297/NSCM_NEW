@@ -1,0 +1,29 @@
+{
+  "id": "20261208_230544_R12_ALL_5",
+  "at": "2026-12-08T23:05:44+09:00",
+  "ms": 1796738744668,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_task_pick.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_task_pick.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 52 · FAIL 6 · FAIL ⑪ routine_work.json = DB > 속도개선 > BATCH JOB 속도개선(VMA), UI 속도개선(VMA, VMU · 화면 ID 자리) [\"BATCH JOB 속도개선\",\"UI 속도개선\"] / FAIL ⑪ pickJson, 확장 쪽 보냄(pickTask, pickPost) = routine 포함  / FAIL ⑪ Routine work = 대분류 1개면 바로 중분류 열(DB › 속도개선)  / FAIL ⑪ 속도개선 → 상세 2개(BATCH JOB 속도개선, UI 속도개선)  / FAIL ⑪ 새 목록이 와도 Routine work › DB › 속도개선 유지 ",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_task_pick.js",
+    "file": "t_task_pick.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-08T23:44:46+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

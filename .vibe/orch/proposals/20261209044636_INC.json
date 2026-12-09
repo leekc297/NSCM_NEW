@@ -1,0 +1,33 @@
+{
+  "id": "20261209044636_INC",
+  "at": "2026-12-09T04:46:36+09:00",
+  "ms": 1796759196219,
+  "source": "incident",
+  "status": "pending",
+  "sig": "askclaudecore 소스 모양 검사 t_copilot_lm t_ai_gate 를 공용 함수 범위 추출 도우미로 묶음",
+  "title": "askClaudeCore 소스 모양 검사(t_copilot_lm, t_ai_gate)를 공용 함수 범위 추출 도우미로 묶음",
+  "evidence": "자동 압축 블록 1개 추가(workbench.js:1413-1416)로 t_copilot_lm.js:113 과 t_ai_gate.js:53(20261209044517_INC) 2개 시험이 함께 깨짐. 두 시험 모두 askClaudeCore 시작 위치 기준 고정 모양에 기댐",
+  "targets": [
+    "tools/VibeManager/test/t_copilot_lm.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/_src_range.js"
+  ],
+  "before_after": "전: 시험마다 indexOf, slice 고정 길이나 첫 줄 정규식을 씀. 후: _src_range.js fnBody(src, '  askClaudeCore(', 'this.copilotEligible(hmeta)')로 함수 범위를 뽑고 각 시험은 그 범위 안 순서만 검사",
+  "verify": "node tools/VibeManager/test/run_all.js. 반영 전 t_ai_gate, t_copilot_lm 실패는 미측정(이번에는 t_copilot_lm 단독만 측정, FAIL 1). 기대값은 두 시험 ALL PASS",
+  "rollback": "세 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261208_230544_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 04:52:28",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801943548733,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

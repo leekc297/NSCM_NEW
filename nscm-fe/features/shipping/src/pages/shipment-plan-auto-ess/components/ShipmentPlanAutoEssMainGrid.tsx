@@ -13,6 +13,7 @@ import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/
 import type { EditTracker } from '@foundation/utils';
 import { CustomMergeManager, GridUtils } from '@foundation/utils';
 import { DataGrid } from '@shared/components';
+import { isoWeeksOfMonth } from '@shared/lib/bucket-distribution';
 
 import { BUCKET_TYPE, MENU_ID } from '../shipment-plan-auto-ess.constants';
 import type { CalendarRow, MainRow } from '../shipment-plan-auto-ess.types';
@@ -277,10 +278,16 @@ export const ShipmentPlanAutoEssMainGrid = ({
         _display: true,
       });
     });
-    const subOrder = (k: string): number => {
-      if (k === 'SUM') return Number.NEGATIVE_INFINITY;
-      const n = Number(k.replace(/\D/g, '') || 0);
-      return k.trim().startsWith('+') ? n - 1000 : n;
+    // sub(주차) 정렬: 'SUM'(월합계) 먼저 → 그 달의 실제 달력 순서로. 주차 숫자로 정렬하면 연초 W53
+    //   (1~3일, ISO 주차 53)이 W01 뒤로 밀려 AS-IS 날짜순과 어긋난다(AS-IS InitSpreadDateColumn 은
+    //   SORT_ORDER_NO 선형이라 31→01→02→03→04 순서 유지). isoWeeksOfMonth 가 그 달의 주를 달력순으로
+    //   돌려주므로 그 인덱스로 정렬하면 W53 이 W01 앞으로 복원된다. ym = binding slice(2,8)=yyyymm.
+    const subOrder = (label: string, leafCols: LeafCol[]): number => {
+      if (label === 'SUM') return -1;
+      const ym = leafCols[0]?.binding.slice(2, 8) ?? '';
+      const week = Number(label.replace(/\D/g, '') || 0);
+      const chronologicalIndex = isoWeeksOfMonth(ym).findIndex(item => item.isoWeek === week);
+      return chronologicalIndex >= 0 ? chronologicalIndex : week;
     };
     const leafKind = (b: string): DynKind => kindOf(b) ?? 'D';
     return [...largeMap.values()]
@@ -292,7 +299,7 @@ export const ShipmentPlanAutoEssMainGrid = ({
         allowSorting: false,
         allowMerging: false,
         columns: [...bucket.subs.entries()]
-          .sort(([a], [b]) => subOrder(a) - subOrder(b))
+          .sort(([a, aCols], [b, bCols]) => subOrder(a, aCols) - subOrder(b, bCols))
           .map(([subLabel, leafCols]) => ({
             header: subLabel,
             align: 'center',
@@ -393,6 +400,21 @@ export const ShipmentPlanAutoEssMainGrid = ({
       }
       if (e.panel !== sender.cells) return;
       const row = GridUtils.getRow(sender, e.row) as Record<string, unknown> | undefined;
+      // Model(ITEM_ID) 그룹 경계선 — ITEM_ID 가 이전 행과 다른 행 상단에만 검정 1px 실선을 ITEM_ID 열부터
+      //   끝까지 긋는다 (AS-IS SSP0021.cs L4803-4808 Border=BevelBorder 검정 top 1px). 그룹 '사이'만 —
+      //   최상단(첫 행)은 긋지 않는다(형제 SSP0015 와 동일, 사용자 요구 2026-10-08). ITEM_ID 왼쪽 식별열은
+      //   제외(AS-IS 동일, 그쪽은 세로병합으로 구분). 경계 아닌 셀은 지운다(재사용 잔상 방지).
+      const itemCol = sender.getColumn('ITEM_ID');
+      const itemIdx = itemCol ? itemCol.index : -1;
+      if (itemIdx >= 0 && e.col >= itemIdx) {
+        const curItem = str(row?.ITEM_ID);
+        const prevItem =
+          e.row > 0
+            ? str((GridUtils.getRow(sender, e.row - 1) as Record<string, unknown> | undefined)?.ITEM_ID)
+            : undefined;
+        if (e.row > 0 && prevItem !== curItem) e.cell.style.borderTop = '1px solid #000';
+        else e.cell.style.removeProperty('border-top');
+      }
       // 편집가능 노랑(#FFFDE7)은 칠하지 않는다 — 이 그리드는 조회전용이다(AS-IS EditButton
       //   L2370~2375 무조건 차단, 페이지가 editable={false} + DataGrid isReadOnly).
       //   편집 표면이 없는데 편집색을 남기면 "여기는 고칠 수 있다"는 잘못된 어포던스가 된다.

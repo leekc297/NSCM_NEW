@@ -1,9 +1,6 @@
 import { apiClient } from '@foundation/apis';
 
-import { MENU_ID } from '../cust-fcst-waterfall.constants';
-
-// titleSet(SCM_MST_TITLESET_USER) 저장 시트명 — PKG_DMF0053 BODY L18·L310 실측 (SHEET_NAME 원문).
-const TITLESET_SHEET = 'CUST Fcst Waterfall';
+import { MENU_ID, TITLESET_SHEET } from '../cust-fcst-waterfall.constants';
 
 /**
  * titleSet 영구 저장 (SCM0002_SET_TITLESET_POPUP — BE 고정 매핑 `/{MENU_ID}/titleSet/SAVE/call-proc`).

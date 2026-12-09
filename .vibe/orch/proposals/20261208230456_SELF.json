@@ -1,0 +1,139 @@
+{
+  "id": "20261208230456_SELF",
+  "at": "2026-12-08T23:04:56+09:00",
+  "ms": 1796738696765,
+  "source": "self",
+  "status": "applied",
+  "sig": "도메인 팩 계약 domainpack_vn.json",
+  "title": "도메인 팩 계약 domainpack_v1.json",
+  "evidence": "플랜 3.9.5(269~281줄) 구성 8종 modules.csv, entities.csv, processes.md, ui_patterns/, industry/, glossary.csv, seed/, rules/. 3.11.7-4(402줄) '도메인 팩이 가짐'. tools/packs 아래 domain 폴더 0개(23:0x Glob)",
+  "targets": [
+    "tools/packs/domainpack_v1.json (신규)",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "계약 없음 → 파일별 열 정의(필수, 값 목록), 등급별 포함 열(S, M, L, E), needs.json(필수, 선택 기능), bundles.json(화면 패턴별 컴포넌트 묶음). contract_v1.json 에 축 domain 추가",
+  "verify": "node -e 파싱과 축 목록 확인. 반영 전 축 domain 0 → 반영 뒤 1, 정의 파일 8종 + needs, bundles",
+  "rollback": "신규 파일 삭제, contract_v1.json .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-08T23:15:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-08T23:16:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 257/264개 파일 통과(PASS 6607, FAIL 13)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261208_self2316"
+    },
+    {
+      "at": "2026-12-08T23:16:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-08T23:20:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-08T23:20:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-08 23:18:13 반영 전 domain 축 0 → 23:18:34 반영 뒤 domain 축 1, 파일 정의 10(플랜 8종 + needs.json, bundles.json). 추가 확인: node tools/packs/selftest_all.js --no-run → '계약 축 spec 대상 아님(conversion), domain 대상 아님(conversion)', 없는 팩 0건. 실패 6팩은 새 팩 이름 규칙 오류이고 반영 전부터 있었으며 t_packs.js 가 판정에서 뺌. node tools/VibeManag · 변경 26개 파일 · 대상 목록 밖 변경 18개: Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/vm_multi_project/p11/flow_test.json, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-08T23-16-10_20261208230456SELF_claude_orch.log",
+      "sec": 267,
+      "costUsd": 1.2147888000000002,
+      "files": [
+        "Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/gen.js",
+        "tools/Harness/templates.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-skills.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_orch_skills.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/contract_v1.json",
+        "Doc/VMO_ROLES/dbeng/role-dbeng-batch-orphan_SKILL.md",
+        "Doc/VMO_ROLES/solution/BE_SYSOUT_RESPONSEENTITY_GUIDE_20261208.md",
+        "Doc/VMO_ROLES/solution/SKILL_role-solution-forbidden-scan_draft.md",
+        "Doc/VMO_ROLES/solution/forbidden_scan_20261208.csv",
+        "tools/Harness/generative/profile.js",
+        "tools/Role/dbeng/test_batch_orphan_check.py",
+        "tools/Role/solution/forbidden_scan.py",
+        "tools/Role/solution/forbidden_scan_allow.json",
+        "tools/Role/solution/test_forbidden_scan.py",
+        "tools/VibeManager/test/t_gen_profile.js",
+        "tools/packs/domainpack_v1.json"
+      ]
+    },
+    {
+      "at": "2026-12-08T23:32:30+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 259/266개 파일 통과(PASS 6658, FAIL 13), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796739355267,
+  "autoFp": "c90e029d32",
+  "applyStartMs": 1796739369596,
+  "aiEndMs": 1796739637216,
+  "verifyJudge": {
+    "at": "2026-12-08T23:20:41+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261208_self2316",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796739641345,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/vchk_domain.js C:/Projects/NSCM (23:18:34): 'contract 축 목록 asisLang,asisDb,tobeFe,tobeGrid,tobeBe,tobeDb,devMode,spec,domain' · 'domainpack 파싱 OK, 파일 10'. contract_v1.json, domainpack_v1.json JSON 파싱 성공"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 23:18:13 'domain 0', '도메인 계약 없음' → 반영 뒤 23:18:34 'domain 1', 'domain 계약 domainPack 함수 10 skipWhenKind conversion,greenfield,maintenance', '플랜 8종 8/8 | needs true | bundles true | 등급 S,M,L,E | modules 등급 열 include_S,include_M,include_L,include_E'"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domainpack_v1.json",
+      "tools/packs/contract_v1.json"
+    ],
+    "verify_result": "2026-12-08 23:18:13 반영 전 domain 축 0 → 23:18:34 반영 뒤 domain 축 1, 파일 정의 10(플랜 8종 + needs.json, bundles.json). 추가 확인: node tools/packs/selftest_all.js --no-run → '계약 축 spec 대상 아님(conversion), domain 대상 아님(conversion)', 없는 팩 0건. 실패 6팩은 새 팩 이름 규칙 오류이고 반영 전부터 있었으며 t_packs.js 가 판정에서 뺌. node tools/VibeManager/test/t_packs.js (23:20:14) → '결과 PASS 26 FAIL 2'. 반영 전과 같은 2건(R1 react18-nscm selftest 종료 코드 1, T3 SCP0005 procedures_dts.csv 해시 불일치)",
+    "note": "domain 축은 spec 축처럼 계약에만 축을 두고 axes 7축에 넣지 않음(contract_v1.json domainPack note). axes 에 넣으면 selftest_all.js 152줄 axesWant 와 t_packs.js 75줄 want 가 nscm 팩 이름을 요구해 '없는 팩'으로 실패함. skipWhenKind = conversion, greenfield, maintenance(플랜 129줄: domain 은 generative 만 적음). 첫 도메인 팩(MES, SCM) 폴더는 이 안의 범위 밖이라 만들지 않음(P12). 전체 시험 run_all.js 는 묶음 끝 VMO 게이트가 실행함"
+  },
+  "snap": "prop_20261208230456_SELF",
+  "earlyClosed": "2026-12-08T23:20:41+09:00"
+}

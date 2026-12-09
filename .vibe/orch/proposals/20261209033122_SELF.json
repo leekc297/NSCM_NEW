@@ -1,0 +1,132 @@
+{
+  "id": "20261209033122_SELF",
+  "at": "2026-12-09T03:31:22+09:00",
+  "ms": 1796754682738,
+  "source": "self",
+  "status": "applied",
+  "sig": "등급 l 개인화 저장 표 보관 정책 표 미생성",
+  "title": "등급 L 개인화 저장 표, 보관 정책 표 미생성",
+  "evidence": "카탈로그 screen.gen.L tables TB_USER_GRID_LAYOUT 생성기 참조 0건(grep GRID_LAYOUT generative/*.js = profile.js 문구만). g4_db.js:130 SYS_RETENTION_POLICY 는 audit E 에서만",
+  "targets": [
+    "tools/Harness/generative/g4_db.js"
+  ],
+  "before_after": "L 에 TB_USER_GRID_LAYOUT 없음, 보관 정책 없음 → perf L 이상 보관 정책 표, screen L 이상 개인화 표 생성",
+  "verify": "scale_compare.py screen 점검 5, perf 점검 4: 지금 L false → 기대 true",
+  "rollback": "g4_db.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T05:59:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T06:00:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0559"
+    },
+    {
+      "at": "2026-12-09T06:00:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 06:02:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T06:02:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 06:02:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209060258_SELF"
+    },
+    {
+      "at": "2026-12-09T06:02:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 06:02. node --check g4_db.js = CHECK_OK. node g4_db.js --selftest = 'ALL PASS 6'. scale_compare.py 반영 전 → 반영 뒤 = 불일치 6 → 5, scr.personal L False → True, perf.retention L False → True. 새 불일치 1건 'audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True'. 원인은 scale_compare. · 변경 3개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T06-00-50_20261209033122SELF_claude_orch.log",
+      "sec": 124,
+      "costUsd": 0.9729770000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "tools/Harness/generative/g4_db.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T06:04:31+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230535_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796763537946,
+  "autoFp": "e08d80a784",
+  "applyStartMs": 1796763648846,
+  "aiEndMs": 1796763773737,
+  "verifyJudge": {
+    "at": "2026-12-09T06:02:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0559",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796763777842,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py 실행. 반영 전: '불일치 screen/scr.personal ... 실제 S=False L=False', '불일치 perf/perf.retention ... 실제 S=False L=False' (기능 점검 38개 · 불일치 6). 반영 뒤(2026-12-09 06:02): 두 점검 불일치 목록에서 빠짐, '기능 점검 38개 · 불일치 5'. 새로 어긋난 점검 audit.esign 은 followups 참고"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g4_db.js"
+    ],
+    "verify_result": "2026-12-09 06:02. node --check g4_db.js = CHECK_OK. node g4_db.js --selftest = 'ALL PASS 6'. scale_compare.py 반영 전 → 반영 뒤 = 불일치 6 → 5, scr.personal L False → True, perf.retention L False → True. 새 불일치 1건 'audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True'. 원인은 scale_compare.py:190 이 SYS_RETENTION_POLICY 를 서명·보존 표로 판정하는 것. scale_compare.py --selftest = ALL PASS. scr.md, scr.composite 는 반영 전부터 불일치(modules.csv, 다른 안 담당). test.auth, test.bulk 도 반영 전부터 불일치(g8_test.js).",
+    "note": "g4_db.js commonTables 수정. SYS_RETENTION_POLICY 조건 = audit E 또는 perf L 이상, 화면 L 이상 TB_USER_GRID_LAYOUT 추가, 머리 주석 2줄 갱신. 반영한 줄 diff 10줄 추가, 2줄 삭제(.bak_20261209_self0559 대비). 전체 시험(run_all.js)은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "scale_compare audit.esign 점검이 보관 정책 표를 전자서명 근거로 셈",
+        "evidence": "Doc/vm_multi_project/p12/scale_compare.py:190 has_tables(['SYS_RETENTION_POLICY','TB_ESIGN','TB_RETENTION_POLICY']) 를 audit.esign 근거로 씀. scale_profiles perfOps.gen.L ops '보관 기간 정리 배치' 에 따라 L 에서 SYS_RETENTION_POLICY 가 생기므로 audit.esign L 실제 True 가 됨",
+        "targets": [
+          "Doc/vm_multi_project/p12/scale_compare.py"
+        ],
+        "before_after": "audit.esign = 서명 칸 또는 보존·서명 표 3개 → 서명 칸(SIGN_ID) 또는 TB_ESIGN 만",
+        "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py. 지금 audit.esign L 실제 True(불일치 5건). 기대 = audit.esign 일치, 불일치 4건",
+        "rollback": "scale_compare.py 190줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209033122_SELF",
+  "earlyClosed": "2026-12-09T06:02:57+09:00"
+}

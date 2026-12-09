@@ -1,0 +1,105 @@
+{
+  "key": "result_input",
+  "label": "실적 입력",
+  "row_status": "초안",
+  "screens": [
+    "PRD_INPUT",
+    "PRD_DEFECT",
+    "QC_INPUT",
+    "INV_RECEIPT",
+    "INV_ISSUE",
+    "EQP_DOWN"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건(지시 고르기)"
+    },
+    {
+      "id": "source",
+      "kind": "grid",
+      "role": "대상 그리드(작업 지시, 실적)"
+    },
+    {
+      "id": "input",
+      "kind": "form",
+      "role": "실적 입력 폼(수량, 시각, 작업자)"
+    },
+    {
+      "id": "history",
+      "kind": "grid",
+      "role": "입력 이력 그리드"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLANT_CD",
+      "label": "공장",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "M"
+    },
+    {
+      "id": "WORK_DT",
+      "label": "작업 일자",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "S"
+    },
+    {
+      "id": "WC_CD",
+      "label": "작업장",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "M"
+    },
+    {
+      "id": "WO_STATUS",
+      "label": "지시 상태",
+      "type": "code",
+      "required": "N",
+      "min_grade": "S"
+    }
+  ],
+  "grid": {
+    "source": "대상 = WORK_ORDER(WO_STATUS 확정, 진행), 이력 = PROD_RESULT",
+    "row_select": "대상 단일",
+    "edit": "입력 폼 저장 뒤 이력 그리드 다시 조회"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "S"
+    },
+    {
+      "id": "save",
+      "label": "실적 저장",
+      "min_grade": "S"
+    },
+    {
+      "id": "confirm",
+      "label": "실적 확정",
+      "min_grade": "S"
+    },
+    {
+      "id": "cancel",
+      "label": "실적 취소",
+      "min_grade": "S"
+    },
+    {
+      "id": "inspect",
+      "label": "검사 의뢰",
+      "min_grade": "M"
+    },
+    {
+      "id": "label_print",
+      "label": "라벨 출력",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "mes_result_input",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

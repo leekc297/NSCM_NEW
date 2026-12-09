@@ -1,0 +1,31 @@
+{
+  "id": "20261209071131_INC",
+  "at": "2026-12-09T07:11:31+09:00",
+  "ms": 1796767891003,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 batch job 때문에 미룬 컨설팅을 미기동 fail 로 올림",
+  "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅을 미기동 fail 로 올림",
+  "evidence": "events.jsonl pid 7272 보류 기록 8건(12-09 00:02:10 ~ 06:38:31), orch-usercheck.js:965-981",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "20261204044617_SELF 와 같음",
+  "verify": "20261204044617_SELF 와 같음",
+  "rollback": "20261204044617_SELF 와 같음",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건. 대기 중인 안 20261204044617_SELF 가 반영되지 않아 되풀이되며, 반영 뒤 재발한 기록이 없어 L3 조건(해결 뒤 다시 걸림)에 해당하지 않음",
+  "incident": "20261208_235254_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 07:11:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801951898089,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

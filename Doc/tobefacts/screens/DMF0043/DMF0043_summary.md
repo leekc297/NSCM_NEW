@@ -10,7 +10,7 @@
 | features/master/src/pages/contribute-view/components/ContributeViewForm.module.scss | component | 48 |
 | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | component | 258 |
 | features/master/src/pages/contribute-view/components/ContributeViewGrid.module.scss | component | 13 |
-| features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | component | 187 |
+| features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | component | 200 |
 | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.module.scss | component | 173 |
 | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | component | 376 |
 | features/master/src/pages/contribute-view/components/modals/contributeVersionModalStore.ts | store | 35 |
@@ -30,7 +30,7 @@
 | DMF0043/version//call-proc | hook | 1 | Y | ContributeViewForm.tsx:47 |
 | /admin/menu/DMF0043/search-conditions | http | 1 | Y | ContributeViewForm.tsx:69 |
 | (useTabComboQueries) | hook | 2 | Y | ContributeViewForm.tsx:100 ContributeVersionModal.tsx:110 |
-| DMF0043/salesListTitle//call-proc | hook | 1 | Y | ContributeViewGrid.tsx:109 |
+| DMF0043/salesListTitle//call-proc | hook | 1 | Y | ContributeViewGrid.tsx:115 |
 | (useTabLookupQueries) | hook | 1 | Y | ContributeVersionModal.tsx:122 |
 | DMF0043/versionPopup//call-proc | hook | 1 | Y | ContributeVersionModal.tsx:150 |
 | DMF0043/salesList//call-proc | hook | 1 | Y | ContributeView.tsx:95 |
@@ -51,7 +51,7 @@
 | InputField | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 217 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 235 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 246 |
-| DataGrid | formatItem | onFormatItem | jsx | features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | 183 |
+| DataGrid | formatItem | onFormatItem | jsx | features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | 189 |
 | g.hostElement? | dblclick | onDbl | addEventListener | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 237 |
 | SearchArea | onSearch | onSearch | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 267 |
 | CustomDropdown | onChange | <arrow> setVersionType | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 296 |
@@ -94,7 +94,7 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| leaf | m.binding | m.leaf | m.width | true |  |  | object | features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | 53 |
+| leaf | m.binding | m.leaf | m.width | true |  |  | object | features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | 59 |
 | VERSION_COLUMNS | VERSION_NO | Version | 220 |  |  |  | meta-shape | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 89 |
 | VERSION_COLUMNS | VERSION_DESCRIPTION | Description | 300 |  |  |  | meta-shape | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 90 |
 | VERSION_COLUMNS | VERSION_TYPE | Type | 117 |  |  |  | meta-shape | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 91 |

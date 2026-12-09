@@ -20,9 +20,11 @@ import {
   AUTO_MAPPED_COLUMNS,
   GRID_CASCADE_CLEAR,
   MEASURE_CODE,
+  MENU_ID,
   MSG,
   PRC_RPSN,
   SHEETS,
+  TITLESET_COLUMN_TYPE,
 } from '../sales-price-model-group.constants';
 import type { ModelGroupRow } from '../sales-price-model-group.types';
 import { buildPeriodColumns, periodBindingsOf } from '../utils/sales-price-model-group.grid';
@@ -465,6 +467,12 @@ export const SalesPriceModelGroupGrid = ({
       comboParams={comboParams}
       sheetName={SHEETS.MAIN}
       saveAuth={{ sheetName: SHEETS.MAIN }}
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일.
+      columnWidthAutoSave={{
+        menuId: MENU_ID,
+        columnType: TITLESET_COLUMN_TYPE,
+        divisionId,
+      }}
       allowMerging={AllowMerging.All}
       mergeManager={mergeManager}
     />

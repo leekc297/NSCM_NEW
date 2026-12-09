@@ -200,12 +200,12 @@ export const ShipmentPlanAutoEssForm = ({
 
   // PlanDate 기본값 — 재조회 결과 index0(최신 Plan) 선택 → realFlag=true (AS-IS L7226~7268).
   useEffect(() => {
-    if (!sc.companyId || sc.planDate || !planDates || planDates.length === 0) return;
+    if (!sc.companyId || sc.planDateYyyymmdd || !planDates || planDates.length === 0) return;
     const code = str(planDates[0].CODE);
     const { from, to } = planPeriodOf(code);
     setPlanDate(code, from, to, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sc.companyId, sc.planDate, planDates]);
+  }, [sc.companyId, sc.planDateYyyymmdd, planDates]);
 
   // Period 파생 (저장 조회조건 복원 보완) — period(periodFrom/To)는 저장측 EXCLUDED_DATE_PARAM 라
   //   복원되지 않아, 새로고침 후 planDate 는 돌아오는데 period 만 비어 있었다(사용자 신고 2026-10-16).
@@ -213,13 +213,13 @@ export const ShipmentPlanAutoEssForm = ({
   //   콤보 목록에 있을 때만(복원값 유효성) 수행하며, idx===0 으로 최신 Plan 여부(realFlag)도 맞춘다.
   //   위 기본값 effect 와는 조건이 상호배타다(저쪽은 planDate 가 빌 때, 이쪽은 planDate 가 찼고 period 가 빌 때).
   useEffect(() => {
-    if (!sc.planDate || sc.periodFrom || !planDates || planDates.length === 0) return;
-    const idx = planDates.findIndex(r => str(r?.CODE) === sc.planDate);
+    if (!sc.planDateYyyymmdd || sc.periodFrom || !planDates || planDates.length === 0) return;
+    const idx = planDates.findIndex(r => str(r?.CODE) === sc.planDateYyyymmdd);
     if (idx < 0) return;
-    const { from, to } = planPeriodOf(sc.planDate);
-    setPlanDate(sc.planDate, from, to, idx === 0);
+    const { from, to } = planPeriodOf(sc.planDateYyyymmdd);
+    setPlanDate(sc.planDateYyyymmdd, from, to, idx === 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sc.planDate, sc.periodFrom, planDates]);
+  }, [sc.planDateYyyymmdd, sc.periodFrom, planDates]);
 
   const handlePlanDateChange = (code: string) => {
     const idx = (planDates ?? []).findIndex(r => str(r.CODE) === code);
@@ -331,7 +331,7 @@ export const ShipmentPlanAutoEssForm = ({
               labelAlign='right'
               render={() => (
                 <CustomDropdown
-                  value={sc.planDate}
+                  value={sc.planDateYyyymmdd}
                   options={planDateOptions}
                   onChange={(_, picked) => handlePlanDateChange(str(picked))}
                 />

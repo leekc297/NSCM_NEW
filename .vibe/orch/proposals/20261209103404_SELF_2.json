@@ -1,0 +1,28 @@
+{
+  "id": "20261209103404_SELF_2",
+  "at": "2026-12-09T10:34:04+09:00",
+  "ms": 1796780044947,
+  "source": "self",
+  "status": "pending",
+  "sig": "되돌리기 절차서와 되돌리기 도구",
+  "title": "되돌리기 절차서와 되돌리기 도구",
+  "evidence": "플랜 :505 완료 조건 '되돌리기 절차 시험'",
+  "targets": [
+    "Doc/vm_multi_project/p9/ROLLBACK.md (신규)",
+    "Doc/vm_multi_project/p9/tools/p9_rollback.py (신규)"
+  ],
+  "before_after": "없음 → 이동 원장으로 파일을 제자리에 되돌리고, 패치를 역적용하고, 설치 폴더와 settings 를 원래대로 되돌리는 순서. 단계마다 확인 명령",
+  "verify": "항목 21 리허설에서 되돌린 트리 해시 = 이동 전 해시",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103404_SELF"
+}

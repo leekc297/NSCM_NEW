@@ -588,6 +588,12 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
       />
 
       <ShipmentPlanFgGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME[SHEETS.MAIN] ?? SHEETS.MAIN,
+          columnType: 'C',
+          divisionId: sc.divisionId,
+        }}
         rows={mainRows}
         spreadTitle={spreadTitle}
         fixInfoRows={fixInfoRows}

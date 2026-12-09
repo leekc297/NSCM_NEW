@@ -1,0 +1,29 @@
+{
+  "id": "20261209093449_SELF",
+  "at": "2026-12-09T09:34:49+09:00",
+  "ms": 1796776489057,
+  "source": "self",
+  "status": "pending",
+  "sig": "gn_test.js 라벨 코드 결함 주석 갱신",
+  "title": "g8_test.js 라벨 코드 결함 주석 갱신",
+  "evidence": "tools/Harness/generative/g8_test.js:100-101 주석 'judge.py:310 이 nscm-fe 폴더만 읽어 못 찾음 = 결함'. judge.py gen_page_dir 반영 뒤 사실과 다름",
+  "targets": [
+    "tools/Harness/generative/g8_test.js"
+  ],
+  "before_after": "전: 결함이라 적힌 주석. 후: '--no-db 면 DB 미조회 사유로 남음' 으로 고침",
+  "verify": "grep -n 'nscm-fe 폴더만' tools/Harness/generative/g8_test.js: 지금 1건 → 0건",
+  "rollback": "주석 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209082421_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

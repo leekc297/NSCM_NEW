@@ -1,0 +1,50 @@
+{
+  "key": "금속가공",
+  "label": "금속 가공",
+  "trace_unit": "lot",
+  "process_type": "mixed",
+  "inspections": [
+    {
+      "id": "DIM",
+      "name": "치수 검사",
+      "min_grade": "S"
+    },
+    {
+      "id": "APPEAR",
+      "name": "외관 검사",
+      "min_grade": "S"
+    },
+    {
+      "id": "HARD",
+      "name": "경도 검사",
+      "min_grade": "M"
+    },
+    {
+      "id": "CHEM",
+      "name": "성분 분석",
+      "min_grade": "L"
+    }
+  ],
+  "regulations": [
+    {
+      "code": "IATF16949",
+      "min_grade": "L",
+      "items": [
+        "로트 정·역 추적",
+        "공정 변경 승인 기록",
+        "검사 성적서 보관"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "LOT",
+      "attr_id": "HEAT_NO",
+      "attr_name": "용해 번호",
+      "attr_type": "code",
+      "min_grade": "L"
+    }
+  ],
+  "row_status": "초안",
+  "note": "용해 단위(HEAT_NO)로 로트 추적. 용해·열처리는 연속 공정, 가공은 개별 공정"
+}

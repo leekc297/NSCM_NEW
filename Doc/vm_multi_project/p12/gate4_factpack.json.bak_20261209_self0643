@@ -1,0 +1,163 @@
+{
+  "id": "20261208230538_SELF",
+  "gate": "4 Fact Pack 재생성 해시",
+  "command": "tools/AsisFacts/_bin/AsisFacts.exe pack SCP0005 DMF0042 SSP0014 --out <임시 폴더>",
+  "p12_start": "2026-12-08 23:00:09",
+  "precheck": {
+    "at": "2026-12-09 04:12:42",
+    "method": "Win32_Process 명령줄에 checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve, engine_selfcheck, ledger.py 포함 여부",
+    "processes": 372,
+    "busy": [],
+    "ok": true
+  },
+  "p12_change_set": {
+    "count": 112,
+    "source": "P12 개선안 47건 결과 changed_files 합(%TEMP%\\p12_gates\\p12_changed.json)"
+  },
+  "started": "2026-12-09 04:14:55",
+  "finished": "2026-12-09 04:15:12",
+  "exe": {
+    "sha256": "c682a101229d9ecc30f33960e378d3363374f6eef6238a83377170c06a8c8a79",
+    "modified": "2026-11-30 10:14:18",
+    "p12_change": false
+  },
+  "pack": {
+    "rc": 0,
+    "seconds": 10.7,
+    "stdout": [
+      "프로그램ID 별칭 13건 (TB_FX_ProgramInfo)",
+      "db: objects 5271, modules with refs 3465",
+      "actions: rows 10079 · statements 9267 · OTHER 0 · CALL_EXT 114",
+      "screens: 3 → C:\\Users\\LG\\AppData\\Local\\Temp\\p4_g4_u2n6oboe\\out\\screens"
+    ]
+  },
+  "totals": {
+    "baseline": 125,
+    "current_same_as_baseline": 123,
+    "generated_same_as_baseline": 77,
+    "generated_diff": 0,
+    "not_generated_by_pack": 48,
+    "generated_not_in_baseline": 0,
+    "current_diff": 2
+  },
+  "screens": {
+    "SCP0005": {
+      "baseline_files": 41,
+      "generated_files": 25,
+      "generated_same_as_baseline": 25,
+      "generated_diff": [],
+      "generated_not_in_baseline": [],
+      "current_diff": [],
+      "not_generated_by_pack": [
+        "__asis-actions__.md",
+        "action_data.csv",
+        "action_links.csv",
+        "append_tables.csv",
+        "cell_clear.csv",
+        "cell_prereq.csv",
+        "cell_rules.csv",
+        "color_rules.csv",
+        "combo_src.csv",
+        "combo_values.json",
+        "dyn_columns.csv",
+        "edit_expect.csv",
+        "edit_expect_sheets.csv",
+        "grid_columns_asis.csv",
+        "lock_rules.csv",
+        "sort_rules.csv"
+      ]
+    },
+    "DMF0042": {
+      "baseline_files": 44,
+      "generated_files": 28,
+      "generated_same_as_baseline": 28,
+      "generated_diff": [],
+      "generated_not_in_baseline": [],
+      "current_diff": [
+        "edit_expect.csv",
+        "lock_rules.csv"
+      ],
+      "not_generated_by_pack": [
+        "__asis-actions__.md",
+        "action_data.csv",
+        "action_links.csv",
+        "append_tables.csv",
+        "cell_clear.csv",
+        "cell_prereq.csv",
+        "cell_rules.csv",
+        "color_rules.csv",
+        "combo_src.csv",
+        "combo_values.json",
+        "dyn_columns.csv",
+        "edit_expect.csv",
+        "edit_expect_sheets.csv",
+        "grid_columns_asis.csv",
+        "lock_rules.csv",
+        "sort_rules.csv"
+      ]
+    },
+    "SSP0014": {
+      "baseline_files": 40,
+      "generated_files": 24,
+      "generated_same_as_baseline": 24,
+      "generated_diff": [],
+      "generated_not_in_baseline": [],
+      "current_diff": [],
+      "not_generated_by_pack": [
+        "__asis-actions__.md",
+        "action_data.csv",
+        "action_links.csv",
+        "append_tables.csv",
+        "cell_clear.csv",
+        "cell_prereq.csv",
+        "cell_rules.csv",
+        "color_rules.csv",
+        "combo_src.csv",
+        "combo_values.json",
+        "dyn_columns.csv",
+        "edit_expect.csv",
+        "edit_expect_sheets.csv",
+        "grid_columns_asis.csv",
+        "lock_rules.csv",
+        "sort_rules.csv"
+      ]
+    }
+  },
+  "generated_diff_cls": [],
+  "current_diff_cls": [
+    {
+      "file": "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+      "modified": "2026-12-04 00:24:44",
+      "p12_change": false,
+      "cause": "P12 밖(P11 게이트 4 에 같은 차이, 잠금 규칙 개선안 20261203042219_SELF_2, 20261203042220_SELF 뒤 재생성)",
+      "p11_known": true
+    },
+    {
+      "file": "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+      "modified": "2026-12-04 00:24:44",
+      "p12_change": false,
+      "cause": "P12 밖(P11 게이트 4 에 같은 차이, 잠금 규칙 개선안 20261203042219_SELF_2, 20261203042220_SELF 뒤 재생성)",
+      "p11_known": true
+    }
+  ],
+  "temp_dir_deleted": true,
+  "p12_cause_diff": 0,
+  "tool_pass": false,
+  "p11_compare": {
+    "p11_totals": {
+      "baseline": 125,
+      "current_same_as_baseline": 123,
+      "generated_same_as_baseline": 77,
+      "generated_diff": 0,
+      "not_generated_by_pack": 48,
+      "generated_not_in_baseline": 0,
+      "current_diff": 2
+    },
+    "p11_exe_sha256": "c682a101229d9ecc30f33960e378d3363374f6eef6238a83377170c06a8c8a79"
+  },
+  "exit_code": 0,
+  "p11_diff_count": 0,
+  "p11_diff_rule": "totals 항목 중 P11 와 값이 다른 항목 수 + AsisFacts.exe sha256 다름(1)",
+  "pass": true,
+  "pass_rule": "재생성 종료 코드 0, 생성 파일 기준 대비 다름 0, 기준에 없는 생성 0. 지금 폴더 다름은 P12 변경 파일 원인만 셈"
+}

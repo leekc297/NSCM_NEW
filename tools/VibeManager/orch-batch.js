@@ -61,7 +61,8 @@ function stateC() { try { const m = fs.statSync(stF()).mtimeMs; if (stC && stC.m
 function ended(p, x) {
   if (!p) return '안 없음'; const s = propState.stateOf(p, x.get);
   if (s === 'done') return '반영'; if (p.status === 'rejected') return '반려'; if (p.status === 'superseded' && !p.supersededBy) return '대체됨';
-  if (s === 'hold') return '사람 판단 대기'; if (claimed(p, x.now)) return `세션 ${p.claimedBy} 가 맡음`;
+  if (s === 'hold') return '사람 판단 대기'; if (p.park && p.status === 'pending') return '보완 프로젝트로 보류'; // 2026-12-09 개선안 20261209073902_INC: 보류 안이 목록에 들면 끝나지 않은 항목으로 남아 BATCH JOB 이 닫히지 않음(B20261202_110738xxxxxxxxxxxg1 18번 07:11 뒤 정체). 마무리 때 남은 항목으로 기록
+  if (claimed(p, x.now)) return `세션 ${p.claimedBy} 가 맡음`;
   if (p.status === 'pending') { const h = depHeld(stateC(), p.id, x.get); if (h) return `앞 차례 사람 판단 대기(${h})`; } // 결과가 없는 앞 차례 뒤라 이번 BATCH JOB 에서 반영하지 않음. 마무리 때 남은 항목으로 기록, 다음 BATCH JOB 에서 다시 순서를 정함
   if (p.status === 'planned') return '단계 원장으로 나눔'; if (p.status === 'pending' && !x.eligible(p)) return '승인 대상(자동 반영 제외)';
   return '';
@@ -102,9 +103,22 @@ function startSha(st, x) {
 //   요청 글과 고른 Claude 세션(데스크톱, VS Code)의 남은 작업, 지금 대기 개선안을 한 목록으로 확정 → 플랜 → (선택: 사람 확인) → 순차 반영 → 마무리
 //   진행 중인 BATCH JOB이 있으면 그 뒤 차례. 아직 범위를 확정하지 않은 자동 BATCH JOB은 요청이 먼저
 /** o = { title, text, sessions: [{id,title,file}], pending, confirm }. 반환 { id } 또는 { error } */
+// ── Role BATCH JOB 보관(2026-12-09 사용자 지시 'role 에서 생성한 batch job 은 project 생성, 보완 batch job 이 모두 종료되고 완성도 확인 뒤 진행. 지금은 보관') ──
+//   보관 파일 = .vibe/orch/roles/batch_parked.json. harness.json orch.roleBatchPark true 면 새 Role 요청도 줄 대신 보관 파일로 감
+//   parkRole() = 줄에 있는 Role 요청(role 칸 있음)을 보관 파일로 옮김 · releaseRole() = 보관한 요청 전부를 줄 끝에 되돌림(일괄 진행)
+const parkF = () => path.join(P().vibeDir, 'orch', 'roles', 'batch_parked.json');
+const parked = () => { const a = readJson(parkF(), []); return Array.isArray(a) ? a : []; };
+function parkAdd(o, text, ses) {
+  const a = parked(); const d = new Date(); let id = `BQ${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; while (a.some(r => r.id === id) || reqs().some(r => r.id === id)) id += 'x';
+  a.push({ id, at: nowLocal(), after: String(o.after || '').trim(), gate: String(o.gate || '').trim(), title: String(o.title || text.split('\n')[0] || 'Role 작업').slice(0, 80), text: text.slice(0, 12000), sessions: ses, role: String(o.role).slice(0, 20), pending: !!o.pending, confirm: !!o.confirm, parkedAt: nowLocal() });
+  writeJson(parkF(), a); return { id, parked: true };
+}
+function parkRole() { const a = reqs(); const mv = a.filter(r => r && r.role); if (!mv.length) return { moved: 0, kept: a.length }; const p = parked(); const at = nowLocal(); for (const r of mv) p.push(Object.assign({}, r, { parkedAt: at })); writeJson(parkF(), p); writeJson(reqF(), a.filter(r => !(r && r.role))); return { moved: mv.length, kept: a.length - mv.length, ids: mv.map(r => r.id) }; }
+function releaseRole() { const p = parked(); if (!p.length) return { moved: 0 }; const a = reqs(); for (const r of p) { const q = Object.assign({}, r); delete q.parkedAt; while (a.some(z => z.id === q.id)) q.id += 'x'; /* id 가 겹치면 이름을 바꿔 빠짐 없이 되돌림 */ a.push(q); } writeJson(reqF(), a); writeJson(parkF(), []); return { moved: p.length, ids: p.map(r => r.id) }; }
 function request(o) {
   o = o || {}; const text = String(o.text || '').trim(); const ses = (o.sessions || []).filter(s => s && s.id).slice(0, 8); if (!text && !ses.length && !o.pending) return { error: '요청 글, 세션, 대기 개선안 중 하나는 있어야 함' };
-  const a = reqs(); const d = new Date(); let id = `BQ${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; while (a.some(r => r.id === id)) id += 'x';
+  if (o.role && cfg().roleBatchPark === true) return parkAdd(o, text, ses); // 2026-12-09 사용자 지시: Role BATCH JOB 은 프로젝트 생성, 보완 BATCH JOB 이 끝나고 완성도 확인 뒤 일괄 진행. 그때까지 보관 파일에 둠
+  const a = reqs(); const d = new Date(); let id = `BQ${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; while (a.some(r => r.id === id) || parked().some(r => r.id === id)) id += 'x'; // 보관한 Role 요청과 id 가 겹치지 않게
   a.push({ id, at: nowLocal(), after: String(o.after || '').trim(), gate: String(o.gate || '').trim(), title: String(o.title || text.split('\n')[0] || (ses[0] && ses[0].title) || '대기 개선안').slice(0, 80), text: text.slice(0, 12000), sessions: ses, ...(o.role ? { role: String(o.role).slice(0, 20) } : {}), pending: !!o.pending, confirm: !!o.confirm, ...(Array.isArray(o.ids) && o.ids.length ? { ids: o.ids.map(String).filter(Boolean).slice(0, 40), origin: String(o.origin || '') } : {}) }); writeJson(reqF(), a);
   const st = state(); if (st && st.phase === 'scope' && !st.req) { for (const f of [stF(), mdF(st.id)]) try { fs.unlinkSync(f); } catch { /* 없음 */ } }
   return { id, queued: !!(state()) };
@@ -124,7 +138,7 @@ function gateCheck(st, x) {
   const r = st && st.req; if (!r || !r.gate) return null; const gp = path.resolve(P().root, r.gate); if (fs.existsSync(gp)) return null;
   const blocked = reqs().filter(q => q.after && path.resolve(P().root, q.after) === gp); const tries = Number(r.gateTry) || 0;
   if (tries < GATE_TRY_MAX) {
-    const a = reqs(); let id = `${r.gateOf || r.id}g${tries + 1}`; while (a.some(q => q.id === id)) id += 'x';
+    const a = reqs(); const used = usedReqIds(); let id = `${r.gateOf || r.id}g${tries + 1}`; while (a.some(q => q.id === id) || used.has(id)) id += 'x'; // 2026-12-09 지난 BATCH JOB 번호를 다시 쓰면 batches/<id>.md 기록을 덮어씀(B20261202_110738xxxxxxxxxxxg1 04:57 기록이 09:20 판정으로 덮임)
     a.unshift({ id, at: nowLocal(x.now), after: '', gate: r.gate, gateTry: tries + 1, gateOf: r.gateOf || r.id, title: `${String(r.title).replace(/ GATE 판정$/, '')} GATE 판정`.slice(0, 80), text: gatePrompt(st, r, blocked).slice(0, 12000), sessions: [], pending: false, confirm: false }); writeJson(reqF(), a);
     x.say(`BATCH JOB ${r.title}: GATE 파일 ${r.gate} 없음. GATE 판정 요청을 맨 앞에 올림(대기 요청 ${blocked.length}건 차단 중)`); return { retry: id, blocked: blocked.length };
   }
@@ -236,6 +250,10 @@ function orphanCheck(st, x) {
 //   ① BATCH JOB 마무리 때 막힌 요청의 after 폴더 아래 파일이 반영 항목 changed_files 에 있으면 그 gate 로 'GATE 판정' 요청 1건을 줄 맨 앞에(gateTry 0, 마무리 1회당 gate 1건)
 //   ② 카드의 막힌 요청 줄 'GATE 다시 판정' 링크(control 'regate:<요청 id>')가 같은 요청을 만듦. 판정 요청을 만들 때 batch_orphan_seen 키를 지워 다시 실패하면 종전대로 기록, 알림
 const normRel = s => String(s || '').replace(/\\/g, '/').replace(/^\.\//, '').trim();
+/** 2026-12-09 이미 쓴 요청 번호(BATCH JOB 기록, GATE 판정 소진 기록). BATCH JOB 번호 B... = 요청 번호 BQ... */
+function usedReqIds() { return new Set([...histAll().map(h => String(h.id).replace(/^B(?!Q)/, 'BQ')), ...gateBlockedRows().map(g => String(g.req || '')).filter(Boolean)]); }
+/** 2026-12-09 GATE 파일을 만들 프로젝트 제목(그 gate 를 가진 첫 BATCH JOB 기록). 없으면 '' */
+function gateOwnerTitle(gate) { const g = normRel(gate); const h = histAll().find(z => z && z.gate && normRel(z.gate) === g && z.title); return h ? String(h.title).replace(/ GATE 판정$/, '') : ''; }
 function gateBlockedRows() { try { return fs.readFileSync(path.join(orch(), 'gate_blocked.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } }
 /** 막힌 요청 r 의 GATE 판정 요청 1건을 줄 맨 앞에. 같은 gate 를 만들 요청이 줄에 있거나 돌고 있으면 null. 반환 요청 id */
 function regate(r, st, x, why) {
@@ -244,7 +262,7 @@ function regate(r, st, x, why) {
   const base = String((row && row.req) || r.id).replace(/g\d+$/, ''); const a = reqs(); const hist = [...histAll().map(h => String(h.id).replace(/^B(?!Q)/, 'BQ')), ...gateBlockedRows().map(g => String(g.req || ''))];
   let n = 1; while (a.some(q => q.id === `${base}g${n}`) || hist.includes(`${base}g${n}`)) n++; const id = `${base}g${n}`;
   const blocked = a.filter(q => q.after && path.resolve(P().root, q.after) === ap); const dir = path.posix.dirname(normRel(r.after));
-  const head = (blocked.find(q => q.title) || r).title; const st0 = { id: (row && row.id) || (st && st.id) || '' };
+  const head = gateOwnerTitle(r.after) || (blocked.find(q => q.title) || r).title; /* 2026-12-09 제목 = GATE 파일을 만들 프로젝트(전: 막힌 다음 요청 제목이라 P12 판정이 'P9 VibeCore 분리 GATE 판정' 으로 보임) */ const st0 = { id: (row && row.id) || (st && st.id) || '' };
   const text = [`GATE 다시 판정(${why}). ${gatePrompt(st0, { title: head, gate: normRel(r.after), text: '' }, blocked)}`, '', `앞 GATE 판정 기록: .vibe/orch/gate_blocked.jsonl ${row ? row.at : '(줄 없음)'}. 그 뒤 ${dir}/ 아래가 보완됨. 보완 항목은 개선안 result.changed_files 로 확인한다.`].join('\n');
   a.unshift({ id, at: nowLocal(x.now), after: '', gate: normRel(r.after), gateTry: 0, gateOf: base, regate: why, title: `${String(head).replace(/ GATE 판정$/, '')} GATE 판정`.slice(0, 80), text: text.slice(0, 12000), sessions: [], pending: false, confirm: false }); writeJson(reqF(), a);
   const seen = readJson(orphanSeenF(), {}) || {}; let del = 0; for (const q of blocked) { const k = `${q.id}|${q.after}`; if (seen[k]) { delete seen[k]; del++; } } if (del) writeJson(orphanSeenF(), seen);
@@ -672,4 +690,4 @@ function note() {
     st ? `지금 BATCH JOB ${st.id}(${st.topic}) 단계 ${st.phase}, 항목 ${(st.order || st.ids).length}개.${fs.existsSync(mdF(st.id)) ? ` 목록 .vibe/orch/batches/${st.id}.md` : ''}` :'지금 진행 중인 BATCH JOB 없음.',
     '개선안을 반영하는 중에 이 안의 대상 밖에서 더 필요한 것을 찾으면 고치지 않고 결과 JSON 에 "followups": [{"title","evidence","targets","before_after","verify","rollback","impact":"fix"}] 로 적는다. verify 에는 확인 명령과 지금 잰 값, 이 안의 변경만으로 달라지는 기대값을 적고 지금 재지 못했으면 반영 전 미측정으로 적는다. 진단은 중간에 일부만 올리지 않고 입력 항목 전체를 보고 올린다.' + (writeOpen() ? ' 끝나지 않은 개선안 목록 .vibe/orch/open_proposals.md 를 먼저 읽는다. 이 목록에 원인과 대상이 같은 안이 있으면 새 안을 적지 말고 그 항목의 "dupOf" 에 그 id 를 적는다. 일부만 같으면 dupOf 를 쓰지 않는다.' : ''), ''].join('\n');
 }
-module.exports = { closeIfDone, regate, regateOnClose, focusPark, focusClass, PARK_NOTE, stuckOf, fixesOf, producerDone, rejudgeCheck, stageOf, depDone, depBlock, depHeld, _ended: ended, startSha, projOf,reqBase, retryFailed, retryCause, failInfo, readyReq, gateCheck, orphanOf, producerOf, orphanCheck, gatePrompt, GATE_TRY_MAX, PAR_MAX, joinable, openable, setParNote, setWaitWhy, setCap, par, setPar, wave, waves, group, noPar, lessWhy, timesOf, etaOf, request, cancelRequest, control, view, intakePrompt, reqs, init, ready, on, tick, pick, topicOf, takeFollowups, holdFollowups, releaseHeld, FOLLOW_MAX, note, state, planPrompt, DEF };
+module.exports = { parkRole, releaseRole, parked, closeIfDone, regate, regateOnClose, focusPark, focusClass, PARK_NOTE, stuckOf, fixesOf, producerDone, rejudgeCheck, stageOf, depDone, depBlock, depHeld, _ended: ended, startSha, projOf,reqBase, retryFailed, retryCause, failInfo, readyReq, gateCheck, orphanOf, producerOf, orphanCheck, gatePrompt, GATE_TRY_MAX, PAR_MAX, joinable, openable, setParNote, setWaitWhy, setCap, par, setPar, wave, waves, group, noPar, lessWhy, timesOf, etaOf, request, cancelRequest, control, view, intakePrompt, reqs, init, ready, on, tick, pick, topicOf, takeFollowups, holdFollowups, releaseHeld, FOLLOW_MAX, note, state, planPrompt, DEF };

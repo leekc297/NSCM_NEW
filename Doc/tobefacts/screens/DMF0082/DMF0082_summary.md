@@ -9,7 +9,7 @@
 |---|---|---|
 | features/demand/src/pages/forecast-price/components/ForecastPriceForm.module.scss | component | 17 |
 | features/demand/src/pages/forecast-price/components/ForecastPriceForm.tsx | component | 441 |
-| features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | component | 2175 |
+| features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | component | 2183 |
 | features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.test.ts | test | 216 |
 | features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.ts | component | 683 |
 | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.module.scss | component | 42 |
@@ -55,12 +55,12 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 11 | Y | ForecastPriceForm.tsx:76 ForecastPriceForm.tsx:121 ForecastPriceGrid.tsx:310 ForecastPriceGrid.tsx:340 ForecastPriceGrid.tsx:369 ExchangeRateModal.tsx:150 |
-| {?{comboId:'CELL_PROD_SITE_ID',divisionId:q(divisionId),itemId:q(itemId),}} | http | 1 | N | ForecastPriceGrid.tsx:456 |
-| {?{comboId:'SalesBucket',divisionId:q(div),scmSiteId:q(site),incoterms:q(inco),}} | http | 1 | N | ForecastPriceGrid.tsx:597 |
-| {?{comboId:'FcstPriceEditMeasure',divisionId:q(div),scmSiteId:`'${site.trim()!==''} | http | 1 | N | ForecastPriceGrid.tsx:629 |
-| {?{comboId:'SiteByEndCustomer',divisionId:q(div),endCustomer:q(cust)}} | http | 1 | N | ForecastPriceGrid.tsx:667 |
-| {?{comboId:'CELL_PROD_SITE_ID',divisionId:q(div),itemId:q(item)}} | http | 1 | N | ForecastPriceGrid.tsx:801 |
+| (useTabComboQueries) | hook | 11 | Y | ForecastPriceForm.tsx:76 ForecastPriceForm.tsx:121 ForecastPriceGrid.tsx:311 ForecastPriceGrid.tsx:341 ForecastPriceGrid.tsx:370 ExchangeRateModal.tsx:150 |
+| {?{comboId:'CELL_PROD_SITE_ID',divisionId:q(divisionId),itemId:q(itemId),}} | http | 1 | N | ForecastPriceGrid.tsx:457 |
+| {?{comboId:'SalesBucket',divisionId:q(div),scmSiteId:q(site),incoterms:q(inco),}} | http | 1 | N | ForecastPriceGrid.tsx:598 |
+| {?{comboId:'FcstPriceEditMeasure',divisionId:q(div),scmSiteId:`'${site.trim()!==''} | http | 1 | N | ForecastPriceGrid.tsx:630 |
+| {?{comboId:'SiteByEndCustomer',divisionId:q(div),endCustomer:q(cust)}} | http | 1 | N | ForecastPriceGrid.tsx:668 |
+| {?{comboId:'CELL_PROD_SITE_ID',divisionId:q(div),itemId:q(item)}} | http | 1 | N | ForecastPriceGrid.tsx:802 |
 | DMF0082/futurePriceInfo//call-proc | hook | 1 | Y | ExchangeRateModal.tsx:187 |
 | /DMF0082/futurePriceInfo/IF/call-proc | http | 1 | Y | ExchangeRateModal.tsx:208 |
 | /DMF0082/futurePriceInfo/SAVE/call-proc | http | 1 | Y | ExchangeRateModal.tsx:722 |
@@ -107,19 +107,19 @@
 | VersionField | onOpenPopup | onOpenVersionLookup | jsx | features/demand/src/pages/forecast-price/components/ForecastPriceForm.tsx | 418 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/ForecastPriceForm.tsx | 426 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/ForecastPriceForm.tsx | 431 |
-| gridFilter | filterApplied | rememberFilter | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1158 |
-| g | beginningEdit | beginCellEditHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1968 |
-| g | pastingCell | cellEditableHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1969 |
-| g | cellEditEnded | cellEditHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1970 |
-| g | pastedCell | cellEditHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1971 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1972 |
-| g | updatedView | reapplyCellProdSiteMap | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1973 |
-| g.hostElement | keydown | enforceDecimalKey | addEventListener | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1974 |
-| g.hostElement | keydown | keydownHandler | addEventListener | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1975 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1976 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 2014 |
-| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 2079 |
-| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 2129 |
+| gridFilter | filterApplied | rememberFilter | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1159 |
+| g | beginningEdit | beginCellEditHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1969 |
+| g | pastingCell | cellEditableHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1970 |
+| g | cellEditEnded | cellEditHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1971 |
+| g | pastedCell | cellEditHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1972 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1973 |
+| g | updatedView | reapplyCellProdSiteMap | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1974 |
+| g.hostElement | keydown | enforceDecimalKey | addEventListener | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1975 |
+| g.hostElement | keydown | keydownHandler | addEventListener | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1976 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1977 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 2015 |
+| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 2080 |
+| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 2130 |
 | g | formatItem | formatHandler | addHandler | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 430 |
 | g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 459 |
 | g | pastedCell | cellEditEndedHandler | addHandler | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 464 |
@@ -218,8 +218,8 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| dynColMetas | String(r.COLUMN_NAME) |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 861 |
-| dynamicColumns | m.binding | hasDaily ? (m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM') : subK | m.width ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 959 |
+| dynColMetas | String(r.COLUMN_NAME) |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 862 |
+| dynamicColumns | m.binding | hasDaily ? (m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM') : subK | m.width ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 960 |
 | gridStaticColumns | c.key | c.header | c.width | true |  |  | meta-map | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 320 |
 | gridDynamicColumns | `M_${ym}` | ym.slice(4, 6) | 90 | true |  |  | object | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 357 |
 | trailing | c.key | c.header | c.width | true |  |  | object | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 380 |
@@ -327,11 +327,11 @@
 | kind | snippet | file | line |
 |---|---|---|---|
 | endpoint | Bucket 옵션 = CMBO 'BucketType' 동적 fetch (DMF0003_GET_BUCKET_TYPE_CODE 1:1 — CMBO 등록명). | features/demand/src/pages/forecast-price/components/ForecastPriceForm.tsx | 66 |
-| code | const applyEditMeasures = (dataItem: WijmoRowItem, clearStale = false) => { | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 618 |
-| code | applyEditMeasures(item); | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 763 |
-| code | applyCellProdSites(item); | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 764 |
-| jsx | `<DataGrid>` 가 `handleInitialized`(DataGrid.tsx:542)에서 이미 만들며, 그쪽이 React | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1177 |
-| jsx | → 대상 목록은 `<DataGrid filterColumns={...}>` 로 넘긴다(아래 JSX). 생성 주체는 DataGrid 단일. | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1181 |
+| code | const applyEditMeasures = (dataItem: WijmoRowItem, clearStale = false) => { | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 619 |
+| code | applyEditMeasures(item); | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 764 |
+| code | applyCellProdSites(item); | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 765 |
+| jsx | `<DataGrid>` 가 `handleInitialized`(DataGrid.tsx:542)에서 이미 만들며, 그쪽이 React | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1178 |
+| jsx | → 대상 목록은 `<DataGrid filterColumns={...}>` 로 넘긴다(아래 JSX). 생성 주체는 DataGrid 단일. | features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx | 1182 |
 | jsx | CODE='9' / RESULT_MSG='fail' / EVENT=<SQLERRM> 를 돌려주는데, RESULT_MSG 만 읽으면 | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 222 |
 | code | 그 전에 실행되고 끝난다. 예전처럼 `if (!g) return` 으로 포기하면 deps 가 다시 바뀌지 않는 한 | features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.tsx | 397 |
 | code | dtEndCustomer = DataService.GetDMInnerTable("EndCustomerByDivision", Filter); | features/demand/src/pages/forecast-price/components/modals/SavePricePeriodModal.tsx | 298 |

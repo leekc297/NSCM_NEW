@@ -1,0 +1,85 @@
+{
+  "id": "20261208_230544_R12_ALL_7",
+  "at": "2026-12-08T23:05:44+09:00",
+  "ms": 1796738744946,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_wb_donemark.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_wb_donemark.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 13 · FAIL 1 · FAIL ⑨ 이력 기록 3곳 win  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_wb_donemark.js",
+    "file": "t_wb_donemark.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:47:48+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T04:49:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/t_wb_donemark.js:64 가 workbench.js 전체에서 문구 win: this.free ? 'vma' : 'vmu' 가 3개인지 셈. 이력 기록 history.begin 3곳(workbench.js:1438, 1733, 2332) 외에 12-08 추가된 압축 알림 사건 evt(p, 'claude.autocompact', ...)(workbench.js:1414)도 같은 문구를 써서 4개로 셈. 이력 기록 3곳의 창 종류 기록은 유지됨. · 개선안 등록 20261209044902_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T04-47-52_claude_orch.log",
+      "sec": 67,
+      "turns": 17,
+      "costUsd": 0.6388877999999999,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/t_wb_donemark.js:64 가 workbench.js 전체에서 문구 win: this.free ? 'vma' : 'vmu' 가 3개인지 셈. 이력 기록 history.begin 3곳(workbench.js:1438, 1733, 2332) 외에 12-08 추가된 압축 알림 사건 evt(p, 'claude.autocompact', ...)(workbench.js:1414)도 같은 문구를 써서 4개로 셈. 이력 기록 3곳의 창 종류 기록은 유지됨.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_wb_donemark.js 단독 재실행",
+        "result": "PASS 13, FAIL 1(⑨ 이력 기록 3곳 win), exit 1 재현"
+      },
+      {
+        "grade": "A",
+        "what": "Grep 으로 workbench.js 문구 위치 확인, git grep HEAD 개수 대조",
+        "result": "작업본 4곳(1414 evt, 1438, 1733, 2332 history.begin), HEAD 94402ce51 4곳"
+      },
+      {
+        "grade": "A",
+        "what": "새 검사식 /history\\.begin\\([^\\n]*win: this\\.free \\? 'vma' : 'vmu'/g 를 node -e 로 workbench.js 에 적용",
+        "result": "종전 식 4, 새 식 3"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-09 node tools/VibeManager/test/t_wb_donemark.js 실행: FAIL 1건 재현. 새 검사식 미리 실행: 3건. 반영 뒤 시험 재실행은 미실행(개선안 반영 대상).",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_wb_donemark ⑨ 이력 기록 검사식을 history.begin 호출로 좁힘",
+      "evidence": "test/t_wb_donemark.js:64 전체 문구 개수 = 3 비교 · workbench.js:1414 evt(p, 'claude.autocompact', { ..., win: this.free ? 'vma' : 'vmu', ... }) 는 이력 기록 아님 · 이력 기록 = workbench.js:1438, 1733, 2332 · 2026-12-09 시험 결과 FAIL ⑨ 이력 기록 3곳 win · 같은 시험 파일 대기 안 20261209044519_INC 는 원인 미확인 상태라 dupOf 아님",
+      "targets": [
+        "tools/VibeManager/test/t_wb_donemark.js"
+      ],
+      "before_after": "64행 (src.match(/win: this\\.free \\? 'vma' : 'vmu'/g) || []).length === 3 → (src.match(/history\\.begin\\([^\\n]*win: this\\.free \\? 'vma' : 'vmu'/g) || []).length === 3",
+      "verify": "node tools/VibeManager/test/t_wb_donemark.js <VibeManager 폴더>: 지금 PASS 13, FAIL 1 · 기대 ALL PASS(PASS 14) · 새 식 개수 미리 실행 3",
+      "rollback": "64행을 종전 검사식으로 되돌림",
+      "level": "L2",
+      "levelWhy": "시험 검사식 1곳의 오판 1건. 같은 서명 과거 사건 0건이고 같은 원인 재발 없음",
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261209044902_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209044902_INC",
+    "at": "2026-12-09T04:49:04+09:00"
+  },
+  "progressAt": "2026-12-09T04:49:04+09:00"
+}

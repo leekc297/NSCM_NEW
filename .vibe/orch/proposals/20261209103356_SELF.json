@@ -1,0 +1,105 @@
+{
+  "id": "20261209103356_SELF",
+  "at": "2026-12-09T10:33:56+09:00",
+  "ms": 1796780036117,
+  "source": "self",
+  "status": "applied",
+  "sig": "선행 단계 확인 기록",
+  "title": "선행 단계 확인 기록",
+  "evidence": "Glob Doc/vm_multi_project/*/GATE_PASS 12-09 = p0~p6, p11, p12 만 있음. p8, p10, p13 폴더 없음. 플랜 :524 'P9 는 P8 이 끝난 뒤에 함'",
+  "targets": [
+    "Doc/vm_multi_project/p9/precheck.md (신규)"
+  ],
+  "before_after": "없음 → p8, p10, p11, p12, p13 의 GATE_PASS 유무, 작성 시각, 첫 줄 인용. 리허설 직전 CheckList, 검증 프로세스 0건 확인 결과(시각, 프로세스 수)",
+  "verify": "Glob Doc/vm_multi_project/*/GATE_PASS 결과와 precheck.md 표 행 일치. 반영 전 GATE_PASS 9개(p0~p6, p11, p12)",
+  "rollback": "precheck.md 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T10:37:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T10:39:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1037"
+    },
+    {
+      "at": "2026-12-09T10:39:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T10:42:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T10:42:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. Glob GATE_PASS 9개(반영 전) → 9개(반영 뒤), precheck.md 확인 표 9행과 일치. python os.path: p8, p10, p13 폴더 없음, p11 20:45:37(12-05), p12 10:23:20(12-09). 프로세스 확인 2026-12-09 10:40:23 전체 376개 중 CheckList, 검증 0건 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T10-39-57_20261209103356SELF_claude_orch.log",
+      "sec": 54,
+      "costUsd": 0.5738263999999998,
+      "files": [
+        "Doc/vm_multi_project/p9/precheck.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796780253427,
+  "autoFp": "893ae6c481",
+  "applyStartMs": 1796780396636,
+  "aiEndMs": 1796780451107,
+  "verifyJudge": {
+    "at": "2026-12-09T10:40:54+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 265/269개 파일 통과(PASS 6927, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1037",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796780540306,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Glob Doc/vm_multi_project/*/GATE_PASS = 9개(p0~p6, p11, p12). Grep '^| p\\d+ | 있음 |$' precheck.md = 21~29줄 9행, 같은 단계. 2026-12-09 10:41"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 Glob = 9개(p0~p6, p11, p12), 반영 뒤 Glob = 9개 같음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/precheck.md"
+    ],
+    "verify_result": "Glob GATE_PASS 9개(반영 전) → 9개(반영 뒤), precheck.md 확인 표 9행과 일치. python os.path: p8, p10, p13 폴더 없음, p11 20:45:37(12-05), p12 10:23:20(12-09). 프로세스 확인 2026-12-09 10:40:23 전체 376개 중 CheckList, 검증 0건",
+    "note": "p7 폴더는 있고 GATE_PASS 없음. p8 GATE_PASS 없어 P9 시작 조건 미충족. 플랜 :524 문장은 개선안 근거 인용, 원문 다시 읽지 않음"
+  },
+  "snap": "prop_20261209103356_SELF"
+}

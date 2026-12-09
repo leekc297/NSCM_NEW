@@ -1,0 +1,32 @@
+{
+  "id": "20261209101339_INC",
+  "at": "2026-12-09T10:13:39+09:00",
+  "ms": 1796778819355,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un batch job 카드 id 검사가 gn 접미사 id 를 받도록 고침",
+  "title": "U37 BATCH JOB 카드 id 검사가 gN 접미사 id 를 받도록 고침",
+  "evidence": "tools/VibeManager/orch-usercheck.js:1389. 2026-12-09 10:13 node -e 재현 old false, new true",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "1389행 /^B\\d{8}_\\d{6}x*$/ → /^B\\d{8}_\\w{1,60}$/. 시험 표본에 B20261202_110738xxxxxxxxxxxg1 추가",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 통과. 같은 id 카드 보고 뒤 S13 U37 판정 0건(반영 전 1건)",
+  "rollback": "orch-usercheck.js 1389행 검사식을 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 서명 4번(12-04, 12-05, 12-09 05:35, 12-09 10:12). 고친 적이 없어 고친 뒤 재발 조건(L3)에 해당하지 않음",
+  "incident": "20261209_101203_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-09 10:16:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801962994324,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

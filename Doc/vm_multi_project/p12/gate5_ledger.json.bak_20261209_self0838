@@ -1,0 +1,143 @@
+{
+  "id": "20261209045959_SELF",
+  "gate": "5 원장 재생성 행 비교",
+  "command": "python -u tools/Harness/verify/ledger.py <ID> --asis <ID> --out <임시 경로> 2회",
+  "p12_start": "2026-12-08 23:00:09",
+  "precheck": {
+    "at": "2026-12-09 06:47:48",
+    "method": "Win32_Process 명령줄에 checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve, engine_selfcheck, ledger.py 포함 여부",
+    "processes": 368,
+    "busy": [],
+    "ok": true
+  },
+  "p12_change_set": {
+    "count": 123,
+    "source": "P12 개선안 67건(앞 BATCH JOB 50, include BATCH JOB 17) 결과 changed_files 합(%TEMP%\\p12_gates_r2\\p12_changed.json)"
+  },
+  "started": "2026-12-09 06:51:47",
+  "temp_dir": "C:\\Users\\LG\\AppData\\Local\\Temp\\p12_g5_tpf_cq1l",
+  "method": "같은 입력으로 2회 실행 → 두 출력 행 다중집합 비교. Doc/verify/<ID>/verify_ledger.csv 는 전후 sha256 대조만(덮지 않음). P11 게이트 5 행 수와 대조",
+  "p11_rows": {
+    "SCP0005": 1357,
+    "DMF0042": 2685,
+    "SSP0014": 1068
+  },
+  "screens": {
+    "SCP0005": {
+      "live_sha256_before": "5170def08ef33cfa018dc7539c668c5ba8616bfce1b47ab57b728a8002356305",
+      "run1": {
+        "exit": 0,
+        "sec": 1.0,
+        "tail": [
+          "  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110"
+        ],
+        "exists": true
+      },
+      "run2": {
+        "exit": 0,
+        "sec": 0.9,
+        "tail": [
+          "  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110"
+        ],
+        "exists": true
+      },
+      "live_sha256_after": "5170def08ef33cfa018dc7539c668c5ba8616bfce1b47ab57b728a8002356305",
+      "live_untouched": true,
+      "run1_vs_run2": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 1357,
+        "rows_b": 1357,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "rows": 1357,
+      "rows_vs_p11": 0,
+      "pass": true
+    },
+    "DMF0042": {
+      "live_sha256_before": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+      "run1": {
+        "exit": 0,
+        "sec": 7.5,
+        "tail": [
+          "  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107"
+        ],
+        "exists": true
+      },
+      "run2": {
+        "exit": 0,
+        "sec": 5.9,
+        "tail": [
+          "  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107"
+        ],
+        "exists": true
+      },
+      "live_sha256_after": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+      "live_untouched": true,
+      "run1_vs_run2": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 2685,
+        "rows_b": 2685,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "rows": 2685,
+      "rows_vs_p11": 0,
+      "pass": true
+    },
+    "SSP0014": {
+      "live_sha256_before": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+      "run1": {
+        "exit": 0,
+        "sec": 2.7,
+        "tail": [
+          "  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110"
+        ],
+        "exists": true
+      },
+      "run2": {
+        "exit": 0,
+        "sec": 1.8,
+        "tail": [
+          "  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110"
+        ],
+        "exists": true
+      },
+      "live_sha256_after": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+      "live_untouched": true,
+      "run1_vs_run2": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 1068,
+        "rows_b": 1068,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "rows": 1068,
+      "rows_vs_p11": 0,
+      "pass": true
+    }
+  },
+  "temp_dir_deleted": true,
+  "row_diff_total": 0,
+  "rows_vs_p11_total": 0,
+  "p12_cause_diff": 0,
+  "exit_code": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "p11_diff_count": 0,
+  "p11_diff_rule": "화면별 행 수와 P11 행 수 차 절대값 합",
+  "finished": "2026-12-09 06:52:07",
+  "pass": true,
+  "pass_rule": "화면 3개 2회 실행 종료 코드 0, 행 다중집합 차이 0, 머리줄 같음, Doc/verify/<ID>/verify_ledger.csv sha256 전후 같음. P11 행 수 대조는 참고값"
+}

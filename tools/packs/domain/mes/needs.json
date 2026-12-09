@@ -1,0 +1,102 @@
+{
+  "business": "mes",
+  "label": "MES",
+  "row_status": "초안",
+  "row_source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+  "screens": [
+    "작업 지시",
+    "실적 입력",
+    "모니터링"
+  ],
+  "required": [
+    {
+      "ref": "fieldDevice",
+      "label": "현장 단말 입력(터치, 스캐너)",
+      "min_grade": "M"
+    },
+    {
+      "ref": "realtime",
+      "label": "실시간 갱신",
+      "min_grade": "M"
+    },
+    {
+      "ref": "chart",
+      "label": "대시보드",
+      "min_grade": "M"
+    },
+    {
+      "ref": "print",
+      "label": "라벨·바코드 출력",
+      "min_grade": "L"
+    },
+    {
+      "ref": "schedule",
+      "label": "간트",
+      "min_grade": "L"
+    },
+    {
+      "ref": "grid",
+      "label": "조회, 실적 그리드",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "form",
+      "label": "실적 입력 폼",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    }
+  ],
+  "optional": [
+    {
+      "ref": "grid.virtualRows",
+      "label": "실적 대량 조회",
+      "min_grade": "M"
+    },
+    {
+      "ref": "i18n",
+      "label": "다국어",
+      "min_grade": "M"
+    },
+    {
+      "ref": "grid.excelIO",
+      "label": "엑셀 내보내기, 가져오기",
+      "min_grade": "S",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "pivot",
+      "label": "KPI 피벗",
+      "min_grade": "L",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "ref": "approval",
+      "label": "생산 계획 승인",
+      "min_grade": "L",
+      "row_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    }
+  ],
+  "required_app": [
+    {
+      "label": "실적 확정 때 생산 입고 수불 생성(rules/state_transitions.csv RESULT_STATUS)",
+      "min_grade": "S"
+    },
+    {
+      "label": "작업 지시 상태 전이 검사(WO_STATUS)",
+      "min_grade": "S"
+    }
+  ],
+  "optional_app": [
+    {
+      "label": "설비 연동(OPC 등) 서비스",
+      "min_grade": "E"
+    },
+    {
+      "label": "전자서명(INSP_STATUS 서명 대기)",
+      "min_grade": "E"
+    }
+  ],
+  "spec_impact": "실시간 연결, 단말 화면 크기 대응, 설비 연동(OPC 등) 서비스",
+  "source": "플랜 3.11.7-4 MES 행. 종전 위치 tools/catalog/business_needs.json businesses mes, tools/VibeManager/vm-tobe-propose.js DOMAIN_NEEDS MES"
+}

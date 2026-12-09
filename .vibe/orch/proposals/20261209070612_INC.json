@@ -1,0 +1,26 @@
+{
+  "id": "20261209070612_INC",
+  "at": "2026-12-09T07:06:12+09:00",
+  "ms": 1796767572257,
+  "source": "incident",
+  "status": "pending",
+  "sig": "새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨",
+  "title": "새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨",
+  "evidence": "20261204191839_INC, 20261205160346_INC 의 park.by 'VMO(재취합 규칙)', waitNote '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)'. 보류 뒤에도 U37 card 사건이 12-05 15:22, 12-09 05:35 에 다시 남",
+  "targets": [
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "변경 전: 새 대기 안은 출처와 상관없이 기능 추가 묶음으로 보류됨. 변경 후: 대상이 VM 감시 코드(orch-usercheck.js)뿐이고 사건 출처(INC)인 오판 수정 안은 보류하지 않고 자동 반영 대상에 둠",
+  "verify": "U37 card 사건 수를 셈(지금 7건). 이 변경만 반영하고 20261205160346_INC 가 반영된 뒤 B..._g1 id 로 새 사건 0건. 반영 전 미측정",
+  "rollback": "orch-batch.js 보류 조건을 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_053507_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

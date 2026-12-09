@@ -2,7 +2,7 @@ import { PeriodField } from 'features/master/src/components';
 import { useMemo } from 'react';
 
 import commonStyles from '@foundation/styles/common-styles.module.scss';
-import { CustomDropdown } from '@shared/components';
+import { CustomDropdown, DETAIL_CONDITIONS_SX } from '@shared/components';
 import { useTabLookupQueries } from '@shared/hooks';
 import { Button, FormItem, InputField } from '@shared/lges';
 import { FunctionSearchIcon } from '@shared/lges-icons';
@@ -61,7 +61,7 @@ export const ShipmentPsiDetailBar = ({ onDetailSearch, onModelSearch, onRequesto
 
   return (
     <Stack direction='row' alignItems='center' className={styles.detailBar}>
-      <Grid container columns={12} className={styles.detailBarFields}>
+      <Grid container columns={12} className={styles.detailBarFields} sx={DETAIL_CONDITIONS_SX}>
         {fieldSet.period2 && (
           <PeriodField
             gridSize={3}

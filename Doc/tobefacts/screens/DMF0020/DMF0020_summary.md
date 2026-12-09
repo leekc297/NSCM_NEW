@@ -21,7 +21,7 @@
 | features/master/src/pages/sales-future-price/components/modals/salesPriceVersionModalStore.ts | store | 48 |
 | features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.module.scss | component | 18 |
 | features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx | component | 341 |
-| features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | component | 1327 |
+| features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | component | 1337 |
 | features/master/src/pages/sales-future-price/hooks/useSalesFuturePriceExpression.ts | hook | 97 |
 | features/master/src/pages/sales-future-price/hooks/useSalesFuturePriceValidation.ts | hook | 206 |
 | features/master/src/pages/sales-future-price/index.ts | index | 2 |
@@ -123,15 +123,15 @@
 | BucketField | onChange | <arrow> validate.validateBucketChange,set | jsx | features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx | 308 |
 | VersionField | onOpenPopup | onVersionOpen | jsx | features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx | 314 |
 | SearchOverRangeField | onChange | <arrow> thisWeekMonday,end.setDate,start.getDate,set,yyyymmddOf | jsx | features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx | 320 |
-| g | formatItem | formatHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 619 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 773 |
-| g | pastingCell | pastingCellHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 803 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 968 |
-| g | pastedCell | cellEditEndedHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 969 |
-| g.hostElement | click | clickAsDblHandler | addEventListener | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1015 |
-| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1021 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1233 |
-| f | filterApplied | onFilterApplied | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1259 |
+| g | formatItem | formatHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 622 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 776 |
+| g | pastingCell | pastingCellHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 806 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 971 |
+| g | pastedCell | cellEditEndedHandler | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 972 |
+| g.hostElement | click | clickAsDblHandler | addEventListener | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1018 |
+| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1024 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1236 |
+| f | filterApplied | onFilterApplied | addHandler | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 1262 |
 | SalesFuturePriceForm | onSearch | handleSearch | jsx | features/master/src/pages/sales-future-price/SalesFuturePrice.tsx | 898 |
 | SalesFuturePriceForm | onVersionOpen | <arrow> setOpenVersion | jsx | features/master/src/pages/sales-future-price/SalesFuturePrice.tsx | 899 |
 | SalesFuturePriceGrid | onPopupCellDblClick | handlePopupCellDblClick | jsx | features/master/src/pages/sales-future-price/SalesFuturePrice.tsx | 964 |
@@ -218,10 +218,10 @@
 | VERSION_COLUMNS | MONTHLY_ROLLING_FCST | Monthly Rolling Forecast | 170 |  |  |  | meta-shape | features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx | 74 |
 | VERSION_COLUMNS | CREATED_BY | Create By | 110 |  |  |  | meta-shape | features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx | 75 |
 | VERSION_COLUMNS | CREATION_DATE | Create Date | 150 |  |  |  | meta-shape | features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx | 76 |
-| mergedColumns | c.key | c.header | c.width ?? 100 | true |  |  | object | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 221 |
-| mergedColumns | sc.colNm | sc.colLblNm \|\| fb?.header \|\| sc.colNm | sc.colWth ?? fb?.width ?? 100 | sc.visible !== false |  |  | object | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 238 |
-| mainStaticColumns | c.binding | c.header | c.width | true |  |  | meta-map | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 375 |
-| mainDynamicColumns | b | mmdd | periodColumnWidth ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 447 |
+| mergedColumns | c.key | c.header | c.width ?? 100 | true |  |  | object | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 224 |
+| mergedColumns | sc.colNm | sc.colLblNm \|\| fb?.header \|\| sc.colNm | sc.colWth ?? fb?.width ?? 100 | sc.visible !== false |  |  | object | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 241 |
+| mainStaticColumns | c.binding | c.header | c.width | true |  |  | meta-map | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 378 |
+| mainDynamicColumns | b | mmdd | periodColumnWidth ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 450 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -287,8 +287,8 @@
 | code | DMF0073_VersionBySalesPricePopup popVersion = new DMF0073_VersionBySalesPricePopup(); | features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx | 23 |
 | code | popVersion.Form_Load(true, "SP", sDivision, sStartDate, sEndDate); | features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx | 24 |
 | code | popVersion.ShowDialog(); | features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx | 25 |
-| code | AS-IS EditButton `if(!isCurVersion) return` 과 동일) + 편집가능(노란) 표시 안 함. 기본 true(호환). | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 61 |
-| code | 과거 버전 조회 — 편집 진입 자체를 막는다(AS-IS EditButton `if(!isCurVersion) return`, 안내 없음). | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 680 |
+| code | AS-IS EditButton `if(!isCurVersion) return` 과 동일) + 편집가능(노란) 표시 안 함. 기본 true(호환). | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 64 |
+| code | 과거 버전 조회 — 편집 진입 자체를 막는다(AS-IS EditButton `if(!isCurVersion) return`, 안내 없음). | features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx | 683 |
 | code | const object — enum 대체 (NSCM 단일 cursor 표준 'o_rc1' 다수 중복 허용) | features/master/src/pages/sales-future-price/sales-future-price.constants.ts | 22 |
 | jsx | To-Be: react FlexGrid <Col binding=BASIS_START_DATE2 header=MMDD> + 3단 group header | features/master/src/pages/sales-future-price/sales-future-price.types.ts | 41 |
 | endpoint | ⭐ master hook §2.3 — Column/Measure 동적 fetch (admin SYS0004 UI Category Setup 변경 즉시 반영) | features/master/src/pages/sales-future-price/SalesFuturePrice.tsx | 105 |

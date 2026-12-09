@@ -14,7 +14,12 @@ import {
   type DualListColumn,
 } from '../../../molecules/columnSelectDualList/ColumnSelectDualList';
 import { CustomDialog } from '../../../molecules/dialog/CustomDialog';
-import { fetchColumnMeta, fetchTitleSet } from '../../../organisms/data-grid/titleSetApi';
+import {
+  clearCachedColumnWidths,
+  fetchColumnMeta,
+  fetchTitleSet,
+  getCachedColumnWidths,
+} from '../../../organisms/data-grid/titleSetApi';
 
 import styles from './ColumnLayoutModal.module.scss';
 import {
@@ -56,8 +61,8 @@ type DualRow = {
   [key: string]: string | number;
 };
 
-// MEASURE은 안보이게 처리
-const HIDDEN_FROM_LIST = new Set(['MEASURE']);
+// MEASURE·MEASURE_NAME은 안보이게 처리
+const HIDDEN_FROM_LIST = new Set(['MEASURE', 'MEASURE_NAME']);
 
 // 팝업이 쓰는 두 메타 쿼리의 캐시 정책 — 전역 기본값(staleTime:Infinity, 영속)을 끈다.
 //   staleTime:0 = 팝업이 열려 쿼리가 enabled 되는 순간 항상 재조회.
@@ -126,7 +131,7 @@ export const ColumnLayoutModal = ({
   // 다국어(SCM_ADM_MSG_M) — MSG01028~MSG01031. fallback 은 코드 미로드 시에만 노출.
   const { t } = useTranslation();
 
-  // 목록에서 감출 컬럼 = 공용 고정(MEASURE) + 화면 전용(hiddenColumns). 둘 다 같은 규칙으로
+  // 목록에서 감출 컬럼 = 공용 고정(MEASURE·MEASURE_NAME) + 화면 전용(hiddenColumns). 둘 다 같은 규칙으로
   //   다룬다: 좌/우 목록에서 빼고(아래 leftItems/rightItems), 저장 시 USER_FLAG='Y' 로 고정해
   //   그리드에는 유지(buildSavePayload). AS-IS Height=0 숨김의 TO-BE 대응.
   const hiddenFromList = useMemo(
@@ -230,21 +235,35 @@ export const ColumnLayoutModal = ({
   //   메타보다 titleSet 이 먼저 도착한 순간을 latch 하면 제외 대상이 그대로 좌측에 남는다.
   const loading = isLoading || isFetching || metaLoading || metaFetching;
 
-  const initialRows = useMemo<ColumnLayoutRow[]>(
-    () =>
-      buildInitialRows(beRows, fallbackColumns, initialSettings)
-        .filter(r => !excluded.has(r.COLUMN_NAME))
-        .map(r => {
-          const personalizable = personalizableByName.get(r.COLUMN_NAME);
-          const label = labelByName.get(r.COLUMN_NAME);
-          return {
-            ...r,
-            COLUMN_LABEL_NAME: label ?? r.COLUMN_LABEL_NAME,
-            isKey: personalizable === undefined ? r.isKey : !personalizable,
-          };
-        }),
-    [beRows, fallbackColumns, initialSettings, excluded, personalizableByName, labelByName]
-  );
+  const initialRows = useMemo<ColumnLayoutRow[]>(() => {
+    // 그리드 헤더 드래그로 자동 저장된 폭 우선 — 화면 store 의 initialSettings 는 저장 전 폭일 수 있다
+    //   (titleSetApi columnWidthCache 주석). open 을 deps 에 둬 팝업을 열 때마다 캐시를 다시 읽는다.
+    const cachedWidths = getCachedColumnWidths(menuId, sheetName);
+    return buildInitialRows(beRows, fallbackColumns, initialSettings)
+      .filter(r => !excluded.has(r.COLUMN_NAME))
+      .map(r => {
+        const personalizable = personalizableByName.get(r.COLUMN_NAME);
+        const label = labelByName.get(r.COLUMN_NAME);
+        return {
+          ...r,
+          COL_WIDTH: cachedWidths?.[r.COLUMN_NAME] ?? r.COL_WIDTH,
+          COLUMN_LABEL_NAME: label ?? r.COLUMN_LABEL_NAME,
+          isKey: personalizable === undefined ? r.isKey : !personalizable,
+        };
+      });
+    // open: 폭 캐시는 반응형이 아니라 팝업을 열 때마다 다시 읽어야 한다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    open,
+    menuId,
+    sheetName,
+    beRows,
+    fallbackColumns,
+    initialSettings,
+    excluded,
+    personalizableByName,
+    labelByName,
+  ]);
 
   const [rows, setRows] = useState<ColumnLayoutRow[]>([]);
   // 체크박스 다중선택 — 체크된 행을 ▶/◀ 로 이동 (ColumnSettingModal 동일).
@@ -506,6 +525,8 @@ export const ColumnLayoutModal = ({
       modalClose();
       return;
     }
+    // 팝업에서 정한 폭이 정본 — 드래그 자동 저장 캐시가 이후 그리드 적용을 덮지 않도록 비운다.
+    clearCachedColumnWidths(menuId, sheetName);
     onSave(payload);
     modalClose();
   };

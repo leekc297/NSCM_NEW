@@ -1,6 +1,9 @@
 export const MENU_ID = 'DMF0040' as const;
 export type MENU_ID = typeof MENU_ID;
 
+// titleSet(SCM_MST_TITLESET_USER) 저장 시트명 — PKG_DMF0040 BODY L285~363 실측 (SHEET_NAME 원문).
+export const TITLESET_SHEET = 'Mkt Fcst Waterfall';
+
 /**
  * DMF0040 MKT FCST Comparison — 읽기 전용 버전(최대 2) 비교 Waterfall 리포트 (신규 생성 2026-08-26).
  * 정본 분석: Doc/화면분석서/DMF0040_MktFcstComparison_{주요이벤트_상세분석,제약매트릭스_상세,Cascade_Filter_전수}.md

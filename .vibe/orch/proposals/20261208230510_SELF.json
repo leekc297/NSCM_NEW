@@ -1,0 +1,147 @@
+{
+  "id": "20261208230510_SELF",
+  "at": "2026-12-08T23:05:10+09:00",
+  "ms": 1796738710999,
+  "source": "self",
+  "status": "applied",
+  "sig": "scm 팩 회사 고유 값 금지어 검사",
+  "title": "SCM 팩 회사 고유 값 금지어 검사",
+  "evidence": "3.9.5 281줄 '회사 고유 값을 뺀 것'. NSCM 고유 값 목록 Doc/vm_multi_project/p0/nscm_constants.csv(플랜 499줄 인용), project.json screenId 식(플랜 123줄)",
+  "targets": [
+    "tools/packs/domain/_lib/domain_check.js",
+    "tools/packs/domain/_lib/forbid_project_values.csv (신규)"
+  ],
+  "before_after": "검사 없음 → LGES, LG Energy, SCM_ADM, ZIOUI1, Division 코드, NSCM 화면ID 식에 맞는 값, 사내 서버 주소 등장 건수 검사",
+  "verify": "domain_check.js --forbid tools/packs/domain/scm 반영 전 미측정 → 반영 뒤 0건, 금지어 표본 파일 1건 넣으면 실패",
+  "rollback": "금지어 파일과 검사 함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:11:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:13:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/266개 파일 통과(PASS 6705, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0111"
+    },
+    {
+      "at": "2026-12-09T01:13:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 01:16:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T01:16:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 01:16:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209011626_SELF"
+    },
+    {
+      "at": "2026-12-09T01:16:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-09 01:14:54): --forbid 옵션 없음. 같은 명령은 전체 검사로 돌아 'errors:[pack.json 없음]' fail 1, 금지어 건수 미측정 → 반영 뒤(01:15:45~01:16): node --check OK, --selftest 'ALL PASS  PASS 31  FAIL 0', --forbid scm hits 0(파일 28), --forbid mes hits 0(파일 31), 표본 1건 넣은 복사본 hits 3 rc=1 · 변경 15개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p12/copy_check.json, Doc/vm_multi_project/p12/copy_check.py, Doc/vm_multi_project/p12/smartmes_concepts.md",
+      "log": ".vibe\\logs\\2026-12-09T01-13-21_20261208230510SELF_claude_orch.log",
+      "sec": 180,
+      "costUsd": 1.3470035999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "Doc/vm_multi_project/p12/copy_check.json",
+        "Doc/vm_multi_project/p12/copy_check.py",
+        "Doc/vm_multi_project/p12/smartmes_concepts.md",
+        "tools/Harness/generative/g2_scope.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/_lib/forbid_project_values.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T01:18:35+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 261/266개 파일 통과(PASS 6738, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 5개 파일 1.9초(다시 실패 5) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_wizard_panel.js → 20261208230530_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796746284166,
+  "autoFp": "3accd7aa9b",
+  "applyStartMs": 1796746400342,
+  "aiEndMs": 1796746581352,
+  "verifyJudge": {
+    "at": "2026-12-09T01:16:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0111",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796746585578,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js --forbid tools/packs/domain/scm → FORBID files 28 hits 0, RESULT {packs:1,words:18,hits:0}. SCM 팩 복사본(%TEMP%/dc_scm_copy)에 sample.md 'LGES ZIOUI1 SCP0028' 1건 넣고 --forbid → hits 3(LGES, ZIOUI1, SCP0028), rc=1. --selftest 금지어 실패 표본 9건 PASS, 비금지 낱말 0건 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/_lib/domain_check.js",
+      "tools/packs/domain/_lib/forbid_project_values.csv"
+    ],
+    "verify_result": "반영 전(2026-12-09 01:14:54): --forbid 옵션 없음. 같은 명령은 전체 검사로 돌아 'errors:[pack.json 없음]' fail 1, 금지어 건수 미측정 → 반영 뒤(01:15:45~01:16): node --check OK, --selftest 'ALL PASS  PASS 31  FAIL 0', --forbid scm hits 0(파일 28), --forbid mes hits 0(파일 31), 표본 1건 넣은 복사본 hits 3 rc=1",
+    "note": "금지어 18건. 회사 이름 LGES, LG Energy, LGCE. 프로젝트·폴더 NSCM, GSCM, nscm-fe, nscm-be. 계정·DB SCM_ADM, SCM_MGR, ZIOUI1, minyonglee1, jaeuk.shin. Division EE, EE_UC(combo_sql.csv:514). 화면 ID 식 2개(플랜 123줄 screenId, 숫자 3자리 이상). 사내 서버 주소 2개. checkDomainPack 에 금지어 오류와 counts.forbid 추가. --forbid 단독 모드 추가. 전체 시험 run_all.js 는 묶음 다른 안 편집이 섞여 실행하지 않음(VMO 게이트가 실행).",
+    "followups": [
+      {
+        "title": "도메인 팩 scm, mes 에 pack.json 없음",
+        "evidence": "domain_check.js tools/packs/domain/scm → errors ['pack.json 없음']. --selftest INFO '저장소 도메인 팩 0개(없음)'. listDomainPacks 는 pack.json 있는 폴더만 찾음(domain_check.js listDomainPacks)",
+        "targets": [
+          "tools/packs/domain/scm/pack.json",
+          "tools/packs/domain/mes/pack.json"
+        ],
+        "before_after": "pack.json 없음, --all 대상 0개 → axis domain, name domain-scm/domain-mes, provides domainPack 인 pack.json 추가, --all 대상 2개",
+        "verify": "node tools/packs/domain/_lib/domain_check.js --all: 지금 RESULT packs 0 → 기대 packs 2, 금지어 0건",
+        "rollback": "pack.json 2개 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230510_SELF",
+  "earlyClosed": "2026-12-09T01:16:25+09:00"
+}

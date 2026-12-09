@@ -1,0 +1,205 @@
+{
+ "have": {},
+ "need": [
+  {
+   "text": "acceptEdits 에서 allowedTools 경로 규칙(Edit(.claude/skills/**))이 .claude/ 보호 경로 쓰기 거부를 푸는지 미확인. Claude Code 권한 규칙 문서 확인 필요",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_16"
+   ],
+   "at": "2026-12-08 23:10:20",
+   "lastAt": "2026-12-08 23:10:20"
+  },
+  {
+   "text": "role-security-combo-sql-injection(SCM_ADM_SQL_M @치환 규약, FE quoteComboValue와 BE quoteLiteral/unquote 인용 규약, execStmt ${sQuery} 경로 정리)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_15"
+   ],
+   "at": "2026-12-08 23:10:31",
+   "lastAt": "2026-12-08 23:10:31"
+  },
+  {
+   "text": "SCM_ADM_SQL_M @키 전수 조회 쿼리와 comboId별 행 수 비교 도구(tools/Role/security/)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_15"
+   ],
+   "at": "2026-12-08 23:10:31",
+   "lastAt": "2026-12-08 23:10:31"
+  },
+  {
+   "text": "공통 저장 경로(DynamicQueryController 등 SP를 부르는 공통 Controller)에서 메뉴, 저장 권한을 확인하는 위치 미확인. Interceptor, Filter, AOP 에서 확인하는지 조사가 필요함",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_18"
+   ],
+   "at": "2026-12-08 23:10:50",
+   "lastAt": "2026-12-08 23:10:50"
+  },
+  {
+   "text": "Claude Code acceptEdits 모드에서 allowedTools Edit(.claude/skills/**) 규칙으로 .claude 아래 편집이 허용되는지(미측정)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_16"
+   ],
+   "at": "2026-12-08 23:12:07",
+   "lesson": "보안 역할 작업의 분류 결과가 범위 밖 코드 수정이면 가이드와 반영 전 시험 기준값까지만 하고 반영 세션으로 넘김",
+   "lastAt": "2026-12-08 23:12:07"
+  },
+  {
+   "text": "nscm-be 권한 구조(@AuthCheck NONE/LOGIN/ALL, CustomAuthorizationManager 경로 조건, skip-uris) 정리 스킬 미등록",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_18"
+   ],
+   "at": "2026-12-08 23:13:52",
+   "lesson": "nscm-be 권한은 Controller 본문보다 @AuthCheck와 CustomAuthorizationManager 경로 조건이 먼저 판정함. 시험 대상 Controller는 저장 API가 있는지 Grep으로 먼저 확인함",
+   "lastAt": "2026-12-08 23:13:52"
+  },
+  {
+   "text": "검출 393건의 진짜, 가짜 판정 기준(.vibe/logs 와 Doc/_legacy_source 의 AS-IS 접속 문자열 처리 방침)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_230950_security_17"
+   ],
+   "at": "2026-12-08 23:43:36",
+   "lesson": "전체 비밀값 검사는 약 315초 걸리므로 Bash timeout 600000 으로 부르고 로그는 파일로 받음. Bash 도구에서 $TEMP, $? 가 든 명령은 막히므로 절대 경로를 씀",
+   "lastAt": "2026-12-08 23:43:36"
+  },
+  {
+   "text": "role-security-log-redact: VM 로그 쓰기 지점(orch-agent.js:320, workbench.js:1170)과 가리기 규칙, 기존 로그 교체 절차",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_34"
+   ],
+   "at": "2026-12-09 03:22:37",
+   "lastAt": "2026-12-09 03:22:37"
+  },
+  {
+   "text": "VM 코드(tools/VibeManager) 반영은 보안 역할 쓰기 범위 밖이라 VMO 개선안 넘김 절차(role-pm-resplit) 필요",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_34"
+   ],
+   "at": "2026-12-09 03:22:37",
+   "lastAt": "2026-12-09 03:22:37"
+  },
+  {
+   "text": "Claude Code permissions.deny 규칙 문법과 bypassPermissions 모드에서 deny 우선 적용 여부(이 저장소 실측 근거 없음)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_35"
+   ],
+   "at": "2026-12-09 03:22:58",
+   "lastAt": "2026-12-09 03:22:58"
+  },
+  {
+   "text": "사용자 전역 ~/.claude/settings.json deny 확인 절차",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_35"
+   ],
+   "at": "2026-12-09 03:22:58",
+   "lastAt": "2026-12-09 03:22:58"
+  },
+  {
+   "text": "Claude Code permissions.deny 패턴 문법과 bypassPermissions 에서 deny 가 적용되는 순서(이 저장소에서 시험한 사실)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_35"
+   ],
+   "at": "2026-12-09 03:24:20",
+   "lesson": "Read 도구에는 PreToolUse hook 이 없어서 .env 읽기는 settings deny 로만 막을 수 있음. Bash 로 읽는 경로는 block-dev-commands 에 따로 패턴을 넣어야 함.",
+   "lastAt": "2026-12-09 03:24:20"
+  },
+  {
+   "text": "OSV 오프라인 사본 내려받기 절차(npm, Maven 생태계 zip 경로와 사내망 반입 가능 여부 미확인)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_36"
+   ],
+   "at": "2026-12-09 03:24:50",
+   "lastAt": "2026-12-09 03:24:50"
+  },
+  {
+   "text": "Spring Boot 3.5.5 BOM 관리 버전 해석 방법(gradle dependencies 실행 없이 정적 해석 불가)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_36"
+   ],
+   "at": "2026-12-09 03:24:50",
+   "lastAt": "2026-12-09 03:24:50"
+  },
+  {
+   "text": "사용자 전역 ~/.claude/settings.json deny 와 프로젝트 settings 병합 순서 확인 방법",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_37"
+   ],
+   "at": "2026-12-09 03:27:48",
+   "lesson": "workbench.js 처럼 --permission-mode 에 변수를 넘기는 줄은 앞 줄 변수 정의까지 따라가야 bypass 를 놓치지 않음",
+   "lastAt": "2026-12-09 03:27:48"
+  },
+  {
+   "text": "OSV all.zip 크기와 zip 원장 읽기 시간(미측정)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_36"
+   ],
+   "at": "2026-12-09 03:27:53",
+   "lesson": "pnpm-lock 9.0 은 절 이름 다음에 빈 줄이 있어 빈 줄을 절 끝으로 보면 0개가 됨. 원장 없음 상태의 취약 0건을 점검 결과로 보고하지 않음",
+   "lastAt": "2026-12-09 03:27:53"
+  },
+  {
+   "text": "Gradle BOM 관리 의존의 실제 해석 버전 얻는 방법(gradlew dependencies 출력 위치)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_032211_security_36"
+   ],
+   "at": "2026-12-09 03:27:53",
+   "lesson": "pnpm-lock 9.0 은 절 이름 다음에 빈 줄이 있어 빈 줄을 절 끝으로 보면 0개가 됨. 원장 없음 상태의 취약 0건을 점검 결과로 보고하지 않음",
+   "lastAt": "2026-12-09 03:27:53"
+  },
+  {
+   "text": "role-security-git-history-secret: 파일별 git 추적 여부와 커밋 이력 유무를 원문 없이 뽑는 도구(이번 실행은 git 명령을 쓸 수 없어 미확인)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_072157_security_53"
+   ],
+   "at": "2026-12-09 07:22:24",
+   "lastAt": "2026-12-09 07:22:24"
+  },
+  {
+   "text": "role-security-secret-scan 에 .bak_* 와 .gitignore 주석 같은 백업, 설정 외 파일 패턴 포함 여부 확인 필요",
+   "n": 1,
+   "tasks": [
+    "RT20261209_072157_security_53"
+   ],
+   "at": "2026-12-09 07:22:24",
+   "lastAt": "2026-12-09 07:22:24"
+  },
+  {
+   "text": "FE 함수 인자(DataGrid setGlobalSummary html) 호출부 추적 방법",
+   "n": 1,
+   "tasks": [
+    "RT20261209_072157_security_55"
+   ],
+   "at": "2026-12-09 07:26:50",
+   "lesson": "dangerouslySetInnerHTML 은 대문자 I 라 innerHTML 문자열 검사에서 빠지고, Java 메서드 인자는 제네릭 꺾쇠 안 쉼표로 나누면 잘리므로 이 두 경우를 시험에 넣음",
+   "lastAt": "2026-12-09 07:26:50"
+  },
+  {
+   "text": "지난 점검 FE 손 대조 20곳의 행별 목록(24행과 차이 4건 대조용, 미확인)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_072157_security_55"
+   ],
+   "at": "2026-12-09 07:26:50",
+   "lesson": "dangerouslySetInnerHTML 은 대문자 I 라 innerHTML 문자열 검사에서 빠지고, Java 메서드 인자는 제네릭 꺾쇠 안 쉼표로 나누면 잘리므로 이 두 경우를 시험에 넣음",
+   "lastAt": "2026-12-09 07:26:50"
+  }
+ ],
+ "cand": [],
+ "lastFind": 0
+}

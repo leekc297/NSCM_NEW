@@ -16,6 +16,8 @@ import { GlobalPsiReportModals } from './components/GlobalPsiReportModals';
 import {
   AUX_SHEET,
   LBL,
+  ADMIN_SHEET_NAME,
+  TITLESET_COLUMN_TYPE,
   MENU_ID,
   normalizeDivision,
   POPUP_TARGET,
@@ -265,6 +267,12 @@ export const GlobalPsiReport = ({ tabId, title }: PageProps<MENU_ID>) => {
           M_/W_ visible 전환(design 03 §2.5). measure BG 8그룹·plan_start 헤더색·Unit(Qty) 로컬 배율은
           GlobalPsiReportGrid formatItem 에서 재현(design 03 §3-B / design 02 §2.5). */}
       <GlobalPsiReportGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME[activeSheet],
+          columnType: TITLESET_COLUMN_TYPE,
+          divisionId: normalizeDivision(sc.divisionId),
+        }}
         rows={activeRows}
         adminColumns={activeColumns}
         calendarRows={calendarRows}

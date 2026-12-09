@@ -1,0 +1,138 @@
+{
+  "id": "20261208230523_SELF_2",
+  "at": "2026-12-08T23:05:23+09:00",
+  "ms": 1796738723996,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn api 계약 생성과 db 칸 대조",
+  "title": "G5 API 계약 생성과 DB 칸 대조",
+  "evidence": "3.9.6 G5 '화면별 조회·저장 API, SP 목록, 게이트 계약과 DB 칸 대조'",
+  "targets": [
+    "tools/Harness/generative/g5_api.js (신규)",
+    "tools/VibeManager/test/t_gen_flow.js"
+  ],
+  "before_after": "없음 → vibe/gen/api.csv(화면ID, API, 방식, 입력·출력 칸, SP 또는 SQL 이름). DDL 에 없는 칸 참조 목록",
+  "verify": "t_gen_flow.js 없는 칸 1개 넣은 표본 → 실패",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:58:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:59:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0158"
+    },
+    {
+      "at": "2026-12-09T02:00:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 02:05:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T02:05:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(3.3초) · 3.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 02:05:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209020522_SELF"
+    },
+    {
+      "at": "2026-12-09T02:05:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: node tools/VibeManager/test/t_gen_flow.js tools/VibeManager = ALL PASS 43(G5 시험 없음) → ALL PASS 52(2026-12-09 02:04:32). 추가 9건: ㉕ MES S G3→G4→G5 게이트 통과 화면 4개 API 13개 SP 13개, ㉕ MES M 화면 12개 API 44개 SP 44개, api.csv 머리글 6칸, ㉖ 없는 칸 1개 표본 --check 실패(종료 코드 1, 목록 1건), ㉗ 되돌린 뒤 통과, ㉘ G4 없음 막힘, g5 · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-09T02-00-01_20261208230523SELF2_claude_orch.log",
+      "sec": 313,
+      "costUsd": 1.8239647999999997,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/Harness/generative/ddl_check.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/scale_diff.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_gen_scale_diff.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T02:11:48+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6892, FAIL 5), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796749085566,
+  "autoFp": "a73bd0542f",
+  "applyStartMs": 1796749200685,
+  "aiEndMs": 1796749514358,
+  "verifyJudge": {
+    "at": "2026-12-09T02:05:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(3.3초) · 3.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0158",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796749522434,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_flow.js tools/VibeManager · PASS ㉖ api.csv 에 DDL 에 없는 칸 WORK_ORDER.NO_SUCH_COL 1개 = --check 게이트 실패(종료 코드 1), 없는 칸 목록 1건 · PASS ㉖ 출력 줄에 없는 칸 WORK_ORDER.NO_SUCH_COL · PASS ㉗ 원래 api.csv --check = 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g5_api.js",
+      "tools/VibeManager/test/t_gen_flow.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: node tools/VibeManager/test/t_gen_flow.js tools/VibeManager = ALL PASS 43(G5 시험 없음) → ALL PASS 52(2026-12-09 02:04:32). 추가 9건: ㉕ MES S G3→G4→G5 게이트 통과 화면 4개 API 13개 SP 13개, ㉕ MES M 화면 12개 API 44개 SP 44개, api.csv 머리글 6칸, ㉖ 없는 칸 1개 표본 --check 실패(종료 코드 1, 목록 1건), ㉗ 되돌린 뒤 통과, ㉘ G4 없음 막힘, g5_api.js --selftest ALL PASS 7. node --check g5_api.js, t_gen_flow.js 통과. run_all.js 전체는 묶음 지시대로 미실행",
+    "note": "g5_api.js 신규. api.csv 칸 = 화면ID, API, 방식, 입력 칸, 출력 칸, SP 또는 SQL 이름. 칸 표기 = 표.칸(조회 조건이면 표.칸:조건ID). DB 칸으로 풀리지 않는 조회 조건(YM, PERIOD_UNIT 등)은 unbound 로 표시하고 게이트에 넣지 않음(G6 에서 확정). g4_db.js, ddl_check.js, scale_diff.js 는 읽거나 고치지 않음(g4_db.js 는 시험에서 실행만 함). followups 1건 아래.",
+    "followups": [
+      {
+        "title": "G5 API 계약 생성을 생성 흐름 BATCH JOB 단계에 연결",
+        "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:290 G5 행 '(G6 와 같이)'. g5_api.js 는 단독 CLI 로만 실행되고 G4 뒤 자동 호출 경로 없음(이번 안 targets 밖)",
+        "targets": [
+          "G1~G4 를 부르는 생성 흐름 러너(위치 미확인)"
+        ],
+        "before_after": "G4 통과 뒤 사람이 node g5_api.js <루트> 실행 → G4 통과 뒤 G5 자동 실행, api_contract.json 게이트 결과를 G6 확정 4 화면에 표시",
+        "verify": "생성 흐름 러너로 MES S 표본 실행 뒤 vibe/gen/api_contract.json 생성 여부. 반영 전 미측정",
+        "rollback": "러너의 G5 호출 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230523_SELF_2",
+  "earlyClosed": "2026-12-09T02:05:22+09:00"
+}

@@ -1,0 +1,491 @@
+{
+ "proposal": "20261208230533_SELF",
+ "generator": "Doc/vm_multi_project/p12/flow_test.py",
+ "started_at": "2026-12-09 08:13:34",
+ "finished_at": "2026-12-09 08:14:24",
+ "sec": 49.8,
+ "decision": {
+  "L3": "시험 폴더 %TEMP%/vm_p12_mes_s, vm_p12_mes_l",
+  "L5": "승인 지점 5곳 시험용 자동 확정(--test-confirm)",
+  "L8": "TO-BE 기술 고정, 등급만 다름"
+ },
+ "gaps": [
+  {
+   "step": "마법사 생성",
+   "tool": "tools/VibeManager/vm-project-create.js:51",
+   "cause": "마법사가 generative 입력 중 domain, scale, tenancy 만 project.json 에 씀. G1 게이트 빈 입력 키 = industry, langCurrency, modules, regulation, tobeTech",
+   "workaround": "러너가 project.json generative 칸에 채움"
+  }
+ ],
+ "summary": {
+  "cases": [
+   "P12_MES_S",
+   "P12_MES_L"
+  ],
+  "problems": {
+   "P12_MES_S": [],
+   "P12_MES_L": []
+  },
+  "step_status": {
+   "P12_MES_S": {
+    "G1": "done",
+    "G2": "done",
+    "G3": "done",
+    "G3B": "done",
+    "G4": "done",
+    "G4A": "done",
+    "G5": "done",
+    "G6": "done",
+    "G7": "done",
+    "G8": "done"
+   },
+   "P12_MES_L": {
+    "G1": "done",
+    "G2": "done",
+    "G3": "done",
+    "G3B": "done",
+    "G4": "done",
+    "G4A": "done",
+    "G5": "done",
+    "G6": "done",
+    "G7": "done",
+    "G8": "done"
+   }
+  },
+  "counts": {
+   "P12_MES_S": {
+    "scope_rows": 5,
+    "g2_required": 5,
+    "db_tables": 5,
+    "auth_tables": 3
+   },
+   "P12_MES_L": {
+    "scope_rows": 24,
+    "g2_required": 24,
+    "db_tables": 50,
+    "auth_tables": 8
+   }
+  },
+  "nscm_writes": []
+ },
+ "cases": [
+  {
+   "key": "S",
+   "id": "P12_MES_S",
+   "scale": "S",
+   "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s",
+   "create": {
+    "written": [
+     "vibe/project.json",
+     "vibe/harness.json",
+     "vibe/rules/00_PROJECT.md",
+     ".claude/CLAUDE.md",
+     ".claude/settings.json",
+     ".env.example"
+    ],
+    "dirsMade": [
+     "vibe/rules",
+     ".claude/rules",
+     ".claude/hooks",
+     "Doc/gen",
+     "Doc/verify",
+     "Doc/tobefacts",
+     "Doc/UI_CHECKLIST",
+     "Doc/spec"
+    ],
+    "summary": "새로 씀 6, 건너뜀 0(내용 다름 0), 새 폴더 8",
+    "ok": true
+   },
+   "filled_keys": [
+    "industry",
+    "modules",
+    "langCurrency",
+    "regulation",
+    "tobeTech"
+   ],
+   "flow_rc": 0,
+   "flow_sec": 9.0,
+   "flow_timeout": false,
+   "flow_err_tail": [],
+   "flow_status": "paused",
+   "blocked": null,
+   "waiting": null,
+   "steps": [
+    {
+     "step": "G1",
+     "name": "요구 인터뷰",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 66,
+     "why": "",
+     "files": [
+      "vibe/gen/g1_input.json",
+      "Doc/gen_decisions.md"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G2",
+     "name": "범위 원장",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 71,
+     "why": "",
+     "files": [
+      "vibe/gen/scope.csv",
+      "vibe/gen/g2_scope.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G3",
+     "name": "도메인 모델",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 68,
+     "why": "",
+     "files": [
+      "vibe/gen/model.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G3B",
+     "name": "TO-BE 구성 제안",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 87,
+     "why": "",
+     "files": [
+      "vibe/gen/tobe_proposal.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G4",
+     "name": "DB 설계",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 73,
+     "why": "",
+     "files": [
+      "vibe/gen/db/db_design.json",
+      "vibe/gen/db/seed_rules.json",
+      "vibe/gen/db/00_common.sql",
+      "vibe/gen/db/01_tables.sql",
+      "vibe/gen/db/02_history_lang.sql",
+      "vibe/gen/db/03_constraints_indexes.sql"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G4A",
+     "name": "DB 설계(권한·결재)",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 71,
+     "why": "",
+     "files": [
+      "vibe/gen/auth/auth_design.json",
+      "vibe/gen/auth/seed_auth.json",
+      "vibe/gen/auth/10_auth.sql",
+      "vibe/gen/auth/11_approval.sql",
+      "vibe/gen/auth/12_header_approval.sql",
+      "vibe/gen/auth/13_constraints_indexes.sql"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G5",
+     "name": "API 계약",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 71,
+     "why": "",
+     "files": [
+      "vibe/gen/api.csv",
+      "vibe/gen/api_contract.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G6",
+     "name": "화면 설계",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 90,
+     "why": "",
+     "files": [
+      "vibe/gen/spec_pack.json",
+      "Doc/spec/screens.csv",
+      "Doc/spec/controls.csv",
+      "Doc/spec/grid_columns.csv",
+      "Doc/spec/actions.csv",
+      "Doc/spec/validations.csv",
+      "Doc/spec/data.csv",
+      "Doc/spec/rules.csv",
+      "Doc/spec/sources.csv"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G7",
+     "name": "생성",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 1285,
+     "why": "",
+     "files": [
+      "vibe/gen/build.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G8",
+     "name": "시험",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 7060,
+     "why": "",
+     "files": [
+      "vibe/gen/test.json"
+     ],
+     "missing": []
+    }
+   ],
+   "approvals_auto": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": {
+    "scope_rows": 5,
+    "g2_required": 5,
+    "db_tables": 5,
+    "auth_tables": 3
+   },
+   "problems": []
+  },
+  {
+   "key": "L",
+   "id": "P12_MES_L",
+   "scale": "L",
+   "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_l",
+   "create": {
+    "written": [
+     "vibe/project.json",
+     "vibe/harness.json",
+     "vibe/rules/00_PROJECT.md",
+     ".claude/CLAUDE.md",
+     ".claude/settings.json",
+     ".env.example"
+    ],
+    "dirsMade": [
+     "vibe/rules",
+     ".claude/rules",
+     ".claude/hooks",
+     "Doc/gen",
+     "Doc/verify",
+     "Doc/tobefacts",
+     "Doc/UI_CHECKLIST",
+     "Doc/spec"
+    ],
+    "summary": "새로 씀 6, 건너뜀 0(내용 다름 0), 새 폴더 8",
+    "ok": true
+   },
+   "filled_keys": [
+    "industry",
+    "modules",
+    "langCurrency",
+    "regulation",
+    "tobeTech"
+   ],
+   "flow_rc": 0,
+   "flow_sec": 40.4,
+   "flow_timeout": false,
+   "flow_err_tail": [],
+   "flow_status": "paused",
+   "blocked": null,
+   "waiting": null,
+   "steps": [
+    {
+     "step": "G1",
+     "name": "요구 인터뷰",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 67,
+     "why": "",
+     "files": [
+      "vibe/gen/g1_input.json",
+      "Doc/gen_decisions.md"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G2",
+     "name": "범위 원장",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 68,
+     "why": "",
+     "files": [
+      "vibe/gen/scope.csv",
+      "vibe/gen/g2_scope.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G3",
+     "name": "도메인 모델",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 67,
+     "why": "",
+     "files": [
+      "vibe/gen/model.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G3B",
+     "name": "TO-BE 구성 제안",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 93,
+     "why": "",
+     "files": [
+      "vibe/gen/tobe_proposal.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G4",
+     "name": "DB 설계",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 77,
+     "why": "",
+     "files": [
+      "vibe/gen/db/db_design.json",
+      "vibe/gen/db/seed_rules.json",
+      "vibe/gen/db/00_common.sql",
+      "vibe/gen/db/01_tables.sql",
+      "vibe/gen/db/02_history_lang.sql",
+      "vibe/gen/db/03_constraints_indexes.sql"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G4A",
+     "name": "DB 설계(권한·결재)",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 73,
+     "why": "",
+     "files": [
+      "vibe/gen/auth/auth_design.json",
+      "vibe/gen/auth/seed_auth.json",
+      "vibe/gen/auth/10_auth.sql",
+      "vibe/gen/auth/11_approval.sql",
+      "vibe/gen/auth/12_header_approval.sql",
+      "vibe/gen/auth/13_constraints_indexes.sql"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G5",
+     "name": "API 계약",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 72,
+     "why": "",
+     "files": [
+      "vibe/gen/api.csv",
+      "vibe/gen/api_contract.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G6",
+     "name": "화면 설계",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 107,
+     "why": "",
+     "files": [
+      "vibe/gen/spec_pack.json",
+      "Doc/spec/screens.csv",
+      "Doc/spec/controls.csv",
+      "Doc/spec/grid_columns.csv",
+      "Doc/spec/actions.csv",
+      "Doc/spec/validations.csv",
+      "Doc/spec/data.csv",
+      "Doc/spec/rules.csv",
+      "Doc/spec/sources.csv"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G7",
+     "name": "생성",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 5761,
+     "why": "",
+     "files": [
+      "vibe/gen/build.json"
+     ],
+     "missing": []
+    },
+    {
+     "step": "G8",
+     "name": "시험",
+     "status": "done",
+     "gate": true,
+     "code": 0,
+     "ms": 33970,
+     "why": "",
+     "files": [
+      "vibe/gen/test.json"
+     ],
+     "missing": []
+    }
+   ],
+   "approvals_auto": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": {
+    "scope_rows": 24,
+    "g2_required": 24,
+    "db_tables": 50,
+    "auth_tables": 8
+   },
+   "problems": []
+  }
+ ]
+}

@@ -14,6 +14,7 @@
 //       axes 에 없는 축의 계약(spec 축 specLedger, 2026-12-05 20261205161939_SELF)도 축으로 받음. 팩 이름 비교 없음.
 //       프로젝트 종류(--kind, vibe/project.json kind, 기본 conversion)가 계약 skipWhenKind 에 있으면 대상 아님, 아니면 그 축 팩이 없을 때 없는 팩으로 셈
 //     S 팩 selftest 실행(.js = node, .py = python -u), 팩마다 시간 제한 180초. 종료 코드 0 이면 PASS
+//     D 도메인 팩(axis domain, tools/packs/domain/<팩>)은 domain/_lib/domain_check.js 검사 오류를 팩 오류로 더함(20261208230500_SELF)
 //   DB 접속, 화면 실행 없음(각 팩 selftest 범위 = 결정 목록 L5)
 const fs = require('fs');
 const path = require('path');
@@ -127,6 +128,19 @@ function runSelftest(dir, file) {
   return { code, pass: lines.filter(l => /^PASS\b/.test(l)).length, fail: lines.filter(l => /^FAIL\b/.test(l)).length, failLines: lines.filter(l => /^FAIL\b/.test(l)).slice(0, 3).map(l => l.slice(0, 200)), last: (lines[lines.length - 1] || '').slice(0, 160), ms: Date.now() - t0 };
 }
 
+// 도메인 팩(axis domain) 공용 검사. 2026-12-08 개선안 20261208230500_SELF
+//   tools/packs/domain/_lib/domain_check.js 로 계약 형식, modules→entities, 관계 대상, ui_patterns, needs 기능 id 를 봄. 오류는 팩 FAIL
+function applyDomainCheck(rec, dir) {
+  if (rec.axis !== 'domain') return rec;
+  try {
+    const dc = require(path.join(PACKS, 'domain', '_lib', 'domain_check.js'));
+    const r = dc.checkDomainPack(dir);
+    rec.domain = { ok: r.ok, errors: r.errors.length, warnings: r.warnings, counts: r.counts };
+    for (const e of r.errors) rec.errors.push(`도메인 검사 ${e}`);
+  } catch (e) { rec.errors.push(`도메인 검사 실행 실패 ${e.message}`); }
+  return rec;
+}
+
 function main(argv) {
   const only = (() => { const i = argv.indexOf('--only'); return i >= 0 && argv[i + 1] ? argv[i + 1].split(',') : null; })();
   const noRun = argv.includes('--no-run'); const strict = argv.includes('--strict');
@@ -141,6 +155,7 @@ function main(argv) {
     } catch (e) { rec = { name: path.basename(p.dir), errors: [`pack.json 읽기 실패 ${e.message}`], keyGaps: [], unverified: [] }; }
     if (only && !only.includes(rec.name)) continue;
     rec.dir = path.relative(ROOT, p.dir).replace(/\\/g, '/');
+    applyDomainCheck(rec, p.dir);
     if (!noRun && rec.selftest && !rec.errors.some(x => x.startsWith('selftest 파일 없음'))) {
       rec.run = runSelftest(p.dir, rec.selftest);
       if (rec.run.code !== 0) rec.errors.push(`selftest 종료 코드 ${rec.run.code}${rec.run.failLines[0] ? ' · ' + rec.run.failLines[0] : ''}`);
@@ -159,13 +174,13 @@ function main(argv) {
     return { axis: a.key, contracts: a.required.concat(a.optional), skipWhenKind: a.skipWhenKind, skipped, packs };
   });
   if (!only) for (const a of contractOnly) if (!a.skipped && !a.packs.length) missingPacks.push(`${a.axis}(${a.contracts.join(',')})`);
-  const out = { at: new Date().toISOString(), kind, contractOnly, packs: res.length, pass: res.filter(r => r.ok).length, fail: res.filter(r => !r.ok).length, missingPacks, keyGaps: res.filter(r => r.keyGaps && r.keyGaps.length).map(r => `${r.name}: ${r.keyGaps.join(', ')}`), unverified: res.filter(r => r.unverified && r.unverified.length).map(r => `${r.name}: ${r.unverified.join(' / ')}`), run: !noRun, strict, sec: Math.round((Date.now() - t00) / 100) / 10 };
+  const out = { at: new Date().toISOString(), kind, contractOnly, packs: res.length, pass: res.filter(r => r.ok).length, fail: res.filter(r => !r.ok).length, missingPacks, keyGaps: res.filter(r => r.keyGaps && r.keyGaps.length).map(r => `${r.name}: ${r.keyGaps.join(', ')}`), unverified: res.filter(r => r.unverified && r.unverified.length).map(r => `${r.name}: ${r.unverified.join(' / ')}`), domainPacks: res.filter(r => r.axis === 'domain').map(r => r.name), run: !noRun, strict, sec: Math.round((Date.now() - t00) / 100) / 10 };
   out.ok = out.fail === 0 && !missingPacks.length && res.length > 0;
   const coText = contractOnly.map(a => `${a.axis} ${a.skipped ? `대상 아님(${kind})` : `팩 ${a.packs.length}개`}`).join(', ');
-  console.log(`${out.ok ? 'ALL PASS' : 'SOME FAIL'} 팩 ${out.pass}/${out.packs}${missingPacks.length ? ` · 없는 팩 ${missingPacks.join(',')}` : ''} · 키 빈칸 ${out.keyGaps.length}팩 · 미검증 계약 ${out.unverified.length}팩${coText ? ` · 계약 축 ${coText}` : ''} · ${out.sec}s`);
+  console.log(`${out.ok ? 'ALL PASS' : 'SOME FAIL'} 팩 ${out.pass}/${out.packs}${missingPacks.length ? ` · 없는 팩 ${missingPacks.join(',')}` : ''} · 키 빈칸 ${out.keyGaps.length}팩 · 미검증 계약 ${out.unverified.length}팩 · 도메인 팩 ${out.domainPacks.length}개${coText ? ` · 계약 축 ${coText}` : ''} · ${out.sec}s`);
   console.log('RESULT ' + JSON.stringify(out));
   return out.ok ? 0 : 1;
 }
 
-module.exports = { listPacks, normalize, checkPack, runSelftest, contractAxes, projectKind, REQ_KEYS, HARD_KEYS };
+module.exports = { listPacks, normalize, checkPack, runSelftest, contractAxes, projectKind, applyDomainCheck, REQ_KEYS, HARD_KEYS };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

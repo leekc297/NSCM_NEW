@@ -1,0 +1,111 @@
+{
+  "id": "20261208230529_SELF",
+  "at": "2026-12-08T23:05:29+09:00",
+  "ms": 1796738729768,
+  "source": "self",
+  "status": "applied",
+  "sig": "등급 변경 차이 원장과 재생성 batch job 초안",
+  "title": "등급 변경 차이 원장과 재생성 BATCH JOB 초안",
+  "evidence": "3.9.4 267줄 '등급을 올리면 차이 원장(추가되는 테이블·칸·화면·권한)을 먼저 보여 주고 재생성 BATCH JOB'. 3.11.5 385줄 확정 뒤 변경 차이 원장",
+  "targets": [
+    "tools/Harness/generative/scale_diff.js (신규)",
+    "tools/VibeManager/test/t_gen_scale_diff.js (신규)"
+  ],
+  "before_after": "없음 → diff(현재 등급, 새 등급, overrides) = 추가·삭제 테이블, 칸, 화면, 권한, 영향 받는 생성 화면 수. Doc/gen/scale_diff_<from>_<to>.md 와 재생성 요청 초안",
+  "verify": "t_gen_scale_diff.js S→L 표본 추가 테이블 수 > 0, 같은 등급 차이 0",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:58:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T02:00:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0158"
+    },
+    {
+      "at": "2026-12-09T02:00:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T02:03:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.2초) · 0.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T02:03:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: ls tools/VibeManager/test/t_gen_scale_diff.js → No such file or directory(시험 없음). 반영 뒤: node --check scale_diff.js, t_gen_scale_diff.js 통과 · node tools/Harness/generative/scale_diff.js --selftest → ALL PASS 5(S1 S → L 테이블 추가 30개, S3 M → M 차이 0건) · node tools/VibeManager/test/t_gen_scale_diff.j · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/Harness/generative/ddl_check.js",
+      "log": ".vibe\\logs\\2026-12-09T02-00-08_20261208230529SELF_claude_orch.log",
+      "sec": 200,
+      "costUsd": 1.6729554000000002,
+      "files": [
+        "tools/Harness/generative/ddl_check.js",
+        "tools/Harness/generative/scale_diff.js",
+        "tools/VibeManager/test/t_gen_scale_diff.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T02:11:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6892, FAIL 5), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796749086406,
+  "autoFp": "a73bd0542f",
+  "applyStartMs": 1796749207569,
+  "aiEndMs": 1796749408867,
+  "verifyJudge": {
+    "at": "2026-12-09T02:03:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.2초) · 0.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0158",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796749417190,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_scale_diff.js tools/VibeManager → ALL PASS PASS 25 · ① S → L 추가 테이블 30개 > 0 · ② S → S, M → M, L → L, E → E 차이 0건 · 2026-12-09 02:03"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/scale_diff.js",
+      "tools/VibeManager/test/t_gen_scale_diff.js"
+    ],
+    "verify_result": "반영 전: ls tools/VibeManager/test/t_gen_scale_diff.js → No such file or directory(시험 없음). 반영 뒤: node --check scale_diff.js, t_gen_scale_diff.js 통과 · node tools/Harness/generative/scale_diff.js --selftest → ALL PASS 5(S1 S → L 테이블 추가 30개, S3 M → M 차이 0건) · node tools/VibeManager/test/t_gen_scale_diff.js tools/VibeManager → ALL PASS PASS 25(S → L 추가 테이블 30개, 화면 6 → 13, 영향 화면 6개, 같은 등급 4종 차이 0건). 2026-12-09 02:03:15. run_all.js 전체, S4 정의 정합은 묶음 마지막 VMO 게이트가 실행하므로 미실행",
+    "note": "신규 파일 2개만 만듦. 같은 묶음의 ddl_check.js, g5_api.js 와 t_gen_db.js, t_gen_flow.js 는 읽지도 고치지도 않음. scale_diff.js 는 g2_scope, g3_model, g4_db, g4_auth, profile 의 build 함수를 읽기만 하고 호출함. run 은 Doc/gen/scale_diff_<from>_<to>.md, vibe/gen/scale_diff_<from>_<to>.json, vibe/gen/regen_batch_<from>_<to>.json(status draft) 를 씀. 초안은 3.11.5 385줄 '승인 뒤 반영'에 따라 .vibe/orch/batch_requests.json 에 넣지 않음. 설치 폴더, CHANGELOG.md 손대지 않음"
+  },
+  "snap": "prop_20261208230529_SELF",
+  "earlyClosed": "2026-12-09T02:03:37+09:00"
+}

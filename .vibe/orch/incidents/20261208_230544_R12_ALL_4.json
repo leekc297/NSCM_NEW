@@ -1,0 +1,113 @@
+{
+  "id": "20261208_230544_R12_ALL_4",
+  "at": "2026-12-08T23:05:44+09:00",
+  "ms": 1796738744526,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_spec_ctx.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_spec_ctx.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 18 · FAIL 1 · FAIL N1 NSCM 반환 키 35개 = 종전 33키 / SOME FAIL  PASS 18  FAIL 1",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_spec_ctx.js",
+    "file": "t_spec_ctx.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T04:46:37+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T04:47:48+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: vibe-ctx.js:222 가 2026-12-08 사용자 지시(설정 모델이 비면 최상위 Opus)로 claudeModelSet, planModel 키 2개를 더해 반환 키가 35개가 됨. test/t_spec_ctx.js:33(KEYS33), :43(keys.length === 33)은 12-05 이후 갱신되지 않아 N1 1건이 실패함. vibe-ctx.js 동작 결함 없음(t_vibe_ctx ALL PASS 55). · 개선안 등록 20261209044745_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209044747_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T04-46-41_claude_orch.log",
+      "sec": 61,
+      "turns": 12,
+      "costUsd": 0.614389,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "vibe-ctx.js:222 가 2026-12-08 사용자 지시(설정 모델이 비면 최상위 Opus)로 claudeModelSet, planModel 키 2개를 더해 반환 키가 35개가 됨. test/t_spec_ctx.js:33(KEYS33), :43(keys.length === 33)은 12-05 이후 갱신되지 않아 N1 1건이 실패함. vibe-ctx.js 동작 결함 없음(t_vibe_ctx ALL PASS 55).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node test/t_spec_ctx.js 재실행, resolve 반환 키와 33키 목록 차집합 계산",
+        "result": "PASS 18 FAIL 1, 늘어난 키 = claudeModelSet, planModel"
+      },
+      {
+        "grade": "A",
+        "what": "git show d7e728537(12-07), 94402ce51(12-08)에서 vibe-ctx.js 두 키 grep",
+        "result": "12-07 0건, 12-08 1건. 12-08 변경으로 늘어남"
+      },
+      {
+        "grade": "A",
+        "what": "node test/t_vibe_ctx.js 실행(반증 확인)",
+        "result": "ALL PASS 55"
+      },
+      {
+        "grade": "A",
+        "what": "33키를 쓰는 다른 시험 grep",
+        "result": "t_project_roundtrip.js 는 pick33 으로 33키만 비교해 영향 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-09 node test/t_spec_ctx.js = SOME FAIL PASS 18 FAIL 1(N1 35키) · node test/t_vibe_ctx.js = ALL PASS 55",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_spec_ctx.js N1 기대 키 목록에 12-08 추가 키 claudeModelSet, planModel 반영",
+      "evidence": "tools/VibeManager/vibe-ctx.js:222 claudeModelSet, planModel(2026-12-08 사용자 지시 주석) · test/t_spec_ctx.js:6, 33, 43 33키 고정 · 실행 결과 FAIL N1 NSCM 반환 키 35개 = 종전 33키 · CHANGELOG.md 378, 404, 414, 418행 12-08부터 남은 실패",
+      "targets": [
+        "tools/VibeManager/test/t_spec_ctx.js"
+      ],
+      "before_after": "전: KEYS33 33개, keys.length === 33, 문구 '종전 33키'. 후: KEYS35 = KEYS33 + claudeModelSet, planModel, keys.length === 35, 문구 '35키(12-08 모델 키 2개 포함)', 6행 주석 33키 → 35키. Edit 로 3줄만 고침",
+      "verify": "node tools/VibeManager/test/t_spec_ctx.js: 지금 PASS 18 FAIL 1 → 기대 ALL PASS 19. node test/run_all.js 의 종전 실패 4건 중 t_spec_ctx 빠짐",
+      "rollback": "test/t_spec_ctx.js 를 .bak 본으로 되돌림",
+      "level": "L2",
+      "levelWhy": "실패 1건, 원인은 시험 기대값 갱신 누락. 같은 서명 과거 사건 0건, 33키를 고정한 다른 시험 t_project_roundtrip 은 실패하지 않아 되풀이 조건(2건 이상) 아님",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_spec_ctx.js:N1"
+        ],
+        "events": [
+          "S2 t_spec_ctx.js 반환 키 수 불일치"
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "20261209044519_INC 진단 범위에서 t_spec_ctx 원인 확인됨 표시",
+        "evidence": ".vibe/orch/open_proposals.md:559 20261209044519_INC 대상 t_copilot_lm, t_wb_donemark, t_spec_ctx, before_after '미확인'",
+        "targets": [
+          ".vibe/orch/proposals/20261209044519_INC.json"
+        ],
+        "before_after": "전: 3개 시험 원인 미확인. 후: t_spec_ctx 는 이 사건(20261208_230544_R12_ALL_4) 안으로 넘기고 나머지 2개만 진단",
+        "verify": "반영 전 미측정",
+        "rollback": "안 내용 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209044745_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209044745_INC",
+    "at": "2026-12-09T04:47:48+09:00"
+  },
+  "progressAt": "2026-12-09T04:47:48+09:00"
+}

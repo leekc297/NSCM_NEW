@@ -110,7 +110,7 @@ const initSearch: SearchCondition = {
   model: '',
   bucketType: BUCKET_TYPE.DAILY,
   chkSum: false,
-  planDate: '',
+  planDateYyyymmdd: '',
   periodFrom: '',
   periodTo: '',
   period2From: '',
@@ -184,7 +184,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
         const c = state.searchCondition;
         c.companyId = companyId;
         c.plantSiteIds = [];
-        c.planDate = '';
+        c.planDateYyyymmdd = '';
         c.periodFrom = '';
         c.periodTo = '';
         c.period2From = '';
@@ -200,7 +200,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
     setPlanDate: (code, fromDate, toDate1, isLatest) =>
       set(state => {
         const c = state.searchCondition;
-        c.planDate = code;
+        c.planDateYyyymmdd = code;
         c.periodFrom = fromDate;
         c.periodTo = toDate1;
         // drpPeriod2 초기값 = drpPeriod 와 동일 (AS-IS L7240 등가)
@@ -252,7 +252,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
           divisionId: c.divisionId, // 1 P_DIVISION_ID
           companyId: c.companyId, // 2 P_COMPANY_ID
           fromSite: joinOrEmpty(c.plantSiteIds), // 3 P_FROM_SITE
-          planStartYyyymmdd: c.planDate, // 4 P_PLAN_START_YYYYMMDD
+          planStartYyyymmdd: c.planDateYyyymmdd, // 4 P_PLAN_START_YYYYMMDD
           fromYyyymmdd: c.periodFrom, // 5 P_FROM_YYYYMMDD (drpPeriod — PlanDate 파생)
           toYyyymmdd: c.periodTo, // 6 P_TO_YYYYMMDD
           itemId: multiLine(c.itemId), // 7 P_ITEM_ID (1차 Model = txtItemId)
@@ -282,7 +282,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
           fromSite: overrides?.fromSite ?? joinOrEmpty(c.plantSiteIds),
           // 2차 Model = txtModel2. 드릴다운은 클릭 행 ITEM_ID 로 좁힘.
           itemId: overrides?.itemId ?? multiLine(c.model),
-          planStartYyyymmdd: c.planDate,
+          planStartYyyymmdd: c.planDateYyyymmdd,
           dblFlag,
           language,
           programId: PROGRAM_ID,
@@ -297,7 +297,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
             fromSite: overrides?.fromSite ?? joinOrEmpty(c.plantSiteIds), // 3
             itemId: overrides?.itemId ?? multiLine(c.model), // 4
             requestor: overrides?.requestor ?? c.requestorId, // 5 P_REQUESTOR (드릴다운은 공란)
-            planStartYyyymmdd: c.planDate, // 6
+            planStartYyyymmdd: c.planDateYyyymmdd, // 6
             // 7·8 P_FROM/TO_YYYYMMDD — 일반 조회는 drpPeriod2(Shipment Date), 드릴다운은 클릭 일자 하루.
             fromYyyymmdd: overrides?.fromYyyymmdd ?? c.period2From, // 7
             toYyyymmdd: overrides?.toYyyymmdd ?? c.period2To, // 8
@@ -314,7 +314,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
             divisionId: c.divisionId, // 1
             fromSite: overrides?.fromSite ?? joinOrEmpty(c.plantSiteIds), // 2
             itemId: overrides?.itemId ?? multiLine(c.model), // 3
-            planStartYyyymmdd: c.planDate, // 4
+            planStartYyyymmdd: c.planDateYyyymmdd, // 4
             planType: '', // 5 P_PLAN_TYPE (AS-IS 미지정 공백)
             seq: '', // 6 P_SEQ
             language, // 7
@@ -338,7 +338,7 @@ export const useShipmentPlanAutoEssStore = createPersistedStoreWithTab<State & A
             delegateeChk: 'N', // 12
             nonChk: 'Y', // 13
             realFlag: state.realFlag ? 'Y' : 'N', // 14
-            planStartYyyymmdd: c.planDate, // 15
+            planStartYyyymmdd: c.planDateYyyymmdd, // 15
           };
         } else if (sheet === SHEETS.MES_STOCK_DETAIL) {
           // P_SSP0021_GET_MES_STOCK_DETAIL 11 IN (+ boxId)

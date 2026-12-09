@@ -1,0 +1,39 @@
+{
+  "id": "20261209103357_SELF",
+  "at": "2026-12-09T10:33:57+09:00",
+  "ms": 1796780037000,
+  "source": "self",
+  "status": "approved",
+  "sig": "pn 뒤 생긴 자산 분류 role erd catalog packs/domain 등",
+  "title": "P0 뒤 생긴 자산 분류(Role, Erd, catalog, packs/domain 등)",
+  "evidence": "p0/asset_class.csv 에서 tools/(Role|Erd|catalog|packs)/ grep 0건. 폴더 수정 시각 Role 12-08 23:28, Erd 12-08 10:52, catalog 12-09 05:51, packs/domain(mes, scm, _lib) P12. 결정 목록 _TWO_SCREENS_DECISIONS.md 'tools/catalog 는 P9 에서 VibeCore/catalog 로'(CHANGELOG.md:3990)",
+  "targets": [
+    "Doc/vm_multi_project/p9/new_assets_class.csv (신규)"
+  ],
+  "before_after": "없음 → 파일마다 분류(BASE, BASE-TPL, PACK, PROJECT), 팩 이름, 근거 줄. tools 하위 폴더 중 asset_class.csv, p5/pack_members.csv 에 없는 파일 전부 대상",
+  "verify": "분류 안 된 tools 파일 수(asset_class + pack_members + new_assets_class 어디에도 없는 .bak 제외 파일) 반영 전 미측정 → 반영 뒤 기대 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T10:43:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796780595579,
+  "autoFp": "893ae6c481"
+}

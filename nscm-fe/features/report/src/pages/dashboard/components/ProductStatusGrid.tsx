@@ -25,6 +25,9 @@ const DOT_CLASS: Record<StatusDot, string> = {
   red: styles.dotRed,
 };
 
+// 데이터 행 최소 높이(px) — 이보다 작게 나눠야 하면 높이 채우기 대신 스크롤한다.
+const MIN_ROW_HEIGHT = 24;
+
 interface ProductStatusGridProps {
   tabId: string;
   filters: DashboardBaseFilters;
@@ -114,8 +117,13 @@ export const ProductStatusGrid = ({ tabId, filters }: ProductStatusGridProps) =>
       //   이 그리드선이 곧 테두리라, 분수 배율(Windows 125/150%)에서 host 가 커질 때 반올림으로
       //   경계 밖으로 밀려 잘린다. 1px 남겨 하단선을 항상 클립 안쪽에 둔다(여백 1px 는 눈에 안 띔).
       const avail = host.clientHeight - grid.columnHeaders.height - 1;
-      if (avail <= n) return;
       const base = Math.floor(avail / n);
+      // 행이 많아 최소 높이보다 작아지면 채우기를 포기하고 최소 높이로 두어 세로 스크롤을 띄운다.
+      if (base < MIN_ROW_HEIGHT) {
+        grid.rows.defaultSize = MIN_ROW_HEIGHT;
+        grid.rows[n - 1].height = MIN_ROW_HEIGHT;
+        return;
+      }
       grid.rows.defaultSize = base;
       // floor 나머지를 마지막 행이 흡수 → 바닥 여백 1px 고정(오버플로 없음).
       grid.rows[n - 1].height = base + (avail - base * n);
@@ -145,7 +153,6 @@ export const ProductStatusGrid = ({ tabId, filters }: ProductStatusGridProps) =>
       </div>
       <div className={styles.gridFoot}>
         <span>※ {t(...LBL.productStatusFootNote)}</span>
-        <span className={styles.moreLink}>{t(...LBL.more)} ›</span>
       </div>
     </div>
   );

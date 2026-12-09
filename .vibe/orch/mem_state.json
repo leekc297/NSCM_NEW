@@ -1,20 +1,22 @@
 {
-  "at": "2026-12-08 15:19:43",
+  "at": "2026-12-09 10:44:59",
   "ok": true,
   "totalMB": 32327,
-  "freeMB": 9220,
-  "commitUsedMB": 31995,
+  "freeMB": 6286,
+  "commitUsedMB": 38154,
   "commitLimitMB": 53831,
-  "commitPct": 59.4,
+  "commitPct": 70.9,
   "hold": false,
   "why": "",
-  "top": "claude.exe:4973;Code.exe:2540;Locker_native.exe:2351;java.exe:2098;msedgewebview2.exe:1429",
-  "vmRssMB": 371,
-  "vmHeapMB": 134,
-  "vmLive": 1,
+  "top": "java.exe:6190;claude.exe:3821;Code.exe:2949;Locker_native.exe:2352;msedge.exe:2122",
+  "vmRssMB": 427,
+  "vmHeapMB": 80,
+  "vmLive": 3,
   "killed": [],
-  "alert": 0,
+  "alert": 1,
   "dupAlert": 0,
-  "alertPids": [],
+  "alertPids": [
+    12264
+  ],
   "dupPids": []
 }

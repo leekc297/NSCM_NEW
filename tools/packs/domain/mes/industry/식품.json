@@ -1,0 +1,50 @@
+{
+  "key": "식품",
+  "label": "식품",
+  "trace_unit": "batch",
+  "process_type": "process",
+  "inspections": [
+    {
+      "id": "WEIGHT",
+      "name": "중량 검사",
+      "min_grade": "S"
+    },
+    {
+      "id": "FOREIGN",
+      "name": "이물 검사",
+      "min_grade": "S"
+    },
+    {
+      "id": "METAL",
+      "name": "금속 검출",
+      "min_grade": "M"
+    },
+    {
+      "id": "MICRO",
+      "name": "미생물 검사",
+      "min_grade": "L"
+    }
+  ],
+  "regulations": [
+    {
+      "code": "HACCP",
+      "min_grade": "M",
+      "items": [
+        "중요 관리점 측정 기록",
+        "한계 기준 이탈 조치 기록",
+        "원료 입고 검사 기록"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "LOT",
+      "attr_id": "EXP_DATE",
+      "attr_name": "유통기한",
+      "attr_type": "date",
+      "min_grade": "S"
+    }
+  ],
+  "row_status": "초안",
+  "note": "배합 배치 단위 추적. 유통기한 관리"
+}

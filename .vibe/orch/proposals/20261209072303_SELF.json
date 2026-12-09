@@ -1,0 +1,37 @@
+{
+  "id": "20261209072303_SELF",
+  "at": "2026-12-09T07:23:03+09:00",
+  "ms": 1796768583921,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 도구 n종 main 시작에서 허용 옵션만 받고 모르는 인자는 사용법 출력 뒤 종료",
+  "title": "검증 도구 4종 main 시작에서 허용 옵션만 받고 모르는 '-' 인자는 사용법 출력 뒤 종료",
+  "evidence": "T6 입력 4건 원문. facts_append_tables.py:79 sid=argv[1].upper() → 83 rd() 빈 목록(sp_branch_check.py:33) → 97-100 makedirs Doc/asisfacts/screens/--HELP 에 append_tables.csv 씀, 종료 코드 0. dup_audit.py:117-125 --since/--until 밖 오타는 무시하고 128 dup_audit.json·144 dup_audit.md 씀, --since 값 없으면 123 IndexError. e2e_suite_ingest.py:254 --selftest 만 거르고 80 mid=argv[1] → '--HELP'면 93 rc 0 '원장 없음, 생략', '<ID> --bogus'면 199 원장·204 e2e_results.json 씀. facts_auth.py:323 '-' 인자를 말없이 버리고 333 결과 씀, --help 면 325 makedirs, 326 DB 접속(읽기)만 하고 rc 0. 호출자 인자: run_verify.py:1825 facts_append_tables <asis ID>, run_verify.py:2471·row_run.py:341 e2e_suite_ingest <ID>, eg_chain.py:365 facts_auth <ID>, dup_audit 은 js·cmd 호출 없음(user_rules.json:1908 기록만).",
+  "targets": [
+    "tools/Harness/verify/facts_append_tables.py",
+    "tools/Harness/verify/dup_audit.py",
+    "tools/Harness/verify/e2e_suite_ingest.py",
+    "tools/Harness/verify/facts_auth.py"
+  ],
+  "before_after": "반영 전: --help, -h, --bogus 를 화면 ID로 쓰거나 무시하고 파일을 씀. 반영 뒤: main 첫 줄에서 허용 목록 밖 '-' 인자를 거름. --help/-h 는 사용법 출력 후 종료 코드 0, 그 밖은 사용법 출력 후 종료 코드 2. 허용 목록 = facts_append_tables 없음, dup_audit --selftest·--since·--until(값 필수, 값 없으면 2), e2e_suite_ingest --selftest, facts_auth 없음. 정상 인자(화면 ID)는 종전과 같이 동작.",
+  "verify": "임시 폴더 사본에서 도구마다 '--help', '-h', '--bogus', '<ID> --bogus', 정상 '<ID>' 실행. 반영 전 미측정(T6 규칙상 도구 미실행, 원문 근거로 facts_append_tables --help → 새 파일 1, 나머지 '<ID> --bogus' → 결과 파일 덮어씀). 반영 뒤 기대: 앞 4가지 새 파일 0, 종료 코드 0·0·2·2, 정상 인자 결과 파일 종전과 같음. facts_auth 는 dbconn.connect 를 가짜로 바꾼 사본으로 확인. e2e_suite_ingest.py --selftest, dup_audit.py --selftest ALL PASS 유지. toolhealth_scan.py 실행 결과에서 이 4개 T6 키 없어짐(반영 전 4 → 반영 뒤 0).",
+  "rollback": "4개 파일을 .bak_<yyyymmdd>_orch 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/facts_append_tables.py|argv",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

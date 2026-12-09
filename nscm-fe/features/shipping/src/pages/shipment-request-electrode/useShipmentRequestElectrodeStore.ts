@@ -160,6 +160,7 @@ export const useShipmentRequestElectrodeStore = createPersistedStoreWithTab<
         const patch: Record<string, unknown> = {};
         for (const { paramNm, paramCtn } of rows) {
           if (!(paramNm in initParams)) continue; // 모르는 키(구버전 잔재) 제외
+          if (paramNm === 'planDate') continue; // Plan Date 는 저장 제외(AS-IS ConditionNotUseList.Add(cboPlanDate)) — 진입 시 cascade 가 최신 재선택. [[ssp0021-plandate-restore-stale-breaks-default]]
           const val = paramCtn ?? '';
           if (ARRAY_KEYS.has(paramNm)) patch[paramNm] = val ? val.split(',').filter(Boolean) : [];
           else if (BOOL_KEYS.has(paramNm)) patch[paramNm] = val === 'true';

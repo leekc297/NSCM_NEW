@@ -1,0 +1,119 @@
+﻿entity_id,entity_name,attr_id,attr_name,attr_type,attr_required,min_grade,rel_target,rel_kind,status_rule,row_status,note
+ITEM,품목,,,,,S,,,,초안,조직 키와 감사 칸은 규모 등급 프로필(플랜 3.9.4) 공통 칸으로 붙임
+ITEM,품목,ITEM_CD,품목 코드,code,Y,S,,,,초안,
+ITEM,품목,ITEM_NM,품목 이름,text,Y,S,,,,초안,
+ITEM,품목,ITEM_TYPE,품목 유형,code,Y,S,,,,초안,원자재 반제품 제품
+ITEM,품목,ITEM_GRP_CD,품목 그룹,code,N,M,,,,초안,계획 집계 단위
+ITEM,품목,UNIT_CD,단위,code,Y,S,,,,초안,
+ITEM,품목,USE_YN,사용 여부,flag,Y,S,,,,초안,
+SITE,사이트,,,,,S,,,,초안,공장과 창고를 사이트 유형으로 나눔. 공통 칸 = 플랜 3.9.4
+SITE,사이트,SITE_CD,사이트 코드,code,Y,S,,,,초안,
+SITE,사이트,SITE_NM,사이트 이름,text,Y,S,,,,초안,
+SITE,사이트,SITE_TYPE,사이트 유형,code,Y,S,,,,초안,공장 창고 물류 거점
+SITE,사이트,REGION_CD,지역,code,N,M,,,,초안,
+SITE,사이트,USE_YN,사용 여부,flag,Y,S,,,,초안,
+ITEM_SITE,품목 사이트,,,,,S,ITEM;SITE,N:1,,초안,품목을 사이트별로 계획할 때 기준 행
+ITEM_SITE,품목 사이트,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+ITEM_SITE,품목 사이트,SITE_CD,사이트,ref,Y,S,,,,초안,SITE 참조
+ITEM_SITE,품목 사이트,PROCURE_TYPE,조달 유형,code,Y,S,,,,초안,생산 구매 이동
+ITEM_SITE,품목 사이트,MIN_LOT_QTY,최소 발주 수량,qty,N,M,,,,초안,
+ITEM_SITE,품목 사이트,LOT_SIZE_QTY,발주 배수,qty,N,L,,,,초안,
+ITEM_SITE,품목 사이트,PLAN_YN,계획 대상 여부,flag,Y,S,,,,초안,
+LEAD_TIME,리드타임,,,,,M,ITEM_SITE,N:1,,초안,품목 사이트별 조달 소요 일수
+LEAD_TIME,리드타임,ITEM_CD,품목,ref,Y,M,,,,초안,ITEM_SITE 참조
+LEAD_TIME,리드타임,SITE_CD,사이트,ref,Y,M,,,,초안,ITEM_SITE 참조
+LEAD_TIME,리드타임,LT_TYPE,리드타임 유형,code,Y,M,,,,초안,생산 구매 운송
+LEAD_TIME,리드타임,LT_DAYS,리드타임 일수,number,Y,M,,,,초안,계획 달력 근무일 기준
+LEAD_TIME,리드타임,VALID_FROM,적용 시작일,date,N,L,,,,초안,
+LEAD_TIME,리드타임,VALID_TO,적용 종료일,date,N,L,,,,초안,
+CUSTOMER,고객,,,,,S,,,,초안,공통 칸 = 플랜 3.9.4
+CUSTOMER,고객,CUST_CD,고객 코드,code,Y,S,,,,초안,
+CUSTOMER,고객,CUST_NM,고객 이름,text,Y,S,,,,초안,
+CUSTOMER,고객,CUST_GRP_CD,고객 그룹,code,N,M,,,,초안,수요 계획 집계 단위
+CUSTOMER,고객,REGION_CD,지역,code,N,M,,,,초안,
+CUSTOMER,고객,USE_YN,사용 여부,flag,Y,S,,,,초안,
+BOM,자재 명세,,,,,M,ITEM,N:1,,초안,상위 품목과 하위 품목 둘 다 ITEM 참조. 공급 계획 소요 전개에 씀
+BOM,자재 명세,PARENT_ITEM_CD,상위 품목,ref,Y,M,,,,초안,ITEM 참조
+BOM,자재 명세,CHILD_ITEM_CD,하위 품목,ref,Y,M,,,,초안,ITEM 참조
+BOM,자재 명세,QTY_PER,소요량,qty,Y,M,,,,초안,
+BOM,자재 명세,LOSS_RATE,손실률,number,N,L,,,,초안,
+BOM,자재 명세,VALID_FROM,적용 시작일,date,N,L,,,,초안,
+BOM,자재 명세,VALID_TO,적용 종료일,date,N,L,,,,초안,
+PLAN_CALENDAR,계획 달력,,,,,S,,,,초안,계획 구간(주 월)과 근무일
+PLAN_CALENDAR,계획 달력,CAL_DT,일자,date,Y,S,,,,초안,
+PLAN_CALENDAR,계획 달력,PLAN_WEEK,계획 주,code,Y,S,,,,초안,
+PLAN_CALENDAR,계획 달력,PLAN_MONTH,계획 월,code,Y,S,,,,초안,
+PLAN_CALENDAR,계획 달력,WORK_YN,근무일 여부,flag,Y,S,,,,초안,
+PLAN_CALENDAR,계획 달력,SITE_CD,사이트,ref,N,L,,,,초안,사이트별 근무일이 다를 때 SITE 참조
+PLAN_VERSION,계획 버전,,,,,S,PLAN_CALENDAR,N:1,plan_version_status,초안,수요 공급 생산 계획 행이 버전에 묶임
+PLAN_VERSION,계획 버전,PLAN_VER,계획 버전,code,Y,S,,,,초안,
+PLAN_VERSION,계획 버전,PLAN_TYPE,계획 유형,code,Y,S,,,,초안,주간 월간
+PLAN_VERSION,계획 버전,PLAN_START_WEEK,계획 시작 주,code,Y,S,,,,초안,PLAN_CALENDAR PLAN_WEEK
+PLAN_VERSION,계획 버전,HORIZON_WEEKS,계획 구간 주 수,number,Y,S,,,,초안,
+PLAN_VERSION,계획 버전,VER_STATUS,버전 상태,code,Y,S,,,,초안,rules/state_transitions.csv VER_STATUS
+PLAN_VERSION,계획 버전,BASE_VER,기준 버전,ref,N,M,,,,초안,복사 원본 PLAN_VERSION
+PLAN_VERSION,계획 버전,CONFIRM_DT,확정 일시,datetime,N,S,,,,초안,
+SALES_ACTUAL,판매 실적,,,,,S,ITEM;CUSTOMER,N:1,,초안,수요 계획 기준 자료. 외부 시스템 수신 행
+SALES_ACTUAL,판매 실적,SALES_DT,판매 일자,date,Y,S,,,,초안,
+SALES_ACTUAL,판매 실적,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+SALES_ACTUAL,판매 실적,CUST_CD,고객,ref,Y,S,,,,초안,CUSTOMER 참조
+SALES_ACTUAL,판매 실적,SITE_CD,출하 사이트,ref,N,M,,,,초안,SITE 참조
+SALES_ACTUAL,판매 실적,SALES_QTY,판매 수량,qty,Y,S,,,,초안,
+SALES_ACTUAL,판매 실적,SALES_AMT,판매 금액,amount,N,M,,,,초안,
+DEMAND_PLAN,수요 계획,,,,,S,PLAN_VERSION;ITEM;CUSTOMER,N:1,,초안,버전 품목 고객 계획 주 단위 행
+DEMAND_PLAN,수요 계획,PLAN_VER,계획 버전,ref,Y,S,,,,초안,PLAN_VERSION 참조
+DEMAND_PLAN,수요 계획,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+DEMAND_PLAN,수요 계획,CUST_CD,고객,ref,Y,S,,,,초안,CUSTOMER 참조
+DEMAND_PLAN,수요 계획,PLAN_WEEK,계획 주,code,Y,S,,,,초안,PLAN_CALENDAR PLAN_WEEK
+DEMAND_PLAN,수요 계획,FCST_QTY,예측 수량,qty,N,M,,,,초안,통계 예측 값
+DEMAND_PLAN,수요 계획,DEMAND_QTY,수요 수량,qty,Y,S,,,,초안,담당자가 확정한 수량
+DEMAND_PLAN,수요 계획,DEMAND_TYPE,수요 유형,code,N,M,,,,초안,확정 주문 예측
+DEMAND_PLAN,수요 계획,PRIORITY,우선순위,number,N,L,,,,초안,공급 부족 때 배분 순서
+PLAN_SCENARIO,계획 시나리오,,,,,M,PLAN_VERSION,N:1,plan_scenario_status,초안,같은 버전 안 공급 계획 비교안
+PLAN_SCENARIO,계획 시나리오,PLAN_VER,계획 버전,ref,Y,M,,,,초안,PLAN_VERSION 참조
+PLAN_SCENARIO,계획 시나리오,SCENARIO_ID,시나리오,code,Y,M,,,,초안,
+PLAN_SCENARIO,계획 시나리오,SCENARIO_NM,시나리오 이름,text,Y,M,,,,초안,
+PLAN_SCENARIO,계획 시나리오,SCN_STATUS,시나리오 상태,code,Y,M,,,,초안,rules/state_transitions.csv SCN_STATUS
+PLAN_SCENARIO,계획 시나리오,CAPA_RATE,능력 적용률,number,N,L,,,,초안,CAPACITY 대비 적용 비율
+SUPPLY_PLAN,공급 계획,,,,,S,PLAN_VERSION;ITEM;SITE;PLAN_SCENARIO,N:1,,초안,PLAN_SCENARIO 관계는 M 부터. S 는 버전당 시나리오 없음
+SUPPLY_PLAN,공급 계획,PLAN_VER,계획 버전,ref,Y,S,,,,초안,PLAN_VERSION 참조
+SUPPLY_PLAN,공급 계획,SCENARIO_ID,시나리오,ref,N,M,,,,초안,PLAN_SCENARIO 참조
+SUPPLY_PLAN,공급 계획,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+SUPPLY_PLAN,공급 계획,SITE_CD,공급 사이트,ref,Y,S,,,,초안,SITE 참조
+SUPPLY_PLAN,공급 계획,PLAN_WEEK,계획 주,code,Y,S,,,,초안,
+SUPPLY_PLAN,공급 계획,DEMAND_QTY,수요 수량,qty,Y,S,,,,초안,DEMAND_PLAN 집계
+SUPPLY_PLAN,공급 계획,BOH_QTY,기초 재고,qty,Y,S,,,,초안,rules/calculations.csv CALC_BOH
+SUPPLY_PLAN,공급 계획,NET_REQ_QTY,순 소요 수량,qty,Y,S,,,,초안,rules/calculations.csv CALC_NET_REQ
+SUPPLY_PLAN,공급 계획,SUPPLY_QTY,공급 수량,qty,Y,S,,,,초안,
+SUPPLY_PLAN,공급 계획,EOH_QTY,기말 재고,qty,Y,S,,,,초안,rules/calculations.csv CALC_EOH
+SUPPLY_PLAN,공급 계획,SHORT_QTY,부족 수량,qty,N,M,,,,초안,rules/calculations.csv CALC_SHORT
+CAPACITY,생산 능력,,,,,S,SITE,N:1,,초안,사이트 자원 계획 주 단위 능력
+CAPACITY,생산 능력,SITE_CD,사이트,ref,Y,S,,,,초안,SITE 참조
+CAPACITY,생산 능력,RESOURCE_CD,자원,code,Y,S,,,,초안,라인 설비군
+CAPACITY,생산 능력,PLAN_WEEK,계획 주,code,Y,S,,,,초안,
+CAPACITY,생산 능력,CAPA_QTY,능력 수량,qty,Y,S,,,,초안,
+CAPACITY,생산 능력,CAPA_HOUR,능력 시간,number,N,L,,,,초안,시간 기준 능력
+CAPACITY,생산 능력,ITEM_CD,품목,ref,N,L,,,,초안,품목별 능력이 다를 때 ITEM 참조
+PRODUCTION_PLAN,생산 계획,,,,,S,PLAN_VERSION;ITEM;CAPACITY,N:1,,초안,공급 계획 중 조달 유형 생산 행을 자원에 배정
+PRODUCTION_PLAN,생산 계획,PLAN_VER,계획 버전,ref,Y,S,,,,초안,PLAN_VERSION 참조
+PRODUCTION_PLAN,생산 계획,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+PRODUCTION_PLAN,생산 계획,SITE_CD,사이트,ref,Y,S,,,,초안,SITE 참조
+PRODUCTION_PLAN,생산 계획,RESOURCE_CD,자원,ref,Y,S,,,,초안,CAPACITY 참조
+PRODUCTION_PLAN,생산 계획,PLAN_DT,계획 일자,date,Y,S,,,,초안,주 단위면 그 주 첫 근무일
+PRODUCTION_PLAN,생산 계획,PLAN_QTY,계획 수량,qty,Y,S,,,,초안,
+PRODUCTION_PLAN,생산 계획,LOAD_RATE,부하율,number,N,M,,,,초안,rules/calculations.csv CALC_LOAD_RATE
+PRODUCTION_PLAN,생산 계획,START_DT,시작 일시,datetime,N,L,,,,초안,생산 일정 조회(간트)
+PRODUCTION_PLAN,생산 계획,END_DT,종료 일시,datetime,N,L,,,,초안,
+INVENTORY,재고,,,,,S,ITEM;SITE,N:1,,초안,사이트별 현재 재고. 외부 시스템 수신 행
+INVENTORY,재고,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM 참조
+INVENTORY,재고,SITE_CD,사이트,ref,Y,S,,,,초안,SITE 참조
+INVENTORY,재고,STOCK_DT,기준 일자,date,Y,S,,,,초안,
+INVENTORY,재고,STOCK_QTY,재고 수량,qty,Y,S,,,,초안,
+INVENTORY,재고,INTRANSIT_QTY,운송 중 수량,qty,N,M,,,,초안,
+INVENTORY,재고,HOLD_QTY,보류 수량,qty,N,L,,,,초안,계획 가용 재고에서 뺌
+SAFETY_STOCK,안전 재고,,,,,S,ITEM_SITE,N:1,,초안,품목 사이트별 안전 재고 기준
+SAFETY_STOCK,안전 재고,ITEM_CD,품목,ref,Y,S,,,,초안,ITEM_SITE 참조
+SAFETY_STOCK,안전 재고,SITE_CD,사이트,ref,Y,S,,,,초안,ITEM_SITE 참조
+SAFETY_STOCK,안전 재고,SS_METHOD,산정 방식,code,Y,S,,,,초안,수량 고정 일수
+SAFETY_STOCK,안전 재고,SS_QTY,안전 재고 수량,qty,Y,S,,,,초안,rules/calculations.csv CALC_SS_QTY
+SAFETY_STOCK,안전 재고,SS_DAYS,안전 재고 일수,number,N,M,,,,초안,

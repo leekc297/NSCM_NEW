@@ -1,0 +1,30 @@
+{
+ "items": [
+  {
+   "topic": "fe-mapping-check",
+   "name": "FE 조치 대기 행과 화면 __asis-mapping__.md 판정 대조 도구",
+   "files": [
+    "tools/Role/fe/fe_mapping_check.py",
+    "tools/Role/fe/test_fe_mapping_check.py",
+    "tools/Role/fe/skills/role-fe-fe-mapping-check/SKILL.md",
+    ".claude/skills/role-fe-fe-mapping-check/SKILL.md"
+   ],
+   "task": "RT20261209_032151_fe_31",
+   "at": "2026-12-09 03:28:18",
+   "use": "tools/Role/fe/fe_mapping_check.py 로 FE 조치 대기 행과 __asis-mapping__.md 판정을 대조함. DMF0003 fixlist.csv:3, :4, :7, :192 4행 불일치, V-a1348885 제외 606줄, 시험 7건 통과. 쓰는 법: python -X utf8 tools/Role/fe/fe_mapping_check.py [화면ID...] [--backlog] [--out 경로] [--json], 출력 Doc/VMO_ROLES/fe/fe_mapping_check.csv"
+  },
+  {
+   "topic": "fe-backlog-kind",
+   "name": "FE 조치 대기 행을 증상 문구로 나누기(근거 부족 재측정, 사용자 판정 FAIL, 실측 차이)",
+   "files": [
+    "tools/Role/fe/fe_backlog.py",
+    "tools/Role/fe/test_fe_backlog.py",
+    "tools/Role/fe/skills/role-fe-fe-backlog-kind/SKILL.md",
+    ".claude/skills/role-fe-fe-backlog-kind/SKILL.md"
+   ],
+   "task": "RT20261209_072202_fe_58",
+   "at": "2026-12-09 07:25:31",
+   "use": "fe_backlog.py 에 '대기 종류' 열(재측정 대상, 사용자 판정, 실측 차이)과 화면별 건수 요약 추가. 시험 FAIL 0건, fe_backlog.csv 233행 중 DMF0082 재측정 대상 11건. 쓰는 법: python tools/Role/fe/fe_backlog.py [화면ID…] [--json] 실행 뒤 '대기 종류' 열 또는 kind_per_screen 을 봄. 시험은 python tools/Role/fe/test_fe_backlog.py. 요청한 DMF0082:296 은 action_needed=N 이라 298"
+  }
+ ]
+}

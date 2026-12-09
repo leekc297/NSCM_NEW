@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-08T23:11:14+09:00",
+  "end": "2026-12-08T23:19:26+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO Role 에서의 실패 케이스가 시스템 오류 때문인지 확인해서 버그나 시스템 오류 때문이면 보완 해주세요. 정상적인 실패 케이스이면 아무 작업 하지 않아도 됩니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T23-11-14_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

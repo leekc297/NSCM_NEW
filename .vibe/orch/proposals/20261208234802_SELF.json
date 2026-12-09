@@ -1,0 +1,29 @@
+{
+  "id": "20261208234802_SELF",
+  "at": "2026-12-08T23:48:02+09:00",
+  "ms": 1796741282391,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_packs.js rn 팩 수 기대값에 도메인 팩 반영 확인",
+  "title": "t_packs.js R1 팩 수 기대값에 도메인 팩 반영 확인",
+  "evidence": "t_packs.js 반영 전부터 FAIL R1 '팩 13/14'. selftest_all listPacks 가 tools/packs/domain/mes 를 팩으로 셈(selftest_all.js:54~65)",
+  "targets": [
+    "tools/VibeManager/test/t_packs.js"
+  ],
+  "before_after": "도메인 팩 추가 뒤 R1 팩 수, 실패 팩 목록에 domain-mes 가 새로 들어가는지 확인하고 필요하면 도메인 팩을 별도 판정",
+  "verify": "node tools/VibeManager/test/t_packs.js · 반영 전 미측정(묶음 끝 게이트에서 측정)",
+  "rollback": "t_packs.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230503_SELF",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

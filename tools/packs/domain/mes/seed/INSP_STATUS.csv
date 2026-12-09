@@ -1,0 +1,6 @@
+﻿group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status,note
+INSP_STATUS,대기,대기,10,M,고정,INSPECT_RESULT,INSP_STATUS,초안,rules/state_transitions.csv INSP_STATUS. 코드 값 형식은 G4 DB 설계 때 확정
+INSP_STATUS,측정,측정,20,M,고정,INSPECT_RESULT,INSP_STATUS,초안,
+INSP_STATUS,판정,판정,30,M,고정,INSPECT_RESULT,INSP_STATUS,초안,
+INSP_STATUS,확정,확정,40,M,고정,INSPECT_RESULT,INSP_STATUS,초안,
+INSP_STATUS,서명 대기,서명 대기,50,E,고정,INSPECT_RESULT,INSP_STATUS,초안,

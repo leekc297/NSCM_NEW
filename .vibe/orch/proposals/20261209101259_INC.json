@@ -1,0 +1,31 @@
+{
+  "id": "20261209101259_INC",
+  "at": "2026-12-09T10:12:59+09:00",
+  "ms": 1796778779522,
+  "source": "incident",
+  "status": "pending",
+  "sig": "반영 세션 nbndn 이 마지막 보고 없이 끝난 원인 확인",
+  "title": "반영 세션 70b984d3 이 마지막 보고 없이 끝난 원인 확인",
+  "evidence": "세션 끝이 도구 결과(18:09:19Z) 뒤 api-request 줄이고 assistant 글이 없음. events.jsonl 29661 20261208230534_SELF apply-failed 03:09:30. 그 실행의 orch 로그는 읽지 않음",
+  "targets": [
+    "tools/VibeManager/orch-agent.js"
+  ],
+  "before_after": "원인 미확인. orch 실행 로그(.vibe/logs)에서 03:09 종료 사유(시간 제한, 비용 한도, 강제 종료)를 확인한 뒤 정함",
+  "verify": "반영 전 미측정",
+  "rollback": "해당 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261209_094556_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 10:16:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801962994324,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

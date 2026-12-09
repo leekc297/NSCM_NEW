@@ -1,7 +1,7 @@
 ﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
 "demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceForm.module.scss","component","17"
 "demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceForm.tsx","component","441"
-"demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx","component","2175"
+"demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGrid.tsx","component","2183"
 "demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.test.ts","test","216"
 "demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/ForecastPriceGridUtils.ts","component","683"
 "demand/forecast-price","DMF0082","page","demand","forecast-price","features/demand/src/pages/forecast-price/components/modals/ExchangeRateModal.module.scss","component","42"

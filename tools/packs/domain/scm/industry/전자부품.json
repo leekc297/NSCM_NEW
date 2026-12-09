@@ -1,0 +1,35 @@
+{
+  "key": "전자부품",
+  "label": "전자 부품",
+  "trace_unit": "serial",
+  "process_type": "discrete",
+  "inspections": [],
+  "regulations": [
+    {
+      "code": "IATF16949",
+      "min_grade": "L",
+      "items": [
+        "고객 수요 변경 이력 보관",
+        "공급 능력 검토 기록"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "ITEM",
+      "attr_id": "EOL_DT",
+      "attr_name": "단종 예정일",
+      "attr_type": "date",
+      "min_grade": "M"
+    },
+    {
+      "entity_id": "BOM",
+      "attr_id": "ALT_ITEM_CD",
+      "attr_name": "대체 품목",
+      "attr_type": "ref",
+      "min_grade": "L"
+    }
+  ],
+  "note": "부품 단종, 대체 품목이 공급 계획에 영향. 리드타임 김",
+  "row_status": "초안"
+}

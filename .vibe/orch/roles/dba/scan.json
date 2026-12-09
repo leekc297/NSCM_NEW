@@ -1,0 +1,47 @@
+{
+ "lastAt": 1796767270778,
+ "lastEnd": "2026-12-09 07:03:55",
+ "lastN": 2,
+ "lastWhy": "DB 점검 결과 새 문제 1건: SiteByEndCustomer, SiteByEndCustomer40 콤보를 DB에서 다시 실행하면 ORA-00911(DMF0005 4건, DMF0042 5건, BE 응답은 정상, 원인 미확인). BE 로그 ORA- 0건, 사내 적용 대기 SQL 0건(SSP0024 11-10 적용), ERD 점검은 DA# 모델 파일이 없어 건너뜀",
+ "lastOk": true,
+ "lastCap": 1,
+ "keys": {
+  "diff:SCP0007:P_SCP0007_GET_BOD:ORA-03120": {
+   "ms": 1796738568365,
+   "at": "2026-12-08 23:02:48",
+   "title": "SCP0007 BOD 조회 비교 시험이 ORA-03120 으로 실패함, 원인은 시험 도구 CLOB 인자 처리(PKG 수정 대상 아님)",
+   "task": "RT20261208_230248_dba_10"
+  },
+  "pivotcol:SCP0096:P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP:1000COL": {
+   "ms": 1796753002582,
+   "at": "2026-12-09 03:03:22",
+   "title": "SCP0096 출하 작업일 조회 기간이 989일을 넘으면 TO-BE 조회 실패",
+   "task": "RT20261209_030322_dba_12"
+  },
+  "batchorphan:SCP:PR_SCP_ANL_PSI_GLOBAL_ESS": {
+   "ms": 1796753002586,
+   "at": "2026-12-09 03:03:22",
+   "title": "PR_SCP_ANL_PSI_GLOBAL_ESS 클라우드 5회차가 END, ERROR 로그 없이 끝남, 끊긴 회차 점검 대상에서 빠짐",
+   "task": "RT20261209_030322_dba_13"
+  },
+  "cap:dba:pivotcol": {
+   "ms": 1796753002590,
+   "at": "2026-12-09 03:03:22",
+   "title": "동적 피벗 칸 수 1000 한도 정적 검사 도구",
+   "task": "RT20261209_030322_dba_14"
+  },
+  "combolive:SiteByEndCustomer:ORA-00911": {
+   "ms": 1796767435134,
+   "at": "2026-12-09 07:03:55",
+   "title": "SiteByEndCustomer, SiteByEndCustomer40 콤보 SQL을 DB에서 다시 실행하면 ORA-00911, CheckList 확인 대상 9건이 남음",
+   "task": "RT20261209_070355_dba_46"
+  },
+  "cap:dba:combosql": {
+   "ms": 1796767435140,
+   "at": "2026-12-09 07:03:55",
+   "title": "콤보 메타 SQL 전체 문법 검사 도구",
+   "task": "RT20261209_070355_dba_47"
+  }
+ },
+ "logFile": ".vibe\\logs\\2026-12-09T07-01-13_rolescandba1796767270780_claude_orch.log"
+}

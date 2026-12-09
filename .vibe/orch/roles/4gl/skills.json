@@ -1,0 +1,196 @@
+{
+ "have": {
+  "role-4gl-asis-local(SKILL.md Read)": {
+   "source": "",
+   "at": "2026-12-09 07:39:55",
+   "uses": 1,
+   "tasks": [
+    "RT20261209_073122_4gl_60"
+   ],
+   "lastUse": "2026-12-09 07:39:55"
+  }
+ },
+ "need": [
+  {
+   "text": "role-4gl-foxquery-supplement: FoxQuery foxml procedure 정의 형식(inputType, parameters dbType, direction), 호출 접두어(DM 과 DM_H)와 foxml 파일 매핑 규칙, gen_foxquery_supplement.py 와 audit_foxquery.py 실제 위치 tools/Asi",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_23"
+   ],
+   "at": "2026-12-08 23:22:18",
+   "lastAt": "2026-12-08 23:22:18"
+  },
+  {
+   "text": "AS-IS 런처로 화면 하나를 열어 조회, 저장을 실행하는 절차",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_23"
+   ],
+   "at": "2026-12-08 23:22:18",
+   "lastAt": "2026-12-08 23:22:18"
+  },
+  {
+   "text": "role-4gl-asis-local-iis(로컬 IIS applicationhost.config 앱 등록, nobin 판정 기준)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_24"
+   ],
+   "at": "2026-12-08 23:26:42",
+   "lastAt": "2026-12-08 23:26:42"
+  },
+  {
+   "text": "skip_licx.targets 주입 방식 미확인: CustomAfterMicrosoftCommonTargets와 /p:ImportProjectExtensionTargets 중 어느 것을 build10~12 때 썼는지 원래 명령 기록 없음",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_25"
+   ],
+   "at": "2026-12-08 23:27:19",
+   "lastAt": "2026-12-08 23:27:19"
+  },
+  {
+   "text": "build10_scp0112.log:280 줄 내용 미열람",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_25"
+   ],
+   "at": "2026-12-08 23:27:19",
+   "lastAt": "2026-12-08 23:27:19"
+  },
+  {
+   "text": "Fox(TheOne.Data) DataRow inputType 에서 호출부에 없는 property 를 null/DBNull 로 넘기는지, 오류를 내는지(DLL만 있고 소스 없음)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_23"
+   ],
+   "at": "2026-12-08 23:27:27",
+   "lesson": "gen_foxquery_supplement.py SKIP 두 종류: 'n개 형태'는 화면마다 다른 키 개수로 부르는 경우, '코드0'은 NameValueCollection 반복 대입이라 키를 못 읽는 경우. 같은 id 정의가 다른 foxml 에 있으면 복사하고, 없으면 SP 파라미터 이름 기준으로 수동 보충함",
+   "lastAt": "2026-12-08 23:27:27"
+  },
+  {
+   "text": "AS-IS 로컬 IIS Express(asis_iis.cmd) 기동 상시 승인 절차",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_23"
+   ],
+   "at": "2026-12-08 23:27:27",
+   "lesson": "gen_foxquery_supplement.py SKIP 두 종류: 'n개 형태'는 화면마다 다른 키 개수로 부르는 경우, '코드0'은 NameValueCollection 반복 대입이라 키를 못 읽는 경우. 같은 id 정의가 다른 foxml 에 있으면 복사하고, 없으면 SP 파라미터 이름 기준으로 수동 보충함",
+   "lastAt": "2026-12-08 23:27:27"
+  },
+  {
+   "text": "GSCM.Launcher.csproj, skip_licx.targets 위치 미확인(GSCM/ 아래 좁힌 검색 필요)",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_26"
+   ],
+   "at": "2026-12-08 23:28:04",
+   "lastAt": "2026-12-08 23:28:04"
+  },
+  {
+   "text": "쓰기 범위 경로 GSCM/tools/AsisLocal 와 실제 경로 tools/AsisLocal 불일치",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_26"
+   ],
+   "at": "2026-12-08 23:28:04",
+   "lastAt": "2026-12-08 23:28:04"
+  },
+  {
+   "text": ".claude/skills 쓰기 권한 여부를 작업 시작 전에 확인하는 방법",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_26"
+   ],
+   "at": "2026-12-08 23:30:07",
+   "lesson": "apps.txt 는 CRLF 라 줄 끝 정규식에 \\r? 필요, nobin 의 IIS 미등록 근거는 make_local_wsl.py 가 아닌 GSCM/_asis_local/applicationhost.config 에 있음",
+   "lastAt": "2026-12-08 23:30:07"
+  },
+  {
+   "text": ".claude/skills/role-4gl-* 쓰기 권한",
+   "n": 1,
+   "tasks": [
+    "RT20261208_232102_4gl_25"
+   ],
+   "at": "2026-12-08 23:30:48",
+   "lesson": "MSBuild 로그 경고 건수는 끝 요약 블록에서 앞 공백 2칸 줄만 센다(MSB3277은 여러 줄). 같은 화면을 두 번째 빌드하면 증분이라 경고 개수가 줄어든다.",
+   "lastAt": "2026-12-08 23:30:48"
+  },
+  {
+   "text": "role-4gl-asis-launcher-check: IIS Express 기동 명령과 런처 실행 경로(GSCM/tools/AsisLocal)를 정리한 스킬 없음",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030613_4gl_24"
+   ],
+   "at": "2026-12-09 03:19:04",
+   "lastAt": "2026-12-09 03:19:04"
+  },
+  {
+   "text": "role-4gl-asis-launcher-check: 런처 메뉴 ID와 여는 UIL dll 대응표, FoxQuery 미정의 때 화면 오류 문구 원문",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030613_4gl_24"
+   ],
+   "at": "2026-12-09 03:24:02",
+   "lesson": "FoxQuery 보충 확인은 WSL 폴더 DbProfile_<일자>.log 의 FOXQUERY_ID, FOXQUERY_FILENAME 줄로 판정하고, 저장 SP 는 업무 테이블에 쓰기 전 INVALID 로 되돌리는 조건(DMF0020 Division 40)을 써서 데이터 변경 없이 시험함",
+   "lastAt": "2026-12-09 03:24:02"
+  },
+  {
+   "text": "PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW_SINGLE 이 쓰는 테이블 목록(DMF0020 실제 저장 원복 범위)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_030613_4gl_24"
+   ],
+   "at": "2026-12-09 03:24:02",
+   "lesson": "FoxQuery 보충 확인은 WSL 폴더 DbProfile_<일자>.log 의 FOXQUERY_ID, FOXQUERY_FILENAME 줄로 판정하고, 저장 SP 는 업무 테이블에 쓰기 전 INVALID 로 되돌리는 조건(DMF0020 Division 40)을 써서 데이터 변경 없이 시험함",
+   "lastAt": "2026-12-09 03:24:02"
+  },
+  {
+   "text": "AS-IS 런처 실행 로그 저장 위치와 실패 문구 형식(role-4gl-asis-local 에 없음)",
+   "n": 1,
+   "tasks": [
+    "RT20261209_073122_4gl_60"
+   ],
+   "at": "2026-12-09 07:31:47",
+   "lastAt": "2026-12-09 07:31:47"
+  },
+  {
+   "text": "role-4gl-asis-local에 gen_foxquery_supplement.py 실제 경로(tools/AsisLocal, GSCM/tools 아님)와 foxml 파일이 없는 행에서 --apply가 실패한다는 사실 추가 필요",
+   "n": 1,
+   "tasks": [
+    "RT20261209_073122_4gl_59"
+   ],
+   "at": "2026-12-09 07:31:53",
+   "lastAt": "2026-12-09 07:31:53"
+  },
+  {
+   "text": "AS-IS 메뉴 등록 여부(Sample.cs 같은 시험 화면) 확인 방법 미정리",
+   "n": 1,
+   "tasks": [
+    "RT20261209_073122_4gl_59"
+   ],
+   "at": "2026-12-09 07:31:53",
+   "lastAt": "2026-12-09 07:31:53"
+  },
+  {
+   "text": "FoxQuery 에 정의한 파라미터를 화면이 넘기지 않을 때 NULL 로 넘어가는지, 빠지는지(TheOne FoxDataService 동작) 미확인",
+   "n": 1,
+   "tasks": [
+    "RT20261209_073122_4gl_59"
+   ],
+   "at": "2026-12-09 07:34:03",
+   "lesson": "gen_foxquery_supplement.py 가 개수 불일치로 SKIP 하면 SP 원문에서 기본값 있는 파라미터를 확인하고, 화면이 넘기는 키만 정의해 수동 보충함. 메뉴 등록 여부는 LGCE_SCMDEV TB_FX_MenuItemInfo, TB_FX_ProgramInfo 로 확인함",
+   "lastAt": "2026-12-09 07:34:03"
+  },
+  {
+   "text": "런처 실행 기록 위치(Doc/asislive/_summary.csv, screen_bundle.json steps rc)와 run_verify 로그 단계 머리 형식 정리",
+   "n": 1,
+   "tasks": [
+    "RT20261209_073122_4gl_60"
+   ],
+   "at": "2026-12-09 07:39:55",
+   "lesson": "AS-IS 런처 실패는 fixlist, CheckList 원장에 문구로 남지 않고 Doc/verify/<ID>/*.log 버튼 실패 줄과 Doc/asislive screen_bundle.json steps rc 에만 남음. asis_live_rows rc=3 은 대조 생략이라 런처 실패가 아님",
+   "lastAt": "2026-12-09 07:39:55"
+  }
+ ],
+ "cand": [],
+ "lastFind": 0
+}

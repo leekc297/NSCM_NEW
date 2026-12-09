@@ -1,0 +1,108 @@
+{
+  "id": "20261209042908_SELF",
+  "at": "2026-12-09T04:29:08+09:00",
+  "ms": 1796758148268,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 n paths 모델 설정 키 n개 차이 원인 분류",
+  "title": "게이트 3 paths() 모델 설정 키 4개 차이 원인 분류",
+  "evidence": "Doc/vm_multi_project/p12/gate3_paths.json diff_keys claudeModel, modelList, claudeModelSet, planModel p11_known false, cause 'P12 원인 확인 필요'. P12 개선안 changed_files 와 대조 안 함",
+  "targets": [
+    "Doc/vm_multi_project/p12/gate3_paths.json",
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "4키 원인 미분류 → 키를 넣은 개선안과 시각으로 P12 원인, P12 밖 분류",
+  "verify": "gate3_paths.json p12_cause_diff. 지금 4, 기대 0(P12 밖이면)",
+  "rollback": "gate3_paths.json 반영 전 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T06:57:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T06:59:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0658"
+    },
+    {
+      "at": "2026-12-09T06:59:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T07:00:19+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: gate3_paths.json 이 06:50:58 에 이미 4키를 P12 밖으로 분류함(p12_cause_rule 기재). baseline.json 은 바꿀 내용 없음. 게이트 3 전체 pass 는 false 로 남음(exit 1 x3, rulesDir 와 모델 4키 기준 대비 차이). 이번 안 범위 밖이라 손대지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-09T07:02:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T07:02:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 06:59:56 실행. node -e gate3_paths.json 요약 → p12_cause_diff 0(반영 전 0 → 반영 뒤 0, 개선안 작성 시점 4 는 06:50:58 후속 실행 20261209045959_SELF 가 이미 0 으로 갱신). p12_changed.json files 123 중 출처 3파일 0건. ls 수정 시각 vibe-ctx.js 2026-12-08 08:07:16, model-list.js 08:06:06, package.json 13:40:12. baseline.json git d · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-09T06-59-37_20261209042908SELF_claude_orch.log",
+      "sec": 38,
+      "costUsd": 0.5140454,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230539_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796767077176,
+  "autoFp": "e08d80a784",
+  "applyStartMs": 1796767175987,
+  "aiEndMs": 1796767215350,
+  "verifyJudge": {
+    "at": "2026-12-09T07:00:19+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0658",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796767320827,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 gate3_paths.json 읽음: p12_cause_diff 0, diff_keys 4키(claudeModel, modelList, claudeModelSet, planModel) p12_cause false, cause 'P12 밖(...)' 기재"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 0(P12 밖) 일치. 근거 재확인: %TEMP%/p12_gates_r2/p12_changed.json files 123건 중 vibe-ctx.js, model-list.js, package.json 0건. 출처 파일 수정 시각 2026-12-08 08:06:06~13:40:12 < P12 시작 2026-12-08 23:00:09"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-09 06:59:56 실행. node -e gate3_paths.json 요약 → p12_cause_diff 0(반영 전 0 → 반영 뒤 0, 개선안 작성 시점 4 는 06:50:58 후속 실행 20261209045959_SELF 가 이미 0 으로 갱신). p12_changed.json files 123 중 출처 3파일 0건. ls 수정 시각 vibe-ctx.js 2026-12-08 08:07:16, model-list.js 08:06:06, package.json 13:40:12. baseline.json git diff 없음(2026-12-02 12:34)",
+    "note": "gate3_paths.json 이 06:50:58 에 이미 4키를 P12 밖으로 분류함(p12_cause_rule 기재). baseline.json 은 바꿀 내용 없음. 게이트 3 전체 pass 는 false 로 남음(exit 1 x3, rulesDir 와 모델 4키 기준 대비 차이). 이번 안 범위 밖이라 손대지 않음"
+  },
+  "snap": "prop_20261209042908_SELF"
+}

@@ -54,7 +54,7 @@ function pending(k) { return led(k).cand.filter(c => c.status === 'approve'); }
 function promptNote(k, seed) {
   const L = list(k, seed); const ok = L.filter(x => x.installed).map(x => x.name); const miss = L.filter(x => !x.installed).map(x => x.name);
   return [`쓸 수 있는 스킬: ${ok.join(', ') || '없음'} (Skill 도구로 불러 씀)${miss.length ? ` · 설치 안 됨: ${miss.join(', ')}` : ''}`,
-    `같은 지식이 이 역할 작업에서 2번 이상 필요했으면 .claude/skills/role-${k}-<주제>/SKILL.md 로 정리함(머리 name, description, 근거 파일 경로, 이 저장소에서 확인한 사실만). 부족했던 지식은 결과 JSON need_skills 에 적음.`].join('\n');
+    `같은 지식이 이 역할 작업에서 2번 이상 필요했으면 tools/Role/${k}/skills/role-${k}-<주제>/SKILL.md 로 정리함(머리 name, description, 근거 파일 경로, 이 저장소에서 확인한 사실만). .claude/ 는 직접 쓰지 않음. 작업이 끝나면 VM 이 .claude/skills/ 로 복사함. 부족했던 지식은 결과 JSON need_skills 에 적음.`].join('\n');
 }
 function noteUse(k, names, taskId) {
   const l = led(k); let n = 0;

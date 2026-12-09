@@ -452,6 +452,13 @@ export const DemandPlanWaterfall01Grid = ({
       //   항상 켜던 useAggregationRow 대신, 데이터 있을 때만 위 effect 로 footer 를 넣고 뺀다.
       headerRowHeight={headerRowHeight}
       excelFileName='DemandPlanWaterfall01'
+      // 헤더 경계 드래그 폭 자동 개인화 저장 — 키는 ColumnLayoutModal 저장값과 동일(GUBUN 별 PROGRAM_ID·시트).
+      columnWidthAutoSave={{
+        menuId: GUBUN_META[gubun].programId,
+        sheetName: GUBUN_META[gubun].sheetNm,
+        columnType: 'C',
+        divisionId: searchParams.divisionId,
+      }}
     />
   );
 };

@@ -1,0 +1,140 @@
+{
+  "id": "20261208230522_SELF",
+  "at": "2026-12-08T23:05:22+09:00",
+  "ms": 1796738722070,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn ddl 정적 검사 명명 not null fk 방언 금지어",
+  "title": "G4 DDL 정적 검사(명명, NOT NULL·FK, 방언 금지어)",
+  "evidence": "3.9.6 G4 게이트 '명명 검사, NOT NULL·FK 검사'. oracle19c 팩 dbConvert check(pack.json:19) 금지어 목록",
+  "targets": [
+    "tools/Harness/generative/ddl_check.js (신규)",
+    "tools/VibeManager/test/t_gen_db.js"
+  ],
+  "before_after": "없음 → 명명 규칙 위반, PK 없는 테이블, FK 대상 없음, NOT NULL 칸 기본값 없는 시드, oracle 방언에 MSSQL 금지어 건수",
+  "verify": "t_gen_db.js 위반 표본마다 실패 1건, 정상 표본 0건",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T01:58:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T01:59:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 262/267개 파일 통과(PASS 6821, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0158"
+    },
+    {
+      "at": "2026-12-09T01:59:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 02:04:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T02:04:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1.7초) · 1.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 02:04:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209020456_SELF"
+    },
+    {
+      "at": "2026-12-09T02:04:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. t_gen_db.js: ALL PASS 63, DDL 정적 검사 시험 0건, ddl_check.js 없음 → ALL PASS 100(⑪ 37건 추가), 2026-12-09 02:04:18. node --check ddl_check.js, t_gen_db.js 통과. node tools/Harness/generative/ddl_check.js --selftest → ALL PASS 8. 첫 실행 때 ItemNm 표본이 naming 1 + seedNotNull 1(시드 칸 이름 어긋남, 검사기 판단은 맞음)이라  · 변경 7개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/Harness/generative/g5_api.js",
+      "log": ".vibe\\logs\\2026-12-09T01-59-55_20261208230522SELF_claude_orch.log",
+      "sec": 294,
+      "costUsd": 1.6986470000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/Harness/generative/ddl_check.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/scale_diff.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_gen_scale_diff.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T02:11:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6892, FAIL 5), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796749084786,
+  "autoFp": "a73bd0542f",
+  "applyStartMs": 1796749194190,
+  "aiEndMs": 1796749489791,
+  "verifyJudge": {
+    "at": "2026-12-09T02:04:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1.7초) · 1.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0158",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796749495685,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_db.js tools/VibeManager → ALL PASS  PASS 100(종료 코드 0). ⑪ 위반 표본 17건(칸 이름 소문자 WoQty, 칸 이름 31자, 예약어 LEVEL, 같은 칸 이름 2개, 기본 키 없는 표 TMP_LOG, FK 참조 표 ITEM_MST 없음, FK 참조 칸 ITEM.ITEM_CODE 없음, 시드 NOT NULL 칸 ITEM_NM 값 없음, 시드 표 ITEM_X 없음, oracle19c 금지어 DATEADD, CHARINDEX, STRING_SPLIT, GETDATE, ISNULL, IIF, N', NOLOCK 각 1) = 각 '해당 종류 1건, 합계 1건' PASS. 정상 표본 13건(기준 DDL+시드, 주석·문자열 안 금지어, mssql GETDATE, G4 S/M/L/E × oracle19c/mssql, G4 L + 권한·결재 출력 2방언) = '위반 0건' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/ddl_check.js",
+      "tools/VibeManager/test/t_gen_db.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. t_gen_db.js: ALL PASS 63, DDL 정적 검사 시험 0건, ddl_check.js 없음 → ALL PASS 100(⑪ 37건 추가), 2026-12-09 02:04:18. node --check ddl_check.js, t_gen_db.js 통과. node tools/Harness/generative/ddl_check.js --selftest → ALL PASS 8. 첫 실행 때 ItemNm 표본이 naming 1 + seedNotNull 1(시드 칸 이름 어긋남, 검사기 판단은 맞음)이라 표본을 WoQty 로 바꾸고 다시 실행함. G4 L + g4_auth 출력 합본이 처음 fkTarget 1건(ALTER TABLE WORK_ORDER ADD (APPR_DOC_ID ...) 칸 추가 문을 읽지 못함)이라 칸 추가 문 해석을 넣고 0건 확인함. 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트)",
+    "note": "ddl_check.js = 명명(대문자·숫자·밑줄, 길이 oracle19c 30/mssql 128, g4_db.js RESERVED 예약어, 같은 칸 이름), 기본 키 없는 표, FK 대상(참조 표·참조 칸 없음, ALTER TABLE ADD 대상 표 없음), 시드 NOT NULL(값 없고 DEFAULT·IDENTITY 없음, 시드 표 없음), oracle19c MSSQL 금지어(pack.json dbConvert.check 괄호 목록 8개, 주석·문자열 제외, N' 접두어) 건수. 방언 = --db > SQL 머리 주석 '방언'. 종료 코드 0/1/2. g4_db.js 의 DIALECTS, RESERVED 를 require 로 씀(g4_db.js 수정 없음). 설치 폴더, CHANGELOG.md 건드리지 않음. 같은 묶음 g5_api.js, scale_diff.js, t_gen_flow.js, t_gen_scale_diff.js 는 읽지도 고치지도 않음. g4_db.js run() 게이트에 ddl_check 를 연결하는 일은 이 안의 대상(targets) 밖이라 하지 않음",
+    "followups": [
+      {
+        "title": "g4_db.js, g4_auth.js 출력 뒤 ddl_check.js 를 자동 실행해 db_design.json checks 에 정적 검사 건수 기록",
+        "evidence": "ddl_check.js 는 단독 명령행 도구라 G4 단계에서 자동으로 돌지 않음. g4_db.js run() 은 모델 기준 check() 만 함(g4_db.js:221-255)",
+        "targets": [
+          "tools/Harness/generative/g4_db.js",
+          "tools/Harness/generative/g4_auth.js",
+          "tools/VibeManager/test/t_gen_db.js"
+        ],
+        "before_after": "db_design.json checks = naming, notNull, fk → 이 3개에 ddlStatic(5종 건수) 추가, 0건이 아니면 gate false",
+        "verify": "node tools/VibeManager/test/t_gen_db.js · 지금 값 ALL PASS 100. 기대값 = 생성 출력 ddlStatic 합계 0, 위반 주입 표본에서 gate false",
+        "rollback": "g4_db.js, g4_auth.js 의 ddl_check 호출 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230522_SELF",
+  "earlyClosed": "2026-12-09T02:04:55+09:00"
+}

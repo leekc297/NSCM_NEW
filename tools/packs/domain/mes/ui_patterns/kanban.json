@@ -1,0 +1,63 @@
+{
+  "key": "kanban",
+  "label": "칸반(작업 지시)",
+  "row_status": "초안",
+  "screens": [
+    "MON_KANBAN"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "board",
+      "kind": "card",
+      "role": "상태 열(WO_STATUS 대기, 확정, 진행, 보류, 완료)별 지시 카드"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLANT_CD",
+      "label": "공장",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "WC_CD",
+      "label": "작업장",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "L"
+    },
+    {
+      "id": "FROM_TO_DT",
+      "label": "기간",
+      "type": "date",
+      "required": "N",
+      "min_grade": "L"
+    }
+  ],
+  "grid": {
+    "source": "WORK_ORDER",
+    "row_select": "카드 단일",
+    "edit": "카드 끌기 = rules/state_transitions.csv WO_STATUS 전이만 허용"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "L"
+    },
+    {
+      "id": "move",
+      "label": "상태 바꾸기(카드 끌기)",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "mes_kanban",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

@@ -136,6 +136,27 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
 
   // ── store ──
   const sc = useShipmentPlanMobilityItStore(s => s.searchCondition);
+  // F6 조회조건 저장 제외 — Plan Date 는 AS-IS ConditionNotUseList.Add(cboPlanDate) 로 저장 대상이 아니다.
+  //   공용 personalizeCondition 이 빈 값을 저장에서 거르므로 planDate 를 blank 로 넘겨 제외한다(진입 시
+  //   cascade 가 최신 PlanDate 를 재선택). [[ssp0021-plandate-restore-stale-breaks-default]]
+  // 하단 detail-bar(AS-IS usrLayoutControl3: clbResultType·txtRequestor·txtModel2·drpPeriod2/3·txtLotID)는
+  //   조건패널 밖이라 저장 제외. planDate 는 ConditionNotUseList.Add(cboPlanDate).
+  const conditionSaveParam = useMemo(
+    () => ({
+      ...sc,
+      planDate: '',
+      resultTypes: [],
+      requestorId: '',
+      requestorName: '',
+      model: '',
+      period2From: '',
+      period2To: '',
+      period3From: '',
+      period3To: '',
+      lotId: '',
+    }),
+    [sc]
+  );
   const set = useShipmentPlanMobilityItStore(s => s.setSearchCondition);
   const filters = useShipmentPlanMobilityItStore(s => s.filters);
   const mainSheet = useShipmentPlanMobilityItStore(s => s.mainSheet);
@@ -1808,7 +1829,7 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
         excelFileName='ShipmentPlanMobilityIt'
         useHotkey={true}
         hotkeyConfig={hotkeyConfig}
-        searchParam={sc}
+        searchParam={conditionSaveParam}
         customButtons={customButtons}
         // Sum(chkSum, SUM 컬럼 토글)을 그리드 건수 오른쪽(afterCount)으로 배치(사용자 지시 2026-11-18, SCP0013 동형).
         afterCount={

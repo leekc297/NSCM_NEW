@@ -484,6 +484,12 @@ export const Capa = ({ tabId, title }: PageProps<MENU_ID>) => {
         </div>
       </SubTitle>
       <CapaGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME,
+          columnType: TITLESET_COLUMN_TYPE,
+          divisionId: searchParams.divisionId,
+        }}
         gridRef={gridRef}
         gridFilterRef={gridFilterRef}
         editTrackerRef={editTrackerRef}

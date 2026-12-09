@@ -173,8 +173,9 @@ module.exports = { H, constants, store, index };
 // As-is SplitContainer 트리 → PanelGroup 중첩 JSX (들여쓰기 6칸부터)
 function renderLayout(c, G) {
   const byName = Object.fromEntries(G.map(g => [g.name, g]));
-  const gridJsx = (g, ind) => `${ind}<${g.comp} gridRef={${g.ref}} gridFilterRef={${g.fref}} data={${g.dataVar}?.o_rc ?? []} staticColumns={${c.mainSheets.length > 1 ? `staticColumns[${g.sheetExpr}] ?? []` : 'staticColumns'}} />`;
-  const sub = (g, ind) => g.idx === 0 ? '' : `${ind}<SubTitle menuId={MENU_ID} grid={${g.ref}} gridFilter={${g.fref}} dataCount={${g.dataVar}?.o_rc?.length ?? 0} title='${g.sheets[0].name}' useHotkey={false} />\n`;
+  const ag = isAg(c); // ag-grid 틀 = gridFilterRef 없음, SubTitle 에 grid 를 넘기지 않음(공용 SubTitle 은 wijmo 기준)
+  const gridJsx = (g, ind) => `${ind}<${g.comp} gridRef={${g.ref}}${ag ? '' : ` gridFilterRef={${g.fref}}`} data={${g.dataVar}?.o_rc ?? []} staticColumns={${c.mainSheets.length > 1 ? `staticColumns[${g.sheetExpr}] ?? []` : 'staticColumns'}} />`;
+  const sub = (g, ind) => g.idx === 0 ? '' : `${ind}<SubTitle menuId={MENU_ID}${ag ? '' : ` grid={${g.ref}} gridFilter={${g.fref}}`} dataCount={${g.dataVar}?.o_rc?.length ?? 0} title='${g.sheets[0].name}' useHotkey={false} />\n`;
   const node = (n, ind) => {
     if (n.kind === 'grid') { const g = byName[n.plan.name]; return sub(g, ind) + gridJsx(g, ind); }
     if (n.kind === 'group') return `${ind}{/* As-is ${n.name} (${n.orientation === 'vertical' ? '상/하' : '좌/우'} 분할, SplitterDistance 기준 ${n.panels.map(p => p.size + '%').join('/')}) */}
@@ -205,14 +206,15 @@ function page(c) {
   const handlerFor = b => pageHandlers.find(h => h.e.target.replace(/^this\./, '') === b.c.name && /Click/.test(h.e.event));
   const G = c.gridPlan.map((g, i) => ({ ...g, idx: i, comp: `${c.Page}Grid${g.suffix}`, ref: `grid${g.suffix || ''}Ref`, fref: `gridFilter${g.suffix || ''}Ref`, sheetExpr: g.sheets.length > 1 ? `activeSheet${g.suffix}` : `SHEETS.${g.sheets[0].key}`, dataVar: `data${g.suffix || ''}` }));
   const cols = g => multiSheet ? `staticColumns[${g.sheetExpr}] ?? []` : 'staticColumns';
+  const ag = isAg(c);
   return `${H(c)}
-import { type FlexGrid } from '@mescius/wijmo.grid';
-import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
+${ag ? `import type { GridApi } from 'ag-grid-community';` : `import { type FlexGrid } from '@mescius/wijmo.grid';
+import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';`}
 import { useEffect, useRef } from 'react';
 
 import type { HotkeyConfig, PageProps } from '@foundation/models';
 import { MainTitle, SubTitle } from '@shared/components';
-import { ${hasSave ? 'useProcMutation, useSaveWithValidation, ' : ''}useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';${(cb.InsertButton || cb.DeleteButton) ? "\nimport { GridAction } from '@foundation/utils';" : ''}${multiGrid ? `\nimport { Panel, PanelGroup, PanelSeparator } from '@shared/panel';` : ''}
+import { ${hasSave ? 'useProcMutation, useSaveWithValidation, ' : ''}useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';${(cb.InsertButton || cb.DeleteButton) && !ag ? "\nimport { GridAction } from '@foundation/utils';" : ''}${multiGrid ? `\nimport { Panel, PanelGroup, PanelSeparator } from '@shared/panel';` : ''}
 
 import { ${c.Page}Form } from './components/${c.Page}Form';
 ${G.map(g => `import { ${g.comp} } from './components/${g.comp}';`).join('\n')}${(c.popupClasses || []).map(cls => `\nimport { ${modalName(cls, c.ID)} } from './components/modals/${modalName(cls, c.ID)}';`).join('')}
@@ -222,7 +224,7 @@ import { use${c.Page}Store } from './use${c.Page}Store';
 
 export const ${c.Page} = ({ tabId, title }: PageProps<MENU_ID>) => {${custom.length ? `
   const { t } = useTranslation();` : ''}
-${G.map(g => `  const ${g.ref} = useRef<FlexGrid<ResponseData<MENU_ID, SHEETS.${g.sheets[0].key}, RESPONSE_SET.MAIN>>>();
+${G.map(g => ag ? `  const ${g.ref} = useRef<GridApi<ResponseData<MENU_ID, SHEETS.${g.sheets[0].key}, RESPONSE_SET.MAIN>>>(); // ag-grid GridApi(열 필터 내장, FlexGridFilter 없음)` : `  const ${g.ref} = useRef<FlexGrid<ResponseData<MENU_ID, SHEETS.${g.sheets[0].key}, RESPONSE_SET.MAIN>>>();
   const ${g.fref} = useRef<FlexGridFilter>();`).join('\n')}
 
   const filters = use${c.Page}Store(state => state.filters);
@@ -273,13 +275,13 @@ ${cb.InsertButton ? `  // AS-IS InsertButton ${cbWhere(cb.InsertButton)} → 행
   const handleInsertRow = () => {
     // TODO(이식): As-is InsertButton/InsertRow 본문 — 기본값·잠금 컬럼(LockColumn)·cellType 은 그리드 컬럼 메타(_inputEditType/_ctrlType)로
     if (!${G[0].ref}.current) return;
-    GridAction.addRow(${G[0].ref}.current, { /* TODO(이식): As-is InsertRow 기본값 (예: DIVISION_ID: divisionId, VALID_YN: 'Y') */ }, 'above');
+    ${ag ? `${G[0].ref}.current.applyTransaction({ add: [{ CRUD_TYPE: 'C' /* TODO(이식): As-is InsertRow 기본값 (예: DIVISION_ID: divisionId, VALID_YN: 'Y') */ } as never], addIndex: 0 });` : `GridAction.addRow(${G[0].ref}.current, { /* TODO(이식): As-is InsertRow 기본값 (예: DIVISION_ID: divisionId, VALID_YN: 'Y') */ }, 'above');`}
   };
 ` : ''}${cb.DeleteButton ? `  // AS-IS DeleteButton ${cbWhere(cb.DeleteButton)} → 선택 행 삭제
   const handleDeleteRow = () => {
     // TODO(이식): As-is DeleteButton 본문 (삭제 가능 조건·확인 메시지 MSG 코드)
     if (!${G[0].ref}.current) return;
-    GridAction.removeRow(${G[0].ref}.current);
+    ${ag ? `${G[0].ref}.current.applyTransaction({ remove: ${G[0].ref}.current.getSelectedRows() });` : `GridAction.removeRow(${G[0].ref}.current);`}
   };
 ` : ''}${!hasSave && cb.SaveButton ? `  // AS-IS SaveButton ${cbWhere(cb.SaveButton)} — 저장 SP 가 Fact Pack 에 없음(그리드 외 저장/파일 등) → TODO(이식)
   const handleSave = () => {
@@ -315,11 +317,12 @@ ${custom.map(b => `    { label: t('${b.lbl || 'LBL?????'}', '_${b.label}'), acti
         openSearchArea={isOpenSearchArea}
         toggleOpenSearchArea={setOpenSearchArea}
       />
-      <${c.Page}Form />
+      <${c.Page}Form />${ag ? `
+      {/* TODO(공용): SubTitle grid, gridFilter prop 은 wijmo FlexGrid 기준이라 ag-grid GridApi(${G[0].ref}) 를 넘기지 않음. 엑셀 내보내기는 ${G[0].ref}.current?.exportDataAsExcel() 로 연결 */}` : ''}
       <SubTitle
-        menuId={MENU_ID}
+        menuId={MENU_ID}${ag ? '' : `
         grid={${G[0].ref}}
-        gridFilter={${G[0].fref}}
+        gridFilter={${G[0].fref}}`}
         dataCount={${G[0].dataVar}?.o_rc?.length ?? 0}
         excelFileName='${c.asisName}'
         hotkeyConfig={hotkeyConfig}
@@ -463,7 +466,83 @@ ${c.fields.map(field).join('\n')}
 }
 module.exports.page = page; module.exports.form = form;
 
+// 2026-12-08 VMO 20261205194526_SELF: 생성 팩 그리드(gen.js genPack.grid ← tobe_stack.json grid) = ag-grid-enterprise 면 ag-grid 틀. 그 밖(NSCM wijmo-flexgrid) = 종전 틀 그대로
+const isAg = c => !!(c.genPack && c.genPack.grid === 'ag-grid-enterprise');
+// ag-grid 컬럼 정의 변환(메타 RawFlexGridColumnConfig → ColDef). 공용 그리드(@shared) 가 wijmo 기준이라 화면 파일 안에 둠. TODO(공용): ag-grid 공용 DataGrid 를 만들면 그쪽으로 옮김
+const agColDefsSrc = () => `const toColDefs = <T,>(cols: RawFlexGridColumnConfig[]): ColDef<T>[] =>
+  cols.filter(col => col.display !== false).map(col => ({ field: col.colNm as ColDef<T>['field'], headerName: col.colLblNm ?? col.colNm, hide: col.visible === false }));`;
+function gridTplAg(c, g) {
+  const hard = g.sheets.filter(s => /하드코딩/.test(s.rule));
+  const comp = `${c.Page}Grid${g.suffix}`;
+  const ev = g.events;
+  const multi = g.sheets.length > 1;
+  const Row = `ResponseData<MENU_ID, SHEETS.${g.sheets[0].key}>`;
+  const clickEv = ev.filter(h => /dblClick|click/.test(h.r.tobe_pattern));
+  return `${H(c, `// As-is 스프레드 ${g.name} ← 시트 ${g.sheets.map(s => `'${s.name}'`).join(' / ')}${multi ? ' (activeSheet' + g.suffix + ' 전환)' : ''}
+// 생성 팩 그리드 ag-grid-enterprise(${(c.genPack && c.genPack.src) || 'tobe_stack.json'}). Enterprise 모듈 등록(ModuleRegistry.registerModules([AllEnterpriseModule]))과 라이선스 키는 앱 진입점에서 1회 — TODO(공용)`)}
+import type { ColDef, GridApi${clickEv.length ? ', CellClickedEvent, CellDoubleClickedEvent' : ''} } from 'ag-grid-community';
+import { AgGridReact } from 'ag-grid-react';
+import { useMemo, type MutableRefObject } from 'react';
+
+import type { RawFlexGridColumnConfig } from '@foundation/models';
+
+import type { MENU_ID, SHEETS } from '../${c.kebab}.constants';${multi ? `\nimport { use${c.Page}Store } from '../use${c.Page}Store';` : ''}
+
+import styles from './${comp}.module.scss';
+${hard.map(s => `
+// AS-IS 시트 '${s.name}' — ${s.rule}. grid_effective.csv 근거 (division 축: ${c.divisionCols.join(', ') || '없음'})
+//   메타(SCM_MST_SHEET_COLUMNS) 미등록 시트이므로 하드코딩 허용. 등록 후에는 staticColumns 로 전환하고 이 배열을 지울 것.
+const HARD_COLUMNS_${s.key}: RawFlexGridColumnConfig[] = [
+${s.rows.map(r => `  { colNm: '${r.column}', colLblNm: '${(r.label || r.column).replace(/'/g, "\\'")}', visible: true, display: true, defaultFlag: true }, // ${r.source}${c.divisionCols.filter(d => r[d] && r[d] !== '코드추가' && r[d] !== '코드추가?').map(d => ` ${d}:${r[d]}`).join('')}`).join('\n')}
+];`).join('\n')}
+
+${agColDefsSrc()}
+
+interface ${comp}Props {
+  gridRef: MutableRefObject<GridApi<${Row}> | undefined>;
+  data: ${Row}[];
+  staticColumns: RawFlexGridColumnConfig[];
+}
+
+export const ${comp} = ({ gridRef, data, staticColumns }: ${comp}Props) => {${multi ? `
+  const activeSheet = use${c.Page}Store(state => state.activeSheet${g.suffix});
+  const setActiveSheet = use${c.Page}Store(state => state.setActiveSheet${g.suffix});
+  // TODO(이식): 시트 ${g.sheets.map(s => s.name).join(' / ')} 전환 UI — TabWrapper 또는 SubTitle 탭 (DMF0045 activeSheet 선례)
+  void activeSheet; void setActiveSheet;` : ''}
+  const columnDefs = useMemo(() => toColDefs<${Row}>(${hard.length && hard[0] === g.sheets[0] ? `staticColumns.length ? staticColumns : HARD_COLUMNS_${hard[0].key}` : 'staticColumns'}), [staticColumns]);${hard.length && hard[0] === g.sheets[0] ? ' // 메타 등록 전까지 하드코딩 컬럼(As-is DefColumns) 폴백' : ''}
+${ev.filter(h => !/dblClick|click/.test(h.r.tobe_pattern)).length ? `
+  // AS-IS 그리드 이벤트(이식 TODO — AgGridReact 이벤트 prop(onCellValueChanged, onSelectionChanged 등)으로 배선):
+${ev.filter(h => !/dblClick|click/.test(h.r.tobe_pattern)).map(h => `  //   ${h.e.target.replace(/^this\./, '')}.${h.e.event} → ${h.e.handler} (${h.e.file.split('\\').pop()}:${h.e.line})${h.calls.length ? ' 호출: ' + h.calls.join(', ') : ''} — ${h.r.tobe_pattern}`).join('\n')}` : ''}
+${clickEv.map(h => `
+  // AS-IS ${h.e.target}.${h.e.event} → ${h.e.handler} (${h.e.file.split('\\').pop()}:${h.e.line})${h.calls.length ? `\n  //   호출 엔드포인트: ${h.calls.join(', ')}` : ''}
+  //   To-Be 패턴: ${h.r.tobe_pattern}
+  const ${h.name} = (e: ${/dblClick/.test(h.r.tobe_pattern) ? 'CellDoubleClickedEvent' : 'CellClickedEvent'}<${Row}>) => {
+    const dataItem = e.data;
+    if (!dataItem) return;
+    const binding = e.colDef.field;
+    void binding;
+    // TODO(이식): As-is ${h.e.handler} 로직
+  };`).join('\n')}
+
+  return (
+    <div className={styles.grid}>
+      <AgGridReact<${Row}>
+        rowData={data}
+        columnDefs={columnDefs}
+        defaultColDef={{ sortable: true, filter: true, resizable: true }}
+        onGridReady={e => {
+          gridRef.current = e.api;
+        }}${clickEv.filter(h => /dblClick/.test(h.r.tobe_pattern)).slice(0, 1).map(h => `\n        onCellDoubleClicked={${h.name}}`).join('')}${clickEv.filter(h => /^DataGrid click/.test(h.r.tobe_pattern)).slice(0, 1).map(h => `\n        onCellClicked={${h.name}}`).join('')}
+      />
+    </div>
+  );
+};
+`;
+}
+const agGridScss = comp => `// ${comp} — 인라인 style 금지(룰 03) → SCSS Module. ag-grid 는 부모 높이가 있어야 행을 그림\n.grid {\n  height: 100%;\n  min-height: 300px;\n  width: 100%;\n}\n`;
+
 function gridTpl(c, g) {
+  if (isAg(c)) return gridTplAg(c, g);
   const hard = g.sheets.filter(s => /하드코딩/.test(s.rule));
   const comp = `${c.Page}Grid${g.suffix}`;
   const ev = g.events;
@@ -540,20 +619,23 @@ function modalTpl(c, cls) {
   const popupSheet = c.popupSheets.find(s => new RegExp(cls.replace(/^[A-Z0-9]+_/, '').replace(/Popup|PopUp/i, '').slice(0, 5), 'i').test(s.name)) || c.popupSheets[0];
   const grids = ctl.filter(x => /FpSpread|Spread|SheetView/.test(x.type)); const buttons = ctl.filter(x => /Button/.test(x.type) && !/Close|Cancel|Exit/i.test(x.name)); const inputs = ctl.filter(x => /TextBox|TextEdit|Combo|CheckedList|CheckBox|DateRange|MultiLine/.test(x.type));
   const file = ctl[0] ? ctl[0].file.split('\\').pop() : cls + '.cs';
+  const ag = isAg(c);
   return `${H(c, `// As-is 팝업 ${cls} (${file}) → 화면 종속 모달. 공통 lookup(features/master/src/components *Modal)으로 대체 가능하면 매핑표 §POPUP 에 명시하고 이 파일을 삭제`)}
-import type { FlexGrid } from '@mescius/wijmo.grid';
+${ag ? `import type { ColDef, GridApi } from 'ag-grid-community';
+import { AgGridReact } from 'ag-grid-react';
+import { useEffect, useMemo, useRef, useState } from 'react';` : `import type { FlexGrid } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';`}
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
-import { CustomDialog, DataGrid${inputs.length ? ', SearchArea' : ''} } from '@shared/components';
+import { CustomDialog${ag ? '' : ', DataGrid'}${inputs.length ? ', SearchArea' : ''} } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 import { Button${inputs.length ? ', FormItem, InputField' : ''} } from '@shared/lges';${inputs.length ? `\nimport { Grid } from '@shared/mui';` : ''}
 
 import { MENU_ID, SHEETS } from '../../${c.kebab}.constants';
 
 import styles from './${name}.module.scss';
-
+${ag ? `\n${agColDefsSrc()}\n` : ''}
 interface ${name}Props {
   open: boolean;
   modalClose: () => void;
@@ -570,8 +652,9 @@ interface ${name}Props {
 // AS-IS SP ${eps.length}: ${[...new Set(eps)].join(', ') || '(없음)'} — 등록 3-키는 register.json / <ID>_registration.sql 참조
 export const ${name} = ({ open, modalClose, onSelect, preSearchParams, staticColumns = [] }: ${name}Props) => {
   const { t } = useTranslation();
-  const gridRef = useRef<FlexGrid>(undefined);
-  const gridFilterRef = useRef<FlexGridFilter | undefined>(undefined);
+${ag ? `  const gridRef = useRef<GridApi<Record<string, unknown>> | undefined>(undefined);
+  const columnDefs = useMemo(() => toColDefs<Record<string, unknown>>(staticColumns), [staticColumns]);` : `  const gridRef = useRef<FlexGrid>(undefined);
+  const gridFilterRef = useRef<FlexGridFilter | undefined>(undefined);`}
   const [filters, setFilters] = useState<Record<string, string> | undefined>(undefined);
 ${inputs.map(x => `  const [${x.name.replace(/^(txt|cbo|clb|chk|drp|usr)/, '').replace(/^./, ch => ch.toLowerCase())}, set${x.name.replace(/^(txt|cbo|clb|chk|drp|usr)/, '').replace(/^./, ch => ch.toUpperCase())}] = useState(''); // AS-IS ${x.name} (${x.type.split('.').pop()})`).join('\n')}
 
@@ -629,13 +712,23 @@ ${inputs.map(x => { const k = x.name.replace(/^(txt|cbo|clb|chk|drp|usr)/, ''); 
                 </Grid>`; }).join('\n')}
               </>
             }
-          />` : ''}
+          />` : ''}${ag ? `
+          <div className={styles.grid}>
+            <AgGridReact<Record<string, unknown>>
+              rowData={(data?.o_rc ?? []) as Record<string, unknown>[]}
+              columnDefs={columnDefs}
+              rowSelection='multiple'
+              onGridReady={e => {
+                gridRef.current = e.api;
+              }}
+            />
+          </div>` : `
           <DataGrid
             gridRef={gridRef}
             gridFilterRef={gridFilterRef}
             itemsSource={data?.o_rc ?? []}
             staticColumns={staticColumns}
-          />
+          />`}
           <div className={styles.actions}>${buttons.map(x => `
             {/* AS-IS ${x.name} */}`).join('')}
             <Button appearance='contained' priority='primary' buttonLabel={t('LBL00013', '_Confirm')} onClick={handleSubmit} />
@@ -802,8 +895,8 @@ function render(c) {
   f[`${c.Page}.tsx`] = page(c);
   f['index.ts'] = index(c);
   f[`components/${c.Page}Form.tsx`] = form(c);
-  for (const g of c.gridPlan) f[`components/${c.Page}Grid${g.suffix}.tsx`] = gridTpl(c, g);
-  for (const cls of c.popupClasses || []) { f[`components/modals/${modalName(cls, c.ID)}.tsx`] = modalTpl(c, cls); f[`components/modals/${modalName(cls, c.ID)}.module.scss`] = `// ${modalName(cls, c.ID)} — 인라인 style 금지(룰 03) → SCSS Module\n.actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 8px;\n}\n`; }
+  for (const g of c.gridPlan) { f[`components/${c.Page}Grid${g.suffix}.tsx`] = gridTpl(c, g); if (isAg(c)) f[`components/${c.Page}Grid${g.suffix}.module.scss`] = agGridScss(`${c.Page}Grid${g.suffix}`); }
+  for (const cls of c.popupClasses || []) { f[`components/modals/${modalName(cls, c.ID)}.tsx`] = modalTpl(c, cls); f[`components/modals/${modalName(cls, c.ID)}.module.scss`] = `// ${modalName(cls, c.ID)} — 인라인 style 금지(룰 03) → SCSS Module\n.actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 8px;\n}\n${isAg(c) ? '.grid {\n  height: 400px;\n  width: 100%;\n}\n' : ''}`; }
   f['__asis-mapping__.md'] = mapping(c);
   const t = tests(c); if (t) f[`__tests__/${c.Page}.asis.spec.ts`] = t;
   if (c.validations.length) f[`hooks/use${c.Page}Validation.ts`] = validationHook(c);

@@ -1,0 +1,34 @@
+{
+  "id": "20261209072307_SELF",
+  "at": "2026-12-09T07:23:07+09:00",
+  "ms": 1796768587068,
+  "source": "self",
+  "status": "pending",
+  "sig": "tn 탐지기가 main 에서 닿지 않는 쓰기와 명시 옵션 안의 쓰기를 결함으로 세는 오판 수정",
+  "title": "T6 탐지기가 main 에서 닿지 않는 쓰기와 명시 옵션 안의 쓰기를 결함으로 세는 오판 수정",
+  "evidence": "T6 입력 e2e_reuse.py, engine_gate.py 2건이 오판. toolhealth_scan.py:225 wl=write_line(nodes) 가 파일 전체 쓰기 줄을 보고 306에서 그대로 돌려줌. e2e_reuse.py main 622-640 은 list_tests·global_items·decide 만 부르고 쓰기 243(filter_report)·366/374(prepare)·390(save_base)은 main 밖 함수에서만 부름. engine_gate.py 쓰기는 376 if '--mark' in sys.argv, 379 if '--check' in sys.argv 안 함수에서만 일어나고 그 밖은 390 return 2. 탐지기 295줄 예외는 if-else 형태만 봄. 열린 안 20261201061750_SELF 와 대상 파일은 같고 원인은 다름.",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "반영 전: 쓰기 줄이 파일 어디든 있으면 T6. 반영 뒤: 실행 블록(__main__ → main)에서 부르는 함수 묶음 안 쓰기만 셈. 쓰기가 '--옵션' in sys.argv 조건 가지 안에만 있고, 그 가지를 지나면 return 이나 사용법 종료로 끝나면 결함 아님.",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py --selftest 에 표본 2개 추가(main 밖 함수에만 쓰기 = 안 나옴, '--mark' 가지 안에만 쓰기 + 끝 return 2 = 안 나옴). 기존 T6 표본 판정 그대로이고 ALL PASS. 실행 결과 T6 묶음: 반영 전 88(scanAt 2026-12-09 07:02:56) 중 e2e_reuse.py, engine_gate.py 키 2개 → 반영 뒤 이 2개 키 없어짐. 다른 키 변화는 반영 전 미측정.",
+  "rollback": ".bak_<yyyymmdd>_orch 백업으로 되돌림. 20261201061750_SELF 반영분과 겹치면 이 안이 고친 줄만 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/e2e_reuse.py|argv",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-09 07:26:38",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801952798086,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

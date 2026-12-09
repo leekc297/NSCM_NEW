@@ -1,0 +1,184 @@
+{
+  "domainpack_version": "v1",
+  "written_at": "2026-12-08",
+  "proposal": "20261208230456_SELF",
+  "source": {
+    "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.5절(도메인 팩 구성 8종 269~281줄), 3.9.3절(생성 입력 240~250줄), 3.9.4절(규모 등급 252~267줄), 3.11.7-4(업무 유형별 필요 기능 402~412줄, 도메인 팩이 가짐)",
+    "contract": "tools/packs/contract_v1.json contracts domainPack(축 domain)",
+    "catalog": "tools/catalog/business_needs.json(업무별 필요 기능 초안), tools/catalog/components.json(컴포넌트 기능표), tools/catalog/scale_profiles.json(등급 S, M, L, E)"
+  },
+  "status": "draft",
+  "statusNote": "파일 양식 정의만 있음. 첫 도메인 팩(결정 D15 권장안 MES, SCM)은 P12 에서 만듦. 기준값은 결정 D16(등급), D27(필요 기능) 확정 전 초안",
+  "layout": {
+    "root": "tools/packs/domain/<팩 이름>/",
+    "pack_json": "pack.json axis = domain. provides 에 domainPack 함수 이름(modules, entities, processes, uiPatterns, industry, glossary, seed, rules, needs, bundles)",
+    "name_rule": "팩 이름 = domain-<업무 분야 키>(예: domain-mes, domain-scm). 업무 분야 키 = tools/catalog/business_needs.json businesses[].key"
+  },
+  "encoding": "CSV = UTF-8 BOM, 쉼표 구분, 첫 줄 = 열 이름. JSON = UTF-8. md = UTF-8",
+  "grades": {
+    "keys": ["S", "M", "L", "E"],
+    "source": "tools/catalog/scale_profiles.json grades",
+    "include_values": ["필수", "선택", "제외"],
+    "include_meaning": {
+      "필수": "그 등급 생성 때 넣음. 범위 원장 게이트(G2 도메인 팩 필수 화면 누락 0)가 검사함",
+      "선택": "모듈 선택 화면에 체크 상자로 보임. 기본 체크 안 함",
+      "제외": "그 등급에서 보이지 않음"
+    },
+    "min_grade_rule": "min_grade 열은 이 등급부터 포함함. 값 S, M, L, E 중 하나. S < M < L < E 순서",
+    "override_rule": "tools/catalog/scale_profiles.json overrideRule 을 따름. 항목별로 다른 등급 값을 쓸 수 있음"
+  },
+  "row_status": {
+    "column": "row_status",
+    "values": ["초안", "확정"],
+    "meaning": {
+      "초안": "AI 또는 팩 만들기 BATCH JOB 이 만든 행. 생성 기준으로 쓰기 전 사람 확정 필요",
+      "확정": "사람이 확정한 행. 생성 기준으로 씀"
+    },
+    "gen_use": ["확정"]
+  },
+  "common_columns": [
+    { "name": "row_status", "required": true, "values": ["초안", "확정"], "desc": "행 상태" },
+    { "name": "note", "required": false, "desc": "비고. 참고 저장소 개념을 썼으면 참고한 개념 이름만 적음(문구 복사 금지, 플랜 585줄)" }
+  ],
+  "files": {
+    "modules.csv": {
+      "label": "모듈",
+      "plan_row": "3.9.5 modules.csv 모듈, 화면 목록, 규모 등급별 포함 여부",
+      "key": ["module_id", "screen_key"],
+      "columns": [
+        { "name": "module_id", "required": true, "desc": "모듈 키. 영문 대문자와 숫자(예: WO, PRD, QC)" },
+        { "name": "module_name", "required": true, "desc": "모듈 이름(화면 라벨)" },
+        { "name": "screen_key", "required": true, "desc": "모듈 안 화면 키. 생성 때 화면ID 로 바뀜" },
+        { "name": "screen_name", "required": true, "desc": "화면 이름" },
+        { "name": "pattern", "required": true, "valuesRef": "ui_patterns/ 파일 이름의 패턴 키", "desc": "화면 패턴 키" },
+        { "name": "entities", "required": false, "desc": "다루는 엔터티 키 목록(세미콜론 구분). entities.csv entity_id" },
+        { "name": "process_step", "required": false, "desc": "processes.md 단계 번호" },
+        { "name": "include_S", "required": true, "values": ["필수", "선택", "제외"], "grade": "S", "desc": "S 등급 포함 여부" },
+        { "name": "include_M", "required": true, "values": ["필수", "선택", "제외"], "grade": "M", "desc": "M 등급 포함 여부" },
+        { "name": "include_L", "required": true, "values": ["필수", "선택", "제외"], "grade": "L", "desc": "L 등급 포함 여부" },
+        { "name": "include_E", "required": true, "values": ["필수", "선택", "제외"], "grade": "E", "desc": "E 등급 포함 여부" }
+      ]
+    },
+    "entities.csv": {
+      "label": "엔터티",
+      "plan_row": "3.9.5 entities.csv 개념 엔터티와 관계, 필수 속성, 등급별 추가 속성",
+      "key": ["entity_id", "attr_id"],
+      "row_kinds": "attr_id 가 빈 행 = 엔터티 정의 행. 값 있는 행 = 속성 행. rel_* 열은 엔터티 정의 행에만 씀",
+      "columns": [
+        { "name": "entity_id", "required": true, "desc": "엔터티 키(영문 대문자, 밑줄)" },
+        { "name": "entity_name", "required": true, "desc": "엔터티 이름" },
+        { "name": "attr_id", "required": false, "desc": "속성 키. glossary.csv abbr 조합" },
+        { "name": "attr_name", "required": false, "desc": "속성 이름" },
+        { "name": "attr_type", "required": false, "values": ["code", "text", "number", "qty", "amount", "date", "datetime", "flag", "ref"], "desc": "개념 자료형. DB 자료형은 TO-BE DB 팩이 정함" },
+        { "name": "attr_required", "required": false, "values": ["Y", "N"], "desc": "필수 속성 여부. 생성 때 NOT NULL" },
+        { "name": "min_grade", "required": true, "values": ["S", "M", "L", "E"], "grade": "min", "desc": "이 등급부터 포함. 엔터티 행이면 엔터티 전체, 속성 행이면 그 속성" },
+        { "name": "rel_target", "required": false, "desc": "관계 대상 entity_id" },
+        { "name": "rel_kind", "required": false, "values": ["1:1", "1:N", "N:1", "N:M"], "desc": "관계 종류" },
+        { "name": "status_rule", "required": false, "desc": "상태 칸이면 rules/ 상태 전이 파일 이름" }
+      ]
+    },
+    "processes.md": {
+      "label": "표준 업무 흐름",
+      "plan_row": "3.9.5 processes.md 표준 업무 흐름(예: MES 지시 → 실적 → 검사 → 입고)",
+      "format": "흐름마다 '## <흐름 키> <흐름 이름>' 절. 절 안 표 열 = 단계 번호, 단계 이름, 모듈 module_id, 입력 엔터티, 출력 엔터티, 상태 변화, min_grade",
+      "required_columns": ["단계 번호", "단계 이름", "module_id", "min_grade"]
+    },
+    "ui_patterns/": {
+      "label": "화면 패턴",
+      "plan_row": "3.9.5 ui_patterns/ 업무 유형별 화면 패턴(조회, 마스터-디테일, 실적 입력, 터치 입력, 모니터링, 대시보드, 칸반, 캘린더)",
+      "file": "<패턴 키>.json 1개 = 패턴 1개",
+      "pattern_keys": ["query_grid", "master_detail", "plan_edit", "result_input", "field_input", "monitoring", "dashboard", "kanban", "calendar", "gantt", "print"],
+      "pattern_keys_source": "query_grid, master_detail, plan_edit, gantt, dashboard, field_input, print = tools/catalog/business_needs.json screen_patterns 키. result_input, monitoring, kanban, calendar = 플랜 3.9.5 목록에서 추가",
+      "columns": [
+        { "name": "key", "required": true, "desc": "패턴 키. 파일 이름과 같음" },
+        { "name": "label", "required": true, "desc": "패턴 이름" },
+        { "name": "areas", "required": true, "desc": "화면 영역 목록 [{id, kind(cond, grid, form, chart, card, tab), role}]" },
+        { "name": "actions", "required": true, "desc": "기본 버튼 목록 [{id, label, min_grade}]" },
+        { "name": "bundle", "required": true, "desc": "bundles.json 묶음 키" }
+      ]
+    },
+    "industry/": {
+      "label": "세부 업종 변형",
+      "plan_row": "3.9.5 industry/ 세부 업종 변형(추적 단위, 공정 유형, 검사 항목, 규제 체크리스트)",
+      "file": "<업종 키>.json 1개 = 업종 1개. 업종 키 = tools/catalog/scale_profiles.json inputs industry 값",
+      "columns": [
+        { "name": "key", "required": true, "desc": "업종 키" },
+        { "name": "label", "required": true, "desc": "업종 이름" },
+        { "name": "trace_unit", "required": true, "values": ["lot", "serial", "batch", "none"], "desc": "추적 단위" },
+        { "name": "process_type", "required": true, "values": ["discrete", "process", "mixed"], "desc": "공정 유형" },
+        { "name": "inspections", "required": false, "desc": "검사 항목 목록 [{id, name, min_grade}]" },
+        { "name": "regulations", "required": false, "desc": "규제 체크리스트 [{code(GMP, IATF16949, HACCP, ISO13485), items[]}]" },
+        { "name": "entity_add", "required": false, "desc": "추가 속성 [{entity_id, attr_id, attr_name, attr_type, min_grade}]" }
+      ]
+    },
+    "glossary.csv": {
+      "label": "용어 사전",
+      "plan_row": "3.9.5 glossary.csv 용어 사전(화면 라벨, 칸 이름, 영문 약어)",
+      "key": ["term_id"],
+      "columns": [
+        { "name": "term_id", "required": true, "desc": "용어 키" },
+        { "name": "label_ko", "required": true, "desc": "화면 라벨(한국어)" },
+        { "name": "label_en", "required": false, "desc": "화면 라벨(영어)" },
+        { "name": "abbr", "required": true, "desc": "칸 이름 약어(영문 대문자). 칸 이름 = 약어를 밑줄로 이음" },
+        { "name": "kind", "required": true, "values": ["업무 용어", "칸 접미사", "코드 그룹"], "desc": "용어 종류" }
+      ]
+    },
+    "seed/": {
+      "label": "코드·기준 데이터 생성 규칙",
+      "plan_row": "3.9.5 seed/ 코드·기준 데이터 생성 규칙(값은 생성 때 사용자 확인)",
+      "file": "<코드 그룹 키>.csv 1개 = 코드 그룹 1개",
+      "value_rule": "값은 예시 초안임. 생성 때 사용자 확인 뒤에만 DB 에 넣음(플랜 278줄)",
+      "columns": [
+        { "name": "group_id", "required": true, "desc": "코드 그룹 키. glossary.csv kind 코드 그룹 term_id" },
+        { "name": "code", "required": true, "desc": "코드 값" },
+        { "name": "name", "required": true, "desc": "코드 이름" },
+        { "name": "sort", "required": true, "desc": "정렬 순서 숫자" },
+        { "name": "min_grade", "required": true, "values": ["S", "M", "L", "E"], "grade": "min", "desc": "이 등급부터 넣음" },
+        { "name": "confirm", "required": true, "values": ["사용자 확인", "고정"], "desc": "고정 = 상태 전이에 쓰는 코드라 사용자가 바꾸지 않음" }
+      ]
+    },
+    "rules/": {
+      "label": "업무 규칙",
+      "plan_row": "3.9.5 rules/ 업무 규칙(상태 전이, 계산, 검증)",
+      "file": "<규칙 키>.json 1개 = 규칙 1개",
+      "columns": [
+        { "name": "key", "required": true, "desc": "규칙 키" },
+        { "name": "kind", "required": true, "values": ["상태 전이", "계산", "검증"], "desc": "규칙 종류" },
+        { "name": "entity_id", "required": true, "desc": "대상 엔터티" },
+        { "name": "body", "required": true, "desc": "상태 전이 = [{from, to, action, role}], 계산 = {target, expr, when}, 검증 = [{field, check, message}]" },
+        { "name": "min_grade", "required": true, "values": ["S", "M", "L", "E"], "grade": "min", "desc": "이 등급부터 적용" }
+      ]
+    },
+    "needs.json": {
+      "label": "필요 기능",
+      "plan_row": "3.11.7-4(402~412줄) 업무 유형별 필요 기능 초안, 도메인 팩이 가짐. 결정 D27",
+      "ref_rule": "기능 참조 형식은 tools/catalog/business_needs.json feature_ref_rule 과 같음('<components.json kinds.key>' 또는 'grid.<grid_features.key>')",
+      "columns": [
+        { "name": "business", "required": true, "valuesRef": "tools/catalog/business_needs.json businesses[].key", "desc": "업무 분야 키" },
+        { "name": "required", "required": true, "desc": "필수 기능 목록 [{ref, label, min_grade}]. 필수를 못 채우는 컴포넌트 후보는 제안에서 뺌(D27 권장안)" },
+        { "name": "optional", "required": true, "desc": "선택 기능 목록 [{ref, label, min_grade}]. 순위 계산에만 씀" },
+        { "name": "required_app", "required": false, "desc": "컴포넌트 기능표 밖 필수 기능(앱 기능, 직접 개발) [{label, min_grade}]" },
+        { "name": "optional_app", "required": false, "desc": "컴포넌트 기능표 밖 선택 기능 [{label, min_grade}]" },
+        { "name": "spec_impact", "required": false, "desc": "언어·사양에 주는 영향(플랜 표 열 원문)" },
+        { "name": "row_source", "required": true, "valuesRef": "tools/catalog/business_needs.json row_source_values", "desc": "행 출처" }
+      ]
+    },
+    "bundles.json": {
+      "label": "화면 패턴별 컴포넌트 묶음",
+      "plan_row": "3.11.7-3 컴포넌트 기능표, 3.9.5 ui_patterns/",
+      "columns": [
+        { "name": "key", "required": true, "desc": "묶음 키. ui_patterns/<패턴>.json bundle 값" },
+        { "name": "pattern", "required": true, "valuesRef": "domainpack_v1.json files ui_patterns/ pattern_keys", "desc": "화면 패턴 키" },
+        { "name": "components", "required": true, "desc": "컴포넌트 기능 참조 목록 [{ref, role, required(Y, N)}]. ref 형식 = needs.json ref_rule" },
+        { "name": "grades", "required": true, "desc": "등급별 포함 {S, M, L, E: 필수, 선택, 제외}" },
+        { "name": "note", "required": false, "desc": "비고" }
+      ]
+    }
+  },
+  "required_files": ["modules.csv", "entities.csv", "processes.md", "ui_patterns/", "industry/", "glossary.csv", "seed/", "rules/", "needs.json", "bundles.json"],
+  "gates": [
+    { "key": "G2", "check": "modules.csv 에서 고른 등급 include_<등급> 필수 화면이 범위 원장에 다 있음(누락 0)" },
+    { "key": "G3", "check": "entities.csv 고아 엔터티 0(어느 modules.csv entities 에도 없는 엔터티), 순환 관계 표시" },
+    { "key": "ref", "check": "modules.csv pattern, ui_patterns bundle, bundles.json pattern, needs.json ref 가 정의된 키를 가리킴" }
+  ]
+}

@@ -171,12 +171,44 @@
   "S16|A|VERIFY|T6|tools/Harness/verify/display_sort_check.py|argv": {
    "rows": 1,
    "at": "2026-12-04 04:16:44"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/uat_guide/annotate.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/dup_audit.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/e2e_reuse.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/e2e_suite_ingest.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/engine_gate.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/facts_append_tables.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/facts_auth.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/facts_auth_combo.py|argv": {
+   "rows": 1,
+   "at": "2026-12-09 07:23:03"
   }
  },
- "lastMs": 1796325404704,
- "lastAt": "2026-12-04 04:16:44",
- "lastResult": "개선안 2건",
- "summary": "항목 8개 = 원인 2개\n원인 1(combo_oracle, decisions, diff_ingest, diff_verify) = 모르는 '-' 인자를 버리기만 하고 정상 실행으로 감. 원인 2(db_ref_check, dedup_pre, diagnose_layer, display_sort_check) = argv[1] 을 확인 없이 화면ID 로 쓰고 뒤 인자는 무시함. 결함 아님 0건, 반영됨 0건(_ENGINE_MASTER.md 12-03 13:28 줄은 combo_oracle.py:859 를 결함 후보로 적기만 함), 미확인 0건. 원인 2건은 12-03 반영 안 20261203042842_SELF_2(거르기만 함), 20261203042842_SELF(화면ID 자리 옵션)와 유형이 같지만 대상 파일이 달라 dupOf 안 씀. 열린 개선안 225건 중 이 8개 파일이 대상인 안 없음. 종료 코드: combo_oracle 2 = 인자 없음, 1 = 원천 없음 SKIP. decisions 2 = 인자 없음, 원장 없음. diff_ingest, diff_verify 2 = 인자 없음. dedup_pre 3 = 원장 없음. diagnose_layer 3 = 인자",
+ "lastMs": 1796768583575,
+ "lastAt": "2026-12-09 07:23:03",
+ "lastResult": "개선안 3건",
+ "summary": "항목 8개 = 원인 4개. ① 첫 인자를 '-' 확인 없이 화면 ID로 써서 쓰기(facts_append_tables.py:79,97-100, --help 넣으면 Doc/asisfacts/screens/--HELP/append_tables.csv 생성, 종료 코드 0) ② '-' 인자를 버리거나 무시하고 정상 쓰기(dup_audit.py:122-128 --sinse 오타면 기본 구간으로 dup_audit.json·md 덮어씀, e2e_suite_ingest.py:80,93,199,204 --help는 '원장 없음, 생략'에 종료 코드 0, facts_auth.py:323,333) ③ tools/Docs/uat_guide/annotate.py:7,22 둘째 인자를 '--bogus'로 넣으면 그 이름의 폴더를 만들고 이미지 저장 ④ 탐지기 오판 3건(결함 아님): e2e_reuse.py main 622-640은 쓰기 없음(쓰기 243·366·374·390은 main 밖 함수, 머리 글 7줄 '파일 쓰기 없음'), engine_gate.py 쓰기는 --mark(376)·--check(379) 안에만 있고 그 밖은 390에서 사용법 찍고 종료 코드 2, facts_",
  "left": {},
  "remaining": []
 }

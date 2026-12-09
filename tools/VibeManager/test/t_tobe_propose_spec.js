@@ -70,6 +70,11 @@ chk('기능마다 근거(패턴, 화면 수)', s.needs.every(n => n.why && n.pat
   chk('같은 id 는 needs 값 우선, 중복 없음', pv.length === 1 && pv[0].required === false && r2.needs.length === s.needs.length);
   const r3 = tp.propose({ needs: tp.needsFor('SCM'), scale: 'M' });
   chk('spec 없으면 종전과 같음(spec 요약 없음)', !('spec' in r3) && r3.needs.length === tp.needsFor('SCM').length);
+  // 2026-12-09 20261208230514_SELF: 팩 원천 needs + spec = 같은 id 는 팩 값 우선, 중복 없음
+  const pn = tp.needsFor('SCM', { scale: 'M' });
+  const r4 = tp.propose({ needs: pn, spec: CSV3, scale: 'M' });
+  const ids4 = r4.needs.map(n => n.id);
+  chk('팩 needs + spec = id 중복 없음, 팩 행 앞', ids4.length === new Set(ids4).size && pn.every((n, i) => ids4[i] === n.id && r4.needs[i].required === n.required), `${pn.length} + spec → ${ids4.length}`);
 }
 
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

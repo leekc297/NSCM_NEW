@@ -1,0 +1,22 @@
+﻿rule_key,entity_id,field,check,message,min_grade,row_status,note
+WO_QTY_POS,WORK_ORDER,WO_QTY,WO_QTY > 0,지시 수량은 0보다 커야 합니다.,S,초안,
+WO_ITEM_USE,WORK_ORDER,ITEM_CD,ITEM USE_YN = Y,사용하지 않는 품목입니다.,S,초안,
+WO_EDIT_STATUS,WORK_ORDER,WO_STATUS,수정은 WO_STATUS = 대기,확정된 지시는 수정할 수 없습니다.,S,초안,state_transitions.csv WO_STATUS
+WO_PLAN_DT,WORK_ORDER,PLAN_END_DT,PLAN_END_DT >= PLAN_START_DT,종료 일시가 시작 일시보다 앞섭니다.,L,초안,
+WO_WC_PROC,WORK_ORDER,WC_CD,WC_CD 공정이 ROUTING 공정에 있음,품목 공정 경로에 없는 작업장입니다.,L,초안,
+PR_WO_STATUS,PROD_RESULT,WO_NO,WORK_ORDER WO_STATUS in (확정 진행),확정 또는 진행 중인 지시에만 실적을 등록할 수 있습니다.,S,초안,
+PR_QTY_POS,PROD_RESULT,GOOD_QTY,GOOD_QTY + DEFECT_QTY > 0,실적 수량을 입력하세요.,S,초안,
+PR_QTY_NONNEG,PROD_RESULT,DEFECT_QTY,DEFECT_QTY >= 0,불량 수량은 0 이상이어야 합니다.,S,초안,
+PR_OVER_WO,PROD_RESULT,GOOD_QTY,지시별 GOOD_QTY 합계 <= WO_QTY,지시 수량을 넘었습니다.,M,초안,초과 허용률은 L 부터 설정값
+PR_TIME,PROD_RESULT,END_DT,END_DT >= START_DT,종료 일시가 시작 일시보다 앞섭니다.,M,초안,
+PR_LOT_REQ,PROD_RESULT,LOT_NO,ITEM LOT_CTRL_YN = Y 이면 LOT_NO 필수,로트 관리 품목은 로트 번호가 필요합니다.,L,초안,
+DF_QTY_SUM,DEFECT,DEFECT_QTY,실적별 DEFECT_QTY 합계 = PROD_RESULT DEFECT_QTY,불량 유형별 수량 합계가 실적 불량 수량과 다릅니다.,M,초안,
+IR_JUDGE,INSPECT_RESULT,JUDGE_CD,MEAS_VALUE 가 LSL 이상 USL 이하면 합격,측정값이 규격을 벗어났습니다.,M,초안,INSPECT_ITEM LSL USL
+IR_MEAS_REQ,INSPECT_RESULT,MEAS_VALUE,INSPECT_ITEM LSL 또는 USL 있으면 필수,측정값을 입력하세요.,M,초안,
+IR_SIGN,INSPECT_RESULT,SIGN_ID,확정 때 SIGN_ID 필수,전자서명이 필요합니다.,E,초안,프로필 이력·감사 E 행
+IT_QTY_NZ,INV_TRANS,TRANS_QTY,TRANS_QTY <> 0,수불 수량을 입력하세요.,S,초안,
+IT_STOCK_NEG,INV_TRANS,TRANS_QTY,출고 뒤 INVENTORY STOCK_QTY >= 0,재고가 부족합니다.,S,초안,음수 재고 허용은 L 부터 설정값
+BOM_SELF,BOM,CHILD_ITEM_CD,CHILD_ITEM_CD <> PARENT_ITEM_CD,상위 품목과 하위 품목이 같습니다.,M,초안,
+BOM_LOOP,BOM,CHILD_ITEM_CD,전개 경로에 PARENT_ITEM_CD 없음,BOM 이 순환합니다.,M,초안,
+BOM_QTY,BOM,QTY_PER,QTY_PER > 0,소요량은 0보다 커야 합니다.,M,초안,
+ED_TIME,EQUIP_DOWN,END_DT,END_DT >= START_DT,종료 일시가 시작 일시보다 앞섭니다.,L,초안,

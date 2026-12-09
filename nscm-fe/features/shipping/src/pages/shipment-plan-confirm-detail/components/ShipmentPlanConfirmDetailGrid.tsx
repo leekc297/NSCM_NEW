@@ -8,7 +8,7 @@ import { type MutableRefObject, useEffect } from 'react';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
 import { GridUtils } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import {
   BOD_ID_COLUMN,
@@ -29,6 +29,8 @@ interface Props {
   adminColumns?: RawFlexGridColumnConfig[];
   // 셀 클릭 드릴다운(design 03 W9/W10) — 페이지가 모달 오픈.
   onDrilldown: (params: DrilldownParams) => void;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 const str = (v: unknown): string =>
@@ -49,6 +51,7 @@ export const ShipmentPlanConfirmDetailGrid = ({
   gridFilterRef,
   adminColumns,
   onDrilldown,
+  columnWidthAutoSave,
 }: Props) => {
   const columns = adminColumns ?? [];
 
@@ -150,6 +153,7 @@ export const ShipmentPlanConfirmDetailGrid = ({
 
   return (
     <DataGrid
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       // 전 컬럼 읽기전용(AS-IS 전열 잠금 cs:439). 편집/저장 없음 — EditTracker 미배선.

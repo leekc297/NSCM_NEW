@@ -1,0 +1,16 @@
+﻿group_id,entity_id,attr_id,value_source,confirm,min_grade,row_status,note
+ITEM_TYPE,ITEM,ITEM_TYPE,생성 때 사용자 입력,사용자 확인,S,초안,후보 원자재 반제품 제품(entities.csv 비고)
+ITEM_GRP_CD,ITEM,ITEM_GRP_CD,생성 때 사용자 입력,사용자 확인,M,초안,
+UNIT_CD,ITEM,UNIT_CD,생성 때 사용자 입력,사용자 확인,S,초안,
+SITE_TYPE,SITE,SITE_TYPE,생성 때 사용자 입력,사용자 확인,S,초안,후보 공장 창고 물류 거점
+REGION_CD,SITE,REGION_CD,생성 때 사용자 입력,사용자 확인,M,초안,CUSTOMER REGION_CD 와 같은 그룹
+REGION_CD,CUSTOMER,REGION_CD,생성 때 사용자 입력,사용자 확인,M,초안,SITE REGION_CD 와 같은 그룹
+CUST_GRP_CD,CUSTOMER,CUST_GRP_CD,생성 때 사용자 입력,사용자 확인,M,초안,
+PROCURE_TYPE,ITEM_SITE,PROCURE_TYPE,entities.csv 비고 생산 구매 이동,고정,S,초안,PRODUCTION_PLAN 배정 대상 = 생산
+LT_TYPE,LEAD_TIME,LT_TYPE,entities.csv 비고 생산 구매 운송,고정,M,초안,
+PLAN_TYPE,PLAN_VERSION,PLAN_TYPE,entities.csv 비고 주간 월간,고정,S,초안,
+VER_STATUS,PLAN_VERSION,VER_STATUS,rules/state_transitions.csv VER_STATUS,고정,S,초안,
+SCN_STATUS,PLAN_SCENARIO,SCN_STATUS,rules/state_transitions.csv SCN_STATUS,고정,M,초안,
+DEMAND_TYPE,DEMAND_PLAN,DEMAND_TYPE,entities.csv 비고 확정 주문 예측,고정,M,초안,
+SS_METHOD,SAFETY_STOCK,SS_METHOD,entities.csv 비고 수량 고정 일수,고정,S,초안,일수는 M 부터(processes.md INVENTORY)
+RESOURCE_CD,CAPACITY,RESOURCE_CD,생성 때 사용자 입력,사용자 확인,S,초안,라인 설비군

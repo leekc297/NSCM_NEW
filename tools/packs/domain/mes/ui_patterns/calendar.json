@@ -1,0 +1,78 @@
+{
+  "key": "calendar",
+  "label": "캘린더(보전 계획)",
+  "row_status": "초안",
+  "screens": [
+    "EQP_PM"
+  ],
+  "areas": [
+    {
+      "id": "cond",
+      "kind": "cond",
+      "role": "조회 조건"
+    },
+    {
+      "id": "cal",
+      "kind": "chart",
+      "role": "월, 주 달력"
+    },
+    {
+      "id": "form",
+      "kind": "form",
+      "role": "일정 상세 폼"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "PLANT_CD",
+      "label": "공장",
+      "type": "code",
+      "required": "Y",
+      "min_grade": "L"
+    },
+    {
+      "id": "EQUIP_CD",
+      "label": "설비",
+      "type": "ref",
+      "required": "N",
+      "min_grade": "L"
+    },
+    {
+      "id": "YM",
+      "label": "연월",
+      "type": "date",
+      "required": "Y",
+      "min_grade": "L"
+    }
+  ],
+  "grid": {
+    "source": "EQUIP_PM",
+    "row_select": "일정 단일",
+    "edit": "상세 폼 편집, 일정 끌기로 날짜 변경"
+  },
+  "actions": [
+    {
+      "id": "search",
+      "label": "조회",
+      "min_grade": "L"
+    },
+    {
+      "id": "new",
+      "label": "일정 추가",
+      "min_grade": "L"
+    },
+    {
+      "id": "save",
+      "label": "저장",
+      "min_grade": "L"
+    },
+    {
+      "id": "delete",
+      "label": "삭제",
+      "min_grade": "L"
+    }
+  ],
+  "bundle": "mes_calendar",
+  "note": "조회 조건 공장(PLANT_CD)은 scale_profiles.json 조직 키 등급을 따름",
+  "source": "개선안 20261208230505_SELF. 플랜 3.9.5 ui_patterns/, 3.11.7-5. business_needs.json screen_patterns 틀"
+}

@@ -415,18 +415,44 @@
   "S16|A|LOCKFACTS|L3|SSP0046 EditButton 근사 칸 범위": {
    "rows": 3,
    "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L2|popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N": {
+   "rows": 2,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"": {
+   "rows": 2,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0044 EditButton 근사 칸 범위": {
+   "rows": 2,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L3|SSP0023 EditButton 근사 칸 범위": {
+   "rows": 2,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L2|(i + N) % N == N": {
+   "rows": 1,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L2|_division_type == N": {
+   "rows": 1,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L2|chkColor.Checked == true": {
+   "rows": 1,
+   "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L2|drpDateTime.ValueN < System.DateTime.Now.AddDays(-N)": {
+   "rows": 1,
+   "at": "2026-12-09 07:17:44"
   }
  },
- "lastMs": 1796324417764,
- "lastAt": "2026-12-04 04:00:17",
+ "lastMs": 1796768264046,
+ "lastAt": "2026-12-09 07:17:44",
  "lastResult": "개선안 3건",
- "summary": "항목 8개 = 원인 3개(DMF0003 콤보 변경·붙여넣기 바뀐 칸 검사 6항목 27건, DMF0006 더블클릭 칸 검사 1항목 12건, SSP0046 수정 버튼 FrozenCnt 칸 범위 1항목 3건)\n남은 원인: 없음. 3원인 모두 이벤트 칸(e.Column, iCol)이나 행 값과 제목 SP 칸 순서로 정해져 화면 값으로 평가할 재료가 없어 예외 목록 개선안으로 올림. facts_lockrules.py, condeval.ts 는 고치지 않음. DMF0003 은 19행 끝 \\b 때문에 숫자로 끝나는 칸(ScmSiteId40, Customer40)이 빠졌고 Team, Customer, Measure 는 패턴에 없었음. 반영 전 측정 = 03:58 읽기 전용 시뮬레이션(lockfacts_scan.raw_atoms 와 같은 일치 방식, 전 화면 lock_rules.csv). lockfacts_scan.py 는 출력 파일을 써서 실행하지 않음. 끝나지 않은 개선안 중 원인과 대상이 같은 안 없음(20261203201151_SELF, 20261203201152_SELF, 20261204001506_SELF 는 원인 다름).",
- "left": {
-  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"": 3,
-  "S16|A|LOCKFACTS|L3|DMF0044 EditButton 근사 칸 범위": 2,
-  "S16|A|LOCKFACTS|L3|SSP0023 EditButton 근사 칸 범위": 2,
-  "S16|A|LOCKFACTS|L2|(i + N) % N == N": 2,
-  "S16|A|LOCKFACTS|L2|_division_type == N": 2
- },
+ "summary": "항목 8개 = 원인 4개. (1) 문장은 이미 예외 행으로 빠졌는데 같은 문장의 다른 조건 하나가 예외 행 패턴에 빠짐(DMF0006, SCP0007, SSP0023, DMF0003, DMF0020) (2) DMF0044 이번 달 칸 위치 iCurCol 은 제목 SP 결과 칸 순서로 정해짐 (3) DMF0068 행 홀짝 (i+1)%2 는 조회 결과 행 순서이고 평가기 문맥(condeval.ts:9 CondCtx)에 행 번호가 없음 (4) SCP0104 _division_type == 0 은 미확인. 원문은 조회조건 라디오 rgrpDivisionType.SelectedIndex(SCP0104_CAPA_Line_Assign.cs:265~287)이고 0 = 전극(5418 주석). 이 값은 조회 SP 이름(SCP.SCP0104_GET_CAPA_LINE_{구분명}, SCP0104_CAPA_Line.cs:826)을 고르는 데 쓰이고 조회 파라미터에 실리는지는 확인하지 못함. 그래서 SRCH 원자로 풀 수 있는지 미확인이라 개선안을 올리지 않음. DMF0044 는 칸 이름 날짜 비교 원자(DATE(SELF), T738)로 풀 수 있는지 따로 살펴볼 후보임. 이번에는 같은",
+ "left": {},
  "remaining": []
 }

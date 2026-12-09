@@ -9,6 +9,8 @@ import { useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';
 import { useMessageStore } from '@shared/stores';
 
 import {
+  ADMIN_SHEET_NAME,
+  TITLESET_COLUMN_TYPE,
   MENU_ID,
   MSG,
   PRE_VERSION_LABEL,
@@ -296,6 +298,11 @@ export const CapaLobReport = ({ tabId, title }: PageProps<MENU_ID>) => {
         customButtons={customButtons}
       />
       <CapaLobReportGrid
+        columnWidthAutoSave={{
+          menuId: MENU_ID,
+          sheetName: ADMIN_SHEET_NAME[sheetName],
+          columnType: TITLESET_COLUMN_TYPE,
+        }}
         sheetName={sheetName}
         rows={rows}
         staticColumns={staticColumns[sheetName]}

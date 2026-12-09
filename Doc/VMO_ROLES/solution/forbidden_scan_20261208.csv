@@ -1,0 +1,73 @@
+﻿규칙,규칙명,파일,라인,원문,세부
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/foundation/src/apis/axios.ts,13,import { API_CONFIG } from '../constants/app-config';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/foundation/src/utils/sessionTimeZone.ts,1,import type { UserSession } from '../models';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/molecules/columnLayoutList/ColumnLayoutList.tsx,5,import { ColorPickerButton } from '../colorPickerButton/ColorPickerButton';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx,92,import type { ColumnLayoutRow } from '../../molecules/columnLayoutList/ColumnLayoutList';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx,93,import { ColumnLayoutModal } from '../../templates/modals/column-layout-modal/ColumnLayoutModal';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx,94,import { toColumnLayoutSettings } from '../../templates/modals/column-layout-modal/columnLayoutModal.utils';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx,10,import { ColorPickerButton } from '../../../molecules/colorPickerButton/ColorPickerButton';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx,11,import type { ColumnLayoutRow } from '../../../molecules/columnLayoutList/ColumnLayoutList';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx,15,} from '../../../molecules/columnSelectDualList/ColumnSelectDualList';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx,16,import { CustomDialog } from '../../../molecules/dialog/CustomDialog';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx,22,} from '../../../organisms/data-grid/titleSetApi';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.test.ts,3,import type { ColumnLayoutRow } from '../../../molecules/columnLayoutList/ColumnLayoutList';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.ts,3,import type { ColumnLayoutRow } from '../../../molecules/columnLayoutList/ColumnLayoutList';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.ts,4,import type { ColumnMetaRow } from '../../../organisms/data-grid/titleSetApi';,
+R01_RELATIVE_IMPORT,상대경로 import,nscm-fe/packages/shared/src/hooks/useClearAppData.ts,5,import { resetAllStores } from '../stores/storeRegistry';,
+R03_CONSOLE_PRINTLN,console.log / System.out.println,nscm-be/src/main/java/com/lgcns/nscm/admin/dynamicquery/DynamicQueryServiceImpl.java,60,"System.out.println(""111"");",System.out
+R04_ANY,any 타입,nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdown.tsx,718,{...(props as any)},as any
+R04_ANY,any 타입,nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdownMui.tsx,44,{...(props as any)},as any
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,265,<div ref={rootRef} style={{ position: 'relative' }}>,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,277,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,286,"<span style={{ color: '#aaa', flexShrink: 0, marginLeft: 4 }}>▾</span>",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,292,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,308,"style={{ minWidth: '140px', width: 'max-content', maxWidth: 'min(420px, 90vw)' }}",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,320,<div ref={rootRef} style={{ position: 'relative' }}>,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,343,"style={{ ...FIELD_BUTTON_STYLE, color: selectedLabel ? '#1f1f1f' : '#999' }}",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,346,"<span style={{ color: '#aaa', flexShrink: 0, marginLeft: 4 }}>▾</span>",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,357,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/cascadeDropdown/CascadeDropdown.tsx,375,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/colorPickerButton/ColorPickerButton.tsx,87,style={{ backgroundColor: color }},
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/colorPickerButton/ColorPickerButton.tsx,111,style={{ backgroundColor: value || autoColor }},
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/colorPickerButton/ColorPickerButton.tsx,117,"<div ref={popoverRef} className={styles.popover} style={{ top: pos.top, left: pos.left }}>",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/colorPickerButton/ColorPickerButton.tsx,119,<span className={styles.swatchAuto} style={{ backgroundColor: autoColor }} /> 자동,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/columnSelectDualList/ColumnSelectDualList.tsx,307,style={{ textAlign: col.align ?? 'left' }},
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdown.tsx,592,style={{ display: 'contents' }},
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdownMui.tsx,37,<SelectionIcon fontSize='small' style={{ boxSizing: 'content-box' }} />,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/customDropdown/components/CustomListbox.tsx,122,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx,89,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx,441,"style={{ cursor: 'pointer', display: 'inline-flex' }}",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx,457,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx,477,"style={{ cursor: 'pointer', display: 'inline-flex' }}",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx,493,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/column-button/components/ColumnGrids.tsx,29,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/column-button/components/ColumnGrids.tsx,41,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/column-button/components/ControlButtonGroup.tsx,17,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx,2481,style={{,
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/olap-pivot-grid/OlapPivotGrid.tsx,355,style={{ height: '100%' }},
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/result-area/ResultArea.tsx,89,"style={{ gap: `${gap}px`, ...(flex !== undefined && { flex: toFlex(flex) }), ...style }}",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/result-area/ResultArea.tsx,172,"<div className={groupClassName} style={{ gap: `${gap}px`, ...groupStyle }}>",
+R05_INLINE_STYLE,inline style,nscm-fe/packages/shared/src/components/organisms/sub-title/SubTitle.tsx,430,<div style={{ marginRight: '12px' }}>,
+R07_AUTOWIRED_FIELD,@Autowired 필드 주입,nscm-be/src/main/java/com/lgcns/nscm/admin/webservice/WebServiceController.java,36,@Autowired,WsdlCommonService wsdlCommonService;
+R07_AUTOWIRED_FIELD,@Autowired 필드 주입,nscm-be/src/main/java/com/lgcns/nscm/framework/aspect/SystemLogAspect.java,36,@Autowired,protected LogInterceptor logInterceptor;
+R07_AUTOWIRED_FIELD,@Autowired 필드 주입,nscm-be/src/main/java/com/lgcns/nscm/framework/base/BaseService.java,58,@Autowired,protected NCommonDAO ncommondao;
+R07_AUTOWIRED_FIELD,@Autowired 필드 주입,nscm-be/src/main/java/com/lgcns/nscm/framework/dao/NCommonDAO.java,29,@Autowired,protected NDBConnection ndbconnection;
+R07_AUTOWIRED_FIELD,@Autowired 필드 주입,nscm-be/src/main/java/com/lgcns/nscm/framework/interceptor/LogInterceptor.java,43,@Autowired,protected NCommonDAO ncommondao;
+R07_AUTOWIRED_FIELD,@Autowired 필드 주입,nscm-be/src/main/java/com/lgcns/nscm/framework/webservice/WsdlCommonService.java,20,@Autowired,private WebServiceTemplate webServiceTemplate;
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupServiceImpl.java,55,"result.put(type, selectList(""admin.lookup.retrieveLookup"", params).get(DEFAULT_DATA_RESULT));",admin.lookup.retrieveLookup
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupServiceImpl.java,75,"Map<String, Object> queryMap = selectList(""admin.lookup.getQuery"", params);",admin.lookup.getQuery
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/admin/lookup/LookupServiceImpl.java,104,"Map<String, Object> queryMap = selectList(""admin.lookup.getQuery"", params);",admin.lookup.getQuery
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/admin/message/MessageServiceImpl.java,33,"return MessageDto.listOf((List<Map<String, Object>>) selectList(""admin.message.retrieveMessage"", paramMap).get(DEFAULT_DATA_RESULT));",admin.message.retrieveMessage
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/admin/message/MessageServiceImpl.java,49,"return MessageDto.listOf((List<Map<String, Object>>) selectList(""admin.message.retrieveMessage"", paramMap).get(DEFAULT_DATA_RESULT));",admin.message.retrieveMessage
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/admin/test/SuccessTestService.java,64,"return selectList(""admin.lookup.test"", Map.of(""test"", testList));",admin.lookup.test
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/framework/handler/FileHandler.java,57,"return update(""admin.file.saveFile"", param);",admin.file.saveFile
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/framework/handler/FileUploadTest.java,65,"res = update(""admin.file.fileUploadTest"", param);",admin.file.fileUploadTest
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/framework/handler/MailHandler.java,120,"List<HashMap<String, Object>> resultList = (List<HashMap<String, Object>>) selectList(""admin.file.selectFileInfo"", fileMap).get(DEFAULT_DATA_RESULT);",admin.file.selectFileInfo
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/FileServiceImpl.java,50,"List<Map> excelInfoList = (List<Map>) selectList(""admin.excel.selectExcelInfo"", params).get(BaseConstants.DEFAULT_DATA_RESULT);",admin.excel.selectExcelInfo
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/FileServiceImpl.java,99,"selectList(""admin.excel.excelUploadTmp"", params);",admin.excel.excelUploadTmp
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/FileServiceImpl.java,103,"selectList(""admin.excel.excelUploadValid"", params);",admin.excel.excelUploadValid
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/FileServiceImpl.java,109,"result = selectList(""admin.excel.excelUploadResult"", params);",admin.excel.excelUploadResult
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/FileServiceImpl.java,185,"update(""admin.excel.excelUploadDynamicBlank"", params);",admin.excel.excelUploadDynamicBlank
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/ImageFileServiceImpl.java,54,"if (insert(""admin.file.insertImageFile"", params) < 1) {",admin.file.insertImageFile
+R08_HARDCODED_SQL_ID,하드코딩 SQL ID,nscm-be/src/main/java/com/lgcns/nscm/general/file/ImageFileServiceImpl.java,78,"List<Map> fileList = (List<Map>) selectList(""admin.file.selectImageFile"", params)",admin.file.selectImageFile
+R09_RESPONSE_ENTITY,ResponseEntity 직접,nscm-be/src/main/java/com/lgcns/nscm/admin/webservice/WebServiceController.java,49,"return ResponseEntity.ok(new BaseResponse(""200"", ""SUCCESS"", resultXml));",ResponseEntity<BaseResponse>

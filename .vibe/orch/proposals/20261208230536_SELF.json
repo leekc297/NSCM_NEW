@@ -1,0 +1,164 @@
+{
+  "id": "20261208230536_SELF",
+  "at": "2026-12-08T23:05:36+09:00",
+  "ms": 1796738736481,
+  "source": "self",
+  "status": "applied",
+  "sig": "등급 변경 차이 원장 예측 대 실제 차이 대조",
+  "title": "등급 변경 차이 원장 예측 대 실제 차이 대조",
+  "evidence": "3.9.4 267줄 차이 원장. 실제 S, L 결과로 맞는지 확인할 수 있음",
+  "targets": [
+    "Doc/vm_multi_project/p12/scale_diff_check.json (신규)"
+  ],
+  "before_after": "없음 → scale_diff.js S→L 예측 테이블·칸·화면·권한 목록과 두 시험 결과 실제 차이 목록 대조",
+  "verify": "예측에만 있는 것 0, 실제에만 있는 것 0",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T03:19:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T03:21:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0319"
+    },
+    {
+      "at": "2026-12-09T03:21:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 03:24:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T03:24:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 03:24:42",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209032438_SELF, 20261209032440_SELF"
+    },
+    {
+      "at": "2026-12-09T03:24:42+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 예측에만 있는 것 0, 실제에만 있는 것 0 (node %TEMP%/vmo_scale_diff_check/check.js 실행(2026-12-09 03:2)"
+    },
+    {
+      "at": "2026-12-09T03:24:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전: 대상 파일 없음(ls, 2026-12-09 03:23:06). 반영 뒤: node C:/Users/LG/AppData/Local/Temp/vmo_scale_diff_check/check.js 출력 {\"verdict\":\"blocked\",\"parts\":{\"screens\":\"match\",\"tables\":\"blocked\",\"perm\":\"blocked\"},\"predOnly\":{\"screens\":0,\"tables\":null,\"perm\":null},\"actOnly\":{\"screens\":0,\"tables\":null,\"perm\":null · 변경 9개 파일 · 대상 목록 밖 변경 8개: Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md, Doc/VMO_ROLES/security/RT20261209_032211_permission_deny.md, Doc/VMO_ROLES/solution/BE_HARDCODED_SQLID_GUIDE_20261209.md, tools/Role/solution/forbidden_scan.py, tools/Role/solution/forbidden_scan_allow.json, tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+      "log": ".vibe\\logs\\2026-12-09T03-21-47_20261208230536SELF_claude_orch.log",
+      "sec": 165,
+      "costUsd": 1.0411178,
+      "files": [
+        "Doc/VMO_ROLES/4gl/RT20261208_232102_4gl_23_user_step.md",
+        "Doc/VMO_ROLES/security/RT20261209_032211_permission_deny.md",
+        "Doc/VMO_ROLES/solution/BE_HARDCODED_SQLID_GUIDE_20261209.md",
+        "Doc/vm_multi_project/p12/scale_diff_check.json",
+        "tools/Role/solution/forbidden_scan.py",
+        "tools/Role/solution/forbidden_scan_allow.json",
+        "tools/Role/solution/skills/role-solution-forbidden-scan/SKILL.md",
+        "tools/Role/solution/skills/role-solution-layer-scan/SKILL.md",
+        "tools/Role/solution/test_forbidden_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T03:28:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6912, FAIL 5), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796753968658,
+  "autoFp": "1bc531f51d",
+  "applyStartMs": 1796754105698,
+  "aiEndMs": 1796754272254,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "예측에만 있는 것 0, 실제에만 있는 것 0",
+      "why": "node %TEMP%/vmo_scale_diff_check/check.js 실행(2026-12-09 03:2x). 화면 S→L 예측 추가 16, 실제 추가 16, 예측에만 0, 실제에만 0, 삭제 0, 패턴 변경 0 = pass. 테이블, 칸, 권한 S→L 은 재지 못함. 실제 S 결과에 vibe/gen/db/db_design.json, vibe/gen/a",
+      "status": "open",
+      "at": "2026-12-09T03:24:37+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-09T03:24:37+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0319",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796754277616,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node %TEMP%/vmo_scale_diff_check/check.js 실행(2026-12-09 03:2x). 화면 S→L 예측 추가 16, 실제 추가 16, 예측에만 0, 실제에만 0, 삭제 0, 패턴 변경 0 = pass. 테이블, 칸, 권한 S→L 은 재지 못함. 실제 S 결과에 vibe/gen/db/db_design.json, vibe/gen/auth/auth_design.json, seed_auth.json 이 없음. S 시험 흐름이 G3 게이트 실패(고아 엔터티 PROCESS 1건, 종료 코드 1)로 G4, G4A 를 돌리지 않음(Doc/vm_multi_project/p12/flow_test.json). 이 안의 범위(JSON 1개)로는 S 흐름을 끝낼 수 없음. 보조 대조 = 등급 L 예측 스냅샷 대 L 실제 결과에서 테이블 51/51, 칸 634/634, 화면 24/24, 권한 표 8/8, 역할 4/4, 버튼 7/7, 데이터 범위 같음. 예측에만 0, 실제에만 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/scale_diff_check.json"
+    ],
+    "verify_result": "반영 전: 대상 파일 없음(ls, 2026-12-09 03:23:06). 반영 뒤: node C:/Users/LG/AppData/Local/Temp/vmo_scale_diff_check/check.js 출력 {\"verdict\":\"blocked\",\"parts\":{\"screens\":\"match\",\"tables\":\"blocked\",\"perm\":\"blocked\"},\"predOnly\":{\"screens\":0,\"tables\":null,\"perm\":null},\"actOnly\":{\"screens\":0,\"tables\":null,\"perm\":null},\"sideL\":{\"status\":\"match\",\"predOnly\":0,\"actOnly\":0},\"inputDiff\":[]}. 예측 원장 건수: 테이블 추가 42, 칸 추가 23, 화면 추가 16, 권한 변경 15, 영향 화면 8. 예측 게이트 S model=false, L model=true",
+    "note": "대조 스크립트는 승인 범위가 JSON 1개라 저장소 밖 %TEMP%/vmo_scale_diff_check/check.js 에 둠. scale_diff.js, flow_test.py 와 S, L 시험 폴더는 고치지 않음. 같은 묶음의 scale_compare.py, scale_compare.json 은 읽지도 고치지도 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 이번에 고친 .js 파일 0개라 구문 검사 대상 없음.",
+    "followups": [
+      {
+        "title": "P12 S 시험 흐름 G3 고아 엔터티 PROCESS 해소 뒤 S→L 테이블, 칸, 권한 대조 다시 실행",
+        "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail 'G3 게이트 실패 · 엔터티 6개 · 관계 5건 · 고아 엔터티 1건 (PROCESS)'. scale_diff_check.json parts.tables, parts.perm = blocked",
+        "targets": [
+          "tools/Harness/generative/g3_model.js 또는 MES 팩 모델(원인 미확인)",
+          "Doc/vm_multi_project/p12/scale_diff_check.json"
+        ],
+        "before_after": "S 흐름 G3 실패로 G4, G4A 미실행 → S 흐름 G8 완주, 테이블, 칸, 권한 S→L 예측 대 실제 대조 가능",
+        "verify": "python Doc/vm_multi_project/p12/flow_test.py 뒤 node %TEMP%/vmo_scale_diff_check/check.js. 지금 값 tables, perm = blocked. 기대 = 예측에만 0, 실제에만 0",
+        "rollback": "G3, 팩 변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "scale_diff 원장에 원래 등급 G3 게이트 실패 표시",
+        "evidence": "scale_diff.js:27-61 snapshot 은 G3 게이트 결과(gates.model)를 계산만 하고 테이블을 그대로 만듦. S→L 원장 gates.from.model=false 인데 테이블 추가 42건을 확정값처럼 보여 줌",
+        "targets": [
+          "tools/Harness/generative/scale_diff.js renderMd"
+        ],
+        "before_after": "게이트 실패 등급 기준 차이를 보통 원장처럼 표시 → 원장 머리에 'S 모델 게이트 실패, 실제 흐름에서 생성되지 않음' 표시",
+        "verify": "node tools/Harness/generative/scale_diff.js --selftest. 반영 전 미측정",
+        "rollback": "renderMd 변경 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208230536_SELF",
+  "earlyClosed": "2026-12-09T03:24:37+09:00"
+}

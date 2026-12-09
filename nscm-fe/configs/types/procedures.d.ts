@@ -29,6 +29,16 @@ interface RawProcedureMap extends Base {
         o_rc1: { [key: string]: string | number };
       };
     };
+    // 최근 업데이트 — P_DMF0084_GET_LAST_UPDATE, o_rc1 = { LAST_UPDATE_DTTM: 'YYYY-MM-DD HH24:MI' }
+    lastUpdate: {
+      request: {
+        divisionId: string; // P_DIVISION_ID
+        yyyymmdd: string; // P_YYYYMMDD (기준주차 월요일)
+      };
+      response: {
+        o_rc1: { [key: string]: string | number };
+      };
+    };
   } & {
     [K in 'kpi' | 'productStatus' | 'riskHeatmap' | 'excess']: {
       request: {
@@ -42,13 +52,39 @@ interface RawProcedureMap extends Base {
       };
     };
   } & {
-    [K in 'coverTrend' | 'demandTrend' | 'inventoryProjection' | 'mape']: {
+    [K in 'coverTrend' | 'demandTrend' | 'inventoryProjection' | 'mape' | 'mapeTrend']: {
       request: {
         divisionId: string; // P_DIVISION_ID (81 고정)
         yyyymmdd: string; // P_YYYYMMDD
         bizType: string; // P_BIZ_TYPE
         endCustomer: string; // P_END_CUSTOMER
         nickName: string; // P_NICK_NAME (모델코드 필터, 빈값=전체)
+      };
+      response: {
+        o_rc1: { [key: string]: string | number };
+      };
+    };
+  } & {
+    // AI Model 조정 팝업 — PROC_M 실측(2026-12-07). Period 빈 값 = SP 기본(AI 기준년월부터 14개월).
+    aiModelAdjTitle: {
+      request: {
+        divisionId: string; // P_DIVISION_ID
+        yyyymmdd: string; // P_YYYYMMDD
+        fromYyyymm: string; // P_FROM_YYYYMM
+        toYyyymm: string; // P_TO_YYYYMM
+      };
+      response: {
+        o_rc1: { [key: string]: string | number };
+      };
+    };
+    aiModelAdj: {
+      request: {
+        divisionId: string; // P_DIVISION_ID
+        yyyymmdd: string; // P_YYYYMMDD
+        bizType: string; // P_BIZ_TYPE ('ALL' | 콤마 CODE MA01·MA02·MA03)
+        nickName: string; // P_NICK_NAME ('ALL' | 콤마 NickName)
+        fromYyyymm: string; // P_FROM_YYYYMM
+        toYyyymm: string; // P_TO_YYYYMM
       };
       response: {
         o_rc1: { [key: string]: string | number };
@@ -5231,6 +5267,7 @@ interface RawProcedureMap extends Base {
         gap: string; // p_gap ('Y'/'N')
         programId: string; // p_program_id ('SCP0017')
         sheetName: string; // p_sheet_name ('MODEL')
+        userId: string; // p_user_id — PROC_M COL_NM='userId'(세션주입 sesUserId 아님)라 FE 가 명시 전송
         debugMode: string; // debug_mode ('F')
       };
       response: {

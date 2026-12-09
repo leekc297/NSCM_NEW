@@ -1,5 +1,11 @@
 import { Point } from '@mescius/wijmo';
-import { ChartType, FlexChart, Position, type RenderEventArgs } from '@mescius/wijmo.chart';
+import {
+  ChartType,
+  FlexChart,
+  OverlappingLabels,
+  Position,
+  type RenderEventArgs,
+} from '@mescius/wijmo.chart';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,9 +14,8 @@ import { useTabProcQuery } from '@shared/hooks';
 import { MENU_ID, SHEETS } from '../demand-as-dashboard.constants';
 import type { DashboardBaseFilters } from '../demand-as-dashboard.filters';
 import { LBL } from '../demand-as-dashboard.labels';
-import type { ProductKey } from '../demand-as-dashboard.types';
-import { PRODUCTS } from '../demand-as-dashboard.types';
 import styles from '../DemandAsDashboard.module.scss';
+import { monthIndex, quarterLabelFormatter } from '../month-axis';
 import { attachAutoSize } from '../wijmo-autosize';
 import { drawYUnitTop } from '../wijmo-axis-unit';
 import { styleLineLegend } from '../wijmo-legend';
@@ -19,8 +24,9 @@ import { applyCompactTooltip } from '../wijmo-tooltip';
 import { mapInventoryProjection } from './inventoryProjectionChart.map';
 
 interface Props {
-  product: ProductKey;
-  onProductChange: (p: ProductKey) => void;
+  product: string;
+  productOptions: string[];
+  onProductChange: (p: string) => void;
   tabId: string;
   filters: DashboardBaseFilters & { nickName: string };
 }
@@ -28,7 +34,13 @@ interface Props {
 // '예상 부족 시작' 세로 선·라벨 색(부족 경고 = 빨강).
 const SHORTAGE_COLOR = '#d32f2f';
 
-export const InventoryProjectionChart = ({ product, onProductChange, tabId, filters }: Props) => {
+export const InventoryProjectionChart = ({
+  product,
+  productOptions,
+  onProductChange,
+  tabId,
+  filters,
+}: Props) => {
   const hostRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
@@ -37,30 +49,40 @@ export const InventoryProjectionChart = ({ product, onProductChange, tabId, filt
     sheetName: SHEETS.INVENTORY_PROJECTION,
     tabId,
     filters,
-    enabled: !!filters,
+    // 제품 콤보가 시드되기 전(빈 제품)에는 조회하지 않는다.
+    enabled: !!filters?.nickName,
   });
 
   const { points, shortageMark } = useMemo(
-    () => mapInventoryProjection(data?.o_rc1 ?? []),
-    [data]
+    () => mapInventoryProjection(data?.o_rc1 ?? [], filters.yyyymmdd),
+    [data, filters.yyyymmdd]
   );
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
+    // X축 라벨 3개월 간격의 기준 = 당월(첫 달).
+    const anchor = monthIndex(points[0]?.x ?? '');
     const chart = new FlexChart(hostRef.current, {
       itemsSource: points,
       bindingX: 'x',
-      // series 를 수요예측 추이처럼: LineSymbols(선 + 작은 동그라미 심볼 6px). 투영·안전선은 점선 유지.
+      // series 를 수요예측 추이처럼: LineSymbols(선 + 작은 동그라미 심볼 6px). 수요·입고는 점선.
+      //   안전재고는 표시하지 않기로 결정(화면설계서).
       chartType: ChartType.LineSymbols,
+      // 데이터 없는 달(null)은 점 없이 앞뒤 점을 이어 꺾은선이 끊기지 않게 한다.
+      interpolateNulls: true,
       series: [
         { name: t(...LBL.seriesOnHand), binding: 'onHand', symbolSize: 6 },
         { name: t(...LBL.seriesDemand), binding: 'demand', symbolSize: 6, style: { strokeDasharray: '6 4' } },
         { name: t(...LBL.seriesInbound), binding: 'inbound', symbolSize: 6, style: { strokeDasharray: '6 4' } },
-        // 안전재고는 기준선 성격이라 심볼 없이 점선만(ChartType.Line). 데이터 점을 찍지 않는다.
-        { name: t(...LBL.seriesSafety), binding: 'safety', chartType: ChartType.Line, style: { strokeDasharray: '2 3' } },
       ],
-      palette: ['#1565c0', '#ed6c02', '#2e7d32', '#9e9e9e'],
+      palette: ['#1565c0', '#ed6c02', '#2e7d32'],
       legend: { position: Position.Top },
+      // X축 라벨은 당월에서 3개월 간격인 달만 표시(수요 예측 추이와 동일).
+      axisX: {
+        labelAngle: 0,
+        overlappingLabels: OverlappingLabels.Show,
+        itemFormatter: quarterLabelFormatter(anchor),
+      },
       // 가로선(Y 주눈금 그리드) 숨김 + Y축 선·라벨 표시(수요예측 추이와 동일).
       axisY: { min: 0, majorGrid: false, axisLine: true },
     });
@@ -83,8 +105,8 @@ export const InventoryProjectionChart = ({ product, onProductChange, tabId, filt
         strokeWidth: '1',
         strokeDasharray: '4 3',
       });
-      // 라벨은 '아까'(코너 배지)처럼 연한 빨강 배경 + 테두리 박스 안에 그린다.
-      //   부족 지점이 우측이라 박스는 선 왼쪽에 둬 잘림을 피한다.
+      // 라벨은 말풍선(연한 빨강 박스 + 세로선을 가리키는 꼬리)으로 그린다(화면설계서: 말풍선 표기 필요).
+      //   기본은 선 왼쪽, 왼쪽 공간이 모자라면(부족 시점이 초반) 선 오른쪽에 둔다.
       const lines = mark.label.split('\n');
       const fontPx = 10;
       const fontStyle = { fontSize: `${fontPx}px`, fontWeight: '700' };
@@ -98,14 +120,17 @@ export const InventoryProjectionChart = ({ product, onProductChange, tabId, filt
       const textW = Math.max(...lines.map(estWidth));
       const boxW = textW + padX * 2;
       const boxH = lines.length * lineH + padY * 2;
-      const boxLeft = x - 4 - boxW;
+      const tail = 6; // 꼬리 길이(박스 ↔ 세로선 간격)
+      // 왼쪽 한계 = 첫 달(당월) x 좌표 — 박스가 Y축 라벨 영역을 덮지 않게 한다.
+      const onLeft = x - tail - boxW >= chart.axisX.convert(0);
+      const boxLeft = onLeft ? x - tail - boxW : x + tail;
       const boxTop = yTop + 6;
-      e.engine.drawRect(boxLeft, boxTop, boxW, boxH, undefined, {
-        fill: '#fdf1f1',
-        stroke: '#f3c9c9',
-        strokeWidth: '1',
-        rx: '4',
-      });
+      const bubbleStyle = { fill: '#fdf1f1', stroke: '#f3c9c9', strokeWidth: '1' };
+      e.engine.drawRect(boxLeft, boxTop, boxW, boxH, undefined, { ...bubbleStyle, rx: '4' });
+      // 꼬리: 박스 옆면 세로 중앙에서 세로선까지 삼각형.
+      const edgeX = onLeft ? boxLeft + boxW : boxLeft;
+      const midY = boxTop + boxH / 2;
+      e.engine.drawPolygon([edgeX, x, edgeX], [midY - 4, midY, midY + 4], undefined, bubbleStyle);
       // 각 줄을 박스 중심 x 에 text-anchor:middle 로 그려 가로 중앙 정렬(글자폭 추정 불필요).
       const centerX = boxLeft + boxW / 2;
       // 세로 중앙 정렬: Wijmo drawString 의 y 는 글자 baseline 이다(dominant-baseline 미반영).
@@ -138,8 +163,8 @@ export const InventoryProjectionChart = ({ product, onProductChange, tabId, filt
         </span>
         <div className={styles.chartTool}>
           <label>{t(...LBL.product)}</label>
-          <select value={product} onChange={e => onProductChange(e.target.value as ProductKey)}>
-            {PRODUCTS.map(p => (
+          <select value={product} onChange={e => onProductChange(e.target.value)}>
+            {productOptions.map(p => (
               <option key={p} value={p}>
                 {p}
               </option>

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { ChartType, FlexChart, OverlappingLabels, Position } from '@mescius/wijmo.chart';
+import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useTabProcQuery } from '@shared/hooks';
@@ -7,49 +8,96 @@ import { MENU_ID, SHEETS } from '../demand-as-dashboard.constants';
 import type { DashboardBaseFilters } from '../demand-as-dashboard.filters';
 import { LBL } from '../demand-as-dashboard.labels';
 import styles from '../DemandAsDashboard.module.scss';
+import { monthIndex, quarterLabelFormatter } from '../month-axis';
+import { attachAutoSize } from '../wijmo-autosize';
+import { drawYUnitTop } from '../wijmo-axis-unit';
+import { styleLineLegend } from '../wijmo-legend';
+import { applyCompactTooltip } from '../wijmo-tooltip';
 
-import { mapMape } from './mapeChart.map';
+import { mapMape, mapMapeTrend } from './mapeChart.map';
 
-// MAPE 막대 최대 기준(%) — 막대 길이 환산용.
-const MAPE_MAX = 40;
+// 전체는 파랑, 보증은 주황, 일반은 초록 — 수요 예측 추이 차트와 같은 색 체계.
+//   같은 구분은 같은 색으로 두고 예측(FCST_*)은 실선, 실적(ACT_*)은 점선으로 가른다.
+const TOTAL_COLOR = '#1565c0';
+const WARRANTY_COLOR = '#ef6c00';
+const GENERAL_COLOR = '#2e7d32';
+const ACT_DASH = { strokeDasharray: '6 4' };
 
-// 막대 하나 — 폭은 JSX inline style 금지(STR-05)라 ref 로 DOM 에 직접 설정(formatItem 과 동일 기법).
-const MapeBar = ({ product, value }: { product: string; value: number }) => {
-  const fillRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (fillRef.current) {
-      fillRef.current.style.width = `${Math.min(100, (value / MAPE_MAX) * 100)}%`;
-    }
-  }, [value]);
-  return (
-    <div className={styles.mapeBarRow}>
-      <span className={styles.mapeBarLabel}>{product}</span>
-      <div className={styles.mapeBarTrack}>
-        <div className={styles.mapeBarFill} ref={fillRef} />
-      </div>
-      <span className={styles.mapeBarPct}>{value}%</span>
-    </div>
-  );
-};
-
-// 예측 정확도(MAPE) — 제품별 가로 막대 + 전체 평균. wijmo FlexChart(Bar)가 컨테이너 높이 반영에
-//   계속 실패해(26px 뭉개짐) HTML/CSS 막대로 구현한다. HTML 은 컨테이너 높이에 자동 반응.
+// 예측 정확도(MAPE) — 좌: 전체 평균 박스(P_DMF0084_GET_MAPE), 우: 선택 제품의 M0~M12 월별 누적
+//   예측 · 실적 꺾은선(P_DMF0084_GET_MAPE_TREND, 스펙 '개요' 시트 MAPE Section). 제품은 단일 선택
+//   (사용자 결정 2026-12-07 — 수요 예측 추이 · 재고 전망 차트와 같은 단일 콤보).
+//   시리즈명은 SP MEASURE 값 그대로(FCST_TOTAL 등 — 스펙 표기와 같음).
 interface MapeChartProps {
+  product: string; // 선택 제품(NickName) 1개
+  productOptions: string[];
+  onProductChange: (p: string) => void;
   tabId: string;
   filters: DashboardBaseFilters & { nickName: string };
 }
 
-export const MapeChart = ({ tabId, filters }: MapeChartProps) => {
+export const MapeChart = ({
+  product,
+  productOptions,
+  onProductChange,
+  tabId,
+  filters,
+}: MapeChartProps) => {
+  const hostRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
   const { data } = useTabProcQuery<MENU_ID, typeof SHEETS.MAPE>({
     menuId: MENU_ID,
     sheetName: SHEETS.MAPE,
     tabId,
     filters,
-    enabled: !!filters,
+    enabled: !!filters?.nickName,
+  });
+  const { data: trend } = useTabProcQuery<MENU_ID, typeof SHEETS.MAPE_TREND>({
+    menuId: MENU_ID,
+    sheetName: SHEETS.MAPE_TREND,
+    tabId,
+    filters,
+    enabled: !!filters?.nickName,
   });
 
-  const { bars, avg } = mapMape(data?.o_rc1 ?? []);
+  const { avg } = mapMape(data?.o_rc1 ?? []);
+  const { points, unit } = useMemo(() => mapMapeTrend(trend?.o_rc1 ?? []), [trend]);
+
+  useEffect(() => {
+    if (!hostRef.current) return undefined;
+    const chart = new FlexChart(hostRef.current, {
+      itemsSource: points,
+      bindingX: 'x',
+      chartType: ChartType.LineSymbols,
+      series: [
+        { name: 'FCST_TOTAL', binding: 'FCST_TOTAL', symbolSize: 5 },
+        { name: 'FCST_WARRANTY', binding: 'FCST_WARRANTY', symbolSize: 5 },
+        { name: 'FCST_GENERAL', binding: 'FCST_GENERAL', symbolSize: 5 },
+        { name: 'ACT_TOTAL', binding: 'ACT_TOTAL', symbolSize: 5, style: ACT_DASH },
+        { name: 'ACT_WARRANTY', binding: 'ACT_WARRANTY', symbolSize: 5, style: ACT_DASH },
+        { name: 'ACT_GENERAL', binding: 'ACT_GENERAL', symbolSize: 5, style: ACT_DASH },
+      ],
+      palette: [
+        TOTAL_COLOR,
+        WARRANTY_COLOR,
+        GENERAL_COLOR,
+        TOTAL_COLOR,
+        WARRANTY_COLOR,
+        GENERAL_COLOR,
+      ],
+      legend: { position: Position.Top },
+      // X축 라벨은 M0 부터 3개월 간격만 표시.
+      axisX: {
+        labelAngle: 0,
+        overlappingLabels: OverlappingLabels.Show,
+        itemFormatter: quarterLabelFormatter(monthIndex(points[0]?.x ?? '')),
+      },
+      axisY: { min: 0, majorGrid: false, axisLine: true },
+    });
+    applyCompactTooltip(chart);
+    styleLineLegend(chart);
+    drawYUnitTop(chart, unit);
+    return attachAutoSize(chart, hostRef.current);
+  }, [points, unit]);
 
   return (
     <div className={styles.panel}>
@@ -58,6 +106,16 @@ export const MapeChart = ({ tabId, filters }: MapeChartProps) => {
           {t(...LBL.mapeTitle)}
           <small>(MAPE)</small>
         </span>
+        <div className={styles.chartTool}>
+          <label>{t(...LBL.product)}</label>
+          <select value={product} onChange={e => onProductChange(e.target.value)}>
+            {productOptions.map(p => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
       <div className={styles.panelBody}>
         <div className={styles.mapeWrap}>
@@ -65,10 +123,8 @@ export const MapeChart = ({ tabId, filters }: MapeChartProps) => {
             <span className={styles.mapeAvgLabel}>{t(...LBL.mapeAvg)}</span>
             <span className={styles.mapeAvgValue}>{avg}%</span>
           </div>
-          <div className={styles.mapeBars}>
-            {bars.map(b => (
-              <MapeBar key={b.product} product={b.product} value={b.value} />
-            ))}
+          <div className={styles.mapeChartCell}>
+            <div className={styles.chartHost} ref={hostRef} />
           </div>
         </div>
       </div>

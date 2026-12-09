@@ -1,0 +1,78 @@
+{
+  "id": "20261209073902_INC",
+  "at": "2026-12-09T07:39:02+09:00",
+  "ms": 1796769542411,
+  "source": "incident",
+  "status": "pending",
+  "sig": "보류 park 를 개선안 상태 판정에 넣어 반영 줄 un batch job 끝 판정이 같은 기준으로 보류 안을 뺌",
+  "title": "보류(park)를 개선안 상태 판정에 넣어 반영 줄, U3, BATCH JOB 끝 판정이 같은 기준으로 보류 안을 뺌",
+  "evidence": "사건 20261209_072505_R12_ALL(줄 맨 앞 20261205151600_SELF 보류, 07:02 뒤 시도 없음). 같은 서명 사건 12-03~12-09 10건 이상(events.jsonl). orch-propstate.js:16-22 stateOf 에 보류 확인 없음. orch-selfcheck.js:1272 applyQueue 는 batchWait 일 때만 autoWaitMs 를 봄. orch-usercheck.js:150 pendAll 은 held(stateOf hold)만 뺌. orch-batch.js:61-67 ended 에 보류 사유 없음. orch-selfcheck.js:1308 pend0 와 orch-batch.js:38 waiting 은 p.park 를 뺌. pending 575건 중 보류 364건",
+  "targets": [
+    "tools/VibeManager/orch-propstate.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_batch_park.js"
+  ],
+  "before_after": "전: 보류는 park 필드 하나로 표시되고 소비처 5곳 중 2곳만 확인함. 보류 안이 반영 줄 맨 앞(ready)에 서고 U3 대기 수에 들어가며 BATCH JOB 끝 판정에서 끝나지 않은 항목으로 남음. 후: stateOf 가 p.park 면 'park' 를 돌려줌. applyQueue 는 stateOf park 안을 outside 로 보내고 ready 에 넣지 않음. U3 pendAll 은 park 안을 빼고 base 문구에 '보완 프로젝트 보류 N건 제외'를 적음. ended 는 park 안에 '보완 프로젝트로 보류' 끝 사유를 돌려줘 마무리 때 남은 항목으로 기록하고 BATCH JOB 을 닫음. 20261204192319_INC 의 entryWhy 가 먼저 반영되면 entryWhy 가 stateOf park 를 쓰게 맞춤(대상 3개 겹침, 반영 직전 다시 읽음)",
+  "verify": "재현 시험 추가: (가) t_orch_usercheck.js 에 이번 사건 입력(묶음 run, order 에 남은 1건이 park 와 2027-02-03 autoWaitMs 가 있는 pending, 다른 pending 544건 중 park 363건) → 지금 값 stuckProp fail 1건, 대기 545건. 기대 stuckProp 0건, 대기 수에서 park 빠짐. (나) t_orch_batch_park.js 에 같은 order 입력으로 ended → 지금 값 ''. 기대 '보완 프로젝트로 보류', closeIfDone 이 묶음을 닫음. (다) applyQueue 에 park 안 → 지금 값 ready. 기대 outside. 명령 node tools/VibeManager/test/t_orch_usercheck.js, node tools/VibeManager/test/t_orch_batch_park.js, node tools/VibeManager/test/run_all.js. 효력 뒤: result.json S13|U3|stuckProp 중 줄 맨 앞이 park 안인 fail 0건",
+  "rollback": "대상 4개 파일을 반영 전 .bak 로 되돌리고 추가한 시험 사례를 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 서명 R12|S13|U3|stuckProp 이 12-03~12-09 10건 이상 재발했고 자동 조치 6회 뒤 다시 남. 사례 2건(오늘 18번 보류 안, 12-04 15:03 20261203055421_SELF 의 autoWaitMs 2027-02-01)이 같은 원인을 공유함: 보류 상태를 소비처마다 따로 판정함",
+  "incident": "20261209_072505_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T07:44:47+09:00",
+      "by": "VMA",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-12-09 07:45:17",
+      "by": "VMA",
+      "what": "일부 반영: orch-batch.js ended 에 보류 안 끝 사유(보완 프로젝트로 보류)와 t_orch_batch_park.js 시험 1건. BATCH JOB B20261202_110738xxxxxxxxxxxg1 18번 정체 해소용. stateOf park, applyQueue, U3 대기 수 부분은 남음"
+    },
+    {
+      "at": "2026-12-09T07:45:17+09:00",
+      "by": "Claude Code 세션",
+      "what": "맡음 해제"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U3|stuckProp"
+    ],
+    "funcs": [
+      {
+        "file": "orch-propstate.js",
+        "fn": "stateOf"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "applyQueue"
+      },
+      {
+        "file": "orch-batch.js",
+        "fn": "ended"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck",
+        "noRunId": false,
+        "running": false
+      },
+      {
+        "type": "batch",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

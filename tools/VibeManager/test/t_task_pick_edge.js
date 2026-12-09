@@ -25,6 +25,8 @@ function page(free, id) {
   const h = wbHtml({ claudeSession: '', free }, P({ root, vibeDir: path.join(root, '.vibe'), extDir: dir, genDir: path.join(shots, 'gen'), outDir: path.join(shots, 'out'), reconOutDir: path.join(shots, 'rec'), tobeDir: path.join(shots, 'tobe'), tobeOutDir: path.join(shots, 'tobeout'), language: 'ko', modelList: [], claudeModel: '' }), { model: '', permissionMode: 'bypassPermissions', id });
   const f = path.join(shots, (free ? 'vma' : 'vmu') + '.html'); fs.writeFileSync(f, h.replace('<head>', '<head>' + fake), 'utf8'); return f;
 }
+// 2026-12-08 routine_work.json 에 문서 대분류 추가(VMA 에만 보임). Routine work 대분류가 2개면 DB 를 먼저 고름, 1개(VMU)면 바로 중분류 열
+async function rwDb(pg) { if (!(await pg.$('.tpick [data-j="0"]'))) await pg.hover('.tpick [data-i="0"]'); }
 (async () => {
   const { chromium } = require(path.join(dir, '..', 'E2E', 'node_modules', 'playwright'));
   const br = await chromium.launch({ channel: 'msedge', headless: true });
@@ -49,7 +51,7 @@ function page(free, id) {
       await pg.screenshot({ path: path.join(shots, W + '_1b_bottom.png') });
       await pg.hover('.tpick [data-r="hist"]'); const hist = await pg.$$eval('.tpick .tpcol:nth-child(2) [data-i] .tpl', ds => ds.map(d => d.textContent));
       chk(`${W} History 아래 = 지난 작업 대분류`, hist.length > 0 && !hist.includes('Timeline'), hist.join(', '));
-      await pg.hover('.tpick [data-r="rw"]'); await pg.hover('.tpick [data-j="0"]');
+      await pg.hover('.tpick [data-r="rw"]'); await rwDb(pg); await pg.hover('.tpick [data-j="0"]');
       const items = await pg.$$eval('.tpick [data-k] .tpl', ds => ds.map(d => d.textContent));
       const cols = await pg.$$eval('.tpick .tpc > .tpcol', ds => ds.length);
       chk(`${W} Routine work › DB › 속도개선 › 상세(4단)`, cols === 4 && (free ? items.join() === 'BATCH JOB 속도개선,UI 속도개선' : items.join() === 'UI 속도개선'), `${cols}열 ${items.join()}`);
@@ -92,7 +94,7 @@ function page(free, id) {
         await pg.click('.tpick .tfok'); const ta = await pg.inputValue('#t');
         chk('VMU 채우기 = 화면 ID, 조회, 대상 부분, 자세한 부분', ta.startsWith('SSP0045 화면 조회 속도를 개선합니다.') && /대상 부분: \S/.test(ta) && ta.includes('자세한 부분: Division 82 조회 9초'), ta.split('\n').slice(0, 3).join(' / '));
       }
-      await pg.click('#pickTask'); await pg.waitForSelector('.tpick [data-r="rw"]', { timeout: 5000 }); await pg.hover('.tpick [data-r="rw"]'); await pg.hover('.tpick [data-j="0"]');
+      await pg.click('#pickTask'); await pg.waitForSelector('.tpick [data-r="rw"]', { timeout: 5000 }); await pg.hover('.tpick [data-r="rw"]'); await rwDb(pg); await pg.hover('.tpick [data-j="0"]');
       await pg.click('.tpick [data-k="0"]'); await pg.keyboard.press('Escape'); const back = await pg.$('.tpick [data-r="rw"]'); chk(`${W} 입력 POPUP 에서 Esc = 목록으로`, !!back && !(await pg.$('.tpick .tff')));
       chk(`${W} 화면 스크립트 오류 없음`, !errs.length, errs.slice(0, 3).join(' | '));
       await pg.close();

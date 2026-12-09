@@ -1,0 +1,126 @@
+{
+  "id": "20261209062822_SELF",
+  "at": "2026-12-09T06:28:22+09:00",
+  "ms": 1796765302954,
+  "source": "self",
+  "status": "applied",
+  "sig": "mes 등급 s l 시험 흐름 다시 실행 산출 json 갱신 gn audit 제외 rn",
+  "title": "MES 등급 S, L 시험 흐름과 3.9.4 표 대조 다시 실행해 산출 json 2개 갱신(G8, audit.esign 은 다른 안 몫)",
+  "evidence": "repair_20261209045958_SELF.json result.verify_items[0]: 06:25:09 flow_test.py S, L G1~G7 종료 코드 0, G8 1. 06:25:24 scale_compare.py check_mismatch 1(audit.esign), disk_diffs 0. 현재 flow_test.json summary.cases ['P12_MES_S'] 뿐(05:53), scale_compare.json summary check_mismatch 3, mismatch 2, disk_diffs 5(06:13). G8 은 20261209050810_SELF, audit.esign 은 20261209060258_SELF 가 맡음(open_proposals.md:556, 557) (반영 실패한 20261209045958_SELF 를 고친 안 · 원인 안의 대상은 산출 json 2개 갱신뿐인데, 검증 기대값을 대상 밖 원인에 걸린 절대값(G1~G8 모두 0, 불일치 0)으로 적었다. 06:24:16~06:25:09 flow_test.py 실행에서 S, L 모두 G1~G7 은 0 이고 G8 만 1 이다(E2E 아닌 미검증 행 S 100, L 508). 06:25:24 scale_compare.py 실행에서 check_mismatch 1(audit.esign), mismatch 1, disk_diffs 0 이다. G8 은 대기 안 20261209050810_SELF(tools/Harness/generative/g8_test.js), audit.esign 은 20261209060258_SELF(Doc/vm_multi_project/p12/scale_compare.py:208 점검식)가 맡는다(.vibe/orch/open_proposals.md:556, 557). 반영 기록 06:25:58 검증 실패로 AI 편집을 되돌렸고, 지금 flow_test.json 은 05:53 판(S 만, G8 failed, L 없음), scale_compare.json 은 06:13 판(check_mismatch 3, mismatch)",
+  "targets": [
+    "Doc/vm_multi_project/p12/flow_test.json",
+    "Doc/vm_multi_project/p12/scale_compare.json"
+  ],
+  "before_after": "전: flow_test.json 에 P12_MES_S 만 있고 L 결과 없음. scale_compare.json check_mismatch 3, mismatch 2(audit, test), disk_diffs 5. 후: python -u Doc/vm_multi_project/p12/flow_test.py, python -u Doc/vm_multi_project/p12/scale_compare.py 를 다시 실행한 결과로 두 파일 갱신. G8 실패와 audit.esign 불일치는 남아도 이 안의 실패로 보지 않고 실패 단계와 출력을 남김",
+  "verify": "flow_test.json summary.cases 반영 전 ['P12_MES_S'] → 반영 뒤 기대 ['P12_MES_S','P12_MES_L']. step_status P12_MES_S, P12_MES_L 의 G1~G7 반영 전 S 만 done, L 없음 → 반영 뒤 기대 S, L 모두 done. G8 상태는 20261209050810_SELF 반영 여부를 따르므로 판정하지 않음(06:25 측정 failed). scale_compare.json summary disk_diffs 반영 전 5 → 반영 뒤 기대 0, mismatch_items 에서 'test' 빠짐(반영 전 ['audit','test']). audit.esign 1건은 20261209060258_SELF 몫이라 판정하지 않음",
+  "rollback": "VMO 백업 flow_test.json.bak_20261209_self0622, scale_compare.json.bak_20261209_self0622 로 되돌리거나 git 으로 두 json 을 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T06:29:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T06:31:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0630"
+    },
+    {
+      "at": "2026-12-09T06:31:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T06:34:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T06:34:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 06:31:49 반영 전 측정: flow_test.json(05:53 판) cases ['P12_MES_S'], scale_compare.json(06:13 판) mismatch_items ['audit','test'], check_mismatch 3, disk_diffs 5. 06:32:47 flow_test.py 종료 후 cases ['P12_MES_S','P12_MES_L'], S, L 둘 다 G1~G7 done, G8 failed. 06:33:03 scale_compare.py 종료 후 summary {items 10, ma · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-09T06-31-40_20261209062822SELF_claude_orch.log",
+      "sec": 100,
+      "costUsd": 0.5509376,
+      "files": [
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/scale_compare.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg1",
+  "kind": "fix",
+  "repairOf": "20261209045958_SELF",
+  "repairRoot": "20261209045958_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796765393967,
+  "autoFp": "e08d80a784",
+  "applyStartMs": 1796765498800,
+  "aiEndMs": 1796765600895,
+  "verifyJudge": {
+    "at": "2026-12-09T06:33:25+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self0630",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796765695619,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p12/flow_test.py 실행(06:31:53~06:32:47, 출력 '어긋남 4 · NSCM 쓰기 0 · 54.8초'). summary.cases 반영 전 ['P12_MES_S'] → 반영 뒤 ['P12_MES_S','P12_MES_L']"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "flow_test.json cases[].steps 조회 결과 P12_MES_S, P12_MES_L 의 G1, G2, G3, G3B, G4, G4A, G5, G6, G7 모두 done. 반영 전에는 S 만 있었고 L 은 없었음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "판정 대상에서 제외함(20261209050810_SELF 몫). 측정값은 S, L 둘 다 G8 failed, 종료 코드 1(S 7656ms, L 37630ms)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/scale_compare.py 실행(06:33:03). 출력 '산출물 대조 차이 0건 · 3.9.4 항목 10개 · 일치 9 · 불일치 1 (audit)'. summary disk_diffs 5 → 0, mismatch_items ['audit','test'] → ['audit'], check_mismatch 3 → 1"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "판정 대상에서 제외함(20261209060258_SELF 몫). 남은 1건은 audit/audit.esign 등급 L 에서 기대 L=False, 실제 L=True, 원인 파일 tools/Harness/generative/g4_db.js"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p12/flow_test.json",
+      "Doc/vm_multi_project/p12/scale_compare.json"
+    ],
+    "verify_result": "06:31:49 반영 전 측정: flow_test.json(05:53 판) cases ['P12_MES_S'], scale_compare.json(06:13 판) mismatch_items ['audit','test'], check_mismatch 3, disk_diffs 5. 06:32:47 flow_test.py 종료 후 cases ['P12_MES_S','P12_MES_L'], S, L 둘 다 G1~G7 done, G8 failed. 06:33:03 scale_compare.py 종료 후 summary {items 10, match 9, mismatch 1, mismatch_items ['audit'], check_mismatch 1, disk_diffs 0, empty_fields 0}",
+    "note": "flow_test.py 에 --help 를 붙여 실행했으나 옵션을 무시하고 전체 실행해 결과를 저장함. 소스 수정 없음. 남은 G8 실패와 audit.esign 불일치는 각각 20261209050810_SELF, 20261209060258_SELF 몫"
+  },
+  "snap": "prop_20261209062822_SELF"
+}

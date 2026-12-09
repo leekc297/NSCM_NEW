@@ -1,0 +1,27 @@
+{
+  "id": "20261209103407_SELF_2",
+  "at": "2026-12-09T10:34:07+09:00",
+  "ms": 1796780047888,
+  "source": "self",
+  "status": "pending",
+  "sig": "실행 중 기록과 프로세스 영향 .vibe 감시 체인",
+  "title": "실행 중 기록과 프로세스 영향(.vibe, 감시, 체인)",
+  "evidence": "vibe-ctx.js:218 vibeDir = <root>/.vibe(프로젝트 상태). 실행 중 VMO 감시, 업무 작업 체인이 tools 경로를 잡고 있음",
+  "targets": [
+    "Doc/vm_multi_project/p9/runtime_impact.md (신규)"
+  ],
+  "before_after": "없음 → 이동 시각에 멈춰야 하는 감시, 러너 목록, 멈춤 방법(stop_requests 요청 파일, 직접 종료 금지), 재개 순서",
+  "verify": "목록의 프로세스 종류가 proc-registry 원장 종류와 맞음",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

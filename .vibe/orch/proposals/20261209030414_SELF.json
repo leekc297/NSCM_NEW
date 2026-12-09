@@ -1,0 +1,30 @@
+{
+  "id": "20261209030414_SELF",
+  "at": "2026-12-09T03:04:14+09:00",
+  "ms": 1796753054590,
+  "source": "self",
+  "status": "pending",
+  "sig": "생성 흐름 탐지기 genflow_scan.py 작성 genwait gengate covered 전환",
+  "title": "생성 흐름 탐지기 genflow_scan.py 작성(GENWAIT, GENGATE covered 전환)",
+  "evidence": "vmo_work_areas.csv GENWAIT, GENGATE 행 scan_cmd 빈칸, status uncovered. orch-sessionwork.js 50줄 areaOn 이 scan_cmd 없으면 false",
+  "targets": [
+    "tools/Harness/verify/genflow_scan.py (신규)",
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "생성 흐름 정체, 실패 탐지 0 → <루트>/vibe/gen/state.json 의 waiting, blocked, failed 단계를 clusters 로 출력하고 두 행 covered, scan_cmd 채움",
+  "verify": "python -u tools/Harness/verify/genflow_scan.py --selftest ALL PASS. NSCM conversion 켜지는 행 29 유지(지금 29). 반영 전 미측정: 시험 프로젝트 state.json 기준 탐지 건수",
+  "rollback": "신규 파일 삭제, 두 행 status uncovered, scan_cmd 빈칸으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230532_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796780996177,
+  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+}

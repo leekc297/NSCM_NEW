@@ -1,0 +1,130 @@
+{
+  "id": "20261209053332_SELF",
+  "at": "2026-12-09T05:33:32+09:00",
+  "ms": 1796762012836,
+  "source": "self",
+  "status": "applied",
+  "sig": "mes 팩 gn 고아 엔터티 process 로 등급 s 흐름 gn 중단 시험 막힘 표본 교체 rn",
+  "title": "MES 팩 G3 고아 엔터티 PROCESS 로 등급 S 흐름 G3 중단(시험 ㉔ 막힘 표본 교체 포함)",
+  "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G3 tail '고아 엔터티 1건 (PROCESS)'. 앞 반영(20261209033115_SELF) 게이트 newBad 'S2 t_gen_flow.js FAIL ㉔ G3 게이트 미통과 = 막힘'. t_gen_flow.js:177, 210-215 가 MES S + 기준정보 고아 PROCESS 를 막힘 표본으로 씀. g3b_tobe.js:132 는 팩 읽기(149줄) 전에 model.gate 로 blocked 판정하므로 TST 표본 팩(t_gen_flow.js:125-137, 고아 C)으로 막힘 시험 가능 (반영 실패한 20261209033115_SELF 를 고친 안 · 원인 tools/VibeManager/test/t_gen_flow.js:210-215 시험 ㉔가 'MES S + 기준정보 = 고아 PROCESS' 를 G3 게이트 미통과 표본으로 씀(177줄 주석 같은 전제). 안이 entities.csv PROD_RESULT rel_target 에 PROCESS 를 더해 고아를 없애자 G3 통과, g3b_tobe.js 가 blocked 대신 시험 모드 자동 확정으로 진행해 ㉔ 실패(05:32:35 게이트 다시 실행 PASS 71 FAIL 1, 05:30:31 반영 전 게이트에서는 t_gen_flow.js 통과). 안의 대상에 이 시험 파일이 빠짐. 반영 결과의 flow_test S G3 done, g3_model.js selftest S7 통과는 기록(result.verify_result)대로 맞음)",
+  "targets": [
+    "tools/packs/domain/mes/entities.csv",
+    "tools/Harness/generative/g3_model.js",
+    "tools/VibeManager/test/t_gen_flow.js"
+  ],
+  "before_after": "entities.csv: PROD_RESULT 행 rel_target 에 PROCESS 추가, PROC_CD 속성(ref, 필수 N, 등급 S) 추가 → MES S 기준정보 포함 범위 고아 0. g3_model.js: 자기 시험 S7(MES S 기본 범위 PROCESS 관계 1건, 고아 0) 추가. t_gen_flow.js: ㉔ 막힘 표본을 MES S + mesMods 에서 TST 표본 팩 프로젝트(Object.assign({}, tst, { modules: ['시험'], testMode: true }), runG3(dB, ['--packs', packs]))로 바꿈. 177줄 주석의 '기준정보 포함 시 고아 PROCESS' 문구 삭제. MES S + mesMods 시험 모드 = G3 통과, G3B 자동 확정 시험 1건 추가",
+  "verify": "node tools/VibeManager/test/t_gen_flow.js: 반영 전 미측정(이번 진단 세션에 실행 권한 없음, 기록상 반영 전 게이트 통과, 앞 반영 뒤 PASS 71 FAIL 1) → 반영 뒤 기대 FAIL 0, PASS 는 반영 전보다 1 많음(MES S + 기준정보 G3 통과 시험 추가). node tools/Harness/generative/g3_model.js --selftest: 반영 뒤 기대 'PASS S7' 줄 있음. python -u Doc/vm_multi_project/p12/flow_test.py --only S: 반영 전 G3 failed(고아 PROCESS) → 반영 뒤 기대 G3 done(G8 은 별도 안 20261209050810_SELF 범위)",
+  "rollback": "entities.csv, g3_model.js, t_gen_flow.js 를 백업 태그 내용으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T05:50:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T05:52:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 263/268개 파일 통과(PASS 6917, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self0550"
+    },
+    {
+      "at": "2026-12-09T05:52:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T05:54:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.4초) · 6.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T05:54:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-09 실행. node --check g3_model.js, t_gen_flow.js 통과(처음 t_gen_flow.js 에서 'dS' 이름 중복 구문 오류, dMS 로 바꾼 뒤 통과). t_gen_flow.js 반영 전 ALL PASS 72 → 반영 뒤 ALL PASS 73. g3_model.js --selftest 반영 전 ALL PASS 6 → 반영 뒤 ALL PASS 7(S7 통과). flow_test.py --only S 반영 전 G3 failed → 반영 뒤 G3 done, G3B done, G4~G7 don · 변경 8개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p12/flow_test.json, Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T05-52-10_20261209053332SELF_claude_orch.log",
+      "sec": 123,
+      "costUsd": 0.9749231999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "tools/Harness/generative/g3_model.js",
+        "tools/Harness/generative/g4_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/packs/domain/mes/entities.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T05:55:57+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6919, FAIL 4), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230535_SELF",
+  "kind": "fix",
+  "repairOf": "20261209033115_SELF",
+  "repairRoot": "20261209033115_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796763005972,
+  "autoFp": "9e8688ba9a",
+  "applyStartMs": 1796763129103,
+  "aiEndMs": 1796763253113,
+  "verifyJudge": {
+    "at": "2026-12-09T05:54:17+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.4초) · 6.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0550",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796763264299,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_flow.js: 반영 전 ALL PASS 72 → 반영 뒤 ALL PASS 73, FAIL 0. 'PASS ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함', 'PASS ㉔ MES S + 기준정보 시험 모드 = G3 통과, G3B 권장안 자동 확정'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/Harness/generative/g3_model.js --selftest: 반영 전 ALL PASS 6 → 반영 뒤 'PASS S7 MES S 기준정보 포함 = PROCESS 관계 1건, 고아 0건', ALL PASS 7"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 반영 전 'G3 failed 게이트 False', G3B 미실행 → 반영 뒤 'G3 done 게이트 True', 'G3B done'. G8 failed 는 별도 안 20261209050810_SELF 범위라 판정에서 뺌"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/entities.csv",
+      "tools/Harness/generative/g3_model.js",
+      "tools/VibeManager/test/t_gen_flow.js"
+    ],
+    "verify_result": "2026-12-09 실행. node --check g3_model.js, t_gen_flow.js 통과(처음 t_gen_flow.js 에서 'dS' 이름 중복 구문 오류, dMS 로 바꾼 뒤 통과). t_gen_flow.js 반영 전 ALL PASS 72 → 반영 뒤 ALL PASS 73. g3_model.js --selftest 반영 전 ALL PASS 6 → 반영 뒤 ALL PASS 7(S7 통과). flow_test.py --only S 반영 전 G3 failed → 반영 뒤 G3 done, G3B done, G4~G7 done, G8 failed(별도 안 범위)",
+    "note": "entities.csv PROD_RESULT rel_target 에 PROCESS 추가, PROC_CD(ref, 필수 N, 등급 S) 추가. g3_model.js S7 추가. t_gen_flow.js ㉔ 막힘 표본을 TST 표본 팩(고아 C)으로 바꿈, 177줄 주석 문구 삭제, MES S + mesMods 시험 모드 G3 통과와 G3B 자동 확정 시험 1건 추가. 전체 시험 run_all.js 는 묶음 마지막에 VMO 게이트가 돌리므로 실행하지 않음"
+  },
+  "snap": "prop_20261209053332_SELF",
+  "earlyClosed": "2026-12-09T05:54:24+09:00"
+}

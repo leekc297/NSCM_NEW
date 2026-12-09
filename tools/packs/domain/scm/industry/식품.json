@@ -1,0 +1,34 @@
+{
+  "key": "식품",
+  "label": "식품",
+  "trace_unit": "batch",
+  "process_type": "process",
+  "inspections": [],
+  "regulations": [
+    {
+      "code": "HACCP",
+      "min_grade": "L",
+      "items": [
+        "원료 입고 로트와 계획 연결"
+      ]
+    }
+  ],
+  "entity_add": [
+    {
+      "entity_id": "ITEM",
+      "attr_id": "SHELF_DAYS",
+      "attr_name": "유통 기한 일수",
+      "attr_type": "number",
+      "min_grade": "S"
+    },
+    {
+      "entity_id": "INVENTORY",
+      "attr_id": "EXPIRE_DT",
+      "attr_name": "유통 기한",
+      "attr_type": "date",
+      "min_grade": "M"
+    }
+  ],
+  "note": "유통 기한 지난 재고는 기초 재고(CALC_BOH)에서 뺌. 계절 수요 큼",
+  "row_status": "초안"
+}

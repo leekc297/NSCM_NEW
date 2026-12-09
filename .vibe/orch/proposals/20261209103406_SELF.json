@@ -1,0 +1,27 @@
+{
+  "id": "20261209103406_SELF",
+  "at": "2026-12-09T10:34:06+09:00",
+  "ms": 1796780046393,
+  "source": "self",
+  "status": "pending",
+  "sig": "vs code 확장 설치 원본 전환 계획",
+  "title": "VS Code 확장 설치 원본 전환 계획",
+  "evidence": "scripts/sync_install.js:9 vm = __dirname/.. (저장소 tools/VibeManager 기준). 설치 폴더 ~/.vscode/extensions/marisoft.vibe-manager-*. orch-selfcheck.js 도 설치 폴더 경로를 참조함",
+  "targets": [
+    "Doc/vm_multi_project/p9/install_plan.md (신규)"
+  ],
+  "before_after": "없음 → 이동 뒤 설치 원본 = VibeCore/vm. sync_install.js, orch-selfcheck.js, extension.js extDir 가 바뀌는 줄과 설치 폴더 비교 방법",
+  "verify": "임시 복사본에서 sync_install.js --dry 를 임시 설치 폴더 대상으로 돌려 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+}

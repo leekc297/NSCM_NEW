@@ -9,7 +9,7 @@
 |---|---|---|
 | features/demand/src/pages/sales-plan-01/components/SalesPlan01Form.module.scss | component | 8 |
 | features/demand/src/pages/sales-plan-01/components/SalesPlan01Form.tsx | component | 462 |
-| features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | component | 1347 |
+| features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | component | 1354 |
 | features/demand/src/pages/sales-plan-01/components/SalesPlan01Modals.tsx | component | 305 |
 | features/demand/src/pages/sales-plan-01/index.ts | index | 2 |
 | features/demand/src/pages/sales-plan-01/sales-plan-01.constants.ts | constants | 240 |
@@ -31,7 +31,7 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 5 | Y | SalesPlan01Form.tsx:93 SalesPlan01Form.tsx:110 SalesPlan01Grid.tsx:149 SalesPlan01.tsx:70 SalesPlan01.tsx:163 |
+| (useTabComboQueries) | hook | 5 | Y | SalesPlan01Form.tsx:93 SalesPlan01Form.tsx:110 SalesPlan01Grid.tsx:150 SalesPlan01.tsx:70 SalesPlan01.tsx:163 |
 | DMF0021/dayRange//call-proc | hook | 1 | Y | SalesPlan01.tsx:103 |
 | DMF0021/Sales Plan//call-proc | hook | 1 | Y | SalesPlan01.tsx:122 |
 | DMF0021/spreadTitle//call-proc | hook | 1 | Y | SalesPlan01.tsx:131 |
@@ -64,18 +64,18 @@
 | ItemField | onChange | <arrow> set | jsx | features/demand/src/pages/sales-plan-01/components/SalesPlan01Form.tsx | 411 |
 | OwnerField | onChange | <arrow> set | jsx | features/demand/src/pages/sales-plan-01/components/SalesPlan01Form.tsx | 434 |
 | Checkbox | onChange | <arrow> set | jsx | features/demand/src/pages/sales-plan-01/components/SalesPlan01Form.tsx | 452 |
-| g | updatedLayout | attach | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 289 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 767 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 842 |
-| g | pastingCell | beginningEditHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 844 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 960 |
-| g | pastedCell | pastedCellHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 974 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1020 |
-| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1024 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1132 |
-| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1182 |
-| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1251 |
-| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1301 |
+| g | updatedLayout | attach | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 290 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 768 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 843 |
+| g | pastingCell | beginningEditHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 845 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 961 |
+| g | pastedCell | pastedCellHandler | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 975 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1021 |
+| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1025 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1133 |
+| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1183 |
+| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1252 |
+| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 1302 |
 | ColumnLayoutModal | onSave | <arrow> onSettingChanged,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:META_PROGRAM_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/demand/src/pages/sales-plan-01/components/SalesPlan01Modals.tsx | 233 |
 | MeasureSelectModal | onApply | <arrow> onSettingChanged,applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:META_PROGRAM_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map | jsx | features/demand/src/pages/sales-plan-01/components/SalesPlan01Modals.tsx | 280 |
 | SalesPlan01Form | onSearch | handleSearch | jsx | features/demand/src/pages/sales-plan-01/SalesPlan01.tsx | 560 |
@@ -114,9 +114,9 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| titleMetas | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 356 |
-| dynColMetas | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER |  | titleWidth |  |  |  | object | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 382 |
-| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | m.width ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 490 |
+| titleMetas | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 357 |
+| dynColMetas | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER |  | titleWidth |  |  |  | object | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 383 |
+| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | m.width ?? DYN_COL_DEFAULT_WIDTH | true |  |  | object | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 491 |
 | buildGroupKeyOf | column?.binding ?? '' |  |  | column?.visible !== false |  |  | object | features/demand/src/pages/sales-plan-01/SalesPlan01.tsx | 341 |
 
 ## 7. 메시지 코드
@@ -163,7 +163,7 @@
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | 개인화 색 (ColumnLayoutModal 저장값) — 정적 컬럼만 (동적 기간 컬럼은 위에서 return). | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 741 |
+| code | 개인화 색 (ColumnLayoutModal 저장값) — 정적 컬럼만 (동적 기간 컬럼은 위에서 return). | features/demand/src/pages/sales-plan-01/components/SalesPlan01Grid.tsx | 742 |
 | endpoint | ⭐ mount 시 1회 admin 메타 fetch (#42/#65 동적 속성관리 baseline) + persist 된 이전 filters 무효화. | features/demand/src/pages/sales-plan-01/SalesPlan01.tsx | 230 |
 | code | 저장된 컬럼 개인화(titleSet) 복원 — fetchStaticColumns 가 await 후 메타에 적용. | features/demand/src/pages/sales-plan-01/useSalesPlan01Store.ts | 103 |
 | endpoint | ⭐ master hook §2.3 "UI 생성의 동적 속성관리" — Column 동적 fetch (SHEET_COLUMNS 66건, division 서버 필터). | features/demand/src/pages/sales-plan-01/useSalesPlan01Store.ts | 407 |

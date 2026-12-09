@@ -1,0 +1,27 @@
+{
+  "id": "20261209103401_SELF",
+  "at": "2026-12-09T10:34:01+09:00",
+  "ms": 1796780041608,
+  "source": "self",
+  "status": "pending",
+  "sig": "실행 hook .claude 참조 조사와 settings 초안",
+  "title": "실행 hook, .claude 참조 조사와 settings 초안",
+  "evidence": "CLAUDE.md §5 하네스 hook 3종이 tools/Harness/hooks 에 있음. 플랜 :500 실행 hook 11파일 21건. 요청 '실행 hook, .claude/settings 변경은 human 에 초안만'",
+  "targets": [
+    "Doc/vm_multi_project/p9/settings_draft.md (신규)"
+  ],
+  "before_after": "없음 → .claude/settings.json hook command 경로 전과 후, 실행 hook 스크립트의 tools 참조 줄, 적용 순서. attach-context.ps1 은 20261201113001_SELF 반영이 끝난 뒤의 내용으로 적음",
+  "verify": "settings.json 의 tools/ 경로 hook 수 = 초안 행 수. 반영 전 미측정",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209103359_SELF"
+}

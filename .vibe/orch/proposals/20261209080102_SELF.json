@@ -1,0 +1,139 @@
+{
+  "id": "20261209080102_SELF",
+  "at": "2026-12-09T08:01:02+09:00",
+  "ms": 1796770862090,
+  "source": "self",
+  "status": "applied",
+  "sig": "gn 게이트의 ene 아닌 미검증 행 분류 수동 검수 행 as is 대조 행 라벨 메시지 코드 행",
+  "title": "G8 게이트의 E2E 아닌 미검증 행 분류(수동 검수 행, AS-IS 대조 행, 라벨·메시지 코드 행)",
+  "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/test.json:14-18 counts.unverifiedNonE2E 100(화면 5/5 실패, 화면마다 'E2E 아닌 미검증 20행' :185). L 은 508(20261209062826_SELF evidence). INV_STOCK verify_ledger.csv E2E 아닌 ERROR 20행 = 93~109줄 'W4 검사기 구현 대상(수동 검수)' 17, 92줄 STATIC+META align_check.py(AS-IS grid 대조) 1, 16·19줄 META '화면 소스에 라벨/메시지 코드 호출 없음' 2. 게이트 규칙 g8_test.js:15, 215 'E2E 아닌 미검증 행 0'. 생성 프로젝트는 AS-IS 가 없음",
+  "targets": [
+    "tools/Harness/generative/g8_test.js"
+  ],
+  "before_after": "전: E2E 아닌 미검증 행은 종류와 상관없이 게이트 실패. 후: 사람 결정(human 1 권장안)대로 수동 검수(W4) 행은 E2E 처럼 사람 범위로 따로 세고(manualRows, 사유 기록), AS-IS 가 없는 생성 프로젝트의 AS-IS 대조 행은 대상 아님 사유를 붙여 따로 셈. 라벨·메시지 코드 2행은 생성 화면 틀(templates.js)이 메시지 코드를 부르지 않는 것인지 확인해 결함이면 followups 로 올리고 게이트에서 빼지 않음. test.json 에 종류별 건수를 남김. 시험 사례 추가(수동 검수 행 = 게이트 제외, 라벨 행 = 게이트 실패)",
+  "verify": "node tools/Harness/generative/g8_test.js --selftest: 반영 전 미측정 → 반영 뒤 사례 2개 늘어남. python -u Doc/vm_multi_project/p12/flow_test.py 뒤 test.json counts.unverifiedNonE2E: 반영 전 S 100, L 508 → 반영 뒤 기대 S 10(라벨·메시지 2행 × 5화면, 결함 판정 시), 수동 검수·AS-IS 대조 행은 따로 센 칸으로 옮겨감",
+  "rollback": "g8_test.js 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T08:18:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T08:20:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self0818"
+    },
+    {
+      "at": "2026-12-09T08:20:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 08:24:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T08:24:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 08:24:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209082421_SELF"
+    },
+    {
+      "at": "2026-12-09T08:24:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. selftest 반영 전 ALL PASS 20 → 반영 뒤 ALL PASS 22(2026-12-09 08:22:34). test.json counts.unverifiedNonE2E S 100 → 10, L 508 → 48. 수동 검수 S 85, L 408, AS-IS 대조 대상 아님 S 5, L 52 로 따로 센 칸에 옮겨감(2026-12-09 08:22:55, 08:23:08 KST). flow_test.py 는 권한 차단으로 g8_test.js 단독 실행으로 대신 측정 · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p12/scale_compare.json",
+      "log": ".vibe\\logs\\2026-12-09T08-20-05_20261209080102SELF_claude_orch.log",
+      "sec": 252,
+      "costUsd": 1.7152176000000008,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p12/scale_compare.py",
+        "tools/Harness/generative/g8_test.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T08:25:50+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 264/268개 파일 통과(PASS 6920, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxg2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796771900728,
+  "autoFp": "573373dbe6",
+  "applyStartMs": 1796772004065,
+  "aiEndMs": 1796772257149,
+  "verifyJudge": {
+    "at": "2026-12-09T08:24:20+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self0818",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796772260777,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/Harness/generative/g8_test.js --selftest: 반영 전 'ALL PASS 20' → 반영 뒤 'ALL PASS 22'(S21 라벨·메시지 코드 행 = 게이트 실패, S22 AS-IS 있는 프로젝트 = AS-IS 대조 행 대상 아님 처리 안 함 추가). node --check SYNTAX_OK. 2026-12-09 08:22:34"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py 는 권한 확인에서 막혀 실행 못 함. 같은 측정값(test.json counts.unverifiedNonE2E)을 node g8_test.js <루트> 로 G8 단계만 다시 돌려 확인함(G1~G7 산출물은 기존 것). S: 100 → 10(labelCodeRows 10 = 2행 × 5화면, manualRows 85, asisNARows 5, unverifiedNonE2EAll 100), test.json at 2026-12-08T23:22:55Z. L: 508 → 48(labelCode 48 = 2행 × 24화면, manualRows 408, asisNARows 52), at 2026-12-08T23:23:08Z. 두 프로젝트 gate false, 남은 사유 = 라벨·메시지 코드 2행/화면(결함, followups)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g8_test.js"
+    ],
+    "verify_result": "selftest 반영 전 ALL PASS 20 → 반영 뒤 ALL PASS 22(2026-12-09 08:22:34). test.json counts.unverifiedNonE2E S 100 → 10, L 508 → 48. 수동 검수 S 85, L 408, AS-IS 대조 대상 아님 S 5, L 52 로 따로 센 칸에 옮겨감(2026-12-09 08:22:55, 08:23:08 KST). flow_test.py 는 권한 차단으로 g8_test.js 단독 실행으로 대신 측정",
+    "note": "종전 개선안 20261209062826_SELF 가 엔진 범위로 빼던 noChecker(W4), noCode 를 이번 안대로 바꿈: W4 = manual(사람 범위, 게이트 제외), AS-IS 없는 프로젝트의 AS-IS 대조 = asisNA(게이트 제외), 그 밖 W7 = engineGap.checkerCannot(게이트 제외 유지), 라벨·메시지 코드 행 = labelCode(게이트 실패 유지). AS-IS 유무 = project.json asis, asisRoot, generative.asis. 다른 파일에서 test.json 의 engineGap.noChecker, noCode 를 읽는 곳은 tools 안 Grep 0건. 전체 시험(run_all.js)은 지시대로 실행 안 함(묶음 끝 VMO 게이트). 검증 2를 지정 명령으로 돌리지 못한 이유 = flow_test.py 실행이 권한 확인에서 막힘.",
+    "followups": [
+      {
+        "title": "생성 프로젝트 화면 소스를 판정 도구가 찾지 못해 라벨·메시지 코드 2행이 미검증으로 남음",
+        "evidence": "judge.py:310 P('nscm-fe','features',feat,'src','pages',...) 로 화면 폴더를 찾음. 생성 프로젝트 %TEMP%/vm_p12_mes_s/fe 는 .gitkeep, README 뿐이고 화면 소스는 Doc/gen/INV_STOCK/features/misc/src/pages/inv-stock/components/InvStockForm.tsx:17 t('LBL00112', '_Search') 에 있음. judge.py:362, 390 meta_i1, meta_i4 '화면 소스에 라벨/메시지 코드 호출 없음' = S 5화면 × 2행, L 24화면 × 2행",
+        "targets": [
+          "tools/Harness/verify/judge.py",
+          "tools/Harness/generative/g7_build.js"
+        ],
+        "before_after": "전: 생성 프로젝트는 nscm-fe 폴더가 없어 화면 소스 0개로 보고 라벨·메시지 코드 행이 미검증. 후: VIBE_PROJECT 의 FE 폴더(fe/ 또는 G7 이 쓴 Doc/gen/<ID>/features 경로)에서 화면 소스를 읽거나, G7 이 생성 화면을 fe/src/features 에 배치함",
+        "verify": "node tools/Harness/generative/g8_test.js %TEMP%/vm_p12_mes_s: 지금 counts.labelCodeRows 10, unverifiedGate 10, gate false(2026-12-09 08:22:55) → 이 변경만으로 labelCodeRows 0. --no-db 라 'DB 미조회' 사유로 바뀌는지는 반영 전 미측정",
+        "rollback": "judge.py, g7_build.js 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209080102_SELF",
+  "earlyClosed": "2026-12-09T08:24:20+09:00"
+}

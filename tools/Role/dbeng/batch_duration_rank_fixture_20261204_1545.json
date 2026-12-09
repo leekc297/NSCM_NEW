@@ -1,0 +1,498 @@
+{
+ "source": "Doc/PERF_점검/BATCH/SCP/PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_진행순서_20261204.md:13-49",
+ "source_note": "2026-12-04 15:46 클라우드 회신 원문은 대화 회신이라 저장 파일 없음. 회신 값을 옮겨 적은 진행순서 md 표에서 뽑음. 회차 값을 알 수 있는 대상(1위 END 설명 2개, 8위 END 설명 4개, 10위 분 단위 3회차)은 runs, 나머지는 [L2-0] 대상별 값(summary)으로 넣음. 10위 회차 값 4, 3, 3 은 회차 3, 평균 3.3, 최대 4, 최근 3, 분 단위 정수 조건에서 나오는 유일한 조합이고 앞 두 회차 순서는 미확인(결과 같음)",
+ "domain": "SCP",
+ "date": "20261204",
+ "name": "PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36",
+ "source_line": "BATCH_속도점검_PR_SCP_RPT_GLOBAL_PSI_MD_MM_외36_20261204_1545_일괄.sql 클라우드 실행 결과(2026-12-04 15:46:22 ~ 15:46:44)",
+ "targets": [
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL",
+  "PR_SCP_XLS_PSI_GLOBAL",
+  "PR_SCP_ANL_PSI_GLOBAL_SMALL",
+  "PR_SCP_ANL_PSI_PRODUCTION",
+  "PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF",
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK",
+  "PR_SCP_ANL_PSI_GLOBAL",
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL_S",
+  "PR_SCP_RPT_GLOBAL_PSI_MD_WW",
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK_S",
+  "PR_SCP_ANL_PRODUCTION_PLAN_CUTOFF",
+  "PR_SCP_ANL_TACT_TIME",
+  "PR_SCP_XLS_PSI_GLOBAL_S",
+  "PR_SCP_RPT_GLOBAL_PSI_MD_MM",
+  "PR_SCP_ANL_CAPA_BALANCE_40",
+  "PR_SCP_ANL_WORKING_TIME",
+  "PR_SCP_ANL_CAPA_BALANCE_8182",
+  "PR_SCP_ANL_SHIPMENT_PLAN_SEMI_CUTOFF",
+  "PR_SCP_ANL_PLAN_N",
+  "PR_SCP_XLS_BOH_SMALL_CELL",
+  "PR_SCP_ANL_PSI_PRODUCTION_AMEND",
+  "PR_SCP_ANL_PROBLEM_REPORT_DEMAND",
+  "PR_SCP_MST_CAPA_PROD_PLAN_APPLY",
+  "PR_SCP_RPT_GLOBAL_PSI_STD_DIO",
+  "PR_SCP_XLS_BOH",
+  "PR_SCP_ANL_PSI_GLOBAL_ESS",
+  "PR_SCP_MST_CAPA_PROD_PLAN_APPLY_ELTR",
+  "PR_SCP_ANL_CELL_TRAY_SIMULATION",
+  "PR_SCP_ANL_PSI_ELECTRODE",
+  "PR_SCP_ANL_SUPPLY_PSI_BY_MODEL_82",
+  "PR_SCP_XLS_PSI_GLOBAL_ESS",
+  "PR_SCP_ANL_UI_EE_SEARCH_DATA_CREATE",
+  "PR_SCP_XLS_PSI_GLOBAL_ELECTRODE",
+  "PR_SCP_XLS_PSI_GLOBAL_ELECTRODE_S",
+  "PR_SCP_XLS_PSI_GLOBAL_ELECTRODE_BOM",
+  "PR_SCP_XLS_PSI_GLOBAL_ESS_S",
+  "PR_SCP_ANL_CAPA_BALANCE_EE"
+ ],
+ "data": {
+  "PR_SCP_XLS_PSI_GLOBAL": {
+   "summary": {
+    "runs": 9,
+    "done_runs": 7,
+    "err_runs": 4,
+    "avg_min": "24.9",
+    "max_min": "77.1",
+    "last_min": "0.5"
+   },
+   "note": "없음. 81 사업부 회차 61.8, 70.2, 77.1. 81_UC, 81_ST 회차 0.5~0.8"
+  },
+  "PR_SCP_ANL_PSI_GLOBAL_SMALL": {
+   "summary": {
+    "runs": 4,
+    "done_runs": 4,
+    "err_runs": 0,
+    "avg_min": "13.6",
+    "max_min": "14.6",
+    "last_min": "13.8"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_PSI_PRODUCTION": {
+   "summary": {
+    "runs": 21,
+    "done_runs": 20,
+    "err_runs": 0,
+    "avg_min": "9.0",
+    "max_min": "14.7",
+    "last_min": "0.2"
+   },
+   "note": "없음. 미종료 12-03 13:18 시작"
+  },
+  "PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF": {
+   "summary": {
+    "runs": 2,
+    "done_runs": 2,
+    "err_runs": 0,
+    "avg_min": "7.6",
+    "max_min": "14.7",
+    "last_min": "0.4"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK": {
+   "summary": {
+    "runs": 3,
+    "done_runs": 3,
+    "err_runs": 0,
+    "avg_min": "6.4",
+    "max_min": "8.6",
+    "last_min": "5.5"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_PSI_GLOBAL": {
+   "summary": {
+    "runs": 17,
+    "done_runs": 17,
+    "err_runs": 0,
+    "avg_min": "4.5",
+    "max_min": "8.8",
+    "last_min": "0.1"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_RPT_GLOBAL_PSI_MD_WW": {
+   "summary": {
+    "runs": 13,
+    "done_runs": 13,
+    "err_runs": 0,
+    "avg_min": "3.4",
+    "max_min": "8.9",
+    "last_min": "0.8"
+   },
+   "note": "첫 START ~ END. 81 사업부 회차 6~8.9, 계획 없음 건너뜀 회차 0"
+  },
+  "PR_SCP_ANL_PRODUCTION_PLAN_CUTOFF": {
+   "summary": {
+    "runs": 2,
+    "done_runs": 2,
+    "err_runs": 0,
+    "avg_min": "3.1",
+    "max_min": "5.9",
+    "last_min": "0.2"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_TACT_TIME": {
+   "summary": {
+    "runs": 15,
+    "done_runs": 14,
+    "err_runs": 0,
+    "avg_min": "2.8",
+    "max_min": "5.9",
+    "last_min": "0.1"
+   },
+   "note": "없음. 미종료 12-01 17:45 시작"
+  },
+  "PR_SCP_XLS_PSI_GLOBAL_S": {
+   "summary": {
+    "runs": 8,
+    "done_runs": 8,
+    "err_runs": 0,
+    "avg_min": "1.5",
+    "max_min": "4.2",
+    "last_min": "0.1"
+   },
+   "note": "END 설명(12-01 ~ 12-04). 호출 1번에 START, END 2번씩 기록"
+  },
+  "PR_SCP_RPT_GLOBAL_PSI_MD_MM": {
+   "summary": {
+    "runs": 13,
+    "done_runs": 13,
+    "err_runs": 0,
+    "avg_min": "1.3",
+    "max_min": "3.7",
+    "last_min": "0.4"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_CAPA_BALANCE_40": {
+   "summary": {
+    "runs": 2,
+    "done_runs": 2,
+    "err_runs": 0,
+    "avg_min": "0.4",
+    "max_min": "0.4",
+    "last_min": "0.4"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_WORKING_TIME": {
+   "summary": {
+    "runs": 14,
+    "done_runs": 14,
+    "err_runs": 0,
+    "avg_min": "0.3",
+    "max_min": "0.7",
+    "last_min": "0.0"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_CAPA_BALANCE_8182": {
+   "summary": {
+    "runs": 5,
+    "done_runs": 5,
+    "err_runs": 0,
+    "avg_min": "0.3",
+    "max_min": "0.6",
+    "last_min": "0.2"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_SHIPMENT_PLAN_SEMI_CUTOFF": {
+   "summary": {
+    "runs": 2,
+    "done_runs": 2,
+    "err_runs": 0,
+    "avg_min": "0.3",
+    "max_min": "0.5",
+    "last_min": "0.1"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_PLAN_N": {
+   "summary": {
+    "runs": 2,
+    "done_runs": 2,
+    "err_runs": 0,
+    "avg_min": "0.3",
+    "max_min": "0.3",
+    "last_min": "0.3"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_XLS_BOH_SMALL_CELL": {
+   "summary": {
+    "runs": 3,
+    "done_runs": 3,
+    "err_runs": 0,
+    "avg_min": "0.3",
+    "max_min": "0.3",
+    "last_min": "0.3"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_PSI_PRODUCTION_AMEND": {
+   "summary": {
+    "runs": 1,
+    "done_runs": 1,
+    "err_runs": 0,
+    "avg_min": "0.2",
+    "max_min": "0.2",
+    "last_min": "0.2"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_PROBLEM_REPORT_DEMAND": {
+   "summary": {
+    "runs": 21,
+    "done_runs": 21,
+    "err_runs": 0,
+    "avg_min": "0.0",
+    "max_min": "0.0",
+    "last_min": "0.0"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_MST_CAPA_PROD_PLAN_APPLY": {
+   "summary": {
+    "runs": 2,
+    "done_runs": 2,
+    "err_runs": 0,
+    "avg_min": "0.0",
+    "max_min": "0.0",
+    "last_min": "0.0"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_RPT_GLOBAL_PSI_STD_DIO": {
+   "summary": {
+    "runs": 7,
+    "done_runs": 7,
+    "err_runs": 0,
+    "avg_min": "0.0",
+    "max_min": "0.0",
+    "last_min": "0.0"
+   },
+   "note": "END 설명 00:00, 00:01. [L2] 미종료 6건은 START 2번 기록 탓"
+  },
+  "PR_SCP_XLS_BOH": {
+   "summary": {
+    "runs": 14,
+    "done_runs": 14,
+    "err_runs": 0,
+    "avg_min": "0.0",
+    "max_min": "0.0",
+    "last_min": "0.0"
+   },
+   "note": "없음"
+  },
+  "PR_SCP_ANL_PSI_GLOBAL_ESS": {
+   "summary": {
+    "runs": 5,
+    "done_runs": 0,
+    "err_runs": 0,
+    "avg_min": null,
+    "max_min": null,
+    "last_min": null
+   },
+   "note": "START 5회, END 로그 0회"
+  },
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL": {
+   "note": "END 설명 40:00(40 FN), 38:02(40 MA). [L2-0] 205회는 단계 로그를 시작으로 셈",
+   "runs": [
+    {
+     "end_type": "END",
+     "end_mmss": "40:00"
+    },
+    {
+     "end_type": "END",
+     "end_mmss": "38:02"
+    }
+   ]
+  },
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL_S": {
+   "note": "END 설명 02:19, 04:59, 02:20, 05:18",
+   "runs": [
+    {
+     "end_type": "END",
+     "end_mmss": "02:19"
+    },
+    {
+     "end_type": "END",
+     "end_mmss": "04:59"
+    },
+    {
+     "end_type": "END",
+     "end_mmss": "02:20"
+    },
+    {
+     "end_type": "END",
+     "end_mmss": "05:18"
+    }
+   ]
+  },
+  "PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK_S": {
+   "note": "첫 START ~ END 분 단위. END 설명 소요 칸 비어 있음",
+   "runs": [
+    {
+     "end_type": "END",
+     "start_end_min": 4
+    },
+    {
+     "end_type": "END",
+     "start_end_min": 3
+    },
+    {
+     "end_type": "END",
+     "start_end_min": 3
+    }
+   ]
+  }
+ },
+ "expect_top13": [
+  {
+   "rank": "1",
+   "target": "PR_SCP_XLS_PSI_GLOBAL_SMALL",
+   "runs": "2",
+   "avg": "39.0",
+   "max": "40.0",
+   "last": "38.0",
+   "err": "0",
+   "open": "0",
+   "note": "END 설명 40:00(40 FN), 38:02(40 MA). [L2-0] 205회는 단계 로그를 시작으로 셈"
+  },
+  {
+   "rank": "2",
+   "target": "PR_SCP_XLS_PSI_GLOBAL",
+   "runs": "9",
+   "avg": "24.9",
+   "max": "77.1",
+   "last": "0.5",
+   "err": "4",
+   "open": "2",
+   "note": "없음. 81 사업부 회차 61.8, 70.2, 77.1. 81_UC, 81_ST 회차 0.5~0.8"
+  },
+  {
+   "rank": "3",
+   "target": "PR_SCP_ANL_PSI_GLOBAL_SMALL",
+   "runs": "4",
+   "avg": "13.6",
+   "max": "14.6",
+   "last": "13.8",
+   "err": "0",
+   "open": "0",
+   "note": "없음"
+  },
+  {
+   "rank": "4",
+   "target": "PR_SCP_ANL_PSI_PRODUCTION",
+   "runs": "21",
+   "avg": "9.0",
+   "max": "14.7",
+   "last": "0.2",
+   "err": "0",
+   "open": "1",
+   "note": "없음. 미종료 12-03 13:18 시작"
+  },
+  {
+   "rank": "5",
+   "target": "PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF",
+   "runs": "2",
+   "avg": "7.6",
+   "max": "14.7",
+   "last": "0.4",
+   "err": "0",
+   "open": "0",
+   "note": "없음"
+  },
+  {
+   "rank": "6",
+   "target": "PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK",
+   "runs": "3",
+   "avg": "6.4",
+   "max": "8.6",
+   "last": "5.5",
+   "err": "0",
+   "open": "0",
+   "note": "없음"
+  },
+  {
+   "rank": "7",
+   "target": "PR_SCP_ANL_PSI_GLOBAL",
+   "runs": "17",
+   "avg": "4.5",
+   "max": "8.8",
+   "last": "0.1",
+   "err": "0",
+   "open": "0",
+   "note": "없음"
+  },
+  {
+   "rank": "8",
+   "target": "PR_SCP_XLS_PSI_GLOBAL_SMALL_S",
+   "runs": "4",
+   "avg": "3.7",
+   "max": "5.3",
+   "last": "5.3",
+   "err": "0",
+   "open": "0",
+   "note": "END 설명 02:19, 04:59, 02:20, 05:18"
+  },
+  {
+   "rank": "9",
+   "target": "PR_SCP_RPT_GLOBAL_PSI_MD_WW",
+   "runs": "13",
+   "avg": "3.4",
+   "max": "8.9",
+   "last": "0.8",
+   "err": "0",
+   "open": "0",
+   "note": "첫 START ~ END. 81 사업부 회차 6~8.9, 계획 없음 건너뜀 회차 0"
+  },
+  {
+   "rank": "10",
+   "target": "PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK_S",
+   "runs": "3",
+   "avg": "3.3",
+   "max": "4",
+   "last": "3",
+   "err": "0",
+   "open": "0",
+   "note": "첫 START ~ END 분 단위. END 설명 소요 칸 비어 있음"
+  },
+  {
+   "rank": "11",
+   "target": "PR_SCP_ANL_PRODUCTION_PLAN_CUTOFF",
+   "runs": "2",
+   "avg": "3.1",
+   "max": "5.9",
+   "last": "0.2",
+   "err": "0",
+   "open": "0",
+   "note": "없음"
+  },
+  {
+   "rank": "12",
+   "target": "PR_SCP_ANL_TACT_TIME",
+   "runs": "15",
+   "avg": "2.8",
+   "max": "5.9",
+   "last": "0.1",
+   "err": "0",
+   "open": "1",
+   "note": "없음. 미종료 12-01 17:45 시작"
+  },
+  {
+   "rank": "13",
+   "target": "PR_SCP_XLS_PSI_GLOBAL_S",
+   "runs": "8",
+   "avg": "1.5",
+   "max": "4.2",
+   "last": "0.1",
+   "err": "0",
+   "open": "0",
+   "note": "END 설명(12-01 ~ 12-04). 호출 1번에 START, END 2번씩 기록"
+  }
+ ]
+}

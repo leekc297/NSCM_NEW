@@ -12,7 +12,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import dayjs from '@foundation/dayjs';
 import type { FlexGridColumnConfig, RawFlexGridColumnConfig } from '@foundation/models';
 import { CustomMergeManager, type EditTracker } from '@foundation/utils';
-import { DataGrid } from '@shared/components';
+import { type ColumnWidthAutoSave, DataGrid } from '@shared/components';
 
 import { MENU_ID, SHEETS } from '../capa.constants';
 import type { CalendarRow, CapaRow } from '../capa.types';
@@ -33,6 +33,8 @@ interface CapaGridProps {
   checkResult: boolean;
   /** checkEmpty — C14 연두 하이라이트 게이트(03 C14). */
   checkEmpty: boolean;
+  /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
+  columnWidthAutoSave?: ColumnWidthAutoSave;
 }
 
 // BEF_Mk (+_RESULT) → 당월-k yyyymm/헤더 매핑(03 §2.3·Vis5·§3 V10 — GAP-07·08).
@@ -87,6 +89,7 @@ export const CapaGrid = ({
   fromYyyymm,
   checkResult,
   checkEmpty,
+  columnWidthAutoSave,
 }: CapaGridProps) => {
   // 월 헤더 더블클릭 드릴다운 상태 — 펼친 월(M_yyyymm) 집합.
   const drilledMonthsRef = useRef<Set<string>>(new Set());
@@ -343,6 +346,7 @@ export const CapaGrid = ({
 
   return (
     <DataGrid<CapaRow>
+      columnWidthAutoSave={columnWidthAutoSave}
       gridRef={gridRef}
       gridFilterRef={gridFilterRef}
       editTrackerRef={editTrackerRef}
