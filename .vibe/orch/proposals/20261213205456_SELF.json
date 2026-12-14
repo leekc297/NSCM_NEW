@@ -1,0 +1,31 @@
+{
+  "id": "20261213205456_SELF",
+  "at": "2026-12-13T20:54:56+09:00",
+  "ms": 1797162896404,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 패치 뒤 사본에서 실패하는 vm 시험 n개를 core 분리 구조에 맞추는 패치 추가",
+  "title": "P9 패치 뒤 사본에서 실패하는 VM 시험 4개를 CORE 분리 구조에 맞추는 패치 추가",
+  "evidence": "t_longsess.js:82 기대값 글자를 패치가 toolsRoot() 로 바꿈. t_claim_proposal.js:9, 13 은 vibe-ctx.js 를 복사하지 않고 --root 도 주지 않음. t_orch_selfcheck.js:128 은 tools/Harness/vibe_ctx.py 를 복사하지 않음. t_vibe_ctx.js:27 REPO 가 VibeCore 를 가리키고 K1 3줄은 VIBE_CORE 를 물려받음. 조건을 바꾼 변형에서 앞 2개 ALL PASS, t_orch_selfcheck FAIL 8 → 3, t_vibe_ctx FAIL 12 → 2",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager",
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "패치가 기대값 글자를 바꾸고 시험 준비 파일이 빠짐 → t_longsess 82줄 치환을 빼고, t_claim_proposal 은 --root 임시 폴더, t_orch_selfcheck 는 vibe_ctx.py 복사, t_vibe_ctx 는 REPO 를 프로젝트 루트로 두고 K1 에서 VIBE_CORE 를 뺌. 남는 L1 projectRoot, P1 2줄은 원인 확인",
+  "verify": "패치를 다시 적용한 사본에서 VIBE_PROJECT, VIBE_CORE 를 사본으로 두고 node <사본 VibeCore>/tools/VibeManager/test/<시험>.js <VM 폴더>. 지금 FAIL 줄 t_longsess 1, t_claim_proposal 5, t_orch_selfcheck 8, t_vibe_ctx 12. 이 변경만으로 기대 0, 0, 3, 2 이하",
+  "rollback": "patches 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209153724_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

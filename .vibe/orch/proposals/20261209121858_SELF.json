@@ -1,0 +1,133 @@
+{
+  "id": "20261209121858_SELF",
+  "at": "2026-12-09T12:18:58+09:00",
+  "ms": 1796786338751,
+  "source": "self",
+  "status": "applied",
+  "sig": "psn split path 중첩 ts psmn 루트 계산 패턴 추가 조사",
+  "title": "ps1 Split-Path 중첩, ts·psm1 루트 계산 패턴 추가 조사",
+  "evidence": "refs.csv 루트 계산 패턴은 py, js, ps1 의 parents[n], ../.., dirname 3중, '..','..' 만 셈. Split-Path -Parent 중첩은 패턴 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs.csv"
+  ],
+  "before_after": "루트 계산 625행 → Split-Path 중첩과 ts, psm1 행 추가",
+  "verify": "반영 전 미측정(Split-Path 중첩 grep 미실행)",
+  "rollback": "추가 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T20:06:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:07:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8588, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:04:38), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2006"
+    },
+    {
+      "at": "2026-12-13T20:07:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 20:10:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T20:10:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 20:10:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213201005_SELF"
+    },
+    {
+      "at": "2026-12-13T20:10:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 명령: python -X utf8 %TEMP%/p9sp/d.py check(20:09:35 반영 전, 20:09:41 반영 뒤). refs.csv 전체 행 1569 → 1607, 루트 계산 행 625 → 663, 소스에 있고 refs.csv 에 없는 줄 38 → 0. Split-Path 중첩 0건, psm1 파일 0개(반영 전후 같음). 반영 뒤 추가 행 줄 원문 불일치 0, 칸 수 이상 0, 번호 연속 True. 백업과 대조: 종전 바이트 그대로 True, CRLF True. 전체 시험(run_all.js)은 지시대로 미실행 · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/test/t_orch_usercheck.js",
+      "log": ".vibe\\logs\\2026-12-13T20-07-27_20261209121858SELF_claude_orch.log",
+      "sec": 148,
+      "costUsd": 1.3788987999999998,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/vm_multi_project/p9/refs.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:29:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 83.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103359_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797159986477,
+  "autoFp": "53504ed20c",
+  "applyStartMs": 1797160046141,
+  "aiEndMs": 1797160196160,
+  "verifyJudge": {
+    "at": "2026-12-13T20:10:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2006",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797160203293,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전 미측정이던 Split-Path 중첩을 20:09:35 에 잼: tools 의 ps1 20개에서 중첩 0건, Split-Path 1개 줄 8건. refs.csv 에 없는 루트 계산 줄 38건(ts 37, ps1 1). 반영 뒤 20:09:41 에 없는 줄 0건"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/refs.csv"
+    ],
+    "verify_result": "명령: python -X utf8 %TEMP%/p9sp/d.py check(20:09:35 반영 전, 20:09:41 반영 뒤). refs.csv 전체 행 1569 → 1607, 루트 계산 행 625 → 663, 소스에 있고 refs.csv 에 없는 줄 38 → 0. Split-Path 중첩 0건, psm1 파일 0개(반영 전후 같음). 반영 뒤 추가 행 줄 원문 불일치 0, 칸 수 이상 0, 번호 연속 True. 백업과 대조: 종전 바이트 그대로 True, CRLF True. 전체 시험(run_all.js)은 지시대로 미실행",
+    "note": "추가 행은 번호 1570~1607. 조사 범위는 기존 refs.csv 와 같은 tools 폴더(node_modules 제외). 개선안이 예상한 Split-Path 중첩 행과 psm1 행은 대상이 없어 0건. 이동 구분 칸은 move_list.csv 값임. 이 파일은 같은 묶음의 다른 안 대상이라 읽지 말아야 했으나 조사 초기에 1회 읽었고 고치지 않음. 그 안이 구분을 바꾸면 새 38행의 이동 구분을 다시 맞춰야 함. 새 38행은 patches/index.csv 와 diff 에 아직 없음. 패치 다시 만들기는 대기 안 20261213194612_SELF 대상과 겹침. 찾기 스크립트는 %TEMP% 에만 있음. p9_refs_scan.py(20261209121856_SELF)가 이 패턴을 세는지는 미확인. 되돌리기: 번호 1570~1607 행 삭제",
+    "followups": [
+      {
+        "title": "refs.csv 에 ps1, ts 폴더 간 참조와 .claude/hooks 루트 계산 줄 추가",
+        "evidence": "refs.csv 의 폴더 간 참조 816행은 py 778, js 38 이고 ps1, ts 는 0행. 빠진 줄: tools/AsisFacts/agent.ps1:28(..\\Docs\\md2xlsx.py), tools/Harness/new-screen.ps1:10(..\\VibeManager\\vibe-ctx.js), tools/E2E/playwright.config.ts:51(../VibeManager, ../Harness), tools/E2E/lib/condeval.ts:38(tools/VibeManager). refs.csv 는 tools 만 담아 .claude/hooks/check-plan-before-test.ps1:31 과 .claude/hooks/check-work-mode.ps1:15 의 ..\\..\\tools\\Harness 참조도 없음",
+        "targets": [
+          "Doc/vm_multi_project/p9/refs.csv"
+        ],
+        "before_after": "ps1, ts 폴더 간 참조 0행 → 4행, .claude/hooks 루트 계산 0행 → 2행",
+        "verify": "python csv 로 refs.csv 에서 위 파일:줄 6건을 셈. 지금 0건(2026-12-13 20:09 기준 파일), 기대 6건",
+        "rollback": "추가한 6행 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209121858_SELF",
+  "earlyClosed": "2026-12-13T20:10:03+09:00"
+}

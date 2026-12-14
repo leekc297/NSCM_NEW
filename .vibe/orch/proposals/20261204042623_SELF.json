@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:26:23+09:00",
   "ms": 1796325983138,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|cpumetricmismatch",
   "title": "사용자 지적 감지기 추가 U51 cpuMetricMismatch: 작업관리자 CPU 50% 미만인데 VMO 는 90% 이상, 100% 로 표시함",
   "evidence": "사용자 지적(2026-12-03T12:04:44+09:00) \"작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요.\"",
@@ -40,7 +40,52 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T21:15:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T21:16:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7124, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2115"
+    },
+    {
+      "at": "2026-12-09T21:16:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 21:18:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T21:20:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7135, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09 21:20:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209212034_SELF"
+    },
+    {
+      "at": "2026-12-09T21:20:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 21:18 node --check orch-usercheck.js 통과, user_checks.json JSON 읽기 통과. t_orch_usercheck.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(U51 11건 추가). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 반영 전 '문장 391 | 위반 0' → 반영 뒤 '문장 393 | 위반 0'. 실제 cpu_check.jsonl 24시간 표본 58건 중 15 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T21-16-46_20261204042623SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.1534444,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U51",
@@ -67,12 +112,66 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 04:29:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796818499845,
+  "autoFp": "40a57e35a9",
+  "applyStartMs": 1796818604731,
+  "aiEndMs": 1796818734433,
+  "verifyJudge": {
+    "at": "2026-12-09T21:18:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801510162112,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7135, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self2115",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796818833969,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 2026-12-09 21:17:30 ALL PASS(668줄, U51 시험 없음) → 반영 뒤 21:18:23 ALL PASS(679줄). U51 11건 PASS: 원장 active + 감지기 함수 있음, 통과 표본 4건(차이 15%p 이하, 연속 끊김, 하루 지난 표본, winUtility 대체), 실패 표본 2건(VMO 100/95/92% 대 작업관리자 42/40/45% = 실패 1 차이 최대 58%p), diffPct 60, runN 4 설정, check() 결과 포함, 기록 지운 뒤 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 21:18 node --check orch-usercheck.js 통과, user_checks.json JSON 읽기 통과. t_orch_usercheck.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(U51 11건 추가). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 반영 전 '문장 391 | 위반 0' → 반영 뒤 '문장 393 | 위반 0'. 실제 cpu_check.jsonl 24시간 표본 58건 중 15%p 초과 23건(정보용, 3회 연속 여부는 안 셈)",
+    "note": "비교 자료 = .vibe/orch/cpu_check.jsonl(orch-state.js cpuCheck 가 남기는 VMO 값과 같은 시각 typeperf 값). mem.jsonl 은 CPU 칸 없음, fe_cpu.json 은 'FE 5173 CPU 코어 90% 미만' 글뿐이라 비교 표본에서 뺌. 비교 기준 = taskMgr 칸(orch-state.js:184 12-03 14:23 실측으로 작업관리자 값 = % Processor Time 으로 정정함). 개선안의 % Processor Utility 는 taskMgr, winTime 이 없을 때만 100 상한으로 씀. user_checks.json U53~U58 6건도 detector cpuMetricMismatch, pending-detector 인데 이번 범위는 U51 뿐이라 바꾸지 않음. 켜면 같은 판정이 6건 더 나와 중복 처리 기준이 먼저 필요함. targets 의 다른 test 파일 20개는 고칠 내용 없어 건드리지 않음.",
+    "followups": [
+      {
+        "title": "U53~U58 cpuMetricMismatch 원장 항목을 U51 로 묶거나 dupOf 처리",
+        "evidence": "tools/VibeManager/user_checks.json U53~U58 6건 detector cpuMetricMismatch status pending-detector, why '12번과 같은 현상'",
+        "targets": [
+          "tools/VibeManager/user_checks.json"
+        ],
+        "before_after": "6건 pending-detector → U51 중복 표시(또는 closed)로 정리, 같은 감지기 판정 중복 없음",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS · 반영 전 미측정",
+        "rollback": "user_checks.json 6건 status 를 pending-detector 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204042623_SELF"
 }

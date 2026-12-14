@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:14:20+09:00",
   "ms": 1796469260735,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "같은 보류로 열린 사건 n_n_rn_all pn n_n_rn_all pn 을 의도한 보류 로 닫기",
   "title": "같은 보류로 열린 사건 20261205_161126_R4_ALL(P13), 20261205_161125_R4_ALL(P8)을 '의도한 보류'로 닫기",
   "evidence": "사건 160804는 사용자 지시(VMA)로 '의도한 보류, 조치 없음' 해결. 같은 원인의 P8, P13 사건은 open",
@@ -19,9 +19,94 @@
   "levelWhy": "",
   "incident": "20261205_161125_R4_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T20:40:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:40:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2040"
+    },
+    {
+      "at": "2026-12-13T20:40:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T20:41:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T20:41:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 사건 파일 status 조회: 반영 전 acting 2건(개선안 기재 open 2건) → 반영 뒤 resolved 2건. 출력 '20261205_161125_R4_ALL resolved prev=acting actions=3', '20261205_161126_R4_ALL resolved prev=acting actions=3'. JSON 구문 오류 없음. 2026-12-13 20:40:59 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-batch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T20-40-24_20261205201420INC_claude_orch.log",
+      "sec": 48,
+      "costUsd": 0.6569302,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162005687,
+  "autoFp": "12a5341566",
+  "testsChecked": true,
+  "applyStartMs": 1797162023493,
+  "aiEndMs": 1797162072555,
+  "verifyJudge": {
+    "at": "2026-12-13T20:41:19+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2040",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162079682,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node 로 사건 파일 2건을 JSON.parse 해 status 조회(2026-12-13 20:40:59). 20261205_161125_R4_ALL resolved, 20261205_161126_R4_ALL resolved, 마지막 조치 기록에 사유 문구 있음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "편집 전 파일 조회 결과 status 는 2건 다 open 이 아닌 acting. 2026-12-05 20:12:38, 20:14:23 'Claude 조치 시작' 뒤의 값임. 해결되지 않은 사건 2건을 기준으로 pass 로 판정함"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261205_161125_R4_ALL.json",
+      ".vibe/orch/incidents/20261205_161126_R4_ALL.json"
+    ],
+    "verify_result": "사건 파일 status 조회: 반영 전 acting 2건(개선안 기재 open 2건) → 반영 뒤 resolved 2건. 출력 '20261205_161125_R4_ALL resolved prev=acting actions=3', '20261205_161126_R4_ALL resolved prev=acting actions=3'. JSON 구문 오류 없음. 2026-12-13 20:40:59",
+    "note": "보류 유효 확인(20:40:45): batch_requests.json 에 BQ20261205_SAMWON_PB 대기 중, Doc/vm_multi_project/hold/RESUME_SAMWON_PB 와 p7/GATE_PASS 없음. 원인 코드 안 20261205201416_INC 는 applied. 되돌릴 때 값은 개선안의 open 이 아닌 반영 전 값 acting 이며 prevStatus 칸에 남김. 파일을 직접 고쳐 events.jsonl 의 incident.update 기록은 없음. 전체 시험(run_all.js)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261205201420_INC",
+  "earlyClosed": "2026-12-13T20:41:19+09:00"
 }

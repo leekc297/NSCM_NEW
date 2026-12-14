@@ -1,0 +1,121 @@
+{
+  "id": "20261210071937_SELF",
+  "at": "2026-12-10T07:19:37+09:00",
+  "ms": 1796854777925,
+  "source": "self",
+  "status": "applied",
+  "sig": "공용 as is 창 감시에 창 클래스 소유 창 기록 추가",
+  "title": "공용 AS-IS 창 감시에 창 클래스, 소유 창 기록 추가",
+  "evidence": "tools/AsisLive/asis_live_winwatch.py 15~23줄 windows() 가 GetWindowTextW 제목만 모으고 39줄은 창 수와 제목만 씀. _scen_run_windows.log:212~213 창 10, 창 6 의 종류를 알 수 없었음",
+  "targets": [
+    "tools/AsisLive/asis_live_winwatch.py"
+  ],
+  "before_after": "창 수와 제목 목록 → 제목 없는 창의 클래스와 소유 창 제목을 같은 줄에 덧붙임(Doc/asislive/SCP0037/winlist_watch.py info() 방식)",
+  "verify": "python tools/AsisLive/asis_live_winwatch.py --help 종료코드 0, 런처 실행 중 로그 한 줄에 클래스 칸 1개 이상. 반영 전 미측정",
+  "rollback": "asis_live_winwatch.py 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T08:09:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T08:13:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8351, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0809"
+    },
+    {
+      "at": "2026-12-13T08:13:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T08:15:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T08:15:06+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 python tools/AsisLive/asis_live_winwatch.py --help 종료코드 0, 런처 실행 중 로그 한 줄에 클래스 칸 1개 이상. (앞부분 통과: python tools/AsisLive/asis_live_winwatch.py --help 는)"
+    },
+    {
+      "at": "2026-12-13T08:15:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 → 반영 뒤. --help: 정상 종료 → 정상 종료. 로그 줄의 클래스 칸: 없음(코드가 창 수와 제목만 씀, 런처 로그는 미측정) → 있음. 2026-12-13 08:14:19 main() 1회, 대상 explorer: 'pid 7408 창 12 최대 12 : Program Manager / 다운로드 - 파일 탐색기 | 제목 없음 10 : DummyDWMListenerWindow x5 (소유 없음) / EdgeUiInputTopWndClass x2 (소유 없음) / ...'. 08:14:25 소유 창이 있는 시험 창:  · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-13T08-13-47_20261210071937SELF_claude_orch.log",
+      "sec": 69,
+      "costUsd": 0.585923,
+      "files": [
+        "tools/AsisLive/asis_live_winwatch.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T08:37:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8360, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 27.2초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203090810_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797116934133,
+  "autoFp": "05b3629560",
+  "applyStartMs": 1797117224213,
+  "aiEndMs": 1797117296555,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "python tools/AsisLive/asis_live_winwatch.py --help 종료코드 0, 런처 실행 중 로그 한 줄에 클래스 칸 1개 이상.",
+      "why": "앞부분 통과: python tools/AsisLive/asis_live_winwatch.py --help 는 반영 전후 사용법 1줄을 출력하고 오류 없이 종료(종료코드 0). 뒷부분 미실행: AsisLive.Host 프로세스가 0개라 런처 실행 중 로그를 잴 수 없음. 대신 main() 반복 1회를 explorer pid 5개로 돌려 로그 5줄에 '제목 없",
+      "status": "open",
+      "at": "2026-12-13T08:15:06+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T08:15:06+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0809",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797117306784,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "앞부분 통과: python tools/AsisLive/asis_live_winwatch.py --help 는 반영 전후 사용법 1줄을 출력하고 오류 없이 종료(종료코드 0). 뒷부분 미실행: AsisLive.Host 프로세스가 0개라 런처 실행 중 로그를 잴 수 없음. 대신 main() 반복 1회를 explorer pid 5개로 돌려 로그 5줄에 '제목 없음' 칸이 있고, pid 7408 줄에 클래스 5종이 찍힘"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_winwatch.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. --help: 정상 종료 → 정상 종료. 로그 줄의 클래스 칸: 없음(코드가 창 수와 제목만 씀, 런처 로그는 미측정) → 있음. 2026-12-13 08:14:19 main() 1회, 대상 explorer: 'pid 7408 창 12 최대 12 : Program Manager / 다운로드 - 파일 탐색기 | 제목 없음 10 : DummyDWMListenerWindow x5 (소유 없음) / EdgeUiInputTopWndClass x2 (소유 없음) / ...'. 08:14:25 소유 창이 있는 시험 창: '창 5 최대 5 : SCP0037 폼 | 제목 없음 4 : Static x2 (소유 SCP0037 폼) / Button x1 (소유 [Static]) / Static x1 (소유 없음)'. 구문은 ast.parse 통과. AsisLive.Host 창으로는 미확인",
+    "note": "줄 앞부분(시각, pid, 창 수, 최대, 제목) 형식은 그대로 둠. 제목 목록은 종전처럼 300자, 클래스 목록은 600자에서 자름. 제목 없는 창이 없으면 '제목 없음 0' 으로 적음. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 런처 로그 확인은 다음 런처 실행 때 남음"
+  },
+  "snap": "prop_20261210071937_SELF",
+  "earlyClosed": "2026-12-13T08:15:06+09:00"
+}

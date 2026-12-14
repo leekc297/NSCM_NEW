@@ -1,0 +1,175 @@
+{
+  "id": "20261211_072817_R12_ALL",
+  "at": "2026-12-11T07:28:17+09:00",
+  "ms": 1796941697842,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 게이트 시험 4건",
+  "screen": "",
+  "sig": "R12|S13|U21|게이트 시험|20261210001840_INC|1796939421000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 게이트 시험 4건 · 다른 부류(부류마다 2건 미만이면 따로 올리지 않음) 대상 어긋남 1 · 고친 안 반영 완료 40건 제외 · 개선안 3개 · 마지막 2026-12-11 06:50 20261210001840_INC '반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL' · 20261203124928_SELF 2026-12-10 20:29, 20261202152255_INC 2026-12-10 21:14, 20261202152255_INC 2026-12-10 22:14, 20261210001840_INC 2026-12-11 06:50",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|게이트 시험|20261210001840_INC|1796939421000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T07:28:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T08:01:24+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U21 게이트 시험 4건의 원인은 3갈래임. 2건(20261202152255_INC 12-10 21:14, 22:14)은 t_offthread.js:72 가 selfcheck-s1.js:88 반환값(undef, hidden 칸에 ms 포함)을 문자열로 비교해 게이트 부하에서 흔들린 것임. 이 시험을 고치는 대기 안 4건(20261210184011_INC, 20261210192344_SELF, 20261210193749_SELF, 20261210220927_INC)은 orch-batch.js:34 urgent() 가 selfKey S · 개선안 등록 20261211080113_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261210120347_INC · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261211080121_INC · 결과 JSON 뒤 비정상 종료(exit 0(시간 초과))",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-11T07-28-40_claude_orch.log",
+      "sec": 1944,
+      "turns": 13,
+      "costUsd": 1.0883748,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T15:37:26+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261211080113_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T21:29:21+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1788분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-12T21:52:18+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-12T23:52:26+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 108분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T00:46:54+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:39+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T02:51:45+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U21 게이트 시험 4건의 원인은 3갈래임. 2건(20261202152255_INC 12-10 21:14, 22:14)은 t_offthread.js:72 가 selfcheck-s1.js:88 반환값(undef, hidden 칸에 ms 포함)을 문자열로 비교해 게이트 부하에서 흔들린 것임. 이 시험을 고치는 대기 안 4건(20261210184011_INC, 20261210192344_SELF, 20261210193749_SELF, 20261210220927_INC)은 orch-batch.js:34 urgent() 가 selfKey S1/S2/S4 만 먼저 반영해서 orch-batch.js:488 에서 batchWait B20261203_REGROUP_R 로 미뤄짐(history 0줄, 12-10 18:40부터 미반영). 1건(20261210001840_INC)은 옛 t_tokwatch.js 가 반영 보관본에 섞인 것으로, 대기 안 20261210120347_INC(orch-replay.js keep)와 원인, 대상이 같음. 1건(20261203124928_SELF)은 반영 세션이 대상 밖 orch-checkerscan.js:111 문구를 바꿔 t_checkerscan.js:20 이 잡은 것으로, 게이트가 맞게 판정했고 고친 안 20261210204126_SELF 가 대기 중임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 3건(20261203124928_SELF, 20261202152255_INC, 20261210001840_INC)의 gate, repair, history 읽음",
+        "result": "newBad 각 1건: t_checkerscan.js, t_offthread.js ④ 2회, t_tokwatch.js T5"
+      },
+      {
+        "grade": "A",
+        "what": "t_offthread.js:66-72, selfcheck-s1.js:84-88 읽음",
+        "result": "④ 가 JSON.stringify(q1) === JSON.stringify(q2) 로 비교함. 반환값 undef, hidden 에 `${ms}ms` 가 들어 있음. 지금도 고쳐지지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "t_offthread 고침 안 4건의 selfKey, batchWait, history 와 orch-batch.js:34, 207-220, 488 읽음",
+        "result": "4건 모두 batchWait B20261203_REGROUP_R 이고 history 0줄. selfKey 는 없음 2건, FU| 2건이라 urgent() 거짓"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 offthread, replay, U21, urgent 검색",
+        "result": "replay 원인은 20261210120347_INC(L3, 대기)와 같음. urgent 조건을 고치는 대기 안은 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단 단계라 파일을 고치지 않음. 근거는 2026-12-11 07:30~07:45 에 읽은 소스 줄과 개선안 JSON 임",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "게이트를 막는 시험 고침 안을 BATCH JOB 마무리까지 미루지 않고 먼저 반영하고, 같은 시험을 고치는 대기 안은 1건으로 합침",
+      "level": "L3",
+      "levelWhy": "같은 원인(t_offthread ④ ms 비교 흔들림)으로 반영 실패 2건(20261202152255_INC 12-10 21:14, 22:14). 같은 시험 고침 안이 대기 중 4건 더 올라옴. 공통 원인은 orch-batch.js:34 urgent() 가 selfKey 로만 우선 반영을 정하는 구조임",
+      "u21Causes": [
+        "게이트 시험"
+      ],
+      "evidence": "orch-batch.js:34 `const urgent = p => /^S(?:1|2|4)\\|/.test(String(p.selfKey || '')) || !!p.approvedWait;` / orch-batch.js:488 urgent 가 아니고 order 에 없는 안은 autoWaitMs +20분, batchWait 붙임 / 20261210184011_INC, 20261210220927_INC selfKey 없음, 20261210192344_SELF FU|20261203071837_SELF, 20261210193749_SELF FU|20261204090822_INC, 4건 history [] / 20261202152255_INC history 21:14:55, 22:14:25 newBad 'S2 t_offthread.js ④ S1 worker = 같은 스레드' / .vibe/orch/selfcheck/result.json S2 실패 키 S2|t_spec_ctx.js, S2|t_tokwatch.js",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js"
+      ],
+      "before_after": "전: urgent() = selfKey S1/S2/S4 또는 approvedWait. 사건(INC)이나 FU| 에서 나온 시험 고침 안은 BATCH JOB 마무리까지 미뤄짐. 후: (1) 코드 대상이 tools/VibeManager/test/*.js 뿐이고, 그 시험 파일이 최근 selfcheck result.json 의 S2 실패 키에 있거나 최근 반영 실패 newBad 에 나온 안이면 urgent 로 봄(gateBlockFix). (2) 같은 시험 파일 1개만 대상으로 하는 대기 안이 2건 이상이면 가장 먼저 올라온 안만 남기고 나머지는 supersededBy 로 닫고 history 1줄을 남김",
+      "verify": "node tools/VibeManager/test/t_orch_batch_park.js tools/VibeManager 에 표본 추가: ① selfKey 없음, targets [test/t_offthread.js], result.json S2|t_offthread.js 실패 → urgent 참, batchWait 안 붙음 ② 같은 대상 안 4건(실제 id 184011_INC, 192344_SELF, 193749_SELF, 220927_INC) → 남는 안 1건, 3건 supersededBy ③ 대상에 orch-*.js 코드가 섞인 안 → 종전대로 미룸. 지금 값(반영 전): 4건 batchWait B20261203_REGROUP_R, history 0줄. 기대값: 184011_INC 1건이 BATCH JOB 순서 앞에서 반영되고, 그 뒤 반영 게이트 newBad 에 t_offthread ④ 0건",
+      "rollback": "orch-batch.js, t_orch_batch_park.js 를 반영 백업(.bak_<yyyymmdd>_self*)으로 되돌림. supersededBy 로 닫힌 안은 claim_proposal.js 로 pending 복귀",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U21|게이트 시험"
+        ],
+        "funcs": [
+          {
+            "file": "orch-batch.js",
+            "fn": "urgent"
+          }
+        ],
+        "events": [
+          "반영 실패 newBad 의 시험 파일을 고치는 대기 안이 batchWait 상태"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": [
+      {
+        "title": "20261210001840_INC 반영 실패(옛 t_tokwatch.js 보관본)는 20261210120347_INC 와 원인, 대상이 같음",
+        "evidence": "20261210001840_INC repair 07:26:44 '다른 작업이 바꾼 시험 파일이 반영 결과 보관본에 섞임, orch-replay.js:25-28 keep' / 20261210120347_INC targets orch-replay.js, orch-batch.js, levelWhy 001840 4건",
+        "targets": [
+          "tools/VibeManager/orch-replay.js"
+        ],
+        "before_after": "새 안 없음. 20261210120347_INC 반영으로 처리",
+        "verify": "반영 전 미측정. 20261210120347_INC 반영 뒤 20261210001840_INC 다시 반영 때 게이트 newBad 에 t_tokwatch.js T5 0건",
+        "rollback": "해당 없음",
+        "impact": "fix",
+        "dupOf": "20261210120347_INC"
+      },
+      {
+        "title": "20261203124928_SELF 반영 실패는 게이트가 대상 밖 편집을 맞게 잡은 것이고, 고친 안 20261210204126_SELF 가 처리함",
+        "evidence": "20261203124928_SELF repair 20:41:25 orch-checkerscan.js:111 문구 변경, t_checkerscan.js:20 /--selftest ALL PASS/ / supersededBy 20261210204126_SELF pending",
+        "targets": [
+          "tools/VibeManager/orch-checkerscan.js"
+        ],
+        "before_after": "새 안 없음",
+        "verify": "반영 전 미측정. 20261210204126_SELF 반영 게이트에서 t_checkerscan.js PASS",
+        "rollback": "해당 없음",
+        "impact": "fix",
+        "dupOf": "20261210204126_SELF"
+      }
+    ]
+  },
+  "proposal": "20261211080113_INC",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213071018_SELF",
+    "at": "2026-12-13T07:10:24+09:00"
+  },
+  "progressAt": "2026-12-13T07:10:24+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": ""
+}

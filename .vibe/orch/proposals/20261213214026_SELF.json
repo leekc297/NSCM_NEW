@@ -1,0 +1,31 @@
+{
+  "id": "20261213214026_SELF",
+  "at": "2026-12-13T21:40:26+09:00",
+  "ms": 1797165626911,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn flow_test.py 투영 출력 위치를 doc/spec/screens 로 맞춤",
+  "title": "P11 flow_test.py 투영 출력 위치를 Doc/spec/screens 로 맞춤",
+  "evidence": "Doc/vm_multi_project/p11/flow_test.json 2026-12-13 14:15:49 실행: failed_steps TST0001~3 개발. gen.js 종료 코드 2, '요구 원장(기대값 원천) 없음: %TEMP%\\vmo_flow_run\\Doc\\spec\\screens\\TST0001'. flow_test.py:304-305 는 투영을 spec_dir/screens(Doc/spec_src/screens)에 만들고 315줄도 같은 폴더를 읽음. 결정 K1 의 투영 위치는 Doc/spec/screens/<ID>",
+  "targets": [
+    "Doc/vm_multi_project/p11/flow_test.py",
+    "Doc/vm_multi_project/p11/flow_test.json"
+  ],
+  "before_after": "flow_test.py 305줄 --out 과 315줄 pdir 이 Doc/spec_src/screens → 맥락 해석기 expectDir 와 같은 Doc/spec/screens. 다시 실행해 flow_test.json 갱신",
+  "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 실행 뒤 flow_test.json 의 개발 로그에서 '요구 원장(기대값 원천) 없음' 화면 수: 지금 3(2026-12-13 14:15:49 결과 파일 값) → 기대 0",
+  "rollback": "flow_test.py, flow_test.json 반영 전 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205204912_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -119,7 +119,10 @@ const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.rep
     chk('2 workbench: 새 대화 링크 열기(openExternal, 창 scheme), 실패면 문서 첫 줄 안내', wbs.includes('LS.openLink({ entrypoint: ep, cwd, prompt: r.prompt, scheme: vscode.env.uriScheme })') && wbs.includes('opened = await vscode.env.openExternal(link);') && wbs.includes('opened = await vscode.env.openExternal(vscode.Uri.parse(link));') && wbs.includes('새 대화를 열지 못했습니다'));
     chk('2 workbench: 새 대화가 열리면 옮김 기록 + 알림 바로 갱신, 1분 주기도 vibeDir 넘김', wbs.includes("if (opened) { try { LS.markMoved({ vibeDir: wb.api.paths().vibeDir, file: src }); wb.post({ type: 'longSess', items: await LS.scan({ root: wb.api.paths().root, vibeDir: wb.api.paths().vibeDir, vm: longVm() }) });") && wbs.includes("require('./orch-longsess').scan({ root: wb.api.paths().root, vibeDir: wb.api.paths().vibeDir, vm: longVm() })"));
     chk('2 workbench: 데스크톱 프로젝트 = 넘겨주기 첫 cwd 우선, 없으면 마지막 cwd(winPath), 있는 폴더만', wbs.includes("const cwd = [r.folder, LS.winPath(m.cwd)].find(d => { try { return d && fs.statSync(String(d)).isDirectory(); } catch { return false; } }) || '';"));
-    chk('2 workbench: VMA 넘겨주기 = keepModel false', wbs.includes("ctx: Number(m.ctx) || null, keepModel: false });"));
+    { // 개선안 20261209044358_INC: cwd 선언이 앞 줄 주석 뒤에 붙어 ReferenceError 가 나던 결함. 선언이 줄 첫 문장인지 봄
+      const i0 = wbs.indexOf("case 'orch:handover':"); const blk = i0 < 0 ? '' : wbs.slice(i0, wbs.indexOf("note('workbench', 'orch:handover', e)", i0)); const ls = blk.split(/\r?\n/);
+      chk('2 workbench: orch:handover 의 const cwd 선언이 주석 밖, 줄 첫 문장', ls.filter(l => /^\s*const cwd = /.test(l)).length === 1 && !ls.some(l => /\/\/.*const cwd\b/.test(l)), ls.filter(l => /const cwd\b/.test(l)).map(l => l.trim().slice(0, 60)).join(' | ')); }
+    chk('2 workbench: VMA 넘겨주기 = keepModel false',wbs.includes("ctx: Number(m.ctx) || null, keepModel: false });"));
     chk('2 workbench: longVm = 열린 VMA, VMU 창의 세션(VMO 창, 창 없는 실행 제외)', wbs.includes("function longVm() { return [...panels].filter(w => w && !w.orch && !w.headless && w.claudeSession).map(w => ({ session: w.claudeSession, win: w.free ? 'VMA' : 'VMU'"));
     chk('2 workbench: VMA 넘겨주기 = 응답 중이면 안 함, 새 세션으로 바꾸고 입력칸 채움, 저장한 세션도 비움', wbs.includes("if (m.entrypoint === 'vm') {") && wbs.includes('if (w.claudeProc) { vscode.window.showWarningMessage(`${nm} 가 응답 중입니다.') && wbs.includes("w.claudeSession = null; w._cpHist = []; w.post({ type: 'session', id: '' }); vmaSaveMeta(w, {});") && wbs.includes("w.post({ type: 'prefill', text: rv.prompt });") && wbs.includes('if (w.claudeProc || w.claudeSession !== sid)'));
     // 4 code-map
@@ -135,6 +138,7 @@ const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.rep
     const NOTE = require(path.join(dir, 'run-rule')).NOTE;
     chk('5 실행 룰 4) 묶어 호출', NOTE.includes('서로 결과를 기다리지 않는 Read, Grep, Glob, 조회 Bash 는 한 응답에 여러 도구 호출로 묶음'));
     chk('4 실행 룰 4-1) code-map 줄 범위, 범위 밖은 더 읽음', NOTE.includes('node tools/VibeManager/code-map.js <파일> [이름]') && NOTE.includes('범위 밖이 필요하면 더 읽음'));
+    chk('4 실행 룰 4-1) 300줄 넘는 소스 통째 Read 금지, 쓰는 법 볼 때도 머리 주석과 범위만(사건 20261209_053507_R12_ALL_3)', NOTE.includes('300줄 넘는 소스는 통째로 Read 하지 않음') && /쓰는 법을 볼 때/.test(NOTE) && NOTE.includes('머리 주석(앞 30줄)과 그 범위만 Read(offset, limit)'));
     const keep = fs.readFileSync(path.join(dir, 'rules', '10_RULES_KEEP.md'), 'utf8'); chk('5, 4 10_RULES_KEEP A-13 에 4, 4-1 반영', keep.includes('code-map.js') && keep.includes('여러 도구 호출로 묶는다'));
     // 3 VMO 지침 시스템 지시
     const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');

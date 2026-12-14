@@ -3,7 +3,7 @@
   "at": "2026-12-04T07:18:07+09:00",
   "ms": 1796336287362,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "engine selfcheck spawn fail split",
   "title": "엔진 점검이 프로세스 시작 실패(종료 코드 3221225794, 오류 문구 없음)를 구문 검사, 자체 시험의 신규 실패로 세지 않고 '프로세스 시작 실패' 묶음으로 따로 셈",
   "evidence": "Doc/verify/_engine_selfcheck.json at 2026-12-04 07:11:05, mode full, 14.5초, counts JS_SYNTAX 278(신규 278), SELFTEST_JS 49, SELFTEST_PY 100, RULE_REGISTRY 1, GEN_SMOKE 1. 합계 429 = S7 '신규 실패 429건'. SELFTEST_JS, SELFTEST_PY, GEN_SMOKE 줄은 'exit 3221225794 · '(문구 없음), JS_SYNTAX 줄은 파일 이름 뒤 문구 없음. 8초 뒤 07:11:13 창 다시 로드(.vibe/orch/activations.jsonl pid 13492). engine_selfcheck.py:144-151 chk_js 가 node --check 종료 코드를 적지 않고 stderr 의 Error 줄만 적음. :182-184, :204-205, :227-229 는 종료 코드만 적음. :104-115 par_run 은 실패 항목을 혼자 1번 더 돌릴 뿐 시작 실패를 따로 나누지 않음. :342-345 이 결과가 신규 실패로 잡혀 result FAIL",
@@ -18,7 +18,53 @@
   "levelWhy": "1회 실행(2026-12-04 07:11:05)의 오판 1건. 같은 원인 재발 기록은 확인 못 함",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T06:43:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:47:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0643"
+    },
+    {
+      "at": "2026-12-10T06:47:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:49:34+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/engine_selfcheck.py, tools/harness/verify/engine_selfcheck.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:54:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T06:54:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 --selftest 11/11 → 반영 뒤 --selftest 12/12(2026-12-10 06:48:56). py_compile COMPILE_OK. 고친 파일 undefined_names [] · 제어 문자 []. engine_selfcheck.py 전체와 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행) · 변경 10개 파일",
+      "log": ".vibe\\logs\\2026-12-10T06-47-43_20261204071807SELF_claude_orch.log",
+      "sec": 105,
+      "costUsd": 0.8260318000000001,
+      "files": [
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Harness/verify/cond_plan.py",
+        "tools/Harness/verify/engine_selfcheck.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/meta_live_check.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/VibeManager/rules/10_RULES_KEEP.md"
+      ]
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -28,12 +74,47 @@
   "check": "S7",
   "selfKey": "S7|engine",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 07:18:12",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796852595960,
+  "autoFp": "aa6774dac7",
+  "applyStartMs": 1796852862553,
+  "aiEndMs": 1796852969017,
+  "verifyJudge": {
+    "at": "2026-12-10T06:49:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801520292861,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0643",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796853261445,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py --selftest: 반영 전 11/11(개선안 작성 뒤 20261205161956_SELF 가 사례 1건 추가해 10/10 이 아님) → 반영 뒤 12/12, 새 줄 'OK  시작 실패 분리: 검사별 실패에서 빠지고 ENV_SPAWN 으로 모임 · 일반 실패는 그대로'. 2026-12-10 06:48:56"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/engine_selfcheck.py"
+    ],
+    "verify_result": "반영 전 --selftest 11/11 → 반영 뒤 --selftest 12/12(2026-12-10 06:48:56). py_compile COMPILE_OK. 고친 파일 undefined_names [] · 제어 문자 []. engine_selfcheck.py 전체와 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+    "note": "SPAWN_CODES={3221225794,-1073741502}, 시작 실패 표시 spawn_fail 과 묶음 분리 split_spawn 추가. chk_js 는 종료 코드가 시작 실패 값이거나 stderr 가 비면 ENV_SPAWN, 일반 실패 문구에 exit 코드를 붙임. chk_selftest_js, chk_selftest_py, chk_rule_registry, chk_gen_smoke 에 시작 실패 분기 추가. main 에서 split_spawn(res) 뒤 신규 판정. ENV_SPAWN 은 기준선에 없으므로 늘 신규 실패로 세어 result FAIL 유지. --update-baseline 에서 ENV_SPAWN 제외(넣으면 시작 실패가 기준선 통과가 되어 개선안 before_after '시작 막힘 그대로'와 어긋남). _selfcheck_baseline.json 이 없어 JS_SYNTAX 문구 변경이 기준선 일치에 주는 영향 없음"
+  },
+  "snap": "prop_20261204071807_SELF"
 }

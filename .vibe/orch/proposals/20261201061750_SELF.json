@@ -1,41 +1,381 @@
 {
- "id": "20261201061750_SELF",
- "at": "2026-12-01T06:17:50+09:00",
- "ms": 1796073470928,
- "source": "self",
- "status": "pending",
- "sig": "toolhealth_scan tn 값 추적 taint 이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
- "title": "toolhealth_scan T6: 값 추적(taint)이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
- "evidence": "asis_live_scen_src.py 호출 추적 taint 에 a, argv, c, cg, cm, e, ename, es, g, guard, ids, k, k_, m, method, mid, names, obs, out, parts, r, real, roots, s, sid, todo, tr, v, x 가 들어감. out 은 resolve 안의 for x in s: if x not in out: out.append(x) 로 bad 가 됨. 저장소 밖 사본에서 taint 를 (함수, 이름)으로 나눈 결과 112 → 114개(tools/AsisLive/asis_live_scen_run.py argv 1664 쓰기 1681, tools/Harness/verify/combo_oracle.py argv 857 쓰기 1326), 사라진 파일 0. scen_src.py 는 이 사본에서도 안 나옴(남은 경로의 원인은 미확인).",
- "targets": [
-  "tools/Harness/verify/toolhealth_scan.py"
- ],
- "before_after": "전: taint 는 이름 집합. 후: taint 를 (함수, 이름)으로 바꾸고 보이는 범위는 같은 함수, 바깥 함수, 모듈 맨 위. 추가로 scen_src.py 가 남는 경로(함수 인자, 파일을 읽은 값을 도는 for)를 확인하고 막을지 정함.",
- "verify": "안에 적힌 한 함수 표본이 나옴, scen_src.py 가 나옴, 사라진 파일 0건, 새로 나온 파일 원문 확인, 기존 selftest ALL PASS.",
- "rollback": "toolhealth_scan.py 를 반영 전 .bak 으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201014325_SELF_2",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "묶음 밖"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201061750_SELF",
+  "at": "2026-12-01T06:17:50+09:00",
+  "ms": 1796073470928,
+  "source": "self",
+  "status": "applied",
+  "sig": "toolhealth_scan tn 값 추적 taint 이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
+  "title": "toolhealth_scan T6: 값 추적(taint)이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
+  "evidence": "asis_live_scen_src.py 호출 추적 taint 에 a, argv, c, cg, cm, e, ename, es, g, guard, ids, k, k_, m, method, mid, names, obs, out, parts, r, real, roots, s, sid, todo, tr, v, x 가 들어감. out 은 resolve 안의 for x in s: if x not in out: out.append(x) 로 bad 가 됨. 저장소 밖 사본에서 taint 를 (함수, 이름)으로 나눈 결과 112 → 114개(tools/AsisLive/asis_live_scen_run.py argv 1664 쓰기 1681, tools/Harness/verify/combo_oracle.py argv 857 쓰기 1326), 사라진 파일 0. scen_src.py 는 이 사본에서도 안 나옴(남은 경로의 원인은 미확인).",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "전: taint 는 이름 집합. 후: taint 를 (함수, 이름)으로 바꾸고 보이는 범위는 같은 함수, 바깥 함수, 모듈 맨 위. 추가로 scen_src.py 가 남는 경로(함수 인자, 파일을 읽은 값을 도는 for)를 확인하고 막을지 정함.",
+  "verify": "안에 적힌 한 함수 표본이 나옴, scen_src.py 가 나옴, 사라진 파일 0건, 새로 나온 파일 원문 확인, 기존 selftest ALL PASS.",
+  "rollback": "toolhealth_scan.py 를 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+    },
+    {
+      "at": "2026-12-10T04:53:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:55:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0453"
+    },
+    {
+      "at": "2026-12-10T04:56:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 04:59:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T04:59:19+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_sc). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T04:59:19+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:09:40+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:40+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T04-56-07_20261201061750SELF_claude_orch.log",
+      "sec": 184,
+      "costUsd": 1.0988368,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Recon/recon.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/rules/10_RULES_KEEP.md",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "Doc/_doc_style/SCP0104_LineAssign_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/t_tokwatch.js.style.csv",
+        "Doc/_doc_style/t_tokwatch_before.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:17:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:20:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0517"
+    },
+    {
+      "at": "2026-12-10T05:21:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:21:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:40.098Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:21:10+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_sc). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:21:10+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:29:06+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:06+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T04-56-07_20261201061750SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/orch-tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:36:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:39:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0537"
+    },
+    {
+      "at": "2026-12-10T05:39:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:39:37+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:06.409Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:39:44+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_sc). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:39:44+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:45:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:29+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 13건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T04-56-07_20261201061750SELF_claude_orch.log",
+      "sec": 0,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T06:06:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:10:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0606"
+    },
+    {
+      "at": "2026-12-10T06:10:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:10:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:29.890Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:11:20+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_sc). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T06:11:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:15:55+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:15:55+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:15:55+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T04-56-07_20261201061750SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:16:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:20:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7386, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0616"
+    },
+    {
+      "at": "2026-12-10T06:20:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:20:06+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:15:55.141Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:20:28+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_sc). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T06:20:33+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:24:31+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:24:31+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:24:31+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T04-56-07_20261201061750SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/session_work_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:35:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:38:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0735"
+    },
+    {
+      "at": "2026-12-10T07:38:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:38:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:24:31.183Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T07:38:40+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_sc). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T07:38:40+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T07:44:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7428, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 07:44:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210074401_SELF"
+    },
+    {
+      "at": "2026-12-10T07:44:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:56~04:58 · 반영 전과 반영 뒤 같음(이미 반영돼 편집 없음) · --selftest RC0 ALL PASS(PASS 26줄) · T6 비교 종전 104 → 지금 105, 사라진 파일 0, 새로 나온 파일 prompt_catalog.py 1건 원문 확인 · scen_src.py 거름 없는 원문 종전 None → 지금 (220, 132) · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-56-07_20261201061750SELF_claude_orch.log",
+      "sec": 0,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201014325_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796855738526,
+  "autoFp": "5e2667c776",
+  "applyStartMs": 1796855913699,
+  "aiEndMs": 1796855916214,
+  "verifyJudge": {
+    "at": "2026-12-10T07:38:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7428, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0735",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796856241021,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py --selftest RC0 · PASS 26줄 · ALL PASS · 'T6 다른 함수의 같은 이름(한 함수 안 대입과 If, 두 함수로 나뉨, 반복문, 중첩 함수) = 나옴' PASS · 'T6 main, 중첩 함수, 바깥 함수, 모듈 맨 위, global 이름 검사 = 안 나옴' PASS. scen_src.py: 거름 없는 예전 원문(asis_live_scen_src.py.bak_20261201_self0822)은 종전 판 None, 지금 판 (220, 132)로 나옴. 지금 원문은 223~224줄 R281 거름이 있어 None(맞음). taint 변경만 들어간 두 판(bak_20261201_self1841 → bak_20261201_self1909)을 tools/**/*.py 434개에 돌림: 104 → 105, 사라진 파일 0건, 새로 나온 파일 VibeManager/scripts/prompt_catalog.py (645, 379). 원문 646~649줄이 sys.argv[1:] 를 거르지 않고 main 에 넘기고 554줄 write_md → 379줄 쓰기로 이어져 맞는 검출임"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 04:56~04:58 · 반영 전과 반영 뒤 같음(이미 반영돼 편집 없음) · --selftest RC0 ALL PASS(PASS 26줄) · T6 비교 종전 104 → 지금 105, 사라진 파일 0, 새로 나온 파일 prompt_catalog.py 1건 원문 확인 · scen_src.py 거름 없는 원문 종전 None → 지금 (220, 132)",
+    "note": "toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 건드리지 않음. 개선안 근거가 말한 asis_live_scen_run.py, combo_oracle.py 추가는 두 파일이 종전 판과 지금 판에서 같이 나와 오늘 비교에서는 차이로 보이지 않음. 임시 비교 스크립트는 %TEMP% 에서 지움.",
+    "followups": [
+      {
+        "title": "prompt_catalog.py 모르는 옵션이면 사용법만 출력",
+        "evidence": "tools/VibeManager/scripts/prompt_catalog.py:646-649 sys.argv[1:] 를 그대로 main 에 넘김 · main 554줄 write_md → 379줄 Doc/VM_PROMPT_CATALOG_<일자>.md 쓰기 · toolhealth_scan T6 이 (645, 379)로 검출",
+        "targets": [
+          "tools/VibeManager/scripts/prompt_catalog.py"
+        ],
+        "before_after": "전: 모르는 옵션(--foo)을 줘도 카탈로그 md 를 다시 씀. 후: 목록(--selftest, --refresh, --root, --no-cache, --no-md, --ai)에 없는 '-' 인자면 사용법만 출력하고 2로 끝남",
+        "verify": "python tools/Harness/verify/toolhealth_scan.py 실행 뒤 T6 prompt_catalog.py 검출 지금 1건 → 기대 0건 · prompt_catalog.py --selftest ALL PASS 유지",
+        "rollback": "prompt_catalog.py 를 반영 전 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201061750_SELF"
 }

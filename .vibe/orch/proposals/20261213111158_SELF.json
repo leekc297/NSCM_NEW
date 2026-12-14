@@ -1,0 +1,29 @@
+{
+  "id": "20261213111158_SELF",
+  "at": "2026-12-13T11:11:58+09:00",
+  "ms": 1797127918197,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 표본 controls grid_columns validations 머리글 별칭 누락",
+  "title": "p11 표본 controls, grid_columns, validations 머리글 별칭 누락",
+  "evidence": "2026-12-13 spec_build p11 표본 결과 controls.csv 0행, grid_columns.csv 0행, validations.csv 20행 전부 미해결(사유 '필수 열 없음: cond_kind'). 표본 머리글 '이름'(TST0002 md 20줄), '열'(29줄), '검사 종류'(64줄)가 spec_xlsx.py ALIASES 에 없음",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+  ],
+  "before_after": "ALIASES 에 controls name '이름', grid_columns column '열'과 cell_type '셀 종류', validations cond_kind '검사 종류' 추가. 제목 '그리드 열 GRD_MASTER'에서 그리드 이름도 읽음",
+  "verify": "python -B -u tools/packs/spec/doc-spec/gen/spec_build.py --project . Doc/vm_multi_project/p11/sample_src --out <임시 폴더>: 지금 controls 0행, grid_columns 0행, validations 'cond_kind 없음' 20행 → controls 와 grid_columns 1행 이상, 'cond_kind 없음' 0행. spec_xlsx, spec_md, spec_crosscheck --selftest 통과",
+  "rollback": "추가한 별칭과 제목 판독 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205174120_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

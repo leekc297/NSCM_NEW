@@ -7,7 +7,7 @@
 //   8번은 생성 전에 파일 계획(새로 씀, 건너뜀, 차이)을 보여 주고 '생성' 단추로만 씀. 있는 파일은 덮지 않음(pc.apply 'wx')
 //   오래 걸리는 일(3번 소스 폴더 훑기 30초 상한, 9번 점검 selftest 120초)은 자식 node 프로세스에서 돌려 확장 호스트를 막지 않음(runChild)
 //   createController(opts) = VS Code API 없는 상태 기계. 시험(test/t_wizard_panel.js)이 메시지를 직접 넣고 받음
-//   open(context, opts) = 웹뷰 패널. 확장 명령 연결은 이 개선안 범위 밖(extension.js 689줄 'P6 에서 지원' 안내 그대로)
+//   open(context, opts) = 웹뷰 패널. 확장 명령 vibeManager.newProject(extension.js newProject)가 열고, 생성 뒤 목록 추가와 전환은 afterProjectCreate
 //   2026-12-04 개선안 20261204194550_SELF(마법사 화면 2): 4번 TO-BE 하위 6화면(플랜 3.11.4 0~5, 결정 D25)
 //     0 필요 기능 체크박스(업무 분야 기본값, 필수·선택) → 1 안 카드 3(vm-tobe-propose.propose, 권장안 기본) → 2 항목별 라디오 + 직접 입력('팩 없음')
 //     → 3 조합 경고(확정 막지 않음) → 4 계층 미리보기(layout, TO-BE RULE 목록) → 5 확정
@@ -20,9 +20,12 @@
 //   2026-12-05 개선안 20261205162007_SELF(20261204212629_SELF 와 같음): 설계 문서를 받는 신규(greenfield) 4-0 필요 기능 기본값
 //     = 요구 원장 screens.csv 의 화면 패턴별 화면 수(플랜 3.11.7-1). 패턴 → 기능 = vm-tobe-propose.needsFromSpec
 //     screens.csv 위치 = 2번 '요구 원천 문서 폴더'(specDir) 바로 아래. specDir 값이 .csv 파일이면 그 파일
-//     원장 기능은 켬. 쓰는 화면 수가 필수 기준 이상이면 필수. 업무 분야 기본 기능과 겹치면 켬, 필수. 파일이 없으면 업무 분야 기본값만
+//     원장 기능은 켬. 쓰는 화면 수가 필수 기준 이상이면 필수. 업무 분야 필수 기능과 겹치면 켬, 필수. 파일이 없으면 업무 분야 기본값만
 //   2026-12-09 개선안 20261208230530_SELF: 2번 AI 생성 업무 분야 목록에 도메인 팩 유무, 모듈 선택지 = 도메인 팩 modules.csv(wm.domainModules)
 //     모듈 칸이 비었으면 고른 규모 등급의 기본 포함 모듈을 POPUP 값으로 미리 채움
+//   2026-12-13 개선안 20261204212628_SELF: 4-1 제안 후보에 같은 PC 다른 프로젝트 설정(플랜 3.11.3 원천 2, projectStacks) 포함
+//   2026-12-13 개선안 20261204212627_SELF: 4-1 제안과 8번 구성 원장의 컴포넌트 기능표 = tools/catalog/components.json(catalogFile). 파일이 없거나 JSON 이 아니면 제안 엔진 초안
+//   2026-12-13 개선안 20261209012512_SELF: 2번 업무 분야를 바꾸면 새 도메인 팩 모듈 목록에 없는 모듈 값을 빼고 안내 문구 표시(pruneModules)
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -32,9 +35,6 @@ const pc = require('./vm-project-create');
 const tp = require('./vm-tobe-propose');
 const vsk = require('./vm-skills');
 
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
-const PACKS_DIR = path.join(__dirname, '..', 'packs');
-const SCALE_FILE = path.join(__dirname, '..', 'catalog', 'scale_profiles.json');
 const CHILD_TIMEOUT = { scan: 40000, check: 300000, analyze: 60000 };
 
 // 2번 종류별 입력 칸(모델 validate 와 같은 키)
@@ -59,26 +59,60 @@ const TOBE_SRC_TEXT = { analysis: '분석', proposal: '제안 선택', manual: '
 const ANALYSIS_KEY = { fe: ['fe', 'framework'], grid: ['fe', 'grid'], be: ['be', 'framework'], db: ['db', 'kind'], dataAccess: ['be', 'dataAccess'] };
 
 // 7번 스킬 표
-const APPROVAL_LOG = path.join(REPO_ROOT, '.vibe', 'skill_approvals.jsonl');
 const NEED_TEXT = { required: '필수', recommended: '권장' };
 
 const str = v => (v == null ? '' : String(v).trim());
 
 // 2026-12-04 개선안 20261204224305_SELF: 설치 폴더(~/.vscode/extensions/...)에서 열면 __dirname 기준 팩, 기능표, 승인 기록, 하위 실행 위치가 프로젝트 밖을 가리킴
-//   extension.js 가 고른 프로젝트 루트로 projectOpts 를 만들어 넘기고, 마법사는 opts 를 먼저 씀. opts 가 없으면 종전 값
+//   extension.js 가 고른 프로젝트 루트로 projectOpts 를 만들어 넘기고, 마법사는 opts 를 먼저 씀
+//   2026-12-13 개선안 20261204215108_SELF: opts 가 없으면 맥락 해석기(wm.basePaths, vibe-ctx resolve)의 저장소 루트 기준
 /** 프로젝트 루트 기준 마법사 경로. p = { root, packsDir(vibe-ctx packsDirOf), vibeDir }. root 없으면 빈 객체 */
 function projectOpts(p) {
   const q = p || {}; const root = str(q.root); if (!root) return {};
   const packsDir = str(q.packsDir) || path.join(root, 'tools', 'packs');
-  return { root, packsDir, scaleFile: path.join(path.dirname(packsDir), 'catalog', 'scale_profiles.json'), approvalLog: path.join(str(q.vibeDir) || path.join(root, '.vibe'), 'skill_approvals.jsonl') };
+  return { root, packsDir, scaleFile: path.join(path.dirname(packsDir), 'catalog', 'scale_profiles.json'), catalogFile: path.join(path.dirname(packsDir), 'catalog', 'components.json'), approvalLog: path.join(str(q.vibeDir) || path.join(root, '.vibe'), 'skill_approvals.jsonl') };
 }
-/** 마법사가 쓰는 경로(opts 우선, 없으면 종전 값) */
+/** 마법사가 쓰는 경로(opts 우선, 없으면 맥락 해석기의 저장소 루트 기준) */
 function pathsOf(opts) {
-  const o = opts || {}; const root = str(o.root);
-  return { root: root || REPO_ROOT, packsDir: o.packsDir || PACKS_DIR, scaleFile: o.scaleFile || SCALE_FILE, approvalLog: o.approvalLog || APPROVAL_LOG, cwd: root || REPO_ROOT };
+  const o = opts || {}; const b = wm.basePaths(); const d = projectOpts(b); const root = str(o.root) || b.root;
+  const packsDir = o.packsDir || b.packsDir;
+  return { root, packsDir, scaleFile: o.scaleFile || b.scaleFile, catalogFile: o.catalogFile || path.join(path.dirname(packsDir), 'catalog', 'components.json'), approvalLog: o.approvalLog || d.approvalLog, cwd: root };
 }
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
 const packFolders = (packsDir, axis) => { try { return fs.readdirSync(path.join(packsDir, axis), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort(); } catch { return []; } };
+
+// project.json packs 키 → 제안 항목 키
+const PACK_ITEM = { tobeFe: 'fe', tobeGrid: 'grid', tobeBe: 'be', tobeDb: 'db' };
+/**
+ * 같은 PC 프로젝트 목록(~/.vibe-manager/projects.json) → 제안 후보(vm-tobe-propose opts.projects)
+ *   항목 값 = project.json tobe.axes, 없는 항목은 packs. 컴포넌트 = vibe/tobe_stack.json patterns
+ *   뺌: 루트 폴더 없음, 만들 프로젝트(같은 id 또는 루트), TO-BE 값 없음, 검증된 팩 조합과 값이 같음
+ *   id 앞에 'project:' 를 붙여 팩 조합 id(NSCM, SAMWON)와 겹치지 않게 함
+ * @param {{home?:string, id?:string, root?:string}} q home = 시험용 홈 폴더
+ * @returns {{projects:object[], warnings:string[]}}
+ */
+function projectStacks(q) {
+  const o = q || {}; const norm = p => path.resolve(p).toLowerCase();
+  const reg = require('./vm-projects').list({ home: o.home }); const projects = []; const warnings = reg.warnings.slice();
+  for (const p of reg.projects) {
+    if (p.missing || (str(o.id) && str(p.id) === str(o.id)) || (str(o.root) && norm(p.root) === norm(str(o.root)))) continue;
+    const pj = require('./vibe-ctx').loadProject(p.root); if (!pj) continue;
+    if (pj.error) { warnings.push(`프로젝트 ${p.id} 설정 읽기 오류, 후보에서 뺌: ${pj.file} ${pj.error}`); continue; }
+    const d = pj.data || {}; const items = {};
+    for (const [k, to] of Object.entries(PACK_ITEM)) { const v = str((d.packs || {})[k]); if (v) items[to] = v; }
+    const axes = (d.tobe && d.tobe.axes) || {};
+    for (const k of tp.KEYS) { const v = str(axes[k] && axes[k].value); if (v) items[k] = v; }
+    if (!Object.keys(items).length) continue;
+    const stack = readJson(path.join(p.root, 'vibe', 'tobe_stack.json')) || {};
+    const components = [...new Set([].concat(items.grid || [], ...(Array.isArray(stack.patterns) ? stack.patterns : []).map(x => (x && x.components) || [])))];
+    if (tp.PACK_STACKS.some(s => Object.keys(items).every(k => s.items[k] === items[k]) && components.every(c => s.components.includes(c)))) continue;
+    const c = { id: `project:${p.id}`, name: `프로젝트 ${str(d.name) || str(p.name) || p.id}`, items, components, why: `같은 PC 프로젝트 ${p.id} 설정` };
+    if (str(d.scale)) c.scale = [str(d.scale)];
+    if (str(d.tenancy)) c.tenancy = [str(d.tenancy)];
+    projects.push(c);
+  }
+  return { projects, warnings };
+}
 
 // 자식 node 프로세스에서 모듈 함수 1개 실행(JSON 인자 → JSON 결과). 시간 제한 넘으면 끊고 오류
 function runChild(modFile, fn, args, timeoutMs, cwd) {
@@ -87,7 +121,7 @@ function runChild(modFile, fn, args, timeoutMs, cwd) {
     const code = `const m=require(${JSON.stringify(modFile)});Promise.resolve(m[${JSON.stringify(fn)}](...${JSON.stringify(args)})).then(r=>process.stdout.write('\\nRESULT '+JSON.stringify(r)+'\\n'),e=>process.stdout.write('\\nRESULT '+JSON.stringify({__error:e.message})+'\\n'))`;
     let out = ''; let done = false; let ch;
     const end = r => { if (done) return; done = true; clearTimeout(tm); resolve(r); };
-    try { ch = cp.spawn(process.execPath, ['-e', code], { windowsHide: true, cwd: cwd || REPO_ROOT }); } catch (e) { return resolve({ __error: e.code || e.message }); }
+    try { ch = cp.spawn(process.execPath, ['-e', code], { windowsHide: true, cwd: cwd || wm.basePaths().root }); } catch (e) { return resolve({ __error: e.code || e.message }); }
     const tm = setTimeout(() => { try { ch.kill(); } catch { } end({ __error: `시간 제한 ${Math.round(timeoutMs / 1000)}초 초과` }); }, timeoutMs);
     ch.stdout.setEncoding('utf8'); ch.stdout.on('data', d => { if (out.length < 32 * 1024 * 1024) out += d; });
     if (ch.stderr) ch.stderr.on('data', () => { });
@@ -111,7 +145,7 @@ function createSkillCtl(o) {
   const mod = c.skillsMod || vsk;
   const sopt = Object.assign({}, c.skillOpt);
   const s = { cands: {}, approvals: [] };
-  const logFile = c.approvalLog || APPROVAL_LOG;
+  const logFile = c.approvalLog || pathsOf().approvalLog;
   const record = typeof c.recordApproval === 'function' ? c.recordApproval
     : rec => { try { fs.mkdirSync(path.dirname(logFile), { recursive: true }); fs.appendFileSync(logFile, JSON.stringify(rec) + '\n', 'utf8'); } catch (e) { rec.logError = e.code || e.message; } };
   const approver = typeof c.approver === 'function' ? c.approver : () => { try { return os.userInfo().username || '사용자'; } catch { return '사용자'; } };
@@ -166,6 +200,7 @@ function createController(opts) {
   const pp = pathsOf(o);
   const packsDir = pp.packsDir;
   const scaleProfiles = o.scaleProfiles !== undefined ? o.scaleProfiles : readJson(pp.scaleFile);
+  const catalog = readJson(pp.catalogFile);
   const run = o.run || ((kind, args) => kind === 'scan'
     ? runChild(path.join(__dirname, 'vm-wizard-model.js'), 'scanAsis', args, CHILD_TIMEOUT.scan, pp.cwd)
     : kind === 'analyze' ? runChild(path.join(__dirname, 'vm-tobe-analyze.js'), 'analyze', args, CHILD_TIMEOUT.analyze, pp.cwd)
@@ -251,6 +286,8 @@ function createController(opts) {
     // AI 생성 입력 8개 전부(GENERATIVE_INPUTS). 목록 입력은 배열 그대로. project.json generative 칸으로 감(개선안 20261209030110_SELF)
     if (kind === 'generative') for (const g of wm.GENERATIVE_INPUTS) p[g.key] = g.list ? (Array.isArray(i[g.key]) ? i[g.key].map(str).filter(Boolean) : str(i[g.key]).split(/[,\n]/).map(str).filter(Boolean)) : str(i[g.key]);
     if (st.preview && st.preview.inherit) p.inherit = st.preview.inherit;
+    // 4번 확정 값. 생성 계획이 project.json tobe 로 넣음(개선안 20261204212625_SELF)
+    const r = st.tobe.result; if (r) p.tobe = { plan: r.plan, at: r.at, axes: r.axes };
     return p;
   }
 
@@ -265,11 +302,17 @@ function createController(opts) {
         : { ok: false, errors: r.errors || ['미리보기 결과 없음'] };
     } catch (e) { st.preview = { ok: false, errors: [e.message] }; }
   }
+  // 8번 계획 표 project.json 줄의 tobe 표시
+  function tobeText(t) {
+    if (!t) return '';
+    const ks = t.keys.map(k => (k === 'plan' ? '고른 안' : TOBE_KEY_LABEL[k] || k)).join(', ');
+    return t.state === '넣음' ? `tobe 넣음(${ks})` : t.state === '없음' ? `있는 파일에 tobe 없음(확정 값 ${ks})` : t.state === '다름' ? `tobe 다른 항목 ${ks}` : `tobe ${t.state}`;
+  }
   function computePlan() {
     try {
       const pl = pc.plan(planInput());
       st.plan = { ok: true, root: pl.root, counts: pl.counts, summary: pc.summary(pl),
-        items: pl.items.map(x => ({ rel: x.rel, action: x.action, diff: x.diff ? (x.diff.error ? `읽기 오류 ${x.diff.error}` : `${x.diff.firstDiffLine}줄부터 다름(있는 파일 ${x.diff.haveLines}줄, 만들 내용 ${x.diff.genLines}줄)`) : '' })),
+        items: pl.items.map(x => ({ rel: x.rel, action: x.action, diff: [x.diff ? (x.diff.error ? `읽기 오류 ${x.diff.error}` : `${x.diff.firstDiffLine}줄부터 다름(있는 파일 ${x.diff.haveLines}줄, 만들 내용 ${x.diff.genLines}줄)`) : '', tobeText(x.tobe)].filter(Boolean).join(', ') })),
         dirs: pl.dirs.map(d => ({ rel: d.rel, exists: d.exists })) };
       return pl;
     } catch (e) { st.plan = { ok: false, errors: [e.message] }; return null; }
@@ -284,18 +327,20 @@ function createController(opts) {
     if (!fs.existsSync(file)) return { file, found: false };
     try { return Object.assign({ file, found: true }, tp.needsFromSpec(file)); } catch (e) { return { file, found: true, error: e.message }; }
   }
-  // 0 필요 기능: 기능 전체를 체크박스로. 업무 분야(2번 domain) 기본 기능은 켬, 필수. 요구 원장 기능은 켬, 필수 기준 이상이면 필수
+  // 0 필요 기능: 기능 전체를 체크박스로. 업무 분야(2번 domain) 기능은 켬, 필수는 도메인 팩 needs.json 구분. 요구 원장 기능은 켬, 필수 기준 이상이면 필수
+  //   등급, 운영 형태, 고른 모듈, 팩 폴더를 넘김. 업무 분야 팩이 없으면 종전 상수(켬, 필수)(개선안 20261209011614_SELF)
   function tobeNeeds() {
     const t = st.tobe;
     if (!t.needs) {
-      const dom = new Set(tp.needsFor(st.input.domain).map(x => x.id));
+      const i = st.input;
+      const dom = new Map(tp.needsFor(i.domain, { scale: str(i.scale), tenancy: str(i.tenancy), modules: Array.isArray(i.modules) ? i.modules : [], packsDir: path.join(packsDir, 'domain') }).map(x => [x.id, x.required]));
       const sp = specNeeds();
       t.spec = sp ? { file: sp.file, found: sp.found, error: sp.error || '', total: sp.total || 0, requiredMin: sp.requiredMin || 0, noPattern: sp.noPattern || 0,
         patterns: sp.patterns || [], unknown: sp.unknown || [], needs: (sp.needs || []).length } : null;
       const sm = new Map(((sp && sp.needs) || []).map(n => [n.id, n]));
       t.needs = Object.keys(tp.FEATURES).map(id => {
         const s = sm.get(id);
-        return { id, label: tp.FEATURES[id], on: dom.has(id) || !!s, required: dom.has(id) || !!(s && s.required), screens: s ? s.screens : 0, why: s ? s.why : '' };
+        return { id, label: tp.FEATURES[id], on: dom.has(id) || !!s, required: !!dom.get(id) || !!(s && s.required), screens: s ? s.screens : 0, why: s ? s.why : '' };
       });
     }
     return t.needs;
@@ -305,7 +350,11 @@ function createController(opts) {
   function tobePropose() {
     const t = st.tobe;
     if (!t.prop) {
-      try { t.prop = tp.propose({ needs: needsOn(), scale: str(st.input.scale) || undefined, tenancy: str(st.input.tenancy) || undefined }, o.proposeOpt); }
+      try {
+        const ps = projectStacks({ home: o.home, id: st.input.id, root: st.input.root });
+        t.prop = tp.propose({ needs: needsOn(), scale: str(st.input.scale) || undefined, tenancy: str(st.input.tenancy) || undefined }, Object.assign({ projects: ps.projects, catalog }, o.proposeOpt));
+        if (ps.warnings.length) t.prop.errors = ps.warnings;
+      }
       catch (e) { t.prop = { plans: [], excluded: [], devOnly: [], errors: [e.message] }; }
       if (!t.prop.plans.some(p => p.id === t.plan)) { const rec = t.prop.plans.find(p => p.recommended); applyPlan(rec ? rec.id : ''); }
     }
@@ -387,20 +436,14 @@ function createController(opts) {
     if (!str(st.input.layers)) st.input.layers = [lay.fe && `FE ${lay.fe.text}`, lay.be && `BE ${lay.be.text}`].filter(Boolean).join(', ');
     st.errors = []; st.note = `TO-BE 확정. 맞지 않는 조합 경고 ${warn}건`;
   }
-  // 8번 생성 뒤: 이번에 새로 쓴 project.json 에 tobe 를 넣고 commit 으로 구성 원장, TO-BE RULE 초안, 폴더 틀을 씀(있는 파일은 덮지 않음)
+  // 8번 생성 뒤: commit 으로 구성 원장, TO-BE RULE 초안, 폴더 틀을 씀(있는 파일은 덮지 않음). project.json tobe 는 생성 계획(planInput tobe)이 이미 넣음
   function writeTobe(root, res) {
     const t = st.tobe; const r = t.result;
     try {
-      let pj = '있는 파일이라 고치지 않음';
-      const pjFile = path.join(root, 'vibe', 'project.json');
-      if ((res.written || []).includes('vibe/project.json')) {
-        const raw = fs.readFileSync(pjFile, 'utf8'); const bom = raw.startsWith('﻿') ? '﻿' : '';
-        const j = JSON.parse(raw.replace(/^﻿/, ''));
-        if (!j.tobe) { j.tobe = { plan: r.plan, at: r.at, axes: r.axes }; fs.writeFileSync(pjFile, bom + JSON.stringify(j, null, 2) + '\n', 'utf8'); pj = 'tobe 넣음'; }
-      }
+      const pj = (res.written || []).includes('vibe/project.json') ? 'tobe 넣음' : '있는 파일이라 고치지 않음';
       const plans = (t.prop && t.prop.plans) || [];
       const src = {}; for (const k of Object.keys(r.axes)) src[k] = r.axes[k].src;
-      const c = tp.commit(root, { plan: plans.find(p => p.id === r.plan) || r.plan, items: t.items, src, plans, needs: needsOn(), at: r.at });
+      const c = tp.commit(root, { plan: plans.find(p => p.id === r.plan) || r.plan, items: t.items, src, plans, needs: needsOn(), at: r.at }, { catalog: (o.proposeOpt && o.proposeOpt.catalog) || catalog });
       return { ok: true, projectJson: pj, written: c.written, same: c.same, diffs: c.diffs.map(d => `${d.path} ${d.what}`), rules: c.rules };
     } catch (e) { return { ok: false, errors: [e.message] }; }
   }
@@ -429,6 +472,15 @@ function createController(opts) {
     if (n === 8) computePlan();
   }
 
+  // 업무 분야를 다른 값으로 바꾼 뒤: 새 도메인 팩 모듈 목록에 없는 모듈 값을 뺌. 팩이 없으면 목록이 비어 값을 다 뺌(개선안 20261209012512_SELF)
+  function pruneModules() {
+    const i = st.input; const have = Array.isArray(i.modules) ? i.modules : [];
+    const ids = new Set(wm.domainModules(i.domain, { packsDir }).modules.map(x => x.id));
+    const out = have.filter(x => !ids.has(x));
+    if (out.length) i.modules = have.filter(x => ids.has(x));
+    st.note = out.length ? `업무 분야 변경(${i.domain || '입력 없음'}): 모듈 목록에 없는 값 ${out.length}개 뺌(${out.join(', ')}). 모듈 선택 칸에서 다시 고름` : '';
+  }
+
   function setField(key, raw) {
     if (String(key).startsWith('tobe.')) { setTobeItem(String(key).slice(5), raw); return; }
     const i = st.input; const before = i.kind; const beforeAlso = i.alsoConversion;
@@ -436,16 +488,19 @@ function createController(opts) {
     if (LIST_KEYS.has(key)) v = Array.isArray(raw) ? raw.map(str).filter(Boolean) : str(raw).split(/[,\n]/).map(str).filter(Boolean);
     else if (key === 'alsoConversion') v = raw === true || str(raw) === '예' || str(raw) === 'true';
     else v = str(raw);
+    const beforeDomain = str(i.domain);
     i[key] = v;
+    if (key === 'domain' && beforeDomain && v !== beforeDomain) pruneModules();
     // 종류, 전환 겸함이 바뀌면 단계 목록이 바뀜. 2번 뒤 단계 방문 기록과 계산 결과를 지움
     if ((key === 'kind' && v !== before) || (key === 'alsoConversion' && v !== beforeAlso)) {
       st.visited = st.visited.filter(x => x <= 2); st.preview = null; st.plan = null; st.created = null; st.check = null;
     }
     if (key === 'asisSrc') st.scan = null;
-    // 종류, 업무 분야, 요구 원천 문서 폴더가 바뀌면 필요 기능 기본값이 바뀜. 규모, 운영 형태가 바뀌면 안을 다시 만듦
+    // 종류, 업무 분야, 요구 원천 문서 폴더, 규모, 운영 형태, 모듈이 바뀌면 필요 기능 기본값이 바뀜
     if (key === 'kind' && v !== before) st.tobe = newTobe();
-    if (key === 'domain' || key === 'specDir') { st.tobe.needs = null; st.tobe.spec = null; st.tobe.prop = null; }
-    if (key === 'scale' || key === 'tenancy') st.tobe.prop = null;
+    if (['domain', 'specDir', 'scale', 'tenancy', 'modules'].includes(key)) { st.tobe.needs = null; st.tobe.spec = null; st.tobe.prop = null; }
+    // ID, 루트가 바뀌면 후보에서 빼는 프로젝트(만들 프로젝트)가 바뀜
+    if (key === 'id' || key === 'root') st.tobe.prop = null;
     if (key === 'tobeSrc') { st.tobe.analysis = null; st.tobe.result = null; if (st.tobe.prop) applyPlan(st.tobe.plan); }
     if (st.cur === 6 && (key === 'exclude' || key === 'include')) computePreview();
     st.errors = st.errors.filter(e => e.field !== key);
@@ -698,7 +753,7 @@ let panel = null;
 function open(context, opts) {
   const vscode = require('vscode');
   if (panel) { panel.reveal(); return panel; }
-  panel = vscode.window.createWebviewPanel('vibeManager.projectWizard', '새 프로젝트 만들기, VIBEMATE', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.projectWizard', '새 프로젝트 만들기, VIMAESTRO', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const nonce = require('crypto').randomBytes(16).toString('hex');
   const ctl = createController(Object.assign({}, opts, { post: m => { if (panel) panel.webview.postMessage(m); } }));
   panel.webview.html = require('./tiptheme').inject(html(nonce, panel.webview.cspSource || '')); // 2026-12-07 VM 전 창 공통(풍선 도움말, 빈 공간 더블클릭 스크롤)
@@ -738,7 +793,7 @@ let skillPanel = null;
 function openSkills(context, opts) {
   const vscode = require('vscode');
   if (skillPanel) { skillPanel.reveal(); if (skillPanel.__ctl) skillPanel.__ctl.handle({ type: 'skill:init' }); return skillPanel; }
-  skillPanel = vscode.window.createWebviewPanel('vibeManager.skillTable', '스킬 표, VIBEMATE', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  skillPanel = vscode.window.createWebviewPanel('vibeManager.skillTable', '스킬 표, VIMAESTRO', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const nonce = require('crypto').randomBytes(16).toString('hex');
   const ctl = createSkillPanelController(Object.assign({}, opts, { post: m => { if (skillPanel) skillPanel.webview.postMessage(m); } }));
   skillPanel.webview.html = require('./tiptheme').inject(skillsHtml(nonce, skillPanel.webview.cspSource || '')); // 2026-12-07 VM 전 창 공통
@@ -748,4 +803,4 @@ function openSkills(context, opts) {
   return skillPanel;
 }
 
-module.exports = { createController, open, html, runChild, projectOpts, pathsOf, KIND_FIELDS, createSkillCtl, createSkillPanelController, skillsHtml, openSkills, SKILL_JS };
+module.exports = { createController, open, html, runChild, projectOpts, pathsOf, projectStacks,KIND_FIELDS, createSkillCtl, createSkillPanelController, skillsHtml, openSkills, SKILL_JS };

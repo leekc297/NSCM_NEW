@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:35:13+09:00",
   "ms": 1796459713526,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "제안 순위가 맞지 않는 조합 경고를 반영하지 않아 경고 있는 안이 권장안이 됨",
   "title": "제안 순위가 맞지 않는 조합 경고를 반영하지 않아 경고 있는 안이 권장안이 됨",
   "evidence": "tobe_confirm.json plans[0] NSCM+ag-grid-enterprise: warnings '메타 구동 FE 템플릿과 그리드 ag-grid-enterprise', pack false. 2안 NSCM+react-pivottable 은 경고 0, 같은 8개 중 8개. vm-tobe-propose.js 176~177줄 정렬에 경고 수 없음",
@@ -20,7 +20,57 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T12:02:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T12:02:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1202"
+    },
+    {
+      "at": "2026-12-13T12:02:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T12:07:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(12.3초), 문장 규칙 위반 0 · 126.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T12:07:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 12:04:20 실행. 3화면 propose 권장안 경고: 반영 전 1 → 반영 뒤 0. 업무 유형 7종 × 규모 S, L 14조합 중 권장안 경고 1 인 조합: 반영 전 7 → 반영 뒤 0. node --check: SYNTAX_OK. t_tobe_propose.js: ALL PASS → ALL PASS(시험 15개 추가). t_tobe_propose_spec.js: ALL PASS → ALL PASS(시험 1개 추가). node vm-tobe-propose.js --selftest: 'SELFTEST PASS · 변경 9개 파일",
+      "log": ".vibe\\logs\\2026-12-13T12-02-59_20261205173513SELF_claude_orch.log",
+      "sec": 137,
+      "costUsd": 0.9892920000000001,
+      "files": [
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-project-create.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:29+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:30:04+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162009_SELF",
@@ -29,7 +79,56 @@
     "tools/VibeManager/test/t_tobe_propose.js",
     "tools/VibeManager/test/t_tobe_propose_spec.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797130937316,
+  "autoFp": "abb14a5e9e",
+  "applyStartMs": 1797130975810,
+  "aiEndMs": 1797131116547,
+  "verifyJudge": {
+    "at": "2026-12-13T12:05:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(12.3초), 문장 규칙 위반 0 · 126.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1202",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797131254988,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "screens.csv 글 3화면(조회 그리드, 마스터-디테일, 계획 편집;grid)으로 propose 실행. 반영 전 권장 NSCM+ag-grid-enterprise 경고 1 → 반영 뒤 권장 NSCM+react-pivottable 경고 0(8개 중 8개). 규모 M, L, 미지정 3가지 같은 결과. --selftest: SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS. p11 의 원래 screens.csv 는 %TEMP% 프로젝트에 있어 쓰지 않고 패턴이 같은 3화면 표본을 씀(표본은 SC003 에 grid 패턴이 하나 더 있음, 필요 기능 8개는 같음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js",
+      "tools/VibeManager/test/t_tobe_propose_spec.js"
+    ],
+    "verify_result": "2026-12-13 12:04:20 실행. 3화면 propose 권장안 경고: 반영 전 1 → 반영 뒤 0. 업무 유형 7종 × 규모 S, L 14조합 중 권장안 경고 1 인 조합: 반영 전 7 → 반영 뒤 0. node --check: SYNTAX_OK. t_tobe_propose.js: ALL PASS → ALL PASS(시험 15개 추가). t_tobe_propose_spec.js: ALL PASS → ALL PASS(시험 1개 추가). node vm-tobe-propose.js --selftest: 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0'(반영 전후 PASS). doc_style.py: 'vm-tobe-propose.js | 문장 90 | 위반 0'(반영 전 0), 시험 파일 2개 위반 0. t_wizard_panel.js: 12:04:28 SOME FAIL 'ReferenceError: REPO_ROOT is not defined'(vm-wizard-panel.js:59), 반영 전 미측정. run_all.js 전체는 지시대로 미실행",
+    "note": "check() 경고 수를 ok.sort 첫 키로 넣음. 선택 기능 충족 수, 규모 적합보다 앞이라 MES, WMS, ERP, HR, QMS, BI 규모 L 권장안이 NSCM 변형(경고 1)에서 규모 기준 밖인 SAMWON 변형(경고 0)으로 바뀜. 경고 있는 후보만 남으면 그대로 권장함(시험 추가). t_wizard_panel.js 실패 위치는 동시에 반영 중인 20261204215108_SELF 대상 파일 vm-wizard-panel.js 이며 이 안에서 고치지 않음. 그 오류가 풀린 뒤 t_wizard_panel.js 를 다시 돌려야 새 순위와 맞는지 확인됨"
+  },
+  "snap": "prop_20261205173513_SELF",
+  "earlyClosed": "2026-12-13T12:07:35+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:00:19+09:00",
   "ms": 1796324419376,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sspn 수정 버튼 frozencnt 칸 범위를 dmfn 예외 n행에 같이 넣음",
   "title": "SSP0046 수정 버튼 FrozenCnt 칸 범위를 DMF0045 예외 37행에 같이 넣음",
   "evidence": "입력 key L3|SSP0046 EditButton 근사 칸 범위 3건, refs EditButton:557, 563, 574. 원문 SSP0046_ShipmentRequest.cs EditButton:447, 466 iStartCol = Requestor + 1, 529~555 행마다 FrozenCnt = ShipFrozen 값(ToSite '-' 행은 앞 행 값 이어 씀)을 D_ 칸 수로 바꾼 위치, 557 LockRange(iRow, iStartCol, iRow, iStartCol + FrozenCnt, true), 563/574 iStartCol + FrozenCnt + 1 부터 끝 칸. 예외 37행(DMF0045_ShipmentRequest.cs:510~556, 2026-12-03 17:31)과 같은 계산. 행 순서와 제목 SP 칸 순서가 필요해 평가 재료 없음",
@@ -20,17 +20,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T07:47:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:49:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7428, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0747"
+    },
+    {
+      "at": "2026-12-10T07:49:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:53:11+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/lockfacts_scan_ignore.csv, tools/harness/rules/lockfacts_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T07:56:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7429, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T07:56:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-10 07:50:26 반영 전: [lockfacts_scan] 52화면 · L2 41 · L3 24 · L5 0 · L6 0 · 묶음 31개 · 예외 835. 07:51:48 반영 뒤: [lockfacts_scan] 52화면 · L2 41 · L3 21 · L5 0 · L6 0 · 묶음 30개 · 예외 838, 대상 key 0개, FrozenCnt 예외 3 → 6. lockfacts_scan.py --selftest ALL PASS. 원문 SSP0046_ShipmentRequest.cs 466, 533, 549~551 · 변경 7개 파일",
+      "log": ".vibe\\logs\\2026-12-10T07-49-57_20261204040019SELF_claude_orch.log",
+      "sec": 189,
+      "costUsd": 0.9300700000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L3|SSP0046 EditButton 근사 칸 범위",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796856418644,
+  "autoFp": "6b913182c1",
+  "applyStartMs": 1796856596677,
+  "aiEndMs": 1796856786691,
+  "verifyJudge": {
+    "at": "2026-12-10T07:53:11+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7429, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0747",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796856990873,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py 07:50:26 반영 전 key 'L3|SSP0046 EditButton 근사 칸 범위' 1개(count 3, refs EditButton:557, 563, 574) → 07:51:48 반영 뒤 0개"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "totals L3 24 → 21(3 감소), L2 41 유지, L5 0 유지, 묶음 31 → 30"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "ignored '끝 칸 = iStartCol + FrozenCnt. FrozenCnt = 행 ShipFrozen 값을 D_ ' 3 → 6, 예외 합계 835 → 838(새 일치 3건만)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-10 07:50:26 반영 전: [lockfacts_scan] 52화면 · L2 41 · L3 24 · L5 0 · L6 0 · 묶음 31개 · 예외 835. 07:51:48 반영 뒤: [lockfacts_scan] 52화면 · L2 41 · L3 21 · L5 0 · L6 0 · 묶음 30개 · 예외 838, 대상 key 0개, FrozenCnt 예외 3 → 6. lockfacts_scan.py --selftest ALL PASS. 원문 SSP0046_ShipmentRequest.cs 466, 533, 549~551, 557, 563, 574 줄 확인",
+    "note": "screen 칸은 lockfacts_scan.py ignored() 의 fullmatch 정규식이라 'DMF0045|SSP0046' 으로 두 화면이 걸림. 기록 T843(_checker_defects.md 끝), _ENGINE_MASTER.md '12-10 07:51 추가' 줄. 전체 시험 run_all.js, engine_selfcheck.py 는 묶음 마지막 VMO 게이트 몫이라 실행하지 않음. 설치 폴더, CHANGELOG 건드리지 않음"
+  },
+  "snap": "prop_20261204040019_SELF"
 }

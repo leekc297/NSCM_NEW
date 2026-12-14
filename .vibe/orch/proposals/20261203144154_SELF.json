@@ -1,41 +1,288 @@
 {
- "id": "20261203144154_SELF",
- "at": "2026-12-03T14:41:54+09:00",
- "ms": 1796276514626,
- "source": "self",
- "status": "pending",
- "sig": "judge.py n행 n행의 ene 요약 읽기에도 갱신 안 된 종류 제외 적용 검토",
- "title": "judge.py 573행, 2484행의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용 검토",
- "evidence": "judge.py 573행 read_csv(e2e_paths.summary_path(mid)) 를 조회조건 순서 판정에, 2484행 summ_rows_cache 를 J2 권한 없음 판정에 씀. e2e_suite.json 확인 없음",
- "targets": [
-  "tools/Harness/verify/judge.py"
- ],
- "before_after": "변경 전: 갱신 안 된 auth 지난 행이 J2 권한 없음 처리 근거로 쓰임. 변경 후: e2e_fresh_rows(mid) 로 읽음",
- "verify": "임시 폴더 표본(auth fresh false 일 때 summ_rows_cache 에 auth 행 0). 반영 전 미측정",
- "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201163041_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203144154_SELF",
+  "at": "2026-12-03T14:41:54+09:00",
+  "ms": 1796276514626,
+  "source": "self",
+  "status": "applied",
+  "sig": "judge.py n행 n행의 ene 요약 읽기에도 갱신 안 된 종류 제외 적용 검토",
+  "title": "judge.py 573행, 2484행의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용 검토",
+  "evidence": "judge.py 573행 read_csv(e2e_paths.summary_path(mid)) 를 조회조건 순서 판정에, 2484행 summ_rows_cache 를 J2 권한 없음 판정에 씀. e2e_suite.json 확인 없음",
+  "targets": [
+    "tools/Harness/verify/judge.py"
+  ],
+  "before_after": "변경 전: 갱신 안 된 auth 지난 행이 J2 권한 없음 처리 근거로 쓰임. 변경 후: e2e_fresh_rows(mid) 로 읽음",
+  "verify": "임시 폴더 표본(auth fresh false 일 때 summ_rows_cache 에 auth 행 0). 반영 전 미측정",
+  "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:02:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:02:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0502"
+    },
+    {
+      "at": "2026-12-10T05:02:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:04:48+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/judge.py, tools/harness/verify/judge.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:09:46+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:46+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-02-14_20261203144154SELF_claude_orch.log",
+      "sec": 149,
+      "costUsd": 0.8324262000000002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "scripts/rules/inventory_check.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "_artifacts/_diagnostics/scen_run_only_20261203/inspect.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:22:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:22:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0522"
+    },
+    {
+      "at": "2026-12-10T05:22:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:22:52+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:46.775Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:22:57+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/judge.py, tools/harness/verify/judge.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:29:11+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:11+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-02-14_20261203144154SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/judge.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:42:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:42:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0542"
+    },
+    {
+      "at": "2026-12-10T05:42:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:42:27+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:11.766Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:42:32+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/judge.py, tools/harness/verify/judge.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:45:34+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:34+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 13건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-02-14_20261203144154SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/judge.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:06:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:10:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0606"
+    },
+    {
+      "at": "2026-12-10T06:10:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:10:59+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:34.824Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:11:43+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/judge.py, tools/harness/verify/judge.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:16:00+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:16:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:16:00+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-02-14_20261203144154SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/prereq.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:32:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:35:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0632"
+    },
+    {
+      "at": "2026-12-10T06:35:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:35:57+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:16:00.278Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:36:28+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/judge.py, tools/harness/verify/judge.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:39:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T06:39:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:03:00 반영 전: J2 식 read_csv(e2e_paths.summary_path(mid)), summ_rows_cache 4행 중 auth/authcrud 2행. 2026-12-10 05:04:24 반영 뒤: J2 식 e2e_fresh_rows(mid), 2행 중 auth/authcrud 0행. order_rule 식 e2e_fresh_rows(mid), 2행 중 smoke 1행. python -m py_compile tools/Harness/verify/judge.py → COMPILE_OK. gi · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-02-14_20261203144154SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/judge.py",
+        "tools/VibeManager/steps.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201163041_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796851944160,
+  "autoFp": "dd7d5ab19c",
+  "applyStartMs": 1796852155987,
+  "aiEndMs": 1796852172278,
+  "verifyJudge": {
+    "at": "2026-12-10T06:36:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0632",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796852384272,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I %TEMP%/vmo_judge_fresh/probe.py (임시 폴더 표본: 요약 smoke, auth, authcrud, crud 각 1행, e2e_suite.json auth·authcrud fresh false). 반영 전 'J2 summ_rows_cache 행 4 auth/authcrud 행 2' → 반영 뒤 'J2 summ_rows_cache 행 2 auth/authcrud 행 0'. order_rule 읽기 '행 4 smoke 행 1' → '행 2 smoke 행 1'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/judge.py"
+    ],
+    "verify_result": "2026-12-10 05:03:00 반영 전: J2 식 read_csv(e2e_paths.summary_path(mid)), summ_rows_cache 4행 중 auth/authcrud 2행. 2026-12-10 05:04:24 반영 뒤: J2 식 e2e_fresh_rows(mid), 2행 중 auth/authcrud 0행. order_rule 식 e2e_fresh_rows(mid), 2행 중 smoke 1행. python -m py_compile tools/Harness/verify/judge.py → COMPILE_OK. git diff --stat: judge.py 2 insertions, 2 deletions",
+    "note": "개선안의 573행, 2484행은 지금 파일에서 742행(order_rule)과 2664행(J2 summ_rows_cache)임. 2402행은 20261201163041_SELF 에서 이미 e2e_fresh_rows 사용. 2664행 import e2e_paths 는 같은 main() 2401행에서 이미 import 하므로 뺌. judge.py 에 --selftest 없음. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, VMO 게이트 대상"
+  },
+  "snap": "prop_20261203144154_SELF"
 }

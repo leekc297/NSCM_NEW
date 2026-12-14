@@ -12,7 +12,7 @@
       "outDir": "C:\\Projects\\NSCM\\Doc\\asisfacts",
       "tobeDir": "C:\\Projects\\NSCM\\nscm-fe",
       "tobeOutDir": "C:\\Projects\\NSCM\\Doc\\tobefacts",
-      "rulesDir": "C:\\Projects\\NSCM\\rules",
+      "rulesDir": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
       "gapDir": "C:\\Projects\\NSCM\\Doc\\gap",
       "genDir": "C:\\Projects\\NSCM\\Doc\\gen",
       "vibeDir": "C:\\Projects\\NSCM\\.vibe",
@@ -59,7 +59,17 @@
       "extDir": "installed extension",
       "language": "user:C:\\Users\\LG\\AppData\\Roaming\\Code\\User\\settings.json",
       "others": "package.json default (toolsDir, harnessDir, outDir, tobeDir, tobeOutDir, rulesDir, gapDir, genDir, dbconnDir, reconDir, e2eDir, pythonCommand, powershell, nodeCommand, claudeCommand, claudeModel, modelList, defaultPermissionMode, claudeStartupDelayMs, agentDriver, agentModel, excludeScreenPatterns, envFiles)"
-    }
+    },
+    "updates": [
+      {
+        "key": "rulesDir",
+        "before": "C:\\Projects\\NSCM\\rules",
+        "after": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+        "at": "2026-12-13 22:51",
+        "proposal": "20261202120659_SELF",
+        "reason": "tools/VibeManager/package.json vibeManager.rulesDir 기본값을 tools/Harness/rules 로 변경함"
+      }
+    ]
   },
   "run_all": {
     "files": 138,
@@ -785,6 +795,72 @@
   "assets": {
     "id": "20261202115658_SELF_2",
     "made": "2026-12-02 12:34",
+    "updates": [
+      {
+        "id": "20261203201715_SELF",
+        "at": "2026-12-13",
+        "added": [
+          "tools/Harness/rules/fe_gate_scan_ignore.csv",
+          "tools/Harness/prompts/vmo_work_fegate.md"
+        ],
+        "note": "기준선 뒤 2026-12-03 14:05 에 생긴 파일 2개의 이름, sha256, 건수만 더함. 다른 파일의 sha256 은 2026-12-02 12:34 값 그대로임"
+      },
+      {
+        "id": "20261203201719_SELF",
+        "at": "2026-12-13",
+        "rehashed": [
+          {
+            "file": "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+            "before": "bc9957686c386c3544b1d8ce85659a128aa3fa758539738e7a8813922ced4827",
+            "after": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
+            "last_applied": "20261202215905_SELF"
+          },
+          {
+            "file": "tools/Harness/rules/checker_scan_fixed.csv",
+            "before": "4c802d4e969d7ed526103c233762e5099b9788e90bb8d0528c83b4f401480ffd",
+            "after": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
+            "last_applied": "20261202063739_SELF"
+          },
+          {
+            "file": "tools/Harness/rules/improve_discover_ignore.csv",
+            "before": "17357fc589b44e6415d6efa172372223c646fb118cde1c521c5fedd5ef9f7a4a",
+            "after": "7fbc19dda739996f799020518f1cbc87e841fcf6cf0df2629971efd7abb28dcf",
+            "last_applied": "20261209071920_SELF"
+          },
+          {
+            "file": "tools/Harness/rules/lockfacts_scan_ignore.csv",
+            "before": "5fff295a0069622d227d8d09f637ee992a4954871795e003661fa7cc7c977bdf",
+            "after": "b8f044ef442fb47cbd84b5c935ea8102992331407b582a12770a1e5f131c5e9f",
+            "last_applied": "20261209232527_SELF"
+          },
+          {
+            "file": "tools/Harness/rules/map_screen.csv",
+            "before": "0de48ebf1db5939a812bd6e246b8ac15d6ed954a60f3011358292ce95012b6f1",
+            "after": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
+            "last_applied": "20261201142434_SELF_2"
+          },
+          {
+            "file": "tools/Harness/rules/ui_design_split.csv",
+            "before": "0d1251c09374803c2e334655b850e82009006f00a1f7d4bdf98e5141f1c790a6",
+            "after": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
+            "last_applied": "20261201162816_SELF"
+          },
+          {
+            "file": "tools/Harness/rules/vmo_work_areas.csv",
+            "before": "017cff36d8e8630c6f3379c502bfcd487b6d90da9c319371a0e49cec84389885",
+            "after": "2833711f78948c6359af1a8cf833a5b46047840cb280fd5089ad4b8f6b582585",
+            "last_applied": "20261204040426_SELF"
+          },
+          {
+            "file": "tools/Harness/prompts/vmo_work_facts.md",
+            "before": "9424c9ca8d4b5376f98c5579426fb23058ac1b570affdd7ecac5813c66cc8596",
+            "after": "d2cbf5583f570ee0f45290ed4545d16738f414e7cc899c5d9bbf32532b22c1c1",
+            "last_applied": "20261201064117_SELF"
+          }
+        ],
+        "note": "P3 시작(2026-12-02 20:36:57) 뒤 수정된 파일 8개의 sha256 을 2026-12-13 디스크 값으로 바꿈. 8개는 반영 완료, 검증 통과한 개선안(last_applied)이 고친 파일임. before = 2026-12-02 12:34 값. 다른 파일의 sha256 은 그대로임"
+      }
+    ],
     "rule": "ls_entries = 폴더 바로 아래 항목 수(하위 폴더 포함), files = 바로 아래 파일, subdirs = 하위 폴더 안 파일(재귀), bak = 이름에 .bak 가 든 파일, sha256 = 파일 바이트 전체, plan_count = Doc/VM_MULTI_PROJECT_PLAN_20261202.md 350행 수치",
     "items": {
       "Doc/_rules_v2/hooks": {
@@ -1257,7 +1333,7 @@
           },
           {
             "name": "request-ledger-and-subclause-mapping.md",
-            "sha256": "bc9957686c386c3544b1d8ce85659a128aa3fa758539738e7a8813922ced4827",
+            "sha256": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
             "bak": false
           },
           {
@@ -1604,15 +1680,15 @@
       },
       "tools/Harness/rules": {
         "label": "하네스 규칙",
-        "ls_entries": 144,
-        "files_count": 144,
+        "ls_entries": 145,
+        "files_count": 145,
         "bak_count": 93,
-        "files_without_bak": 51,
+        "files_without_bak": 52,
         "subdirs": [],
         "plan_count": 51,
         "plan_gap": {
-          "ls_entries_minus_plan": 93,
-          "files_without_bak_minus_plan": 0
+          "ls_entries_minus_plan": 94,
+          "files_without_bak_minus_plan": 1
         },
         "files": [
           {
@@ -1667,7 +1743,7 @@
           },
           {
             "name": "checker_scan_fixed.csv",
-            "sha256": "4c802d4e969d7ed526103c233762e5099b9788e90bb8d0528c83b4f401480ffd",
+            "sha256": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
             "bak": false
           },
           {
@@ -1856,6 +1932,11 @@
             "bak": true
           },
           {
+            "name": "fe_gate_scan_ignore.csv",
+            "sha256": "c12ed30a508bae5dc59fcad9d056bf54b24678c643512cfeb7240ec70e14911f",
+            "bak": false
+          },
+          {
             "name": "fix_recipes.csv",
             "sha256": "5904e51506ab245ed6899a7e20ff9a152ffc8174c62e9b736f3c88b1e6274913",
             "bak": false
@@ -1877,7 +1958,7 @@
           },
           {
             "name": "improve_discover_ignore.csv",
-            "sha256": "17357fc589b44e6415d6efa172372223c646fb118cde1c521c5fedd5ef9f7a4a",
+            "sha256": "7fbc19dda739996f799020518f1cbc87e841fcf6cf0df2629971efd7abb28dcf",
             "bak": false
           },
           {
@@ -1947,7 +2028,7 @@
           },
           {
             "name": "lockfacts_scan_ignore.csv",
-            "sha256": "5fff295a0069622d227d8d09f637ee992a4954871795e003661fa7cc7c977bdf",
+            "sha256": "b8f044ef442fb47cbd84b5c935ea8102992331407b582a12770a1e5f131c5e9f",
             "bak": false
           },
           {
@@ -2077,7 +2158,7 @@
           },
           {
             "name": "map_screen.csv",
-            "sha256": "0de48ebf1db5939a812bd6e246b8ac15d6ed954a60f3011358292ce95012b6f1",
+            "sha256": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
             "bak": false
           },
           {
@@ -2227,7 +2308,7 @@
           },
           {
             "name": "ui_design_split.csv",
-            "sha256": "0d1251c09374803c2e334655b850e82009006f00a1f7d4bdf98e5141f1c790a6",
+            "sha256": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
             "bak": false
           },
           {
@@ -2242,7 +2323,7 @@
           },
           {
             "name": "vmo_work_areas.csv",
-            "sha256": "017cff36d8e8630c6f3379c502bfcd487b6d90da9c319371a0e49cec84389885",
+            "sha256": "2833711f78948c6359af1a8cf833a5b46047840cb280fd5089ad4b8f6b582585",
             "bak": false
           },
           {
@@ -2339,10 +2420,10 @@
       },
       "tools/Harness/prompts": {
         "label": "프롬프트",
-        "ls_entries": 30,
-        "files_count": 29,
+        "ls_entries": 31,
+        "files_count": 30,
         "bak_count": 19,
-        "files_without_bak": 10,
+        "files_without_bak": 11,
         "subdirs": [
           {
             "name": "examples",
@@ -2548,8 +2629,8 @@
         ],
         "plan_count": 10,
         "plan_gap": {
-          "ls_entries_minus_plan": 20,
-          "files_without_bak_minus_plan": 0
+          "ls_entries_minus_plan": 21,
+          "files_without_bak_minus_plan": 1
         },
         "files": [
           {
@@ -2624,7 +2705,7 @@
           },
           {
             "name": "vmo_work_facts.md",
-            "sha256": "9424c9ca8d4b5376f98c5579426fb23058ac1b570affdd7ecac5813c66cc8596",
+            "sha256": "d2cbf5583f570ee0f45290ed4545d16738f414e7cc899c5d9bbf32532b22c1c1",
             "bak": false
           },
           {
@@ -2641,6 +2722,11 @@
             "name": "vmo_work_facts.md.bak_20261130_self2101",
             "sha256": "9825070abc55d8e3dc79b1e1d419f4e52ec66251362d45347d8c1165c21eac5b",
             "bak": true
+          },
+          {
+            "name": "vmo_work_fegate.md",
+            "sha256": "dd60671c36a96ede2ad548868f4f1a1ae5cae93d6aadb69add2d92dab513cf21",
+            "bak": false
           },
           {
             "name": "vmo_work_formscen.md",

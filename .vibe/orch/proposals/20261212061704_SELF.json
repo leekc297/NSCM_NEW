@@ -1,0 +1,139 @@
+{
+  "id": "20261212061704_SELF",
+  "at": "2026-12-12T06:17:04+09:00",
+  "ms": 1797023824159,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch roles.js|role이정해져들어온작업컨설팅roletasksn행role스스로점검결과",
+  "title": "사용자 지시 R536 같은 문제: tools/VibeManager/orch-roles.js:83 role 이 정해져 들어온 작업(컨설팅 role_tasks 124행, Role 스스로 점검 결과)은 글과 파일이 여러 Role 에 걸쳐도 PM 을 거치지 않고 그",
+  "evidence": "규칙 R536 \"여러 Role 에 걸친 작업은 PM Role 이 먼저 읽고 Role 별로 나눠 넣음\" (원래 지시 2026-12-08 10:21 \"PM Role 을 추가하고 여러 Role 에 걸친 작업이면 PM이 먼저 읽고 Role 별로 나눠 넣게 해주세요. PM Role 은 컨설턴트 다음에 배치하도록 해주세요.\") · tools/VibeManager/orch-roles.js:83 const k = KEYS.includes(o.role) && roles().some(r => r.k === o.role) ? o.role : route(`${o.title || ''}\\n${o.text || ''}`, o.files);",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "o.from 이 'pm' 이 아니고 routeAll(text, files) 가 실행 Role 2개 이상이며 PM 을 쓰면 k = 'pm'. PM 이 나눈 작업(from 'pm')은 지금처럼 정해진 Role 로 넣음. t_orch_roles.js 에 표본 추가",
+  "verify": "node --check tools/VibeManager/orch-roles.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-roles.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T17:49:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:50:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1749"
+    },
+    {
+      "at": "2026-12-12T17:50:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:56:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 3개 통과(15.1초), 문장 규칙 위반 0 · 118.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-roles.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T17:56:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-12 17:53 전후 실행. [같은 입력 비교] role dba, 글 'PKG 튜닝 후 React 화면 조회 조건 반영': 반영 전 consult=dba self=dba pm=dba → 반영 뒤 consult=pm self=pm pm=dba. [node --check orch-roles.js] 반영 전 통과 → 반영 뒤 CHECK_OK. [t_orch_roles.js] 반영 전 ALL PASS → 반영 뒤 ALL PASS(R536 표본 5개 PASS 포함). [t_improve_by_role.js] 반영 전 ALL P · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_vm_settings_env.js, tools/VibeManager/vm-settings-env.js",
+      "log": ".vibe\\logs\\2026-12-12T17-50-57_20261212061704SELF_claude_orch.log",
+      "sec": 195,
+      "costUsd": 1.2094222,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:16+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "plain": {
+    "what": "여러 Role 에 걸친 작업은 PM Role 이 먼저 읽고 Role 별로 나눠 넣음 규칙을 tools/VibeManager/orch-roles.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R536|tools/VibeManager/orch-roles.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-roles.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065362154,
+  "autoFp": "8c6842191d",
+  "applyStartMs": 1797065456076,
+  "aiEndMs": 1797065652845,
+  "verifyJudge": {
+    "at": "2026-12-12T17:54:19+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 3개 통과(15.1초), 문장 규칙 위반 0 · 118.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1749",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-roles.js"
+  ],
+  "appliedMs": 1797065777735,
+  "synced": [
+    "orch-roles.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-roles.js",
+      "tools/VibeManager/test/t_orch_roles.js"
+    ],
+    "verify_result": "2026-12-12 17:53 전후 실행. [같은 입력 비교] role dba, 글 'PKG 튜닝 후 React 화면 조회 조건 반영': 반영 전 consult=dba self=dba pm=dba → 반영 뒤 consult=pm self=pm pm=dba. [node --check orch-roles.js] 반영 전 통과 → 반영 뒤 CHECK_OK. [t_orch_roles.js] 반영 전 ALL PASS → 반영 뒤 ALL PASS(R536 표본 5개 PASS 포함). [t_improve_by_role.js] 반영 전 ALL PASS → 반영 뒤 ALL PASS. [t_webview_syntax.js] 반영 전 미측정 → 반영 뒤 ALL PASS. [doc_style.py orch-roles.js --quiet] 반영 전 위반 0 → 반영 뒤 위반 0. run_all.js 는 실행하지 않음(묶음 끝 VMO 게이트가 판정).",
+    "verify_items": [],
+    "note": "먼저 반영된 20261212061700_SELF 는 Role 이름 표기(R532)라 이 안의 문제는 남아 있었음. before_after 에 없는 변경 1곳: syncPm 의 capAdd 대상을 'pm' 고정에서 ref(cap:<Role>:<주제>)의 Role 로 바꿈. self-cap 작업이 PM 으로 갈 때 기능 원장이 다른 Role 에 남는 것을 막음. 새 시험 5개를 반영 전 코드로 돌리는 확인은 명령 승인 요구로 실행하지 못했고, 반영 전후 add() 결과 비교로 대신함. 임시 파일 5개(orch-roles.r536_before.js, r536_cnt.js, r536_edit.py, r536_red.js, r536-* 폴더)가 %TEMP% 에 남아 있음.",
+    "followups": []
+  },
+  "snap": "prop_20261212061704_SELF",
+  "earlyClosed": "2026-12-12T17:56:17+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "20261210_173646_R12_ALL_2",
+  "at": "2026-12-10T17:36:46+09:00",
+  "ms": 1796891806830,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 27분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796890143730",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-10 17:09(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 대기 미확인(orch-consult.js firstDelayMs) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796890143730",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T17:37:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T17:38:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-vision.js:249 가 improveByRole(기본 켬, harness.json 에 값 없음)이면 orch-consult.init 에 noTimer 를 넘기고, orch-consult.js init 은 noTimer 면 1시간 타이머, 1분 대기열 확인, 첫 실행 예약을 하나도 등록하지 않음(12-10 16:25 '정기 컨설팅을 Role 컨설턴트로' 변경, CHANGELOG 47~51줄). 그 일을 맡을 Role 은 harness.json roleEnabled false, roleBatchPark true 로 멈춰  · 개선안 등록 20261210173840_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T17-37-08_inc20261210173646R12ALL2_claude_orch.log",
+      "sec": 85,
+      "turns": 11,
+      "costUsd": 0.8395648,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T20:23:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210173840_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T18:14:21+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-vision.js:249 가 improveByRole(기본 켬, harness.json 에 값 없음)이면 orch-consult.init 에 noTimer 를 넘기고, orch-consult.js init 은 noTimer 면 1시간 타이머, 1분 대기열 확인, 첫 실행 예약을 하나도 등록하지 않음(12-10 16:25 '정기 컨설팅을 Role 컨설턴트로' 변경, CHANGELOG 47~51줄). 그 일을 맡을 Role 은 harness.json roleEnabled false, roleBatchPark true 로 멈춰 있어(orch-roles.js:170, :424) 정기 컨설팅을 하는 곳이 없음. 감지기 consultCadence(orch-usercheck.js:1073)는 이 꺼짐을 보지 않고 fail 로 올림. 16:25 뒤에 연 창 pid 5296, 25332 의 consult.* 기록 0건, 그전 창들은 consult.hold 15건(08:49~16:30)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl consult.* 와 pid 별 기록, activations.jsonl, 설치 폴더와 저장소의 orch-consult.js 시각, harness.json orch 의 role, consult, improveBy 키, orch-vision.js 의 byRole, init 줄을 조회함",
+        "result": "수정본은 17:06:16 설치, 창 로드는 17:09:03. noTimer 로 init 이 일찍 끝나 첫 실행 예약이 없음을 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드를 고치지 않음. 근거 조회는 2026-12-10 17:3x 에 실행함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "Role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌리고, U32 감지기는 Role 이관으로 꺼진 상태를 실패로 올리지 않음",
+      "evidence": "orch-vision.js:41 byRole = improveByRole !== false, :249 noTimer: o.noTimer || byRole(). orch-consult.js init 은 noTimer 면 타이머를 등록하지 않음. harness.json orch roleEnabled false, roleBatchPark true. orch-roles.js:170, :424 는 roleEnabled false 면 Role 작업과 스스로 점검 0건. orch-afterwork.js:82 도 같은 조건으로 작업 뒤 컨설팅을 건너뜀. events.jsonl 에서 16:25 뒤에 연 창 pid 5296, 25332 의 consult.* 기록 0건. 사건 20261210_173646_R12_ALL_2",
+      "targets": [
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_improve_by_role.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: improveByRole 기본 켬이면 Role 이 멈춰 있어도 정기 컨설팅과 작업 뒤 컨설팅을 건너뛰어, 12-02 14:14 뒤로 컨설팅 0건이고 U32 가 fail 을 올림. 후: byRole 을 improveByRole !== false && roleEnabled !== false && !roleBatchPark 로 바꿔 orch-vision.js:249 와 orch-afterwork.js:82 가 같은 판정을 씀. Role 이 멈춰 있으면 종전대로 정기 컨설팅(창 연 뒤 firstDelayMs, BATCH JOB 미룸 포함)이 돌고, Role 이 켜져 있으면 12-10 지시대로 Role 컨설턴트가 맡음. consultCadence 는 같은 판정이 참(Role 이 맡음)이면 [] 를 돌려줌",
+      "verify": "node tools/VibeManager/test/t_improve_by_role.js 에 시험 2건 추가: roleEnabled false 면 noTimer false, roleEnabled 와 improveByRole 이 켜져 있으면 noTimer true. node tools/VibeManager/test/t_orch_usercheck.js 에 U32 시험 2건 추가: Role 이 맡으면 [], Role 이 멈췄고 consult.* 0건이면 fail. 그 뒤 run_all.js 실행. 지금 값: 16:25 뒤 창 2개의 consult.* 0건. 기대값: 반영하고 창을 다시 로드하면 60초 안에 consult.hold(BATCH JOB 진행 중) 또는 consult.start 가 1건 이상 남고, U32 는 warn 이거나 없음",
+      "rollback": "orch-vision.js, orch-afterwork.js, orch-usercheck.js 의 .bak 복원, 또는 harness.json orch.improveByRole false(종전 주기 실행)",
+      "level": "L2",
+      "levelWhy": "원인 1건(12-10 16:25 변경과 12-09 Role 멈춤의 조합), 재현 기록 = 16:25 뒤 창 2개의 consult.* 0건. U32 열린 안 5건(20261204191632_INC 등)은 원인이 25분 대기와 BATCH JOB 미룸이라 묶지 않았고, 대기 사유를 한곳에 기록하는 구조 쪽 공통 원인은 20261210001143_SELF 가 이미 다룸",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U32"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-vision.js:byRole",
+          "tools/VibeManager/orch-usercheck.js:consultCadence"
+        ],
+        "events": [
+          "창 로드 뒤 consult.* 0건이고 roleEnabled false"
+        ]
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261210173840_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210173840_INC",
+    "at": "2026-12-10T17:38:42+09:00"
+  },
+  "progressAt": "2026-12-10T17:38:42+09:00",
+  "gone": true
+}

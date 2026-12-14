@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:00+09:00",
   "ms": 1796780040745,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "설정 메뉴 파일 안 경로 조사 steps.json quick.json package.json harness.json env.json ene.config.json tobefacts.json dbconn.json",
   "title": "설정·메뉴 파일 안 경로 조사(steps.json, quick.json, package.json, harness.json, env.json, e2e.config.json, tobefacts.json, dbconn.json)",
   "evidence": "steps.json 5곳, harness.json 13곳, e2e.config.json 6곳, tobefacts.json 5곳, env.json 3곳, dbconn.json 2곳 C:\\Projects\\NSCM 절대 경로(12-09 grep)",
@@ -18,10 +18,93 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:07:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:09:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1207"
+    },
+    {
+      "at": "2026-12-09T12:09:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T12:12:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T12:12:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 실행. 반영 전 미측정(파일 없음) → 반영 뒤 refs_config.csv 36행 = 8파일 절대 경로 값 36건(JSON 순회 36, 원문 문자열 정규식 36). URL 은 드라이브 문자 앞 영문자 제외 조건으로 뺌. 줄 번호 빈칸 0, 분류 미정 0 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p9/split_list.csv, Doc/vm_multi_project/p9/stay_list.csv",
+      "log": ".vibe\\logs\\2026-12-09T12-09-54_20261209103400SELF_claude_orch.log",
+      "sec": 147,
+      "costUsd": 1.045274,
+      "files": [
+        "Doc/vm_multi_project/p9/p9_copy_resume.py",
+        "Doc/vm_multi_project/p9/refs_config.csv",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:38:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796785658267,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796785793417,
+  "aiEndMs": 1796785941924,
+  "verifyJudge": {
+    "at": "2026-12-09T12:12:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1207",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796785953128,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I %TEMP%/p9cfg/check.py: 원문 JSON 문자열 정규식 집계 steps 6, quick 0, package 1, harness 13, env 3, e2e.config 6, tobefacts 5, dbconn 2 = raw total 36 · csv rows 36 · cols {13} · blank line 0 · need check 0. 생성 스크립트(make.py, JSON 값 순회) 집계도 rows 36 으로 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/refs_config.csv"
+    ],
+    "verify_result": "2026-12-09 실행. 반영 전 미측정(파일 없음) → 반영 뒤 refs_config.csv 36행 = 8파일 절대 경로 값 36건(JSON 순회 36, 원문 문자열 정규식 36). URL 은 드라이브 문자 앞 영문자 제외 조건으로 뺌. 줄 번호 빈칸 0, 분류 미정 0",
+    "note": "열: 번호, 대상 파일, 줄, 설정 키(JSON 경로), 값 종류, 현재 값, 가리키는 곳, 이동 뒤 값, 구분(CORE 경로/프로젝트 경로), project.json 으로 옮김, project.json 키(안), 대상 파일 이동 분류(move_list.csv), 비고. 분류: 프로젝트 경로 29건 중 project.json 으로 옮김 Y 27건(paths.fe, be, asisSrc, doc 하위, 신규 키 paths.tobePkg, paths.envAsis), N 2건(env.json local.projectRoot = project.json 위치로 계산, steps.json S8.defects 제목 문구). 나뉨(CORE + 프로젝트) 4건 = harness.json rulesDir, dbconnDir, vibeRulesDir, tobefacts.json rulesDir(move_list.csv 폴더별 이동, 제외 건수 근거). CORE 경로 1건 = package.json projectRoot 설명 문구. 근거 evidence 의 steps.json 5곳과 달리 6행인 것은 C:\\TRANFILE\\RECEIVE 가 든 메뉴 제목 1건을 포함해서임. quick.json 은 드라이브 경로 0건(URL만 있음). followups 후보: steps.json S5 작업 5개 dir 기본값을 프로젝트 값으로 빼는 일, 나뉨 4건의 읽기 코드 두 곳 조회, S8.defects 실제 읽는 경로 위치 미확인(refs.csv 범위라 따로 올리지 않음). 생성, 검증 스크립트는 %TEMP%/p9cfg 에 둠(저장소 밖)"
+  },
+  "snap": "prop_20261209103400_SELF",
+  "earlyClosed": "2026-12-09T12:12:33+09:00"
 }

@@ -1,64 +1,70 @@
 {
- "at": "2026-12-09T00:45:56.363Z",
+ "at": "2026-12-14T06:48:24.133Z",
  "items": [
   {
    "level": "fail",
-   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/packs/domain/_lib/domain_check.js(경고 6번 연속)",
-   "detail": "5번, 결과 109K 자, 뒤 응답이 다시 읽은 추정 1.1M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 0bfb22fc, 2704cc08, 45bd4434, 61d655f9, c6c9df32. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T2|169db30876",
-   "escalated": 6
+   "what": "같은 개선안 20261204042623_SELF_2 를 5개 세션이 반영(6.7M 토큰)",
+   "detail": "24시간 안 세션 5개(편집 없음 0개), 처음 2026-12-13T14:23, 마지막 2026-12-13T15:14. 세션 01c1d8c2, 41689a32, 41bdef58, 6fed0f5e, 99103ca4. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T1|20261204042623_SELF_2"
   },
   {
    "level": "fail",
-   "what": "편집 없이 끝난 반영 세션 8개",
-   "detail": "8개 10.9M 토큰. 안 20261209080108_SELF, 20261209013439_SELF, 20261209092210_SELF, 20261209032438_SELF, 20261209062826_SELF, 20261209080105_SELF. 세션 0446f00e, 05810b43, 0fb82c2d, 225d325a, 532a307c, 62a73403. 세션 끝 보고에서 편집하지 않은 이유(이미 반영, before_after 비어 있음, 시험 대기)를 보고 띄우기 전에 코드로 가를 수 있는 것을 찾음. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T3"
+   "what": "같은 개선안 20261210164852_INC 를 6개 세션이 반영(5.3M 토큰)",
+   "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T23:25, 마지막 2026-12-13T22:04. 세션 0b4857bf, 1d85d8b5, 259fb7f6, 882c1787, b24e9588, e37e93d1. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T1|20261210164852_INC"
   },
   {
    "level": "fail",
-   "what": "같은 읽기, 명령 반복 385번(경고 18번 연속)",
-   "detail": "편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 Bash cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/exte 11번 / Bash cd /c/Projects/NSCM/tools/VibeManager; ext=~/.vscode/ex 7번 / Bash cd \"$TEMP/uat_render\" && PYTHONPATH=\"$TEMP/pymupdf_lib\" 6번 / Bash cd /c/Projects/NSCM; timeout # python tools/Role/dbeng/ 5번 / Bash cd C:/Projects/NSCM; date '+%F %T'; node C:/Users/LG/Ap 4번. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T4",
-   "escalated": 18
+   "what": "같은 개선안 20261210024501_INC 를 6개 세션이 반영(4.8M 토큰)",
+   "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T09:47, 마지막 2026-12-13T10:38. 세션 154c21d2, 312200fa, 4189a2ea, 55591ae2, 98599f28, a9c05253. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T1|20261210024501_INC"
+  },
+  {
+   "level": "fail",
+   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-usercheck.js(경고 12번 연속)",
+   "detail": "10번, 결과 260K 자, 뒤 응답이 다시 읽은 추정 1.3M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 01c1d8c2, 2a55e148, 41689a32, 41bdef58, 4724686d. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T2|d9ba3d769b",
+   "escalated": 12
   }
  ],
  "info": {
   "hours": 24,
-  "sessions": 319,
-  "ctx": 421740866,
+  "sessions": 284,
+  "ctx": 550740853,
   "byKind": {
    "vmo-apply": {
-    "sessions": 88,
-    "resp": 1676,
-    "ctx": 139333820
-   },
-   "vmo-check": {
-    "sessions": 25,
-    "resp": 320,
-    "ctx": 30294545
-   },
-   "vm": {
-    "sessions": 177,
-    "resp": 2347,
-    "ctx": 230686763
+    "sessions": 182,
+    "resp": 1783,
+    "ctx": 188635997
    },
    "vmo-other": {
-    "sessions": 21,
-    "resp": 213,
-    "ctx": 15034996
+    "sessions": 45,
+    "resp": 386,
+    "ctx": 40833003
    },
-   "vmo-batch": {
-    "sessions": 8,
-    "resp": 90,
-    "ctx": 6390742
+   "vmo-check": {
+    "sessions": 54,
+    "resp": 463,
+    "ctx": 47098795
+   },
+   "vm": {
+    "sessions": 3,
+    "resp": 1327,
+    "ctx": 274173058
    }
   },
-  "bigResults": 33,
-  "firstMed": 56306,
-  "firstN": 142,
-  "sameCalls": 385,
-  "cacheBreaks": 8,
-  "skipped": [],
-  "ms": 167
+  "bigResults": 150,
+  "firstMed": 61291,
+  "firstN": 281,
+  "sameCalls": 7,
+  "cacheBreaks": 0,
+  "cacheExpire": 16,
+  "cacheCompact": 5,
+  "cacheModel": 0,
+  "cacheKept": 8,
+  "skipped": [
+   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 306MB"
+  ],
+  "ms": 246
  }
 }

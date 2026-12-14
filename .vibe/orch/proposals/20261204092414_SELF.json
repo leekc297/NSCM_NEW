@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:24:14+09:00",
   "ms": 1796343854563,
   "source": "self",
-  "status": "pending",
+  "status": "rejected",
   "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmo실행카드와감시표n줄win가vma창을고정문자열vma로만표시함창이름",
   "title": "사용자 지시 R401 같은 문제: tools/VibeManager/orchestra.js:1162 VMO 실행 카드와 감시 표(669줄 win)가 VMA 창을 고정 문자열 'VMA' 로만 표시함. 창 이름(VMA - 간단명칭, 사용자가 고친 이름)이 사건(wo",
   "evidence": "규칙 R401 \"화면 ID 없는 작업 창 이름은 첫 프롬프트를 줄인 이름(VMA - 간단명칭)으로 붙이고 클릭해 고칠 수 있게 함\" (원래 지시 2026-12-03 19:10 \"VMA 의 명칭은 최초 프롬프트 입력 시 프롬프트의 내용을 간단히 표현할 수 있는 명칭으로 VMA - \"간단명칭\" 으로 명명하고 사용자가 명칭을 수정하고 싶으면 클릭해서 수정할 수 있도록 해주세요. 이기능은 클로드코드 입력창도 구현되어 있으니 참고해서 기능 생성해주세요\") · tools/VibeManager/orchestra.js:1162 function aWin(w,x){ return w==null?'':(w===0?'VMO':(x==='vma'?'VMA':'VMU#'+w)); }",
@@ -44,7 +44,85 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T19:57:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:58:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8584, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 19:49:50), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1957"
+    },
+    {
+      "at": "2026-12-13T19:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T19:59:23+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: 창 이름 싣기 workbench.js:1186, 1384, 1461(title: freeLabel(this)), 이름 수정 때 갱신 workbench.js:392 vma.title 사건과 orch-state.js:54, 실행 카드 표시 orchestra.js:1363, 1364(시험 주석 기준 2026-12-04 사용자 지시분), 감시 표 표시 orchestra.js:657, 661, 662(20261210001450_SELF). 제안의 wname 은 title, claude.label 갱신은 vma.ti · AI 편집만 되돌림(대상 파일 27개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T19-58-29_20261204092414SELF_claude_orch.log",
+      "sec": 47,
+      "costUsd": 0.6566326,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-14T14:14:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T14:14:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8970, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 14:08:57), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1414"
+    },
+    {
+      "at": "2026-12-14T14:15:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 14:16:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T14:16:12+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 해결 근거: orchestra.js:657 scr, 661, 662(실행 중 표 화면 칸 = VMA - 제목), orchestra.js:1363, 1364(카드 첫 줄 = c.title, p.title), workbench.js:1281, 1487, 1565(시작 사건 title = freeLabel), workbench.js:438 과 orch-state · 대상 파일 27개 복원 · 대상 밖 변경 Doc/_doc_style/orchestra.js.style.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, Doc/verify/SSP0200/VQ_REPLY_SSP0200_20261214_141515.xlsx, tools/DbConn/_scratch/ssp0200/body.sql, tools/DbConn/_scratch/ssp0200/chklog.py 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-14T14-15-01_claude_orch.log",
+      "sec": 65,
+      "costUsd": 0.7682736,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/verify/SSP0200/VQ_REPLY_SSP0200_20261214_141515.xlsx",
+        "tools/DbConn/_scratch/ssp0200/body.sql",
+        "tools/DbConn/_scratch/ssp0200/chklog.py",
+        "tools/DbConn/_scratch/ssp0200/s4.py",
+        "tools/DbConn/_scratch/ssp0200/src2.py"
+      ],
+      "kind": "notApplicable",
+      "na": "변경 없음",
+      "cause": "반영 안 됨"
+    },
+    {
+      "at": "2026-12-14T14:17:33+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): VMO 실행 카드와 실행 중 표가 이미 VMA 창을 'VMA - 제목'으로 표시하고, 이름을 고치면 실행 중 항목도 바뀜. 먼저 반영된 20261210001450_SELF 와 2026-12-04 반영분으로 해소되어 고칠 것이 없음. 원인 안의 내용이 이미 소스에 있음. orchestra.js:657, 661, 662(실행 중 표 화면 칸 = VMA - 제목, 20261210001450_SELF applied), orchestra.js:1363, 1364(카드 첫 줄 = title), workbench.js:438, 1487, 1565 와 orch-state.js:40, 51, 54(시작 사건의 title 저장, 이름 변경 갱신). 2026-12-14 14:16:12 반영 실패 기록은 반영 세션이 resolv"
+    },
+    {
+      "at": "2026-12-14 14:17:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261214141734_SELF, 20261214141735_SELF"
+    }
+  ],
   "plain": {
     "what": "화면 ID 없는 작업 창 이름은 첫 프롬프트를 줄인 이름(VMA - 간단명칭)으로 붙이고 클릭해 고칠 수 있게 함 규칙을 tools/VibeManager/orchestra.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -82,12 +160,69 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:24:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797225287718,
+  "autoFp": "495c16e30f",
+  "applyStartMs": 1797225301434,
+  "aiEndMs": 1797225366656,
+  "verifyJudge": {
+    "at": "2026-12-14T14:16:11+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801527862866,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261210001450_SELF",
+    "verified": true,
+    "changed_files": [],
+    "verify_result": "파일을 고치지 않아 반영 전과 반영 뒤 값이 같음. node --check tools/VibeManager/orchestra.js → 오류 없음(2026-12-14 14:15:10, 14:15:44). node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager → 'PASS ④ VMO 카드 = VMA 는 굵은 첫 줄에 VMA - 제목', 'PASS ⑤ 실행 중 표 화면 칸 = VMA - 제목', 'ALL PASS'(14:15). python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet → '문장 87 | 위반 0'(반영 전 기준 0). run_all.js 와 t_webview_syntax.js 는 VMO 게이트 항목이라 실행하지 않음. 실제 창 화면은 열어 보지 않음.",
+    "verify_items": [],
+    "note": "해결 근거: orchestra.js:657 scr, 661, 662(실행 중 표 화면 칸 = VMA - 제목), orchestra.js:1363, 1364(카드 첫 줄 = c.title, p.title), workbench.js:1281, 1487, 1565(시작 사건 title = freeLabel), workbench.js:438 과 orch-state.js:54(이름 변경 갱신). 표는 20261210001450_SELF, 카드와 사건은 2026-12-04 사용자 지시 반영분임. 당일 events.jsonl 의 VMA claude.start 는 화면 ID 가 없고 title 이 있음. aWin, win 의 'VMA' 는 창 종류 표시이고 이름이 같은 행에 나오므로 바꾸지 않음. VMA 체인 행은 orch-state.js 가 창 종류를 넘기지 않아 대상 밖이며 followups 에 적음.",
+    "followups": [
+      {
+        "title": "orch-state.js 체인 기록이 창 종류(win)와 창 이름(title)을 남기지 않아 VMA 창 체인이 VMO 카드와 표에 VMU#n 으로 표시됨",
+        "evidence": "workbench.js:1935 evCh 는 win 'vma' 를 넣음. orch-state.js:42 chains.set 과 245 snapshot chains 에는 win, title 이 없음. orchestra.js:660, 1359 는 c.win 을 읽으므로 빈 값이면 VMU#n 이 됨. 당일 events.jsonl 에 win 'vma' 체인 사건은 0건이라 실제 발생은 미확인. 개선안 20261204092417_SELF 의 before_after 에 chains win 저장이 있으나 현재 소스에 없음",
+        "targets": [
+          "tools/VibeManager/orch-state.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/test/t_vma_win_label.js"
+        ],
+        "before_after": "chains.set 과 snapshot chains 에 win: ev.win || '', title: ev.title || '' 를 추가함. evCh 에 title: this.free ? freeLabel(this) : '' 를 넣음. vma.title 처리 대상에 chains 를 더함. 체인 카드와 표는 win 이 'vma' 면 title 을 함께 표시함",
+        "verify": "t_vma_win_label.js 에 win 'vma', title 이 있는 chain.start 를 넣고 snapshot().chains[0].win, title 을 확인하는 시험을 추가해 실행. 반영 전 미측정(소스에서 두 값이 없음을 확인), 기대값 win 'vma', title 은 넣은 값",
+        "rollback": "대상 파일의 .bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "VMA 창 이름을 지울 때 vma.title 사건을 내지 않아 실행 중인 VMO 카드에 지운 이름이 남음",
+        "evidence": "workbench.js:458 freeTitleClear 에는 evt 호출이 없음. 이름을 넣는 freeTitleSet(438)에만 vma.title 이 있음. 빈 값으로 이름을 고치면 workbench.js:4951 이 freeTitleClear 를 부름",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/test/t_vma_win_label.js"
+        ],
+        "before_after": "freeTitleClear 끝에 freeTitleSet 과 같은 vma.title 사건(title = freeLabel(wb))을 추가함",
+        "verify": "Grep \"'vma.title'\" tools/VibeManager/workbench.js. 반영 전 1건(438), 기대값 2건. node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager 는 반영 전 ALL PASS, 기대값 ALL PASS",
+        "rollback": "workbench.js 의 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-14T14:17:33+09:00",
+    "decision": "reject",
+    "cause": "안의 내용이 이미 소스에 있음. orchestra.js:657, 661, 662(실행 중 표 화면 칸 = VMA - 제목, 20261210001450_SELF applied), orchestra.js:1363, 1364(카드 첫 줄 = title), workbench.js:438, 1487, 1565 와 orch-state.js:40, 51, 54(시작 사건의 title 저장, 이름 변경 갱신). 2026-12-14 14:16:12 반영 실패 기록은 반영 세션이 resolved_by 20261210001450_SELF, applied false, 바뀐 파일 0건으로 낸 결과임. orch-improve.js:1190 은 resolved_by 가 laterOnSame 목록에 있어야 대체로 닫는데 orch-improve.js:144 가 최근 반영 8건만 남김. 20261210001450_SELF(appliedMs 1797130901452)보다 늦게 반영됐고 기록에 orchestra.js 가 있는 안이 8건이라 목록에서 밀린 것으로 봄(함수 실행으로는 미확인). t_vma_win_label.js 는 이번 진단에서 실행 권한이 막혀 미실행, 반영 세션 기록은 14:1",
+    "reason": "VMO 실행 카드와 실행 중 표가 이미 VMA 창을 'VMA - 제목'으로 표시하고, 이름을 고치면 실행 중 항목도 바뀜. 먼저 반영된 20261210001450_SELF 와 2026-12-04 반영분으로 해소되어 고칠 것이 없음.",
+    "log": ".vibe\\logs\\2026-12-14T14-16-23_claude_orch.log",
+    "costUsd": 0.8529581999999999,
+    "sec": 70
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): VMO 실행 카드와 실행 중 표가 이미 VMA 창을 'VMA - 제목'으로 표시하고, 이름을 고치면 실행 중 항목도 바뀜. 먼저 반영된 20261210001450_SELF 와 2026-12-04 반영분으로 해소되어 고칠 것이 없음. 원인 안의 내용이 이미 소스에 있음. orchestra.js:657, 661, 662(실행 중 표 화면 칸 = VMA - 제목, 20261210001450_SELF applied), orchestra.js:1363, 1364(카드 첫 줄 = title), workbench.js:438, 1487, 1565 와 orch-state.js:40, 51, 54(시작 사건의 title 저장, 이름 변경 갱신). 2026-12-14 14:16:12 반영 실패 기록은 반영 세션이 resolv"
 }

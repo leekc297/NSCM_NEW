@@ -33,6 +33,7 @@ VS Code 설정 읽기 대체(Doc/vm_multi_project/p0/p0_paths.js 58~67줄 방식
   python tools/Harness/vibe_ctx.py --selftest
   python tools/Harness/vibe_ctx.py --bench   (경량 함수 1,000회 소요)
 """
+import csv
 import json
 import os
 import re
@@ -381,11 +382,55 @@ def stages_of(kind):
     return o
 
 
-def stage_applies(ctx, stage):
-    """단계 적용 여부. ctx = resolve() 결과 또는 {'project': project.json 내용}. 모르는 단계 = 적용"""
+# 화면 단위 신규 방식(개선안 20261205164437_SELF, 플랜 3.8.4. vibe-ctx.js isGreenfieldScreen 과 같은 식)
+#   전환 프로젝트 안 신규 화면 = project.json screens.greenfield 목록, 또는 요구 원장 screens.csv 의 확정 행 중 kind greenfield
+#   확정 전 행(초안, 미해결)은 쓰지 않음. ctx 에 root 가 없으면 screens.greenfield 목록만 봄
+STAGE_NOT_NEW_SCREEN = {'2': '전환 프로젝트의 신규 화면, 플랜 3.8.4'}
+
+
+def spec_ledger_dir_of(root, pj):
+    """요구 원장 폴더 = paths.specLedger, 없으면 <doc>/spec. pj = project.json 내용 또는 resolve()['project']"""
+    ps = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+    legacy = (pj.get('layout') or LEGACY_LAYOUT) == LEGACY_LAYOUT
+    rel = ps.get('specLedger') or _join('Doc' if legacy else (ps.get('doc') or 'Doc'), 'spec')
+    return rel if _is_abs(rel) else _join(root, rel)
+
+
+def _screen_key(v):
+    return str('' if v is None else v).strip().upper()
+
+
+def is_greenfield_screen(ctx, screen_id):
+    """화면 단위 신규 여부. 대소문자 구분 없음. 원장 파일 없음, 읽기 실패 = 목록만으로 판정"""
+    sid = _screen_key(screen_id)
+    ctx = ctx or {}
+    pj = ctx.get('project') if isinstance(ctx.get('project'), dict) else {}
+    if not sid:
+        return False
+    screens = pj.get('screens') if isinstance(pj.get('screens'), dict) else {}
+    if any(_screen_key(s) == sid for s in _str_list(screens.get('greenfield'))):
+        return True
+    if not ctx.get('root'):
+        return False
+    try:
+        with open(_join(spec_ledger_dir_of(ctx['root'], pj), 'screens.csv'), encoding='utf-8-sig', newline='') as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, ValueError, csv.Error):
+        return False
+    return any(_screen_key(r.get('screen_id')) == sid and (r.get('kind') or '').strip() == 'greenfield'
+               and (r.get('row_status') or '').strip() == '확정' for r in rows)
+
+
+def stage_applies(ctx, stage, screen_id=None):
+    """단계 적용 여부. ctx = resolve() 결과 또는 {'root', 'project': project.json 내용}. 모르는 단계 = 적용
+    screen_id 를 주면 전환 프로젝트 안 신규 화면은 단계 2 대상 아님. 주지 않으면 프로젝트 kind 만 봄"""
     pj = (ctx or {}).get('project') if isinstance((ctx or {}).get('project'), dict) else {}
     st = pj.get('stages') if isinstance(pj.get('stages'), dict) else stages_of(pj.get('kind') or 'conversion')
-    return st.get(str(stage)) or {'applies': True, 'reason': ''}
+    r = st.get(str(stage)) or {'applies': True, 'reason': ''}
+    why = STAGE_NOT_NEW_SCREEN.get(str(stage))
+    if r.get('applies') and why and is_greenfield_screen(ctx, screen_id):
+        return {'applies': False, 'reason': why}
+    return r
 
 
 def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=None, resolve_claude=None,
@@ -460,11 +505,15 @@ def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=Non
         'claudeDelay': delay, 'agentDriver': get('agentDriver') or 'claude-cli', 'agentModel': get('agentModel') or 'claude-opus-5-5',
         'excludeScreens': [], 'envFiles': get('envFiles') or []
     }
-    for s in (get('excludeScreenPatterns') or []):
+    # 프로젝트 값 중 경로가 아닌 2개. legacy-in-repo 가 아니고 project.json 에 배열이 있으면 그 값(vibe-ctx.js 와 같음, 개선안 20261204203205_SELF)
+    pj_ex = not legacy and isinstance(pj.get('excludeScreenPatterns'), list)
+    for s in (_str_list(pj['excludeScreenPatterns']) if pj_ex else (get('excludeScreenPatterns') or [])):
         try:
             out['excludeScreens'].append(re.compile(s))
         except re.error as e:
-            pick['warnings'].append('excludeScreenPatterns 정규식 오류(Python): %s %s' % (s, e))
+            pick['warnings'].append('%sexcludeScreenPatterns 정규식 오류%s: %s %s' % (('project.json ', '', s, e) if pj_ex else ('', '(Python)', s, e)))
+    if not legacy and isinstance(pj.get('envFiles'), list):
+        out['envFiles'] = _str_list(pj['envFiles'])
     screen_re = None
     if pj.get('screenId'):
         try:
@@ -475,14 +524,18 @@ def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=Non
         'id': pj.get('id') or 'NSCM', 'name': pj.get('name') or '', 'kind': pj.get('kind') or 'conversion', 'layout': layout,
         'packs': pj.get('packs') or {}, 'paths': pj_paths, 'screenId': pj.get('screenId') or '', 'screenIdRe': screen_re,
         'git': pj.get('git') or {}, 'inherit': pj.get('inherit') or {}, 'skills': pj.get('skills') or {},
+        'screens': pj.get('screens') if isinstance(pj.get('screens'), dict) else {},
         'source': pick['source'], 'file': pick['projectFile'], 'warnings': pick['warnings']
     }
     # 기대값 원천과 TO-BE 원장(개선안 20261205161947_SELF, vibe-ctx.js 와 같은 값)
+    #   specDir = 원천 문서 폴더(paths.spec, 없으면 <doc>/spec), expectDir = 전환 outDir, 신규 요구 원장 폴더 <doc>/spec(개선안 20261205180027_SELF, 결정 K1)
+    #   project.json paths.specLedger 가 있으면 요구 원장 폴더 = 그 값(개선안 20261205180023_SELF)
     spec_dir = absp(pj_paths.get('spec') or d('spec'))
+    ledger_dir = spec_ledger_dir_of(root, pj)
     tobe_rules_new = _join(root, 'vibe', 'rules', 'tobe_rule_registry.csv')
     kind = out['project']['kind']
     out['project'].update({
-        'specDir': spec_dir, 'expectDir': spec_dir if kind in NEW_KINDS else out['outDir'], 'stages': stages_of(kind),
+        'specDir': spec_dir, 'expectDir': ledger_dir if kind in NEW_KINDS else out['outDir'], 'stages': stages_of(kind),
         'tobeStack': _join(root, 'vibe', 'tobe_stack.json'),
         'tobeRules': tobe_rules_new if os.path.isfile(tobe_rules_new) else _join(out['rulesDir'], 'tobe_rule_registry.csv')
     })
@@ -652,8 +705,23 @@ def _read_obj(f):
         return {}
 
 
+# harness.json 최상위 경로 키(개선안 20261213154423_SELF). vibe-ctx.js HARNESS_PATH_KEYS 와 같은 목록
+HARNESS_PATH_KEYS = ('feRoot', 'beRoot', 'asisOutDir', 'asisSrcRoot', 'tobeOutDir', 'genOutDir', 'analysisRoot', 'gapDir',
+                     'rulesDir', 'tobePkgDir', 'dbconnDir', 'vibeRulesDir', 'verifyDir')
+
+
+def abs_harness_paths(h, root):
+    """경로 키 값이 상대 경로면 프로젝트 루트 기준 절대 경로로 바꾼 사본. 절대 경로, 빈 값, 없는 키는 그대로"""
+    out = dict(h)
+    for k in HARNESS_PATH_KEYS:
+        v = out.get(k)
+        if isinstance(v, str) and v and not _is_abs(v):
+            out[k] = _join(root, v)
+    return out
+
+
 def load_harness(env=None, cwd=None):
-    """harness.json 내용. 없거나 구문 오류 = {}. 한 프로세스 안 기억(파일 경로 기준).
+    """harness.json 내용. 경로 키의 상대 값은 절대 경로로 풂. 없거나 구문 오류 = {}. 한 프로세스 안 기억(파일 경로 기준).
     legacy-in-repo = 프로젝트 파일 1개(종전 그대로). 그 밖 = 기본값 파일 위에 프로젝트 파일을 키 단위로 덮음"""
     p = _lite_pick(env, cwd)
     legacy = _is_legacy(p['project'])
@@ -661,7 +729,7 @@ def load_harness(env=None, cwd=None):
     k = ('harness', '' if legacy else 'merge', f)
     if k in _LITE:
         return _LITE[k]
-    h = _read_obj(f) if legacy else merge_harness(_read_obj(HARNESS_DEFAULT_FILE), _read_obj(f))
+    h = abs_harness_paths(_read_obj(f) if legacy else merge_harness(_read_obj(HARNESS_DEFAULT_FILE), _read_obj(f)), p['root'])
     _LITE[k] = h
     return h
 
@@ -829,6 +897,12 @@ def _selftest():
         mk('A/vibe/project.json', {'id': 'PA', 'layout': 'tools-outside', 'paths': {'tools': 'tl', 'harness': 'hz'}, 'screenId': '^[A-Z]{3}\\d{4}$'})
         check('경량 다른 layout tools_root', tools_root(env={}, cwd=a) == _join(norm_drive(_resolve(a)), 'tl'), tools_root(env={}, cwd=a))
         check('경량 다른 layout harness_file', harness_file(env={}, cwd=a) == _join(norm_drive(_resolve(a)), 'hz', 'harness.json'))
+        # harness.json 경로 키: 상대 = 프로젝트 루트 기준, 절대와 빈 값 = 그대로, 경로 키가 아닌 글자 = 그대로
+        mk('A/hz/harness.json', {'feRoot': 'web', 'genOutDir': 'Doc/gen', 'beRoot': b, 'gapDir': '', 'repairScope': 'DB_ONLY'})
+        ra = norm_drive(_resolve(a))
+        ha = load_harness(env={}, cwd=a)
+        check('harness 상대 경로 = 프로젝트 루트 기준', ha.get('feRoot') == _join(ra, 'web') and ha.get('genOutDir') == _join(ra, 'Doc', 'gen'), ha.get('feRoot'))
+        check('harness 절대 경로, 빈 값, 다른 키 그대로', ha.get('beRoot') == b and ha.get('gapDir') == '' and 'verifyDir' not in ha and ha.get('repairScope') == 'DB_ONLY', ha)
         # 기억: 기본 인자 호출은 같은 객체
         _lite_reset()
         p1 = _lite_pick()

@@ -105,6 +105,18 @@ open(os.path.join(vd, '_unverified_decisions.md'), 'w', encoding='utf-8').write(
 rc, o = g(); chk('사람 행, 결정 목록 등록 → 열린 행 0 → 통과', rc == 0, o.strip()[:120])
 rows_, _ = U.wl_read(mid); chk('두 행 판정은 ERROR, 상태는 열림 그대로', all(w['state'] == 'open' and w['result'] == 'ERROR' for w in rows_ if w['row_id'] in ('V-dd000001', 'V-ff000001')))
 wled([H[0], H[1], H[2]]); rc, o = g(); chk('선행 행이 FAIL 에서 ERROR 로 바뀌면 다시 셈', rc == 1 and 'V-dd000001' in o)
+# 2026-12-10 개선안 20261203175427_SELF: 결정 목록에 옛 행 ID 로 적은 사람 행 = row_keys.json 키로 지금 ID 에 이어 닫음
+wled([H[0], dict(H[1], result='FAIL'), H[2]])
+open(os.path.join(vd, '_unverified_decisions.md'), 'w', encoding='utf-8').write(chr(10).join(['| 결정 | 정할 내용 | 행 수 | 행 ID | 권장안 | 근거 경로:줄 |', '|---|---|---|---|---|---|', '| D1 | 스냅샷 골든 승인 | 1 | V-ab000009 | 승인 | cs:1 |']) + chr(10))
+try: os.remove(os.path.join(vd, 'row_keys.json'))
+except OSError: pass
+rc, o = g(); chk('사람 행, 결정 목록에 옛 ID 만 있고 이을 키 없음 → 그대로 셈', rc == 1 and 'V-ff000001' in o, o.strip()[:120])
+json.dump({'V-ab000009': 'RULE|S1|스냅샷'}, open(os.path.join(vd, 'row_keys.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+rc, o = g(); chk('사람 행, 결정 목록 옛 ID → row_keys.json 키로 지금 ID 에 이음 → 통과', rc == 0, o.strip()[:120])
+json.dump({'V-ab000009': 'RULE|S1|스냅샷'}, open(os.path.join(vd, 'row_keys.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+br = U.id_bridge_read(mid, H)
+chk('이어 붙이기 읽기 함수: 옛 ID → 지금 ID, row_keys.json 은 고치지 않음', br('V-ab000009') == 'V-ff000001' and br('V-zz') == 'V-zz'
+    and json.load(open(os.path.join(vd, 'row_keys.json'), encoding='utf-8')) == {'V-ab000009': 'RULE|S1|스냅샷'})
 U.repair_scope = sv_scope
 shutil.rmtree(vd)
 print('ALL PASS' if ok else 'SOME FAIL')

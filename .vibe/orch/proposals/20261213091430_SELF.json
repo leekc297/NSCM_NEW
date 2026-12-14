@@ -1,0 +1,31 @@
+{
+  "id": "20261213091430_SELF",
+  "at": "2026-12-13T09:14:30+09:00",
+  "ms": 1797120870638,
+  "source": "self",
+  "status": "pending",
+  "sig": "gn 생성 연결이 요구 원장 폴더로 원천 문서 폴더 paths.spec 를 씀",
+  "title": "G7 생성 연결이 요구 원장 폴더로 원천 문서 폴더(paths.spec)를 씀",
+  "evidence": "tools/Harness/generative/g7_build.js:41 specDirOf 가 paths.spec 을 먼저 씀. g6_spec.js:240~242 는 paths.spec 과 상관없이 <doc>/spec 에 원장을 씀. vm-project-create.js:52 는 generative 에도 paths.spec 을 넣음. 이번 반영 뒤 gen.js, check.js 는 expectDir = <doc>/spec 을 읽어, paths.spec 이 채워진 generative 프로젝트에서 G7 투영 폴더와 어긋남. ledger.py:34, mapping_trace.py:62 주석도 종전 값(paths.spec)으로 적혀 있음",
+  "targets": [
+    "tools/Harness/generative/g7_build.js",
+    "tools/Harness/verify/ledger.py",
+    "tools/Harness/verify/mapping_trace.py"
+  ],
+  "before_after": "specDirOf = paths.spec, 없으면 <doc>/spec → 언제나 <doc>/spec(g6_spec.js 출력, 맥락 해석기 expectDir 과 같음). 머리 주석 10줄과 ledger.py:34, mapping_trace.py:62 주석을 새 값으로 바꾸고 paths.spec 이 있는 자기 시험 사례 1건 추가",
+  "verify": "node -e \"const g=require('./tools/Harness/generative/g7_build.js');console.log(g.specDirOf('C:/x',{paths:{doc:'Docs',spec:'req'}}))\" 지금 값 = C:\\x\\req(2026-12-13 09:11 측정). 이 안의 변경만으로 기대값 = C:\\x\\Docs\\spec. node tools/Harness/generative/g7_build.js --selftest 지금 값 = ALL PASS 12, 기대값 = 추가 사례를 더한 ALL PASS 13",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205180027_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

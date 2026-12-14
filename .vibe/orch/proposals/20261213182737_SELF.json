@@ -1,0 +1,31 @@
+{
+  "id": "20261213182737_SELF",
+  "at": "2026-12-13T18:27:37+09:00",
+  "ms": 1797154057106,
+  "source": "self",
+  "status": "pending",
+  "sig": "flow.js 지점 n db 설계 확정 뒤 gn_db.js compile 자동 실행",
+  "title": "flow.js 지점 4 DB 설계 확정 뒤 g4_db.js --compile 자동 실행",
+  "evidence": "tools/Harness/generative/flow.js STEPS 에 컴파일 단계가 없어 지점 4 확정 뒤 바로 G5 로 넘어감. g4_db.js --compile 은 사람이 명령으로 실행해야 함",
+  "targets": [
+    "tools/Harness/generative/flow.js",
+    "tools/VibeManager/test/t_gen_flow.js"
+  ],
+  "before_after": "지점 4 확정 뒤 컴파일 호출 없음 → 확정 직후 g4_db.js <루트> --compile 을 1회 실행하고 state.json 에 결과 기록. 종료 코드 1(컴파일 오류)이면 G5 앞에서 멈춤, 3(미측정)이면 미측정으로 표시하고 계속",
+  "verify": "node tools/VibeManager/test/t_gen_flow.js · 지금 값 ALL PASS 73, 지점 4 뒤 컴파일 호출 시험 없음 · 기대값 = 가짜 실행기에서 지점 4 확정 뒤 --compile 호출 1회, 종료 코드 1 이면 G5 실행 0회, 기존 73개 PASS 유지",
+  "rollback": "flow.js, t_gen_flow.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209014509_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "20261209132229_SELF",
+  "at": "2026-12-09T13:22:29+09:00",
+  "ms": 1796790149037,
+  "source": "self",
+  "status": "applied",
+  "sig": "리허설 게이트 n paths 전후 비교 rn",
+  "title": "리허설 게이트 3(paths() 전후 비교) 1조각: vibe-ctx.js 자기 참조 패치 제거 뒤 전후 비교",
+  "evidence": "repair_20261209103418_SELF.json result.verify_items[0] 13:15:02 load_error at VibeCore/tools/VibeManager/vibe-ctx.js:409. Doc/vm_multi_project/p9/patches/vibemanager.diff:179, :188 자기 파일 require. index.csv 1525행, 1527행 '변경'. 원본 tools/VibeManager/vibe-ctx.js:394 종전 식. 참고 측정(409줄 종전 식) 설계 밖 0 (반영 실패한 20261209103418_SELF 를 고친 안 · 원인 리허설 사본 %TEMP%/p9_rehearsal/VibeCore/tools/VibeManager/vibe-ctx.js:409 'const REPO = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();' 가 자기 파일을 불러오는 중 다시 불러와 projectRoot 가 아직 없음. 13:15:02 측정 3경우 모두 load_error 'TypeError: require(...).projectRoot is not a function', 설계 밖 차이 키 35(합 105). 이 줄의 출처는 Doc/vm_multi_project/p9/patches/vibemanager.diff:188(hunk @@ -391,7 +391,7 @@, 원본 tools/VibeManager/vibe-ctx.js:394 'const REPO = path.resolve(__dirname, '..', '..');')임. 같은 diff:179(hunk @@ -95,7 +95,7 @@)도 vibe-ctx.js 안에서 자기 파일의 projectRoot() 를 부르며 재귀 여부는 미확인. index.csv 1525행(98줄), 1527행(394)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "%TEMP%/p9_rehearsal/VibeCore/tools/VibeManager/vibe-ctx.js",
+    "%TEMP%/p9_rehearsal/NSCM/tools/VibeManager/vibe-ctx.js",
+    "Doc/vm_multi_project/p9/gate3_paths.json"
+  ],
+  "before_after": "vibemanager.diff 의 vibe-ctx.js hunk 2개(@@ -95 의 def 줄, @@ -391 의 REPO 줄)를 빼서 종전 식 유지 → index.csv 1525행, 1527행 처리 '변경' → '그대로', 사유 '자기 파일(vibe-ctx.js 는 자기 projectRoot() 를 require 로 부를 수 없음)'. 리허설 사본 2곳 vibe-ctx.js 의 두 줄을 원본 식으로 되돌림. 그 뒤 node %TEMP%/p9_g3/g3_paths.js 로 35키(claudeModelSet, planModel 포함) 전후 값을 gate3_paths.json 에 씀. 키마다 CORE 이동으로 바뀐 값(extDir 등)이 설계값과 같은지 표시",
+  "verify": "node %TEMP%/p9_g3/g3_paths.js C:/Projects/NSCM %TEMP%/p9_rehearsal/NSCM %TEMP%/p9_rehearsal/VibeCore %TEMP%/p9_g3/out.json → load_error 반영 전 3경우 → 반영 뒤 기대 0. 설계 밖 차이 키 합 반영 전 105(13:15:02) → 반영 뒤 기대 0(참고 측정 0). grep -c \"require(path.join(__dirname, 'vibe-ctx.js'))\" Doc/vm_multi_project/p9/patches/vibemanager.diff 반영 전 2 → 반영 뒤 기대 0",
+  "rollback": "vibemanager.diff, index.csv 를 백업 태그 본으로 되돌림. 리허설 사본 vibe-ctx.js 는 diff 재적용. gate3_paths.json 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T13:35:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:37:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1335"
+    },
+    {
+      "at": "2026-12-09T13:37:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T13:39:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T13:39:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. v1 반영 전(2026-12-09 13:38:17) load_error 3경우, 설계 밖 합 105 → 반영 뒤(13:39:04) load_error 0, 설계 밖 합 0. v2 vibe-ctx.js 단락 자기 참조 2 → 0(파일 전체 grep -c 8 → 6, 남은 6줄은 다른 파일의 정상 참조). node --check 사본 vibe-ctx.js 2곳 통과. index.csv 백업과 비교 1570행 중 1525, 1527 두 행만 바뀜 · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-09T13-37-41_20261209132229SELF_claude_orch.log",
+      "sec": 121,
+      "costUsd": 1.0442618,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/gate3_paths.json",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T13:46:14+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p9/gate3_paths.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261209103418_SELF",
+  "repairRoot": "20261209103418_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796790947303,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796791059065,
+  "aiEndMs": 1796791182138,
+  "verifyJudge": {
+    "at": "2026-12-09T13:39:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1335",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796791187308,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/p9_g3/g3_paths.js C:/Projects/NSCM %TEMP%/p9_rehearsal/NSCM %TEMP%/p9_rehearsal/VibeCore %TEMP%/p9_g3/out.json. 반영 전 13:38:17(out_before.json) load_error 3경우 'TypeError: require(...).projectRoot is not a function', out_of_design_total 105 → 반영 뒤 13:39:04 load_error 0경우, out_of_design_total 0, 3경우 35→35키, (다) 경우 changed=extDir 1개이며 설계값 <CORE>\\tools\\VibeManager 와 같음. 참고 측정 3경우는 사본에 바꿀 줄이 없어 'Error: 바꿀 줄 없음'(판정 제외 항목)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "vibe-ctx.js 단락 안 자기 참조 require 2 → 0(diff --git a/tools/VibeManager/vibe-ctx.js 단락 0건). 명령에 적힌 그대로 파일 전체를 세면 8(백업 .bak_20261209_self1335) → 6. 남은 6줄은 claim_proposal.js, extension.js, orch-dict.js, vm-project-create.js, vm-wizard-model.js, vm-wizard-panel.js 가 vibe-ctx.js 를 부르는 줄이며 자기 참조가 아니고 이번 안 범위(vibe-ctx.js 단락 2개) 밖임. 개선안의 반영 전 값 2 는 vibe-ctx.js 단락 기준임"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+      "Doc/vm_multi_project/p9/patches/index.csv",
+      "%TEMP%/p9_rehearsal/VibeCore/tools/VibeManager/vibe-ctx.js",
+      "%TEMP%/p9_rehearsal/NSCM/tools/VibeManager/vibe-ctx.js",
+      "Doc/vm_multi_project/p9/gate3_paths.json"
+    ],
+    "verify_result": "v1 반영 전(2026-12-09 13:38:17) load_error 3경우, 설계 밖 합 105 → 반영 뒤(13:39:04) load_error 0, 설계 밖 합 0. v2 vibe-ctx.js 단락 자기 참조 2 → 0(파일 전체 grep -c 8 → 6, 남은 6줄은 다른 파일의 정상 참조). node --check 사본 vibe-ctx.js 2곳 통과. index.csv 백업과 비교 1570행 중 1525, 1527 두 행만 바뀜",
+    "note": "리허설 사본(%TEMP%)은 targets 에 있어 사용자 상시 지시(2026-12-03)에 따라 진행함. g3_paths.js 의 참고 측정(fix=true)은 사본이 종전 식으로 돌아가 '바꿀 줄 없음'으로 끝남. 판정 측정과 값이 같아져 더 쓸 일이 없으며 gate3_paths.json reference_cases_note 에 적음. g3_paths.js 는 targets 밖이라 고치지 않음. 설치 폴더와 CHANGELOG 는 건드리지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261209132229_SELF",
+  "earlyClosed": "2026-12-09T13:39:47+09:00"
+}

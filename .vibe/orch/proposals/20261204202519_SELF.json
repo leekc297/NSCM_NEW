@@ -149,5 +149,5 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-selfcheck.js"
 }

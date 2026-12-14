@@ -3,13 +3,26 @@
   "at": "2026-12-05T16:07:06+09:00",
   "ms": 1796454426148,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "컨설팅 batch job 보류 상한 주기를 consultholdmaxhours 기본 n 시간 넘긴 보류는 batch job 항목 사이 빈 때에 실행",
   "title": "컨설팅 BATCH JOB 보류 상한: 주기를 consultHoldMaxHours(기본 24)시간 넘긴 보류는 BATCH JOB 항목 사이 빈 때에 실행",
   "evidence": "orch-consult.js:154 batchBusy() 가 참이면 무조건 skipped, 상한 없음. events.jsonl consult.hold 12-03 14건, 12-04 32건, 12-05 20건(16:06 기준), BATCH JOB 7개가 이어서 진행. meta.json lastAt 2026-12-02 14:14:08",
   "targets": [
     "tools/VibeManager/orch-consult.js",
-    "tools/VibeManager/test/t_orch_consult.js"
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
   ],
   "before_after": "전: BATCH JOB 진행 중이면 주기 컨설팅이 끝없이 보류됨. 후: 마지막 실행 뒤 주기 + consultHoldMaxHours 를 넘기면 orch-batch 의 항목 사이 빈 때(실행 중 항목 0건)에 1회 실행하고 consult.hold 대신 consult.start 를 남김. 상한 안이면 종전처럼 보류",
   "verify": "node tools/VibeManager/test/t_orch_consult.js 에 표본 2개 추가(lastMs 3일 전 + batch 진행 + 빈 때 → run 시작 / lastMs 2시간 전 + batch 진행 → hold). 지금 값: 12-02 14:14 이후 consult.start 0건. 기대값: 반영 뒤 BATCH JOB 이 계속 돌아도 24시간 안에 consult.end 1건 이상",
@@ -19,7 +32,97 @@
   "levelWhy": "같은 원인(BATCH JOB 보류에 상한 없음)으로 U32 사건 되풀이, 대기 개선안 6건 누적(20261205145112_INC), consult.hold 76건, 12-02 14:14 이후 실행 0회",
   "incident": "20261205_160423_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T16:14:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T16:14:49+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 13개 더함: tools/VibeManager/test/t_ai_gate.js, tools/VibeManager/test/t_consult_batch.js, tools/VibeManager/test/t_consult_wait.js, tools/VibeManager/test/t_end_after_running.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_json_retry.js"
+    },
+    {
+      "at": "2026-12-10T16:16:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 288/290개 파일 통과(PASS 7638, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1614"
+    },
+    {
+      "at": "2026-12-10T16:16:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T16:22:46+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_afterwork.js, t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T16:22:49+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 2개: tools/Harness/gate_baseline.tsv, tools/VibeManager/test/t_improve_by_role.js"
+    },
+    {
+      "at": "2026-12-10T16:22:50+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 15개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T16:22:50+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/orch-afterwork.js, tools/VibeManager/orch-roles.js, tools/VibeManager/orch-vision.js, tools/VibeManager/test/t_orch_vision.js, tools/Harness/gate_baseline.tsv · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 15개 되돌림(orch-consult.js AI 편집 6건만 되돌림(반영 전과 같음) / t_orch_consult.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: node -e \"const fs=require('fs');const s=fs.readFileSync('tools/VibeManager/test/t_orch_consult.js','utf8').replace('  //). 덮기 전 파일 tools/VibeManager/test/t_orch_consult.js.bak_prerestore_20261210_162250) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-10T17:00:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T17:04:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 289/293개 파일 통과(PASS 7670, FAIL 7)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261210_self1701"
+    },
+    {
+      "at": "2026-12-10T17:04:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T17:04:36+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_orch_afterwork.js)"
+    },
+    {
+      "at": "2026-12-10T17:08:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 291/293개 파일 통과(PASS 7677, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-consult.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T17:08:27+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 기대값: 반영 뒤 BATCH JOB 이 계속 돌아도 24시간 안에 consult.end 1건 이상 (반영 뒤 24시간 안에 consult.end 1건 이상인지는 시간이 지나고 VS Code 창을 다시 로드(설)"
+    },
+    {
+      "at": "2026-12-10T17:08:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-10 17:05~17:06 실행. node --check tools/VibeManager/orch-consult.js 통과. t_orch_consult.js 반영 전 15개 PASS → 반영 뒤 19개 ALL PASS(추가 4개). t_consult_batch.js 첫 반영(기록 없음 = 초과) 때 FAIL 5개('정기 실행 = 건너뜀' 등) → holdOver 를 기록 없음 = false 로 고친 뒤 17개 ALL PASS. t_consult_wait.js ALL PASS 9개, t_u33_consult.js ALL · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_gate_background.js",
+      "log": ".vibe\\logs\\2026-12-10T17-04-37_20261205160706INC_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.1865448,
+      "files": [
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_consult.js",
+        "tools/VibeManager/test/t_gate_background.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T17:09:52+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T17:09:03+09:00"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R12"
@@ -43,12 +146,90 @@
     ]
   },
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 16:08:03",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/orch-afterwork.js, tools/VibeManager/orch-roles.js, tools/VibeManager/orch-vision.js)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796889658158,
+  "autoFp": "650c6dfe08",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "applyStartMs": 1796889875352,
+  "aiEndMs": 1796890004141,
+  "verifyJudge": {
+    "at": "2026-12-10T17:06:48+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801638483200,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "autoWaitMs": 1796887970100,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "기대값: 반영 뒤 BATCH JOB 이 계속 돌아도 24시간 안에 consult.end 1건 이상",
+      "why": "반영 뒤 24시간 안에 consult.end 1건 이상인지는 시간이 지나고 VS Code 창을 다시 로드(설치 복사)한 뒤에만 확인할 수 있음. 확인 방법은 v2 와 같은 집계를 반영 뒤 24시간 시점에 실행",
+      "status": "open",
+      "at": "2026-12-10T17:06:48+09:00"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 291/293개 파일 통과(PASS 7677, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261210_self1701",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-consult.js"
+  ],
+  "appliedMs": 1796890107343,
+  "synced": [
+    "orch-consult.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_consult.js tools/VibeManager → ALL PASS. 추가 표본 4개 PASS: 3일 전+진행+빈 때 = consult.request, consult.start, consult.end(보류 없음) / 2시간 전+진행 = consult.hold, '다음 주기에 다시 확인' / 3일 전+applying = 보류 / 직접 요청 = 대기열 1건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node -e 로 .vibe/orch/events.jsonl 에서 2026-12-02 14:14:08 이후 consult 계열 사건을 셈(2026-12-10 17:05) → consult.start 0건, consult.hold 158건, consult.end 2건. meta.json lastAt 2026-12-02 14:14:08. 지금 값 0건과 맞음"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "반영 뒤 24시간 안에 consult.end 1건 이상인지는 시간이 지나고 VS Code 창을 다시 로드(설치 복사)한 뒤에만 확인할 수 있음. 확인 방법은 v2 와 같은 집계를 반영 뒤 24시간 시점에 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/test/t_orch_consult.js"
+    ],
+    "verify_result": "2026-12-10 17:05~17:06 실행. node --check tools/VibeManager/orch-consult.js 통과. t_orch_consult.js 반영 전 15개 PASS → 반영 뒤 19개 ALL PASS(추가 4개). t_consult_batch.js 첫 반영(기록 없음 = 초과) 때 FAIL 5개('정기 실행 = 건너뜀' 등) → holdOver 를 기록 없음 = false 로 고친 뒤 17개 ALL PASS. t_consult_wait.js ALL PASS 9개, t_u33_consult.js ALL PASS 9개. python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet: 반영 전 위반 0 → 반영 뒤 'orch-consult.js | 문장 67 | 위반 0 |'. v2 지금 값 consult.start 0건, consult.hold 158건(12-02 14:14:08 이후).",
+    "note": "orch-consult.js 에 holdOver(now)(lastMs + consultEveryDays*24h + consultHoldMaxHours(기본 24)h 경과, 기록 없으면 false), batchIdle()(BATCH JOB 단계 run 이고 order 항목 중 applying, approved 0건)를 추가함. run() 은 정기 실행 + batchBusy + holdOver + batchIdle 이면 보류하지 않고 consult.start 에 overHold 사유를 남김. 1분 qTimer 는 drainQueue 가 시작하지 않았을 때 due + batchBusy + holdOver + batchIdle 이면 run(false) 를 부름. 빈 때가 아니면 run 을 부르지 않아 hold 기록이 늘지 않음. 직접 요청은 종전대로 대기열. 먼저 반영된 20261204091442_INC, 20261204075515_INC(firstDelayMs, orch-consult.js:230 근처), 20261202035715_SELF(끝 알림 순서)는 보류 상한을 다루지 않아 이번 문제를 풀지 않음. targets 중 t_consult_batch.js 등 나머지 시험 파일은 고칠 필요가 없어 그대로 둠. 설치 폴더와 CHANGELOG.md 는 건드리지 않음."
+  },
+  "snap": "prop_20261205160706_INC",
+  "effectiveMs": 1796890143730,
+  "effectiveAt": "2026-12-10T17:09:03+09:00"
 }

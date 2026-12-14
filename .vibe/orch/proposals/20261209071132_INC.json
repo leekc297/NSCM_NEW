@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:11:32+09:00",
   "ms": 1796767892721,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 감지기 개선안 n_self 가 n n 이후 n일 동안 반영되지 않아 같은 사건이 되풀이됨",
   "title": "U32 감지기 개선안 20261204044617_SELF 가 12-04 이후 5일 동안 반영되지 않아 같은 사건이 되풀이됨",
   "evidence": "open_proposals.md:196, :204, :421, :432 에서 같은 원인 안 pending. 20261205145112_INC 가 쌓임을 이미 지적함",
@@ -18,14 +18,91 @@
   "levelWhy": "",
   "incident": "20261208_235254_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:37:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:39:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0337"
+    },
+    {
+      "at": "2026-12-10T03:39:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:42:43+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 20261204044617_SELF.json status applied · history 2026-12-09T18:59:53 'VMO 자동(게이트 통과 조건)' 승인 → 19:07:03 반영 완료, 게이트 통과(구문 108파일 실패 1, 시험 PASS 7008 FAIL 2 = 반영 전부터 어긋난 항목) · 변경 파일 orch-usercheck.js, ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T03:42:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:42:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 node tools/VibeManager/test/t_orch_usercheck.js → ALL PASS, U32 PASS 17건(보류 기록 표본 4건 포함). orch-usercheck.js 안 'consult.hold' 3건. 반영 전 = 미측정(개선안 원문), 이번 편집 없음이라 반영 전 → 반영 뒤 값 같음(ALL PASS → ALL PASS) · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-39-51_20261209071132INC_claude_orch.log",
+      "sec": 168,
+      "costUsd": 0.5967272000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:20+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:11:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796841434319,
+  "autoFp": "f7fbaabbd8",
+  "testsChecked": true,
+  "applyStartMs": 1796841589783,
+  "aiEndMs": 1796841759406,
+  "verifyJudge": {
+    "at": "2026-12-10T03:42:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801951898089,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841763195,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js 실행(2026-12-10) · 출력 끝 'ALL PASS' · U32 17건 PASS(551~567줄). 보류 기록 표본: 556 'PASS U32 창 로드 뒤 BATCH JOB 미룸 5분 전 = warn 1건(사유, 마지막 미룸 표시)', 557 'PASS U32 창 로드(40분 전) 전 미룸만 있음 = fail', 558 'PASS U32 마지막 미룸 뒤 100분(60분 + 10분 넘음) = fail, 마지막 미룸 표시', 559 'PASS U32 12-04 표본 ... = fail 아님(warn 1건)'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 node tools/VibeManager/test/t_orch_usercheck.js → ALL PASS, U32 PASS 17건(보류 기록 표본 4건 포함). orch-usercheck.js 안 'consult.hold' 3건. 반영 전 = 미측정(개선안 원문), 이번 편집 없음이라 반영 전 → 반영 뒤 값 같음(ALL PASS → ALL PASS)",
+    "note": "대상 20261204044617_SELF.json status applied · history 2026-12-09T18:59:53 'VMO 자동(게이트 통과 조건)' 승인 → 19:07:03 반영 완료, 게이트 통과(구문 108파일 실패 1, 시험 PASS 7008 FAIL 2 = 반영 전부터 어긋난 항목) · 변경 파일 orch-usercheck.js, t_orch_usercheck.js, Doc/_doc_style/orch-usercheck.js.style.csv. 12-04 04:46 생성부터 12-09 18:59 승인까지 history 에 보류(park) 기록이 없어 5일 대기 사유는 미확인. 이 안의 목적(반영 차례에 올림)은 12-09 반영으로 이미 달성됨. 같은 원인 대기 안 정리(20261204085704_INC 등)는 같은 묶음의 다른 안이 맡으므로 건드리지 않음."
+  },
+  "snap": "prop_20261209071132_INC",
+  "earlyClosed": "2026-12-10T03:42:43+09:00"
 }

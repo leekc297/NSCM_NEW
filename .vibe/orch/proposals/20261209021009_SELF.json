@@ -3,7 +3,7 @@
   "at": "2026-12-09T02:10:09+09:00",
   "ms": 1796749809741,
   "source": "self",
-  "status": "pending",
+  "status": "rejected",
   "sig": "gn 컴파일 환경 결정과 시험 전용 db 접속 등록",
   "title": "G4 컴파일 환경 결정과 시험 전용 DB 접속 등록",
   "evidence": "tools/DbConn/dbconn.json 접속은 asis(읽기 전용), tobe(사내 ZIOUI1) 둘뿐. ddl_compile.js 는 두 접속을 실행 금지로 막아 지금 어느 프로젝트도 컴파일 미측정",
@@ -21,12 +21,38 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T10:47:20+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: <프로젝트>/vibe/gen/db/compile_env.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-12T10:55:17+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 컴파일 결정을 적을 생성 프로젝트가 저장소에 1개도 없고, 등록할 시험 전용 DB 도 없어 지금 할 일이 없음. 생성 프로젝트를 만들고 시험 DB 를 준비하는 시점에 그 프로젝트의 G4 단계에서 결정을 다시 올림 원인 2026-12-09 10:47:20 준비 확인에서 대상 '<프로젝트>/vibe/gen/db/compile_env.json' 이 자리표시자 경로라 반영 실패(history 1줄, Claude 호출 없음). C:\\Projects 아래 vibe/gen/** 0건, vibe/gen/db/db_design.json 0건(Glob). project.json 있는 프로젝트는 NSCM 1개뿐이고 kind conversion(vibe/project.json:7)이라 G4 생성 경로 대상이 아니며 generat"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230523_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "d7684ea990",
+  "preflight": {
+    "at": "2026-12-12T10:47:20+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: <프로젝트>/vibe/gen/db/compile_env.json"
+  },
+  "repair": {
+    "at": "2026-12-12T10:55:16+09:00",
+    "decision": "reject",
+    "cause": "2026-12-09 10:47:20 준비 확인에서 대상 '<프로젝트>/vibe/gen/db/compile_env.json' 이 자리표시자 경로라 반영 실패(history 1줄, Claude 호출 없음). C:\\Projects 아래 vibe/gen/** 0건, vibe/gen/db/db_design.json 0건(Glob). project.json 있는 프로젝트는 NSCM 1개뿐이고 kind conversion(vibe/project.json:7)이라 G4 생성 경로 대상이 아니며 generative.compileEnv 없음. tools/DbConn/dbconn.json 접속은 asis(4줄), tobe(13줄) 2개이고 시험 전용 DB 는 CHANGELOG.md:3549 '로컬 DB 서비스 유무 미확인' 그대로임. 이번 진단의 로컬 Oracle 서비스 조회는 권한 확인에 막혀 미실행. .env.asis 는 AS-IS 접속이라 자동 승인 금지 대상이고 ddl_compile.js:26,54 도 asis, tobe 실행을 막음. 결정 없음 = 미측정, gate false 처리는 ddl_compile.js:48,168 에 이미 있음",
+    "reason": "컴파일 결정을 적을 생성 프로젝트가 저장소에 1개도 없고, 등록할 시험 전용 DB 도 없어 지금 할 일이 없음. 생성 프로젝트를 만들고 시험 DB 를 준비하는 시점에 그 프로젝트의 G4 단계에서 결정을 다시 올림",
+    "log": ".vibe\\logs\\2026-12-12T10-53-16_claude_orch.log",
+    "costUsd": 0.7557305999999999,
+    "sec": 120
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 컴파일 결정을 적을 생성 프로젝트가 저장소에 1개도 없고, 등록할 시험 전용 DB 도 없어 지금 할 일이 없음. 생성 프로젝트를 만들고 시험 DB 를 준비하는 시점에 그 프로젝트의 G4 단계에서 결정을 다시 올림 원인 2026-12-09 10:47:20 준비 확인에서 대상 '<프로젝트>/vibe/gen/db/compile_env.json' 이 자리표시자 경로라 반영 실패(history 1줄, Claude 호출 없음). C:\\Projects 아래 vibe/gen/** 0건, vibe/gen/db/db_design.json 0건(Glob). project.json 있는 프로젝트는 NSCM 1개뿐이고 kind conversion(vibe/project.json:7)이라 G4 생성 경로 대상이 아니며 generat"
 }

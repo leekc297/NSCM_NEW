@@ -1,0 +1,205 @@
+{
+  "id": "20261212020221_SELF",
+  "at": "2026-12-12T02:02:21+09:00",
+  "ms": 1797008541223,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|실행기록opentaskhistory이력openhistoryn줄흐름도o",
+  "title": "사용자 지시 R497 같은 문제: tools/VibeManager/extension.js:952 실행 기록(openTaskHistory), 이력(openHistory, 953줄), 흐름도(openFlow, 951줄)가 화면 ID 와 관계없는데 VMU(open",
+  "evidence": "규칙 R497 \"화면 ID 와 관계없는 기능(VM 설정, 설정 파일 열기)은 VMU 를 띄우지 않고 그 화면의 모달 팝업이나 새 탭으로 엶\" (원래 지시 2026-12-07 14:47 \"VM 설정에서 JSON 파일 오픈 시 VMU 기동 후 파일 보여주고 있습니다. 바로 파일 보여도 될 것 같은데... 기능 확인해주세요.\") · tools/VibeManager/extension.js:952 registerCommand('vibeManager.openTaskHistory', async () => { await vscode.commands.executeCommand('vibeManager.openWorkbench'); workbench.showTab('thist'); }),",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "세 명령에서 openWorkbench 선행 호출을 뺌. 열린 VMU 가 있으면 그 탭(showTab, openFlowTab)을 쓰고 없으면 단독 패널(history.open, flowPanel.open, 실행 기록 패널)을 새 탭으로 엶",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T04:33:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T04:34:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8853, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 04:26:17), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0433"
+    },
+    {
+      "at": "2026-12-14T04:34:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 04:39:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T04:39:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(8.1초), 문장 규칙 위반 0 · 24초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 04:39:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214043935_SELF"
+    },
+    {
+      "at": "2026-12-14T04:39:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤(2026-12-14 04:35 → 04:38). node --check extension.js: SYNTAX_OK → SYNTAX_OK. 세 명령 등록 줄의 openWorkbench 선행 호출: 3곳 → 0곳. t_vm_settings_env.js: PASS 61, FAIL 0 → PASS 75, FAIL 0(시험 14건 추가). 관련 시험 25개 파일: 반영 전후 25개 exit 0, FAIL 0. t_webview_syntax.js: 반영 뒤 ALL PASS(반영 전 미측정). python tools/Doc · 변경 10개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-14T04-34-10_20261212020221SELF_claude_orch.log",
+      "sec": 293,
+      "costUsd": 2.4743223999999997,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:43:51+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8882, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 80.7초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-14T05:13:35+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T05:11:56+09:00"
+    }
+  ],
+  "plain": {
+    "what": "화면 ID 와 관계없는 기능(VM 설정, 설정 파일 열기)은 VMU 를 띄우지 않고 그 화면의 모달 팝업이나 새 탭으로 엶 규칙을 tools/VibeManager/extension.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R497|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/extension.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797190385213,
+  "autoFp": "05df4ac6a2",
+  "applyStartMs": 1797190449568,
+  "aiEndMs": 1797190744131,
+  "verifyJudge": {
+    "at": "2026-12-14T04:39:10+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(8.1초), 문장 규칙 위반 0 · 24초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0433",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797190774500,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_vm_settings_env.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-14 04:35 → 04:38). node --check extension.js: SYNTAX_OK → SYNTAX_OK. 세 명령 등록 줄의 openWorkbench 선행 호출: 3곳 → 0곳. t_vm_settings_env.js: PASS 61, FAIL 0 → PASS 75, FAIL 0(시험 14건 추가). 관련 시험 25개 파일: 반영 전후 25개 exit 0, FAIL 0. t_webview_syntax.js: 반영 뒤 ALL PASS(반영 전 미측정). python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: 위반 0 → 위반 0. Edge 로 새 Task History 패널 확인: 이력 행 1265, 행 클릭, 출처, 화면별, 검색(0/1265건), VMU 열기, 다시 보기 메시지 정상, 웹뷰 오류 0.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험과 정의 안 된 이름 검사는 VMO 게이트가 판정. 구문 검사, 관련 시험 25개, t_webview_syntax.js 는 실행해 통과함"
+      }
+    ],
+    "note": "열린 VMU 확인은 showInOpenVmu 함수가 함. VMU 가 있으면 workbench.open 으로 그 창을 앞으로 가져오고, 없으면 flowPanel.open, openTaskHistoryPanel, history.open 을 부름. Task History 단독 패널이 없어 extension.js 에 새로 만듦. 이 패널의 Console 다시 보기는 녹화 글만 보여줌(VMU 와 같은 화면 아님). FLOW, Revision 단독 패널에 넘기는 api 를 wbApi() 로 바꿈(Revision 패널의 VMU 열기 링크가 workbench.openForScreen 에 이 api 를 넘김). 앞선 반영 3건(20261212061650, 20261212020226, 20261212061657)에는 이 안의 변경이 없었음. VS Code 실제 창 확인은 미실행.",
+    "followups": [
+      {
+        "title": "전환 흐름 대시보드(openDashboard)도 VMU 가 없으면 VMU 를 새로 띄움",
+        "evidence": "규칙 R497 과 같은 문제. tools/VibeManager/extension.js 의 openDashboard 첫 줄이 executeCommand('vibeManager.openWorkbench') 를 부른 뒤 openHtmlTab 을 씀. 단독 패널 코드(vibeManager.dashboard)가 같은 함수에 있음",
+        "targets": [
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/test/t_vm_settings_env.js"
+        ],
+        "before_after": "openWorkbench 선행 호출을 빼고 showInOpenVmu(api, () => workbench.openHtmlTab(...)) 로 바꿈. 열린 VMU 가 없으면 기존 단독 패널을 엶. openDashboard 가 wbApi 를 쓸 수 있게 명령 등록에서 넘김",
+        "verify": "openDashboard 함수 안 openWorkbench 호출 수: 지금 1 → 기대 0. node tools/VibeManager/test/t_vm_settings_env.js tools/VibeManager: 지금 PASS 75, FAIL 0 → 시험 추가 뒤 FAIL 0",
+        "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212020221_SELF",
+  "earlyClosed": "2026-12-14T04:39:34+09:00",
+  "effectiveMs": 1797192716788,
+  "effectiveAt": "2026-12-14T05:11:56+09:00"
+}

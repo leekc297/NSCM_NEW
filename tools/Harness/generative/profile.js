@@ -3,14 +3,18 @@
 //   effective(scale, overrides, opts) → 항목별 { grade, value, source, why }
 //     source: scale = 규모 등급 그대로 · override = 항목별 덮어쓰기 · regulation = 규제 하한으로 올림
 //   규제 하한: GMP 면 audit 를 L 이상으로 올림(덮어쓰기로 낮춰도 하한 적용)
-//   기준값은 결정 D16 확정 전 권장안 초안. 표를 바꾸려면 opts.table 로 넘김
+//   기준값 = 규모 등급 원장 tools/catalog/scale_profiles.json(결정 D16 확정). 원장이 없거나 읽지 못하면 DRAFT_TABLE(3.9.4 초안)
+//     어느 표를 썼는지는 TABLE_SOURCE { from: catalog|draft, file, missing, error }. 표를 바꾸려면 opts.table 로 넘김
+//   개선안 20261208232015_SELF(2026-12-13): 모듈 안 초안 표만 쓰던 것을 원장 연결로 바꿈
 'use strict';
+const fs = require('fs');
+const path = require('path');
 
 const GRADES = ['S', 'M', 'L', 'E'];
 const GRADE_NAME = { S: '소규모', M: '중소', L: '중견', E: '엔터프라이즈' };
 
-// 3.9.4 표(항목 키 → 등급별 값)
-const TABLE = {
+// 3.9.4 표 초안(항목 키 → 등급별 값). 원장이 없을 때 씀
+const DRAFT_TABLE = {
   orgKey: { label: '조직 키', S: '회사 1', M: '회사 1 + 사업장 n', L: '회사 n + 사업장 n', E: '그룹·법인·사업장, 테넌트' },
   auth: { label: '권한', S: '역할(메뉴)', M: '역할 + 버튼', L: '역할 + 버튼 + 데이터 범위(사업장)', E: '위 + 직무 분리, 위임, 결재선' },
   approval: { label: '결재', S: '없음', M: '단순 승인', L: '다단계 결재', E: '결재 엔진, 외부 결재 연동' },
@@ -22,6 +26,30 @@ const TABLE = {
   perf: { label: '성능·운영', S: '기본 인덱스', M: '조회 인덱스 설계', L: '이력 분리, 보관 정책', E: '파티셔닝, 아카이빙, 읽기 분리, 모니터링' },
   test: { label: '시험', S: 'CRUD', M: '+ 권한', L: '+ 대량 데이터, 동시성', E: '+ 부하, 장애 복구' },
 };
+
+const CATALOG = path.join(__dirname, '..', '..', 'catalog', 'scale_profiles.json');
+// 원장 항목 키 → 이 모듈 항목 키(생성기 g3b_tobe.js, g4_db.js 가 쓰는 이름). 여기 없는 키는 그대로 씀
+const CATALOG_KEYS = { localeCurrency: 'i18n', codeNumbering: 'codeScheme', perfOps: 'perf' };
+
+// 원장 표 읽기. 원장에 없거나 등급 4개 값이 다 있지 않은 항목은 초안 값으로 두고 missing 에 적음
+function loadTable(file) {
+  const f = file || CATALOG;
+  const draft = error => ({ table: DRAFT_TABLE, source: { from: 'draft', file: f, missing: [], error } });
+  if (!fs.existsSync(f)) return draft('원장 없음');
+  let items;
+  try { items = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')).items; } catch (e) { return draft(`원장 읽기 실패: ${e.message}`); }
+  if (!Array.isArray(items)) return draft('원장 items 없음');
+  const read = {};
+  for (const it of items) {
+    if (!it || !it.key || !it.values || !GRADES.every(g => typeof it.values[g] === 'string')) continue;
+    const row = { label: it.label || it.key };
+    for (const g of GRADES) row[g] = it.values[g];
+    read[CATALOG_KEYS[it.key] || it.key] = row;
+  }
+  if (!Object.keys(read).length) return draft('원장 항목 값 없음');
+  return { table: { ...DRAFT_TABLE, ...read }, source: { from: 'catalog', file: f, missing: Object.keys(DRAFT_TABLE).filter(k => !read[k]), error: null } };
+}
+const { table: TABLE, source: TABLE_SOURCE } = loadTable();
 
 // 규제별 항목 하한(규제 → { 항목: 최소 등급 })
 const REG_FLOORS = {
@@ -55,4 +83,4 @@ function effective(scale, overrides, opts) {
   return { scale: base, scaleName: GRADE_NAME[base], regulation: regs, items };
 }
 
-module.exports = { GRADES, GRADE_NAME, TABLE, REG_FLOORS, effective };
+module.exports = { GRADES, GRADE_NAME, TABLE, TABLE_SOURCE, DRAFT_TABLE, CATALOG, CATALOG_KEYS, REG_FLOORS, loadTable, effective };

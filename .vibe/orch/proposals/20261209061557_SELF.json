@@ -3,7 +3,7 @@
   "at": "2026-12-09T06:15:57+09:00",
   "ms": 1796764557976,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "s 기본 범위에 재고 거래 엔터티 inv_trans 가 없음 s 재고 흐름 확인 필요",
   "title": "S 기본 범위에 재고 거래 엔터티 INV_TRANS 가 없음, S 재고 흐름 확인 필요",
   "evidence": "반영 뒤 S 모델에 INV_TRANS 없음(INV_RECEIPT 선택 전환). INV_STOCK(INVENTORY;ITEM)만 남음",
@@ -19,12 +19,120 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:17:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:17:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1417"
+    },
+    {
+      "at": "2026-12-13T14:17:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:20:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:20:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 14:20:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213142019_SELF"
+    },
+    {
+      "at": "2026-12-13T14:20:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 14:19:31 확인. 1) 등급별 화면 수(반영 전 → 반영 뒤): S 5 → 6, M 15 → 16, L 24 → 25, E 28 → 29. S 의 INV_TRANS 없음 → 있음. 2) node _lib/domain_check.js mes: 반영 전 'pack.json 없음' 1건 fail → 반영 뒤 ok true, errors 0, screens 28 → 29, orphans 0. pack.json 은 같은 묶음의 다른 안이 만든 파일이라 이 fail 해소는 이번 변경의 효과가 아님. 3) 시험 반영 전 · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T14-17-30_20261209061557SELF_claude_orch.log",
+      "sec": 164,
+      "costUsd": 1.2087484,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/mes/modules.csv",
+        "tools/packs/domain/mes/processes.md",
+        "tools/packs/domainpack_v1.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209033121_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797139031910,
+  "autoFp": "7439d8c392",
+  "applyStartMs": 1797139049310,
+  "aiEndMs": 1797139215016,
+  "verifyJudge": {
+    "at": "2026-12-13T14:20:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1417",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797139219077,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "verify 가 '반영 전 미측정'이라 G2 범위 규칙(g2_scope.build)으로 전 모듈 범위를 직접 잼. S: 화면 5개, INV_TRANS 없음 → 화면 6개, INV_TRANS 있음(INV_STOCK, INV_TRANS_LIST), query_grid 아닌 화면 0개"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/modules.csv",
+      "tools/packs/domain/mes/processes.md"
+    ],
+    "verify_result": "2026-12-13 14:19:31 확인. 1) 등급별 화면 수(반영 전 → 반영 뒤): S 5 → 6, M 15 → 16, L 24 → 25, E 28 → 29. S 의 INV_TRANS 없음 → 있음. 2) node _lib/domain_check.js mes: 반영 전 'pack.json 없음' 1건 fail → 반영 뒤 ok true, errors 0, screens 28 → 29, orphans 0. pack.json 은 같은 묶음의 다른 안이 만든 파일이라 이 fail 해소는 이번 변경의 효과가 아님. 3) 시험 반영 전 → 반영 뒤: t_gen_db PASS 102 → 102, t_gen_flow 73 → 73, t_gen_scale_diff 25 → 25, t_wizard_model ALL PASS → ALL PASS(MES 행 28 → 29). modules.csv 비고 문구를 마지막에 고친 뒤 domain_check, 범위 측정, t_gen_flow 를 다시 돌려 통과함. 나머지 시험 3개는 문구 수정 전 실행 결과임. 4) BOM 과 줄바꿈 형식은 백업과 같음(modules.csv LF, processes.md CRLF)",
+    "note": "run_all.js 전체 시험은 지시대로 미실행. 측정용 임시 파일 %TEMP%/mes_inv_measure.js 가 남아 있음.",
+    "followups": [
+      {
+        "title": "MES query_grid.json 화면 목록에 INV_TRANS_LIST 추가, 행 편집 설명 보완",
+        "evidence": "tools/packs/domain/mes/ui_patterns/query_grid.json:5~15 screens 에 INV_TRANS_LIST 없음. 61행 grid.edit '기준정보 화면만 행 편집'이 S 등급 입출고 행 입력과 어긋남. 생성기 g6_spec.js:127 은 '조회 전용' 문구만 판정에 써서 생성 결과의 편집 가능 여부는 막히지 않음",
+        "targets": [
+          "tools/packs/domain/mes/ui_patterns/query_grid.json"
+        ],
+        "before_after": "screens 9개 → 10개(INV_TRANS_LIST 추가), grid.edit '기준정보 화면만 행 편집' → '기준정보 화면과 INV_TRANS_LIST 행 편집'",
+        "verify": "modules.csv 의 pattern=query_grid 행과 query_grid.json screens 를 대조함. 파일을 읽어 확인한 지금 값은 screens 에 없는 화면 1건(INV_TRANS_LIST), 기대값 0건. node tools/packs/domain/_lib/domain_check.js mes 는 지금 errors 0, 기대값 errors 0",
+        "rollback": "query_grid.json 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209061557_SELF",
+  "earlyClosed": "2026-12-13T14:20:19+09:00"
 }

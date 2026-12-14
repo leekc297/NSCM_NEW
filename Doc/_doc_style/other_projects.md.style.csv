@@ -1,0 +1,3 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L31,수식어,33) 셋 모두 legac,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- toolsRoot (vibe-ctx.js:425~429), packsDirOf (vibe-ctx.js:306~311), projHarnessFile (vibe-ctx.js:433) 셋 모두 legacy-in-repo 면 `<root>/tools` 를 씀",문장
+,L44,번역투,TEMP% 에 있어 P9 이동,'~에 있어서' → '~에서' · '~할 때',- 시험 사본은 %TEMP% 에 있어 P9 이동과 함께 옮기지 않음,문장

@@ -54,7 +54,7 @@ async function ask(vscode, o) {
   const msgs = [];
   for (const h of (o.hist || []).slice(-HIST_MAX)) msgs.push(h.role === 'assistant' ? M.Assistant(String(h.text || '')) : M.User(String(h.text || '')));
   msgs.push(M.User(String(o.prompt || '')));
-  const res = await m.sendRequest(msgs, { justification: 'VIBEMATE VMU, VMA 채팅 프롬프트를 Copilot 모델에 보냄' }, o.token);
+  const res = await m.sendRequest(msgs, { justification: 'VIMAESTRO VMU, VMA 채팅 프롬프트를 Copilot 모델에 보냄' }, o.token);
   let text = '';
   for await (const ch of res.text) { text += ch; if (o.onText) try { o.onText(ch, text); } catch { /* 표시만 */ } }
   return { text, model: info(m) };

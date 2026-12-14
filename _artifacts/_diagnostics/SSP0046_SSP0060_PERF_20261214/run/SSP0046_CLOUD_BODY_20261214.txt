@@ -1,0 +1,3224 @@
+-- PACKAGE BODY VALID LAST_DDL=2026-12-14 15:29:55 LINES=3223 CHARS=169399
+1|PACKAGE BODY PKG_SSP0046
+2|AS
+3|/****************************************************************************************************/
+4|/* Program ID  : PKG_SSP0046                                                                        */
+5|/* Description : Shipment Request                                                                   */
+6|/* Program History                                                                                  */
+7|/*--------------------------------------------------------------------------------------------------*/
+8|/* Date        In Charge    Description                                                             */
+9|/*--------------------------------------------------------------------------------------------------*/
+10|/* 2026.09.24  ZIONEX       [PJ202650304] MSSQL -> Oracle 전환                                      */
+11|/* 2026.11.26  ZIONEX       [SSP0046] PKG_DMF0045 기준 신규 + AS-IS SSP0046 차이 반영               */
+12|/* 2026.11.26  ZIONEX       [SSP0046] AS-IS 팝업·콤보 SP 9종 추가 (BOD·품목·프로젝트·머리글 등)     */
+13|/* 2026.11.26  ZIONEX       [SSP0046] 사이트 대표 부서 산출 = 스칼라 서브쿼리 (카테시안 계획 제거)   */
+14|/* 2026.12.04  ZIONEX       [SSP0046] Model/Nickname 검색 : 대소문자 무시 · 쉼표 복수 · 부분일치 · Nickname */
+15|/****************************************************************************************************/
+16|
+17|/****************************************************************************************************/
+18|/* Program ID  : FN_SSP0046_ITEM_TAB                                                                  */
+19|/* Description : 조회조건 Model/Nickname 대상 품목 목록 (2026.12.04 ZIONEX Model/Nickname 검색)                       */
+20|/*               입력값(쉼표 구분, 빈 값 제외) 중 하나라도 Model 또는 Nickname 에 포함되면 대상    */
+21|/*               대소문자 무시 · 품목 마스터에 없는 입력값은 원문 · 대문자 그대로 비교              */
+22|/*               (PKG_SSP0060.FN_SSP0060_ITEM_TAB 과 같은 형식)                                   */
+23|/****************************************************************************************************/
+24|FUNCTION FN_SSP0046_ITEM_TAB
+25|(
+26|    P_DIVISION_ID       IN  VARCHAR2
+27|  , P_ITEM_ID           IN  VARCHAR2
+28|)
+29|RETURN T_STR_TAB
+30|IS
+31|    V_ITEM_TAB                  T_STR_TAB := T_STR_TAB();
+32|BEGIN
+33|
+34|    IF TRIM(P_ITEM_ID) IS NOT NULL AND UPPER(TRIM(P_ITEM_ID)) <> 'ALL' THEN
+35|        SELECT DISTINCT IA.ITEM_ID
+36|          BULK COLLECT INTO V_ITEM_TAB
+37|          FROM (SELECT A.ITEM_ID
+38|                  FROM SCM_MST_ITEM_SN                     A
+39|                     , TABLE(STRING_SPLIT(P_ITEM_ID, ',')) B
+40|                 WHERE A.DIVISION_ID = P_DIVISION_ID
+41|                   AND TRIM(B.COLUMN_VALUE) IS NOT NULL
+42|                   AND (   UPPER(A.ITEM_ID)   LIKE '%' || UPPER(TRIM(B.COLUMN_VALUE)) || '%'
+43|                        OR UPPER(A.NICK_NAME) LIKE '%' || UPPER(TRIM(B.COLUMN_VALUE)) || '%')
+44|                UNION
+45|                SELECT TRIM(SA.COLUMN_VALUE)
+46|                  FROM TABLE(STRING_SPLIT(P_ITEM_ID, ',')) SA
+47|                 WHERE TRIM(SA.COLUMN_VALUE) IS NOT NULL
+48|                UNION
+49|                SELECT UPPER(TRIM(SB.COLUMN_VALUE))
+50|                  FROM TABLE(STRING_SPLIT(P_ITEM_ID, ',')) SB
+51|                 WHERE TRIM(SB.COLUMN_VALUE) IS NOT NULL) IA;
+52|    END IF;
+53|
+54|    RETURN V_ITEM_TAB;
+55|
+56|END FN_SSP0046_ITEM_TAB;
+57|
+58|
+59|/****************************************************************************************************/
+60|/* Program ID  : P_SSP0046_GET_SHIPMENT_REQUEST                                                     */
+61|/* Description : 출하요청 조회                                                                      */
+62|/****************************************************************************************************/
+63|PROCEDURE P_SSP0046_GET_SHIPMENT_REQUEST
+64|(
+65|    P_SHEET_NAME        IN  VARCHAR2
+66|  , P_DIVISION_ID       IN  VARCHAR2
+67|  , P_TEAM_ID           IN  VARCHAR2
+68|  , P_CUSTOMER          IN  VARCHAR2
+69|  , P_SCM_SITE_ID       IN  VARCHAR2
+70|  , P_PLANT_SITE_ID     IN  VARCHAR2
+71|  , P_PROJECT_CODE      IN  VARCHAR2
+72|  , P_ITEM_ID           IN  VARCHAR2
+73|  , P_FROM_YYYYMMDD     IN  VARCHAR2
+74|  , P_TO_YYYYMMDD       IN  VARCHAR2
+75|  , P_CREATED_BY        IN  VARCHAR2
+76|  , O_RC1               OUT SYS_REFCURSOR
+77|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+78|)
+79|IS
+80|    V_PROGRAM_ID                VARCHAR2(8 CHAR)    := 'SSP0046';
+81|    V_STOCK_YYYYMMDD            VARCHAR2(8 CHAR);
+82|    V_CUTOFF_DATE               VARCHAR2(8 CHAR);
+83|    V_USER_MEA_CNT              NUMBER              := 0;
+84|    V_BIZ_TYPE                  VARCHAR2(8 CHAR);
+85|    V_LANG                      VARCHAR2(200 CHAR);
+86|
+87|    V_SHEET_NAME                VARCHAR2(10 CHAR)   := P_SHEET_NAME;
+88|    V_DIVISION_ID               VARCHAR2(30 CHAR)   := P_DIVISION_ID;
+89|    V_TEAM_ID                   VARCHAR2(4000 CHAR) := P_TEAM_ID;
+90|    V_CUSTOMER                  VARCHAR2(4000 CHAR) := P_CUSTOMER;
+91|    V_SCM_SITE_ID               VARCHAR2(4000 CHAR) := P_SCM_SITE_ID;
+92|    V_PLANT_SITE_ID             VARCHAR2(4000 CHAR) := P_PLANT_SITE_ID;
+93|    V_PROJECT_CODE              VARCHAR2(4000 CHAR) := P_PROJECT_CODE;
+94|    V_ITEM_ID                   VARCHAR2(4000 CHAR) := P_ITEM_ID;
+95|    V_ITEM_TAB                  T_STR_TAB           := T_STR_TAB();   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 대상 품목 목록 */
+96|    V_FROM_YYYYMMDD             VARCHAR2(8 CHAR)    := P_FROM_YYYYMMDD;
+97|    V_TO_YYYYMMDD               VARCHAR2(8 CHAR)    := P_TO_YYYYMMDD;
+98|    V_CREATED_BY                VARCHAR2(50 CHAR)   := P_CREATED_BY;
+99|    V_MKT_FROM_YYYYMMDD         VARCHAR2(8 CHAR);   /* 2026.12.09 ZIONEX 조회 속도 [E20261209-SSP0046MKT] : MKT_FCST 도착일 범위 */
+100|    V_MKT_TO_YYYYMMDD           VARCHAR2(8 CHAR);
+101|
+102|    /* [SSP0046] 출하 확정구간 = FN_GET_ANL_SHIP_FROZEN_DAY_CNT('SSP') (AS-IS @v_app_type)       */
+103|    V_APP_TYPE                  VARCHAR2(8 CHAR)    := 'SSP';
+104|    V_CUTOFF_NEXT_DATE          VARCHAR2(8 CHAR)    := TO_CHAR(SYSDATE, 'YYYYMMDD');       /* 오늘 */
+105|    V_CUTOFF_DATE_PREV          VARCHAR2(8 CHAR)    := TO_CHAR(SYSDATE - 1, 'YYYYMMDD');   /* 어제 */
+106|
+107|    V_SCP_PLAN_START_YYYYMMDD   VARCHAR2(8 CHAR);
+108|    V_SCP_PLAN_TYPE             VARCHAR2(10 CHAR);
+109|    V_SCP_SEQ                   NUMBER;
+110|
+111|    V_QRY_SUM                   CLOB;
+112|    V_EXEC                      CLOB;
+113|
+114|BEGIN
+115|
+116|    /* 조회조건 ALL 은 조건 없음으로 다룬다 */
+117|    IF UPPER(TRIM(V_TEAM_ID))       = 'ALL' THEN V_TEAM_ID       := NULL; END IF;
+118|    IF UPPER(TRIM(V_CUSTOMER))      = 'ALL' THEN V_CUSTOMER      := NULL; END IF;
+119|    IF UPPER(TRIM(V_SCM_SITE_ID))   = 'ALL' THEN V_SCM_SITE_ID   := NULL; END IF;
+120|    IF UPPER(TRIM(V_PLANT_SITE_ID)) = 'ALL' THEN V_PLANT_SITE_ID := NULL; END IF;
+121|    IF UPPER(TRIM(V_PROJECT_CODE))  = 'ALL' THEN V_PROJECT_CODE  := NULL; END IF;
+122|    IF UPPER(TRIM(V_ITEM_ID))       = 'ALL' THEN V_ITEM_ID       := NULL; END IF;
+123|
+124|    V_ITEM_TAB := FN_SSP0046_ITEM_TAB(V_DIVISION_ID, V_ITEM_ID);   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 1 회 계산 */
+125|
+126|    V_STOCK_YYYYMMDD := TO_CHAR(TO_DATE(V_FROM_YYYYMMDD, 'YYYYMMDD') - 3, 'YYYYMMDD');   /* FROM -3일 */
+127|
+128|--    BEGIN
+129|--        SELECT LANGUAGE
+130|--          INTO V_LANG
+131|--          FROM TB_FX_USER
+132|--         WHERE USERID = V_CREATED_BY;
+133|--    EXCEPTION
+134|--        WHEN NO_DATA_FOUND THEN V_LANG := NULL;
+135|--        WHEN TOO_MANY_ROWS THEN V_LANG := NULL;
+136|--    END;
+137|    BEGIN
+138|        SELECT LANG_CD
+139|          INTO V_LANG
+140|          FROM SCM_ADM_USER_M
+141|         WHERE USER_ID = V_CREATED_BY;
+142|    EXCEPTION
+143|        WHEN NO_DATA_FOUND THEN V_LANG := NULL;
+144|        WHEN TOO_MANY_ROWS THEN V_LANG := NULL;
+145|    END;
+146|
+147|    /********************************************************************************
+148|    * 임시테이블 초기화
+149|    ********************************************************************************/
+150|    DELETE FROM GT_SSP0046_LOC;
+151|    DELETE FROM GT_SSP0046_MEASURE;
+152|    DELETE FROM GT_SSP0046_SHIP_REQ;
+153|    DELETE FROM GT_SSP0046_PLAN;
+154|    DELETE FROM GT_SSP0046_SHIP_ROW;
+155|    DELETE FROM GT_SSP0046_PIVOT;
+156|    DELETE FROM GT_SSP0046_REQUESTOR;
+157|    DELETE FROM GT_SSP0046_STOCK;
+158|    DELETE FROM GT_SSP0046_PLAN_FG;
+159|    DELETE FROM GT_SSP0046_MKT;
+160|    DELETE FROM GT_SSP0046_ETD;
+161|    DELETE FROM GT_SSP0046_BOH;
+162|
+163|    IF V_SHEET_NAME = 'Pack Biz'
+164|    THEN
+165|        V_BIZ_TYPE := 'P';
+166|        INSERT INTO GT_SSP0046_LOC (SHT_NAME, DIVISION_ID, LOC_CODE) VALUES (V_SHEET_NAME, V_DIVISION_ID, 'PACK_OWMS');
+167|        INSERT INTO GT_SSP0046_LOC (SHT_NAME, DIVISION_ID, LOC_CODE) VALUES (V_SHEET_NAME, V_DIVISION_ID, 'CMA_BMA');
+168|    ELSE
+169|        V_BIZ_TYPE := 'A';
+170|        INSERT INTO GT_SSP0046_LOC (SHT_NAME, DIVISION_ID, LOC_CODE) VALUES (V_SHEET_NAME, V_DIVISION_ID, 'CELL_OWMS');
+171|        INSERT INTO GT_SSP0046_LOC (SHT_NAME, DIVISION_ID, LOC_CODE) VALUES (V_SHEET_NAME, V_DIVISION_ID, 'FORMATION_CHECK_PACKAGING');
+172|    END IF;
+173|
+174|    /* 측정값 설정 */
+175|    IF V_BIZ_TYPE = 'P'
+176|    THEN
+177|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('RTF_SCP', 'RTF_System[R+P]', 'P', 'N', '219,229,241', 'Y', 1);
+178|        /* [CSR 요청번호:C20200121-000352][c20200403-000258] */
+179|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SCP_SHIP_PLAN', 'SCP Ship Plan', 'P', 'A', '252,213,180', 'Y', 2);
+180|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SHIP_REQ', 'Ship Req', 'P', 'N', '215,227,188', 'Y', 3);
+181|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SHIP_PLAN', 'Ship Plan', 'P', 'N', '255,255,255', 'Y', 4);
+182|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('PACK_FP', 'Pack FP', 'P', 'Y', '219,229,241', 'Y', 5);
+183|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('TOTAL_PLAN', 'Total(Plan)', 'P', 'Y', '219,229,241', 'Y', 6);
+184|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('TOTAL_REQ', 'Total(Req)', 'P', 'Y', '219,229,241', 'Y', 7);
+185|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('WH_BOH_PLAN', 'W/H BOH(Plan)', 'P', 'Y', '219,229,241', 'Y', 8);
+186|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('WH_BOH_REQ', 'W/H BOH(Req)', 'P', 'Y', '219,229,241', 'Y', 9);
+187|    ELSE
+188|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('RTF_SCP', 'RTF_System[R+P]', 'A', 'N', '219,229,241', 'Y', 1);
+189|        /* [CSR 요청번호:C20200121-000352][c20200403-000258] */
+190|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SCP_SHIP_PLAN', 'SCP Ship Plan', 'A', 'A', '252,213,180', 'Y', 2);
+191|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SHIP_REQ', 'Ship Req', 'A', 'N', '215,227,188', 'Y', 3);
+192|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SHIP_PLAN', 'Ship Plan', 'A', 'N', '255,255,255', 'Y', 4);
+193|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('SITE_MOVE', 'Site-Move Plan', 'A', 'Y', '219,229,241', 'Y', 5);
+194|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('INTN_MOVEMENT', 'Internal movement', 'A', 'Y', '219,229,241', 'Y', 6);
+195|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('INSP_PLAN', 'Inspection plan', 'A', 'Y', '219,229,241', 'Y', 7);
+196|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('TOTAL_PLAN', 'Total(Plan)', 'A', 'Y', '219,229,241', 'Y', 8);
+197|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('TOTAL_REQ', 'Total(Req)', 'A', 'Y', '219,229,241', 'Y', 9);
+198|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('WH_BOH_PLAN', 'W/H BOH(Plan)', 'A', 'Y', '219,229,241', 'Y', 10);
+199|        INSERT INTO GT_SSP0046_MEASURE (MEASURE, MEASURE_LABEL, BIZ_TYPE, SUM_CHECK, MEASURE_COLOR, DEL_FLAG, SEQ) VALUES ('WH_BOH_REQ', 'W/H BOH(Req)', 'A', 'Y', '219,229,241', 'Y', 11);
+200|    END IF;
+201|
+202|    /* 사용자 측정값 처리 */
+203|    SELECT COUNT(*)
+204|      INTO V_USER_MEA_CNT
+205|      FROM SCM_MST_TITLESET_USER
+206|     WHERE PROGRAM_ID                      = V_PROGRAM_ID
+207|       AND SHEET_NAME                      = V_SHEET_NAME
+208|       AND USER_INQUIRY_COLUMN_TYPE_CODE   = 'M'
+209|       AND USER_ID                         = V_CREATED_BY;
+210|
+211|    IF V_USER_MEA_CNT = 0
+212|    THEN
+213|        INSERT INTO SCM_MST_TITLESET_USER
+214|                    (
+215|                      USER_ID
+216|                    , PROGRAM_ID
+217|                    , SHEET_NAME
+218|                    , USER_INQUIRY_COLUMN_TYPE_CODE
+219|                    , COLUMN_NAME
+220|                    , SORT_ORDER_NO
+221|                    , SUB_TOTAL_FLAG
+222|                    , DATA_SORT_METHOD_CODE
+223|                    , CREATED_BY
+224|                    , CREATION_DATE
+225|                    , LAST_UPDATED_BY
+226|                    , LAST_UPDATE_DATE
+227|                    )
+228|        SELECT V_CREATED_BY
+229|             , PROGRAM_ID
+230|             , SHEET_NAME
+231|             , 'M'
+232|             , COLUMN_NAME
+233|             , SORT_ORDER_NO
+234|             , 'N'
+235|             , '-'
+236|             , V_CREATED_BY
+237|             , SYSDATE
+238|             , V_CREATED_BY
+239|             , SYSDATE
+240|          FROM SCM_MST_SHEET_MEASURE
+241|         WHERE PROGRAM_ID   = V_PROGRAM_ID
+242|           AND SHEET_NAME   = V_SHEET_NAME
+243|           AND DEFAULT_FLAG = 'Y'
+244|           AND VALID_YN     = 'Y';
+245|    END IF;
+246|
+247|    UPDATE GT_SSP0046_MEASURE A
+248|       SET A.DEL_FLAG = 'N'
+249|     WHERE EXISTS (SELECT 1
+250|                     FROM SCM_MST_TITLESET_USER B
+251|                    WHERE B.COLUMN_NAME                     = A.MEASURE
+252|                      AND B.PROGRAM_ID                      = V_PROGRAM_ID
+253|                      AND B.SHEET_NAME                      = V_SHEET_NAME
+254|                      AND B.USER_ID                         = V_CREATED_BY
+255|                      AND B.USER_INQUIRY_COLUMN_TYPE_CODE   = 'M');
+256|
+257|    -----------------------------------------------
+258|    -- 3. Ship Req : 출하 요청(Sales향 Ship Req)
+259|    --               DM_PLN_SHIPMENT_REQ / MEASURE = 'SHIP_REQ'
+260|    -----------------------------------------------
+261|    INSERT INTO GT_SSP0046_SHIP_REQ
+262|                (
+263|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+264|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, CREATED_BY, QTY, SEQ, RN
+265|                )
+266|    SELECT A.DIVISION_ID
+267|         , A.ITEM_ID
+268|         , A.PLANT_SITE_ID                                                  AS FROM_SITE
+269|         , A.SCM_SITE_ID                                                    AS TO_SITE
+270|         , CASE V_LANG WHEN 'EN' THEN C.DEPT_NAME_EN
+271|                       WHEN 'CN' THEN C.DEPT_NAME_CN
+272|                       ELSE C.DEPT_NAME_KO
+273|           END                                                              AS DEPT
+274|         , B.END_CUSTOMER
+275|         , A.PROJECT_CODE
+276|         , A.INCOTERMS
+277|         , A.FCST_TYPE                                                      AS FCST_TYPE
+278|         , A.TRANSPORT_MODE                                                 AS TR_MODE
+279|         , A.BOD_ID
+280|         , 'SHIP_REQ'                                                       AS MEASURE
+281|         , A.YYYYMMDD
+282|         , A.LAST_UPDATED_BY                                                AS CREATED_BY
+283|         , A.QTY
+284|         , 3                                                                AS SEQ
+285|         , RANK() OVER (PARTITION BY A.DIVISION_ID, A.ITEM_ID, A.PLANT_SITE_ID, A.SCM_SITE_ID, A.PROJECT_CODE, A.FCST_TYPE
+286|                                   , A.INCOTERMS, A.TRANSPORT_MODE
+287|                            ORDER BY A.LAST_UPDATE_DATE DESC)               AS RN
+288|      FROM DM_PLN_SHIPMENT_REQ A
+289|         , SCM_MST_SITE B
+290|         , SCM_MST_SITE_ITEM_DEPT_V IB
+291|         , SCM_MST_SSO_DEPT_INFO C
+292|         , (SELECT DISTINCT DIVISION_ID
+293|                 , ITEM_ID
+294|                 , SCP_OPERATION_GROUP
+295|              FROM SCM_MST_ITEM_SN
+296|             WHERE DIVISION_ID         = V_DIVISION_ID
+297|               AND ACTIVE_FLAG         = 'Y'
+298|               AND SCP_OPERATION_GROUP = V_BIZ_TYPE                             /* CELL/PACK 구분 */
+299|           ) IA
+300|     WHERE A.DIVISION_ID       = B.DIVISION_ID
+301|       AND A.SCM_SITE_ID       = B.SCM_SITE_ID
+302|       AND B.VALID_YN          = 'Y'
+303|--       AND B.DEPT_ID           = C.DEPT_ID(+)
+304|       AND A.DIVISION_ID       = IB.DIVISION_ID(+)
+305|       AND A.SCM_SITE_ID       = IB.SCM_SITE_ID(+)
+306|       AND A.ITEM_ID           = IB.ITEM_ID(+)
+307|       AND IB.DEPT_ID          = C.DEPT_ID(+)
+308|       AND A.DIVISION_ID       = IA.DIVISION_ID
+309|       AND A.ITEM_ID           = IA.ITEM_ID
+310|       AND A.SCM_SITE_ID NOT IN (SELECT SEGMENT1
+311|                                   FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+312|                                  WHERE LOOKUP_TYPE = 'AS_SITE_PLANT'
+313|                                    AND VALID_YN    = 'Y'
+314|                                    AND SEGMENT3    = V_DIVISION_ID)
+315|       AND A.MEASURE           = 'SHIP_REQ'
+316|       AND A.SITE_TYPE         = 'SALES'
+317|       AND A.QTY               > 0
+318|       AND A.DIVISION_ID       = V_DIVISION_ID
+319|       AND A.YYYYMMDD          >= V_FROM_YYYYMMDD
+320|       AND A.YYYYMMDD          <= V_TO_YYYYMMDD
+321|--       AND (TRIM(V_TEAM_ID) IS NULL OR B.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+322|       AND (TRIM(V_TEAM_ID) IS NULL OR IB.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+323|       AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.PLANT_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+324|       AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)));   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+325|
+326|    -----------------------------------------------
+327|    -- 1. RTF
+328|    -- FromSite 를 Global PSI 에서 Div, Item_Id, To_Site, Incoterms 기준으로 찾아와서 사용한다.
+329|    -----------------------------------------------
+330|    BEGIN
+331|        SELECT PLAN_START_YYYYMMDD
+332|             , PLAN_TYPE
+333|             , PLAN_SEQ
+334|          INTO V_SCP_PLAN_START_YYYYMMDD
+335|             , V_SCP_PLAN_TYPE
+336|             , V_SCP_SEQ
+337|          FROM (SELECT A.PLAN_START_YYYYMMDD
+338|                     , A.PLAN_TYPE
+339|                     , A.PLAN_SEQ
+340|                  FROM SCP_PLAN_VERSION_V A
+341|                 WHERE A.DIVISION_ID = V_DIVISION_ID
+342|                   AND A.PLAN_CYCLE  = 'WEEKLY'
+343|                   AND A.PLAN_TYPE   = 'FN'
+344|                 ORDER BY A.PLAN_START_YYYYMMDD DESC
+345|                        , A.PLAN_TYPE_ORDER DESC
+346|                        , A.PLAN_SEQ DESC
+347|               )
+348|         WHERE ROWNUM = 1;
+349|    EXCEPTION
+350|        WHEN NO_DATA_FOUND THEN
+351|            V_SCP_PLAN_START_YYYYMMDD := NULL;
+352|            V_SCP_PLAN_TYPE           := NULL;
+353|            V_SCP_SEQ                 := NULL;
+354|    END;
+355|
+356|    /* [C20200701-000388]                                                                       */
+357|    /* SCP_ANL_SHIPMENT_PLAN_FG에는 없는 FCST_TYPE 추출을 위해                                  */
+358|    /* SCP_ANL_SHIPMENT_PLAN_FG의 원천인 SCP_PLN_SHIPMENT_PLAN_PEGGING + SCP_PLN_SHIPMENT_PLAN   */
+359|    INSERT INTO GT_SSP0046_PLAN_FG
+360|                (
+361|                  DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ, BIZ_TYPE, PROJECT_CODE, FCST_TYPE
+362|                , ITEM_ID, TO_SITE, INCOTERMS, FROM_SITE, BOD_ID, TRANSPORT_MODE, MEASURE, YYYYMMDD, QTY
+363|                )
+364|    SELECT DIVISION_ID
+365|         , PLAN_START_YYYYMMDD
+366|         , PLAN_TYPE
+367|         , SEQ
+368|         , MAX(OPERATION_GROUP)                                             AS BIZ_TYPE
+369|         , NVL(NULLIF(RTRIM(PROJECT_CODE),''), '/')                                           AS PROJECT_CODE
+370|         , FCST_TYPE
+371|         , ITEM_ID
+372|         , TO_SITE
+373|         , INCOTERMS
+374|         , FROM_SITE
+375|         , BOD_ID
+376|         , TRANSPORT_MODE
+377|         , MEASURE
+378|         , YYYYMMDD
+379|         , SUM(QTY)                                                         AS QTY
+380|      FROM (SELECT B.DIVISION_ID
+381|                 , B.PLAN_START_YYYYMMDD
+382|                 , B.PLAN_TYPE
+383|                 , B.SEQ
+384|                 , B.OPERATION_GROUP
+385|                 , A.PROJECT_CODE
+386|                 , A.FCST_TYPE
+387|                 , B.ITEM_ID
+388|                 , B.TO_SITE
+389|                 , (SELECT X.SSP_INCOTERMS
+390|                      FROM SCP_MST_BOD_N_V X
+391|                     WHERE X.DIVISION_ID = B.DIVISION_ID
+392|                       AND X.BOD_ID      = B.BOD_ID
+393|                       AND ROWNUM        = 1)                               AS INCOTERMS
+394|                 , B.FROM_SITE
+395|                 , B.BOD_ID
+396|                 , B.TRANSPORT_MODE
+397|                 , B.MEASURE
+398|                 , B.YYYYMMDD
+399|                 , A.ALLOCATION_QTY                                         AS QTY
+400|              FROM SCP_OPT_SHIPMENT_PLAN_PEGGING_V A
+401|                 , SCP_OPT_SHIPMENT_PLAN_V B
+402|             WHERE A.MASTER_ID               = B.MASTER_ID(+)
+403|               AND A.PLAN_ID                 = B.PLAN_ID(+)
+404|               AND A.OUT_VERSION_ID          = B.OUT_VERSION_ID(+)
+405|               AND A.DIVISION_ID             = B.DIVISION_ID(+)
+406|               AND A.PLAN_START_YYYYMMDD     = B.PLAN_START_YYYYMMDD(+)
+407|               AND A.PLAN_TYPE               = B.PLAN_TYPE(+)
+408|               AND A.SEQ                     = B.SEQ(+)
+409|               AND A.ORDER_ID                = B.ORDER_ID(+)
+410|               AND B.MEASURE(+)              = 'SHIP_PLAN'
+411|               AND B.SEMI_YN(+)              = 'N'
+412|               AND B.DIVISION_ID            IS NOT NULL
+413|               AND B.OPERATION_GROUP         = V_BIZ_TYPE
+414|               AND B.YYYYMMDD               >= V_FROM_YYYYMMDD
+415|               AND B.YYYYMMDD               <= V_TO_YYYYMMDD
+416|               AND B.TO_SITE            NOT IN (SELECT SEGMENT1
+417|                                                  FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+418|                                                 WHERE LOOKUP_TYPE = 'AS_SITE_PLANT'
+419|                                                   AND VALID_YN    = 'Y'
+420|                                                   AND SEGMENT3    = V_DIVISION_ID)
+421|               AND A.DIVISION_ID             = V_DIVISION_ID
+422|               AND A.PLAN_START_YYYYMMDD     = V_SCP_PLAN_START_YYYYMMDD
+423|               AND A.PLAN_TYPE               = V_SCP_PLAN_TYPE
+424|               AND A.SEQ                     = V_SCP_SEQ
+425|           ) XA
+426|     GROUP BY DIVISION_ID
+427|            , PLAN_START_YYYYMMDD
+428|            , PLAN_TYPE
+429|            , SEQ
+430|            , NVL(NULLIF(RTRIM(PROJECT_CODE),''), '/') /* [E20261009-GRPBYFIX] GROUP BY 식 = SELECT 식 */
+431|            , FCST_TYPE
+432|            , ITEM_ID
+433|            , TO_SITE
+434|            , INCOTERMS
+435|            , FROM_SITE
+436|            , TRANSPORT_MODE
+437|            , BOD_ID
+438|            , MEASURE
+439|            , YYYYMMDD;
+440|
+441|    /* 82 일 경우 RTF 대신 SCP_Ship_plan 추가 [CSR 요청번호:C20200121-000352][c20200403-000258] */
+442|    INSERT INTO GT_SSP0046_PLAN
+443|                (
+444|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+445|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+446|                )
+447|    SELECT A.DIVISION_ID
+448|         , A.ITEM_ID
+449|         , A.FROM_SITE
+450|         , A.TO_SITE
+451|         , CASE V_LANG WHEN 'EN' THEN D.DEPT_NAME_EN
+452|                       WHEN 'CN' THEN D.DEPT_NAME_CN
+453|                       ELSE D.DEPT_NAME_KO
+454|           END                                                              AS DEPT
+455|         , C.END_CUSTOMER                                                   AS END_CUSTOMER
+456|         , A.PROJECT_CODE
+457|         , A.INCOTERMS
+458|         , NVL(A.FCST_TYPE, '')                                             AS FCST_TYPE
+459|         , A.TRANSPORT_MODE                                                 AS TR_MODE
+460|         , A.BOD_ID
+461|         , 'SCP_SHIP_PLAN'                                                  AS MEASURE
+462|         , A.YYYYMMDD
+463|         , A.QTY
+464|         , 2                                                                AS SEQ
+465|      FROM GT_SSP0046_PLAN_FG A
+466|         , SCM_SYS_CALENDAR_M B
+467|         , SCM_MST_SITE C
+468|         , SCM_MST_SITE_ITEM_DEPT_V IB
+469|         , SCM_MST_SSO_DEPT_INFO D
+470|     WHERE A.YYYYMMDD          = B.BASIS_YYYYMMDD
+471|       AND A.TO_SITE           = C.SCM_SITE_ID
+472|       AND A.DIVISION_ID       = C.DIVISION_ID
+473|--       AND C.DEPT_ID           = D.DEPT_ID(+)
+474|       AND A.DIVISION_ID       = IB.DIVISION_ID(+)
+475|       AND A.TO_SITE           = IB.SCM_SITE_ID(+)
+476|       AND A.ITEM_ID           = IB.ITEM_ID(+)
+477|       AND IB.DEPT_ID          = D.DEPT_ID(+)
+478|       AND A.MEASURE           = 'SHIP_PLAN'
+479|       AND A.BIZ_TYPE          = V_BIZ_TYPE
+480|       AND A.DIVISION_ID       = V_DIVISION_ID
+481|       AND A.YYYYMMDD          >= V_FROM_YYYYMMDD
+482|       AND A.YYYYMMDD          <= V_TO_YYYYMMDD
+483|--       AND (TRIM(V_TEAM_ID) IS NULL OR C.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+484|       AND (TRIM(V_TEAM_ID) IS NULL OR IB.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+485|       AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+486|       AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.FROM_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))));
+487|
+488|    /* 2026.12.09 ZIONEX 조회 속도 [E20261209-SSP0046MKT]                                         */
+489|    /*   출발일(FN_GET_SSP_ETD_DATE)은 도착일 - 리드타임(최대 6일 더 앞) 이므로                     */
+490|    /*   리드타임 최소/최대로 도착일 범위를 먼저 좁혀 MKT_FCST 전체 기간 읽기를 없앤다.             */
+491|    SELECT TO_CHAR(TO_DATE(V_FROM_YYYYMMDD, 'YYYYMMDD') + LEAST(0, NVL(MIN(LEAST(NVL(LT_TOTAL, 0), NVL(LT_TOTAL_ORIGIN, 0))), 0)), 'YYYYMMDD')
+492|         , TO_CHAR(TO_DATE(V_TO_YYYYMMDD, 'YYYYMMDD') + GREATEST(0, NVL(MAX(GREATEST(NVL(LT_TOTAL, 0), NVL(LT_TOTAL_ORIGIN, 0))), 0)) + 6, 'YYYYMMDD')
+493|      INTO V_MKT_FROM_YYYYMMDD
+494|         , V_MKT_TO_YYYYMMDD
+495|      FROM SCP_MST_BOD_N_V
+496|     WHERE DIVISION_ID = V_DIVISION_ID;
+497|
+498|    /* AS 고객향 DM MKT_FCST 적용                                                            */
+499|    /* ★ 출발일 계산 함수(FN_GET_SSP_ETD_DATE)가 한 번에 0.3초 걸리므로                      */
+500|    /*   대상을 먼저 담고, 같은 (사업부 · BOD · 도착일) 은 한 번만 계산해 붙인다.            */
+501|    INSERT INTO GT_SSP0046_MKT
+502|                (
+503|                  DIVISION_ID, PROJECT_CODE, SCM_SITE_ID, ITEM_ID, FCST_TYPE, INCOTERMS
+504|                , BOD_ID, PLANT_SITE_ID, DM_YYYYMMDD, QTY, END_CUSTOMER, DEPT
+505|                )
+506|    SELECT A.DIVISION_ID
+507|         , A.PROJECT_CODE
+508|         , A.SCM_SITE_ID
+509|         , A.ITEM_ID
+510|         , A.FCST_TYPE
+511|         , A.INCOTERMS
+512|         , (SELECT BOD_ID
+513|              FROM (SELECT BOD_ID
+514|                      FROM SCP_MST_BOD_V                                        /* 현재일 기준으로 */
+515|                     WHERE DIVISION_ID   = A.DIVISION_ID
+516|                       AND FROM_SITE     = A.ATTRIBUTE10
+517|                       AND TO_SITE       = A.SCM_SITE_ID
+518|                       AND INCOTERMS     = A.INCOTERMS
+519|                       AND BOD_VALID_YN  = 'Y'
+520|                     ORDER BY PRIORITY
+521|                   )
+522|             WHERE ROWNUM = 1)                                                  AS BOD_ID
+523|         , A.ATTRIBUTE10                                                        AS PLANT_SITE_ID
+524|         , A.YYYYMMDD                                                           AS DM_YYYYMMDD
+525|         , A.QTY
+526|         , C.END_CUSTOMER
+527|         , CASE V_LANG WHEN 'EN' THEN D.DEPT_NAME_EN
+528|                       WHEN 'CN' THEN D.DEPT_NAME_CN
+529|                       ELSE D.DEPT_NAME_KO
+530|           END                                                                  AS DEPT
+531|      FROM DM_PLN_MKT_FCST A
+532|         , SCM_MST_SITE B
+533|         , SCM_MST_SITE C
+534|         , SCM_MST_SITE_ITEM_DEPT_V IB
+535|         , SCM_MST_SSO_DEPT_INFO D
+536|     WHERE A.DIVISION_ID       = B.DIVISION_ID
+537|       AND A.ATTRIBUTE10       = B.SCM_SITE_ID
+538|       AND B.SITE_TYPE         = 'PLANT'
+539|       AND B.OPERATION_GROUP   = CASE WHEN V_BIZ_TYPE = 'P' THEN 'W' ELSE 'Z' END
+540|       AND B.VALID_YN          = 'Y'
+541|       AND A.DIVISION_ID       = C.DIVISION_ID
+542|       AND A.SCM_SITE_ID       = C.SCM_SITE_ID
+543|       AND C.SITE_TYPE         = 'SALES'
+544|       AND C.VALID_YN          = 'Y'
+545|--       AND C.DEPT_ID           = D.DEPT_ID(+)
+546|       AND A.DIVISION_ID       = IB.DIVISION_ID(+)
+547|       AND A.SCM_SITE_ID       = IB.SCM_SITE_ID(+)
+548|       AND A.ITEM_ID           = IB.ITEM_ID(+)
+549|       AND IB.DEPT_ID          = D.DEPT_ID(+)
+550|       AND A.MEASURE           = 'MKT_FCST'
+551|       AND A.YYYYMMDD          >= V_MKT_FROM_YYYYMMDD                         /* 2026.12.09 ZIONEX 조회 속도 [E20261209-SSP0046MKT] */
+552|       AND A.YYYYMMDD          <= V_MKT_TO_YYYYMMDD
+553|       AND NVL(C.ATTRIBUTE2, 'N') = 'Y'                                         /* 자동 생성 여부 */
+554|       AND A.QTY               > 0
+555|       AND A.DIVISION_ID       = V_DIVISION_ID
+556|--       AND (TRIM(V_TEAM_ID) IS NULL OR C.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+557|       AND (TRIM(V_TEAM_ID) IS NULL OR IB.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+558|       AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+559|       AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.ATTRIBUTE10 IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))));
+560|
+561|    INSERT INTO GT_SSP0046_ETD
+562|                (
+563|                  DIVISION_ID, BOD_ID, DM_YYYYMMDD, ETD_YYYYMMDD
+564|                )
+565|    SELECT DIVISION_ID
+566|         , BOD_ID
+567|         , DM_YYYYMMDD
+568|         , FN_GET_SSP_ETD_DATE(DIVISION_ID, BOD_ID, DM_YYYYMMDD)                AS ETD_YYYYMMDD
+569|      FROM (SELECT DISTINCT A.DIVISION_ID
+570|                 , A.BOD_ID
+571|                 , A.DM_YYYYMMDD
+572|              FROM GT_SSP0046_MKT A
+573|                 , SCP_MST_BOD_N_V B
+574|             WHERE A.BOD_ID = B.BOD_ID
+575|           );
+576|
+577|    INSERT INTO GT_SSP0046_PLAN
+578|                (
+579|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+580|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+581|                )
+582|    SELECT A.DIVISION_ID
+583|         , A.ITEM_ID
+584|         , A.PLANT_SITE_ID                                                      AS FROM_SITE
+585|         , A.SCM_SITE_ID                                                        AS TO_SITE
+586|         , A.DEPT
+587|         , A.END_CUSTOMER
+588|         , A.PROJECT_CODE
+589|         , NVL(B.SSP_INCOTERMS, B.INCOTERMS)                                    AS INCOTERMS
+590|         , A.FCST_TYPE
+591|         , B.TRANSPORT_MODE                                                     AS TR_MODE
+592|         , B.BOD_ID
+593|         , 'SCP_SHIP_PLAN'                                                      AS MEASURE
+594|         , C.ETD_YYYYMMDD                                                       AS YYYYMMDD
+595|         , A.QTY
+596|         , 2                                                                    AS SEQ
+597|      FROM GT_SSP0046_MKT A
+598|         , SCP_MST_BOD_N_V B
+599|         , GT_SSP0046_ETD C
+600|     WHERE A.BOD_ID          = B.BOD_ID
+601|       AND A.DIVISION_ID     = C.DIVISION_ID
+602|       AND A.BOD_ID          = C.BOD_ID
+603|       AND A.DM_YYYYMMDD     = C.DM_YYYYMMDD
+604|       AND C.ETD_YYYYMMDD   >= V_FROM_YYYYMMDD
+605|       AND C.ETD_YYYYMMDD   <= V_TO_YYYYMMDD;
+606|
+607|    IF V_BIZ_TYPE = 'A'
+608|    THEN
+609|        -----------------------------------------------
+610|        -- 2019.12.23 정리
+611|        -- 확정구간 내에서는 Ship Plan 만 가져온다.
+612|        -- 확정구간 밖에서는 Ship Plan + Ship Req 를 가져온다.
+613|        -- SCP Plan 을 가져오던 것을 Ship Plan 을 가져오도록 변경함 ( 2019.10.07 )
+614|        -----------------------------------------------
+615|        INSERT INTO GT_SSP0046_PLAN
+616|                    (
+617|                      DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+618|                    , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+619|                    )
+620|        SELECT A.DIVISION_ID
+621|             , A.ITEM_ID
+622|             , A.FROM_SITE                                                  AS FROM_SITE
+623|--             , '-'                                                           AS TO_SITE
+624|             , '/'                                                           AS TO_SITE
+625|--             , '-'                                                           AS DEPT
+626|             , '/'                                                           AS DEPT
+627|             , '/'                                                           AS END_CUSTOMER
+628|             , '/'                                                           AS PROJECT_CODE
+629|             , '/'                                                           AS INCOTERMS
+630|             , '/'                                                           AS FCST_TYPE
+631|--             , '-'                                                           AS TR_MODE
+632|             , '/'                                                           AS TR_MODE
+633|--             , '-'                                                           AS BOD_ID
+634|             , '/'                                                           AS BOD_ID
+635|             , 'SITE_MOVE'                                                  AS MEASURE
+636|             , A.YYYYMMDD
+637|             , A.QTY
+638|             , 2                                                            AS SEQ
+639|          FROM SSP_ANL_SHIP_CONFIRM A
+640|             , SCP_MST_BOD_N_V B
+641|             , SCM_MST_SITE C
+642|             , SCM_MST_SITE D
+643|         WHERE A.DIVISION_ID   = B.DIVISION_ID
+644|           AND A.BOD_ID        = B.BOD_ID
+645|           AND A.DIVISION_ID   = C.DIVISION_ID
+646|           AND A.TO_SITE       = C.SCM_SITE_ID
+647|           AND C.SITE_TYPE     = 'PLANT'
+648|           AND C.VALID_YN      = 'Y'
+649|           AND A.DIVISION_ID   = D.DIVISION_ID
+650|           AND A.FROM_SITE     = D.SCM_SITE_ID
+651|           AND D.VALID_YN      = 'Y'
+652|           AND C.PLANT_ID     <> D.PLANT_ID
+653|           AND A.CHANGE_TYPE   = 'C'
+654|           AND A.BIZ_TYPE      = V_BIZ_TYPE
+655|           AND A.QTY           > 0
+656|           AND A.DIVISION_ID   = V_DIVISION_ID
+657|           AND A.YYYYMMDD     >= V_FROM_YYYYMMDD
+658|           AND A.YYYYMMDD     <= V_TO_YYYYMMDD
+659|           AND (TRIM(V_SCM_SITE_ID) IS NULL OR A.FROM_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_SCM_SITE_ID, ','))))
+660|           AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)));   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+661|
+662|        /* 2019.10.7 scp에서 ship_plan 이 컨펌된 수량 + Req 수량이라 req도 추가함 */
+663|        INSERT INTO GT_SSP0046_PLAN
+664|                    (
+665|                      DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+666|                    , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+667|                    )
+668|        SELECT A.DIVISION_ID
+669|             , A.ITEM_ID
+670|             , A.PLANT_SITE_ID                                              AS FROM_SITE
+671|--             , '-'                                                           AS TO_SITE
+672|             , '/'                                                           AS TO_SITE
+673|--             , '-'                                                           AS DEPT
+674|             , '/'                                                           AS DEPT
+675|             , '/'                                                           AS END_CUSTOMER
+676|             , '/'                                                           AS PROJECT_CODE
+677|             , '/'                                                           AS INCOTERMS
+678|             , '/'                                                           AS FCST_TYPE
+679|--             , '-'                                                           AS TR_MODE
+680|             , '/'                                                           AS TR_MODE
+681|--             , '-'                                                           AS BOD_ID
+682|             , '/'                                                           AS BOD_ID
+683|             , 'SITE_MOVE'                                                  AS MEASURE
+684|             , A.YYYYMMDD
+685|             , A.QTY
+686|             , 2                                                            AS SEQ
+687|          FROM DM_PLN_SHIPMENT_REQ A
+688|             , SCM_MST_SITE B
+689|             , SCM_MST_SITE C
+690|         WHERE A.DIVISION_ID      = B.DIVISION_ID
+691|           AND A.PLANT_SITE_ID    = B.SCM_SITE_ID
+692|           AND B.SITE_TYPE        = 'PLANT'
+693|           AND B.OPERATION_GROUP  = V_BIZ_TYPE
+694|           AND B.OSP_YN           = 'N'
+695|           AND B.VALID_YN         = 'Y'
+696|           AND A.DIVISION_ID      = C.DIVISION_ID
+697|           AND A.SCM_SITE_ID      = C.SCM_SITE_ID
+698|           AND C.SITE_TYPE        = 'PLANT'
+699|           AND C.VALID_YN         = 'Y'
+700|           AND A.MEASURE          = 'SHIP_REQ'                                  /* 확정 후 수정할 것 */
+701|           AND A.QTY              > 0
+702|           AND A.DIVISION_ID      = V_DIVISION_ID
+703|           AND A.YYYYMMDD        >= V_FROM_YYYYMMDD
+704|           AND A.YYYYMMDD        <= V_TO_YYYYMMDD
+705|           AND A.YYYYMMDD        >= TO_CHAR(SYSDATE + NVL(B.SHIP_FROZEN, 0), 'YYYYMMDD')     /* 2019.12.23 */
+706|           AND (TRIM(V_SCM_SITE_ID) IS NULL OR A.PLANT_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_SCM_SITE_ID, ','))))
+707|           AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)));   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+708|
+709|        -----------------------------------------------
+710|        -- 5. Internal movement
+711|        -----------------------------------------------
+712|        INSERT INTO GT_SSP0046_PLAN
+713|                    (
+714|                      DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+715|                    , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+716|                    )
+717|        SELECT A.DIVISION_ID
+718|             , A.ITEM_ID
+719|             , B.SCM_SITE_ID                                                AS FROM_SITE
+720|--             , '-'                                                           AS TO_SITE
+721|             , '/'                                                           AS TO_SITE
+722|--             , '-'                                                           AS DEPT
+723|             , '/'                                                           AS DEPT
+724|             , '/'                                                           AS END_CUSTOMER
+725|             , '/'                                                           AS PROJECT_CODE
+726|             , '/'                                                           AS INCOTERMS
+727|             , '/'                                                           AS FCST_TYPE
+728|--             , '-'                                                           AS TR_MODE
+729|             , '/'                                                           AS TR_MODE
+730|--             , '-'                                                           AS BOD_ID
+731|             , '/'                                                           AS BOD_ID
+732|             , 'INTN_MOVEMENT'                                              AS MEASURE
+733|             , TO_CHAR(A.PLAN_DATE, 'YYYYMMDD')                             AS YYYYMMDD
+734|             , A.QTY
+735|             , 5                                                            AS SEQ
+736|          FROM SCM_DNM_CELL_INHOUSE_PLAN_SN A
+737|             , SCM_MST_SITE B
+738|         WHERE A.DIVISION_ID      = B.DIVISION_ID
+739|           AND A.PLANT_ID         = B.PLANT_ID
+740|           AND B.SITE_TYPE        = 'PLANT'
+741|           AND B.OSP_YN           = 'N'
+742|           AND B.VALID_YN         = 'Y'
+743|           AND B.OPERATION_GROUP  = V_BIZ_TYPE
+744|           AND A.CATEGORY         = 'MOVING'
+745|           AND A.QTY              > 0
+746|           AND A.DIVISION_ID      = V_DIVISION_ID
+747|           AND A.PLAN_DATE       >= TO_DATE(V_FROM_YYYYMMDD, 'YYYYMMDD')
+748|           AND A.PLAN_DATE       <= TO_DATE(V_TO_YYYYMMDD, 'YYYYMMDD')
+749|           AND (TRIM(V_PLANT_SITE_ID) IS NULL OR B.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+750|           AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)));   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+751|
+752|    END IF;
+753|    --------------------------------- CELL Biz 끝 -------------------------------------------------------------
+754|
+755|    -----------------------------------------------
+756|    -- 2. Ship Plan : SSP(Daily) Sales향 Shipment Plan
+757|    -----------------------------------------------
+758|    INSERT INTO GT_SSP0046_PLAN
+759|                (
+760|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+761|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+762|                )
+763|    SELECT A.DIVISION_ID
+764|         , A.ITEM_ID
+765|         , A.FROM_SITE
+766|         , A.TO_SITE
+767|         , CASE V_LANG WHEN 'EN' THEN D.DEPT_NAME_EN
+768|                       WHEN 'CN' THEN D.DEPT_NAME_CN
+769|                       ELSE D.DEPT_NAME_KO
+770|           END                                                              AS DEPT
+771|         , C.END_CUSTOMER
+772|         , A.PROJECT_CODE
+773|         , B.SSP_INCOTERMS                                                  AS INCOTERMS
+774|         , A.FCST_TYPE
+775|         , B.TRANSPORT_MODE                                                 AS TR_MODE
+776|         , B.BOD_ID
+777|         , 'SHIP_PLAN'                                                      AS MEASURE
+778|         , A.YYYYMMDD
+779|         , A.QTY
+780|         , 2                                                                AS SEQ
+781|      FROM SSP_ANL_SHIP_CONFIRM A
+782|         , SCP_MST_BOD_N_V B
+783|         , SCM_MST_SITE C
+784|         , SCM_MST_SITE_ITEM_DEPT_V IB
+785|         , SCM_MST_SSO_DEPT_INFO D
+786|         , (SELECT DISTINCT DIVISION_ID
+787|                 , ITEM_ID
+788|                 , SCP_OPERATION_GROUP
+789|              FROM SCM_MST_ITEM_SN
+790|             WHERE DIVISION_ID         = V_DIVISION_ID
+791|               AND SCP_OPERATION_GROUP = V_BIZ_TYPE                             /* CELL/PACK 구분 */
+792|               AND ACTIVE_FLAG         = 'Y'
+793|           ) IA
+794|     WHERE A.DIVISION_ID   = B.DIVISION_ID
+795|       AND A.BOD_ID        = B.BOD_ID
+796|       AND A.DIVISION_ID   = C.DIVISION_ID
+797|       AND A.TO_SITE       = C.SCM_SITE_ID
+798|       AND (C.SITE_TYPE = 'SALES' OR (C.SITE_TYPE = 'PLANT' AND C.OSP_YN = 'Y'))
+799|       AND C.VALID_YN      = 'Y'
+800|--       AND C.DEPT_ID       = D.DEPT_ID(+)
+801|       AND A.DIVISION_ID   = IB.DIVISION_ID(+)
+802|       AND A.TO_SITE       = IB.SCM_SITE_ID(+)
+803|       AND A.ITEM_ID       = IB.ITEM_ID(+)
+804|       AND IB.DEPT_ID      = D.DEPT_ID(+)
+805|       AND A.DIVISION_ID   = IA.DIVISION_ID
+806|       AND A.ITEM_ID       = IA.ITEM_ID
+807|       AND A.TO_SITE NOT IN (SELECT SEGMENT1
+808|                               FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+809|                              WHERE LOOKUP_TYPE = 'AS_SITE_PLANT'
+810|                                AND VALID_YN    = 'Y'
+811|                                AND SEGMENT3    = V_DIVISION_ID)
+812|       AND A.CHANGE_TYPE   = 'C'
+813|       AND A.QTY           > 0
+814|       AND A.DIVISION_ID   = V_DIVISION_ID
+815|       AND A.YYYYMMDD     >= V_FROM_YYYYMMDD
+816|       AND A.YYYYMMDD     <= V_TO_YYYYMMDD
+817|       AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.FROM_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+818|       AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+819|     UNION ALL
+820|    SELECT A.DIVISION_ID
+821|         , A.ITEM_ID
+822|         , A.FROM_SITE
+823|         , A.TO_SITE
+824|         , A.DEPT
+825|         , A.END_CUSTOMER
+826|         , A.PROJECT_CODE
+827|         , A.INCOTERMS
+828|         , A.FCST_TYPE
+829|         , A.TR_MODE
+830|         , A.BOD_ID
+831|         , 'SHIP_PLAN'                                                      AS MEASURE
+832|         , A.YYYYMMDD
+833|         , A.QTY
+834|         , 2                                                                AS SEQ
+835|      FROM GT_SSP0046_SHIP_REQ A
+836|         , SCM_MST_SITE B
+837|     WHERE A.DIVISION_ID   = B.DIVISION_ID(+)
+838|       AND A.FROM_SITE     = B.SCM_SITE_ID(+)
+839|       AND B.VALID_YN(+)   = 'Y'
+840|       /* 확정구간의 다음날짜가 나오므로 >= 로 처리함                                                 */
+841|       /* [SSP0046] 기준 = 어제 + FN_GET_ANL_SHIP_FROZEN_DAY_CNT('SSP', 사업부, FROM_SITE, 오늘)      */
+842|       AND A.YYYYMMDD     >= TO_CHAR(TO_DATE(V_CUTOFF_DATE_PREV, 'YYYYMMDD')
+843|                                     + FN_GET_ANL_SHIP_FROZEN_DAY_CNT(V_APP_TYPE, V_DIVISION_ID, A.FROM_SITE, V_CUTOFF_NEXT_DATE), 'YYYYMMDD');
+844|
+845|    -----------------------------------------------
+846|    -- 6. TOTOAL(PLAN)
+847|    -----------------------------------------------
+848|    INSERT INTO GT_SSP0046_PLAN
+849|                (
+850|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+851|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+852|                )
+853|    SELECT DIVISION_ID
+854|         , ITEM_ID
+855|         , FROM_SITE                                                        AS FROM_SITE
+856|--         , '-'                                                               AS TO_SITE
+857|         , '/'                                                               AS TO_SITE
+858|--         , '-'                                                               AS DEPT
+859|         , '/'                                                               AS DEPT
+860|         , '/'                                                               AS END_CUSTOMER
+861|         , '/'                                                               AS PROJECT_CODE
+862|         , '/'                                                               AS INCOTERMS
+863|         , '/'                                                               AS FCST_TYPE
+864|--         , '-'                                                               AS TR_MODE
+865|         , '/'                                                               AS TR_MODE
+866|--         , '-'                                                               AS BOD_ID
+867|         , '/'                                                               AS BOD_ID
+868|         , 'TOTAL_PLAN'                                                     AS MEASURE
+869|         , YYYYMMDD
+870|         , SUM(QTY)                                                         AS QTY
+871|         , 6                                                                AS SEQ
+872|      FROM (SELECT A.DIVISION_ID
+873|                 , A.ITEM_ID
+874|                 , A.FROM_SITE                                              AS FROM_SITE
+875|                 , A.YYYYMMDD
+876|                 , SUM(CASE WHEN A.MEASURE IN ('SHIP_PLAN', 'SITE_MOVE', 'INTN_MOVEMENT') THEN A.QTY ELSE 0 END) AS QTY
+877|              FROM GT_SSP0046_PLAN A
+878|             GROUP BY A.DIVISION_ID
+879|                    , A.ITEM_ID
+880|                    , A.YYYYMMDD
+881|                    , A.FROM_SITE
+882|           ) XA
+883|     GROUP BY DIVISION_ID
+884|            , ITEM_ID
+885|            , YYYYMMDD
+886|            , FROM_SITE;
+887|
+888|    -----------------------------------------------
+889|    -- 7. TOTOAL(REQ)
+890|    -----------------------------------------------
+891|    INSERT INTO GT_SSP0046_PLAN
+892|                (
+893|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+894|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+895|                )
+896|    SELECT IA.DIVISION_ID
+897|         , IA.ITEM_ID
+898|         , IA.FROM_SITE                                                     AS FROM_SITE
+899|--         , '-'                                                               AS TO_SITE
+900|         , '/'                                                               AS TO_SITE
+901|--         , '-'                                                               AS DEPT
+902|         , '/'                                                               AS DEPT
+903|         , '/'                                                               AS END_CUSTOMER
+904|         , '/'                                                               AS PROJECT_CODE
+905|         , '/'                                                               AS INCOTERMS
+906|         , '/'                                                               AS FCST_TYPE
+907|--         , '-'                                                               AS TR_MODE
+908|         , '/'                                                               AS TR_MODE
+909|--         , '-'                                                               AS BOD_ID
+910|         , '/'                                                               AS BOD_ID
+911|         , 'TOTAL_REQ'                                                      AS MEASURE
+912|         , IA.YYYYMMDD
+913|         , SUM(IA.QTY)                                                      AS QTY
+914|         , 7                                                                AS SEQ
+915|      FROM (SELECT A.DIVISION_ID
+916|                 , A.ITEM_ID
+917|                 , A.FROM_SITE                                              AS FROM_SITE
+918|                 , A.MEASURE
+919|                 , A.YYYYMMDD
+920|                 , SUM(CASE WHEN A.MEASURE IN ('SHIP_REQ', 'SITE_MOVE', 'INTN_MOVEMENT') THEN A.QTY ELSE 0 END) AS QTY
+921|              FROM GT_SSP0046_SHIP_REQ A
+922|             GROUP BY A.DIVISION_ID
+923|                    , A.ITEM_ID
+924|                    , A.YYYYMMDD
+925|                    , A.MEASURE
+926|                    , A.FROM_SITE
+927|             UNION ALL
+928|            SELECT A.DIVISION_ID
+929|                 , A.ITEM_ID
+930|                 , A.FROM_SITE                                              AS FROM_SITE
+931|                 , A.MEASURE
+932|                 , A.YYYYMMDD
+933|                 , SUM(CASE WHEN A.MEASURE IN ('SHIP_REQ', 'SITE_MOVE', 'INTN_MOVEMENT') THEN A.QTY ELSE 0 END) AS QTY
+934|              FROM GT_SSP0046_PLAN A
+935|             GROUP BY A.DIVISION_ID
+936|                    , A.ITEM_ID
+937|                    , A.YYYYMMDD
+938|                    , A.MEASURE
+939|                    , A.FROM_SITE
+940|           ) IA
+941|     GROUP BY IA.DIVISION_ID
+942|            , IA.ITEM_ID
+943|            , IA.YYYYMMDD
+944|            , IA.FROM_SITE;
+945|
+946|    IF V_BIZ_TYPE = 'P'
+947|    THEN
+948|        IF V_DIVISION_ID = '81'
+949|        THEN
+950|            -----------------------------------------------
+951|            -- 6. PACK_FP
+952|            -----------------------------------------------
+953|            INSERT INTO GT_SSP0046_PLAN
+954|                        (
+955|                          DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+956|                        , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+957|                        )
+958|            SELECT A.DIVISION_ID
+959|                 , A.ITEM_ID
+960|                 , A.SCM_SITE_ID                                            AS FROM_SITE
+961|--                 , '-'                                                       AS TO_SITE
+962|                 , '/'                                                       AS TO_SITE
+963|--                 , '-'                                                       AS DEPT
+964|                 , '/'                                                       AS DEPT
+965|                 , '/'                                                       AS END_CUSTOMER
+966|                 , '/'                                                       AS PROJECT_CODE
+967|                 , '/'                                                       AS INCOTERMS
+968|                 , '/'                                                       AS FCST_TYPE
+969|--                 , '-'                                                       AS TR_MODE
+970|                 , '/'                                                       AS TR_MODE
+971|--                 , '-'                                                       AS BOD_ID
+972|                 , '/'                                                       AS BOD_ID
+973|                 , 'PACK_FP'                                                AS MEASURE
+974|                 , A.PLAN_DATE                                              AS YYYYMMDD
+975|                 , A.PLAN_QTY                                               AS QTY
+976|                 , 8                                                        AS SEQ
+977|              FROM SSP_DNM_FP_PLAN_FROZEN A
+978|                 , SCM_MST_SITE B
+979|             WHERE A.DIVISION_ID      = B.DIVISION_ID
+980|               AND A.SCM_SITE_ID      = B.SCM_SITE_ID
+981|               AND B.SITE_TYPE        = 'PLANT'
+982|               AND B.OSP_YN           = 'N'
+983|               AND B.VALID_YN         = 'Y'
+984|               AND A.OPERATION_ID    IN (SELECT B.SEGMENT4
+985|                                           FROM SCM_ADM_LOOKUP_MASTER_DETAIL A
+986|                                              , SCM_ADM_LOOKUP_MASTER_DETAIL B
+987|                                          WHERE A.SEGMENT1    = B.SEGMENT1
+988|                                            AND A.LOOKUP_TYPE = 'LOCATION_GROUP'
+989|                                            AND A.SEGMENT3    = 'P'                 /* PACK 공정 */
+990|                                            AND A.SEGMENT4    = 'Y'                 /* CAPA 공정 여부 */
+991|                                            AND A.SEGMENT5    = 'Y'                 /* LINE 별 CAPA 적용 공정 */
+992|                                            AND A.VALID_YN    = 'Y'
+993|                                            AND B.LOOKUP_TYPE = 'LOCATION_GROUP_ROUTE'
+994|                                            AND B.VALID_YN    = 'Y'
+995|                                            AND B.SEGMENT3    = 'Y')                /* CAPA 세부 공정 여부 */
+996|               AND A.DIVISION_ID      = V_DIVISION_ID
+997|               AND A.PLAN_DATE       >= V_FROM_YYYYMMDD
+998|               AND A.PLAN_DATE       <= V_TO_YYYYMMDD
+999|               AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+1000|               AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1001|             UNION ALL
+1002|            /* A/S PLANT ETA 기준 */
+1003|            SELECT A.DIVISION_ID                                            AS DIVISION_ID
+1004|                 , A.ITEM_ID                                                AS ITEM_ID
+1005|                 , A.TO_SITE                                                AS FROM_SITE
+1006|--                 , '-'                                                       AS TO_SITE
+1007|                 , '/'                                                       AS TO_SITE
+1008|--                 , '-'                                                       AS DEPT
+1009|                 , '/'                                                       AS DEPT
+1010|                 , '/'                                                       AS END_CUSTOMER
+1011|                 , '/'                                                       AS PROJECT_CODE
+1012|                 , '/'                                                       AS INCOTERMS
+1013|                 , '/'                                                       AS FCST_TYPE
+1014|--                 , '-'                                                       AS TR_MODE
+1015|                 , '/'                                                       AS TR_MODE
+1016|--                 , '-'                                                       AS BOD_ID
+1017|                 , '/'                                                       AS BOD_ID
+1018|                 , 'PACK_FP'                                                AS MEASURE
+1019|                 , A.ETA_DATE                                               AS YYYYMMDD
+1020|                 , A.QTY                                                    AS QTY
+1021|                 , 8                                                        AS SEQ
+1022|              FROM SSP_ANL_SHIP_CONFIRM A
+1023|                 , SCM_MST_SITE B
+1024|             WHERE A.DIVISION_ID      = B.DIVISION_ID
+1025|               AND A.TO_SITE          = B.SCM_SITE_ID
+1026|               AND B.OPERATION_GROUP  = 'W'
+1027|               AND B.SITE_TYPE        = 'PLANT'
+1028|               AND B.VALID_YN         = 'Y'
+1029|               AND A.QTY              > 0
+1030|               AND A.DIVISION_ID      = V_DIVISION_ID
+1031|               AND A.ETA_DATE        >= V_FROM_YYYYMMDD
+1032|               AND A.ETA_DATE        <= V_TO_YYYYMMDD
+1033|               AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.TO_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+1034|               AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)));   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1035|
+1036|        ELSIF V_DIVISION_ID = '82'
+1037|        THEN
+1038|            /* 해당 쿼리는 최근 2주간 실행된 SCP Plan중 가장 최신의 Plan 수량을 가져오는 쿼리로 보입니다. (Pack 대상) */
+1039|            INSERT INTO GT_SSP0046_PLAN
+1040|                        (
+1041|                          DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1042|                        , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+1043|                        )
+1044|            SELECT A.DIVISION_ID
+1045|                 , A.ITEM_ID
+1046|                 , A.SCM_SITE_ID                                            AS FROM_SITE
+1047|--                 , '-'                                                       AS TO_SITE
+1048|                 , '/'                                                       AS TO_SITE
+1049|--                 , '-'                                                       AS DEPT
+1050|                 , '/'                                                       AS DEPT
+1051|                 , '/'                                                       AS END_CUSTOMER
+1052|                 , '/'                                                       AS PROJECT_CODE
+1053|                 , '/'                                                       AS INCOTERMS
+1054|                 , '/'                                                       AS FCST_TYPE
+1055|--                 , '-'                                                       AS TR_MODE
+1056|                 , '/'                                                       AS TR_MODE
+1057|--                 , '-'                                                       AS BOD_ID
+1058|                 , '/'                                                       AS BOD_ID
+1059|                 , 'PACK_FP'                                                AS MEASURE      /* SCP PROD Plan */
+1060|                 , A.YYYYMMDD
+1061|                 , A.QTY
+1062|                 , 8                                                        AS SEQ
+1063|              FROM SCP_ANL_PRODUCTION_PLAN A
+1064|                 , SCM_MST_SITE B
+1065|                 , (SELECT DIVISION_ID
+1066|                         , PLAN_START_YYYYMMDD
+1067|                         , PLAN_TYPE
+1068|                         , PLAN_SEQ
+1069|                         , PLAN_ID
+1070|                         , MODELING_ID
+1071|                         , ROW_NUMBER() OVER (ORDER BY PLAN_START_YYYYMMDD DESC, PLAN_SEQ DESC) AS ROW_NUM
+1072|                      FROM (SELECT DIVISION_ID
+1073|                                 , PLAN_START_YYYYMMDD
+1074|                                 , PLAN_TYPE
+1075|                                 , PLAN_SEQ
+1076|                                 , PLAN_ID
+1077|                                 , MODELING_ID
+1078|                              FROM SCP_PLAN_VERSION_V
+1079|                             WHERE DIVISION_ID          = V_DIVISION_ID
+1080|                               AND PLAN_CYCLE           = 'WEEKLY'
+1081|                               AND PLAN_TYPE            = 'FN'
+1082|                               AND PLAN_START_YYYYMMDD >= TO_CHAR(FN_NEXT_DAY(SYSDATE, 'MON') - 14, 'YYYYMMDD')
+1083|                           ) IA
+1084|                   ) SA
+1085|             WHERE A.DIVISION_ID         = SA.DIVISION_ID
+1086|               AND A.PLAN_START_YYYYMMDD = SA.PLAN_START_YYYYMMDD
+1087|               AND A.PLAN_TYPE           = SA.PLAN_TYPE
+1088|               AND A.SEQ                 = SA.PLAN_SEQ
+1089|               AND SA.ROW_NUM            = 1
+1090|               AND A.DIVISION_ID         = B.DIVISION_ID
+1091|               AND A.SCM_SITE_ID         = B.SCM_SITE_ID
+1092|               AND B.SITE_TYPE           = 'PLANT'
+1093|               AND B.OPERATION_GROUP     = 'P'
+1094|               AND B.VALID_YN            = 'Y'
+1095|               AND A.MEASURE             = 'PROD_PLAN_AMEND'
+1096|               AND A.QTY                 > 0
+1097|               AND A.DIVISION_ID         = V_DIVISION_ID
+1098|               AND A.YYYYMMDD           >= V_FROM_YYYYMMDD
+1099|               AND A.YYYYMMDD           <= V_TO_YYYYMMDD
+1100|               AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+1101|               AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1102|             UNION ALL
+1103|            /* A/S PLANT ETA 기준 */
+1104|            SELECT A.DIVISION_ID                                            AS DIVISION_ID
+1105|                 , A.ITEM_ID                                                AS ITEM_ID
+1106|                 , A.TO_SITE                                                AS FROM_SITE
+1107|--                 , '-'                                                       AS TO_SITE
+1108|                 , '/'                                                       AS TO_SITE
+1109|--                 , '-'                                                       AS DEPT
+1110|                 , '/'                                                       AS DEPT
+1111|                 , '/'                                                       AS END_CUSTOMER
+1112|                 , '/'                                                       AS PROJECT_CODE
+1113|                 , '/'                                                       AS INCOTERMS
+1114|                 , '/'                                                       AS FCST_TYPE
+1115|--                 , '-'                                                       AS TR_MODE
+1116|                 , '/'                                                       AS TR_MODE
+1117|--                 , '-'                                                       AS BOD_ID
+1118|                 , '/'                                                       AS BOD_ID
+1119|                 , 'PACK_FP'                                                AS MEASURE
+1120|                 , A.ETA_DATE                                               AS YYYYMMDD
+1121|                 , A.QTY                                                    AS QTY
+1122|                 , 8                                                        AS SEQ
+1123|              FROM SSP_ANL_SHIP_CONFIRM A
+1124|                 , SCM_MST_SITE B
+1125|             WHERE A.DIVISION_ID      = B.DIVISION_ID
+1126|               AND A.TO_SITE          = B.SCM_SITE_ID
+1127|               AND B.OPERATION_GROUP  = 'W'
+1128|               AND B.SITE_TYPE        = 'PLANT'
+1129|               AND B.VALID_YN         = 'Y'
+1130|               AND A.QTY              > 0
+1131|               AND A.DIVISION_ID      = V_DIVISION_ID
+1132|               AND A.ETA_DATE        >= V_FROM_YYYYMMDD
+1133|               AND A.ETA_DATE        <= V_TO_YYYYMMDD
+1134|               AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.TO_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+1135|               AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)));   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1136|
+1137|        END IF;
+1138|    END IF;
+1139|
+1140|    IF V_BIZ_TYPE = 'A'
+1141|    THEN
+1142|        -----------------------------------------------
+1143|        -- 7. Inspection plan : FP 특성계획
+1144|        -----------------------------------------------
+1145|        INSERT INTO GT_SSP0046_PLAN
+1146|                    (
+1147|                      DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1148|                    , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+1149|                    )
+1150|        SELECT A.DIVISION_ID
+1151|             , A.ITEM_ID
+1152|             , A.SCM_SITE_ID                                                AS FROM_SITE
+1153|--             , '-'                                                           AS TO_SITE
+1154|             , '/'                                                           AS TO_SITE
+1155|--             , '-'                                                           AS DEPT
+1156|             , '/'                                                           AS DEPT
+1157|             , '/'                                                           AS END_CUSTOMER
+1158|             , '/'                                                           AS PROJECT_CODE
+1159|             , '/'                                                           AS INCOTERMS
+1160|             , '/'                                                           AS FCST_TYPE
+1161|--             , '-'                                                           AS TR_MODE
+1162|             , '/'                                                           AS TR_MODE
+1163|--             , '-'                                                           AS BOD_ID
+1164|             , '/'                                                           AS BOD_ID
+1165|             , 'INSP_PLAN'                                                  AS MEASURE
+1166|             , A.PLAN_DATE                                                  AS YYYYMMDD
+1167|             , A.PLAN_QTY                                                   AS QTY
+1168|             , 8                                                            AS SEQ
+1169|          FROM SSP_DNM_FP_PLAN_FROZEN A
+1170|             , SCM_MST_SITE B
+1171|         WHERE A.DIVISION_ID      = B.DIVISION_ID
+1172|           AND A.SCM_SITE_ID      = B.SCM_SITE_ID
+1173|           AND B.SITE_TYPE        = 'PLANT'
+1174|           AND B.OSP_YN           = 'N'
+1175|           AND B.VALID_YN         = 'Y'
+1176|           /* (참고) division_id <> '40' 일때는 'F6000' 데이터만 존재 */
+1177|           AND A.OPERATION_ID    IN (SELECT SEGMENT1
+1178|                                       FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+1179|                                      WHERE LOOKUP_TYPE = 'OPERATION_CHAR'
+1180|                                        AND VALID_YN    = 'Y')
+1181|           AND (EXISTS (SELECT 1
+1182|                          FROM GT_SSP0046_SHIP_REQ SA
+1183|                         WHERE SA.DIVISION_ID = A.DIVISION_ID
+1184|                           AND SA.ITEM_ID     = A.ITEM_ID)
+1185|             OR EXISTS (SELECT 1
+1186|                          FROM GT_SSP0046_PLAN SA
+1187|                         WHERE SA.DIVISION_ID = A.DIVISION_ID
+1188|                           AND SA.ITEM_ID     = A.ITEM_ID))
+1189|           AND A.DIVISION_ID      = V_DIVISION_ID
+1190|           AND A.PLAN_DATE       >= V_FROM_YYYYMMDD
+1191|           AND A.PLAN_DATE       <= V_TO_YYYYMMDD
+1192|           AND (TRIM(V_PLANT_SITE_ID) IS NULL OR A.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))));
+1193|
+1194|    END IF;
+1195|
+1196|    /* ROW DATA 생성 */
+1197|    INSERT INTO GT_SSP0046_SHIP_ROW
+1198|                (
+1199|                  DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1200|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+1201|                )
+1202|    SELECT IA.DIVISION_ID
+1203|         , IA.ITEM_ID
+1204|         , MAX(NVL(XA.NICK_NAME, ''))                                       AS NICK_NAME
+1205|         , IA.FROM_SITE
+1206|         , IA.TO_SITE
+1207|         , IA.DEPT
+1208|         , IA.END_CUSTOMER
+1209|         , IA.PROJECT_CODE
+1210|         , IA.INCOTERMS
+1211|         , IA.FCST_TYPE
+1212|         , IA.TR_MODE
+1213|         , NULL                                                             AS BOD_ID
+1214|         , IA.MEASURE
+1215|         , IA.YYYYMMDD
+1216|         , SUM(IA.QTY)                                                      AS QTY
+1217|         , IA.SEQ
+1218|      FROM (/* 1.RTF, 2.SHIP_PLAN, 4.TOTOAL(PLAN), 5.TOTOAL(REQ), 6.PACK FP */
+1219|            SELECT DIVISION_ID
+1220|                 , ITEM_ID
+1221|                 , FROM_SITE
+1222|                 , TO_SITE
+1223|                 , DEPT
+1224|                 , END_CUSTOMER
+1225|                 , PROJECT_CODE
+1226|                 , INCOTERMS
+1227|                 , FCST_TYPE
+1228|                 , TR_MODE
+1229|                 , BOD_ID
+1230|                 , MEASURE
+1231|                 , YYYYMMDD
+1232|                 , QTY
+1233|                 , SEQ
+1234|              FROM GT_SSP0046_PLAN
+1235|             UNION ALL
+1236|            /* 3.SHIP REQ 추가 */
+1237|            SELECT DIVISION_ID
+1238|                 , ITEM_ID
+1239|                 , FROM_SITE
+1240|                 , TO_SITE
+1241|                 , DEPT
+1242|                 , END_CUSTOMER
+1243|                 , PROJECT_CODE
+1244|                 , INCOTERMS
+1245|                 , FCST_TYPE
+1246|                 , TR_MODE
+1247|                 , BOD_ID
+1248|                 , MEASURE
+1249|                 , YYYYMMDD
+1250|                 , QTY
+1251|                 , 3                                                        AS SEQ
+1252|              FROM GT_SSP0046_SHIP_REQ
+1253|           ) IA
+1254|         , (SELECT DIVISION_ID
+1255|                 , ITEM_ID
+1256|                 , MAX(NVL(NICK_NAME, ''))                                  AS NICK_NAME
+1257|              FROM SCM_MST_ITEM_SN
+1258|             WHERE NICK_NAME  IS NOT NULL
+1259|               AND DIVISION_ID = V_DIVISION_ID
+1260|               AND ACTIVE_FLAG = 'Y'
+1261|             GROUP BY DIVISION_ID
+1262|                    , ITEM_ID
+1263|           ) XA
+1264|     WHERE IA.ITEM_ID     = XA.ITEM_ID(+)
+1265|       AND IA.DIVISION_ID = XA.DIVISION_ID(+)
+1266|     GROUP BY IA.DIVISION_ID
+1267|            , IA.ITEM_ID
+1268|            , IA.FROM_SITE
+1269|            , IA.TO_SITE
+1270|            , IA.DEPT
+1271|            , IA.END_CUSTOMER
+1272|            , IA.PROJECT_CODE
+1273|            , IA.INCOTERMS
+1274|            , IA.FCST_TYPE
+1275|            , IA.TR_MODE
+1276|            , IA.MEASURE
+1277|            , IA.YYYYMMDD
+1278|            , IA.SEQ;
+1279|
+1280|    -----------------------------------------------
+1281|    -- 8. W/H BOH(Plan) : Cell Plant의 Cell 재고
+1282|    --                    일자별 BOH 계산  : BOH(D+1) = BOH(D) - Ship Req(D) - Customer Req(D) - Internal movement(D) + Inspection Plan(D)
+1283|    -----------------------------------------------
+1284|    SELECT TO_CHAR(MAX(CUTOFF_DATE), 'YYYYMMDD')
+1285|      INTO V_CUTOFF_DATE
+1286|      FROM SSP_DNM_STOCK_C
+1287|     WHERE DIVISION_ID  = V_DIVISION_ID
+1288|       AND STOCK_TYPE  IN ('INVENTORY', 'WIP')
+1289|       AND CUTOFF_DATE  > TO_DATE(V_STOCK_YYYYMMDD, 'YYYYMMDD')                 /* 현재일 - 3 */
+1290|       AND CUTOFF_DATE <= TO_DATE(V_FROM_YYYYMMDD, 'YYYYMMDD');                 /* 변수 : 현재일 */
+1291|
+1292|    INSERT INTO GT_SSP0046_STOCK
+1293|                (
+1294|                  DIVISION_ID, SCM_SITE_ID, STORAGE_ID, ITEM_ID, SSP_QTY, YYYYMMDD
+1295|                )
+1296|    SELECT DIVISION_ID
+1297|         , SCM_SITE_ID
+1298|         , STORAGE_ID
+1299|         , ITEM_ID
+1300|         , SSP_QTY
+1301|         , TO_CHAR(CUTOFF_DATE, 'YYYYMMDD')                                 AS YYYYMMDD
+1302|      FROM SSP_DNM_STOCK_C
+1303|     WHERE DIVISION_ID  = V_DIVISION_ID
+1304|       /* [SSP0046] STOCK_TYPE 조건 없음 (AS-IS SSP0046) */
+1305|       AND CUTOFF_DATE  = TO_DATE(V_CUTOFF_DATE, 'YYYYMMDD');
+1306|
+1307|    /* 사업부별 기초재고 */
+1308|    INSERT INTO GT_SSP0046_BOH
+1309|                (
+1310|                  DIVISION_ID, ITEM_ID, FROM_SITE, YYYYMMDD, QTY
+1311|                )
+1312|    SELECT IA.DIVISION_ID
+1313|         , IA.ITEM_ID
+1314|         , IA.FROM_SITE
+1315|         , IA.YYYYMMDD
+1316|         , SUM(IA.QTY)                                                      AS QTY
+1317|      FROM (SELECT A.DIVISION_ID
+1318|                 , A.ITEM_ID
+1319|                 , A.SCM_SITE_ID                                            AS FROM_SITE
+1320|                 , V_FROM_YYYYMMDD                                          AS YYYYMMDD
+1321|                 , A.SSP_QTY                                                AS QTY      /* SSP용 */
+1322|              FROM GT_SSP0046_STOCK A
+1323|                 , SCM_MST_SITE B
+1324|                 , SCP_MST_FINAL_ITEM C
+1325|                 , (SELECT DISTINCT A.STORAGE_ID
+1326|                         , A.LOCATION_CODE
+1327|                         , A.SCM_SITE_ID
+1328|                         , A.DIVISION_ID
+1329|                      FROM SCM_MST_LOCATION A
+1330|                         , SCM_MST_SITE B
+1331|                         , GT_SSP0046_LOC C
+1332|                     WHERE A.SCM_SITE_ID     = B.SCM_SITE_ID
+1333|                       AND B.DIVISION_ID     = V_DIVISION_ID
+1334|                       AND B.VALID_YN        = 'Y'
+1335|                       AND B.OPERATION_GROUP = V_BIZ_TYPE                       /* Cell Plant Site */
+1336|                       AND A.DIVISION_ID     = C.DIVISION_ID
+1337|                       AND A.LOCATION_CODE   = C.LOC_CODE
+1338|                       AND C.SHT_NAME        = V_SHEET_NAME
+1339|                       AND A.DIVISION_ID     = V_DIVISION_ID
+1340|                       AND A.VALID_YN        = 'Y'
+1341|                       AND A.STORAGE_ID     IS NOT NULL
+1342|                       -- AND A.STORAGE_ID     <> ''   -- [E20261113-EMPTYCMP] 빈 문자열 비교 보완(Oracle 은 '' 가 NULL)
+1343|                    /* [SSP0046] SSP_AS_DIV_SLOC(AS 창고) UNION 없음 (AS-IS SSP0046) */
+1344|                   ) XA                                                         /* 셀 storage_id 별 사용대상 조회 */
+1345|             WHERE A.DIVISION_ID      = B.DIVISION_ID
+1346|               AND A.SCM_SITE_ID      = B.SCM_SITE_ID
+1347|               AND B.DIVISION_ID      = V_DIVISION_ID
+1348|               AND B.SITE_TYPE        = 'PLANT'
+1349|               AND B.OPERATION_GROUP  = V_BIZ_TYPE                /* [SSP0046] W 제외 */
+1350|               AND B.VALID_YN         = 'Y'
+1351|               AND A.DIVISION_ID      = XA.DIVISION_ID
+1352|               AND A.SCM_SITE_ID      = XA.SCM_SITE_ID
+1353|               AND A.STORAGE_ID       = XA.STORAGE_ID
+1354|               AND A.DIVISION_ID      = C.DIVISION_ID
+1355|               AND A.ITEM_ID          = C.ITEM_ID
+1356|               AND C.OPERATION_GROUP  = V_BIZ_TYPE                /* [SSP0046] W 제외 */
+1357|               AND V_DIVISION_ID      = '81'
+1358|               AND (TRIM(V_SCM_SITE_ID) IS NULL OR A.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_SCM_SITE_ID, ','))))
+1359|               AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1360|           ) IA
+1361|     WHERE V_DIVISION_ID = '81'
+1362|     GROUP BY IA.DIVISION_ID
+1363|            , IA.ITEM_ID
+1364|            , IA.FROM_SITE
+1365|            , IA.YYYYMMDD
+1366|     /* [CSR 요청번호:C20200121-000352] */
+1367|     UNION ALL
+1368|    SELECT IA.DIVISION_ID
+1369|         , IA.ITEM_ID
+1370|         , IA.FROM_SITE
+1371|         , IA.YYYYMMDD
+1372|         , SUM(IA.QTY)                                                      AS QTY
+1373|      FROM (SELECT A.DIVISION_ID
+1374|                 , A.ITEM_ID
+1375|                 , A.SCM_SITE_ID                                            AS FROM_SITE
+1376|                 , V_FROM_YYYYMMDD                                          AS YYYYMMDD
+1377|                 , A.SSP_QTY                                                AS QTY      /* SSP용 */
+1378|              /* [E20261125-BOHONCE] 재고 뷰를 1번만 읽고 사이트별 최근 재고 일자는 같은 읽기에서 구함 */
+1379|              /* (종전 : 같은 뷰를 2번 읽어 클라우드 1회 960초)                                         */
+1380|              FROM (SELECT V.DIVISION_ID
+1381|                         , V.SITE_ID
+1382|                         , V.SCM_SITE_ID
+1383|                         , V.ITEM_ID
+1384|                         , V.SSP_QTY
+1385|                         , V.CUTOFF_DATE
+1386|                         , MAX(V.CUTOFF_DATE) OVER (PARTITION BY V.DIVISION_ID, V.SITE_ID) AS MAX_CUTOFF_DATE
+1387|                      FROM SSP_DNM_ESS_PACKER_STOCK_V V
+1388|                     WHERE V.DIVISION_ID  = V_DIVISION_ID
+1389|                       AND V.CUTOFF_DATE  > TO_DATE(V_STOCK_YYYYMMDD, 'YYYYMMDD')     /* 현재일 - 3 */
+1390|                       AND V.CUTOFF_DATE <= TO_DATE(V_FROM_YYYYMMDD, 'YYYYMMDD')      /* 변수 : 현재일 */
+1391|                       AND V_DIVISION_ID  = '82'
+1392|                   ) A
+1393|                 , SCM_MST_SITE B
+1394|                 , SCP_MST_FINAL_ITEM C
+1395|             WHERE A.CUTOFF_DATE      = A.MAX_CUTOFF_DATE
+1396|               AND A.DIVISION_ID      = B.DIVISION_ID
+1397|               AND A.SCM_SITE_ID      = B.SCM_SITE_ID
+1398|               AND B.DIVISION_ID      = V_DIVISION_ID
+1399|               AND B.SITE_TYPE        = 'PLANT'
+1400|               AND B.OPERATION_GROUP  = V_BIZ_TYPE                /* [SSP0046] W 제외 */
+1401|               AND B.VALID_YN         = 'Y'
+1402|               AND A.DIVISION_ID      = C.DIVISION_ID
+1403|               AND A.ITEM_ID          = C.ITEM_ID
+1404|               AND C.OPERATION_GROUP  = V_BIZ_TYPE                /* [SSP0046] W 제외 */
+1405|               AND V_DIVISION_ID      = '82'
+1406|               AND (TRIM(V_SCM_SITE_ID) IS NULL OR A.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_SCM_SITE_ID, ','))))
+1407|               AND (TRIM(V_ITEM_ID) IS NULL OR A.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1408|           ) IA
+1409|     WHERE V_DIVISION_ID = '82'
+1410|     GROUP BY IA.DIVISION_ID
+1411|            , IA.ITEM_ID
+1412|            , IA.FROM_SITE
+1413|            , IA.YYYYMMDD;
+1414|
+1415|    INSERT INTO GT_SSP0046_SHIP_ROW
+1416|                (
+1417|                  DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1418|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY, SEQ
+1419|                )
+1420|    SELECT A.DIVISION_ID
+1421|         , A.ITEM_ID
+1422|         , A.NICK_NAME
+1423|         , A.FROM_SITE                                                      AS FROM_SITE
+1424|--         , '-'                                                               AS TO_SITE
+1425|         , '/'                                                               AS TO_SITE
+1426|--         , '-'                                                               AS DEPT
+1427|         , '/'                                                               AS DEPT
+1428|         , '/'                                                               AS END_CUSTOMER
+1429|         , '/'                                                               AS PROJECT_CODE
+1430|         , '/'                                                               AS INCOTERMS
+1431|         , '/'                                                               AS FCST_TYPE
+1432|--         , '-'                                                               AS TR_MODE
+1433|         , '/'                                                               AS TR_MODE
+1434|--         , '-'                                                               AS BOD_ID
+1435|         , '/'                                                               AS BOD_ID
+1436|         , 'WH_BOH_PLAN'                                                    AS MEASURE
+1437|         , A.YYYYMMDD
+1438|         , SUM(CASE WHEN C.MEASURE  = 'TOTAL_PLAN' AND C.YYYYMMDD > V_FROM_YYYYMMDD THEN -1 * NVL(C.QTY, 0)
+1439|                    WHEN C.MEASURE <> 'TOTAL_PLAN' AND C.YYYYMMDD < A.YYYYMMDD      THEN NVL(C.QTY, 0)
+1440|                    ELSE 0
+1441|               END) + NVL(B.QTY, 0)                                         AS QTY
+1442|         , 9                                                                AS SEQ
+1443|      FROM (SELECT DISTINCT XA.DIVISION_ID
+1444|                 , XA.ITEM_ID
+1445|                 , XA.NICK_NAME
+1446|                 , XA.FROM_SITE
+1447|                 , A.BASIS_YYYYMMDD                                         AS YYYYMMDD
+1448|              FROM SCM_SYS_CALENDAR_M A
+1449|                 , (SELECT DISTINCT DIVISION_ID
+1450|                         , ITEM_ID
+1451|                         , NICK_NAME
+1452|                         , FROM_SITE
+1453|                      FROM GT_SSP0046_SHIP_ROW
+1454|                   ) XA
+1455|             WHERE A.BASIS_YYYYMMDD >= V_FROM_YYYYMMDD
+1456|               AND A.BASIS_YYYYMMDD <= V_TO_YYYYMMDD
+1457|           ) A
+1458|         , GT_SSP0046_BOH B
+1459|         , GT_SSP0046_PLAN C
+1460|     WHERE A.DIVISION_ID   = B.DIVISION_ID(+)
+1461|       AND A.ITEM_ID       = B.ITEM_ID(+)
+1462|       AND A.FROM_SITE     = B.FROM_SITE(+)
+1463|       AND A.DIVISION_ID   = C.DIVISION_ID(+)
+1464|       AND A.FROM_SITE     = C.FROM_SITE(+)
+1465|       AND A.ITEM_ID       = C.ITEM_ID(+)
+1466|       AND A.YYYYMMDD     >= C.YYYYMMDD(+)
+1467|       AND C.MEASURE(+)   IN ('TOTAL_PLAN', 'PACK_FP', 'INSP_PLAN')
+1468|     GROUP BY A.DIVISION_ID
+1469|            , A.ITEM_ID
+1470|            , A.NICK_NAME
+1471|            , A.YYYYMMDD
+1472|            , B.QTY
+1473|            , A.FROM_SITE
+1474|     UNION ALL
+1475|    SELECT A.DIVISION_ID
+1476|         , A.ITEM_ID
+1477|         , A.NICK_NAME
+1478|         , A.FROM_SITE                                                      AS FROM_SITE
+1479|--         , '-'                                                               AS TO_SITE
+1480|         , '/'                                                               AS TO_SITE
+1481|--         , '-'                                                               AS DEPT
+1482|         , '/'                                                               AS DEPT
+1483|         , '/'                                                               AS END_CUSTOMER
+1484|         , '/'                                                               AS PROJECT_CODE
+1485|         , '/'                                                               AS INCOTERMS
+1486|         , '/'                                                               AS FCST_TYPE
+1487|--         , '-'                                                               AS TR_MODE
+1488|         , '/'                                                               AS TR_MODE
+1489|--         , '-'                                                               AS BOD_ID
+1490|         , '/'                                                               AS BOD_ID
+1491|         , 'WH_BOH_REQ'                                                     AS MEASURE
+1492|         , A.YYYYMMDD
+1493|         , SUM(CASE WHEN C.MEASURE  = 'TOTAL_REQ' AND C.YYYYMMDD > V_FROM_YYYYMMDD THEN -1 * NVL(C.QTY, 0)
+1494|                    WHEN C.MEASURE <> 'TOTAL_REQ' AND C.YYYYMMDD < A.YYYYMMDD      THEN NVL(C.QTY, 0)
+1495|                    ELSE 0
+1496|               END) + NVL(B.QTY, 0)                                         AS QTY
+1497|         , 9                                                                AS SEQ
+1498|      FROM (SELECT DISTINCT XA.DIVISION_ID
+1499|                 , XA.ITEM_ID
+1500|                 , XA.NICK_NAME
+1501|                 , XA.FROM_SITE
+1502|                 , A.BASIS_YYYYMMDD                                         AS YYYYMMDD
+1503|              FROM SCM_SYS_CALENDAR_M A
+1504|                 , (SELECT DISTINCT DIVISION_ID
+1505|                         , ITEM_ID
+1506|                         , NICK_NAME
+1507|                         , FROM_SITE
+1508|                      FROM GT_SSP0046_SHIP_ROW
+1509|                   ) XA
+1510|             WHERE A.BASIS_YYYYMMDD >= V_FROM_YYYYMMDD
+1511|               AND A.BASIS_YYYYMMDD <= V_TO_YYYYMMDD
+1512|           ) A
+1513|         , GT_SSP0046_BOH B
+1514|         , GT_SSP0046_PLAN C
+1515|     WHERE A.DIVISION_ID   = B.DIVISION_ID(+)
+1516|       AND A.ITEM_ID       = B.ITEM_ID(+)
+1517|       AND A.FROM_SITE     = B.FROM_SITE(+)
+1518|       AND A.DIVISION_ID   = C.DIVISION_ID(+)
+1519|       AND A.FROM_SITE     = C.FROM_SITE(+)
+1520|       AND A.ITEM_ID       = C.ITEM_ID(+)
+1521|       AND A.YYYYMMDD     >= C.YYYYMMDD(+)
+1522|       AND C.MEASURE(+)   IN ('TOTAL_REQ', 'PACK_FP', 'INSP_PLAN')
+1523|     GROUP BY A.DIVISION_ID
+1524|            , A.ITEM_ID
+1525|            , A.NICK_NAME
+1526|            , A.YYYYMMDD
+1527|            , B.QTY
+1528|            , A.FROM_SITE;
+1529|
+1530|    /* 'SCP_SHIP_PLAN', 'SHIP_REQ', 'SHIP_PLAN' 메저 없는것 제거 */
+1531|    DELETE FROM GT_SSP0046_SHIP_ROW A
+1532|     WHERE NOT EXISTS (SELECT 1
+1533|                         FROM GT_SSP0046_SHIP_ROW XA
+1534|                        WHERE XA.MEASURE IN ('SCP_SHIP_PLAN', 'SHIP_REQ', 'SHIP_PLAN')
+1535|                          AND A.DIVISION_ID = XA.DIVISION_ID
+1536|                          AND A.FROM_SITE   = XA.FROM_SITE
+1537|                          AND A.ITEM_ID     = XA.ITEM_ID);
+1538|
+1539|    -----------------------------------------------
+1540|    -- 10. Requestor
+1541|    -----------------------------------------------
+1542|    INSERT INTO GT_SSP0046_REQUESTOR
+1543|                (
+1544|                  DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, TR_MODE, INCOTERMS, FCST_TYPE, MEASURE, CREATED_BY
+1545|                )
+1546|    SELECT DIVISION_ID
+1547|         , ITEM_ID
+1548|         , FROM_SITE
+1549|         , TO_SITE
+1550|         , TR_MODE
+1551|         , INCOTERMS
+1552|         , FCST_TYPE
+1553|         , MEASURE
+1554|         , CREATED_BY
+1555|      FROM (SELECT DIVISION_ID
+1556|                 , ITEM_ID
+1557|                 , FROM_SITE
+1558|                 , TO_SITE
+1559|                 , TR_MODE
+1560|                 , INCOTERMS
+1561|                 , FCST_TYPE
+1562|                 , MEASURE
+1563|                 , CREATED_BY
+1564|                 , ROW_NUMBER() OVER (PARTITION BY DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, TR_MODE, INCOTERMS, FCST_TYPE, MEASURE
+1565|                                          ORDER BY RN)                      AS RN2
+1566|              FROM GT_SSP0046_SHIP_REQ
+1567|           ) XA
+1568|     WHERE XA.RN2 = 1;
+1569|
+1570|    /* PIVOT용 Data정리 */
+1571|    INSERT INTO GT_SSP0046_PIVOT
+1572|                (
+1573|                  DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1574|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, YYYYMM, ISO_WEEK, QTY, SEQ
+1575|                )
+1576|    SELECT A.DIVISION_ID
+1577|         , A.ITEM_ID
+1578|         , A.NICK_NAME
+1579|         , A.FROM_SITE
+1580|         , A.TO_SITE
+1581|         , A.DEPT
+1582|         , A.END_CUSTOMER
+1583|         , A.PROJECT_CODE
+1584|         , A.INCOTERMS
+1585|         , A.FCST_TYPE
+1586|         , A.TR_MODE
+1587|         , A.BOD_ID
+1588|         , A.MEASURE
+1589|         , 'D_' || A.YYYYMMDD                                               AS YYYYMMDD
+1590|         , B.BASIS_YYYYMM                                                   AS YYYYMM
+1591|         , SUBSTR(B.BASIS_YYYYMM, -4) || B.ISO_WEEK                         AS ISO_WEEK
+1592|         , A.QTY
+1593|         , A.SEQ
+1594|      FROM GT_SSP0046_SHIP_ROW A
+1595|         , SCM_SYS_CALENDAR_M B
+1596|     WHERE A.YYYYMMDD = B.BASIS_YYYYMMDD
+1597|    /* 20210304 KIMYONGHO 임시조치 */
+1598|    /* 조회 FILTER 조건 부정확으로 PIVOT 직전 FILTER 다시 설정 */
+1599|       AND A.ITEM_ID IN (SELECT DISTINCT XA.ITEM_ID
+1600|                           FROM GT_SSP0046_SHIP_ROW XA
+1601|                              , SCM_MST_SITE SA
+1602|                              , SCM_MST_SITE_ITEM_DEPT_V XB
+1603|                          WHERE XA.TO_SITE     = SA.SCM_SITE_ID
+1604|                            AND XA.DIVISION_ID = SA.DIVISION_ID
+1605|                            AND XA.DIVISION_ID = XB.DIVISION_ID(+)
+1606|                            AND XA.TO_SITE     = XB.SCM_SITE_ID(+)
+1607|                            AND XA.ITEM_ID     = XB.ITEM_ID(+)
+1608|                            AND XA.MEASURE    IN ('SCP_SHIP_PLAN', 'SHIP_PLAN', 'SHIP_REQ')
+1609|--                            AND (TRIM(V_TEAM_ID) IS NULL OR SA.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+1610|                            AND (TRIM(V_TEAM_ID) IS NULL OR XB.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_TEAM_ID, ','))))
+1611|                            AND (TRIM(V_CUSTOMER) IS NULL OR XA.END_CUSTOMER IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_CUSTOMER, ','))))
+1612|                            AND (TRIM(V_ITEM_ID) IS NULL OR XA.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)))   /* 2026.12.04 ZIONEX Model/Nickname 검색 : 원본 FN_STRING_SPLIT(V_ITEM_ID) 일치 */
+1613|                            AND (TRIM(V_SCM_SITE_ID) IS NULL OR XA.TO_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_SCM_SITE_ID, ','))))
+1614|                            AND (TRIM(V_PLANT_SITE_ID) IS NULL OR XA.FROM_SITE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PLANT_SITE_ID, ','))))
+1615|                            AND (TRIM(V_PROJECT_CODE) IS NULL OR XA.PROJECT_CODE IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(V_PROJECT_CODE, ','))))
+1616|                            AND XA.DIVISION_ID = V_DIVISION_ID);
+1617|
+1618|    ------ 빠져있는 메저 추가 ------
+1619|    /* SHIP_REQ, RTF, RTF_SCP 중 하나의 MEASURE 라도 있으면 아래와 같이 모든 메저를 채워준다.  */
+1620|    /* 개별은 TO_SITE 까지를 개별로 보고, 공통은 FROM_SITE 까지를 공통으로 본다.               */
+1621|    /* 공통/개별 : SHIP_REQ, RTF, RTF_SCP, SHIP_PLAN                                            */
+1622|    /* PACK/합계 : PACK_FP                                                                      */
+1623|    /* CELL/합계 : SITE_MOVE, INTN_MOVEMENT, INSP_PLAN                                          */
+1624|    /* 공통/합계 : TOTAL_PLAN, TOTAL_REQ, WH_BOH_PLAN, WH_BOH_REQ                               */
+1625|
+1626|    /* 개별 처리 -- 개별로 들어가야 할 MEASURE 중에 없는 것이 있으면 추가한다. */
+1627|    INSERT INTO GT_SSP0046_PIVOT
+1628|                (
+1629|                  DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1630|                , INCOTERMS, FCST_TYPE, TR_MODE, MEASURE, YYYYMMDD, YYYYMM, ISO_WEEK, QTY, SEQ
+1631|                )
+1632|    SELECT IA.DIVISION_ID
+1633|         , IA.ITEM_ID
+1634|         , '/'
+1635|         , IA.FROM_SITE
+1636|         , IA.TO_SITE
+1637|         , IA.DEPT
+1638|         , IA.END_CUSTOMER
+1639|         , IA.PROJECT_CODE
+1640|         , IA.INCOTERMS
+1641|         , IA.FCST_TYPE
+1642|         , IA.TR_MODE
+1643|         , B.MEASURE
+1644|         , IA.YYYYMMDD
+1645|         , IA.YYYYMM
+1646|         , IA.ISO_WEEK
+1647|         , 0
+1648|         , 0
+1649|      FROM (SELECT A.DIVISION_ID
+1650|                 , A.ITEM_ID
+1651|                 , A.FROM_SITE
+1652|                 , A.TO_SITE
+1653|                 , A.DEPT
+1654|                 , A.END_CUSTOMER
+1655|                 , A.PROJECT_CODE
+1656|                 , A.INCOTERMS
+1657|                 , A.FCST_TYPE
+1658|                 , A.TR_MODE
+1659|                 , A.YYYYMMDD
+1660|                 , A.YYYYMM
+1661|                 , A.ISO_WEEK
+1662|              FROM GT_SSP0046_PIVOT A
+1663|             WHERE NVL(A.FROM_SITE, '/') <> '/'
+1664|             GROUP BY A.DIVISION_ID
+1665|                    , A.ITEM_ID
+1666|                    , A.FROM_SITE
+1667|                    , A.TO_SITE
+1668|                    , A.DEPT
+1669|                    , A.END_CUSTOMER
+1670|                    , A.PROJECT_CODE
+1671|                    , A.INCOTERMS
+1672|                    , A.FCST_TYPE
+1673|                    , A.TR_MODE
+1674|                    , A.YYYYMMDD
+1675|                    , A.YYYYMM
+1676|                    , A.ISO_WEEK
+1677|           ) IA
+1678|         , GT_SSP0046_MEASURE B
+1679|     WHERE B.BIZ_TYPE      = V_BIZ_TYPE
+1680|       AND B.SUM_CHECK     = 'N'
+1681|       AND NVL(IA.TO_SITE, '/') <> '/'
+1682|       AND NOT EXISTS (SELECT 1
+1683|                         FROM GT_SSP0046_PIVOT SA
+1684|                        WHERE IA.DIVISION_ID          = SA.DIVISION_ID
+1685|                          AND IA.ITEM_ID              = SA.ITEM_ID
+1686|                          AND IA.FROM_SITE            = SA.FROM_SITE
+1687|                          AND IA.TO_SITE              = SA.TO_SITE
+1688|                          AND B.MEASURE               = SA.MEASURE
+1689|                          AND IA.YYYYMMDD             = SA.YYYYMMDD
+1690|                          AND IA.YYYYMM               = SA.YYYYMM
+1691|                          AND IA.ISO_WEEK             = SA.ISO_WEEK
+1692|--                          AND NVL(IA.DEPT, '-')          = NVL(SA.DEPT, '-')
+1693|                          AND NVL(IA.DEPT, '/')          = NVL(SA.DEPT, '/')
+1694|                          AND NVL(IA.END_CUSTOMER, '/')  = NVL(SA.END_CUSTOMER, '/')
+1695|                          AND NVL(IA.PROJECT_CODE, '/')  = NVL(SA.PROJECT_CODE, '/')
+1696|                          AND NVL(IA.INCOTERMS, '/')     = NVL(SA.INCOTERMS, '/')
+1697|                          AND NVL(IA.FCST_TYPE, '/')     = NVL(SA.FCST_TYPE, '/')
+1698|--                          AND NVL(IA.TR_MODE, '-')       = NVL(SA.TR_MODE, '-'));
+1699|                          AND NVL(IA.TR_MODE, '/')       = NVL(SA.TR_MODE, '/'));
+1700|
+1701|    /* [CSR 요청번호:C20200121-000352]                                       */
+1702|    /* 20200618  수정 KIMYONGHO                                              */
+1703|    /* 81 사업부 조회 시 SCP SHIP PLAN Measure 미표시 문제로 변경 (82 조건 제외) */
+1704|
+1705|    /* FROM Site 가 없는 건들은 지운다. */
+1706|    DELETE FROM GT_SSP0046_PIVOT
+1707|     WHERE NVL(FROM_SITE, '/') = '/';
+1708|
+1709|    INSERT INTO GT_SSP0046_PIVOT
+1710|                (
+1711|                  DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1712|                , INCOTERMS, FCST_TYPE, TR_MODE, MEASURE, YYYYMMDD, YYYYMM, ISO_WEEK, QTY, SEQ
+1713|                )
+1714|    SELECT IA.DIVISION_ID
+1715|         , IA.ITEM_ID
+1716|         , '/'
+1717|         , IA.FROM_SITE
+1718|         , IA.TO_SITE
+1719|         , IA.DEPT
+1720|         , IA.END_CUSTOMER
+1721|         , IA.PROJECT_CODE
+1722|         , IA.INCOTERMS
+1723|         , IA.FCST_TYPE
+1724|         , IA.TR_MODE
+1725|         , B.MEASURE
+1726|         , IA.YYYYMMDD
+1727|         , IA.YYYYMM
+1728|         , IA.ISO_WEEK
+1729|         , 0
+1730|         , 0
+1731|      FROM (SELECT A.DIVISION_ID
+1732|                 , A.ITEM_ID
+1733|                 , A.FROM_SITE
+1734|                 , A.TO_SITE
+1735|                 , A.DEPT
+1736|                 , A.END_CUSTOMER
+1737|                 , A.PROJECT_CODE
+1738|                 , A.INCOTERMS
+1739|                 , A.FCST_TYPE
+1740|                 , A.TR_MODE
+1741|                 , A.YYYYMMDD
+1742|                 , A.YYYYMM
+1743|                 , A.ISO_WEEK
+1744|              FROM GT_SSP0046_PIVOT A
+1745|             WHERE NVL(A.FROM_SITE, '/') <> '/'
+1746|             GROUP BY A.DIVISION_ID
+1747|                    , A.ITEM_ID
+1748|                    , A.FROM_SITE
+1749|                    , A.TO_SITE
+1750|                    , A.DEPT
+1751|                    , A.END_CUSTOMER
+1752|                    , A.PROJECT_CODE
+1753|                    , A.INCOTERMS
+1754|                    , A.FCST_TYPE
+1755|                    , A.TR_MODE
+1756|                    , A.YYYYMMDD
+1757|                    , A.YYYYMM
+1758|                    , A.ISO_WEEK
+1759|           ) IA
+1760|         , GT_SSP0046_MEASURE B
+1761|     WHERE B.BIZ_TYPE      = V_BIZ_TYPE
+1762|       AND B.SUM_CHECK     = 'A'
+1763|       AND NVL(IA.TO_SITE, '/') <> '/'
+1764|       AND NOT EXISTS (SELECT 1
+1765|                         FROM GT_SSP0046_PIVOT SA
+1766|                        WHERE IA.DIVISION_ID          = SA.DIVISION_ID
+1767|                          AND IA.ITEM_ID              = SA.ITEM_ID
+1768|                          AND IA.FROM_SITE            = SA.FROM_SITE
+1769|                          AND IA.TO_SITE              = SA.TO_SITE
+1770|                          AND B.MEASURE               = SA.MEASURE
+1771|                          AND IA.YYYYMMDD             = SA.YYYYMMDD
+1772|                          AND IA.YYYYMM               = SA.YYYYMM
+1773|                          AND IA.ISO_WEEK             = SA.ISO_WEEK
+1774|--                          AND NVL(IA.DEPT, '-')          = NVL(SA.DEPT, '-')
+1775|                          AND NVL(IA.DEPT, '/')          = NVL(SA.DEPT, '/')
+1776|                          AND NVL(IA.END_CUSTOMER, '/')  = NVL(SA.END_CUSTOMER, '/')
+1777|                          AND NVL(IA.INCOTERMS, '/')     = NVL(SA.INCOTERMS, '/')
+1778|--                          AND NVL(IA.TR_MODE, '-')       = NVL(SA.TR_MODE, '-'));
+1779|                          AND NVL(IA.TR_MODE, '/')       = NVL(SA.TR_MODE, '/'));
+1780|
+1781|    /* 공통 처리 -- 공통으로 들어가야 할 MEASURE 중에 없는 것이 있으면 추가한다. */
+1782|    INSERT INTO GT_SSP0046_PIVOT
+1783|                (
+1784|                  DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, DEPT, END_CUSTOMER, PROJECT_CODE
+1785|                , INCOTERMS, FCST_TYPE, TR_MODE, BOD_ID, MEASURE, YYYYMMDD, YYYYMM, ISO_WEEK, QTY, SEQ
+1786|                )
+1787|    SELECT IA.DIVISION_ID
+1788|         , IA.ITEM_ID
+1789|         , '/'
+1790|         , IA.FROM_SITE
+1791|--         , '-'
+1792|         , '/'
+1793|--         , '-'
+1794|         , '/'
+1795|         , '/'
+1796|         , '/'
+1797|         , '/'
+1798|         , '/'
+1799|--         , '-'
+1800|         , '/'
+1801|--         , '-'
+1802|         , '/'
+1803|         , A.MEASURE
+1804|         , IA.YYYYMMDD
+1805|         , IA.YYYYMM
+1806|         , IA.ISO_WEEK
+1807|         , 0
+1808|         , 0
+1809|      FROM GT_SSP0046_MEASURE A
+1810|         , (SELECT XA.DIVISION_ID
+1811|                 , XA.ITEM_ID
+1812|                 , XA.FROM_SITE
+1813|                 , XA.YYYYMMDD
+1814|                 , XA.YYYYMM
+1815|                 , XA.ISO_WEEK
+1816|              FROM GT_SSP0046_PIVOT XA
+1817|             GROUP BY XA.DIVISION_ID
+1818|                    , XA.ITEM_ID
+1819|                    , XA.FROM_SITE
+1820|                    , XA.YYYYMMDD
+1821|                    , XA.YYYYMM
+1822|                    , XA.ISO_WEEK
+1823|           ) IA
+1824|     WHERE A.BIZ_TYPE  = V_BIZ_TYPE
+1825|       AND A.SUM_CHECK = 'Y'
+1826|       AND NOT EXISTS (SELECT 1
+1827|                         FROM GT_SSP0046_PIVOT SA
+1828|                        WHERE IA.DIVISION_ID = SA.DIVISION_ID
+1829|                          AND IA.ITEM_ID     = SA.ITEM_ID
+1830|                          AND IA.YYYYMMDD    = SA.YYYYMMDD
+1831|                          AND IA.YYYYMM      = SA.YYYYMM
+1832|                          AND IA.ISO_WEEK    = SA.ISO_WEEK
+1833|                          AND A.MEASURE      = SA.MEASURE
+1834|                          AND IA.FROM_SITE   = SA.FROM_SITE);
+1835|
+1836|    /* [CSR 요청번호:C20200121-000352] 82번일 경우 RTF 관련 메저 삭제 */
+1837|    /* [c20200403-000258] 81 번도 삭제                                */
+1838|    DELETE FROM GT_SSP0046_PIVOT A
+1839|     WHERE A.MEASURE LIKE '%RTF%'
+1840|       AND EXISTS (SELECT 1
+1841|                     FROM GT_SSP0046_MEASURE B
+1842|                    WHERE A.MEASURE = B.MEASURE);
+1843|
+1844|    UPDATE GT_SSP0046_PIVOT A
+1845|       SET A.BOD_ID    = (SELECT BOD_ID
+1846|                            FROM (SELECT B.BOD_ID
+1847|                                    FROM SCP_MST_BOD_V B
+1848|                                   WHERE A.DIVISION_ID = B.DIVISION_ID
+1849|                                     AND A.FROM_SITE   = B.FROM_SITE
+1850|                                     AND A.TO_SITE     = B.TO_SITE
+1851|                                     AND A.INCOTERMS   = B.INCOTERMS
+1852|                                     AND A.TR_MODE     = B.TRANSPORT_MODE
+1853|                                   ORDER BY B.BOD_VALID_YN DESC                 /* 유효한 것 먼저 */
+1854|                                          , B.PRIORITY
+1855|                                          , B.BOD_ID
+1856|                                 )
+1857|                           WHERE ROWNUM = 1)
+1858|         , A.NICK_NAME = NVL((SELECT MAX(NVL(B.NICK_NAME, ''))
+1859|                                FROM SCM_MST_ITEM_SN B
+1860|                               WHERE B.NICK_NAME  IS NOT NULL
+1861|                                 AND B.DIVISION_ID = V_DIVISION_ID
+1862|                                 AND B.ACTIVE_FLAG = 'Y'
+1863|                                 AND A.ITEM_ID     = B.ITEM_ID
+1864|                                 AND A.DIVISION_ID = B.DIVISION_ID), '');
+1865|
+1866|    /********************************************************************************
+1867|    * PIVOT 처리
+1868|    * 화면 칸이 조회 기간에 따라 달라지므로 이 구간만 동적 SQL 을 쓴다
+1869|    ********************************************************************************/
+1870|    V_QRY_SUM := '';
+1871|
+1872|    FOR C1 IN (SELECT YYYYMMDD
+1873|                 FROM (SELECT 'W_' || A.BASIS_YYYYMM || A.ISO_WEEK                      AS YYYYMMDD
+1874|                            , A.BASIS_START_DATE || '21'                                AS SORT_ORDER_NO
+1875|                         FROM SCM_SYS_CALENDAR_M A
+1876|                        WHERE A.BASIS_YYYYMMDD BETWEEN V_FROM_YYYYMMDD AND V_TO_YYYYMMDD
+1877|                        GROUP BY A.BASIS_YYYYMM
+1878|                               , A.ISO_WEEK
+1879|                               , A.BASIS_START_DATE
+1880|                        UNION ALL
+1881|                       SELECT 'M_' || A.BASIS_YYYYMM                                    AS YYYYMMDD
+1882|                            , MIN(A.BASIS_START_DATE) || '01'                           AS SORT_ORDER_NO
+1883|                         FROM SCM_SYS_CALENDAR_M A
+1884|                        WHERE A.BASIS_YYYYMMDD BETWEEN V_FROM_YYYYMMDD AND V_TO_YYYYMMDD
+1885|                        GROUP BY A.BASIS_YYYYMM
+1886|                               , A.MONTH_NAME
+1887|                        UNION ALL
+1888|                       SELECT 'D_' || A.BASIS_YYYYMMDD                                  AS YYYYMMDD
+1889|                            , A.BASIS_YYYYMMDD || '31'                                  AS SORT_ORDER_NO
+1890|                         FROM SCM_SYS_CALENDAR_M A
+1891|                        WHERE A.BASIS_YYYYMMDD BETWEEN V_FROM_YYYYMMDD AND V_TO_YYYYMMDD
+1892|                        GROUP BY A.BASIS_YYYYMMDD
+1893|                      )
+1894|                ORDER BY SORT_ORDER_NO)
+1895|    LOOP
+1896|        IF SUBSTR(C1.YYYYMMDD, 1, 2) = 'M_'
+1897|        THEN
+1898|            V_QRY_SUM := V_QRY_SUM || ', CASE WHEN SUM(CASE WHEN A.YYYYMM = SUBSTR(''' || C1.YYYYMMDD || ''', -6) THEN A.QTY ELSE 0 END) = 0 AND A.MEASURE NOT LIKE ''WH%'' THEN NULL ELSE SUM(CASE WHEN A.YYYYMM = SUBSTR(''' || C1.YYYYMMDD || ''', -6) THEN A.QTY ELSE 0 END) END AS ' || C1.YYYYMMDD || CHR(10);
+1899|        ELSIF SUBSTR(C1.YYYYMMDD, 1, 2) = 'W_'
+1900|        THEN
+1901|            V_QRY_SUM := V_QRY_SUM || ', CASE WHEN SUM(CASE WHEN A.ISO_WEEK = SUBSTR(''' || C1.YYYYMMDD || ''', -6) THEN A.QTY ELSE 0 END) = 0 AND A.MEASURE NOT LIKE ''WH%'' THEN NULL ELSE SUM(CASE WHEN A.ISO_WEEK = SUBSTR(''' || C1.YYYYMMDD || ''', -6) THEN A.QTY ELSE 0 END) END AS ' || C1.YYYYMMDD || CHR(10);
+1902|        ELSE
+1903|            V_QRY_SUM := V_QRY_SUM || ', CASE WHEN SUM(CASE WHEN A.YYYYMMDD = ''' || C1.YYYYMMDD || ''' THEN A.QTY ELSE 0 END) = 0 AND A.MEASURE NOT LIKE ''WH%'' THEN NULL ELSE SUM(CASE WHEN A.YYYYMMDD = ''' || C1.YYYYMMDD || ''' THEN A.QTY ELSE 0 END) END AS ' || C1.YYYYMMDD || CHR(10);
+1904|        END IF;
+1905|    END LOOP;
+1906|
+1907|    V_EXEC := 'SELECT A.DIVISION_ID' || CHR(10)
+1908|           || '     , A.ITEM_ID' || CHR(10)
+1909|--           || '     , CASE WHEN NVL(MAX(A.NICK_NAME), ''-'') = ''-'' THEN ''-'' ELSE MAX(A.NICK_NAME) END AS NICK_NAME' || CHR(10)
+1910|           || '     , CASE WHEN NVL(MAX(A.NICK_NAME), ''/'') = ''/'' THEN ''/'' ELSE MAX(A.NICK_NAME) END AS NICK_NAME' || CHR(10)
+1911|           || '     , A.FROM_SITE AS FROM_SITE' || CHR(10)
+1912|           || '     , A.TO_SITE AS TO_SITE' || CHR(10)
+1913|           || '     , A.DEPT AS TEAM_NAME_KO' || CHR(10)
+1914|           || '     , A.END_CUSTOMER AS END_CUSTOMER' || CHR(10)
+1915|           || '     , A.PROJECT_CODE AS PROJECT_CODE' || CHR(10)
+1916|           || '     , A.INCOTERMS AS INCOTERMS' || CHR(10)
+1917|           || '     , A.FCST_TYPE AS FCST_TYPE' || CHR(10)
+1918|           || '     , A.TR_MODE AS TR_MODE' || CHR(10)
+1919|           || '     , MAX(A.BOD_ID) AS BOD_ID' || CHR(10)
+1920|--           || '     , CASE WHEN D.USERNAME IS NOT NULL THEN D.USERNAME || ''('' || B.CREATED_BY || '')'' ELSE B.CREATED_BY END AS LAST_UPDATED_BY' || CHR(10)
+1921|           || '     , CASE WHEN D.USER_NM IS NOT NULL THEN D.USER_NM || ''('' || B.CREATED_BY || '')'' ELSE B.CREATED_BY END AS LAST_UPDATED_BY' || CHR(10)
+1922|           || '     , C.MEASURE_COLOR AS MEASURE_COLOR' || CHR(10)
+1923|           || '     , C.MEASURE_LABEL AS MEASURE_LABEL' || CHR(10)
+1924|           || '     , A.MEASURE' || CHR(10)
+1925|           /* [SSP0046] SHIP_FROZEN = FN_GET_ANL_SHIP_FROZEN_DAY_CNT('SSP', 사업부, FROM_SITE, 조회 시작일) */
+1926|           || '     , FN_GET_ANL_SHIP_FROZEN_DAY_CNT(''' || V_APP_TYPE || ''', A.DIVISION_ID, A.FROM_SITE, ''' || V_FROM_YYYYMMDD || ''') AS SHIP_FROZEN' || CHR(10)
+1927|           || V_QRY_SUM
+1928|           || '  FROM GT_SSP0046_PIVOT A' || CHR(10)
+1929|           || '     , GT_SSP0046_REQUESTOR B' || CHR(10)
+1930|           || '     , GT_SSP0046_MEASURE C' || CHR(10)
+1931|--           || '     , TB_FX_USER D' || CHR(10)
+1932|           || '     , SCM_ADM_USER_M D' || CHR(10)
+1933|           || '     , SCM_MST_SITE E' || CHR(10)
+1934|           || ' WHERE A.DIVISION_ID   = B.DIVISION_ID(+)' || CHR(10)
+1935|           || '   AND A.ITEM_ID       = B.ITEM_ID(+)' || CHR(10)
+1936|           || '   AND A.FROM_SITE     = B.FROM_SITE(+)' || CHR(10)
+1937|           || '   AND A.TO_SITE       = B.TO_SITE(+)' || CHR(10)
+1938|           || '   AND A.TR_MODE       = B.TR_MODE(+)' || CHR(10)
+1939|           || '   AND A.INCOTERMS     = B.INCOTERMS(+)' || CHR(10)
+1940|           || '   AND A.FCST_TYPE     = B.FCST_TYPE(+)' || CHR(10)
+1941|           || '   AND A.MEASURE       = B.MEASURE(+)' || CHR(10)
+1942|--           || '   AND B.CREATED_BY    = D.USERID(+)' || CHR(10)
+1943|           || '   AND B.CREATED_BY    = D.USER_ID(+)' || CHR(10)
+1944|           || '   AND A.MEASURE       = C.MEASURE' || CHR(10)
+1945|           || '   AND C.BIZ_TYPE      = ''' || V_BIZ_TYPE || '''' || CHR(10)
+1946|           || '   AND A.DIVISION_ID   = E.DIVISION_ID(+)' || CHR(10)
+1947|           || '   AND A.FROM_SITE     = E.SCM_SITE_ID(+)' || CHR(10)
+1948|           || '   AND E.VALID_YN(+)   = ''Y''' || CHR(10)
+1949|           || '   AND EXISTS (SELECT 1' || CHR(10)
+1950|           || '                 FROM (SELECT DIVISION_ID, ITEM_ID FROM GT_SSP0046_SHIP_REQ' || CHR(10)
+1951|           || '                        UNION' || CHR(10)
+1952|           || '                       SELECT DIVISION_ID, ITEM_ID FROM GT_SSP0046_PLAN) SA' || CHR(10)
+1953|           || '                WHERE A.DIVISION_ID = SA.DIVISION_ID' || CHR(10)
+1954|           || '                  AND A.ITEM_ID     = SA.ITEM_ID)' || CHR(10)
+1955|           || ' GROUP BY A.DIVISION_ID' || CHR(10)
+1956|           || '        , A.ITEM_ID' || CHR(10)
+1957|           || '        , A.FROM_SITE' || CHR(10)
+1958|           || '        , A.TO_SITE' || CHR(10)
+1959|           || '        , A.DEPT' || CHR(10)
+1960|           || '        , A.END_CUSTOMER' || CHR(10)
+1961|           || '        , A.PROJECT_CODE' || CHR(10)
+1962|           || '        , A.INCOTERMS' || CHR(10)
+1963|           || '        , A.FCST_TYPE' || CHR(10)
+1964|           || '        , A.TR_MODE' || CHR(10)
+1965|           || '        , NVL(E.SHIP_FROZEN, 0)' || CHR(10)
+1966|           || '        , A.MEASURE' || CHR(10)
+1967|           || '        , B.CREATED_BY' || CHR(10)
+1968|--           || '        , D.USERNAME' || CHR(10)
+1969|           || '        , D.USER_NM' || CHR(10)
+1970|           || '        , C.MEASURE_COLOR' || CHR(10)
+1971|           || '        , C.MEASURE_LABEL' || CHR(10)
+1972|           || '        , C.SEQ' || CHR(10)
+1973|           /* MSSQL 정렬 규칙에 맞춘다                                          */
+1974|           /*  - 빈 값 : 오름차순은 앞, 내림차순은 뒤                            */
+1975|           /*  - 대문자 · 소문자를 가리지 않는다                                 */
+1976|           /*  - 하이픈 · 밑줄 같은 기호는 빼고 견준다                           */
+1977|           || ' ORDER BY A.DIVISION_ID NULLS FIRST' || CHR(10)
+1978|           || '        , NLSSORT(REGEXP_REPLACE(A.ITEM_ID, ''[^[:alnum:] ]'', ''''), ''NLS_SORT=BINARY_CI'') NULLS FIRST' || CHR(10)
+1979|           || '        , NLSSORT(A.ITEM_ID, ''NLS_SORT=BINARY_CI'') NULLS FIRST' || CHR(10)
+1980|           || '        , NLSSORT(REGEXP_REPLACE(A.FROM_SITE, ''[^[:alnum:] ]'', ''''), ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1981|           || '        , NLSSORT(A.FROM_SITE, ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1982|           || '        , NLSSORT(REGEXP_REPLACE(A.TO_SITE, ''[^[:alnum:] ]'', ''''), ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1983|           || '        , NLSSORT(A.TO_SITE, ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1984|           || '        , NLSSORT(A.PROJECT_CODE, ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1985|           || '        , NLSSORT(A.FCST_TYPE, ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1986|           || '        , NLSSORT(A.TR_MODE, ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1987|           || '        , NLSSORT(A.INCOTERMS, ''NLS_SORT=BINARY_CI'') DESC NULLS LAST' || CHR(10)
+1988|           || '        , C.SEQ';
+1989|
+1990|    OPEN O_RC1 FOR V_EXEC;
+1991|
+1992|    OPEN O_RESULT_CURSOR FOR
+1993|        SELECT '0'          AS RESULT_CODE
+1994|             , 'SUCCESS'    AS RESULT_MESSAGE
+1995|          FROM DUAL;
+1996|
+1997|END P_SSP0046_GET_SHIPMENT_REQUEST;
+1998|
+1999|/****************************************************************************************************/
+2000|/* Program ID  : P_SSP0046_GET_SPREAD_TITLE                                                         */
+2001|/* Description : Shipment Reqeust 칼럼 해더 데이터                                                  */
+2002|/****************************************************************************************************/
+2003|PROCEDURE P_SSP0046_GET_SPREAD_TITLE
+2004|(
+2005|    P_START_DT          IN  VARCHAR2
+2006|  , P_END_DT            IN  VARCHAR2
+2007|  , P_CREATED_BY        IN  VARCHAR2
+2008|  , P_SHEET_NAME        IN  VARCHAR2
+2009|  , P_DIVISION_ID       IN  VARCHAR2
+2010|  , O_RC1               OUT SYS_REFCURSOR
+2011|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2012|)
+2013|IS
+2014|    V_PROGRAM_ID    VARCHAR2(50 CHAR) := 'SSP0046';
+2015|    V_START_DT      VARCHAR2(8 CHAR)  := TO_CHAR(SYSDATE, 'YYYYMMDD');    /* [SSP0046] 시작일 = 오늘 (AS-IS) */
+2016|
+2017|BEGIN
+2018|
+2019|    OPEN O_RC1 FOR
+2020|        SELECT PROGRAM_ID
+2021|             , SHEET_NAME
+2022|             , COLUMN_NAME
+2023|             , COLUMN_LABEL_NAME
+2024|             , SORT_ORDER_NO
+2025|             , DATA_SORT_METHOD_CODE
+2026|             , SMALL_CLASS_LABEL_NAME
+2027|             , LARGE_CLASS_LABEL_NAME
+2028|             , ''                                                           AS DAY_CODE
+2029|             , FIXED_FLAG
+2030|             , COLUMN_WIDTH
+2031|             , CELL_CONTROL_OBJECT_TYPE_CODE
+2032|             , CELL_COMBO_DATA_TYPE
+2033|             , DATA_SCALE_NUMBER
+2034|             , DATA_MAX_LENGTH
+2035|             , HORIZONTAL_ALIGN_CODE
+2036|             , UPPERCASE_APPLY_FLAG
+2037|             , VISIBLE_FLAG
+2038|             , DEFAULT_FLAG
+2039|             , USER_SELECTABLE_FLAG
+2040|             , VALID_YN
+2041|             , DIVISION_ID
+2042|          FROM SCM_MST_SHEET_COLUMNS
+2043|         WHERE PROGRAM_ID     = V_PROGRAM_ID
+2044|           AND SHEET_NAME     = P_SHEET_NAME
+2045|           AND VALID_YN       = 'Y'
+2046|           AND P_DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(DIVISION_ID, ',')))
+2047|         UNION ALL
+2048|        SELECT V_PROGRAM_ID                                                 AS PROGRAM_ID
+2049|             , P_SHEET_NAME                                                 AS SHEET_NAME
+2050|             , IA.COLUMN_NAME
+2051|             , IA.COLUMN_LABEL_NAME
+2052|             , IA.SORT_ORDER_NO
+2053|             , ''                                                           AS DATA_SORT_METHOD_CODE
+2054|             , IA.SMALL_CLASS_LABEL_NAME
+2055|             , IA.LARGE_CLASS_LABEL_NAME
+2056|             , IA.DAY_CODE
+2057|             , ''                                                           AS FIXED_FLAG
+2058|             , 70                                                           AS COLUMN_WIDTH
+2059|             , 'FPNumber'                                                   AS CELL_CONTROL_OBJECT_TYPE_CODE
+2060|             , ''                                                           AS CELL_COMBO_DATA_TYPE
+2061|             , 0                                                            AS DATA_SCALE_NUMBER
+2062|             , 10                                                           AS DATA_MAX_LENGTH
+2063|             , 'R'                                                          AS HORIZONTAL_ALIGN_CODE
+2064|             , ''                                                           AS UPPERCASE_APPLY_FLAG
+2065|             , 'Y'                                                          AS VISIBLE_FLAG
+2066|             , ''                                                           AS DEFAULT_FLAG
+2067|             , ''                                                           AS USER_SELECTABLE_FLAG
+2068|             , ''                                                           AS VALID_YN
+2069|             , ''                                                           AS DIVISION_ID
+2070|          FROM (SELECT 'D_' || A.BASIS_YYYYMMDD                             AS COLUMN_NAME
+2071|                     , A.CALENDAR_DAY                                       AS COLUMN_LABEL_NAME
+2072|                     , A.WEEK_NAME                                          AS SMALL_CLASS_LABEL_NAME
+2073|                     , A.MONTH_NAME                                         AS LARGE_CLASS_LABEL_NAME
+2074|                     , A.DAYOFWEEK                                          AS DAY_CODE
+2075|                     , TO_NUMBER(A.BASIS_YYYYMMDD || '31')                  AS SORT_ORDER_NO
+2076|                  FROM SCM_SYS_CALENDAR_M A
+2077|                 WHERE A.BASIS_YYYYMMDD >= V_START_DT
+2078|                   AND A.BASIS_YYYYMMDD <= P_END_DT
+2079|                 UNION ALL
+2080|                SELECT 'W_' || A.BASIS_YYYYMM || A.ISO_WEEK                 AS COLUMN_NAME
+2081|                     , A.WEEK_NAME                                          AS COLUMN_LABEL_NAME
+2082|                     , A.WEEK_NAME                                          AS SMALL_CLASS_LABEL_NAME
+2083|                     , A.MONTH_NAME                                         AS LARGE_CLASS_LABEL_NAME
+2084|                     , ''                                                   AS DAY_CODE
+2085|                     , TO_NUMBER(A.BASIS_START_DATE || '21')                AS SORT_ORDER_NO
+2086|                  FROM SCM_SYS_CALENDAR_M A
+2087|                 WHERE A.BASIS_YYYYMMDD >= V_START_DT
+2088|                   AND A.BASIS_YYYYMMDD <= P_END_DT
+2089|                 GROUP BY A.BASIS_YYYYMM
+2090|                        , A.ISO_WEEK
+2091|                        , A.WEEK_NAME
+2092|                        , A.MONTH_NAME
+2093|                        , A.BASIS_START_DATE
+2094|                 UNION ALL
+2095|                SELECT 'M_' || A.BASIS_YYYYMM                               AS COLUMN_NAME
+2096|                     , A.MONTH_NAME                                         AS COLUMN_LABEL_NAME
+2097|                     , A.MONTH_NAME                                         AS SMALL_CLASS_LABEL_NAME
+2098|                     , A.MONTH_NAME                                         AS LARGE_CLASS_LABEL_NAME
+2099|                     , ''                                                   AS DAY_CODE
+2100|                     , TO_NUMBER(MIN(A.BASIS_START_DATE) || '01')           AS SORT_ORDER_NO
+2101|                  FROM SCM_SYS_CALENDAR_M A
+2102|                 WHERE A.BASIS_YYYYMMDD >= V_START_DT
+2103|                   AND A.BASIS_YYYYMMDD <= P_END_DT
+2104|                 GROUP BY A.BASIS_YYYYMM
+2105|                        , A.MONTH_NAME
+2106|               ) IA
+2107|         ORDER BY SORT_ORDER_NO;
+2108|
+2109|    OPEN O_RESULT_CURSOR FOR
+2110|        SELECT '0'          AS RESULT_CODE
+2111|             , 'SUCCESS'    AS RESULT_MESSAGE
+2112|          FROM DUAL;
+2113|
+2114|END P_SSP0046_GET_SPREAD_TITLE;
+2115|
+2116|/****************************************************************************************************/
+2117|/* Program ID  : P_SSP0046_SAVE_SHIPMENT_REQUEST                                                    */
+2118|/* Description : Shipment Request 입력                                                              */
+2119|/****************************************************************************************************/
+2120|PROCEDURE P_SSP0046_SAVE_SHIPMENT_REQUEST
+2121|(
+2122|    P_ACTIVE_FLAG       IN  CLOB
+2123|  , P_DIVISION_ID       IN  CLOB
+2124|  , P_ITEM_ID           IN  CLOB
+2125|  , P_FROM_SITE         IN  CLOB
+2126|  , P_TO_SITE           IN  CLOB
+2127|  , P_PROJECT_CODE      IN  CLOB
+2128|  , P_INCOTERMS         IN  CLOB
+2129|  , P_FCST_TYPE         IN  CLOB
+2130|  , P_TRANSPORT_MODE    IN  CLOB
+2131|  , P_BOD_ID            IN  CLOB
+2132|  , P_MEASURE           IN  CLOB
+2133|  , P_YYYYMMDD          IN  CLOB
+2134|  , P_QTY               IN  CLOB
+2135|  , P_CREATED_BY        IN  VARCHAR2
+2136|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2137|)
+2138|IS
+2139|    V_DELIMITER         VARCHAR2(1 CHAR)    := '^';
+2140|    V_MAX_LOOP_CNT      NUMBER              := 0;
+2141|    V_MST_LOOP_CNT      NUMBER              := 0;
+2142|
+2143|    V_PROGRAM_NAME      VARCHAR2(150 CHAR)  := 'PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST';
+2144|    V_LOG_TYPE          VARCHAR2(30 CHAR);
+2145|    V_LOG_COUNT         NUMBER              := 0;
+2146|    V_LOG_MESSAGE       VARCHAR2(1000 CHAR);
+2147|    V_DESCRIPTION       VARCHAR2(500 CHAR);
+2148|    V_EVENT_DATE        DATE;
+2149|
+2150|    V_CNT_NO_BOD        NUMBER              := 0;
+2151|    V_STR_NO_BOD        VARCHAR2(150 CHAR)  := '';
+2152|    V_ERR_MESSAGE       VARCHAR2(4000 CHAR) := '';
+2153|    V_ERR_CODE          NUMBER;
+2154|    V_SQLERRM           VARCHAR2(4000 CHAR);
+2155|    V_SQLCODE           NUMBER;
+2156|
+2157|BEGIN
+2158|
+2159|    /* 임시테이블 초기화 */
+2160|    DELETE FROM GT_SSP0046_SAVE;
+2161|
+2162|    /* 시작 LOG */
+2163|    V_LOG_TYPE    := 'START';
+2164|    V_LOG_MESSAGE := '########## Start of procedure ##########';
+2165|    V_DESCRIPTION := '';
+2166|    V_EVENT_DATE  := SYSDATE;
+2167|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, V_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, V_EVENT_DATE);
+2168|
+2169|    /* 프로시저 LOOP 길이를 판단 */
+2170|    V_MAX_LOOP_CNT := SCM_ARR_SPL_CNT(P_ITEM_ID, V_DELIMITER);
+2171|
+2172|    /*** 1. 신규건 MEASURE별 입력데이터 정리 *****/
+2173|    WHILE V_MST_LOOP_CNT < V_MAX_LOOP_CNT
+2174|    LOOP
+2175|        V_MST_LOOP_CNT := V_MST_LOOP_CNT + 1;
+2176|
+2177|        INSERT INTO GT_SSP0046_SAVE
+2178|                    (
+2179|                      ACTIVE_FLAG, DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, PROJECT_CODE
+2180|                    , INCOTERMS, FCST_TYPE, TRANSPORT_MODE, BOD_ID, MEASURE, YYYYMMDD, QTY
+2181|                    )
+2182|        SELECT SCM_ARR_SPL_VAL(P_ACTIVE_FLAG,     V_DELIMITER, V_MST_LOOP_CNT)     AS ACTIVE_FLAG
+2183|             , SCM_ARR_SPL_VAL(P_DIVISION_ID,     V_DELIMITER, V_MST_LOOP_CNT)     AS DIVISION_ID
+2184|             , SCM_ARR_SPL_VAL(P_ITEM_ID,         V_DELIMITER, V_MST_LOOP_CNT)     AS ITEM_ID
+2185|             , SCM_ARR_SPL_VAL(P_FROM_SITE,       V_DELIMITER, V_MST_LOOP_CNT)     AS FROM_SITE
+2186|             , SCM_ARR_SPL_VAL(P_TO_SITE,         V_DELIMITER, V_MST_LOOP_CNT)     AS TO_SITE
+2187|             , SCM_ARR_SPL_VAL(P_PROJECT_CODE,    V_DELIMITER, V_MST_LOOP_CNT)     AS PROJECT_CODE
+2188|             , SCM_ARR_SPL_VAL(P_INCOTERMS,       V_DELIMITER, V_MST_LOOP_CNT)     AS INCOTERMS
+2189|             , SCM_ARR_SPL_VAL(P_FCST_TYPE,       V_DELIMITER, V_MST_LOOP_CNT)     AS FCST_TYPE
+2190|             , SCM_ARR_SPL_VAL(P_TRANSPORT_MODE,  V_DELIMITER, V_MST_LOOP_CNT)     AS TRANSPORT_MODE
+2191|             , SCM_ARR_SPL_VAL(P_BOD_ID,          V_DELIMITER, V_MST_LOOP_CNT)     AS BOD_ID
+2192|             , SCM_ARR_SPL_VAL(P_MEASURE,         V_DELIMITER, V_MST_LOOP_CNT)     AS MEASURE
+2193|             , SCM_ARR_SPL_VAL(P_YYYYMMDD,        V_DELIMITER, V_MST_LOOP_CNT)     AS YYYYMMDD
+2194|             , SCM_ARR_SPL_VAL(P_QTY,             V_DELIMITER, V_MST_LOOP_CNT)     AS QTY
+2195|          FROM DUAL;
+2196|    END LOOP;
+2197|
+2198|    /* BOD ID Update                                                                    */
+2199|    /* Active Flag가 M이여도 로직 상 Insert 대상인 건들이 있음                           */
+2200|    /* [SSP0046] 220810 jilee 우선순위가 높은 BOD 업데이트 : SCP_MST_BOD_N_V PRIORITY 1순위 */
+2201|    /*           전 행 대상, 못 찾으면 기존 BOD_ID 유지 (AS-IS ISNULL(TOP 1 ..., BOD_ID))  */
+2202|    UPDATE GT_SSP0046_SAVE A
+2203|       SET A.BOD_ID = NVL((SELECT MIN(B.BOD_ID) KEEP (DENSE_RANK FIRST ORDER BY B.PRIORITY NULLS FIRST)
+2204|                             FROM SCP_MST_BOD_N_V B
+2205|                            WHERE A.DIVISION_ID    = B.DIVISION_ID
+2206|                              AND A.FROM_SITE      = B.FROM_SITE
+2207|                              AND A.TO_SITE        = B.TO_SITE
+2208|                              AND A.INCOTERMS      = B.SSP_INCOTERMS
+2209|                              AND A.TRANSPORT_MODE = B.TRANSPORT_MODE
+2210|                              AND B.FROM_YYYYMMDD <= A.YYYYMMDD
+2211|                              AND B.TO_YYYYMMDD   >= A.YYYYMMDD
+2212|                              AND B.BOD_VALID_YN   = 'Y'), A.BOD_ID);
+2213|
+2214|    /* BOD CHECK */
+2215|    SELECT COUNT(*)
+2216|      INTO V_CNT_NO_BOD
+2217|      FROM GT_SSP0046_SAVE
+2218|     WHERE ACTIVE_FLAG = 'M'
+2219|       AND NVL(BOD_ID, '/') IN ('-', '/');                                     /* AS-IS isnull(BOD_ID,'') = '' */
+2220|
+2221|    IF V_CNT_NO_BOD > 0
+2222|    THEN
+2223|        SELECT NO_BOD
+2224|          INTO V_STR_NO_BOD
+2225|          FROM (SELECT DIVISION_ID || '/' || FROM_SITE || '/' || TO_SITE || '/' || INCOTERMS || '/' || TRANSPORT_MODE AS NO_BOD
+2226|                  FROM GT_SSP0046_SAVE
+2227|                 WHERE ACTIVE_FLAG = 'M'
+2228|                   AND NVL(BOD_ID, '/') IN ('-', '/')
+2229|               )
+2230|         WHERE ROWNUM = 1;
+2231|
+2232|        V_ERR_MESSAGE := 'Div, From Site, To Site 에 해당되는 BOD(Trans mode, Incoterms) 정보가 유효하지 않습니다. ' || V_STR_NO_BOD;
+2233|        RAISE_APPLICATION_ERROR(-20111, V_ERR_MESSAGE);                     /* 예외발생 */
+2234|    END IF;
+2235|
+2236|    V_EVENT_DATE := SYSDATE;
+2237|
+2238|    /* 수정                                                                             */
+2239|    /* 삭제기능은 없으므로 Active Flag는 'I' 또는 'M'으로 가정하고 입력/수정만 진행      */
+2240|    UPDATE DM_PLN_SHIPMENT_REQ A
+2241|       SET (A.QTY, A.LAST_UPDATED_BY, A.LAST_UPDATE_DATE, A.ATTRIBUTE1)
+2242|             = (SELECT TO_NUMBER(B.QTY)
+2243|                     , P_CREATED_BY
+2244|                     , V_EVENT_DATE
+2245|                     , 'Y'
+2246|                  FROM GT_SSP0046_SAVE B
+2247|                 WHERE A.DIVISION_ID    = B.DIVISION_ID
+2248|                   AND A.SCM_SITE_ID    = B.TO_SITE
+2249|                   AND A.PROJECT_CODE   = B.PROJECT_CODE
+2250|                   AND A.ITEM_ID        = B.ITEM_ID
+2251|                   AND A.INCOTERMS      = B.INCOTERMS
+2252|                   /* AND A.BOD_ID      = B.BOD_ID  [SSP0046] 키 제외 (AS-IS Park Tae Hak 20220801 저장 문제로 주석처리) */
+2253|                   AND A.FCST_TYPE      = B.FCST_TYPE                           /* 20200624 KIMYONGHO 저장 문제로 해당 조건 추가 */
+2254|                   AND A.TRANSPORT_MODE = B.TRANSPORT_MODE
+2255|                   AND A.MEASURE        = B.MEASURE
+2256|                   AND A.PLANT_SITE_ID  = B.FROM_SITE
+2257|                   AND A.YYYYMMDD       = B.YYYYMMDD
+2258|                   AND ROWNUM           = 1)
+2259|     WHERE EXISTS (SELECT 1
+2260|                     FROM GT_SSP0046_SAVE B
+2261|                    WHERE A.DIVISION_ID    = B.DIVISION_ID
+2262|                      AND A.SCM_SITE_ID    = B.TO_SITE
+2263|                      AND A.PROJECT_CODE   = B.PROJECT_CODE
+2264|                      AND A.ITEM_ID        = B.ITEM_ID
+2265|                      AND A.INCOTERMS      = B.INCOTERMS
+2266|                      /* AND A.BOD_ID      = B.BOD_ID  [SSP0046] 키 제외 */
+2267|                      AND A.FCST_TYPE      = B.FCST_TYPE
+2268|                      AND A.TRANSPORT_MODE = B.TRANSPORT_MODE
+2269|                      AND A.MEASURE        = B.MEASURE
+2270|                      AND A.PLANT_SITE_ID  = B.FROM_SITE
+2271|                      AND A.YYYYMMDD       = B.YYYYMMDD);
+2272|
+2273|    /* 입력 */
+2274|    INSERT INTO DM_PLN_SHIPMENT_REQ
+2275|                (
+2276|                  DIVISION_ID,   PROJECT_CODE,   SCM_SITE_ID,     ITEM_ID,          FCST_TYPE
+2277|                , INCOTERMS,     TRANSPORT_MODE, MEASURE,         PLANT_SITE_ID,    YYYYMMDD,         QTY
+2278|                , BOD_ID,        SITE_TYPE,      CREATED_BY,      CREATION_DATE,    LAST_UPDATED_BY,  LAST_UPDATE_DATE
+2279|                , ATTRIBUTE1
+2280|                )
+2281|    SELECT B.DIVISION_ID
+2282|         , B.PROJECT_CODE
+2283|         , B.TO_SITE
+2284|         , B.ITEM_ID
+2285|         , B.FCST_TYPE
+2286|         , B.INCOTERMS
+2287|         , B.TRANSPORT_MODE
+2288|         , B.MEASURE
+2289|         , B.FROM_SITE
+2290|         , B.YYYYMMDD
+2291|         , TO_NUMBER(B.QTY)
+2292|         , B.BOD_ID
+2293|         , 'SALES'
+2294|         , P_CREATED_BY
+2295|         , V_EVENT_DATE
+2296|         , P_CREATED_BY
+2297|         , V_EVENT_DATE
+2298|         , 'Y'
+2299|      FROM GT_SSP0046_SAVE B
+2300|     WHERE NOT EXISTS (SELECT 1
+2301|                         FROM DM_PLN_SHIPMENT_REQ A
+2302|                        WHERE A.DIVISION_ID    = B.DIVISION_ID
+2303|                          AND A.PROJECT_CODE   = B.PROJECT_CODE
+2304|                          AND A.SCM_SITE_ID    = B.TO_SITE
+2305|                          AND A.ITEM_ID        = B.ITEM_ID
+2306|                          AND A.INCOTERMS      = B.INCOTERMS
+2307|                          /* AND A.BOD_ID      = B.BOD_ID  [SSP0046] 키 제외 (AS-IS Park Tae Hak 20220801 저장 문제로 주석처리) */
+2308|                          AND A.FCST_TYPE      = B.FCST_TYPE                    /* 20200624 KIMYONGHO 저장 문제로 해당 조건 추가 */
+2309|                          AND A.TRANSPORT_MODE = B.TRANSPORT_MODE
+2310|                          AND A.MEASURE        = B.MEASURE
+2311|                          AND A.PLANT_SITE_ID  = B.FROM_SITE
+2312|                          AND A.YYYYMMDD       = B.YYYYMMDD);
+2313|
+2314|    /* History */
+2315|    INSERT INTO DM_PLN_SHIPMENT_REQ_H
+2316|                (
+2317|                  DIVISION_ID,   PROJECT_CODE,   SCM_SITE_ID,     ITEM_ID,          FCST_TYPE
+2318|                , INCOTERMS,     TRANSPORT_MODE, MEASURE,         PLANT_SITE_ID,    YYYYMMDD,         QTY
+2319|                , BOD_ID,        SITE_TYPE,      CREATED_BY,      CREATION_DATE,    LAST_UPDATED_BY,  LAST_UPDATE_DATE
+2320|                , ATTRIBUTE1
+2321|                )
+2322|    SELECT B.DIVISION_ID
+2323|         , B.PROJECT_CODE
+2324|         , B.TO_SITE
+2325|         , B.ITEM_ID
+2326|         , B.FCST_TYPE
+2327|         , B.INCOTERMS
+2328|         , B.TRANSPORT_MODE
+2329|         , B.MEASURE
+2330|         , B.FROM_SITE
+2331|         , B.YYYYMMDD
+2332|         , TO_NUMBER(B.QTY)
+2333|         , B.BOD_ID
+2334|         , 'SALES'
+2335|         , P_CREATED_BY
+2336|         , V_EVENT_DATE
+2337|         , P_CREATED_BY
+2338|         , V_EVENT_DATE
+2339|         , 'Y'
+2340|      FROM GT_SSP0046_SAVE B;
+2341|
+2342|    OPEN O_RESULT_CURSOR FOR
+2343|        SELECT 'S'  AS RESULT_CODE
+2344|             , ''   AS MSG
+2345|          FROM DUAL;
+2346|
+2347|    V_LOG_TYPE    := 'END';
+2348|    V_LOG_MESSAGE := '########## END of procedure ##########';
+2349|    V_DESCRIPTION := '';
+2350|    V_EVENT_DATE  := SYSDATE;
+2351|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, V_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, V_EVENT_DATE);
+2352|
+2353|EXCEPTION
+2354|    WHEN OTHERS THEN
+2355|        V_SQLCODE := SQLCODE;
+2356|        V_SQLERRM := SQLERRM;
+2357|
+2358|        ROLLBACK;
+2359|
+2360|        INSERT INTO SCM_SYS_LOG_BATCH
+2361|                    (
+2362|                      PROGRAM_NAME
+2363|                    , LOG_TYPE
+2364|                    , LOG_COUNT
+2365|                    , LOG_MESSAGE
+2366|                    , DESCRIPTION
+2367|                    , EVENT_DATE
+2368|                    , CREATION_DATE
+2369|                    , CREATED_BY
+2370|                    , LAST_UPDATE_DATE
+2371|                    , LAST_UPDATED_BY
+2372|                    )
+2373|        VALUES      (
+2374|                      V_PROGRAM_NAME
+2375|                    , 'ERROR'
+2376|                    , NULL
+2377|                    , V_SQLERRM
+2378|                    , NULL
+2379|                    , SYSDATE
+2380|                    , SYSDATE
+2381|                    , V_PROGRAM_NAME
+2382|                    , SYSDATE
+2383|                    , V_PROGRAM_NAME
+2384|                    );
+2385|        COMMIT;
+2386|
+2387|        /* error코드, errror 메시지 반환 */
+2388|        IF V_SQLCODE = -20111
+2389|        THEN
+2390|            OPEN O_RESULT_CURSOR FOR
+2391|                SELECT 'N'              AS RESULT_CODE
+2392|                     , V_ERR_MESSAGE    AS ERR_MESSAGE
+2393|                  FROM DUAL;
+2394|        ELSE
+2395|            OPEN O_RESULT_CURSOR FOR
+2396|                SELECT 'F'                                      AS RESULT_CODE
+2397|                     , '[' || V_SQLCODE || ']' || V_SQLERRM     AS ERR_MESSAGE
+2398|                  FROM DUAL;
+2399|        END IF;
+2400|
+2401|END P_SSP0046_SAVE_SHIPMENT_REQUEST;
+2402|
+2403|
+2404|/****************************************************************************************************/
+2405|/* Program ID  : P_SSP0046_GET_BUCKET_TYPE_CODE                                                     */
+2406|/* Description : Bucket Type 코드 (AS-IS SSP0046_GET_BUCKET_TYPE_CODE)                              */
+2407|/****************************************************************************************************/
+2408|PROCEDURE P_SSP0046_GET_BUCKET_TYPE_CODE
+2409|(
+2410|    O_RC1               OUT SYS_REFCURSOR
+2411|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2412|)
+2413|IS
+2414|BEGIN
+2415|
+2416|    OPEN O_RC1 FOR
+2417|        SELECT L.SEGMENT1                                                   AS CODE
+2418|             , L.SEGMENT2                                                   AS NAME
+2419|          FROM SCM_ADM_LOOKUP_MASTER_DETAIL L
+2420|         WHERE L.LOOKUP_TYPE = 'BUCKET_TYPE_CODE'
+2421|           AND L.VALID_YN    = 'Y'
+2422|         ORDER BY L.DISPLAY_SEQ;
+2423|
+2424|    OPEN O_RESULT_CURSOR FOR
+2425|        SELECT '0'          AS RESULT_CODE
+2426|             , 'SUCCESS'    AS RESULT_MESSAGE
+2427|          FROM DUAL;
+2428|
+2429|END P_SSP0046_GET_BUCKET_TYPE_CODE;
+2430|
+2431|/****************************************************************************************************/
+2432|/* Program ID  : P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP                                           */
+2433|/* Description : BOD 팝업 - 품목별 BOD, 경로 (AS-IS SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP)         */
+2434|/*               부서 = To Site 대표 부서 SCM_MST_SITE_ITEM (DIVISION_ID, SCM_SITE_ID) MAX (#150)   */
+2435|/****************************************************************************************************/
+2436|PROCEDURE P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP
+2437|(
+2438|    P_DIVISION_ID       IN  VARCHAR2
+2439|  , P_ITEM_ID           IN  VARCHAR2
+2440|  , P_FROM_SITE         IN  VARCHAR2
+2441|  , O_RC1               OUT SYS_REFCURSOR
+2442|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2443|)
+2444|IS
+2445|BEGIN
+2446|
+2447|    OPEN O_RC1 FOR
+2448|        SELECT DISTINCT
+2449|               A.DIVISION_ID
+2450|             , B.FROM_SITE
+2451|             , SF.DIVISION_ID                                               AS FROM_DIVISION_ID
+2452|             , SF.SITE_TYPE                                                 AS FROM_SITE_TYPE
+2453|             , SF.SITE_DESCRIPTION                                          AS FROM_SITE_NAME
+2454|             , B.TO_SITE
+2455|             , ST.DIVISION_ID                                               AS TO_DIVISION_ID
+2456|             , ST.SITE_TYPE                                                 AS TO_SITE_TYPE
+2457|             , ST.SITE_DESCRIPTION                                          AS TO_SITE_NAME
+2458|             , A.ITEM_ID
+2459|             , A.PRIORITY
+2460|             , A.BOD_ID
+2461|             , B.INCOTERMS
+2462|             , C.TRANSPORT_MODE
+2463|             , (SELECT V.LT_TOTAL
+2464|                  FROM SCP_MST_BOD_V V
+2465|                 WHERE V.DIVISION_ID = B.DIVISION_ID
+2466|                   AND V.BOD_ID      = B.BOD_ID)                            AS LEAD_TIME
+2467|             , A.VALID_YN                                                   AS BOD_ITEM_VALID
+2468|             , C.ROUTE_ID
+2469|             , C.DAYS_MON
+2470|             , C.DAYS_TUE
+2471|             , C.DAYS_WED
+2472|             , C.DAYS_THU
+2473|             , C.DAYS_FRI
+2474|             , C.DAYS_SAT
+2475|             , C.DAYS_SUN
+2476|             , TO_CHAR(SYSDATE + NVL(FS.SHIP_FROZEN, 0) - 1, 'YYYYMMDD')    AS FROZEN_YYYYMMDD     /* Ship Frozen구간 다음일자 */
+2477|             , ST.END_CUSTOMER
+2478|             , (SELECT DP.DEPT_NAME_KO
+2479|                  FROM SCM_MST_SSO_DEPT_INFO DP
+2480|                 WHERE DP.DEPT_ID = (SELECT MAX(SA.DEPT_ID)                 /* To Site 대표 부서 (#150) */
+2481|                                       FROM SCM_MST_SITE_ITEM SA
+2482|                                      WHERE SA.DIVISION_ID = ST.DIVISION_ID
+2483|                                        AND SA.SCM_SITE_ID = ST.SCM_SITE_ID
+2484|                                        AND SA.DEPT_ID IS NOT NULL))        AS DEPT_NAME_KO
+2485|          FROM SCP_MST_BOD_ITEM A
+2486|         INNER JOIN SCP_MST_BOD B
+2487|            ON A.BOD_ID          = B.BOD_ID
+2488|         INNER JOIN SCM_MST_SITE SF
+2489|            ON SF.SCM_SITE_ID    = B.FROM_SITE
+2490|           AND SF.SITE_TYPE      = 'PLANT'
+2491|         INNER JOIN SCM_MST_SITE ST
+2492|            ON ST.SCM_SITE_ID    = B.TO_SITE
+2493|         INNER JOIN SCP_MST_DISTRIBUTION_ROUTE C
+2494|            ON B.ROUTE_ID        = C.ROUTE_ID
+2495|         INNER JOIN SCM_MST_SITE FS
+2496|            ON A.DIVISION_ID     = FS.DIVISION_ID
+2497|           AND B.TO_SITE         = FS.SCM_SITE_ID
+2498|           AND FS.VALID_YN       = 'Y'
+2499|         WHERE A.DIVISION_ID     = P_DIVISION_ID
+2500|           AND UPPER(A.ITEM_ID)  = UPPER(P_ITEM_ID)
+2501|           AND (TRIM(P_FROM_SITE) IS NULL OR B.FROM_SITE = P_FROM_SITE)
+2502|         ORDER BY BOD_ITEM_VALID DESC
+2503|                , FN_ASIS_SORT_KEY(DIVISION_ID) NULLS FIRST
+2504|                , FN_ASIS_SORT_KEY(FROM_SITE) NULLS FIRST
+2505|                , FN_ASIS_SORT_KEY(TO_SITE) NULLS FIRST
+2506|                , PRIORITY
+2507|                , FN_ASIS_SORT_KEY(TRANSPORT_MODE) NULLS FIRST;
+2508|
+2509|    OPEN O_RESULT_CURSOR FOR
+2510|        SELECT '0'          AS RESULT_CODE
+2511|             , 'SUCCESS'    AS RESULT_MESSAGE
+2512|          FROM DUAL;
+2513|
+2514|END P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP;
+2515|
+2516|/****************************************************************************************************/
+2517|/* Program ID  : P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX                                             */
+2518|/* Description : 품목 팝업 (AS-IS SSP0046_GET_ITEM_BY_DIVISION_POPUPEx)                             */
+2519|/*               81 계열 = SITE_ITEM 기준 / 82 = 사업부 전 품목(E%, H·R 제외)                       */
+2520|/*               부서 : 81 계열 = SITE_ITEM 행 DEPT_ID(PK 4키) / 82 = 사이트 대표 부서 MAX (#150)   */
+2521|/*               조건 '' 은 Oracle NULL 이므로 NULL 토큰 1건으로 다룬다 (AS-IS 분리 함수 = 빈 토큰 1건) */
+2522|/****************************************************************************************************/
+2523|PROCEDURE P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX
+2524|(
+2525|    P_DIVISION_ID       IN  VARCHAR2
+2526|  , P_DEPT_ID           IN  VARCHAR2
+2527|  , P_END_CUSTOMER      IN  VARCHAR2
+2528|  , P_PROJECT_CODE      IN  VARCHAR2
+2529|  , P_SCM_SITE_ID       IN  VARCHAR2
+2530|  , P_ITEM_ID           IN  VARCHAR2
+2531|  , P_BIZ_TYPE          IN  VARCHAR2
+2532|  , O_RC1               OUT SYS_REFCURSOR
+2533|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2534|)
+2535|IS
+2536|BEGIN
+2537|
+2538|    OPEN O_RC1 FOR
+2539|        SELECT DIVISION_ID, DIVISION_NAME, PROJECT_CODE, PROJECT_NAME, SCM_SITE_ID, SITE_DESCRIPTION
+2540|             , ITEM_ID, ITEM_NAME, ITEM_TYPE, ITEM_TYPE_NAME, NICK_NAME, ITEM_CLASS_NAME
+2541|             , DEPT_ID, DEPT_NAME_KO, END_CUSTOMER, CURRENCY, END_CUSTOMER40
+2542|          FROM (
+2543|                /* 81 계열 : SITE_ITEM 에 연결된 품목 */
+2544|                SELECT DISTINCT
+2545|                       I.DIVISION_ID
+2546|                     , I.DIVISION_ID                                        AS DIVISION_NAME
+2547|                     , D.PROJECT_CODE
+2548|                     , A.PROJECT_NAME
+2549|                     , S.SCM_SITE_ID
+2550|                     , S.SITE_DESCRIPTION
+2551|                     , D.ITEM_ID
+2552|                     , T.ITEM_NAME
+2553|                     , T.ITEM_TYPE
+2554|                     , ITC.NAME                                             AS ITEM_TYPE_NAME
+2555|                     , T.NICK_NAME
+2556|                     , T.ITEM_CLASS_NAME
+2557|                     , TEAM.DEPT_ID
+2558|                     , TEAM.DEPT_NAME_KO
+2559|                     , C.END_CUSTOMER
+2560|                     , D.CURRENCY
+2561|                     , D.PROJECT_CODE                                       AS END_CUSTOMER40
+2562|                  FROM SCM_MST_DIVISION I
+2563|                  LEFT OUTER JOIN SCM_MST_SITE_ITEM D
+2564|                    ON I.DIVISION_ID   = D.DIVISION_ID
+2565|                   AND D.VALID_YN      = 'Y'
+2566|                  LEFT OUTER JOIN SCM_MST_PROJECT A
+2567|                    ON D.PROJECT_CODE  = A.PROJECT_CODE
+2568|                  LEFT OUTER JOIN SCM_MST_SITE S
+2569|                    ON D.SCM_SITE_ID   = S.SCM_SITE_ID
+2570|                   AND S.VALID_YN      = 'Y'
+2571|                  LEFT OUTER JOIN DM_MST_ITEM_SINGLE_V T
+2572|                    ON I.DIVISION_ID   = T.DIVISION_ID
+2573|                   AND D.ITEM_ID       = T.ITEM_ID
+2574|                  LEFT OUTER JOIN (SELECT DISTINCT DIVISION_ID, SCM_SITE_ID, END_CUSTOMER
+2575|                                     FROM SCM_MST_SITE
+2576|                                    WHERE VALID_YN = 'Y') C
+2577|                    ON I.DIVISION_ID   = C.DIVISION_ID
+2578|                   AND D.SCM_SITE_ID   = C.SCM_SITE_ID
+2579|                  LEFT OUTER JOIN SCM_MST_SSO_DEPT_INFO TEAM                /* SITE_ITEM 행 부서 (#150 §3-3), 유효 사이트일 때만 (AS-IS C 경유) */
+2580|                    ON TEAM.DEPT_ID    = D.DEPT_ID
+2581|                   AND TEAM.VALID_YN   = 'Y'
+2582|                   AND C.SCM_SITE_ID  IS NOT NULL
+2583|                  LEFT OUTER JOIN (SELECT SEGMENT1 AS CODE, SEGMENT2 AS NAME
+2584|                                     FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+2585|                                    WHERE VALID_YN    = 'Y'
+2586|                                      AND LOOKUP_TYPE = 'ITEM_TYPE_CODE') ITC
+2587|                    ON T.ITEM_TYPE     = ITC.CODE
+2588|                 INNER JOIN SCM_MST_ITEM_SN U
+2589|                    ON I.DIVISION_ID   = U.DIVISION_ID
+2590|                   AND D.ITEM_ID       = U.ITEM_ID
+2591|                   AND U.SCP_OPERATION_GROUP = P_BIZ_TYPE
+2592|                 WHERE I.VALID_YN      = 'Y'
+2593|                   AND I.DIVISION_ID LIKE '81%'                             /* DIVISION 이 자동차인 경우에는 SITE-ITEM에 연결된것 만 조회 */
+2594|                   AND S.SITE_TYPE     = 'SALES'
+2595|                   AND (P_DIVISION_ID = 'ALL' OR I.DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DIVISION_ID, ','))))
+2596|                   AND (P_DEPT_ID = 'ALL' OR TEAM.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DEPT_ID, ','))))
+2597|                   AND (P_END_CUSTOMER = 'ALL'
+2598|                        OR NVL(C.END_CUSTOMER, '/') IN (SELECT NVL(TOKEN, '/') FROM TABLE(FN_STRING_SPLIT(P_END_CUSTOMER, ','))
+2599|                                                        UNION ALL SELECT '/' FROM DUAL WHERE P_END_CUSTOMER IS NULL))
+2600|                   AND (P_SCM_SITE_ID = 'ALL' OR S.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_SCM_SITE_ID, ','))))
+2601|                   AND EXISTS (SELECT 1
+2602|                                 FROM (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_PROJECT_CODE, ','))
+2603|                                        UNION ALL SELECT NULL FROM DUAL WHERE P_PROJECT_CODE IS NULL) P
+2604|                                WHERE UPPER(D.PROJECT_CODE) LIKE UPPER(P.TOKEN) || '%'
+2605|                                   OR UPPER(A.PROJECT_NAME) LIKE UPPER(P.TOKEN) || '%')
+2606|                   AND EXISTS (SELECT 1
+2607|                                 FROM (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_ITEM_ID, ','))
+2608|                                        UNION ALL SELECT NULL FROM DUAL WHERE P_ITEM_ID IS NULL) P
+2609|                                WHERE UPPER(D.ITEM_ID)   LIKE UPPER(P.TOKEN) || '%'
+2610|                                   OR UPPER(T.NICK_NAME) LIKE UPPER(P.TOKEN) || '%')     /* 20181205 nick name 조회요청 */
+2611|                 UNION
+2612|                /* 82 : 사업부 전 품목 (자재·반제품 제외) */
+2613|                SELECT DISTINCT
+2614|                       I.DIVISION_ID
+2615|                     , I.DIVISION_ID                                        AS DIVISION_NAME
+2616|                     , D.PROJECT_CODE
+2617|                     , A.PROJECT_NAME
+2618|                     , S.SCM_SITE_ID
+2619|                     , S.SITE_DESCRIPTION
+2620|                     , T.ITEM_ID
+2621|                     , T.ITEM_NAME
+2622|                     , T.ITEM_TYPE
+2623|                     , ITC.NAME                                             AS ITEM_TYPE_NAME
+2624|                     , T.NICK_NAME
+2625|                     , T.ITEM_CLASS_NAME
+2626|                     , TEAM.DEPT_ID
+2627|                     , TEAM.DEPT_NAME_KO
+2628|                     , C.END_CUSTOMER
+2629|                     , D.CURRENCY
+2630|                     , D.PROJECT_CODE                                       AS END_CUSTOMER40
+2631|                  FROM SCM_MST_DIVISION I
+2632|                  LEFT OUTER JOIN (SELECT DISTINCT DIVISION_ID, SCM_SITE_ID, PROJECT_CODE, CURRENCY
+2633|                                     FROM SCM_MST_SITE_ITEM
+2634|                                    WHERE VALID_YN = 'Y') D
+2635|                    ON I.DIVISION_ID   = D.DIVISION_ID
+2636|                  LEFT OUTER JOIN SCM_MST_PROJECT A
+2637|                    ON D.PROJECT_CODE  = A.PROJECT_CODE
+2638|                  LEFT OUTER JOIN SCM_MST_SITE S
+2639|                    ON D.SCM_SITE_ID   = S.SCM_SITE_ID
+2640|                   AND S.VALID_YN      = 'Y'
+2641|                  LEFT OUTER JOIN DM_MST_ITEM_SINGLE_V T
+2642|                    ON I.DIVISION_ID   = T.DIVISION_ID
+2643|                   AND T.ITEM_TYPE NOT IN ('H', 'R')                        /* 자재 반재품 는 제외 */
+2644|                   AND T.ITEM_ID   LIKE 'E%'
+2645|                  LEFT OUTER JOIN (SELECT S2.DIVISION_ID
+2646|                                        , S2.SCM_SITE_ID
+2647|                                        , S2.END_CUSTOMER
+2648|                                        , (SELECT MAX(SA.DEPT_ID)
+2649|                                             FROM SCM_MST_SITE_ITEM SA
+2650|                                                , SCM_MST_SSO_DEPT_INFO SD
+2651|                                            WHERE SA.DIVISION_ID = S2.DIVISION_ID
+2652|                                              AND SA.SCM_SITE_ID = S2.SCM_SITE_ID
+2653|                                              AND SA.DEPT_ID     = SD.DEPT_ID
+2654|                                              AND SD.VALID_YN    = 'Y') AS DEPT_ID   /* 사이트 대표 부서, 유효부서 술어는 MAX 안쪽 (#150) */
+2655|                                     FROM SCM_MST_SITE S2
+2656|                                    WHERE S2.VALID_YN = 'Y') C
+2657|                    ON I.DIVISION_ID   = C.DIVISION_ID
+2658|                   AND D.SCM_SITE_ID   = C.SCM_SITE_ID
+2659|                  LEFT OUTER JOIN SCM_MST_SSO_DEPT_INFO TEAM
+2660|                    ON TEAM.DEPT_ID    = C.DEPT_ID
+2661|                  LEFT OUTER JOIN (SELECT SEGMENT1 AS CODE, SEGMENT2 AS NAME
+2662|                                     FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+2663|                                    WHERE VALID_YN    = 'Y'
+2664|                                      AND LOOKUP_TYPE = 'ITEM_TYPE_CODE') ITC
+2665|                    ON T.ITEM_TYPE     = ITC.CODE
+2666|                 INNER JOIN SCM_MST_ITEM_SN U
+2667|                    ON I.DIVISION_ID   = U.DIVISION_ID
+2668|                   AND T.ITEM_ID       = U.ITEM_ID
+2669|                   AND U.SCP_OPERATION_GROUP = P_BIZ_TYPE
+2670|                 WHERE I.VALID_YN      = 'Y'
+2671|                   AND I.DIVISION_ID   = '82'
+2672|                   AND S.SITE_TYPE     = 'SALES'
+2673|                   AND (P_DIVISION_ID = 'ALL' OR I.DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DIVISION_ID, ','))))
+2674|                   AND (P_DEPT_ID = 'ALL' OR TEAM.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DEPT_ID, ','))))
+2675|                   AND (P_END_CUSTOMER = 'ALL'
+2676|                        OR NVL(C.END_CUSTOMER, '/') IN (SELECT NVL(TOKEN, '/') FROM TABLE(FN_STRING_SPLIT(P_END_CUSTOMER, ','))
+2677|                                                        UNION ALL SELECT '/' FROM DUAL WHERE P_END_CUSTOMER IS NULL))
+2678|                   AND (P_SCM_SITE_ID = 'ALL' OR S.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_SCM_SITE_ID, ','))))
+2679|                   AND EXISTS (SELECT 1
+2680|                                 FROM (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_PROJECT_CODE, ','))
+2681|                                        UNION ALL SELECT NULL FROM DUAL WHERE P_PROJECT_CODE IS NULL) P
+2682|                                WHERE UPPER(D.PROJECT_CODE) LIKE UPPER(P.TOKEN) || '%'
+2683|                                   OR UPPER(A.PROJECT_NAME) LIKE UPPER(P.TOKEN) || '%')
+2684|                   AND EXISTS (SELECT 1
+2685|                                 FROM (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_ITEM_ID, ','))
+2686|                                        UNION ALL SELECT NULL FROM DUAL WHERE P_ITEM_ID IS NULL) P
+2687|                                WHERE UPPER(T.ITEM_ID)   LIKE UPPER(P.TOKEN) || '%'
+2688|                                   OR UPPER(T.NICK_NAME) LIKE UPPER(P.TOKEN) || '%')
+2689|               )
+2690|         ORDER BY FN_ASIS_SORT_KEY(DIVISION_ID) NULLS FIRST
+2691|                , FN_ASIS_SORT_KEY(PROJECT_CODE) NULLS FIRST
+2692|                , FN_ASIS_SORT_KEY(SCM_SITE_ID) NULLS FIRST
+2693|                , FN_ASIS_SORT_KEY(SITE_DESCRIPTION) NULLS FIRST
+2694|                , FN_ASIS_SORT_KEY(ITEM_ID) NULLS FIRST
+2695|                , FN_ASIS_SORT_KEY(ITEM_NAME) NULLS FIRST;
+2696|
+2697|    OPEN O_RESULT_CURSOR FOR
+2698|        SELECT '0'          AS RESULT_CODE
+2699|             , 'SUCCESS'    AS RESULT_MESSAGE
+2700|          FROM DUAL;
+2701|
+2702|END P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX;
+2703|
+2704|/****************************************************************************************************/
+2705|/* Program ID  : P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX                                          */
+2706|/* Description : 프로젝트 팝업 (AS-IS SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX)                      */
+2707|/*               P_ETC = 'N' : 프로젝트 마스터 / 그 외 : LOOKUP DM_ETC_PROJECT ([PJ20200138])       */
+2708|/*               부서 = SITE_ITEM 행 DEPT_ID (#150 §3-3), 유효 사이트일 때만 (AS-IS C 경유)         */
+2709|/****************************************************************************************************/
+2710|PROCEDURE P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX
+2711|(
+2712|    P_DIVISION_ID       IN  VARCHAR2
+2713|  , P_DEPT_ID           IN  VARCHAR2
+2714|  , P_END_CUSTOMER      IN  VARCHAR2
+2715|  , P_SCM_SITE_ID       IN  VARCHAR2
+2716|  , P_PROJECT_CODE      IN  VARCHAR2
+2717|  , P_ETC               IN  VARCHAR2
+2718|  , O_RC1               OUT SYS_REFCURSOR
+2719|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2720|)
+2721|IS
+2722|BEGIN
+2723|
+2724|    IF P_ETC = 'N'
+2725|    THEN
+2726|        OPEN O_RC1 FOR
+2727|            SELECT A.DIVISION_ID
+2728|                 , A.DIVISION_ID                                            AS DIVISION_NAME
+2729|                 , A.PROJECT_CODE
+2730|                 , A.PROJECT_NAME
+2731|                 , A.PROJECT_STATUS
+2732|                 , BIZ.CODE                                                 AS BIZ_TYPE
+2733|                 , BIZ.NAME                                                 AS BIZ_TYPE_NAME
+2734|                 , A.CURRENCY
+2735|                 , MAX(A.PROJECT_VER_SEQ)                                   AS PROJECT_VER_SEQ
+2736|                 , A.PROJECT_OWNER
+2737|                 , TEAM.DEPT_ID
+2738|                 , TEAM.DEPT_NAME_KO
+2739|                 , C.END_CUSTOMER
+2740|              FROM SCM_MST_PROJECT A
+2741|              LEFT OUTER JOIN SCM_MST_DIVISION D
+2742|                ON A.DROP_YN       = 'N'
+2743|               AND A.DIVISION_ID   = D.DIVISION_ID
+2744|               AND D.VALID_YN      = 'Y'
+2745|              LEFT OUTER JOIN SCM_MST_SITE_ITEM B
+2746|                ON A.DIVISION_ID   = B.DIVISION_ID
+2747|               AND A.PROJECT_CODE  = B.PROJECT_CODE
+2748|               AND B.VALID_YN      = 'Y'
+2749|              LEFT OUTER JOIN (SELECT DISTINCT DIVISION_ID, SCM_SITE_ID, END_CUSTOMER
+2750|                                 FROM SCM_MST_SITE
+2751|                                WHERE VALID_YN = 'Y') C
+2752|                ON B.DIVISION_ID   = C.DIVISION_ID
+2753|               AND B.SCM_SITE_ID   = C.SCM_SITE_ID
+2754|              LEFT OUTER JOIN SCM_MST_SSO_DEPT_INFO TEAM
+2755|                ON TEAM.DEPT_ID    = B.DEPT_ID
+2756|               AND TEAM.VALID_YN   = 'Y'
+2757|               AND C.SCM_SITE_ID  IS NOT NULL
+2758|              LEFT OUTER JOIN (SELECT SEGMENT1 AS CODE, SEGMENT2 AS NAME
+2759|                                 FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+2760|                                WHERE LOOKUP_TYPE = 'BIZ_TYPE_BPMS') BIZ
+2761|                ON BIZ.CODE        = A.BIZ_TYPE
+2762|             WHERE TEAM.DEPT_ID IS NOT NULL
+2763|               AND (P_DIVISION_ID = 'ALL' OR A.DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DIVISION_ID, ','))))
+2764|               AND (P_DEPT_ID = 'ALL' OR TEAM.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DEPT_ID, ','))))
+2765|               AND (P_END_CUSTOMER = 'ALL'
+2766|                    OR NVL(C.END_CUSTOMER, '/') IN (SELECT NVL(TOKEN, '/') FROM TABLE(FN_STRING_SPLIT(P_END_CUSTOMER, ','))
+2767|                                                    UNION ALL SELECT '/' FROM DUAL WHERE P_END_CUSTOMER IS NULL))
+2768|               AND (P_SCM_SITE_ID = 'ALL' OR C.SCM_SITE_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_SCM_SITE_ID, ','))))
+2769|               AND EXISTS (SELECT 1
+2770|                             FROM (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_PROJECT_CODE, ','))
+2771|                                    UNION ALL SELECT NULL FROM DUAL WHERE P_PROJECT_CODE IS NULL) P
+2772|                            WHERE UPPER(A.PROJECT_CODE) LIKE UPPER(P.TOKEN) || '%'
+2773|                               OR UPPER(A.PROJECT_NAME) LIKE UPPER(P.TOKEN) || '%')
+2774|             GROUP BY A.DIVISION_ID
+2775|                    , D.DIVISION_NAME
+2776|                    , A.PROJECT_CODE
+2777|                    , A.PROJECT_NAME
+2778|                    , A.PROJECT_STATUS
+2779|                    , A.BIZ_TYPE
+2780|                    , A.BIZ_TYPE_NAME
+2781|                    , BIZ.CODE
+2782|                    , BIZ.NAME
+2783|                    , A.CURRENCY
+2784|                    , A.PROJECT_OWNER
+2785|                    , TEAM.DEPT_ID
+2786|                    , TEAM.DEPT_NAME_KO
+2787|                    , C.END_CUSTOMER
+2788|             ORDER BY FN_ASIS_SORT_KEY(A.PROJECT_NAME) NULLS FIRST
+2789|                    , FN_ASIS_SORT_KEY(A.PROJECT_CODE) NULLS FIRST;
+2790|    ELSE
+2791|        /* [PJ20200138] ETC Only인 경우에 Lookup 에서 Project List 조회 */
+2792|        OPEN O_RC1 FOR
+2793|            SELECT A.SEGMENT1                                               AS DIVISION_ID
+2794|                 , A.SEGMENT1                                               AS DIVISION_NAME
+2795|                 , A.SEGMENT2                                               AS PROJECT_CODE
+2796|                 , A.SEGMENT3                                               AS PROJECT_NAME
+2797|                 , CAST(NULL AS VARCHAR2(50))                               AS PROJECT_STATUS
+2798|                 , CAST(NULL AS VARCHAR2(50))                               AS BIZ_TYPE
+2799|                 , CAST(NULL AS VARCHAR2(200))                              AS BIZ_TYPE_NAME
+2800|                 , CAST(NULL AS VARCHAR2(10))                               AS CURRENCY
+2801|                 , CAST(NULL AS VARCHAR2(10))                               AS PROJECT_VER_SEQ
+2802|                 , CAST(NULL AS VARCHAR2(200))                              AS PROJECT_OWNER
+2803|                 , CAST(NULL AS VARCHAR2(50))                               AS DEPT_ID
+2804|                 , CAST(NULL AS VARCHAR2(200))                              AS DEPT_NAME_KO
+2805|                 , CAST(NULL AS VARCHAR2(50))                               AS END_CUSTOMER
+2806|              FROM SCM_ADM_LOOKUP_MASTER_DETAIL A
+2807|             WHERE A.LOOKUP_TYPE = 'DM_ETC_PROJECT'
+2808|               AND A.VALID_YN    = 'Y'
+2809|               AND A.SEGMENT1    = P_DIVISION_ID
+2810|               AND EXISTS (SELECT 1
+2811|                             FROM (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_PROJECT_CODE, ','))
+2812|                                    UNION ALL SELECT NULL FROM DUAL WHERE P_PROJECT_CODE IS NULL) P
+2813|                            WHERE UPPER(A.SEGMENT2) LIKE UPPER(P.TOKEN) || '%');
+2814|    END IF;
+2815|
+2816|    OPEN O_RESULT_CURSOR FOR
+2817|        SELECT '0'          AS RESULT_CODE
+2818|             , 'SUCCESS'    AS RESULT_MESSAGE
+2819|          FROM DUAL;
+2820|
+2821|END P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX;
+2822|
+2823|/****************************************************************************************************/
+2824|/* Program ID  : P_SSP0046_GET_CUSTOMER_BY_DIVISION                                                 */
+2825|/* Description : 팝업 조회조건 End Customer (AS-IS SSP0046_GET_CUSTOMER_BY_DIVISION)                */
+2826|/*               부서 = 사이트 대표 부서 SCM_MST_SITE_ITEM MAX (#150)                               */
+2827|/****************************************************************************************************/
+2828|PROCEDURE P_SSP0046_GET_CUSTOMER_BY_DIVISION
+2829|(
+2830|    P_DIVISION_ID       IN  VARCHAR2
+2831|  , P_DEPT_ID           IN  VARCHAR2
+2832|  , O_RC1               OUT SYS_REFCURSOR
+2833|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2834|)
+2835|IS
+2836|BEGIN
+2837|
+2838|    OPEN O_RC1 FOR
+2839|        SELECT DISTINCT
+2840|               IA.END_CUSTOMER                                              AS CODE
+2841|             , IA.END_CUSTOMER                                              AS NAME
+2842|          FROM (SELECT A.END_CUSTOMER
+2843|                     , (SELECT MAX(SA.DEPT_ID)
+2844|                          FROM SCM_MST_SITE_ITEM SA
+2845|                             , SCM_MST_SSO_DEPT_INFO SD
+2846|                         WHERE SA.DIVISION_ID = A.DIVISION_ID
+2847|                           AND SA.SCM_SITE_ID = A.SCM_SITE_ID
+2848|                           AND SA.DEPT_ID     = SD.DEPT_ID)                 AS DEPT_ID   /* 사이트 대표 부서, AS-IS 부서 INNER 조건은 MAX 안쪽 (#150) */
+2849|                  FROM SCM_MST_SITE A
+2850|                 WHERE A.VALID_YN = 'Y'
+2851|                   AND NVL(A.END_CUSTOMER, '/') NOT IN ('-', '/')           /* AS-IS END_CUSTOMER <> '' */
+2852|                   AND (P_DIVISION_ID = 'ALL' OR A.DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DIVISION_ID, ','))))
+2853|               ) IA
+2854|         WHERE IA.DEPT_ID IS NOT NULL
+2855|           AND (P_DEPT_ID = 'ALL' OR IA.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DEPT_ID, ','))));
+2856|
+2857|    OPEN O_RESULT_CURSOR FOR
+2858|        SELECT '0'          AS RESULT_CODE
+2859|             , 'SUCCESS'    AS RESULT_MESSAGE
+2860|          FROM DUAL;
+2861|
+2862|END P_SSP0046_GET_CUSTOMER_BY_DIVISION;
+2863|
+2864|/****************************************************************************************************/
+2865|/* Program ID  : P_SSP0046_GET_SITE_BY_DIVISION                                                     */
+2866|/* Description : 팝업 조회조건 Sales Site (AS-IS SSP0046_GET_SITE_BY_DIVISION)                      */
+2867|/*               부서 = 사이트 대표 부서 SCM_MST_SITE_ITEM MAX (#150)                               */
+2868|/****************************************************************************************************/
+2869|PROCEDURE P_SSP0046_GET_SITE_BY_DIVISION
+2870|(
+2871|    P_DIVISION_ID       IN  VARCHAR2
+2872|  , P_DEPT_ID           IN  VARCHAR2
+2873|  , P_END_CUSTOMER      IN  VARCHAR2
+2874|  , O_RC1               OUT SYS_REFCURSOR
+2875|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2876|)
+2877|IS
+2878|BEGIN
+2879|
+2880|    OPEN O_RC1 FOR
+2881|        SELECT IA.SCM_SITE_ID                                               AS CODE
+2882|             , IA.SITE_DESCRIPTION                                          AS NAME
+2883|          FROM (SELECT A.SCM_SITE_ID
+2884|                     , A.SITE_DESCRIPTION
+2885|                     , A.END_CUSTOMER
+2886|                     , (SELECT MAX(SA.DEPT_ID)
+2887|                          FROM SCM_MST_SITE_ITEM SA
+2888|                         WHERE SA.DIVISION_ID = A.DIVISION_ID
+2889|                           AND SA.SCM_SITE_ID = A.SCM_SITE_ID
+2890|                           AND SA.DEPT_ID IS NOT NULL)                      AS DEPT_ID   /* 사이트 대표 부서 (#150) */
+2891|                  FROM SCM_MST_SITE A
+2892|                 WHERE A.SITE_TYPE = 'SALES'
+2893|                   AND A.VALID_YN  = 'Y'
+2894|                   AND (P_DIVISION_ID = 'ALL' OR A.DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DIVISION_ID, ','))))
+2895|               ) IA
+2896|         WHERE (P_DEPT_ID = 'ALL' OR IA.DEPT_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DEPT_ID, ','))))
+2897|           AND (P_END_CUSTOMER = 'ALL'
+2898|                OR NVL(IA.END_CUSTOMER, '/') IN (SELECT NVL(TOKEN, '/') FROM TABLE(FN_STRING_SPLIT(P_END_CUSTOMER, ','))
+2899|                                                 UNION ALL SELECT '/' FROM DUAL WHERE P_END_CUSTOMER IS NULL))
+2900|         ORDER BY FN_ASIS_SORT_KEY(IA.SITE_DESCRIPTION) NULLS FIRST;
+2901|
+2902|    OPEN O_RESULT_CURSOR FOR
+2903|        SELECT '0'          AS RESULT_CODE
+2904|             , 'SUCCESS'    AS RESULT_MESSAGE
+2905|          FROM DUAL;
+2906|
+2907|END P_SSP0046_GET_SITE_BY_DIVISION;
+2908|
+2909|/****************************************************************************************************/
+2910|/* Program ID  : P_SSP0046_GET_TEAM_BY_DIVISION                                                     */
+2911|/* Description : 팝업 조회조건 Team (AS-IS SSP0046_GET_TEAM_BY_DIVISION)                            */
+2912|/*               부서 = Sales 사이트 대표 부서 SCM_MST_SITE_ITEM MAX (#150)                         */
+2913|/****************************************************************************************************/
+2914|PROCEDURE P_SSP0046_GET_TEAM_BY_DIVISION
+2915|(
+2916|    P_DIVISION_ID       IN  VARCHAR2
+2917|  , O_RC1               OUT SYS_REFCURSOR
+2918|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2919|)
+2920|IS
+2921|BEGIN
+2922|
+2923|    OPEN O_RC1 FOR
+2924|        SELECT DISTINCT
+2925|               B.DEPT_ID                                                    AS CODE
+2926|             , B.DEPT_NAME_KO                                               AS NAME
+2927|          FROM (SELECT (SELECT MAX(SA.DEPT_ID)
+2928|                          FROM SCM_MST_SITE_ITEM SA
+2929|                             , SCM_MST_SSO_DEPT_INFO SD
+2930|                         WHERE SA.DIVISION_ID = A.DIVISION_ID
+2931|                           AND SA.SCM_SITE_ID = A.SCM_SITE_ID
+2932|                           AND SA.DEPT_ID     = SD.DEPT_ID)                 AS DEPT_ID   /* 사이트 대표 부서, AS-IS 부서 INNER 조건은 MAX 안쪽 (#150) */
+2933|                  FROM SCM_MST_SITE A
+2934|                 WHERE A.SITE_TYPE = 'SALES'
+2935|                   AND (P_DIVISION_ID = 'ALL' OR A.DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(P_DIVISION_ID, ','))))
+2936|               ) IA
+2937|             , SCM_MST_SSO_DEPT_INFO B
+2938|         WHERE IA.DEPT_ID = B.DEPT_ID;
+2939|
+2940|    OPEN O_RESULT_CURSOR FOR
+2941|        SELECT '0'          AS RESULT_CODE
+2942|             , 'SUCCESS'    AS RESULT_MESSAGE
+2943|          FROM DUAL;
+2944|
+2945|END P_SSP0046_GET_TEAM_BY_DIVISION;
+2946|
+2947|/****************************************************************************************************/
+2948|/* Program ID  : P_SSP0046_GET_COMMON_SPREAD_TITLE                                                  */
+2949|/* Description : 품목 팝업 칸 머리글 (AS-IS SSP0046_GET_COMMON_SPREAD_TITLE)                        */
+2950|/*               사용자 컬럼 설정(SCM_MST_TITLESET_USER 'C')이 없으면 기본 메타, 있으면 사용자 순서 */
+2951|/****************************************************************************************************/
+2952|PROCEDURE P_SSP0046_GET_COMMON_SPREAD_TITLE
+2953|(
+2954|    P_START_YYYYMMDD    IN  VARCHAR2
+2955|  , P_END_YYYYMMDD      IN  VARCHAR2
+2956|  , P_CREATED_BY        IN  VARCHAR2
+2957|  , P_PROGRAM_ID        IN  VARCHAR2
+2958|  , P_SHEET_NAME        IN  VARCHAR2
+2959|  , P_DIVISION_ID       IN  VARCHAR2
+2960|  , O_RC1               OUT SYS_REFCURSOR
+2961|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+2962|)
+2963|IS
+2964|    V_CNT       NUMBER := 0;
+2965|BEGIN
+2966|
+2967|    SELECT COUNT(*)
+2968|      INTO V_CNT
+2969|      FROM SCM_MST_TITLESET_USER U
+2970|     WHERE U.PROGRAM_ID                    = P_PROGRAM_ID
+2971|       AND U.SHEET_NAME                    = P_SHEET_NAME
+2972|       AND U.USER_ID                       = P_CREATED_BY
+2973|       AND U.USER_INQUIRY_COLUMN_TYPE_CODE = 'C';
+2974|
+2975|    IF V_CNT = 0
+2976|    THEN
+2977|        OPEN O_RC1 FOR
+2978|            SELECT C.PROGRAM_ID
+2979|                 , C.SHEET_NAME
+2980|                 , C.COLUMN_NAME
+2981|                 , C.COLUMN_LABEL_NAME
+2982|                 , C.SORT_ORDER_NO
+2983|                 , C.DATA_SORT_METHOD_CODE
+2984|                 , C.SMALL_CLASS_LABEL_NAME
+2985|                 , C.LARGE_CLASS_LABEL_NAME
+2986|                 , CAST(NULL AS VARCHAR2(10))                               AS DAY_CODE
+2987|                 , C.FIXED_FLAG
+2988|                 , C.COLUMN_WIDTH
+2989|                 , C.CELL_CONTROL_OBJECT_TYPE_CODE
+2990|                 , C.CELL_COMBO_DATA_TYPE
+2991|                 , C.DATA_SCALE_NUMBER
+2992|                 , C.DATA_MAX_LENGTH
+2993|                 , C.HORIZONTAL_ALIGN_CODE
+2994|                 , C.UPPERCASE_APPLY_FLAG
+2995|                 , C.VISIBLE_FLAG
+2996|                 , CASE C.VALID_YN
+2997|                        WHEN 'Y' THEN CASE FN_GET_DIVISION_YN(C.DIVISION_ID, P_DIVISION_ID) WHEN 'Y' THEN C.VISIBLE_FLAG ELSE 'N' END
+2998|                        ELSE C.VALID_YN
+2999|                   END                                                      AS VALID_YN
+3000|                 , C.DEFAULT_FLAG
+3001|                 , C.USER_SELECTABLE_FLAG
+3002|                 , 0                                                        AS SEQ
+3003|              FROM SCM_MST_SHEET_COLUMNS C
+3004|             WHERE C.PROGRAM_ID   = P_PROGRAM_ID
+3005|               AND C.SHEET_NAME   = P_SHEET_NAME
+3006|               AND P_DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(C.DIVISION_ID, ',')))
+3007|             ORDER BY SEQ
+3008|                    , SORT_ORDER_NO;
+3009|    ELSE
+3010|        OPEN O_RC1 FOR
+3011|            SELECT U.PROGRAM_ID
+3012|                 , U.SHEET_NAME
+3013|                 , U.COLUMN_NAME
+3014|                 , C.COLUMN_LABEL_NAME
+3015|                 , U.SORT_ORDER_NO
+3016|                 , U.DATA_SORT_METHOD_CODE
+3017|                 , C.SMALL_CLASS_LABEL_NAME
+3018|                 , C.LARGE_CLASS_LABEL_NAME
+3019|                 , CAST(NULL AS VARCHAR2(10))                               AS DAY_CODE
+3020|                 , C.FIXED_FLAG
+3021|                 , C.COLUMN_WIDTH
+3022|                 , C.CELL_CONTROL_OBJECT_TYPE_CODE
+3023|                 , C.CELL_COMBO_DATA_TYPE
+3024|                 , C.DATA_SCALE_NUMBER
+3025|                 , C.DATA_MAX_LENGTH
+3026|                 , C.HORIZONTAL_ALIGN_CODE
+3027|                 , C.UPPERCASE_APPLY_FLAG
+3028|                 , C.VISIBLE_FLAG
+3029|                 , C.DEFAULT_FLAG
+3030|                 , C.USER_SELECTABLE_FLAG
+3031|                 , CASE C.VALID_YN
+3032|                        WHEN 'Y' THEN CASE FN_GET_DIVISION_YN(C.DIVISION_ID, P_DIVISION_ID) WHEN 'Y' THEN C.VISIBLE_FLAG ELSE 'N' END
+3033|                        ELSE C.VALID_YN
+3034|                   END                                                      AS VALID_YN
+3035|                 , 1                                                        AS SEQ
+3036|              FROM SCM_MST_TITLESET_USER U
+3037|                 , SCM_MST_SHEET_COLUMNS C
+3038|             WHERE U.PROGRAM_ID                    = C.PROGRAM_ID
+3039|               AND U.SHEET_NAME                    = C.SHEET_NAME
+3040|               AND U.COLUMN_NAME                   = C.COLUMN_NAME
+3041|               AND U.PROGRAM_ID                    = P_PROGRAM_ID
+3042|               AND U.SHEET_NAME                    = P_SHEET_NAME
+3043|               AND U.USER_ID                       = P_CREATED_BY
+3044|               AND U.USER_INQUIRY_COLUMN_TYPE_CODE = 'C'
+3045|               AND P_DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(C.DIVISION_ID, ',')))
+3046|             UNION ALL
+3047|            SELECT C.PROGRAM_ID
+3048|                 , C.SHEET_NAME
+3049|                 , C.COLUMN_NAME
+3050|                 , C.COLUMN_LABEL_NAME
+3051|                 , C.SORT_ORDER_NO
+3052|                 , C.DATA_SORT_METHOD_CODE
+3053|                 , C.SMALL_CLASS_LABEL_NAME
+3054|                 , C.LARGE_CLASS_LABEL_NAME
+3055|                 , CAST(NULL AS VARCHAR2(10))                               AS DAY_CODE
+3056|                 , C.FIXED_FLAG
+3057|                 , C.COLUMN_WIDTH
+3058|                 , C.CELL_CONTROL_OBJECT_TYPE_CODE
+3059|                 , C.CELL_COMBO_DATA_TYPE
+3060|                 , C.DATA_SCALE_NUMBER
+3061|                 , C.DATA_MAX_LENGTH
+3062|                 , C.HORIZONTAL_ALIGN_CODE
+3063|                 , C.UPPERCASE_APPLY_FLAG
+3064|                 , C.VISIBLE_FLAG
+3065|                 , C.DEFAULT_FLAG
+3066|                 , C.USER_SELECTABLE_FLAG
+3067|                 , CASE C.VALID_YN
+3068|                        WHEN 'Y' THEN CASE FN_GET_DIVISION_YN(C.DIVISION_ID, P_DIVISION_ID) WHEN 'Y' THEN C.VISIBLE_FLAG ELSE 'N' END
+3069|                        ELSE C.VALID_YN
+3070|                   END                                                      AS VALID_YN
+3071|                 , 2                                                        AS SEQ
+3072|              FROM SCM_MST_SHEET_COLUMNS C
+3073|             WHERE C.PROGRAM_ID   = P_PROGRAM_ID
+3074|               AND C.SHEET_NAME   = P_SHEET_NAME
+3075|               AND C.VISIBLE_FLAG = 'N'
+3076|               AND NVL(C.DEFAULT_FLAG, '/') IN ('-', '/')                   /* AS-IS DEFAULT_FLAG = '' */
+3077|               AND C.VALID_YN     = 'Y'
+3078|               AND P_DIVISION_ID IN (SELECT TOKEN FROM TABLE(FN_STRING_SPLIT(C.DIVISION_ID, ',')))
+3079|             ORDER BY SEQ
+3080|                    , SORT_ORDER_NO;
+3081|    END IF;
+3082|
+3083|    OPEN O_RESULT_CURSOR FOR
+3084|        SELECT '0'          AS RESULT_CODE
+3085|             , 'SUCCESS'    AS RESULT_MESSAGE
+3086|          FROM DUAL;
+3087|
+3088|END P_SSP0046_GET_COMMON_SPREAD_TITLE;
+3089|
+3090|/****************************************************************************************************/
+3091|/* Program ID  : P_SSP0046_GET_COMMON_SPREAD_TITLE_EX                                               */
+3092|/* Description : 프로젝트 팝업 칸 머리글 (AS-IS SSP0046_GET_COMMON_SPREAD_TITLE_EX, 사업부 조건 없음) */
+3093|/****************************************************************************************************/
+3094|PROCEDURE P_SSP0046_GET_COMMON_SPREAD_TITLE_EX
+3095|(
+3096|    P_START_YYYYMMDD    IN  VARCHAR2
+3097|  , P_END_YYYYMMDD      IN  VARCHAR2
+3098|  , P_CREATED_BY        IN  VARCHAR2
+3099|  , P_PROGRAM_ID        IN  VARCHAR2
+3100|  , P_SHEET_NAME        IN  VARCHAR2
+3101|  , O_RC1               OUT SYS_REFCURSOR
+3102|  , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+3103|)
+3104|IS
+3105|    V_CNT       NUMBER := 0;
+3106|BEGIN
+3107|
+3108|    SELECT COUNT(*)
+3109|      INTO V_CNT
+3110|      FROM SCM_MST_TITLESET_USER U
+3111|         , SCM_MST_SHEET_COLUMNS C
+3112|     WHERE U.PROGRAM_ID                    = C.PROGRAM_ID
+3113|       AND U.SHEET_NAME                    = C.SHEET_NAME
+3114|       AND U.COLUMN_NAME                   = C.COLUMN_NAME
+3115|       AND U.PROGRAM_ID                    = P_PROGRAM_ID
+3116|       AND U.SHEET_NAME                    = P_SHEET_NAME
+3117|       AND U.USER_ID                       = P_CREATED_BY
+3118|       AND U.USER_INQUIRY_COLUMN_TYPE_CODE = 'C';
+3119|
+3120|    IF V_CNT = 0
+3121|    THEN
+3122|        OPEN O_RC1 FOR
+3123|            SELECT C.PROGRAM_ID
+3124|                 , C.SHEET_NAME
+3125|                 , C.COLUMN_NAME
+3126|                 , C.COLUMN_LABEL_NAME
+3127|                 , C.SORT_ORDER_NO
+3128|                 , C.DATA_SORT_METHOD_CODE
+3129|                 , C.SMALL_CLASS_LABEL_NAME
+3130|                 , C.LARGE_CLASS_LABEL_NAME
+3131|                 , CAST(NULL AS VARCHAR2(10))                               AS DAY_CODE
+3132|                 , C.FIXED_FLAG
+3133|                 , C.COLUMN_WIDTH
+3134|                 , C.CELL_CONTROL_OBJECT_TYPE_CODE
+3135|                 , C.CELL_COMBO_DATA_TYPE
+3136|                 , C.DATA_SCALE_NUMBER
+3137|                 , C.DATA_MAX_LENGTH
+3138|                 , C.HORIZONTAL_ALIGN_CODE
+3139|                 , C.UPPERCASE_APPLY_FLAG
+3140|                 , C.VISIBLE_FLAG
+3141|                 , C.DEFAULT_FLAG
+3142|                 , C.USER_SELECTABLE_FLAG
+3143|                 , C.VALID_YN
+3144|                 , 0                                                        AS SEQ
+3145|              FROM SCM_MST_SHEET_COLUMNS C
+3146|             WHERE C.PROGRAM_ID   = P_PROGRAM_ID
+3147|               AND C.SHEET_NAME   = P_SHEET_NAME
+3148|             ORDER BY SEQ
+3149|                    , SORT_ORDER_NO;
+3150|    ELSE
+3151|        OPEN O_RC1 FOR
+3152|            SELECT U.PROGRAM_ID
+3153|                 , U.SHEET_NAME
+3154|                 , U.COLUMN_NAME
+3155|                 , C.COLUMN_LABEL_NAME
+3156|                 , U.SORT_ORDER_NO
+3157|                 , U.DATA_SORT_METHOD_CODE
+3158|                 , C.SMALL_CLASS_LABEL_NAME
+3159|                 , C.LARGE_CLASS_LABEL_NAME
+3160|                 , CAST(NULL AS VARCHAR2(10))                               AS DAY_CODE
+3161|                 , C.FIXED_FLAG
+3162|                 , C.COLUMN_WIDTH
+3163|                 , C.CELL_CONTROL_OBJECT_TYPE_CODE
+3164|                 , C.CELL_COMBO_DATA_TYPE
+3165|                 , C.DATA_SCALE_NUMBER
+3166|                 , C.DATA_MAX_LENGTH
+3167|                 , C.HORIZONTAL_ALIGN_CODE
+3168|                 , C.UPPERCASE_APPLY_FLAG
+3169|                 , C.VISIBLE_FLAG
+3170|                 , C.DEFAULT_FLAG
+3171|                 , C.USER_SELECTABLE_FLAG
+3172|                 , C.VALID_YN
+3173|                 , 1                                                        AS SEQ
+3174|              FROM SCM_MST_TITLESET_USER U
+3175|                 , SCM_MST_SHEET_COLUMNS C
+3176|             WHERE U.PROGRAM_ID                    = C.PROGRAM_ID
+3177|               AND U.SHEET_NAME                    = C.SHEET_NAME
+3178|               AND U.COLUMN_NAME                   = C.COLUMN_NAME
+3179|               AND U.PROGRAM_ID                    = P_PROGRAM_ID
+3180|               AND U.SHEET_NAME                    = P_SHEET_NAME
+3181|               AND U.USER_ID                       = P_CREATED_BY
+3182|               AND U.USER_INQUIRY_COLUMN_TYPE_CODE = 'C'
+3183|             UNION ALL
+3184|            SELECT C.PROGRAM_ID
+3185|                 , C.SHEET_NAME
+3186|                 , C.COLUMN_NAME
+3187|                 , C.COLUMN_LABEL_NAME
+3188|                 , C.SORT_ORDER_NO
+3189|                 , C.DATA_SORT_METHOD_CODE
+3190|                 , C.SMALL_CLASS_LABEL_NAME
+3191|                 , C.LARGE_CLASS_LABEL_NAME
+3192|                 , CAST(NULL AS VARCHAR2(10))                               AS DAY_CODE
+3193|                 , C.FIXED_FLAG
+3194|                 , C.COLUMN_WIDTH
+3195|                 , C.CELL_CONTROL_OBJECT_TYPE_CODE
+3196|                 , C.CELL_COMBO_DATA_TYPE
+3197|                 , C.DATA_SCALE_NUMBER
+3198|                 , C.DATA_MAX_LENGTH
+3199|                 , C.HORIZONTAL_ALIGN_CODE
+3200|                 , C.UPPERCASE_APPLY_FLAG
+3201|                 , C.VISIBLE_FLAG
+3202|                 , C.DEFAULT_FLAG
+3203|                 , C.USER_SELECTABLE_FLAG
+3204|                 , C.VALID_YN
+3205|                 , 2                                                        AS SEQ
+3206|              FROM SCM_MST_SHEET_COLUMNS C
+3207|             WHERE C.PROGRAM_ID   = P_PROGRAM_ID
+3208|               AND C.SHEET_NAME   = P_SHEET_NAME
+3209|               AND C.VISIBLE_FLAG = 'N'
+3210|               AND NVL(C.DEFAULT_FLAG, '/') IN ('-', '/')                   /* AS-IS DEFAULT_FLAG = '' */
+3211|               AND C.VALID_YN     = 'Y'
+3212|             ORDER BY SEQ
+3213|                    , SORT_ORDER_NO;
+3214|    END IF;
+3215|
+3216|    OPEN O_RESULT_CURSOR FOR
+3217|        SELECT '0'          AS RESULT_CODE
+3218|             , 'SUCCESS'    AS RESULT_MESSAGE
+3219|          FROM DUAL;
+3220|
+3221|END P_SSP0046_GET_COMMON_SPREAD_TITLE_EX;
+3222|
+3223|END PKG_SSP0046;

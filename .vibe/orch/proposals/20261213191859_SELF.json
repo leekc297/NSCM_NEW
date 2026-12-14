@@ -1,0 +1,30 @@
+{
+  "id": "20261213191859_SELF",
+  "at": "2026-12-13T19:18:59+09:00",
+  "ms": 1797157139469,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn docs packs tools_other ene harness 의 생성기 밖 절도 수동 절 폴더로 보존",
+  "title": "P9 docs, packs, tools_other, e2e, harness 의 생성기 밖 절도 수동 절 폴더로 보존",
+  "evidence": "2026-12-13 생성 결과와 지금 diff 비교: docs 13 → 12, packs 20 → 15, tools_other 57 → 56, harness 344 → 343 으로 절이 줄고, e2e 는 13절 중 8절 내용이 다름. 손으로 넣은 절과 소스가 바뀌어 달라진 절이 섞여 있어 구분 필요",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual"
+  ],
+  "before_after": "손으로 넣은 절만 골라 patches/manual/<묶음>/ 에 파일별로 저장. 소스가 바뀌어 달라진 절은 새 생성 결과를 씀",
+  "verify": "gen_patches.py 를 임시 폴더 출력으로 실행해 묶음별 절 수 비교. 반영 전 docs 12, packs 15, tools_other 56, harness 343 → 기대 docs 13, packs 20, tools_other 57, harness 344(harness 는 병렬 안 반영 뒤 다시 잼)",
+  "rollback": "추가한 수동 절 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209150720_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

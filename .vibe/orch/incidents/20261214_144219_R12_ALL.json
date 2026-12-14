@@ -1,0 +1,83 @@
+{
+  "id": "20261214_144219_R12_ALL",
+  "at": "2026-12-14T14:42:19+09:00",
+  "ms": 1797226939288,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 1181초(기준 300초) 20261205202756_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261205202756_SELF|1797220308069",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-14 12:51~2026-12-14 13:11 회차 2개: 2026-12-14 13:06 S1,S2,S4 907초 · 2026-12-14 13:11 S1,S2,S4 273초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261205202756_SELF|1797220308069",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T14:42:32+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T14:48:46+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/run_all.js:15-20 이 동시 실행 개수를 시작 때 한 번만 정함. 여유 메모리가 12:52:23 1587MB(기준 3072MB 미만)여서 시험을 1개씩 돌린 것으로 판단함. 12:57:23 3533MB 로 회복된 뒤에도 개수를 올리는 코드가 없음. 시험 306개 소요 합계 959.8초가 상한 900초(orch-selfcheck.js:22 selfTestTimeoutSec)를 넘어 exit -2 로 끝났고, 게이트를 다시 재어 273초가 더 걸림. 907초 회차의 동시 개수는 기록이 · 개선안 등록 20261214144845_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T14-42-38_claude_orch.log",
+      "sec": 363,
+      "turns": 31,
+      "costUsd": 1.680444,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/run_all.js:15-20 이 동시 실행 개수를 시작 때 한 번만 정함. 여유 메모리가 12:52:23 1587MB(기준 3072MB 미만)여서 시험을 1개씩 돌린 것으로 판단함. 12:57:23 3533MB 로 회복된 뒤에도 개수를 올리는 코드가 없음. 시험 306개 소요 합계 959.8초가 상한 900초(orch-selfcheck.js:22 selfTestTimeoutSec)를 넘어 exit -2 로 끝났고, 게이트를 다시 재어 273초가 더 걸림. 907초 회차의 동시 개수는 기록이 없어 직접 확인은 못함",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl, mem.jsonl, 안 20261205202756_SELF 기록, run_all.js, orch-selfcheck.js 대조",
+        "result": "907초 회차 = 시험 실행기 시간 초과, 같은 시간대 여유 메모리 1587MB 확인"
+      },
+      {
+        "grade": "A",
+        "what": "%TEMP%/u49_repro 에서 메모리 부족 뒤 회복을 재현하고 수정 사본과 비교",
+        "result": "종전 동시 1개 13.5초, 수정 사본 1 → 4개 5.8초, 둘 다 12개 통과. 저장소 파일 변경 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-14 14:46~14:48 실행. node %TEMP%/u49_repro/repro.js: 회복 13.5초 → 5.8초, 계속 부족 13.4초 → 12.9초(동시 1 유지), 충분 2.2초 → 2.2초(동시 8 유지). 수정 사본 node --check 통과. t_run_all_par.js, t_run_all_changed.js 는 종전과 수정 사본에서 각각 ALL PASS. 시험 306개 전체를 수정 사본으로 돌리는 것은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "시험 실행기가 메모리 부족으로 1개씩 돌기 시작하면 메모리가 회복돼도 끝까지 1개로 돌아 900초 상한을 넘기는 결함",
+      "evidence": "사건 20261214_144219_R12_ALL. events.jsonl 2026-12-14 13:06:55 게이트 907초, 13:11:29 273초(안 20261205202756_SELF). 안 history 'S2 시험 실행기 결과 없음: exit -2 [시간 초과]'. mem.jsonl freeMB 12:48:03 8185, 12:52:23 1587, 12:57:23 3533, 13:02:23 3602. tools/VibeManager/test/run_all.js:15-20(PAR 한 번 계산), :81-82(1개면 순차 반복). %TEMP%/vm_run_all_ms_ea0a5417430f.json 의 현재 시험 306개 합계 959.8초. selfTestTimeoutSec 900(orch-selfcheck.js:22)",
+      "targets": [
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_run_all_par.js"
+      ],
+      "before_after": "변경 전: PAR 를 시작 때 한 번 계산하고 끝까지 씀. --json 실행은 끝날 때만 출력해 시간 초과 때 동시 개수와 진행 수가 남지 않음. 변경 후: 1) PAR 계산을 parOf() 함수로 바꾸고 시험 1개가 끝날 때마다 다시 계산함. 지금 개수보다 크면 작업자를 늘림. 기준 3072MB, 4096MB 와 개수 1, 4, 코어 절반(최대 8)은 그대로 두고 실행 중에 줄이지는 않음. 2) VM_TEST_PAR 를 준 실행은 그 값으로 고정함. 3) 동시 1개일 때 난 실패는 종전대로 바로 settle(solo false), 2개 이상일 때 난 실패는 종전대로 끝난 뒤 혼자 다시 돌림. 4) 결과의 par, parWhy 는 시작 값으로 두고 parMax, parUp[{sec, from, to, why}] 칸을 더함. 5) --json 이면 30초마다 stdout 에 'PROG 끝난 수/전체 동시 n 초 (시작 n: 사유)' 한 줄을 냄. RESULT 줄과 섞이지 않게 stderr 는 쓰지 않음. 6) t_run_all_par.js 에 os.freemem 을 1587MB → 3533MB 로 바꾸는 --require 대역 시험을 더함(parMax 4, parUp 1건, 계속 부족이면 parMax 1, VM_TEST_PAR=1 이면 parMax 1). 돌리는 시험 목록과 판정은 그대로임. 동작 사본 %TEMP%/u49_repro/vm/test/run_all.js. 대기 안 20261212213649_SELF 도 run_all.js 를 대상으로 하므로 고치기 직전에 다시 읽음",
+      "verify": "node --check tools/VibeManager/test/run_all.js · node tools/VibeManager/test/t_run_all_par.js tools/VibeManager(지금 ALL PASS → 새 대역 시험 포함 ALL PASS) · node tools/VibeManager/test/t_run_all_changed.js tools/VibeManager(지금 ALL PASS → ALL PASS) · 대역 시험 기대값: 1587MB → 3533MB 일 때 동시 개수 지금 1 고정 → 변경 뒤 4",
+      "rollback": "run_all.js, t_run_all_par.js 를 반영 전 백업(.bak_<날짜>_self<시각>)으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "실행 실패 1건(시험 실행기 900초 시간 초과)의 원인 수정. 최근 U49 사건 6건(12-13 2건, 12-14 4건)은 반영 전후 게이트를 합친 감지기 오판(20261213100521_INC)으로 기록돼 있어 원인이 다름. 같은 원인의 재발 2건 이상은 확인되지 않음"
+    },
+    "followups": []
+  },
+  "proposal": "20261214144845_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261214144845_INC",
+    "at": "2026-12-14T14:48:46+09:00"
+  },
+  "progressAt": "2026-12-14T14:48:46+09:00"
+}

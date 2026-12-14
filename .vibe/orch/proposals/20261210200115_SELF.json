@@ -1,0 +1,165 @@
+{
+  "id": "20261210200115_SELF",
+  "at": "2026-12-10T20:01:15+09:00",
+  "ms": 1796900475820,
+  "source": "self",
+  "status": "applied",
+  "sig": "vmo 반영 밖 사람 세션의 vm .js 편집에도 정의 안 된 이름 검사 걸기",
+  "title": "VMO 반영 밖 사람 세션의 VM .js 편집에도 정의 안 된 이름 검사 걸기",
+  "evidence": "사건 20261208_230541_R12_ALL: workbench.js 4901줄 주석에 묻힌 const cwd 가 백업 커밋 94402ce51(2026-12-08 15:20)에 들어감. 반영 게이트를 거친 편집인지 미확인. 이번 변경은 VMO 자가 반영 게이트에만 적용됨",
+  "targets": [
+    "tools/VibeManager/selfcheck-s1.js",
+    ".claude/hooks",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "before_after": "변경 전: 사람 세션 Edit 뒤 정의 안 된 이름은 다음 자가진단 주기에 잡힘. 변경 후: VM .js 편집 직후 hook 이 그 파일만 no-undef 로 검사해 알림",
+  "verify": "반영 전 미측정. 확인 방법: 주석 안 const 표본 파일을 편집하면 hook 출력에 'cwd' 가 나오는지 확인",
+  "rollback": "hook 등록 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T15:11:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T15:11:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8991, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 15:11:11), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1511"
+    },
+    {
+      "at": "2026-12-14T15:11:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T15:18:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8994, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 selfcheck-s1.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T15:18:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: hook 출력 없음(15:12:17) → 'cwd' 3줄 알림(15:15:28). node --check selfcheck-s1.js = syntax ok. t_orch_selfcheck_hidden.js = ALL PASS PASS 21, exit 0(새 시험 U1~U3 포함). t_offthread.js = ALL PASS, exit 0. doc_style.py selfcheck-s1.js = 위반 0 → 0(15:15:45). --undef 로 본 workbench.js, selfcheck-s1.js,  · 변경 50개 파일 · 대상 목록 밖 변경 46개: _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/02_uilog.jsonl, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/05_measure.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/09_hist.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/10_build.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/11_pt.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0046.BODY.TOBE.sql",
+      "log": ".vibe\\logs\\2026-12-14T15-11-42_claude_orch.log",
+      "sec": 257,
+      "costUsd": 1.3037822000000003,
+      "files": [
+        ".claude/hooks/README.md",
+        ".claude/hooks/check-vm-doc-style.py",
+        "tools/VibeManager/selfcheck-s1.js",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/02_uilog.jsonl",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/05_measure.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/09_hist.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/10_build.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/11_pt.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0046.BODY.TOBE.sql",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0046_PT.BODY.sql",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0046_PT.SPEC.sql",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0060.BODY.TOBE.sql",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0060_PT.BODY.sql",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/PKG_SSP0060_PT.SPEC.sql",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE40_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE40_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE81TEAM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE81TEAM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_CE82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_GM82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_GM82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_HQ40_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_HQ40_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_MI82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_MI82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK81SITE_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK81SITE_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK81_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK81_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK82_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK82_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PK82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PKHM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_PKHM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1009_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1009_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1120_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1120_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1214_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/PT1_WA1214_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/pairs.json",
+        "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209044359_INC",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797228689729,
+  "autoFp": "618b0f68fc",
+  "applyStartMs": 1797228702193,
+  "aiEndMs": 1797228959635,
+  "verifyJudge": {
+    "at": "2026-12-14T15:16:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8994, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261214_self1511",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "selfcheck-s1.js"
+  ],
+  "appliedMs": 1797229120083,
+  "synced": [
+    "selfcheck-s1.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "주석에 const cwd 가 묻힌 표본(%TEMP%/vmundef_s1/tools/VibeManager)으로 확인. 반영 전 15:12:17 hook 직접 실행 = 출력 없음, exit 0. 반영 뒤 15:15:28 같은 입력 = \"[정의 안 된 이름] tools/VibeManager/sample_undef.js 1건 ... 'cwd' 3줄\", exit 0, 0.317초. Edit 도구로 live.js 를 고쳤을 때도 PostToolUse:Edit 추가 컨텍스트에 'cwd' 3줄이 나옴"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/selfcheck-s1.js",
+      ".claude/hooks/check-vm-doc-style.py",
+      ".claude/hooks/README.md",
+      "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: hook 출력 없음(15:12:17) → 'cwd' 3줄 알림(15:15:28). node --check selfcheck-s1.js = syntax ok. t_orch_selfcheck_hidden.js = ALL PASS PASS 21, exit 0(새 시험 U1~U3 포함). t_offthread.js = ALL PASS, exit 0. doc_style.py selfcheck-s1.js = 위반 0 → 0(15:15:45). --undef 로 본 workbench.js, selfcheck-s1.js, orchestra.js = 각 0건. run_all.js 전체는 미실행(VMO 게이트가 실행)",
+    "note": ".claude/settings.json 은 targets 밖이라 고치지 않음. 이미 등록된 check-vm-doc-style.py 가 selfcheck-s1.js --undef <파일> 을 부름. 이 검사만 되돌리려면 main 의 undef_lines 호출 줄을 지움(등록 줄을 지우면 문장 규칙 알림도 꺼짐). harness.json orch.selfUndefCheck true 일 때만 검사(사용자 결정 2026-11-27 10:18, CHANGELOG.md:15511). 검사 범위는 Write, Edit, MultiEdit 로 고친 tools/VibeManager 바로 아래 .js. test 폴더, Bash 편집, VS Code 손 편집은 검사하지 않음. 첫 패치 명령은 주석 글 'eslint 가' 가 block-dev-commands 패턴에 걸려 실행되지 않았고, 우회 변수 없이 Edit 도구로 고침. t_offthread.js 는 고칠 내용이 없어 실행만 함",
+    "followups": []
+  },
+  "snap": "prop_20261210200115_SELF"
+}

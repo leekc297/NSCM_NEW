@@ -1,5 +1,5 @@
 // 창 상태 키 함수 시험(2026-12-02 개선안 20261202171745_SELF)
-//   NSCM 5키 = 종전 문자열과 같음, 다른 id = 접두 붙음, 제외 키 접두 없음
+//   NSCM 6키 = 종전 문자열과 같음, 다른 id = 접두 붙음, 제외 키 접두 없음
 //   사용: node test/t_state_key.js <VibeManager 폴더>
 'use strict';
 const path = require('path');
@@ -7,8 +7,8 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : x); if (!c) ok = false; };
 const S = require(path.join(dir, 'vm-state-key'));
 
-const OLD = ['vibeManager.runs', 'vibeManager.lastId', 'vibe.wb.state', 'vibe.prompt.state', 'vibeManager.orch.logOn'];
-chk('대상 키 5종', S.KEYS.length === 5 && OLD.every(n => S.KEYS.some(k => k.name === n)), S.KEYS.map(k => k.name).join(','));
+const OLD = ['vibeManager.runs', 'vibeManager.lastId', 'vibe.wb.state', 'vibe.wbfree.state', 'vibe.prompt.state', 'vibeManager.orch.logOn'];
+chk('대상 키 6종', S.KEYS.length === 6 && OLD.every(n => S.KEYS.some(k => k.name === n)), S.KEYS.map(k => k.name).join(','));
 for (const n of OLD) {
   chk(`NSCM ${n} = 종전 문자열`, S.key('NSCM', n) === n, S.key('NSCM', n));
   chk(`id 없음 ${n} = 종전 문자열`, S.key('', n) === n && S.key(undefined, n) === n);

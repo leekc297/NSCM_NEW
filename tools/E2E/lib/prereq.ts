@@ -6,14 +6,13 @@
 //   신규행 기본값(D4)·선행 칸 차단 자체를 보는 검사는 이 함수를 부르기 전에 측정해야 한다.
 import type { Page } from '@playwright/test';
 import * as fs from 'fs';
-import * as path from 'path';
 import { probe, parseCsv } from './probe';
+import { screenFact } from './condeval';  // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir
 
-const ROOT = path.join(__dirname, '..', '..', '..');
 export type Prereq = { target: string; except: string; prereq: string; scope: string; cond_kind: string; msg: string; ref: string };
 
 export function loadPrereq(id: string): Prereq[] {
-  const fp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'cell_prereq.csv');
+  const fp = screenFact(id, 'cell_prereq.csv');
   if (!fs.existsSync(fp)) return [];
   // cond_kind=ROW(행 값에 따라 걸리는 가드 — SCP0123 actv_cd == "A003")는 자동으로 채우지 않는다(그 조건이 아닌 행에선 AS-IS 도 요구하지 않음)
   return (parseCsv(fs.readFileSync(fp, 'utf8')) as unknown as Prereq[]).filter(r => r.prereq && r.cond_kind !== 'ROW');

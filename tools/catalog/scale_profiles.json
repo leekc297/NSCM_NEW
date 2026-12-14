@@ -314,10 +314,10 @@
       "gen": {
         "S": {
           "columns": [
-            "REG_USER_ID",
-            "REG_DTTM",
-            "UPD_USER_ID",
-            "UPD_DTTM"
+            "REG_ID",
+            "REG_DT",
+            "UPD_ID",
+            "UPD_DT"
           ],
           "tables": []
         },
@@ -328,30 +328,31 @@
           ],
           "histColumns": [
             "HIST_SEQ",
-            "CHG_TYPE",
-            "CHG_USER_ID",
-            "CHG_DTTM"
+            "HIST_TYPE",
+            "HIST_ID",
+            "HIST_DT"
           ],
           "note": "저장 때 변경 전 행을 이력 표에 기록"
         },
         "L": {
           "inherits": "M",
           "tables": [
-            "TB_AUDIT_LOG",
-            "TB_PRIVACY_ACCESS_LOG"
+            "SYS_AUDIT_LOG",
+            "SYS_PRIV_ACCESS_LOG"
           ],
           "note": "개인정보 칸 조회, 내려받기 기록"
         },
         "E": {
           "inherits": "L",
           "tables": [
-            "TB_ESIGN",
-            "TB_RETENTION_POLICY"
+            "SYS_RETENTION_POLICY"
           ],
           "columns": [
-            "ESIGN_ID"
+            "SIGN_ID",
+            "SIGN_DT",
+            "SIGN_HASH"
           ],
-          "note": "규제 대상 저장에 전자서명, 보존 기간별 정리 배치"
+          "note": "규제 대상 저장에 전자서명(SYS_AUDIT_LOG 서명 칸 3개), 보존 기간별 정리 배치"
         }
       }
     },

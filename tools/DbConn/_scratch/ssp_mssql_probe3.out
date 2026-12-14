@@ -1,0 +1,9 @@
+dbs ['master', 'tempdb', 'model', 'msdb', 'ENG_SCP', 'OPTENG_SCP', 'LGCE_INFDEV', 'LGCE_SCMDEV', 'LGCE_FPDEV_TR', 'SSISDB', 'ETL_META', 'ENG_SCP_NEW', 'OPTENG_SCP_NEW', 'LGCE_INFDEV_NEW', 'LGCE_FPDEV_TR_NEW', 'LGCE_SCMDEV_NEW', 'DEV_NEW81_BK']
+Traceback (most recent call last):
+  File "C:\Projects\NSCM\tools\DbConn\_scratch\ssp_mssql_probe3.py", line 10, in <module>
+    rows = q("select o.name from sys.sql_modules m join sys.objects o on o.object_id=m.object_id where m.definition like ?", '%'+pat+'%')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\NSCM\tools\DbConn\_scratch\ssp_mssql_probe3.py", line 7, in q
+    cur.execute(sql, a); return cur.fetchall()
+    ^^^^^^^^^^^^^^^^^^^
+pyodbc.OperationalError: ('HYT00', '[HYT00] [Microsoft][ODBC Driver 17 for SQL Server]Query timeout expired (0) (SQLExecDirectW)')

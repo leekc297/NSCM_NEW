@@ -1,0 +1,112 @@
+{
+  "id": "20261210045510_SELF",
+  "at": "2026-12-10T04:55:10+09:00",
+  "ms": 1796846110350,
+  "source": "self",
+  "status": "applied",
+  "sig": "rn 제외 원장 만들기 파워빌더",
+  "title": "R464 제외 원장 만들기(파워빌더)",
+  "evidence": "ls .vibe/orch/user_excluded.json → No such file. harness.json orch.excludeTopics = undefined(2026-12-10 측정). 2026-12-04 13:47 사용자 지시 '지금 파워빌더 관련 작업 진행 하지 않겠습니다. 이 작업 관련 추천 하지마세요.'",
+  "targets": [
+    ".vibe/orch/user_excluded.json"
+  ],
+  "before_after": "원장 없음 → {\"topics\":[{\"words\":[\"파워빌더\",\"PowerBuilder\"],\"why\":\"2026-12-04 13:47 사용자 지시\",\"at\":\"2026-12-04\"}]}",
+  "verify": "node -e \"console.log(require('./tools/VibeManager/next-prompt').excluded({root:process.cwd()}))\" 지금 [] → 기대 [ '파워빌더', 'PowerBuilder' ]",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T17:49:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:51:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1749"
+    },
+    {
+      "at": "2026-12-12T17:51:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:51:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T17:51:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-12 17:51:24): 파일 없음(ls: No such file or directory), excluded() 출력 []. 반영 뒤(2026-12-12 17:51:33): excluded() 출력 [ '파워빌더', 'PowerBuilder' ]. JSON.parse 로 읽은 내용이 개선안 before_after 와 같음. · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-12T17-51-14_20261210045510SELF_claude_orch.log",
+      "sec": 37,
+      "costUsd": 0.4470776,
+      "files": [
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:14+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261210001449_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065364088,
+  "autoFp": "8c6842191d",
+  "applyStartMs": 1797065473807,
+  "aiEndMs": 1797065512077,
+  "verifyJudge": {
+    "at": "2026-12-12T17:51:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1749",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797065518046,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e \"console.log(require('./tools/VibeManager/next-prompt').excluded({root:process.cwd()}))\" 반영 전 [] → 반영 뒤 [ '파워빌더', 'PowerBuilder' ]"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/user_excluded.json"
+    ],
+    "verify_result": "반영 전(2026-12-12 17:51:24): 파일 없음(ls: No such file or directory), excluded() 출력 []. 반영 뒤(2026-12-12 17:51:33): excluded() 출력 [ '파워빌더', 'PowerBuilder' ]. JSON.parse 로 읽은 내용이 개선안 before_after 와 같음.",
+    "note": "새 파일 1개만 만듦. 되돌리기 = 파일 삭제. next-prompt.js 는 다른 안이 반영 중이라 열거나 고치지 않고 검증 명령으로 불러오기만 함. 추천 프롬프트 화면에서 파워빌더 항목이 빠지는지는 확인하지 않음. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트 몫이라 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261210045510_SELF",
+  "earlyClosed": "2026-12-12T17:51:58+09:00"
+}

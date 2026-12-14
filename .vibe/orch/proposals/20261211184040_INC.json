@@ -1,0 +1,25 @@
+{
+  "id": "20261211184040_INC",
+  "at": "2026-12-11T18:40:40+09:00",
+  "ms": 1796982040664,
+  "source": "incident",
+  "status": "pending",
+  "sig": "사용자가 지운 un 사건과 같은 구간이 n시간 안에 다시 사건으로 올라옴",
+  "title": "사용자가 지운 U51 사건과 같은 구간이 24시간 안에 다시 사건으로 올라옴",
+  "evidence": "같은 서명 R12|S13|U51|1796967080205 사건 20261211_153724_R12_ALL_3(사용자 제거로 닫음), 20261211_183424_R12_ALL_2(재발생). events.jsonl 40279행, 40714행. cpuMetricMismatch 판정 구간이 24시간(DAY)이라 같은 구간이 계속 실패로 남음",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-selfcheck.js"
+  ],
+  "before_after": "변경 전 = 사용자가 지운 key 와 같은 S13 실패를 다시 사건으로 올림. 변경 후 = 사용자가 지운 key 는 새 표본이 그 구간에 더해질 때만 다시 올림",
+  "verify": "events.jsonl 에서 같은 sig incident 건수 확인. 지금 2건(15:37, 18:34). 기대값 = 지운 뒤 같은 구간 재발생 0건. 지운 기록을 어디서 보는지 소스 미확인",
+  "rollback": "대상 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261211_183424_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261211184038_INC"
+}

@@ -1,0 +1,12 @@
+diff --git a/tools/Harness/generative/ddl_check.js b/tools/Harness/generative/ddl_check.js
+--- a/tools/Harness/generative/ddl_check.js
++++ b/tools/Harness/generative/ddl_check.js
+@@ -19,7 +19,7 @@
+ const G4 = require('./g4_db.js');
+ 
+ const KINDS = ['naming', 'noPk', 'fkTarget', 'seedNotNull', 'dialect'];
+-const PACK_JSON = path.join(__dirname, '..', '..', 'packs', 'tobe-db', 'oracle19c', 'pack.json');
++const PACK_JSON = path.join(__dirname, '..', '..', '..', 'packs', 'tobe-db', 'oracle19c', 'pack.json');
+ const DEFAULT_BANNED = ['DATEADD', 'CHARINDEX', 'STRING_SPLIT', 'GETDATE', 'ISNULL', 'IIF', "N'", 'NOLOCK'];
+ 
+ // 금지어 = oracle19c 팩 dbConvert.check 괄호 안 목록. 팩이 없거나 목록을 못 읽으면 같은 기본 목록

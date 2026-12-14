@@ -1,44 +1,127 @@
 {
- "id": "20261201064117_SELF",
- "at": "2026-12-01T06:41:17+09:00",
- "ms": 1796074877483,
- "source": "self",
- "status": "pending",
- "sig": "남은 진단 지시 n개 파일도 남은 원인 목록을 summary 끝에 적게 함",
- "title": "남은 진단 지시 4개 파일도 남은 원인 목록을 summary 끝에 적게 함",
- "evidence": "Grep: vmo_work_asislive.md:22, vmo_work_facts.md:27, vmo_work_formscen.md:24 'summary 끝에 남은 원인', vmo_work_gencand.md:26 'summary 끝에 남은 후보'",
- "targets": [
-  "tools/Harness/prompts/vmo_work_asislive.md",
-  "tools/Harness/prompts/vmo_work_facts.md",
-  "tools/Harness/prompts/vmo_work_formscen.md",
-  "tools/Harness/prompts/vmo_work_gencand.md"
- ],
- "before_after": "전: summary 끝. 후: summary 둘째 줄",
- "verify": "네 파일에서 'summary 둘째 줄' 문구 검색 각 1건, node tools/VibeManager/test/t_orch_sessionwork.js ALL PASS",
- "rollback": "대상 파일 .bak",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261130205023_SELF",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "묶음 밖"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201064117_SELF",
+  "at": "2026-12-01T06:41:17+09:00",
+  "ms": 1796074877483,
+  "source": "self",
+  "status": "applied",
+  "sig": "남은 진단 지시 n개 파일도 남은 원인 목록을 summary 끝에 적게 함",
+  "title": "남은 진단 지시 4개 파일도 남은 원인 목록을 summary 끝에 적게 함",
+  "evidence": "Grep: vmo_work_asislive.md:22, vmo_work_facts.md:27, vmo_work_formscen.md:24 'summary 끝에 남은 원인', vmo_work_gencand.md:26 'summary 끝에 남은 후보'",
+  "targets": [
+    "tools/Harness/prompts/vmo_work_asislive.md",
+    "tools/Harness/prompts/vmo_work_facts.md",
+    "tools/Harness/prompts/vmo_work_formscen.md",
+    "tools/Harness/prompts/vmo_work_gencand.md"
+  ],
+  "before_after": "전: summary 끝. 후: summary 둘째 줄",
+  "verify": "네 파일에서 'summary 둘째 줄' 문구 검색 각 1건, node tools/VibeManager/test/t_orch_sessionwork.js ALL PASS",
+  "rollback": "대상 파일 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+    },
+    {
+      "at": "2026-12-10T04:09:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:09:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0409"
+    },
+    {
+      "at": "2026-12-10T04:09:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:10:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T04:10:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:10 실행. 문구 검색 반영 전 0건 → 반영 뒤 파일마다 1건. t_orch_sessionwork.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(마지막 줄 'ALL PASS') · 변경 10개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_claim_proposal.js",
+      "log": ".vibe\\logs\\2026-12-10T04-09-39_20261201064117SELF_claude_orch.log",
+      "sec": 59,
+      "costUsd": 0.6652246000000002,
+      "files": [
+        "tools/Harness/prompts/vmo_work_asislive.md",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/prompts/vmo_work_formscen.md",
+        "tools/Harness/prompts/vmo_work_gencand.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_claim_proposal.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:37+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130205023_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796843369029,
+  "autoFp": "6dee2516da",
+  "applyStartMs": 1796843378089,
+  "aiEndMs": 1796843438130,
+  "verifyJudge": {
+    "at": "2026-12-10T04:10:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0409",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796843444192,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 'summary 둘째 줄|summary 끝' 대상 4개 파일: 반영 전 'summary 둘째 줄' 0건(끝 문구 각 1건) → 반영 뒤 파일마다 1건(asislive:22, facts:32, formscen:24, gencand:26), 'summary 끝' 0건. node tools/VibeManager/test/t_orch_sessionwork.js 반영 전 ALL PASS(04:10:01) → 반영 뒤 ALL PASS(04:10:16)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/prompts/vmo_work_asislive.md",
+      "tools/Harness/prompts/vmo_work_facts.md",
+      "tools/Harness/prompts/vmo_work_formscen.md",
+      "tools/Harness/prompts/vmo_work_gencand.md"
+    ],
+    "verify_result": "2026-12-10 04:10 실행. 문구 검색 반영 전 0건 → 반영 뒤 파일마다 1건. t_orch_sessionwork.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(마지막 줄 'ALL PASS')",
+    "note": "대상 4개 파일만 Edit 로 한 줄씩 바꿈. 백업, 설치 폴더, CHANGELOG 건드리지 않음. 전체 시험 run_all.js 는 묶음 마지막 VMO 게이트가 돌리므로 실행하지 않음"
+  },
+  "snap": "prop_20261201064117_SELF",
+  "earlyClosed": "2026-12-10T04:10:44+09:00"
 }

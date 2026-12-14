@@ -1,0 +1,107 @@
+{
+  "id": "20261211_192703_R12_ALL",
+  "at": "2026-12-11T19:27:03+09:00",
+  "ms": 1796984823505,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 마지막 조회 실패",
+  "screen": "",
+  "sig": "R12|S13|U27|aiUsage|err",
+  "count": 1,
+  "repeat": null,
+  "detail": "lastTry 2026-12-11 19:26 · lastOk 2026-12-11 19:16 · nextMs 2026-12-11 19:36 · 갱신 주기 10분 · 오류 사용량 조회 실패: ECONNRESET",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U27|aiUsage|err",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T19:27:16+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T19:28:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 19:26 조회가 ECONNRESET 으로 실패했고 마지막 정상 조회는 10분 전(19:16)이라 오래됨 기준 20분 안임. 감지기 tools/VibeManager/orch-usercheck.js:965 가 마지막 조회에 오류가 있기만 하면 실패로 올려 연결 일시 오류 1번이 사건이 됨. 수집기 tools/VibeManager/claude-usage.js:79 가 연결 오류 뒤에도 10분 뒤에만 다시 조회해 오류 표시가 10분 동안 남음. ai_usage_state.json 실패 기록 20건(약 36시간) 중 연결 끊김 15, 연결 · 개선안 등록 20261211192853_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-11T19-27-26_claude_orch.log",
+      "sec": 83,
+      "turns": 16,
+      "costUsd": 0.744476,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T19:43:48+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261211192853_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T18:14:21+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "19:26 조회가 ECONNRESET 으로 실패했고 마지막 정상 조회는 10분 전(19:16)이라 오래됨 기준 20분 안임. 감지기 tools/VibeManager/orch-usercheck.js:965 가 마지막 조회에 오류가 있기만 하면 실패로 올려 연결 일시 오류 1번이 사건이 됨. 수집기 tools/VibeManager/claude-usage.js:79 가 연결 오류 뒤에도 10분 뒤에만 다시 조회해 오류 표시가 10분 동안 남음. ai_usage_state.json 실패 기록 20건(약 36시간) 중 연결 끊김 15, 연결 중단 2, 시간 초과 2, 토큰 만료 1.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": ".vibe/orch/ai_usage_state.json, orch-usercheck.js:942-966, claude-usage.js:10,54-84, t_orch_usercheck.js:723-739 읽음",
+        "result": "감지기 :965 가 연결 오류와 HTTP 오류를 가리지 않고 실패로 올림. 진짜 오래됨은 :964 가 따로 잡음"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_orch_usercheck.js 기준선 실행",
+        "result": "ALL PASS, U27 표본 11건 통과(2026-12-11 19:28:23)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_orch_usercheck.js → ALL PASS(2026-12-11 19:28:23, 고치기 전 기준선). 개선안 반영 뒤 시험은 미실행이며 반영 단계에서 돌림",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "AI 주간 한도 조회 연결 일시 오류를 사건으로 올리지 않고 60초 뒤 1번 다시 조회",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, 감지기 1개의 오판 1건. 재발 2건 이상 조건에 해당하지 않음",
+      "impact": "fix",
+      "dupOf": "",
+      "evidence": "사건 20261211_192703_R12_ALL detail(lastOk 19:16, lastTry 19:26, ECONNRESET) · orch-usercheck.js:965 · claude-usage.js:79 BACKOFF_MS 600000 · ai_usage_state.json fails 20건 중 연결 오류(ECONNRESET 15, ECONNABORTED 2, 시간 초과 2) 19건",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/claude-usage.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "orch-usercheck.js:965 변경 전 = lastTry > lastOk 이고 err 있으면 fail(key S13|U27|aiUsage|err). 변경 후 = err 가 ECONNRESET, ECONNABORTED, ETIMEDOUT, '시간 초과(15초)' 이고 now - lastOk <= lim 이면 warn(key S13|U27|aiUsage|net), 사건 안 올림. HTTP 오류는 종전대로 fail, :964 오래됨 판정 변경 없음. claude-usage.js:79 변경 전 = 실패하면 10분 뒤 다시. 변경 후 = 연결 오류이고 직전 시도가 정상 조회였으면 60초 뒤 1번 다시 조회하고, 다시 실패하면 BACKOFF_MS(10분). HTTP 오류와 retry-after 는 종전대로",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 추가: (1) lastOk 10분 전, ECONNRESET = warn, fail 없음 (2) lastOk 25분 전, ECONNRESET = stale fail 유지 (3) lastOk 12분 전, HTTP 429 = err fail 유지. 지금 값 = 기준선 ALL PASS(19:28:23). 기대 = ALL PASS, 이 사건의 상태 값을 넣으면 U27 fail 0건. 60초 재조회가 HTTP 429 를 부르는지는 반영 전 미측정이며, 반영 뒤 24시간 ai_usage_state.json fails 의 HTTP 429 건수로 확인",
+      "rollback": "대상 3개 파일을 반영 전 .bak 사본으로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U27|aiUsage|err"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:aiUsageStale",
+          "tools/VibeManager/claude-usage.js:tick0"
+        ],
+        "events": [
+          "S13|U27|aiUsage|err 오류 ECONNRESET lastOk 20분 안"
+        ]
+      }
+    }
+  },
+  "proposal": "20261211192853_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261211192853_INC",
+    "at": "2026-12-11T19:28:54+09:00"
+  },
+  "progressAt": "2026-12-11T19:28:54+09:00",
+  "gone": true
+}

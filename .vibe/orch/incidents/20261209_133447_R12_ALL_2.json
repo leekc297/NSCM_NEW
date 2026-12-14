@@ -1,0 +1,29 @@
+{
+  "id": "20261209_133447_R12_ALL_2",
+  "at": "2026-12-09T13:34:47+09:00",
+  "ms": 1796790887940,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 같은 원인 반영 실패 2회 리허설 게이트 5(원장 ledger.py 2회 행 대조)",
+  "screen": "",
+  "sig": "R12|S13|U21|title|리허설 게이트 5(원장 ledger.py 2회 행 대조)|2",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261209103420_SELF 2026-12-09 13:29, 20261209103420_SELF 2026-12-09 13:34 · 마지막 '반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 반영 전 → 반영 뒤. 반영 전: 저장소에 gate5_ledger.json 없음. 13'",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|title|리허설 게이트 5(원장 ledger.py 2회 행 대조)|2",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T14:10:53+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

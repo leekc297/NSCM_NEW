@@ -1,0 +1,31 @@
+{
+  "id": "20261213224222_SELF",
+  "at": "2026-12-13T22:42:22+09:00",
+  "ms": 1797169342467,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 n 모델 설정 키 n개 claudemodel modellist claudemodelset planmodel 차이를 기준값과 종전 계산에 반영",
+  "title": "게이트 3 모델 설정 키 4개(claudeModel, modelList, claudeModelSet, planModel) 차이를 기준값과 종전 계산에 반영",
+  "evidence": "2026-12-13 22:19:03 p4/B1/gate3.json diff_total 21. 종전 계산 대비 차이 claudeModel, claudeModelSet, planModel(claudeModel 은 p0_paths.js 값 빈 문자열, vibe-ctx.js 값 claude-opus-5-5). baseline 대비 차이는 여기에 modelList 추가(기준값 claude-fable-5-1, 지금 claude-fable-5-2). p0_paths.js 에는 claudeModelSet, planModel 문자열이 없음. 20261209042908_SELF 가 출처 파일을 vibe-ctx.js, model-list.js, package.json(2026-12-08 수정)으로 확인함",
+  "targets": [
+    "Doc/vm_multi_project/p0/p0_paths.js",
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "전: p0_paths.js 의 claudeModel 은 빈 문자열이고 claudeModelSet, planModel 키가 없음. baseline.json paths.values 는 4키가 2026-12-02 12:15 기준임. 후: p0_paths.js 의 모델 키 계산을 vibe-ctx.js 와 같은 식으로 맞추고, baseline.json 4키를 지금 값으로 갱신하며 paths.updates 에 근거 개선안을 기록",
+  "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 실패 diff_total 21(2026-12-13 22:19:03) → 반영 뒤 통과 diff_total 0",
+  "rollback": "p0_paths.js, baseline.json 반영 전 .bak 사본으로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204035314_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

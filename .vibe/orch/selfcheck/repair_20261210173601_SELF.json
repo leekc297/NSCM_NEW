@@ -1,0 +1,99 @@
+{
+ "proposal": {
+  "id": "20261210173601_SELF",
+  "title": "S1 구문 검사(worker 쪽 selfcheck-s1.js)에 웹뷰 CSS display 규칙이 hidden 속성을 덮어쓰는 결함 검사를 더하고, 지금 걸리는 VMW 작업 화면 jpar 칸 1건을 고침",
+  "evidence": "원래 안 20261202132550_SELF: 12-02 11:37 세션 f0aafda2 'VMO 의 상단에 2개의 노란 BOX' 원인 orchestra.js .needtop{display:flex} 가 bNeed, bEng hidden 을 덮어씀, 자가진단 S1~S16 이 못 잡음. 12-10 17:30 반영 실패 = 확인 4번 기대 0건 → 1건(jobs.js:236 .mini{display:inline-flex}, jobs.js:411 id=jpar hidden, jobs.js:540 w.hidden=!on, .mini[hidden] 규칙 없음, jobs.js:216 .runbar[hidden] 만 있음). 실패 반영의 메인 스레드 소요 741ms(VM .js 110개). S1 본체는 selfcheck-s1.js scan()(28~40줄)이고 orch-selfcheck.js:103 이 offthread worker 로 부름(12-03 Extension Host 멈춤 해소 지시) (반영 실패한 20261202132550_SELF 를 고친 안 · 원인 반영 결과 verify_items n4 fail(12-10 17:24~17:30): 안의 확인 4번이 '지금 저장소 S1|hidden 0건'이라는 대상 밖 절대값을 기대값으로 둠. 검사기는 안 작성(12-02) 뒤 들어온 실제 결함 1건 tools/VibeManager/jobs.js:236 .mini{display:inline-flex} 이 jobs.js:411 <span class=\"mini\" id=\"jpar\" hidden>(jobs.js:540 w.hidden=!on)을 덮어쓰는 것을 찾음. 추가로 안은 검사를 orch-selfcheck.js s1() 메인 스레드에 넣어 741ms(12-10 17:28 측정) 걸림. S1 본체는 12-03 지시로 worker 용 selfcheck-s1.js scan()(selfcheck-s1.js:28, orch-selfcheck.js:99~104)에 있어 위치가 틀림. 실패 반영은 되돌려져 orch-selfcheck.js, selfcheck-s1.js 의 hiddenScan 0건, test/t_orch_selfcheck_hidden.js 없음(12-10 확인))",
+  "targets": [
+   "tools/VibeManager/selfcheck-s1.js",
+   "tools/VibeManager/jobs.js",
+   "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+   "tools/VibeManager/test/t_chain_skip_post.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_job_autodel.js",
+   "tools/VibeManager/test/t_job_dup.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_job_par.js",
+   "tools/VibeManager/test/t_job_resume.js",
+   "tools/VibeManager/test/t_job_runner.js",
+   "tools/VibeManager/test/t_job_tidy.js",
+   "tools/VibeManager/test/t_job_unv.js",
+   "tools/VibeManager/test/t_job_verdict.js",
+   "tools/VibeManager/test/t_jobs_focus.js",
+   "tools/VibeManager/test/t_jobs_prog_scroll.js",
+   "tools/VibeManager/test/t_jobs_recent.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_stopleak.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_resume_failed.js",
+   "tools/VibeManager/test/t_tiptheme.js",
+   "tools/VibeManager/test/t_uidesign_job.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_vm_popup.js",
+   "tools/VibeManager/test/t_webview_kit.js",
+   "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "전: S1 은 구문, 제어 문자, JSON, 정의 안 된 이름만 봄. CSS display 가 hidden 을 덮어써 빈 상자가 보여도 0건. jobs.js jpar 칸이 작업이 실행 중이 아닐 때도 inline-flex 로 보임. 후: selfcheck-s1.js 에 hiddenScanSrc(src, file), hiddenScan(dir, files) 를 더하고 scan() 안에서 VM .js 마다 돌려 items 에 add(`<파일> 숨김 덮어씀 .<클래스>`, `<줄>줄 id=<id> · .<클래스>{display:<값>} 이 hidden 을 덮어써 빈 상자로 보임 · .<클래스>[hidden]{display:none} 추가`, `S1|hidden|<파일>|<클래스>`, 파일) 로 넣음. 반환에 hidden: '<건수>건 · <ms>ms' 를 더하고 module.exports 에 hiddenScanSrc, hiddenScan 추가. 대상 = display(flex, grid, block, inline-flex, inline-block, inline-grid)를 가진 단일 클래스 규칙 + 그 클래스와 hidden 속성을 함께 가진 태그, 또는 getElementById/$('id') 로 .hidden= 을 거는 그 클래스 요소. 막는 규칙 = .<클래스>[hidden]{display:none}, [hidden]{display:none!important}, 클래스 규칙보다 뒤의 [hidden]{display:none}, 태그 안 style display:none. aria-hidden, .hidden== 비교는 제외. orch-selfcheck.js 는 고치지 않음(scan 결과 items 를 그대로 받음, worker 에서 돌아 메인 스레드 추가 시간 0). jobs.js 236줄 뒤에 .mini[hidden]{display:none} 1줄 추가. 새 시험 t_orch_selfcheck_hidden.js 는 require('../selfcheck-s1') 로 합성 사례를 시험함.",
+  "verify": "1) node -e \"const r=require('./tools/VibeManager/selfcheck-s1').scan({vmDir:'tools/VibeManager',root:'.',undef:false});console.log(r.items.filter(i=>/^S1\\|hidden\\|/.test(i.key)).length)\" 반영 전 0(검사 없음) → 반영 뒤 기대 0(jobs.js .mini[hidden] 추가 덕분, jobs.js 만 고치지 않으면 1건이 나오는 것은 12-10 17:28 실패 반영에서 확인). 2) node -e \"console.log(require('./tools/VibeManager/selfcheck-s1').hiddenScanSrc(require('fs').readFileSync('tools/VibeManager/jobs.js','utf8').replace('.mini[hidden]{display:none}',''),'jobs.js').length)\" 반영 뒤 기대 1(jpar). 3) node tools/VibeManager/test/t_orch_selfcheck_hidden.js tools/VibeManager ALL PASS. 시험 사례: orchestra.js 12-02 형태 합성(.needtop{display:flex} + id=bNeed hidden, id=bEng hidden) 1건 상세 bNeed, bEng / .needtop[hidden]{display:none} 이 있으면 0건 / 앞에만 [hidden]{display:none} 이고 뒤에 .x{display:flex} 1건 / [hidden]{display:none!important} 0건 / getElementById('x').hidden=true 1건 / 태그 안 style=\"display:none\" 0건 / 지금 orchestra.js, workbench.js 0건. 반영 전 이 파일 없음 → 반영 뒤 시험 파일 1개 늘어남. 4) node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager 에서 jobs.js 새 오류 0. 5) jobs.js, selfcheck-s1.js 반영 전후 CR 수 같음(반영 전 미측정)",
+  "sig": "sn 구문 검사 worker selfcheck sn 웹뷰 css display 규칙 hidden 속성 덮어씀 검사 jobs jpar mini hidden rn",
+  "check": "S16",
+  "selfKey": "S16|W|G|VM"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node -e scan(...) S1|hidden 건수: 반영 전 0(검사 없음, 18:06:53) → selfcheck-s1.js 만 반영했을 때 1(jobs.js 411줄 id=jpar .mini{display:inline-flex}) → jobs.js 반영 뒤 0 (18:08:30)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "node -e hiddenScanSrc(jobs.js 에서 .mini[hidden] 뺀 글) 출력 1 (jpar)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_selfcheck_hidden.js tools/VibeManager: 17개 확인 PASS, ALL PASS. 반영 전 파일 없음 → 반영 뒤 시험 파일 1개 늘어남"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: FAIL 0, jobs PASS 줄 반영 전 18 → 반영 뒤 18, ALL PASS"
+   },
+   {
+    "n": 5,
+    "result": "fail",
+    "note": "기대 = 반영 전후 CR 수 같음. jobs.js CR 682 → 683(추가한 1줄 때문), selfcheck-s1.js CR 0 → 0. 줄 끝 형식은 유지됨(jobs.js CR=LF 682=682 → 683=683, selfcheck-s1.js LF 만)"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/selfcheck-s1.js",
+   "tools/VibeManager/jobs.js",
+   "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "verify_result": "18:06:53 반영 전: v1 0, jobs.js CR 682 LF 682, selfcheck-s1.js CR 0 LF 41, t_webview_syntax ALL PASS. 18:08:30 반영 뒤: node --check selfcheck-s1.js, t_orch_selfcheck_hidden.js 통과. v1 0, v2 1, v3 ALL PASS(17개), v4 FAIL 0 ALL PASS, v5 fail(jobs.js CR 682 → 683, 줄 끝 형식은 CR=LF 유지), selfcheck-s1.js CR 0 LF 73. doc_style: selfcheck-s1.js 위반 0, jobs.js 위반 0 (반영 전 0, 0). t_offthread.js ALL PASS(④ S1 worker = 같은 스레드)",
+  "note": "orch-selfcheck.js 는 안대로 고치지 않음. targets 의 다른 test/t_*.js 31개는 고칠 내용이 없어 수정하지 않음. 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트). 검사 소요 115~127ms 는 worker 에서 돌아 메인 스레드 시간 늘지 않음. verified false 사유 = v5 fail(CR 682 → 683, jobs.js 에 1줄 추가)"
+ },
+ "gate": null,
+ "history": [
+  "17:36:02 VMO: 반영 실패한 20261202132550_SELF 의 추가 항목 2건 포함됨: VMW 작업 화면 jobs.js jpar(동시·순차 설정 칸)가 숨김일 때도 빈 칸으로 보임 / S1 숨김 덮어씀 검사(hiddenScan)를 offthread worker 쪽 selfcheck-s1.js 로 옮김",
+  "18:06:25 VMO 자동(게이트 통과 조건): 승인",
+  "18:06:32 VMO: 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 292/294개 파일 통과(PASS 7695, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1806",
+  "18:06:36 VMO: 반영 시작",
+  "18:09:02 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v5) 18:06:53 반영 전: v1 0, jobs.js CR 682 LF 682, selfcheck-s1.js CR 0 LF 41, t_webview_syntax ALL PASS. 18:08:30 반영 뒤: node --check selfcheck-s1.js, t_orch_selfcheck_hidden.js 통과. v1 0, v2 1, v3 ALL PASS(17개), v4 FAIL 0 ALL PASS, v5 fail(jobs.js CR 682 → 683, 줄 끝 형식은 CR=LF 유지), se · AI 편집만 되돌림(대상 파일 33개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261202132550_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

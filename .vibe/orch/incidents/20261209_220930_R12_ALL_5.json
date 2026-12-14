@@ -1,0 +1,215 @@
+{
+  "id": "20261209_220930_R12_ALL_5",
+  "at": "2026-12-09T22:09:30+09:00",
+  "ms": 1796821770958,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 336초(기준 300초) 안 id 없음",
+  "screen": "",
+  "sig": "R12|S13|U49||1796802274032",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-09 16:44~2026-12-09 16:50 회차 3개: 2026-12-09 16:46 S1,S2,S4 98초 · 2026-12-09 16:47 S1,S2,S4 101초 · 2026-12-09 16:50 S1,S2,S4 108초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49||1796802274032",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T23:18:15+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-10T00:19:44+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 61분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-10T00:29:10+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T00:30:40+09:00",
+      "by": "VMO 에이전트",
+      "grade": "A",
+      "what": "진단: 16:44:34~16:50:09 회차 3개는 개선안 20261203112618_REVIEW 1건의 반영 전 게이트(98초, VM 파일 변경으로 다시 잼 101초)와 반영 뒤 게이트(108초)임. 감지기 orch-usercheck.js:1436-1438 이 propId 빈 기록을 간격 60초 이하로 이어 서로 다른 gate() 호출 2번을 1회로 합침. 대기 개선안 20261209231239_INC 와 원인, 대상이 같아 새 안 없음(dupOf). 기다림 사유: 20261209231239_INC 반영 대기",
+      "result": "proposal dupOf 20261209231239_INC"
+    },
+    {
+      "at": "2026-12-10T00:31:11+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림 · 원인 engine: orch-usercheck.js:1436-1438 gateDurationLong 이 propId 빈 기록을 간격 60초 이하로 이어 묶음. 16:44:34~16:50:09 회차 3개 = 개선안 20261203112618_REVIEW 의 반영 전 게이트(98초 + 다시 잼 101초, history.jsonl 16:46:11·16:47:52 줄 reuseWhy 있음 = baseline 호출, orch-selfcheck.js:879)와 반영 뒤 게이트(108초, 16:50:09 줄 reuseWhy 없음). 서로 다른 gate() 호출 2 · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210003109_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T00-29-14_claude_orch.log",
+      "sec": 112,
+      "turns": 17,
+      "costUsd": 0.9262746000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T00:31:18+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 원인(orch-usercheck.js:1436-1438 gateDurationLong 이 propId 빈 기록을 간격 60초 이하로 이어 묶음. 16:44:34~16:50:09 회차 3개 = 개선안 202612031126)을 다시 진단해 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-10T00:32:25+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-10T00:58:33+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T00:59:05+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림 · 원인 engine: orch-usercheck.js:1436-1438 gateDurationLong 이 개선안 id(propId) 빈 게이트 기록을 간격 60초 이하로 이어 1회로 묶음. 16:44~16:50 회차 3개 = 개선안 20261203112618_REVIEW 의 반영 전 게이트(98초, 다시 잼 101초)와 반영 뒤 게이트(108초)이고, 서로 다른 게이트 2번이 336초 1회로 합쳐진 오판임",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T00-58-36_claude_orch.log",
+      "sec": 25,
+      "turns": 4,
+      "costUsd": 0.443611,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T02:25:34+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 84분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(2번째). need-user 계약(원인이 VM, VMO 코드), 다음 행동 'fix 개선안 생성'"
+    },
+    {
+      "at": "2026-12-10T03:29:05+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 62분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-10T11:44:59+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-10T13:23:49+09:00",
+      "by": "사용자",
+      "what": "사용자 조치 지시 접수. 에이전트 대기열에서 차례를 기다림"
+    },
+    {
+      "at": "2026-12-10T13:30:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T13:33:57+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U49 오판 원인은 orch-usercheck.js gateDurationLong 의 묶음 조건이고, 대기 개선안 20261209231239_INC 가 대상임. 같은 서명이 되풀이된 원인은 orch-agent.js:462-465 가 에이전트 결과의 dupOf 를 사건 개선안 칸에 연결하지 않는 것임. 그래서 :481 이 다시 진단 권장안을 남기고, orch-worklist.js:56-61 은 사건에 개선안이 없으니 기다리는 사유를 비워 60분마다 다시 넘김. · 허용 범위 밖 파일 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_need_act.js · 개선안 등록 20261210133356_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T13-30-09_claude_orch.log",
+      "sec": 223,
+      "turns": 20,
+      "costUsd": 0.9688928000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T13:52:42+09:00",
+      "by": "사용자",
+      "what": "사용자 조치 지시 접수. 에이전트 대기열에서 차례를 기다림"
+    },
+    {
+      "at": "2026-12-10T13:52:45+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T13:58:29+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림 · 원인 engine: U49 오판은 orch-usercheck.js gateDurationLong 의 묶음 조건이 원인이고 대기 개선안 20261209231239_INC 가 대상임. 사건이 되풀이된 원인은 orch-agent.js:462-465 가 dupOf 결과를 사건 개선안에 연결하지 않는 것이고 대기 개선안 20261210133356_INC(pending, open_proposals.md:536)가 대상이며 사건 proposal 칸에 이미 연결됨. 13:30 조치가 사용자 확인으로 끝난 것은 같은 시각 VMA2 세션(events.jsonl 3663 · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210135828_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T13-52-56_claude_orch.log",
+      "sec": 328,
+      "turns": 9,
+      "costUsd": 0.6782724,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T14:13:39+09:00",
+      "by": "사용자",
+      "what": "보류. 15:13 에 사람 확인 필요 줄에 다시 알림"
+    },
+    {
+      "at": "2026-12-10T15:14:34+09:00",
+      "by": "VMO",
+      "what": "보류 1시간 지남. 확인 필요 줄에 다시 알림"
+    },
+    {
+      "at": "2026-12-10T17:36:47+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U49 오판은 orch-usercheck.js gateDurationLong 의 묶음 조건이 원인이고 대기 개선안 20261209231239_INC 가 대상임. 사건이 되풀이된 원인은 orch-agent.js:462-465 가 dupOf 결과를 사건 개선안에 연결하지 않는 것이고 대기 개선안 20261210133356_INC(pending, open_proposals.md:536)가 대상이며 사건 proposal 칸에 이미 연결됨. 13:30 조치가 사용자 확인으로 끝난 것은 같은 시각 VMA2 세션(events.jsonl 36634-36635, 13:32:22~13:33:03)이 바꾼 파일 4개를 orch-agent.js:136, :158-159 가 에이전트 범위 밖 변경으로 센 결과임.",
+    "level": "L3",
+    "levelWhy": "dupOf 는 있고 개선안이 연결되지 않은 사건 24건(12-04~12-10)이 같은 연결 누락(orch-agent.js:462)으로 되풀이됨. 이 사건은 다시 넘김과 조치 시작 6번. 대상 안 20261210133356_INC 가 열려 있어 새 안 없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "proposals/20261210133356_INC.json, 20261209231239_INC.json, 20261210003109_INC.json 상태 확인",
+        "result": "3건 pending"
+      },
+      {
+        "grade": "A",
+        "what": "orch-agent.js:128-164, :455-486 읽음",
+        "result": "judgeOutside 는 화면ID 있는 체인만 others 로 나누고 나머지는 mine. mine 이 있으면 :458 이 status need-user 로 바꿈"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 2026-12-10T13:2x~13:3x claude 기록 검색",
+        "result": "36634-36635 줄 VMA2(screen 빈 값, 세션 13e4a064) 13:32:22~13:33:03 실행. 에이전트 조치 13:30:09~13:33:57 안에 있음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 범위 밖 변경 판정, VMA 관련 열린 안 검색",
+        "result": "없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드를 고치지 않음(tools/VibeManager 대상은 개선안으로 반영)",
+    "status": "proposal",
+    "dupOf": "20261210133356_INC",
+    "summary": "사건은 20261210133356_INC(사건 반복) 와 20261209231239_INC(U49 오판) 반영 대기. 새로 찾은 VMA 세션 변경 오귀속은 followups 1건. 화면 다시 실행 해당 없음.",
+    "next_for_user": "",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "사건 조치 중 화면ID 없는 VMA 세션이 바꾼 파일을 에이전트 범위 밖 변경으로 세어 사용자 확인으로 바꿈",
+        "evidence": "orch-agent.js:136 otherChains 가 SCREEN_ID 에 맞지 않는 실행(VMA, screen 빈 값)을 건너뜀. :158-159 judgeOutside 는 다른 체인에 귀속되지 않은 파일을 mine 으로 두고 :458 이 status need-user 로 바꿈. 사건 20261209_220930_R12_ALL_5 13:30 조치에서 CHANGELOG.md, WORKLOG.md, orchestra.js, test/t_need_act.js 4개가 mine 으로 잡힘. 같은 시각 events.jsonl 36634-36635 줄 VMA2 세션 13e4a064(13:32:22~13:33:03) 실행 있음. 에이전트 changed_files 는 빈 목록",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_orch_agent_outside.js"
+        ],
+        "before_after": "변경 전: otherChains 는 화면ID 있는 chain.start, step.start 만 모음. 변경 후: 조치 구간에 claude.start~claude.end 가 있는 다른 실행(win vma, vmu, runId 가 에이전트 자신과 다름)을 'VMA2 대화' 같은 이름으로 모으고 judgeOutside 가 화면ID 대신 그 실행 로그의 쓰기 도구 경로(.vibe/logs/<log>)와 맞는 파일을 others 로 나눔. 로그에서 경로를 확인하지 못한 파일은 종전대로 mine",
+        "verify": "node tools/VibeManager/test/t_orch_agent_outside.js 통과(13:30 사건의 VMA2 기록과 파일 4개를 넣으면 mine 0, others 4). 지금 잰 값: 13:30 조치 mine 4. 이 변경만으로 기대하는 값: 같은 입력에서 mine 0, 사건 status 는 에이전트 결과 status(proposal)를 따름",
+        "rollback": "orch-agent.js 반영 전 백업으로 되돌리고 t_orch_agent_outside.js 삭제",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "확인한 사례 1건(20261209_220930_R12_ALL_5 13:30 조치). 같은 원인의 다른 사건 수는 미측정"
+      }
+    ]
+  },
+  "rec": "원인(U49 오판은 orch-usercheck.js gateDurationLong 의 묶음 조건이 원인이고 대기 개선안 20261209231239_INC 가 대상임. 사건이 되풀이된 원인은 orch-agent.js:462)을 다시 진단해 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치",
+  "autoRec": "2026-12-10T00:31:18+09:00",
+  "shownAt": "",
+  "shownMs": 1796831946033,
+  "snoozeUntil": 0,
+  "snoozeN": 1
+}

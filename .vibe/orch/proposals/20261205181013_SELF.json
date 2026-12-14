@@ -18,12 +18,71 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T06:09:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T06:13:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8343, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 05:45:20), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0609"
+    },
+    {
+      "at": "2026-12-13T06:13:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T06:15:41+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: tools/Harness/verify/make_verify_docs.py:209-214 spec_no_source_count, 871줄 계산, 969-970줄 요약 머리 표시. CHANGELOG 5121절(2026-12-05 18:18). 개선안은 judge_at.json specNoSource 를 읽는 방식이고 현재 코드는 judge.py:112-118 과 같은 기준으로 원장을 다시 셈. 표시 결과가 같아 읽는 코드를 추가하지 않음. 원본 %TEMP%/jg_sel/gf 는 고치지 않았고 확인용 사본 %T · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T06-13-16_20261205181013SELF_claude_orch.log",
+      "sec": 133,
+      "costUsd": 0.9705126000000001,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/AsisLive/host/AsisLiveHost.cs",
+        "tools/AsisLive/host/bin/AsisLive.Host.exe",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orbit_ask.js",
+        "Doc/asislive/_run.lock"
+      ]
+    },
+    {
+      "at": "2026-12-13 06:40:40",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 31분 34초 이 기준 30분을 넘어 시간 초과 보류(시도가 끝난 뒤 확인). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161950_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "시간 초과 보류(반영 시도 31분 34초, 따로 보완)",
+  "autoTried": false,
+  "auto": true,
+  "gated": true,
+  "autoTries": 0,
+  "autoMs": 1797109747184,
+  "autoFp": "715213ea67",
+  "applyStartMs": 1797109991796,
+  "aiEndMs": 1797110130305,
+  "verifyJudge": {
+    "at": "2026-12-13T06:15:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-13 06:40:40",
+    "by": "VMO(시간 초과 보류)",
+    "from": "시도가 끝난 뒤 확인",
+    "sec": 1894
+  },
+  "autoWaitMs": 1802295640961
 }

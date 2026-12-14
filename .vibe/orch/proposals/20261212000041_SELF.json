@@ -1,0 +1,181 @@
+{
+  "id": "20261212000041_SELF",
+  "at": "2026-12-12T00:00:41+09:00",
+  "ms": 1797001241613,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch batch.js|tickoncen줄에서읽은st로ai호출intaken줄plann",
+  "title": "사용자 지시 R485 같은 문제: tools/VibeManager/orch-batch.js:471 tickOnce 439줄에서 읽은 st 로 AI 호출(intake 333줄, plan 471줄, 속도 detect 461줄)을 기다린 뒤 writeJson(stF",
+  "evidence": "규칙 R485 \"공유 원장 표시를 지우거나 바꾸는 마무리 처리는 처음 읽은 목록 대신 쓰기 직전에 파일을 다시 읽어 반영함\" (원래 지시 2026-12-05 15:26 \"추가 조치 진행해 주세요. 1) 454행 수정: 3)에서 처음 목록 대신 파일을 다시 읽어 표시를 지우거나, 마무리하는 처리에서는 2)를 건너뛰게 고치기. 고치는 파일은 orch-batch.js이고, 지금 g1이 돌고 있어 이번에는 고치지 않았습니다. 2) 179건이 마무리 직전에 표시\") · tools/VibeManager/orch-batch.js:471 const r = await x.agent.withLock('batchplan', async () => x.agent.runClaude(planPrompt(st, x, busyNote), { label: `${st.topic} BATCH JOB 플랜`, permissionMode: 'default', allowedTools: ['Read', 'Glob', ",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "await 뒤 쓰기 전에 state() 를 다시 읽어 파일이 없거나 id 가 다르면 쓰지 않고 끝냄. 있으면 paused, closeAsked 같은 사람 조작 필드를 새로 읽은 값으로 덮은 뒤 씀. 시험 t_orch_batch_*.js 에 'AI 대기 중 pause, close' 사례를 더함",
+  "verify": "node --check tools/VibeManager/orch-batch.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-batch.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T07:42:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T07:43:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(시험 다시 잼: 앞 S2 뒤 256분 지남(기준 120분)), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0742"
+    },
+    {
+      "at": "2026-12-12T07:44:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T07:51:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7918, FAIL 1), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T07:51:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤. node --check tools/VibeManager/orch-batch.js: 통과(07:44:51) → 통과(07:47:32), t_orch_batch.js 도 통과. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 298/299 PASS 7911 FAIL 1' → 'SOME FAIL 파일 298/299 PASS 7918 FAIL 1'(07:49:07). 실패 1건은 반영 전부터 있던 t_spec_ctx.js 'NSCM 반환 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-batch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T07-44-01_20261212000041SELF_claude_orch.log",
+      "sec": 326,
+      "costUsd": 1.3594011999999998,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T10:59:34+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T10:58:32+09:00"
+    }
+  ],
+  "plain": {
+    "what": "공유 원장 표시를 지우거나 바꾸는 마무리 처리는 처음 읽은 목록 대신 쓰기 직전에 파일을 다시 읽어 반영함 규칙을 tools/VibeManager/orch-batch.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R485|tools/VibeManager/orch-batch.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797028928388,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1797029040069,
+  "aiEndMs": 1797029367186,
+  "verifyJudge": {
+    "at": "2026-12-12T07:49:31+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7918, FAIL 1), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261212_self0742",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797029475165,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. node --check tools/VibeManager/orch-batch.js: 통과(07:44:51) → 통과(07:47:32), t_orch_batch.js 도 통과. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 298/299 PASS 7911 FAIL 1' → 'SOME FAIL 파일 298/299 PASS 7918 FAIL 1'(07:49:07). 실패 1건은 반영 전부터 있던 t_spec_ctx.js 'NSCM 반환 키 35개 = 종전 33키'. 'OK t_orch_batch.js PASS 119', 새 시험 7건 PASS. 옛 코드로 새 시험이 실패하는지는 확인하지 않음. python tools/Docs/doc_style.py tools/VibeManager/orch-batch.js --quiet: '위반 2' → '위반 2'. t_webview_syntax.js 는 웹뷰 파일이 아니라 실행하지 않음",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "VMO 게이트 항목이지만 실행함. node --check 통과, run_all 298/299(기존 t_spec_ctx 실패 1건 그대로), PASS 7911 → 7918"
+      }
+    ],
+    "note": "afterWait(st): AI 호출 뒤 batch.json 을 다시 읽음. 파일이 없거나 id 가 다르면 쓰지 않고 {phase:'closed', gone:true} 반환. 있으면 paused, closeAsked 를 파일 값으로 맞춤. 적용 3곳 = intake, 속도 detect, 플랜. 멈춤이 걸려 있으면 intake 뒤와 run 진입 전에 멈춤으로 반환. 다른 작업(20261212000041_SELF 반영 중 표시)이 고치는 orch-batch.js 는 Edit 로 해당 줄만 고침. 설치 폴더, CHANGELOG 는 건드리지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261212000041_SELF",
+  "effectiveMs": 1797040712394,
+  "effectiveAt": "2026-12-12T10:58:32+09:00"
+}

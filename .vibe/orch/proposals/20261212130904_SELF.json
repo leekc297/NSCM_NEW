@@ -1,0 +1,34 @@
+{
+  "id": "20261212130904_SELF",
+  "at": "2026-12-12T13:09:04+09:00",
+  "ms": 1797048544144,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/tobefacts/src/fe.js|n수정은components바로아래시험파일의묶음이름만바꿈시험파",
+  "title": "사용자 지시 R561 같은 문제: tools/TobeFacts/src/fe.js:98 2026-12-09 수정은 components 바로 아래 시험 파일의 묶음 이름만 바꿈. 시험 파일의 상수, 호출, 메시지, 컬럼은 화면 자료로 뽑힘. Doc/t",
+  "evidence": "규칙 R561 \"TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌\" (원래 지시 2026-12-09 00:47 \"planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요\") · tools/TobeFacts/src/fe.js:98 if (!/\\.tsx?$/.test(f)) continue;",
+  "targets": [
+    "tools/TobeFacts/src/fe.js"
+  ],
+  "before_after": "시험 파일 판정 함수(.test., .spec., __tests__) 1개를 두고 68 줄 상수 수집과 98 줄 추출에서 뺌. files.csv 의 role=test 행은 유지. tools/TobeFacts/verify/crosscheck.py 76 줄도 같은 조건으로 빼야 대조가 맞음.",
+  "verify": "node --check tools/TobeFacts/src/fe.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/TobeFacts/src/fe.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌 규칙을 tools/TobeFacts/src/fe.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R561|tools/TobeFacts/src/fe.js",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -53,7 +53,13 @@ def _select(conn, sql, args=()):
     if not _SELECT_ONLY.match(sql) or _WRITE_WORD.search(sql):
         raise PermissionError('mssql 팩은 SELECT 조회만 보냄: ' + sql.strip().split('\n')[0][:80])
     cur = conn.cursor()
-    cur.execute(sql, *args) if args else cur.execute(sql)
+    if not args:
+        cur.execute(sql)
+    elif type(conn).__module__.split('.')[0] == 'pymssql':
+        # dbconn.connect 는 pyodbc 가 없으면 pymssql 로 접속함. pymssql 인자 자리 = %s, 인자 = 튜플 1개
+        cur.execute(sql.replace('%', '%%').replace('?', '%s'), tuple(args))
+    else:
+        cur.execute(sql, *args)
     return cur.fetchall()
 
 

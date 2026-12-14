@@ -1,0 +1,233 @@
+{
+ "proposal": {
+  "id": "20261210040458_SELF",
+  "title": "날짜 없는 jsonl 원장을 <이름>_<yyyymmdd>.jsonl 로 나눠 쓰기",
+  "evidence": "개선안 20261202174944_SELF before_after. 쓰는 쪽은 orch-selfcheck.js 146/673/972, orch-batch.js 90/248, orch-improve.js 821/869, orch-afterwork.js 22, orch-ledger.js 49, orch-mem.js 81, proc-registry.js 28. log-retention.js ORCH_ROTATED 가 _<yyyymmdd>.jsonl 을 이미 지울 대상으로 받음",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/orch-afterwork.js",
+   "tools/VibeManager/orch-ledger.js",
+   "tools/VibeManager/orch-mem.js",
+   "tools/VibeManager/proc-registry.js",
+   "tools/VibeManager/test/t_afterwork_joblabel.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_fail_step_no.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_incident_handler.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_no_human_stop.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_agent.js",
+   "tools/VibeManager/test/t_orch_ailimit.js",
+   "tools/VibeManager/test/t_orch_apply_recover.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_backup_gen.js",
+   "tools/VibeManager/test/t_orch_bakkeep.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_gateid.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_batch_proj.js",
+   "tools/VibeManager/test/t_orch_batch_retry.js",
+   "tools/VibeManager/test/t_orch_batch_rolepark.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_batch_yield.js",
+   "tools/VibeManager/test/t_orch_consult.js",
+   "tools/VibeManager/test/t_orch_coreauto.js",
+   "tools/VibeManager/test/t_orch_dict.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_evkind.js",
+   "tools/VibeManager/test/t_orch_gatekey.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_longrun.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_postcheck.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_replay.js",
+   "tools/VibeManager/test/t_orch_resume_wave.js",
+   "tools/VibeManager/test/t_orch_roles.js",
+   "tools/VibeManager/test/t_orch_s10_belog.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+   "tools/VibeManager/test/t_orch_sessionwork.js",
+   "tools/VibeManager/test/t_orch_state_deldrop.js",
+   "tools/VibeManager/test/t_orch_undo.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_verify.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_orch_watch_gone.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_plan_release.js",
+   "tools/VibeManager/test/t_preflight_batch_deps.js",
+   "tools/VibeManager/test/t_preflight_newfile.js",
+   "tools/VibeManager/test/t_proc_registry.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_recover_pending_tried.js",
+   "tools/VibeManager/test/t_reload_block_ask.js",
+   "tools/VibeManager/test/t_run_end.js",
+   "tools/VibeManager/test/t_s10_grow.js",
+   "tools/VibeManager/test/t_s1_ctrl.js",
+   "tools/VibeManager/test/t_s1_undef.js",
+   "tools/VibeManager/test/t_s2_slow.js",
+   "tools/VibeManager/test/t_s4_registry.js",
+   "tools/VibeManager/test/t_s6_group.js",
+   "tools/VibeManager/test/t_s8_reload_wait.js",
+   "tools/VibeManager/test/t_selfcheck_batchbook.js",
+   "tools/VibeManager/test/t_tokwatch.js",
+   "tools/VibeManager/test/t_vm_settings_env.js",
+   "tools/VibeManager/test/t_vmo_engine.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js",
+   "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "한 파일에 계속 덧붙임 → 날짜별 파일에 씀. 읽는 쪽은 최근 N일 파일 묶음을 읽음",
+  "verify": "node -e \"require('./tools/VibeManager/log-retention').candidates({root:process.cwd()})\" 의 회전 파일 건수. 지금 잰 값 0건. 기대값은 쓰는 쪽을 바꾼 뒤 보관 일수가 지난 날짜 파일 수. 반영 전 미측정",
+  "sig": "날짜 없는 jsonl 원장을 이름 _ yyyymmdd .jsonl 로 나눠 쓰기",
+  "check": "FU",
+  "selfKey": "FU|20261202174944_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "log-retention candidates({root}) 실행. 반영 전(13:07:59) 전체 0건, 회전 파일 0건 → 반영 뒤(13:12:26) 전체 0건, 회전 파일 0건"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "반영 전 값 0건 확인(2026-12-13 13:07:59)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "저장소에는 보관 7일이 지난 날짜 파일이 아직 없어 기대값 0건과 일치. 임시 폴더에 proc-registry ledgerFile 이름으로 0, 3, 7, 8, 9, 20일 전 파일 6개를 만들어 실행하니 지울 대상 3건(procs_20261123, procs_20261204, procs_20261205)"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/proc-registry.js",
+   "tools/VibeManager/orch-mem.js",
+   "tools/VibeManager/orch-afterwork.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_proc_registry.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_selfapply.js"
+  ],
+  "verify_result": "2026-12-13 13:11:25(반영 전) → 13:13:52(반영 뒤). t_proc_registry PASS 27 FAIL 0 → PASS 30 FAIL 0. t_orch_afterwork PASS 12 → 13, FAIL 0. t_orch_selfapply 98 → 98, t_orch_improve 116 → 116, t_orch_history_kind 84 → 84, t_log_retention 16 → 16, t_orch_selfcheck 74 → 74, t_orch_usercheck 787 → 787, t_orch_hotreload 40 → 40, t_fs_retry 29 → 29, t_afterwork_joblabel 7 → 7, t_fail_step_no 8 → 8, t_improve_by_role 10 → 10, 반영 전후 FAIL 0. 반영 뒤만 실행: t_s10_grow 8, t_s1_undef 11, t_orch_errlog 16, FAIL 0. node --check 변경한 본체 5개 파일 CHECK_OK. doc_style 위반 수: orch-selfcheck.js 1, orch-batch.js 2, 나머지 5개 파일 0 으로 반영 전과 같음. run_all.js 전체는 미실행(VMO 게이트가 실행).",
+  "note": "부분 반영. 날짜 파일로 바꾼 원장 6개: procs, mem, history/cl_records, selfcheck/sync_log, selfcheck/delete_log, afterwork/history. procs 4MB, mem 2MB 크기 회전은 없앰. 바꾸지 않은 원장 4개: selfcheck/history(대상 밖 orch-postcheck.js:32, orch-vision.js:156, workbench.js:4541 이 원 파일만 읽음), gate_blocked(orch-usercheck.js:1359), batch_history(orch-roles.js:466, orch-usercheck.js:1413. gate_blocked 와 함께 log-retention 이 7일 뒤 지우면 orch-batch.js usedReqIds 의 전체 이력이 없어짐), interventions(orch-ledger.js writeAll 이 같은 줄을 고쳐 쓰고 30일 보관을 스스로 함). 그래서 orch-batch.js, orch-ledger.js 는 변경 없음. changelog_pending 은 다시 쓸 때 비우는 대기 목록이라 나누지 않음. 공백: 창 다시 로드 뒤 orch-usercheck.js U48, U60, U65 가 새 procs 줄을, U65 가 새 mem 줄을 읽지 못함. 등록된 20261213125530_SELF 반영 때 풀림. tools/Role/consultant/noop_apply.js 도 새 cl_records 줄을 읽지 못함(followups 2번). 옛 procs.jsonl, mem.jsonl 은 이름에 날짜가 없어 자동 삭제 대상이 아니며 남음.",
+  "followups": [
+   {
+    "title": "selfcheck/history, gate_blocked, batch_history 원장의 읽는 쪽을 날짜 파일 묶음으로 바꾼 뒤 쓰는 쪽을 날짜 파일로 나누기",
+    "evidence": "20261210040458_SELF 에서 대상 밖 읽는 쪽 때문에 나누지 않음. selfcheck/history.jsonl 읽기 = orch-postcheck.js:32, orch-vision.js:156, workbench.js:4541. gate_blocked.jsonl 읽기 = orch-usercheck.js:1359, orch-batch.js:270. batch_history.jsonl 읽기 = orch-roles.js:466, orch-usercheck.js:1413, orch-batch.js:167, 409. orch-batch.js usedReqIds 는 두 원장의 전체 기간을 읽는데 log-retention.js ORCH_ROTATED 는 .vibe/orch 의 날짜 파일을 7일 뒤 지움",
+    "targets": [
+     "tools/VibeManager/orch-postcheck.js",
+     "tools/VibeManager/orch-vision.js",
+     "tools/VibeManager/workbench.js",
+     "tools/VibeManager/orch-usercheck.js",
+     "tools/VibeManager/orch-roles.js",
+     "tools/VibeManager/orch-batch.js",
+     "tools/VibeManager/orch-selfcheck.js",
+     "tools/VibeManager/log-retention.js"
+    ],
+    "before_after": "전: 원 파일 1개에 쓰고 읽음. 후: 읽는 쪽은 proc-registry.js ledgerFiles 목록(원 파일과 날짜 파일)을 이어 읽음. 쓰는 쪽은 <이름>_<yyyymmdd>.jsonl. batch_history, gate_blocked 날짜 파일은 log-retention 지울 대상에서 뺌",
+    "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 지금 잰 값 PASS 787 FAIL 0(2026-12-13 13:13). 기대값 FAIL 0, 날짜 파일에만 있는 줄을 읽는 새 시험 PASS. t_orch_postcheck, t_orch_vision, t_orch_roles, t_orch_batch 는 반영 전 미측정",
+    "rollback": "각 파일 .bak 복원",
+    "impact": "fix"
+   },
+   {
+    "title": "noop_apply.js 가 cl_records 날짜 파일까지 읽게 바꾸기",
+    "evidence": "tools/Role/consultant/noop_apply.js:94 가 .vibe/orch/history/cl_records.jsonl 1개만 읽음. 20261210040458_SELF 반영 뒤 새 기록은 cl_records_<yyyymmdd>.jsonl 에 쌓임",
+    "targets": [
+     "tools/Role/consultant/noop_apply.js"
+    ],
+    "before_after": "전: 원 파일 1개만 읽음. 후: proc-registry.js ledgerFiles(history 폴더, 'cl_records') 목록의 파일을 이어 읽음",
+    "verify": "날짜 파일에만 있는 기록 1건이 결과에 나오는 자체 시험 추가 뒤 실행. 반영 전 미측정",
+    "rollback": "파일 .bak 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8423, FAIL 3), 정의 정합 통과, 문장 규칙 위반 3 → 3, 시험 다시 실행 1개 파일 33.1초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213131705_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131"
+  ]
+ },
+ "history": [
+  "13:06:46 VMO 자동(게이트 통과 조건): 승인",
+  "13:07:36 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 12:58:09), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1306",
+  "13:07:37 VMO: 대상 시험 t_orch_agent.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 9건), 원인 미확인",
+  "13:07:48 VMO: 반영 시작",
+  "13:14:50 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:18:17 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 33.1초 · 다시 실패 1건",
+  "13:18:24 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213131705_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131 · 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8423, FAIL 3), 정의 정합 통과, 문장 규칙 위반 3 → 3, 시험 다시 실행 1개 파일 33.1초(다시 실패 1) · 대상 파일 110개 복원(orch-selfcheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_20261213_131824 / orch-improve.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-improve.js.bak_prerestore_20261213_131824 / orch-afterwork.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-afterwork.js.bak_prerestore_20261213_131824 / orch-mem.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261210040458_SELF",
+ "heldFollowups": [
+  {
+   "title": "selfcheck/history, gate_blocked, batch_history 원장의 읽는 쪽을 날짜 파일 묶음으로 바꾼 뒤 쓰는 쪽을 날짜 파일로 나누기",
+   "evidence": "20261210040458_SELF 에서 대상 밖 읽는 쪽 때문에 나누지 않음. selfcheck/history.jsonl 읽기 = orch-postcheck.js:32, orch-vision.js:156, workbench.js:4541. gate_blocked.jsonl 읽기 = orch-usercheck.js:1359, orch-batch.js:270. batch_history.jsonl 읽기 = orch-roles.js:466, orch-usercheck.js:1413, orch-batch.js:167, 409. orch-batch.js usedReqIds 는 두 원장의 전체 기간을 읽는데 log-retention.js ORCH_ROTATED 는 .vibe/orch 의 날짜 파일을 7일 뒤 지움",
+   "targets": [
+    "tools/VibeManager/orch-postcheck.js",
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/log-retention.js"
+   ]
+  },
+  {
+   "title": "noop_apply.js 가 cl_records 날짜 파일까지 읽게 바꾸기",
+   "evidence": "tools/Role/consultant/noop_apply.js:94 가 .vibe/orch/history/cl_records.jsonl 1개만 읽음. 20261210040458_SELF 반영 뒤 새 기록은 cl_records_<yyyymmdd>.jsonl 에 쌓임",
+   "targets": [
+    "tools/Role/consultant/noop_apply.js"
+   ]
+  }
+ ],
+ "followups": []
+}

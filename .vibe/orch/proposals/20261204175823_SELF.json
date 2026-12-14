@@ -3,7 +3,7 @@
   "at": "2026-12-04T17:58:23+09:00",
   "ms": 1796374703878,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "체인이 두 번째 해소 게이트에서 실패할 때 작업 카드 job.json why 에 열린 행 수가 들어가는지 확인",
   "title": "체인이 두 번째 해소 게이트에서 실패할 때 작업 카드(job.json) why 에 열린 행 수가 들어가는지 확인",
   "evidence": ".vibe/jobs/J20261201_200901/job.json SSP0014 why 빈 값. 이번 변경으로 게이트가 '[ERROR] 미검증 해소 전: 열린 행 N' 을 출력하고 체인이 FAIL 로 끝남. job-runner 가 이 줄을 why 로 옮기는지는 확인하지 못함",
@@ -49,7 +49,60 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T18:35:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:37:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:34:10), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1835"
+    },
+    {
+      "at": "2026-12-12T18:38:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:40:33+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: job-runner.js:275 가 r.fail.why 첫 줄을 s.why 에 넣고 workbench.js:1957 takeFail 이 게이트의 [ERROR] 줄을 원인으로 읽음. SSP0014 기록은 quick.json 에 '10. 미검증 해소 게이트(퇴행 확인 뒤)' 가 없던 때의 실행이라 체인이 경고로 끝나 why 가 빈 것임. 재현에 쓴 임시 폴더 ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-12T18:43:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 32개 파일 통과, 시험 31개 통과(70.1초), 문장 규칙 위반 0 · 170.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T18:43:24+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 퇴행이 있는 화면에서 CheckList 체인을 실행한 뒤 .vibe/jobs/<job>/job.json 의 why 확인. (실제 화면의 CheckList 체인 실행은 에이전트 금지 항목(사용자 실행)이라 돌리지 않음. 대신 임시 폴)"
+    },
+    {
+      "at": "2026-12-12T18:43:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전: J20261201_200901/job.json SSP0014 why 빈 값(status warn, 8. 퇴행 확인 exit 2), 같은 작업 SSP0005 why '[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법'. 반영 뒤: 파일을 고치지 않아 반영 전과 같은 코드임. 재현 시험 2026-12-12 18:39:55~18:39:57 'PASS job.json why = 열린 행 5' 2건, 'PASS SUMMARY.md' 2건, 'ALL PASS'. node --check job-runner · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_ENGINE_MASTER.md",
+      "log": ".vibe\\logs\\2026-12-12T18-38-01_20261204175823SELF_claude_orch.log",
+      "sec": 146,
+      "costUsd": 1.1435038000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/verify/facts_popup_accounts.py",
+        "tools/Harness/verify/facts_popup_golden.py",
+        "tools/Harness/verify/facts_popup_meta.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/incident_ctx.py",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:46:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202100407_REVIEW",
@@ -87,5 +140,55 @@
     "tools/VibeManager/test/t_vi_job.js",
     "tools/VibeManager/test/t_wb_jobstop.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/job-runner.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797068130240,
+  "autoFp": "f6c35664a4",
+  "applyStartMs": 1797068280681,
+  "aiEndMs": 1797068428098,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "퇴행이 있는 화면에서 CheckList 체인을 실행한 뒤 .vibe/jobs/<job>/job.json 의 why 확인.",
+      "why": "실제 화면의 CheckList 체인 실행은 에이전트 금지 항목(사용자 실행)이라 돌리지 않음. 대신 임시 폴더에서 현재 job-runner.js, quick.json 의 checklist, checklist-delta 뒤 단계 정의와 가짜 작업(퇴행 확인 exit 2, 열린 행 5)으로 재현함. 2종 모두 job.json status fail, why '[",
+      "status": "open",
+      "at": "2026-12-12T18:40:33+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T18:40:33+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 32개 파일 통과, 시험 31개 통과(70.1초), 문장 규칙 위반 0 · 170.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1835",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797068604315,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실제 화면의 CheckList 체인 실행은 에이전트 금지 항목(사용자 실행)이라 돌리지 않음. 대신 임시 폴더에서 현재 job-runner.js, quick.json 의 checklist, checklist-delta 뒤 단계 정의와 가짜 작업(퇴행 확인 exit 2, 열린 행 5)으로 재현함. 2종 모두 job.json status fail, why '[ERROR] 미검증 해소 전: 열린 행 5 — 행마다 시도 횟수와 닫는 방법'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전: J20261201_200901/job.json SSP0014 why 빈 값(status warn, 8. 퇴행 확인 exit 2), 같은 작업 SSP0005 why '[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법'. 반영 뒤: 파일을 고치지 않아 반영 전과 같은 코드임. 재현 시험 2026-12-12 18:39:55~18:39:57 'PASS job.json why = 열린 행 5' 2건, 'PASS SUMMARY.md' 2건, 'ALL PASS'. node --check job-runner.js → SYNTAX_OK. python tools/Docs/doc_style.py job-runner.js --quiet → '문장 113 | 위반 0'. 첫 재현 실행(18:39:49)은 임시 스크립트의 waitEnd 정의 누락으로 오류가 나 고쳐서 다시 돌림. 실제 화면 체인 실행은 미실행",
+    "note": "job-runner.js:275 가 r.fail.why 첫 줄을 s.why 에 넣고 workbench.js:1957 takeFail 이 게이트의 [ERROR] 줄을 원인으로 읽음. SSP0014 기록은 quick.json 에 '10. 미검증 해소 게이트(퇴행 확인 뒤)' 가 없던 때의 실행이라 체인이 경고로 끝나 why 가 빈 것임. 재현에 쓴 임시 폴더 vmo_gate_why 는 지움. t_chain_loop.js 의 rg0002 시험은 실패 단계 이름까지만 보고 why 값은 보지 않음"
+  },
+  "snap": "prop_20261204175823_SELF",
+  "earlyClosed": "2026-12-12T18:43:24+09:00"
 }

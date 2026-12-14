@@ -2,6 +2,7 @@
 """분기 조건식에서 전제 값(Division, 그룹) 도출 → 실행 계획 → 실행 (2026-11-13, 플랜 P6-3)
 
   python tools/AsisLive/asis_live_scen_values.py <ID> [ID ...] [--run]     (ID 생략 = scenarios_cov.csv 가 있는 전 화면, 계획만)
+  python tools/AsisLive/asis_live_scen_values.py <ID> --only=<목록 파일> [--run]   (한 줄에 시나리오 ID 1개 · 목록 분기와, 목록 밖이지만 정적 판정이 없는 분기에서 나온 값만 실행 · --run 이 없으면 실행 대상만 출력 · 규칙 = asis_live_scen_run.only_pick · 산출 파일은 전 분기 그대로 · 2026-12-14)
 입력  Doc/asislive/<ID>/scenarios_cov.csv(분기 조건식 guard, 축 axes) · run_*_acts*/acts.json(이미 실행한 Division, 그룹)
       Doc/asislive/_groups.json(런처 계정이 가진 그룹, asis_live_scen_run.py --groups-list) · run_*/dump_find.json(화면의 Division 목록)
 방법  Division 축 분기: 조건식에서 division, div 가 든 마디의 따옴표 값 중 Division 코드 모양(숫자 2자리, 숫자 2자리_영문 2자리)만 뽑는다.
@@ -176,7 +177,19 @@ def one(mid, groups, all_values=False):
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     with open(P("Doc", "asislive", mid, "scenario_values_plan.json"), "w", encoding="utf-8") as f: json.dump(plan, f, ensure_ascii=False, indent=1)
     c = collections.Counter((x["axis"], x["status"]) for x in rows)
-    return dict(plan, rows=len(rows), counts={"%s %s" % k: v for k, v in sorted(c.items())})
+    return dict(plan, row_list=rows, rows=len(rows), counts={"%s %s" % k: v for k, v in sorted(c.items())})
+
+
+def only_filter(mid, s, SR):
+    """2026-12-14 VMO 20261201015106_SELF: --only 목록(SR.ONLY)이 있으면 실행 대상 값(Division·그룹·조회 조건)을 실행 분기(SR.only_pick 규칙)에서 나온 값으로 줄인다. 없으면 s 그대로.
+       scenario_values.csv, scenario_values_plan.json 은 전 분기 기준으로 이미 썼고 여기서 바꾸지 않는다(asis_live_scen_spec.py 가 전 분기를 읽음)"""
+    go = SR.only_go(mid, {x["scenario_id"] for x in s["row_list"]})
+    if go is None: return s
+    out = dict(s)
+    for axis, sep, k in (("DIVISION", ",", "divisions"), ("AUTH", ",", "groups"), ("COND", " ", "conds")):
+        use = {v for x in s["row_list"] if x["axis"] == axis and x["scenario_id"] in go for v in x["run_values"].split(sep) if v}
+        out[k] = [v for v in s[k] if v in use]; out["todo_" + k] = [v for v in s["todo_" + k] if v in use]
+    return out
 
 
 def main():
@@ -187,11 +200,16 @@ def main():
     if not ids: ids = sorted(os.path.basename(os.path.dirname(f)) for f in glob.glob(P("Doc", "asislive", "*", "scenarios_cov.csv")))
     try: groups = [x.get("code") for x in json.load(open(P("Doc", "asislive", "_groups.json"), encoding="utf-8")).get("items") or []]
     except Exception: groups = []
-    tot = collections.Counter(); rc = 0
+    tot = collections.Counter(); rc = 0; SR = None; only = []
+    if not ALL and any(x.startswith("--only=") for x in av):  # 2026-12-14 --only=<목록 파일> · 종전에는 허용만 하고 전 분기의 값을 실행함
+        sys.path.insert(0, HERE); import asis_live_scen_run as SR
+        SR.ONLY = SR.only_ids(av)
+        if SR.ONLY is not None: only = [x for x in av if x.startswith("--only=")][:1]   # 하위 실행(scen_run)에도 같은 목록을 넘김
     for mid in ids:
         s = one(mid, groups, allv)
         if not s: continue
         for k, v in s["counts"].items(): tot[k] += v
+        if SR is not None: s = only_filter(mid, s, SR)
         if not ALL:
             print("[%s] Division·그룹·조회 조건 축 분기 %d = %s" % (mid, s["rows"], ", ".join("%s %d" % kv for kv in s["counts"].items()) or "없음"))
             print("   조회 조건 실행 대상 %d(남은 것 %d)%s" % (len(s["conds"]), len(s["todo_conds"]), (": " + " ".join(s["todo_conds"][:12])) if s["todo_conds"] else ""))
@@ -204,13 +222,13 @@ def main():
             T = os.path.join("tools", "AsisLive", "asis_live_scen_run.py")
             if s["todo_divisions"]:
                 print("   실행: Division %s" % ",".join(s["todo_divisions"]), flush=True)
-                rc = max(rc, subprocess.call([sys.executable, T, mid, "--division", ",".join(s["todo_divisions"])], cwd=ROOT))
+                rc = max(rc, subprocess.call([sys.executable, T, mid] + only + ["--division",",".join(s["todo_divisions"])], cwd=ROOT))
             for g in s["todo_groups"]:
                 print("   실행: 그룹 %s" % g, flush=True)
-                rc = max(rc, subprocess.call([sys.executable, T, mid, "--group"] + g.split(" "), cwd=ROOT))
+                rc = max(rc, subprocess.call([sys.executable, T, mid] + only + ["--group"] + g.split(" "), cwd=ROOT))
             if s["todo_conds"]:
                 print("   실행: 조회 조건 값 %d개" % len(s["todo_conds"]), flush=True)
-                rc = max(rc, subprocess.call([sys.executable, T, mid, "--preset", ";".join(s["todo_conds"])], cwd=ROOT))
+                rc = max(rc, subprocess.call([sys.executable, T, mid] + only + ["--preset",";".join(s["todo_conds"])], cwd=ROOT))
             if s["todo_divisions"] or s["todo_groups"] or s["todo_conds"]:
                 SCR.unlock()
                 s2 = one(mid, groups, allv); print("   실행 뒤: %s" % ", ".join("%s %d" % kv for kv in s2["counts"].items()))

@@ -1,0 +1,143 @@
+{
+  "id": "20261213195718_SELF",
+  "at": "2026-12-13T19:57:18+09:00",
+  "ms": 1797159438372,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn harness.diff spec_scan.py 팩 경로 n줄 core packs 수동 절 rn",
+  "title": "P9 harness.diff: spec_scan.py 팩 경로 2줄(GEN, SPECPACK)을 <CORE>/packs 로, 수동 절 폴더에도 저장",
+  "evidence": "tools/Harness/verify/spec_scan.py:40 GEN, :41 SPECPACK 이 TOOLS 아래 packs 를 가리킴. 리허설 사본에는 VibeCore/packs/spec/doc-spec/gen/spec_build.py 와 VibeCore/packs/specpack_v1.json 이 있음. 2026-12-13 19:56 리허설 사본의 spec_scan.py --selftest 는 rc 1(ModuleNotFoundError spec_build, 398줄). 같은 원문을 메모리에서 두 줄만 os.path.join(TOOLS, '..', 'packs', ...) 로 바꿔 실행하니 ALL PASS(PASS 11줄). 저장소와 사본의 spec_scan.py 는 내용이 같음(19:56 diff -s). 지금 harness.diff 에 spec_scan.py 절 0개, patches/manual/harness 폴더 없음. gen_patches.py:473~507 이 patches/manual/<묶음>/*.diff 를 생성 절 뒤에 붙이므로 수동 절로 저장하면 다시 생성해도 남음. 식은 대기 안 20261213193630_SELF 와 같은 상대 경로로 맞춤. packs_dir_of 는 VIBE_CORE 나 core.root 를 지정했을 때만 <CORE>/packs 를 돌려주고 ctx_core_root.diff 적용이 먼저 있어야 해서 쓰지 않음. ddl_check.js, g2_scope.js 는 20261213193630_SELF 가 담으므로 이 안에 넣지 않음 (반영 실패한 20261209125653_SELF 를 고친 안 · 원인 안의 합격 조건이 변경 범위와 맞지 않음. verify 가 'ctx_core_root.diff 와 함께 git apply --check 통과'라서 대상 밖 절 상태에 걸림. 2026-12-13 19:42:30 반영 전과 19:43:27 반영 뒤 모두 rc 1, 1 이고 실패 파일 6개가 같음(ctx_core_root.diff = vibe-ctx.js:235, vibe_ctx.py:477, t_vibe_ctx.js:16 / harness.diff = align_check.py:16, ledger_diff.py:15, meta_live_check.py:25). 이번에 넣은 절 3개의 오류는 0건임(repair_20261209125653_SELF.json verify_items 1). 범위도 대기 안과 겹침. 5행 중 ddl_check.js:22, g2_scope.js:15 는 대기 안 20261213193630_SELF 가 담고, t_project_create.js:146 은 vibemanager.diff:306 에 이미 있음. 남는 것은 spec_scan.py 의 GEN 정의(40줄, index.csv 1320, 1321행)이고, 5행에 없던 41줄 SPECP)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/manual/harness/spec_scan.py.diff"
+  ],
+  "before_after": "harness.diff 에 tools/Harness/verify/spec_scan.py 절 1개 추가. 40줄 GEN = os.path.join(TOOLS, 'packs', 'spec', 'doc-spec', 'gen') → os.path.join(TOOLS, '..', 'packs', 'spec', 'doc-spec', 'gen') / 41줄 SPECPACK = os.path.join(TOOLS, 'packs', 'specpack_v1.json') → os.path.join(TOOLS, '..', 'packs', 'specpack_v1.json'). 같은 절을 manual/harness/spec_scan.py.diff 로 저장(첫 줄 diff --git, 형식은 manual/vibemanager/vm-tobe-propose.js.diff 와 같음). 저장소의 spec_scan.py 원문은 고치지 않음(이동 전에는 종전 경로가 맞음). 다른 절은 고치지 않음",
+  "verify": "두 diff 전체의 git apply --check 는 합격 조건에 넣지 않음(대상 밖 파일의 옛 절 때문에 반영 전에도 rc 1). 1) harness.diff 에서 'diff --git a/tools/Harness/verify/spec_scan.py' 절 수: 반영 전 0(2026-12-13 19:56) → 반영 뒤 기대 1. 반영 직전과 직후 절 목록을 비교해 없어진 절 0, 늘어난 절은 spec_scan.py 1개. 2) %TEMP%/p9_rehearsal/VibeCore 를 새 임시 폴더로 복사해 git init 한 뒤 git apply --include=tools/Harness/verify/spec_scan.py <harness.diff>: 반영 전 미측정 → 기대 rc 0, 그 파일의 바뀐 줄 2개. 3) 그 임시 사본에서 python -B tools/Harness/verify/spec_scan.py --selftest: 반영 전 rc 1(2026-12-13 19:56 리허설 사본, ModuleNotFoundError spec_build) → 기대 rc 0, ALL PASS. 4) manual/harness/spec_scan.py.diff 내용과 harness.diff 의 spec_scan.py 절 비교: 반영 전 파일 없음 → 기대 같음",
+  "rollback": "harness.diff 에서 spec_scan.py 절을 빼고 patches/manual/harness/spec_scan.py.diff 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13 19:57:19",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261209125653_SELF 에서): spec_scan.py:41 SPECPACK 경로도 packs_dir_of 로 바꿈"
+    },
+    {
+      "at": "2026-12-14T00:06:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T00:10:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0006"
+    },
+    {
+      "at": "2026-12-14T00:10:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T00:12:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14T00:12:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. python -u %TEMP%/p9_spec_scan_apply/run.py (반영 전 측정 2026-12-14 00:11:05, 반영 뒤 측정 00:11:27). 'v1 sections 348 spec_scan 0' → 'v1 sections 349 spec_scan 1 dup 0' / 'v2 apply rc 0 changed 0' → 'v2 apply rc 0 changed 2' / 'v3 selftest rc 1 ModuleNotFoundError' → 'v3 selftest rc 0 ALL PASS' / 'v4 manual  · 변경 7개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_improve.js.style.csv, tools/VibeManager/test/t_orch_improve.js",
+      "log": ".vibe\\logs\\2026-12-14T00-10-12_20261213195718SELF_claude_orch.log",
+      "sec": 105,
+      "costUsd": 0.6359648000000001,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_improve.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/spec_scan.py.diff"
+      ]
+    },
+    {
+      "at": "2026-12-14T00:20:37+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8663, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 89.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p9/patches/manual/harness/spec_scan.py.diff"
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103403_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261209125653_SELF",
+  "repairRoot": "20261209125653_SELF",
+  "repairDepth": 1,
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/patches/harness.diff",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797174395151,
+  "autoFp": "1c8107a4b9",
+  "applyStartMs": 1797174611322,
+  "aiEndMs": 1797174717566,
+  "verifyJudge": {
+    "at": "2026-12-14T00:12:02+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0006",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797174722886,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "harness.diff 절 목록을 python 으로 비교. spec_scan.py 절 0 → 1, 전체 절 348 → 349, 없어진 절 [], 늘어난 절 ['tools/Harness/verify/spec_scan.py'], 기존 절 내용 그대로 True"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/p9_rehearsal/VibeCore 를 새 임시 폴더로 복사, git init, git apply --include=tools/Harness/verify/spec_scan.py harness.diff. 반영 전 rc 0, 바뀐 줄 0 → 반영 뒤 rc 0, 바뀐 줄 2(40줄 GEN, 41줄 SPECPACK)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "임시 사본에서 python -B tools/Harness/verify/spec_scan.py --selftest. 반영 전 rc 1(ModuleNotFoundError: No module named 'spec_build') → 반영 뒤 rc 0, PASS 11줄, 'ALL PASS'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "manual/harness/spec_scan.py.diff 와 harness.diff 의 spec_scan.py 절 문자열 비교. 반영 전 파일 없음 → 반영 뒤 같음(True)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/harness.diff",
+      "Doc/vm_multi_project/p9/patches/manual/harness/spec_scan.py.diff"
+    ],
+    "verify_result": "python -u %TEMP%/p9_spec_scan_apply/run.py (반영 전 측정 2026-12-14 00:11:05, 반영 뒤 측정 00:11:27). 'v1 sections 348 spec_scan 0' → 'v1 sections 349 spec_scan 1 dup 0' / 'v2 apply rc 0 changed 0' → 'v2 apply rc 0 changed 2' / 'v3 selftest rc 1 ModuleNotFoundError' → 'v3 selftest rc 0 ALL PASS' / 'v4 manual 파일 없음' → 'v4 manual True' / '기존 절 그대로 True 없어진 절 []' / '저장소 원문 그대로 True'",
+    "note": "앞선 반영 20261213193630_SELF 에는 spec_scan.py 절이 없어 겹치지 않음. 저장소의 tools/Harness/verify/spec_scan.py 원문은 고치지 않음. 검증용 임시 폴더는 삭제함. 마지막 git status 조회는 승인 필요로 막혀 실행하지 못함. 전체 시험(run_all.js)은 지시대로 실행하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261213195718_SELF",
+  "earlyClosed": "2026-12-14T00:12:02+09:00"
+}

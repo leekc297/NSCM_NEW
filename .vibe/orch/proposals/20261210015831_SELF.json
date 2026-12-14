@@ -1,0 +1,160 @@
+{
+  "id": "20261210015831_SELF",
+  "at": "2026-12-10T01:58:31+09:00",
+  "ms": 1796835511920,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch ladder.js recurof 가 hits 의 unmeasured base recur 를 판정과 why 에 쓰도록 바꿈",
+  "title": "orch-ladder.js recurOf 가 hits 의 unmeasured, base, recur 를 판정과 why 에 쓰도록 바꿈",
+  "evidence": "tools/VibeManager/orch-ladder.js:223-225 recurOf 는 h.n 만 보고 문구 '서명 재발 N건'을 만들며, 236행은 rc.n < 1 로만 보류함. 이번 반영으로 hits 가 unmeasured, base, recur 를 돌려주지만 사다리가 읽지 않아, 기준선 이하 재발도 n ≥ 1 이면 L4 로 오르고 넓은 서명은 '서명 재발 0건(없음)'으로 보임",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_ladder_step_newfiles.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "전: rc.n < 1 일 때만 보류, 문구에 기준선 없음 → 후: h.unmeasured 면 '재발 미측정(넓은 조건 R12 등)'으로 보류, !h.recur 면 '효력 뒤 n건 ≤ 효력 전 base건'으로 보류, why 에 효력 전, 효력 뒤 건수와 baseCut 미확인 표시",
+  "verify": "node tools/VibeManager/test/t_orch_ladder_recur_time.js 에 base ≥ n 사례 추가 후 L4 미생성 확인. 지금 값: 미측정(반영 전)",
+  "rollback": "orch-ladder.js .bak 복원 또는 harness.json orch.l4ByFileEdits true",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:06:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:07:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1406"
+    },
+    {
+      "at": "2026-12-12T14:07:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:14:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 16개 파일 통과, 시험 15개 통과(51.6초), 문장 규칙 위반 0 · 211.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-12T14:14:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-12 14:07:56~14:09:59. t_orch_ladder_recur_time.js: 반영 전 6건 FAIL('⑫-1 ... 서명 재발 2건(R14 2)' 로 L4 생성) → 반영 뒤 ALL PASS('효력 뒤 2건 ≤ 효력 전 3건 = 재발 아님, L4 올림 보류'). t_orch_ladder.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(기대값 1건 변경, 1건 추가). 관련 시험 t_orch_ladder_applyfail_repair, t_orch_ladder_rediag_wait, t_orc · 변경 11개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-selfcheck.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/t_orch_replay.js.style.csv, Doc/_doc_style/t_orch_selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T14-07-46_20261210015831SELF_claude_orch.log",
+      "sec": 180,
+      "costUsd": 1.555966,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-replay.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+        "tools/VibeManager/test/t_orch_replay.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "Doc/_doc_style/t_orch_replay.js.style.csv",
+        "Doc/_doc_style/t_orch_selfcheck.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:41+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261210013334_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_ladder_step_newfiles.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797052003660,
+  "autoFp": "014e07ac3a",
+  "applyStartMs": 1797052064749,
+  "aiEndMs": 1797052246207,
+  "verifyJudge": {
+    "at": "2026-12-12T14:10:50+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 16개 파일 통과, 시험 15개 통과(51.6초), 문장 규칙 위반 0 · 211.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1406",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797052462302,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ladder_recur_time.js tools/VibeManager. base ≥ n 사례 ⑫-1(효력 전 3건, 뒤 2건), ⑫-2(2건, 2건) 추가. 본 코드 수정 전 FAIL(L4 생성) → 수정 뒤 PASS(L4 미생성), ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 측정함(14:09:40, 시험만 먼저 고친 상태): ⑪-1, ⑫-1~⑫-5 6건 FAIL, SOME FAIL. 시험을 고치기 전(14:08:15)에는 기존 시험 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+      "tools/VibeManager/test/t_orch_ladder.js"
+    ],
+    "verify_result": "2026-12-12 14:07:56~14:09:59. t_orch_ladder_recur_time.js: 반영 전 6건 FAIL('⑫-1 ... 서명 재발 2건(R14 2)' 로 L4 생성) → 반영 뒤 ALL PASS('효력 뒤 2건 ≤ 효력 전 3건 = 재발 아님, L4 올림 보류'). t_orch_ladder.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(기대값 1건 변경, 1건 추가). 관련 시험 t_orch_ladder_applyfail_repair, t_orch_ladder_rediag_wait, t_orch_recursig, t_orch_usercheck_u21_cause, t_ladder_step_newfiles, t_orch_plans, t_run_end 는 반영 뒤 ALL PASS. node --check orch-ladder.js 통과(SYNTAX_OK). doc_style.py orch-ladder.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 155 | 위반 0'. run_all.js 는 지시에 따라 미실행",
+    "note": "앞서 반영된 안 중 이 문제를 해결한 것은 없었음(반영 전 시험 FAIL 로 확인). t_orch_ladder.js 의 '효력 뒤 R14 1건 = L4' 표본은 효력 전에도 1건이 있어 새 기준에서 재발이 아님. 1건이면 L4 없음, 2건이면 L4 로 나눔. 기준선 미확인(baseCut)은 표시만 하고 효력 뒤 건수가 더 많으면 L4 로 올림. targets 의 나머지 시험 파일 13개는 고칠 곳이 없어 변경하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261210015831_SELF",
+  "earlyClosed": "2026-12-12T14:14:22+09:00"
+}

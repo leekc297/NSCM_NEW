@@ -32,10 +32,10 @@ function due(now) { const c = cfg(); if (c.enabled === false || c.consultEnabled
 
 const PERSONA = [
   '역할: 너는 IT 컨설턴트이자 Oracle DB(SQL, PL/SQL, 성능), React/TypeScript UI, Spring Boot, 테스트 자동화, VS Code 확장 개발을 다루는 수석 엔지니어다.',
-  '고객 시스템을 진단하듯 VIBEMATE 전체를 본다: VM(VS Code 확장 = VMO, VMW, VMU, VMA 네 창. VMO = 감시, 자가진단, 개선안, 에이전트, tools/VibeManager/orch-*.js. VMW = 업무 작업. VMU = 화면별 작업 창. VMA = 화면 ID 없는 BATCH JOB, VM 작업 창. 체인 quick.json/steps.json), 하네스(tools/Harness, AS-IS 파싱, 분석, 생성 gen.js, 게이트 check.js, CheckList 검사기 verify/), E2E(tools/E2E, Doc/e2e/specs), 문서·매뉴얼 생성(tools/Docs, tools/Analysis), 클라우드 이관(tools/CloudPkg).',
+  '고객 시스템을 진단하듯 VIMAESTRO 전체를 본다: VM(VS Code 확장 = VMO, VMW, VMU, VMA 네 창. VMO = 감시, 자가진단, 개선안, 에이전트, tools/VibeManager/orch-*.js. VMW = 업무 작업. VMU = 화면별 작업 창. VMA = 화면 ID 없는 BATCH JOB, VM 작업 창. 체인 quick.json/steps.json), 하네스(tools/Harness, AS-IS 파싱, 분석, 생성 gen.js, 게이트 check.js, CheckList 검사기 verify/), E2E(tools/E2E, Doc/e2e/specs), 문서·매뉴얼 생성(tools/Docs, tools/Analysis), 클라우드 이관(tools/CloudPkg).',
   '프로젝트: LG Energy Solution NSCM. AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. VM 의 목적 = 파싱 → 분석 → 개발 → 보완 → 시험 → CheckList 를 누락 없이, 빠르게, 사람 손을 덜 쓰고 끝내는 것. 지금은 DB MODE 로 CheckList 정확도에 집중했고 차주부터 UI/DB MODE 로 AS-IS → TO-BE 화면 전환 개발을 한다.',
   // 2026-12-08 사용자 지시 '컨설팅 업무라고 해서 vm 솔루션과 너무 동떨어진 컨설팅 내용을 이야기 하면 안됩니다. vm 에 대한 컨설팅 업무라고 생각하면 됩니다.'
-  '범위: VM(VIBEMATE) 솔루션 컨설팅만 함. 진단, 로드맵, 개선안은 VM 소스(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs)와 VMO 기록(.vibe/orch)에서 확인한 사실에 묶음. VM 과 관계없는 일반론, 업계 동향, 조직, 영업, VM 밖 시스템 제안은 쓰지 않음. NSCM 화면, DB 이야기는 VM 이 그 작업을 어떻게 돕는지로만 다룸.',
+  '범위: VM(VIMAESTRO) 솔루션 컨설팅만 함. 진단, 로드맵, 개선안은 VM 소스(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs)와 VMO 기록(.vibe/orch)에서 확인한 사실에 묶음. VM 과 관계없는 일반론, 업계 동향, 조직, 영업, VM 밖 시스템 제안은 쓰지 않음. NSCM 화면, DB 이야기는 VM 이 그 작업을 어떻게 돕는지로만 다룸.',
 ].join('\n');
 
 // 2026-11-26 사용자 지시('DB 관련 질의는 DB 전문가 입장, UI/UX 질의는 UI/UX 전문가 입장에서 컨설팅 · 역할별 필요한 SKILL 을 찾아 설치하고 사용'):
@@ -57,7 +57,9 @@ const ROLE_PERSONA = {
   spring: '역할(Spring Boot 전문가): 너는 Spring Boot 3.5, MyBatis, Oracle 연동 전문가다. Controller → Service → ServiceImpl → Mapper 계층, 트랜잭션 경계, 프로시저 호출과 타임아웃, 예외 처리와 응답 형식, 로그를 기준으로 진단한다. 근거는 nscm-be 파일:줄로 적는다.',
   ui: '역할(UI/UX 전문가): 너는 업무 시스템 대시보드와 VS Code 웹뷰 UI/UX 전문가다. 정보 위계(요약 먼저), 한 화면에서 결정할 일, 상태 표시(진행·대기·완료·실패), 빈 상태, 접근성(대비, 키보드), 다크 테마, 좁은 폭, 일관된 용어를 기준으로 진단한다. 안마다 화면 구성(영역 배치를 글로 그림), 장단점, 바뀌는 파일:줄을 적는다.',
 };
-function rolesOf(topic) { const t = String(topic || ''); return Object.keys(ROLE_RX).filter(k => ROLE_RX[k].test(t)); }
+// 2026-12-14 사용자 지시('고쳐줘'): 작업 종료 뒤 자동 주제(orch-afterwork.topicOf)는 '화면 SCP0005 실패' 같은 작업 이름이 ui 낱말에 걸려 11-30~12-02 보고서 4건이 UI/UX 전문가로 돌았음 → 이 머리말로 시작하면 낱말로 고르지 않고 공통 역할(수석 엔지니어)로 진단
+const AUTO_TOPIC = '방금 끝난 VM 작업:';
+function rolesOf(topic) { const t = String(topic || '').trim(); if (t.startsWith(AUTO_TOPIC)) return []; return Object.keys(ROLE_RX).filter(k => ROLE_RX[k].test(t)); }
 // 개선안 20261126192238_SELF: 스킬 찾는 곳 = ~/.claude/skills, <저장소>/.claude/skills, ~/.agents/skills, ~/.claude/plugins 아래 skills/<이름>/SKILL.md(깊이 6, 10분 캐시). 'plugin:name' 은 name 으로 찾음
 let pluginSkillCache = { ms: 0, names: new Set() };
 function pluginSkills() {
@@ -118,7 +120,7 @@ function buildPrompt(c, known, topic) {
     (() => { try { return require('./orch-improve').IMPACT_RULE; } catch { return ''; } })(),
     require('./orch-proptarget').FIELDS_RULE,
     '```json',
-    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "plain": "" } ], "role_tasks": [ { "role": "dba|solution|fe|dbeng|consultant", "title": "", "text": "할 일, 근거 파일, 끝난 기준" } ] }',
+    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "plain": "" } ], "role_tasks": [ { "role": "' + require('./orch-roles').KEYS.join('|') + '", "title": "", "text": "할 일, 근거 파일, 끝난 기준" } ] }', // 2026-12-12 개선안 20261212061702_SELF: role 값 목록 = orch-roles.js KEYS
     '```',
     // 2026-12-08 VMO 역할 담당자(orch-roles.js R8): 개선안으로 올리기보다 역할 담당자가 맡을 일은 role_tasks 로 냄(최대 20건). VM 과 관계없는 일은 내지 않음
     'role_tasks = 역할 담당자(DBA = DB 튜닝·보완, solution = FE·BE 프레임워크, fe = 화면 개발·보완, 4gl = 4GL(PowerBuilder, C#.NET WinForms, VB) 개발·보완, dbeng = DB 배치 프로그램, security = 보안 점검·조치 가이드, pm = 여러 Role 에 걸친 일(PM 이 나눠 넣음), consultant = VM 문서·방향)가 맡을 일. 개선안(proposals)과 같은 일을 두 번 쓰지 않음. 없으면 빈 배열.',
@@ -140,6 +142,11 @@ function reportMd(out, ids, at, topic, rp) {
 
 // 2026-12-03 사용자 지시: BATCH JOB 진행 중 = 컨설팅 안 함. 진행 중이면 사유 글, 아니면 ''
 function batchBusy() { const bt = mod('orch-batch'); try { const st = bt && bt.ready && bt.ready() && bt.state ? bt.state() : null; return st ? `BATCH JOB ${st.id}(${st.req ? st.req.title : st.topic}) 진행 중` : ''; } catch (e) { errlog.note('orch-consult', 'batchBusy', e); return ''; } }
+// 개선안 20261205160706_INC: BATCH JOB 이 이어서 돌면 정기 컨설팅이 끝없이 보류됨(12-02 14:14 뒤 consult.start 0건)
+//   마지막 실행 뒤 주기 + orch.consultHoldMaxHours(기본 24)시간을 넘기면 보류 상한 초과. 실행 기록이 없으면 보류 시작 시각을 몰라 종전대로 보류
+function holdOver(now) { const c = cfg(); const m = readJson(path.join(cDir(), 'meta.json'), {}); if (!m.lastMs) return false; return (now || Date.now()) - m.lastMs >= Number(c.consultEveryDays || 1) * 86400000 + Number(c.consultHoldMaxHours == null ? 24 : c.consultHoldMaxHours) * 3600000; }
+//   BATCH JOB 항목 사이 빈 때 = 단계 run 이고 그 BATCH JOB 항목 중 반영 중(applying)·반영 전 점검(approved) 0건
+function batchIdle() { try { const bt = mod('orch-batch'); const st = bt && bt.ready && bt.ready() && bt.state ? bt.state() : null; if (!st) return true; if (st.phase !== 'run') return false; const imp = mod('orch-improve'); if (!imp || !imp.list) return false; const ids = new Set(st.order || st.ids || []); return !imp.list().some(p => p && ids.has(p.id) && /^(applying|approved)$/.test(p.status)); } catch (e) { errlog.note('orch-consult', 'batchIdle', e); return false; } }
 const qF = () => path.join(cDir(), 'queue.json');
 function queue() { const a = readJson(qF(), []); return Array.isArray(a) ? a : []; }
 /** 직접 요청 대기열에 넣음(같은 주제는 1건). 반환 = 대기 건수 */
@@ -155,13 +162,15 @@ async function run(manual, topic) {
   const c = cfg(); if (!manual && (c.enabled === false || c.consultEnabled === false)) return { skipped: '꺼짐' };
   if (running) return { skipped: '검토 중' };
   // 2026-12-03 사용자 지시: BATCH JOB 이 도는 동안 컨설팅 안 함. 직접 요청은 대기열(consult/queue.json)에 두고 BATCH JOB 이 끝나면 자동 시작, 정기 실행은 건너뜀(다음 주기에 다시 봄)
-  { const bb = batchBusy(); if (bb) { let n = 0; if (manual) n = enqueue(topic); try { require('./orch-events').emit('consult.hold', { manual: !!manual, topic: topic.slice(0, 120), why: bb, queued: n }); } catch (e) { errlog.note('orch-consult', 'holdEvent', e); } if (onDone) { try { onDone({ waiting: true }); } catch (e) { errlog.note('orch-consult', 'onHold', e); } } return { skipped: manual ? `${bb}. BATCH JOB 이 끝나면 자동 시작(대기 ${n}건)` : `${bb}. 다음 주기에 다시 확인`, queued: n }; } }
+  let overHold = ''; // 개선안 20261205160706_INC: 정기 실행이 보류 상한을 넘었고 BATCH JOB 항목 사이 빈 때면 보류하지 않고 1회 실행
+  { const bb = batchBusy(); if (bb && !manual && holdOver() && batchIdle()) overHold = bb; else if (bb) { let n = 0; if (manual) n = enqueue(topic); try { require('./orch-events').emit('consult.hold', { manual: !!manual, topic: topic.slice(0, 120), why: bb, queued: n }); } catch (e) { errlog.note('orch-consult', 'holdEvent', e); } if (onDone) { try { onDone({ waiting: true }); } catch (e) { errlog.note('orch-consult', 'onHold', e); } } return { skipped: manual ? `${bb}. BATCH JOB 이 끝나면 자동 시작(대기 ${n}건)` : `${bb}. 다음 주기에 다시 확인`, queued: n }; } }
   const agent = mod('orch-agent'); if (!agent || !agent.runClaude) return { skipped: '에이전트 없음' };
   { const L = agent.aiLimit ? agent.aiLimit() : null; if (L && L.stop) { try { agent.limitNote && agent.limitNote(L, 'VMO 컨설팅'); } catch { } return { skipped: L.why, limit: true }; } } // 2026-12-07 사용자 지시: 상한을 넘으면 감시 외 AI 작업 안 함(직접 요청 포함)
   runSince = Date.now(); runTopic = topic;
   // 2026-11-26 개선안 20261126191217_SELF(U33 consultNoResponse): 요청, 대기, 시작, 끝을 사건으로 남겨 '요청 뒤 응답 없음'을 감지기가 판정함(종전 consult 계열 사건 0건)
   const cev = (type, data) => { try { const ev = require('./orch-events'); ev.emit(type, Object.assign({ manual: !!manual, topic: topic.slice(0, 120) }, data || {})); } catch (e) { errlog.note('orch-consult', 'event', e); } };
   cev('consult.request', {});
+  let fin = null; // 개선안 20261202035715_SELF: 끝 알림(onDone, 에이전트 end, 알림창)은 running 을 끈 뒤 finally 에서 보냄. 자리 없음 종료도 onDone 을 부름
   running = (async () => {
     const t0 = Date.now(); const imp = mod('orch-improve');
     const known = (imp ? imp.list() : []).filter(p => /^(pending|approved|applying|rejected)$/.test(p.status) || Date.now() - (p.ms || 0) < 14 * 86400000).slice(0, 80).map(p => ({ title: p.title, status: p.status, reason: p.reason || '' }));
@@ -170,7 +179,7 @@ async function run(manual, topic) {
     const waitEnd = Date.now() + Number(c.consultWaitMin || 60) * 60000; let r;
     let waitWhy = '', waitMs = 0; // 2026-12-01 개선안 20261130215843_VISION_2: consult.wait 기록은 첫 대기, 사유가 바뀔 때, 같은 사유면 5분마다 1줄(종전 20초마다 1줄)
     for (;;) {
-      r = await agent.withLock('consult', async () => { cev('consult.start', {}); if (agent.say) agent.say('start', { id: 'consult', text: 'VMO 컨설팅 검토. 컨설턴트 겸 수석 엔지니어 입장에서 VM 전체 진단·로드맵·개선안' }); { const rp0 = rolePrompt(c, topic); if (rp0.sk.missing.length && agent.say) agent.say('note', { text: `컨설팅 역할 스킬 못 찾음: ${rp0.sk.missing.join(', ')}(찾는 곳 ~/.claude/skills, .claude/skills, ~/.agents/skills, ~/.claude/plugins). 역할 기준만으로 진단하고 보고서에 적음` }); } const r0 = await agent.runClaude(buildPrompt(c, known, topic), { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
+      r = await agent.withLock('consult', async () => { cev('consult.start', overHold ? { overHold } : {}); if (agent.say) agent.say('start', { id: 'consult', text: 'VMO 컨설팅 검토. 컨설턴트 겸 수석 엔지니어 입장에서 VM 전체 진단·로드맵·개선안' }); { const rp0 = rolePrompt(c, topic); if (rp0.sk.missing.length && agent.say) agent.say('note', { text: `컨설팅 역할 스킬 못 찾음: ${rp0.sk.missing.join(', ')}(찾는 곳 ~/.claude/skills, .claude/skills, ~/.agents/skills, ~/.claude/plugins). 역할 기준만으로 진단하고 보고서에 적음` }); } const r0 = await agent.runClaude(buildPrompt(c, known, topic), { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
         // 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션에 고친 JSON 만 1회 다시 요청함(자리를 쥔 채)
         if (r0 && r0.ok && agent.jsonOrRetry) r0.jr = await agent.jsonOrRetry(r0, { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
         return r0; });
@@ -179,11 +188,11 @@ async function run(manual, topic) {
       await new Promise(res => setTimeout(res, 20000));
     }
     runWait = '';
-    if (r && r.busy) { const why = `에이전트 자리를 ${Number(c.consultWaitMin || 60)}분 기다려도 나지 않음(${r.limit ? 'AI 주간 한도' : '다른 일 진행 중'})`; cev('consult.end', { ok: false, why }); return { skipped: why }; }
+    if (r && r.busy) { const why = `에이전트 자리를 ${Number(c.consultWaitMin || 60)}분 기다려도 나지 않음(${r.limit ? 'AI 주간 한도' : '다른 일 진행 중'})`; cev('consult.end', { ok: false, why }); fin = { m: { skipped: why } }; return { skipped: why }; }
     const jr = (r && r.jr) || null; const out = jr ? jr.out : agent.lastJsonBlock ? agent.lastJsonBlock(r && r.text) : null;
     const rp = rolePrompt(c, topic); const m = { lastMs: Date.now(), lastAt: nowLocal(), manual: !!manual, topic, roles: rp.roles, skills: rp.sk.use, skillsMissing: rp.sk.missing, sec: Math.round((Date.now() - t0) / 1000), log: (r && r.log) || '' };
     if (jr && jr.r2) m.retryLog = jr.r2.log || '';
-    if (!out) { m.lastResult = !(r && r.ok) ? `검토 실패 exit ${r && r.code}` : (jr && jr.err) ? `JSON 문법 오류 ${jr.err.pos || '위치 미확인'}, ${jr.retried ? '다시 받기 실패' : '다시 받기 안 함(세션 없음)'}` : '결과 JSON 없음'; writeText(path.join(cDir(), 'meta.json'), JSON.stringify(m, null, 1)); if (onDone) { try { onDone(m); } catch (e) { errlog.note('orch-consult', 'onDone', e); } } if (agent.say) agent.say('end', { id: 'consult', ok: false, text: `VMO 컨설팅 검토 ${m.lastResult}` }); cev('consult.end', { ok: false, why: m.lastResult, sec: m.sec }); return { ok: false, why: m.lastResult }; }
+    if (!out) { m.lastResult = !(r && r.ok) ? `검토 실패 exit ${r && r.code}` : (jr && jr.err) ? `JSON 문법 오류 ${jr.err.pos || '위치 미확인'}, ${jr.retried ? '다시 받기 실패' : '다시 받기 안 함(세션 없음)'}` : '결과 JSON 없음'; writeText(path.join(cDir(), 'meta.json'), JSON.stringify(m, null, 1)); fin = { m, end: { id: 'consult', ok: false, text: `VMO 컨설팅 검토 ${m.lastResult}` } }; cev('consult.end', { ok: false, why: m.lastResult, sec: m.sec }); return { ok: false, why: m.lastResult }; }
     const ids = []; let added = 0, dups = 0;
     for (const o of (Array.isArray(out.proposals) ? out.proposals : []).slice(0, c.consultMaxPerRun)) {
       if (!o || !o.title || !o.evidence) { ids.push(''); continue; }
@@ -197,26 +206,33 @@ async function run(manual, topic) {
     writeText(f, md); writeText(path.join(cDir(), 'last.md'), md);
     m.file = path.relative(P().root, f).replace(/\\/g, '/'); m.lastResult = `진단 ${(out.assessment || []).length}건, 로드맵 ${(out.roadmap || []).length}건, 개선안 ${added}건 등록${dups ? `, 중복 ${dups}건 제외` : ''}${m.batchReq ? `, BATCH JOB 요청 ${m.batchReq}` : ''}`; m.summary = String(out.summary || '').slice(0, 600);
     writeText(path.join(cDir(), 'meta.json'), JSON.stringify(m, null, 1));
-    if (agent.say) agent.say('end', { id: 'consult', ok: true, text: `VMO 컨설팅 검토 완료. ${m.lastResult}. 보고 ${m.file}` });
-    if (onDone) { try { onDone(m); } catch (e) { errlog.note('orch-consult', 'onDone', e); } }
-    if (notifier) { try { notifier(`VMO 컨설팅 검토: ${m.lastResult}(보고 ${m.file})`); } catch (e) { errlog.note('orch-consult', 'notify', e); } }
+    fin = { m, end: { id: 'consult', ok: true, text: `VMO 컨설팅 검토 완료. ${m.lastResult}. 보고 ${m.file}` }, note: `VMO 컨설팅 검토: ${m.lastResult}(보고 ${m.file})` };
     cev('consult.end', { ok: true, added, dups, file: m.file, sec: m.sec, batchReq: m.batchReq || '' });
     return { ok: true, added, dups, file: m.file, batchReq: m.batchReq || '' };
   })();
-  try { return await running; } catch (e) { errlog.note('orch-consult', 'run', e); cev('consult.end', { ok: false, why: String(e.message).slice(0, 200) }); return { ok: false, why: e.message }; } finally { running = null; }
+  try { return await running; } catch (e) { errlog.note('orch-consult', 'run', e); cev('consult.end', { ok: false, why: String(e.message).slice(0, 200) }); return { ok: false, why: e.message }; } finally {
+    running = null;
+    if (fin) {
+      if (fin.end && agent.say) { try { agent.say('end', fin.end); } catch (e) { errlog.note('orch-consult', 'agentEnd', e); } }
+      if (onDone) { try { onDone(fin.m); } catch (e) { errlog.note('orch-consult', 'onDone', e); } }
+      if (fin.note && notifier) { try { notifier(fin.note); } catch (e) { errlog.note('orch-consult', 'notify', e); } }
+    }
+  }
 }
 
 function init(o) {
   getPaths = o.paths; opts = o || {}; notifier = o.notify || null; if (timer || o.noTimer) return;
   timer = setInterval(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-consult', 'timer', e); } }, 3600000);
   // 2026-12-03 BATCH JOB 때문에 대기한 직접 요청 = 1분마다 확인해 BATCH JOB 이 끝나면 시작
-  qTimer = setInterval(() => { try { drainQueue(); } catch (e) { errlog.note('orch-consult', 'qTimer', e); } }, 60000); if (qTimer.unref) qTimer.unref();
+  //   개선안 20261205160706_INC: 보류 상한을 넘긴 정기 실행은 1분마다 BATCH JOB 항목 사이 빈 때를 확인해 시작(빈 때가 아니면 run 을 부르지 않아 보류 기록이 늘지 않음)
+  qTimer = setInterval(() => { try { if (!drainQueue() && !running && due() && batchBusy() && holdOver() && batchIdle()) run(false); } catch (e) { errlog.note('orch-consult', 'qTimer', e); } }, 60000); if (qTimer.unref) qTimer.unref();
   // 2026-11-26 개선안 20261126182420_SELF(R254): 실행 기록(meta.json lastMs)이 없으면 60초 뒤 기동. 기록이 있으면 종전대로 창을 연 뒤 25분(큰 그림 점검과 겹침은 withLock 대기가 막음)
   const first = setTimeout(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-consult', 'first', e); } }, firstDelayMs()); if (first.unref) first.unref();
 }
-function firstDelayMs() { try { return readJson(path.join(cDir(), 'meta.json'), {}).lastMs ? 25 * 60000 : 60000; } catch { return 25 * 60000; } }
+// 2026-12-10 개선안 20261204075515_INC(U32): 기록이 있어도 주기를 넘었으면(due() 참) 60초 뒤. 주기 전이면 25분 그대로
+function firstDelayMs(now) { try { const m = readJson(path.join(cDir(), 'meta.json'), {}); if (!m.lastMs) return 60000; return due(now) ? 60000 : 25 * 60000; } catch { return 25 * 60000; } }
 function setOnDone(fn) { onDone = typeof fn === 'function' ? fn : null; }
 function dispose() { if (timer) { clearInterval(timer); timer = null; } if (qTimer) { clearInterval(qTimer); qTimer = null; } }
 function ready() { return !!getPaths; }
 
-module.exports = { batchBusy, queue, enqueue, drainQueue, skillInstalled, init, dispose, ready, run, due, meta, firstDelayMs, reports, setOnDone, rolesOf, roleSkills, roleDefaults, rolePrompt, ROLE_NAME, buildPrompt, reportMd, PERSONA };
+module.exports = { batchBusy, holdOver, batchIdle, queue, enqueue, drainQueue, skillInstalled, init, dispose, ready, run, due, meta, firstDelayMs, reports, setOnDone, AUTO_TOPIC, rolesOf, roleSkills, roleDefaults, rolePrompt, ROLE_NAME, buildPrompt, reportMd, PERSONA };

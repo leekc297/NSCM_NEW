@@ -1,0 +1,30 @@
+{
+  "id": "20261213172912_SELF",
+  "at": "2026-12-13T17:29:12+09:00",
+  "ms": 1797150552533,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 시험 폴더 vm_pn_mes_s 의 gn gn 산출물을 다시 생성한 gn gn 기준으로 맞춤",
+  "title": "P12 시험 폴더 vm_p12_mes_s 의 G5~G8 산출물을 다시 생성한 G2~G4 기준으로 맞춤",
+  "evidence": "2026-12-13 17:28 확인: vibe/gen/scope.csv 에 INV_TRANS 문자열 있음, api.csv, spec_pack.json, build.json, test.json 에는 없음. state.json 은 2026-12-09 실행 기록 그대로 G5~G8 done",
+  "targets": [
+    "%TEMP%/vm_p12_mes_s"
+  ],
+  "before_after": "G5~G8 산출물이 INV_TRANS 추가 전 기준 → node tools/Harness/generative/flow.js %TEMP%/vm_p12_mes_s --from G5 --test-confirm --until G8 로 다시 생성",
+  "verify": "%TEMP%/vm_p12_mes_s/vibe/gen/api.csv 에서 INV_TRANS 문자열 검색: 지금 없음 → 기대 있음. flow.js 종료 코드: 반영 전 미측정 → 기대 0",
+  "rollback": "시험 폴더 산출물은 생성물이라 다시 생성하면 됨",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209061556_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

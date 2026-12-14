@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/vm-tobe-propose.js b/tools/VibeManager/vm-tobe-propose.js
+--- a/tools/VibeManager/vm-tobe-propose.js
++++ b/tools/VibeManager/vm-tobe-propose.js
+@@ -91,7 +91,7 @@ const constNeeds = (domain) => (DOMAIN_NEEDS[String(domain || '').toUpperCase()]
+ const GRADES = ['S', 'M', 'L', 'E'];
+ const PACK_REF = { fieldDevice: 'terminal', print: 'label', schedule: 'gantt', grid: 'grid.basic', 'grid.virtualRows': 'grid.virtual', 'grid.bulkEditPaste': 'grid.bulkEdit',
+   'grid.pivot': 'pivot', 'grid.groupSubtotal': 'grid.group', 'grid.excelIO': 'excel.io', 'grid.frozen': 'grid.freeze', 'grid.mergeCells': 'grid.merge' };
+-const PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain');
++const PACKS_DIR = path.join(__dirname, '..', '..', 'packs', 'domain');
+ function readPackNeeds(domain, packsDir) {
+   const f = path.join(packsDir || PACKS_DIR, String(domain || '').toLowerCase(), 'needs.json');
+   try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; }

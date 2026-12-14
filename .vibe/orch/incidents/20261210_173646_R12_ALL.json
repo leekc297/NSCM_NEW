@@ -1,0 +1,124 @@
+{
+  "id": "20261210_173646_R12_ALL",
+  "at": "2026-12-10T17:36:46+09:00",
+  "ms": 1796891806272,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 3건",
+  "screen": "",
+  "sig": "R12|S13|U3|approvedWait",
+  "count": 1,
+  "repeat": null,
+  "detail": "기준 30분 · 20261201155212_SELF DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 (승인 뒤 12633분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-10 17:36 지남) / 20261202092746_INC 20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반 (승인 뒤 11931분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-10 17:36 지남) / 20261203190022_SELF SCP0005 팝업 크게 조절 뒤 오른쪽 아래 핸들을 가리는 클래스 없는 최상위 div 확 (승인 뒤 9250분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · ",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|approvedWait",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T17:37:03+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-10T17:37:10+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-10T17:43:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T17:44:32+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 승인 대기 안의 다음 시도 시각(nextMs)을 orch-improve.js:1104 refreshNext 가 시각이 지난 뒤에만 다시 적고, orch-usercheck.js:230 apOver 는 시각이 지나는 즉시 실패로 봄. 다시 적기 전 틈에 자가진단이 돌면 사유가 있는 대기도 실패가 됨. 같은 서명 사건 12건(12-02~12-10) 모두 사유 있음, 지남 표시 있음이고 11건이 작업 모드 대기임 · 개선안 등록 20261210174431_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T17-43-05_claude_orch.log",
+      "sec": 82,
+      "turns": 15,
+      "costUsd": 0.783557,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T20:23:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210174431_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T19:20:45+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-10T17:37:10+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "승인 대기 안의 다음 시도 시각(nextMs)을 orch-improve.js:1104 refreshNext 가 시각이 지난 뒤에만 다시 적고, orch-usercheck.js:230 apOver 는 시각이 지나는 즉시 실패로 봄. 다시 적기 전 틈에 자가진단이 돌면 사유가 있는 대기도 실패가 됨. 같은 서명 사건 12건(12-02~12-10) 모두 사유 있음, 지남 표시 있음이고 11건이 작업 모드 대기임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 의 S13 승인 대기 사건 12건 detail 을 사유 없음, 지남, 작업 모드로 분류",
+        "result": "사유 없음 0건, 지남 12건, 작업 모드 11건"
+      },
+      {
+        "grade": "A",
+        "what": "개선안 3건(20261201155212_SELF, 20261202092746_INC, 20261203190022_SELF)의 승인 대기 기록 조회",
+        "result": "3건 pending, 사유 '반영 대기(작업 모드)', tries 1, nextMs 17:46:17(17:36:17 에 다시 적힘)"
+      },
+      {
+        "grade": "A",
+        "what": "orch-improve.js:1095-1120, orch-usercheck.js:227-235 소스 확인",
+        "result": "다시 적기는 시각이 지난 뒤만, 감지기는 지난 즉시 실패로 판정함"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드 수정 없음. 조회 시각 2026-12-10 17:43~17:50",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "승인 대기 감지기를 시각 대신 대기 사유가 지금도 참인지로 판정하고, 다음 시도 시각을 지나기 전에 미리 다시 적음",
+      "level": "L3",
+      "levelWhy": "같은 서명 R12|S13|U3|approvedWait 사건 12건. 다음 시도 시각을 고친 20261201193936_SELF, 20261201095103_SELF 반영 뒤에도 12-02~12-10 사이 10건이 다시 남. 12건 모두 사유 있음, 시각 지남이라는 같은 원인임",
+      "evidence": "orch-improve.js:1104 refreshNext(nextMs > now 면 false, 지난 뒤에만 다시 적음) · orch-improve.js:622,1133 주기 15초 · orch-usercheck.js:230 apOver(nextMs < now) · :232 apBad 에 사유가 있어도 지남이면 넣음 · events.jsonl 13495, 16816, 20213, 20226, 20287, 20992, 22401, 22627, 26549, 36305, 36364, 37205 줄 · proposals/20261201155212_SELF.json approvedWait.nextMs 1796892377166",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: 다음 시도 시각이 지나야 다시 적고, 감지기는 지난 즉시 실패로 봄. 작업 모드 대기도 시각만 봄. 후: (1) orch-improve.js refreshNext 와 refreshWaitingNext 가 남은 시간이 주기 2번(30초) 이하일 때 미리 다시 적음. (2) orch-usercheck.js apOver 에 여유를 둠. nextMs 가 주기 4번(60초) 넘게 지났을 때만 지남으로 봄. (3) 사유가 '반영 대기(작업 모드)'이고 harness.json repairScope 가 지금 DB_ONLY 이며 대상이 nscm-fe 나 nscm-be 이면 시각과 상관없이 사유 있는 대기(approvedQueue 경고)로 셈. repairScope 가 바뀌었는데 그대로면 실패",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 재현 시험 추가: ① 사건 20261210_173646 형태(작업 모드 사유, nextMs = now-29초, repairScope DB_ONLY)면 approvedWait fail 0건, approvedQueue warn 3건 ② 같은 안에서 repairScope DB_FE 면 fail 1건 ③ 사유 있음, nextMs = now-30초면 fail 0건, now-61분이면 fail 1건 ④ 사유 없음은 종전대로 fail. node tools/VibeManager/test/run_all.js 통과. 지금 값: 효력 전 12건/9일. 기대값: 효력 뒤 같은 서명 사건 중 사유 있음 안만 있는 사건 0건",
+      "rollback": "세 파일을 반영 전 .bak 로 되돌림. 판정 여유값은 user-settings 없이 코드 상수 1곳이라 그 줄만 되돌려도 됨",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:apOver",
+          "tools/VibeManager/orch-improve.js:refreshNext"
+        ],
+        "events": [
+          "incident R12|S13|U3|approvedWait 사유 있음 지남"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261210174431_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210174431_INC",
+    "at": "2026-12-10T17:44:32+09:00"
+  },
+  "progressAt": "2026-12-10T17:44:32+09:00",
+  "gone": true
+}

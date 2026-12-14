@@ -122,6 +122,36 @@ const progFiles = () => { try { return fs.readdirSync(path.join(vibeDir, 'orch',
     const cut = wbm.ledgerView ? wbm.ledgerView(p, 'vmo').find(r => r.screen === 'RES0006') : null;
     chk('원장 상태: 실행 중 running → 끊김 cut', !!live && live.state === 'running' && !!cut && cut.state === 'cut', JSON.stringify({ live: live && live.state, cut: cut && cut.state }));
     if (cut) wbm._progDel(p, cut.runId, 'userDrop'); try { r6.dispose(); } catch { } }
-  [r1, r2, r3, r4, r5].forEach(r => { try { r.dispose(); } catch { } });
+  // 개선안 20261203133843_SELF: AS-IS 없음 프로젝트(vibe/project.json asis false)에서 AS-IS 단계를 뺀 체인이 끊긴 뒤 다시 이어 실행.
+  //   chain-runner.js dropAsisSteps 가 뺀 단계 수만큼 단계 번호가 줄어듦 → 끊길 때와 재개 때 같은 단계를 빼므로 번호, 정의가 일치해야 함
+  const rNa = [];
+  { tasks['T.na1'] = { id: 'T.na1', title: 'NA 1단계', kind: 'node', script: cntJs, args: ['n1'], cwd: root };
+    tasks['T.naAsis'] = { id: 'T.naAsis', title: 'AS-IS 대조', kind: 'node', script: cntJs, args: ['nx'], cwd: root };
+    tasks['T.na3'] = { id: 'T.na3', title: 'NA 끝 단계', kind: 'node', script: cntJs, args: ['n3'], cwd: root };
+    try { fs.unlinkSync(path.join(root, 'fast.flag')); } catch { }
+    const pj = W('vibe/project.json', JSON.stringify({ asis: false }));
+    const naChain = { kind: 'chain', label: 'AS-IS 없음 재개 시험', chainId: 'tresume_na', steps: [{ task: 'T.na1', title: '1. 첫 단계' }, { task: 'T.naAsis', title: '2. AS-IS 대조', requiresAsis: true }, { task: 'T.slow2', title: '3. 오래 걸림' }, { task: 'T.na3', title: '4. 끝 단계' }] };
+    const notes = [];
+    const n1 = new ChainRunner(api, { id: 'res0007', jobId: 'J7', autoAnswer: false, onLog: () => { }, onStep: () => { }, onNote: t => notes.push(t) }); rNa.push(n1);
+    const pn = n1.run(naChain); setTimeout(() => { n1.stop(); wbm.abortRunningChains('시험: AS-IS 없음 창 다시 로드'); }, 1800); await pn;
+    chk('AS-IS 없음: 끊길 때 AS-IS 단계 건너뜀 안내', notes.some(t => /AS-IS 대조 단계 건너뜀/.test(t)), JSON.stringify(notes));
+    const lst = wbm.resumable(p, { screen: 'res0007' });
+    chk('AS-IS 없음: 재개 목록 1건 · 전체 3단계(4 - AS-IS 1) · 2단계(오래 걸림)부터 · 1단계 결과 OK', lst.length === 1 && lst[0].steps === 3 && lst[0].resumeFrom === 2 && lst[0].res[0] && lst[0].res[0].status === 'OK', JSON.stringify(lst.map(x => ({ s: x.steps, from: x.resumeFrom, res: x.res }))));
+    // AS-IS 있음으로 바뀌면 단계 번호가 달라지므로 재개 거부, 기록은 남음
+    W('vibe/project.json', JSON.stringify({ asis: true }));
+    const n2 = new ChainRunner(api, { id: 'res0007', jobId: 'J7', autoAnswer: false, onLog: () => { }, onStep: () => { }, onNote: () => { } }); rNa.push(n2);
+    const bx = await n2.run(naChain, { resume: lst[0] });
+    chk('AS-IS 유무가 바뀜 = 재개 거부(BLOCKED · 체인 정의) · 기록 남음', bx.status === 'BLOCKED' && /체인 정의/.test(bx.summary || '') && wbm.resumable(p, { screen: 'res0007' }).length === 1 && cnt('nx') === 0, JSON.stringify({ s: bx.status, sum: bx.summary, nx: cnt('nx') }));
+    // 같은 AS-IS 없음 상태로 재개 = 같은 단계를 빼므로 일치 → 끊긴 단계부터 실행
+    W('vibe/project.json', JSON.stringify({ asis: false })); W('fast.flag', '1');
+    const n3 = new ChainRunner(api, { id: 'res0007', jobId: 'J7', autoAnswer: false, onLog: () => { }, onStep: () => { }, onNote: () => { } }); rNa.push(n3);
+    const bn = await n3.run(naChain, { resume: wbm.resumable(p, { screen: 'res0007' })[0] });
+    chk('AS-IS 없음 재개 실행 완료(OK)', bn.status === 'OK', JSON.stringify({ s: bn.status, sum: bn.summary }));
+    chk('AS-IS 없음 재개: 1단계 다시 실행 안 함(1회) · AS-IS 단계 실행 0회 · 끝 단계 1회', cnt('n1') === 1 && cnt('nx') === 0 && cnt('n3') === 1, `n1=${cnt('n1')} nx=${cnt('nx')} n3=${cnt('n3')}`);
+    const rv = events().filter(e => e.type === 'chain.resume' && e.screen === 'RES0007').pop();
+    chk('AS-IS 없음 재개 사건: 전체 3단계 · 2단계부터 · 1단계 이전 결과', rv && rv.steps === 3 && rv.resumeFrom === 2 && rv.carried.length === 1 && rv.carried[0].no === 1, JSON.stringify(rv && { s: rv.steps, f: rv.resumeFrom, c: rv.carried }));
+    chk('AS-IS 없음 재개 정상 종료 = 기록 삭제', wbm.resumable(p, { screen: 'res0007' }).length === 0, progFiles().join(','));
+    try { fs.unlinkSync(pj); } catch { } }
+  [r1, r2, r3, r4, r5, ...rNa].forEach(r => { try { r.dispose(); } catch { } });
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

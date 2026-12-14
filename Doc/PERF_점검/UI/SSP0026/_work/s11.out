@@ -1,0 +1,10 @@
+titleset users []
+40 - 20261130 20270128 minyonglee1 cnt=0 pivot=7246 orig 2.60s gets=738536 rows=268 | fix 0.30s gets=2715 rows=268 SAME
+40 - 20261123 20270120 attackgo cnt=0 pivot=6434 orig 0.09s gets=1957 rows=279 | fix 0.10s gets=1957 rows=279 SAME
+40 MCCH114030 20261116 20270114 chahg cnt=0 pivot=0 orig 0.01s gets=55 rows=0 | fix 0.01s gets=55 rows=0 SAME
+40 MPCLGE5PIN2G 20261116 20270113 chahg cnt=0 pivot=261 orig 0.02s gets=601 rows=8 | fix 0.02s gets=601 rows=8 SAME
+40 MCCM349215A1-111,MCCH114030L1 20261201 20270331 chahg cnt=0 pivot=0 orig 0.01s gets=57 rows=0 | fix 0.01s gets=57 rows=0 SAME
+40 - 20261201 20270331 minyonglee1 cnt=0 pivot=18713 orig 0.20s gets=2983 rows=298 | fix 0.18s gets=2912 rows=298 SAME
+81 - 20261201 20270131 minyonglee1 cnt=0 pivot=0 orig 0.01s gets=124 rows=0 | fix 0.01s gets=124 rows=0 SAME
+82 - 20261201 20270131 minyonglee1 cnt=0 pivot=0 orig 0.01s gets=124 rows=0 | fix 0.01s gets=124 rows=0 SAME
+DIFF cases 0

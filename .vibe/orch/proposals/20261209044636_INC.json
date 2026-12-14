@@ -3,7 +3,7 @@
   "at": "2026-12-09T04:46:36+09:00",
   "ms": 1796759196219,
   "source": "incident",
-  "status": "pending",
+  "status": "superseded",
   "sig": "askclaudecore 소스 모양 검사 t_copilot_lm t_ai_gate 를 공용 함수 범위 추출 도우미로 묶음",
   "title": "askClaudeCore 소스 모양 검사(t_copilot_lm, t_ai_gate)를 공용 함수 범위 추출 도우미로 묶음",
   "evidence": "자동 압축 블록 1개 추가(workbench.js:1413-1416)로 t_copilot_lm.js:113 과 t_ai_gate.js:53(20261209044517_INC) 2개 시험이 함께 깨짐. 두 시험 모두 askClaudeCore 시작 위치 기준 고정 모양에 기댐",
@@ -20,14 +20,35 @@
   "levelWhy": "",
   "incident": "20261208_230544_R12_ALL_2",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T15:49:17+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/_src_range.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-09T16:04:06+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209160405_SELF 로 다시 올림(자동 반영). 원인 반영 준비 확인(15:49:17)에서 '대상 파일 없음: tools/VibeManager/test/_src_range.js'로 멈춤. 새로 만들 파일인데 newFiles 가 비어 있었음. test 폴더에 _*.js 파일이 0개임(Glob 확인). 안 내용은 맞음. workbench.js:1412 askClaudeCore 시작에서 copilotEligible(workbench.js:1422)까지 3144자이고 t_ai_gate.js:53 은 3000자만 잘라 봄. t_copilot_lm.js:113 정규식은 선언 다음 줄을 주석으로 기대하는데 1413-1416 이 자동 압축 블록임"
+    }
+  ],
   "kind": "detector",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 04:52:28",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "f6a5000921",
+  "preflight": {
+    "at": "2026-12-09T15:49:17+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/VibeManager/test/_src_range.js"
   },
-  "autoWaitMs": 1801943548733,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "repair": {
+    "at": "2026-12-09T16:04:05+09:00",
+    "decision": "revise",
+    "cause": "반영 준비 확인(15:49:17)에서 '대상 파일 없음: tools/VibeManager/test/_src_range.js'로 멈춤. 새로 만들 파일인데 newFiles 가 비어 있었음. test 폴더에 _*.js 파일이 0개임(Glob 확인). 안 내용은 맞음. workbench.js:1412 askClaudeCore 시작에서 copilotEligible(workbench.js:1422)까지 3144자이고 t_ai_gate.js:53 은 3000자만 잘라 봄. t_copilot_lm.js:113 정규식은 선언 다음 줄을 주석으로 기대하는데 1413-1416 이 자동 압축 블록임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T16-02-43_claude_orch.log",
+    "costUsd": 0.7632557999999999,
+    "sec": 82
+  },
+  "supersededBy": "20261209160405_SELF"
 }

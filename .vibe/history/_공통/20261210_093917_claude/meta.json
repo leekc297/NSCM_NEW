@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T09:39:17+09:00",
+  "end": "2026-12-10T10:09:00+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "다운로드 폴더에 테이블이관_관리대장.xlsx 파일에 대해서 아래 확인 요청 합니다. \n2차 sheet 중 D column 이관/운영 에 'N' 으로 되어 있으면 운영 데이터 이관리 mssql 에서 oracle 로 이관대상에서 제외 합니다. sheet_column 과 같이 to-be 에서 상세하게 정리를 하거나 to-be 에서 별도로 관리하는 항목이 추가된 경우에는 이관대상에서 제외 입니다. \n'N' 이 아닌 테이블 중 mssql 에서 oracle 로 이관하면 안되는 column 이 있는지 확인해주세요.  저는 제가 잘 모르는 SCM_CODE_LOOKUP_VALUE, SCM_SYS_LOOKUP_VALUE 등의 TABLE 이 이관대상인지, 이관제외 TABLE 인지가 정확하게 구분이 되지 않습니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T09-39-17_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

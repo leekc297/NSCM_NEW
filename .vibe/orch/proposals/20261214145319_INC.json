@@ -1,0 +1,27 @@
+{
+  "id": "20261214145319_INC",
+  "at": "2026-12-14T14:53:19+09:00",
+  "ms": 1797227599365,
+  "source": "incident",
+  "status": "pending",
+  "sig": "t_orch_batch_yield.js 의 고정 n초 대기 n곳 n n줄 을 조치가 끝날 때까지 기다리는 조건 대기로 변경",
+  "title": "t_orch_batch_yield.js 의 고정 0.3초 대기 2곳(112, 137줄)을 조치가 끝날 때까지 기다리는 조건 대기로 변경",
+  "evidence": "사건 20261214_144219_R12_ALL_3. .vibe/orch/selfcheck/flaky_tests.jsonl 2026-12-14T13:36:44 실패 상태값 busy true, current 20261214_133526_R12_ALL, queued 1. t_orch_batch_yield.js:112~113, 137~138 고정 300ms 대기. orch-agent.js:619~650 drain 은 앞 조치가 끝난 뒤 다음 사건을 꺼냄. 같은 파일 144줄 주석에 전체 실행에서 R12 조치가 362~506ms 더 돈 기록 있음. 2026-12-14 14:52 재현: 종료 알림 400ms 지연 때 원본 FAIL 4건, 수정 사본 FAIL 0건",
+  "targets": [
+    "tools/VibeManager/test/t_orch_batch_yield.js"
+  ],
+  "before_after": "변경 전: 112줄 kick 뒤, 137줄 release 뒤 300ms 고정 대기 후 단언. 변경 후: 파일 앞에 waitFor(fn, ms = 20000)(20ms 간격 확인)를 두고 두 곳을 await waitFor(() => agent.status().queued === 0 && !agent.status().busy) 로 바꿈. 단언과 기대값은 그대로 둠. 20초 안에 끝나지 않으면 종전처럼 실패함. 125줄(반영 중 R6, R9 처리 대기)은 이번 재현에서 실패하지 않아 그대로 둠",
+  "verify": "1) node --check tools/VibeManager/test/t_orch_batch_yield.js. 2) node tools/VibeManager/test/t_orch_batch_yield.js = PASS 61 FAIL 0(지금 값 같음). 3) SLOW_MS=400 과 1500 으로 node -r %TEMP%/byield_diag/slow.js tools/VibeManager/test/t_orch_batch_yield.js 실행(slow.js 는 child_process.spawn 의 close, exit, error 알림을 SLOW_MS 만큼 늦춤). 지금 FAIL 4건, 3건 → 반영 뒤 기대 0건, 0건. 4) 전체 시험 run_all.js 에서 이 파일 통과",
+  "rollback": "tools/VibeManager/test/t_orch_batch_yield.js 를 반영 전 백업(.bak)으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "시험 1개의 결함. flaky_tests.jsonl 에 이 파일 실패 1건(2026-12-14 13:36:44), 2026-12-08 에 같은 파일 144~145줄을 고친 뒤 재발 1건이라 L3 기준(재발 2건 이상)에 못 미침",
+  "incident": "20261214_144219_R12_ALL_3",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "changeKind": "defect",
+  "autoWaitMs": 1797228810124,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

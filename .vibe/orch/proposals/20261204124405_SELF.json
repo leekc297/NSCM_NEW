@@ -3,7 +3,7 @@
   "at": "2026-12-04T12:44:05+09:00",
   "ms": 1796355845877,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vm state key keys 목록에 vibe.wbfree.state 추가",
   "title": "vm-state-key KEYS 목록에 vibe.wbfree.state 추가",
   "evidence": "workbench.js:956 stateKey() 가 skey(this.api, 'vibe.wbfree.state') 를 쓰는데 vm-state-key.js:10-16 KEYS 5종에 없음",
@@ -20,7 +20,61 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:39:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:40:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/303개 파일 통과(PASS 8136, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:26:19), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1739"
+    },
+    {
+      "at": "2026-12-12T17:40:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 17:41:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T17:42:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(6.5초), 문장 규칙 위반 0 · 52.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-state-key.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 17:42:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212174231_SELF"
+    },
+    {
+      "at": "2026-12-12T17:42:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. t_state_key.js: 'PASS 대상 키 5종' ALL PASS → 'PASS 대상 키 6종' ALL PASS. t_project_roundtrip.js: '메모 키 5종 NSCM 값 전후 같음', '5/5', ALL PASS 19/19 → '메모 키 6종 NSCM 값 전후 같음', '6/6', ALL PASS 19/19. node --check 2개 파일 오류 출력 없음(t_state_key.js 는 그 뒤 띄어쓰기 2곳을 고치고 시험을 다시 실행해 ALL PASS). doc_style.py vm-state-key.js 위 · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T17-40-09_20261204124405SELF_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.6144292,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_state_key.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T17:48:15+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:34+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202172707_SELF",
@@ -28,5 +82,78 @@
   "testsAdded": [
     "tools/VibeManager/test/t_project_roundtrip.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797064767973,
+  "autoFp": "9e854f304c",
+  "applyStartMs": 1797064807912,
+  "aiEndMs": 1797064892226,
+  "verifyJudge": {
+    "at": "2026-12-12T17:41:38+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(6.5초), 문장 규칙 위반 0 · 52.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1739",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-state-key.js"
+  ],
+  "appliedMs": 1797064950860,
+  "synced": [
+    "vm-state-key.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "편집 전 node tools/VibeManager/test/t_state_key.js tools/VibeManager → 'PASS 대상 키 5종', 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "편집 뒤 같은 명령 → 'PASS 대상 키 6종 ...vibe.wbfree.state...', 'ALL PASS'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "key() 함수는 고치지 않음(git diff 로 확인). 종전 5키의 NSCM, id 없음, 다른 id 결과가 편집 전후 출력에서 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-state-key.js",
+      "tools/VibeManager/test/t_state_key.js"
+    ],
+    "verify_result": "t_state_key.js: 'PASS 대상 키 5종' ALL PASS → 'PASS 대상 키 6종' ALL PASS. t_project_roundtrip.js: '메모 키 5종 NSCM 값 전후 같음', '5/5', ALL PASS 19/19 → '메모 키 6종 NSCM 값 전후 같음', '6/6', ALL PASS 19/19. node --check 2개 파일 오류 출력 없음(t_state_key.js 는 그 뒤 띄어쓰기 2곳을 고치고 시험을 다시 실행해 ALL PASS). doc_style.py vm-state-key.js 위반 0 → 0('vm-state-key.js | 문장 0 | 위반 0 |'). 측정 시각 2026-12-12 17:40:53, 마지막 t_state_key.js 재실행은 그 뒤. run_all.js 전체는 묶음 지시로 미실행",
+    "note": "at 값은 개선안의 workbench.js:956 대신 지금 stateKey() 위치인 workbench.js:1083 으로 적음. targets 의 t_project_roundtrip.js 는 같은 묶음의 R6 안이 반영 중인 파일이라 고치지 않음. 읽지 말라는 목록에 있었으나 Grep 으로 일부 줄을 보고 시험을 2번 실행함. KEYS.length 를 써서 코드 수정은 필요 없고 10행 주석의 '5종'만 남음",
+    "followups": [
+      {
+        "title": "t_project_roundtrip.js 10행 주석의 메모 키 5종을 6종으로",
+        "evidence": "tools/VibeManager/test/t_project_roundtrip.js:10 'P2 메모 키 5종(vm-state-key.js KEYS)'. KEYS 는 6종이고 시험 출력도 '메모 키 6종'",
+        "targets": [
+          "tools/VibeManager/test/t_project_roundtrip.js"
+        ],
+        "before_after": "10행 주석 '메모 키 5종' → '메모 키 6종'. 코드 변경 없음",
+        "verify": "Grep '메모 키 5종' tools/VibeManager/test/t_project_roundtrip.js → 지금 1건, 반영 뒤 기대 0건. node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager → 지금 ALL PASS 19/19, 반영 뒤 기대 같음",
+        "rollback": "주석 1줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204124405_SELF",
+  "earlyClosed": "2026-12-12T17:42:30+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
 }

@@ -76,7 +76,16 @@ def not_fresh(rec):
     return not rec.get('reused') and not str(rec.get('reason') or '').startswith('최신 결과 재사용') and rec.get('rc') not in (None, 0, 1)
 
 
+HELP_OPTS = ('--help', '-h')
+
+
 def main():
+    # 개선안 20261209072303_SELF: 허용 옵션 = --selftest(__main__ 이 거름). 그 밖의 '-' 인자는 화면 ID 로 쓰지 않고 원장·e2e_results.json 도 쓰지 않음.
+    #   --help, -h = 사용법 출력 후 0, 그 밖 = 사용법 출력 후 2(종전 '<ID> --bogus' 는 원장을 다시 씀)
+    bad = [x for x in sys.argv[1:] if x.startswith('-') and x != '--selftest']
+    if bad or len(sys.argv) < 2:
+        print(__doc__)
+        return 0 if bad and all(x in HELP_OPTS for x in bad) else 2
     mid = sys.argv[1].upper()
     import e2e_paths
     vd = os.path.join(ROOT, 'Doc', 'verify', mid)

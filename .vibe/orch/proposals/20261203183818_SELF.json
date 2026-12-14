@@ -18,10 +18,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T21:37:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:37:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2137"
+    },
+    {
+      "at": "2026-12-13T21:37:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T21:39:21+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 전제 소멸로 반영하지 않음. 개선안은 대상이 pending 일 때(2026-12-03 18:34) 작성됐고, 대상은 같은 날 22:15:33 에 applied 가 됨. 대상 안의 고유 변경(workbench.js 자동 반영 대기 사유 1번 읽기, orchestra.js moreLine, t_orch_viewlist.js 시험 7건)이 반영되어 superseded 로 바꾸면 반영 이력이 사실과 달라짐. pending 으로 남아 같은 곳을 다시 고치는 문제는 applied 상태라 해당 없음. 권장 처리: 이 안을 할 일  · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T21-37-40_20261203183818SELF_claude_orch.log",
+      "sec": 95,
+      "costUsd": 0.5663966,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202091416_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797165413674,
+  "autoFp": "01c3254a86",
+  "applyStartMs": 1797165459205,
+  "aiEndMs": 1797165554905,
+  "verifyJudge": {
+    "at": "2026-12-13T21:39:21+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "noWave": true
 }

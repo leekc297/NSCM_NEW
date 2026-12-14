@@ -41,7 +41,8 @@ function read(p, k) {
 function clear(p, k) { if (!okKey(k)) return; const b = BUF.get(k); if (b) { if (b.t) clearTimeout(b.t); BUF.delete(k); } try { fs.rmSync(logOf(p, k), { force: true }); } catch (e) { note('clear', e); } }
 function saveMeta(p, k, patch) {
   if (!okKey(k)) return null; const cur = loadMeta(p, k) || {}; const v = Object.assign({}, cur, patch || {}, { key: k, at: new Date().toISOString() });
-  try { fs.mkdirSync(dirOf(p), { recursive: true }); fs.writeFileSync(metaOf(p, k), JSON.stringify(v, null, 1), 'utf8'); } catch (e) { note('saveMeta', e); } return v;
+  // 2026-12-10 개선안 20261204122137_INC: vm_errors.jsonl saveMeta UNKNOWN open 16건(12-04 ~ 12-09). 임시 파일에 쓰고 바꾸기 + 일시 실패 재시도
+  try { fs.mkdirSync(dirOf(p), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(metaOf(p, k), JSON.stringify(v, null, 1), 'utf8'); } catch (e) { note('saveMeta', e); } return v;
 }
 function loadMeta(p, k) { if (!okKey(k)) return null; try { return JSON.parse(fs.readFileSync(metaOf(p, k), 'utf8')); } catch { return null; } }
 /** 오래된 기록 지우기(시작 때 1번) */

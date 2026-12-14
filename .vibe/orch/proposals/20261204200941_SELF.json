@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:09:41+09:00",
   "ms": 1796382581096,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "컴포넌트 기능표 파일 core/catalog/components.json 없음",
   "title": "컴포넌트 기능표 파일 CORE/catalog/components.json 없음",
   "evidence": "ls CORE/catalog → No such file or directory (20:06:08). 플랜 3.11.7-3 이 이 파일을 기능표 위치로 정함",
@@ -18,10 +18,123 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10 00:48",
+      "by": "VMA",
+      "what": "결정 N70: 맨 앞 폴더 CORE 부터 새로 만드는 새 파일로 표시(다중 프로젝트 플랜 D1 권장안 = CORE 를 NSCM 저장소 안에 둠)"
+    },
+    {
+      "at": "2026-12-13T12:07:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T12:08:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1208"
+    },
+    {
+      "at": "2026-12-13T12:08:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 12:09:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T12:09:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 12:09:54",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 1건: 20261204212627_SELF"
+    },
+    {
+      "at": "2026-12-13T12:09:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 12:08:23) Cannot find module './CORE/catalog/components.json' → 반영 뒤 같은 명령 오류 없음. 추가 확인(12:09:08): 'rows 24', 파일 내용과 엔진 CATALOG deepStrictEqual 일치, 필요 기능 묶음 8개에서 파일을 넘긴 결과와 기본값 결과 일치, 묶음마다 안 3개. 전체 시험은 실행하지 않음(묶음 끝 게이트 대상) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-13T12-08-16_20261204200941SELF_claude_orch.log",
+      "sec": 84,
+      "costUsd": 0.8387882,
+      "files": [
+        "CORE/catalog/components.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194536_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "newFiles": [
+    "CORE/catalog/components.json"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797131270088,
+  "autoFp": "47378254b1",
+  "applyStartMs": 1797131293604,
+  "aiEndMs": 1797131380853,
+  "verifyJudge": {
+    "at": "2026-12-13T12:09:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1208",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797131391161,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "개선안 verify 의 node -e propose 명령 실행. 반영 전 12:08:23 Error: Cannot find module './CORE/catalog/components.json' → 반영 뒤 오류 출력 없이 끝남. 같은 입력의 안 수 3개(SAMWON / NSCM / SAMWON+wijmo-flexgrid)"
+      }
+    ],
+    "changed_files": [
+      "CORE/catalog/components.json"
+    ],
+    "verify_result": "반영 전(2026-12-13 12:08:23) Cannot find module './CORE/catalog/components.json' → 반영 뒤 같은 명령 오류 없음. 추가 확인(12:09:08): 'rows 24', 파일 내용과 엔진 CATALOG deepStrictEqual 일치, 필요 기능 묶음 8개에서 파일을 넘긴 결과와 기본값 결과 일치, 묶음마다 안 3개. 전체 시험은 실행하지 않음(묶음 끝 게이트 대상)",
+    "note": "파일 형식은 propose() 가 받는 배열({id,kind,paid,pack,confirmed,features}). before_after 중 '호출하는 쪽이 opts.catalog 로 넘김'은 미반영: vm-wizard-panel.js 는 이 안의 targets 밖이고 다른 안이 반영 중이며, 대기 안 20261204212627_SELF 가 같은 일을 다룸. 그 전까지 패널은 엔진 안 CATALOG 를 씀. node 스크립트로 파일을 만들려던 묶음 명령은 권한에서 막혀 Write 도구로 만듦",
+    "followups": [
+      {
+        "title": "마법사 패널이 컴포넌트 기능표 파일을 opts.catalog 로 넘김",
+        "dupOf": "20261204212627_SELF",
+        "evidence": "vm-wizard-panel.js:305 propose 호출은 o.proposeOpt 만 넘김. tools 폴더 js 검색에서 components.json 을 propose 에 넘기는 코드 0건. 기능표가 CORE/catalog/components.json(배열)과 tools/catalog/components.json(kinds 객체) 2개임",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js",
+          "tools/VibeManager/vm-tobe-propose.js"
+        ],
+        "before_after": "기본 CATALOG 사용 → 기능표 파일 1개를 정본으로 정해 opts.catalog 로 넘김",
+        "verify": "node tools/VibeManager/vm-tobe-propose.js --selftest 반영 전 미측정",
+        "rollback": "두 파일을 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204200941_SELF",
+  "earlyClosed": "2026-12-13T12:09:51+09:00"
 }

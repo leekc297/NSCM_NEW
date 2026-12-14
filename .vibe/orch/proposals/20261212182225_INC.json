@@ -1,0 +1,49 @@
+{
+  "id": "20261212182225_INC",
+  "at": "2026-12-12T18:22:25+09:00",
+  "ms": 1797067345144,
+  "source": "incident",
+  "status": "pending",
+  "sig": "토큰 낭비 점검 tn 경고에서 줄 범위를 지정한 read 를 빼고 경고 연속 횟수는 새 근거가 생긴 스캔만 셈",
+  "title": "토큰 낭비 점검 T2 경고에서 줄 범위를 지정한 Read 를 빼고, 경고 연속 횟수는 새 근거가 생긴 스캔만 셈",
+  "evidence": "사건 20261212_181420_R12_ALL_2(S17|T2|06f8386c1c). orch-tokwatch.js:36 producerKey 가 ':offset+limit' 을 지우고 :137-138 이 세션 구분 없이 합쳐 tokBigRepeat 5 와 비교함. 세션 4개의 2만 자 넘는 Read 7번은 범위 지정, 통째 읽기 0번, 세션 안 범위 겹침 0건, 반영한 안 4건이 서로 다름. 다시 읽은 추정 0.97M 토큰은 tokBigTokens 10M 미만. orch-tokwatch.js:174-180 escalate 는 경고 key 가 나온 스캔 수만 셈. 스캔 14:42, 16:12, 18:14 중 18:14 는 해당 세션 마지막 기록 14:48 뒤라 새 근거 0건인데 3번째로 셈. 집계 창 24시간, 스캔 간격 60분이라 한 번 난 T2~T5 경고가 새 낭비 없이 실패로 올라감",
+  "targets": [
+    "tools/VibeManager/orch-tokwatch.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "1) summarize: big 항목에 ranged(Read 이고 offset 또는 limit 있음) 칸을 더함. 2) scan T2: 전 = 범위 읽기도 횟수에 넣어 5번 이상이면 경고. 후 = 경고 횟수(tokBigRepeat)는 범위 없는 Read 와 Bash, Grep 등 나머지 결과만 셈. 실패 기준(전체 5번 이상 + 다시 읽은 추정 tokBigTokens 이상)은 범위 읽기를 포함해 종전 그대로 둠. 상세 글에 '범위 지정 n번, 통째 n번' 을 적음. 3) scan 의 T2~T5 경고 항목에 lastAt(그 항목에 들어간 세션 end 중 가장 늦은 시각)을 더함. 4) escalate: 전 = 경고가 나온 스캔마다 +1. 후 = lastAt 이 지난 기록보다 늦을 때만 +1, 같으면 횟수 유지(이미 3번이면 실패 유지). lastAt 없는 항목은 종전대로 +1. warn_streak.json 에 lastAt 저장. 경고가 빠지면 횟수를 지우는 것은 그대로 둠",
+  "verify": "1) node tools/VibeManager/test/t_tokwatch.js tools/VibeManager: 지금 ALL PASS(새 표본 없음) → 반영 뒤 새 표본 포함 ALL PASS. 새 표본 = (가) 세션 4개가 같은 파일을 서로 다른 범위로 2만 자 넘게 7번 읽음 → T2 0건, (나) 같은 표본에 tokBigTokens 를 낮춤 → T2 실패 1건, (다) 통째 읽기 5번 → 경고 1건, (라) lastAt 이 같은 경고로 escalate 3번 → 경고 유지 n 1, (마) lastAt 이 매번 늦어짐 → 3번째 실패. 2) orch-tokwatch.js scan 을 실제 세션 기록으로 실행: 지금 S17|T2|06f8386c1c 경고 1건(18:20 측정) → 반영 뒤 0건. 해당 세션이 24시간 창을 벗어났으면 1) 의 표본으로 확인",
+  "rollback": "orch-tokwatch.js, test/t_tokwatch.js 를 반영 전 백업으로 되돌림. warn_streak.json 의 lastAt 칸은 종전 코드가 읽지 않음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "S17 오판은 같은 날 T1 2건(20261212_120209_R12_ALL, 20261212_144214_R12_ALL_3)이 더 있으나 원인이 propOf 의 안 id 읽기(대기 안 20261212120851_INC)로 다른 함수임. T2 범위 합산과 escalate 오판은 이번 1건이라 L2",
+  "incident": "20261212_181420_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T03:13:15+09:00",
+      "by": "VMO",
+      "what": "같은 파일, 비슷한 문제를 incident 이(가) 다시 올림(제목 겹침 0.91). 새 안 대신 이 안에 붙임: 토큰 낭비 점검 T2 경고에서 줄 범위를 지정한 Read 를 빼고, 경고 연속 횟수는 새 근거가 생긴 스캔만 셈(4번째 사건 근거) · 근거 사건 20261214_030834_R12_ALL_2(S17|T2|d9ba3d769b). orch-usercheck.js 2만 자 넘는 Read 10번이 범위 지정, 통째 읽기 0번, 세션 안 범위 겹침 0건, 세션 8개(01c1d8c2, 2a55e148, 41689a32, 41bdef58, 4724686d, 6fed0f5e, 92e5a658, ef0317a6), 반영한 안 7개. 다시 읽은 추정 1.3M 토큰은 tokBigTokens 10M 미만. 같은 원인 사건 4건째(20261212_181420_R12_ALL_2, 2026121"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S17|T2|06f8386c1c"
+    ],
+    "funcs": [
+      {
+        "file": "orch-tokwatch.js",
+        "fn": "scan"
+      },
+      {
+        "file": "orch-tokwatch.js",
+        "fn": "escalate"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

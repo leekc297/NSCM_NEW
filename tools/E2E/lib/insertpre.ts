@@ -6,6 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { parseCsv } from './probe';
+import { factsCtx, screenFact } from './condeval';  // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir. AS-IS 단계 대상 아님(신규 프로젝트) = AS-IS Insert, Save 원문 대조를 하지 않고 ref 에 사유
 import { asisDeleteStmts, asisInsertRowConds } from './newrow';
 
 const ROOT = path.join(__dirname, '..', '..', '..');
@@ -13,8 +14,9 @@ const INS_RX = /\.(Insert|AddRow|AddNew|AddNewRow|InsertRow)$/;
 
 /** AS-IS Insert 가 요구하는 활성 시트 이름(원문 상수값) — 없거나 못 풀면 sheet='' */
 export function asisInsertSheet(id: string): { sheet: string; ref: string } {
+  const na = factsCtx().na; if (na) return { sheet: '', ref: na };
   try {
-    const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''));
+    const acts = parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''));
     const st = asisDeleteStmts(acts, 'InsertButton', 6, INS_RX); if (!st.length) return { sheet: '', ref: '' };
     const a = st[0].a; const file = String(a.file || '').replace(/\\/g, '/'); const line = Number(a.line || 0);
     const fp = ['GSCM', 'GSCM_20260512'].map(b => path.join(ROOT, b, file)).find(x => fs.existsSync(x)); if (!fp || !line) return { sheet: '', ref: '' };
@@ -42,8 +44,9 @@ export function sheetsOfLines(src: string[], lines: number[]): string[] {
 
 /** 2026-11-13 T303: AS-IS Insert 문장 전부의 활성 시트 이름(분기 순서). SSP0021 = ['Hold stock', 'Shipment Plan Detail'] 꼴. 못 풀면 [] */
 export function asisInsertSheets(id: string): string[] {
+  if (factsCtx().na) return [];
   try {
-    const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''));
+    const acts = parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''));
     const st = asisDeleteStmts(acts, 'InsertButton', 6, INS_RX); if (!st.length) return [];
     const file = String(st[0].a.file || '').replace(/\\/g, '/');
     const fp = ['GSCM', 'GSCM_20260512'].map(b => path.join(ROOT, b, file)).find(x => fs.existsSync(x)); if (!fp) return [];
@@ -56,8 +59,9 @@ export function asisInsertSheets(id: string): string[] {
  *  이때 sheets 밖 시트에서는 AS-IS Insert 도 행을 만들지 않는다(SSP0021 cs:2193 InsertRow = siDetail 활성 시트 shtHoldStock 일 때만).
  *  문장이 다른 파일에 있거나 시트 조건이 없는 문장이 하나라도 있으면 complete=false(호출부는 종전 판정) */
 export function asisInsertSheetsStrict(id: string): { sheets: string[]; complete: boolean; ref: string } {
+  const na = factsCtx().na; if (na) return { sheets: [], complete: false, ref: na };
   try {
-    const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^﻿/, ''));
+    const acts = parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^﻿/, ''));
     const st = asisDeleteStmts(acts, 'InsertButton', 6, INS_RX); if (!st.length) return { sheets: [], complete: false, ref: '' };
     const file = String(st[0].a.file || '').replace(/\\/g, '/');
     if (st.some(x => String(x.a.file || '').replace(/\\/g, '/') !== file)) return { sheets: [], complete: false, ref: 'Insert 문장 파일 여럿' };
@@ -90,8 +94,8 @@ export function asisInsertSheetsStrict(id: string): { sheets: string[]; complete
  *  AS-IS 전제 시트가 있으면 탭을 열고 그 시트 컬럼을 가진 그리드를 고정한다. 반환 guard = AS-IS Insert 가 전제 guard 안에서만 동작하는지(신규 행 없음 판정 보류 근거) */
 export async function prepInsert(nscm: { page: import('@playwright/test').Page }, id: string, clickTab: (n: never, name: string) => Promise<boolean>): Promise<{ sheet: string; guard: { guarded: boolean; guard: string; ref: string } }> {
   const { asisInsertGuard } = await import('./newrow');
-  let guard = { guarded: false, guard: '', ref: '' };
-  try { guard = asisInsertGuard(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { /* 사실 없음 */ }
+  const na = factsCtx().na; let guard = { guarded: false, guard: '', ref: na };
+  if (!na) try { guard = asisInsertGuard(parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { /* 사실 없음 */ }
   const sh = asisInsertSheet(id);
   // 탭만 연다 — 그리드 고정(pickGrid)은 시트 컬럼 목록을 아는 호출부가 한다
   const opened = !!sh.sheet && await clickTab(nscm as never, sh.sheet).catch(() => false);
@@ -103,8 +107,9 @@ export async function prepInsert(nscm: { page: import('@playwright/test').Page }
  *  SSP0023 cs:2321 SaveButton → SaveData_Detail → 'siDetail.SheetName == SpdSheet.shtPlanDetail' 만 저장(메인 그리드 편집은 Save 대상 아님 — TO-BE 도 handleSave = PlanDetail 전용).
  *  SaveButton 본문 + 그 본문이 부르는 같은 파일 메서드(1단계)에서 'SheetName == 상수' 를 모아 하나로 정해질 때만 상수값으로 시트 이름을 푼다. 못 풀면 sheet='' */
 export function asisSaveSheet(id: string): { sheet: string; ref: string } {
+  const na = factsCtx().na; if (na) return { sheet: '', ref: na };
   try {
-    const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''));
+    const acts = parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''));
     const a = acts.find(x => x.method === 'SaveButton' && (x.variant || '') !== 'legacy' && x.file) || acts.find(x => x.method === 'SaveButton' && x.file);
     if (!a) return { sheet: '', ref: '' };
     const file = String(a.file || '').split(String.fromCharCode(92)).join('/');
@@ -129,7 +134,7 @@ export function asisSaveSheet(id: string): { sheet: string; ref: string } {
  *  편집 버튼은 누르지 않는다(TO-BE 상시 편집 · CR-084·CR-093). 저장하지 않는다. */
 async function retryInsertOnce(nscm: { page: import('@playwright/test').Page; subButton: (n: string) => import('@playwright/test').Locator; clearDialogs: () => Promise<unknown> }, id: string): Promise<{ made: boolean; sheet: string; trail: string[] }> {
   const p = nscm.page; const trail: string[] = []; let conds: { col: string; val: string; ref: string }[] = [];
-  try { conds = asisInsertRowConds(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''))); } catch { /* 사실 없음 */ }
+  if (!factsCtx().na) try { conds = asisInsertRowConds(parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^\uFEFF/, ''))); } catch { /* 사실 없음 */ }
   const SHEET = `const sheetOf = el => { let f = null; for (let n = el; n && !f; n = n.parentElement) { const k = Object.keys(n).find(z => z.startsWith('__reactFiber$')); if (k) f = n[k]; } for (let i = 0; f && i < 80; i++, f = f.return) { const pr = f.memoizedProps; if (pr && typeof pr === 'object') { const s = (pr.layoutKey && pr.layoutKey.sheetName) || pr.sheetName; if (typeof s === 'string' && s) return s; } } return ''; };`;
   const GRIDS = `[...document.querySelectorAll('.wj-flexgrid')].filter(e => e.offsetParent !== null).map(e => ({ e, c: e['$WJ-CTRL'] })).filter(x => x.c && x.c.columns)`;
   const hasNew = () => p.evaluate(`(() => { ${SHEET} for (const x of ${GRIDS}) { for (let r = 0; r < x.c.rows.length; r++) { const d = x.c.rows[r].dataItem; if (d && d.CRUD_TYPE === 'I') return { sheet: sheetOf(x.e), row: r }; } } return null; })()`).catch(() => null) as Promise<{ sheet: string; row: number } | null>;

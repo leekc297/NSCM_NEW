@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:44:31+09:00",
   "ms": 1796327071474,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "concept|checklisttime|contrast same point",
   "title": "개념 재정립: CheckList 속도 구현 완료 판정을 같은 시점 종전·새 방식 대조와 차이 원인 분류로 바꿈",
   "evidence": "purpose_ledger.json checklistTime items D2, D3, D4 status open(12-04 조회). 개선안 20261129154318/19/20_VISION applied 11-29 16:04, 16:28, 16:51. Doc/verify/SCP0005/ledger_diff.json 12-01 08:29 before '기준선 D4_before' same false changed 47 only_before 28 only_after 36. orch-worklist.js:184 purposeContrast 는 same true 만 받고, :207 은 차이가 나도 '전후 원장 대조 없음'으로 기다리기만 함. 차이 원인을 나누는 코드와 차이 난 시험을 되돌리는 코드가 없음. 기준선(11-29)과 대조(12-01) 사이에 검사기 수정과 데이터 변경이 섞여 차이 47행의 원인을 가를 수 없음. 효력 뒤 1판: SCP0005 66.4, SSP0014 69.2, SSP0005 292.1, DMF0042 418.2분. e2e 단계 41.7, 27.2, 202.6, 155.2분",
@@ -12,7 +12,12 @@
     "tools/Harness/verify/ledger_diff.py",
     ".vibe/orch/purpose_ledger.json",
     "tools/VibeManager/test/t_orch_worklist.js",
-    ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md"
+    ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
   ],
   "before_after": "지금 개념: 속도 구현 항목은 반영 전 기준선 원장과 며칠 뒤 측정 원장의 차이가 0건일 때만 끝으로 보고, 차이가 나면 담당 없이 남은 구현으로 둠 → 새 개념: 속도 구현 항목의 판정 동일성은 같은 검사기 지문, 같은 데이터 시점에서 종전 방식과 새 방식을 이어 돌린 두 원장의 대조로 정함. 차이 행은 속도 방식, 검사기 변경, 데이터 변경으로 나눔. 속도 방식 원인 행이 있으면 그 시험만 종전 방식으로 되돌리는 안을 등록함. 나누지 못한 행이 남으면 미확인으로 두고 목적 판정 근거에 붙임",
   "verify": "python tools/Harness/verify/ledger_diff.py SCP0005 --base D4_before 반영 전 같음 아님(changed 47, only_before 28, only_after 36, 12-01 08:29 결과 파일) → 반영 뒤 기대: 같은 출력에 차이 행마다 원인 분류 칸이 생기고 3분류 합이 차이 행 수와 같음. node tools/VibeManager/test/t_orch_worklist.js 반영 전 미측정 → 반영 뒤 same false 표본 시험 1건 이상 늘어남. purpose_ledger.json D2~D4 open 3건은 이 안의 변경만으로 바뀌지 않음(대조 실행 뒤 바뀜)",
@@ -22,7 +27,72 @@
   "levelWhy": "같은 목적 3번 연속 어긋남(11-29, 12-01, 12-04). 앞 L4 안 20261123000419_VISION, 목적 원장 개념(concept_20261126_L4_useraxis_checklistTime.md)과 D2~D4 구현 반영(11-29) 뒤에도 30분 초과 실행 4건",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T17:49:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:49:51+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 5개 더함: tools/VibeManager/test/t_agent_all_incidents.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_plans.js, tools/VibeManager/test/t_orch_propstate.js"
+    },
+    {
+      "at": "2026-12-09T17:53:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1749"
+    },
+    {
+      "at": "2026-12-09T17:53:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:05:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6972, FAIL 4), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-12-09T18:05:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-09 17:55 → 18:02. v1 반영 전 바뀐 17, 전에만 37, 후에만 37, 원인 칸 없음 → 반영 뒤 차이 91행 = 속도 방식 0, 검사기 변경 2, 데이터 변경 0, 미확인 89, 합 91. v2 PASS 52 ALL PASS → PASS 62 ALL PASS. v3 D2, D3, D4 open. ledger_diff.py --selftest ALL PASS(원인 분류 8건 추가). node --check orch-worklist.js, t_orch_worklist.js 오류 없음. t_agent_al · 변경 29개 파일 · 대상 목록 밖 변경 26개: Doc/verify/SCP0005/ledger_diff.json, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/verify/_engine_selfcheck.json, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-09T17-53-38_claude_orch.log",
+      "sec": 543,
+      "costUsd": 3.3012004000000013,
+      "files": [
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "Doc/_doc_style/concept_20261204_L4_useraxis_checklistTime.md.style.csv",
+        "Doc/_doc_style/ledger_diff.py.style.csv",
+        "Doc/_doc_style/t_orch_worklist.js.style.csv",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/00_README.md",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/A_DB/05_SOURCE_DUMP.sql",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261209/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/SSP0060_CLOUD_BODY_20261209.txt",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/build.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/run_sp.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/t_00_PRECHECK.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/t_05_SOURCE_DUMP.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/t_10_PATCH.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/t_90_VERIFY.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/t_95_PERF_CHECK.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/t_99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/40_pkg/test.py"
+      ]
+    }
+  ],
   "newFiles": [
     ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md"
   ],
@@ -32,12 +102,74 @@
     "undo": "개선안 탭에서 되돌리기. 목적 원장 항목은 그대로 남습니다."
   },
   "kind": "fix",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 04:44:37",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796806187583,
+  "autoFp": "5e3fca26c8",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "applyStartMs": 1796806416701,
+  "aiEndMs": 1796806961766,
+  "verifyJudge": {
+    "at": "2026-12-09T18:02:49+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
   },
-  "autoWaitMs": 1801511077407,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6972, FAIL 4), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261209_self1749",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796807131328,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/ledger_diff.py SCP0005 --base D4_before. 반영 전(17:55): 바뀐 행 17, 전에만 37, 후에만 37, 원인 칸 없음(12-01 결과 파일 47/28/36과 다른 이유 = 12-03 원장 재생성). 반영 뒤(17:59): '원인 분류(차이 91행): 속도 방식 0 · 검사기 변경 2 · 데이터 변경 0 · 미확인 89 · 합 91'. ledger_diff.json rows 91행 모두 cause 칸 있음, 분류 합 91 = 차이 행 91. 이름 붙은 3분류 합은 2이고 나머지 89행은 before_after 규칙대로 미확인(사유: 기준선, 지금 원장 2개에 지문 없음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager. 반영 전 PASS 52, ALL PASS → 반영 뒤 PASS 62, ALL PASS. 차이 난 대조(same false) 자식 시험 9건 추가(속도 방식 3행 = 되돌림 안 1건, 다시 점검해도 1건, 미확인 근거 붙음, 지문 다름·반영 전 측정·분류 칸 수 불일치 = 대조 아님, 검사기 변경만 = done)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -c 로 purpose_ledger.json 조회: [('D2','open'),('D3','open'),('D4','open')]. checklistTime.contrastRule 만 추가함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/ledger_diff.py",
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_worklist.js",
+      ".vibe/orch/purpose_ledger.json",
+      ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md"
+    ],
+    "verify_result": "2026-12-09 17:55 → 18:02. v1 반영 전 바뀐 17, 전에만 37, 후에만 37, 원인 칸 없음 → 반영 뒤 차이 91행 = 속도 방식 0, 검사기 변경 2, 데이터 변경 0, 미확인 89, 합 91. v2 PASS 52 ALL PASS → PASS 62 ALL PASS. v3 D2, D3, D4 open. ledger_diff.py --selftest ALL PASS(원인 분류 8건 추가). node --check orch-worklist.js, t_orch_worklist.js 오류 없음. t_agent_all_incidents 5, t_fs_retry 28, t_orch_hotreload 40, t_orch_plans 33, t_orch_propstate 14 PASS, FAIL 0. engine_selfcheck.py '[selfcheck] full · 74.3초 · ... 신규 0 ... PASS'. doc_style --quiet: orch-worklist.js 위반 0(반영 전 0), ledger_diff.py 0(반영 전 0), t_orch_worklist.js 0(반영 전 1), 개념 문서 0. run_all.js 전체와 정의 정합은 VMO 게이트가 돌리므로 직접 실행하지 않음",
+    "note": "시험 파일 t_agent_all_incidents, t_fs_retry, t_orch_hotreload, t_orch_plans, t_orch_propstate 는 대상에 있으나 변경 필요 없어 그대로 둠(6개 시험 통과). 문장 규칙 위반을 줄이려고 t_orch_worklist.js need-user 표본 글의 줄표와 가운뎃점을 쉼표, 마침표로 바꿈(시험 판정과 무관). ledger_diff.py 검사기 지문은 node_modules 를 뺀 tools/Harness/verify/*.py, tools/E2E/**/*.ts, Doc/e2e/specs/*.ts. 확인 명령 실행으로 Doc/verify/SCP0005/ledger_diff.json 이 반영 전후 다시 써짐. D2~D4 done 전환은 SCP0005, SCP0028 에서 종전·새 방식 측정 뒤 --save 이름 --mode old, --stamp --mode new, --base 이름 순서 실행 필요(이번 범위 밖)",
+    "followups": []
+  },
+  "snap": "prop_20261204044431_VISION"
 }

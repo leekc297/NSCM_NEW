@@ -18,8 +18,11 @@ export function controlCompares(src: string): boolean {
 /** 2026-12-02 T814(SSP0005 V-ce2c787d 'AS-IS 기간 검사 근거 못 찾음'): AS-IS 화면 원문과 기간 컨트롤 원문 둘 다에 시작, 끝 비교가 없음을 확인한 때만 근거 글. 하나라도 못 확인하면 '' */
 export function asisPeriodNoCheck(root: string, id: string): string {
   try {
+    // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir. AS-IS 단계 대상 아님(신규 프로젝트) = AS-IS 근거 글 없음(글을 돌려주면 judgePeriodReverse 가 'AS-IS 와 같음' PASS 로 판정)
+    const { factsCtx, screenFact } = require('./condeval') as typeof import('./condeval');
+    if (factsCtx().na) return '';
     const rd = (f: string) => fs.readFileSync(f, 'utf8');
-    const ctl = rd(path.join(root, 'Doc', 'asisfacts', 'screens', id, 'controls.csv')).split(/\r?\n/).map(l => l.split('","').map(z => z.replace(/^"|"$/g, ''))).filter(c => /(DateRange|PeriodPicker|MonthRange|DayRange)\w*$/i.test(c[4] || ''));
+    const ctl = rd(screenFact(id, 'controls.csv')).split(/\r?\n/).map(l => l.split('","').map(z => z.replace(/^"|"$/g, ''))).filter(c => /(DateRange|PeriodPicker|MonthRange|DayRange)\w*$/i.test(c[4] || ''));
     if (!ctl.length) return '';
     const names = ctl.map(c => c[3].replace(/[^\w]/g, '')); const out: string[] = [];
     for (const f of new Set(ctl.map(c => (c[1] || '').split('\\').join('/').replace(/\.Designer\.cs$/i, '.cs')))) {

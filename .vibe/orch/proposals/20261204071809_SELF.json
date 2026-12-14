@@ -3,7 +3,7 @@
   "at": "2026-12-04T07:18:09+09:00",
   "ms": 1796336289220,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pump approvals pumping refresh next",
   "title": "승인 대기 반영 차례가 다른 승인 안을 반영하는 중(pumping)이면 대기 안의 지난 다음 시도 시각을 다시 적지 않는 결함",
   "evidence": "orch-improve.js:1048 'if (pumping) return' 은 refreshWaitingNext 를 부르지 않음. 바쁠 때 분기 :1049 는 부름. :1030 주석(개선안 20261201095103_SELF)은 막힌 안과 에이전트 바쁨 때도 nextMs 를 다시 적는다고 함. 사건 20261204_065527_R12_ALL, 20261204_070355_R12_ALL detail '다음 시도 2026-12-04 06:53 지남'. 07:14 diag_in S13|U3|approvedQueue '다음 시도 07:21'(07:11 창 다시 로드 뒤 갱신). 06:43~07:11 에 pumping 이 참이었는지는 events.jsonl 에서 확인 못 함(미확인)",
@@ -74,7 +74,60 @@
   "levelWhy": "S8 재발 2건(06:55, 07:03)과 이어지는 1곳의 결함. 두 재발이 이 구간 때문인지는 미확인이라 L3 로 올리지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:49:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:50:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1749"
+    },
+    {
+      "at": "2026-12-12T17:50:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:04:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 59개 파일 통과, 시험 56개 통과(61.7초), 문장 규칙 위반 0 · 611.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T18:04:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 17:50~17:52 실행. node tools/VibeManager/test/t_orch_improve.js: 반영 전 'ALL PASS'(새 사례 0건) → 반영 뒤 'PASS 반영 중 두 번째 차례에서 지난 nextMs 갱신 · why, tries, 이력 그대로 · 두 번째 반영 없음', 'ALL PASS'(새 사례 1건). 코드 수정 전 새 사례는 FAIL. node --check orch-improve.js, t_orch_improve.js: 오류 출력 없음. python tools/Docs/doc_st · 변경 12개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T17-50-25_20261204071809SELF_claude_orch.log",
+      "sec": 198,
+      "costUsd": 0.8129082000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -141,5 +194,56 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065358179,
+  "autoFp": "8c6842191d",
+  "applyStartMs": 1797065424021,
+  "aiEndMs": 1797065623803,
+  "verifyJudge": {
+    "at": "2026-12-12T17:53:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 59개 파일 통과, 시험 56개 통과(61.7초), 문장 규칙 위반 0 · 611.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1749",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797066243184,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js: 반영 전 ALL PASS(새 사례 없음) → 사례만 넣고 코드 수정 전 'FAIL 반영 중 두 번째 차례에서 지난 nextMs 갱신'(nextMs 1797065502405, 조회 시각 1797065503405 보다 앞) → 코드 수정 뒤 같은 사례 PASS(nextMs 1797066116418 = 조회 시각 1797065516418 + 600000), ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "2026-12-12 17:50~17:52 실행. node tools/VibeManager/test/t_orch_improve.js: 반영 전 'ALL PASS'(새 사례 0건) → 반영 뒤 'PASS 반영 중 두 번째 차례에서 지난 nextMs 갱신 · why, tries, 이력 그대로 · 두 번째 반영 없음', 'ALL PASS'(새 사례 1건). 코드 수정 전 새 사례는 FAIL. node --check orch-improve.js, t_orch_improve.js: 오류 출력 없음. python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet: 위반 0 → '문장 267 | 위반 0'",
+    "note": "앞서 반영된 안 8건 뒤에도 pumping 분기는 refreshWaitingNext 를 부르지 않는 상태여서 고침. 전체 시험 run_all.js 와 나머지 대상 시험 파일 53개는 실행하지 않음(묶음 지시, VMO 게이트가 실행). 2026-12-04 사건 당시 pumping 이 참이었는지는 미확인.",
+    "followups": []
+  },
+  "snap": "prop_20261204071809_SELF",
+  "earlyClosed": "2026-12-12T18:04:03+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
 }

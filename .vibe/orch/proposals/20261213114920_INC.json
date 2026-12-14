@@ -1,0 +1,27 @@
+{
+  "id": "20261213114920_INC",
+  "at": "2026-12-13T11:49:20+09:00",
+  "ms": 1797130160245,
+  "source": "incident",
+  "status": "pending",
+  "sig": "토큰 낭비 점검 tn 상세의 처음 마지막 시각을 시간순 한국 시각으로 표시",
+  "title": "토큰 낭비 점검 T1 상세의 처음, 마지막 시각을 시간순, 한국 시각으로 표시",
+  "evidence": "orch-tokwatch.js:135 가 a[0].start, a[a.length-1].end 를 씀. a 는 폴더 목록 순서라 시간순이 아니고 값은 UTC 원문임. 사건 20261213_114233_R12_ALL 표시값은 처음 2026-12-12T08:31, 마지막 2026-12-12T23:17 인데 세션 기록의 처음은 31fc36e7 08:28:10Z(한국 12-12 17:28), 마지막은 6afaa1cb 2026-12-13T01:57:28Z(한국 12-13 10:57)임",
+  "targets": [
+    "tools/VibeManager/orch-tokwatch.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "전: a[0].start, a[a.length-1].end 의 UTC 앞 16자. 후: start 최솟값과 end 최댓값을 한국 시각으로 바꿔 표시",
+  "verify": "node tools/VibeManager/test/t_tokwatch.js 에 파일 이름 순서와 시간 순서가 다른 같은 안 세션 5개 표본 추가. 기대: 상세의 처음 = start 최솟값, 마지막 = end 최댓값(한국 시각). 반영 전 미측정",
+  "rollback": "orch-tokwatch.js, test/t_tokwatch.js 의 .bak_<태그> 복원",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "표시 값 1곳. 실패 판정은 세션 수만 써서 영향 없음",
+  "incident": "20261213_114233_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

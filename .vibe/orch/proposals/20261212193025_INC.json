@@ -1,0 +1,39 @@
+{
+  "id": "20261212193025_INC",
+  "at": "2026-12-12T19:30:25+09:00",
+  "ms": 1797071425345,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 컨설팅 자리 대기와 실행 중 기록 consult.request wait start end 을 읽어 미기동으로 올리지 않음",
+  "title": "U32 감지기가 컨설팅 자리 대기와 실행 중 기록(consult.request, wait, start, end)을 읽어 미기동으로 올리지 않음",
+  "evidence": "orch-usercheck.js consultCadence: H 는 consult.hold 만 고름. 실행 중 확인은 live.ready() 가 거짓이면 건너뜀. orch-selfcheck.js:799 S13 을 엔진에서 _s13Scan 으로 실행. events.jsonl 2026-12-12 18:10:48 request, 18:10:48~19:08:57 wait 12건, 19:11:10 end ok false, 19:12:51 request 와 wait, 19:15:58 start, 19:20:44 사건, 19:22:27 end ok true. 대기 안 20261210001143_SELF 는 consult.hold 만 공용 기록으로 옮기므로 일부만 같음",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 창 로드 뒤 consult.hold 중 마지막 1건만 보고 60분 + graceMin 을 넘으면 fail. 후: 창 로드 뒤 x.now 까지의 consult.hold, request, wait, start, end 중 마지막 기록 S 로 판정함. 1) S 가 start 이고 60분 + graceMin 안이면 실행 중으로 보고 판정 안 함. 2) S 가 hold, request, wait, end(ok false)이고 60분 + graceMin 안이면 warn, 사유(why)와 마지막 기록 시각을 표시함. 3) S 가 없거나 60분 + graceMin 을 넘으면 종전대로 fail, 마지막 기록의 종류와 시각을 적음. 4) 자리 대기가 끝없이 이어져 가려지지 않게, 창 로드 뒤 첫 consult.wait 부터 orch.consultHoldMaxHours(기본 24)시간을 넘으면 S 가 wait, request, end(ok false)여도 fail. 모듈 메모리 확인(meta().running)은 그대로 둠. U33 consultNoResponse 는 바꾸지 않음. 20261210001143_SELF 를 반영할 때 이 판정을 지우지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 사례 3건과 경계 시험을 넣음. 이번 사건 표본: 창 로드 17:05:12, hold 18:05:14, request 18:10:48, wait 19:08:57, end ok false 19:11:10, request 와 wait 19:12:51, start 19:15:58, now 19:20:44, orch-consult ready() 거짓 = U32 0건(반영 전 실측 fail 1건). now 19:14:00 이고 마지막이 wait = warn 1건에 '에이전트가 다른 일 중' 표시. 마지막 기록 뒤 71분 = fail 1건. start 뒤 71분 동안 end 없음 = fail 1건. 첫 wait 뒤 25시간 = fail 1건. 20261204_085148 표본 = warn, 20261208_235254 표본 = 0건 유지. 기존 U32 시험 23건 PASS 유지, FAIL 0(2026-12-12 실측 23건, FAIL 0)",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림. 데이터와 설정 변경 없음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 사용자 지적 감지기 U32 가 고친 뒤 다시 걸림. 공통 원인 사례 3건: 20261204_085148_R12_ALL_2(미룸), 20261208_235254_R12_ALL(첫 실행 대기), 20261212_192044_R12_ALL_2(자리 대기, 실행 중). 컨설팅이 남긴 상태 기록을 감지기가 일부만 읽음",
+  "incident": "20261212_192044_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U32"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "consultCadence"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

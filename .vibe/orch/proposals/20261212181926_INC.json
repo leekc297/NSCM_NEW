@@ -1,0 +1,51 @@
+{
+  "id": "20261212181926_INC",
+  "at": "2026-12-12T18:19:26+09:00",
+  "ms": 1797067166866,
+  "source": "incident",
+  "status": "pending",
+  "sig": "재발 서명 이벤트 조건의 칸 값 stale restaleno why 등 을 저장하고 읽지 못한 글이 남은 조건은 세지 않고 unparsed 로 남김",
+  "title": "재발 서명 이벤트 조건의 칸=값(stale, restaleNo, why 등)을 저장하고, 읽지 못한 글이 남은 조건은 세지 않고 unparsed 로 남김",
+  "evidence": "사건 20261212_181420_R12_ALL. 원문 incidents/20261210_132943_R12_ALL.json agent.proposal.recurSig.events 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true' → 저장값 {type:selfcheck, noRunId:false, running:false}. orch-recursig.js norm 은 문자열에서 type, noRunId, running 만 뽑고, 객체 입력도 이 칸과 overtook kind 밖의 칸을 버림. 사건 기록의 이벤트 조건 50개 중 23개가 같은 손실(예 20261205_130520_R7_ALL 'claude.end exit 1 hasResult true afterResultKill true', 20261210_010044_R12_ALL_2 'claude.result turns 0 isError false win vma'). 이 손실이 S8 오판으로 이어진 사례 2건 = 20261211_153724_R12_ALL(claude.end 147건), 20261212_181420_R12_ALL(selfcheck 8건)",
+  "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_recursig.js"
+  ],
+  "before_after": "변경 전: norm 이 이벤트 조건 글에서 type, noRunId, running(overtook 은 kind)만 저장하고 나머지를 표시 없이 버림. 변경 후: (1) 객체 {type, where:{칸:값}} 와 글 'type 칸=값 칸=값' 을 읽어 where 로 저장하고, count 는 where 의 칸이 다 맞는 줄만 셈(참거짓과 숫자는 같은 값, 글자는 포함 비교). 중복 제거 키에도 where 를 넣음. (2) type, noRunId, running, where 로 읽고 남은 글이 있으면 그 조건 전체를 unparsed 에 원문으로 남기고 events 에 넣지 않음. (3) orch-agent.js 와 orch-ladder.js 의 recurSig 작성 안내에 where 형식과 예 {type:'selfcheck', where:{stale:true, restaleNo:2}} 를 넣고, events.jsonl 에 있는 type 과 칸 이름만 쓰게 함. where 가 없는 기존 저장 서명과 overtook 조건의 셈은 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_orch_recursig.js 에 표본 추가: (1) 12-12 17:10~18:09 selfcheck 8줄(stale false)에 where {stale:true, restaleNo:2} = 0건. (2) 12-10 13:07:05 줄(stale true, restaleNo 2) = 1건. (3) 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true' 원문 = events 0개, unparsed 1개. (4) 종전 표본 26개 PASS 유지. 이어서 node tools/VibeManager/test/run_all.js 새 FAIL 0. 지금 잰 값 = 원문 조건 50개 중 23개가 표시 없이 버려짐, 위 8줄을 8건으로 셈. 이 변경만으로 기대하는 값 = 같은 50개를 다시 norm 에 넣으면 표시 없이 버려지는 조건 0개. 이미 저장된 20261210164625_INC 서명은 바뀌지 않아 S8 항목 해소는 20261211154921_INC 반영으로 확인",
+  "rollback": "대상 4개 파일을 반영 전 백업으로 되돌림. where 칸이 저장된 안은 종전 코드에서 where 를 무시하고 type 만 셈",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 규칙(S8) 오판 2건(20261211_153724_R12_ALL, 20261212_181420_R12_ALL)이 같은 저장 함수의 조건 손실에서 나왔고, 이벤트 조건 50개 중 23개가 같은 손실임",
+  "incident": "20261212_181420_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T22:34:49+09:00",
+      "by": "VMO",
+      "what": "진단 사다리 묶음 L3|recur|orch-usercheck.js 같은 원인: 재발 조건 원문의 칸과 값을 저장하고, 읽지 못한 글이 남은 조건은 세지 않고 원문으로 남김",
+      "evidence": "orch-recursig.js:27. incidents/20261211_155149_R12_ALL.json:130 과 proposals/20261211172330_INC.json:105-111, incidents/20261210_202327_R12_ALL.json:125,133 과 proposals/20261210202522_INC.json:161-180 대조. 둘째 사례에서 버려진 규칙 'R12|S13|U21|대상 어긋남' 은 대기 안 20261212213934_INC 가 다루며, 그 안이 저장된 서명도 원문대로 채움. 이 안은 이미 저장된 서명을 바꾸지 않으므로 지금 S8 항목 2건의 해소는 앞 안이 맡음"
+    }
+  ],
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-recursig.js",
+        "fn": "norm"
+      },
+      {
+        "file": "orch-recursig.js",
+        "fn": "count"
+      }
+    ],
+    "events": [],
+    "note": "events.jsonl 에 이 손실을 남기는 줄이 없음. 재발 확인은 반영 뒤 새 사건의 조건 원문과 저장된 서명 대조 건수로 함"
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

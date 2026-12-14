@@ -39,6 +39,15 @@
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/Projects/NSCM/.claude/hooks/check-plan-before-test.ps1"
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:/Projects/NSCM/.claude/hooks/check-msg-create.js"
+          }
+        ]
       }
     ],
     "PostToolUse": [

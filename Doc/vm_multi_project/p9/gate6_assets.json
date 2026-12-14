@@ -1,0 +1,1809 @@
+{
+ "tool": "node %TEMP%/p9_gate6_work/gate6.js (저장소 밖 측정 스크립트, sha256 는 script_sha256)",
+ "script_sha256": "b3c44b3015915d9f69a06f672afe9a53c81a20e30fb925711b7e87d47a44fa38",
+ "proposal": "20261209103422_SELF",
+ "gate": "6 합친 룰, hook 목록 이름과 해시(플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 4.3 6번 :450)",
+ "made": "2026-12-09 13:14:31",
+ "seconds": 0.3,
+ "command": "node gate6.js C:/Projects/NSCM C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM C:/Users/LG/AppData/Local/Temp/p9_rehearsal/VibeCore 2026-12-09T12:29:08 <이 파일>",
+ "before": {
+  "label": "이동 전 1계층(원본 저장소, 환경변수 VIBE_CORE 없음)",
+  "root": "C:/Projects/NSCM",
+  "resolver": {
+   "file": "C:\\Projects\\NSCM\\tools\\VibeManager\\vibe-ctx.js",
+   "sha256": "a0a94a6a21fa5f2009eb0325222a26627b7c5f8c8b9b77810afbeb38074dbaf5",
+   "selfRequireShim": false,
+   "loadError": null
+  },
+  "layers": [
+   {
+    "name": "NSCM",
+    "root": "C:\\Projects\\NSCM"
+   }
+  ]
+ },
+ "after": {
+  "label": "이동 뒤 3계층 합본(리허설 사본, VIBE_CORE = 사본 VibeCore)",
+  "root": "C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM",
+  "core": "C:/Users/LG/AppData/Local/Temp/p9_rehearsal/VibeCore",
+  "resolver": {
+   "file": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\vibe-ctx.js",
+   "sha256": "34ec99f0b6547c69cf79dd4df487850b96afc7cda9f789a90b12f1af644b9350",
+   "selfRequireShim": true,
+   "loadError": "require(...).projectRoot is not a function"
+  },
+  "layers": [
+   {
+    "name": "CORE",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore",
+    "kind": "CORE"
+   },
+   {
+    "name": "PACK:asis-lang/csharp-winforms",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-lang\\csharp-winforms",
+    "kind": "PACK"
+   },
+   {
+    "name": "PACK:asis-db/mssql",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-db\\mssql",
+    "kind": "PACK"
+   },
+   {
+    "name": "PACK:tobe-fe/react18-nscm",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-fe\\react18-nscm",
+    "kind": "PACK"
+   },
+   {
+    "name": "PACK:tobe-grid/wijmo-flexgrid",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-grid\\wijmo-flexgrid",
+    "kind": "PACK"
+   },
+   {
+    "name": "PACK:tobe-be/springboot35-mybatis",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-be\\springboot35-mybatis",
+    "kind": "PACK"
+   },
+   {
+    "name": "PACK:tobe-db/oracle19c",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-db\\oracle19c",
+    "kind": "PACK"
+   },
+   {
+    "name": "PACK:dev-mode/db-first",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\dev-mode\\db-first",
+    "kind": "PACK"
+   },
+   {
+    "name": "NSCM",
+    "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+    "kind": "PROJECT"
+   }
+  ]
+ },
+ "copy_end": "2026-12-09T12:29:08",
+ "rule": "이름 = 자산 폴더 기준 상대 이름(하위 폴더 포함), 해시 = 파일 바이트 전체 sha256. 합격 = .bak 제외 파일에서 이동 뒤 빠진 이름 0, 같은 이름 sha256 불일치 0, 합본이 낸 sha256 과 디스크 sha256 불일치 0. 이동 뒤에만 있는 이름, 가려진 파일, .bak 차이는 참고값",
+ "totals": {
+  "before_names": 286,
+  "after_names": 286,
+  "compared": 286,
+  "missing_after": 0,
+  "extra_after": 0,
+  "hash_mismatch": 0,
+  "diff_src_modified_after_copy": 0,
+  "diff_unexplained": 0,
+  "after_resolver_vs_disk_mismatch": 0,
+  "shadowed_same_hash": 191,
+  "shadowed_diff_hash": 0,
+  "bak_before": 153,
+  "bak_after": 153,
+  "bak_name_diff": 0,
+  "bak_hash_diff": 0,
+  "after_win_by_layer": {
+   "NSCM": 286
+  }
+ },
+ "verdict": {
+  "missing_names": 0,
+  "hash_mismatch": 0,
+  "resolver_vs_disk_mismatch": 0,
+  "pass": true
+ },
+ "findings": [
+  "합본에서 이긴 계층 {\"NSCM\":286}. 사본 PROJECT(NSCM)에 자산 파일이 남아 있어 CORE, PACK 파일은 같은 이름이면 가려짐(가려진 이름 191건 중 sha256 다름 0건)",
+  "이동 뒤 해석기 C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\vibe-ctx.js 불러오기 실패: require(...).projectRoot is not a function. 409줄 const REPO = require(vibe-ctx.js).projectRoot() 가 불러오는 중인 자기 자신을 부름(patches/index.csv 1527행, vibemanager.diff). 측정은 이 호출만 종전 식 path.resolve(__dirname,'..','..') 로 대신하고 나머지 코드는 그대로 씀"
+ ],
+ "pass": true,
+ "items": {
+  "Doc/_rules_v2/hooks": {
+   "before_dirs": [
+    "C:\\Projects\\NSCM\\Doc\\_rules_v2\\hooks"
+   ],
+   "after_dirs": [
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-lang\\csharp-winforms\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-db\\mssql\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-fe\\react18-nscm\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-grid\\wijmo-flexgrid\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-be\\springboot35-mybatis\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-db\\oracle19c\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\dev-mode\\db-first\\Doc\\_rules_v2\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\_rules_v2\\hooks"
+   ],
+   "before_count": 157,
+   "after_count": 157,
+   "after_by_layer": {
+    "NSCM": 157
+   },
+   "missing_after": [],
+   "extra_after": [],
+   "hash_mismatch": [],
+   "after_resolver_vs_disk_mismatch": 0,
+   "shadowed": [
+    {
+     "name": "asis-button-mapping.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "asis-coverage-check.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "asis-db-live-connection-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "asis-grid-cell-event-full-extraction.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "asis-msg-inventory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "atomic-design-components.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "auth-by-userid-not-groupid.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "be-api-contract-ui.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "be-infrastructure-reuse.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "cascade-combo-filter.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "cascade-pattern-check.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "claude-md-changelog-policy.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "cloud-deploy-silent-failure-gates.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "cloud-ui-db-object-fetch.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "code-naming-convention-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "column-align-code-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "column-division-id-visibility.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "column-lookup-meta-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "column-meta-rework-checklist.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "comment-live-code-discrimination.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "common-button-grid-routing.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "components-folder-pattern.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "corp-meta-integrity-and-wiring.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "custom-context-menu-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "datagrid-shared-component-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "db-corporate-apply.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "db-error-asis-cross-check.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "db-schema-divergence-check.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "db-source-refresh-before-work.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "deploy-package-completeness.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "dept-id-derivation-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "destructive-git-ops.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "excel-form-upload-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "excel-upload-nls-safe-parsing.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "fe-cloud-type-lint-readiness.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "feature-button-meta-completeness.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "figma-layout-parity-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "file-write-fallback.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "form-common-styles-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "framework-foundation-entry.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "get-zero-dup-invisible-diagnosis.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-cell-backcolor-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-cell-interaction-patterns-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-column-meta.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-column-setting-popup-pattern.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-insert-and-modal-derived-parity.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-insert-position-and-filter-contract.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-interaction-patterns.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "grid-multi-tier-header-height.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "i18n-ko-en-alignment.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "issue-feed-rules.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "issue-log-daily-workflow.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "local-server-startup-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "localstorage-persist-pattern.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "mdi-tab-isolation-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "menu-button-dynamic-fetch.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "menu-not-displayed-debug.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "messaging-api-and-search-fields-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "modal-callback-cascade-check.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "msg-id-asis-tobe-conversion.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "msg-table-cloud-sync-and-insert-only.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "mssql-ci-collation-parity.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "mutation-onsuccess-defaults.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-bulk-clob-buffer.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-cmbo-varname-quote.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-db-workflow.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-load-dedup-and-exception-propagation.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-nls-implicit-conversion.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-null-sentinel-and-notnull-default.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-nvl-null-antipattern.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-perf-fix-priority-order.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-save-payload-integrity.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-sp-perf-anti-patterns.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "oracle-sp-perf-correlated-setbased-and-live-redeploy.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "pinpoint-request-scope-first.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "pivot-dynamic-column-nvl.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "pivot-header-drilldown.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "plan-complete-before-test.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "popup-asis-analysis.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "popup-dialog-layout.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "popup-modal-and-routing-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "post-write.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "pre-submit.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "pre-write.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "proc-meta-signature-match.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "procedure-dts-ssot-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "react-query-foundation-reexport.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "regression-zero-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "relative-import-order.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "remediation-closure-symptom-reproduction.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "request-ledger-and-subclause-mapping.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "runtime-error-prevention.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "scmd-app-grant-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-additional-skills-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-analysis-workbook-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-asis-pre-analysis-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-combo-validation-message-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-completion-gate.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-conventions-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-create-checklist.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-entry-asis-baseline.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-grid-edit-merge-and-meta-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-meta-and-permissions-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-modal-cascade-filter-analysis.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-runtime-pitfalls-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "screen-shell-composition-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sdm-domain-development-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-area-bulk-input-button-popup.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-area-button-position-and-toggle.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-area-extra-conditions.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-button-when-no-searcharea.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-condition-asis-tobe-catalog.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-condition-datasource-asis-parity.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-condition-height-uniformity.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "search-condition-labelless-toggle-input-column.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sheet-columns-binding-match.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sheet-columns-meta-completeness.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sheet-name-asis-preserve-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-body-minimal-change.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-cursor-name-response-key.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-deploy-verify-target-object.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-dual-cursor-pattern.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-exception-handler-debug-friendly.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-hang-runaway-loop-diagnosis.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-inline-function-gtt-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-json-table-array-pattern.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-multiselect-filter-and-conversion-pitfalls.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-no-fake-data-extraction.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-parallel-dml-txn-guard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-patch-file-deploy.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-side-effect-test-gate.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-substr-zero-index-audit.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "sp-utl-call-stack-safety.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "subtitle-button-actions-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "tab-driven-lazy-fetch.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "titleset-cache-immunization.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "type-check-error-patterns.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-category-division-direct-compare.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-category-setup-column-meta.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-category-setup-no-arbitrary-data.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-common-testitem-mapping-axis.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-dynamic-property-management.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-grid-corner-no-header.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-layout-shell-modal-feedback-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-mandatory-12-behaviors.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-meta-consumption-and-crud-path-coverage.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-meta-dictionary-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-save-idempotent-readback.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-selfcheck-runtime-mandatory.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-title-icon-buttons-standard.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "ui-work-entry-playbook.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "verification-completion-honesty.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "verification-evidence-and-scale.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "wijmo-flexgrid-entry.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "wijmo-insert-cell-dropdown.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "wijmo-merge-row-data-only.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "wijmo-merge-sticky-content.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    }
+   ],
+   "bak": {
+    "before": 4,
+    "after": 4,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/rules": {
+   "before_dirs": [
+    "C:\\Projects\\NSCM\\tools\\Harness\\rules"
+   ],
+   "after_dirs": [
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-lang\\csharp-winforms\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-db\\mssql\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-fe\\react18-nscm\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-grid\\wijmo-flexgrid\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-be\\springboot35-mybatis\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-db\\oracle19c\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\dev-mode\\db-first\\tools\\Harness\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\rules"
+   ],
+   "before_count": 54,
+   "after_count": 54,
+   "after_by_layer": {
+    "NSCM": 54
+   },
+   "missing_after": [],
+   "extra_after": [],
+   "hash_mismatch": [],
+   "after_resolver_vs_disk_mismatch": 0,
+   "shadowed": [
+    {
+     "name": "ai_points.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "allowed_gaps.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "app_level_scope.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "checker_scan_ignore.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "col_alias.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "diff_rule_map.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "expected_source_rank.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "fe_gate_scan_ignore.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "forbidden.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "gen_candidate_ignore.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "improve_discover_ignore.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "map_button.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "map_control.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "map_event.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "norm_rules.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "open_text_rules.json",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "rule_applicability.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "spec_scan_ignore.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "tobe_catalog.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "toolhealth_rc.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_generators.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_areas.csv",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    }
+   ],
+   "bak": {
+    "before": 115,
+    "after": 115,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/prompts": {
+   "before_dirs": [
+    "C:\\Projects\\NSCM\\tools\\Harness\\prompts"
+   ],
+   "after_dirs": [
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-lang\\csharp-winforms\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-db\\mssql\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-fe\\react18-nscm\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-grid\\wijmo-flexgrid\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-be\\springboot35-mybatis\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-db\\oracle19c\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\dev-mode\\db-first\\tools\\Harness\\prompts",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\prompts"
+   ],
+   "before_count": 52,
+   "after_count": 52,
+   "after_by_layer": {
+    "NSCM": 52
+   },
+   "missing_after": [],
+   "extra_after": [],
+   "hash_mismatch": [],
+   "after_resolver_vs_disk_mismatch": 0,
+   "shadowed": [
+    {
+     "name": "port_pkg.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_asislive.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_chkspeed.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_discover.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_facts.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_fegate.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_formscen.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_gencand.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_genflow.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_lockfacts.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_spec.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    },
+    {
+     "name": "vmo_work_toolhealth.md",
+     "layers": [
+      "CORE",
+      "NSCM"
+     ],
+     "same_hash": true
+    }
+   ],
+   "bak": {
+    "before": 20,
+    "after": 20,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  ".claude/hooks": {
+   "before_dirs": [
+    "C:\\Projects\\NSCM\\.claude\\hooks"
+   ],
+   "after_dirs": [
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-lang\\csharp-winforms\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-db\\mssql\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-fe\\react18-nscm\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-grid\\wijmo-flexgrid\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-be\\springboot35-mybatis\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-db\\oracle19c\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\dev-mode\\db-first\\.claude\\hooks",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\.claude\\hooks"
+   ],
+   "before_count": 19,
+   "after_count": 19,
+   "after_by_layer": {
+    "NSCM": 19
+   },
+   "missing_after": [],
+   "extra_after": [],
+   "hash_mismatch": [],
+   "after_resolver_vs_disk_mismatch": 0,
+   "shadowed": [],
+   "bak": {
+    "before": 12,
+    "after": 12,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  ".claude/rules": {
+   "before_dirs": [
+    "C:\\Projects\\NSCM\\.claude\\rules"
+   ],
+   "after_dirs": [
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-lang\\csharp-winforms\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\asis-db\\mssql\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-fe\\react18-nscm\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-grid\\wijmo-flexgrid\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-be\\springboot35-mybatis\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\tobe-db\\oracle19c\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs\\dev-mode\\db-first\\.claude\\rules",
+    "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\.claude\\rules"
+   ],
+   "before_count": 4,
+   "after_count": 4,
+   "after_by_layer": {
+    "NSCM": 4
+   },
+   "missing_after": [],
+   "extra_after": [],
+   "hash_mismatch": [],
+   "after_resolver_vs_disk_mismatch": 0,
+   "shadowed": [],
+   "bak": {
+    "before": 2,
+    "after": 2,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  }
+ }
+}

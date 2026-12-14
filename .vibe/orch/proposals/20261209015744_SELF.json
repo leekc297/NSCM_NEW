@@ -3,7 +3,7 @@
   "at": "2026-12-09T01:57:44+09:00",
   "ms": 1796749064677,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scale_profiles.json 이력 감사 gen 이름과 gn_db.js 생성 이름 맞추기",
   "title": "scale_profiles.json 이력·감사 gen 이름과 g4_db.js 생성 이름 맞추기",
   "evidence": "scale_profiles.json audit.gen L tables = TB_AUDIT_LOG, TB_PRIVACY_ACCESS_LOG, S columns = REG_USER_ID, REG_DTTM, UPD_USER_ID, UPD_DTTM. g4_db.js 36~41줄 AUDIT_COLS = REG_ID, REG_DT, UPD_ID, UPD_DT, 123~131줄 SYS_AUDIT_LOG, SYS_PRIV_ACCESS_LOG, SYS_RETENTION_POLICY",
@@ -19,12 +19,143 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:14:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:15:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1414"
+    },
+    {
+      "at": "2026-12-13T14:15:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:18:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:18:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(7.7초) · 13.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 14:19:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261213141900_SELF, 20261213141903_SELF"
+    },
+    {
+      "at": "2026-12-13T14:19:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 2026-12-13 14:16:52 node VibeManager/test/t_gen_db.js: FAIL ⑫ 표 불일치 11건, FAIL ⑫ 칸 불일치 54건, PASS 100 FAIL 2(시험 추가 전에는 ALL PASS 100) → 반영 뒤 14:17:53: 'PASS ⑫ audit gen 표 목록 = g4_db 생성 표(S, M, L, E) 불일치 0건', 'PASS ⑫ audit gen 칸 목록 = g4_db 등록·수정, 서명, 이력 칸 불일치 0건', 'ALL PASS  PASS 102'. 관련 시험: t_gen · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_gen_db.js, tools/VibeManager/test/t_gen_profile.js, tools/packs/domain/mes/pack.json, tools/packs/domain/scm/pack.json",
+      "log": ".vibe\\logs\\2026-12-13T14-15-14_20261209015744SELF_claude_orch.log",
+      "sec": 206,
+      "costUsd": 1.2700892,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/generative/g4_db.js",
+        "tools/Harness/generative/profile.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_profile.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domainpack_v1.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230521_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797138883304,
+  "autoFp": "7378c1ebec",
+  "applyStartMs": 1797138911537,
+  "aiEndMs": 1797139120266,
+  "verifyJudge": {
+    "at": "2026-12-13T14:18:45+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(7.7초) · 13.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1414",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797139139814,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_gen_db.js 에 ⑫ 대조 시험 2건 추가(표 목록, 칸 목록 · 등급 S, M, L, E). node VibeManager/test/t_gen_db.js → ALL PASS 102"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "표 이름 불일치 11건(양쪽 방향, 등급 L, E 합계. TB_AUDIT_LOG, TB_PRIVACY_ACCESS_LOG, TB_RETENTION_POLICY, TB_ESIGN 관련) → 0건. 칸 이름 불일치 54건 → 0건. 안에 적힌 3표는 표 종류로 센 값이고 TB_ESIGN 이 1종 더 있었음"
+      }
+    ],
+    "changed_files": [
+      "tools/catalog/scale_profiles.json",
+      "tools/Harness/generative/g4_db.js",
+      "tools/VibeManager/test/t_gen_db.js"
+    ],
+    "verify_result": "반영 전 2026-12-13 14:16:52 node VibeManager/test/t_gen_db.js: FAIL ⑫ 표 불일치 11건, FAIL ⑫ 칸 불일치 54건, PASS 100 FAIL 2(시험 추가 전에는 ALL PASS 100) → 반영 뒤 14:17:53: 'PASS ⑫ audit gen 표 목록 = g4_db 생성 표(S, M, L, E) 불일치 0건', 'PASS ⑫ audit gen 칸 목록 = g4_db 등록·수정, 서명, 이력 칸 불일치 0건', 'ALL PASS  PASS 102'. 관련 시험: t_gen_profile ALL PASS 37, t_gen_scale_diff ALL PASS 25, t_gen_flow ALL PASS 73, t_wizard_model ALL PASS, g4_db --selftest ALL PASS 6, g4_auth --selftest ALL PASS 6, node --check g4_db.js 통과. t_wizard_panel.js 와 run_all.js 는 미실행(같은 묶음의 다른 안이 고치는 중, 전체 시험은 VMO 게이트 몫)",
+    "note": "생성기 이름을 기준으로 정함(g3_model.js, g5_api.js, g6_spec.js, scale_compare.py 가 같은 이름 사용). 프로필의 TB_ESIGN 표와 ESIGN_ID 칸은 생성기가 SYS_AUDIT_LOG 서명 칸 3개로 만들어 SIGN_ID, SIGN_DT, SIGN_HASH 로 바꿈. g4_db.js 는 머리 주석 1줄만 추가함. t_gen_db.js 는 targets 에 없지만 verify 가 시험 추가를 지시해 고침. 대조 시험은 성능 등급을 S 로 고정함(SYS_RETENTION_POLICY 가 성능 L 이상에서도 생성됨).",
+    "followups": [
+      {
+        "title": "scale_profiles.json 조직 키, 번호, 다국어·통화 gen 이름과 g4_db.js 생성 이름 맞추기",
+        "evidence": "2026-12-13 측정(G4.build 공통 표와 gen 표 목록 대조). codeNumbering M: 프로필 TB_CODE_GRP, TB_CODE / 생성 SYS_CODE_GRP, SYS_CODE. codeNumbering L: 프로필 TB_NUM_RULE, TB_NUM_SEQ / 생성 SYS_NUM_RULE. localeCurrency E: 프로필 TB_CURRENCY, TB_EXCH_RATE / 생성 SYS_CURRENCY, SYS_EXCH_RATE. orgKey keyColumns: 프로필 COMP_CD / 생성 COMPANY_CD(g4_db.js ORG_COLS)",
+        "targets": [
+          "tools/catalog/scale_profiles.json",
+          "tools/VibeManager/test/t_gen_db.js"
+        ],
+        "before_after": "전: 세 항목의 표, 칸 이름이 생성기와 다름. 후: 이름만 다른 표와 칸(SYS_CODE_GRP, SYS_CODE, SYS_NUM_RULE, SYS_CURRENCY, SYS_EXCH_RATE, COMPANY_CD)을 생성기 이름으로 맞춤",
+        "verify": "t_gen_db.js 에 이름만 다른 표 5개와 orgKey keyColumns 대조 추가. 지금 값 = 표 5개와 COMP_CD 불일치, 기대 0",
+        "rollback": "두 파일 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "프로필에 있고 g4_db.js 가 만들지 않는 조직, 번호, 다국어 표 생성",
+        "evidence": "2026-12-13 측정. 생성기에 대응 표가 없는 프로필 표: orgKey TB_COMPANY, TB_PLANT, TB_COMP_PLANT_MAP, TB_TENANT, TB_GROUP / codeNumbering S TB_CODE, L TB_NUM_SEQ / localeCurrency TB_MSG, TB_CODE_LANG, TB_MENU_LANG, TB_TIMEZONE",
+        "targets": [
+          "tools/Harness/generative/g4_db.js",
+          "tools/VibeManager/test/t_gen_db.js"
+        ],
+        "before_after": "전: 프로필 표 11개가 생성 DDL 에 없음. 후: 등급별 gen 목록대로 생성",
+        "verify": "등급 S, M, L, E 마다 gen 표 목록 = 생성 표 대조. 지금 값 = 생성되지 않는 표 11개, 기대 0",
+        "rollback": "두 파일 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209015744_SELF",
+  "earlyClosed": "2026-12-13T14:18:59+09:00"
 }

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T15:18:58+09:00",
+  "end": "2026-12-10T15:26:02+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "BATCH JOB 의 현재 목록내 건수가 256건 입니다. 작업 중 단독 작업이 너무 많은데, 병렬로 더 많이 수행하면 빨리 수행될 것 같은데, 한건씩 하다보니 시간이 너무 많이 소요 됩니다. 부하가 허용하면 더 많이 동시수행 하고 싶은데, 문제가 없는 범위내에서 동시수행을 좀 더 활발하게 할 수 있도록 보완해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T15-18-58_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

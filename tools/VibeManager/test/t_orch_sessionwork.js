@@ -82,6 +82,16 @@ const V = 'S16|W|W|VERIFY';
   W(swF, { at: AT, days: 7, sessions_human: 1, clusters: [cl('W|VERIFY', 20, '2026-11-28 21:56:00')], areas: [] }); W(metaF, { seen: { [V]: { rows: 140, at: AT } }, lastMs: 0 });
   await sw.diagWork(o6); chk('⑥ 세션 작업: remaining 이면 앞 seen 유지', R(metaF).seen[V].at === AT && R(metaF).left[V] === 1);
   const mw = R(metaF); mw.lastMs = 0; W(metaF, mw); r = await sw.diagWork(o6); chk('⑥ 세션 작업: 다음 진단에 다시 오름', r.ok === true && R(metaF).left[V] === 2);
+  // ⑧ VMO 20261201062850_SELF: 결과 JSON 이 없으면(lastJsonBlock null) 입력 묶음 전부 남김(LEFT_MAX 번까지), 상한 뒤 seen
+  const o8 = { agent: { withLock: (k, fn) => fn(), runClaude: async () => { calls++; return { text: '', code: 1 }; }, lastJsonBlock: () => null }, imp: { add: () => ({}) } };
+  const next8 = async () => { const m8 = R(mF); m8.lastMs = 0; W(mF, m8); return sw.diagArea(a, o8); };
+  W(path.join(sd, 'work_LOCKFACTS.json'), { at: AT, clusters: many.slice(0, 2) }); W(mF, { seen: {}, lastMs: 0 }); calls = 0;
+  r = await sw.diagArea(a, o8); const K0 = 'S16|A|LOCKFACTS|L2|k00', K1 = 'S16|A|LOCKFACTS|L2|k01';
+  chk('⑧ 결과 JSON 없음 = seen 0개, 입력 2묶음 남김', r.ok === false && Object.keys(R(mF).seen).length === 0 && R(mF).remaining.join() === `${K0},${K1}` && R(mF).left[K0] === 1 && /결과 JSON 없음\(exit 1\)/.test(R(mF).lastResult), JSON.stringify(R(mF)));
+  await next8(); chk('⑧ 다음 진단 입력에 2묶음 다시 오름', calls === 2 && R(inF).items.map(x => x.key).join() === 'L2|k00,L2|k01');
+  await next8(); await next8();
+  chk('⑧ 3번 남긴 뒤 4번째 실패에서 seen 에 기록', calls === 4 && R(mF).seen[K0] && R(mF).seen[K1] && !R(mF).left[K0] && R(mF).remaining.length === 0, JSON.stringify(R(mF)));
+  r = await next8(); chk('⑧ 상한 뒤 건수 그대로 = 진단 안 함', r.why === '새 항목 없음' && calls === 4);
   // ⑦ 개선안 20261205162004_SELF(플랜 3.8.3): kinds 열로 프로젝트 종류별 영역 거르기. 빈칸 = 모든 종류, 맥락 kind 없음 = conversion
   W(path.join(root, 'tools', 'Harness', 'rules', 'vmo_work_areas.csv'), 'area,name,path_regex,status,detector,scan_cmd,hint,note,since,kinds\nLOCKFACTS,잠금,x,covered,x.py,x.py,,,,conversion\nVM,vm,x,covered,,,,,,\nSPECGAP,불일치,x,uncovered,,,,,,greenfield\nBOTH,둘,x,uncovered,,,,,,conversion greenfield\n');
   const ids = kind => { sw.init({ paths: () => ({ root, vibeDir: path.join(root, '.vibe'), project: kind ? { kind } : undefined }) }); return sw.areas().map(x => x.area).join(); };

@@ -45,5 +45,21 @@ chk('② 마지막 GATE 판정 뒤 반영 0건이면 올리지 않음', B.rejudg
 const src = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8'); const ui = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
 chk('tickOnce 가 rejudgeCheck 를 부름, 기록에 요청 gate·title 남김', /rejudgeCheck\(st, x\); \} catch/.test(src) && /title: st\.req\.title \|\| '', gate: st\.req\.gate \|\| ''/.test(src));
 chk('화면 = bjStuck(P4 GATE 미통과, 보완 진행 수)', /function bjStuck\(k\)/.test(ui) && /'<span>'\+bjStuck\(j\.stuck\)/.test(ui) && /GATE 미통과/.test(ui));
-try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+// ③ 개선안 20261204092412_SELF(R394): 12시간 동안 끝난 항목이 없어도 진행 단계(stepOf)가 있는 항목이 있으면 마무리하지 않음. 마무리 기록에 남은 항목의 단계를 적음
+(async () => {
+  const r2 = fs.mkdtempSync(path.join(os.tmpdir(), 'bstuck2-')); const v2 = path.join(r2, '.vibe'); const o2 = path.join(v2, 'orch'); const sf = path.join(o2, 'batch.json');
+  fs.mkdirSync(path.join(o2, 'batches'), { recursive: true }); fs.mkdirSync(path.join(r2, 'tools', 'Harness'), { recursive: true }); fs.writeFileSync(path.join(r2, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { batchMode: true } })); B.init({ paths: () => ({ root: r2, vibeDir: v2 }) });
+  const run = async (o, s) => {
+    const now = Date.now(); const db = new Map([{ id: 'A', status: 'applied', targets: ['x/a.js'] }, Object.assign({ id: 'B', status: 'pending', targets: ['x/b.js'] }, o)].map(p => [p.id, p]));
+    fs.writeFileSync(sf, JSON.stringify(Object.assign({ id: 'BS', topic: '보완', phase: 'run', at: 'x', ms: now, ids: ['A', 'B'], order: ['A', 'B'], deferred: [], endedN: 1, lastEndMs: now - 13 * 3600000 }, s)));
+    const r = await B.tick({ list: () => [...db.values()], get: id => db.get(id), save: p => db.set(p.id, p), eligible: () => true, now, say() { }, chainNext: false }); return { phase: r && r.phase, open: fs.existsSync(sf) };
+  };
+  const hist = () => JSON.parse(fs.readFileSync(path.join(o2, 'batch_history.jsonl'), 'utf8').trim().split('\n').pop()); const md = () => fs.readFileSync(path.join(o2, 'batches', 'BS.md'), 'utf8');
+  const wait = { runStage: { at: 'x' }, runItem: { state: 'wait', waitMs: Date.now(), waitFile: 'Doc/end.txt' } }; let r;
+  for (const [n, o] of [['AI 가 고치는 중', { status: 'applying', applyStartMs: 1 }], ['AI 끝, 게이트 대기', { status: 'applying', applyStartMs: 1, aiEndMs: 2 }], ['반영 전 점검(approved)', { status: 'approved' }], ['반영 전 점검(pending)', { autoTried: true }], ['실행 결과 대기', wait]]) { r = await run(o); chk(`③ 13시간 끝난 항목 없음 + ${n} = 마무리 안 함`, r.phase === 'run' && r.open, r); }
+  r = await run({}); chk('③ 진행 단계 없는 대기 항목만 남음 = 마무리, 기록에 단계(대기), left 는 id 목록', r.phase === 'closed' && !r.open && hist().left.join() === 'B' && hist().leftSteps.B === '대기' && /끝나지 않음 B\[대기\]/.test(md()), [r, hist()]);
+  r = await run({ status: 'approved' }, { closeAsked: 'x' }); chk('③ 사용자 중단 + 반영 전 점검 = 끝날 때까지 마무리 안 함', r.phase === 'run' && r.open, r);
+  r = await run(wait, { closeAsked: 'x' }); chk('③ 사용자 중단 + 실행 결과 대기 = 마무리(중단 뒤에는 실행 단계를 다시 부르지 않음), 기록에 단계', r.phase === 'closed' && !r.open && hist().leftSteps.B === '실행 결과 대기', [r, hist()]);
+  for (const d of [root, r2]) try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* 없음 */ }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+})().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

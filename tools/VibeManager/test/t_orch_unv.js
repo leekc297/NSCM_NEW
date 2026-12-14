@@ -13,6 +13,19 @@ s.apply(Object.assign({ type: 'chain.unv', ms: m + 2, round: 2, go: false, total
 c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('다음 회차 = 최신 값으로 바뀜', c.unv.total === 22 && c.unv.round === 2 && c.unv.go === false);
 const html = require(path.join(dir, 'orchestra')).html({ root: 'C:/x', vibeDir: 'C:/x/.vibe', extDir: dir, language: 'ko' }, { tab: '' });
 chk('VMO 실행 카드에 건수 칩 함수', /function aUnv\(u\)/.test(html) && /aUnv\(c\.unv\)/.test(html) && html.includes("'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건'"));
+// 개선안 20261201112957_SELF(규칙 R325): 칩에 결정, 집계 건수 · 늘어난 사유는 title · 값 없는 옛 사건은 종전 문구
+{ const fa = html.match(/function aUnvAdd\(a\)\{[\s\S]*?\n(?=function aUnv\(u\))/), fb = html.match(/function aUnv\(u\)\{[\s\S]*?<\/span>'; \}/);
+  chk('aUnvAdd, aUnv 함수 추출', !!(fa && fb));
+  if (fa && fb) { const mk = ko => new Function('KO', 'esc', fa[0] + fb[0] + '; return aUnv;')(ko, x => String(x)); const f = mk(true), fe = mk(false);
+    const old = f({ round: 1, go: true, total: 30, actionable: 13, human: 0, at: 'T' });
+    chk('옛 사건 = 종전 문구, 결정, 집계 없음', old.includes('>미검증 30건 · 처리 대상 13건</span>') && !old.includes('결정'), old);
+    const nw = f({ round: 2, go: true, total: 103, actionable: 13, human: 0, decide: 7, aggregate: 40, at: 'T', added: { prev: 41, delta: 62, byReason: { '새 규칙': 50, '재측정': 12 } } });
+    chk('새 사건 = 결정 7, 집계 40, 늘어남 +62 칩', nw.includes('미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건 · 늘어남 +62</span>'), nw);
+    chk('늘어난 사유 = title', /title="[^"]*앞 회차 41건 → 103건, 62건 늘어남 \(사유 새 규칙 50, 재측정 12\)"/.test(nw), nw);
+    const dn = f({ round: 3, go: false, total: 20, actionable: 0, human: 0, decide: 2, aggregate: 18, at: 'T', added: { prev: 22, delta: 0 } });
+    chk('줄었으면 늘어남 없음', dn.includes('결정 2건 · 집계 18건</span>') && !dn.includes('늘어남'), dn);
+    const en = fe({ round: 1, go: true, total: 5, actionable: 1, human: 0, decide: 3, aggregate: 1, at: 'T' });
+    chk('영문 = decide, aggregate', en.includes('unverified 5 · actionable 1 · decide 3 · aggregate 1</span>'), en); } }
 const wb = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('workbench 가 이번 측정 분류 결과(fresh)만 사건으로', /if \(fresh && jo && jo\.after[^\n]*evt\(p, 'chain\.unv'/.test(wb));
 // 개선안 20261201065648_REVIEW_3: 사건 at 은 기록 시각, 측정 시각은 unvAt

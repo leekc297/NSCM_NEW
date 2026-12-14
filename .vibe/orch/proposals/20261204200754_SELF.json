@@ -18,10 +18,50 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T12:12:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T12:12:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1212"
+    },
+    {
+      "at": "2026-12-13T12:12:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T12:14:24+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 반영하지 않음. targets 의 '마법사 웹뷰 파일(미확인)' = tools/VibeManager/vm-wizard-panel.js 로 확인함. 이 파일은 동시 반영 안 '마법사 모듈의 packs, catalog, 저장소 위치가 설치 폴더 기준 상대 위치'(20261204215108_SELF)의 대상이라 이번 요청에서 읽기, 수정 금지임. 그 안의 기록은 applied 이나 금지 해제 안내가 없어 파일과 백업 사본을 열지 않음. 파일 이름 검색에서 scanAsis 문자열이 나와 이미 연결됐을 가능성이 있으나 표시 내 · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T12-12-48_20261204200754SELF_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.5900368,
+      "files": []
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194533_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797131541493,
+  "autoFp": "03114d83a3",
+  "applyStartMs": 1797131564994,
+  "aiEndMs": 1797131653800,
+  "verifyJudge": {
+    "at": "2026-12-13T12:14:24+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "noWave": true
 }

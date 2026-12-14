@@ -29,6 +29,18 @@ sc.run(['S1'], '시험').then(r => {
     chk('info.undef 에 건수와 ms', /^\d+건 · \d+ms$/.test(String(c.info.undef)), String(c.info.undef));
     chk('결과는 임시 .vibe 에만 씀', fs.existsSync(path.join(tmp, '.vibe', 'orch', 'selfcheck', 'result.json')));
   }
+  if (!hasEslint) return null;
+  // 개선안 20261209044359_INC: 설정이 꺼져 있어도 반영 게이트 회차는 정의 안 된 이름 검사를 돌림(주석에 묻힌 const 선언)
+  const vg = path.join(tmp, 'vmg'); mk(path.join(vg, 'e.js'), ["function h(m) { go(m); // 메모 const cwd = m.cwd || '';", '  return cwd; }', 'function go(x) { return x; }', 'module.exports = { h };'].join(NL));
+  sc.init({ paths: () => ({ root: realRoot, vibeDir: path.join(tmp, '.vibe2') }), vmDir: vg, timer: false, incidents: false, undefCheck: false, docStyle: false, engineGate: false });
+  return sc.run(['S1'], '정기').then(r0 => {
+    chk('설정 꺼짐 + 정기 회차 = 정의 안 된 이름 검사 안 함', !r0.checks.S1.items.some(i => /^S1\|undef\|/.test(i.key)) && /꺼짐/.test(String(r0.checks.S1.info.undef)), String(r0.checks.S1.info.undef));
+    return sc.gate({ propId: 't_s1_undef' });
+  }).then(g => {
+    chk("설정 꺼짐 + 반영 게이트 = 주석에 묻힌 const 의 'cwd' 가 S1 실패", g.bad.includes('S1') && g.detailKeys.includes('S1|undef|e.js|cwd'), JSON.stringify(g.detailKeys));
+    chk('게이트 검사 목록 S1 문구에 정의 안 된 이름 검사', /정의 안 된 이름/.test(sc.gateSpec([])[0].what));
+  });
+}).then(() => {
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 }).catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

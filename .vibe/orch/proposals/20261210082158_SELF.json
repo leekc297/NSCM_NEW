@@ -1,0 +1,200 @@
+{
+  "id": "20261210082158_SELF",
+  "at": "2026-12-10T08:21:58+09:00",
+  "ms": 1796858518053,
+  "source": "self",
+  "status": "pending",
+  "sig": "session_work_scan.py n nkb 파이썬 패치 스크립트 n건이 단계 상한 n에 닿아 쓰기 경로를 풀지 못함",
+  "title": "session_work_scan.py: 1~17KB 파이썬 패치 스크립트 4건이 단계 상한 20000에 닿아 쓰기 경로를 풀지 못함",
+  "evidence": "29b1c17f 12-02T10:31:49(1272자) steps 20010, 3d49747b 12-05T04:11:42 steps 20012, e595efc4 12-09T03:11:31 steps 20030, f8adc43c 12-02T15:57:14 steps 20023. 이번 안 반영 뒤 이 4건은 풀지 못한 쓰기 1로만 셈",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: 상한에 닿으면 뒤의 open 쓰기 경로를 풀지 못함. 후: 단계를 많이 쓰는 꼴(큰 목록 반복, 쓰기와 관계없는 반복)을 찾아 줄이거나 건너뛰어 경로를 풂",
+  "verify": "python %TEMP%/swsrepro/diag.py tools/Harness/verify <before.json> 로 4건의 steps, files 를 잼. 지금 4건 steps 20010~20030, files 0. 기대값 반영 전 미측정",
+  "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:56:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:56:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1856"
+    },
+    {
+      "at": "2026-12-12T18:56:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T19:01:25+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/session_work_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-12T19:11:27+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 27.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-12T19:11:28+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-12T19:11:28+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212190928_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 1개) · 6건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-56-50_20261210082158SELF_claude_orch.log",
+      "sec": 268,
+      "costUsd": 1.2658268000000001,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/asisfacts/screens/SSP0200/lock_rules.csv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:58:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T20:02:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8249, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/rules/toolhealth_t6_ok.csv, tools/Harness/verify/test_unverified_gate.py, tools/Harness/verify/toolhealth_scan.py), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self1958"
+    },
+    {
+      "at": "2026-12-12T20:02:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T20:02:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-12T10:11:28.207Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-12T20:02:47+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/session_work_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-12T20:09:20+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 26.7초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-12T20:09:20+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-12T20:09:20+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212200716_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 1개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-56-50_20261210082158SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/session_work_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-12T20:45:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T20:46:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8280, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 20:39:56), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self2045"
+    },
+    {
+      "at": "2026-12-12T20:46:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T20:46:45+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-12T11:09:20.576Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-12T20:46:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/session_work_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-12T20:57:03+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 24.9초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-12T20:57:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-12T20:57:03+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212205526_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-56-50_20261210082158SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/session_work_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-12 20:57:06",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 38분 44초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203080606_SELF",
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(반영 시도 38분 44초, 따로 보완)",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797075910361,
+  "autoFp": "887005f19c",
+  "applyStartMs": 1797076004125,
+  "aiEndMs": 1797076006675,
+  "verifyJudge": {
+    "at": "2026-12-12T20:46:50+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "noWave": true,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-12 20:57:06",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 2324
+  },
+  "autoWaitMs": 1802260626347
+}

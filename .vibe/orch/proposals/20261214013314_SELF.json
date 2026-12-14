@@ -1,0 +1,37 @@
+{
+  "id": "20261214013314_SELF",
+  "at": "2026-12-14T01:33:14+09:00",
+  "ms": 1797179594449,
+  "source": "self",
+  "status": "pending",
+  "sig": "옮긴 대화에 부가 기록만 늘어도 긴 대화 알림에 다시 오름 orch longsess.js scan 이 기록 크기만 비교",
+  "title": "옮긴 대화에 부가 기록만 늘어도 긴 대화 알림에 다시 오름(orch-longsess.js scan 이 기록 크기만 비교)",
+  "evidence": "tools/VibeManager/orch-longsess.js scan 의 'if (mv[f] && Number(mv[f].size) === st.size) continue;' 는 크기가 같을 때만 알림에서 뺌. 세션 0af975be-1a48-4038-8fc6-fd8238bd28a7 은 옮김 기록 318051444 바이트 뒤 318055570 바이트로 늘었고 늘어난 8줄은 last-prompt, data-flow-records, bridge-session, cost-state, tools-used, derived-from, api-request-route, denial-counts 로 user, assistant 줄이 없음",
+  "targets": [
+    "tools/VibeManager/orch-longsess.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "크기가 다르면 알림 대상으로 봄 → 크기가 다르면 옮김 크기 뒤 줄을 읽어 user, assistant 대화 줄이 있을 때만 알림 대상으로 봄. 대화 줄이 없으면 계속 뺌",
+  "verify": "node tools/VibeManager/test/t_longsess.js tools/VibeManager → ALL PASS. 옮긴 뒤 last-prompt 줄만 더한 맥락 450,000 표본의 scan 결과가 0건, 사람 글과 응답을 더한 표본은 1건. 반영 전 미측정",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261212032012_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

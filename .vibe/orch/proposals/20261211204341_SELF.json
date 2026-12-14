@@ -1,0 +1,159 @@
+{
+  "id": "20261211204341_SELF",
+  "at": "2026-12-11T20:43:41+09:00",
+  "ms": 1796989421660,
+  "source": "self",
+  "status": "applied",
+  "sig": "배치 프로시저 속도 측정 생성기 tools/gen/batch_perf_bench.py 추가와 batchjob 속도개선 매뉴얼 sn 연결",
+  "title": "배치 프로시저 속도 측정 생성기 tools/Gen/batch_perf_bench.py 추가와 BATCHJOB 속도개선 매뉴얼 S3 연결",
+  "evidence": "입력 key G1|BATCH+JOB+속도+개선(runs 1, sec_avg 2522, Bash 85, 즉석 python 48회). 로그 .vibe/logs/2026-12-10T10-16-59_claude_wb2.log 에서 AI 가 cat > 로 스크립트 22개를 새로 씀(57행 00_fetch ~ 806행 22_fgc_version). 되풀이 구간은 로그 시각으로 셈: 57~131행 00_fetch, 01_info, 02_hist, 03_plan 01:17:59~01:21:37 218초, 174~253행 04_build_copies ~ 07_measure_full 01:22:34~01:29:09 395초, 396~501행 14_run_ash, 15_measure_fg 01:35:04~01:39:38 274초. 합 887초로 2522초의 35%(사본 자를 위치 판단 174~184행 35초를 빼면 852초, 34%). 같은 틀이 앞 작업에도 있음: _artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/00_fetch.py, 01_s1_info.py, 02_measure.py:1-50(인자 9개 P_PLAN_CYCLE~P_ENGINE_PLAN_ID, MODULE 표시, V$MYSTAT 차이, 결과 표 해시, ROLLBACK), SCP_PSIPROD_FGCUTOFF_PERF_20261210/00_fetch.py:8-23(ALL_SOURCE, LAST_DDL_TIME, ORA_HASH, ALL_ARGUMENTS, SCM_SYS_LOG_BATCH 60행, ALL_DEPENDENCIES), 07_measure_full.py:12-43(V$SQL PROGRAM_ID 차이 상위 15문장, 최종 적재 집계 해시, rollback), 23_sqlplus_test.py:34-44(사내 원문 ASIS/TOBE 판정). Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md:91 도구 줄이 03_measure.py <라벨> 처럼 작업마다 새로 쓰는 스크립트를 가리킴. 같은 일을 하는 도구 없음: tools/Analysis/perf_check/perf_check.py 는 클라우드 점검 쿼리 글만 만들고(S['U6'], S['U7'] 등) 실행 측정은 없음. tools/CloudPkg/patchgen.py 는 클라우드 패치 생성. 대기 안 20261209232854_SELF(tools/Gen/pkg_perf_bench.py)는 화면 PKG callproc 와 SCM_COM_SQL_LOG 조건만 다루고 배치 프로시저 인자, 결과 표 해시, PROGRAM_ID 문장 집계는 없음(일부만 같아 dupOf 아님). tools/Gen 폴더 없음, vmo_generators.csv 1행(UD.lookup)뿐, gen_candidate_ignore.csv 해당 없음. AI 에 남길 일 = 병목 문장 고르기, 사본 자를 위치, 변형 문장 작성, 사내 적용, 클라우드 패키지 문장.",
+  "targets": [
+    "tools/Gen/batch_perf_bench.py",
+    "Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md",
+    "tools/Harness/rules/vmo_generators.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 배치 속도 개선마다 AI 가 _artifacts/_diagnostics/<대상>_PERF_<일자>/ 에 원문 받기, 실행 이력, 측정, 대조 스크립트를 새로 쓰고 고쳐 가며 실행함(12-10 작업 22개, 되풀이 구간 887초). 후: tools/Gen/batch_perf_bench.py 하위 명령 4개로 대신함. fetch <PROC>... --dir <작업폴더> = ALL_SOURCE 원문을 줄바꿈 그대로 <PROC>.ASIS.sql 로 저장하고 LAST_DDL_TIME, STATUS, 줄 수, SUM(ORA_HASH), ALL_ARGUMENTS, 부르는 객체(ALL_DEPENDENCIES)를 fetch.json 에 기록. hist <PROC> = SCM_SYS_LOG_BATCH 최근 60행과 DBA_HIST_ACTIVE_SESS_HISTORY 14일 MODULE별 SQL_ID 상위를 hist.json 에 기록. run <PROC> --args args.json --result-sql result.sql --label <라벨> [--ds0] [--timeout 600] = MODULE, CLIENT_IDENTIFIER 표시, V$MYSTAT(logical reads, temp writes) 전후 차이, V$SQL PROGRAM_ID 전후 차이 상위 15문장(초, SQL_ID, PLAN_HASH, 줄, gets, rows), result.sql 결과의 행 수, ORA_HASH 합, 수량 합을 run_<라벨>.json 에 남기고 ROLLBACK. diff <전 json> <후 json> = 행 수, 해시, 수량 합 일치 여부와 초 전후 표 출력. DDL, 컴파일, COMMIT, 메일, git 원격 작업은 넣지 않음. 접속은 perf_check.connect() 를 그대로 씀. 대상 프로시저가 없거나 args.json 키가 ALL_ARGUMENTS 와 맞지 않거나 result.sql 이 SELECT 가 아니면 이유를 출력하고 종료 코드 2. --selftest 는 DB 없이 인자 대조, 해시, diff 표를 시험. 연결: 매뉴얼 S0, S1, S3 도구 줄에 'python -u tools/Gen/batch_perf_bench.py fetch, hist, run, diff 를 먼저 쓰고 종료 코드 1 이상이면 종전처럼 스크립트를 써서 진행' 한 줄씩 추가. 등록: vmo_generators.csv 에 key 묶음 key 그대로, name 배치 속도 측정, generator tools/Gen/batch_perf_bench.py, steps 빈칸(요청 작업), applied_at = 반영 때 date 실행값, baseline_sec 2522, baseline_n 1, status = 대조 일치면 active, 대조를 못 하면 trial.",
+  "verify": "1) python tools/Gen/batch_perf_bench.py --selftest = 반영 전 파일 없음, 반영 뒤 ALL PASS. 2) 결과 대조: _artifacts/_diagnostics/SCP_PSIPROD_FGCUTOFF_PERF_20261210 에서 python -u 07_measure_full.py CMP_OLD <사본 프로시저> 와 python -u tools/Gen/batch_perf_bench.py run <같은 프로시저> --args <07_measure_full.py:8 의 A 9개> --result-sql <07_measure_full.py:35-41 SELECT> --label CMP_NEW 를 이어서 실행하고 final rows, hash, qtysum 3값 비교. 기대 3/3 일치, 다르면 반영하지 않음. 사본 프로시저가 지워졌으면 본 프로시저 PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 로 같은 방식 대조, 둘 다 못 하면 대조 미실행으로 trial 등록. 3) 소요: 같은 입력의 생성기 실행 초를 baseline_sec 2522 와 함께 기록(반영 전 미측정). 4) python tools/Harness/verify/gen_candidate_scan.py --selftest ALL PASS, python tools/Harness/verify/engine_selfcheck.py PASS. 5) vmo_generators.csv 행 수 반영 전 1 → 반영 뒤 2(대기 안 20261209232854_SELF 가 먼저 반영되면 2 → 3).",
+  "rollback": "tools/Gen/batch_perf_bench.py 삭제, 매뉴얼에 더한 줄 3개 삭제, vmo_generators.csv 의 해당 key 행 status 를 off 로 바꿈. 이후 배치 속도 개선은 종전처럼 AI 가 측정 스크립트를 씀.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T08:37:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T08:39:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 08:29:03), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0837"
+    },
+    {
+      "at": "2026-12-12T08:39:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T08:43:33+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/rules/vmo_generators.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-12T08:46:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T08:46:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 2) 결과 대조: _artifacts/_diagnostics/SCP_PSIPROD_FGCUTOFF_PERF_20261210 에서 python -u 07_measure_full.py CMP_OLD <사본 프로시저> 와 (대조 미실행. 사본 프로시저 7개(_U1210F 등)가 24_cleanup.log 에서 지워짐('remain) / v3 3) 소요: 같은 입력의 생성기 실행 초를 baseline_sec 2522 와 함께 기록(반영 전 미측정). (run 소요는 같은 입력을 돌릴 사본 프로시저가 없어 미측정. 측정한 것: fetch 2개 2초(08:42:)"
+    },
+    {
+      "at": "2026-12-12T08:46:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 2건. v1 반영 전 파일 없음 → 반영 뒤 --selftest ALL PASS(19건, 08:42:04). v5 행 수 2 → 3. v4 gen_candidate_scan --selftest ALL PASS(21건, 08:42:56). 추가 확인: fetch PR_SCP_ANL_PSI_PRODUCTION, PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF → 874줄, 257줄, fetch.json 저장, FG_CUTOFF ASIS 가 12-10 TOBE.sql 과 cmp 일치. hist → log=60 ash=30. run · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-12T08-39-07_20261211204341SELF_claude_orch.log",
+      "sec": 262,
+      "costUsd": 1.7630160000000004,
+      "files": [
+        "Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/vmo_generators.csv",
+        "tools/Gen/batch_perf_bench.py"
+      ]
+    }
+  ],
+  "newFiles": [
+    "tools/Gen/batch_perf_bench.py"
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G1|BATCH+JOB+속도+개선+대상+PR_SCP_ANL_PSI_PRODUCTION+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF+매뉴얼",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797032264784,
+  "autoFp": "550ae12e64",
+  "applyStartMs": 1797032346494,
+  "aiEndMs": 1797032609478,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "2) 결과 대조: _artifacts/_diagnostics/SCP_PSIPROD_FGCUTOFF_PERF_20261210 에서 python -u 07_measure_full.py CMP_OLD <사본 프로시저> 와 python -u tools/Gen/batch_perf_bench.py run <같은 프로시저> --args <07_measure_full.py:8 의 A 9개> --result-sql <07_measure_full.py:35-41 SELECT> --label CMP_NEW 를 이어서 실행하고 final rows, hash, qtysum 3값 비교. 기대 3/3 일치, 다르면 반영하지 않음. 사본 프로시저가 지워졌으면 본 프로시저 PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 로",
+      "why": "대조 미실행. 사본 프로시저 7개(_U1210F 등)가 24_cleanup.log 에서 지워짐('remaining copies 0', ALL_OBJECTS 조회로 확인). 본 프로시저 PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 는 인자 1개(P_DIVISION_ID)라 07_measure_full.py(인자 9개)를 돌릴 수 없고 215",
+      "status": "open",
+      "at": "2026-12-12T08:43:33+09:00"
+    },
+    {
+      "n": 3,
+      "text": "3) 소요: 같은 입력의 생성기 실행 초를 baseline_sec 2522 와 함께 기록(반영 전 미측정).",
+      "why": "run 소요는 같은 입력을 돌릴 사본 프로시저가 없어 미측정. 측정한 것: fetch 2개 2초(08:42:11~08:42:13), hist 1초(08:42:19~08:42:20). baseline_sec 2522 를 vmo_generators.csv 에 기록",
+      "status": "open",
+      "at": "2026-12-12T08:43:33+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T08:43:33+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261212_self0837",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797032764245,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전: ls tools/Gen/batch_perf_bench.py → No such file or directory(08:39). 반영 뒤: python tools/Gen/batch_perf_bench.py --selftest(08:42:04) → PASS 19건, 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "대조 미실행. 사본 프로시저 7개(_U1210F 등)가 24_cleanup.log 에서 지워짐('remaining copies 0', ALL_OBJECTS 조회로 확인). 본 프로시저 PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 는 인자 1개(P_DIVISION_ID)라 07_measure_full.py(인자 9개)를 돌릴 수 없고 215행에서 COMMIT 함. PR_SCP_ANL_PSI_PRODUCTION 은 849행에서 COMMIT 하고 오늘 08:31 DDL 로 인자가 11개(P_USER_ID 추가)가 됨. 오늘 08:34:13 START 로그가 있어 다른 작업이 쓰는 중. 사내 결과 테이블이 바뀌므로 실행하지 않음. 지시대로 status trial 로 등록"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "run 소요는 같은 입력을 돌릴 사본 프로시저가 없어 미측정. 측정한 것: fetch 2개 2초(08:42:11~08:42:13), hist 1초(08:42:19~08:42:20). baseline_sec 2522 를 vmo_generators.csv 에 기록"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/gen_candidate_scan.py --selftest(08:42:56) → PASS 21건, 'ALL PASS'. engine_selfcheck.py 전체는 묶음 지시에 따라 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "반영 전 2행(UD.lookup, 먼저 반영된 20261209232854_SELF pkg_perf_bench) → 반영 뒤 csv.DictReader 기준 3행. 기대값 '2 → 3' 과 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Gen/batch_perf_bench.py",
+      "Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md",
+      "tools/Harness/rules/vmo_generators.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "v1 반영 전 파일 없음 → 반영 뒤 --selftest ALL PASS(19건, 08:42:04). v5 행 수 2 → 3. v4 gen_candidate_scan --selftest ALL PASS(21건, 08:42:56). 추가 확인: fetch PR_SCP_ANL_PSI_PRODUCTION, PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF → 874줄, 257줄, fetch.json 저장, FG_CUTOFF ASIS 가 12-10 TOBE.sql 과 cmp 일치. hist → log=60 ash=30. run 에 없는 인자 P_X 를 넣으면 '입력 오류: ALL_ARGUMENTS 에 없는 인자' 종료 2, 없는 프로시저도 종료 2, diff 파일 없으면 종료 2(subprocess 로 rc 확인). v2 대조는 사본이 없어 미실행.",
+    "note": "생성기 status = trial(대조 미실행). 사본 7개 삭제는 12-10 작업 정리 단계에서 한 일이고 본 프로시저 2개는 COMMIT 이 있어 측정으로 돌리지 않음. gen_candidate_scan.py:172 는 status active 행만 효과를 세므로 trial 인 동안 G5 효과 측정에서 빠짐. active 로 바꾸려면 COMMIT 을 뺀 시험 사본을 다시 만들고 07_measure_full.py CMP_OLD 와 batch_perf_bench.py run --agg ... --label CMP_NEW 를 이어 돌린 뒤 diff 3/3 일치를 확인함. 매뉴얼 S1 에는 도구 줄이 없어 새로 만듦. 이 안이 고치지 않는 파일 tools/Gen/pkg_perf_bench.py 는 읽지도 고치지도 않음. 시험 출력은 %TEMP%/bpb_check 에 있음."
+  },
+  "snap": "prop_20261211204341_SELF"
+}

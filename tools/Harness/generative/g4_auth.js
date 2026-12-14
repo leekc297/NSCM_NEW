@@ -8,7 +8,7 @@
 //   시드 규칙 = 역할(ADMIN, USER, M 이상 VIEWER, 결재 M 이상 APPROVER), 메뉴 권한(G2 scope.csv 화면 + 관리 메뉴), M 이상 버튼 권한, L 이상 데이터 범위, 결재선. 사용자 배정과 사업장 값은 사람 확정
 //   입력 = <루트>/vibe/project.json + <루트>/vibe/gen/db/db_design.json(G4 DB 게이트 통과) + <루트>/vibe/gen/scope.csv(있으면 메뉴 목록)
 //   출력 = <루트>/vibe/gen/auth/10_auth.sql, 11_approval.sql, 12_header_approval.sql, 13_constraints_indexes.sql, auth_design.json, seed_auth.json
-//   게이트 = 프로필 표 목록과 생성 표 목록 같음 + 명명, NOT NULL, FK 검사 0건(g4_db.js check) + 정의 없는 표·칸 0건
+//   게이트 = 프로필 표 목록과 생성 표 목록 같음 + 명명, NOT NULL, FK 검사 0건(g4_db.js check) + 정의 없는 표·칸 0건 + 출력 DDL 정적 검사 0건(ddl_check.js 5종, vibe/gen/db 의 00~03 .sql 과 합쳐 검사, checks.ddlStatic · 개선안 20261209020456_SELF)
 //   종료 코드 0 = 게이트 통과 · 1 = G4 DB 설계 없음·미통과, 게이트 실패 · 2 = 오류
 //   사용: node g4_auth.js <프로젝트 루트> [--db oracle19c|mssql] [--json] · node g4_auth.js --selftest
 'use strict';
@@ -224,6 +224,12 @@ function readScopeMenus(root) {
   return { menus: lines.slice(1).map(l => l.split(',')).filter(v => v[iId]).map(v => ({ id: v[iId], name: v[iNm] || v[iId] })), from: 'vibe/gen/scope.csv' };
 }
 
+// 헤더 결재 칸이 업무 표를 고치므로 G4 DB 출력 .sql 과 합쳐 검사
+function readDbSql(root) {
+  const dir = path.join(root, 'vibe', 'gen', 'db');
+  return Object.fromEntries(fs.readdirSync(dir).filter(f => /^0\d_.*\.sql$/i.test(f)).sort().map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '')]));
+}
+
 function run(root, opts) {
   const o = opts || {};
   const r = path.resolve(root);
@@ -246,6 +252,8 @@ function run(root, opts) {
   const headers = (db.tables || []).filter(t => t.kind === 'entity' && (t.cols || []).some(c => /_STATUS$/.test(c))).map(t => ({ name: t.name }));
   const design = build(prof, dial.dialect, { headers });
   const files = render(design);
+  design.checks.ddlStatic = G4.ddlStatic(Object.assign(readDbSql(r), files), dial.dialect);
+  if (design.checks.ddlStatic.total) design.gate = false;
   fs.mkdirSync(outAbs, { recursive: true });
   for (const [n, txt] of Object.entries(files)) fs.writeFileSync(path.join(outAbs, n), txt, 'utf8');
   const sm = readScopeMenus(r);
@@ -259,7 +267,7 @@ function run(root, opts) {
     files: Object.keys(files).map(n => `${OUT_DIR}/${n}`).concat([`${OUT_DIR}/seed_auth.json`]),
     tables: design.tables.map(t => ({ name: t.name, label: t.label, item: t.item, pk: t.pk, cols: t.cols.map(c => c.id), fks: t.fks.map(f => `${f.name} → ${f.refTable}`), indexes: t.indexes.map(i => `${i.name}(${i.cols.join(',')})`) })),
     status: design.gate ? 'pending' : 'blocked', confirmed: false,
-    statusText: design.gate ? `확정 대기: ${APPROVAL.plan} ${APPROVAL.name}` : `게이트 실패: 프로필 대조 ${design.checks.profile.length}건, 정의 없음 ${design.checks.undefinedObjs.length}건, 명명 ${design.checks.naming.length}건, NOT NULL ${design.checks.notNull.length}건, FK ${design.checks.fk.length}건`,
+    statusText: design.gate ? `확정 대기: ${APPROVAL.plan} ${APPROVAL.name}` : `게이트 실패: 프로필 대조 ${design.checks.profile.length}건, 정의 없음 ${design.checks.undefinedObjs.length}건, 명명 ${design.checks.naming.length}건, NOT NULL ${design.checks.notNull.length}건, FK ${design.checks.fk.length}건, DDL 정적 검사 ${design.checks.ddlStatic.total}건`,
   });
   writeJson('auth_design.json', out);
   return out;

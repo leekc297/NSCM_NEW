@@ -1,41 +1,112 @@
 {
- "id": "20261203054127_SELF",
- "at": "2026-12-03T05:41:27+09:00",
- "ms": 1796244087349,
- "source": "self",
- "status": "pending",
- "sig": "n_self 검증 기대값 정정",
- "title": "20261202163132_SELF 검증 기대값 정정",
- "evidence": "2026-12-03 05:40:59 집계: P1 개선안 133644~133655 16개, changed_files 합 20, p1 폴더 중복 제외 13(p1_paths_diff.js 포함), 폴더 밖 중복 제외 6(_TWO_SCREENS_DECISIONS.md 포함)",
- "targets": [
-  ".vibe/orch/proposals/20261202163132_SELF.json"
- ],
- "before_after": "verify '14개 개선안 changed_files 합 17건 = p1 12 + 밖 5' → '16개 개선안 changed_files 중복 제외 19건 = p1 폴더 13건(결과 12 + 스크립트 p1_paths_diff.js) + 폴더 밖 6건(P1 변경 5 + Doc/verify/_TWO_SCREENS_DECISIONS.md)'",
- "verify": "같은 python 집계로 개선안 16, p1 중복 제외 13, 폴더 밖 중복 제외 6 확인",
- "rollback": "verify 문구를 원래 값으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202163132_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203054127_SELF",
+  "at": "2026-12-03T05:41:27+09:00",
+  "ms": 1796244087349,
+  "source": "self",
+  "status": "applied",
+  "sig": "n_self 검증 기대값 정정",
+  "title": "20261202163132_SELF 검증 기대값 정정",
+  "evidence": "2026-12-03 05:40:59 집계: P1 개선안 133644~133655 16개, changed_files 합 20, p1 폴더 중복 제외 13(p1_paths_diff.js 포함), 폴더 밖 중복 제외 6(_TWO_SCREENS_DECISIONS.md 포함)",
+  "targets": [
+    ".vibe/orch/proposals/20261202163132_SELF.json"
+  ],
+  "before_after": "verify '14개 개선안 changed_files 합 17건 = p1 12 + 밖 5' → '16개 개선안 changed_files 중복 제외 19건 = p1 폴더 13건(결과 12 + 스크립트 p1_paths_diff.js) + 폴더 밖 6건(P1 변경 5 + Doc/verify/_TWO_SCREENS_DECISIONS.md)'",
+  "verify": "같은 python 집계로 개선안 16, p1 중복 제외 13, 폴더 밖 중복 제외 6 확인",
+  "rollback": "verify 문구를 원래 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T03:37:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:40:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0337"
+    },
+    {
+      "at": "2026-12-10T03:40:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:42:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:42:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -u 집계. 반영 전 verify 문구 '14개 개선안 changed_files 합 17건 = p1 12 + 밖 5', 집계 값 16/20/19/13/6 → 반영 뒤(2026-12-10 03:41:01) verify 문구 '16개 개선안 changed_files 중복 제외 19건 = p1 폴더 13건(결과 12 + 스크립트 p1_paths_diff.js) + 폴더 밖 6건(P1 변경 5 + Doc/verify/_TWO_SCREENS_DECISIONS.md)', 집계 출력 'proposals 16 sum 20 uniq 1 · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-40-40_20261203054127SELF_claude_orch.log",
+      "sec": 87,
+      "costUsd": 0.4855276,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202163132_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796841439849,
+  "autoFp": "f7fbaabbd8",
+  "applyStartMs": 1796841638683,
+  "aiEndMs": 1796841727215,
+  "verifyJudge": {
+    "at": "2026-12-10T03:42:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841731721,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u 로 .vibe/orch/proposals/202612021336*.json 16건의 result.changed_files 집계. 반영 전, 반영 뒤(2026-12-10 03:41:01) 둘 다 'proposals 16 sum 20 uniq 19 p1 13 outside 6'. p1 13건에 p1_paths_diff.js, 폴더 밖 6건에 Doc/verify/_TWO_SCREENS_DECISIONS.md 포함. 대상 파일 json.load 성공"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/proposals/20261202163132_SELF.json"
+    ],
+    "verify_result": "python -u 집계. 반영 전 verify 문구 '14개 개선안 changed_files 합 17건 = p1 12 + 밖 5', 집계 값 16/20/19/13/6 → 반영 뒤(2026-12-10 03:41:01) verify 문구 '16개 개선안 changed_files 중복 제외 19건 = p1 폴더 13건(결과 12 + 스크립트 p1_paths_diff.js) + 폴더 밖 6건(P1 변경 5 + Doc/verify/_TWO_SCREENS_DECISIONS.md)', 집계 출력 'proposals 16 sum 20 uniq 19 p1 13 outside 6', json.load 성공",
+    "note": "verify 칸 1줄만 Edit 로 고침. status, history, result 그대로임. 대상 파일은 이 안 자신이 반영 중인 대상이라 다른 작업 충돌 없음. 구문 검사, 전체 시험은 JSON 원장 대상이라 실행하지 않음(묶음 끝 게이트가 실행). 걸린 시간 약 2분."
+  },
+  "snap": "prop_20261203054127_SELF",
+  "earlyClosed": "2026-12-10T03:42:11+09:00"
 }

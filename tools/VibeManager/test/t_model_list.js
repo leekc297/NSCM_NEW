@@ -53,5 +53,32 @@ const get = (tk, after, done) => { calls++; pages.push([tk, after]); if (!after)
     chk('planModel off = Plan 도 Opus, planModel 지정 = 그 값', ml.pick(Object.assign({ planModel: 'off' }, P), 'plan', '') === 'claude-opus-5-5' && ml.pick(Object.assign({ planModel: 'x-m' }, P), 'plan', '') === 'x-m');
     chk('설정 claudeModel 있으면 그 값', ml.defaultModel(Object.assign({ claudeModelSet: 'sonnet' }, P)) === 'sonnet');
     chk('목록에 Fable 없음 = Plan 도 Opus', ml.pick({ modelList: [{ id: 'claude-opus-5-5' }] }, 'plan', '') === 'claude-opus-5-5'); }
+  // 2026-12-14 R492 extension.js pathsLegacy 의 agentModel 도 고정 ID 없이 목록을 씀(vibe-ctx.js 와 같은 식). 원문 식을 떼어 실행
+  { const m = ext.match(/agentModel: (\(\(\) => \{.*?\}\)\(\)),/); chk('extension.js agentModel 식 찾음, 고정 모델 ID 없음', !!m && !/claude-opus-/.test(m[1]));
+    const am = o => (m ? new Function('c', 'require', `return ${m[1]};`)({ get: k => o[k] }, () => ml) : '');
+    const L = [{ id: 'claude-opus-5-5' }, { id: 'claude-opus-9-1' }, { id: 'opus' }]; const v = [am({ agentModel: '', modelList: L }), am({ agentModel: '', modelList: [] }), am({ agentModel: 'sonnet', modelList: L })];
+    chk('extension.js agentModel = 설정 비움 목록 최상위 Opus, 목록도 비움 opus, 설정 있으면 그 값', v.join() === 'claude-opus-9-1,opus,sonnet', v.join()); }
+  // 개선안 20261212061650_SELF(R524): extension.js runClaude 의 모델 인자와 플랜 종료 뒤 Opus 되돌림. 함수 원문을 떼어 가짜 터미널과 임시 세션 기록으로 실행
+  { const tp = fs.mkdtempSync(path.join(os.tmpdir(), 'vmpl-')); const cfgOld = process.env.CLAUDE_CONFIG_DIR; process.env.CLAUDE_CONFIG_DIR = tp; fs.writeFileSync(path.join(tp, 'a.md'), 'x');
+    const i0 = Math.max(0, ext.indexOf('function planSessionFile(')) || ext.indexOf('async function runClaude('), i1 = ext.indexOf('// 1.9.5: 드라이브 문자');
+    const body = ext.slice(i0, i1).replace('ms || 2000', 'ms || 20'); const wait = ms => new Promise(r => setTimeout(r, ms));
+    const run = async (mode, headless, over) => { const sent = []; const term = { show() { }, sendText: x => sent.push(x) }; const wins = [term];
+      const p = Object.assign({ root: tp, promptsDir: tp, claude: 'claude', claudeDelay: 1, permissionMode: mode, claudeModelSet: '', planModel: '', modelList: [{ id: 'claude-fable-5-2' }, { id: 'claude-opus-5-5' }], get claudeModel() { return ml.defaultModel(this); } }, over);
+      const vscode = { window: { terminals: wins, createTerminal: () => term, showErrorMessage() { } } };
+      const rq = m => (m === './model-list' ? ml : m === './run-rule' ? { NOTE: '' } : m === './orch-errlog' ? { note() { } } : require(m));
+      const rc = new Function('vscode', 'fs', 'path', 'require', 'paths', 'extRunBegin', 'extRunning', 'recordRun', 'tree', 'log', `${body}; return runClaude;`)(vscode, fs, path, rq, () => p, () => 'k', new Map(), () => { }, { refresh() { } }, () => { });
+      await rc({ id: 'T', prompt: 'a.md', headless }, { inputs: { id: 'SCP0028' } }); await wait(30); const sid = (/--session-id (\S+)/.exec(sent[0]) || [])[1] || '';
+      const file = path.join(tp, 'projects', tp.replace(/[^A-Za-z0-9]/g, '-'), `${sid}.jsonl`); fs.mkdirSync(path.dirname(file), { recursive: true });
+      return { sent, wins, sid, add: async o => { fs.appendFileSync(file, typeof o === 'string' ? o : JSON.stringify(o) + '\n'); await wait(80); }, back: () => sent.filter(x => /^\/model /.test(x)).join() }; };
+    const use = id => ({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'ExitPlanMode', id }] } }), res = (id, e) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, is_error: e }] } });
+    const a = await run('plan', false); chk('R524 대화형 Plan = 최상위 Fable + 세션 ID', /--model claude-fable-5-2 --permission-mode plan --session-id [0-9a-f-]{36}$/.test(a.sent[0]), a.sent[0]);
+    await a.add({ type: 'user', permissionMode: 'plan', message: { content: 'x' } }); await a.add(use('t1')); await a.add(res('t1', true)); chk('R524 플랜 진행 중, 거절된 플랜 = 모델 그대로', a.sent.length === 2 && a.back() === '', a.sent.length);
+    const ln = JSON.stringify(res('t2')) + '\n'; await a.add(use('t2')); await a.add(ln.slice(0, 20)); const half = a.back(); await a.add(ln.slice(20)); chk('R524 플랜 승인(나눠 써진 줄 포함) = /model 최상위 Opus', half === '' && a.back() === '/model claude-opus-5-5', a.back());
+    await a.add(use('t3')); await a.add(res('t3')); chk('R524 되돌림은 1번만', a.back() === '/model claude-opus-5-5', a.back());
+    const b = await run('plan', false); await b.add({ type: 'user', permissionMode: 'plan' }); await b.add({ type: 'user', permissionMode: 'acceptEdits' }); chk('R524 권한 모드를 plan 에서 바꿈 = 되돌림', b.back() === '/model claude-opus-5-5', b.back());
+    const c = await run('plan', false); c.wins.length = 0; await wait(60); await c.add(use('t4')); await c.add(res('t4')); chk('R524 터미널 닫힘 = 감시 멈춤', c.back() === '');
+    const d = await run('acceptEdits', false), e = await run('plan', false, { planModel: 'off' }); chk('R524 Plan 아님, planModel off = 최상위 Opus, 세션 ID 없음', d.sent[0] === 'claude --model claude-opus-5-5 --permission-mode acceptEdits' && e.sent[0] === 'claude --model claude-opus-5-5 --permission-mode plan', `${d.sent[0]} | ${e.sent[0]}`);
+    const h = await run('plan', true), g = await run('bypassPermissions', true); chk('R524 한 번 실행(-p) Plan = Fable, 그 밖 = Opus, 전송 1번', h.sent.length === 1 && /^claude -p --model claude-fable-5-2 --permission-mode plan "/.test(h.sent[0]) && g.sent.length === 1 && /^claude -p --model claude-opus-5-5 --permission-mode bypassPermissions "/.test(g.sent[0]), h.sent[0].slice(0, 80));
+    if (cfgOld === undefined) delete process.env.CLAUDE_CONFIG_DIR; else process.env.CLAUDE_CONFIG_DIR = cfgOld; fs.rmSync(tp, { recursive: true, force: true }); }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

@@ -1,0 +1,83 @@
+{
+  "id": "20261209_143213_R12_ALL",
+  "at": "2026-12-09T14:32:13+09:00",
+  "ms": 1796794333299,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: workbench.jvDiag 오류 11회",
+  "screen": "",
+  "sig": "R12|S5|workbench.jvDiag | UNKNOWN: unknown error, open '<path>'",
+  "count": 1,
+  "repeat": null,
+  "detail": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\pulse_diag.json' · at Object.writeFileSync (node:fs:2484:20) < at eg.onMsg [as value] (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\workbench.js:4852:151) · 마지막 2026-12-09T14:30:13+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|workbench.jvDiag | UNKNOWN: unknown error, open '<path>'",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T14:38:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T14:39:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림 · 원인 engine: workbench.js:4852 orch:jvDiag 처리가 PULSE 진단 값을 받을 때마다 .vibe/orch/pulse_diag.json 을 writeFileSync 로 다시 쓰고, 열기 실패(code UNKNOWN)를 4853 catch 가 orch-errlog.note 로 바로 기록함. vm_errors.jsonl jvDiag 52건 모두 UNKNOWN, 마지막 14:35:07. 같은 원인의 개선안 20261209070509_INC 가 07:05 부터 pending 이라 소스에 _jvDiagFail 처리가 없음. 파일을 잡",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T14-38-28_claude_orch.log",
+      "sec": 29,
+      "turns": 5,
+      "costUsd": 0.4384516,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T14:39:07+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 원인(workbench.js:4852 orch:jvDiag 처리가 PULSE 진단 값을 받을 때마다 .vibe/orch/pulse_diag.json 을 writeFileSync 로 다시 쓰고, 열기 실패(code UNKN)을 다시 진단해 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-09T14:39:38+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-09T15:38:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "workbench.js:4852 orch:jvDiag 처리가 PULSE 진단 값을 받을 때마다 .vibe/orch/pulse_diag.json 을 writeFileSync 로 다시 쓰고, 열기 실패(code UNKNOWN)를 4853 catch 가 orch-errlog.note 로 바로 기록함. vm_errors.jsonl jvDiag 52건 모두 UNKNOWN, 마지막 14:35:07. 같은 원인의 개선안 20261209070509_INC 가 07:05 부터 pending 이라 소스에 _jvDiagFail 처리가 없음. 파일을 잡고 있던 프로세스는 미확인",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl jvDiag 건수와 code 집계",
+        "result": "52건, UNKNOWN 52건(05:35 사건 때 31건)"
+      },
+      {
+        "grade": "A",
+        "what": "workbench.js:4852-4853 소스와 개선안 20261209070509_INC 상태 조회",
+        "result": "소스 미반영(_jvDiagFail 없음), 개선안 status pending"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 대상이 tools/VibeManager 인 C 등급이라 수정하지 않음. 조회 시각 2026-12-09 14:3x",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261209070509_INC",
+    "summary": "같은 서명 사건 4건(04:02, 05:35, 12:06, 14:32)은 다시 점검했을 때 S5 에서 사라졌다는 이유로 해결 처리됐지만 원인이 남아 다시 걸림. 기존 개선안 20261209070509_INC(대상 workbench.js, t_jvdiag_write.js)를 반영하면 해소됨. 이 안이 07:05 부터 7시간 넘게 pending 이고 자동 반영 순서에서 밀림",
+    "level": "L3",
+    "levelWhy": "같은 서명 R12|S5|workbench.jvDiag 사건이 해결 처리 뒤 다시 남(4건). 공통 원인은 4852 쓰기 실패를 바로 기록하는 처리 1곳이고 기존 안이 이 원인을 없앰",
+    "proposal": null,
+    "followups": []
+  },
+  "rec": "원인(workbench.js:4852 orch:jvDiag 처리가 PULSE 진단 값을 받을 때마다 .vibe/orch/pulse_diag.json 을 writeFileSync 로 다시 쓰고, 열기 실패(code UNKN)을 다시 진단해 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치",
+  "autoRec": "2026-12-09T14:39:07+09:00"
+}

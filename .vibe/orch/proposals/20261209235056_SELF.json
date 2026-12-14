@@ -1,0 +1,141 @@
+{
+  "id": "20261209235056_SELF",
+  "at": "2026-12-09T23:50:56+09:00",
+  "ms": 1796827856114,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/next prompt.js|를제안해주세요추천부탁처럼되묻는요청형글을걸러내지못해그대로입력칸추천글이됨n줄",
+  "title": "사용자 지시 R450 같은 문제: tools/VibeManager/next-prompt.js:20 '~를 제안해 주세요', '~추천 부탁' 처럼 되묻는 요청형 글을 걸러내지 못해 그대로 입력칸 추천 글이 됨. 9줄 PROMPT 도 '제안해 주세요'를 금지 예시",
+  "evidence": "규칙 R450 \"추천 프롬프트는 되묻는 글 대신 그대로 보낼 수 있는 작업 지시문으로 채움\" (원래 지시 2026-12-04 10:20 \"3. 추천 프롬프트의 뜻은 추천 프롬프트를 추천해서 넣어달라는 이야기 입니다. 추천해 주세요 가 아닌 추천받은 프롬프트을 제안해달라는 의미 입니다. 5. 사람 승인 필요 시 투명 팝업으로 띄워주고 바로 선택 받을 수 있도록 해주세요. 그리고 승인이 필요한 개선안이 지금까지 제가 볼때는 \") · tools/VibeManager/next-prompt.js:20 if (/추천해\\s*주세요|알려\\s*주세요|무엇을\\s*할까요/.test(t)) return null;",
+  "targets": [
+    "tools/VibeManager/next-prompt.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_sugg_reply.js"
+  ],
+  "before_after": "정규식에 제안해\\s*주세요|추천\\s*(부탁|바랍니다)|골라\\s*주세요 를 더하고, 9줄 PROMPT 금지 예시에 '제안해 주세요'를 넣음. test/t_next_prompt 에 걸러지는 표본을 더함",
+  "verify": "node --check tools/VibeManager/next-prompt.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/next-prompt.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T04:04:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:04:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0404"
+    },
+    {
+      "at": "2026-12-10T04:04:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:07:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.3초), 문장 규칙 위반 0 · 39.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T04:07:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:05:19(반영 전) → 04:05:40(반영 뒤). node --check next-prompt.js: CHECK_OK → CHECK_OK. node test/t_decide_popup_np.js .: ALL PASS 22건 → ALL PASS 23건(새 표본 'PASS ① 되묻는 글(제안해 주세요, 추천 부탁, 추천 바랍니다, 골라 주세요) = 버림(R450)'). node test/t_sugg_reply.js .: ALL PASS 5건 → ALL PASS 6건('PASS ⑥ AI 추천 지시문 = 제안해 · 변경 10개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/history.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T04-04-40_20261209235056SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 0.678081,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:30+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:47+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "추천 프롬프트는 되묻는 글 대신 그대로 보낼 수 있는 작업 지시문으로 채움 규칙을 tools/VibeManager/next-prompt.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R450|tools/VibeManager/next-prompt.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_sugg_reply.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843055314,
+  "autoFp": "f36297be09",
+  "applyStartMs": 1796843079090,
+  "aiEndMs": 1796843198878,
+  "verifyJudge": {
+    "at": "2026-12-10T04:06:43+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.3초), 문장 규칙 위반 0 · 39.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0404",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "next-prompt.js"
+  ],
+  "appliedMs": 1796843243639,
+  "synced": [
+    "next-prompt.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/next-prompt.js",
+      "tools/VibeManager/test/t_decide_popup_np.js",
+      "tools/VibeManager/test/t_sugg_reply.js"
+    ],
+    "verify_result": "2026-12-10 04:05:19(반영 전) → 04:05:40(반영 뒤). node --check next-prompt.js: CHECK_OK → CHECK_OK. node test/t_decide_popup_np.js .: ALL PASS 22건 → ALL PASS 23건(새 표본 'PASS ① 되묻는 글(제안해 주세요, 추천 부탁, 추천 바랍니다, 골라 주세요) = 버림(R450)'). node test/t_sugg_reply.js .: ALL PASS 5건 → ALL PASS 6건('PASS ⑥ AI 추천 지시문 = 제안해 주세요도 금지 예시(R450)'). python tools/Docs/doc_style.py next-prompt.js --quiet: '문장 6 | 위반 0' → '문장 6 | 위반 0'(기준 0, 늘지 않음). run_all.js 전체는 묶음 지시로 실행하지 않음, VMO 게이트가 실행함",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "v1 은 VMO 게이트가 판정하는 항목임. 이번에 고친 파일만 확인함: node --check next-prompt.js CHECK_OK, t_decide_popup_np.js ALL PASS, t_sugg_reply.js ALL PASS. run_all.js 전체는 묶음 지시로 실행하지 않음. next-prompt.js 는 웹뷰 파일이 아니라 t_webview_syntax 대상이 아님"
+      }
+    ],
+    "note": "개선안에 적힌 test/t_next_prompt 파일은 없음. 표본은 targets 에 있는 t_decide_popup_np.js, t_sugg_reply.js 에 넣음. 설치 폴더와 CHANGELOG.md 는 건드리지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261209235056_SELF",
+  "earlyClosed": "2026-12-10T04:07:23+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
+}

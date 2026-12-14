@@ -1,0 +1,49 @@
+{
+ "title": "P9 되돌리기 리허설(항목 17 기준 사본 → 패치 적용 → 이동 → 되돌리기 → 트리 대조)",
+ "proposal": "20261209141150_SELF",
+ "at": "2026-12-09 14:20:01",
+ "copy_root": "C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM",
+ "vibecore_root": "C:/Users/LG/AppData/Local/Temp/p9_rehearsal/VibeCore",
+ "work_dir": "C:/Users/LG/AppData/Local/Temp/p9_rbtest",
+ "driver": "C:/Users/LG/AppData/Local/Temp/p9_rbtest_tools/drive.py (D, E) + p9_rollback.py tree, compare 직접 실행(C, F)",
+ "hash_list": {
+  "file": "C:/Users/LG/AppData/Local/Temp/p9_rbtest/hash_list.txt",
+  "move_ledger_src": 2148,
+  "prep_patched_plus_after_not_patched": 467,
+  "union": 2217,
+  "rule": "목록 경로만 sha256, 나머지 파일은 경로와 크기만 기록"
+ },
+ "steps": [
+  {"step": "A1 restore run(현 상태)", "rc": 3, "sec": 2.0, "note": "2148행, 건너뜀 1(이동 뒤 고친 vibe-ctx.js), 14:09:44"},
+  {"step": "A3 건너뜀 파일 지움", "vibecore_files": 0, "note": "pyc 5건, vibe-ctx.js 1건 지움(리허설 사본)"},
+  {"step": "B 항목 17 내용 복원", "targets": 467, "restored_hash_ok": 467, "note": "14:09:47"},
+  {"step": "C tree item17 --hash-list", "rc": 0, "sec": 45.1, "files": 359787, "hashed": 2217, "missing": 0,
+   "tree_sha256": "990db40698654e8235286ae22db02a321497968b28c4f4875001633ea3bad3ca", "at": "2026-12-09 14:18:11"},
+  {"step": "D 패치 7개 적용", "rc": [0, 0, 0, 0, 0, 0, 0], "note": "ctx_core_root, vibemanager, harness, e2e, docs, packs, tools_other"},
+  {"step": "D move copy", "rc": 0, "sec": 22.9},
+  {"step": "D move delete", "rc": 0, "sec": 2.9, "vibecore_files": 2148},
+  {"step": "E restore dry", "rc": 0, "sec": 2.4, "out": "rows 4296 되살림=2148 삭제=2148"},
+  {"step": "E restore run", "rc": 0, "sec": 24.3, "out": "rows 4296 되살림=2148 삭제=2148"},
+  {"step": "E restore dry again", "rc": 0, "sec": 1.3, "out": "rows 4296 같음=4296"},
+  {"step": "E unpatch dry", "rc": 0, "sec": 0.5, "out": "rows 7 역적용=7"},
+  {"step": "E unpatch run", "rc": 0, "sec": 1.2, "out": "rows 7 역적용=7"},
+  {"step": "E unpatch dry again", "rc": 0, "sec": 0.9, "out": "rows 7 같음=7"},
+  {"step": "E VibeCore 파일 수", "vibecore_files": 0, "vibecore_entries": 0},
+  {"step": "F tree after --hash-list", "rc": 0, "sec": 30.0, "files": 359787, "hashed": 2217, "missing": 0,
+   "tree_sha256": "990db40698654e8235286ae22db02a321497968b28c4f4875001633ea3bad3ca", "at": "2026-12-09 14:20:01"},
+  {"step": "F compare", "rc": 0, "out": "같음"}
+ ],
+ "compare": {
+  "same": true,
+  "files_a": 359787,
+  "files_b": 359787,
+  "only_a": 0,
+  "only_b": 0,
+  "hash_diff": 0,
+  "size_diff": 0,
+  "file": "C:/Users/LG/AppData/Local/Temp/p9_rbtest/compare.json"
+ },
+ "vibecore_left_files": 0,
+ "remaining_steps": [],
+ "limits": "목록 밖 357570파일은 경로와 크기만 대조함. 크기가 같고 내용만 다른 목록 밖 파일은 잡지 않음. 목록 밖 파일은 이동, 패치 대상이 아니라 되돌리기 도구가 쓰지 않음"
+}

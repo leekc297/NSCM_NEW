@@ -111,6 +111,39 @@ def sem_rows(text, names, rel_src, class_file):
     return out.getvalue(), cnt
 
 
+def _argv_cases():
+    """2026-12-10 인자 검사 시험: 임시 폴더를 ROOT 로 두고 main 을 부름. 혼합 이름 1곳이 있는 화면이라 쓰면 actions.csv 가 바뀜"""
+    import contextlib, hashlib, io, shutil, tempfile
+    global ROOT
+    old_root, old_argv = ROOT, sys.argv
+    tmp = tempfile.mkdtemp(prefix='facts_defcols_st_')
+    try:
+        ROOT = tmp
+        sd = os.path.join(tmp, 'Doc', 'asisfacts', 'screens', 'ZZT0001'); os.makedirs(sd)
+        ap = os.path.join(sd, 'actions.csv')
+        with open(ap, 'w', encoding='utf-8-sig', newline='') as f:
+            f.write('"screen_id","class","file","raw"\r\n"ZZT0001","Z","Z/Z.cs","GetColumnIndex(DefColumns.EditFlag)"\r\n')
+        os.makedirs(os.path.join(tmp, 'GSCM', 'Z'))
+        with open(os.path.join(tmp, 'GSCM', 'Z', 'Z.cs'), 'w', encoding='utf-8') as f:
+            f.write('public static string EditFlag = "EDIT_FLAG";\n')
+
+        def run(args):
+            sys.argv = ['facts_defcols.py'] + args
+            with contextlib.redirect_stdout(io.StringIO()):
+                return main()
+
+        def snap():
+            return sorted(os.listdir(sd)), hashlib.md5(open(ap, 'rb').read()).hexdigest()
+        s0 = snap(); rc1 = run(['--chek', 'ZZT0001']); s1 = snap()
+        rc2 = run(['--help']); rc3 = run(['ZZT0001', '--asis']); s3 = snap()
+        return [("'--chek ID' = rc 3, 쓰기 0", rc1 == 3 and s1 == s0),
+                ("'--help' = rc 0", rc2 == 0),
+                ("'--asis' 값 없음 = rc 3, 쓰기 0", rc3 == 3 and s3 == s0)]
+    finally:
+        ROOT, sys.argv = old_root, old_argv
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def selftest():
     src = [('A.cs', 'public static string EditFlag = "EDIT_FLAG";\n public static string ITEM_ID = "ITEM_ID";\n public static string Title = "Sales Site"; // 컬럼 아님\n const string Measure = "MEASURE";'),
            ('B.cs', 'public static string Measure = "MEASURE";\n public static string Kind = "KIND_A";'), ('C.cs', 'public static string Kind = "KIND_B";')]
@@ -128,6 +161,7 @@ def selftest():
              ('여러 파일 같은 값은 충돌 아님', 'Measure' in cmap and 'Measure' not in clash),
              ('건수', c1 == {'EditFlag': 1, 'Measure': 1}),
              ('멱등(두 번째는 0건)', t2 == t1 and c2 == {})]
+    cases += _argv_cases()
     bad = 0
     for n, ok in cases:
         print(('PASS ' if ok else 'FAIL ') + n); bad += (not ok)
@@ -137,6 +171,15 @@ def selftest():
 
 def main():
     a = sys.argv[1:]
+    # 2026-12-10 VMO 20261209233336_SELF: 허용 = --selftest, --check, --asis <값>, --help, -h. 그 밖 '-' 인자, 값 없는 --asis = 사용법만(쓰기 없음)
+    # 종료 코드: --help, -h = 0 · 그 밖 = 3(2 는 --check 결과 뜻이라 쓰지 않음)
+    if '--help' in a or '-h' in a:
+        print(__doc__); return 0
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--check', '--asis')]
+    if bad:
+        print(f'[facts_defcols] 모르는 옵션 {bad}'); print(__doc__); return 3
+    if '--asis' in a and (a.index('--asis') + 1 >= len(a) or a[a.index('--asis') + 1].startswith('-')):
+        print('[facts_defcols] --asis 뒤 AS-IS ID 없음'); print(__doc__); return 3
     if '--selftest' in a:
         return selftest()
     check = '--check' in a

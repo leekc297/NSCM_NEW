@@ -47,6 +47,37 @@ const q = tpl.expand(rd(path.join(dir, 'quick.json')));
 try { const pp = require(path.join(dir, 'prompt-panel.js')); const root = fs.mkdtempSync(path.join(os.tmpdir(), 'qtpl-'));
   const lq = pp.loadQuick(dir, root); chk('④ prompt-panel.loadQuick = 펼친 결과', chains(lq).length === chains(q).length && chains(lq).every(c => c.steps.every(s => !(s && s.use))) && JSON.stringify(chains(lq).map(c => c.steps)) === JSON.stringify(chains(q).map(c => c.steps)));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ } } catch (e) { chk('④ prompt-panel 불러오기', false, e.message); }
+// ④-2 개선안 20261204092413_SELF(R399): 화면 ID 없는 보내기, 빠른 실행 = VMA 창(openWorkbenchFree), 화면 ID 있으면 VMU 창(openWorkbench)
+const wbP = (async () => { const ppf = path.join(dir, 'prompt-panel.js'); const cmds = []; const rec = { commands: { executeCommand: async c => { cmds.push(c); } }, window: { showWarningMessage: () => { } }, env: {}, Uri: {} };
+  const prev = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? rec : prev.call(this, r, ...a); };
+  try { delete require.cache[require.resolve(ppf)]; const pp = require(ppf); const root = fs.mkdtempSync(path.join(os.tmpdir(), 'qtpl-wb-'));
+    chk('④-2 wbTarget: ID 없음 = VMA, ID 있음 = VMU', pp.wbTarget('').command === 'vibeManager.openWorkbenchFree' && pp.wbTarget('  ').free === true && pp.wbTarget('SCP0028').command === 'vibeManager.openWorkbench' && pp.wbTarget('SCP0028').free === false);
+    const asks = []; const api = { paths: () => ({ root, genDir: path.join(root, 'g'), outDir: path.join(root, 'o'), extDir: dir }), workbenchAsk: (t) => asks.push(['vmu-or-last', t]), workbenchAskFree: (t) => asks.push(['free', t]), workbenchQuick: async () => { }, record: () => { } };
+    const pv = new pp._LegacyPromptViewProvider({ workspaceState: { get: () => '', update: () => { } } }, api);
+    await pv.onMessage({ type: 'send', id: '', text: 'BATCH JOB 진행' });
+    await pv.onMessage({ type: 'send', id: 'scp0028', text: '화면 보완' });
+    await pv.onMessage({ type: 'quick', id: '', item: { kind: 'claude', label: 'x', prompt: 'p' } });
+    await pv.onMessage({ type: 'quick', id: 'SCP0028', item: { kind: 'task', label: 'y', task: 'S1' } });
+    chk('④-2 보내기, 빠른 실행: ID 없음 = openWorkbenchFree, ID 있음 = openWorkbench', JSON.stringify(cmds) === JSON.stringify(['vibeManager.openWorkbenchFree', 'vibeManager.openWorkbench', 'vibeManager.openWorkbenchFree', 'vibeManager.openWorkbench']), cmds.join(', '));
+    chk('④-2 보내기 글: ID 없음 = VMA ask 경로, ID 있음 = VMU ask 경로', asks.length === 2 && asks[0][0] === 'free' && asks[0][1] === 'BATCH JOB 진행' && asks[1][0] === 'vmu-or-last' && /^\[화면 SCP0028\]/.test(asks[1][1]), JSON.stringify(asks));
+    // ④-3 개선안 20261204185543_SELF: gitAction 의 git-upload = runQuick 으로 넘김(터미널 push 없음), git-status 는 종전대로 터미널
+    { const calls = [], sent = []; rec.commands.executeCommand = async (c, a) => { calls.push([c, a]); }; rec.window.terminals = []; rec.window.createTerminal = () => ({ name: 'Git (Vibe)', show: () => { }, sendText: s => sent.push(s) });
+      fs.mkdirSync(path.join(root, '.git')); const up = { kind: 'git-upload', label: 'b', cwd: '${root}', remote: 'origin', branch: 'main' };
+      await pp.gitAction({ root }, up);
+      chk('④-3 git-upload = runQuick 1번, 터미널 명령 0', calls.length === 1 && calls[0][0] === 'vibeManager.runQuick' && calls[0][1] === up && sent.length === 0, JSON.stringify([calls, sent]));
+      await pp.gitAction({ root }, { kind: 'git-status', cwd: '${root}' });
+      chk('④-3 git-status = 터미널 실행', calls.length === 1 && sent.some(s => /^git status -s/.test(s)), JSON.stringify(sent)); }
+    // ④-4 개선안 20261212061648_SELF(R524): 새 Claude 터미널 = Plan 이면 최상위 Fable + 되돌림 단추, 그 밖은 최상위 Opus
+    { let sent = [], notes = [], press = false; rec.window.terminals = []; rec.window.showInformationMessage = async (t, b) => { notes.push(t); return press ? b : undefined; };
+      rec.window.createTerminal = () => { const t = { show: () => { }, dispose: () => { }, sendText: s => sent.push(s) }; rec.window.terminals.push(t); return t; };
+      const run = async (o, click) => { sent = []; notes = []; press = !!click; pp.ensureClaude(Object.assign({ root, claude: 'claude', claudeModelSet: '', planModel: '', claudeModel: 'claude-opus-5-5', modelList: [{ id: 'claude-opus-5-5' }, { id: 'claude-fable-5-2' }, { id: 'claude-opus-4-8' }] }, o), { fresh: true }); await new Promise(r => setImmediate(r)); return JSON.stringify([sent, notes.length]); };
+      const a = await run({ permissionMode: 'plan' }); chk('④-4 Plan = 최상위 Fable, 안내 1건, 단추를 안 누르면 /model 안 보냄', a === '[["claude --model claude-fable-5-2 --permission-mode plan"],1]' && notes[0].includes('/model claude-opus-5-5'), a);
+      const b = await run({ permissionMode: 'plan' }, true); chk('④-4 단추 누름 = /model 최상위 Opus', b === '[["claude --model claude-fable-5-2 --permission-mode plan","/model claude-opus-5-5"],1]', b);
+      const c = await run({ permissionMode: 'bypassPermissions' }); chk('④-4 Plan 아님 = 최상위 Opus, 안내 없음', c === '[["claude --model claude-opus-5-5 --permission-mode bypassPermissions"],0]', c);
+      const d = await run({ permissionMode: 'plan', planModel: 'off' }); chk('④-4 planModel off = 기본 모델 그대로, 안내 없음', d === '[["claude --model claude-opus-5-5 --permission-mode plan"],0]', d); }
+    try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ }
+  } catch (e) { chk('④-2 prompt-panel 창 고르기', false, e.message); } finally { Module._load = prev; delete require.cache[require.resolve(ppf)]; }
+})();
 // ⑤ 없는 틀
 { const t = { stepTemplates: { a: { steps: [{ task: 'X' }, { task: 'Y' }] } }, groups: [{ items: [{ label: 'c', steps: [{ task: 'P' }, { use: 'a' }, { use: 'zz' }] }] }] };
   const e = tpl.expand(t); chk('⑤ 틀 펼침 순서 유지, 없는 틀은 그대로 + 오류 1건, 원본 안 바뀜', e.groups[0].items[0].steps.map(s => s.task || s.use).join() === 'P,X,Y,zz' && e._tplErrors.length === 1 && t.groups[0].items[0].steps.length === 3);
@@ -72,7 +103,10 @@ try { const pp = require(path.join(dir, 'prompt-panel.js')); const root = fs.mkd
         if (s && s.use) for (let k = 0; k < n; k++) { const e = ec.steps[ai + k], o = b.steps[bi + k]; if (!o) { diff.push(`${rc.label} ${ai + k + 1}단계 변환 전에 없음`); continue; }
           for (const f of F) if (JSON.stringify(e[f]) !== JSON.stringify(o[f])) diff.push(`${rc.label} ${ai + k + 1}단계 ${f}`);
           if (JSON.stringify(e) !== JSON.stringify(o)) diff.push(`${rc.label} ${ai + k + 1}단계 전체`); }
-        ai += n; bi += n;
+        // 2026-12-09: 틀 밖 단계는 사본 bi 단계와 task(또는 claudeOf)가 같을 때만 bi 를 올림. 다르면 변환 뒤 끼운 단계(예 S8.uiGate)로 보고 bi 를 그대로 둠
+        const kOf = x => x && (x.task || x.claudeOf);
+        if (s && s.use) bi += n; else if (b.steps[bi] && kOf(b.steps[bi]) === kOf(s)) bi += 1;
+        ai += n;
       } }
     const useN = rawc.reduce((n, c) => n + c.steps.filter(s => s && s.use).length, 0);
     chk(`⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(${useN}곳, 필드 ${F.join(', ')})`, !diff.length, diff.slice(0, 5).join(' / '));
@@ -81,4 +115,4 @@ try { const pp = require(path.join(dir, 'prompt-panel.js')); const root = fs.mkd
     chk('⑥ 🚒 자동보완: 단계 수 15, task 순서 같음', !!af && !!ab && af.steps.length === 15 && ab.steps.length === 15 && af.steps.map(s => s.task || s.claudeOf).join() === ab.steps.map(s => s.task || s.claudeOf).join(), af && af.steps.map(s => s.task || s.claudeOf).join());
     chk('⑥ 🚒 자동보완: 3~5단계, 10~12단계 = 변환 전과 같음(S8.unverified, S8.unverifiedGate --gate, S8.verify 재검증 1회)', !!af && [2, 3, 4, 9, 10, 11].every(i => pick(af, i) === pick(ab, i) && JSON.stringify(af.steps[i]) === JSON.stringify(ab.steps[i])) && af.steps[3].args.join(' ') === '${input:ids} --gate' && af.steps[10].args.join(' ') === '${input:ids} --gate');
   } }
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+wbP.then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });

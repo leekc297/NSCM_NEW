@@ -63,6 +63,7 @@ const go = () => B.tick(Object.assign({ chainNext: false }, x()));
   chk('화면 행 실패 정보(원인 문구, 진행, 재시도 수)', row('b').fail && /t_b 또 실패/.test(row('b').fail.what) && row('b').fail.retries === 2 && row('b').fail.act === '원인 확인 중', row('b').fail);
   chk('화면 진행 줄 재시도 합계', v.prog.retried === 4, v.prog.retried);
   chk('실패 없는 행 = fail 없음', row('m').fail === null);
+  { const h0 = db.m.history; db.m.history = (h0 || []).concat([{ at: iso(t), by: 'VMO', what: '반영 실패한 z 의 추가 항목 1건 포함됨: y' }]); chk('안내 글만 있는 행 = fail 없음(개선안 20261205142214_INC)', row('m').fail === null, JSON.stringify(row('m').fail)); db.m.history = h0; }
   db.c.repair = { decision: 'stop', at: iso(t), cause: 'x.py:1' }; chk('진단 stop = 사람 판단 필요', B.view(Object.assign(x(), { now: t })).st.rows.find(z => z.id === 'c').fail.act === '사람 판단 필요');
   // 상한 기본값 = orch.rerunMax(batchRetryMax 없을 때) · 합계 = batchRetryN + retryN(진단 재시도)
   fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, rerunMax: 1 } }));

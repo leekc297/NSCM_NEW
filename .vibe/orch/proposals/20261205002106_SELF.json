@@ -3,7 +3,7 @@
   "at": "2026-12-05T00:21:06+09:00",
   "ms": 1796397666910,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "팩 일괄 검사가 nscm 외 팩을 팩 이름 다름으로 전부 오류 처리",
   "title": "팩 일괄 검사가 NSCM 외 팩을 팩 이름 다름으로 전부 오류 처리",
   "evidence": "tools/packs/selftest_all.js checkPack 의 'axis.nscm !== n.name' 오류. node tools/packs/selftest_all.js --only sp-first --no-run → '축 devMode 팩 이름 db-first 과 다름(sp-first)', --only express-mssql → '축 tobeBe 팩 이름 springboot35-mybatis 과 다름'",
@@ -28,13 +28,63 @@
       "at": "2026-12-05 09:14:39",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205000542_SELF): 묶음 끝 게이트 S2 팩 이름 검사 실패로 이 안이 반복 되돌려짐 / .vibe/orch/proposals/20261205000542_SELF.json gate.newBad: t_packs.js FAIL 6(powerbuilder, sp-first, express-mssql 팩 이름 축 다름), t_project_create.js FAIL 3, t_wizard_model.js FAIL 1"
+    },
+    {
+      "at": "2026-12-12T11:53:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:54:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1153"
+    },
+    {
+      "at": "2026-12-12T11:54:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:54:48+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 해결 근거: tools/packs/contract_v1.json:15-21 축마다 packs 목록(devMode = db-first, sp-first / tobeBe = springboot35-mybatis, express-mssql), tools/packs/selftest_all.js:107 이 axis.nscm 과 axis.packs 에 있는 이름을 통). 고치지 않고 대체 처리"
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230932_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797044015810,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797044045378,
+  "aiEndMs": 1797044083620,
+  "verifyJudge": {
+    "at": "2026-12-12T11:54:48+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only sp-first --no-run → 'ALL PASS 팩 1/1', sp-first errors [] (2026-12-12T02:54:14Z)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "편집 없음. 안 작성 때 SOME FAIL 0/1(안에 적힌 값) → 이번 실행 ALL PASS 1/1(2026-12-12T02:54:14Z). 추가 확인: --only express-mssql --no-run → ALL PASS 팩 1/1(02:54:15Z), 전체 --no-run → ALL PASS 팩 14/14, fail 0, missingPacks 0건(02:54:22Z). 팩별 selftest 는 --no-run 이라 미실행",
+    "note": "해결 근거: tools/packs/contract_v1.json:15-21 축마다 packs 목록(devMode = db-first, sp-first / tobeBe = springboot35-mybatis, express-mssql), tools/packs/selftest_all.js:107 이 axis.nscm 과 axis.packs 에 있는 이름을 통과시킴, 같은 파일 13줄 주석에 20261204233547_SELF 표기. 안의 'NSCM 팩 이름 대조는 NSCM 프로젝트 선택 때만' 조건은 코드에 없으나 목록에 있는 이름은 프로젝트와 상관없이 통과해 안이 지적한 오류가 나오지 않음. 파일 수정 0건",
+    "followups": []
+  }
 }

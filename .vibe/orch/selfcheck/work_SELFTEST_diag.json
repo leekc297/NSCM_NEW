@@ -1,0 +1,75 @@
+{
+ "seen": {
+  "S16|A|SELFTEST|S1|tools/Harness/verify/coverage.py": {
+   "rows": 1,
+   "at": "2026-12-09 23:30:49"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/doc_proof.py": {
+   "rows": 1,
+   "at": "2026-12-09 23:30:49"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/facts_append_tables.py": {
+   "rows": 1,
+   "at": "2026-12-09 23:30:49"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/align_check.py": {
+   "rows": 1,
+   "at": "2026-12-11 20:45:40"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/decisions.py": {
+   "rows": 1,
+   "at": "2026-12-11 20:45:40"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/facts_auth.py": {
+   "rows": 1,
+   "at": "2026-12-11 20:45:40"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/facts_auth_db.py": {
+   "rows": 1,
+   "at": "2026-12-12 02:47:29"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/judge.py": {
+   "rows": 1,
+   "at": "2026-12-12 02:47:29"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/make_test_report.py": {
+   "rows": 1,
+   "at": "2026-12-12 02:47:29"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/make_verify_docs.py": {
+   "rows": 1,
+   "at": "2026-12-12 09:34:18"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/_tmp_new_sort.py": {
+   "rows": 1,
+   "at": "2026-12-12 09:34:18"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/applicability.py": {
+   "rows": 1,
+   "at": "2026-12-12 09:34:18"
+  }
+ },
+ "lastMs": 1797035658781,
+ "lastAt": "2026-12-12 09:34:18",
+ "left": {
+  "S16|A|SELFTEST|S1|tools/Harness/verify/facts_cellclear.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/facts_combovalues.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/facts_prereq.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/make_ui_test_sheet.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/verify_if_stale.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_layout.py": 2,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live.py": 2,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live_ingest.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/checker_regress.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/checklist_selftest.py": 1
+ },
+ "remaining": [
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_layout.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live_ingest.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/checker_regress.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/checklist_selftest.py"
+ ],
+ "lastResult": "개선안 3건",
+ "summary": "SELFTEST 입력 8건 중 3건 진단(우선순위 2: make_verify_docs.py, 우선순위 3 이름순: _tmp_new_sort.py, applicability.py). make_verify_docs.py, applicability.py 는 자가 시험 추가안. _tmp_new_sort.py 는 facts_sortrules.py 의 옛 사본이라 예외 행 추가안. 세션에서 python 실행이 승인 대기로 막혀 기대값은 소스 읽기로 정했고 측정값은 반영 전 미측정. make_verify_docs.py 를 대상으로 한 대기 안 20261205181013_SELF, 20261205182829_SELF 는 원인이 달라 dupOf 없음. 반영 전에 그 파일을 다시 읽어야 함. 남은 5건은 remaining."
+}

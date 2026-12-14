@@ -1,0 +1,99 @@
+{
+  "id": "20261214_061718_R12_ALL_2",
+  "at": "2026-12-14T06:17:18+09:00",
+  "ms": 1797196638638,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 377초(기준 300초) 20261210095748_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261210095748_SELF|1797194455143",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-14 05:40~2026-12-14 05:47 회차 2개: 2026-12-14 05:43 S1,S2,S4 179초 · 2026-12-14 05:47 S1,S2,S4 183초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261210095748_SELF|1797194455143",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T06:25:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T06:27:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U49 감지기 오판. tools/VibeManager/orch-usercheck.js gateDurationLong(1628줄부터)이 같은 propId 이고 간격 60초 이하인 회차를 게이트 1회로 묶음. 20261210095748_SELF 의 반영 전 게이트(05:43:54 끝, 179초)와 반영 뒤 게이트(05:47:11 끝, 183초)가 간격 약 14초라 377초 1회로 합쳐짐. 두 회차 모두 S2 포함, restaleNo 0 이고 각각 기준 300초 안임(events.jsonl 59821줄, 59846줄) · 같은 개선안이 이미 있음 20261213100521_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T06-25-43_claude_orch.log",
+      "sec": 89,
+      "turns": 22,
+      "costUsd": 1.3033936000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T08:44:08+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261213100521_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U49 감지기 오판. tools/VibeManager/orch-usercheck.js gateDurationLong(1628줄부터)이 같은 propId 이고 간격 60초 이하인 회차를 게이트 1회로 묶음. 20261210095748_SELF 의 반영 전 게이트(05:43:54 끝, 179초)와 반영 뒤 게이트(05:47:11 끝, 183초)가 간격 약 14초라 377초 1회로 합쳐짐. 두 회차 모두 S2 포함, restaleNo 0 이고 각각 기준 300초 안임(events.jsonl 59821줄, 59846줄)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 게이트 회차, 안 이력, 과거 U49 사건, 대기 개선안 대조",
+        "result": "대기 안 20261213100521_INC 와 원인, 대상이 같음"
+      },
+      {
+        "grade": "A",
+        "what": "대기 안의 묶음 조건(restaleNo > 0, why 에 '다시 잼', 앞 회차 ran 에 S2 없음 가운데 하나)을 실제 events.jsonl 에 대입해 계산",
+        "result": "이번 사건과 12-13 사건 2건이 300초 초과 목록에서 빠지고, 다시 잼으로 길어진 12-10 사건 5건은 남음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "임시 node 스크립트로 events.jsonl 전체의 묶음 조건 변경 전후를 계산함(2026-12-14 06:26 전후). 300초 초과 묶음 394개 → 279개, 2026-12-14 05:40 묶음은 변경 전 377초로 있고 변경 후 없음. 소스를 고치지 않아 t_orch_usercheck.js 는 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U49 게이트 소요 감지기가 반영 전 게이트와 반영 뒤 게이트를 한 게이트로 합쳐 300초 넘김 오판(기존 안과 같음)",
+      "dupOf": "20261213100521_INC",
+      "level": "L3",
+      "levelWhy": "같은 묶음 조건의 오판이 2건 이상: 12-09 사건 6건, 12-13 사건 2건(425초, 316초), 이번 1건(377초)",
+      "evidence": "events.jsonl 59821줄 179초, 59846줄 183초(propId 20261210095748_SELF, ran S1,S2,S4, restaleNo 0, 간격 약 14초). orch-usercheck.js gateDurationLong 의 묶음 조건 = 같은 pid, 간격 gapSec 60초 이하",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "변경 전: 같은 안 번호, 간격 60초 이하면 묶음. 변경 후: 여기에 restaleNo > 0, why 에 '다시 잼' 있음, 묶음 마지막 회차 ran 에 S2 없음 가운데 하나를 더함(20261213100521_INC 와 같음)",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 의 U49 시험 통과(반영 전 미측정). 실제 events.jsonl 의 2026-12-14 05:40 묶음: 지금 377초 1건 → 이 변경만으로 기대값 0건. 2026-12-10 의 다시 잼 묶음 5건(305~351초)은 그대로 남아야 함",
+      "rollback": "orch-usercheck.js 반영 전 백업으로 묶음 조건을 되돌리고 더한 시험을 지움",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          "orch-usercheck.js:gateDurationLong"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261213100521_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213100521_INC",
+    "at": "2026-12-14T06:27:17+09:00"
+  },
+  "progressAt": "2026-12-14T06:27:17+09:00",
+  "gone": true
+}

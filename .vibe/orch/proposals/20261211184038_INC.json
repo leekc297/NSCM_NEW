@@ -1,0 +1,25 @@
+{
+  "id": "20261211184038_INC",
+  "at": "2026-12-11T18:40:38+09:00",
+  "ms": 1796982038876,
+  "source": "incident",
+  "status": "pending",
+  "sig": "cpu 비교 기록을 같은 n초끼리 짝짓고 un 감지기는 짝이 맞는 기록만 판정",
+  "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정",
+  "evidence": "cpu_check.jsonl 804행 vmoAt 2026-12-11T05:28:51.313Z, at 05:31:20.205Z, vmoCpu 15.9, taskMgr 67 · orch-state.js 203~207줄 · orch-usercheck.js 1692~1709줄",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "20261210123618_INC 와 같음",
+  "verify": "20261210123618_INC 와 같음. 지금 잰 값 = 14:31~14:40 구간 실패 1건, 기대값 = 짝 없는 14:31 행을 빼면 0건",
+  "rollback": "20261210123618_INC 와 같음",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "같은 서명 R12|S13|U51|1796967080205 오판 2건(15:37, 18:34), 같은 원인 개선안 3건(20261210123618_INC, 20261210123832_INC, 20261210174330_INC). 공통 원인 = cpuCheck 가 측정 시각이 다른 두 값을 한 행에 기록함",
+  "incident": "20261211_183424_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261210123618_INC(다시 세운 20261213180801_SELF)"
+}

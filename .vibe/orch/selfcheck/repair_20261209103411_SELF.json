@@ -1,0 +1,70 @@
+{
+ "proposal": {
+  "id": "20261209103411_SELF",
+  "title": "리허설 게이트 2(engine_selfcheck.py, inventory_check.py)",
+  "evidence": "플랜 4.3 :446",
+  "targets": [
+   "Doc/vm_multi_project/p9/gate2_selfcheck.txt (신규)"
+  ],
+  "before_after": "없음 → 두 도구 종료 코드와 검사 10종 건수",
+  "verify": "종료 코드 0, 이동 전 대비 새 건수 0",
+  "sig": "리허설 게이트 n engine_selfcheck.py inventory_check.py",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --gates 2 를 2번 실행. 이동 전(--project, --core = C:\\Projects\\NSCM, 13:12:28~13:14:44): inventory_check rc 0, engine_selfcheck rc 0, [selfcheck] PASS, 검사 10종 0건. 이동 뒤(--project %TEMP%\\p9_rehearsal\\NSCM --core %TEMP%\\p9_rehearsal\\VibeCore, 13:15:06): inventory_check rc 0, == PASS ==, 9종 OK. engine_selfcheck rc 1, VibeCore\\tools\\Harness\\vibe_ctx.py:44 순환 import(AttributeError partially initialized module 'vibe_ctx') 뒤 engine_selfcheck.py:34 RuntimeError. 이동 전 대비 새 실패 1건, 검사 10종 건수 이동 뒤 미측정"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/gate2_selfcheck.txt"
+  ],
+  "verify_result": "반영 전 → 반영 뒤: gate2_selfcheck.txt 없음 → 98줄 생성(2026-12-09 13:17). 게이트 2 이동 전 pass=True(rc 0/0, 10종 0건, 135.1초, p12 기준 대비 차이 0) → 이동 뒤 pass=False(inventory_check rc 0, engine_selfcheck rc 1, 0.1초). p9_gates.py 자체 종료 코드는 두 번 다 1이며 게이트 2만 돌리면 compare 판정 행이 없어서 나는 값임(p9_gates.py:572). grep 확인: 파일 3줄 '판정 pass=False', 36줄 이동 뒤 원문 판정, 79줄 이동 전 원문 판정",
+  "note": "산출물 파일은 작성했고 측정값을 그대로 기록함. v1 실패 원인은 이번 안 대상 밖인 패치(Doc/vm_multi_project/p9/patches/harness.diff 4614줄 묶음, index.csv 1365줄 번호 1364)가 vibe_ctx.py 의 REPO 줄을 자기 import 호출로 바꾼 것임. 묶음 지시는 engine_selfcheck 전체 실행 금지였으나, 이 안의 산출물이 그 실행 결과라서 p9_gates.py 로 2번 실행함. 저장소 소스 수정 0건",
+  "followups": [
+   {
+    "title": "P9 패치가 vibe_ctx.py 자신의 REPO 줄을 vibe_ctx.project_root() 호출로 바꿔 순환 import 발생",
+    "evidence": "%TEMP%\\p9_rehearsal\\VibeCore\\tools\\Harness\\vibe_ctx.py:44 AttributeError partially initialized module 'vibe_ctx' → engine_selfcheck.py:34 RuntimeError. 생성 출처 Doc/vm_multi_project/p9/patches/harness.diff:4614 묶음, index.csv 1365줄(번호 1364). 같은 파일 816줄(index.csv 1367줄)도 같은 치환이라 같은 문제가 있는지 미확인",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+     "Doc/vm_multi_project/p9/patches/harness.diff",
+     "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "before_after": "vibe_ctx.py 안의 루트 계산 줄을 project_root(), tools_root() 로 치환함 → vibe_ctx.py 자신은 치환 대상에서 빼고, 44줄은 이 파일 안 함수나 __file__ 기준 CORE 계산을 직접 씀",
+    "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%\\p9_rehearsal\\NSCM --core %TEMP%\\p9_rehearsal\\VibeCore --ref Doc/vm_multi_project/p12 --out %TEMP%\\p9_gate2_reh --gates 2. 지금 engine_selfcheck rc 1(0.1초), 기대 rc 0과 [selfcheck] PASS, 검사 10종 0건(이동 전 13:12 값과 같음)",
+    "rollback": "gen_patches.py, harness.diff, index.csv 를 바꾸기 전 판으로 되돌리고 리허설 패치를 다시 적용",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "13:10:56 VMO 자동(게이트 통과 조건): 승인",
+  "13:11:23 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1311",
+  "13:11:27 VMO: 반영 시작",
+  "13:16:29 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:16:29 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 → 반영 뒤: gate2_selfcheck.txt 없음 → 98줄 생성(2026-12-09 13:17). 게이트 2 이동 전 pass=True(rc 0/0, 10종 0건, 135.1초, p12 기준 대비 차이 0) → 이동 뒤 pass=False(inventory_check rc 0, engine_selfcheck rc 1, 0.1초). p9_gates.py 자체 종료 코드는 두 번 다 1이며 게이트 2만 돌리면 compare 판정 행이 없어서 나는 값임(p9_gates.py:57 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209103411_SELF",
+ "heldFollowups": [
+  {
+   "title": "P9 패치가 vibe_ctx.py 자신의 REPO 줄을 vibe_ctx.project_root() 호출로 바꿔 순환 import 발생",
+   "evidence": "%TEMP%\\p9_rehearsal\\VibeCore\\tools\\Harness\\vibe_ctx.py:44 AttributeError partially initialized module 'vibe_ctx' → engine_selfcheck.py:34 RuntimeError. 생성 출처 Doc/vm_multi_project/p9/patches/harness.diff:4614 묶음, index.csv 1365줄(번호 1364). 같은 파일 816줄(index.csv 1367줄)도 같은 치환이라 같은 문제가 있는지 미확인",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ]
+  }
+ ],
+ "followups": []
+}

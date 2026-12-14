@@ -91,6 +91,21 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   const rs = got.map(x => x.rule);
   chk('R4 대기 지연', rs.includes('R4')); chk('R5 진행 없음', rs.includes('R5')); chk('R9 죽은 잠금', rs.includes('R9'), JSON.stringify(got.filter(x => x.rule === 'R9').map(x => x.screen)));
   const n1 = got.length; w.tick(); chk('같은 사건 다시 만들지 않음', got.length === n1, String(got.length - n1));
+  // 개선안 20261201204533_INC: wait.start 뒤 wait.update = R4 detail 은 마지막 사유, evidence 는 첫 사유와 마지막 사유, 대기 초는 wait.start 기준 그대로
+  {
+    const t0 = Date.now() - 20000;
+    st.apply({ ms: t0, type: 'wait.start', src: 'py', pid: me, kind: 'admit', screen: 'TST0013', why: '다른 화면(SSP0005)이 방금 시작해 부하 상승 대기 중(65초 남음)' });
+    st.apply({ ms: Date.now() - 1000, type: 'wait.update', src: 'py', pid: me, kind: 'admit', screen: 'TST0013', why: '실행 중 2개 · 여유 메모리 1012MB(기준 ≥3072)' });
+    const ws = st.snapshot().waits.find(x => x.screen === 'TST0013');
+    w.tick(); const r4 = got.filter(x => x.rule === 'R4' && x.screen === 'TST0013');
+    const e4 = r4[0] && r4[0].evidence;
+    chk('R4 사유 바뀜: detail = 마지막 사유', r4.length === 1 && /1012MB/.test(r4[0].detail), r4[0] && r4[0].detail);
+    chk('R4 사유 바뀜: evidence 첫 사유, 마지막 사유, 바뀐 1번', e4 && /부하 상승 대기/.test(e4.why_first) && /1012MB/.test(e4.why_last) && e4.why_changes === 1, JSON.stringify(e4 && { f: e4.why_first, l: e4.why_last, n: e4.why_changes }));
+    chk('R4 사유 바뀜: 대기 초 = wait.start 기준(19초 이상) 그대로', ws && ws.sec >= 19 && /부하 상승 대기/.test(ws.why) && e4 && Math.abs(e4.sec - ws.sec) <= 1 && e4.sec >= 19, JSON.stringify({ sec: ws && ws.sec, ev: e4 && e4.sec }));
+    st.apply({ ms: Date.now() - 5000, type: 'wait.start', src: 'py', pid: me, kind: 'admit', screen: 'TST0014', why: 'CPU 95%' });
+    w.tick(); const r4b = got.find(x => x.rule === 'R4' && x.screen === 'TST0014');
+    chk('R4 사유 그대로: detail = 첫 사유, 바뀐 0번', r4b && r4b.detail === 'CPU 95%' && r4b.evidence.why_last === 'CPU 95%' && r4b.evidence.why_changes === 0, r4b && r4b.detail);
+  }
   // R5: 로그 무출력 12분이어도 E2E 추적 파일이 30초 전에 바뀌었으면 사건 없음 · 추적 파일도 13분 전이면 사건 (개선안 20261119205920_INC)
   {
     const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const cfg0 = fs.readFileSync(hj, 'utf8');
@@ -246,6 +261,16 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('주인 없는 claude.end exit 1 = 알림 1건, 열린 사건 0건', got.length === b + 1 && got[b].notice === true && got[b].reload === 'cut' && got[b].status === 'resolved', got.slice(b).map(x => `${x.rule} ${x.status} ${x.title}`).join(','));
     b = got.length; C({ wb: 43, screen: 'TST0043', stoppedBy: '' });
     chk('중지 주체 없는 claude.end exit 1 = R7 1건', got.length === b + 1 && got[b].rule === 'R7' && got[b].status === 'open' && !got[b].notice, got.slice(b).map(x => `${x.rule} ${x.status}`).join(','));
+    b = got.length; C({ wb: 44, screen: '', source: 'orch', stoppedBy: '', hasResult: true, resultError: false, afterResultKill: true, lastType: 'keep_alive' });
+    chk('정상 결과 뒤 VMO 가 끊은 claude.end exit 1 = 사건 0건(12-10)', got.length === b, got.slice(b).map(x => x.rule + ' ' + x.title).join(','));
+    b = got.length; C({ wb: 45, screen: '', source: 'orch', stoppedBy: '', hasResult: true, resultError: true, afterResultKill: true });
+    chk('오류 결과 뒤 끊긴 claude.end exit 1 = R7 1건', got.length === b + 1 && got[b].rule === 'R7', got.slice(b).map(x => x.rule).join(',') || '0건');
+    // 개선안 20261205142606_INC: 값 = events.jsonl:26158(2026-12-05 13:05:20, 개선안 반영 NSCM 회귀 게이트 1~6 측정). pid 는 주인 없는 실행 알림 판정을 피하려고 뺌. 원래 screen '' 는 앞 표본(wb 45)의 같은 서명 사건과 겹쳐 중복 방지에 걸리므로 TST0158 로 둠
+    const R26158 = { wb: 0, screen: 'TST0158', source: 'orch', label: '개선안 반영 NSCM 회귀 게이트 1~6 측정', exit: 1, ms_run: 413047, anyOutput: true, hasResult: true, lastType: 'keep_alive', stoppedBy: '', resultError: false, session: 'fdeef246', stderrTail: '', timedOut: false };
+    b = got.length; C(Object.assign({}, R26158, { afterResultKill: true }));
+    chk('26158행 값(결과 받은 뒤 VMO 가 끊음) = R7 0건', got.length === b, got.slice(b).map(x => x.rule + ' ' + x.title).join(',') || '0건');
+    b = got.length; C(Object.assign({}, R26158, { afterResultKill: false }));
+    chk('26158행 값에 afterResultKill false = R7 1건', got.length === b + 1 && got[b].rule === 'R7', got.slice(b).map(x => x.rule).join(',') || '0건');
   }
   // 저장·조회·상태 변경
   const all = w.list(); chk('사건 파일 저장', all.length === got.length, `${all.length}/${got.length}`);
@@ -265,6 +290,63 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const other = w.raise('R1', { title: 'S8.verify 실패', sig: 'other|x', screen: 'TST0009' });
     chk('push 사건이 아니면 원인 분류 없음', !w.get(other.id).pushInfo && w.pushInfoOf(w.get(other.id)) === null);
     got.length = 0; }
+  // 개선안 20261209171142_SELF: dedupeNotice 알림(R18)은 dedupeMin 안 같은 알림에 횟수만 더함. dedupeNotice 없는 알림은 종전대로 새 파일
+  { const files = sig => w.list().filter(x => x.sig === sig);
+    const R = () => w.raise('R18', { notice: true, dedupeNotice: true, sig: 'R18|orphan', title: '부모가 끝난 프로세스 1건', detail: 'pid 1' });
+    const a = R(); const b2 = R(); const f1 = files('R18|orphan');
+    chk('dedupeNotice 알림 2회 = 파일 1개, count 2', f1.length === 1 && a.id === b2.id && w.get(a.id).count === 2 && w.get(a.id).status === 'resolved', `${f1.length} count ${w.get(a.id).count}`);
+    const old = w.list().find(x => x.id === a.id); const j = JSON.parse(fs.readFileSync(old.file, 'utf8')); j.ms = Date.now() - ((w.DEF.dedupeMin || 30) + 1) * 60000; fs.writeFileSync(old.file, JSON.stringify(j));
+    const c = R(); const f2 = files('R18|orphan');
+    chk('dedupeMin 지난 뒤 dedupeNotice 알림 = 새 파일', f2.length === 2 && c.id !== a.id && w.get(c.id).count === 1, `${f2.length}`);
+    const N = () => w.raise('R16', { notice: true, sig: 'R16|x', title: 'FE CPU 알림' }); const n1 = N(); const n2 = N();
+    chk('dedupeNotice 없는 같은 sig 알림 2회 = 파일 2개', files('R16|x').length === 2 && n1.id !== n2.id, `${files('R16|x').length}`);
+    // 개선안 20261204193036_REVIEW: 같은 PID 묶음(순서 무관)이면 횟수만, 묶음이 바뀌면 새 파일
+    const P = pids => w.raise('R18', { notice: true, dedupeNotice: true, sig: 'R18|dup', title: '중복 프로세스', evidence: { pids } });
+    const p1 = P([11, 12]); const p2 = P([12, 11]);
+    chk('같은 PID 묶음 알림 2회 = 파일 1개, count 2', files('R18|dup').length === 1 && p1.id === p2.id && w.get(p1.id).count === 2, `${files('R18|dup').length}`);
+    const p3 = P([11, 13]);
+    chk('PID 묶음이 바뀐 알림 = 새 파일', files('R18|dup').length === 2 && p3.id !== p1.id && w.get(p3.id).count === 1, `${files('R18|dup').length}`);
+    got.length = 0; }
+  // 개선안 20261202100407_REVIEW_2: 체인 실행 중 5173 꺼짐 → 2초 뒤 켜짐 = 그 자리에서 사건 resolved, 기록 '꺼짐 2초'. acting 사건, 다른 포트, listen 사건은 그대로
+  { const SV = (port, state, prev, msAt) => E('server.state', { port, name: 'NSCM FE', state, prev, owner: 'vm', source: 'poll', ms: msAt });
+    E('chain.start', { wb: 60, screen: 'TST0060', chain: 'docs', chainLabel: '문서 생성', runId: 'sv60', shown: 2 });
+    const t0 = Date.now(); const b = got.length; SV(5173, 'down', 'up', t0);
+    const inc = got.slice(b).find(x => x.rule === 'R6' && x.sig === 'R6|down|5173');
+    SV(5173, 'up', 'down', t0 + 2000); const r = inc && w.get(inc.id); const last = r && r.actions[r.actions.length - 1];
+    chk('5173 꺼짐 → 2초 뒤 켜짐 = 사건 resolved, 기록 꺼짐 2초', !!inc && r.status === 'resolved' && r.downSec === 2 && /포트 5173 응답 회복\(꺼짐 2초\)/.test(last && last.what), r ? `${r.status} ${last && last.what}` : '사건 없음');
+    SV(5174, 'down', 'up', t0 + 3000); const a = got.find(x => x.sig === 'R6|down|5174'); w.update(a.id, { status: 'acting' }, { by: 'test', what: '재기동 중' });
+    SV(5174, 'up', 'down', t0 + 4000); chk('acting 사건은 켜짐 이벤트로 닫지 않음', w.get(a.id).status === 'acting', w.get(a.id).status);
+    const L = w.raise('R6', { screen: '', sig: 'R6|listen|5175', title: 'listen' }); SV(5175, 'up', 'down', t0 + 5000);
+    chk('R6 listen 사건은 대상 아님', w.get(L.id).status === 'open', w.get(L.id).status);
+    E('chain.end', { wb: 60, screen: 'TST0060', chain: 'docs', chainLabel: '문서 생성', runId: 'sv60', ok: true, claudeRan: 1, claudeSkipped: 0, scriptRan: 1 });
+    got.length = 0; }
+  // 개선안 20261201220608_INC: 검사기 보완 순서 대기(enginefix)는 잠금 주인 화면 체인이 있고 잠금 60분 이내면 R4 없음(사건 20261201_215920_R4_SCP0028 재현)
+  { const lf = path.join(root, 'Doc', 'verify', '_engine_fix.lock');
+    const L = (screen, minAgo) => fs.writeFileSync(lf, JSON.stringify({ screen, at: 'x', pid: 1, ts: Date.now() / 1000 - minAgo * 60 }));
+    const W = (screen, kind) => st.apply({ ms: Date.now() - 5000, type: 'wait.start', src: 'py', pid: me, kind: kind || 'enginefix', screen, blocker: 'SSP0014', why: '검사기 보완 순서 대기' });
+    const WE = (screen, kind) => st.apply({ ms: Date.now(), type: 'wait.end', src: 'py', pid: me, kind: kind || 'enginefix', screen });
+    const CS = (screen, runId) => E('chain.start', { wb: runId, screen, chain: 'verify', chainLabel: 'CheckList', runId, shown: 5 });
+    const CE = (screen, runId) => E('chain.end', { wb: runId, screen, chain: 'verify', chainLabel: 'CheckList', runId, ok: true, claudeRan: 1, claudeSkipped: 0, scriptRan: 1 });
+    const r4 = s => got.filter(x => x.rule === 'R4' && x.screen === s);
+    CS('SSP0014', 'ef14');
+    L('SSP0014', 41); W('SCP0028'); w.tick(); w.tick();
+    chk('v1 enginefix SCP0028, 잠금 SSP0014 41분, SSP0014 체인 있음 = R4 0건', r4('SCP0028').length === 0, String(r4('SCP0028').length)); WE('SCP0028');
+    L('SSP0099', 41); W('SCP0081'); w.tick();
+    chk('v2 주인 SSP0099 체인 없음 = R4 1건, evidence 에 주인, 잠금 시각', r4('SCP0081').length === 1 && r4('SCP0081')[0].evidence.enginefix.owner === 'SSP0099' && r4('SCP0081')[0].evidence.enginefix.lock_at === 'x', JSON.stringify(r4('SCP0081').map(x => x.evidence.enginefix))); WE('SCP0081');
+    L('SSP0014', 61); W('SCP0082'); w.tick();
+    chk('v2 잠금 61분 = R4 1건', r4('SCP0082').length === 1, JSON.stringify(r4('SCP0082').map(x => x.evidence.enginefix))); WE('SCP0082');
+    fs.unlinkSync(lf); W('SCP0083'); w.tick();
+    chk('v2 잠금 파일 없음 = R4 1건', r4('SCP0083').length === 1 && r4('SCP0083')[0].evidence.enginefix.why === '잠금 파일 없음', JSON.stringify(r4('SCP0083').map(x => x.evidence.enginefix))); WE('SCP0083');
+    fs.writeFileSync(lf, '{broken'); W('SCP0087'); w.tick();
+    chk('잠금 파일 읽기 실패 = R4 1건', r4('SCP0087').length === 1 && r4('SCP0087')[0].evidence.enginefix.why === '잠금 파일 읽기 실패', JSON.stringify(r4('SCP0087').map(x => x.evidence.enginefix))); WE('SCP0087');
+    L('SSP0014', 41); W('SCP0084', 'admit'); w.tick();
+    chk('v2 같은 조건의 kind admit = R4 1건, enginefix 근거 없음', r4('SCP0084').length === 1 && !r4('SCP0084')[0].evidence.enginefix, String(r4('SCP0084').length)); WE('SCP0084', 'admit');
+    CS('SSP0005', 'ef05'); L('SSP0005', 5); W('SCP0085'); w.tick();
+    chk('v3 주인이 SSP0005 로 바뀐 뒤 체인 있음(blocker SSP0014) = R4 0건', r4('SCP0085').length === 0, String(r4('SCP0085').length)); WE('SCP0085'); CE('SSP0005', 'ef05');
+    L('SSP0014', 41); W('SCP0086'); w.tick();
+    const before = r4('SCP0086').length; CE('SSP0014', 'ef14'); w.tick();
+    chk('v4 주인 체인 진행 중 0건 → 체인 끝난 뒤 tick = R4 1건', before === 0 && r4('SCP0086').length === 1, `${before} → ${r4('SCP0086').length}`); WE('SCP0086');
+    try { fs.unlinkSync(lf); } catch { } }
   console.log('사건 목록:'); for (const x of w.list().reverse()) console.log('  ', x.rule, x.screen || '-', '|', x.title);
   w.dispose(); st.dispose(); await sleep(50);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

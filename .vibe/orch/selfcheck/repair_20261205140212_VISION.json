@@ -1,0 +1,129 @@
+{
+ "proposal": {
+  "id": "20261205140212_VISION",
+  "title": "개념 재정립: U21 대기 중 L4 안을 먼저 반영하고, 여러 안에 걸친 같은 실패는 원인 1건으로 셈",
+  "evidence": "proposals/20261205132805_SELF history '2026-12-05 13:28:06 반영 실패한 20261204230943_SELF 의 추가 항목 1건 포함됨'(13:28 재발 줄, 실패 아닌 안내 글) · 20261204035043_VISION status pending, batch.json 105행 대기 · t_packs.js 같은 FAIL 줄로 20261204230925_SELF 10:49, 20261204230926_SELF 11:11 와 11:24, 20261204230927_SELF 12:11 실패 4건 · 12-04 08:00~22:03 '결과 JSON 없음' 8건 · orch-usercheck.js:586 isFail, :596 안마다 셈, :608 key S13|U21|count · incidents/20261204_111313_R12_ALL.json dupOf 20261204035043_VISION. 원인 일부(안내 글, 반영할 수 없는 안)가 20261204035043_VISION 과 같고 대상 orch-ladder.js 대기 L4 확인, 원인 서명 셈은 그 안에 없어 dupOf 를 쓰지 않음 · 진단 사다리 묶음 L4|struct|usercheck|U21 · 문서 .vibe/orch/vision/concept_20261205_L4_struct_usercheck_U21.md",
+  "targets": [
+   "tools/VibeManager/orch-ladder.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-usercheck.js",
+   ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+   "tools/Harness/harness.json",
+   "tools/VibeManager/test/t_orch_ladder_l4pending.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_improve_link.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_ladder_step_newfiles.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_gateid.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_batch_proj.js",
+   "tools/VibeManager/test/t_orch_batch_retry.js",
+   "tools/VibeManager/test/t_orch_batch_rolepark.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_consult.js",
+   "tools/VibeManager/test/t_orch_history.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_applyfail_repair.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ladder_rediag_wait.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_propwait.js",
+   "tools/VibeManager/test/t_orch_roles.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_undo.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_preflight_batch_deps.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_u33_consult.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "지금: U21 은 '반영 실패' 줄을 안마다 1건으로 세고, 사다리는 같은 묶음 L4 안이 대기 중이어도 재발이면 L4 진단을 다시 함. 새: 같은 key 에 반영 전 L4 안이 있으면 새 진단 없이 그 안을 BATCH JOB 맨 앞으로 올리고, U21 은 게이트 시험 파일과 FAIL 첫 줄, 끊김 종류로 만든 원인 서명 1개를 1건으로 셈.",
+  "verify": "1) python 으로 proposals 폴더를 읽어 20261204035043_VISION status 확인. 지금 pending, 기대 applied. 2) node tools/VibeManager/test/t_orch_ladder_l4pending.js. 지금 파일 없음, 기대 PASS(대기 L4 안 있는 묶음 사본 scan 에서 새 VISION 안 0건, runs 증가 0). 3) U21 사본 입력(12-04 13:58~12-05 13:58 실패 줄 14건). 지금 원 줄 14건(실행 끊김 7, 게이트 6, 검증 1, 안내 글 1), done, hold 제외 뒤 건수 반영 전 미측정. 기대 t_packs.js 서명 1건(안 3개), 결과 JSON 없음 서명 1건, 안내 글 0건. 4) node tools/VibeManager/test/run_all.js 반영 전후 신규 FAIL 0.",
+  "sig": "ln|struct|usercheck|un|lnpending samecausemulti"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python 으로 proposals 조회. 글자 그대로의 값은 기대 applied 와 다른 superseded 임(supersededBy, absorbedInto = 20261209043116_VISION). 그 원장 6단계 하위 안 20261210025907_SELF 가 applied 이고 orch-propstate.stateOf(20261204035043_VISION) = done 이라 내용 반영으로 판정함. status 값은 고치지 않음"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_ladder_l4pending.js tools/VibeManager. 반영 전 파일 없음(exit 1) → 반영 뒤 exit 0, PASS 19, FAIL 0. 새 VISION 안 0건, AI 호출 0회, runs 증가 0, 대기 L4 안이 BATCH JOB 맨 앞"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "12-04 13:58~12-05 13:58 실패 줄 14건 사본(실행 끊김 6, 게이트 6, 검증 1, 안내 글 1. 개선안에 적힌 실행 끊김 7건은 지금 기록에서 6건). 반영 전 방식(u21BySig false) 실행 끊김 6건, 게이트 시험 6건 → 반영 뒤 결과 JSON 없음 서명 1건(안 6개), t_packs.js 서명 1건(안 3개, 4회), 안내 글 0건. 게이트 시험 전체는 서명 3건. 지금 안 상태로 done, hold 를 빼면 남는 실패 1건(20261201112959_SELF), done 12건"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-ladder.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-usercheck.js",
+   ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+   "tools/Harness/harness.json",
+   "tools/VibeManager/test/t_orch_ladder_l4pending.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+  ],
+  "verify_result": "2026-12-13 06:53:14~06:57:06 대상 시험 59개 실행: 58개 exit 0, t_orch_usercheck_u21_cause.js FAIL 1(종전 건수 기대값). 기대값을 고친 뒤 06:57:30 부터 다시 실행: t_orch_usercheck_u21_cause 'exit 0 PASS 28 FAIL 0'(반영 전 PASS 27), t_orch_ladder_l4pending 'exit 0 PASS 19 FAIL 0'(반영 전 파일 없음), t_orch_usercheck 'exit 0 PASS 787 FAIL 0'(반영 전 787). t_orch_ladder PASS 121, t_orch_batch PASS 140, t_orch_applyfail PASS 32 는 반영 전과 같음. node --check 3개 파일 통과. 문장 규칙 위반 반영 전 → 뒤: orch-ladder.js 0 → 0, orch-batch.js 2 → 2, orch-usercheck.js 0 → 0. run_all.js(v4)는 VMO 게이트 판정이라 미실행.",
+  "note": "U21 원인 부류 판정과 안내 글 제외는 앞선 반영 20261210025907_SELF 에 있어 고치지 않고, 남은 부분인 대기 L4 안 우선과 원인 서명 셈만 반영함. 개념 문서는 묶음 runs 에 기록을 남기라고 했으나 verify 의 runs 증가 0 에 맞춰 ladder.json 묶음의 l4First 칸과 안 history 에 남김. 되돌리기 = harness.json orch.ladderL4PendingSkip false, orch.u21BySig false. 실제 VM 창에서의 동작은 미확인."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8371, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 34.3초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213070044_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612130"
+  ]
+ },
+ "history": [
+  "06:46:08 VMO 자동(게이트 통과 조건): 승인",
+  "06:46:09 VMO: 자동 반영 안 대상에 시험 58개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_consult_batch.js",
+  "06:47:02 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8351, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 06:38:00), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0646",
+  "06:47:13 VMO: 반영 시작",
+  "07:01:54 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 34.3초 · 다시 실패 1건",
+  "07:02:00 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213070044_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612130 · 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8371, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 34.3초(다시 실패 1) · 대상 파일 64개 복원(orch-ladder.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-ladder.js.bak_prerestore_20261213_070200 / orch-batch.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-batch.js.bak_prerestore_20261213_070200 / orch-usercheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-usercheck.js.bak_prerestore_20261213_070200 / SKILL.md 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 .claude/skills/vmo-diagnosis-la"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261205140212_VISION",
+ "heldFollowups": [],
+ "followups": []
+}

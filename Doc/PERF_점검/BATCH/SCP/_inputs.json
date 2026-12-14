@@ -1,1 +1,1 @@
-{"module": "SCP", "at": "2026-12-04T16:20:00+09:00", "targets": "PR_SCP_XLS_PSI_GLOBAL", "days": "7"}
+{"module": "SCP", "at": "2026-12-10T10:17:34+09:00", "targets": "PR_SCP_ANL_PSI_PRODUCTION,PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF", "days": "14"}

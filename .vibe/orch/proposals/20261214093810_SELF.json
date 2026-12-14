@@ -1,0 +1,39 @@
+{
+  "id": "20261214093810_SELF",
+  "at": "2026-12-14T09:38:10+09:00",
+  "ms": 1797208690811,
+  "source": "self",
+  "status": "pending",
+  "sig": "사용자 지시 rn 같은 문제 prompt panel.js gitaction 의 git fetch git merge 가 원격 이름만으로 실행됨",
+  "title": "사용자 지시 R10 같은 문제: prompt-panel.js gitAction 의 git-fetch, git-merge 가 원격 이름만으로 실행됨",
+  "evidence": "tools/VibeManager/prompt-panel.js:78 t.sendText(`git fetch ${item.remote} && git branch -r ...`), :83 t.sendText(`git fetch ${item.remote} && git merge --no-ff ${item.remote}/${br}`). 계정과 URL 지정 없음. 호출처는 prompt-panel.js:123",
+  "targets": [
+    "tools/VibeManager/prompt-panel.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "터미널에 원격 이름으로 명령을 보냄 → git-upload 와 같이 vibeManager.runQuick 으로 넘겨 workbench.js 의 gitRemoteTarget 경로로 실행함",
+  "verify": "Grep 'git fetch \\$\\{item\\.remote\\}' tools/VibeManager/prompt-panel.js: 지금 2건(78, 83줄), 기대 0건. node tools/VibeManager/test/t_quick_tpl.js tools/VibeManager: 반영 전 미측정, 기대 종료 코드 0",
+  "rollback": "tools/VibeManager/prompt-panel.js 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261211092839_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -3,13 +3,73 @@
   "at": "2026-12-05T14:26:06+09:00",
   "ms": 1796448366142,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "결과 줄을 정상으로 받은 뒤 vmo 가 끊은 claude 실행 afterresultkill 을 rn 비정상 종료로 올리지 않음",
   "title": "결과 줄을 정상으로 받은 뒤 VMO 가 끊은 Claude 실행(afterResultKill)을 R7 비정상 종료로 올리지 않음",
   "evidence": "events.jsonl 26158행(exit 1, hasResult true, afterResultKill true, resultError false) · orch-agent.js:364 결과 뒤 taskkill, :382 이 경우 ok 판정 · orch-watch.js:346~355 afterResultKill 미확인 · 같은 분류 사건 keep_alive 5건(20261204_111002, 150234, 171934, 220324, 20261205_130520) · afterResultKill true 기록 7건",
   "targets": [
     "tools/VibeManager/orch-watch.js",
-    "tools/VibeManager/test/t_orch_watch.js"
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_asked.js",
+    "tools/VibeManager/test/t_need_rec.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_prediag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_timeout_burst.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "변경 전: claude.end exit 1 이면 afterResultKill true 여도 R7 '응답 중 종료' 사건 생성 → VMO 에이전트 호출과 재실행 권장. 변경 후: hasResult true, resultError false, afterResultKill true 이면 R7 을 올리지 않고 넘어감. 결과 줄이 없거나 is_error 인 경우는 종전대로 R7",
   "verify": "확인 명령 = node tools/VibeManager/test/t_orch_watch.js 에 26158행 값을 넣은 표본 추가(exit 1, hasResult true, afterResultKill true, resultError false → R7 0건 · 같은 값에 afterResultKill false → R7 1건) 그리고 node tools/VibeManager/test/run_all.js tools/VibeManager. 지금 값 = 반영 전 미측정. 기대값 = 첫 표본 R7 0건, 둘째 표본 R7 1건, run_all FAIL 0",
@@ -19,7 +79,57 @@
   "levelWhy": "같은 규칙(R7)의 같은 원인 오판이 2건 이상(이 사건 1건 직접 확인, keep_alive 같은 분류 5건, afterResultKill true 기록 7건). 공통 원인 = 감시기가 orch-agent 의 결과 뒤 종료 표시를 읽지 않음",
   "incident": "20261205_130520_R7_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T10:10:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T10:10:47+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 60개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_agent_all_incidents.js, tools/VibeManager/test/t_ai_gate.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_engine_block.js, tools/VibeManager/test/t_followups_failed.js"
+    },
+    {
+      "at": "2026-12-10T10:13:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7485, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1010"
+    },
+    {
+      "at": "2026-12-10T10:13:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T10:14:53+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: orch-watch.js:370 에 'afterResultKill true, hasResult true, resultError 없음이면 R7 넘김' 조건이 2026-12-10 사용자 지시로 이미 들어가 있어 고치지 않음. t_orch_watch.js 264~267줄의 같은 조건 표본도 이미 있었음. 이번에는 verify 의 26158행 값 표본 2건만 추가). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T10:16:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 63개 파일 통과, 시험 61개 통과(77.8초), 문장 규칙 위반 0 · 83.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T10:16:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-10 10:14:21 · node --check orch-watch.js, t_orch_watch.js 통과 · node tools/VibeManager/test/t_orch_watch.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(26158 표본 2건 PASS, 사건 파일 저장 40/40) · python tools/Docs/doc_style.py tools/VibeManager/orch-watch.js --quiet: '문장 112 | 위반 0'(기준 0) · t_orch_watch.js: 위반 3, · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/t_orch_watch.js.style.csv, Doc/_doc_style/t_orch_watch_pre.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T10-13-27_20261205142606INC_claude_orch.log",
+      "sec": 81,
+      "costUsd": 0.8673262,
+      "files": [
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/_doc_style/t_orch_watch_pre.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T10:18:49+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7487, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R7"
@@ -39,12 +149,116 @@
     ]
   },
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 14:30:34",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796865044396,
+  "autoFp": "1ac037f857",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_asked.js",
+    "tools/VibeManager/test/t_need_rec.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_prediag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_timeout_burst.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796865206281,
+  "aiEndMs": 1796865288015,
+  "verifyJudge": {
+    "at": "2026-12-10T10:14:53+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801632634786,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 63개 파일 통과, 시험 61개 통과(77.8초), 문장 규칙 위반 0 · 83.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self1010",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796865376459,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_watch.js 에 26158행 값 표본 2건 추가. 반영 전 ALL PASS(26158 표본 없음) → 반영 뒤 'PASS 26158행 값(결과 받은 뒤 VMO 가 끊음) = R7 0건 0건', 'PASS 26158행 값에 afterResultKill false = R7 1건 R7', 'PASS 사건 파일 저장 40/40', ALL PASS. run_all.js 는 묶음 지시('전체 시험 실행하지 않음')로 미실행, 묶음 끝 VMO 게이트가 판정"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 = 26158 표본 없음(미측정 항목). 반영 뒤 첫 표본 R7 0건, 둘째 표본 R7 1건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_watch.js"
+    ],
+    "verify_result": "2026-12-10 10:14:21 · node --check orch-watch.js, t_orch_watch.js 통과 · node tools/VibeManager/test/t_orch_watch.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(26158 표본 2건 PASS, 사건 파일 저장 40/40) · python tools/Docs/doc_style.py tools/VibeManager/orch-watch.js --quiet: '문장 112 | 위반 0'(기준 0) · t_orch_watch.js: 위반 3, 추가 줄을 뺀 사본도 위반 3(늘지 않음)",
+    "note": "orch-watch.js:370 에 'afterResultKill true, hasResult true, resultError 없음이면 R7 넘김' 조건이 2026-12-10 사용자 지시로 이미 들어가 있어 고치지 않음. t_orch_watch.js 264~267줄의 같은 조건 표본도 이미 있었음. 이번에는 verify 의 26158행 값 표본 2건만 추가함. 둘째 표본을 원래 screen '' 로 두면 앞 표본(wb 45)의 같은 서명(R7|응답 중 종료) 사건과 겹쳐 중복 방지에 걸려 0건이 되므로(orch-watch.js:377) screen 을 TST0158 로 둠. 다른 작업이 고치는 orch-watch.js 는 읽기만 함"
+  },
+  "snap": "prop_20261205142606_INC",
+  "earlyClosed": "2026-12-10T10:16:17+09:00"
 }

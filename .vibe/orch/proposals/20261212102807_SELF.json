@@ -1,0 +1,43 @@
+{
+  "id": "20261212102807_SELF",
+  "at": "2026-12-12T10:28:07+09:00",
+  "ms": 1797038887381,
+  "source": "self",
+  "status": "pending",
+  "sig": "tn 결함 아님 n개 도구 measure_sweep pattern_coverage pending_recheck 를 toolhealth_tn_ok.csv 에 등록",
+  "title": "T6 결함 아님 3개 도구(measure_sweep, pattern_coverage, pending_recheck)를 toolhealth_t6_ok.csv 에 등록",
+  "evidence": "T6 입력 key 3개. measure_sweep.py:133 모르는 옵션은 main('--X') → :98-101 Doc/asisfacts/screens/--X/combo_src.csv 없음 → rc 0, 쓰기(:86 --all 안, :124) 전 끝남. pattern_coverage.py:125 '-' 로 시작하는 인자를 모두 거르고 :126-128 ID 없으면 사용법 rc 2, 쓰기 :101 은 거른 ID 만 받음. pending_recheck.py:69-71 '--' 인자를 거르고 ID 없으면 rc 2, 쓰기 mark()(:49-51)는 '--mark'(:72) 안에만 있고 '-h' 같은 인자는 pending()(:37-45) 읽기만 함. 같은 방식 등록 사례 open_proposals 20261211204829_SELF, 20261212033656_SELF(다른 도구).",
+  "targets": [
+    "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ],
+  "before_after": "전: 3개 도구가 T6 후보로 다시 오름. 뒤: tool,argv_line,write_line,reason 형식으로 3행 추가. measure_sweep.py(133, 124 'combo_src.csv 없음 rc 0으로 끝남, 쓰기 전 막힘'), pattern_coverage.py(125, 101 ''-' 인자 거르고 ID 없으면 사용법 rc 2, 쓰기 전 막힘'), pending_recheck.py(69, 51 '쓰기는 --mark 안에만 있음').",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS. 실행 결과 T6 에서 이 3개 key 반영 전 3 → 반영 뒤 기대 0, ignored 에 '결함 아님' 3줄 늘어남.",
+  "rollback": "toolhealth_t6_ok.csv 에서 추가한 3행을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12 19:56:25",
+      "by": "VMO",
+      "what": "앞 차례 20261212033656_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/measure_sweep.py|argv",
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261212033656_SELF 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 19:56:25",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261212033656_SELF"
+  },
+  "autoWaitMs": 1802256985660,
+  "autoTried": false
+}

@@ -7,6 +7,7 @@
 // 값이 없거나 파일을 못 읽으면 null 을 돌려줌. 계약 missing_rule 에 따라 그 행은 미검증으로 표시함.
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const PACK_DIR = __dirname;
 const ROOT = path.resolve(PACK_DIR, '..', '..', '..', '..');
@@ -66,10 +67,35 @@ function rules() {
 
 function skills() { return PACK.skills.slice(); }
 
-// genGate: BE 생성기, BE 금지 패턴 검사기가 없음 → null(미검증)
+// genGate.check 가 부르는 파이썬 조각. 규칙, 허용 예외는 tools/Role/solution/forbidden_scan.py 와 forbidden_scan_allow.json 을 그대로 씀
+// 표준 입력 = 대상 경로 JSON 배열, 표준 출력 = { want, nfiles, hits: [[규칙, 파일, 줄, 원문, 세부]] }. 파일을 쓰지 않음
+const SCAN_DIR = rel('tools/Role/solution');
+const SCAN_PY = [
+  'import json, sys',
+  'sys.path.insert(0, sys.argv[1])',
+  'import forbidden_scan as m',
+  'files = [p for p in m.iter_files(json.load(sys.stdin)) if p.lower().endswith(m.BE_SQL_EXT)]',
+  'hits, n, _ = m.run(files)',
+  'print(json.dumps({"want": len(files), "nfiles": n, "hits": hits}))',
+].join('\n');
+
+// genGate: BE 생성기가 없어 scaffold = null(미검증)
 const genGate = {
   scaffold() { return null; },
-  check() { return null; },
+  // BE 금지 패턴 위반 목록 [{file, line, rule, detail, text}]. files = 파일 또는 폴더(저장소 루트 기준 또는 절대 경로), 대상 확장자 java, xml, sql
+  // 위반이 없으면 []. 대상 없음, 없는 경로, 읽지 못한 파일, 검사기 실행 실패는 null(미검증)
+  check(files, opts) {
+    const list = [].concat(files || []).filter(Boolean).map((f) => path.resolve(ROOT, f));
+    if (!list.length || list.some((f) => !fs.existsSync(f))) return null;
+    const r = spawnSync('python', ['-B', '-X', 'utf8', '-c', SCAN_PY, SCAN_DIR], {
+      cwd: ROOT, input: JSON.stringify(list), encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024, timeout: (opts && opts.timeoutMs) || 120000,
+    });
+    if (r.status !== 0) return null;
+    let j;
+    try { j = JSON.parse(r.stdout); } catch (_) { return null; }
+    if (!j.want || j.nfiles !== j.want) return null;
+    return j.hits.map(([rule, file, line, text, detail]) => ({ file, line, rule, detail, text: String(text).trim() }));
+  },
 };
 
 module.exports = {

@@ -1,0 +1,114 @@
+{
+  "id": "20261210184011_INC",
+  "at": "2026-12-10T18:40:11+09:00",
+  "ms": 1796895611756,
+  "source": "incident",
+  "status": "applied",
+  "sig": "t_offthread.js sn worker 비교에서 실행 시간 ms 칸 제외",
+  "title": "t_offthread.js ④ S1 worker 비교에서 실행 시간(ms) 칸 제외",
+  "evidence": "t_offthread.js:72 JSON.stringify(q1) === JSON.stringify(q2). selfcheck-s1.js:88 hidden 칸에 `· ${hs.ms}ms`. 18:39 scan 3번 호출 hidden 537ms, 528ms, 522ms. 사건 20261210_183859_R12_ALL detail 'FAIL ④ S1 worker = 같은 스레드', 같은 회차 '④ S1 같은 스레드' PASS",
+  "targets": [
+    "tools/VibeManager/test/t_offthread.js"
+  ],
+  "before_after": "전: chk('④ S1 worker = 같은 스레드', JSON.stringify(q1) === JSON.stringify(q2)). 후: const norm = q => JSON.stringify({ ...q, hidden: String(q.hidden).replace(/ · \\d+ms$/, ''), undef: String(q.undef).replace(/ · \\d+ms$/, '') }); chk('④ S1 worker = 같은 스레드(실행 시간 칸 제외)', norm(q1) === norm(q2), norm(q1) === norm(q2) ? '' : `${norm(q1)} / ${norm(q2)}`)",
+  "verify": "node tools/VibeManager/test/t_offthread.js 를 10번 실행해 10번 ALL PASS 인지 확인함. 지금은 1번 실행해 ALL PASS 이고 10번 반복은 반영 전 미측정임. 반증 확인: norm 안에서 q2.items 를 하나 빼면 ④ 가 FAIL 이고 두 결과를 출력하는지 확인함. node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "tools/VibeManager/test/t_offthread.js 72줄을 JSON.stringify(q1) === JSON.stringify(q2) 비교로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "시험 1개의 오판 1건임. 같은 서명 R12|S2|t_offthread.js 과거 사건 0건이라 L3 올림 조건에 맞지 않음",
+  "incident": "20261210_183859_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T11:04:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:04:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 10:51:58), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self1104"
+    },
+    {
+      "at": "2026-12-12T11:04:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:08:40+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 같은 내용이 개선안 20261210222929_SELF 로 t_offthread.js:72-75 에 들어 있음. 이름이 norm 대신 noMs 이고 시험 문구는 종전 '④ S1 worker = 같은 스레드' 그대로임. ' · Xms' 만 다른 두 결과를 같다고 보는 시험 1건도 75줄에 있음. 반증용 임시 파일은 삭제함). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-12T11:10:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T11:10:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 파일을 고치지 않아 반영 전과 반영 뒤가 같은 코드임. 2026-12-12 11:05:16~11:06:27 t_offthread.js 10번 실행 '1 exit 0 ALL PASS' ~ '10 exit 0 ALL PASS'. 반증 exit 1 'FAIL ④ S1 worker = 같은 스레드', 두 결과 출력. node tools/VibeManager/test/run_all.js tools/VibeManager(11:08:14 이전 종료) 'SOME FAIL 파일 300/301 PASS 7958 FAIL 1 재실행 0', 실패 = ' · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-12T11-05-00_20261210184011INC_claude_orch.log",
+      "sec": 215,
+      "costUsd": 0.7612408,
+      "files": []
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [],
+    "events": [],
+    "unparsed": [
+      "R12|S2|t_offthread.js detail '④ S1 worker = 같은 스레드'"
+    ],
+    "broad": [
+      "rule:R12"
+    ]
+  },
+  "kind": "detector",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797041067872,
+  "autoFp": "fe03309bda",
+  "testsChecked": true,
+  "applyStartMs": 1797041099616,
+  "aiEndMs": 1797041316486,
+  "verifyJudge": {
+    "at": "2026-12-12T11:08:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261212_self1104",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797041438334,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_offthread.js 10번 실행: 10번 exit 0, ALL PASS. 반증(임시 사본에서 q2.items.pop()): exit 1, 'FAIL ④ S1 worker = 같은 스레드 {items 2건} / {items 1건}' 로 두 결과 출력. run_all.js: exit 1, 파일 300/301, PASS 7958, FAIL 1. 실패 1건은 반영 전부터 어긋난 t_spec_ctx.js N1 이고 t_offthread.js 는 OK PASS 16"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "파일을 고치지 않아 반영 전과 반영 뒤가 같은 코드임. 2026-12-12 11:05:16~11:06:27 t_offthread.js 10번 실행 '1 exit 0 ALL PASS' ~ '10 exit 0 ALL PASS'. 반증 exit 1 'FAIL ④ S1 worker = 같은 스레드', 두 결과 출력. node tools/VibeManager/test/run_all.js tools/VibeManager(11:08:14 이전 종료) 'SOME FAIL 파일 300/301 PASS 7958 FAIL 1 재실행 0', 실패 = 'FAIL t_spec_ctx.js PASS 18 FAIL N1 NSCM 반환 키 35개 = 종전 33키'(반영 전부터 어긋난 항목)",
+    "note": "같은 내용이 개선안 20261210222929_SELF 로 t_offthread.js:72-75 에 들어 있음. 이름이 norm 대신 noMs 이고 시험 문구는 종전 '④ S1 worker = 같은 스레드' 그대로임. ' · Xms' 만 다른 두 결과를 같다고 보는 시험 1건도 75줄에 있음. 반증용 임시 파일은 삭제함",
+    "followups": []
+  },
+  "snap": "prop_20261210184011_INC"
+}

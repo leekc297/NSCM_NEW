@@ -98,8 +98,8 @@ const unverifiedRows = rows => rows.filter(r => UNVERIFIED.has((r.result || '').
 //   manual   = '[미검증] 자동 검사기 없음 — 검사기 구현 대상'(작업 원장 W4). 사람 결정(human 1 권장안)대로 E2E 처럼 사람 범위(수동 검수), 게이트에서 뺌
 //   asisNA   = AS-IS 대조 행(근거에 AS-IS, align_check.py). AS-IS 가 없는 생성 프로젝트만 대상 아님, 게이트에서 뺌
 //   checkerCannot = 그 밖 '[미검증] 검사기 ... 실행하지 못함 — 검증 엔진 확장 대상'(작업 원장 W7). 엔진 몫, 게이트에서 뺌(engineGap)
-//   labelCode = judge.py meta_i1, meta_i4 '화면 소스에 라벨/메시지 코드 호출 없음'. 생성 화면(Doc/gen/<ID>/..Form.tsx)은 t('LBL00112') 를 부르는데
-//               judge.py:310 이 nscm-fe 폴더만 읽어 못 찾음 = 결함. 게이트에 남기고 건수만 따로 기록
+//   labelCode = judge.py meta_i1, meta_i4 '화면 소스에 라벨/메시지 코드 호출 없음'. 생성 화면 폴더는 judge.py gen_page_dir 가 찾음(개선안 20261209082421_SELF).
+//               코드 호출이 있으면 --msg-csv 스냅샷으로 판정, 스냅샷 없이 --no-db 면 DB 미조회 사유로 남음(other). 게이트에 남기고 건수만 따로 기록
 //   other    = 그 밖 미검증(근거 없는 ERROR 등) = 게이트 실패
 const W4_RX = ev => /^\[미검증\]/.test(ev) && /자동 검사기 없음/.test(ev) && /검사기 구현 대상/.test(ev);
 const W7_RX = ev => /^\[미검증\]/.test(ev) && /검사기.*실행하지 못함/.test(ev) && /검증 엔진 확장 대상/.test(ev);
@@ -111,6 +111,18 @@ const MANUAL_WHY = '자동 검사기 없음(작업 원장 W4) = 수동 검수 �
 const ASIS_NA_WHY = 'AS-IS 가 없는 생성 프로젝트 = AS-IS 대조 대상 아님. 게이트에서 빼고 따로 셈';
 // 프로젝트에 AS-IS 가 있는가(project.json asis, asisRoot, generative.asis). 생성 프로젝트 기본 = 없음
 const hasAsisOf = p => !!(p && (p.asis || p.asisRoot || (p.generative && typeof p.generative === 'object' && p.generative.asis)));
+// 원장 적용성 칸 먼저(개선안 20261210002411_SELF, 2026-12-10). judge.py g8_kind_tag 가 신규 프로젝트 미검증 행에 applicable_why = manual, asisNA, engineGap 을 적음.
+//   칸이 비면 종전 정규식으로 분류하고 그 행 수(regexOnly)를 따로 셈. 새 문구가 나와도 칸이 있으면 other 로 떨어지지 않음
+const KIND_BY_WHY = { manual: 'manual', asisNA: 'asisNA', engineGap: 'checkerCannot' };
+function unverifiedKindBy(r, hasAsis) {
+  const why = (r.applicable_why || '').trim();
+  if (Object.prototype.hasOwnProperty.call(KIND_BY_WHY, why)) {
+    const k = KIND_BY_WHY[why];
+    return { kind: k === 'asisNA' && hasAsis ? 'checkerCannot' : k, by: 'column' };
+  }
+  const k = unverifiedKindOf(r, hasAsis);
+  return { kind: k, by: k === 'other' ? 'none' : 'regex' };
+}
 function unverifiedKindOf(r, hasAsis) {
   const ev = (r.evidence || '').trim();
   if (W4_RX(ev)) return 'manual';
@@ -242,8 +254,10 @@ function run(root, opts) {
     row.unverifiedNonE2EAll = nonE2E.length;
     row.unverifiedKinds = Object.fromEntries(UNV_KINDS.map(k => [k, 0]));
     row.manualRows = []; row.asisNARows = []; row.engineGapRows = []; row.labelCodeRows = [];
+    row.kindByColumn = 0; row.regexOnlyRows = 0;
     for (const x of nonE2E) {
-      const k = unverifiedKindOf(x, hasAsis); const id_ = x.row_id || '';
+      const kb = unverifiedKindBy(x, hasAsis); const k = kb.kind; const id_ = x.row_id || '';
+      if (kb.by === 'column') row.kindByColumn++; else if (kb.by === 'regex') row.regexOnlyRows++;
       row.unverifiedKinds[k]++;
       if (k === 'manual') row.manualRows.push(id_);
       else if (k === 'asisNA') row.asisNARows.push(id_);
@@ -291,7 +305,8 @@ function run(root, opts) {
     ok: gate, gate, status: gate ? 'tested' : 'blocked',
     counts: { screens: screens.length, ok: screens.length - fail.length, ledgerRows: screens.reduce((a, s) => a + s.ledgerRows, 0), unverifiedNonE2E: screens.reduce((a, s) => a + s.unverifiedNonE2E, 0),
       unverifiedNonE2EAll: screens.reduce((a, s) => a + s.unverifiedNonE2EAll, 0), unverifiedGate: screens.reduce((a, s) => a + s.unverifiedGate, 0),
-      engineGap: engineGap.rows, manualRows: manual.rows, asisNARows: asisNA.rows, labelCodeRows: unverifiedKinds.labelCode, unverifiedKinds, kindCases },
+      engineGap: engineGap.rows, manualRows: manual.rows, asisNARows: asisNA.rows, labelCodeRows: unverifiedKinds.labelCode, unverifiedKinds, kindCases,
+      kindByColumnRows: screens.reduce((a, s) => a + s.kindByColumn, 0), regexOnlyRows: screens.reduce((a, s) => a + s.regexOnlyRows, 0) },
     resultDistTotal: total, stepFiles, e2e, engineGap, manual, asisNA, kindPlan, screens,
     statusText: (!screens.length ? 'G7 통과 화면 0개' : gate ? `화면 ${screens.length}개 원장, 판정, CheckList 문서 끝 · E2E 아닌 미검증 0` : `화면 ${fail.length}/${screens.length}개 실패: ${fail.slice(0, 10).map(x => `${x.id}(${x.why})`).join(', ')}`) + gapText + ` · ${kindText}`,
   }));
@@ -366,6 +381,26 @@ function selftest() {
     ok(res.hasAsis === true && res.screens[0].asisNARows.length === 0 && res.screens[0].engineGapRows.join() === 'C2,C3' && res.asisNA.rows === 0 && res.counts.unverifiedNonE2E === 2,
       'S22 AS-IS 있는 프로젝트 = AS-IS 대조 행 대상 아님 처리 안 함');
     W('vibe/project.json', JSON.stringify({ id: 'G8T', kind: 'generative' }));
+    // S23 원장 적용성 칸(applicable_why) 먼저 = 문구와 상관없이 분류, 칸이 빈 행은 종전 정규식(개선안 20261210002411_SELF)
+    const colCsv = 'row_id,method,result,evidence,applicable,applicable_why\n'
+      + 'D1,,ERROR,처음 보는 수동 검수 문구,N,manual\n'
+      + 'D2,STATIC,ERROR,처음 보는 검사기 문구,,engineGap\n'
+      + 'D3,STATIC,ERROR,처음 보는 대조 문구,Y,asisNA\n'
+      + 'D4,,ERROR,[미검증] 자동 검사기 없음 — 검사기 구현 대상(작업 원장 W4): ,,\n'
+      + 'D5,STATIC,PASS,,,\n';
+    const plan4 = (cmd, args) => { if (path.basename(args[1]) === 'ledger.py') { W(`Doc/verify/${args[2]}/verify_ledger.csv`, colCsv); return { code: 0, stdout: '', stderr: '', ms: 1 }; } return plan(cmd, args); };
+    res = run(tmp, { exec: stub(plan4), screens: ['WO_LIST'] });
+    const g23 = res.screens[0]; const tj23 = readJson(path.join(tmp, OUT_JSON));
+    ok(res.gate && g23.manualRows.join() === 'D1,D4' && g23.engineGapRows.join() === 'D2' && g23.asisNARows.join() === 'D3' && g23.unverifiedKinds.other === 0
+      && g23.kindByColumn === 3 && g23.regexOnlyRows === 1 && tj23.counts.kindByColumnRows === 3 && tj23.counts.regexOnlyRows === 1,
+      `S23 적용성 칸 먼저, 빈 칸은 정규식(칸 ${g23.kindByColumn}, 정규식 ${g23.regexOnlyRows}, 수동 ${g23.manualRows.join()})`);
+    ok(res.counts.regexOnlyRows === 1 && readJson(path.join(tmp, OUT_JSON)).counts.regexOnlyRows === 1, 'S23 test.json counts 에 정규식으로만 분류한 행 수');
+    W('vibe/project.json', JSON.stringify({ id: 'G8T', kind: 'generative', asis: 'C:/asis' }));
+    res = run(tmp, { exec: stub(plan4), screens: ['WO_LIST'] });
+    ok(res.screens[0].asisNARows.length === 0 && res.screens[0].engineGapRows.join() === 'D2,D3', 'S23 AS-IS 있는 프로젝트 = 칸 asisNA 도 엔진 범위');
+    W('vibe/project.json', JSON.stringify({ id: 'G8T', kind: 'generative' }));
+    res = run(tmp, { exec: stub(plan3('')), screens: ['WO_LIST'] });
+    ok(res.counts.regexOnlyRows === 3 && res.counts.kindByColumnRows === 0, `S23 칸 없는 옛 원장 = 종전 정규식 분류(정규식 ${res.counts.regexOnlyRows})`);
     // S14 카탈로그 실물 등급별 종류(3.9.4 S 'CRUD' · M '+ 권한' · L '+ 대량 데이터, 동시성' · E '+ 부하, 장애 복구')
     ok(kindsFor('S').join() === 'CRUD' && kindsFor('m').join() === 'CRUD,권한' && kindsFor('L').join() === 'CRUD,권한,대량 데이터,동시성'
       && kindsFor('E').join() === 'CRUD,권한,대량 데이터,동시성,부하,장애 복구', `S14 등급별 시험 종류(L ${kindsFor('L').join(',')})`);

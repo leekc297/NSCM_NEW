@@ -1,0 +1,156 @@
+{
+  "id": "20261210_132943_R12_ALL_2",
+  "at": "2026-12-10T13:29:43+09:00",
+  "ms": 1796876983839,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U67 VMA 보고 뒤 사용자 입력 없는 결과 1회 2026-12-10 01:03",
+  "screen": "",
+  "sig": "R12|S13|U67|1|1796832201177",
+  "count": 1,
+  "repeat": null,
+  "detail": "events.jsonl 창 1 실행 'batch job 다음 진행이 안되는데 사유 확인해주세요' 첫 보고 2026-12-10 00:59, 마지막 보고 2026-12-10 01:03, 끝 2026-12-10 01:03(종료 0), 중간 보고 0회",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U67|1|1796832201177",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T16:46:29+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-10T16:46:35+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-10T16:48:56+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T16:49:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U67 감지기 postReportNoInput(tools/VibeManager/orch-usercheck.js:1616)이 턴 0 결과를 첫 보고로 세는 결함이 고쳐지지 않았음. 이번 사건은 2026-12-10 01:03:21 같은 실행(key 1796832201177)을 감지기가 다시 판정해 올린 것이고 새 오판이 아님. 개선안 20261210024501_INC(L3), 20261210024620_INC(L2)는 묶음 B20261203_REGROUP_R 107번, 119번에서 대기(pending) 중임 · 개선안 등록 20261210164953_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T16-49-00_claude_orch.log",
+      "sec": 50,
+      "turns": 9,
+      "costUsd": 0.5376726000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T07:28:22+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210164953_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:14+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 2443분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:17+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 3회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-13T13:29:40+09:00",
+      "by": "사용자",
+      "what": "사용자 조치 지시 접수. 에이전트 대기열에서 차례를 기다림"
+    },
+    {
+      "at": "2026-12-13T13:40:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T13:41:58+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U67 감지기 postReportNoInput(tools/VibeManager/orch-usercheck.js:1717~1740)이 claude.result 의 턴 수를 보지 않고 첫 결과를 첫 보고로 셈. 이어하기 시작 때 CLI 가 내는 빈 결과(events.jsonl 2026-12-10 00:59:51.821, turns 0)를 workbench.js:1580 이 claude.result 로 기록해, 01:03:18 첫 실제 답(turns 31)이 '사용자 입력 없는 결과'로 오판됨. 고칠 안 20261210024501_INC · 같은 개선안이 이미 있음 20261210024501_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T13-40-26_claude_orch.log",
+      "sec": 88,
+      "turns": 18,
+      "costUsd": 0.9522284,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T18:38:41+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-10T16:46:35+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U67 감지기 postReportNoInput(tools/VibeManager/orch-usercheck.js:1717~1740)이 claude.result 의 턴 수를 보지 않고 첫 결과를 첫 보고로 셈. 이어하기 시작 때 CLI 가 내는 빈 결과(events.jsonl 2026-12-10 00:59:51.821, turns 0)를 workbench.js:1580 이 claude.result 로 기록해, 01:03:18 첫 실제 답(turns 31)이 '사용자 입력 없는 결과'로 오판됨. 고칠 안 20261210024501_INC 가 pending 이라 소스에 결함이 남아 있음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "감지기 소스, events.jsonl 해당 실행 줄, 같은 원인 사건과 개선안, BATCH JOB 목록을 읽음",
+        "result": "대기 안 4건(20261210024501_INC, 20261210024620_INC, 20261210164953_INC, 20261211172330_INC)이 B20261212_102540 의 140~143번, 상태 pending. 20261210024501_INC 대기 사유는 다른 세션이 orch-usercheck.js 를 고치는 중"
+      },
+      {
+        "grade": "A",
+        "what": "디스크 소스는 그대로 두고 메모리에서 턴 0 결과를 건너뛰게 바꿔 실제 기록으로 전후 판정을 비교함",
+        "result": "12-10 02:25 기준 U67 2건 → 0건. 12-11 18:00 기준 353초 건은 1건 → 1건으로 유지(다른 원인, 20261211172330_INC)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-13 13:41 실행. 임시 비교 스크립트 u67sim.js: 12-10 02:25 기준 U67 BEFORE 2, AFTER 0. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: ALL PASS(수정 전 소스, 턴 0 표본은 아직 없음). 저장소 소스 수정과 반영 뒤 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "resume 시작 때 Claude CLI 가 내는 빈 결과(0턴)를 보고로 세지 않음",
+      "sig": "resume 시작 때 Claude CLI 가 내는 빈 결과(0턴)를 보고로 세지 않음",
+      "dupOf": "20261210024501_INC",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 감지 함수(postReportNoInput)의 같은 원인 오판이 실행 2건(2026-12-10 00:57, 01:03)에서 U67, U68 로 되풀이됨. 오판 2건 이상 조건 충족",
+      "evidence": "orch-usercheck.js:1717~1740, workbench.js:1580, events.jsonl 2026-12-10 00:57:22, 00:59:51 claude.result turns 0. 2026-12-13 13:41 실제 기록 비교: 12-10 02:25 기준 U67 2건 → 턴 0 건너뜀 적용 시 0건",
+      "targets": [
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "20261210024501_INC 와 같음. 전: 턴 0 빈 결과를 claude.result 로 기록하고 감지기가 첫 보고로 셈. 후: workbench.js 는 빈 결과를 claude.preResult 로만 남기고, postReportNoInput 은 turns 0 이고 isError 가 아닌 claude.result 를 건너뜀",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 에 표본 추가: start → result(turns 0) → result(turns 31) → end 는 fail 0, start → result(turns 3) → result(turns 2, label 없음) → end 는 fail 1. 실제 기록 12-10 02:25 기준 U67 지금 2건 → 반영 뒤 0건. 12-11 18:00 기준 353초 1건은 이 안만으로 바뀌지 않음",
+      "rollback": "workbench.js, orch-usercheck.js, t_orch_usercheck.js 를 반영 전 백업으로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U67",
+          "R12|S13|U68"
+        ],
+        "funcs": [
+          "orch-usercheck.js:postReportNoInput"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261210024501_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210024501_INC",
+    "at": "2026-12-13T13:41:58+09:00"
+  },
+  "progressAt": "2026-12-13T13:41:58+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": "",
+  "shownAt": "2026-12-13T00:48:07+09:00",
+  "shownMs": 1797090487228,
+  "userAsked": "2026-12-13T13:29:40+09:00"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-09T04:46:34+09:00",
   "ms": 1796759194535,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_copilot_lm.js askclaudecore 검사를 첫 줄 고정에서 함수 범위 안 순서 검사로 바꿈",
   "title": "t_copilot_lm.js ④ askClaudeCore 검사를 '첫 줄' 고정에서 함수 범위 안 순서 검사로 바꿈",
   "evidence": "test/t_copilot_lm.js:113 정규식이 'askClaudeCore(p, prompt, harness, hmeta = {}) {\\n    // ' 로 시작함. workbench.js:1412 선언 다음 1413-1416 이 자동 압축 블록(CHANGELOG.md:420, 2026-12-08 11:28). node -e 대조 결과 옛 정규식 false, 범위 한정 정규식 true",
@@ -18,14 +18,120 @@
   "levelWhy": "시험 1개 오판 1건. 같은 서명 과거 사건 0건. 같은 블록 때문에 생긴 t_ai_gate 결함(20261209044517_INC)은 별도 파일이라 재발 2건 조건 미충족",
   "incident": "20261208_230544_R12_ALL_2",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T18:28:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T18:30:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6988, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self1828"
+    },
+    {
+      "at": "2026-12-09T18:30:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:30:55+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안 20261209160405_SELF 가 같은 변경을 먼저 넣었음. t_copilot_lm.js:113 주석, :114 _src_range.fnBody 로 askClaudeCore 선언부터 copilotEligible 줄 +200자 범위를 자름. :115 정규식은 그 범위에서 주석 2줄, humanIn, 상한 검사 2줄, copilotEligible ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-09T18:30:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.5초) · 2.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T18:30:59+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 node tools/VibeManager/test/run_all.js 에서 t_copilot_lm 실패 없어짐 (run_all.js 전체 시험은 이번 묶음 지시로 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트가 1회 )"
+    },
+    {
+      "at": "2026-12-09T18:30:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-09 node tools/VibeManager/test/t_copilot_lm.js 실행 결과 PASS 39, FAIL 0, ALL PASS. node --check t_copilot_lm.js 결과 SYNTAX_OK. 반영 전 PASS 38, FAIL 1 은 개선안 기록값. 이번 실행 값은 PASS 39, FAIL 0 · 변경 6개 파일 · 대상 목록 밖 변경 6개: Doc/PERF_점검/UI/SSP0026/_work/run/SSP0026_CLOUD_BODY_20261209.txt, Doc/PERF_점검/UI/SSP0026/_work/run/_runner.sql, Doc/PERF_점검/UI/SSP0046/_work/out_pk82_b1.txt, Doc/PERF_점검/UI/SSP0046/_work/rows_pk82_b1.pkl, Doc/PERF_점검/UI/SSP0046/_work/s4.out, Doc/PERF_점검/UI/SSP0046/_work/s4_plan.py",
+      "log": ".vibe\\logs\\2026-12-09T18-30-22_20261209044634INC_claude_orch.log",
+      "sec": 28,
+      "costUsd": 0.473763,
+      "files": [
+        "Doc/PERF_점검/UI/SSP0026/_work/run/SSP0026_CLOUD_BODY_20261209.txt",
+        "Doc/PERF_점검/UI/SSP0026/_work/run/_runner.sql",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pk82_b1.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pk82_b1.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/s4.out",
+        "Doc/PERF_점검/UI/SSP0046/_work/s4_plan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:34:48+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6990, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "kind": "detector",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 04:52:28",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796808482971,
+  "autoFp": "ba2f1f5667",
+  "testsChecked": true,
+  "applyStartMs": 1796808621416,
+  "aiEndMs": 1796808650508,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "node tools/VibeManager/test/run_all.js 에서 t_copilot_lm 실패 없어짐",
+      "why": "run_all.js 전체 시험은 이번 묶음 지시로 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함. t_copilot_lm 단독 실행은 ALL PASS",
+      "status": "open",
+      "at": "2026-12-09T18:30:55+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-09T18:30:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801943548733,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.5초) · 2.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1828",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796808659281,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_copilot_lm.js 실행. 출력 마지막 줄 ALL PASS, PASS 39줄, FAIL 0줄. '④ askClaudeCore 상한 검사 다음 줄 ... askCopilotCore' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 PASS 39, FAIL 0, ALL PASS 와 맞음. 반영 전 값 PASS 38, FAIL 1 은 개선안 기록값. 이번 시작 때 이미 반영돼 있어 다시 재지 못함"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 이번 묶음 지시로 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함. t_copilot_lm 단독 실행은 ALL PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-09 node tools/VibeManager/test/t_copilot_lm.js 실행 결과 PASS 39, FAIL 0, ALL PASS. node --check t_copilot_lm.js 결과 SYNTAX_OK. 반영 전 PASS 38, FAIL 1 은 개선안 기록값. 이번 실행 값은 PASS 39, FAIL 0",
+    "note": "개선안 20261209160405_SELF 가 같은 변경을 먼저 넣었음. t_copilot_lm.js:113 주석, :114 _src_range.fnBody 로 askClaudeCore 선언부터 copilotEligible 줄 +200자 범위를 자름. :115 정규식은 그 범위에서 주석 2줄, humanIn, 상한 검사 2줄, copilotEligible 순서를 검사하고 chk 이름은 '상한 검사 다음 줄'. 개선안과 같은 결과라 파일을 고치지 않음"
+  },
+  "snap": "prop_20261209044634_INC",
+  "earlyClosed": "2026-12-09T18:30:59+09:00"
 }

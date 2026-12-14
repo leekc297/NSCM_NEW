@@ -158,10 +158,13 @@ def selftest():
 
 
 if __name__ == '__main__':
-    if '--selftest' in sys.argv:
+    a = sys.argv[1:]
+    # 2026-12-12 VMO 20261212102805_SELF: 모르는 옵션, 화면 ID 없음, --asis 값 없음이면 사용법만 찍고 끝냄. 종전엔 '--asiss' 오타가 화면 ID 를 AS-IS ID 로 써서 결과 파일을 덮어씀
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--asis')]
+    no_val = '--asis' in a and (a.count('--asis') > 1 or a[-1] == '--asis' or a[a.index('--asis') + 1].startswith('-'))
+    if bad or no_val or not a or a[0] == '--asis':
+        print(__doc__); sys.exit(0 if bad and set(bad) <= {'-h', '--help'} else 2)
+    if '--selftest' in a:
         sys.exit(selftest())
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    if not args:
-        print(__doc__); sys.exit(2)
-    m = args[0].upper()
-    sys.exit(main(m, sys.argv[sys.argv.index('--asis') + 1].upper() if '--asis' in sys.argv else m))
+    m = a[0].upper()
+    sys.exit(main(m, a[a.index('--asis') + 1].upper() if '--asis' in a else m))

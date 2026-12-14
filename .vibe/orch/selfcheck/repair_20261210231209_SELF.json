@@ -1,0 +1,25 @@
+{
+ "proposal": {
+  "id": "20261210231209_SELF",
+  "title": "R356 사건 칸 조치 지시 분리 시험 추가",
+  "evidence": "tools/VibeManager/orchestra.js:756 iu, ia 계산을 확인하는 t_*.js 시험이 없음(Grep 'userAsked' 결과 t_need_act.js, t_need_asked.js 2개만 있고 둘 다 orch-watch 줄을 확인함)",
+  "targets": [
+   "tools/VibeManager/test/t_orch_kpi_asked.js"
+  ],
+  "before_after": "시험 없음 → paintKpi 를 incs 표본(need-user 2건 중 userAsked 1건)으로 돌려 '사용자 확인 1 · 조치 지시 1'과 warn 색을 확인함",
+  "verify": "node tools/VibeManager/test/t_orch_kpi_asked.js · 반영 전 미측정(파일 없음) · 기대 PASS",
+  "sig": "rn 사건 칸 조치 지시 분리 시험 추가",
+  "check": "FU",
+  "selfKey": "FU|20261202181542_SELF"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "10:46:57 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/t_orch_kpi_asked.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261210231209_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

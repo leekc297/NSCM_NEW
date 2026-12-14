@@ -76,7 +76,13 @@
   "levelWhy": "S8 오판이 되풀이되는 바탕: INC 안 64건 중 50건에 재발 서명이 없어 원인 단위 재발 셈을 할 수 없음. 같은 가정의 S8 오판 기록 20261202165931_INC(levelWhy 2건) + 이번 2건",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11 15:13:11",
+      "by": "VMO",
+      "what": "앞 차례 20261209235057_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "plain": {
     "what": "사건을 조사한 AI 가 개선안을 올릴 때 '같은 문제가 다시 나면 어떤 경고로 보이는지'를 같이 적게 함",
     "risk": "AI 가 서명을 넓게 적으면(R12 만) 재발을 많이 셈. 적는 법에 sig 앞부분까지 쓰라는 문구를 넣음",
@@ -155,12 +161,15 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
+  "waitNote": "시간 초과 보류(앞 차례 20261209235057_SELF 보류, 따로 보완)",
   "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:14:59",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:11",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261209235057_SELF"
   },
-  "autoWaitMs": 1801527299078,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "autoWaitMs": 1802153591556,
+  "autoTried": false
 }

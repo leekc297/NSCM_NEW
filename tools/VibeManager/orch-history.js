@@ -95,9 +95,15 @@ function loadOpenRules(f) { // 파일이 없거나 읽기 실패 = false(종전 
 }
 loadOpenRules(path.join(__dirname, '..', 'Harness', 'rules', 'open_text_rules.json'));
 const RX_AFTER_EMPTY = /^반영 뒤 확인 \d+건\s*:\s*(?:미실행|미측정|미확인)[\s.]*$/; // 확인할 내용이 없는 묶음
+// 개선안 20261201022120_SELF: 반영 전 값은 반영 뒤에 다시 잴 수 없어 남은 일이 아님. 반영 전 값 표기만 지우고 낱말 판정
+//   (가) 괄호 '(반영 전 … 미측정)' = 괄호 앞에 글이 있고 괄호 안에 '반영 뒤', 미확인, 미실행이 없을 때 지움
+//   (나) 괄호 밖 '반영 전[ 값][:] 미측정' = 같은 조각 뒤쪽에 '반영 뒤' 가 있을 때만 지움('반영 뒤 미측정' 은 그대로 셈)
+const stripBeforeVal = seg => String(seg || '')
+  .replace(/\((반영 전[^()]*)\)/g, (m, inner, off, str) => (str.slice(0, off).trim() && /미측정/.test(inner) && !/반영 뒤|미확인|미실행/.test(inner)) ? ' ' : m)
+  .replace(/반영 전(?:\s*값)?\s*:?\s*미측정/g, (m, off, str) => /반영 뒤/.test(str.slice(off + m.length)) ? ' ' : m);
 function isUnverifiedSentence(seg) {
   if (RX_AFTER_EMPTY.test(String(seg || '').trim())) return false;
-  const s = String(seg || '').replace(RX_DESC, ' ').replace(RX_SELFTEST, '$1')
+  const s = stripBeforeVal(seg).replace(RX_DESC, ' ').replace(RX_SELFTEST, '$1')
     .replace(RX_CASES, x => x.replace(/(?:미확인|미실행|미측정)\s*=/g, ' =')).replace(RX_RULE, x => x.replace(/=\s*(?:미확인|미실행|미측정)/g, '= '));
   for (const m of s.matchAll(/미확인|미실행|미측정/g)) {
     if (/^\s*(?:원장|이면|[·,])/.test(s.slice(m.index + m[0].length)) || /·\s*$/.test(s.slice(0, m.index))) continue;
@@ -130,9 +136,14 @@ const onlyRunAll = seg => /run_all\.js|t_webview_syntax\.js/.test(seg) && !/[A-Z
 //   제목의 '원인' 은 세지 않음('같은 원인 묶음' 처럼 기능 이름에 쓰임). 원인은 '- 원인' 줄로만 셈
 //   propagate = 사용자 지시를 같은 방식으로 다른 곳에 반영한 절(개선안 20261127095034_SELF, L4 원장 20261126001528_VISION 단계 1).
 //     제목 '사용자 지시 R<번호> 같은 문제' 또는 본문 'S13|R<번호>|' 근거 키. '- 원인' 줄이 있으면 defect. 반복 수정 L3, L4 올림은 defect 만 셈
-const FIX_KINDS = ['defect', 'request', 'style', 'propagate'];
+//   dup = 다른 개선안과 같은 변경을 담은 절(개선안 20261211160454_SELF). 제목에 '<개선안 id> 와 같음' 이 있거나 승인한 안의 결과에 resolved_by id 가 있음. '- 원인' 줄이 있으면 dup 으로 보지 않음. 표시만 하고 반복 수정 L3 올림에 세지 않음
+const FIX_KINDS = ['defect', 'request', 'style', 'propagate', 'dup'];
+const RX_SAME_ID = /\d{14}_[A-Z]+(?:_\d+)?\s*(?:와|과)\s*같음/;
+/** 다른 안과 같은 변경을 담은 개선안인가: 제목의 '<id> 와 같음', 또는 결과 JSON resolved_by 의 개선안 id(글, 목록 둘 다 읽음) */
+function isDupProposal(p) { return !!p && (RX_SAME_ID.test(String(p.title || '')) || /\d{14}_[A-Z]+/.test(JSON.stringify((p.result && p.result.resolved_by) || ''))); }
 function fixKindOf(title, bodyLines) {
   const body = (bodyLines || []).join('\n'); const t = String(title || '');
+  if (RX_SAME_ID.test(t) && !/^\s*- 원인\s*[:：(]/m.test(body)) return 'dup';
   if (/S11\|/.test(body) || /고정 문구|알림 문구 정리|문구에서 줄표/.test(t)) return 'style';
   if (/사용자 지시 R\d+ 같은 문제/.test(t) && !/^\s*- 원인\s*[:：(]/m.test(body)) return 'propagate';
   // 2026-11-26 개선안 20261126164321_SELF, 20261126164550_SELF, 20261126164030_SELF: S13 사용자 지시 규칙을 다른 파일에 적용한 절('S13|R<번호>|' 근거 키)은 결함 수정이 아니라 요청 반영. 제목에 결함, 오판, 사고, 오류가 있거나 '- 원인' 줄이 있으면 종전대로 defect
@@ -146,38 +157,124 @@ function fixKindOf(title, bodyLines) {
     const detFile = f => /(^|\/)orch-usercheck\.js$/.test(f) || /(^|\/)user_checks\.json$/.test(f) || /(^|\/)test\//.test(f);
     if (!fl.length || fl.every(detFile)) return 'request';
   }
+  if (newOnlyOf(t, bodyLines)) return 'request';
   if (/결함|오판|사고|오류/.test(t) || /^\s*- 원인\s*[:：(]/m.test(body) || /개선안 \d{14}_(?:INC|SELF)(?:_\d+)? 승인/.test(body)) return 'defect';
   return 'request';
+}
+// 개선안 20261205141504_SELF: 새 파일만 만드는 자가 보완 절 = request. '- 원인' 줄이 없고 제목에 결함, 오판, 사고, 오류가 없고
+//   '- 변경' 줄이 '<무엇> 없음 →' 으로 시작하면 새로 만든 것(CHANGELOG.md 2026-12-05 'tobe-db mssql 팩' 절 '- 변경: tobeDb mssql 팩 없음 → …')
+const RX_NEW_ONLY = /^(?:[^.→\n]{0,40}?\s)?없음\s*→/;
+const RX_DEFECT_TITLE = /결함|오판|사고|오류/;
+const RX_REVERT_TITLE = /자가 보완 되돌림:/; // 개선안 20261205141154_SELF: VMO 되돌림 절 제목(orch-improve.js changelogSelf reverted). 기록(cl_records reverted:true)이 없는 옛 절 판정용
+function newOnlyOf(title, bodyLines) {
+  const L = bodyLines || []; if (RX_DEFECT_TITLE.test(String(title || '')) || L.some(l => /^\s*- 원인\s*[:：(]/.test(l))) return false;
+  // 감지기 추가 절('DETECTORS 에 <이름> 없음 → 추가')은 기존 감지기 파일에 함수를 더하므로 위 감지기 규칙과 개선안 서명(applyProposalKind)으로만 정함
+  const ch = L.find(l => /^\s*- 변경\s*:/.test(l)); const tx = ch ? ch.replace(/^\s*- 변경\s*:\s*/, '') : '';
+  return !!ch && RX_NEW_ONLY.test(tx) && !/DETECTORS 에 \S+ 없음 → 추가/.test(tx);
+}
+const normPath = x => String(x || '').trim().replace(/\\/g, '/').replace(/^\.\//, '');
+/** 고친 파일 목록 files 전부가 새 파일 목록 newFiles 에 있으면 true. 경로가 짧게 적힌 쪽은 뒤쪽 경로 일치로 봄 */
+function coveredByNew(files, newFiles) {
+  const nf = (newFiles || []).map(normPath).filter(Boolean); const fl = (files || []).map(normPath).filter(Boolean);
+  if (!nf.length || !fl.length) return false;
+  return fl.every(f => nf.some(n => n === f || n.endsWith('/' + f) || f.endsWith('/' + n)));
 }
 
 // 개선안 20261130090916_SELF: 승인 줄 '개선안 <id> 승인' 의 안이 사용자 지적 감지기 추가(sig sn|newdet)이고 절에 '- 원인' 줄이 없으면 defect → request.
 //   fixKindOf 는 절의 파일 목록에 감지기 밖 파일(등록부 등)이 있으면 defect 로 둠(2026-11-20 U13, U14, U15, U16, U18, U19, U21, U22 8절). 기록이 없거나 읽지 못하면 fixKindOf 값 그대로. 감지기 판정 수정 안도 종류가 detector 라 proposalKind 는 쓰지 않음
 function applyProposalKind(changes, readProposal) {
   for (const c of changes || []) { if (!c || c.fix !== 'defect' || !c.approveId || c.hasCause) continue; let p = null; try { p = readProposal(c.approveId); } catch { p = null; } if (p && /^sn\|newdet(\||$)/.test(String(p.sig || ''))) c.fix = 'request'; }
+  // 개선안 20261205141504_SELF: 개선안 기록의 newFiles = 새로 만든 파일. 전부 덮으면 request, 일부면 newFiles 를 남겨 buildStats 가 기존 파일만 defect 로 셈
+  //   승인 줄 '사용자(2026-12-05 10:15): 개선안 <id> 승인' 은 시각의 ':' 때문에 approveId 가 비므로 _src.pid(시각 허용)로 읽음
+  for (const c of changes || []) {
+    const id = c && (c.approveId || (c._src && c._src.pid)); if (!id || c.fix !== 'defect' || c.hasCause || RX_DEFECT_TITLE.test(String(c.title || ''))) continue;
+    let p = null; try { p = readProposal(id); } catch { p = null; }
+    if (!p || !Array.isArray(p.newFiles) || !p.newFiles.length) continue;
+    c.newFiles = p.newFiles.map(normPath).filter(Boolean).slice(0, 40); if (coveredByNew(c.files, c.newFiles)) c.fix = 'request';
+  }
+  for (const c of changes || []) useChangeKind(c, c && (c.approveId || (c._src && c._src.pid)), readProposal);
   return changes;
+}
+// 개선안 20261204193557_SELF: 승인한 개선안에 changeKind 칸이 있으면 절 종류 = 그 값. '- 원인' 줄이 있는 절, 칸이 없는 옛 안은 그대로 둠
+function useChangeKind(c, id, readProposal) {
+  if (!c || !id || c.hasCause) return; let p = null; try { p = readProposal(id); } catch { p = null; }
+  if (isDupProposal(p)) { c.fix = 'dup'; return; }
+  if (c.fix === 'dup') return; // 절 제목으로 정한 중복은 안의 changeKind 로 바꾸지 않음
+  if (p && FIX_KINDS.includes(p.changeKind)) c.fix = p.changeKind;
 }
 
 // 개선안 20261130115502_SELF: VMO 자동 변경 절의 종류, 고친 파일, 남은 일 = 기록 파일(.vibe/orch/history/cl_records.jsonl, orch-improve.js changelogSelf 가 한 줄씩 붙임) 값. 글 해석보다 먼저 봄. 기록 없는 절(옛 절, 사람이 쓴 절)은 종전 해석 그대로
 const recordsFile = () => path.join(histDir(), 'cl_records.jsonl');
-/** 개선안으로 정하는 절 종류: S11 근거 = style, selfKey S13|R<번호>| = propagate, sig sn|newdet = request, id 종류 INC, SELF = defect, 그 밖 = request */
-function fixKindOfProposal(pr) {
-  const p = pr || {}; const key = String(p.selfKey || '');
+// 개선안 20261210040501_SELF: 읽을 때는 원 파일 + 최근 REC_DAYS 일 날짜 파일 cl_records_<yyyymmdd>.jsonl. CHANGELOG 옛 절의 종류도 이 기록으로 정하므로 1년을 봄. 옛 proc-registry 가 실려 있으면 원 파일만 읽음
+const REC_DAYS = 365;
+function recordsText() {
+  const pr = require('./proc-registry'); const fl = typeof pr.ledgerFiles === 'function' ? pr.ledgerFiles(histDir(), 'cl_records', Date.now() - REC_DAYS * 86400000) : [recordsFile()];
+  return fl.map(readText).join('\n');
+}
+// 개선안 20261210002153_SELF: BATCH JOB 요청 항목(selfKey 'BQ|<요청 id>', orch-batch.js 요청 접수)과 거기서 이어진 후속 항목('FU|<부모 안 id>', orch-batch.js takeFollowups)은 요청.
+//   부모 사슬 = FU 부모, repairOf(반영 실패 뒤 다시 세운 안). 20단까지 따라가 'BQ|' 에 닿으면 BQ 줄기. 읽지 못한 부모에서 멈춤(줄기 아님)
+const RX_PID = /^\d{14}_[A-Z]+(?:_\d+)?$/;
+const readProposalDefault = id => { if (!RX_PID.test(String(id || ''))) return null; try { return readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null); } catch { return null; } };
+function bqStemOf(pr, readProposal) {
+  const rd = typeof readProposal === 'function' ? readProposal : readProposalDefault; const seen = new Set(); let p = pr;
+  for (let i = 0; p && i <= 20; i++) {
+    const key = String(p.selfKey || ''); if (/^BQ\|/.test(key)) return true;
+    if (p.id) { if (seen.has(p.id)) return false; seen.add(p.id); }
+    const fu = /^FU\|(\d{14}_[A-Z]+(?:_\d+)?)/.exec(key); const up = fu ? fu[1] : String(p.repairOf || ''); if (!up) return false;
+    let q = null; try { q = rd(up); } catch { q = null; } p = q;
+  }
+  return false;
+}
+/** 개선안 20261204193557_SELF: 등록 때 정하는 변경 종류(changeKind). orch-improve.js add 가 개선안에 저장함. 위에서부터 먼저 맞는 값
+ *  BQ(BATCH JOB 접수) = request, FU(후속 항목) = 부모 안 changeKind(없으면 request). BQ, FU 도 제목에 결함 낱말이 있으면 defect
+ *  S11 근거 = style · S13|R<번호>| = propagate · sig sn|newdet = request · 새 파일만 만드는 안 = request · 사건(incident) 출처, S 점검 키 = defect
+ *  그 밖 = 제목이나 근거에 결함 낱말, 사건 id, events 줄 인용이 있으면 defect, 없으면 request */
+function changeKindOf(pr, readProposal) {
+  const p = pr || {}; const key = String(p.selfKey || ''); const bad = RX_DEFECT_TITLE.test(String(p.title || ''));
+  if (/^BQ\|/.test(key)) return bad ? 'defect' : 'request';
+  const fu = /^FU\|(\d{14}_[A-Z]+(?:_\d+)?)/.exec(key);
+  if (fu) { if (bad) return 'defect'; let q = null; try { q = (typeof readProposal === 'function' ? readProposal : readProposalDefault)(fu[1]); } catch { q = null; } return q && FIX_KINDS.includes(q.changeKind) ? q.changeKind : 'request'; }
   if (/S11\|/.test(`${key}\n${p.evidence || ''}`)) return 'style';
   if (/^S13\|R\d+\|/.test(key)) return 'propagate';
   if (/^sn\|newdet(\||$)/.test(String(p.sig || ''))) return 'request';
+  if (!bad && (RX_NEW_ONLY.test(String(p.before_after || '').trim()) || coveredByNew(p.targets, p.newFiles))) return 'request';
+  if (p.source === 'incident' || /^S\d+\|/.test(key)) return 'defect';
+  const ev = String(p.evidence || '').replace(/\(반영 실패한 \d{14}_[\s\S]*$/, ''); // 실패 뒤 다시 세운 안에 붙는 꼬리 글(orch-selfcheck.js)은 근거로 보지 않음
+  return bad || RX_DEFECT_TITLE.test(ev) || /\d{8}_\d{6}_R\d+_|events(?:_\d{8})?\.jsonl|events\s*\d+\s*줄/.test(ev) ? 'defect' : 'request';
+}
+/** 개선안으로 정하는 절 종류: changeKind 칸이 있으면 그 값. 없는 옛 안은 S11 근거 = style, selfKey S13|R<번호>| = propagate, sig sn|newdet = request, BQ 줄기(제목에 결함 낱말 없음) = request, id 종류 INC, SELF = defect, 그 밖 = request. readProposal 없으면 .vibe/orch/proposals 를 읽음 */
+function fixKindOfProposal(pr, readProposal) {
+  const p = pr || {}; const key = String(p.selfKey || '');
+  if (isDupProposal(p)) return 'dup';
+  if (FIX_KINDS.includes(p.changeKind)) return p.changeKind;
+  if (/S11\|/.test(`${key}\n${p.evidence || ''}`)) return 'style';
+  if (/^S13\|R\d+\|/.test(key)) return 'propagate';
+  if (/^sn\|newdet(\||$)/.test(String(p.sig || ''))) return 'request';
+  if (!RX_DEFECT_TITLE.test(String(p.title || '')) && /^(?:BQ|FU)\|/.test(key) && bqStemOf(p, readProposal)) return 'request';
+  // 개선안 20261205141504_SELF: 제목에 결함 낱말이 없고 before_after 가 '<무엇> 없음 →' 으로 시작하거나 newFiles 가 targets 전부를 덮으면 새로 만든 것 = request
+  if (!RX_DEFECT_TITLE.test(String(p.title || '')) && (RX_NEW_ONLY.test(String(p.before_after || '').trim()) || coveredByNew(p.targets, p.newFiles))) return 'request';
   return /^\d{14}_(?:INC|SELF)(?:_|$)/.test(String(p.id || '')) ? 'defect' : 'request';
 }
-function readRecords() { const out = []; for (const ln of readText(recordsFile()).split(/\r?\n/)) { if (!ln.trim()) continue; try { const r = JSON.parse(ln); if (r && r.head) out.push(r); } catch (e) { errlog.note('orch-history', 'readRecords', e); } } return out; }
+function readRecords() { const out = []; for (const ln of recordsText().split(/\r?\n/)) { if (!ln.trim()) continue; try { const r = JSON.parse(ln); if (r && r.head) out.push(r); } catch (e) { errlog.note('orch-history', 'readRecords', e); } } return out; }
 const normFiles = L => [...new Set(L.map(x => String(x || '').trim().replace(/\\/g, '/').replace(/^\.\//, '')).filter(x => /\.[A-Za-z0-9]+$/.test(x)))];
-/** 제목 글이 같은 기록의 값으로 fix, files, unverified('- 확인' 줄 몫은 남김), ask 를 바꿈. 승인 줄 id 가 있으면 id 도 같아야 함. 같은 제목이 여럿이면 뒤에 쓴 기록 */
-function applyRecords(changes, records) {
+/** 제목 글이 같은 기록의 값으로 fix, files, unverified('- 확인' 줄 몫은 남김), ask 를 바꿈. 승인 줄 id 가 있으면 id 도 같아야 함. 같은 제목이 여럿이면 뒤에 쓴 기록. readProposal 없으면 .vibe/orch/proposals 를 읽음 */
+function applyRecords(changes, records, readProposal) {
   const by = new Map(); for (const r of records || []) { if (!r || !r.head) continue; const k = String(r.head).trim(); if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
   if (!by.size) return changes;
   for (const c of changes || []) {
     const src = c && c._src; if (!src) continue;
     const r = (by.get(src.head) || []).filter(x => !c.approveId || !x.id || x.id === c.approveId).pop(); if (!r) continue;
-    if (FIX_KINDS.includes(r.kind)) c.fix = r.kind;
+    if (FIX_KINDS.includes(r.kind) && c.fix !== 'dup') c.fix = r.kind; // 2026-12-13 전 기록은 중복 절도 kind defect 로 씀
+    if (r.reverted) c.reverted = true; // 개선안 20261205141154_SELF: 되돌림 절은 buildStats 가 결함 수에서 뺌
     if (Array.isArray(r.files)) { c.files = normFiles(r.files).slice(0, 40); c.mentioned = (c.mentioned || []).filter(f => !c.files.includes(f)); }
+    // 개선안 20261205141504_SELF: 2026-12-09 전 기록은 새 파일 절도 kind defect 로 씀. 절 글이 새로 만든 것('- 변경: <무엇> 없음 →')이거나 newFiles 가 고친 파일 전부를 덮으면 request
+    if (c.fix === 'defect' && !c.hasCause && (src.newOnly || coveredByNew(c.files, c.newFiles))) c.fix = 'request';
+    // 개선안 20261210002153_SELF: 2026-12-10 전 기록은 BQ 줄기 안도 kind defect 로 씀. 기록 id 의 개선안이 BQ 줄기이고 '- 원인' 줄, 절 제목과 안 제목의 결함 낱말이 없으면 request
+    if (c.fix === 'defect' && !c.hasCause && r.id && !RX_DEFECT_TITLE.test(String(c.title || ''))) {
+      const rd = typeof readProposal === 'function' ? readProposal : readProposalDefault; let p = null; try { p = rd(r.id); } catch { p = null; }
+      if (p && fixKindOfProposal(p, rd) === 'request' && /^(?:BQ|FU)\|/.test(String(p.selfKey || ''))) c.fix = 'request';
+    }
+    useChangeKind(c, r.id || c.approveId, typeof readProposal === 'function' ? readProposal : readProposalDefault);
     if (Array.isArray(r.open)) c.unverified = [...src.confirmOpen, ...r.open.map(x => String(x || '').trim()).filter(t => t && !RX_AFTER_EMPTY.test(t) && !(src.gateOk && onlyRunAll(t))).map(t => t.slice(0, 240))];
     c.ask = [];
   }
@@ -185,6 +282,7 @@ function applyRecords(changes, records) {
 }
 
 // ── H1: CHANGELOG.md ──
+const USER_HEAD = /^사용자(?:\([^)\n]*\))?[^:\n]*:\s*/; // 사용자 줄 머리. 괄호 안 ':' 허용, 줄을 넘지 않음
 function parseChangelog(text) {
   const out = []; const lines = String(text || '').split(/\r?\n/); let cur = null;
   const flush = () => { if (cur) out.push(finishSection(cur)); cur = null; };
@@ -201,9 +299,10 @@ function finishSection(c) {
   const bullets = c.body.filter(l => /^\s*- /.test(l)).map(l => l.replace(/^\s*- /, ''));
   if (/^판 \d/.test(title) && bullets.length) title = bullets[0].replace(/\s+/g, ' ').slice(0, 90); // 판 번호만 있는 절 = 첫 항목을 제목으로
   // 2026-11-26 개선안 20261126234153_SELF: VMO 승인, 되돌리기 기록 줄('사용자(…): 개선안 <id> 승인(…). 근거 = …')의 인용은 규칙 문구라 사용자 지시로 세지 않고 ruleAsk 에 따로 둠
-  const RULE_LOG = /^사용자[^:]*:\s*개선안 \S+ (?:승인|되돌리기 실행)/; const ruleAsk = [];
+  // 개선안 20261201055141_SELF_2: 승인 줄 '사용자(2026-12-01 05:47): 개선안 …' 의 시각 ':' 에서 끊기지 않게 줄 머리(USER_HEAD)는 '사용자' 다음 괄호 1개를 먼저 읽음
+  const RULE_LOG = new RegExp(USER_HEAD.source + '개선안 \\S+ (?:승인|되돌리기 실행)'); const ruleAsk = [];
   for (const b of bullets) if (RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) ruleAsk.push(x.slice(1, -1)); }
-  const asks = []; for (const b of bullets) if (/^사용자/.test(b) && !RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) asks.push(x.slice(1, -1)); else asks.push(b.replace(/^사용자[^:]*:\s*/, '').slice(0, 300)); }
+  const asks = []; for (const b of bullets) if (/^사용자/.test(b) && !RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) asks.push(x.slice(1, -1)); else asks.push(b.replace(USER_HEAD, '').slice(0, 300)); }
   const confirmed = bullets.filter(b => /^확인/.test(b)).map(b => b.slice(0, 400));
   const unverified = []; const confirmOpen = []; let inConfirm = false; const gateOk = confirmed.some(b => RX_GATE_OK.test(b)); const addU = seg => { const t = seg.trim(); if (t && !RX_AFTER_EMPTY.test(t) && !(gateOk && onlyRunAll(t))) { unverified.push(t.slice(0, 240)); if (inConfirm) confirmOpen.push(t.slice(0, 240)); } };
   // 2026-11-30 S-Y: VMO 자동 절(orch-improve.js changelogSelf)의 승인 줄 = 개선안 evidence, '- 변경' 줄 = before_after 를 옮긴 글(반영 전 상태와 계획)이라 남은 일로 세지 않음. 남은 일은 '- 미확인' 줄에 있음. 사람이 쓴 절은 종전대로 셈
@@ -247,9 +346,9 @@ function finishSection(c) {
   const mentioned = allNames.filter(f => !files.includes(f)).slice(0, 40);
   const proposal = (/(\d{14}_(?:REVIEW|INC|SELF)(?:_\d+)?)/.exec(body) || [])[1] || '';
   const needsReload = /창 다시 로드|재시작 필요|Reload/i.test(head + body);
-  const approveId = (/^\s*- 사용자[^:\n]*:\s*개선안 (\d{14}_[A-Z]+(?:_\d+)?) 승인/m.exec(body) || [])[1] || ''; const hasCause = /^\s*- 원인\s*[:：(]/m.test(body);
-  const ent = { id: `CL:${dm[1] || 'nodate'}:${hash(head)}`, kind: 'change', fix: fixKind, date: dm[1] || '', time: (dm[2] || '').replace(/x/g, '0'), timeRaw: dm[2] || '', area: areaOf(title, scope + ' ' + body.slice(0, 1500)), title, ver, scope, ask: asks.map(redact), ruleAsk: ruleAsk.map(redact), files, mentioned, screens: screensOf(head + ' ' + body), confirmed, unverified, baks, proposal, approveId, hasCause, needsReload, sources: [{ src: 'CHANGELOG.md', line: c.line }] };
-  Object.defineProperty(ent, '_src', { value: { head, confirmOpen, gateOk } }); // applyRecords 재료. 열거 대상이 아니라 worklog.jsonl 에 쓰이지 않음
+  const approveId = (new RegExp('^\\s*- ' + USER_HEAD.source.slice(1) + '개선안 (\\d{14}_[A-Z]+(?:_\\d+)?) 승인', 'm').exec(body) || [])[1] || ''; const hasCause = /^\s*- 원인\s*[:：(]/m.test(body);
+  const ent = { id: `CL:${dm[1] || 'nodate'}:${hash(head)}`, kind: 'change', fix: fixKind, date: dm[1] || '', time: (dm[2] || '').replace(/x/g, '0'), timeRaw: dm[2] || '', area: areaOf(title, scope + ' ' + body.slice(0, 1500)), title, ver, scope, ask: asks.map(redact), ruleAsk: ruleAsk.map(redact), files, mentioned, screens: screensOf(head + ' ' + body), confirmed, unverified, baks, proposal, approveId, hasCause, needsReload, reverted: RX_REVERT_TITLE.test(title), sources: [{ src: 'CHANGELOG.md', line: c.line }] };
+  Object.defineProperty(ent, '_src', { value: { head, confirmOpen, gateOk, newOnly: newOnlyOf(title, c.body), pid: (/^\s*- 사용자[^\n]*?:\s*개선안 (\d{14}_[A-Z]+(?:_\d+)?) 승인/m.exec(body) || [])[1] || '' } }); // applyRecords 재료. 열거 대상이 아니라 worklog.jsonl 에 쓰이지 않음
   return ent;
 }
 
@@ -436,20 +535,47 @@ function buildStats(entries, baks, mems, st) {
   const changes = entries.filter(e => e.kind === 'change'); const sessions = entries.filter(e => e.kind === 'session');
   const byDate = {}; for (const e of entries) { if (!e.date) continue; const d = byDate[e.date] = byDate[e.date] || {}; d[e.kind] = (d[e.kind] || 0) + 1; }
   // 개선안 20261122000646_SELF_2: 절마다 종류(defect, request, style)를 따로 셈. 한 절에 같은 파일 이름이 경로만 달리 여러 번 나와도 1건
-  const newFile = () => ({ changes: 0, edits: 0, withSrc: 0, days: {}, kinds: { defect: 0, request: 0, style: 0, propagate: 0 }, kindDays: { defect: {}, request: {}, style: {}, propagate: {} } });
+  const newFile = () => ({ changes: 0, edits: 0, withSrc: 0, reverted: 0, reapplied: 0, days: {}, kinds: { defect: 0, request: 0, style: 0, propagate: 0, dup: 0 }, kindDays: { defect: {}, request: {}, style: {}, propagate: {}, dup: {} } });
   // 파일 역할별 집계(fileRole, 개선안 20261130150444_SELF). measure = 집계에서 뺌, 나머지는 withSrc 만 올리고 세지 않는 조건이 역할마다 다름
   //   test(개선안 20261126183313_SELF): 같은 절에 test 가 아닌 파일이 있으면 세지 않음. 시험 파일만 고친 절은 셈
   //   readme(개선안 20261130063642_SELF): 같은 절에 test, readme 가 아닌 파일이 있으면 세지 않음. README.md 만 고친 절은 셈
   //   ledger: 예외 행 등록이라 함께 고친 원본이 없어도 세지 않음
-  const byFile = {}; for (const c0 of changes) {
+  // 개선안 20261205141154_SELF: VMO 되돌림 절(c.reverted 또는 제목 '자가 보완 되돌림:')은 종류별 건수에 넣지 않고 reverted 만 올림
+  //   결함 절에 approveId 가 있으면 (파일, approveId) 쌍을 7일 안에서 1번만 셈. 처음 나온 날짜만 kindDays 에 올리고 같은 안의 재반영은 reapplied 만 올림. 날짜 오름차순으로 봄
+  const firstPair = {}; const asc = changes.slice().sort((a, b) => `${a.date} ${a.time || ''}`.localeCompare(`${b.date} ${b.time || ''}`));
+  // 개선안 20261205141503_SELF: 집계 구간의 변경 절 파일에서 이름별 경로 집합을 먼저 만듦. 경로가 1개인 이름 = 종전 이름 키, 2개 이상 = 저장소 기준 경로 키
+  //   설치 폴더 경로(marisoft.vibe-manager-*/)는 tools/VibeManager/ 로 읽고, 다른 경로의 끝부분인 경로(VibeManager/quick.json)는 긴 경로와 같은 파일로 봄
+  //   경로 없이 이름만 적힌 절과 세션 수정(이름 키)은 경로가 2개 이상인 이름이면 byNameAmbig 에 따로 두고 결함 건수에 넣지 않음
+  const normP = f => String(f || '').replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '').replace(/^(?:.*\/)?marisoft\.vibe-manager-[^/]+\//, 'tools/VibeManager/');
+  const pathsOf = {}; for (const c0 of changes) for (const f of c0.files || []) { const s = normP(f); if (s.includes('/') && fileRole(s) !== 'measure') (pathsOf[path.basename(s)] = pathsOf[path.basename(s)] || new Set()).add(s); }
+  // 개선안 20261210075354_SELF: .vibe/ 아래 실행 사본이 1절에만 나온 이름은 다른 경로가 남을 때 그 사본을 경로 집합에서 뺌(.vibe/quick.json 1절 때문에 quick.json 이 경로 키로 나뉘지 않게 함)
+  const inVibe = s => s.startsWith('.vibe/'); const vibeSecs = {}; for (const c0 of changes) for (const n of new Set((c0.files || []).map(normP).filter(inVibe).map(s => path.basename(s)))) vibeSecs[n] = (vibeSecs[n] || 0) + 1;
+  for (const n of Object.keys(vibeSecs)) { const rest = [...(pathsOf[n] || [])].filter(p => !inVibe(p)); if (vibeSecs[n] === 1 && rest.length) pathsOf[n] = new Set(rest); }
+  const canon = {}; for (const n of Object.keys(pathsOf)) { const reps = []; for (const p of [...pathsOf[n]].sort((a, b) => b.length - a.length || a.localeCompare(b))) { const r = reps.find(x => x.endsWith('/' + p)); if (!r) reps.push(p); canon[p] = r || p; } pathsOf[n] = reps; }
+  const multi = n => (pathsOf[n] || []).length >= 2;
+  const keyOf = f => { const s = normP(f); const n = path.basename(s); if (!multi(n)) return n; return s.includes('/') ? (canon[s] || s) : null; };
+  const byNameAmbig = {}; const ambig = n => (byNameAmbig[n] = byNameAmbig[n] || { paths: pathsOf[n].slice(), withSrc: 0, edits: 0 });
+  const byFile = {}; for (const c0 of asc) {
     const c = Object.assign({}, c0, { files: (c0.files || []).filter(f => fileRole(f) !== 'measure') }); const k = FIX_KINDS.includes(c.fix) ? c.fix : 'request';
-    const rolesOf = {}; for (const f of c.files) { const n = path.basename(f); (rolesOf[n] = rolesOf[n] || new Set()).add(fileRole(f)); } // 같은 이름이 다른 경로로 여러 번 나오면 역할이 하나일 때만 그 역할
+    const isRev = !!c.reverted || RX_REVERT_TITLE.test(String(c.title || ''));
+    // 개선안 20261205141155_SELF: 이름만 적힌 파일은 같은 절의 경로 파일 폴더에 그 이름 경로가 있으면 그 경로 키. 없으면 종전대로 byNameAmbig
+    const dirsHere = [...new Set(c.files.map(normP).filter(s => s.includes('/')).map(s => path.posix.dirname(s)))];
+    const sibOf = f => { const n = path.basename(normP(f)); const hit = [...new Set(dirsHere.map(d => `${d}/${n}`).filter(p => canon[p]).map(p => canon[p]))]; return hit.length === 1 ? hit[0] : null; };
+    const rolesOf = {}; const ambigHere = new Set(); for (const f0 of c.files) { let n = keyOf(f0); const f = n === null && sibOf(f0) ? sibOf(f0) : f0; if (n === null && f !== f0) n = f; if (n === null) { ambigHere.add(path.basename(normP(f))); continue; } (rolesOf[n] = rolesOf[n] || new Set()).add(fileRole(f)); } // 같은 키가 여러 번 나오면 역할이 하나일 때만 그 역할
+    for (const n of ambigHere) ambig(n).withSrc++;
     const only = (n, role) => rolesOf[n].size === 1 && rolesOf[n].has(role);
     const hasSrc = c.files.some(f => fileRole(f) !== 'test'); const hasNonReadme = c.files.some(f => !['test', 'readme'].includes(fileRole(f)));
+    const newNames = new Set((c.newFiles || []).map(f => keyOf(String(f))).filter(Boolean)); // 개선안 20261205141504_SELF: 기존 파일과 함께 새로 만든 파일은 defect 절이라도 request 로 셈
     for (const n of Object.keys(rolesOf)) { const v = byFile[n] = byFile[n] || newFile();
+      if (isRev) { v.reverted++; continue; }
       if (only(n, 'ledger') || (hasSrc && only(n, 'test')) || (hasNonReadme && fileRole(n) === 'readme')) { v.withSrc++; continue; }
-      v.changes++; v.days[c.date] = (v.days[c.date] || 0) + 1; v.kinds[k]++; v.kindDays[k][c.date] = (v.kindDays[k][c.date] || 0) + 1; } }
-  for (const s of sessions) for (const [f, n] of Object.entries(s.fileEdits || {})) { (byFile[f] = byFile[f] || newFile()); byFile[f].edits += n; }
+      const kn = k === 'defect' && newNames.has(n) ? 'request' : k;
+      const aid = c.approveId || (c0._src && c0._src.pid) || ''; // 개선안 20261210002410_SELF: 승인 줄 시각의 ':' 로 approveId 가 비면 _src.pid 로 같은 안을 가림
+      if (kn === 'defect' && aid) { const pk = `${n}|${aid}`; const t = Date.parse(c.date); const t0 = firstPair[pk];
+        if (t0 !== undefined && t >= t0 && t - t0 < 7 * 86400000) { v.reapplied++; continue; }
+        firstPair[pk] = t; }
+      v.changes++; v.days[c.date] = (v.days[c.date] || 0) + 1; v.kinds[kn]++; v.kindDays[kn][c.date] = (v.kindDays[kn][c.date] || 0) + 1; } }
+  for (const s of sessions) for (const [f, n] of Object.entries(s.fileEdits || {})) { if (multi(f)) { ambig(f).edits += n; continue; } (byFile[f] = byFile[f] || newFile()); byFile[f].edits += n; }
   // S9 재료: 같은 파일이 7일 안 결함 수정 절에 5회 이상 나온 지점 · 같은 지시가 2회 이상 나온 지점
   //   개선안 20261130090551_SELF: count, defect = 집계 시각 기준 최근 7일(기준 일자와 그 앞 6일) 결함 절 수, from = 구간 시작일 · request, style, propagate, all = 같은 구간의 건수(표시만)
   //   peak, peakFrom = 전체 기간에서 가장 큰 7일 결함 절 수와 시작일(종전 count, from. 표시만). 기준 시각 = st.refMs(시험용), 없으면 지금
@@ -458,12 +584,12 @@ function buildStats(entries, baks, mems, st) {
   const last7 = [0, 1, 2, 3, 4, 5, 6].map(dayOf); const recent = dm => last7.reduce((n, d) => n + (Number(dm[d]) || 0), 0);
   const repeatFiles = [];
   for (const [f, v] of Object.entries(byFile)) { const n = recent(v.kindDays.defect); if (n < 5) continue; const d = win(v.kindDays.defect);
-    repeatFiles.push({ file: f, count: n, from: last7[6], defect: n, request: recent(v.kindDays.request), style: recent(v.kindDays.style), propagate: recent(v.kindDays.propagate), all: recent(v.days), peak: d.best, peakFrom: d.from, total: v.changes, kinds: v.kinds, edits: v.edits, withSrc: v.withSrc }); }
+    repeatFiles.push({ file: f, count: n, from: last7[6], defect: n, request: recent(v.kindDays.request), style: recent(v.kindDays.style), propagate: recent(v.kindDays.propagate), dup: recent(v.kindDays.dup), all: recent(v.days), peak: d.best, peakFrom: d.from, total: v.changes, kinds: v.kinds, edits: v.edits, withSrc: v.withSrc, reverted: v.reverted, reapplied: v.reapplied }); }
   repeatFiles.sort((a, b) => b.count - a.count);
   const askMap = {}; for (const c of changes) for (const a of c.ask) { const k = a.replace(/[\s.,·…"'~!?]/g, '').slice(0, 40); if (k.length < 8) continue; (askMap[k] = askMap[k] || { text: a.slice(0, 160), ids: [] }).ids.push(c.id); }
   const repeatAsks = Object.values(askMap).filter(x => new Set(x.ids).size >= 2).map(x => ({ text: x.text, count: new Set(x.ids).size, ids: [...new Set(x.ids)].slice(0, 10) })).sort((a, b) => b.count - a.count);
   const unverified = changes.reduce((n, c) => n + c.unverified.length, 0);
-  return Object.assign(st, { at: nowLocal(), ms: Date.now(), total: entries.length, byKind: cnt(entries, 'kind'), byArea: cnt(entries.filter(e => e.kind === 'change' || (e.kind === 'session' && e.vm)), 'area'), byDate, byFile, repeatFiles: repeatFiles.slice(0, 40), repeatAsks: repeatAsks.slice(0, 40),
+  return Object.assign(st, { at: nowLocal(), ms: Date.now(), total: entries.length, byKind: cnt(entries, 'kind'), byArea: cnt(entries.filter(e => e.kind === 'change' || (e.kind === 'session' && e.vm)), 'area'), byDate, byFile, byNameAmbig, repeatFiles: repeatFiles.slice(0, 40), repeatAsks: repeatAsks.slice(0, 40),
     changes: changes.length, sessions: sessions.length, vmSessions: sessions.filter(s => s.vm).length, vmEdits: sessions.reduce((n, s) => n + (s.vmEditCount || 0), 0), unverified, baks: baks.length, bakRepo: baks.filter(b => b.where === 'repo').length, bakInstalled: baks.filter(b => b.where === 'installed').length,
     memories: mems.length, vmMemories: mems.filter(m => /VM|Vibe|VMO|vibe|오케스트라|VMU|Workbench/i.test(`${m.name} ${m.description}`)).length, runsLog: runsLogByDay(),
     firstDate: entries.reduce((m, e) => (e.date && e.date < m ? e.date : m), '9999-99-99'), lastDate: entries.reduce((m, e) => (e.date > m ? e.date : m), '') });
@@ -473,12 +599,12 @@ function buildStats(entries, baks, mems, st) {
 const KIND_KO = { change: '변경', session: '세션', run: 'VM 실행', claude: 'Claude 호출', incident: '사건', proposal: '개선안', defect: '검사기 결함', rule: '룰 변경' };
 function renderMd(entries, st) {
   const L = []; const q = s => String(s || '').replace(/\s+/g, ' ').replace(/\|/g, '/');
-  L.push('# VIBEMATE 작업 이력', '', `생성 ${st.at} (orch-history.js 가 만든 파일. 직접 고치지 않음)`, '');
+  L.push('# VIMAESTRO 작업 이력', '', `생성 ${st.at} (orch-history.js 가 만든 파일. 직접 고치지 않음)`, '');
   L.push('## 건수', '', '| 구분 | 건수 |', '|---|---|');
   for (const k of Object.keys(KIND_KO)) L.push(`| ${KIND_KO[k]} | ${st.byKind[k] || 0} |`);
   L.push(`| 세션 중 VM 관련 | ${st.vmSessions} |`, `| 세션의 VM 파일 수정(Edit, Write) | ${st.vmEdits} |`, `| 변경 기록의 미확인 항목 | ${st.unverified} |`, `| 백업 파일(저장소 / 설치 폴더) | ${st.bakRepo} / ${st.bakInstalled} |`, `| 기간 | ${st.firstDate} ~ ${st.lastDate} |`, '');
   L.push('## 영역별(변경, VM 세션)', '', '| 영역 | 건수 |', '|---|---|'); for (const [a, n] of Object.entries(st.byArea).sort((x, y) => y[1] - x[1])) L.push(`| ${a} | ${n} |`); L.push('');
-  if (st.repeatFiles.length) { L.push('## 최근 7일 결함 수정 절에 5회 이상 나온 파일', '', '| 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 최대(시작일) | 전체 횟수 | 세션 수정 수 |', '|---|---|---|---|---|---|---|---|'); for (const r of st.repeatFiles.slice(0, 20)) L.push(`| ${r.file} | ${r.count} | ${r.request || 0} | ${r.style || 0} | ${r.from} | ${r.peak || 0}(${r.peakFrom || '-'}) | ${r.total} | ${r.edits} |`); L.push(''); }
+  if (st.repeatFiles.length) { L.push('## 최근 7일 결함 수정 절에 5회 이상 나온 파일', '', '| 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 최대(시작일) | 전체 횟수 | 세션 수정 수 | 7일 안 중복 |', '|---|---|---|---|---|---|---|---|---|'); for (const r of st.repeatFiles.slice(0, 20)) L.push(`| ${r.file} | ${r.count} | ${r.request || 0} | ${r.style || 0} | ${r.from} | ${r.peak || 0}(${r.peakFrom || '-'}) | ${r.total} | ${r.edits} | ${r.dup || 0} |`); L.push(''); }
   if (st.repeatAsks.length) { L.push('## 변경 기록 2건 이상에 나온 같은 지시', '', '| 지시 | 건수 |', '|---|---|'); for (const r of st.repeatAsks.slice(0, 20)) L.push(`| "${q(r.text)}" | ${r.count} |`); L.push(''); }
   const days = [...new Set(entries.map(e => e.date).filter(Boolean))].sort().reverse();
   for (const d of days) {
@@ -504,7 +630,24 @@ function renderMd(entries, st) {
 // 2026-12-03 사용자 지시(Extension Host 멈춤 해소): 확장(offthread 켜짐)에서는 수집 전체를 worker 에서 돌림. 12-03 22:41:10~22:43:28 수집 138.2초 동안 VS Code 응답 없음 반복,
 //   끝난 시각 22:43:28 과 응답 회복 22:43:28.886 이 맞음. 세션 기록 1,867개 statSync, sessions.json(2.6MB) 5개마다 쓰기, 줄 JSON.parse 가 메인 스레드에서 돌았음.
 //   진행 표시는 worker 의 say 를 받아 같은 구독자에게 넘김. 시험(node)은 종전처럼 같은 스레드(collectHere)
+// 개선안 20261205150557_VISION 단계 3: VMO 엔진(vmo-engine.js)이 켜져 있으면 수집 전체를 엔진 프로세스에서 돌림. 진행 표시는 엔진에서 넘어오지 않아 시작, 끝만 구독자에게 냄.
+//   엔진 호출이 실패하면 종전 경로(worker 또는 같은 스레드)로 다시 돌고 결과 engineFail 에 사유를 남김
+async function collectEngine(eng) {
+  if (busy) return { busy: true };
+  busy = true; say('progress', prog = { step: 'VMO 엔진에서 취합', n: 0, total: 0 });
+  try {
+    const st = await eng.call({ module: 'orch-history.js', fn: 'collectHere', args: [], init: { paths: JSON.parse(JSON.stringify(P() || {})), opts: { timer: false, inEngine: true, writeMd: opts.writeMd, refMs: opts.refMs } } }, { timeoutMs: 1800000 });
+    cacheEntries = null; say('done', { stats: st, proc: 'engine' }); return st;
+  } finally { busy = false; prog = null; }
+}
 async function collect() {
+  if (!opts.inEngine && !opts.inWorker && !opts.sessionDirs) {
+    let eng = null; try { eng = require('./vmo-engine'); } catch { eng = null; }
+    if (eng && eng.enabled()) { try { return await collectEngine(eng); } catch (e) { errlog.note('orch-history', 'collect engine', e); const st = await collectLocal(); if (st && typeof st === 'object') st.engineFail = String(e.message || e).slice(0, 200); return st; } }
+  }
+  return collectLocal();
+}
+async function collectLocal() {
   let ot = null; try { ot = require('./offthread'); } catch { ot = null; }
   if (!ot || !ot.enabled() || (opts.sessionDirs && opts.workerInTest !== true) || opts.inWorker) return collectHere(); // workerInTest = test/t_offthread.js
   if (busy) return { busy: true };
@@ -524,7 +667,8 @@ async function collectHere() {
   try {
     fs.mkdirSync(histDir(), { recursive: true });
     say('progress', prog = { step: '변경 기록', n: 0, total: 0 });
-    const cl = applyRecords(applyProposalKind(parseChangelog(readText(path.join(vmDir(), 'CHANGELOG.md'))), id => readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null)), readRecords());
+    const prs = new Map(); const rdPr = id => { if (!prs.has(id)) prs.set(id, readProposalDefault(id)); return prs.get(id); }; // 개선안 파일은 수집 1회에 1번만 읽음
+    const cl = applyRecords(applyProposalKind(parseChangelog(readText(path.join(vmDir(), 'CHANGELOG.md'))), rdPr), readRecords(), rdPr);
     const mems = collectMemories(); const memBySession = {}; for (const m of mems) if (m.session) (memBySession[m.session] = memBySession[m.session] || []).push(m.name || m.file);
     const sessions = (await collectSessions(st)).map(r => sessionEntry(r, memBySession)).filter(Boolean);
     say('progress', prog = { step: 'VM 실행 이력', n: 0, total: 0 });
@@ -604,7 +748,7 @@ async function summarize(week, force) {
   const inF = path.join(histDir(), `summary_${week}.in.json`); writeJson(inF, brief);
   const rel = path.relative(P().root, inF).replace(/\\/g, '/');
   const prompt = [
-    `VIBEMATE(VM) 작업 이력 ${week} ~ ${to} 주간 ${items.length}건을 주제별로 정리한다. 파일을 고치지 않는다(읽기 전용).`,
+    `VIMAESTRO(VM) 작업 이력 ${week} ~ ${to} 주간 ${items.length}건을 주제별로 정리한다. 파일을 고치지 않는다(읽기 전용).`,
     `입력 파일: ${rel} (항목 = id, kind, date, area, title, ask(사용자 지시 원문), files, unverified).`,
     '할 일: ① 같은 목적의 항목을 주제로 묶는다 ② 주제마다 무엇을 왜 바꿨는지 2~3문장 ③ 같은 지시가 되풀이된 지점과 같은 곳을 여러 번 고친 지점을 찾는다 ④ 확인이 안 끝난 항목을 모은다.',
     '근거는 입력 파일의 id 만 쓴다. 입력에 없는 사실, 추측, 평가 문구를 쓰지 않는다. 문장은 개조식(~함, ~임)으로 쓰고 수식어를 넣지 않는다.',
@@ -624,4 +768,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 /** o = { paths: () => p, sessionDirs?: [폴더], writeMd?: false } */
 function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; try { const f = path.join(P().root, 'tools', 'Harness', 'rules', 'open_text_rules.json'); if (fs.existsSync(f)) loadOpenRules(f); } catch { }if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
 
-module.exports = { _buildStats: buildStats, runsLogByDay,autoCfg, setAuto, autoTick, init, collect, collectHere, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, applyRecords, readRecords, isUnverifiedSentence, openLine, openRules, loadOpenRules, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };
+module.exports = { _buildStats: buildStats, runsLogByDay,autoCfg, setAuto, autoTick, init, collect, collectHere, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, changeKindOf, bqStemOf, applyRecords, readRecords, isUnverifiedSentence, openLine, openRules, loadOpenRules, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };

@@ -18,8 +18,8 @@ W('tools/E2E/e2e.config.json', JSON.stringify({ verifyLoadCpuMax: 80, verifyLoad
 const slowJs = W('tools/t/slow.js', "const fs=require('fs'),path=require('path');const id=process.argv[2];const f=path.join(process.cwd(),'times.txt');fs.appendFileSync(f,'S '+id+' '+Date.now()+'\\n');setTimeout(()=>{fs.appendFileSync(f,'E '+id+' '+Date.now()+'\\n');console.log('[INFO] done '+id);},1200);");
 const fake = W('.vibe/fake_claude.js', `
 const fs=require('fs'),path=require('path');let inp='';let done=false;process.stdin.on('data',d=>{inp+=d;if(inp.includes('\\n'))go();});
-function go(){if(done)return;done=true;const out=o=>console.log(JSON.stringify(o));const f=path.join('.vibe','ctimes.txt');fs.appendFileSync(f,'S '+Date.now()+'\\n');
- setTimeout(()=>{fs.appendFileSync(f,'E '+Date.now()+'\\n');out({type:'system',subtype:'init',session_id:'s'});out({type:'assistant',message:{content:[{type:'text',text:'ok'}]}});out({type:'result',is_error:false,num_turns:1,duration_ms:5,total_cost_usd:0.01,session_id:'s'});},900);}
+function go(){if(done)return;done=true;const out=o=>console.log(JSON.stringify(o));const f=path.join('.vibe','ctimes.txt');fs.appendFileSync(f,'S '+Date.now()+'\\n');let ms=900;try{ms=Number(fs.readFileSync(path.join('.vibe','cms.txt'),'utf8'))||900;}catch{}
+ setTimeout(()=>{fs.appendFileSync(f,'E '+Date.now()+'\\n');out({type:'system',subtype:'init',session_id:'s'});out({type:'assistant',message:{content:[{type:'text',text:'ok'}]}});out({type:'result',is_error:false,num_turns:1,duration_ms:5,total_cost_usd:0.01,session_id:'s'});},ms);}
 `);
 const fakeCmd = W('.vibe/fake_claude.cmd', `@node "${fake}" %*\r\n`);
 const items = [
@@ -99,6 +99,23 @@ const stt = j => j.screens.map(s => `${s.id}:${s.status}`).join(' ');
   { // 개선안 20261201065648_REVIEW: 자리 대기를 그 단계 끝 기록 ms_wait 에 남김(ms_run 은 대기 포함 그대로)
     const sw = ev.filter(e => e.type === 'step.end' && e.ms_wait > 500);
     chk('자리 대기한 단계 끝 기록 ms_wait > 500, ms_run ≥ ms_wait', sw.length >= 1 && sw.every(e => e.ms_run >= e.ms_wait), sw.map(e => `${e.screen} ${e.name} run ${e.ms_run} wait ${e.ms_wait}`).join(' | ')); }
+  { // 5-1) 개선안 20261210040847_SELF(R320): 자리를 기다리는 중 orch.jobMaxClaude 1 → 2 = 앞 화면이 끝나기 전에 다음 화면 Claude 시작, 계속 기다리는 화면의 카드 대기 글은 새 상한
+    //   자리를 얻은 화면은 대기 글이 없어지므로 대기 글 확인용으로 화면 3개를 씀(1 실행, 2 대기 → 상한 2 → 2 실행, 1 대기)
+    reset('.vibe/ctimes.txt'); W('.vibe/cms.txt', '9000'); const lim = n => setCfg('DB_FE', { jobLoadCpuMax: 101, jobLoadMemFreeMinMB: 0, jobRampSec: 0, jobMaxClaude: n }); lim(1);
+    const ct = k => { try { return fs.readFileSync(path.join(root, '.vibe/ctimes.txt'), 'utf8').trim().split('\n').map(l => l.split(' ')).filter(x => x[0] === k).map(x => Number(x[1])); } catch { return []; } };
+    const until = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (fn()) return true; await sleep(50); } return !!fn(); };
+    const cards = n => jr.get(j.id).screens.filter(s => s.status === 'run' && String(s.prog || '').includes(`대기: AI Agent 세션 자리(상한 ${n}개 사용 중)`)).map(s => s.id);
+    const got = []; let tCh = 0; const unG = jr.on((id, kind, d) => { if (kind === 'log' && tCh && /AI Agent 세션 자리 확보/.test(d.text)) got.push({ id: d.screen, ms: Date.now() - tCh }); });
+    j = jr.create({ itemLabel: 'Claude 업무', screens: ['TST0054', 'TST0055', 'TST0056'], mode: 'par', maxPar: 3 }); jr.start(j.id);
+    const pre = await until(() => ct('S').length === 1 && cards(1).length === 2, 8000); const before = cards(1);
+    chk('상한 1 = 1개 실행, 2개 카드 대기 글 상한 1개', pre, `시작 ${ct('S').length} · 대기 ${before.join(' ')}`);
+    tCh = Date.now(); lim(2); await until(() => got.length >= 1 && ct('S').length >= 2 && cards(2).length === 1, 8000);
+    const S = ct('S'); const E = ct('E'); const card2 = cards(2); const card1 = cards(1); W('.vibe/cms.txt', '900'); // 세 번째 화면은 짧게
+    chk('대기 중 상한 1 → 2 = 5초 안에 두 번째 화면 자리 확보 · 앞 화면 끝나기 전 Claude 시작', got.length === 1 && got[0].ms <= 5500 && before.includes(got[0].id) && S.length === 2 && E.length === 0, `자리 ${JSON.stringify(got)} · Claude 시작 ${S.length >= 2 ? S[1] - tCh : '-'}ms · 끝 ${E.length}`); // 다시 읽기 주기 5초 + 이벤트 지연 0.5초
+    chk('계속 기다리는 화면 카드 대기 글 = 상한 2개', card2.length === 1 && got.length === 1 && card2[0] !== got[0].id && before.includes(card2[0]) && card1.length === 0, `상한 2개 ${card2.join(' ')} · 상한 1개 ${card1.length}건`);
+    a = await waitEnd(j.id); unG(); reset('.vibe/cms.txt');
+    chk('상한 1 → 2 뒤 전부 완료 · Claude 겹침 2', a.status === 'done' && a.screens.every(s => s.status === 'done') && maxOverlap('.vibe/ctimes.txt') === 2, `Claude 겹침 ${maxOverlap('.vibe/ctimes.txt')} · ${stt(a)}`);
+  }
   // 6) VMO 일시 중지(서버 이상 사건) → 사건 해결 → 다시 진행
   reset('times.txt'); watch.init(p, {}); jr.attachWatch(watch);
   j = jr.create({ itemLabel: '느린 업무', screens: ['TST0061', 'TST0062', 'TST0063'], mode: 'seq' }); jr.start(j.id); await sleep(400);

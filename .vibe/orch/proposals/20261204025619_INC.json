@@ -3,13 +3,42 @@
   "at": "2026-12-04T02:56:19+09:00",
   "ms": 1796320579444,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "batch job 막힌 요청 사건을 선행 파일 단위로 n건만 올리고 만들 요청이 생기면 사건 닫기",
   "title": "BATCH JOB 막힌 요청 사건을 선행 파일 단위로 1건만 올리고, 만들 요청이 생기면 사건 닫기",
   "evidence": "orch-batch.js:225 key = `${r.id}|${r.after}`, :229 sig = `R4|BATCH|orphan|${r.id}`. batch_orphan_seen.json 키 2개(BQ20261202_110738xxxx, BQ20261203_REGROUP_PV)의 after 가 Doc/vm_multi_project/p4/GATE_PASS 로 같음. 사건 20261203_091028_R4_ALL 이 열린 채 20261203_183105_R4_ALL 이 새로 생김. 19:21:23 생산 요청 BQ20261202_110738xxxg2 가 생겼는데 두 사건 모두 status open(막힘이 풀려도 닫는 코드 없음)",
   "targets": [
     "tools/VibeManager/orch-batch.js",
-    "tools/VibeManager/test/t_orch_batch.js"
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "전: 막힌 요청마다 기록 1줄, 알림, R4 사건 1건. 서명에 요청 id 가 들어가 선행 파일 1개에 사건 N건. 만들 요청이 생겨도 사건 열림 유지. 후: 기록 키와 서명을 선행 파일 경로(R4|BATCH|orphan|<after>)로 하고, 같은 선행 파일에 걸린 요청 제목을 detail 에 모아 사건 1건만 올림. 다음 점검 때 orphanOf 가 false 가 된 선행 파일(파일 생김 또는 만들 요청 생김)은 열린 사건에 '만들 요청 <id> 생김' 기록을 남기고 resolved 로 닫고, batch_orphan_seen 키를 지움",
   "verify": "node tools/VibeManager/test/t_orch_batch.js 에 재현 시험 추가: 같은 after 를 가진 대기 요청 2건 → raise 1회, sig R4|BATCH|orphan|Doc/vm_multi_project/p4/GATE_PASS. 뒤에 gate 가 같은 요청을 줄에 넣고 점검 → 사건 resolved, seen 키 삭제. 지금 값(반영 전): 같은 after 2건에 사건 2건(20261203_091028_R4_ALL, 20261203_183105_R4_ALL). 이 변경만으로 기대값 = 사건 1건, 생산 요청 생김 뒤 열린 막힘 사건 0건. node tools/VibeManager/test/run_all.js 통과",
@@ -24,6 +53,63 @@
       "at": "2026-12-05 20:14:22",
       "by": "VMO",
       "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205_161125_R4_ALL): 막힌 요청 사건이 풀릴 때 자동으로 닫히지 않음 / 개선안 20261204025619_INC와 같은 내용. 그 안에 맡김"
+    },
+    {
+      "at": "2026-12-13T20:34:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:34:47+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 29개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_consult_batch.js"
+    },
+    {
+      "at": "2026-12-13T20:35:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2034"
+    },
+    {
+      "at": "2026-12-13T20:35:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T20:42:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 32개 파일 통과, 시험 30개 통과(57.4초), 문장 규칙 위반 2 · 64.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T20:42:02+09:00",
+      "by": "VMO",
+      "what": "changed_files 에 결과 JSON 에 없던 대상 파일 1개 더함: tools/VibeManager/test/t_orch_usercheck.js"
+    },
+    {
+      "at": "2026-12-13T20:42:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 게이트 판정 1건. t_orch_batch.js: 편집 전 ALL PASS(20:35) → 재현 시험만 넣은 반영 전 코드 FAIL 9건(20:37:45, 같은 after 2건에 사건 2건) → 반영 뒤 rc=0 PASS 164 FAIL 0(사건 1건, 만들 요청이 생긴 뒤 열린 사건 0건). node --check orch-batch.js 통과. 관련 시험 27개(t_orch_batch_yield, t_orch_wave, t_orch_batch_stuck, t_orch_roles 등) rc=0 FAIL 0(20:40:32 종료). 문장 규칙: 반영  · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-35-12_20261204025619INC_claude_orch.log",
+      "sec": 338,
+      "costUsd": 1.44957,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T23:18:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T23:16:14+09:00"
     }
   ],
   "recurSig": {
@@ -45,5 +131,103 @@
     ]
   },
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797161680246,
+  "autoFp": "c59421b7a4",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797161710759,
+  "aiEndMs": 1797162050838,
+  "verifyJudge": {
+    "at": "2026-12-13T20:40:57+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 32개 파일 통과, 시험 30개 통과(57.4초), 문장 규칙 위반 2 · 64.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2034",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797162122252,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js: 'PASS 같은 after 대기 요청 2건 = raise 1회, 서명 = 선행 파일, detail 에 제목 2개'. 서명 R4|BATCH|orphan|Doc/vm_multi_project/p4/GATE_PASS 비교 포함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 시험: 'PASS gate 가 같은 요청이 줄에 들어옴 = 사건 resolved, 만들 요청 id 기록, 기록 키 삭제'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 batch_orphan_seen.json 에 p4/GATE_PASS 키 2개(사건 20261203_091028_R4_ALL, 20261203_183105_R4_ALL) 확인. 반영 전 코드에 재현 시험을 돌린 결과도 BQA 사건 I1, BQC 사건 I2 로 2건"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "재현 시험에서 사건 1건, 만들 요청이 생긴 뒤 열린 막힘 사건 0건. 임시 폴더와 가짜 사건 저장소로 잰 값이며 운영 사건 파일에서는 미확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_batch.js: 편집 전 ALL PASS(20:35) → 재현 시험만 넣은 반영 전 코드 FAIL 9건(20:37:45, 같은 after 2건에 사건 2건) → 반영 뒤 rc=0 PASS 164 FAIL 0(사건 1건, 만들 요청이 생긴 뒤 열린 사건 0건). node --check orch-batch.js 통과. 관련 시험 27개(t_orch_batch_yield, t_orch_wave, t_orch_batch_stuck, t_orch_roles 등) rc=0 FAIL 0(20:40:32 종료). 문장 규칙: 반영 전 'orch-batch.js | 문장 192 | 위반 2' → 반영 뒤 'orch-batch.js | 문장 198 | 위반 2 | 수식어 1 번역투 1'(늘지 않음)",
+    "note": "targets 의 나머지 시험 파일은 고칠 것이 없어 수정하지 않음. 기존 시험의 서명 기대값 1곳을 요청 id 에서 선행 파일 경로로 바꿈. 개선안 문구 외 처리: 기다리는 요청이 없어졌거나 사람 재개 대기 파일이면 사건을 닫음. gate_blocked.jsonl 막힘 줄은 선행 파일마다 1줄이고 reqs 칸에 요청 id 전체를 적음. 옛 키 5개는 다음 점검 때 정리됨(운영 자료 미확인). t_orch_usercheck.js, t_project_roundtrip.js, t_project_switch.js, run_all.js 는 미실행"
+  },
+  "snap": "prop_20261204025619_INC",
+  "earlyClosed": "2026-12-13T20:42:02+09:00",
+  "effectiveMs": 1797171374727,
+  "effectiveAt": "2026-12-13T23:16:14+09:00"
 }

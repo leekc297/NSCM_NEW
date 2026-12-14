@@ -1,0 +1,64 @@
+{
+  "id": "20261210123421_INC",
+  "at": "2026-12-10T12:34:21+09:00",
+  "ms": 1796873661334,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 우선권 n분 시계에서 다른 일이 ai 자리를 잡은 시간과 창 다시 로드 시간을 뺌",
+  "title": "BATCH JOB 우선권 30분 시계에서 다른 일이 AI 자리를 잡은 시간과 창 다시 로드 시간을 뺌",
+  "evidence": "events.jsonl 2026-12-10 11:09:42~11:44:54 목록 밖 20261201113001_SELF 반영(사용자 승인) · lastEndOf 재계산 11:14:04 → 11:44:04 우선권 해제 · claude.start 사건 조치 11:48:34, 12:03:54, 12:14:25, 12:21:35, 12:29:28, 12:31:10 · orch-selfcheck.js:1398 `if (lim > 0 && now - lastEndOf(st, imp) > lim) return ''` · orch-selfcheck.js:1684 자리 사용 중이면 autoApplyNext 미호출 · 같은 시계 보정 이력 orch-selfcheck.js:1376-1383(12-03), 1405-1407(12-04)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_batch_yield_starve.js"
+  ],
+  "before_after": "전: lastEndOf = lastEndMs, 목록 안 마지막 기록, 목록 안 반영 시작 중 늦은 값. 다른 일이 자리를 잡아 BATCH JOB 이 못 돈 시간도 30분에 들어감. 후: tick 이 BATCH JOB 시작 가능 항목(batchYield left 1건 이상)을 가진 채 자리가 BATCH 외 일(BATCH_LOCKS 아닌 current.id)에 잡혀 있거나 VMO 가 막 시작한 경우 batch.json starvedMs 를 지금 시각으로 씀. lastEndOf 가 starvedMs 도 후보로 씀. 단, 자리가 비어 있을 때 마지막 autoApplyNext 가 none 을 돌려준 경우(BATCH JOB 자체 막힘)에는 starvedMs 를 갱신하지 않아 종전처럼 30분 뒤 양보가 풀림.",
+  "verify": "node --check tools/VibeManager/orch-selfcheck.js · node tools/VibeManager/test/t_batch_yield_starve.js(재현: 목록 안 마지막 기록 11:06:58, 자리 점유 목록 밖 반영 11:09~11:44, 사건 조치 11:48 시점 batchYield('inc_R12') 결과. 지금 값 = 빈 문자열(양보 안 함, 원장 재계산). 기대 = 'BATCH JOB 반영 대기 N건 먼저'. 자리 빈 상태 autoApplyNext none 31분 뒤 = 빈 문자열 유지) · node tools/VibeManager/test/run_all.js · 반영 뒤 같은 BATCH JOB 에서 사건 조치 시작 사이에 목록 항목 반영 시작이 끼는지 events.jsonl 로 확인",
+  "rollback": "tools/VibeManager/orch-selfcheck.js.bak_<날짜>_self<시각>, orch-batch.js.bak_<날짜>_self<시각> 복원, 새 시험 파일 삭제",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 함수 lastEndOf 의 30분 시계 오판으로 BATCH JOB 이 자리를 뺏긴 사례 3건(12-03 10:03~11:26 주석 orch-selfcheck.js:1376-1378, 12-04 08:50~09:16 주석 :1405-1407, 12-10 11:44~12:33 이번 사건). 재발 2건 이상 조건 충족",
+  "incident": "20261210_111707_R12_ALL_3",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12 23:22:54",
+      "by": "VMO",
+      "what": "앞 차례 20261205145344_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U43"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "lastEndOf"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "batchYield"
+      }
+    ],
+    "events": [
+      {
+        "type": "claude.start",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261205145344_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 23:22:54",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261205145344_INC"
+  },
+  "autoWaitMs": 1802269374711,
+  "autoTried": false
+}

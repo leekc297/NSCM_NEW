@@ -26,6 +26,21 @@ for (const [t, want, n] of cases) { const r = judge(t, ctx); chk(`판정 ${n}: "
 chk("'+' 표시는 본문에서 뺌", judge('+ 이것도', ctx).text === '이것도');
 chk('맥락 없으면 이어 말하기만 반영', judge('추가로 이것도', {}).related === true && judge('서버 로그 정리', {}).related === false);
 chk('현재 화면 ID 가 없으면 글 속 화면 ID 만으로 반영하지 않음', judge('DMF0001 조회', { texts: ['x'] }).related === false);
+// 2026-12-10 R328: 붙여 넣은 로그, SQL, 코드 블록, VM 자동 덧붙임 줄은 판정에서 뺌. 남은 글이 없으면 대기열
+{
+  const logPaste = '추가로 이 오류도 봐주세요\n2026-11-30 17:48:01 ERROR SCP0104 다음 작업 시작 실패\nORA-01400: cannot insert NULL';
+  const r1 = judge(logPaste, ctx);
+  chk('붙여 넣은 로그 속 다른 화면 ID, 새 작업 표현은 판정에 쓰지 않음', r1.related === true && /추가로/.test(r1.why), r1.why);
+  const r2 = judge("SELECT * FROM SCM_ADM_MENU_M WHERE MENU_ID = 'DMF0082';", ctx);
+  chk('붙여 넣은 SQL 만 있으면 대기열', r2.related === false && /사람이 쓴 문장 없음/.test(r2.why), r2.why);
+  const r3 = judge('이 결과 원인 알려주세요\n```\nDMF0082 끝나면 SCP0104\n```', ctx);
+  chk('코드 블록 속 화면 ID 는 판정에 쓰지 않음', r3.related === false && !/DMF0082|SCP0104/.test(r3.why), r3.why);
+  const r4 = judge('[실행 룰 A-13, tools/VibeManager/rules/10_RULES_KEEP.md] 다음 작업 별개로\nDMF0082 콤보 순서 확인', ctx);
+  chk('VM 자동 덧붙임 줄은 판정에 쓰지 않음', r4.related === true && /DMF0082/.test(r4.why), r4.why);
+  const { humanText } = require(path.join(dir, 'prompt-relate'));
+  chk('humanText 는 사람이 쓴 줄만 남김', humanText(logPaste) === '추가로 이 오류도 봐주세요', JSON.stringify(humanText(logPaste)));
+  chk("'+' 반영 본문은 붙여 넣은 줄까지 원문 그대로", judge('+ 봐주세요\nORA-01400: x', ctx).text === '봐주세요\nORA-01400: x');
+}
 
 // ── 2. orch-agent: 응답 중 같은 안건 = 진행 중인 응답에 넣음, 다른 안건 = 대기열
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'prel-')); const vibeDir = path.join(root, '.vibe');

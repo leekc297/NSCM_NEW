@@ -1,0 +1,30 @@
+{
+  "id": "20261212183417_SELF",
+  "at": "2026-12-12T18:34:17+09:00",
+  "ms": 1797068057972,
+  "source": "self",
+  "status": "pending",
+  "sig": "sn.golden 골든 테스트 실행 작업과 골든 테스트 메뉴에 requiresasis 표시",
+  "title": "S4.golden(골든 테스트 실행) 작업과 골든 테스트 메뉴에 requiresAsis 표시",
+  "evidence": "tools/DbConn/golden.py:772 에서 dbconn.connect('asis', cfg) 를 조건 없이 부름. S4.goldgen 만 표시돼 있어 AS-IS 없는 프로젝트에서 골든 테스트 체인을 실행하면 S4.golden 단계가 남아 AS-IS 접속에서 실패함. .vibe/orch/open_proposals.md 에서 S4.golden 검색 0건",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "S4.golden 작업, 골든 테스트 메뉴(chainId golden)와 그 S4.golden 단계에 표시 없음 → requiresAsis: true",
+  "verify": "node -e 로 steps.json requiresAsis true 수 세기: 지금 40, 반영 뒤 41. quick.json requiresAsis true 수: 지금 43, 반영 뒤 45(메뉴 1, 단계 1)",
+  "rollback": "추가한 requiresAsis 줄 3개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162922_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

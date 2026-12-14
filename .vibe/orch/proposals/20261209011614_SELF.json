@@ -3,7 +3,7 @@
   "at": "2026-12-09T01:16:14+09:00",
   "ms": 1796746574568,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "마법사가 제안 엔진 needsfor 에 등급 운영 형태 모듈을 넘김",
   "title": "마법사가 제안 엔진 needsFor 에 등급, 운영 형태, 모듈을 넘김",
   "evidence": "tools/VibeManager/vm-wizard-panel.js:280 tp.needsFor(st.input.domain) 가 opts 없이 불러 종전 상수만 씀. 같은 묶음 안 '마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음' 이 이 파일을 고치는 중이라 이번 안에서 손대지 않음",
@@ -20,7 +20,66 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T18:47:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:47:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:32:32), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1847"
+    },
+    {
+      "at": "2026-12-13T18:47:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 18:52:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T18:53:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(7초), 문장 규칙 위반 0 · 41.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 18:53:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213185334_SELF"
+    },
+    {
+      "at": "2026-12-13T18:53:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 → 반영 뒤: t_wizard_panel.js ALL PASS → ALL PASS. MES 필요 기능 5개(등급 무관) → S 3개, L 12개. SCM 6개 → 등급 L 15개(필수 8). node --check vm-wizard-panel.js 오류 없음. t_wizard_model.js ALL PASS(반영 뒤만 실행). t_dblscroll_orbit.js 반영 전 ALL PASS, 반영 뒤 PASS 줄과 ALL PASS 줄 합계 22로 같음. python tools/Docs/doc_style.py tools/Vib · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-batch.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T18-47-58_20261209011614SELF_claude_orch.log",
+      "sec": 284,
+      "costUsd": 1.4945102,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "Doc/vm_multi_project/p9/new_assets_class.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:01:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 86초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T23:17:56+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T23:16:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230514_SELF",
@@ -29,7 +88,79 @@
     "tools/VibeManager/test/t_dblscroll_orbit.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-wizard-panel.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797155204104,
+  "autoFp": "c75ee3d872",
+  "applyStartMs": 1797155277901,
+  "aiEndMs": 1797155562854,
+  "verifyJudge": {
+    "at": "2026-12-13T18:52:48+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(7초), 문장 규칙 위반 0 · 41.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1847",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1797155613440,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wizard_panel.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(신규 시험 5건 포함, SCM 기대값 5건 갱신)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 needsFor('MES') 5개(terminal, realtime, chart, label, gantt) → 반영 뒤 마법사 화면 값 'PASS MES 등급 S 필요 기능 3개(필수 2, 선택 1)', 'PASS 등급 L 로 바꿈 = 필요 기능 다시 만듦, 12개(필수 7, 선택 5)'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "미측정 상태를 적은 문구라 합격 기준 값이 없음. 편집 전 마법사가 부르던 needsFor('MES') 를 실행해 5개 확인. 편집 전 마법사 화면의 MES 값은 따로 재지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_wizard_panel.js ALL PASS → ALL PASS. MES 필요 기능 5개(등급 무관) → S 3개, L 12개. SCM 6개 → 등급 L 15개(필수 8). node --check vm-wizard-panel.js 오류 없음. t_wizard_model.js ALL PASS(반영 뒤만 실행). t_dblscroll_orbit.js 반영 전 ALL PASS, 반영 뒤 PASS 줄과 ALL PASS 줄 합계 22로 같음. python tools/Docs/doc_style.py tools/VibeManager/vm-wizard-panel.js --quiet: '문장 68 | 위반 0'(반영 전 0). 2026-12-13 18:52. 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "before_after 의 인자 3개에 packsDir(마법사 팩 폴더/domain)을 더함. 없으면 설치 폴더 기준 상대 위치를 읽어 종전 상수로 돌아감. 팩 optional 행은 켬, 선택으로 표시함. 등급, 운영 형태, 모듈을 바꾸면 필요 기능을 다시 만들며 손으로 바꾼 체크는 초기화됨(업무 분야 변경과 같은 동작). t_dblscroll_orbit.js 는 고칠 내용이 없어 수정하지 않음. 첫 편집 때 vm-wizard-panel.js 쓰기 열기가 UNKNOWN 오류로 실패해 원본 그대로인 것을 확인한 뒤 다시 적용함.",
+    "followups": [
+      {
+        "title": "업무 분야 선택지 ERP, HR 이름이 필요 기능 상수 키와 달라 필요 기능 0개",
+        "evidence": "2026-12-13 실행: domainChoices 값 'ERP(영업·구매·재고·회계)', 'HR·급여' 로 needsFor(값, { scale: 'L' }) 를 부르면 0개. DOMAIN_NEEDS 키는 SCM,MES,WMS,ERP,HR,QMS,BI. vm-tobe-propose.js constNeeds 가 domain 을 대문자로만 바꿔 키와 비교함. CRM 도 0개이나 상수 키 자체가 없어 이 안의 대상 아님",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js",
+          "tools/VibeManager/test/t_tobe_propose.js"
+        ],
+        "before_after": "constNeeds, readPackNeeds 가 domain 전체 문자열로 찾음 → 괄호와 가운뎃점 앞 이름(ERP, HR)으로 찾음",
+        "verify": "node -e 로 needsFor('ERP(영업·구매·재고·회계)', { scale: 'L' }).length 와 needsFor('HR·급여', { scale: 'L' }).length 실행. 지금 값 0, 0. 반영 뒤 기대 = needsFor('ERP').length, needsFor('HR').length 와 같고 0 보다 큼. node tools/VibeManager/test/t_tobe_propose.js 통과(반영 전 미측정)",
+        "rollback": "vm-tobe-propose.js, t_tobe_propose.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209011614_SELF",
+  "earlyClosed": "2026-12-13T18:53:33+09:00",
+  "effectiveMs": 1797171374727,
+  "effectiveAt": "2026-12-13T23:16:14+09:00"
 }

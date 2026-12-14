@@ -1,0 +1,194 @@
+{
+  "id": "20261210002153_SELF",
+  "at": "2026-12-10T00:21:53+09:00",
+  "ms": 1796829713758,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch history fixkindofproposal bq 출처 요청을 defect 로 셈",
+  "title": "BATCH JOB 요청 항목(BQ)과 거기서 이어진 후속 항목(FU) 반영 절을 결함 수정 건수에서 빼고 요청으로 셈",
+  "evidence": "orch-history.js:196, :150, :207, :210 / orch-improve.js:992 / orch-batch.js:335, :657 / cl_records.jsonl 554, 571, 572, 614, 617, 627, 1109, 1110, 1166, 1238, 1311줄 kind defect / ladder.json:2842~2862 / B20261202_110738xxxxxxxxxxxx.md:6 · 진단 사다리 묶음 L3|edits|extension.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "before_after": "전: fixKindOfProposal 은 selfKey 를 S11, S13|R 만 보고 _SELF id 를 defect 로 정함. applyRecords 는 cl_records 의 kind defect 를 그대로 씀. 후: fixKindOfProposal 에서 selfKey 가 'BQ|' 이거나, 'FU|<id>' 의 부모 사슬(repairOf, FU 부모 최대 20단)이 'BQ|' 로 이어지고 제목에 결함, 오판, 사고, 오류가 없으면 request. applyRecords 의 210줄 조건에 같은 판정(기록 id 의 개선안을 읽어 BQ 줄기이고 hasCause 없음)을 더해 옛 기록 defect 도 request 로 바꿈. 사람이 쓴 절, '- 원인' 줄이 있는 절, BQ 와 무관한 SELF, INC 는 종전대로 defect. orch-batch.js 는 고치지 않음(다른 작업 13e4a064 가 고치는 중)",
+  "verify": "1) node tools/VibeManager/test/t_orch_history_kind.js: 표본 추가 = BQ 안 request, BQ 부모 FU 안 request, BQ 안 제목에 결함 = defect, BQ 줄기 절에 '- 원인' 줄 = defect, selfKey 없는 SELF = defect(종전). 반영 전 미측정 → 반영 뒤 새 표본 5건 PASS. 2) 재현: cl_records.jsonl 의 20261204194552_SELF, 20261202190358_SELF 줄과 각 개선안 파일을 applyRecords 에 넣어 fix 값 확인. 반영 전 defect, defect → 반영 뒤 기대 request, request. 3) node -e \"console.log(require('./tools/VibeManager/orch-history')._buildStats ...)\" 로 stats byFile extension.js 의 kindDays.defect 2026-12-04~12-10 합: 반영 전 11(ladder.json:2854) → 반영 뒤 기대 BQ, FU 줄기 절 수만큼 감소. 감소 건수는 반영 전 미측정(이 세션 node 실행 승인 대기)",
+  "rollback": "orch-history.js, test/t_orch_history_kind.js 를 반영 전 .bak 로 되돌림. cl_records.jsonl 은 고치지 않으므로 되돌릴 기록 없음",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "결함 수정 11건 ≥ 4(상위 3개). 근거 절 다수가 같은 판정 함수(fixKindOfProposal)의 출처 무시로 defect 가 됨. 같은 원인이 selfKey BQ| 개선안 411개가 고친 파일 전부에 걸림",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T08:08:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:11:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7433, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0808"
+    },
+    {
+      "at": "2026-12-10T08:11:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:14:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 16개 통과(7.7초), 문장 규칙 위반 0 · 12.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T08:14:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-10 반영 세션: node --check tools/VibeManager/orch-history.js 출력 없음(통과). t_orch_history_kind.js ALL PASS(PASS 81, FAIL 0). v2 defect,defect → request,request. v3 extension.js 12-04~12-10 결함 11 → 5. python tools/Docs/doc_style.py tools/VibeManager/orch-history.js --quiet: '문장 47 | 위반 0'(반영 전 0 → 0 · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T08-11-10_20261210002153SELF_claude_orch.log",
+      "sec": 199,
+      "costUsd": 1.6485298,
+      "files": [
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_plans.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T08:22:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:46+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 맡긴 묶음 작업(BATCH JOB 요청)으로 기능을 만든 기록을 결함 수정으로 세지 않고 요청 작업으로 셉니다. 같은 파일을 자꾸 고친다는 경고가 실제 결함일 때만 올라옵니다.",
+    "risk": "묶음 작업 안에서 결함을 고쳤는데 제목에 결함 낱말이 없고 원인 줄도 없으면 결함 건수에서 빠집니다. 12-02 projectRoot 설정 가려짐 안 1건이 여기 해당합니다.",
+    "undo": "orch-history.js 와 시험 파일을 백업본으로 되돌리면 종전 집계로 돌아갑니다."
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S9|file"
+    ],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "fixKindOfProposal"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "applyRecords"
+      }
+    ],
+    "events": [
+      {
+        "type": "ladder",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796857683258,
+  "autoFp": "e88c929055",
+  "applyStartMs": 1796857869536,
+  "aiEndMs": 1796858070032,
+  "verifyJudge": {
+    "at": "2026-12-10T08:14:34+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 16개 통과(7.7초), 문장 규칙 위반 0 · 12.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0808",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796858087255,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history_kind.js tools/VibeManager: PASS 81, FAIL 0, ALL PASS. 새 표본 BQ ①~⑦ 7건 PASS(BQ 안 request, FU 부모 BQ, FU 의 FU request, 제목 결함 defect, '- 원인' 줄 defect, selfKey 없는 SELF와 S9 부모 FU, 부모 못 읽은 FU defect, repairOf 사슬, 옛 기록 571/617줄 표본 request)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/vmo_bq/measure.js 로 실제 CHANGELOG.md + cl_records.jsonl + proposals 를 applyProposalKind → applyRecords 에 넣음. 20261204194552_SELF rec defect: 반영 전 fix defect → 반영 뒤 request. 20261202190358_SELF rec defect: 반영 전 defect → 반영 뒤 request"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 스크립트로 _buildStats(refMs 2026-12-10T12:00) byFile extension.js kindDays.defect 2026-12-04~12-10 합: 반영 전 11(12-04:5, 12-05:3, 12-07:2, 12-09:1) → 반영 뒤 5(12-04:1, 12-05:1, 12-07:2, 12-09:1). BQ/FU 줄기 절 6건(12-04 15:15, 15:20, 21:44, 22:52, 12-05 19:01, 19:11)만큼 감소. request 11 → 17"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "2026-12-10 반영 세션: node --check tools/VibeManager/orch-history.js 출력 없음(통과). t_orch_history_kind.js ALL PASS(PASS 81, FAIL 0). v2 defect,defect → request,request. v3 extension.js 12-04~12-10 결함 11 → 5. python tools/Docs/doc_style.py tools/VibeManager/orch-history.js --quiet: '문장 47 | 위반 0'(반영 전 0 → 0), orch-ladder.js '문장 146 | 위반 0'(0 → 0). 관련 시험 t_orch_history.js ALL PASS, t_orch_histauto.js ALL PASS. run_all.js 전체는 묶음 끝 VMO 게이트 몫이라 실행 안 함",
+    "note": "orch-history.js: bqStemOf(FU 부모, repairOf 20단, 읽지 못하면 멈춤), readProposalDefault(id 형식 확인 뒤 .vibe/orch/proposals 읽음), fixKindOfProposal(pr, readProposal) BQ 줄기이고 제목 결함 낱말 없으면 request, applyRecords(changes, records, readProposal) 옛 kind defect 기록을 BQ 줄기·hasCause 없음·절 제목 결함 낱말 없음이면 request. exports 에 bqStemOf 추가. collectHere 호출과 orch-improve.js:995, orch-batch.js:198 호출은 인자 1~2개 그대로이고 기본 읽기 함수로 동작. orch-batch.js, orch-improve.js 는 고치지 않음. targets 의 다른 test 파일 15개는 변경 필요 없어 그대로 둠"
+  },
+  "snap": "prop_20261210002153_SELF",
+  "earlyClosed": "2026-12-10T08:14:47+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
+}

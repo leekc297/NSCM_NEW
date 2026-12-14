@@ -1,41 +1,115 @@
 {
- "id": "20261202074647_SELF",
- "at": "2026-12-02T07:46:47+09:00",
- "ms": 1796165207072,
- "source": "self",
- "status": "pending",
- "sig": "eg_popup.spec.ts 의 fillpoprows 호출에 nscm.curuser 를 넘김",
- "title": "eg_popup.spec.ts 의 fillPopRows 호출에 nscm.curUser 를 넘김",
- "evidence": "Doc/e2e/specs/eg_popup.spec.ts:643 이 인자 4개로 호출(tsc TS2554 로 확인). 계정이 없어 이 호출은 0행 후보를 남기지도 쓰지도 않음. 행이 나온 후보 메모는 동작함",
- "targets": [
-  "Doc/e2e/specs/eg_popup.spec.ts"
- ],
- "before_after": "fillPopRows(..., net) → fillPopRows(..., net, nscm.curUser). 호출 위치에서 nscm 이름은 미확인, 반영 때 확인",
- "verify": "node tools/E2E/node_modules/typescript/bin/tsc -p tools/E2E/tsconfig.json --noEmit",
- "rollback": "호출 1줄 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202011203_SELF",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202074647_SELF",
+  "at": "2026-12-02T07:46:47+09:00",
+  "ms": 1796165207072,
+  "source": "self",
+  "status": "applied",
+  "sig": "eg_popup.spec.ts 의 fillpoprows 호출에 nscm.curuser 를 넘김",
+  "title": "eg_popup.spec.ts 의 fillPopRows 호출에 nscm.curUser 를 넘김",
+  "evidence": "Doc/e2e/specs/eg_popup.spec.ts:643 이 인자 4개로 호출(tsc TS2554 로 확인). 계정이 없어 이 호출은 0행 후보를 남기지도 쓰지도 않음. 행이 나온 후보 메모는 동작함",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "fillPopRows(..., net) → fillPopRows(..., net, nscm.curUser). 호출 위치에서 nscm 이름은 미확인, 반영 때 확인",
+  "verify": "node tools/E2E/node_modules/typescript/bin/tsc -p tools/E2E/tsconfig.json --noEmit",
+  "rollback": "호출 1줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-11T13:43:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T13:45:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 111개 파일 실패 1, 시험 297/298개 파일 통과(PASS 7870, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1343"
+    },
+    {
+      "at": "2026-12-11T13:45:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T13:46:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T13:46:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. tsc --noEmit(tsconfig include 에 Doc/e2e/specs/**/*.ts 있음): 반영 전 13:46:04 출력 없음, 종료코드 0 → 반영 뒤 13:46:29 출력 없음, 종료코드 0 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-11T13-45-23_20261202074647SELF_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.7637938000000001,
+      "files": [
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_batch_start_fast.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T13:50:12+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 111개 파일 실패 1, 시험 297/298개 파일 통과(PASS 7873, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202011203_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796964208351,
+  "autoFp": "6bbd706f96",
+  "applyStartMs": 1796964322573,
+  "aiEndMs": 1796964406259,
+  "verifyJudge": {
+    "at": "2026-12-11T13:46:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261211_self1343",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796964410465,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/E2E/node_modules/typescript/bin/tsc -p tools/E2E/tsconfig.json --noEmit · 반영 전 2026-12-11 13:46:04 종료코드 0(오류 0) → 반영 뒤 2026-12-11 13:46:29 종료코드 0(오류 0)"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/eg_popup.spec.ts"
+    ],
+    "verify_result": "tsc --noEmit(tsconfig include 에 Doc/e2e/specs/**/*.ts 있음): 반영 전 13:46:04 출력 없음, 종료코드 0 → 반영 뒤 13:46:29 출력 없음, 종료코드 0",
+    "note": "인자 수 오류(TS2554)는 20261202074628_SELF 로 이미 해결됨. 근거 tools/E2E/lib/popk3run.ts:98 user = '' 선택 인자. 계정을 넘기지 않는 부분이 남아 Doc/e2e/specs/eg_popup.spec.ts:684 fillPopRows(p, o.dlg, TAG, net) → fillPopRows(p, o.dlg, TAG, net, nscm.curUser) 로 고침. nscm 은 runCall(nscm: Nscm, ...) 매개변수, curUser 는 tools/E2E/lib/nscm.ts:69 공개 필드. 0행 팝업에서 계정 기반 후보 메모가 실제로 쓰이는지는 팝업 측정 실행이 필요해 미확인"
+  },
+  "snap": "prop_20261202074647_SELF",
+  "earlyClosed": "2026-12-11T13:46:50+09:00"
 }

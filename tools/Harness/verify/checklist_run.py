@@ -234,11 +234,17 @@ def gate(mid):
     rows, m = wl_refresh(mid)
     if rows:
         import unverified_resolve as U
-        gd = [w for w in rows if w['state'] == 'open' and w['kind'] == '가이드']
+        # 개선안 20261203175426_SELF: 막지 않게 된 가이드, 화면선행, 사람 행을 유형별로 알림
+        why_kind = {'가이드': 'FE 가이드로 남김(DB MODE, 화면 폴더 수정 뒤 재측정)',
+                    '화면선행': '선행 FAIL 행에 연결(화면 기능 보완 뒤 측정)',
+                    '사람': '결정 목록 등록(사람 확인 뒤 측정)'}
+        gd = [w for w in rows if w['state'] == 'open' and w['kind'] in why_kind]
         if not m['open']:
             print(f"[OK] 미검증 해소 게이트 통과: 해소 원장 {m['total']}행 중 열린 행 0 · 닫힘·결정 {m['closed']} · AI 후보 열림 {m.get('open_ai', 0)}(판정 영향 없음, 보완 후보)", flush=True)
-            if gd:
-                print(f"[INFO] FE 가이드로 남긴 {len(gd)}행은 미검증 그대로(DB MODE, 화면 폴더 수정 뒤 재측정): {', '.join(w['row_id'] for w in gd[:20])}", flush=True)
+            for k, why in why_kind.items():
+                ids = [w['row_id'] for w in gd if w['kind'] == k]
+                if ids:
+                    print(f"[INFO] {why} {len(ids)}행은 미검증 그대로: {', '.join(ids[:20])}{' …' if len(ids) > 20 else ''}", flush=True)
             return 0
         op = U.wl_blocking(mid, rows)
         print(f"[ERROR] 미검증 해소 전: 열린 행 {len(op)} — 행마다 시도 횟수와 닫는 방법", flush=True)

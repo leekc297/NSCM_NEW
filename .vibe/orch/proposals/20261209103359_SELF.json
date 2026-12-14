@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:33:59+09:00",
   "ms": 1796780039769,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "참조 바꿀 곳 조사 코드 안 루트 계산 폴더 간 require/import 절대 경로",
   "title": "참조 바꿀 곳 조사(코드 안 루트 계산, 폴더 간 require/import, 절대 경로)",
   "evidence": "tools/*.{py,js,ps1} 에서 parents[n], ../.., dirname 3중 패턴 729곳 667파일(_verify_next/_orig 포함, 12-09 grep). C:\\Projects\\NSCM 절대 경로 48파일 109곳(harness.json 13, steps.json 5, e2e.config.json 6 등). CHANGELOG.md:6830 'make_docs.py:19 ROOT = 도구 자산, :21 ROOT = 프로젝트 자료, P9 뒤 갈라짐'",
@@ -18,10 +18,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:07:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:09:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1207"
+    },
+    {
+      "at": "2026-12-09T12:09:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 12:18:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T12:18:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 12:18:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209121856_SELF, 20261209121858_SELF"
+    },
+    {
+      "at": "2026-12-09T12:18:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤: grep 1569줄/refs.csv 없음 → grep 1569줄/csv 1569행, 파일:줄 차이 0 (python -u C:/Users/LG/AppData/Local/Temp/p9_refs_count.py C:/Projects/NSCM, 2026-12-09 12:13:55 → 12:17:09) · 변경 7개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p9/refs_config.csv, Doc/vm_multi_project/p9/split_list.csv, Doc/vm_multi_project/p9/stay_list.csv",
+      "log": ".vibe\\logs\\2026-12-09T12-09-47_20261209103359SELF_claude_orch.log",
+      "sec": 473,
+      "costUsd": 1.9860377999999994,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p9/p9_copy_resume.py",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "Doc/vm_multi_project/p9/refs_config.csv",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:39:01+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796785657296,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796785786205,
+  "aiEndMs": 1796786260482,
+  "verifyJudge": {
+    "at": "2026-12-09T12:18:54+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1207",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796786334479,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/p9_refs_count.py C:/Projects/NSCM (GNU grep -rPnI 같은 패턴, _orig/.bak 경로 제외): grep total=1569(A 1441줄 691파일, B 128줄 65파일), csv rows=1569, only grep=0 only csv=0, 번호 연속 True, 빈 칸 0 · 2026-12-09 12:17:09"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 측정함: 같은 grep 1569줄, refs.csv exists=False · 2026-12-09 12:13:55"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/refs.csv"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: grep 1569줄/refs.csv 없음 → grep 1569줄/csv 1569행, 파일:줄 차이 0 (python -u C:/Users/LG/AppData/Local/Temp/p9_refs_count.py C:/Projects/NSCM, 2026-12-09 12:13:55 → 12:17:09)",
+    "note": "열: 번호, 파일, 줄, 참조 종류(루트 계산 625, 폴더 간 참조 816, 절대 경로 63, 설정값 65), 줄 원문, 가리키는 것(CORE 496, 같은 폴더 469, 프로젝트 자료 444, 미확인 130, 저장소 밖 24, PACK 5), 근거, move_list 파일·대상 이동 구분, vibe_ctx 사용, 바꿀 식, 비고(_verify_next). 범위 tools 아래, _orig/.bak/node_modules/__pycache__ 제외. 근거 729곳 667파일보다 큰 것은 require('../, from '../, sys.path 패턴을 더했기 때문. 생성·대조 스크립트는 %TEMP% 에 둠(targets 밖). 동시 반영 중 stay_list.csv, split_list.csv, refs_config.csv 는 읽거나 고치지 않음. 설정값 행의 바꿀 식에 refs_config.csv 대조를 적음.",
+    "followups": [
+      {
+        "title": "refs.csv 생성·대조 스크립트를 저장소에 두기",
+        "evidence": "%TEMP%/p9_refs_scan.py, %TEMP%/p9_refs_count.py 로 refs.csv 1569행을 만듦. 저장소에 없어 소스가 바뀐 뒤 다시 만들 수 없음",
+        "targets": [
+          "Doc/vm_multi_project/p9/p9_refs_scan.py (신규)",
+          "Doc/vm_multi_project/p9/p9_refs_count.py (신규)"
+        ],
+        "before_after": "없음 → 두 스크립트를 저장소에 두고 refs.csv 머리에 생성 명령 기록",
+        "verify": "python Doc/vm_multi_project/p9/p9_refs_count.py . 의 only grep=0 only csv=0. 지금 값 csv 1569행 = grep 1569줄",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "ps1 Split-Path 중첩, ts·psm1 루트 계산 패턴 추가 조사",
+        "evidence": "refs.csv 루트 계산 패턴은 py, js, ps1 의 parents[n], ../.., dirname 3중, '..','..' 만 셈. Split-Path -Parent 중첩은 패턴 없음",
+        "targets": [
+          "Doc/vm_multi_project/p9/refs.csv"
+        ],
+        "before_after": "루트 계산 625행 → Split-Path 중첩과 ts, psm1 행 추가",
+        "verify": "반영 전 미측정(Split-Path 중첩 grep 미실행)",
+        "rollback": "추가 행 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103359_SELF",
+  "earlyClosed": "2026-12-09T12:18:54+09:00"
 }

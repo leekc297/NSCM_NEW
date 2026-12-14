@@ -161,15 +161,27 @@ def reqgroup(ids):
     save(('m_' if os.environ.get('EG_MUT') else '') + 'reqgroup', rows)
 
 
+CMDS = ('measure', 'column', 'groups', 'literal', 'reqgroup')
+
+
 def main():
-    cmd, ids = sys.argv[1], [a.upper() for a in sys.argv[2:]]
+    # 2026-12-10 VMO 20261209233336_SELF: 인자 없음, 모르는 명령, '-' 인자 = 사용법만 찍고 끝냄(쓰기 없음). --help, -h = 0, 그 밖 = 2
+    a = sys.argv[1:]
+    if '--help' in a or '-h' in a:
+        print(__doc__); return 0
+    bad = [x for x in a if x.startswith('-')]
+    if bad:
+        print(f'[facts_auth_db] 모르는 옵션 {bad}'); print(__doc__); return 2
+    if not a or a[0] not in CMDS:
+        print(__doc__); return 2
+    cmd, ids = a[0], [x.upper() for x in a[1:]]
     if cmd == 'measure': meta_compare('measure', ids, 'EG022')
     elif cmd == 'column': meta_compare('column', ids, 'EG160')
     elif cmd == 'groups': groups(ids)
     elif cmd == 'literal': literal(ids)
     elif cmd == 'reqgroup': reqgroup(ids)
-    else: print(__doc__)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

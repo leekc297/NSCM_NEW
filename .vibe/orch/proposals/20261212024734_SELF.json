@@ -1,0 +1,108 @@
+{
+  "id": "20261212024734_SELF",
+  "at": "2026-12-12T02:47:34+09:00",
+  "ms": 1797011254362,
+  "source": "self",
+  "status": "applied",
+  "sig": "facts_auth_db.py 를 자가 시험 예외 원장에 등록 판정 전부 db 접속",
+  "title": "facts_auth_db.py 를 자가 시험 예외 원장에 등록(판정 전부 DB 접속)",
+  "evidence": "입력 key S1|tools/Harness/verify/facts_auth_db.py(187줄, 우선순위 1). 판정 명령 5개가 모두 DB 접속으로 시작함: meta_compare = connect('tobe')(facts_auth_db.py:57-60), groups = connect('tobe'), connect('asis')(:84-86), literal = connect('tobe')(:111-113), reqgroup = connect('tobe')(:136-138). 순수 함수는 has()(:34) 1개이고, 판정 규칙(pick :74, 리터럴 정규식 :128-130)은 DB 함수 안에 있어 selftest 만 더해서는 시험할 수 없음. 조건 바꾸지 않기를 지키려면 함수를 밖으로 꺼낼 수 없음. 예외 형식은 selftest_scan.py:13 의 path_regex, reason, evidence(파일:줄)",
+  "targets": [
+    "tools/Harness/rules/selftest_scan_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: selftest_scan_ignore.csv 머리 행만 있음(path_regex,reason,evidence). 후: 행 1개 추가 → /facts_auth_db\\.py$,판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup),tools/Harness/verify/facts_auth_db.py:57. 반영 뒤 _ENGINE_MASTER.md 한 줄",
+  "verify": "python tools/Harness/verify/selftest_scan.py 실행 결과: S1|tools/Harness/verify/facts_auth_db.py 묶음 1 → 0, ignored 0 → 1(facts_auth_db.py), ignore_bad 0 유지(반영 전 미측정, 입력 ignored {} 기준). python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS",
+  "rollback": "selftest_scan_ignore.csv 에서 추가한 행을 지우고 _ENGINE_MASTER.md 의 해당 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T03:21:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T03:23:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0321"
+    },
+    {
+      "at": "2026-12-12T03:23:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T03:27:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T03:27:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-12 03:24~03:25. selftest_scan.py: S1|facts_auth_db.py 묶음 1 → 0(전체 57 → 56), ignored 0 → 1, ignore_bad 0 → 0, errors 0. selftest_scan.py --selftest: ALL PASS, 종료 0 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T03-23-45_claude_orch.log",
+      "sec": 61,
+      "costUsd": 0.7173073999999998,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/selftest_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/facts_auth_db.py",
+  "kind": "fix",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797013268151,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1797013424445,
+  "aiEndMs": 1797013487268,
+  "verifyJudge": {
+    "at": "2026-12-12T03:24:51+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261212_self0321",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797013638264,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --out 임시. 반영 전(12-12 03:24:02) '묶음 57개 · 우선순위 1단계 1 · 예외 0 · 예외 행 오류 0', 묶음에 facts_auth_db.py 있음, ignored {}, ignore_bad []. 반영 뒤 '묶음 56개 · 우선순위 1단계 0 · 2단계 1 · 3단계 55 · 예외 1 · 예외 행 오류 0 · 오류 0', 묶음에 facts_auth_db.py 없음, ignored = {tools/Harness/verify/facts_auth_db.py: 판정 5종 모두 사내 DB 접속 (facts_auth_db.py:60)}, ignore_bad []"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest 종료 0, 마지막 줄 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/selftest_scan_ignore.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-12 03:24~03:25. selftest_scan.py: S1|facts_auth_db.py 묶음 1 → 0(전체 57 → 56), ignored 0 → 1, ignore_bad 0 → 0, errors 0. selftest_scan.py --selftest: ALL PASS, 종료 0",
+    "note": "evidence 줄은 개선안의 :57 대신 :60 으로 적음. 57줄은 meta_compare 설명문 안이고 connect('tobe') 첫 줄이 60(grep 결과 60, 86, 113, 138). selftest_scan 의 evidence 형식(파일:줄)은 맞고 ignore_bad 0. _ENGINE_MASTER.md 는 고치기 직전 마지막 줄(2051)을 다시 읽고 그 뒤에 1줄만 Edit 로 더함. 걸린 시간 약 3분, 오래 걸린 단계 없음."
+  },
+  "snap": "prop_20261212024734_SELF"
+}

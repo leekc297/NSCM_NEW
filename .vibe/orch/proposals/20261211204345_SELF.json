@@ -1,0 +1,111 @@
+{
+  "id": "20261211204345_SELF",
+  "at": "2026-12-11T20:43:45+09:00",
+  "ms": 1796989425489,
+  "source": "self",
+  "status": "applied",
+  "sig": "scpn 조회 속도 측정 생성기 대기 안과 같음",
+  "title": "SCP0027 조회 속도 측정 생성기(대기 안과 같음)",
+  "evidence": "_artifacts/_diagnostics/SCP0027_PERF_20261209/01_fetch.py, 03_measure.py, 13_plan.py, 대기 안 근거 로그 2026-12-09T18-13-43_claude_wb4.log 가 이 묶음 refs 에 들어 있음",
+  "targets": [
+    "tools/Gen/pkg_perf_bench.py"
+  ],
+  "before_after": "",
+  "verify": "",
+  "rollback": "",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T08:53:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T08:53:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 08:45:12), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0853"
+    },
+    {
+      "at": "2026-12-12T08:53:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 08:55:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T08:57:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12 08:57:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212085717_SELF"
+    },
+    {
+      "at": "2026-12-12T08:57:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. python tools/Gen/pkg_perf_bench.py --selftest: 반영 전 21건 PASS, 'ALL PASS' → 반영 뒤 29건 PASS, 'ALL PASS'(추가 8건: 'diff 셋째 결과 커서(res_more) 다르면 불일치 1', 'diff 셋째 결과 커서 같으면 불일치 0', '--session ALTER SESSION 받음', '--session 다른 문장 거부' 3건, 'plan sql_id 형식 틀리면 종료 코드 2'). python -m py_compile: 출력 없음, 통과. 시각 2026-1 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-12T08-53-41_20261211204345SELF_claude_orch.log",
+      "sec": 113,
+      "costUsd": 1.033145,
+      "files": [
+        "tools/Gen/pkg_perf_bench.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G1|SCP+속도+개선+확인했습니다+다음+조회",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797033201629,
+  "autoFp": "550ae12e64",
+  "applyStartMs": 1797033219777,
+  "aiEndMs": 1797033334392,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261212_self0853",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797033436923,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Gen/pkg_perf_bench.py"
+    ],
+    "verify_result": "python tools/Gen/pkg_perf_bench.py --selftest: 반영 전 21건 PASS, 'ALL PASS' → 반영 뒤 29건 PASS, 'ALL PASS'(추가 8건: 'diff 셋째 결과 커서(res_more) 다르면 불일치 1', 'diff 셋째 결과 커서 같으면 불일치 0', '--session ALTER SESSION 받음', '--session 다른 문장 거부' 3건, 'plan sql_id 형식 틀리면 종료 코드 2'). python -m py_compile: 출력 없음, 통과. 시각 2026-12-12 08:55:14. DB 실행(run, plan 실측)은 미실행",
+    "note": "resolved_by 해당 없음. 20261209232854_SELF 는 01_fetch.py(dump, calls)와 03_measure.py 기본 측정(run, diff)만 대신했음(pkg_perf_bench.py cmd_dump, cmd_calls, cmd_run). 남은 부분만 반영함: diff_results 가 res_more(RC3 이후) 대조, run 에 --repeat(회차별 runs, repeat_mismatch), --arraysize(04_fetchsize), --session(ALTER SESSION SET 한 문장만, 03_measure NOFB, KO), plan 하위 명령(13_plan: v$sql 자식 커서, v$sql_shared_cursor 이유, DBMS_XPLAN.DISPLAY_CURSOR). 기존 run 출력 형식은 --repeat 1 기준 종전과 같음. 14_mon.py(SQL 모니터)는 근거 목록에 없어 넣지 않음.",
+    "followups": [
+      {
+        "title": "조회 속도 요청 지시문에 pkg_perf_bench.py plan 과 run 새 옵션 안내 추가",
+        "evidence": "tools/VibeManager/workbench.js:5624 perfNote 가 'calls, dump, run, diff' 만 안내함",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "before_after": "전: calls, dump, run, diff 안내 → 후: plan(자식 커서, 실행 계획)과 run --repeat, --arraysize, --session 안내 추가",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager · 반영 전 미측정",
+        "rollback": "workbench.js 5624줄 안내문을 종전 문장으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261211204345_SELF"
+}

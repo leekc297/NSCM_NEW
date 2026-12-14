@@ -1,0 +1,29 @@
+{
+  "id": "20261213011257_SELF",
+  "at": "2026-12-13T01:12:57+09:00",
+  "ms": 1797091977445,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 업무 규칙 글에 번호 n개만 남은 근거 줄 번호",
+  "title": "검증, 업무 규칙 글에 번호 1개만 남은 근거 줄 번호",
+  "evidence": "after.json SSP0026 '근거: 2960', '근거: 531', '근거: 542' (두 시트 합쳐 6건). 이번 안은 / 로 이은 목록만 대상이라 남음",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "_LN_EVID 가 '근거:' 바로 뒤 3자리 이상 숫자 1개도 빼게 함. 숫자 뒤가 칸 끝, 쉼표, 쌍반점, 닫는 괄호일 때만 적용해 '근거: 0건', '근거: 4-2 GetChanges' 는 남김",
+  "verify": "python .vibe/orch/scratch_lineno/measure.py after_one.json 실행 뒤 칸에서 '근거:\\s*\\d{3,}\\s*(칸 끝 또는 , ; ))' 건수를 셈. 지금 잰 값 6건, 기대값 0건. after.json 과 비교해 바뀐 칸 6건, 빠진 숫자는 2960, 531, 542 뿐(반영 전 미측정)",
+  "rollback": "tools/Docs/make_docs.py 백업본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261211114454_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,42 +1,122 @@
 {
- "id": "20261203125921_SELF",
- "at": "2026-12-03T12:59:21+09:00",
- "ms": 1796270361768,
- "source": "self",
- "status": "pending",
- "sig": "steps.json pf.batchreply pf.uireply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
- "title": "steps.json PF.batchReply, PF.uiReply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
- "evidence": "tools/VibeManager/steps.json 1425, 1446줄 제목 '*_RESULT* → _회신정리.xlsx', quick.json 회신 정리 단계 desc '*_RESULT* → _회신정리.xlsx'",
- "targets": [
-  "tools/VibeManager/steps.json",
-  "tools/VibeManager/quick.json"
- ],
- "before_after": "'*_RESULT* → _회신정리.xlsx' → '회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx'",
- "verify": "node tools/VibeManager/test/t_perf_job.js 반영 전 PASS 22 ALL PASS, 기대 반영 뒤 같음(표기만 변경)",
- "rollback": "두 파일 .bak",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202114714_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203125921_SELF",
+  "at": "2026-12-03T12:59:21+09:00",
+  "ms": 1796270361768,
+  "source": "self",
+  "status": "applied",
+  "sig": "steps.json pf.batchreply pf.uireply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
+  "title": "steps.json PF.batchReply, PF.uiReply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
+  "evidence": "tools/VibeManager/steps.json 1425, 1446줄 제목 '*_RESULT* → _회신정리.xlsx', quick.json 회신 정리 단계 desc '*_RESULT* → _회신정리.xlsx'",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "'*_RESULT* → _회신정리.xlsx' → '회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx'",
+  "verify": "node tools/VibeManager/test/t_perf_job.js 반영 전 PASS 22 ALL PASS, 기대 반영 뒤 같음(표기만 변경)",
+  "rollback": "두 파일 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T06:32:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:35:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0632"
+    },
+    {
+      "at": "2026-12-10T06:35:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:37:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:39:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T06:39:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 06:35:59 t_perf_job.js ALL PASS(PASS 줄 26) → 반영 뒤 06:36:53 ALL PASS(PASS 줄 26). JSON.parse steps.json, quick.json 'json ok'. 예전 표기 '*_RESULT* → _회신정리' 0건, 새 표기 steps.json 4건(1564, 1565, 1585, 1586줄), quick.json 2건(1506, 1551줄) · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T06-35-36_20261203125921SELF_claude_orch.log",
+      "sec": 88,
+      "costUsd": 0.5573204,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202114714_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796851941048,
+  "autoFp": "dd7d5ab19c",
+  "applyStartMs": 1796852135201,
+  "aiEndMs": 1796852224040,
+  "verifyJudge": {
+    "at": "2026-12-10T06:37:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0632",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796852388438,
+  "synced": [
+    "quick.json",
+    "steps.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_perf_job.js 반영 전 2026-12-10 06:35:59 ALL PASS(PASS 줄 26) → 반영 뒤 06:36:53 ALL PASS(PASS 줄 26). 개선안의 'PASS 22'는 세는 방법이 달라 생긴 차이이고 반영 전후 값은 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/steps.json",
+      "tools/VibeManager/quick.json"
+    ],
+    "verify_result": "반영 전 06:35:59 t_perf_job.js ALL PASS(PASS 줄 26) → 반영 뒤 06:36:53 ALL PASS(PASS 줄 26). JSON.parse steps.json, quick.json 'json ok'. 예전 표기 '*_RESULT* → _회신정리' 0건, 새 표기 steps.json 4건(1564, 1565, 1585, 1586줄), quick.json 2건(1506, 1551줄)",
+    "note": "steps.json PF.batchReply, PF.uiReply 의 title, title_en 과 quick.json 회신 정리 단계 desc 2곳을 '회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx' 로 Edit(해당 줄만). 전체 시험 run_all.js 와 정의 정합 검사는 묶음 마지막 VMO 게이트가 실행하므로 이번에 실행하지 않음"
+  },
+  "snap": "prop_20261203125921_SELF"
 }

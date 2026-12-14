@@ -1,57 +1,155 @@
 {
- "id": "20261201120856_SELF",
- "at": "2026-12-01T12:08:56+09:00",
- "ms": 1796094536218,
- "source": "self",
- "status": "pending",
- "sig": "worklist selfdiag handler ref 개선안 진행 대기",
- "title": "자가진단 담당 사건에 처리 중인 개선안(handler.ref)이 있어도 열린 일 장부가 60분마다 다시 진단에 넘겨 Claude 를 부르는 결함",
- "evidence": "입력 openIncidents 20261201_090105_R12_ALL: 사건 파일에 handler {by selfdiag, ref 20261201090516_SELF, 09:05:16} 가 있고 그 개선안은 pending 인데 09:41:08, 10:47:27 조치 기록에서 다시 진단에 넘김. .vibe/orch/worklist.json(12:04:18) 에서 그 사건은 owner selfdiag, wait 빈 값, overdue true, handed 3. 20261201_041515_R12_ALL(U3): handler ref 20261201043355_SELF_2(04:33, pending) 뒤 05:51, 07:34 에 다시 넘김, 지금 stuck('다시 넘김 3번 뒤에도 시한 안 진척 없음'). 소스 tools/VibeManager/orch-worklist.js:89 은 inc.proposal && handler.by autoapply 만 '개선안 진행' 대기로 보고, 103~108행 selfdiag 분기는 handler 를 보지 않음. orch-usercheck.js:127 은 handler.ref 가 있으면 진행으로 보아 같은 사건의 판정이 서로 다름. 12:04:47 events.jsonl worklist handed 1 이 이번 진단 1회(로그 2026-12-01T12-04-47_claude_orch.log)",
- "targets": [
-  "tools/VibeManager/orch-worklist.js",
-  "tools/VibeManager/test/t_orch_worklist.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_propstate.js"
- ],
- "before_after": "selfdiag 담당 사건은 진단 간격과 에이전트 상태만 대기 사유로 봄 → inc.handler.ref 개선안을 imp.get 으로 읽고 superseded 면 orch-propstate.lastOf 로 이어진 안까지 따라가, 상태가 pending, approved, applying, apply-failed 이면 wait 를 '개선안 <id> 진행'으로 두어 다시 넘기지 않고 stuck 으로 세지 않음. 반영 완료, 반려, 개선안 없음, 조회 실패, ref 빈 값이면 종전대로 시한 뒤 넘김(반영 뒤에도 남은 사건은 다시 진단). 개선안 자체의 시한은 같은 장부의 proposal 항목(담당 자동 반영, 실패 진단, 사용자)이 그대로 봄. need-user 계약 분기와 handler autoapply 분기는 그대로",
- "verify": "① node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager : 반영 전 미측정(이번 세션 권한 없음) → 반영 뒤 FAIL 0 이고 추가 시험(아래)이 PASS ② 추가 시험: handler.ref 가 pending 인 R12 사건은 시한이 지나도 wait 가 '개선안 … 진행'이고 tick 의 diagIds 에 없음(반영 전 diagIds 에 있음을 worklist.json 090105 handed 3 으로 확인), applied, rejected, ref 빈 값, 개선안 없음은 diagIds 에 있음, superseded 는 이어진 안의 상태를 따름",
- "rollback": "대상 2개 파일을 반영 백업으로 복원",
- "impact": "fix",
- "level": "L2",
- "levelWhy": "장부 판정 조건 1곳 누락. 같은 원인 사례 2건(20261201_090105_R12_ALL, 20261201_041515_R12_ALL)이나 같은 코드 줄의 결함 1건이고 고친 뒤 재발이 아님",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "",
-  "risk": "",
-  "undo": ""
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|U8|prop",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_propstate.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201120856_SELF",
+  "at": "2026-12-01T12:08:56+09:00",
+  "ms": 1796094536218,
+  "source": "self",
+  "status": "applied",
+  "sig": "worklist selfdiag handler ref 개선안 진행 대기",
+  "title": "자가진단 담당 사건에 처리 중인 개선안(handler.ref)이 있어도 열린 일 장부가 60분마다 다시 진단에 넘겨 Claude 를 부르는 결함",
+  "evidence": "입력 openIncidents 20261201_090105_R12_ALL: 사건 파일에 handler {by selfdiag, ref 20261201090516_SELF, 09:05:16} 가 있고 그 개선안은 pending 인데 09:41:08, 10:47:27 조치 기록에서 다시 진단에 넘김. .vibe/orch/worklist.json(12:04:18) 에서 그 사건은 owner selfdiag, wait 빈 값, overdue true, handed 3. 20261201_041515_R12_ALL(U3): handler ref 20261201043355_SELF_2(04:33, pending) 뒤 05:51, 07:34 에 다시 넘김, 지금 stuck('다시 넘김 3번 뒤에도 시한 안 진척 없음'). 소스 tools/VibeManager/orch-worklist.js:89 은 inc.proposal && handler.by autoapply 만 '개선안 진행' 대기로 보고, 103~108행 selfdiag 분기는 handler 를 보지 않음. orch-usercheck.js:127 은 handler.ref 가 있으면 진행으로 보아 같은 사건의 판정이 서로 다름. 12:04:47 events.jsonl worklist handed 1 이 이번 진단 1회(로그 2026-12-01T12-04-47_claude_orch.log)",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "before_after": "selfdiag 담당 사건은 진단 간격과 에이전트 상태만 대기 사유로 봄 → inc.handler.ref 개선안을 imp.get 으로 읽고 superseded 면 orch-propstate.lastOf 로 이어진 안까지 따라가, 상태가 pending, approved, applying, apply-failed 이면 wait 를 '개선안 <id> 진행'으로 두어 다시 넘기지 않고 stuck 으로 세지 않음. 반영 완료, 반려, 개선안 없음, 조회 실패, ref 빈 값이면 종전대로 시한 뒤 넘김(반영 뒤에도 남은 사건은 다시 진단). 개선안 자체의 시한은 같은 장부의 proposal 항목(담당 자동 반영, 실패 진단, 사용자)이 그대로 봄. need-user 계약 분기와 handler autoapply 분기는 그대로",
+  "verify": "① node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager : 반영 전 미측정(이번 세션 권한 없음) → 반영 뒤 FAIL 0 이고 추가 시험(아래)이 PASS ② 추가 시험: handler.ref 가 pending 인 R12 사건은 시한이 지나도 wait 가 '개선안 … 진행'이고 tick 의 diagIds 에 없음(반영 전 diagIds 에 있음을 worklist.json 090105 handed 3 으로 확인), applied, rejected, ref 빈 값, 개선안 없음은 diagIds 에 있음, superseded 는 이어진 안의 상태를 따름",
+  "rollback": "대상 2개 파일을 반영 백업으로 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "장부 판정 조건 1곳 누락. 같은 원인 사례 2건(20261201_090105_R12_ALL, 20261201_041515_R12_ALL)이나 같은 코드 줄의 결함 1건이고 고친 뒤 재발이 아님",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T03:59:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:00:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0359"
+    },
+    {
+      "at": "2026-12-10T04:00:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:05:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(49.1초), 문장 규칙 위반 0 · 150.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-12-10T04:05:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:02:31 · node --check orch-worklist.js, t_orch_worklist.js 통과 · t_orch_worklist.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 68, --ref 5건 포함) · 시험 쪽 기능을 끈 실행 SOME FAIL(ref 4건) → 되돌린 뒤 ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/orch-worklist.js --quiet: '문장 73 위반 0' → '문장 74 위반 · 변경 18개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/orch-dict.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-00-12_20261201120856SELF_claude_orch.log",
+      "sec": 178,
+      "costUsd": 1.1223836,
+      "files": [
+        "tools/Harness/verify/align_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_log_retention.js",
+        "tools/VibeManager/test/t_orch_consult.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "tools/VibeManager/test/t_orch_verify.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "Doc/_doc_style/orch-dict.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:27+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U8|prop",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796842753691,
+  "autoFp": "e0a9203dce",
+  "applyStartMs": 1796842811811,
+  "aiEndMs": 1796842991378,
+  "verifyJudge": {
+    "at": "2026-12-10T04:03:17+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(49.1초), 문장 규칙 위반 0 · 150.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0359",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796843148006,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager : 반영 전 ALL PASS(04:00:41) → 반영 뒤 ALL PASS, PASS 68줄 FAIL 0(04:02:31)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "--ref 자식 시험 5건 PASS: 090105(ref 20261201090516_SELF pending) wait '개선안 20261201090516_SELF 진행', diagIds 없음, handoffs n 3 이어도 stuck [] · approved, apply-failed 대기 · applied, rejected, ref 빈 값, 개선안 없음 diagIds [I_APPLIED,I_REJ,I_EMPTY,I_NOPE,I_SUP_DONE] · superseded→applying '개선안 S_NEW 진행', superseded→applied 넘김. 반영 전 동작은 refWait 를 끄고 돌려 FAIL 4건 확인(090105 stuck '다시 넘김 3번 뒤에도 시한 안 진척 없음'), 원래대로 되돌린 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_worklist.js"
+    ],
+    "verify_result": "2026-12-10 04:02:31 · node --check orch-worklist.js, t_orch_worklist.js 통과 · t_orch_worklist.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 68, --ref 5건 포함) · 시험 쪽 기능을 끈 실행 SOME FAIL(ref 4건) → 되돌린 뒤 ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/orch-worklist.js --quiet: '문장 73 위반 0' → '문장 74 위반 0' · 대상 목록의 다른 시험 t_fs_retry, t_orch_hotreload(ALL PASS 40), t_orch_plans, t_orch_propstate ALL PASS(파일은 고치지 않음)",
+    "note": "build 의 selfdiag 분기 맨 앞에 refWait(handler.ref → imp.get → orch-propstate.lastOf) 추가. need-user 계약 분기, autoapply 분기는 그대로. run_all.js 는 묶음 지시대로 실행하지 않음. 추가 확인 후보: ownerOfIncident 는 orch.agentAllIncidents 가 기본(true)이면 R12 를 agent 로 맡겨 selfdiag 분기를 타지 않음. 운영 harness.json 값은 미확인"
+  },
+  "snap": "prop_20261201120856_SELF",
+  "earlyClosed": "2026-12-10T04:05:48+09:00"
 }

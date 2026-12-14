@@ -1,0 +1,78 @@
+=== 10_PATCH.sql 10:50:44 rc=1 오류줄 2 FAIL
+세션이 변경되었습니다.
+
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+=== PR_SCP_ANL_PSI_PRODUCTION
+[적용] PR_SCP_ANL_PSI_PRODUCTION
+PR_SCP_ANL_PSI_PRODUCTION 컴파일 오류 0건
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+=== PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF
+DECLARE
+*
+1행에 오류:
+ORA-20011: [중지] PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 바꿀 곳 0건, 기대 1건 (AND PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD;). 바꾼 것 없음. 15_DIFF_SOURCE.sql 결과 회신 ORA-06512:  19행
+ORA-06512:  42행
+=== 15_DIFF_SOURCE.sql 10:50:45 rc=0 오류줄 0 OK
+-------------------------------------------------------------- ---------- ----------
+PR_SCP_ANL_PSI_PRODUCTION														849 1.9010E+12
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF													255 5.9261E+11
+
+
+NAME																       LINE
+-------------------------------------------------------------------------------------------------------------------------------- ----------
+TEXT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PR_SCP_ANL_PSI_PRODUCTION														 95
+BEGIN
+
+PR_SCP_ANL_PSI_PRODUCTION														 96
+    /* [E20261210-DS2] 임시 테이블(통계 없음) 행 수 추정용. 클라우드 optimizer_dynamic_sampling 0 대비(2026-08-06 상시 지시) */
+
+PR_SCP_ANL_PSI_PRODUCTION														133
+	DELETE FROM GT_PSIP_DIO3;  DELETE FROM GT_PSIP_ONHAND;	/* [E20261210-ONHANDGT] */
+
+PR_SCP_ANL_PSI_PRODUCTION														267
+        /* [E20261210-ONHANDGT] 재고 뷰 SCP_OPT_PLANT_ONHAND_V 를 4.1, 4.2, 4.4, 4.5, 6.1, 6.4 에서 같은 조건으로 6번 읽던 것을 GT_PSIP_ONHAND 에 한 번 담음. 뒤 문장의 조건, 집계는 원문 그대로 이 표에 적용함 */
+
+PR_SCP_ANL_PSI_PRODUCTION														273
+	  FROM SCP_OPT_PLANT_ONHAND_V V
+
+PR_SCP_ANL_PSI_PRODUCTION														279
+        /* 4. STOCK 입력 - PSI_TYPE = 'I'  (5종 UNION ALL) */
+
+PR_SCP_ANL_PSI_PRODUCTION														289
+          FROM GT_PSIP_ONHAND A  /* [E20261210-ONHANDGT] 원문 SCP_OPT_PLANT_ONHAND_V */
+
+PR_SCP_ANL_PSI_PRODUCTION														301
+          FROM GT_PSIP_ONHAND A  /* [E20261210-ONHANDGT] 원문 SCP_OPT_PLANT_ONHAND_V */
+
+PR_SCP_ANL_PSI_PRODUCTION														323
+          FROM GT_PSIP_ONHAND A  /* [E20261210-ONHANDGT] 원문 SCP_OPT_PLANT_ONHAND_V */
+
+PR_SCP_ANL_PSI_PRODUCTION														334
+          FROM GT_PSIP_ONHAND A  /* [E20261210-ONHANDGT] 원문 SCP_OPT_PLANT_ONHAND_V */
+
+PR_SCP_ANL_PSI_PRODUCTION														591
+          FROM GT_PSIP_ONHAND  /* [E20261210-ONHANDGT] 원문 SCP_OPT_PLANT_ONHAND_V */
+
+PR_SCP_ANL_PSI_PRODUCTION														615
+          FROM GT_PSIP_ONHAND  /* [E20261210-ONHANDGT] 원문 SCP_OPT_PLANT_ONHAND_V */
+
+PR_SCP_ANL_PSI_PRODUCTION														815
+	DELETE FROM GT_PSIP_DIO3;  DELETE FROM GT_PSIP_ONHAND;	/* [E20261210-ONHANDGT] */
+
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF													 37
+BEGIN
+
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF													 80
+       AND PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD  /* 금주 월요일 */
+
+
+15 행이 선택되었습니다.
+  PR_SCP_ANL_PSI_PRODUCTION ('VALID', '2026-12-10 10:50:45') 오류 0 원문 = TOBE
+  PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF ('VALID', '2026-12-10 10:50:44') 오류 0 원문 = 다름
+== 전체 FAIL

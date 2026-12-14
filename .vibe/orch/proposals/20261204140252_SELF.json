@@ -3,7 +3,7 @@
   "at": "2026-12-04T14:02:52+09:00",
   "ms": 1796360572249,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "jobs.js 동시 실행 안내 parinfo cfg.memmin 가 nmb 기준만 표시",
   "title": "jobs.js 동시 실행 안내(parInfo, CFG.memMin)가 3072MB 기준만 표시",
   "evidence": "tools/VibeManager/jobs.js:471 let CFG={...memMin:3072...}, jobs.js:127 cfg 전달",
@@ -43,7 +43,46 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T07:58:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T07:58:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7918, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 07:51:12), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0758"
+    },
+    {
+      "at": "2026-12-12T07:59:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T08:01:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7921, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T08:01:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 반영 전 → 반영 뒤: t_jobs_focus.js PASS 14 ALL PASS → PASS 17 ALL PASS. node --check jobs.js 출력 없음(통과). t_webview_syntax.js 'jobs(ko): 스크립트 1개 구문', 'jobs(ko): 같은 이름 함수 선언 없음' 포함 ALL PASS. doc_style.py jobs.js --quiet: '문장 85 | 위반 0'(반영 전 0 → 0) · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/jobs.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T07-59-05_20261204140252SELF_claude_orch.log",
+      "sec": 59,
+      "costUsd": 0.7400545999999999,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_jobs_focus.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T10:59:39+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T10:58:32+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202174938_SELF",
@@ -75,5 +114,54 @@
     "tools/VibeManager/test/t_webview_kit.js",
     "tools/VibeManager/test/t_webview_syntax.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797029926067,
+  "autoFp": "e65041fc43",
+  "applyStartMs": 1797029944049,
+  "aiEndMs": 1797030003823,
+  "verifyJudge": {
+    "at": "2026-12-12T08:00:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7921, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261212_self0758",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1797030107035,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_jobs_focus.js tools/VibeManager: 반영 전 PASS 14, ALL PASS → 반영 뒤 PASS 17(추가 3건 'cfgOf 가 memReserve, workerMem 전달', '안내 기준 = max(memMin, memReserve) + workerMem 7865', 'parInfo 안내가 memNeed() 사용(3072 고정 아님)'), ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_jobs_focus.js"
+    ],
+    "verify_result": "2026-12-12 반영 전 → 반영 뒤: t_jobs_focus.js PASS 14 ALL PASS → PASS 17 ALL PASS. node --check jobs.js 출력 없음(통과). t_webview_syntax.js 'jobs(ko): 스크립트 1개 구문', 'jobs(ko): 같은 이름 함수 선언 없음' 포함 ALL PASS. doc_style.py jobs.js --quiet: '문장 85 | 위반 0'(반영 전 0 → 0)",
+    "note": "먼저 반영된 20261210181705_SELF 는 jpar 칸만 고쳤고 jobs.js:489 CFG.memMin 3072, jobs.js:495 parInfo 안내가 CFG.memMin 을 그대로 써서 이번 안은 해결되지 않은 상태였음. 변경: jobs.js:101 cfgOf 에 memReserve, workerMem 전달 추가, jobs.js:489~491 CFG 기본값 memReserve 6144, workerMem 1721과 memNeed() 추가(job-runner.js:319 입장 판정과 같은 식), jobs.js:497 안내 문구 CFG.memMin → memNeed(). 다른 작업이 함께 고치는 파일이라 반영 직전 489~495줄을 다시 읽고 이 안의 3곳만 Edit 함. run_all.js, 정의 정합 검사는 VMO 게이트가 돌리므로 실행하지 않음."
+  },
+  "snap": "prop_20261204140252_SELF",
+  "effectiveMs": 1797040712394,
+  "effectiveAt": "2026-12-12T10:58:32+09:00"
 }

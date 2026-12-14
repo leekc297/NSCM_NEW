@@ -1,0 +1,1259 @@
+[
+ {
+  "id": "20261204090536_SELF",
+  "title": "반영 실행 폴더 목록을 한 곳으로 합치고, 준비 확인이 그 목록 밖 대상 안을 Claude 호출 없이 보류",
+  "at": "2026-12-11 15:12:59",
+  "sec": 2077,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_exec_dirs.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_claude_login.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js"
+  ]
+ },
+ {
+  "id": "20261204100526_INC",
+  "title": "준비 확인이 반영 세션 작업 폴더 밖 대상을 Claude 호출 전에 거름",
+  "at": "2026-12-11 15:13:00",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204090536_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck_preflight.js"
+  ]
+ },
+ {
+  "id": "20261209235057_SELF",
+  "title": "사용자 지시 R453 같은 문제: tools/VibeManager/orch-agent.js:469 조치 중 허용 범위 밖 파일을 바꾼 사건(446줄 outMine)이 autoDenyKeys 와 관계없이 권장안 없이 사람 확인으로 남음. autoNeedUser ",
+  "at": "2026-12-11 15:13:01",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204100526_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_agent_lean.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claude_login.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_longsess.js",
+   "tools/VibeManager/test/t_need_asked.js",
+   "tools/VibeManager/test/t_need_rec.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_orch_afterwork.js"
+  ]
+ },
+ {
+  "id": "20261204042035_SELF",
+  "title": "사용자 지적 학습이 BATCH JOB 양보로 17시간 멈춤: 학습 지연 상한을 넘으면 항목 사이 빈 자리에서 학습하고, 건너뛴 사유를 learn.json 과 S13 에 남김",
+  "at": "2026-12-11 15:13:02",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204100526_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_batch_yield.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_json_retry.js"
+  ]
+ },
+ {
+  "id": "20261204191632_INC",
+  "title": "창 로드 뒤 컨설팅 미기동 사건(U32) 되풀이 = 25분 고정 대기와 BATCH JOB 대기 미반영(대기 개선안과 같음)",
+  "at": "2026-12-11 15:13:03",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204042035_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-consult.js",
+   "tools/VibeManager/orch-usercheck.js"
+  ]
+ },
+ {
+  "id": "20261205142036_INC",
+  "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅(consult.hold)을 미기동 fail 로 올림(대기 안과 같음)",
+  "at": "2026-12-11 15:13:04",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204191632_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-consult.js"
+  ]
+ },
+ {
+  "id": "20261209091437_INC",
+  "title": "U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 보류(consult.hold)를 미기동 fail 로 올림(20261204191632_INC 와 같음)",
+  "at": "2026-12-11 15:13:05",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261205142036_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-consult.js"
+  ]
+ },
+ {
+  "id": "20261210002641_INC",
+  "title": "U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 미룸을 미기동 실패로 올림(대기 안과 같음)",
+  "at": "2026-12-11 15:13:06",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209091437_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-consult.js",
+   "tools/VibeManager/orch-usercheck.js"
+  ]
+ },
+ {
+  "id": "20261209231239_INC",
+  "title": "U49 게이트 소요 감지기가 개선안 id 없는 다른 개선안의 게이트를 한 게이트로 합쳐 300초 넘김 오판",
+  "at": "2026-12-11 15:13:07",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261210002641_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ]
+ },
+ {
+  "id": "20261209143625_INC",
+  "title": "열린 일 장부가 조치 상한에 걸린 서명 사건을 에이전트에 다시 넘기지 않고 진단 사다리 L3 묶음으로 넘김",
+  "at": "2026-12-11 15:13:08",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209235057_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-worklist.js",
+   "tools/VibeManager/orch-ladder.js",
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_orch_ladder.js"
+  ]
+ },
+ {
+  "id": "20261203150018_SELF",
+  "title": "VM 고정 문구 문장 규칙 위반 정리 1건(orch-selfcheck.js)",
+  "at": "2026-12-11 15:13:09",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204042035_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_no_human_stop.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_agent.js",
+   "tools/VibeManager/test/t_orch_ailimit.js"
+  ]
+ },
+ {
+  "id": "20261209235054_SELF",
+  "title": "사용자 지시 R449 같은 문제: tools/VibeManager/orch-decide.js:74 pending() 의 대상이 문구 생성, BATCH JOB 승인 안, 범위 확정 질문뿐임. 자동 승인이 건너뛴 사람 확인 사건(권장안 없음, 금지 목록 대상, 범",
+  "at": "2026-12-11 15:13:10",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209235057_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-decide.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_msg_guard.js",
+   "tools/VibeManager/test/t_orch_decide.js"
+  ]
+ },
+ {
+  "id": "20261204090331_SELF",
+  "title": "사건 에이전트 개선안 결과 형식에 재발 서명(recurSig) 칸을 넣고 INC 안 저장 때 남김",
+  "at": "2026-12-11 15:13:11",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209235057_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261203_REGROUP_R",
+  "targets": [
+   "tools/VibeManager/orch-agent.js",
+   ".claude/agents/vm-orchestra.md",
+   "tools/VibeManager/test/t_incident_handler.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claude_login.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_asked.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_agent.js",
+   "tools/VibeManager/test/t_orch_agent_diag.js",
+   "tools/VibeManager/test/t_orch_agent_persist.js",
+   "tools/VibeManager/test/t_orch_agent_prediag.js",
+   "tools/VibeManager/test/t_orch_agent_q.js"
+  ]
+ },
+ {
+  "id": "20261210042104_SELF",
+  "title": "T6 write_line 이 envelope.write 쓰기를 인식하지 못해 weaken_check.py 를 놓침",
+  "at": "2026-12-12 19:56:18",
+  "sec": 2126,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/toolhealth_scan.py"
+  ]
+ },
+ {
+  "id": "20261210070424_SELF",
+  "title": "test_unverified_gate.py 에 화면선행, 사람 행 INFO 줄 확인 조건 추가",
+  "at": "2026-12-12 19:56:20",
+  "sec": 1851,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/test_unverified_gate.py"
+  ]
+ },
+ {
+  "id": "20261212033656_SELF",
+  "title": "T6 결함 아님 6개 도구를 toolhealth_t6_ok.csv 에 등록(impl_engine, i18n_lang_check, lookup_check, keyset_guard, ledger_guard, llm_call)",
+  "at": "2026-12-12 19:56:24",
+  "sec": 2402,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ]
+ },
+ {
+  "id": "20261212102807_SELF",
+  "title": "T6 결함 아님 3개 도구(measure_sweep, pattern_coverage, pending_recheck)를 toolhealth_t6_ok.csv 에 등록",
+  "at": "2026-12-12 19:56:25",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261212033656_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ]
+ },
+ {
+  "id": "20261210082158_SELF",
+  "title": "session_work_scan.py: 1~17KB 파이썬 패치 스크립트 4건이 단계 상한 20000에 닿아 쓰기 경로를 풀지 못함",
+  "at": "2026-12-12 20:57:06",
+  "sec": 2324,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/session_work_scan.py"
+  ]
+ },
+ {
+  "id": "20261209073902_INC",
+  "title": "보류(park)를 개선안 상태 판정에 넣어 반영 줄, U3, BATCH JOB 끝 판정이 같은 기준으로 보류 안을 뺌",
+  "at": "2026-12-12 23:22:15",
+  "sec": 3083,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-propstate.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js"
+  ]
+ },
+ {
+  "id": "20261204192319_INC",
+  "title": "반영 루프와 U3 가 같은 진입 조건 함수를 쓰게 하고, 보류는 park 하나로만 표시",
+  "at": "2026-12-12 23:22:20",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209073902_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_selfapply.js"
+  ]
+ },
+ {
+  "id": "20261205145344_INC",
+  "title": "BATCH JOB 항목 끝 판정을 orch-batch 한 곳으로 모으고, 목록이 다 끝나면 AI 사용 중이어도 마무리 처리를 부름",
+  "at": "2026-12-12 23:22:24",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209073902_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_batch_yield.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ]
+ },
+ {
+  "id": "20261205160550_INC",
+  "title": "사용자가 보류한 항목이 BATCH JOB 목록에 남아 U43 이 막힘으로 다시 올림",
+  "at": "2026-12-12 23:22:28",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209073902_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-batch.js"
+  ]
+ },
+ {
+  "id": "20261205160547_INC",
+  "title": "BATCH JOB 이 run 단계에서 자기 목록 안의 다른 BATCH JOB 대기 표시를 풂",
+  "at": "2026-12-12 23:22:33",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261205145344_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_orch_batch.js"
+  ]
+ },
+ {
+  "id": "20261205160551_INC",
+  "title": "1번 항목 반영(15:58) 뒤 batch.json endedN, lastEndMs 가 갱신되지 않음",
+  "at": "2026-12-12 23:22:37",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261205145344_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-batch.js"
+  ]
+ },
+ {
+  "id": "20261211194510_VISION",
+  "title": "개념 재정립: '지금 할 수 있는 일'을 반영 루프와 같은 함수 1개로 정하고, U3 는 AI 자리가 비었는데 그 일을 시작하지 않은 시간만 fail 로 봄(20261210125021_VISION 이어받음)",
+  "at": "2026-12-12 23:22:41",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261209073902_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-propstate.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/user_checks.json",
+   "tools/VibeManager/orch-dict.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ]
+ },
+ {
+  "id": "20261210203938_INC",
+  "title": "U3 반영 정체 판정 기준 재정립(20261210125021_VISION 과 같음)",
+  "at": "2026-12-12 23:22:46",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261211194510_VISION",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/user_checks.json",
+   "tools/VibeManager/orch-dict.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ]
+ },
+ {
+  "id": "20261211160456_SELF",
+  "title": "반영 차례 판단을 orch-selfcheck.js 에서 떼어 새 모듈 orch-applyq.js 로 옮기고, BATCH JOB 기준(끝 상태, 재시도 상한, 동시 건수 시작값, 선후)은 orch-batch.js 와 orch-propstate.js 함수만 부르게 함",
+  "at": "2026-12-12 23:22:50",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204192319_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-applyq.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_applyq_policy.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followup_dup.js"
+  ]
+ },
+ {
+  "id": "20261210123421_INC",
+  "title": "BATCH JOB 우선권 30분 시계에서 다른 일이 AI 자리를 잡은 시간과 창 다시 로드 시간을 뺌",
+  "at": "2026-12-12 23:22:54",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261205145344_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_batch_yield_starve.js"
+  ]
+ },
+ {
+  "id": "20261205142423_INC",
+  "title": "작은 생성물만 지우는 BATCH JOB 안이 창 다시 로드를 기다리며 멈추지 않게 하고, 멈출 때는 알림과 U43 사유에 실제 대기 사유를 적음",
+  "at": "2026-12-12 23:22:58",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261204192319_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ]
+ },
+ {
+  "id": "20261210123421_INC_2",
+  "title": "U43 감지 상세에 AI 자리 점유 주체와 BATCH JOB 우선권 해제 시각 표시",
+  "at": "2026-12-12 23:23:03",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261210123421_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ]
+ },
+ {
+  "id": "20261210001143_SELF",
+  "title": "대기·보류 사유 공용 기록(orch-waitreg.js)을 두고 생산 모듈은 적기만, 감지기 U3, U32, U43 은 읽기만 함",
+  "at": "2026-12-12 23:23:07",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261211194510_VISION",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-waitreg.js",
+   "tools/VibeManager/orch-consult.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-watch.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_waitreg.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_incident_handler.js"
+  ]
+ },
+ {
+  "id": "20261211203420_SELF",
+  "title": "DMF0021 EditButton:1075 조회 기간 시작월 비교를 같은 규칙 바깥 조건 근거로 예외 처리",
+  "at": "2026-12-12 23:23:12",
+  "sec": 4740,
+  "kind": "skip",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/rules/lockfacts_scan_ignore.csv",
+   "Doc/verify/_checker_defects.md",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ]
+ },
+ {
+  "id": "20261211203418_SELF",
+  "title": "DMF0044 이번 달 칸 비교, SSP0046 끝 칸 근사 범위를 칸 순서 근거로 예외 처리",
+  "at": "2026-12-12 23:23:16",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261211203420_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/rules/lockfacts_scan_ignore.csv",
+   "Doc/verify/_checker_defects.md",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ]
+ },
+ {
+  "id": "20261211203422_SELF",
+  "title": "SCP0007 신규 행 Division 칸 잠금 조건(Division 1개 선택)을 조회 요청 Division 값 길이로 평가",
+  "at": "2026-12-12 23:23:21",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261211203418_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/facts_lockrules.py",
+   "tools/E2E/lib/condeval.ts",
+   "tools/E2E/lib/condeval.selftest.js",
+   "Doc/verify/_checker_defects.md",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ]
+ },
+ {
+  "id": "20261205141942_INC",
+  "title": "대기 개선안 20261204030244_SELF, 20261204030245_SELF 가 35시간 넘게 반영 차례에 들어가지 않는 이유 확인",
+  "at": "2026-12-13 01:25:09",
+  "sec": 2788,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js"
+  ]
+ },
+ {
+  "id": "20261203201151_SELF",
+  "title": "locks_one_col 이 LockColumn 4인자를 칸 c 잠금으로 인정함",
+  "at": "2026-12-13 01:25:13",
+  "sec": 3804,
+  "kind": "skip",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/facts_lockrules.py"
+  ]
+ },
+ {
+  "id": "20261203201152_SELF",
+  "title": "LockColumn2 4인자 한 칸 잠금이 해석 대상에서 빠짐",
+  "at": "2026-12-13 01:25:17",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261203201151_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/facts_lockrules.py"
+  ]
+ },
+ {
+  "id": "20261204001506_SELF",
+  "title": "SSP0015 EditButton:1795 Columns.Get(xCol1) 변수 형 행 상태 칸 검사 해석",
+  "at": "2026-12-13 03:03:17",
+  "sec": 2493,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/facts_lockrules.py"
+  ]
+ },
+ {
+  "id": "20261205180028_SELF",
+  "title": "mapping_trace 진입점 집계 문구에서 동점 건수 항목의 순서가 실행마다 바뀌어 출력 비교에서 차이가 남",
+  "at": "2026-12-13 03:03:21",
+  "sec": 2492,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/mapping_trace.py"
+  ]
+ },
+ {
+  "id": "20261211160728_SELF",
+  "title": "Claude 실행 끝 종류를 runClaude 가 outcome 칸 하나로 claude.end 에 쓰고, orch-watch R7 판정과 orch-improve 집계는 outcome 만 읽게 함",
+  "at": "2026-12-13 05:21:01",
+  "sec": 4053,
+  "kind": "skip",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/orch-watch.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_orch_end_outcome.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_agent_bind_pending.js",
+   "tools/VibeManager/test/t_agent_lean.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claude_login.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js"
+  ]
+ },
+ {
+  "id": "20261210181246_SELF",
+  "title": "시험 대기 중 종료 뒤 CLI 가 스스로 0 이 아닌 코드로 끝나면 R7 이 아직 생김",
+  "at": "2026-12-13 05:21:05",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261211160728_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-watch.js",
+   "tools/VibeManager/test/t_orch_bg_endturn.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_improve_link.js",
+   "tools/VibeManager/test/t_incident_handler.js",
+   "tools/VibeManager/test/t_job_par.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_act.js",
+   "tools/VibeManager/test/t_need_asked.js",
+   "tools/VibeManager/test/t_need_rec.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_orch_agent.js",
+   "tools/VibeManager/test/t_orch_agent_parinc.js"
+  ]
+ },
+ {
+  "id": "20261205182829_SELF",
+  "title": "CheckList 미검증 시트 수치에서 프로젝트 종류 대상 아님 행 빼기",
+  "at": "2026-12-13 05:21:09",
+  "sec": 4306,
+  "kind": "skip",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/make_verify_docs.py"
+  ]
+ },
+ {
+  "id": "20261205181802_SELF",
+  "title": "make_ui_test_sheet.py 가 '조치 필요' 시트 'AS-IS 근거' 칸을 이름으로 읽음, 신규 프로젝트 칸 이름 '요구 원천(문서, 위치)'도 읽게",
+  "at": "2026-12-13 05:21:12",
+  "sec": 4304,
+  "kind": "skip",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/make_ui_test_sheet.py"
+  ]
+ },
+ {
+  "id": "20261205184304_SELF",
+  "title": "engine_selfcheck 전체 모드를 별도 도구 폴더(standalone) 신규 프로젝트에서 실행할 때 E2E 폴더, 생성기 시험 경로",
+  "at": "2026-12-13 05:21:16",
+  "sec": 4302,
+  "kind": "skip",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/engine_selfcheck.py"
+  ]
+ },
+ {
+  "id": "20261205181013_SELF",
+  "title": "CheckList 머리에 요구 원천 없는 행 수 표시(플랜 580줄)",
+  "at": "2026-12-13 06:40:40",
+  "sec": 1894,
+  "kind": "slow",
+  "dep": "",
+  "why": "시도가 끝난 뒤 확인",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/make_verify_docs.py"
+  ]
+ },
+ {
+  "id": "20261211154921_INC",
+  "title": "자가진단 S8 이 재발 서명 hits 결과의 재발 판정(recur)과 넓은 조건을 써서 판정하고, 조건 없는 claude.end 이벤트 조건을 넓은 조건으로 거름",
+  "at": "2026-12-13 07:53:50",
+  "sec": 2316,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-recursig.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   ".vibe/orch/proposals/20261205142606_INC.json",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_background.js",
+   "tools/VibeManager/test/t_gate_fe_page.js"
+  ]
+ },
+ {
+  "id": "20261210123951_INC",
+  "title": "S8 재발 판정: 같은 원 사건의 다른 안이 대기 중이면 재발로 세지 않음",
+  "at": "2026-12-13 07:53:53",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261211154921_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js"
+  ]
+ },
+ {
+  "id": "20261210121419_INC",
+  "title": "S8 재발 판정: 바뀐 파일이 0개인 조회 안은 재발 감시에서 뺌",
+  "at": "2026-12-13 07:53:57",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261210123951_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck_s8_nochange.js"
+  ]
+ },
+ {
+  "id": "20261204091010_INC",
+  "title": "S8 재발 판정: 사건 조치에서 나온 추가 항목 안은 원래 사건의 재발로 세지 않음",
+  "at": "2026-12-13 07:54:00",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261210121419_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js"
+  ]
+ },
+ {
+  "id": "20261211183537_SELF",
+  "title": "실측 화면 방식이 capture 일 때 캡처가 검은 화면으로 남음",
+  "at": "2026-12-13 07:54:04",
+  "sec": 2323,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/AsisLive/asis_view.py",
+   "tools/AsisLive/asis_live_run.py"
+  ]
+ },
+ {
+  "id": "20261203215442_SELF",
+  "title": "다시 읽기 미룸 판정을 HOT 모듈 사이로 이어 적용",
+  "at": "2026-12-13 08:52:29",
+  "sec": 2241,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_no_human_stop.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_agent.js"
+  ]
+ },
+ {
+  "id": "20261210042917_SELF",
+  "title": "자동 다시 불러오기에서 빠진 모듈이 고쳐졌을 때 실행 중 판과 디스크 판 차이 표시",
+  "at": "2026-12-13 08:52:32",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261203215442_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_no_human_stop.js"
+  ]
+ },
+ {
+  "id": "20261210034321_SELF",
+  "title": "S3 설치본 차이 점검이 저장소 수정 직후 복사 전 상태를 사건으로 올림(63건 중 62건 조치 없이 해소)",
+  "at": "2026-12-13 09:37:36",
+  "sec": 2657,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_no_human_stop.js"
+  ]
+ },
+ {
+  "id": "20261211224116_SELF",
+  "title": "창을 끄면서 엔진이 멈췄을 때 자가진단 점검을 창 안에서 다시 돌리지 않고 건너뜀",
+  "at": "2026-12-13 11:28:18",
+  "sec": 2352,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_vmo_engine.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_background.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js"
+  ]
+ },
+ {
+  "id": "20261205174117_SELF",
+  "title": "ledger.py 가 신규(greenfield) 화면이면 Doc/spec/screens/<ID> 투영을 읽게 경로 분기",
+  "at": "2026-12-13 12:21:08",
+  "sec": 2924,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/ledger.py"
+  ]
+ },
+ {
+  "id": "20261205174119_SELF",
+  "title": "ledger.py H1 area 판정이 source=='META' 만 그리드로 봄, 투영 source=SPEC 은 팝업으로 분류",
+  "at": "2026-12-13 12:21:12",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261205174117_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/verify/ledger.py"
+  ]
+ },
+ {
+  "id": "20261204140253_SELF",
+  "title": "orch-selfcheck.js loadOk, memOk 가 jobLoadMemFreeMinMB 만 봄",
+  "at": "2026-12-13 12:21:43",
+  "sec": 2328,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_resume_wave.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_fe_page.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_gate_reuse.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_user_auto.js"
+  ]
+ },
+ {
+  "id": "20261211040252_SELF",
+  "title": "orch-busy 호출부를 비동기 함수로 바꿔 확장 메인 스레드 세션 기록 스캔 없앰(R415)",
+  "at": "2026-12-13 15:31:44",
+  "sec": 1973,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/workbench.js",
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_agent_lean.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_autocompact.js",
+   "tools/VibeManager/test/t_backup_push.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_ccu_prompt.js",
+   "tools/VibeManager/test/t_chain_abort.js",
+   "tools/VibeManager/test/t_chain_loop.js",
+   "tools/VibeManager/test/t_chain_resume.js",
+   "tools/VibeManager/test/t_chain_runner.js",
+   "tools/VibeManager/test/t_chain_skip_post.js",
+   "tools/VibeManager/test/t_claim_overlap.js"
+  ]
+ },
+ {
+  "id": "20261210203111_INC",
+  "title": "U45 감지기가 반영 쪽 부하·메모리 동시 건수 상한(waveCap)을 상한으로 쓰고, 단독 반영 기록에 상한 사유를 남김",
+  "at": "2026-12-13 17:47:10",
+  "sec": 2532,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followup_dup.js"
+  ]
+ },
+ {
+  "id": "20261212084132_INC",
+  "title": "BATCH JOB 정체 감지기 U45, U46, U47 도 PC 멈춤 구간 빼기 점검",
+  "at": "2026-12-13 17:47:11",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261210203111_INC",
+  "why": "앞 차례 보류",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js"
+  ]
+ },
+ {
+  "id": "20261212191427_SELF",
+  "title": "improve_discover_ignore.csv 기간 지난 세션 예외 행 9건 정리(12-02, 12-04, 12-09 등록분), mapping_trace 행은 유지",
+  "at": "2026-12-13 22:28:13",
+  "sec": 1851,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/rules/improve_discover_ignore.csv"
+  ]
+ },
+ {
+  "id": "20261212191547_SELF",
+  "title": "vmo_work_areas.csv 열이 모자란 26행의 끝 칸(since, kinds) 채우기",
+  "at": "2026-12-13 23:00:22",
+  "sec": 2327,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/Harness/rules/vmo_work_areas.csv"
+  ]
+ },
+ {
+  "id": "20261211172335_INC",
+  "title": "확장 호스트(VM 확장 pid 32432)가 15~20분 간격으로 300초 안팎 멈춤. VMA 입력 닫기, 대기열, 사용자 입력이 그만큼 늦어짐",
+  "at": "2026-12-14 06:38:46",
+  "sec": 1814,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261212_102540",
+  "targets": [
+   "tools/VibeManager/host-lag.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orchestra.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_apply_with_agent.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claim_proposal.js",
+   "tools/VibeManager/test/t_claude_usage.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followups_failed.js"
+  ]
+ }
+]

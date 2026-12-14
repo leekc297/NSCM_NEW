@@ -50,6 +50,20 @@ const load = () => { for (const k of Object.keys(require.cache)) if (/server-ser
   const evs = fs.readFileSync(path.join(p.vibeDir, 'orch', 'events.jsonl'), 'utf8').trim().split('\n').map(x => JSON.parse(x).type);
   console.log('사건:', evs.join(', '));
   svc.dispose(false); st.dispose();
+  { // 2026-12-12 개선안 20261204105007_SELF: BE, FE 포트 = 팩 계약 값. 팩 포트가 다른 루트 → 그 포트, 포트 값이 없는 루트로 바꾸면 기본값 8080, 5173
+    const bp = await freePort(); let fp = await freePort(); while (fp === bp) fp = await freePort();
+    const mk = (name, b, f) => { const r2 = path.join(root, name); for (const [ax, dirName, v] of [['tobeBe', 'tobe-be', b], ['tobeFe', 'tobe-fe', f]]) { const d = path.join(r2, 'tools', 'packs', dirName, 'tpack'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'contract.js'), `module.exports={${ax}:{port(){return ${v};}}};`); }
+      fs.writeFileSync(path.join(r2, 'project.json'), JSON.stringify({ packs: { tobeBe: 'tpack', tobeFe: 'tpack' } })); return { root: r2, vibeDir: path.join(r2, '.vibe') }; };
+    const list = () => svc.stateList().filter(x => x.label === 'BE' || x.label === 'FE').map(x => `${x.label} ${x.port}`).join(', ');
+    svc.init(p); await svc.pollOnce(); const old = svc.pollOnce(); svc.dispose(false);   // 예전 포트 측정이 진행 중일 때 프로젝트를 바꿈
+    svc.init(mk('prjA', bp, fp)); await old; await svc.pollOnce();
+    chk('진행 중이던 예전 포트 측정이 상태를 남기지 않음', !svc.stateList().some(x => x.port === 8080 || x.port === 5173), JSON.stringify(svc.stateList().map(x => [x.port, x.label])));
+    chk('팩 포트로 상태 측정', list() === `BE ${bp}, FE ${fp}`, list());
+    chk('팩 포트로 로그 구분', svc.streamOf(bp, '') === 'be' && svc.streamOf(fp, '') === 'fe' && svc.streamOf(8080, '') === 'svc');
+    svc.dispose(false); svc.init(mk('prjB', 'null', 'null')); await svc.pollOnce();
+    chk('팩 포트 값 없음 = 기본값, 예전 포트 빠짐', list() === 'BE 8080, FE 5173' && !svc.stateList().some(x => x.port === bp || x.port === fp), list());
+    svc.dispose(false);
+  }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

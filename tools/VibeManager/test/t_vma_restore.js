@@ -28,6 +28,13 @@ const fin = () => { try { fs.rmSync(root, { recursive: true, force: true }); } c
     chk('너무 긴 메시지 = 기록 안 함', vr.rec(P, k, { type: 'chat', text: 'x'.repeat(200001) }) === false);
     vr.saveMeta(P, k, { session: 's-1', title: '이름', by: 'user' }); vr.saveMeta(P, k, { session: 's-2' });
     const mt = vr.loadMeta(P, k); chk('이름·세션 저장 = 덮어쓴 칸만 바뀜', mt.session === 's-2' && mt.title === '이름' && mt.by === 'user' && mt.key === k);
+    // 2026-12-10 개선안 20261204122137_INC: 창 정보 파일 쓰기가 UNKNOWN 2번 실패해도 다시 시도해 쓰고 오류 기록 안 함
+    { const el = require(path.join(dir, 'orch-errlog')); const n0 = el.note; const notes = []; el.note = (...a) => { notes.push(a); };
+      const w0 = fs.writeFileSync; const mf = path.join(vr.dirOf(P), k + '.json'); let fails = 0;
+      fs.writeFileSync = function (f, ...a) { if (String(f).startsWith(mf) && fails < 2) { fails++; const e = new Error('UNKNOWN: unknown error, open'); e.code = 'UNKNOWN'; throw e; } return w0.call(this, f, ...a); };
+      try { vr.saveMeta(P, k, { session: 's-3' }); } finally { fs.writeFileSync = w0; el.note = n0; }
+      chk('창 정보 쓰기 UNKNOWN 2번 = 다시 시도해 저장, 오류 기록 없음, 임시 파일 남지 않음', fails === 2 && (vr.loadMeta(P, k) || {}).session === 's-3' && notes.length === 0 && !fs.readdirSync(vr.dirOf(P)).some(f => /\.t$/.test(f)), JSON.stringify({ fails, notes: notes.length, m: vr.loadMeta(P, k) }));
+      vr.saveMeta(P, k, { session: 's-2' }); }
     vr.clear(P, k); chk('지우기 = 기록 0건, 이름·세션은 남음', vr.read(P, k).length === 0 && vr.replayList(P, k, null).length === 0 && vr.loadMeta(P, k).title === '이름');
     const old = path.join(vr.dirOf(P), 'old000.json'); fs.writeFileSync(old, '{}'); const t31 = (Date.now() - 31 * 86400000) / 1000; fs.utimesSync(old, t31, t31);
     const mid = path.join(vr.dirOf(P), 'mid000.json'); fs.writeFileSync(mid, '{}'); const t8 = (Date.now() - 8 * 86400000) / 1000; fs.utimesSync(mid, t8, t8);
@@ -82,6 +89,13 @@ const fin = () => { try { fs.rmSync(root, { recursive: true, force: true }); } c
     chk('VMA 창 종류 = vibeManager.vma, 되살린 창 그대로 씀', /opts\.panel \|\| vscode\.window\.createWebviewPanel\(orch \? 'vibeManager\.orchestra' : free \? 'vibeManager\.vma' : 'vibeManager\.workbench'/.test(src));
     chk('extension.js 직렬화 복원 등록 → restoreFree, 끝낼 때 기록 쓰기', /registerWebviewPanelSerializer\('vibeManager\.vma', \{ deserializeWebviewPanel: async \(panel, state\) => \{ try \{ workbench\.restoreFree\(wbApi\(\), panel, state \|\| \{\}\)/.test(ext) && /require\('\.\/vma-restore'\)\.flushAll\(\)/.test(ext));
     chk('package.json 활성화 조건 onWebviewPanel:vibeManager.vma', (pkg.activationEvents || []).includes('onWebviewPanel:vibeManager.vma'));
+    // 개선안 20261205202749_SELF(규칙 R411 같은 문제): VMO, VMW 창도 다시 로드 뒤 되살림
+    chk('VMO 창 직렬화 복원 = openOrchestra 에 되살린 창 넘김, 이미 열린 VMO 창이 있으면 되살린 창 닫음', /registerWebviewPanelSerializer\('vibeManager\.orchestra', \{ deserializeWebviewPanel: async \(panel, state\) => \{ try \{ const w = workbench\.openOrchestra\(wbApi\(\), \{ panel, background: true/.test(ext) && /if \(!w \|\| w\.panel !== panel\) panel\.dispose\(\)/.test(ext));
+    chk('VMW 창 직렬화 복원 = jobs.open 에 되살린 창 넘김', /registerWebviewPanelSerializer\('vibeManager\.jobs', \{ deserializeWebviewPanel: async \(panel\) => \{ try \{ require\('\.\/jobs'\)\.open\(wbApi\(\), '', panel\)/.test(ext));
+    const jsrc = fs.readFileSync(path.join(dir, 'jobs.js'), 'utf8');
+    chk('jobs.open 되살린 창 그대로 씀', /function open\(api, focusId, restored\)/.test(jsrc) && /const panel = restored \|\| vscode\.window\.createWebviewPanel\('vibeManager\.jobs'/.test(jsrc));
+    chk('package.json 활성화 조건 VMO, VMW', ['onWebviewPanel:vibeManager.orchestra', 'onWebviewPanel:vibeManager.jobs'].every(k => (pkg.activationEvents || []).includes(k)));
+    chk('VMO 창 1개 유지 = 열린 VMO 창 먼저 확인', /if \(orch && orchWB && orchWB\.panel\)/.test(src));
     chk('restoreFree = VMA 새 창으로 되살린 창과 저장 키 넘김', typeof wbm.restoreFree === 'function' && /restoreFree = \(api, panel, state\) => open\(api, \{ free: true, fresh: true, panel, vmaKey: state && state\.vmaKey \}\)/.test(src));
   } catch (e) { chk('실행', false, e.stack); }
   fin();

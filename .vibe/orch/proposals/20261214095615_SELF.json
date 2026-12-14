@@ -1,0 +1,47 @@
+{
+  "id": "20261214095615_SELF",
+  "at": "2026-12-14T09:56:15+09:00",
+  "ms": 1797209775396,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch roles.js|role작업은시간초과를보류로나누지않음ai실행이agenttimeoutmin",
+  "title": "사용자 지시 R591 같은 문제: tools/VibeManager/orch-roles.js:321 Role 작업은 시간 초과를 보류로 나누지 않음. AI 실행이 agentTimeoutMin(harness.json 30분)에서 끊기면 결과에 timedOut 이 ",
+  "evidence": "규칙 R591 \"여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP 으로 두고 보류 명단에 등록한 뒤 다음 항목을 진행하며 그 항목은 전체 마무리 뒤 따로 보완함(R589 의 2시간 기준을 바꿈)\" (원래 지시 2026-12-11 15:33 \"2시간 넘으면 SKIP 으로 처리는 너무 시간을 많이 소모합니다... 1시간 이상 소요 시 SKIP 하고 보류 명단으로 등록해주세요\") · tools/VibeManager/orch-roles.js:321 upd(k, t.id, { status: ok ? 'done' : 'fail', endAt: nowLocal(), sec: Math.round((Date.now() - (running.get(t.id) || {}).t0) / 1000) || 0,",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "res.timedOut 이면 status 를 'hold', result 를 '시간 초과 보류(걸린 시간)'로 적고, 작업 기록에 걸린 초를 더해 합이 orch.batchSkipMin(기본 60분) 이상이면 '시간 초과 SKIP'으로 적음. 기준값은 orch-slow.js 의 limitSec, skipSec 을 씀. Role 화면에서 시간 초과 보류 작업을 따로 볼 수 있게 하고 푸는 방법은 기존 retry(95줄)를 씀. VM 코드 게이트와 되돌림(316~320줄)은 그대로 먼저 돌고, 실패 원인 구분을 더하는 대기 안 20261212130858_SELF 와 같은 줄이라 고치기 전에 다시 읽음",
+  "verify": "node --check tools/VibeManager/orch-roles.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-roles.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP 으로 두고 보류 명단에 등록한 뒤 다음 항목을 진행하며 그 항목은 전체 마무리 뒤 따로 보완함(R589 의 2시간 기준을 바꿈) 규칙을 tools/VibeManager/orch-roles.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R591|tools/VibeManager/orch-roles.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

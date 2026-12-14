@@ -1,5 +1,5 @@
 // 2026-11-25 LOOKUP 이관 업무(VMW) 시험 — quick.json 정의(그룹 5개, 입력 7칸, 단계 LK.gen · LK.verify), steps.json 단계, 그룹 묶음 1개, _inputs.json, 선택형 입력 검증,
-//   생성기 입력 검사(그룹 이름, 추가 조건). DB 접속 불필요
+//   생성기 입력 검사(그룹 이름, 추가 조건). 12-10 회신 비교 단계 LK.reply, 업무 lookupmigreply, lookup_migrate.py selftest. DB 접속 불필요
 //   사용: node test/t_lk_job.js <VibeManager 폴더>
 const Module = require('module'); const path = require('path'); const fs = require('fs'); const os = require('os'); const cp = require('child_process');
 const vs = new Proxy({}, { get: (t, k) => {
@@ -21,8 +21,16 @@ chk('단계 = LK.gen → LK.verify', !!real && real.steps.map(s => s.task).join(
 const tasks = rd('steps.json').steps.flatMap(g => g.tasks || []);
 const tg = tasks.find(t => t.id === 'LK.gen'); const tv = tasks.find(t => t.id === 'LK.verify');
 chk('steps.json: LK.gen · LK.verify = python lookup_migrate.py gen/verify --module', !!tg && !!tv && tg.kind === 'python' && /lookup_migrate\.py$/.test(tg.script) && tg.args[0] === 'gen' && tv.args[0] === 'verify' && tg.args.join(' ').includes('--module ${input:ids}'));
+// 2026-12-10 개선안 20261201175302_SELF: 회신 비교 단계(LK.reply)와 회신이 온 뒤 따로 실행하는 업무(lookupmigreply)
+const trp = tasks.find(t => t.id === 'LK.reply');
+chk('steps.json: LK.reply = python lookup_migrate.py reply --module', !!trp && trp.kind === 'python' && /lookup_migrate\.py$/.test(trp.script) && trp.args.join(' ') === 'reply --module ${input:ids}', trp && trp.args.join(' '));
+const rep = rd('quick.json').groups.flatMap(g => g.items || []).find(x => x.chainId === 'lookupmigreply');
+chk('quick.json: lookupmigreply 업무 = 단계 LK.reply 1개, 그룹 같음, 묶음', !!rep && rep.batch === true && rep.kind === 'chain' && rep.unit === 'module' && rep.combine === true && rep.steps.map(s => s.task).join() === 'LK.reply' && !!real && rep.modules.join() === real.modules.join(), rep && rep.steps.map(s => s.task).join());
 const py = path.resolve(dir, '..', 'Analysis', 'lookup_migrate', 'lookup_migrate.py');
 chk('생성기 파일 있음', fs.existsSync(py), py);
+const rs = cp.spawnSync('python', [py, 'selftest'], { encoding: 'utf8', env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+const rsm = /selftest (\d+)\/(\d+)/.exec(rs.stdout || '');
+chk('lookup_migrate.py selftest(회신 비교) 통과', rs.status === 0 && !!rsm && rsm[1] === rsm[2], (rsm && rsm[0]) + ' exit ' + rs.status + ' ' + String(rs.stderr || '').slice(0, 120));
 // 생성기 입력 검사(DB 접속 전 단계에서 멈춤)
 const run = args => cp.spawnSync('python', [py, ...args], { encoding: 'utf8', env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
 const r1 = run(['gen', '--module', 'XYZ']);

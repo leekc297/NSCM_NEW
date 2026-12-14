@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-11T13:56:33+09:00",
+  "end": "2026-12-11T13:59:55+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "통합테스트 사전점검 쿼리 중 아래 쿼리의 TABLE 데이터를 검증하는 쿼리는 오라클, MSSQL 두개 생성해주세요. \n\nSELECT 'DM_PLN_SHIPMENT_REQ' AS SRC\n     , DIVISION_ID\n     , SITE_TYPE                     /* PLANT = SEMI, SALES = FG */\n     , YYYYMMDD\n     , SUM(QTY) AS QTY\n  FROM DM_PLN_SHIPMENT_REQ\n WHERE ITEM_ID = :ITEM_ID\n   AND YYYYMMDD BETWEEN :FROM_YYYYMMDD AND :TO_YYYYMMDD\n GROUP BY DIVISION_ID\n        , SITE_TYPE\n        , YYYYMMDD\n UNION ALL\nSELECT 'SSP_ANL_SHIP_REQ_P'\n     , DIVISION_ID\n     , 'PACKER'\n     , YYYYMMDD\n     , SUM(QTY)\n  FROM SSP_ANL_SHIP_REQ_P\n WHERE ITEM_ID = :ITEM_ID\n   AND YYYYMMDD BETWEEN :FROM_YYYYMMDD AND :TO_YYYYMMDD\n GROUP BY DIVISION_ID\n        , YYYYMMDD\n UNION ALL\nSELECT 'SSP_ANL_SHIP_REQ_EE'\n     , FROM_DIVISION_ID\n     , 'EE'\n     , ETD_DATE\n     , SUM(QTY)\n  FROM SSP_ANL_SHIP_REQ_EE\n WHERE ITEM_ID = :ITEM_ID\n   AND ETD_DATE BETWEEN :FROM_YYYYMMDD AND :TO_YYYYMMDD\n GROUP BY FROM_DIVISION_ID\n        , ETD_DATE\n ORDER BY SRC\n        , YYYYMMDD",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-11T13-56-33_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

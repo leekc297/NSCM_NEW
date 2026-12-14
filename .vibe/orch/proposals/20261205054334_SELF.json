@@ -3,7 +3,7 @@
   "at": "2026-12-05T05:43:34+09:00",
   "ms": 1796417014044,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "팩 시험 t_packs.js rn 이 축 대표 n팩 외 팩을 실패로 판정",
   "title": "팩 시험 t_packs.js R1 이 축 대표 7팩 외 팩을 실패로 판정",
   "evidence": "tools/VibeManager/test/t_packs.js 67줄 팩마다 p.ok, 68~69줄 packs 이름 집합 === contract_v1.json axes nscm 7개. 20261204230932_SELF 가 15회 넘게 묶음 끝 게이트에서 이 시험으로 되돌려짐(proposal history 00:05~05:26)",
@@ -25,13 +25,62 @@
       "at": "2026-12-05 07:43:26",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): 팩 일괄 검사기와 t_packs.js 가 축 대표 팩 이름(db-first)과 다른 sp-first 를 실패로 판정 / node tools/packs/selftest_all.js --only sp-first --no-run 07:42 → errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'] · selftest_all.js 75줄 · t_packs.js 68~69줄"
+    },
+    {
+      "at": "2026-12-12T11:49:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:49:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1149"
+    },
+    {
+      "at": "2026-12-12T11:49:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:51:08+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...axis.packs] 로 팩 이름을 대조함(13줄 주석에 20261204233547_SELF 표기). tools/packs/contract_v1.json:15~21 의 7축에 packs 목록이 있고 21줄 devMode 에 sp-first 가 있음. tool). 고치지 않고 대체 처리"
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230932_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797043754515,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797043787114,
+  "aiEndMs": 1797043862923,
+  "verifyJudge": {
+    "at": "2026-12-12T11:51:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_packs.js tools/VibeManager → '결과 PASS 28 FAIL 0', 'R1 팩 14/14(NSCM 7, 새 팩 7) · 기대 NSCM 7팩 · 종료 코드 0(기대 0)'. node tools/packs/selftest_all.js --only sp-first --no-run → errors [], 'ALL PASS 팩 1/1', RESULT ok true"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 11:50 실행. t_packs.js: 반영 전 PASS 28 FAIL 0 → 수정 없음, 같은 값. selftest_all.js --only sp-first --no-run: 개선안 작성 때 errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'] → 지금 errors [], ok true",
+    "note": "해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...axis.packs] 로 팩 이름을 대조함(13줄 주석에 20261204233547_SELF 표기). tools/packs/contract_v1.json:15~21 의 7축에 packs 목록이 있고 21줄 devMode 에 sp-first 가 있음. tools/VibeManager/test/t_packs.js:71~83 R1 은 축 대표 7팩 존재와 추가 팩 오류 0건으로 판정함(20261204230934_SELF, 2026-12-05 보완). 남은 수정 부분 없음."
+  }
 }

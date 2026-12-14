@@ -51,7 +51,21 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   chk('② reloadBlockAsk 간격 0 = 같은 막힘은 다시 묻지 않음', asks.length === n0, `${n0} → ${asks.length}`);
   chk('② 기록 파일 reload_block_ask.json', fs.existsSync(path.join(vibeDir, 'orch', 'selfcheck', 'reload_block_ask.json')));
   const src = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8');
-  chk('③ extension.js = 가운데 팝업(modal)으로 askReloadBlocked 연결', /askReloadBlocked:[\s\S]{0,400}reload-ask[\s\S]{0,300}modal: true/.test(src));
+  // 개선안 20261212000039_SELF(R484): 막힘, 반영 뒤 다시 로드 알림, 새 버전 안내가 askReload 하나(reload-ask 인스턴스 1개)로 감
+  const fi = src.indexOf('function askReload('); const fe = fi < 0 ? -1 : src.indexOf('\n}', fi); const body = fe < 0 ? '' : src.slice(fi, fe + 2);
+  chk('③ extension.js = 가운데 팝업(modal)으로 askReloadBlocked 연결', /askReloadBlocked: askReload\b/.test(src) && /reload-ask[\s\S]{0,300}modal: true/.test(body));
+  chk('③ notifyReload, 새 버전 안내도 askReload', /notifyReload: askReload\b/.test(src) && /cmpVer\(newest, mine\) > 0\) askReload\(/.test(src));
+  chk('③ 오른쪽 아래 Reload Window 알림 0건, reload-ask 인스턴스 1개', !src.includes("'Reload Window'") && src.split("require('./reload-ask')").length === 2);
+  { // askReload 본문을 가짜 vscode 로 실행: 떠 있는 동안 두 번째 요청은 팝업을 겹치지 않고, 지금 다시 로드 = reloadWindow 1회
+    const shows = []; const cmds = []; let rel = null;
+    const vs = { window: { showWarningMessage: (t, o, ...b) => { shows.push({ t, o, b }); return new Promise(r => { rel = r; }); } }, commands: { executeCommand: c => cmds.push(c) } };
+    const req = n => (n === './orch-events' ? { on: () => () => { }, emit: () => { } } : require(path.join(dir, n)));
+    const fn = body ? new Function('vscode', 'require', 'workbench', 'log', `let reloadAsk = null;\n${body}\nreturn askReload;`)(vs, req, { _liveChains: new Map() }, () => { }) : () => { };
+    fn('반영한 VM 코드 1개 파일', ['workbench.js']); fn('새 버전 설치', []);
+    chk('③ 요청 2번 = 모달 1개', shows.length === 1 && shows[0].o.modal === true && shows[0].b[0] === RA.NOW, shows.length);
+    if (rel) rel(RA.NOW); await new Promise(r => setTimeout(r, 20));
+    chk('③ 지금 다시 로드 = reloadWindow 1회', cmds.join() === 'workbench.action.reloadWindow', cmds.join());
+  }
   try { sc.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e && e.stack); process.exit(1); });

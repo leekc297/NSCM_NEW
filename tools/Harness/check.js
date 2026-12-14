@@ -361,7 +361,9 @@ if (ID) {
   if (!fs.existsSync(sumF)) F(lv, 'VC1', `대조표 검증 추적 없음 — 🔎 화면 정합검증(python tools/Harness/verify/run_verify.py ${ID}) 또는 mapping_trace.py ${ID} 실행. 대조표 행마다 검증 결과가 있어야 완료`);
   else {
     const s = JSON.parse(read(sumF)); const v = s.verdict || {};
-    if (s.fe_mapping_missing) F(lv, 'VC1', `FE 대조표(__asis-mapping__.md) 없음 — AS-IS 기능 대조 원천이 없어 검증 대상 자체가 없다`);
+    // 2026-12-14 VMO 20261214141436_SELF: AS-IS 없는 프로젝트(project.json asis false 등)는 대조표를 요구하지 않음. 화면 AS-IS 자료 폴더가 있으면 종전처럼 차단. 판별 모듈을 읽지 못하면 종전 동작(true)
+    const projHasAsis = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'chain-runner')).projectHasAsis(PROJ_ROOT); } catch (_) { return true; } })();
+    if (s.fe_mapping_missing && (hasAsis || projHasAsis)) F(lv, 'VC1', `FE 대조표(__asis-mapping__.md) 없음 — AS-IS 기능 대조 원천이 없어 검증 대상 자체가 없다`);
     if (v.FAIL) F(lv, 'VC1', `대조표 FAIL ${v.FAIL}행 (Doc/verify/${ID}/mapping_trace.md §FAIL)`);
     if (v['미구현']) F(lv, 'VC1', `대조표 미구현 ${v['미구현']}행 — 작업 원장 Doc/verify/${ID}/work_ledger.md W1(기능 구현)`);
     if (v['미검증']) F(lv, 'VC1', `대조표 미검증 ${v['미검증']}행 — 검사 사유 ${Object.entries(s.unverified_reasons || {}).map(([k, n]) => `${k} ${n}`).join(' · ')} (NOT_RUN = 검사기 있음·미실행 · NOPATH = 검사기 있으나 이 대상 실행 경로 없음 · TODO = 검사기 미구현). 미검증은 PASS 가 아니다`);

@@ -49,8 +49,8 @@ const F_OPT = fu('gen_candidate_scan.py 모르는 옵션 처리(145838_SELF 모�
 const F_README = fu('README 표기 정리(153402_SELF 모양)', ['tools/VibeManager/README.md']);
 // 개선안 서명 비교(orch-improve.js normSig)는 숫자를 같은 글자로 바꿈 = 사례 구분은 글자로
 const TAG = ['가', '나', '다', '라', '마', '바']; let sigN = 0; const newProp = t => { const g = TAG[sigN++]; return im.add({ title: t, evidence: 'S5|시험', targets: ['tools/VibeManager/a.js'], before_after: 'value 1 → 2', verify: '', rollback: '', sig: `fufail-${g}`, check: 'S5', selfKey: `S5|fufail${g}` }, 'self').id; };
-// 추가 항목 제목은 사례마다 다르게(같은 제목은 기존 등록 중복 판정에 걸림)
-const T = (f, g) => Object.assign({}, f, { title: `${f.title} 사례${g}` });
+// 추가 항목 제목은 사례마다 다르게(같은 제목은 기존 등록 중복 판정에 걸림). 개선안 20261211160454_SELF: 다른 시각에 올라온 같은 출처 안도 제목 겹침 0.8 이상이면 붙으므로 사례마다 낱말 4개를 다르게 함
+const T = (f, g) => Object.assign({}, f, { title: `${f.title} 사례${g} ${g}축 ${g}값 ${g}칸` });
 const failApply = async (id, followups) => { setApply(-5, followups); await im.approve(id, '사용자'); return im.get(id); };
 (async () => {
   try {
@@ -64,7 +64,7 @@ const failApply = async (id, followups) => { setApply(-5, followups); await im.a
     chk('진단 지시문에 heldFollowups, covered 설명', /heldFollowups = 실패한 반영이 범위 밖에서 찾은 추가 항목/.test(rp) && /covered/.test(rp), rp.slice(0, 300));
     const inF = path.join(vibeDir, 'orch', 'selfcheck', `repair_${c1}.json`); const inJ = fs.existsSync(inF) ? JSON.parse(fs.readFileSync(inF, 'utf8')) : {};
     chk('진단 입력 파일에 보관 항목 1건(제목, 근거, 대상)', Array.isArray(inJ.heldFollowups) && inJ.heldFollowups.length === 1 && inJ.heldFollowups[0].title === a1.title && inJ.heldFollowups[0].targets[0] === a1.targets[0], [inF, inJ.heldFollowups]);
-    chk('사례1 revise covered = 등록 0건, 보관 비움, 고친 안 이력에 포함됨', rr.decision === 'revise' && x1.status === 'superseded' && fuOf(c1).length === 0 && !x1.heldFollowups && nx && nx.repairOf === c1 && (nx.history || []).some(h => /포함됨/.test(h.what) && h.what.includes(a1.title)), [rr, fuOf(c1).length, x1.heldFollowups, nx && nx.history]);
+    chk('사례1 revise covered = 등록 0건, 보관 비움, 고친 안 이력에 포함됨', rr.decision === 'revise' && x1.status === 'superseded' && fuOf(c1).length === 0 && !x1.heldFollowups && nx && nx.repairOf === c1 && (nx.history || []).some(h => /^추가 항목 1건 포함됨\(반영 실패한 /.test(h.what) && h.what.includes(a1.title)) && !(nx.history || []).some(h => /^반영 실패/.test(h.what)), [rr, fuOf(c1).length, x1.heldFollowups, nx && nx.history]);
     // 2) 사례 015105_SELF 모양: 실패 2번(같은 제목 2번, 다른 제목 1번) → 보관 2건 · revise covered = write_json 만 → 145838 모양 1건 등록
     const b1 = T(F_WJ, '나'); const b2 = T(F_OPT, '나');
     const c2 = newProp('사례 나 write_json 보완'); let x2 = await failApply(c2, [b1]);
@@ -97,6 +97,16 @@ const failApply = async (id, followups) => { setApply(-5, followups); await im.a
     // 7) covered 가 있어도 고친 안(into)이 없으면 전부 등록(대체, 같은 고친 안이 이미 있음)
     const adds = []; const imp = { add: o => { adds.push(o.title); return { id: `N${adds.length}` }; } }; const c7 = { id: 'C7', heldFollowups: [F_OPT, F_WJ] };
     B.releaseHeld(c7, imp, { covered: [F_OPT.title] }); chk('고친 안 없이 covered = 전부 등록', adds.length === 2 && !c7.heldFollowups, adds);
+    // 8) 개선안 20261203071837_SELF: 다시 시도 상한 = BATCH JOB 재시도 상한(batchRetryMax 2), 횟수 = batchRetryN + retryN. 상한 뒤 실패 = 진단하지 않고 대기 사유와 사람 확인 표시
+    const hf = path.join(root, 'tools', 'Harness', 'harness.json'); const hj = JSON.parse(fs.readFileSync(hf, 'utf8')); hj.orch.batchRetryMax = 2; fs.writeFileSync(hf, JSON.stringify(hj));
+    const c8 = newProp('재시도 상한 경로'); await failApply(c8, []); setRepair({ decision: 'retry' }); rr = await sc.repairFailedNext(true); let x8 = im.get(c8);
+    chk('상한 전(retryN 1, batchRetryN 0) = 진단해서 retry', rr.decision === 'retry' && x8.retryN === 1 && x8.status === 'pending', [rr, x8.retryN, x8.status]);
+    x8 = await failApply(c8, []); x8 = im.get(c8); x8.batchRetryN = 1; im.save(x8);
+    try { fs.unlinkSync(path.join(vibeDir, 'repair_prompt.txt')); } catch { /* 없으면 그대로 */ }
+    rr = await sc.repairFailedNext(true); x8 = im.get(c8);
+    chk('상한 뒤(retryN 1 + batchRetryN 1 = 2/2) 실패 = 진단 안 함, needsUser, BATCH JOB 과 같은 대기 사유', rr.decision === undefined && !fs.existsSync(path.join(vibeDir, 'repair_prompt.txt')) && x8.needsUser === true && x8.waitNote === 'BATCH JOB 재시도 2/2 뒤 3번째 실패, 사람 확인 필요' && x8.status === 'apply-failed', [rr, x8.needsUser, x8.waitNote, x8.status]);
+    const h8 = (x8.history || []).filter(h => /반영 실패 진단 멈춤/.test(h.what)).length; await sc.repairFailedNext(true);
+    chk('상한 뒤 다시 불러도 이력 1줄만', (im.get(c8).history || []).filter(h => /반영 실패 진단 멈춤/.test(h.what)).length === h8 && h8 === 1, h8);
   } catch (e) { chk('예외 없음', false, String(e && e.stack)); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:10+09:00",
   "ms": 1796780050881,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "리허설 게이트 n run_all.js",
   "title": "리허설 게이트 1(run_all.js)",
   "evidence": "플랜 4.3 :445. P12 기준 265/269, P12 밖 실패 4(p12/GATE_PASS:8)",
@@ -18,10 +18,126 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T13:10:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:11:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1310"
+    },
+    {
+      "at": "2026-12-09T13:11:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 13:17:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T13:17:29+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전: 결과 파일 없음, 사본 게이트 1 미측정 → 반영 뒤: 사본 113/270(PASS 3142 FAIL 112), 저장소 266/270(PASS 6931 FAIL 4), 공통 실패 4건(P12 기준과 같음), 사본에만 있는 실패 153건. 명령 python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project <루트> --core <CORE> --out %TEMP%/p9_gate1_rh|p9_gate1_repo --gates 1 --fo · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T13-11-22_20261209103410SELF_claude_orch.log",
+      "sec": 363,
+      "costUsd": 1.216412,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/ROLLBACK.md.style.csv",
+        "Doc/vm_multi_project/p9/ROLLBACK.md",
+        "Doc/vm_multi_project/p9/gate1_run_all.txt",
+        "Doc/vm_multi_project/p9/gate4_factpack.json",
+        "Doc/vm_multi_project/p9/gate6_assets.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T13:19:55+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209131953_SELF 로 다시 올림(자동 반영). 원인 실패한 안의 대상은 Doc/vm_multi_project/p9/gate1_run_all.txt 1건(결과 기록)인데 검증 기대값 '이동 전 대비 새 실패 파일 0'은 대상 밖 파일 상태에 걸려 있음. 2026-12-09 13:12~13:16 실측에서 사본 113/270, 저장소 266/270, 사본에만 있는 실패 153건. 원인 134건은 Doc/vm_multi_project/p9/patches/vibemanager.diff:187-188 이 vibe-ctx.js 안의 'const REPO = path.resolve(__dirname, ..)' 를 'require(path.join(__dirname, 'vibe-ctx.js')).projectRoot()' 로 바꾼 자기 참조임. 12건은 사본 VibeCore 에 tools/VibeManager/quick.json, user_rules.json 이 없어서 생김(반영 결과 note, 13:17 ls). 7건은 미분류. 결과 파일은 13:17:29 AI 편집 되돌림으로 지금 없음(Glob 결과 gate4_factpack.json, gate6_assets.json 만 있음)."
+    },
+    {
+      "at": "2026-12-09 13:20:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209131955_SELF, 20261209131957_SELF"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796789442708,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796789480962,
+  "aiEndMs": 1796789845092,
+  "verifyJudge": {
+    "at": "2026-12-09T13:17:29+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "p9_gates.py --gates 1 --force 를 사본(13:12:42~13:14:32, 113/270)과 저장소(13:14:35~13:16:16, 266/270)에서 실행함. 이동 전 대비 새 실패 파일 153건으로 기준 0건과 다름. 원인 134건 vibe-ctx.js:409 projectRoot is not a function(vibemanager.diff:188 자기 참조), 11건 VibeCore quick.json 없음, 1건 user_rules.json 없음, 7건 원인 미분류"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/gate1_run_all.txt"
+    ],
+    "verify_result": "반영 전: 결과 파일 없음, 사본 게이트 1 미측정 → 반영 뒤: 사본 113/270(PASS 3142 FAIL 112), 저장소 266/270(PASS 6931 FAIL 4), 공통 실패 4건(P12 기준과 같음), 사본에만 있는 실패 153건. 명령 python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project <루트> --core <CORE> --out %TEMP%/p9_gate1_rh|p9_gate1_repo --gates 1 --force, 2026-12-09 13:12~13:16",
+    "note": "--force 사유: 실행 전 확인에서 같은 묶음 게이트 2 안의 engine_selfcheck.py(pid 14728) 실행 중 1건, CheckList 실행 0건. 이 안의 산출물이 run_all.js 결과라서 묶음 공통 문구의 '전체 시험 실행하지 않음'과 다르게 사본과 저장소에서 각 1회 실행함. 저장소 파일 변경은 대상 1건뿐임. 게이트 1 불합격 원인은 리허설 이동·패치 안의 대상이라 followups 로 올림",
+    "followups": [
+      {
+        "title": "P9 패치 vibemanager.diff 가 vibe-ctx.js 에 자기 참조 require 를 넣음",
+        "evidence": "Doc/vm_multi_project/p9/patches/vibemanager.diff:188 '+const REPO = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();' → 사본 VibeCore/tools/VibeManager/vibe-ctx.js:409. module.exports 는 517줄이라 409줄 시점에 projectRoot 가 없음. gate1_run_all.txt 새 실패 134건",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+          "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+        ],
+        "before_after": "vibe-ctx.js 안에서 자기 파일 require → 같은 파일 안 projectRoot 를 module.exports 뒤에 부르거나 litePick 을 직접 호출하도록 패치 생성 규칙에서 vibe-ctx.js 를 예외로 둠",
+        "verify": "p9_gates.py --gates 1 사본 실행. 지금 113/270, 기대 = projectRoot 원인 134건이 실패 목록에서 빠짐",
+        "rollback": "패치 파일 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 이동 목록에서 tools/VibeManager/quick.json, user_rules.json 이 VibeCore 로 가지 않음",
+        "evidence": "사본 VibeCore/tools/VibeManager/quick.json, user_rules.json 없음(13:17 ls), 저장소에는 있음. gate1_run_all.txt 새 실패 quick.json 11건, user_rules.json 1건",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv"
+        ],
+        "before_after": "두 파일 분류 제외 → 복사(VibeCore) 또는 도구가 프로젝트 쪽 파일을 읽도록 경로 패치",
+        "verify": "p9_gates.py --gates 1 사본 실행. 지금 quick.json·user_rules.json 원인 12건, 기대 0건",
+        "rollback": "move_list.csv 행 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-09T13:19:52+09:00",
+    "decision": "revise",
+    "cause": "실패한 안의 대상은 Doc/vm_multi_project/p9/gate1_run_all.txt 1건(결과 기록)인데 검증 기대값 '이동 전 대비 새 실패 파일 0'은 대상 밖 파일 상태에 걸려 있음. 2026-12-09 13:12~13:16 실측에서 사본 113/270, 저장소 266/270, 사본에만 있는 실패 153건. 원인 134건은 Doc/vm_multi_project/p9/patches/vibemanager.diff:187-188 이 vibe-ctx.js 안의 'const REPO = path.resolve(__dirname, ..)' 를 'require(path.join(__dirname, 'vibe-ctx.js')).projectRoot()' 로 바꾼 자기 참조임. 12건은 사본 VibeCore 에 tools/VibeManager/quick.json, user_rules.json 이 없어서 생김(반영 결과 note, 13:17 ls). 7건은 미분류. 결과 파일은 13:17:29 AI 편집 되돌림으로 지금 없음(Glob 결과 gate4_factpack.json, gate6_assets.json 만 있음).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T13-19-18_claude_orch.log",
+    "costUsd": 0.6133774000000001,
+    "sec": 34
+  },
+  "supersededBy": "20261209131953_SELF"
 }

@@ -1,0 +1,58 @@
+{
+ "proposal": {
+  "id": "20261210001840_INC",
+  "title": "S17 T5 캐시 끊김 판정에 cache_read 감소, 캐시 만료 간격, 압축, 모델 바뀜 조건을 넣음",
+  "evidence": "orch-tokwatch.js:62 `if (resp > 3 && cc > o.tokCacheBreak) { breaks++; ... }`. 세션 분석: 3db17d4d #131 간격 18,998초 cache_read 356,159→17,202 / #267 간격 72초, 직전 압축 2줄, cache_read 361,020→17,242 / 155dda61 #6 간격 17초 cache_read 49,123→49,426 cc 59,945 / 1c6b43bb #5 간격 9초 cache_read 42,394→42,893 cc 50,267 / 13e4a064 #77 간격 23,782초",
+  "targets": [
+   "tools/VibeManager/orch-tokwatch.js",
+   "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "전: cc>5만이면 끊김 1건. 후: summarize 에서 직전 응답 시각, cache_read, 모델, 직전 응답 뒤 압축 표시(compact_boundary 또는 isCompactSummary)를 기억함. 끊김은 cc>tokCacheBreak 이고 cache_read < 직전 cache_read×0.5 이고 간격 < 캐시 수명(cache_creation.ephemeral_1h 면 3600초, 아니면 300초) 이고 압축 없음, 모델 같음일 때만 셈. 나머지는 cacheExpire, cacheCompact, cacheModel 건수로 info 에 남김. cache_read 가 줄지 않은 큰 새 입력은 세지 않음(T2 가 맡음). T5 경고 문구에 만료, 압축 건수를 따로 적음",
+  "verify": "node tools/VibeManager/test/t_tokwatch.js 에 표본 4개 추가: 간격 18,998초 만료 → 끊김 0, 압축 직후 → 끊김 0, cache_read 유지 + cc 6만 → 끊김 0, 간격 60초 + 압축 없음 + cache_read 356K→17K → 끊김 1. 지금 값은 같은 24시간 창 T5 끊김 12번(2.1M 토큰). 이 안만으로 바뀌는 기대값은 같은 세션 기록 기준 끊김 0번이고 S17|T5 경고와 escalate 연속 횟수가 0으로 돌아감. node tools/VibeManager/test/run_all.js 통과",
+  "sig": "sn tn 캐시 끊김 판정에 cache_read 감소 캐시 만료 간격 압축 모델 바뀜 조건을 넣음"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_tokwatch.js tools/VibeManager. 반영 전 05:17:50 FAIL 4건(만료, 압축, cache_read 유지, 모델 바뀜 모두 끊김 1, SOME FAIL). 반영 뒤 05:21:34 PASS 39, ALL PASS. 'T5: 간격 18,998초(캐시 만료) = 끊김 0, 만료 1 {b:0,e:1}', 'T5: 압축 직후(간격 72초) = 끊김 0, 압축 1', 'T5: cache_read 유지 + cc 6만 = 끊김 0 {b:0,k:1}', 'T5: 간격 60초 + 압축 없음 + cache_read 340K→17K = 끊김 1 {b:1}'"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "node -e T.scan(실제 저장소, 홈) 05:21:40: sessions 390, cacheBreaks 0, expire 5, compact 5, model 0, kept 1, S17|T5 경고 없음, 1,662ms. 반영 전 값은 warn_streak.json 'S17|T5' n 5, '세션 중간 캐시 끊김 11번(2.1M 토큰)'. 연속 횟수는 다음 S17 점검에서 escalate 가 경고 없는 키를 지워 0이 됨(t_tokwatch '경고가 한 번 빠지면 연속 횟수 처음부터' PASS). 실제 warn_streak.json 은 직접 고치지 않음"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-tokwatch.js"
+  ],
+  "verify_result": "2026-12-10 05:21:34 node --check orch-tokwatch.js, t_tokwatch.js SYNTAX_OK. t_tokwatch.js 반영 전 FAIL 4건(05:17:50) → 반영 뒤 PASS 39, ALL PASS. 실제 세션 기록 T5 끊김 11번(warn_streak 기록) → 0번(05:21:40, 세션 390개). python tools/Docs/doc_style.py tools/VibeManager/orch-tokwatch.js --quiet: '문장 17 | 위반 0'(반영 전 0). v3 run_all.js 는 지시대로 실행하지 않음, VMO 게이트 판정",
+  "note": "t_tokwatch.js 의 T5 표본 6개(요청 4개 + 모델 바뀜, 1시간 캐시)는 작업 시작 때 이미 들어 있었음(git diff 33줄 추가 상태). 그래서 t_tokwatch.js 는 고치지 않았고 orch-tokwatch.js 만 고침. t_tokwatch.js 는 run-rule.js 안의 대상이기도 하지만 이번에 편집하지 않았으므로 겹친 편집은 없음"
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7824, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 4.8초(다시 실패 1)",
+  "newBad": [
+   "S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL"
+  ]
+ },
+ "history": [
+  "07:35:15 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "07:35:15 VMO: 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+  "06:45:17 VMO 자동(게이트 통과 조건): 승인",
+  "06:47:44 VMO: 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7826, FAIL 6)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261211_self0645",
+  "06:47:55 VMO: 반영 시작",
+  "06:47:59 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T22:35:15.337Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "06:50:15 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_tokwatch.js 4.8초 · 다시 실패 1건",
+  "06:50:21 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7824, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 4.8초(다시 실패 1) · 대상 파일 2개 복원(orch-tokwatch.js AI 편집 6건만 되돌림(반영 전과 같음) / t_tokwatch.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_tokwatch.js.bak_prerestore_20261211_065021)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261210001840_INC",
+ "heldFollowups": [],
+ "followups": []
+}

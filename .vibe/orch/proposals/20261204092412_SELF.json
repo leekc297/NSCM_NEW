@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:24:12+09:00",
   "ms": 1796343852310,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch batch.js|batchstuckhours동안끝난항목이없으면묶음을마무리하는데진행중판단이",
   "title": "사용자 지시 R394 같은 문제: tools/VibeManager/orch-batch.js:452 batchStuckHours 동안 끝난 항목이 없으면 묶음을 마무리하는데, 진행 중 판단이 status 'applying' 만 봄. stepOf(334줄)가 진행",
   "evidence": "규칙 R394 \"BATCH JOB 요청은 안의 항목이 모두 끝난 때만 완료로 판정하고 실행 중, 대기 항목이 있으면 완료로 표시하지 않음\" (원래 지시 2026-12-03 17:45 \"현재의 P4 PROJECT내 343건 중 212건 완료되었고 나머지는 지금 실행중입니다. 그런데 왜 P4 가 완료되었다고 판단하는 거죠?\") · tools/VibeManager/orch-batch.js:452 const stuck = x.now - st.lastEndMs >= c.batchStuckHours * 3600000; const applying = list.some(p => p.status === 'applying' && st.order.includes(p.id));",
@@ -39,7 +39,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T15:05:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T15:05:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8983, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 15:03:00), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1505"
+    },
+    {
+      "at": "2026-12-14T15:05:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T15:11:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8991, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T15:11:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. node --check tools/VibeManager/orch-batch.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_orch_batch_stuck.js 새 시험: 반영 전 FAIL(approved, pending+autoTried, 실행 결과 대기 3건이 phase closed 로 마무리됨, 이어서 leftSteps 없음 예외) → 반영 뒤 ③ 8건 PASS, ALL PASS. 관련 시험 24개(targets 의 시험 21개와 t_orch_batch_closeidle, t_batch_close_release · 변경 13개 파일 · 대상 목록 밖 변경 11개: Doc/_doc_style/orch-batch.js.style.csv, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/02_uilog.jsonl, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/03_batchlog.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/04_args.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/05_measure.py, _artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_CE81TEAM_RC1.tsv",
+      "log": ".vibe\\logs\\2026-12-14T15-05-49_20261204092412SELF_claude_orch.log",
+      "sec": 149,
+      "costUsd": 1.0908106000000002,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_stuck.js",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/02_uilog.jsonl",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/03_batchlog.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/04_args.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/05_measure.py",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_CE81TEAM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_CE81TEAM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_PK81SITE_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_PK81SITE_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_PK81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_PK81_RC2.tsv"
+      ]
+    }
+  ],
   "plain": {
     "what": "BATCH JOB 요청은 안의 항목이 모두 끝난 때만 완료로 판정하고 실행 중, 대기 항목이 있으면 완료로 표시하지 않음 규칙을 tools/VibeManager/orch-batch.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -72,5 +116,47 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797228334525,
+  "autoFp": "f40382d53b",
+  "applyStartMs": 1797228349060,
+  "aiEndMs": 1797228498151,
+  "verifyJudge": {
+    "at": "2026-12-14T15:08:22+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8991, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261214_self1505",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797228675995,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch_stuck.js"
+    ],
+    "verify_result": "node --check tools/VibeManager/orch-batch.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_orch_batch_stuck.js 새 시험: 반영 전 FAIL(approved, pending+autoTried, 실행 결과 대기 3건이 phase closed 로 마무리됨, 이어서 leftSteps 없음 예외) → 반영 뒤 ③ 8건 PASS, ALL PASS. 관련 시험 24개(targets 의 시험 21개와 t_orch_batch_closeidle, t_batch_close_release, t_orch_batch_yield): 반영 뒤 종료 코드 0, FAIL 0건(2026-12-14 15:08:06), 반영 전 값은 t_orch_batch_stuck 외 미측정. doc_style.py orch-batch.js: 반영 전 위반 2 → 반영 뒤 위반 2. run_all.js 는 VMO 게이트 판정 항목이라 미실행",
+    "verify_items": [],
+    "note": "반영할 때 실행 항목 없음(v1 은 VMO 게이트가 판정). 개선안 식에서 2가지를 좁힘: 끝난 것으로 센 항목은 applying 이 아니면 제외, 사용자 중단(closeAsked) 뒤 pending 이고 runItem 이 있는 항목은 제외(runStageNext 가 closeAsked 에서 null 을 돌려줘 닫히지 않음). batch_history.jsonl 의 left 는 orch-roles.js, orch-usercheck.js 가 읽어 id 목록으로 두고 leftSteps 칸을 추가함. 웹뷰 파일 변경 없음",
+    "followups": []
+  },
+  "snap": "prop_20261204092412_SELF"
 }

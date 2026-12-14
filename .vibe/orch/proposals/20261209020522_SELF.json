@@ -3,7 +3,7 @@
   "at": "2026-12-09T02:05:22+09:00",
   "ms": 1796749522759,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gn api 계약 생성을 생성 흐름 batch job 단계에 연결",
   "title": "G5 API 계약 생성을 생성 흐름 BATCH JOB 단계에 연결",
   "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:290 G5 행 '(G6 와 같이)'. g5_api.js 는 단독 CLI 로만 실행되고 G4 뒤 자동 호출 경로 없음(이번 안 targets 밖)",
@@ -18,12 +18,122 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:17:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:17:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1417"
+    },
+    {
+      "at": "2026-12-13T14:17:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:19:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:19:19+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안의 '위치 미확인' 러너 = tools/Harness/generative/flow.js. STEPS 에 G5(g5_api.js)가 G4A 뒤, G6 앞에 있음. 개선안 20261208230528_SELF(applied)로 들어감. 개선안의 '확정 4'는 TO-BE 구성 확정(D26) 추가로 현재 확정 5(화면 설계). 확정 지점 출력에는 G5 상태와 ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-13T14:19:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 14:19:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213141920_SELF"
+    },
+    {
+      "at": "2026-12-13T14:19:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 14:18(KST) 실행. 코드 변경이 없어 반영 전 값과 반영 뒤 값이 같음: 러너 실행으로 api_contract.json 생성됨 → 같음. state.json G5 tail 'G5 게이트 통과 · build · 화면 2개 · API 5개 · SP 5개 · DDL 에 없는 칸 0건 · 표 없는 화면 0개 · API 없는 화면 0개 · DB 칸 없는 조회 조건 1건'. node tools/Harness/generative/flow.js --selftest = ALL PASS 11. 전체 시험(run_all.js · 변경 7개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/packs/domain/mes/pack.json, tools/packs/domain/scm/pack.json",
+      "log": ".vibe\\logs\\2026-12-13T14-17-39_20261209020522SELF_claude_orch.log",
+      "sec": 94,
+      "costUsd": 0.7488657999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/mes/modules.csv",
+        "tools/packs/domain/mes/processes.md",
+        "tools/packs/domainpack_v1.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230523_SELF_2",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797139032945,
+  "autoFp": "7439d8c392",
+  "applyStartMs": 1797139057676,
+  "aiEndMs": 1797139153283,
+  "verifyJudge": {
+    "at": "2026-12-13T14:19:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1417",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797139159264,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/Harness/generative/flow.js %TEMP%/g5flow_20261213 --test-confirm --until G4A 종료 코드 0, 이때 vibe/gen 에 api_contract.json 없음. 이어서 시험용 자동 확정 없이 flow.js 재실행: 'G5 API 계약: done 종료 코드 0 63ms', 'G6 화면 설계: done', '승인 대기: 확정 5 화면 설계 확정'(종료 코드 3 = 승인 대기). api_contract.json 생성, at 2026-12-13T05:18:24.718Z, gate true"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-13 14:18(KST) 실행. 코드 변경이 없어 반영 전 값과 반영 뒤 값이 같음: 러너 실행으로 api_contract.json 생성됨 → 같음. state.json G5 tail 'G5 게이트 통과 · build · 화면 2개 · API 5개 · SP 5개 · DDL 에 없는 칸 0건 · 표 없는 화면 0개 · API 없는 화면 0개 · DB 칸 없는 조회 조건 1건'. node tools/Harness/generative/flow.js --selftest = ALL PASS 11. 전체 시험(run_all.js)과 t_gen_flow.js 는 미실행",
+    "note": "개선안의 '위치 미확인' 러너 = tools/Harness/generative/flow.js. STEPS 에 G5(g5_api.js)가 G4A 뒤, G6 앞에 있음. 개선안 20261208230528_SELF(applied)로 들어감. 개선안의 '확정 4'는 TO-BE 구성 확정(D26) 추가로 현재 확정 5(화면 설계). 확정 지점 출력에는 G5 상태와 종료 코드만 나오고 상세 건수는 state.json steps.G5.tail 에 있음. g5_api.js 출력 문구는 아직 '확정 4'로 적혀 있음(대상 밖이라 고치지 않음). 표본 폴더 %TEMP%/g5flow_20261213 남아 있음",
+    "followups": [
+      {
+        "title": "g5_api.js 확정 대기 문구의 지점 번호를 확정 5 로 맞춤",
+        "evidence": "2026-12-13 MES S 표본 state.json steps.G5.tail '확정 대기: 3.9.6 G5 (G6 와 같이 확정 4)'. flow.js APPROVALS 는 화면 설계 확정 = no 5, no 4 = DB 설계 확정",
+        "targets": [
+          "tools/Harness/generative/g5_api.js"
+        ],
+        "before_after": "'G6 와 같이 확정 4' → 'G6 와 같이 확정 5'",
+        "verify": "MES S 표본을 flow.js --test-confirm --until G5 로 실행한 뒤 state.json steps.G5.tail 확인. 지금 '확정 4', 기대값 '확정 5'",
+        "rollback": "g5_api.js 문구를 '확정 4'로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209020522_SELF",
+  "earlyClosed": "2026-12-13T14:19:19+09:00"
 }

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSP 화면 사용현황</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--line:rgba(11,11,11,.1);--s1:#257de0;--wash:#f1f6fd;--good:#006c10;--bad:#b3261e;
+--h1:#cce3fd;--h2:#9dc8f7;--h3:#519ced;--h4:#2370cd;--h5:#0f4a96}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--line:rgba(255,255,255,.1);--s1:#338ced;--wash:#1d2836;--good:#53c556;--bad:#eb6263;
+--h1:#0e3d7e;--h2:#1757ac;--h3:#2370cd;--h4:#519ced;--h5:#9dc8f7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:20px 24px 40px}
+h1{font-size:20px;margin:0}
+h2{font-size:14px;margin:0 0 2px}
+.sub{color:var(--ink2);font-size:12px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink2)}
+select,input,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:5px 8px;height:32px}
+select{max-width:270px}
+button{cursor:pointer}
+button:hover{background:var(--wash)}
+button[aria-pressed=true],button[aria-selected=true]{border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1);font-weight:600}
+:focus-visible{outline:2px solid var(--s1);outline-offset:1px}
+.btns{display:flex;gap:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
+.tile b{display:block;font-size:26px;font-weight:600;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}main{padding:14px}}
+.chart{margin-top:10px}
+svg{display:block;width:100%}
+svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.col{fill:var(--s1)}.hit{fill:transparent}.hit:hover+.col,.hit:focus+.col{opacity:.75}.hit:focus{outline:none}
+.row{display:grid;grid-template-columns:minmax(120px,270px) 1fr;gap:10px;align-items:center;width:100%;height:24px;padding:0 4px;border:0;border-radius:4px;background:none;text-align:left}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.row .tr{display:flex;align-items:center;gap:6px;border-left:1px solid var(--axis);height:24px;padding-right:56px}
+.row i{display:block;height:14px;background:var(--s1);border-radius:0 4px 4px 0;flex:none}
+.row .v{font-size:12px;font-variant-numeric:tabular-nums;margin-right:-56px}
+.row.on .nm{font-weight:700}
+.scroll{overflow:auto}
+.heat{border-collapse:separate;border-spacing:2px;font-size:12px}
+.heat th{font-weight:400;color:var(--ink2);white-space:nowrap;padding:0 4px;text-align:left}
+.heat thead th{text-align:center;font-size:11px}
+.heat td{width:46px;min-width:46px;height:22px;border-radius:3px;background:var(--page)}
+.heat td:hover,.heat td:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink2);margin-top:8px}
+.lg i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tbl{max-height:460px}
+.tbl table{border-collapse:collapse;width:100%;font-size:12px}
+.tbl th,.tbl td{padding:5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap;text-align:left}
+.tbl th{position:sticky;top:0;background:var(--surface);color:var(--ink2);font-weight:600;padding:0}
+.tbl th button{border:0;background:none;color:inherit;font-weight:inherit;width:100%;text-align:inherit}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink2);padding:24px 0;text-align:center}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;max-width:320px}
+#tip b{font-size:14px}#tip div{color:var(--ink2)}
+.ok{color:var(--good)}.ng{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>SSP 화면 사용현황</h1><span class="sub" id="src"></span></header>
+<section class="filters" aria-label="조회 조건">
+ <label>저장 결과<select id="fSet"></select></label>
+ <label>시작일<input type="date" id="fFrom"></label>
+ <label>종료일<input type="date" id="fTo"></label>
+ <div class="btns" id="presets"></div>
+ <label>횟수 기준<select id="fMs"></select></label>
+ <label>화면<select id="fScr"></select></label>
+ <label>부서코드<select id="fDept"></select></label>
+ <label>사용자<select id="fUser"></select></label>
+ <button id="reset">조건 지우기</button>
+ <button id="pick">저장 폴더 읽기</button><input type="file" id="dir" webkitdirectory multiple hidden>
+</section>
+<section class="tiles" id="tiles"></section>
+<section class="grid">
+ <div class="card"><h2 id="t1"></h2><div class="sub" id="t1s"></div><div class="chart" id="c1"></div></div>
+ <div class="card"><h2 id="t2"></h2><div class="sub" id="t2s"></div><div class="chart" id="c2"></div></div>
+ <div class="card"><h2>화면별 사용자 수</h2><div class="sub">누르면 그 화면만 조회</div><div class="chart" id="c3"></div></div>
+ <div class="card"><h2 id="t4"></h2><div class="sub">누르면 그 화면만 조회</div><div class="chart" id="c4"></div></div>
+</section>
+<section class="card" style="margin-bottom:12px"><h2 id="t5"></h2><div class="sub" id="t5s"></div><div class="chart scroll" id="c5"></div></section>
+<section class="card"><div class="tabs" id="tabs" role="tablist"></div><div class="sub" id="tinfo"></div><div class="tbl scroll" id="tbl"></div></section>
+<p class="sub" id="chk"></p>
+<p class="sub">조회, 저장은 서버 호출 수. 조회를 한 번 눌러 시트 2개를 읽으면 2건. 기타에는 화면이 자동으로 부르는 호출이 들어감. 시각은 로그가 저장된 DB 시각.</p>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="sets">[/*__SETS__*/]</script>
+<script>
+'use strict';
+const COLS=/*__COLS__*/{};
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('ko-KR');
+const MS={OPEN_CNT:'화면 열기',SEARCH_CNT:'조회',SAVE_CNT:'저장',UPLOAD_CNT:'엑셀 업로드',ETC_CNT:'기타',TOTAL_CNT:'전체 호출'};
+const CNTS=Object.keys(MS);
+const KO={SCREEN_ID:'화면ID',SCREEN_NAME:'화면명',USER_ID:'사용자ID',USER_NM:'이름',DEPT_ID:'부서코드',USER_CNT:'사용자 수',SCREEN_CNT:'사용 화면 수',USE_DAYS:'사용 일수',FIRST_TIME:'처음 사용',LAST_TIME:'마지막 사용',...MS};
+const st={set:0,from:'',to:'',ms:'OPEN_CNT',scr:'',dept:'',user:'',tab:'U1',sort:null};
+let SETS=[],D=null;
+function el(tag,at,...kids){const e=document.createElement(tag);for(const k in at||{}){if(k==='class')e.className=at[k];else if(k.startsWith('on'))e[k]=at[k];else e.setAttribute(k,at[k]);}for(const c of kids)if(c!=null)e.append(c);return e;}
+function sv(tag,at){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);return e;}
+const iso=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6), raw=d=>d.replace(/-/g,'');
+function days(a,b){const r=[];for(let t=Date.parse(iso(a));t<=Date.parse(iso(b));t+=864e5)r.push(new Date(t).toISOString().slice(0,10).replace(/-/g,''));return r;}
+const shift=(d,n)=>new Date(Date.parse(iso(d))+n*864e5).toISOString().slice(0,10).replace(/-/g,'');
+
+function load(s){
+  const o={};
+  for(const t in COLS)o[t]=s[t].map(r=>{const x={};COLS[t].forEach((c,i)=>x[c]=/_CNT$|_DAYS$/.test(c)?+r[i]:r[i]);return x;});
+  o.meta=o.U0[0]; o.scr=new Map(); o.usr=new Map();
+  for(const r of o.U1)o.scr.set(r.SCREEN_ID,r.SCREEN_NAME);
+  for(const r of o.U2)if(!o.scr.has(r.SCREEN_ID))o.scr.set(r.SCREEN_ID,r.SCREEN_NAME);
+  for(const r of o.U3)o.usr.set(r.USER_ID,{nm:r.USER_NM,dept:r.DEPT_ID});
+  return o;
+}
+function agg(rows,key){
+  const m=new Map();
+  for(const r of rows){const k=key(r);let a=m.get(k);
+    if(!a){a={k,r,us:new Set(),sc:new Set(),dy:new Set(),FIRST_TIME:r.FIRST_TIME,LAST_TIME:r.LAST_TIME};for(const c of CNTS)a[c]=0;m.set(k,a);}
+    for(const c of CNTS)a[c]+=r[c];
+    a.us.add(r.USER_ID);a.sc.add(r.SCREEN_ID);a.dy.add(r.USE_DATE);
+    if(r.FIRST_TIME<a.FIRST_TIME)a.FIRST_TIME=r.FIRST_TIME;if(r.LAST_TIME>a.LAST_TIME)a.LAST_TIME=r.LAST_TIME;}
+  return m;
+}
+const tail=a=>({...Object.fromEntries(CNTS.map(c=>[c,a?a[c]:0])),USE_DAYS:a?a.dy.size:0,FIRST_TIME:a?a.FIRST_TIME:'',LAST_TIME:a?a.LAST_TIME:''});
+const uinfo=id=>{const u=D.usr.get(id)||{nm:'',dept:''};return {USER_ID:id,USER_NM:u.nm,DEPT_ID:u.dept};};
+const sinfo=id=>({SCREEN_ID:id,SCREEN_NAME:D.scr.get(id)||''});
+function table(t,rows,scr){
+  const by=(a,b)=>b.TOTAL_CNT-a.TOTAL_CNT;
+  if(t==='U1'){const m=agg(rows,r=>r.SCREEN_ID);return [...D.scr.keys()].filter(s=>!scr||s===scr).map(s=>({...sinfo(s),USER_CNT:m.has(s)?m.get(s).us.size:0,...tail(m.get(s))})).sort((a,b)=>b.USER_CNT-a.USER_CNT||by(a,b));}
+  if(t==='U3')return [...agg(rows,r=>r.USER_ID).values()].map(a=>({...uinfo(a.k),SCREEN_CNT:a.sc.size,...tail(a)})).sort(by);
+  const p=[...agg(rows,r=>r.SCREEN_ID+'\t'+r.USER_ID).values()];
+  return t==='U2'?p.map(a=>({...sinfo(a.r.SCREEN_ID),...uinfo(a.r.USER_ID),...tail(a)})).sort((a,b)=>a.SCREEN_ID.localeCompare(b.SCREEN_ID)||by(a,b))
+                 :p.map(a=>({...uinfo(a.r.USER_ID),...sinfo(a.r.SCREEN_ID),...tail(a)})).sort((a,b)=>a.USER_ID.localeCompare(b.USER_ID)||by(a,b));
+}
+/* 시간별 자료로 다시 계산한 표와 저장된 U1 ~ U4 를 칸 단위로 대조 */
+function verify(){
+  const res=[];let bad=0;
+  for(const t of ['U1','U2','U3','U4']){
+    const id=t==='U1'?r=>r.SCREEN_ID:t==='U3'?r=>r.USER_ID:r=>r.SCREEN_ID+'\t'+r.USER_ID;
+    const calc=new Map(table(t,D.U5,'').map(r=>[id(r),r])); let n=0;
+    for(const r of D[t]){const c=calc.get(id(r));if(!c||COLS[t].some(k=>k!=='PERIOD'&&c[k]!==r[k]))n++;}
+    if(t!=='U1'&&calc.size!==D[t].length)n+=Math.abs(calc.size-D[t].length);
+    bad+=n;res.push(`${t} ${D[t].length}행${n?' 중 차이 '+n+'행':''}`);
+  }
+  const c=$('chk');c.textContent='';c.append(el('b',{class:bad?'ng':'ok'},bad?'✕ 저장 결과 대조 차이 있음':'✓ 저장 결과 대조 일치'),' '+res.join(', '));
+  c.dataset.bad=bad;
+}
+function tip(e,v,lines){const t=$('tip');t.textContent='';t.append(el('b',{},v));for(const l of lines)t.append(el('div',{},l));t.style.display='block';
+  const b=e.type==='focus'?e.target.getBoundingClientRect():null,x=b?b.right:e.clientX,y=b?b.top:e.clientY;
+  t.style.left=Math.max(4,Math.min(x+12,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(4,Math.min(y+12,innerHeight-t.offsetHeight-8))+'px';}
+const untip=()=>{$('tip').style.display='none';};
+function hov(e,v,lines){e.addEventListener('pointermove',x=>tip(x,v,lines));e.addEventListener('focus',x=>tip(x,v,lines));e.addEventListener('pointerleave',untip);e.addEventListener('blur',untip);}
+function nice(m){if(m<=4)return {max:Math.max(m,1),n:Math.max(m,1)};const p=10**Math.floor(Math.log10(m/4));const s=[1,2,5,10].map(x=>x*p).find(x=>x*4>=m)||10*p;return {max:s*Math.ceil(m/s),n:Math.ceil(m/s)};}
+function columns(box,pts,unit){
+  box.textContent='';
+  if(!pts.some(p=>p.v)){box.append(el('div',{class:'empty'},'조건에 맞는 사용 기록 없음'));return;}
+  const W=Math.max(box.clientWidth,280),H=210,L=46,B=22,T=16,pw=W-L-4,ph=H-B-T,mx=Math.max(...pts.map(p=>p.v)),nc=nice(mx);
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'group'}),y=v=>T+ph-v/nc.max*ph,bw=pw/pts.length,w=Math.min(24,Math.max(1,bw-2));
+  for(let i=0;i<=nc.n;i++){const v=nc.max*i/nc.n;s.append(sv('line',{x1:L,x2:W-4,y1:y(v),y2:y(v),stroke:i?'var(--grid)':'var(--axis)'}));const t=sv('text',{x:L-6,y:y(v)+4,'text-anchor':'end'});t.textContent=fmt(v);s.append(t);}
+  const step=Math.ceil(pts.length/Math.max(1,Math.floor(pw/48)));let topDone=false;
+  pts.forEach((p,i)=>{const cx=L+bw*(i+.5),h=sv('rect',{x:L+bw*i,y:T,width:bw,height:ph,class:'hit',tabindex:0,role:'img','aria-label':`${p.full} ${fmt(p.v)}${unit}`});hov(h,fmt(p.v)+unit,[p.full]);s.append(h);
+    if(p.v){const t=y(p.v),r=Math.min(4,w/2,T+ph-t),x=cx-w/2,b=T+ph;s.append(sv('path',{class:'col','pointer-events':'none',d:`M${x},${b}V${t+r}Q${x},${t} ${x+r},${t}H${x+w-r}Q${x+w},${t} ${x+w},${t+r}V${b}Z`}));}
+    if(p.v===mx&&!topDone){topDone=true;const t=sv('text',{x:cx,y:y(p.v)-4,'text-anchor':'middle'});t.textContent=fmt(p.v);s.append(t);}
+    if(i%step===0){const t=sv('text',{x:cx,y:H-6,'text-anchor':'middle'});t.textContent=p.lab;s.append(t);}});
+  box.append(s);
+}
+function hbars(box,items,unit,on){
+  box.textContent='';const mx=Math.max(1,...items.map(i=>i.v));
+  for(const i of items){const b=el('i',{});b.style.width=(i.v/mx*100)+'%';
+    const r=el('button',{class:'row'+(i.on?' on':''),'aria-pressed':!!i.on,onclick:()=>on(i.id)},el('span',{class:'nm'},i.nm),el('span',{class:'tr'},i.v?b:null,el('span',{class:'v'},fmt(i.v))));
+    r.style.boxShadow='none';hov(r,fmt(i.v)+unit,[i.nm,...i.more]);box.append(r);}
+}
+function heat(box,rows){
+  box.textContent='';const us=[...agg(rows,r=>r.USER_ID).values()].filter(a=>a[st.ms]).sort((a,b)=>b[st.ms]-a[st.ms]),top=us.slice(0,20);
+  $('t5').textContent=`사용자별 화면 사용 (${MS[st.ms]})`;$('t5s').textContent=`${MS[st.ms]} 많은 순 ${top.length}명 표시, 대상 ${us.length}명. 전체는 아래 표에 있음. 이름을 누르면 그 사용자만 조회`;
+  if(!top.length){box.append(el('div',{class:'empty'},'조건에 맞는 사용 기록 없음'));return;}
+  const m=agg(rows,r=>r.USER_ID+'\t'+r.SCREEN_ID),scr=[...D.scr.keys()].filter(s=>!st.scr||s===st.scr).sort();
+  const vals=[];for(const u of top)for(const s of scr){const a=m.get(u.k+'\t'+s);if(a&&a[st.ms])vals.push(a[st.ms]);}
+  const mx=Math.max(...vals),cut=[...new Set([1,2,3,4,5].map(i=>i===5?mx:Math.max(1,Math.round(mx**(i/5)))))];
+  const bin=v=>cut.findIndex(c=>v<=c),col=i=>`var(--h${cut.length===1?5:1+Math.round(i*4/(cut.length-1))})`;
+  const tb=el('tbody',{});
+  for(const u of top){const inf=uinfo(u.k),nm=`${inf.USER_NM||u.k} (${u.k})`,h=el('button',{onclick:()=>{st.user=st.user===u.k?'':u.k;draw();}},nm);h.style.cssText='border:0;background:none;height:22px;padding:0 2px;font-size:12px';
+    const tr=el('tr',{},el('th',{scope:'row'},h));
+    for(const s of scr){const a=m.get(u.k+'\t'+s),v=a?a[st.ms]:0,td=el('td',{tabindex:v?0:-1,'aria-label':`${nm} ${s} ${v}건`});if(v)td.style.background=col(bin(v));
+      hov(td,fmt(v)+'건',[nm,s+' '+D.scr.get(s)]);tr.append(td);}
+    tb.append(tr);}
+  box.append(el('table',{class:'heat'},el('thead',{},el('tr',{},el('th',{},''),...scr.map(s=>el('th',{title:D.scr.get(s)},s)))),tb));
+  const lg=el('div',{class:'lg'});cut.forEach((c,i)=>{const k=el('i',{});k.style.background=col(i);const lo=i?cut[i-1]+1:1;lg.append(el('span',{},k,(lo===c?fmt(c):fmt(lo)+' ~ '+fmt(c))+'건'));});
+  box.append(lg);
+}
+const TABS={U1:'화면별 요약',U2:'화면별 사용자',U3:'사용자별 요약',U4:'사용자별 화면'};
+function drawTable(rows){
+  const tabs=$('tabs');tabs.textContent='';for(const t in TABS)tabs.append(el('button',{role:'tab','aria-selected':st.tab===t,onclick:()=>{st.tab=t;st.sort=null;draw();}},TABS[t]));
+  let r=table(st.tab,rows,st.scr);const cols=COLS[st.tab].filter(c=>c!=='PERIOD');
+  if(st.sort){const [c,d]=st.sort;r=[...r].sort((a,b)=>(typeof a[c]==='number'?a[c]-b[c]:String(a[c]).localeCompare(String(b[c]),'ko'))*d);}
+  const LIM=1000;$('tinfo').textContent=`${fmt(r.length)}행${r.length>LIM?` 중 ${fmt(LIM)}행 표시. 전체는 history 폴더 SSP_USAGE_${st.tab}.csv 에 있음`:''}. 제목을 누르면 정렬`;
+  const num=c=>/_CNT$|_DAYS$/.test(c);
+  const hd=el('tr',{},...cols.map(c=>el('th',{class:num(c)?'n':'','aria-sort':st.sort&&st.sort[0]===c?(st.sort[1]>0?'ascending':'descending'):'none'},el('button',{onclick:()=>{st.sort=[c,st.sort&&st.sort[0]===c?-st.sort[1]:num(c)?-1:1];draw();}},KO[c]+(st.sort&&st.sort[0]===c?(st.sort[1]>0?' ▲':' ▼'):'')))));
+  $('tbl').textContent='';$('tbl').append(el('table',{},el('thead',{},hd),el('tbody',{},...r.slice(0,LIM).map(x=>el('tr',{},...cols.map(c=>el('td',{class:num(c)?'n':''},num(c)?fmt(x[c]):x[c])))))));
+  if(!r.length)$('tbl').append(el('div',{class:'empty'},'조건에 맞는 사용 기록 없음'));
+}
+function opts(s,list,v){s.textContent='';for(const [a,b] of list)s.append(el('option',{value:a},b));s.value=v;}
+const today=()=>{const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');};
+function draw(){
+  if(!D)return;
+  const m=D.meta,F=D.U5.filter(r=>r.USE_DATE>=st.from&&r.USE_DATE<=st.to&&(!st.scr||r.SCREEN_ID===st.scr)&&(!st.user||r.USER_ID===st.user)&&(!st.dept||(D.usr.get(r.USER_ID)||{}).dept===st.dept));
+  $('src').textContent=`DB ${m.DB_NAME}, 저장 기간 ${iso(m.D_FROM)} ~ ${iso(m.D_TO)}, 저장 시각 ${m.SAVED_AT}`+(m.D_TO<today()?`. 오늘(${iso(today())}) 자료 없음. 결과 저장 SQL 을 종료일 TODAY 로 다시 실행하거나 '저장 결과' 목록에서 다른 자료 선택`:'');
+  $('fFrom').value=iso(st.from);$('fTo').value=iso(st.to);$('fMs').value=st.ms;$('fScr').value=st.scr;$('fDept').value=st.dept;$('fUser').value=st.user;
+  for(const b of $('presets').children)b.setAttribute('aria-pressed',b.dataset.f===st.from&&b.dataset.t===st.to);
+  const all=agg(F,()=>1).get(1),tl=$('tiles');tl.textContent='';
+  for(const [n,v] of [['사용자',fmt(all?all.us.size:0)+'명'],['사용 화면',`${all?all.sc.size:0} / ${D.scr.size}개`],['화면 열기',fmt(all?all.OPEN_CNT:0)+'건'],['조회',fmt(all?all.SEARCH_CNT:0)+'건'],['저장',fmt(all?all.SAVE_CNT:0)+'건'],['엑셀 업로드',fmt(all?all.UPLOAD_CNT:0)+'건']])tl.append(el('div',{class:'card tile'},el('span',{class:'sub'},n),el('b',{},v)));
+  const one=st.from===st.to,g=agg(F,r=>one?r.USE_HOUR:r.USE_DATE),keys=one?[...Array(24).keys()].map(h=>String(h).padStart(2,'0')):days(st.from,st.to);
+  const pts=f=>keys.map(k=>({v:g.has(k)?f(g.get(k)):0,lab:one?k+'시':+k.slice(4,6)+'/'+ +k.slice(6),full:one?`${iso(st.from)} ${k}시`:iso(k)}));
+  const un=one?'시간별':'일자별';$('t1').textContent=`${un} ${MS[st.ms]} 건수`;$('t2').textContent=`${un} 사용자 수`;$('t1s').textContent=$('t2s').textContent=one?iso(st.from):`${iso(st.from)} ~ ${iso(st.to)}`;
+  columns($('c1'),pts(a=>a[st.ms]),'건');columns($('c2'),pts(a=>a.us.size),'명');
+  const u1=table('U1',F,st.scr),pick=id=>{st.scr=st.scr===id?'':id;draw();};
+  const it=(c)=>[...u1].sort((a,b)=>b[c]-a[c]||a.SCREEN_ID.localeCompare(b.SCREEN_ID)).map(r=>({id:r.SCREEN_ID,nm:r.SCREEN_ID+' '+r.SCREEN_NAME,v:r[c],on:st.scr===r.SCREEN_ID,more:['사용자 '+r.USER_CNT+'명',`화면 열기 ${fmt(r.OPEN_CNT)}, 조회 ${fmt(r.SEARCH_CNT)}, 저장 ${fmt(r.SAVE_CNT)}`]}));
+  hbars($('c3'),it('USER_CNT'),'명',pick);$('t4').textContent=`화면별 ${MS[st.ms]} 건수`;hbars($('c4'),it(st.ms),'건',pick);
+  heat($('c5'),F);drawTable(F);untip();
+}
+function openSet(i){
+  st.set=i;D=SETS[i];const m=D.meta;Object.assign(st,{from:m.D_FROM,to:m.D_TO,scr:'',dept:'',user:'',sort:null});
+  opts($('fSet'),SETS.map((s,j)=>[j,`${s.meta.DB_NAME} ${s.meta.D_FROM} ~ ${s.meta.D_TO} (저장 ${s.meta.SAVED_AT.slice(5,16)})`]),i);
+  opts($('fMs'),CNTS.map(c=>[c,MS[c]]),st.ms);
+  opts($('fScr'),[['','전체'],...[...D.scr].sort((a,b)=>a[0].localeCompare(b[0])).map(([a,b])=>[a,a+' '+b])],'');
+  opts($('fDept'),[['','전체'],...[...new Set([...D.usr.values()].map(u=>u.dept).filter(Boolean))].sort().map(d=>[d,d])],'');
+  opts($('fUser'),[['','전체'],...[...D.usr].sort((a,b)=>a[1].nm.localeCompare(b[1].nm,'ko')).map(([a,u])=>[a,`${u.nm||a} (${a})`])],'');
+  for(const f of ['fFrom','fTo']){$(f).min=iso(m.D_FROM);$(f).max=iso(m.D_TO);}
+  const p=$('presets');p.textContent='';const mk=(n,f)=>{p.append(el('button',{'data-f':f,'data-t':m.D_TO,onclick:()=>{st.from=f;st.to=m.D_TO;draw();}},n));};
+  mk('전체',m.D_FROM);if(m.D_FROM!==m.D_TO){mk('마지막 날',m.D_TO);if(days(m.D_FROM,m.D_TO).length>7)mk('마지막 7일',shift(m.D_TO,-6));}
+  verify();draw();
+}
+function parseCsv(t){const out=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++;}else q=false;}else v+=c;}else if(c==='"')q=true;else if(c===','){r.push(v);v='';}else if(c==='\n'){r.push(v);out.push(r);r=[];v='';}else if(c!=='\r')v+=c;}if(v||r.length){r.push(v);out.push(r);}return out;}
+async function readDir(files){
+  const g=new Map();for(const f of files){const m=/^SSP_USAGE_(U\d)\.csv$/.exec(f.name);if(!m)continue;const d=f.webkitRelativePath.replace(/[^/]*$/,'');if(!g.has(d))g.set(d,{});
+    const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b);}catch(e){t=new TextDecoder('euc-kr').decode(b);}
+    g.get(d)[m[1]]=parseCsv(t).filter(r=>r[0]===m[1]).map(r=>r.slice(1));}
+  const ok=[...g.values()].filter(s=>Object.keys(COLS).every(t=>s[t])&&s.U0.length===1).map(load);
+  if(!ok.length){alert('SSP_USAGE_U0 ~ U5.csv 6개가 있는 폴더가 없습니다.');return;}
+  const seen=new Set();SETS=ok.sort((a,b)=>b.meta.SAVED_AT.localeCompare(a.meta.SAVED_AT)).filter(s=>{const k=JSON.stringify(s.meta);return !seen.has(k)&&seen.add(k);});openSet(0);
+}
+$('fSet').onchange=e=>openSet(+e.target.value);
+const clamp=v=>v<D.meta.D_FROM?D.meta.D_FROM:v>D.meta.D_TO?D.meta.D_TO:v;
+$('fFrom').onchange=e=>{const v=raw(e.target.value);if(v){st.from=clamp(v);if(st.to<st.from)st.to=st.from;}draw();};
+$('fTo').onchange=e=>{const v=raw(e.target.value);if(v){st.to=clamp(v);if(st.from>st.to)st.from=st.to;}draw();};
+$('fMs').onchange=e=>{st.ms=e.target.value;draw();};$('fScr').onchange=e=>{st.scr=e.target.value;draw();};$('fDept').onchange=e=>{st.dept=e.target.value;draw();};$('fUser').onchange=e=>{st.user=e.target.value;draw();};
+$('reset').onclick=()=>{Object.assign(st,{from:D.meta.D_FROM,to:D.meta.D_TO,scr:'',dept:'',user:'',sort:null});draw();};
+$('pick').onclick=()=>$('dir').click();$('dir').onchange=e=>{readDir([...e.target.files]);e.target.value='';};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,150);});
+SETS=JSON.parse($('sets').textContent).map(load);
+if(SETS.length)openSet(0);else $('src').textContent="저장 결과 없음. 결과 저장 SQL 을 실행한 뒤 '저장 폴더 읽기' 를 눌러 data 폴더 선택";
+</script>
+</body>
+</html>

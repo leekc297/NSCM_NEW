@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:04:26+09:00",
   "ms": 1796324666050,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "검증 도구 자가 시험 추가를 맡는 작업 영역 selftest 신설 탐지기 진단 지시 영역 행 발굴 dn 는 이 영역으로 넘김",
   "title": "검증 도구 자가 시험 추가를 맡는 작업 영역 SELFTEST 신설(탐지기, 진단 지시, 영역 행), 발굴 D4 는 이 영역으로 넘김",
   "evidence": "입력 D4|selftest count 64(scanAt 2026-12-04 03:54:34). 12-04 측정: tools/Harness/verify 의 main 있는 도구 190개 중 --selftest 없음 69개. 64개 중 54개는 12-03 11시 파일 시각만 바뀌고 HEAD(403a1d74e, 12-03 09:52) 와 내용 같음. 3일 안 백업 커밋 3개 기준 내용 변경 63개, HEAD 뒤 내용 변경과 새 파일 10개(align_check, asis_live, asis_live_ingest, checker_regress, judge, make_test_report, snap_expect, test_decide_reapply, timing_report, verify_if_stale). 11-27 진단 기록 work_DISCOVER_diag.json:23 'S16|A|DISCOVER|D4|selftest' rows 24 → 지금 64. DISCOVER 진단은 원인 1개에 개선안 1건이라 묶음 1개(64 파일)가 줄지 않음. VERIFY 영역 toolhealth_scan.py T1~T6 은 자가 시험 '실패'(T4)만 보고 '없음'은 보지 않음(toolhealth_scan.py:9-15).",
@@ -24,7 +24,177 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T15:50:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T15:53:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1550"
+    },
+    {
+      "at": "2026-12-09T15:53:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T15:59:58+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 8개(tools/Harness/verify/selftest_scan.py, tools/Harness/rules/selftest_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T16:02:35+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_orch_timeout_burst.js, t_orch_watch_fecpu.js, t_spec_ctx.js 7초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-09T16:02:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 7개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T16:02:35+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S2 t_orch_timeout_burst.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 새 실행(다른 로그) = 새 알림 1건 1 / SOME FAIL / S2 t_orch_watch_fecpu.js 실패: exit 1 · PASS 19 · FAIL 6 · FAIL 24시간 뒤 반복 = 새 알림 1 / FAIL 사이에 종료 0 = 처음부터 1 / FAIL 측정 실패(60초 초과) = 처음부터 1 / FAIL 종료 2 두 번 = 기록 2건과 · AI 편집만 되돌림(대상 파일 7개) · 3건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T15-53-53_20261204040426SELF_claude_orch.log",
+      "sec": 361,
+      "costUsd": 2.3490082,
+      "files": [
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_chain_resume.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/12_build_cloud_pkg.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/13_sqlplus_test.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/_runner.sql",
+        "tools/Harness/prompts/vmo_work_selftest.md",
+        "tools/Harness/rules/selftest_scan_ignore.csv",
+        "tools/Harness/verify/selftest_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:33:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T16:36:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 268/271개 파일 통과(PASS 6963, FAIL 3)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261209_self1633"
+    },
+    {
+      "at": "2026-12-09T16:36:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T16:36:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T07:02:35.774Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 7개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T16:36:40+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 8개(tools/Harness/verify/selftest_scan.py, tools/Harness/rules/selftest_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T16:42:18+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_orch_timeout_burst.js, t_orch_watch_fecpu.js, t_spec_ctx.js 6.5초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-09T16:42:18+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 7개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T16:42:18+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S2 t_orch_timeout_burst.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 새 실행(다른 로그) = 새 알림 1건 1 / SOME FAIL / S2 t_orch_watch_fecpu.js 실패: exit 1 · PASS 19 · FAIL 6 · FAIL 24시간 뒤 반복 = 새 알림 1 / FAIL 사이에 종료 0 = 처음부터 1 / FAIL 측정 실패(60초 초과) = 처음부터 1 / FAIL 종료 2 두 번 = 기록 2건과 · AI 편집만 되돌림(대상 파일 7개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T15-53-53_20261204040426SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/improve_discover.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/28_apply2.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/PKG_SSP0015.BODY.TOBE2.sql",
+        "tools/Harness/prompts/vmo_work_selftest.md",
+        "tools/Harness/rules/selftest_scan_ignore.csv",
+        "tools/Harness/verify/selftest_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:51:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T16:54:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1651"
+    },
+    {
+      "at": "2026-12-09T16:54:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T16:54:47+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T07:42:18.237Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 7개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T16:57:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T16:57:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v5 python tools/Harness/verify/engine_selfcheck.py PASS. (engine_selfcheck.py 전체 실행은 이번 요청 지시('전체 시험(run_all.js, engin)"
+    },
+    {
+      "at": "2026-12-09T16:57:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-09 15:55~15:59. selftest_scan.py --selftest: 없음 → ALL PASS(PASS 8). selftest_scan.py 실행: 미측정 → 묶음 65(1단계 0, 2단계 14, 3단계 51), 12-04 커밋 재현 69, 403a1d74e 뒤 10. improve_discover.py: D4 1묶음(3파일) → 0. improve_discover.py --selftest: PASS 49 ALL PASS → PASS 50 ALL PASS. session_work_scan.py, toolhe · 변경 7개 파일",
+      "log": ".vibe\\logs\\2026-12-09T15-53-53_20261204040426SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/prompts/vmo_work_selftest.md",
+        "tools/Harness/rules/selftest_scan_ignore.csv",
+        "tools/Harness/verify/selftest_scan.py"
+      ]
+    }
+  ],
   "newFiles": [
     "tools/Harness/verify/selftest_scan.py",
     "tools/Harness/prompts/vmo_work_selftest.md",
@@ -34,12 +204,84 @@
   "check": "S16",
   "selfKey": "D4|selftest",
   "kind": "fix",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796802697230,
+  "autoFp": "4907d169c5",
+  "applyStartMs": 1796802884752,
+  "aiEndMs": 1796802888697,
+  "verifyJudge": {
+    "at": "2026-12-09T16:54:53+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "waveMax": 3,
+  "noWave": true,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 전체 실행은 이번 요청 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다, 묶음 마지막 VMO 게이트가 1회 실행')로 미실행. 대신 확인한 것: py_compile 대상 2파일 통과. selftest_scan.py 가 engine_selfcheck SELFTEST_PY ",
+      "status": "open",
+      "at": "2026-12-09T16:54:53+09:00"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261209_self1651",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796803060083,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest (12-09 15:56:59) PASS 8건, ALL PASS. 반영 전 파일 없음. 자가 시험 표본 결함 2개(CRLF 표본, 쓰기 모드로 먼저 열어 비움)를 고친 뒤 결과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --out %TEMP%/st_apply/st_scan.json (15:57:03~15:57:04) rc 0, '묶음 65개 · 우선순위 1단계 0 · 2단계 14 · 3단계 51 · 예외 0 · 예외 행 오류 0 · 오류 0'. 반영 전 미측정(새 도구). 상태 파일 work_SELFTEST.json 은 쓰지 않고 임시 경로에 씀"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "기대 69개, 1단계 10개는 12-04 상태 값임. 오늘 실측 65개, 1단계 0개. 다른 방법 재측정(작은따옴표 비교, 정규식) 65 = 65, git diff --ignore-cr-at-eol --stat HEAD 출력 빈 값(HEAD 2a66b4c72 12-09 10:46). 같은 판정 함수를 12-04 커밋 8c2624d71 에 적용하면 '12-04 커밋 후보 69 403a1d74e 뒤 내용 변경 후보 10', 10파일 이름(align_check, asis_live, asis_live_ingest, checker_regress, judge, make_test_report, snap_expect, test_decide_reapply, timing_report, verify_if_stale)이 근거 목록과 일치. 실측과 기대의 차이는 그 뒤 백업 커밋 4건으로 설명됨"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --out 임시 경로: 반영 전(15:55:09) 'D1 2묶음 · D4 1묶음 · D7 2묶음', D4|selftest 3파일. 반영 뒤(15:58:37) 'D1 2묶음 · D7 2묶음', D4 0. 반영 전 묶음 파일 수는 64 가 아닌 3(최근 3일 파일 시각 기준). --selftest 반영 전 PASS 49 ALL PASS → 반영 뒤 PASS 50 ALL PASS('PASS D4 0건(SELFTEST 영역으로 넘김) · DETECTORS 에 d4_selftest 없음 · 결과 D4 0건')"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체 실행은 이번 요청 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다, 묶음 마지막 VMO 게이트가 1회 실행')로 미실행. 대신 확인한 것: py_compile 대상 2파일 통과. selftest_scan.py 가 engine_selfcheck SELFTEST_PY 선택 정규식에 잡히고 selftest() 안 connect( 없음(True). session_work_scan.py, toolhealth_scan.py --selftest ALL PASS(15:58:44, 영역 표 읽는 도구)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/selftest_scan.py",
+      "tools/Harness/prompts/vmo_work_selftest.md",
+      "tools/Harness/rules/selftest_scan_ignore.csv",
+      "tools/Harness/rules/vmo_work_areas.csv",
+      "tools/Harness/verify/improve_discover.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-09 15:55~15:59. selftest_scan.py --selftest: 없음 → ALL PASS(PASS 8). selftest_scan.py 실행: 미측정 → 묶음 65(1단계 0, 2단계 14, 3단계 51), 12-04 커밋 재현 69, 403a1d74e 뒤 10. improve_discover.py: D4 1묶음(3파일) → 0. improve_discover.py --selftest: PASS 49 ALL PASS → PASS 50 ALL PASS. session_work_scan.py, toolhealth_scan.py --selftest ALL PASS. py_compile 2파일 통과. doc_style vmo_work_selftest.md 위반 0. engine_selfcheck 전체는 묶음 마지막 게이트(미실행)",
+    "note": "SELFTEST 행은 VERIFY 행 앞(35행 중 10번째)이라 새 파일 3개는 SELFTEST, judge.py 는 CHECKER, toolhealth_scan.py 는 VERIFY, vmo_work_areas.csv 는 DISCOVER 로 종전과 같음. d4_selftest 함수는 되돌리기용으로 남기고 DETECTORS 에서만 뺌. _checker_defects.md T840 은 표 칸 5개(T839 와 같음), 칸 안 '|' 는 '\\|' 로 적음. 반영 전 D4 묶음 파일 수는 개선안 근거의 64가 아닌 3(최근 3일 파일 시각 기준이 원인). 다른 작업 대상 파일(attach-context.ps1, orch-watch.js, orch-history.js)과 같은 묶음 동시 반영 안 4건의 파일은 읽지도 고치지도 않음. 설치 폴더와 CHANGELOG 는 건드리지 않음."
+  },
+  "snap": "prop_20261204040426_SELF"
 }

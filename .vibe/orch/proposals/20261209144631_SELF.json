@@ -1,0 +1,154 @@
+{
+  "id": "20261209144631_SELF",
+  "at": "2026-12-09T14:46:31+09:00",
+  "ms": 1796795191433,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn gate 판정과 gate 파일 작성",
+  "title": "P9 GATE 판정과 GATE 파일 작성",
+  "evidence": "REPORT.md:9 불합격(14:30), :13 게이트 1 사본 실패 28파일, :14 게이트 2 engine_selfcheck 종료 코드 1, :17 게이트 5 project_root() 실패 6/6. move_list.csv 에 tools/VibeManager/quick.json, user_rules.json 행 0건, stay_list.csv:93,170 섞인 파일 원문(12-09 Grep). Doc/vm_multi_project/p9/GATE_PASS 없음(Glob). changed_outside.md:8 결과 폴더 밖 BATCH 변경 0건",
+  "targets": [
+    "Doc/vm_multi_project/p9/GATE_PASS (신규)",
+    "Doc/vm_multi_project/p9/REPORT.md"
+  ],
+  "before_after": "include 2건이 반영된 뒤 REPORT.md:68 '다시 판정하는 방법' 2~3 순서(사본 재준비, 패치와 이동 재적용, p9_gates.py --gates 1,2,3,4,5,6)로 다시 재고, 마무리 조건(게이트 1~6, 되돌리기 시험, 결과 폴더 밖 변경, Git 동작 차이, 문장 규칙)을 줄마다 값, 시각, 출처로 적음. 실패 항목은 (가) 무관 변경, (나) 도구 부산물(_doc_style csv, .bak_ 7개, __pycache__ 3개), (다) 실제 결함으로 나눔. (가), (나)만 남으면 GATE_PASS 를 만들고(첫 줄 시각, 다음 줄부터 근거) REPORT.md 'GATE 판정' 절을 같은 내용으로 고침. (다)가 남으면 GATE_PASS 를 만들지 않고 human 에 항목, 근거, 권장안을 적음. 게이트 7 은 사용자 확인 대기로 판정에서 뺌",
+  "verify": "Glob Doc/vm_multi_project/p9/GATE_PASS: 반영 전 0 → 게이트 1~6 통과 때 1, 아니면 0. REPORT.md 'GATE 판정' 표의 측정 시각이 14:30 판정 뒤 시각으로 바뀜. python tools/Docs/doc_style.py Doc/vm_multi_project/p9/REPORT.md --out Doc/vm_multi_project/p9/_doc_style: 반영 전 미측정",
+  "rollback": "GATE_PASS 삭제, REPORT.md 는 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T15:25:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T15:27:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1525"
+    },
+    {
+      "at": "2026-12-09T15:27:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 15:35:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T15:37:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 15:37:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261209153721_SELF, 20261209153723_SELF, 20261209153724_SELF"
+    },
+    {
+      "at": "2026-12-09T15:37:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 재측정: p9_gates.py --project %TEMP%\\p9_rehearsal\\NSCM --core %TEMP%\\p9_rehearsal\\VibeCore --out %TEMP%\\p9_gates_1527 --ref Doc/vm_multi_project/p12 --gates 1,2,3,4,5,6 (15:28:17~15:33:13, 종료 코드 1, compare.json match=False). 게이트 1: 254/270 파일, PASS 6549, FAIL 46. 게이트 2: engine_selfcheck 종료 코드 1, SELFTE · 변경 2개 파일 · 대상 목록 밖 변경 1개: _artifacts/_diagnostics/SSP0015_PERF_20261209/02_sqllog2.py",
+      "log": ".vibe\\logs\\2026-12-09T15-27-40_20261209144631SELF_claude_orch.log",
+      "sec": 473,
+      "costUsd": 1.8363514,
+      "files": [
+        "Doc/vm_multi_project/p9/REPORT.md",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/02_sqllog2.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxxg1",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796797547410,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796797658520,
+  "aiEndMs": 1796798133743,
+  "verifyJudge": {
+    "at": "2026-12-09T15:35:38+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1525",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796798241521,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls Doc/vm_multi_project/p9/ | grep -c GATE_PASS → 0 (15:34:56). 반영 전 0 → 반영 뒤 0. 기대값: 게이트 1~6 통과 때 1, 아니면 0. 재측정 결과 게이트 1, 2, 3 불합격이라 0이 맞음. REPORT.md 'GATE 판정' 표의 측정 시각이 14:30 판정 뒤인 15:28:17~15:33:13으로 바뀜"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py Doc/vm_multi_project/p9/REPORT.md --out Doc/vm_multi_project/p9/_doc_style → 'REPORT.md | 문장 65 | 위반 0' (15:34:56). 반영 전 미측정"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/REPORT.md"
+    ],
+    "verify_result": "재측정: p9_gates.py --project %TEMP%\\p9_rehearsal\\NSCM --core %TEMP%\\p9_rehearsal\\VibeCore --out %TEMP%\\p9_gates_1527 --ref Doc/vm_multi_project/p12 --gates 1,2,3,4,5,6 (15:28:17~15:33:13, 종료 코드 1, compare.json match=False). 게이트 1: 254/270 파일, PASS 6549, FAIL 46. 게이트 2: engine_selfcheck 종료 코드 1, SELFTEST_JS 신규 49. 게이트 3: pass=False, 종료 코드 [1,1,1]. 게이트 4, 5, 6: pass=True. v1: GATE_PASS 0 → 0 (15:34:56). v2: doc_style REPORT.md 문장 65, 위반 0 (15:34:56), 반영 전 미측정",
+    "note": "include 2건은 move_list.csv 5588행(quick.json)과 15443행(user_rules.json)에 들어가 있음. 리허설 사본은 15:14에 패치 7묶음 적용(실패 0)과 이동 2,150행이 끝나 있어 사본을 다시 만들지 않음. 남은 결함: (다) 사본 g2_scope.js:15 PACKS_DEFAULT = VibeCore\\tools\\packs, 팩은 VibeCore\\packs → 게이트 1 t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js 실패. (사) 사본 준비에서 node_modules를 뺌 → t_task_pick_edge.js, asisdelete.selftest.js 실패. 미확인: 게이트 1의 8파일, 게이트 2의 SELFTEST_JS 48개, 게이트 3의 claudeModel, claudeModelSet, planModel. human: G1 팩 경로 패치, G2 리허설 사본 node_modules 연결 단계, G3 원인 미확인 항목 비교 개선안. 근거와 권장안은 REPORT.md '15:34 재판정 실패 분류'에 있음. 게이트 결과 파일은 targets 밖이라 저장소 p9 폴더로 복사하지 않음(%TEMP%\\p9_gates_1527). 되돌리기 시험, 결과 폴더 밖 변경, Git 동작 차이는 14:30 값을 유지하고 다시 재지 않음",
+    "followups": [
+      {
+        "title": "P9 패치에 g2_scope.js 도메인 팩 경로를 CORE 루트 packs로 바꾸는 변경 추가",
+        "evidence": "%TEMP%\\p9_gates_1527\\gate1_run_all.txt 268~291줄 '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)'. 사본 g2_scope.js:15 PACKS_DEFAULT = __dirname/../../packs/domain. VibeCore\\packs\\domain\\mes 있음, VibeCore\\tools\\packs 없음(15:34 ls)",
+        "targets": [
+          "Doc/vm_multi_project/p9/tools 패치 묶음(packs 또는 harness diff)"
+        ],
+        "before_after": "PACKS_DEFAULT = VibeCore\\tools\\packs\\domain → CORE 루트 packs\\domain",
+        "verify": "리허설 다시 한 뒤 p9_gates.py --gates 1 실행. 지금 사본에서 실패 3파일(t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js) → 0",
+        "rollback": "패치 묶음을 이전 diff로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "리허설 사본에 tools\\E2E\\node_modules, nscm-fe\\node_modules를 연결하는 단계 추가",
+        "evidence": "rehearsal_env.md:15에서 node_modules를 뺌. t_task_pick_edge.js는 playwright가 없어 실패. asisdelete.selftest.js:4는 nscm-fe\\node_modules\\typescript를 읽음. 게이트 2 SELFTEST_JS 신규 49",
+        "targets": [
+          "Doc/vm_multi_project/p9/rehearsal_env.md",
+          "Doc/vm_multi_project/p9/p9_copy_resume.py"
+        ],
+        "before_after": "node_modules 없음 → 원본 폴더를 정션으로 연결",
+        "verify": "p9_gates.py --gates 1,2. 지금 SELFTEST_JS 신규 49, t_task_pick_edge.js FAIL → 반영 전 미측정",
+        "rollback": "정션 삭제, 문서 단계 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 게이트 1의 원인 미확인 8파일과 게이트 3의 모델 3키 원인 확인",
+        "evidence": "gate1_run_all.txt 293~305줄(t_packs, t_vibe_ctx, t_vm_intro, t_vm_settings, t_vm_settings_env, t_claim_proposal, t_orch_selfcheck, t_longsess). gate3_paths.json 종전 계산 대비 claudeModel, claudeModelSet, planModel 차이",
+        "targets": [
+          "Doc/vm_multi_project/p9/REPORT.md"
+        ],
+        "before_after": "원인 미확인 → 파일마다 저장소 실행과 사본 실행 출력을 비교해 원인을 적음",
+        "verify": "반영 전 미측정",
+        "rollback": "기록만 하므로 해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209144631_SELF"
+}

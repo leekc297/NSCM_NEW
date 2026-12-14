@@ -38,7 +38,11 @@ def nas(k): return nz(re.sub(r'^p_', '', k.lstrip('@'), flags=re.I))
 def snake(k): return 'P_' + re.sub(r'^P_', '', re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', re.sub(r'^ses(?=[A-Z])', '', k)).upper())
 
 def main():
-    ids = [a.upper() for a in sys.argv[1:] if not a.startswith('-')]
+    # 2026-12-12 개선안 20261212033654_SELF: 옵션은 --help, -h 만. 모르는 '-' 인자면 param_map.csv 를 쓰지 않고 사용법만 찍고 끝냄
+    bad = [a for a in sys.argv[1:] if a.startswith('-') and a not in ('--help', '-h')]
+    if bad: print(f"[gen_param_map_manual] 모르는 옵션 {' '.join(bad)}"); print(__doc__); return 2
+    if '--help' in sys.argv[1:] or '-h' in sys.argv[1:]: print(__doc__); return 0
+    ids = [a.upper() for a in sys.argv[1:]]
     if not ids: print(__doc__); return 2
     pairs = [r for r in rd(P('tools', 'Harness', 'rules', 'sp_pair.csv')) if r['menu_id'].upper() in ids and r.get('source') == 'manual' and r.get('tobe_proc')]
     tp = {}; ap = {}

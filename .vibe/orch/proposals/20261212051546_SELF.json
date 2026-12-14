@@ -1,0 +1,168 @@
+{
+  "id": "20261212051546_SELF",
+  "at": "2026-12-12T05:15:46+09:00",
+  "ms": 1797020146224,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|incidentflaprepeat",
+  "title": "사용자 지적 감지기 추가 U92 incidentFlapRepeat: 오늘 흐름에 'R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함). 해결' 이 되풀이해 나옴",
+  "evidence": "사용자 지적(2026-12-08T10:50:49+09:00) \"오늘 흐름에 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함).해결 이 반복해서 나오고 있는 부분도 확인해주세요.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 incidentFlapRepeat 없음 → 추가. 판정: 같은 서명(규칙, 대상 PID 또는 문구) 사건이 하루에 3번 넘게 올라왔다가 해결 처리되면 실패 · 읽을 기록: .vibe/orch/events.jsonl 의 type, rule(R18), 해결 이벤트 시각. 2026-12-12 Grep 결과 \"R18\" 1141건. user_checks.json U92 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T02:50:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T02:53:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8762, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0250"
+    },
+    {
+      "at": "2026-12-14T02:53:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T02:59:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(12.2초), 문장 규칙 위반 0 · 23.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-14T02:59:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: 반영 전 ALL PASS(U92 시험 줄 없음, 원장 pending-detector, 2026-12-14 02:54) → 반영 뒤 ALL PASS(U92 15줄 PASS, 원장 active, 02:56 이전 실행). node --check 2개 파일 오류 없음. doc_style.py orch-usercheck.js 위반 0 → 0('문장 517 | 위반 0'). t_usercheck_u17_u28.js, t_orch_userrule.js FAIL 줄 0건(02:58). 실제 events.jso · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-14T02-53-59_20261212051546SELF_claude_orch.log",
+      "sec": 274,
+      "costUsd": 1.4143309999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_reap_orphans.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T03:03:30+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8779, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 86초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U92",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797184231886,
+  "autoFp": "6a958edb9d",
+  "applyStartMs": 1797184437909,
+  "aiEndMs": 1797184713689,
+  "verifyJudge": {
+    "at": "2026-12-14T02:58:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(12.2초), 문장 규칙 위반 0 · 23.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0250",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797184742214,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 마지막 줄 'ALL PASS', FAIL 줄 0건, U92 표본 15줄 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_usercheck.js: 반영 전 ALL PASS(U92 시험 줄 없음, 원장 pending-detector, 2026-12-14 02:54) → 반영 뒤 ALL PASS(U92 15줄 PASS, 원장 active, 02:56 이전 실행). node --check 2개 파일 오류 없음. doc_style.py orch-usercheck.js 위반 0 → 0('문장 517 | 위반 0'). t_usercheck_u17_u28.js, t_orch_userrule.js FAIL 줄 0건(02:58). 실제 events.jsonl 대조: 2026-12-08 실패 1건(R18, PID 35992, 13번), 12-09, 12-10, 12-14 는 0건(02:56).",
+    "note": "before_after 는 대상을 rule(R18)로 적어 params.rules 기본값을 R18 로 둠. 알림 사건은 해결 이벤트가 events.jsonl 에 없어 사건 파일 incidents/<id>.json 의 status 와 evidence.pids 를 함께 읽음. 나머지 시험 파일 targets 는 고칠 것이 없어 바꾸지 않음. run_all.js 전체는 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261212051546_SELF",
+  "earlyClosed": "2026-12-14T02:59:02+09:00"
+}

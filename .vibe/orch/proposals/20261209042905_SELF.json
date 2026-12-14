@@ -3,7 +3,7 @@
   "at": "2026-12-09T04:29:05+09:00",
   "ms": 1796758145090,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "생성 팩 그리드 tanstack table vn 화면 틀 추가",
   "title": "생성 팩 그리드 tanstack-table-v8 화면 틀 추가",
   "evidence": "%TEMP%/vm_p12_mes_l/vibe/gen/build.json 2026-12-08T18:17:04Z counts genOk 0/24, 화면마다 gen code 2 '생성 팩 그리드 tanstack-table-v8(tobe_stack.json) 틀 없음'. state.json 승인 지점 3 plan 'NSCM+tanstack-table-v8+...'",
@@ -19,12 +19,147 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T18:17:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:18:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8546, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1817"
+    },
+    {
+      "at": "2026-12-13T18:19:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 18:24:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T18:24:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 18:24:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261213182415_SELF, 20261213182417_SELF"
+    },
+    {
+      "at": "2026-12-13T18:24:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 18:22~18:23 실행. (1) flow_test.py: 개선안 작성 때 L genOk 0/24 → 반영 직전 종료 코드 0, L 범위 화면 25, G7 done(앞선 반영 20261209045955_SELF 효과, 직전 실행의 genOk 는 따로 뽑지 않음) → 반영 뒤 genOk 25/25, G7 done, S 6/6. (2) 권장안 그리드: 반영 전 tanstack-table-v8(2026-12-09 state.json) → 반영 뒤 wijmo-flexgrid. (3) project.json packs  · 변경 15개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p12/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_wb_vma_bgonly.js, tools/packs/tobe-db/mssql/compile.js",
+      "log": ".vibe\\logs\\2026-12-13T18-19-02_20261209042905SELF_claude_orch.log",
+      "sec": 308,
+      "costUsd": 1.6008854,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/Harness/templates.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wb_vma_bgonly.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/VibeManager/workbench.js",
+        "tools/packs/tobe-db/mssql/compile.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T18:34:08+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 88.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230539_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797153451104,
+  "autoFp": "dcdc73cb49",
+  "applyStartMs": 1797153541261,
+  "aiEndMs": 1797153850376,
+  "verifyJudge": {
+    "at": "2026-12-13T18:24:14+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1817",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797153854798,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py 종료 코드 0, '어긋남 0 · NSCM 쓰기 0 · 56.6초'. L build.json(2026-12-13T09:22:33Z) counts genOk 25, screens 25"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 24/24, 실측 25/25. 이번 변경 전 실행에서도 범위 화면이 25개였음. 생성 실패 0, G7 status done. 화면 수가 24에서 25로 늘어난 원인은 미확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/templates.js",
+      "tools/Harness/generative/g3b_tobe.js"
+    ],
+    "verify_result": "2026-12-13 18:22~18:23 실행. (1) flow_test.py: 개선안 작성 때 L genOk 0/24 → 반영 직전 종료 코드 0, L 범위 화면 25, G7 done(앞선 반영 20261209045955_SELF 효과, 직전 실행의 genOk 는 따로 뽑지 않음) → 반영 뒤 genOk 25/25, G7 done, S 6/6. (2) 권장안 그리드: 반영 전 tanstack-table-v8(2026-12-09 state.json) → 반영 뒤 wijmo-flexgrid. (3) project.json packs 를 뺀 L 사본을 flow.js --test-confirm --until G7 로 실행: 반영 뒤 종료 코드 0, genOk 25/25, G7 done. 같은 조건의 반영 전 실행은 미측정. (4) g3b_tobe.js --selftest: ALL PASS 6 → ALL PASS 9. (5) t_gen_flow.js: ALL PASS 73 → ALL PASS 73. (6) node --check 2개 파일 통과. run_all.js 전체는 묶음 지시대로 실행하지 않음",
+    "note": "before_after 의 두 번째 방법(G3B 가 틀 없는 그리드를 제안하지 않음)으로 반영. tanstack-table-v8 화면 틀은 만들지 않음(gen.js:38 GEN_GRIDS 가 targets 밖). templates.js 에 GRIDS 목록을 내보내고 g3b_tobe.js proposeGen 이 그 목록의 그리드로만 안 3개를 고름. 달라지는 동작: org.paidOk=false 이면 틀 있는 그리드 2종이 유료라 안 0개로 G3B 에서 막히고 사유를 표시함(표본 실측 반영 전 3개, 모두 틀 없는 그리드 → 반영 뒤 0개). tobeFixed.grid 를 틀 없는 그리드로 고정해도 안 0개. flow_test.py 실행으로 Doc/vm_multi_project/p12/flow_test.json 이 다시 쓰임. 실행 기록은 .vibe/logs/g3b_42905_*.txt",
+    "followups": [
+      {
+        "title": "tanstack-table-v8 화면 틀을 만들고 gen.js 허용 그리드를 templates.js GRIDS 로 합침",
+        "evidence": "gen.js:38 GEN_GRIDS 와 templates.js GRIDS 가 같은 값을 따로 가짐. 틀 있는 그리드 2종이 유료라 org.paidOk=false 입력에서 proposeGen 안 0개(2026-12-13 실측)",
+        "targets": [
+          "tools/Harness/templates.js",
+          "tools/Harness/gen.js",
+          "tools/Harness/generative/g3b_tobe.js"
+        ],
+        "before_after": "틀 2종, 목록 2곳 → tanstack-table-v8 틀을 더한 3종, gen.js 가 templates.js GRIDS 를 읽음. g3b_tobe.js S7 의 고정 그리드 표본은 틀 없는 다른 그리드로 바꿈",
+        "verify": "g3b_tobe.js proposeGen 에 needs grid.virtual(선택), scale S, tenancy single, org.paidOk=false 를 넣은 안 수: 지금 0, 기대 1 이상. 그 안으로 flow.js --until G7 실행 시 genOk = 화면 수(반영 전 미측정)",
+        "rollback": "대상 3개 파일 반영 전 사본 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "G7 의 check.js 비정상 종료(ERR_INVALID_ARG_TYPE)를 경고로 세지 않고 원인을 고침",
+        "evidence": "%TEMP%/vm_p12_mes_l/vibe/gen/build.json 2026-12-13T09:22:33Z: 25화면 중 25화면의 check.tail 에 'ERR_INVALID_ARG_TYPE', 종료 코드 1. g7_build.js:148, 159 가 종료 코드 1 을 경고로 세어 checkWarn 25, 게이트 통과. 오류가 난 check.js 줄은 미확인",
+        "targets": [
+          "tools/Harness/check.js",
+          "tools/Harness/generative/g7_build.js"
+        ],
+        "before_after": "check.js 예외 종료 = 경고 25건으로 통과 → 생성형 프로젝트에서도 검사가 끝까지 돌고, 예외 종료는 검사 안 함(실패)으로 셈",
+        "verify": "flow_test.py --only L 뒤 build.json 에서 check.tail 에 ERR_INVALID_ARG_TYPE 이 있는 화면 수: 지금 25/25, 기대 0/25",
+        "rollback": "대상 2개 파일 반영 전 사본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209042905_SELF",
+  "earlyClosed": "2026-12-13T18:24:14+09:00"
 }

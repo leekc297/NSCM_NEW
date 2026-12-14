@@ -4,6 +4,7 @@
   "ms": 1796448036564,
   "source": "incident",
   "status": "pending",
+  "dupOf": "20261204044617_SELF",
   "sig": "un 감지기가 batch job 때문에 미룬 컨설팅 consult.hold 을 미기동 fail 로 올림 대기 안과 같음",
   "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅(consult.hold)을 미기동 fail 로 올림(대기 안과 같음)",
   "evidence": "events.jsonl 25878줄 2026-12-05T11:05:34 consult.hold(why BATCH JOB 진행 중) · orch-usercheck.js:965-978 consult.hold 미참조 · orch-consult.js:211 lastMs 있으면 25분",
@@ -19,14 +20,23 @@
   "levelWhy": "오판 1건. 같은 원인 안이 반영 전이라 고친 뒤 재발 조건 아님",
   "incident": "20261205_111226_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11 15:13:04",
+      "by": "VMO",
+      "what": "앞 차례 20261204191632_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261204191632_INC 보류, 따로 보완)",
   "park": {
-    "group": "보완",
-    "at": "2026-12-05 14:30:34",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:04",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261204191632_INC"
   },
-  "autoWaitMs": 1801632634786,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "autoWaitMs": 1802153584862,
+  "autoTried": false
 }

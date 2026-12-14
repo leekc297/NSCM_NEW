@@ -1,5 +1,4 @@
 {
-  "pack": "db-first",
   "name": "db-first",
   "axis": "devMode",
   "label": "개발 방식(DB 객체 우선)",

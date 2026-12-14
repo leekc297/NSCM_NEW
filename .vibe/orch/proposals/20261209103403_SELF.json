@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:03+09:00",
   "ms": 1796780043423,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "참조 바꿈 패치 묶음 생성",
   "title": "참조 바꿈 패치 묶음 생성",
   "evidence": "refs.csv, refs_config.csv (항목 5, 6)",
@@ -19,10 +19,165 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:42:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:43:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1242"
+    },
+    {
+      "at": "2026-12-09T12:43:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 12:55:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T12:56:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 12:56:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261209125648_SELF, 20261209125649_SELF, 20261209125651_SELF, 20261209125653_SELF"
+    },
+    {
+      "at": "2026-12-09T12:56:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. 반영 전 값은 편집 전에 검증을 돌려 잰 값이 아니고 시작할 때 본 폴더 목록 기준임: patches 에 ctx_core_root.diff 1개, index.csv 없음, 연결된 refs 행 0. 반영 뒤 2026-12-09 12:54 verify_patches.py: 연결되지 않은 refs 행 0/1569, 6묶음 git apply --check rc 0(464파일), 적용 뒤 변경 620행 줄 바뀜, 새 구문 오류 0. 바꾼 식 값 확인: python project_root C:\\Projects\\NSCM, · 변경 11개 파일 · 대상 목록 밖 변경 10개: Doc/vm_multi_project/p9/patches/README_refs_patches.md, Doc/vm_multi_project/p9/patches/_gen/gen_patches.py, Doc/vm_multi_project/p9/patches/_gen/verify_patches.py, Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/e2e.diff",
+      "log": ".vibe\\logs\\2026-12-09T12-43-54_claude_orch.log",
+      "sec": 676,
+      "costUsd": 4.025914199999999,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/README_refs_patches.md",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+      ]
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103359_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796787723478,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796787831382,
+  "aiEndMs": 1796788510166,
+  "verifyJudge": {
+    "at": "2026-12-09T12:55:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1242",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796788607790,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py (2026-12-09 12:53~12:54, 9.2초): refs_rows 1569, index_rows 1569, unlinked [] (0행), index_dup 0, change_rows_without_diff []. 임시 복사본 %TEMP%/p9_patch_check_* 에서 git apply --check rc 0: vibemanager 17, harness 344, e2e 13, docs 13, packs 20, tools_other 57파일. 적용 뒤 change_rows_line_same [] (변경 620행 줄 바뀜), syntax_new_errors [], pass true"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/index.csv",
+      "Doc/vm_multi_project/p9/patches/harness.diff",
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+      "Doc/vm_multi_project/p9/patches/e2e.diff",
+      "Doc/vm_multi_project/p9/patches/docs.diff",
+      "Doc/vm_multi_project/p9/patches/packs.diff",
+      "Doc/vm_multi_project/p9/patches/tools_other.diff",
+      "Doc/vm_multi_project/p9/patches/README_refs_patches.md",
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 반영 전 값은 편집 전에 검증을 돌려 잰 값이 아니고 시작할 때 본 폴더 목록 기준임: patches 에 ctx_core_root.diff 1개, index.csv 없음, 연결된 refs 행 0. 반영 뒤 2026-12-09 12:54 verify_patches.py: 연결되지 않은 refs 행 0/1569, 6묶음 git apply --check rc 0(464파일), 적용 뒤 변경 620행 줄 바뀜, 새 구문 오류 0. 바꾼 식 값 확인: python project_root C:\\Projects\\NSCM, tools_root C:\\Projects\\NSCM\\tools, JS projectRoot C:\\Projects\\NSCM, 종전 ../.. 값 C:\\Projects\\NSCM 과 같음. doc_style.py README 문장 27, 위반 0",
+    "note": "처리: 변경 620, 그대로 777, 수동 122, 보류 50. 설정 json 50행은 diff 없이 보류함. 읽는 코드가 절대 경로 값을 그대로 쓰므로 상대 경로로 바꾸면 틀린 위치를 봄. 저장소 원문은 고치지 않음(patches 폴더 안 신규 파일만). ctx_core_root.diff(20261209103402_SELF)는 건드리지 않음. packs.diff 는 이동 뒤 배치(VibeCore/packs) 기준 상대 위치로 만듦. refs 바꿀 식이 tools_root() 인 _HARNESS_DIR, TOOLS 줄은 파일과 대상이 같이 이동해 그대로 둠. 이 사유는 index 사유 칸에 적음.",
+    "followups": [
+      {
+        "title": "설정 json 경로 값 상대화 전 읽는 쪽 경로 해석 추가",
+        "evidence": "index.csv 처리 보류 50행(harness.json 13, e2e.config.json 6, tobefacts.json 5, steps.json 5 등), refs_config.csv",
+        "targets": [
+          "tools/Harness/vibe_ctx.py",
+          "tools/VibeManager/vibe-ctx.js",
+          "tools/Harness/harness.json"
+        ],
+        "before_after": "절대 경로 C:\\Projects\\NSCM\\... 값 → 상대 값을 project_root 기준으로 풀고, 그 뒤 json 값을 상대 경로로 바꿈",
+        "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 by_act 보류 지금 50 → 기대 0",
+        "rollback": "json 과 읽는 코드 원복",
+        "impact": "fix"
+      },
+      {
+        "title": "cmd, ps1 고정 경로 18행 프로젝트 루트 얻는 방법 정함",
+        "evidence": "index.csv 처리 수동, 파일 끝 .cmd 10행, .ps1 8행",
+        "targets": [
+          "tools/AsisFacts/grid.cmd",
+          "tools/DbConn/db.cmd",
+          "tools/Harness/hooks/check-asis-harness.ps1",
+          "tools/Harness/hooks/harness-gen-context.ps1"
+        ],
+        "before_after": "C:\\Projects\\NSCM 고정 → VIBE_PROJECT 또는 vibe_ctx.py 출력값, 도구 경로는 %~dp0 또는 $PSScriptRoot 기준",
+        "verify": "index.csv cmd·ps1 수동 지금 18 → 기대 0. hook ps1 은 승인 대상",
+        "rollback": "diff 묶음에서 해당 절 제거",
+        "impact": "fix"
+      },
+      {
+        "title": "식을 해석하지 못한 104행 손 판정",
+        "evidence": "index.csv 처리 수동, 사유 '경로 식 해석 안 됨', '변수 X 해석 안 됨'. vibemanager 50, harness 23, tools_other 19, e2e 8, docs 2, packs 2",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/index.csv",
+          "Doc/vm_multi_project/p9/patches/*.diff"
+        ],
+        "before_after": "수동 104행 → 행마다 변경 또는 그대로 판정, 변경이면 diff 에 넣음",
+        "verify": "verify_patches.py by_act 수동 지금 122 → 기대 18 이하(F2 18행 제외), pass true 유지",
+        "rollback": "gen_patches.py 로 다시 생성",
+        "impact": "fix"
+      },
+      {
+        "title": "tools/packs 를 가리키는 비 packs 파일 5행 packsDirOf 로 바꿈",
+        "evidence": "index.csv 사유 '대상 tools/packs ... packsDirOf 필요' 5행(tools/Harness/generative/ddl_check.js 등)",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/harness.diff"
+        ],
+        "before_after": "__dirname 기준 ../../packs → ctx_core_root.diff 의 packsDirOf(ctx)",
+        "verify": "ctx_core_root.diff 와 함께 임시 복사본 git apply --check 통과, 반영 전 미측정",
+        "rollback": "diff 절 제거",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103403_SELF"
 }

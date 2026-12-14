@@ -1,0 +1,30 @@
+{
+  "id": "20261213205502_SELF",
+  "at": "2026-12-13T20:55:02+09:00",
+  "ms": 1797162902462,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_gates.py 게이트 n 판정에서 기준 결과에 있는 차이와 사본 루트 글자 차이를 빼기",
+  "title": "p9_gates.py 게이트 3 판정에서 기준 결과에 있는 차이와 사본 루트 글자 차이를 빼기",
+  "evidence": "g3 pass 는 3경우 종료 코드 0 과 종전 계산 대비 차이 0 을 요구함. p12/gate3_paths.json(2026-12-09 09:42:30)도 종료 코드 1, 차이 3키이고 저장소에서도 3키 차이가 남. 기준에 없는 18키는 사본 루트를 저장소 루트로 바꾸면 baseline.json 과 같음",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py"
+  ],
+  "before_after": "종전 계산 대비 차이 0 과 종료 코드 0 요구 → 사본 루트를 저장소 루트로 바꿔 비교하고, 기준 결과에 없는 차이 키 0 이면 통과. 기준에 있는 차이는 목록으로 적음",
+  "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project <사본 NSCM> --core <사본 VibeCore> --out <폴더> --ref Doc/vm_multi_project/p12 --gates 3. 2026-12-09 15:31 값 new_cause_diff 18, pass false. 기대 new_cause_diff 0, pass true",
+  "rollback": "p9_gates.py 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209153724_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

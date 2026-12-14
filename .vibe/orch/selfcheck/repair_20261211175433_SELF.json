@@ -1,0 +1,117 @@
+{
+ "proposal": {
+  "id": "20261211175433_SELF",
+  "title": "SCP0095, SCP0100 화면 열기 실패 창 문구 실측(IIS 자동 기동 도구로 실행)",
+  "evidence": "선행 안 20261203090809_SELF 반영 실패(12-11 17:46:24): 8086 미기동이라 asis_live_run.py exit 5(asis_live_run.py:268). 12-11 17:52:50 재확인도 8086 연결 실패. asis_live_auto.py:209~221 ensure_iis 가 tools/AsisLocal/asis_iis.cmd 로 서버를 띄우고 끝나도 끄지 않음. 막힌 사유 기록: SCP0095 'no response within 180s (cmd=open)', SCP0100 'TimeoutException: UI thread busy (modal dialog?)'. 기존 run.json 전부 dialogs 0, shots 0. 서버 기동은 VM 서버 서비스 몫이라는 vm-orchestra.md 문구가 있으나 사용자 2026-12-03 지시(사람 판단, 승인 기다리지 않고 권장안 처리)와 CheckList 체인이 쓰는 기존 도구의 자동 기동 동작을 따름 (반영 실패한 20261203090809_SELF 를 고친 안 · 원인 반영 세션이 2026-12-11 17:45:56 에 로컬 AS-IS 서버 8086 이 꺼진 것을 확인함(connect_ex 10035, iisexpress.exe 없음). 17:52:50 재확인에서도 8086 연결 실패, iisexpress.exe, GSCM.Launcher.exe 없음. 안이 고른 tools/AsisLive/asis_live_run.py 는 env_ready(266~272줄, 268줄 port_open)에서 서버 미기동이면 exit 5 로 끝나서 dialogs, shots 를 남기지 못함. 같은 실측을 하는 tools/Harness/verify/asis_live_auto.py 는 ensure_iis(209~221줄)에서 asis_iis.cmd 로 IIS Express 를 띄우고 포트를 90초 기다린 뒤 asis_live_run.py 를 부름(문서 머리 3), 5)항). 안이 서버 상태에 걸리는 실행 도구를 고른 것이 원인임)",
+  "targets": [
+   "tools/Harness/verify/asis_live_auto.py 실행(코드 변경 없음)",
+   "Doc/asislive/SCP0095",
+   "Doc/asislive/SCP0100"
+  ],
+  "before_after": "8086 이 꺼져 있으면 exit 5 로 끝나 막힌 창 기록 0건 → asis_live_auto.py 가 IIS 를 띄운 뒤 실측해서 새 run 폴더에 막힌 창 제목, 문구, 캡처를 남김",
+  "verify": "python tools/Harness/verify/asis_live_auto.py SCP0095 --mode always 와 python tools/Harness/verify/asis_live_auto.py SCP0100 --mode always 를 차례로 실행함. 한 화면에 메뉴 SP 데우기 최대 600초, 실측 최대 25분이 걸리므로 시간 제한은 30분으로 둠. 종료코드 0 이면 새 실측이 됨. 3 이면 미측정이고 출력 사유를 적음. Doc/asislive/<ID>/run_*/run.json 개수: 반영 전 SCP0095 5, SCP0100 5 → 반영 뒤 기대 6, 6. 새 run.json 의 dialogs 또는 shots: 반영 전 0 → 반영 뒤 기대 1건 이상. 8086 포트 연결: 반영 전 실패(12-11 17:52:50) → 반영 뒤 기대 연결 성공",
+  "sig": "scpn scpn 화면 열기 실패 창 문구 실측 iis 자동 기동 rn",
+  "check": "FU",
+  "selfKey": "FU|20261201183137_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u tools/Harness/verify/asis_live_auto.py SCP0095 --mode always: 종료코드 6, 448초, 18:14:52~18:22:20. SCP0100 같은 명령: 종료코드 6, 328초, 18:22:27~18:27:57. 두 화면 모두 asis_live_run 이 종료코드 2 '화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)' 로 끝남. 로그 .vibe/logs/vmo_apply_20261211175433_SCP0095.out, _SCP0100.out"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "화면마다 시간 제한 1800초로 분리 실행(.vibe/logs/vmo_apply_runner.py). 448초, 328초로 제한 안에 끝남"
+   },
+   {
+    "n": 3,
+    "result": "fail",
+    "note": "두 화면 모두 종료코드 6 이라 정상 실측이 아님. 새 run 폴더 SCP0095/run_20261211_181503, SCP0100/run_20261211_182233 은 status FAIL"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "종료코드가 3 이 아니라 6 이라 미측정 사유 기록 대상이 아님. 6 의 사유는 화면 열기 실패(UI thread busy)이며 n1 에 적음"
+   },
+   {
+    "n": 5,
+    "result": "fail",
+    "note": "run.json 개수 SCP0095 5 → 6, SCP0100 5 → 6 으로 기대와 맞음. 새 run.json 의 dialogs 는 [] 이고 shots 는 null, gate.shots 0 으로 반영 전 0 그대로임. captures 폴더에는 각 4장이 있으나 004_open.jpg 는 검은 화면임. open_diag forms: SCP0095 [GSCM_MainForm, AlertForm], SCP0100 [GSCM_MainForm, AlertForm, SCP0100_Global_PSI_Report, ProgressForm], dialogs []"
+   },
+   {
+    "n": 6,
+    "result": "pass",
+    "note": "8086 연결: 18:14:38 connect_ex 10035 실패 → 18:22:27, 18:28:02 connect_ex 0 성공. iisexpress.exe PID 26160. 기동 로그 .vibe/logs/asis_iis_20261211_181502.log"
+   }
+  ],
+  "changed_files": [
+   "Doc/asislive/SCP0095/run_20261211_181503 (새 실측 폴더)",
+   "Doc/asislive/SCP0095/latest.json",
+   "Doc/asislive/SCP0100/run_20261211_182233 (새 실측 폴더)",
+   "Doc/asislive/SCP0100/latest.json",
+   ".vibe/logs/vmo_apply_runner.py (실행용 임시 스크립트)"
+  ],
+  "verify_result": "반영 전(2026-12-11 18:14:38): run.json SCP0095 5, SCP0100 5, 8086 연결 실패(10035), dialogs와 shots 0. 반영 뒤(18:28:02): run.json 6, 6, 8086 연결 성공(0, iisexpress 26160), 두 화면 종료코드 6, 새 run.json dialogs [], shots null, gate.shots 0. 막힌 창 기록 0건으로 반영 전과 같음",
+  "note": "IIS 자동 기동으로 8086 미기동 문제는 풀렸고, 다음 단계에서 화면 열기가 UI thread busy 로 막힘. 열린 창 목록에는 AlertForm(두 화면)과 ProgressForm(SCP0100)이 있으나 막힌 창 기록에는 들어가지 않음. AsisLiveHost.cs:330 이 ProgressForm 과 제목 없고 테두리 없는 창을 빼며, AlertForm 이 이 조건에 걸리는지는 미확인. 캡처는 투명 처리한 창(harness.json:20 asisLiveView=capture)을 찍어 검은 화면이 남는 것으로 보이며 미확인. 코드 변경 없음. 띄운 IIS Express 는 도구 설계대로 끄지 않음. 사용자 2026-12-03 지시(사람 판단, 승인 기다리지 않고 권장안 처리)에 따라 서버 기동을 포함해 실행함",
+  "followups": [
+   {
+    "title": "AS-IS 실측에서 화면을 막은 AlertForm 의 제목, 문구를 막힌 창 기록에 남김",
+    "evidence": "SCP0095/run_20261211_181503/run.json steps[0].open_diag.forms = [GSCM_MainForm, AlertForm], dialogs []. SCP0100/run_20261211_182233 forms 에 AlertForm, ProgressForm 이 있고 dialogs []. tools/AsisLive/host/AsisLiveHost.cs:330 이 ProgressForm 과 '제목 없고 테두리 없는 창'을 막힌 창 후보에서 뺌. 화면 열기 실패 사유는 AsisLiveHost.cs:140 의 TimeoutException",
+    "targets": [
+     "tools/AsisLive/host/AsisLiveHost.cs"
+    ],
+    "before_after": "화면 열기가 UI thread busy 로 실패하면 open_diag.dialogs 가 비어 있음 → 열린 창 가운데 주 화면이 아닌 창(AlertForm, ProgressForm)의 종류, 제목, 글 상자 문구를 open_diag 와 run.json dialogs 에 남김. 실패 뒤에는 UI 스레드가 막혀 있으므로 창 핸들의 문구를 UI 스레드 밖에서 읽어야 함(Win32 GetWindowText 등)",
+    "verify": "python tools/Harness/verify/asis_live_auto.py SCP0095 --mode always 실행 뒤 새 run.json dialogs 건수. 지금 0(2026-12-11 18:22), 기대 1건 이상(AlertForm 문구)",
+    "rollback": "AsisLiveHost.cs 를 되돌리고 호스트를 다시 빌드",
+    "impact": "fix"
+   },
+   {
+    "title": "실측 화면 방식이 capture 일 때 캡처가 검은 화면으로 남음",
+    "evidence": "Doc/asislive/SCP0095/run_20261211_181503/captures/004_open.jpg 가 검은 화면임. 실행 로그는 '투명 처리한 창 5 · 캡처 4장' 인데 게이트 집계는 캡처 0. tools/Harness/harness.json:20 asisLiveView=capture",
+    "targets": [
+     "tools/AsisLive/asis_view.py",
+     "tools/AsisLive/asis_live_run.py"
+    ],
+    "before_after": "투명하게 만든 창을 찍어 검은 화면이 저장되고 게이트 캡처 0 → 창 자체를 그리는 방식(PrintWindow 등)으로 찍어 막힌 창 화면이 남고 게이트 캡처가 1장 이상이 됨",
+    "verify": "SCP0095 실측 뒤 captures 사진에 화면 내용이 보이는지 확인하고 run.json gate.shots 를 셈. 지금 0, 기대 1 이상",
+    "rollback": "asis_view.py 캡처 함수를 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "18:13:18 VMO 자동(게이트 통과 조건): 승인",
+  "18:14:14 VMO: 반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 18:07:13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1813",
+  "18:14:19 VMO: 반영 시작",
+  "18:28:44 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "18:28:44 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 3건(v1, v3, v5). 반영 전(2026-12-11 18:14:38): run.json SCP0095 5, SCP0100 5, 8086 연결 실패(10035), dialogs와 shots 0. 반영 뒤(18:28:02): run.json 6, 6, 8086 연결 성공(0, iisexpress 26160), 두 화면 종료코드 6, 새 run.json dialogs [], shots · 대상 파일 0개 복원 · 대상 밖 변경 Doc/asislive/SCP0095/latest.json, Doc/asislive/SCP0100/latest.json, Doc/asislive/SCP0095/run_20261211_181503/_cmd/001.res.json, Doc/asislive/SCP0095/run_20261211_181503/_cmd/002.res.json, Doc/asislive/SCP0095/run_20261211_181503/_cmd/003.res.json, Doc/asislive/SCP0095/run_20261211_181503/_cmd/004.res.json 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261203090809_SELF",
+ "heldFollowups": [
+  {
+   "title": "AS-IS 실측에서 화면을 막은 AlertForm 의 제목, 문구를 막힌 창 기록에 남김",
+   "evidence": "SCP0095/run_20261211_181503/run.json steps[0].open_diag.forms = [GSCM_MainForm, AlertForm], dialogs []. SCP0100/run_20261211_182233 forms 에 AlertForm, ProgressForm 이 있고 dialogs []. tools/AsisLive/host/AsisLiveHost.cs:330 이 ProgressForm 과 '제목 없고 테두리 없는 창'을 막힌 창 후보에서 뺌. 화면 열기 실패 사유는 AsisLiveHost.cs:140 의 TimeoutException",
+   "targets": [
+    "tools/AsisLive/host/AsisLiveHost.cs"
+   ]
+  },
+  {
+   "title": "실측 화면 방식이 capture 일 때 캡처가 검은 화면으로 남음",
+   "evidence": "Doc/asislive/SCP0095/run_20261211_181503/captures/004_open.jpg 가 검은 화면임. 실행 로그는 '투명 처리한 창 5 · 캡처 4장' 인데 게이트 집계는 캡처 0. tools/Harness/harness.json:20 asisLiveView=capture",
+   "targets": [
+    "tools/AsisLive/asis_view.py",
+    "tools/AsisLive/asis_live_run.py"
+   ]
+  }
+ ],
+ "followups": []
+}

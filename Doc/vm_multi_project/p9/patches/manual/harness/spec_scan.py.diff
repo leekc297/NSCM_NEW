@@ -1,0 +1,14 @@
+diff --git a/tools/Harness/verify/spec_scan.py b/tools/Harness/verify/spec_scan.py
+--- a/tools/Harness/verify/spec_scan.py
++++ b/tools/Harness/verify/spec_scan.py
+@@ -37,8 +37,8 @@
+     ROOT = _vc_root()
+ except Exception:
+     ROOT = REPO
+-GEN = os.path.join(TOOLS, 'packs', 'spec', 'doc-spec', 'gen')
+-SPECPACK = os.path.join(TOOLS, 'packs', 'specpack_v1.json')
++GEN = os.path.join(TOOLS, '..', 'packs', 'spec', 'doc-spec', 'gen')
++SPECPACK = os.path.join(TOOLS, '..', 'packs', 'specpack_v1.json')
+ IGN = os.path.join(TOOLS, 'Harness', 'rules', 'spec_scan_ignore.csv')
+ OUT_DEF = os.path.join(REPO, '.vibe', 'orch', 'selfcheck', 'spec_scan.json')
+ NEW_KINDS = ('greenfield', 'generative')  # vibe_ctx.NEW_KINDS 와 같은 값

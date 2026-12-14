@@ -1,0 +1,122 @@
+{
+  "id": "20261212_181420_R12_ALL",
+  "at": "2026-12-12T18:14:20+09:00",
+  "ms": 1797066860530,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 8건: 반영 게이트 시험 도중 VM 파일이 바뀌면 그 회차를 바로 멈추고 파일이 조용해진 뒤 다시 잼",
+  "screen": "",
+  "sig": "R12|S8|20261210164625_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261210164625_INC 반영 2026-12-12 12:58 · 재발 이벤트 8건 · 서명 R12, selfcheck",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261210164625_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T18:15:57+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T18:19:29+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S8 재발 판정 오판. 개선안 20261210164625_INC 의 재발 조건 원문은 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true' 인데 tools/VibeManager/orch-recursig.js norm 이 type, noRunId, running 만 읽고 나머지 글을 unparsed 표시 없이 버려 {type:selfcheck} 만 저장됨. orch-selfcheck.js:524 는 hits 의 recur(기준선 비교)를 쓰지 않고 hs.n > 0 이면 올려, 효력 뒤 자가진단 8줄 · 개선안 등록 20261212181926_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261211154921_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T18-16-03_claude_orch.log",
+      "sec": 199,
+      "turns": 26,
+      "costUsd": 1.4877824,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T08:44:07+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라졌지만 개선안 20261212181926_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S8 재발 판정 오판. 개선안 20261210164625_INC 의 재발 조건 원문은 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true' 인데 tools/VibeManager/orch-recursig.js norm 이 type, noRunId, running 만 읽고 나머지 글을 unparsed 표시 없이 버려 {type:selfcheck} 만 저장됨. orch-selfcheck.js:524 는 hits 의 recur(기준선 비교)를 쓰지 않고 hs.n > 0 이면 올려, 효력 뒤 자가진단 8줄(8줄 다 stale false, restaleNo 0)을 재발 8건으로 셈.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl selfcheck 줄, proposals/20261210164625_INC.json, incidents/20261210_132943_R12_ALL.json 의 재발 조건 원문, orch-recursig.js, orch-selfcheck.js s8 대조",
+        "result": "효력 17:05:12 ~ 점검 18:13:16 selfcheck 8줄, stale true 0줄, restaleNo 1 이상 0줄. 고친 상황의 재발 없음"
+      },
+      {
+        "grade": "A",
+        "what": "임시 폴더의 읽기 전용 스크립트 s8chk.js 로 rs.hits 재현",
+        "result": "24시간 창 n 8, base 141, recur false. 48시간, 72시간, 168시간 창도 recur false"
+      },
+      {
+        "grade": "A",
+        "what": "임시 폴더의 읽기 전용 스크립트 s8loss.js 로 사건 기록의 재발 이벤트 조건 원문과 norm 결과 대조",
+        "result": "이벤트 조건 50개 중 23개에서 조건 글이 표시 없이 버려짐"
+      }
+    ],
+    "changed_files": [],
+    "verify": "파일을 고치지 않아 수정 검증은 미실행. 현재 코드 자체 시험 node tools/VibeManager/test/t_orch_recursig.js = ALL PASS(2026-12-12 18:16 이후 실행). 이 시험에는 조건 글이 일부만 읽힌 경우의 표본이 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "재발 서명 이벤트 조건의 칸=값(stale, restaleNo, why 등)을 저장하고, 읽지 못한 글이 남은 조건은 세지 않고 unparsed 로 남김",
+      "evidence": "사건 20261212_181420_R12_ALL. 원문 incidents/20261210_132943_R12_ALL.json agent.proposal.recurSig.events 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true' → 저장값 {type:selfcheck, noRunId:false, running:false}. orch-recursig.js norm 은 문자열에서 type, noRunId, running 만 뽑고, 객체 입력도 이 칸과 overtook kind 밖의 칸을 버림. 사건 기록의 이벤트 조건 50개 중 23개가 같은 손실(예 20261205_130520_R7_ALL 'claude.end exit 1 hasResult true afterResultKill true', 20261210_010044_R12_ALL_2 'claude.result turns 0 isError false win vma'). 이 손실이 S8 오판으로 이어진 사례 2건 = 20261211_153724_R12_ALL(claude.end 147건), 20261212_181420_R12_ALL(selfcheck 8건)",
+      "targets": [
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ],
+      "before_after": "변경 전: norm 이 이벤트 조건 글에서 type, noRunId, running(overtook 은 kind)만 저장하고 나머지를 표시 없이 버림. 변경 후: (1) 객체 {type, where:{칸:값}} 와 글 'type 칸=값 칸=값' 을 읽어 where 로 저장하고, count 는 where 의 칸이 다 맞는 줄만 셈(참거짓과 숫자는 같은 값, 글자는 포함 비교). 중복 제거 키에도 where 를 넣음. (2) type, noRunId, running, where 로 읽고 남은 글이 있으면 그 조건 전체를 unparsed 에 원문으로 남기고 events 에 넣지 않음. (3) orch-agent.js 와 orch-ladder.js 의 recurSig 작성 안내에 where 형식과 예 {type:'selfcheck', where:{stale:true, restaleNo:2}} 를 넣고, events.jsonl 에 있는 type 과 칸 이름만 쓰게 함. where 가 없는 기존 저장 서명과 overtook 조건의 셈은 그대로 둠",
+      "verify": "node tools/VibeManager/test/t_orch_recursig.js 에 표본 추가: (1) 12-12 17:10~18:09 selfcheck 8줄(stale false)에 where {stale:true, restaleNo:2} = 0건. (2) 12-10 13:07:05 줄(stale true, restaleNo 2) = 1건. (3) 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true' 원문 = events 0개, unparsed 1개. (4) 종전 표본 26개 PASS 유지. 이어서 node tools/VibeManager/test/run_all.js 새 FAIL 0. 지금 잰 값 = 원문 조건 50개 중 23개가 표시 없이 버려짐, 위 8줄을 8건으로 셈. 이 변경만으로 기대하는 값 = 같은 50개를 다시 norm 에 넣으면 표시 없이 버려지는 조건 0개. 이미 저장된 20261210164625_INC 서명은 바뀌지 않아 S8 항목 해소는 20261211154921_INC 반영으로 확인",
+      "rollback": "대상 4개 파일을 반영 전 백업으로 되돌림. where 칸이 저장된 안은 종전 코드에서 where 를 무시하고 type 만 셈",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 규칙(S8) 오판 2건(20261211_153724_R12_ALL, 20261212_181420_R12_ALL)이 같은 저장 함수의 조건 손실에서 나왔고, 이벤트 조건 50개 중 23개가 같은 손실임",
+      "recurSig": {
+        "rules": [],
+        "funcs": [
+          "orch-recursig.js:norm",
+          "orch-recursig.js:count"
+        ],
+        "events": [],
+        "note": "events.jsonl 에 이 손실을 남기는 줄이 없음. 재발 확인은 반영 뒤 새 사건의 조건 원문과 저장된 서명 대조 건수로 함"
+      }
+    },
+    "followups": [
+      {
+        "title": "S8 이 효력 전 기준 건수와 비교한 recur 로 재발을 판정(selfcheck 사례 추가)",
+        "dupOf": "20261211154921_INC",
+        "evidence": "사건 20261212_181420_R12_ALL 도 같은 원인임. orch-selfcheck.js:524 if (hs.n > 0). 20261210164625_INC 서명 {type:selfcheck} 은 24시간 창 n 8, base 141, recur false 인데 재발 8건으로 올라옴. 8줄 다 stale false, restaleNo 0. 시험 표본에 selfcheck 8건, 기준 141건 → 항목 0건을 더할 것",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/orch-recursig.js"
+        ],
+        "before_after": "20261211154921_INC 와 같음. 시험 표본 1개만 더함",
+        "verify": "S8 다시 실행. 지금 값 = S8|20261210164625_INC 항목 1건(result.json 2026-12-12 18:13:16). 20261211154921_INC 반영만으로 기대하는 값 = 0건",
+        "rollback": "20261211154921_INC 와 같음",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "판정식 1곳의 오판이고 기존 대기 안이 같은 줄을 고침"
+      }
+    ]
+  },
+  "proposal": "20261212181926_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212181926_INC",
+    "at": "2026-12-12T18:19:29+09:00"
+  },
+  "progressAt": "2026-12-12T18:19:29+09:00",
+  "gone": true
+}

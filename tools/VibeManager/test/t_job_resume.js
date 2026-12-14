@@ -48,7 +48,9 @@ const cnt = k => { try { return fs.readFileSync(path.join(root, 'out', `cnt_${k}
   delete a.screens[0].resume;
   { const pd = path.join(vibeDir, 'orch', 'chain_progress'); const cur = fs.readdirSync(pd).filter(n => n.startsWith('RSM0001'))[0]; const r0 = JSON.parse(fs.readFileSync(path.join(pd, cur), 'utf8')); fs.writeFileSync(path.join(pd, 'RSM0001_1000.json'), JSON.stringify(Object.assign({}, r0, { runId: 'RSM0001_1000', updatedMs: r0.updatedMs - 60000 }))); }
   W('fast.flag', '1');
+  const st0 = a.startedAt; const tRe = Date.now();
   chk('작업 재개 시작', jr2.start(j.id) === true);
+  { const s1 = jr2.get(j.id); chk('R389 다시 시작: startedAt = 다시 시작한 시각 · 첫 시작 = firstStartedAt', !!st0 && s1.startedAt !== st0 && Math.abs(Date.parse(s1.startedAt) - tRe) < 3000 && s1.firstStartedAt === st0, JSON.stringify({ st0, now: s1.startedAt, first: s1.firstStartedAt })); }
   const t0 = Date.now(); let b; while (Date.now() - t0 < 30000) { b = jr2.get(j.id); if (!/^(running|pausing)$/.test(b.status)) break; await sleep(150); }
   chk('재개 끝 = 화면 완료', b.screens[0].status === 'done', st(b) + ' ' + b.screens[0].summary);
   chk('1단계 다시 안 돌고(1회) 3단계 실행(1회)', cnt('a') === 1 && cnt('c') === 1, `a=${cnt('a')} c=${cnt('c')}`);

@@ -1,0 +1,123 @@
+{
+  "id": "20261212_212918_R12_ALL",
+  "at": "2026-12-12T21:29:18+09:00",
+  "ms": 1797078558040,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261204085337_INC 를 5개 세션이 반영(3.9M 토큰)",
+  "screen": "",
+  "sig": "R12|S17|T1|20261204085337_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "24시간 안 세션 5개(편집 없음 2개), 처음 2026-12-12T09:37, 마지막 2026-12-12T09:49. 세션 98ae9992, a3a57848, c9ab92b1, d1b6560e, e5e4b4a8. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+  "evidence": {
+    "check": "S17",
+    "key": "S17|T1|20261204085337_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T21:50:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T21:52:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 토큰 낭비 점검 T1 의 안 id 읽기 오판. tools/VibeManager/orch-tokwatch.js:46 propOf 가 '이번 일은' 뒤 첫 안 id 를 쓰는데, 반영 요청 글(orch-improve.js:1060 이하)은 [개선안] 본문 앞에 검증 항목 문구와 '먼저 반영된 안' 목록을 넣어 그 안의 20261204085337_INC 를 집음. 세션 5개의 본문 id 는 20261204090534_SELF(2개), 20261204071809_SELF, 20261210133356_INC, 20261210135828_INC · 같은 개선안이 이미 있음 20261212120851_INC(pending, 자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261212120851_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T21-50-09_claude_orch.log",
+      "sec": 124,
+      "turns": 21,
+      "costUsd": 1.1458564,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T19:39:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S17 항목에서 사라졌지만 개선안 20261212120851_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "토큰 낭비 점검 T1 의 안 id 읽기 오판. tools/VibeManager/orch-tokwatch.js:46 propOf 가 '이번 일은' 뒤 첫 안 id 를 쓰는데, 반영 요청 글(orch-improve.js:1060 이하)은 [개선안] 본문 앞에 검증 항목 문구와 '먼저 반영된 안' 목록을 넣어 그 안의 20261204085337_INC 를 집음. 세션 5개의 본문 id 는 20261204090534_SELF(2개), 20261204071809_SELF, 20261210133356_INC, 20261210135828_INC 이고, 20261204085337_INC 의 apply.start 는 events.jsonl 에 1건(2026-12-12 17:35:20)임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건의 세션 5개와 실제 반영 세션 db90f6d5 의 첫 요청 글에서 점검이 센 id 와 [개선안] 본문 id 를 대조",
+        "result": "6개 모두 다름. 20261204085337_INC 를 맡은 세션은 db90f6d5 1개"
+      },
+      {
+        "grade": "A",
+        "what": "24시간 안 반영 세션 160개에 본문 id 방식을 모의 적용(2026-12-12 21:51:11)",
+        "result": "112개 id 가 다름. 안 1개당 최대 세션 수 지금 방식 19개, 본문 id 방식 2개(기준 4). 본문 id 를 못 읽은 세션 0개"
+      },
+      {
+        "grade": "A",
+        "what": "끝나지 않은 개선안 대조",
+        "result": "원인과 대상이 같은 20261212120851_INC 가 pending. 새 안을 만들지 않고 연결"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-12 21:51:11 node tools/VibeManager/test/t_tokwatch.js: ALL PASS(반영 전 기준, 본문 id 표본은 아직 없음). 코드 수정이 없어 반영 뒤 검증은 미실행이며 20261212120851_INC 반영 때 실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L3",
+    "levelWhy": "같은 규칙(S17 T1), 같은 원인(propOf 첫 id 읽기)의 오판 사건 3건: 20261212_120209_R12_ALL, 20261212_144214_R12_ALL_3, 20261212_212918_R12_ALL",
+    "proposal": {
+      "title": "토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(먼저 반영된 안 목록의 id 를 잘못 집음)",
+      "dupOf": "20261212120851_INC",
+      "evidence": "orch-tokwatch.js:46 propOf 가 '이번 일은' 뒤 첫 id 를 씀. 사건 20261212_212918_R12_ALL 의 세션 5개 본문 id 는 4종인데 propOf 는 모두 20261204085337_INC. 2개는 검증 항목 문구, 3개는 먼저 반영된 안 목록에서 집음. 2026-12-12 21:51 측정: 반영 세션 160개 중 112개 id 가 다름",
+      "targets": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ],
+      "before_after": "전: propOf = '이번 일은' 뒤 첫 안 id. 후: '이번 일은' 뒤 글의 마지막 줄머리 '[개선안]' 다음 JSON 의 \"id\" 값. 없으면 종전 방식. 시험 표본에 검증 항목 문구에 다른 안 id 가 있는 요청 글 1건을 더함",
+      "verify": "1) node tools/VibeManager/test/t_tokwatch.js: 2026-12-12 21:51 ALL PASS(새 표본 없음) → 반영 뒤 새 표본 포함 ALL PASS. 2) summarize 로 세션 98ae9992, e5e4b4a8, a3a57848, c9ab92b1, d1b6560e 의 prop 확인: 지금 5개 모두 20261204085337_INC → 반영 뒤 차례로 20261204090534_SELF, 20261204090534_SELF, 20261204071809_SELF, 20261210133356_INC, 20261210135828_INC",
+      "rollback": "두 파일의 .bak 복원",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 규칙, 같은 원인의 오판 사건 3건(2026-12-12 12:02, 14:42, 21:29)",
+      "recurSig": {
+        "rules": [
+          "R12|S17|T1"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-tokwatch.js:propOf"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(3번째 사건 근거)",
+        "dupOf": "20261212120851_INC",
+        "evidence": "사건 20261212_212918_R12_ALL: 세션 5개의 본문 id 가 4종인데 propOf 는 모두 20261204085337_INC. 2개(98ae9992, e5e4b4a8)는 먼저 반영된 안 목록이 아닌 검증 항목 v1 문구의 id 를 집음. 시험 표본에 이 모양 1건이 필요함. 2026-12-12 21:51 측정 반영 세션 160개 중 112개 id 가 다름, 안 1개당 최대 세션 수 지금 방식 19개, 본문 id 방식 2개. 같은 원인 사건 3건째라 단계 L3",
+        "targets": [
+          "tools/VibeManager/orch-tokwatch.js",
+          "tools/VibeManager/test/t_tokwatch.js"
+        ],
+        "before_after": "20261212120851_INC 와 같음. 시험 표본에 검증 항목 문구에 다른 안 id 가 있는 요청 글 1건을 더함",
+        "verify": "node tools/VibeManager/test/t_tokwatch.js: 2026-12-12 21:51 ALL PASS(새 표본 없음) → 반영 뒤 새 표본 포함 ALL PASS",
+        "rollback": "두 파일의 .bak 복원",
+        "impact": "fix",
+        "level": "L3",
+        "levelWhy": "같은 규칙, 같은 원인의 오판 사건 3건"
+      }
+    ]
+  },
+  "proposal": "20261212120851_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212120851_INC",
+    "at": "2026-12-12T21:52:17+09:00"
+  },
+  "progressAt": "2026-12-12T21:52:17+09:00",
+  "gone": true
+}

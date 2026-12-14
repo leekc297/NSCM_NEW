@@ -1,0 +1,108 @@
+{
+  "id": "20261210_114045_R12_ALL_2",
+  "at": "2026-12-10T11:40:45+09:00",
+  "ms": 1796870445740,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: 세션에서 개선안 JSON 을 손으로 옮길 때 보류 해제를 orch-batch unpark 경로로만 하게 함",
+  "screen": "",
+  "sig": "R12|S8|20261204192320_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261204192320_INC 반영 2026-12-10 04:11 · 재발 20261210_113606_R12_ALL",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261204192320_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T12:38:33+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T12:39:51+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S8 재발 판정(tools/VibeManager/orch-selfcheck.js:444)이 원래 사건 20261204_150322_R12_ALL 과 rule, sig(R12|S13|U3|stuckProp)가 같은 효력 뒤 사건 20261210_113606_R12_ALL 을 재발로 셈. 원래 사건의 다른 안 20261204192319_INC(반영 루프와 U3 진입 조건 공용)가 pending 이고, 192320_INC 가 고친 보류 표시 잔존은 2026-12-10 12:39 측정에서 대기 128건 중 0건임. 재발 사건은 agent. · 개선안 등록 20261210123951_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T12-38-38_claude_orch.log",
+      "sec": 68,
+      "turns": 10,
+      "costUsd": 0.6677159,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T20:23:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라졌지만 개선안 20261210123951_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S8 재발 판정(tools/VibeManager/orch-selfcheck.js:444)이 원래 사건 20261204_150322_R12_ALL 과 rule, sig(R12|S13|U3|stuckProp)가 같은 효력 뒤 사건 20261210_113606_R12_ALL 을 재발로 셈. 원래 사건의 다른 안 20261204192319_INC(반영 루프와 U3 진입 조건 공용)가 pending 이고, 192320_INC 가 고친 보류 표시 잔존은 2026-12-10 12:39 측정에서 대기 128건 중 0건임. 재발 사건은 agent.cause_class 가 없어 diffCause(:434)도 적용 안 됨",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261204192320_INC, 사건 20261204_150322_R12_ALL·20261210_113606_R12_ALL 대조, orch-selfcheck.js:432-452 s8 읽음",
+        "result": "두 사건 sig 같음, 재발 사건 내용은 반영 시도 정체·BATCH JOB 목록 밖 389건이고 손 이동 보류 잔존과 다름"
+      },
+      {
+        "grade": "A",
+        "what": "같은 incident 를 가진 개선안 조회",
+        "result": "20261204192319_INC pending, 20261204192320_INC applied"
+      },
+      {
+        "grade": "A",
+        "what": "batch.json B20261203_REGROUP_R order 256건 중 pending 의 park, 미래 autoWaitMs, 보류 waitNote 셈(2026-12-10 12:39 KST)",
+        "result": "pending 128건 중 보류 표시 남음 0건"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 의 S8 재발 판정 안 대조",
+        "result": "20261204090329_SELF(pending, L3) 후 (2)가 같은 원인과 대상. 20261202165931_INC 는 판정 사유 비교로 일부만 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 수정 없음. 2026-12-10 12:39 KST node -e 로 B20261203_REGROUP_R pending 128건 중 보류 표시 잔존 0건 확인. 시험 미실행(수정 없음)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "S8 재발 판정: 같은 원 사건의 다른 안이 대기 중이면 재발로 세지 않음",
+      "evidence": "orch-selfcheck.js:444 rule·sig 비교만 함. 사건 20261210_113606_R12_ALL 이 개선안 20261204192320_INC 재발로 잡힘. 같은 원 사건 20261204_150322_R12_ALL 의 20261204192319_INC pending. 보류 잔존 0/128건(2026-12-10 12:39)",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "before_after": "전: 원 사건과 rule, sig 가 같으면 재발로 셈. 후: 같은 incident 의 다른 안이 pending 또는 apply-failed 이면 재발로 세지 않고 info.siblingPending 에 남김",
+      "verify": "S8 다시 실행 뒤 S8|20261204192320_INC 항목 지금 1건, 기대 0건. info.siblingPending 에 20261204192319_INC 있음",
+      "rollback": "orch-selfcheck.js s8 의 sibling 조건 삭제",
+      "level": "L3",
+      "levelWhy": "같은 규칙(S8 재발 판정)의 오판이 2건 이상임. 대기 중인 S8 판정 안 20261202165931_INC, 20261204090329_SELF, 20261204091010_INC, 20261210121419_INC 4건과 이번 1건",
+      "dupOf": "20261204090329_SELF",
+      "recurSig": {
+        "rules": [
+          "R12|S8"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:s8"
+        ],
+        "events": [
+          "S8 재발 사건 id 의 incident 에 pending 형제 안 있음"
+        ]
+      }
+    }
+  },
+  "proposal": "20261210123951_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210123951_INC",
+    "at": "2026-12-10T12:39:51+09:00"
+  },
+  "progressAt": "2026-12-10T12:39:51+09:00",
+  "gone": true
+}

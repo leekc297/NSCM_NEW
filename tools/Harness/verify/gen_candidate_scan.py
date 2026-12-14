@@ -5,7 +5,7 @@
 파일을 고치지 않는다. 실행 기록(.vibe/orch/events.jsonl, .vibe/logs)만 읽는다.
 
 묶음 kind
-  G1 요청 작업(VM 프롬프트): 같은 세션의 이어진 실행을 1건으로, 뜻이 같은 요청끼리 묶음
+  G1 요청 작업(VM 프롬프트): 같은 세션에서 이어진 실행(짧은 글, 진행·계속·회신 글, 같은 뜻)만 1건으로, 뜻이 같은 요청끼리 묶음
   G2 업무 단계(VMW, VM 체인)의 AI 단계
   G3 VMO 자신의 AI 작업(진단, 반영 등)
   G4 스크립트 단계가 느림(체인 checklist 는 CHKSPEED 영역이 봄)
@@ -31,6 +31,7 @@ MIN_AI = 120; MIN_SCRIPT = 300; MIN_VMO_RUNS = 3; MAX_REFS = 4
 RX_TOOL = re.compile(rb'"type":"tool_use","id":"[^"]+","name":"(\w+)"')
 RX_WRITE = re.compile(rb'"name":"Write","input":\{"file_path":"([^"]+\.(?:py|js|sql|ps1))"')
 RX_PY = re.compile(rb'python3? (?:-u )?(?:-c |- <<|-<<)')
+RX_CONT = re.compile(r'\s*(?:(?:남은|잔여)\s*(?:항목|작업|것)|작업\s*재개|이어서|계속|네(?:\s|[,.!]|$)|진행해\s*주세요|권장(?:안)?\s*대로|결과\s*회신)')  # 이어진 실행 글 앞머리(match)
 STEP_DOWN = (1, 3, 10, 30)
 KINDS = {'G1': '요청 작업', 'G2': '업무 AI 단계', 'G3': 'VMO AI 작업', 'G4': '느린 스크립트 단계', 'G5': '생성기 효과 없음'}
 STOP = set('해주세요 해줘 주세요 부탁 요청 진행 확인 합니다 입니다 있습니다 해당 대한 위한 그리고 관련 이번 작업 처리 파일 결과 현재 다시 모두 전체 가능 하도록 되도록 하는 되는 있는 없는'.split())
@@ -138,7 +139,7 @@ def works(root, days):
     for e in ai:
         sec = (e.get('ms_run') or 0) / 1000; src = e.get('source') or ''
         if src == 'prompt':
-            k = e.get('session') or e.get('log'); s = sess.setdefault(k, {'sec': 0, 'runs': []}); s['sec'] += sec; s['runs'].append(e)
+            sess.setdefault(e.get('session') or e.get('log'), []).append(e)
             continue
         if sec < MIN_AI:
             continue
@@ -148,12 +149,21 @@ def works(root, days):
         if src == 'orch':
             name = ' '.join(name.split()[:2])
         res.append({'kind': 'G2' if src == 'chain' else 'G3', 'key': name, 'toks': None, 'title': name, 'sec': sec, 'e': e})
-    for s in sess.values():
-        if s['sec'] < MIN_AI:
-            continue
-        e = max(s['runs'], key=lambda x: x.get('ms_run') or 0); first = min(s['runs'], key=lambda x: x['ms'])
-        res.append({'kind': 'G1', 'key': '', 'toks': '', 'title': '', 'sec': s['sec'], 'e': e, 'first': first, 'turns': len(s['runs']),
-                    'logs': [(x is first, x['ms'], (x.get('ms_run') or 0) / 1000, x.get('log')) for x in sorted(s['runs'], key=lambda x: x['ms'])]})
+    for runs in sess.values():   # 세션 안 실행을 시각 순으로 → 이어진 실행(짧은 글, 진행·계속·회신 글, 첫 요청과 같은 뜻)만 앞 작업에 합침
+        jobs = []
+        for e in sorted(runs, key=lambda x: x['ms']):
+            req = read_req(root, e.get('log')); tk = tokens(req)
+            if jobs and (len(tk) <= 3 or RX_CONT.match(req) or same(jobs[-1]['toks'], tk)):
+                jobs[-1]['runs'].append(e)
+            else:
+                jobs.append({'req': req, 'toks': tk, 'runs': [e]})
+        for j in jobs:
+            sec = sum((x.get('ms_run') or 0) / 1000 for x in j['runs'])
+            if sec < MIN_AI:
+                continue
+            e = max(j['runs'], key=lambda x: x.get('ms_run') or 0); first = j['runs'][0]
+            res.append({'kind': 'G1', 'key': '', 'toks': '', 'title': '', 'sec': sec, 'e': e, 'first': first, 'req': j['req'], 'turns': len(j['runs']),
+                        'logs': [(x is first, x['ms'], (x.get('ms_run') or 0) / 1000, x.get('log')) for x in j['runs']]})
     return res, script
 
 
@@ -165,7 +175,7 @@ def scan(root=ROOT, days=14):
     for w in ws:
         log = w['e'].get('log'); req, tools, made = '', {}, []
         if w['kind'] == 'G1':
-            req = read_req(root, w['first'].get('log')); w['toks'] = tokens(req); w['title'] = re.sub(r'\s+', ' ', req)[:90]
+            req = w['req'] if 'req' in w else read_req(root, w['first'].get('log')); w['toks'] = tokens(req); w['title'] = re.sub(r'\s+', ' ', req)[:90]
             if not w['toks']:
                 ign['요청 글을 읽지 못함'] += 1; continue
             g = next((x for x in groups.values() if x['kind'] == 'G1' and same(x['toks'], w['toks'])), None)
@@ -302,7 +312,12 @@ def selftest():
     c = f('재고'); chk('이어진 실행 2회(도구 1건, 2건) = refs 2개, tools 합 3건', [x.split('/')[-1] for x in c.get('refs', [])] == ['6.log', '7.log'] and sum(c['tools'].values()) == 3 and c['sec_total'] == 400, c.get('tools'))
     c = f('출하'); chk('5MB 로그의 앞부분 도구 호출도 셈', sum(c.get('tools', {}).values()) == 3, c.get('tools'))
     c = f('달력'); chk('실행 6회 = refs 4개(첫 실행 + 긴 실행, 시각 순), tools 는 6회 합', [x.split('/')[-1] for x in c.get('refs', [])] == ['20.log', '23.log', '24.log', '25.log'] and sum(c['tools'].values()) == 6, c.get('refs'))
-    chk('로그 없음 = 빈 값', read_req(root, '.vibe/logs/none.log') == '' and read_tools(root, ['.vibe/logs/none.log', None]) == ({}, []))
+    prompt(30, '창고 재고 실사 보고서 양식 만들어주세요', 200, 's10', 3000); prompt(31, '남은 항목 작업 이어서 마무리 정리 진행해주세요', 150, 's10', 2000)
+    prompt(32, '협력사 납기 지연 알림 메일 문구 검토', 250, 's10', 1000)
+    r = run(); a, b = f('실사'), f('협력사')
+    chk('같은 세션의 다른 요청 2건 = G1 묶음 2개', a.get('runs') == 1 and b.get('runs') == 1 and b.get('sec_total') == 250 and a.get('key') != b.get('key'), (a.get('key'), b.get('key')))
+    chk("'남은 항목 ... 진행해주세요' = 앞 요청에 합산", a.get('sec_total') == 350 and [x.split('/')[-1] for x in a.get('refs', [])] == ['30.log', '31.log'], a.get('refs'))
+    chk('로그 없음 = 빈 값',read_req(root, '.vibe/logs/none.log') == '' and read_tools(root, ['.vibe/logs/none.log', None]) == ({}, []))
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 

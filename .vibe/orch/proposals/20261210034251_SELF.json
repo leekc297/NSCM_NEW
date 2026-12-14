@@ -1,0 +1,119 @@
+{
+  "id": "20261210034251_SELF",
+  "at": "2026-12-10T03:42:51+09:00",
+  "ms": 1796841771263,
+  "source": "self",
+  "status": "applied",
+  "sig": "n_inc recursig events 에 입장 추월 조건 overtook admit 채움",
+  "title": "20261201072653_INC recurSig events 에 입장 추월 조건 overtook admit 채움",
+  "evidence": "20261201231418_INC status applied. orch-recursig.js:22-31 이 'overtook admit' 글을 {type:overtook, kind:admit} 로 읽고 55-70 overtakes() 가 추월을 셈. 이번 반영으로 20261201072653_INC 의 events 가 비어 재발을 세지 않음",
+  "targets": [
+    ".vibe/orch/proposals/20261201072653_INC.json"
+  ],
+  "before_after": "전: recurSig.events [] + note '추월 조건은 20261201231418_INC 반영 뒤 채움'. 후: events [{type:'overtook', kind:'admit'}], note 삭제",
+  "verify": "node -e 로 hits({funcs:['run_verify.py:admit_by_load'], events:['overtook admit']}, {events: events.jsonl, sinceMs: 2026-12-02T08:27:19+09:00}) 실행. 2026-12-10 03:41 측정값 n=0, base 3, recur false. 이 안만 반영하면 hits 값이 같은 n=0, base 3 으로 나와야 함",
+  "rollback": "recurSig.events 를 [] 로, note 를 이번 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T21:37:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:37:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2137"
+    },
+    {
+      "at": "2026-12-13T21:37:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T21:39:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T21:39:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전(2026-12-13 21:38:02): open {\"n\":0,\"base\":3,\"recur\":false}, file sig {\"n\":0,\"base\":0,\"recur\":false}. 반영 뒤(2026-12-13 21:38:10): open {\"n\":0,\"base\":3,\"recur\":false}, file sig {\"n\":0,\"base\":3,\"recur\":false}. JSON.parse 통과, norm 결과 events [{\"type\":\"overtook\",\"kind\":\"admit\"}], unparsed 없음 · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T21-37-48_20261210034251SELF_claude_orch.log",
+      "sec": 64,
+      "costUsd": 0.525857,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:59:32+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8635, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203120203_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797165414735,
+  "autoFp": "01c3254a86",
+  "applyStartMs": 1797165467570,
+  "aiEndMs": 1797165533267,
+  "verifyJudge": {
+    "at": "2026-12-13T21:39:00+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2137",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797165540118,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 hits({funcs:['run_verify.py:admit_by_load'], events:['overtook admit']}, {events: events.jsonl 56126줄, sinceMs: 2026-12-02T08:27:19+09:00}) 실행. 반영 뒤 출력 {\"n\":0,\"base\":3,\"recur\":false}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "events 를 2026-12-10 03:41 까지로 자르고 nowMs 를 같은 시각으로 줘 다시 잼(반영 전 실행). n 0, base 3, recur false 로 개선안 측정값과 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 n 0, base 3 → 반영 뒤 n 0, base 3. 파일에 저장된 recurSig 로 잰 값은 n 0, base 0 → n 0, base 3"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/proposals/20261201072653_INC.json"
+    ],
+    "verify_result": "반영 전(2026-12-13 21:38:02): open {\"n\":0,\"base\":3,\"recur\":false}, file sig {\"n\":0,\"base\":0,\"recur\":false}. 반영 뒤(2026-12-13 21:38:10): open {\"n\":0,\"base\":3,\"recur\":false}, file sig {\"n\":0,\"base\":3,\"recur\":false}. JSON.parse 통과, norm 결과 events [{\"type\":\"overtook\",\"kind\":\"admit\"}], unparsed 없음",
+    "note": "대상은 JSON 1개이고 VM .js 변경 없음. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 지운 note 원문: '입장 추월 조건은 20261201231418_INC(overtook) 반영 뒤 채움. R4, wait.start 는 순서를 지켜 기다린 화면도 남겨 재발로 세지 않음'"
+  },
+  "snap": "prop_20261210034251_SELF",
+  "earlyClosed": "2026-12-13T21:39:00+09:00"
+}

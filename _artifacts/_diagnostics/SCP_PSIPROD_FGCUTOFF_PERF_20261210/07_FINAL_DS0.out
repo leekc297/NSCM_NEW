@@ -1,0 +1,4 @@
+10:52:14 proc=PR_SCP_ANL_PSI_PRODUCTION_U1210F oid=186565 args={'cyc': 'WEEKLY', 'st': '20260817', 'pid': '1457', 'mid': '2', 'seq': '1', 'pt': 'PR', 'mst': '81::WEEKLY', 'div': '81', 'eng': '1457::PR::1'} opts=['DS0']
+10:53:22 elapsed=67.3 ret=1 gets=12363357 tempwrites=0
+10:53:28 final rows,hash,qtysum=(1592850, 3422755540530479, -5519119272.040469)
+10:53:39 rollback done

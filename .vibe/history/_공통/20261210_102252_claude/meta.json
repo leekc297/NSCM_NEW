@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T10:22:52+09:00",
+  "end": "2026-12-10T10:30:41+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "프롬프트 입력값에 대해서 CONSOLE 에 보일 때는 2줄로 표기 3줄 이상일때는 3줄 Show more ... 클릭 시 확장해서 보여줄 수 있도록 해주세요. \n그리고 조금전과 같이 vm이 잠깐 멈춘 상태일때는 멈춘 상태를 표시할 수 있으면 좋겠습니다. 프롬프트 입력 시 나 방금과 같이 첨부 파일 추가시에 반응하지 않으면 저는 멈춰 있는 것을 인지하는데, 다른 사람들은 인지가 안될 것 같아요. 어떻게 표현하는게 좋을 지 제안해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T10-22-52_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

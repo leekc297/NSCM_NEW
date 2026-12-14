@@ -1,0 +1,181 @@
+{
+  "id": "20261210192343_SELF",
+  "at": "2026-12-10T19:23:43+09:00",
+  "ms": 1796898223762,
+  "source": "self",
+  "status": "superseded",
+  "sig": "orch batch.js 가 retrymax retriesof 를 module.exports 에 더해 orch selfcheck 와 같은 함수를 씀",
+  "title": "orch-batch.js 가 retryMax, retriesOf 를 module.exports 에 더해 orch-selfcheck 와 같은 함수를 씀",
+  "evidence": "tools/VibeManager/orch-batch.js:531 retryMax, :537 retriesOf 정의. :718 module.exports 에 두 이름 없음(Grep 0건). 개선안 20261203071837_SELF before_after 에 'export 해서 같이 씀'이 있으나 targets 밖",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "module.exports 에 retryMax, retriesOf 없음 → 추가. orch-selfcheck.js batchRetryLimit 가 같은 규칙으로 따로 셈 → orch-batch 함수를 그대로 씀",
+  "verify": "node -e \"const b=require('./tools/VibeManager/orch-batch');console.log(typeof b.retryMax, typeof b.retriesOf)\" 지금 값 undefined undefined → 기대 function function. node tools/VibeManager/test/t_followups_failed.js PASS 17 유지",
+  "rollback": "orch-batch.js module.exports 에서 두 이름을 뺌",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T21:19:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T21:20:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8285, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 21:11:39), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self2119"
+    },
+    {
+      "at": "2026-12-12T21:20:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T21:25:21+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 26.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-12T21:25:25+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212212441_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612122 · 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8286, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 26.3초(다시 실패 1) · 대상 파일 29개 복원(orch-batch.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_batch_retry.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-12T21-20-12_20261210192343SELF_claude_orch.log",
+      "sec": 144,
+      "costUsd": 0.8043162,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_retry.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T22:00:33+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261212220032_SELF 로 다시 올림(자동 반영). 원인 이 안과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) t_orch_agent.js 는 반영 전 게이트(2026-12-12 21:20:05 기록, 잰 시각 21:11:39)에서도 시험 304/305, FAIL 3 이었고 반영 뒤(21:25:25)도 304/305, FAIL 3 임. 앞선 안 20261210133356_INC 도 21:05:57 에 같은 시험, 같은 FAIL 3 으로 되돌려짐. 실패 원인은 tools/VibeManager/orch-improve.js:166, :169 linkIncidents 가 조치 중(acting) 사건도 pr.incident 일치만으로 담당(handler)을 붙이는 것임. t_orch_agent.js:79, :99, :113 은 담당이 없어야 통과함. 20261204085857_INC 반영(12-12 19:07) 뒤부터 실패함(20261212192641_INC, 20261212210900_SELF 근거). (2) orch-improve.js:556 gateKey 는 개선안 번호를 빼지 않음. 실패 문장에 시험이 실행마다 새로 만드는 번호(21:05 20261212210515_INC, 21:25 2026121221"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203071837_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797077987200,
+  "autoFp": "e5d65626fd",
+  "applyStartMs": 1797078010703,
+  "aiEndMs": 1797078156051,
+  "verifyJudge": {
+    "at": "2026-12-12T21:22:40+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e typeof 확인: 반영 전 'undefined undefined' → 반영 뒤 'function function'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_followups_failed.js: 반영 전 PASS 17, ALL PASS → 반영 뒤 PASS 17, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch_retry.js"
+    ],
+    "verify_result": "2026-12-12 21:20:20 반영 전 측정, 21:21:01 부터 반영 뒤 측정. v1 'undefined undefined' → 'function function'. v2 PASS 17 ALL PASS → PASS 17 ALL PASS. 문장 규칙 doc_style.py orch-batch.js: '위반 2 | 수식어 1 번역투 1' → '위반 2 | 수식어 1 번역투 1'(늘지 않음). node --check orch-batch.js 오류 없음. 추가 실행(반영 뒤만): t_orch_batch_retry.js ALL PASS(새 확인 'PASS retryMax, retriesOf 내보냄(rerunMax 1, 합계 3)' 포함), t_orch_selfapply.js ALL PASS, t_wave_own_fail.js ALL PASS. run_all.js 전체는 미실행(VMO 게이트 몫)",
+    "note": "orch-batch.js module.exports 에 retryMax, retriesOf 추가. orch-selfcheck.js batchRetryLimit(1456, 1458줄)는 내보낸 함수가 있으면 쓰도록 이미 되어 있어 고치지 않음(targets 밖). 먼저 반영된 안 4건 뒤에도 module.exports 에 두 이름이 없어 해결되지 않은 상태였음. orch-batch 초기화 전에 batchRetryLimit 가 불리면 retryMax 예외를 errlog 에 적고 종전 규칙으로 셈."
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8286, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 26.3초(다시 실패 1)",
+    "newBad": [
+      "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212212441_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612122"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-12T22:00:31+09:00",
+    "decision": "revise",
+    "cause": "이 안과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) t_orch_agent.js 는 반영 전 게이트(2026-12-12 21:20:05 기록, 잰 시각 21:11:39)에서도 시험 304/305, FAIL 3 이었고 반영 뒤(21:25:25)도 304/305, FAIL 3 임. 앞선 안 20261210133356_INC 도 21:05:57 에 같은 시험, 같은 FAIL 3 으로 되돌려짐. 실패 원인은 tools/VibeManager/orch-improve.js:166, :169 linkIncidents 가 조치 중(acting) 사건도 pr.incident 일치만으로 담당(handler)을 붙이는 것임. t_orch_agent.js:79, :99, :113 은 담당이 없어야 통과함. 20261204085857_INC 반영(12-12 19:07) 뒤부터 실패함(20261212192641_INC, 20261212210900_SELF 근거). (2) orch-improve.js:556 gateKey 는 개선안 번호를 빼지 않음. 실패 문장에 시험이 실행마다 새로 만드는 번호(21:05 20261212210515_INC, 21:25 2026121221",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-12T21-58-26_claude_orch.log",
+    "costUsd": 1.0493864,
+    "sec": 124
+  },
+  "supersededBy": "20261212220032_SELF"
+}

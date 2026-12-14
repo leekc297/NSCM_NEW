@@ -4,6 +4,7 @@ import * as path from 'path';
 //   안전 규칙: 행은 행 전체 값(rowIdentity)으로만 찾는다. 1건이 아니면 그 자리에서 멈추고 수동 원복 정보를 남긴다
 import type { Nscm } from './nscm';
 import { probe } from './probe';
+import { screenFact } from './condeval';  // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir
 import { identExclude, linkedCols, emptyLike, sameRestore } from './rowlink';  // T534 연동 칸(USER_ID → USER_NAME) · T555 빈 값 표시 원복
 
 /** Save 뒤 요청이 없을 때 사유 — 변경 인식 실패(결함) · 업무 검증 차단(입력값 문제 · 결함 아님) · 사유 불명(측정 실패) */
@@ -55,7 +56,7 @@ export async function nextOf(nscm: Nscm, row: number, b: string, cur: string): P
   let lo = -Infinity, hi = Infinity;
   try {
     const menu = String((nscm as unknown as { curMenu?: string }).curMenu || '').toUpperCase();
-    const fp = path.join(__dirname, '..', '..', '..', 'Doc', 'asisfacts', 'screens', menu, 'cell_rules.csv');
+    const fp = screenFact(menu, 'cell_rules.csv');
     if (menu && fs.existsSync(fp)) {
       const lines = fs.readFileSync(fp, 'utf8').replace(/^﻿/, '').split(/\r?\n/); const hd = (lines[0] || '').split(',').map(x => x.replace(/"/g, ''));
       const iC = hd.indexOf('column'), iMin = hd.indexOf('min'), iMax = hd.indexOf('max');

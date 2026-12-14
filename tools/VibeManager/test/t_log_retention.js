@@ -16,18 +16,27 @@ const other = mk('nscm-be/logs/bootRun.out', 200);
 // VM 서버 출력 로그
 const sOld = mk('.vibe/logs/2026-11-19T15-06-52_NSCM_BE.log', 13); const sNew = mk('.vibe/logs/2026-11-30T10-00-00_NSCM_FE.log', 2);
 const sAct = mk('.vibe/logs/2026-11-23T11-24-48_NSCM_BE.log', 9); const sActPart = mk('.vibe/logs/2026-11-23T11-24-48_NSCM_BE_part3_20261120.log', 12);
+// 개선안 20261202174944_SELF(R350): Claude 실행 기록, CheckList 로그 = 수정 시각 기준. 31일 전 = 지움, 2일 전 = 남김
 const cl = mk('.vibe/logs/2026-11-01T10-00-00_claude_orch.log', 31); const ckl = mk('.vibe/logs/2026-11-01T10-00-00_SSP0046_2_CheckList_run.log', 31);
+const clSelf = mk('.vibe/logs/2026-11-02T10-00-00_20261102230921SELF_claude_orch.log', 30); const clNew = mk('.vibe/logs/2026-11-30T10-00-00_claude_wb1.log', 2);
+const cklNew = mk('.vibe/logs/2026-11-30T10-00-00_SCP0028_1_CheckList_run.log', 2); const etc = mk('.vibe/logs/2026-11-01T10-00-00_GAP_분석_SCP0028.log', 31);
+// .vibe/orch 회전 파일: procs.1.jsonl 10일 전 = 지움, mem.1.jsonl 2일 전 = 남김, 날짜 파일 11-20 = 지움, 오늘(12-02) = 남김, events_ 회전 = 남김(비용 집계가 읽음), 원 파일 = 남김
+const oP1 = mk('.vibe/orch/procs.1.jsonl', 10); const oM1 = mk('.vibe/orch/mem.1.jsonl', 2); const oD20 = mk('.vibe/orch/worklog_20261120.jsonl', 12);
+const oDNow = mk('.vibe/orch/worklog_20261202.jsonl', 0); const oEv = mk('.vibe/orch/events_20261101_000000.jsonl', 31); const oBase = mk('.vibe/orch/procs.jsonl', 30);
 fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true }); fs.writeFileSync(path.join(vibeDir, 'orch', 'servers.json'), JSON.stringify([{ name: 'NSCM BE', logF: path.join(root, sAct) }]));
 const dry = LR.prune({ root, vibeDir, now: NOW, dry: true }); const names = dry.removed.map(x => x.file).sort();
-chk('dry = 지우지 않고 목록만', ex(be24) && dry.removed.length === 4, names);
-chk('대상 = 11-24 하루 로그, 9일 전 사본, 13일 전 서버 로그, 실행 중 서버의 12일 전 part', JSON.stringify(names) === JSON.stringify([sActPart, sOld, beBak, be24].sort()), names);
+const want = [sActPart, sOld, beBak, be24, cl, ckl, clSelf, oP1, oD20].sort();
+chk('dry = 지우지 않고 목록만', ex(be24) && ex(cl) && ex(oP1) && dry.removed.length === want.length, names);
+chk('대상 = 11-24 하루 로그, 9일 전 사본, 13일 전 서버 로그, 실행 중 서버의 12일 전 part, 31·30일 전 Claude 기록, 31일 전 CheckList 로그, 회전 파일 2개', JSON.stringify(names) === JSON.stringify(want), names);
 const r = LR.prune({ root, vibeDir, now: NOW });
-chk('지움 4개', r.removed.length === 4 && !ex(be24) && !ex(beBak) && !ex(sOld) && !ex(sActPart), r.removed.map(x => x.file));
+chk(`지움 ${want.length}개`, r.removed.length === want.length && want.every(f => !ex(f)), r.removed.map(x => x.file));
 chk('남김: 11-25 하루 로그, nscm.log, 1일 전 사본, bootRun.out', ex(be25) && ex(beNow) && ex(beBakNew) && ex(other));
 chk('남김: 실행 중 서버 로그(9일 전 수정이어도), 2일 전 서버 로그', ex(sAct) && ex(sNew));
-chk('남김: Claude 실행 기록, CheckList 로그(이름 모양 다름)', ex(cl) && ex(ckl));
+chk('남김: 2일 전 Claude 실행 기록, 2일 전 CheckList 로그, 다른 이름 모양 로그', ex(clNew) && ex(cklNew) && ex(etc));
+chk('남김: 2일 전 mem.1.jsonl, 오늘 날짜 파일, events_ 회전 파일, 원 파일 procs.jsonl', ex(oM1) && ex(oDNow) && ex(oEv) && ex(oBase));
+chk('why = 종류 표시', r.removed.some(x => /^Claude 실행 기록/.test(x.why)) && r.removed.some(x => /^CheckList 로그/.test(x.why)) && r.removed.some(x => /^회전 파일 날짜 20261120/.test(x.why)), r.removed.map(x => x.why));
 const rec = fs.readFileSync(path.join(vibeDir, 'orch', 'log_retention.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
-chk('기록 log_retention.jsonl 1줄(지운 파일, 바이트)', rec.length === 1 && rec[0].removed.length === 4 && rec[0].bytes === 40, rec);
+chk('기록 log_retention.jsonl 1줄(지운 파일, 바이트)', rec.length === 1 && rec[0].removed.length === want.length && rec[0].bytes === want.length * 10, rec);
 fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { logKeepDays: 0 } })); mk('nscm-be/logs/nscm.20261101.log', 31);
 chk('logKeepDays 0 = 끔', LR.prune({ root, vibeDir, now: NOW }).removed.length === 0 && ex('nscm-be/logs/nscm.20261101.log'));
 fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { logRetention: false } }));

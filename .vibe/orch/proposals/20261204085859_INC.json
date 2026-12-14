@@ -3,7 +3,7 @@
   "at": "2026-12-04T08:58:59+09:00",
   "ms": 1796342339138,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "개선안 n_inc 가 n_self 와 같은 안인데 dupof 없이 따로 pending",
   "title": "개선안 20261204075340_INC 가 20261204071809_SELF 와 같은 안인데 dupOf 없이 따로 pending",
   "evidence": "20261204075340_INC title '(20261204071809_SELF 와 같음)', before_after '20261204071809_SELF 와 같음', dupOf null, status pending(08:57 읽음)",
@@ -18,14 +18,93 @@
   "levelWhy": "",
   "incident": "20261204_070354_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:37:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:40:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0337"
+    },
+    {
+      "at": "2026-12-10T03:40:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:42:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:42:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: grep open_proposals.md → 176줄 20261204071809_SELF, 177줄 20261204075340_INC(2건). 반영 뒤 2026-12-10 03:41:19: 열린 상태 조건 재계산 → '열린 반영 중 분기 안 1 [20261204071809_SELF pending]', 20261204075340_INC = superseded, dupOf 20261204071809_SELF, supersededBy 20261204071809_SELF. JSON 파싱 정상 · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-40-08_20261204085859INC_claude_orch.log",
+      "sec": 167,
+      "costUsd": 0.6233270000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:14:59",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796841436106,
+  "autoFp": "f7fbaabbd8",
+  "testsChecked": true,
+  "applyStartMs": 1796841607482,
+  "aiEndMs": 1796841776088,
+  "verifyJudge": {
+    "at": "2026-12-10T03:42:59+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
   },
-  "autoWaitMs": 1801527299078,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841779731,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 proposals/*.json 을 open_proposals.md 와 같은 열린 상태 조건(orch-batch.js:628)으로 거르고 제목 '다른 승인 안을 반영하는 중' 건수를 셈. 반영 전 open_proposals.md 176, 177줄 2건(20261204071809_SELF, 20261204075340_INC) → 반영 뒤 1건 [20261204071809_SELF pending]. 2026-12-10 03:41:19"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 2건 확인. 개선안에 적힌 241, 242줄은 목록이 다시 쓰여 176, 177줄로 바뀜. 반영 뒤 1건"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/proposals/20261204075340_INC.json"
+    ],
+    "verify_result": "반영 전: grep open_proposals.md → 176줄 20261204071809_SELF, 177줄 20261204075340_INC(2건). 반영 뒤 2026-12-10 03:41:19: 열린 상태 조건 재계산 → '열린 반영 중 분기 안 1 [20261204071809_SELF pending]', 20261204075340_INC = superseded, dupOf 20261204071809_SELF, supersededBy 20261204071809_SELF. JSON 파싱 정상",
+    "note": "dupOf 만으로는 open_proposals.md 에서 빠지지 않음(writeOpen 은 status 만 봄, orch-batch.js:643). 개선안의 '반영 대상에서 뺌'에 맞춰 status 를 superseded 로 바꾸고 supersededBy 를 더함(기존 대체 안 113건과 같은 방식). 되돌리기: dupOf, supersededBy 삭제 후 status pending, history 마지막 1건 삭제. open_proposals.md 는 다른 안이 읽는 중이라 다시 쓰지 않음. 원래 안 20261204071809_SELF 는 pending 그대로"
+  },
+  "snap": "prop_20261204085859_INC",
+  "earlyClosed": "2026-12-10T03:42:59+09:00"
 }

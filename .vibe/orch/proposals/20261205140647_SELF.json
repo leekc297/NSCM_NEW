@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:06:47+09:00",
   "ms": 1796447207193,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ln|applyfail|folder target restore",
   "title": "폴더 대상 처리: 사본, 복원, 대상 안팎 구분을 폴더 단위로",
   "evidence": "orch-improve.js:400~405 backupTargets / orch-improve.js:530 restoreTargets unlinkSync / orch-improve.js:439 applySet outside / orch-improve.js:453~456 revertOutside / orch-improve.js:469 outsideLeft / snap before.json 2건 absent 폴더 경로 / vm_errors.jsonl 195 · 진단 사다리 묶음 L3|applyfail| (신규)",
@@ -78,7 +78,66 @@
   "levelWhy": "폴더 대상 안 32건이 같은 코드 경로를 지남. 반영 실패 2건 모두 폴더 대상 때문에 실패 기록이 잘못 남음(복원 실패 1개 표시, 대상 안 파일을 대상 밖으로 표시, REPORT.md를 .bak_failed로 치움)",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T15:28:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T15:29:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8054, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:28:09), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1529"
+    },
+    {
+      "at": "2026-12-12T15:29:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 15:38:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T15:46:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 62개 파일 통과, 시험 59개 통과(53.7초), 문장 규칙 위반 0 · 499.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-proptarget.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 15:46:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212154656_SELF"
+    },
+    {
+      "at": "2026-12-12T15:46:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. t_orch_improve.js 반영 전 PASS 100, ALL PASS(15:31) → 시험만 추가한 상태 FAIL 3건(15:34:46, 복원 실패 1개, 대상 밖 변경 a.csv) → 반영 뒤 PASS 103, exit 0(15:37). 관련 시험 16개 exit 0(15:37:52): t_orch_improve 103, t_orch_proptarget 25, t_orch_backup_gen 11, t_orch_applyfail 18, t_orch_undo 84, t_orch_replay 19, t_orch_apply_rec · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-12T15-29-42_20261205140647SELF_claude_orch.log",
+      "sec": 529,
+      "costUsd": 2.4381224,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T15:49:14+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T17:06:35+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "plain": {
     "what": "개선안 대상이 폴더여도 반영 실패 때 폴더째 정상 복원하고, 폴더 안에 만든 파일을 '대상 밖 변경'으로 잘못 적지 않습니다.",
     "risk": "이미 있던 폴더를 대상으로 잡으면 안의 파일 수만큼 사본을 만듭니다. backupMaxMB 기준(기본 100MB)은 파일마다 그대로 적용합니다.",
@@ -179,7 +238,88 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797056935655,
+  "autoFp": "3ccf7b5b15",
+  "applyStartMs": 1797056980837,
+  "aiEndMs": 1797057511301,
+  "verifyJudge": {
+    "at": "2026-12-12T15:38:35+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 62개 파일 통과, 시험 59개 통과(53.7초), 문장 규칙 위반 0 · 499.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1529",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-proptarget.js"
+  ],
+  "appliedMs": 1797058015728,
+  "synced": [
+    "orch-improve.js",
+    "orch-proptarget.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js: targets ['Doc/x/_doc_style/ (신규)'], 폴더 안 a.csv 생성 뒤 실패하는 재현 시험 추가. 본 코드 수정 전 FAIL, 수정 뒤 PASS, 전체 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 15:34:46 = '복원 실패 1개 · 대상 밖 변경 Doc/x/_doc_style/a.csv 는 AI 가 고치지 않아 그대로 남음' → 반영 뒤 15:34:55 = '대상 파일 1개 복원', 복원 실패 문구 없음, Doc/x/_doc_style.bak_failed_T_DIRNEW/a.csv 있음, 대상 밖 변경 문구 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "이미 있는 폴더 Doc/y/rows/ 시험 추가. new.csv 만 .bak_failed_T_DIROLD 로 이름 바뀜, keep.csv AI 편집 되돌림, 다른 작업이 바꾼 other.csv, other_new.csv 는 그대로. 수정 전 FAIL → 수정 뒤 PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "t_orch_improve.js PASS 수 반영 전 100 → 반영 뒤 103. 기대 +2 에 폴더 대상 집합(applySet) 시험 1건을 더해 +3"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-proptarget.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "t_orch_improve.js 반영 전 PASS 100, ALL PASS(15:31) → 시험만 추가한 상태 FAIL 3건(15:34:46, 복원 실패 1개, 대상 밖 변경 a.csv) → 반영 뒤 PASS 103, exit 0(15:37). 관련 시험 16개 exit 0(15:37:52): t_orch_improve 103, t_orch_proptarget 25, t_orch_backup_gen 11, t_orch_applyfail 18, t_orch_undo 84, t_orch_replay 19, t_orch_apply_recover 9, t_orch_wave 49, t_wave_early_close 18, t_wave_own_fail 17, t_orch_selfapply 98, t_orch_ladder 116, t_orch_gatekey 18, t_run_end 65, t_gate_flaky_rerun 26, t_orch_hotreload 40. node --check 는 두 파일에서 오류 출력 없음. 문장 규칙 검사 출력 'orch-improve.js | 문장 255 | 위반 0', 'orch-proptarget.js | 문장 1 | 위반 0'(반영 전 0, 0). 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "먼저 반영된 5개 안은 폴더 대상을 다루지 않아 문제가 남아 있었음(수정 전 재현 시험 FAIL 로 확인). 안의 글과 다른 점: 1) 폴더 하나가 파일 3,000개 또는 backupMaxMB 를 넘거나 .vibe 아래 이미 있는 폴더면 사본 없이 종전 파일 단위 처리 2) 이미 있는 폴더의 새 파일과 바뀐 파일은 AI 실행 기록에 없으면 다른 작업 것으로 보고 그대로 두며 이력에 이름을 적음 3) 폴더에서 펼친 파일은 옆에 .bak_ 사본을 만들지 않고 CHANGELOG 와 설치 폴더 복사 목록에는 바뀐 파일만 넣음 4) 폴더 안에 새 파일이 있으면 AI 편집 결과 보관(orch-replay)을 하지 않음. targets 의 나머지 시험 파일은 고치지 않음",
+    "followups": [
+      {
+        "title": "BATCH JOB 병렬 묶음의 대상 겹침 판정이 폴더 대상과 그 폴더 안 파일 대상을 겹침으로 보도록 보완",
+        "evidence": "tools/VibeManager/orch-batch.js:614, 619, 622, 637 은 대상 경로 글자가 같은지만 비교(t.includes(f), used.has(f)). tools/VibeManager/orch-improve.js waveCtx others() 도 s.has(low(f)) 로 같은 글자만 비교. 한 안의 대상이 tools/packs/ 이고 다른 안의 대상이 tools/packs/x.json 이면 같은 묶음에 들어가고, 앞 안이 실패하면 폴더 복원이 뒤 안의 파일에 닿을 수 있음(코드로 확인, 실제 발생 사례는 미확인)",
+        "targets": [
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_wave.js"
+        ],
+        "before_after": "전: 경로 글자가 같을 때만 겹침 → 후: orch-proptarget.js under(dir, f) 로 한쪽이 다른 쪽 폴더 아래면 겹침. orch-improve.js waveCtx others() 도 같은 비교를 씀",
+        "verify": "node tools/VibeManager/test/t_orch_wave.js: 대상 'tools/packs/' 안과 'tools/packs/x.json' 안이 같은 묶음에 들어가지 않는 시험 1건 추가. 시험 수 반영 전 PASS 49 → 반영 뒤 기대 50. 겹침 판정 값은 반영 전 미측정",
+        "rollback": "targets 3개 파일을 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205140647_SELF",
+  "earlyClosed": "2026-12-12T15:46:55+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

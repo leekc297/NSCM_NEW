@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:53:14+09:00",
   "ms": 1796323994711,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "pn 기준값 baseline.json paths rulesdir 를 지금 값으로 갱신",
   "title": "P0 기준값 baseline.json paths rulesDir 를 지금 값으로 갱신",
   "evidence": "Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir = C:\\Projects\\NSCM\\rules(12-02 12:34). C:\\Projects\\NSCM\\rules 폴더 없음. 개선안 20261202120659_SELF(12-03 13:38)가 tools/VibeManager/package.json vibeManager.rulesDir 기본값을 'tools/Harness/rules' 로 바꿈. 12-04 03:19~03:33 묶음 1~6 게이트 3 이 이 1키로 실패(B1~B6/gate3.json diff_total 3, diff_vs_p0_calc 0)",
@@ -18,10 +18,123 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T22:13:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:17:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8618, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2214"
+    },
+    {
+      "at": "2026-12-13T22:17:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 22:19:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T22:19:28+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-13 22:17:34 반영 전: pass false, diff_total 24, baseline 대비 환경 제외 차이 5키(rulesDir, claudeModel, modelList, claudeModelSet, planModel) → 22:19:03 반영 뒤: pass false, diff_total 21, 차이 4키(claudeModel, modelList, claudeModelSet, planModel). 종료 코드는 반영 전후 모두 0 아님. baseline.json  · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T22-17-17_20261204035314SELF_claude_orch.log",
+      "sec": 124,
+      "costUsd": 0.8323617999999999,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T22:42:21+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261213224220_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 낡음. 안의 verify 는 2026-12-04 03:19:40 측정(차이 rulesDir 1키, diff_total 3)을 기준으로 반영 뒤 diff_total 0 을 기대함. 2026-12-13 22:17:34 반영 전 값은 diff_total 24, 22:19:03 반영 뒤 값은 21 임(repair_20261204035314_SELF.json result, p4/B1/gate3.json). 남은 21 = 경우 3개 x (종전 계산 대비 claudeModel, claudeModelSet, planModel 3키 + 기준값 대비 claudeModel, modelList, claudeModelSet, planModel 4키). p0_paths.js 144줄은 claudeModel 을 빈 문자열로 두고 claudeModelSet, planModel 키가 없음. 출처 파일 vibe-ctx.js, model-list.js, package.json 은 2026-12-08 에 수정됨(20261209042908_SELF 기록). rulesDir 변경은 맞게 들어가 p4/B1/gate3 의 3경우 paths_diff.json 415~418줄에서 same "
+    },
+    {
+      "at": "2026-12-13 22:42:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213224222_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204031256_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/baseline.json",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797167620319,
+  "autoFp": "83bdac1a3e",
+  "applyStartMs": 1797167836459,
+  "aiEndMs": 1797167961274,
+  "verifyJudge": {
+    "at": "2026-12-13T22:19:28+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check 실행. 반영 전 22:17:34 실패 diff_total 24 → 반영 뒤 22:19:03 실패 diff_total 21. 기대 0 과 다름. rulesDir 는 baseline 대비 차이 목록에서 빠짐(3경우 합계 3 → 0). 남은 21 = 종전 계산 대비 3키(claudeModel, claudeModelSet, planModel) x 3경우 9건 + baseline 대비 4키(claudeModel, modelList, claudeModelSet, planModel) x 3경우 12건"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "2026-12-13 22:17:34 반영 전: pass false, diff_total 24, baseline 대비 환경 제외 차이 5키(rulesDir, claudeModel, modelList, claudeModelSet, planModel) → 22:19:03 반영 뒤: pass false, diff_total 21, 차이 4키(claudeModel, modelList, claudeModelSet, planModel). 종료 코드는 반영 전후 모두 0 아님. baseline.json JSON 읽기 성공, .bak_20261213_self2214 대비 변경은 rulesDir 1줄과 paths.updates 11줄 추가뿐임",
+    "note": "paths.values.rulesDir 를 C:\\Projects\\NSCM\\tools\\Harness\\rules 로 바꾸고 paths.updates 에 근거 개선안 20261202120659_SELF 를 기록함. before_after 는 반영됨. verify 의 기대값 0 은 12-04 측정(차이가 rulesDir 1키, diff_total 3)을 기준으로 적은 값임. 지금은 모델 설정 키 4개 차이가 더 있어 이 안의 변경만으로 달라지는 값은 24 → 21 임. 앞선 안 20261209042908_SELF 도 이 4키와 게이트 3 실패가 남았다고 기록함. 모델 키를 기준값에 넣는 것은 승인 범위 밖이라 하지 않음. 검증 실행으로 Doc/vm_multi_project/p4/B1 의 게이트 3 결과 파일이 다시 써짐. 대기 안 20261204223435_SELF 는 rulesDir 갱신 부분이 이 안과 같음",
+    "followups": [
+      {
+        "title": "게이트 3 모델 설정 키 4개(claudeModel, modelList, claudeModelSet, planModel) 차이를 기준값과 종전 계산에 반영",
+        "evidence": "2026-12-13 22:19:03 p4/B1/gate3.json diff_total 21. 종전 계산 대비 차이 claudeModel, claudeModelSet, planModel(claudeModel 은 p0_paths.js 값 빈 문자열, vibe-ctx.js 값 claude-opus-5-5). baseline 대비 차이는 여기에 modelList 추가(기준값 claude-fable-5-1, 지금 claude-fable-5-2). p0_paths.js 에는 claudeModelSet, planModel 문자열이 없음. 20261209042908_SELF 가 출처 파일을 vibe-ctx.js, model-list.js, package.json(2026-12-08 수정)으로 확인함",
+        "targets": [
+          "Doc/vm_multi_project/p0/p0_paths.js",
+          "Doc/vm_multi_project/p0/baseline.json"
+        ],
+        "before_after": "전: p0_paths.js 의 claudeModel 은 빈 문자열이고 claudeModelSet, planModel 키가 없음. baseline.json paths.values 는 4키가 2026-12-02 12:15 기준임. 후: p0_paths.js 의 모델 키 계산을 vibe-ctx.js 와 같은 식으로 맞추고, baseline.json 4키를 지금 값으로 갱신하며 paths.updates 에 근거 개선안을 기록",
+        "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 실패 diff_total 21(2026-12-13 22:19:03) → 반영 뒤 통과 diff_total 0",
+        "rollback": "p0_paths.js, baseline.json 반영 전 .bak 사본으로 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-13T22:42:19+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 낡음. 안의 verify 는 2026-12-04 03:19:40 측정(차이 rulesDir 1키, diff_total 3)을 기준으로 반영 뒤 diff_total 0 을 기대함. 2026-12-13 22:17:34 반영 전 값은 diff_total 24, 22:19:03 반영 뒤 값은 21 임(repair_20261204035314_SELF.json result, p4/B1/gate3.json). 남은 21 = 경우 3개 x (종전 계산 대비 claudeModel, claudeModelSet, planModel 3키 + 기준값 대비 claudeModel, modelList, claudeModelSet, planModel 4키). p0_paths.js 144줄은 claudeModel 을 빈 문자열로 두고 claudeModelSet, planModel 키가 없음. 출처 파일 vibe-ctx.js, model-list.js, package.json 은 2026-12-08 에 수정됨(20261209042908_SELF 기록). rulesDir 변경은 맞게 들어가 p4/B1/gate3 의 3경우 paths_diff.json 415~418줄에서 same ",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-13T22-41-05_claude_orch.log",
+    "costUsd": 0.8389525999999999,
+    "sec": 74
+  },
+  "supersededBy": "20261213224220_SELF"
 }

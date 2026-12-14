@@ -1,0 +1,130 @@
+{
+  "id": "20261210_215047_R12_ALL",
+  "at": "2026-12-10T21:50:47+09:00",
+  "ms": 1796907047437,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 12분 연속 2026-12-10 20:31",
+  "screen": "",
+  "sig": "R12|S13|U51|1796902273506",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-10 20:31~2026-12-10 20:42 표본 3개 · 차이 최대 21.8%p · 2026-12-10 20:31 VMO 28.7% · taskMgr 12% / 2026-12-10 20:37 VMO 10.2% · taskMgr 32% / 2026-12-10 20:42 VMO 41.2% · taskMgr 26%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1796902273506",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T22:09:34+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T22:10:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U51 감지기가 VMO 카운터 1초 값과 작업관리자 값을 서로 다른 1초에서 비교함(orch-state.js:210 note 'vmo 값은 카운터 1초 값(vmoAt), win 값은 기록 시각 다음 1초', orch-usercheck.js:1686-1687 시각, 오래된 값 거르기 없음). 20:37 표본은 카운터 수집이 20:34:24~20:37:47 끊긴 사이 vmoAt 200.5초 전 값임. samples.jsonl 같은 1초 값으로 다시 짝지으면 3표본 차이 0.9%p, 1%p, 15%p 미만으로 기준(15%p) 안임 · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/orch-watch.js · 같은 개선안이 이미 있음 20261210123618_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T22-09-45_inc20261210215047R12ALL_claude_orch.log",
+      "sec": 60,
+      "turns": 8,
+      "costUsd": 0.5934346,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T20:44:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210123618_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:12+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1647분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:13+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:40+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:51:47+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:09+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 150분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T06:08:14+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U51 감지기가 VMO 카운터 1초 값과 작업관리자 값을 서로 다른 1초에서 비교함(orch-state.js:210 note 'vmo 값은 카운터 1초 값(vmoAt), win 값은 기록 시각 다음 1초', orch-usercheck.js:1686-1687 시각, 오래된 값 거르기 없음). 20:37 표본은 카운터 수집이 20:34:24~20:37:47 끊긴 사이 vmoAt 200.5초 전 값임. samples.jsonl 같은 1초 값으로 다시 짝지으면 3표본 차이 0.9%p, 1%p, 15%p 미만으로 기준(15%p) 안임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "cpu_check.jsonl 11:26~11:42Z 4행의 vmoAt 지연 계산",
+        "result": "지연 1.0초, 200.5초, 0.1초"
+      },
+      {
+        "grade": "A",
+        "what": "cpu/samples.jsonl 20:31:08~18, 20:34:22~24, 20:37:47~50, 20:42:44~52 초별 카운터 값 대조",
+        "result": "같은 1초 값과 작업관리자 값 차이 20:31 0.9%p, 20:37 1%p, 20:42 37.9/22.9 평균 구간 vs 26 으로 15%p 미만. 20:34:24~20:37:47 samples 행 없음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 같은 원인 안 찾기",
+        "result": "20261210123618_INC(pending, 대상 orch-state.js, orch-usercheck.js, test/t_orch_usercheck.js) 원인과 대상 같음. 20261210174330_INC 는 같은 안의 중복으로 올라와 있음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 변경 없음, 시험 미실행. 2026-12-10 22:1x 조회로 진단 확인: 진단이 틀렸다면 같은 1초 짝에서도 15%p 이상 행이 있어야 하나 3표본 중 0개",
+    "status": "proposal",
+    "next_for_user": "",
+    "summary": "새 개선안 없음. 같은 원인과 대상의 20261210123618_INC 가 대기 중이라 dupOf 로 가리킴. 이 안이 반영될 때까지 U51 사건이 되풀이됨(오늘 12:36, 17:36, 21:50). 진행 중 반영 20261202152255_INC 대상(orch-agent.js, orch-watch.js)과 겹치지 않음",
+    "proposal": {
+      "dupOf": "20261210123618_INC",
+      "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정",
+      "evidence": "사건 20261210_215047_R12_ALL 표본 3개. cpu_check.jsonl vmoAt 지연 1.0초, 200.5초, 0.1초. samples.jsonl 같은 1초 짝 차이 20:31 12.9 vs 12, 20:37 33 vs 32, 20:42 37.9/22.9 vs 26. orch-state.js:210, orch-usercheck.js:1686-1687",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "20261210123618_INC 본문과 같음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 이 사건 3표본(같은 1초 짝 차이 15%p 미만) 통과 표본 추가. 반영 전 미측정",
+      "rollback": "20261210123618_INC 본문과 같음",
+      "level": "L2",
+      "levelWhy": "U51 같은 원인 사건 3건(12:36, 17:36, 21:50)이지만 고치는 안 20261210123618_INC 가 아직 반영 전(pending)이라 '해결 뒤 다시 걸림' 조건이 아님"
+    },
+    "followups": []
+  },
+  "proposal": "20261210123618_INC",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213180801_SELF",
+    "at": "2026-12-13T18:08:02+09:00"
+  },
+  "progressAt": "2026-12-13T18:08:02+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": ""
+}

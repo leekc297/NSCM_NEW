@@ -72,6 +72,17 @@ try {
   chk('다름: react 19, jpa (고정값 없는 fe.grid 는 비교 안 함)', JSON.stringify(bad.map(b => b.key)) === '["fe.framework","be.dataAccess"]', bad);
   chk('react 1 은 react 18 과 다름', ta.fitsFixed(fixed, { 'fe.framework': 'react 1' }).length === 1);
 
+  // 7-1) 2026-12-13 개선안 20261204212631_SELF: 팩 이름 ↔ 분석 표시값 대응표
+  const nscm = { fe: 'react18-nscm', grid: 'wijmo-flexgrid', be: 'springboot35-mybatis', db: 'oracle19c', logic: 'sp', dataAccess: 'mybatis', feTemplate: 'meta' };
+  const samwon = { fe: 'react19-vite-tailwind', grid: 'tanstack-table-v8', be: 'express-mssql', db: 'mssql', logic: 'app', dataAccess: 'sql', feTemplate: 'plain' };
+  const fxN = { 'fe.framework': 'react 18', 'fe.build': 'vite 6', 'fe.uiKit': 'mui 7', 'fe.grid': 'wijmo flexgrid 5', 'be.framework': 'spring boot 3.5', 'be.dataAccess': 'mybatis, jdbc', 'db.kind': 'oracle, mssql', 'db.logicLocation': 'SP 중심(SP 호출 31건, SQL 문 22건, DB 폴더 SP·패키지 파일 0/0)' };
+  const fxS = { 'fe.framework': 'react 19', 'fe.build': 'vite 6', 'fe.uiKit': 'tailwind 4', 'fe.grid': 'tanstack table 8', 'be.framework': 'express 5', 'be.dataAccess': 'mssql 11', 'db.kind': 'mssql' };
+  chk('fitsPack 같은 구성 = 다른 항목 0', ta.fitsPack(fxN, nscm).length === 0 && ta.fitsPack(fxS, samwon).length === 0, [ta.fitsPack(fxN, nscm), ta.fitsPack(fxS, samwon)]);
+  const off = [...new Set(ta.fitsPack(fxN, samwon).map(b => b.item))];
+  chk('fitsPack 다른 구성 = fe, grid, be, logic(db 는 드라이버 2종, 데이터 접근은 jdbc 라 맞음)', off.join() === 'fe,grid,be,logic', off);
+  chk('fitsPack 표에 없는 값, 읽지 못한 값은 비교 안 함', ta.fitsPack(fxN, { fe: 'my-fe-x', feTemplate: 'plain' }).length === 0 && ta.fitsPack({}, samwon).length === 0);
+  chk('fitsPack SP 호출, SQL 문 0건 = 로직 위치 비교 안 함', ta.fitsPack({ 'db.logicLocation': 'SQL 문 중심(앱)(SP 호출 0건, SQL 문 0건, DB 폴더 SP·패키지 파일 9/9)' }, { logic: 'sp' }).length === 0 && ta.fitsPack({ 'db.logicLocation': 'SQL 문 중심(앱)(SP 호출 1건, SQL 문 2건)' }, { logic: 'sp' }).length === 1);
+
   // 8) 소스 없음
   fs.mkdirSync(path.join(tmp, 'empty'));
   const r8 = ta.analyze(path.join(tmp, 'empty'), {});

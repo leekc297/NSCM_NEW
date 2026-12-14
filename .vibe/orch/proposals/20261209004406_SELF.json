@@ -3,7 +3,7 @@
   "at": "2026-12-09T00:44:06+09:00",
   "ms": 1796744646304,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "mes 도메인 팩 pack.json 추가",
   "title": "MES 도메인 팩 pack.json 추가",
   "evidence": "domain_check.js 반영 뒤 오류 'pack.json 없음'. listDomainPacks(domain_check.js:226~231)가 pack.json 있는 폴더만 고르므로 --all 실행에서 mes 팩이 빠짐. open_proposals.md 에 mes pack.json 안 없음",
@@ -23,13 +23,134 @@
       "at": "2026-12-09 00:51:17",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261208230506_SELF): MES 팩 pack.json 없음 / domain_check.js tools/packs/domain/mes 출력 errors ['pack.json 없음']"
+    },
+    {
+      "at": "2026-12-13T14:16:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:16:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1416"
+    },
+    {
+      "at": "2026-12-13T14:16:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:19:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:19:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 14:19:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213141951_SELF"
+    },
+    {
+      "at": "2026-12-13T14:19:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-13 14:16:38 반영 전 --all packs 0, mes 단독 errors ['pack.json 없음'] → 14:18:37 반영 뒤 --all packs 2, pass 2, fail 0, domain-mes errors 0. selftest_all.js --only domain-mes: 'ALL PASS 팩 1/1 · 키 빈칸 0팩 · 미검증 계약 1팩'. t_packs.js: 반영 전 '결과 PASS 28 FAIL 0' → 반영 뒤 '결과 PASS 30 FAIL 0'. run_all.js 전체는 미실행(묶음 · 변경 12개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_gen_profile.js, tools/packs/domain/scm/pack.json",
+      "log": ".vibe\\logs\\2026-12-13T14-16-28_20261209004406SELF_claude_orch.log",
+      "sec": 198,
+      "costUsd": 1.1303078,
+      "files": [
+        "tools/Harness/generative/g4_db.js",
+        "tools/Harness/generative/profile.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_profile.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/mes/modules.csv",
+        "tools/packs/domain/mes/processes.md",
+        "tools/packs/domainpack_v1.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230505_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797138962318,
+  "autoFp": "7378c1ebec",
+  "applyStartMs": 1797138987671,
+  "aiEndMs": 1797139187100,
+  "verifyJudge": {
+    "at": "2026-12-13T14:19:51+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1416",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797139191147,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js --all: 반영 전 RESULT {\"packs\":0,\"pass\":0,\"fail\":0} → 반영 뒤 RESULT {\"packs\":2,\"pass\":2,\"fail\":0}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 --all 을 14:16:38 에 잼: packs 0(mes 대상 밖). domain_check.js tools/packs/domain/mes 는 errors ['pack.json 없음'], fail 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 DOMAIN name domain-mes, ok true, errors [], warnings []. 'pack.json 없음' 오류 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/pack.json"
+    ],
+    "verify_result": "2026-12-13 14:16:38 반영 전 --all packs 0, mes 단독 errors ['pack.json 없음'] → 14:18:37 반영 뒤 --all packs 2, pass 2, fail 0, domain-mes errors 0. selftest_all.js --only domain-mes: 'ALL PASS 팩 1/1 · 키 빈칸 0팩 · 미검증 계약 1팩'. t_packs.js: 반영 전 '결과 PASS 28 FAIL 0' → 반영 뒤 '결과 PASS 30 FAIL 0'. run_all.js 전체는 미실행(묶음 끝 게이트가 실행)",
+    "note": "packs 2 중 1개는 같은 묶음의 scm 안이 추가한 팩임. domainPack 함수 10개는 코드가 없어 contracts 에 null(미검증)로 적음. selftest 키는 ../_lib/domain_check.js 를 가리키며 인자 없는 실행은 팩 0개 검사라 자료 검사 근거가 아님. 자료 검사는 selftest_all.js applyDomainCheck 가 함. 열린 안 20261208234800_SELF(mes selftest.js 작성) 반영 때 pack.json selftest 값을 selftest.js 로 바꿔야 함. 열린 안 20261209011626_SELF(scm, mes pack.json 없음)의 mes 부분은 이번 반영으로 해소됨",
+    "followups": [
+      {
+        "title": "mes pack.json selftest 값을 팩 전용 selftest.js 로 변경",
+        "evidence": "tools/packs/domain/mes/pack.json selftest = ../_lib/domain_check.js. 인자 없는 실행 출력 RESULT {\"packs\":0,\"pass\":0,\"fail\":0}, 종료 코드 0. 열린 안 20261208234800_SELF 의 대상은 selftest.js 뿐이고 pack.json 은 없음",
+        "targets": [
+          "tools/packs/domain/mes/pack.json"
+        ],
+        "before_after": "selftest '../_lib/domain_check.js' → 'selftest.js', selftest_note 삭제. 20261208234800_SELF 반영 뒤에 적용",
+        "verify": "node tools/packs/selftest_all.js --only domain-mes 의 PACK run.pass. 지금 0(2026-12-13 14:18 측정). 기대 = selftest 'selftest.js', run.code 0, run.pass 1 이상",
+        "rollback": "selftest 값을 ../_lib/domain_check.js 로 되돌리고 selftest_note 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209004406_SELF",
+  "earlyClosed": "2026-12-13T14:19:51+09:00"
 }

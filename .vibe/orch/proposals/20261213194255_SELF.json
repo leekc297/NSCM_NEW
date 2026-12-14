@@ -1,0 +1,30 @@
+{
+  "id": "20261213194255_SELF",
+  "at": "2026-12-13T19:42:55+09:00",
+  "ms": 1797158575895,
+  "source": "self",
+  "status": "pending",
+  "sig": "이미 줄에 있는 보류 재개 요청 bqn_samwon_pb 의 gate 칸을 채움",
+  "title": "이미 줄에 있는 보류 재개 요청 BQ20261205_SAMWON_PB 의 gate 칸을 채움",
+  "evidence": ".vibe/orch/batch_requests.json 의 BQ20261205_SAMWON_PB 는 gate 없음(2026-12-13 19:41 조회). 묶인 110건 중 20261205151600_SELF(pending)의 targets 에 Doc/vm_multi_project/p7/GATE_PASS 가 있음. orch-batch.js:147 gateCheck 는 요청에 gate 가 없으면 바로 끝나므로, 이 요청이 마무리될 때 p7/GATE_PASS 가 없어도 GATE 판정 요청이 올라가지 않음. orch-batch.js:130 은 새로 만드는 요청에만 적용됨",
+  "targets": [
+    ".vibe/orch/batch_requests.json"
+  ],
+  "before_after": "전: BQ20261205_SAMWON_PB 에 gate 칸 없음. 후: gate = Doc/vm_multi_project/p7/GATE_PASS. 다른 칸과 다른 요청은 그대로",
+  "verify": "node -e \"const a=JSON.parse(require('fs').readFileSync('.vibe/orch/batch_requests.json','utf8'));console.log(a.find(r=>r.id==='BQ20261205_SAMWON_PB').gate)\" 반영 전 undefined → 반영 뒤 기대 Doc/vm_multi_project/p7/GATE_PASS",
+  "rollback": "BQ20261205_SAMWON_PB 의 gate 칸을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205201830_INC",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

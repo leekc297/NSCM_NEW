@@ -87,6 +87,21 @@ try {
   }
   const pjm = pc.projectJson({ id: 'MNT', kind: 'maintenance', packs: { maint: 'powerbuilder-2025' }, paths: { maintSrc: 'pb' } });
   ok(pjm.packs.maint === 'powerbuilder-2025' && pjm.paths.maintSrc === 'pb' && !('domain' in pjm), 'C5 maintenance = packs.maint, paths.maintSrc');
+  // 개선안 20261204212625_SELF: plan 입력 tobe → project.json tobe, 계획 항목에 tobe 상태
+  {
+    const tb = { plan: 'P1', at: '2026-12-13T00:00:00.000Z', axes: { fe: { value: 'react18', src: 'proposal', srcText: '제안 선택' }, grid: { value: 'wijmo', src: 'manual', srcText: '직접 입력' } } };
+    const rt = path.join(TMP, 'ptobe'); const it = { root: rt, id: 'TOBE1', kind: 'greenfield', tobe: tb };
+    const item = p => p.items.find(x => x.rel === 'vibe/project.json');
+    const p1 = pc.plan(it); pc.apply(p1);
+    const f = path.join(rt, 'vibe', 'project.json'); const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    ok(JSON.stringify(j.tobe) === JSON.stringify(tb) && item(p1).tobe.state === '넣음' && item(p1).tobe.keys.join() === 'fe,grid', 'C5-4 tobe 입력 = project.json tobe 같은 값, 계획 상태 넣음');
+    const p2 = item(pc.plan(it)); ok(p2.tobe.state === '같음' && !p2.diff, 'C5-5 두 번째 계획 = tobe 같음, 차이 없음');
+    const h = sha(f); const p3 = pc.plan(Object.assign({}, it, { tobe: { plan: 'P2', at: tb.at, axes: { fe: tb.axes.fe, grid: Object.assign({}, tb.axes.grid, { value: 'ag-grid' }) } } })); pc.apply(p3);
+    ok(item(p3).tobe.state === '다름' && item(p3).tobe.keys.join() === 'plan,grid' && sha(f) === h, 'C5-6 값 다른 계획 = 다른 항목 plan, grid, 있는 파일 그대로');
+    delete j.tobe; fs.writeFileSync(f, JSON.stringify(j)); ok(item(pc.plan(it)).tobe.state === '없음', 'C5-7 있는 파일에 tobe 없음 = 상태 없음');
+    fs.writeFileSync(f, '{'); ok(item(pc.plan(it)).tobe.state === '읽기 오류', 'C5-8 있는 파일 구문 오류 = 상태 읽기 오류');
+    ok(!('tobe' in pjc) && pl.items.every(x => !('tobe' in x)) && !('tobe' in pc.projectJson({ id: 'E', tobe: { axes: {} } })), 'C5-9 tobe 입력 없음, 항목 0개 = tobe 칸 없음');
+  }
   ok('defaultScreen' in pjc && Array.isArray(pjc.domains), 'C5 defaultScreen, domains 키(vm-projects 양식)');
 
   // C6
@@ -166,6 +181,9 @@ try {
   ok(throwsCode(() => pc.check(path.join(TMP, 'none')), 'ENOENT'), 'C8 project.json 없음 = ENOENT');
   const tm = pc.toolCheck('no_such_mod_xyz'); const tp = pc.toolCheck('tools/VibeManager/vm-project-create.js');
   ok(tm.status === '없음' && tm.kind === 'python 모듈' && tp.status === '있음' && tp.kind === '경로', 'C8 도구 확인: 없는 python 모듈 = 없음, 저장소 경로 = 있음');
+  // 2026-12-13 개선안 20261204215108_SELF: packsDir 인자 없음 = 맥락 해석기 루트의 팩 폴더
+  const vc = require(path.join(VM, 'vibe-ctx.js')); const pkBase = vc.packsDirOf(vc.resolve({}));
+  ok(pc.packStatus('tobeFe', 'x').file === path.join(pkBase, 'tobe-fe', 'x', 'pack.json'), 'C9 팩 폴더 기본값 = vibe-ctx packsDirOf(resolve())');
 } catch (e) { fails++; console.log('FAIL 예외 ' + (e && e.stack || e)); }
 finally { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { } }
 

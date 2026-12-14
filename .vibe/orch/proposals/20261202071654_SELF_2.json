@@ -1,76 +1,200 @@
 {
- "id": "20261202071654_SELF_2",
- "at": "2026-12-02T07:16:54+09:00",
- "ms": 1796163414931,
- "source": "self",
- "status": "pending",
- "sig": "사용자 지적 학습의 고친 파일 fixedin 이 패치 스크립트 편집을 못 읽어 빈 값 session_work_state.json 의 명령 편집을 함께 씀",
- "title": "사용자 지적 학습의 고친 파일(fixedIn)이 패치 스크립트 편집을 못 읽어 빈 값: session_work_state.json 의 명령 편집을 함께 씀",
- "evidence": "입력 S16|W|G|VM. tools/VibeManager/user_rules.json R311(11-30 16:10), R312(16:18), R318(12-01 07:13), R319(12-01 07:38) fixedIn 빈 값, R320(09:18)은 CHANGELOG.md 만 있음. 같은 세션 1a09d305 의 session_work_state.json edlog 에는 16:14:49 chain-runner.js, job-runner.js, jobs.js, quick.json, 16:24:37 orchestra.js, 07:39:59 job-runner.js, jobs.js 가 있음(KST 환산). 원인: orch-usercheck.js 의 writeTargets 정규식 4개(rep/patch/open 의 글자 인자, p='…', cp·mv, sed -i)는 변수로 모은 경로와 E['orch-batch.js'] 꼴을 못 읽음. 정규식 4개를 Python 으로 옮겨 세션 기록에 대조: p_par10.py [], par10.py [], dup.py [], parnow.py [], p_bjrun.py 는 코드 조각 3개로 파일 아님(12-02 측정). 쓰는 곳: orch-usercheck.js:1385 addRule 의 fixedIn, 학습 프롬프트 [고친 파일](:1357), orch-userrule.js:69·77 '이미 고친 곳' 제외 기준. 빈 값이면 orch-userrule.js 진단이 이미 고친 곳을 알 수 없음. 11-24 뒤 등록된 규칙 중 fixedIn 빈 값 44건이고, 그중 세션이 고치지 않은 요청이 섞여 있어 44건 전부가 이 결함인지는 미확인",
- "targets": [
-  "tools/VibeManager/orch-usercheck.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_json_retry.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_ledger.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_propstate.js",
-  "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_orch_vision.js",
-  "tools/VibeManager/test/t_u33_consult.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js"
- ],
- "before_after": "전: 프롬프트 뒤 편집 파일을 정규식으로만 뽑음. 후: 학습(learn)과 규칙 진단이 쓸 edits 를 정규식 결과와 .vibe/orch/selfcheck/session_work_state.json 의 같은 세션 edlog(프롬프트 시각부터 같은 세션의 다음 사람 프롬프트 앞까지, 시각 UTC)에서 test/, .bak 를 뺀 경로의 합집합으로 만듦(파일 읽기만, 20개 상한, 파일이 없거나 형식이 다르면 종전 결과). 상태 파일이 편집보다 늦게 갱신되는 경우에 대비해, 학습이 끝난 지 7일 안 규칙 중 fixedIn 이 빈 값이고 quote 앞 40자와 at 이 그 프롬프트와 같은 것은 다음 점검에서 같은 방법으로 채움(채운 값이 있으면 바꾸지 않음). 이 대조는 session_work_scan.py 의 명령 편집 결과를 그대로 쓰므로 개선안 key dict_key_silent 가 먼저 반영되면 R318, R320 도 채워짐",
- "verify": "node tools/VibeManager/test/t_orch_usercheck.js ALL PASS. 시험 추가: 상태 파일에 프롬프트 뒤 명령 편집 2개와 앞 프롬프트 편집 1개를 넣어 2개만 붙음, 상태 파일 없음, 깨진 JSON 은 종전 결과, 다음 사람 프롬프트 뒤 편집은 안 붙음, 빈 fixedIn 1건은 채우고 값 있는 1건은 그대로. node tools/VibeManager/test/run_all.js ALL PASS. 실기록 확인은 읽기로: R319 의 프롬프트 edits 가 job-runner.js, jobs.js 를 포함함. 실제 user_rules.json 은 시험에서 쓰지 않음. python tools/Harness/verify/engine_selfcheck.py PASS. orch-usercheck.js 는 대기 안 여러 건이 함께 고치므로 고치기 직전에 다시 읽음",
- "rollback": "orch-usercheck.js 와 시험을 반영 전 백업으로 되돌림. 채운 fixedIn 값은 user_rules.json 백업에서 되돌리거나 빈 값으로 지움",
- "impact": "fix",
- "level": "L2",
- "levelWhy": "재현 4건(R311, R312, R318, R319)이고 원인은 writeTargets 정규식 1곳. 같은 원인의 재발 기록은 확인 안 함",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "S16",
- "selfKey": "S16|W|G|VM|fixedin_cmd_edits",
- "kind": "detector",
- "testsAdded": [
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_json_retry.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_ledger.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_propstate.js",
-  "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_orch_vision.js",
-  "tools/VibeManager/test/t_u33_consult.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "기능 추가",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202071654_SELF_2",
+  "at": "2026-12-02T07:16:54+09:00",
+  "ms": 1796163414931,
+  "source": "self",
+  "status": "applied",
+  "sig": "사용자 지적 학습의 고친 파일 fixedin 이 패치 스크립트 편집을 못 읽어 빈 값 session_work_state.json 의 명령 편집을 함께 씀",
+  "title": "사용자 지적 학습의 고친 파일(fixedIn)이 패치 스크립트 편집을 못 읽어 빈 값: session_work_state.json 의 명령 편집을 함께 씀",
+  "evidence": "입력 S16|W|G|VM. tools/VibeManager/user_rules.json R311(11-30 16:10), R312(16:18), R318(12-01 07:13), R319(12-01 07:38) fixedIn 빈 값, R320(09:18)은 CHANGELOG.md 만 있음. 같은 세션 1a09d305 의 session_work_state.json edlog 에는 16:14:49 chain-runner.js, job-runner.js, jobs.js, quick.json, 16:24:37 orchestra.js, 07:39:59 job-runner.js, jobs.js 가 있음(KST 환산). 원인: orch-usercheck.js 의 writeTargets 정규식 4개(rep/patch/open 의 글자 인자, p='…', cp·mv, sed -i)는 변수로 모은 경로와 E['orch-batch.js'] 꼴을 못 읽음. 정규식 4개를 Python 으로 옮겨 세션 기록에 대조: p_par10.py [], par10.py [], dup.py [], parnow.py [], p_bjrun.py 는 코드 조각 3개로 파일 아님(12-02 측정). 쓰는 곳: orch-usercheck.js:1385 addRule 의 fixedIn, 학습 프롬프트 [고친 파일](:1357), orch-userrule.js:69·77 '이미 고친 곳' 제외 기준. 빈 값이면 orch-userrule.js 진단이 이미 고친 곳을 알 수 없음. 11-24 뒤 등록된 규칙 중 fixedIn 빈 값 44건이고, 그중 세션이 고치지 않은 요청이 섞여 있어 44건 전부가 이 결함인지는 미확인",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "전: 프롬프트 뒤 편집 파일을 정규식으로만 뽑음. 후: 학습(learn)과 규칙 진단이 쓸 edits 를 정규식 결과와 .vibe/orch/selfcheck/session_work_state.json 의 같은 세션 edlog(프롬프트 시각부터 같은 세션의 다음 사람 프롬프트 앞까지, 시각 UTC)에서 test/, .bak 를 뺀 경로의 합집합으로 만듦(파일 읽기만, 20개 상한, 파일이 없거나 형식이 다르면 종전 결과). 상태 파일이 편집보다 늦게 갱신되는 경우에 대비해, 학습이 끝난 지 7일 안 규칙 중 fixedIn 이 빈 값이고 quote 앞 40자와 at 이 그 프롬프트와 같은 것은 다음 점검에서 같은 방법으로 채움(채운 값이 있으면 바꾸지 않음). 이 대조는 session_work_scan.py 의 명령 편집 결과를 그대로 쓰므로 개선안 key dict_key_silent 가 먼저 반영되면 R318, R320 도 채워짐",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js ALL PASS. 시험 추가: 상태 파일에 프롬프트 뒤 명령 편집 2개와 앞 프롬프트 편집 1개를 넣어 2개만 붙음, 상태 파일 없음, 깨진 JSON 은 종전 결과, 다음 사람 프롬프트 뒤 편집은 안 붙음, 빈 fixedIn 1건은 채우고 값 있는 1건은 그대로. node tools/VibeManager/test/run_all.js ALL PASS. 실기록 확인은 읽기로: R319 의 프롬프트 edits 가 job-runner.js, jobs.js 를 포함함. 실제 user_rules.json 은 시험에서 쓰지 않음. python tools/Harness/verify/engine_selfcheck.py PASS. orch-usercheck.js 는 대기 안 여러 건이 함께 고치므로 고치기 직전에 다시 읽음",
+  "rollback": "orch-usercheck.js 와 시험을 반영 전 백업으로 되돌림. 채운 fixedIn 값은 user_rules.json 백업에서 되돌리거나 빈 값으로 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "재현 4건(R311, R312, R318, R319)이고 원인은 writeTargets 정규식 1곳. 같은 원인의 재발 기록은 확인 안 함",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-09T18:44:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T18:46:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6997, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self1844"
+    },
+    {
+      "at": "2026-12-09T18:46:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:57:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7005, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09T18:57:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건, 게이트 판정 1건. 2026-12-09 18:50~18:56. node --check orch-usercheck.js SYNTAX_OK, test 파일 TEST_SYNTAX_OK. t_orch_usercheck.js PASS 540 ALL PASS → PASS 548 ALL PASS. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 반영 전 0 → 반영 뒤 '문장 322 | 위반 0'. engine_selfcheck PASS → PASS. R319 고친  · 변경 30개 파일 · 대상 목록 밖 변경 28개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/Harness/plan_state.json, Doc/PERF_점검/UI/SSP0046/MKT_FCST_색인N4_SSP0046_20261209_원복.sql",
+      "log": ".vibe\\logs\\2026-12-09T18-46-14_20261202071654SELF2_claude_orch.log",
+      "sec": 580,
+      "costUsd": 2.4010014000000006,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/PERF_점검/UI/SSP0046/MKT_FCST_색인N4_SSP0046_20261209_원복.sql",
+        "Doc/PERF_점검/UI/SSP0046/MKT_FCST_색인N4_SSP0046_20261209_적용.sql",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_ce40_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_ce81_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_ce82_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pk81_c1.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pk81_c2.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pk81w_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pk82_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pk82w_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pkHG_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pkHM_c.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_ce40_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_ce81_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_ce82_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pk81_c1.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pk81_c2.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pk81w_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pk82_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pk82w_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pkHG_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pkHM_c.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/s11.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM|fixedin_cmd_edits",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796809466815,
+  "autoFp": "05339545cd",
+  "applyStartMs": 1796809573127,
+  "aiEndMs": 1796810155031,
+  "verifyJudge": {
+    "at": "2026-12-09T18:55:59+09:00",
+    "verified": true,
+    "text": "실행 통과 6건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7005, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self1844",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796810253433,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 exit 0, PASS 540, ALL PASS → 반영 뒤 exit 0, PASS 548, FAIL 0, ALL PASS (2026-12-09 18:5x)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "시험 8건 추가, 전부 PASS: ① 프롬프트 뒤 명령 편집 2개만 붙음(앞 프롬프트 편집, test/, .bak 제외) ② 다음 사람 프롬프트 뒤 편집은 앞 프롬프트에 안 붙음 ③ 상태 파일 없음 = 종전 결과 ④ 깨진 JSON = 종전 결과 ⑤ 배열 형식 = 종전 결과 ⑥ 빈 fixedIn 1건 채움 {want 1, filled 1, ids [R1]} ⑦ 값 있는 1건 그대로, 7일 지난 빈 값 그대로 ⑧ 다시 돌려도 바꾸지 않음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "1a09d305 세션 기록 하나로 session_work_scan.py new_rec/feed 를 써 임시 폴더에 편집 기록을 만들어 읽기로 대조. 현재 session_work_state.json 에는 이 세션이 없음(12-02 10:10 뒤 수정 없어 보관 범위 밖). 출력: R319 at 2026-12-01 07:38 fixedIn \"\" / before edits [] / after edits [job-runner.js, jobs.js, CHANGELOG.md] / includes job-runner.js, jobs.js true. 임시 폴더 삭제, 원본 세션 기록 그대로"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "시험은 임시 폴더 vm/user_rules.json 만 씀. 실제 tools/VibeManager/user_rules.json 수정 시각 2026-12-09T01:27:25Z(10:27 KST) 그대로, 작업 시작 전 시각"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 exit 0 PASS(99.4초) → 반영 뒤 exit 0, [selfcheck] full 46.1초, 항목 전부 0(신규 0), PASS (18:55:30)"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "편집 직전 orch-usercheck.js 수정 시각 18:38:39 를 확인함. 처음 읽은 뒤 바뀌지 않았고, 이번 안의 줄만 Edit 4곳으로 고침(editedFiles 뒤 함수 추가, learn 의 all, maybeLearn 끝, exports)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 18:50~18:56. node --check orch-usercheck.js SYNTAX_OK, test 파일 TEST_SYNTAX_OK. t_orch_usercheck.js PASS 540 ALL PASS → PASS 548 ALL PASS. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 반영 전 0 → 반영 뒤 '문장 322 | 위반 0'. engine_selfcheck PASS → PASS. R319 고친 파일 [] → [job-runner.js, jobs.js, CHANGELOG.md]",
+    "note": "추가 함수: sessionEdlogs(상태 파일 읽기, 크기와 수정 시각으로 캐시), addStateEdits(같은 세션의 프롬프트 시각 ≤ 편집 < 다음 프롬프트, test/ .bak 제외, 20개 상한), fillFixedIn(7일 안, at 과 quote 앞 40자 일치, 쓰기 직전 다시 읽고 빈 값만 채움). learn 은 addStateEdits 를 거친 목록을 씀. maybeLearn 은 할 일이 없을 때 60분마다 fillFixedIn 을 기다리지 않고 띄우고 결과를 learn.json fillFixed 에 남김(반환값 false 그대로). 상태 파일 경로는 opts.sessionWorkState 로 바꿀 수 있음(시험, 확인용). R311, R312, R318, R319 는 7일이 지나 자동 채움 대상 밖이라 원장 값은 빈 값 그대로. 대상 목록의 다른 test/t_*.js 는 고칠 필요가 없어 고치지 않음. run_all.js(v3)는 VMO 게이트가 판정함"
+  },
+  "snap": "prop_20261202071654_SELF_2"
 }

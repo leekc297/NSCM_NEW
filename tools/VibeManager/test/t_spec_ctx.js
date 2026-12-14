@@ -3,14 +3,18 @@
 //   대상 = vibe-ctx.js resolve().project 의 specDir, expectDir, stages, tobeStack, tobeRules 와 stageApplies, 같은 값을 내는 tools/Harness/vibe_ctx.py
 //   설정 = 빈 객체(사용자·작업 폴더 설정은 읽지 않음), env = 빈 객체, 목록 폴더 = 임시 폴더. 임시 폴더는 끝에 지움
 //   사례
-//     N1 NSCM 저장소: 33키 그대로, expectDir = outDir(Doc/asisfacts), 단계 10개 적용, tobeRules = 종전 tools/Harness/rules 파일, tobeStack = vibe/tobe_stack.json
-//     G1 greenfield + paths.spec: expectDir = paths.spec, 단계 2 대상 아님(사유 '신규 프로젝트, 플랜 3.8.2'), 그 밖 단계 적용
+//     N1 NSCM 저장소: 35키(12-08 모델 키 claudeModelSet, planModel 포함), expectDir = outDir(Doc/asisfacts), 단계 10개 적용, tobeRules = 종전 tools/Harness/rules 파일, tobeStack = vibe/tobe_stack.json
+//     G1 greenfield + paths.spec: specDir = paths.spec(원천 문서), expectDir = <doc>/spec(요구 원장), 단계 2 대상 아님(사유 '신규 프로젝트, 플랜 3.8.2'), 그 밖 단계 적용
 //     G2 greenfield, paths.spec 없음: expectDir = <doc>/spec
+//     G4 greenfield + paths.specLedger: expectDir = paths.specLedger, specDir = paths.spec. conversion 은 키가 있어도 expectDir = outDir(개선안 20261205180023_SELF)
 //     G3 generative: 단계 2 대상 아님
 //     V1 conversion 다른 layout + vibe/rules/tobe_rule_registry.csv 있음: tobeRules = 그 파일, expectDir = outDir
 //     V2 maintenance: 단계 2 적용
 //     S1 stageApplies: project.json 내용만 준 맥락, 모르는 단계 = 적용
-//     P1 JS 값 = Python 값(사례 6개, 키 8개 + stage_applies 단계 2)
+//     M1 섞인 경우(개선안 20261205164437_SELF, 플랜 3.8.4): conversion + project.json screens.greenfield 화면 = 단계 2 대상 아님, 그 밖 화면과 화면ID 없음 = 적용
+//     M2 conversion + 요구 원장 screens.csv kind greenfield 확정 행 = 대상 아님, 초안 행과 kind conversion 행 = 적용
+//     P2 M1, M2 사례의 JS 값 = Python 값
+//     P1 JS 값 = Python 값(사례 8개, 키 8개 + stage_applies 단계 2)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +34,7 @@ const HOME = path.join(TMP, 'home'); fs.mkdirSync(HOME);
 const writeFile = (f, t) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
 const mkProj = (name, pj) => { const r = path.join(TMP, name); writeFile(path.join(r, 'vibe', 'project.json'), JSON.stringify(pj, null, 2)); return r; };
 const run = cwd => vc.resolve({ cfg: {}, env: {}, cwd, home: HOME, registryHome: HOME, extensionPath: 'EXT' });
-const KEYS33 = ['root', 'toolsDir', 'harnessDir', 'outDir', 'tobeDir', 'tobeOutDir', 'rulesDir', 'gapDir', 'genDir', 'vibeDir', 'extDir', 'promptsDir', 'dbconnDir', 'reconDir', 'e2eDir', 'dbOutDir', 'reconOutDir', 'e2eOutDir', 'goldenDir', 'checklistDir', 'python', 'powershell', 'node', 'claude', 'claudeModel', 'modelList', 'permissionMode', 'language', 'claudeDelay', 'agentDriver', 'agentModel', 'excludeScreens', 'envFiles'];
+const KEYS35 = ['claudeModelSet', 'planModel','root', 'toolsDir', 'harnessDir', 'outDir', 'tobeDir', 'tobeOutDir', 'rulesDir', 'gapDir', 'genDir', 'vibeDir', 'extDir', 'promptsDir', 'dbconnDir', 'reconDir', 'e2eDir', 'dbOutDir', 'reconOutDir', 'e2eOutDir', 'goldenDir', 'checklistDir', 'python', 'powershell', 'node', 'claude', 'claudeModel', 'modelList', 'permissionMode', 'language', 'claudeDelay', 'agentDriver', 'agentModel', 'excludeScreens', 'envFiles'];
 const NEW_PJ_KEYS = ['specDir', 'expectDir', 'stages', 'tobeStack', 'tobeRules'];
 const REASON = '신규 프로젝트, 플랜 3.8.2';
 const stageNo = st => Object.keys(st).filter(k => !st[k].applies);
@@ -40,7 +44,7 @@ try {
   const n = run(REPO);
   {
     const keys = Object.keys(n).filter(k => k !== 'project');
-    ok(keys.length === 33 && KEYS33.every(k => keys.includes(k)), `N1 NSCM 반환 키 ${keys.length}개 = 종전 33키`);
+    ok(keys.length === 35 && KEYS35.every(k => keys.includes(k)), `N1 NSCM 반환 키 ${keys.length}개 = 35키(12-08 모델 키 2개 포함)`);
     ok(n.project.id === 'NSCM' && n.project.kind === 'conversion' && n.project.layout === 'legacy-in-repo', `N1 NSCM id=${n.project.id} kind=${n.project.kind} layout=${n.project.layout}`);
     ok(n.outDir === path.join(REPO, 'Doc', 'asisfacts') && n.project.expectDir === n.outDir, `N1 NSCM expectDir = outDir ${n.project.expectDir}`);
     ok(Object.keys(n.project.stages).length === 10 && stageNo(n.project.stages).length === 0, `N1 NSCM 단계 10개 전부 적용 (대상 아님 ${stageNo(n.project.stages).length})`);
@@ -52,7 +56,7 @@ try {
   const g1 = mkProj('g1', { id: 'G1', kind: 'greenfield', layout: 'tools-outside', paths: { doc: 'docs', spec: 'req' } });
   {
     const r = run(g1);
-    ok(r.project.expectDir === path.join(g1, 'req') && r.project.specDir === r.project.expectDir, `G1 greenfield expectDir = paths.spec ${r.project.expectDir}`);
+    ok(r.project.specDir === path.join(g1, 'req') && r.project.expectDir === path.join(g1, 'docs', 'spec'), `G1 greenfield specDir = paths.spec ${r.project.specDir}, expectDir = <doc>/spec ${r.project.expectDir}`);
     const no = stageNo(r.project.stages);
     ok(no.length === 1 && no[0] === '2' && r.project.stages['2'].reason === REASON, `G1 greenfield 대상 아님 단계 = [${no.join(',')}] 사유 '${r.project.stages['2'].reason}'`);
     const s2 = vc.stageApplies(r, 2); const s3 = vc.stageApplies(r, '3');
@@ -65,6 +69,11 @@ try {
   // G3 generative
   const g3 = mkProj('g3', { id: 'G3', kind: 'generative', layout: 'tools-outside', paths: {} });
   { const r = run(g3); const no = stageNo(r.project.stages); ok(no.join(',') === '2' && r.project.expectDir === path.join(g3, 'Doc', 'spec'), `G3 generative 대상 아님 [${no.join(',')}] expectDir=${r.project.expectDir}`); }
+  // G4 paths.specLedger
+  const g4 = mkProj('g4', { id: 'G4', kind: 'greenfield', layout: 'tools-outside', paths: { doc: 'docs', spec: 'spec_src', specLedger: 'ledger/req' } });
+  { const r = run(g4); ok(r.project.expectDir === path.join(g4, 'ledger', 'req') && r.project.specDir === path.join(g4, 'spec_src'), `G4 greenfield expectDir = paths.specLedger ${r.project.expectDir}, specDir ${r.project.specDir}`); }
+  const c4 = mkProj('c4', { id: 'C4', kind: 'conversion', layout: 'tools-outside', paths: { specLedger: 'ledger/req' } });
+  { const r = run(c4); ok(r.project.expectDir === r.outDir, `G4 conversion 은 paths.specLedger 를 쓰지 않음 expectDir = outDir ${r.project.expectDir}`); }
   // V1 conversion 다른 layout + vibe/rules/tobe_rule_registry.csv
   const v1 = mkProj('v1', { id: 'V1', kind: 'conversion', layout: 'tools-outside', paths: { doc: 'docs' } });
   writeFile(path.join(v1, 'vibe', 'rules', 'tobe_rule_registry.csv'), 'RULE_ID\n');
@@ -81,9 +90,46 @@ try {
     const a = vc.stageApplies({ project: { kind: 'greenfield' } }, 2); const b = vc.stageApplies({ project: { kind: 'greenfield' } }, 99); const c = vc.stageApplies(null, 2);
     ok(a.applies === false && a.reason === REASON && b.applies === true && c.applies === true, `S1 project.json 만 = ${a.applies}, 단계 99 = ${b.applies}, 맥락 없음 = ${c.applies}`);
   }
+  // M1, M2 섞인 경우(전환 프로젝트 안 신규 화면)
+  {
+    const WHY = '전환 프로젝트의 신규 화면, 플랜 3.8.4';
+    const m1 = mkProj('m1', { id: 'M1', kind: 'conversion', layout: 'tools-outside', paths: { doc: 'docs' }, screens: { greenfield: ['NEW001'] } });
+    const m2 = mkProj('m2', { id: 'M2', kind: 'conversion', layout: 'tools-outside', paths: { specLedger: 'ledger/req' } });
+    const m3 = mkProj('m3', { id: 'M3', kind: 'conversion', paths: {} });
+    const csv = '﻿screen_id,name,kind,row_status,source_id,raw\r\nNEW002,"이름, 쉼표 ""따옴표""\n둘째 줄",greenfield,확정,S1,\r\nNEW003,초안 화면,greenfield,초안,S1,\r\nOLD001,전환 화면,conversion,확정,S1,\r\n';
+    writeFile(path.join(m2, 'ledger', 'req', 'screens.csv'), csv);
+    writeFile(path.join(m3, 'Doc', 'spec', 'screens.csv'), csv);
+    // [프로젝트, 단계, 화면ID, 적용 여부]
+    const want = [[m1, 2, 'NEW001', false], [m1, 2, 'new001', false], [m1, 2, 'OLD001', true], [m1, 2, undefined, true], [m1, 3, 'NEW001', true],
+      [m2, 2, 'NEW002', false], [m2, 2, 'NEW003', true], [m2, 2, 'OLD001', true], [m2, 2, undefined, true], [m3, 2, 'NEW002', false], [m3, 5, 'NEW002', true],
+      [g1, 2, 'ANY001', false], [REPO, 2, 'DMF0052', true]];
+    const got = want.map(w => vc.stageApplies(run(w[0]), w[1], w[2]));
+    want.forEach((w, i) => {
+      const why = w[3] ? '' : (w[0] === g1 ? REASON : WHY);
+      const tag = w[0] === m1 ? 'M1 screens.greenfield' : w[0] === m2 || w[0] === m3 ? 'M2 screens.csv' : 'M0';
+      ok(got[i].applies === w[3] && got[i].reason === why, `${tag} ${path.basename(w[0])} 단계 ${w[1]} 화면 ${w[2] || '없음'} 적용=${got[i].applies} 사유 '${got[i].reason}'`);
+    });
+    const raw = { project: { kind: 'conversion', screens: { greenfield: ['NEW001'] } } };
+    ok(vc.stageApplies(raw, 2, 'NEW001').applies === false && vc.stageApplies(raw, 2, 'NEW002').applies === true, 'M1 project.json 내용만 준 맥락(root 없음) = 목록만 봄');
+    const py = path.join(TMP, 'spec_ctx_mix.py');
+    fs.writeFileSync(py, [
+      'import json, sys',
+      'sys.path.insert(0, sys.argv[1])',
+      'import vibe_ctx as v',
+      'out = []',
+      'for c, n, s in json.loads(sys.argv[3]):',
+      "    r = v.resolve(cfg={}, env={}, cwd=c, home=sys.argv[2], registry_home=sys.argv[2], extension_path='EXT')",
+      '    out.append(v.stage_applies(r, n, s))',
+      'sys.stdout.write(json.dumps(out, ensure_ascii=False))', ''
+    ].join('\n'));
+    const res = cp.spawnSync('python', [py, path.join(REPO, 'tools', 'Harness'), HOME, JSON.stringify(want.map(w => [w[0], w[1], w[2] || null]))], { encoding: 'utf8', timeout: 30000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', VIBE_PROJECT: '' }) });
+    let po = null; try { po = JSON.parse(res.stdout); } catch { }
+    const diff = want.filter((w, i) => !po || !po[i] || po[i].applies !== got[i].applies || po[i].reason !== got[i].reason).length;
+    ok(diff === 0, `P2 섞인 경우 JS·Python 값 같음 ${want.length}건 (차이 ${diff}${res.stderr ? ', stderr ' + res.stderr.slice(-200) : ''})`);
+  }
   // P1 JS = Python
   {
-    const cases = [REPO, g1, g2, g3, v1, v2];
+    const cases = [REPO, g1, g2, g3, g4, c4, v1, v2];
     const py = path.join(TMP, 'spec_ctx_py.py');
     fs.writeFileSync(py, [
       'import json, sys',

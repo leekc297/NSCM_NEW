@@ -1,0 +1,333 @@
+{
+  "id": "20261210164625_INC",
+  "at": "2026-12-10T16:46:25+09:00",
+  "ms": 1796888785559,
+  "source": "incident",
+  "status": "applied",
+  "sig": "반영 게이트 시험 도중 vm 파일이 바뀌면 그 회차를 바로 멈추고 파일이 조용해진 뒤 다시 잼",
+  "title": "반영 게이트 시험 도중 VM 파일이 바뀌면 그 회차를 바로 멈추고 파일이 조용해진 뒤 다시 잼",
+  "evidence": "orch-selfcheck.js:850 은 회차 끝에만 지문을 비교함. :945 는 stale 이면 기다리지 않고 바로 S1, S2, S4 를 다시 돌림(최대 2번). s2()(:107-109)는 run_all.js 를 끝까지 기다림. events.jsonl 12-10 13:03:18 113초, 13:05:08 110초, 13:07:05 117초 3회차 모두 stale true 이고 340초를 쓰고도 바뀌지 않은 상태로 잰 결과 없음(history '점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요'). 다시 잼 순번 2 게이트 5건(12-10 00:45, 13:07, 14:43, 15:15, 16:07). 파일을 바꾼 곳은 다른 세션 CL:2026-12-10:iuairr",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_apply_with_agent.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_parinc.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_awake.js",
+    "tools/VibeManager/test/t_orch_bakkeep.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_selfcheck_batchbook.js",
+    "tools/VibeManager/test/t_selfcheck_flaky_ledger.js",
+    "tools/VibeManager/test/t_selfcheck_idle_gap.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_vmo_engine.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "변경 전 = 게이트 회차가 S2 를 끝까지 돈 뒤 지문을 비교하고, 바뀌었으면 바로 다시 잼(회차당 90~119초). 변경 후 = 게이트 회차의 S2 실행 중 fingerprint() 와 extFp() 를 gateFpPollSec(10)초마다 비교함. 바뀌면 run_all.js 자식 프로세스 트리를 멈추고 stale 로 끝냄. 다시 재기 전 지문이 gateQuietSec(20)초 동안 같을 때까지 기다리고, 기다린 시간은 selfcheck 줄 waitSec 칸에 남김. 다시 잼 횟수 2번, 통과 판정, 새 실패 비교는 그대로임. 끄기 = harness.json orch.gateFpPoll false",
+  "verify": "node tools/VibeManager/test/t_orch_selfcheck_stale.js 에 시험 추가: 가짜 s2 실행 30초 중 5초에 지문 변경 = 회차가 15초 안에 stale 로 끝남. 지문이 20초 조용한 뒤에만 다음 회차 시작. 지금 잰 값 = 12-10 13:01~13:07 게이트 340초(회차 3개, 모두 끝까지 실행). 이 변경만으로 기대하는 값 = stale 회차는 변경을 알아챈 뒤 10초 안에 끝남. 반영 뒤 같은 상황의 소요는 미측정",
+  "rollback": "orch-selfcheck.js 반영 전 백업으로 되돌리거나 harness.json orch.gateFpPoll false",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "다시 잼 순번 2 까지 간 반영 게이트가 12-09 기록 시작 뒤 5건이고 원인 구조가 같음(회차 끝에만 지문을 비교하고 기다리지 않고 다시 잼). 사례 하나를 막는 안이 아니고 게이트 다시 잼 흐름 자체를 고침",
+  "incident": "20261210_132943_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T12:35:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:35:09+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 78개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_apply_with_agent.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_checkerscan.js"
+    },
+    {
+      "at": "2026-12-12T12:35:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7962, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:31:24), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1235"
+    },
+    {
+      "at": "2026-12-12T12:35:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T12:58:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 84개 파일 통과, 시험 79개 통과(80.7초), 문장 규칙 위반 1 · 735.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T12:58:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 반영 전 → 반영 뒤: t_orch_selfcheck_stale.js ALL PASS(PASS 17, 멈춤 시험 없음) → ALL PASS(PASS 23). 게이트 도중 변경 = 12-10 실측 3회차 340.4초를 끝까지 실행 → 모의 시험에서 변경 뒤 5.3초에 멈춤. 구문: node --check orch-selfcheck.js 오류 없음. 관련 시험 1차: run_all.js --only 24개 중 22개 통과, t_gate_background.js 와 t_s2_slow.js 는 소스 문구 비교로 실패해 시험 문구를 고침.  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T12-35-55_20261210164625INC_claude_orch.log",
+      "sec": 603,
+      "costUsd": 2.2172891999999997,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+        "tools/VibeManager/test/t_s2_slow.js",
+        "tools/VibeManager/test/t_gate_background.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T13:00:48+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-12T17:06:26+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "gate"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "s2"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "broad": [
+      "rule:R12"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797046501744,
+  "autoFp": "962a2e8b9c",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_apply_with_agent.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_parinc.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_awake.js",
+    "tools/VibeManager/test/t_orch_bakkeep.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_selfcheck_batchbook.js",
+    "tools/VibeManager/test/t_selfcheck_flaky_ledger.js",
+    "tools/VibeManager/test/t_selfcheck_idle_gap.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_vmo_engine.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797046554210,
+  "aiEndMs": 1797047158040,
+  "verifyJudge": {
+    "at": "2026-12-12T12:46:02+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 84개 파일 통과, 시험 79개 통과(80.7초), 문장 규칙 위반 1 · 735.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1235",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797047898429,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck_stale.js: 가짜 시험 30초 중 5초에 good.js 변경 → 첫 회차 sec 10, stale true, ran S1,S2. 멈춘 시험 프로세스 남지 않음 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 시험: 다음 회차 waitSec 20, 앞 회차와 간격 20184ms. 기다리는 중 또 바뀌면 그때부터 다시 셈(조용 2초 설정에서 3.1초), 계속 바뀌면 상한(3초 설정)에서 끝남 PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "history.jsonl 2026-12-10 13:03:17 113.3초, 13:05:07 109.9초, 13:07:05 117.2초 = 합계 340.4초, 3회차 stale true, S1,S2,S4 끝까지 실행. 개선안 값과 일치"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "모의 시험에서 변경 뒤 5280ms 에 회차 종료(알아챈 시점은 10초 간격 점검). 멈춘 회차는 S4 를 돌지 않고, 프로세스 종료 대기 상한은 5초"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "미측정이라는 기록 항목. 실제 게이트에서 같은 상황의 소요는 미측정. 반영 뒤 events.jsonl selfcheck 줄의 sec, waitSec, restaleNo 로 잼"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+      "tools/VibeManager/test/t_gate_background.js",
+      "tools/VibeManager/test/t_s2_slow.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_orch_selfcheck_stale.js ALL PASS(PASS 17, 멈춤 시험 없음) → ALL PASS(PASS 23). 게이트 도중 변경 = 12-10 실측 3회차 340.4초를 끝까지 실행 → 모의 시험에서 변경 뒤 5.3초에 멈춤. 구문: node --check orch-selfcheck.js 오류 없음. 관련 시험 1차: run_all.js --only 24개 중 22개 통과, t_gate_background.js 와 t_s2_slow.js 는 소스 문구 비교로 실패해 시험 문구를 고침. 2차: run_all.js --only 59개 'ALL OK 파일 59/59 PASS 1674 FAIL 0'(고친 2개 포함). 문장 규칙: orch-selfcheck.js 위반 1 → 1. 전체 시험(run_all 전체)은 묶음 지시에 따라 미실행. 2026-12-12 12:45:25",
+    "note": "개선안과 다른 점: 마지막 다시 잼(restaleNo 2)은 멈추지 않고 끝까지 잼(멈추면 판정할 시험 결과가 없어 게이트가 실패로 끝남). 더한 점: 조용해지기를 기다리는 상한 gateQuietMaxSec 300초. VM 밖 파일 변경도 도중에 알아채면 멈추고 다시 잼(종전에는 다시 재지 않음, 지난 게이트 2123회 중 18회). 새 시험을 고치기 전 코드로 돌려 실패하는지는 확인하지 않음. gateFpPoll false 일 때 끝까지 재는 것은 확인함. 먼저 반영된 안 8건은 이 문제를 해결하지 않았음(반영 전 gate() 는 stale 이면 기다리지 않고 바로 다시 잼). 대기 안 20261210203209_INC 는 제목이 같은 안이라 닫을 후보이고, 20261210203212_INC(바뀐 파일 이름 남기기)는 이번에 반영하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261210164625_INC",
+  "earlyClosed": "2026-12-12T12:58:19+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
+}

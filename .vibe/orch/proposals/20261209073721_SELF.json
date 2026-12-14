@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:37:21+09:00",
   "ms": 1796769441921,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|windowkindshown",
   "title": "사용자 지적 감지기 추가 U69 windowKindShown: VMA 실행이 VMO 상황판에 VMU #1 로 표시됨",
   "evidence": "사용자 지적(2026-12-04T01:23:47+09:00) \"VMA 에서의 작업이 VMO 의 모니터링에 VMU #1 으로 보이는 것 같습니다. 이게 맞으면 VMA 로 정정되도록 해주세요.\"",
@@ -40,7 +40,42 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T20:42:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T20:44:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7088, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2042"
+    },
+    {
+      "at": "2026-12-09T20:44:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T20:49:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7094, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09T20:49:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 20:47 · node --check orch-usercheck.js 통과 · t_orch_usercheck.js PASS 631 → 637, ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 377 | 위반 0'(반영 전 0 → 반영 뒤 0) · run_all.js → 'SOME FAIL 파일 270/272 PASS 7094 FAIL 2'(t_proc_registry.js, t_spec_ctx.js · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T20-44-26_20261209073721SELF_claude_orch.log",
+      "sec": 200,
+      "costUsd": 1.0591145999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U69",
@@ -67,12 +102,53 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 07:53:10",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796816559724,
+  "autoFp": "ae0bf8dff9",
+  "applyStartMs": 1796816664462,
+  "aiEndMs": 1796816866125,
+  "verifyJudge": {
+    "at": "2026-12-09T20:47:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801954390048,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7094, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self2042",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796816966468,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 PASS 631, ALL PASS → 반영 뒤 PASS 637, FAIL 0, ALL PASS. U69 실패 표본 2건(Claude VMU#1, 프로세스 VMU#3), 통과 표본 3건, 원장 active 확인 1건 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 20:47 · node --check orch-usercheck.js 통과 · t_orch_usercheck.js PASS 631 → 637, ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 377 | 위반 0'(반영 전 0 → 반영 뒤 0) · run_all.js → 'SOME FAIL 파일 270/272 PASS 7094 FAIL 2'(t_proc_registry.js, t_spec_ctx.js 둘 다 반영 전부터 어긋난 항목)",
+    "note": "windowKindShown 판정 = 상황판 claudes, procs 의 작업 창 실행(wb 1 이상 숫자) 중 screen 없음, win 이 vmu 아님, orchestra.js aWin 규칙 표시가 VMU#n 이면 fail. targets 의 나머지 시험 파일 19개는 run_all 에서 통과해 수정 없음. 설치 폴더, CHANGELOG 손대지 않음"
+  },
+  "snap": "prop_20261209073721_SELF"
 }

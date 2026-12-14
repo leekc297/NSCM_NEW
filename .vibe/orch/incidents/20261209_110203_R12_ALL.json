@@ -1,0 +1,29 @@
+{
+  "id": "20261209_110203_R12_ALL",
+  "at": "2026-12-09T11:02:03+09:00",
+  "ms": 1796781723324,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_reap_orphans.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_reap_orphans.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 3 · FAIL 3 · FAIL 주인 VM 없음 = 남은 자식·손자 종료 [] / FAIL 정리 결과 2개 이상(node) [] / FAIL 예외 Error: ENOENT: no such file or directory, open 'C:\\Users\\LG\\AppData\\Local\\Temp\\reap-vwFohC\\.vibe\\orch\\events.jsonl'",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_reap_orphans.js",
+    "file": "t_reap_orphans.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T12:04:22+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

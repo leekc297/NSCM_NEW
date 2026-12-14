@@ -1,0 +1,150 @@
+{
+  "id": "20261210_202327_R12_ALL",
+  "at": "2026-12-10T20:23:27+09:00",
+  "ms": 1796901807146,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 대상 어긋남 2건",
+  "screen": "",
+  "sig": "R12|S13|U21|대상 어긋남|20261205201938_INC|1796901409000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 대상 어긋남 2건 · 고친 안 반영 완료 41건 제외 · 개선안 2개 · 마지막 2026-12-10 20:16 20261205201938_INC '반영 실패. 반영 안 됨: orch-agent.js:292 FG_TEST_NOTE('[시험 실행] ... 전경 실행으로 돌린다. 결과 JSON ' · 20261203090808_SELF 2026-12-10 03:51, 20261205201938_INC 2026-12-10 20:16",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|대상 어긋남|20261205201938_INC|1796901409000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T20:23:43+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T20:25:24+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 반영 실패 글 끝의 VMO 꼬리 '· 대상 파일 N개 복원'(orch-improve.js:952)을 원인 판정 정규식 /대상 (파일|밖|어긋|이 틀)/(orch-usercheck.js:71 applyFailCause)이 잡아 20261205201938_INC, 20261203090808_SELF 를 대상 어긋남으로 분류함. 두 안은 이미 반영돼 고칠 것이 없던 안이고(changed_files 0건, INC 결과 resolved_by 20261204192004_INC) 반려로 닫혔는데, 변경 없음 판정(orch-usercheck.js · 개선안 등록 20261210202522_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T20-23-48_inc20261210202327R12ALL_claude_orch.log",
+      "sec": 87,
+      "turns": 16,
+      "costUsd": 0.8166260000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T07:28:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210202522_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T21:29:21+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 2277분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-12T21:52:18+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-12T23:52:27+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 108분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T00:46:57+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:41+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T02:52:09+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "반영 실패 글 끝의 VMO 꼬리 '· 대상 파일 N개 복원'(orch-improve.js:952)을 원인 판정 정규식 /대상 (파일|밖|어긋|이 틀)/(orch-usercheck.js:71 applyFailCause)이 잡아 20261205201938_INC, 20261203090808_SELF 를 대상 어긋남으로 분류함. 두 안은 이미 반영돼 고칠 것이 없던 안이고(changed_files 0건, INC 결과 resolved_by 20261204192004_INC) 반려로 닫혔는데, 변경 없음 판정(orch-usercheck.js:70 applyFailNa)이 글 낱말만 보고 결과 칸은 보지 않아 실패로 셈. 기록 전체 대상 어긋남 20건 중 16건이 꼬리 글 때문임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "selfcheck/result.json S13 U21 항목, 두 개선안 history·result·repair, events.jsonl 33720·33726·37632·37641행 확인",
+        "result": "두 안 모두 changed_files 0건, 03:52·20:21 repair decision reject(할 일 없음)"
+      },
+      {
+        "grade": "A",
+        "what": "applyFailKind 에 같은 본문을 꼬리 있게, 없게 넣어 판정 비교",
+        "result": "꼬리 있음 = cause 대상 어긋남, 꼬리 없음 = cause 반영 안 됨"
+      },
+      {
+        "grade": "A",
+        "what": "proposals/*.json 전체 history 를 applyFailKind 로 다시 판정",
+        "result": "대상 어긋남 20건 중 16건은 꼬리 글 때문, 4건은 본문 자체(20261123000419_VISION, 20261124012049_SELF_5, 20261201182200_SELF, 20261203024544_SELF)"
+      },
+      {
+        "grade": "A",
+        "what": "기존 시험 t_orch_usercheck_u21_cause.js, t_orch_applyfail.js 실행",
+        "result": "둘 다 ALL PASS. 꼬리 글이 붙은 표본은 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-10 20:24:43 node test/t_orch_usercheck_u21_cause.js ALL PASS, node test/t_orch_applyfail.js ALL PASS. 오분류 재현 = node -e applyFailKind('반영 실패. 반영 안 됨: ... · 대상 파일 78개 복원') → cause 대상 어긋남, 꼬리를 떼면 반영 안 됨. 코드 수정이 없어 반영 뒤 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "반영 실패 원인 판정이 VMO 복원 꼬리 글을 대상 어긋남으로 읽고, 할 일 없던 안(바뀐 파일 0건, resolved_by)을 실패로 셈",
+      "evidence": "orch-improve.js:952 실패 글 끝에 '· 대상 파일 N개 복원' 덧붙임 · orch-usercheck.js:71 applyFailCause /대상 (파일|밖|어긋|이 틀)/ · orch-usercheck.js:70 applyFailNa 가 글 낱말만 봄 · proposals/20261205201938_INC.json result changed_files [] resolved_by 20261204192004_INC, history 2026-12-10T20:16:49 kind fail cause 대상 어긋남 · proposals/20261203090808_SELF.json history 03:51:35 같은 판정 · 기록 전체 대상 어긋남 20건 중 16건이 꼬리 글 때문",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+      ],
+      "before_after": "전: applyFailCause 가 글 전체를 보므로 VMO 가 붙인 복원 꼬리('· 대상 파일 N개 복원', '복원 실패', '반영 뒤 다른 쪽이 고친 파일', '대상 밖 변경')가 대상 어긋남으로 잡힘. orch-improve.js 는 결과의 changed_files 0건, resolved_by, already_applied 를 실패 기록 kind 에 반영하지 않음. 후: applyFailCause, applyFailNa 가 첫 ' · ' 앞 본문만 봄. orch-improve.js:952 는 out.applied !== true 이고 changed_files 가 비었으며 resolved_by 나 already_applied 가 있으면 history 줄에 kind notApplicable, na '변경 없음' 을 기록함(applyFailKind 가 이 kind 를 그대로 씀, orch-usercheck.js:75)",
+      "verify": "1) node test/t_orch_usercheck_u21_cause.js 에 표본 추가: 20261205201938_INC 의 20:16:49 원문(꼬리 포함) → cause 반영 안 됨. resolved_by 결과로 기록한 줄 → kind notApplicable na 변경 없음. 20261124012049_SELF_5 본문('저장소에 없어') → 대상 어긋남 유지. 2) proposals 전체 재판정: 지금 대상 어긋남 20건, 기대 4건(본문 자체). 3) 다음 selfcheck 에서 key S13|U21|대상 어긋남 항목 지금 2건, 기대 0건",
+      "rollback": "orch-usercheck.js applyFailCause, applyFailNa 의 본문 자르기와 orch-improve.js:952 의 notApplicable 기록 분기를 종전 줄로 되돌림",
+      "level": "L3",
+      "levelWhy": "같은 원인(복원 꼬리 글이 원인 판정에 섞임)의 반영 실패 2건이 24시간 안에 U21 대상 어긋남으로 올라옴(20261203090808_SELF 12-10 03:51, 20261205201938_INC 12-10 20:16). 기록 전체 20건 중 16건이 같은 원인. 사다리 L3 조건 '같은 원인의 반영 실패 2건 이상'",
+      "u21Causes": [
+        "대상 어긋남"
+      ],
+      "recurSig": {
+        "rules": [
+          "R12|S13|U21|대상 어긋남"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:applyFailCause",
+          "tools/VibeManager/orch-usercheck.js:applyFailNa",
+          "tools/VibeManager/orch-improve.js:applyOne 반영 실패 기록"
+        ],
+        "events": [
+          "selfcheck.autoapply apply-failed 뒤 selfcheck.repair decision reject, changed_files 0건"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261210202522_INC",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213071018_SELF",
+    "at": "2026-12-13T07:10:24+09:00"
+  },
+  "progressAt": "2026-12-13T07:10:24+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": ""
+}

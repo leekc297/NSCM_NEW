@@ -1,0 +1,30 @@
+diff --git a/tools/VibeManager/vm-project-create.js b/tools/VibeManager/vm-project-create.js
+--- a/tools/VibeManager/vm-project-create.js
++++ b/tools/VibeManager/vm-project-create.js
+@@ -152,7 +152,7 @@ function summary(pl, res) {
+ //   초안만 새 프로젝트 vibe/pack_requests/<팩 이름>.md 에 씀. VMO BATCH JOB 요청 등록은 하지 않음(사용자가 올림)
+ const PACK_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+ const axisDir = key => String(key).replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+-const packsDirOf = o => obj(o).packsDir || path.join(__dirname, '..', 'packs');
++const packsDirOf = o => obj(o).packsDir || path.join(__dirname, '..', '..', 'packs');
+ function loadContract(o) {
+   const f = obj(o).contractFile || path.join(packsDirOf(o), 'contract_v1.json');
+   return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+@@ -222,7 +222,7 @@ const os = require('os');
+ const PACK_AXES = ['asisLang', 'asisDb', 'tobeFe', 'tobeGrid', 'tobeBe', 'tobeDb', 'devMode'];
+ const CHECK_TIMEOUT = 120000;
+ const TOOL_TIMEOUT = 20000;
+-const REPO_ROOT = path.resolve(__dirname, '..', '..');
++const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
+ const PY = () => process.env.PYTHON || 'python';
+ // 도구 이름 → 버전 확인 명령. 목록에 없는 이름은 python 모듈로 확인(import 성공 = 있음)
+ const TOOL_CMDS = {
+@@ -308,7 +308,7 @@ function parserCheck(p, root, o) {
+ }
+ 
+ // 요구 원장 생성기 1화면. 원천 = paths.spec(파일 또는 폴더). 화면 = opts.screen, 없으면 screens.csv 첫 화면
+-const SPEC_BUILD = path.join(REPO_ROOT, 'tools', 'packs', 'spec', 'doc-spec', 'gen', 'spec_build.py');
++const SPEC_BUILD = path.join(__dirname, '..', '..', 'packs', 'spec', 'doc-spec', 'gen', 'spec_build.py');
+ function specCheck(p, root, o) {
+   const gen = str(o.specBuild) || SPEC_BUILD;
+   if (!fs.existsSync(gen)) return { status: '실행 안 함', reason: `요구 원장 생성기 파일 없음 ${gen}` };

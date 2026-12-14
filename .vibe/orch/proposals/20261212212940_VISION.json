@@ -1,0 +1,62 @@
+{
+  "id": "20261212212940_VISION",
+  "at": "2026-12-12T21:29:40+09:00",
+  "ms": 1797078580532,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ladder|recur|effective concept|transition",
+  "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지)",
+  "evidence": "orch-usercheck.js:87-93, 312 전환 단계 2 동안 stuckProp fail 유지. usercheck/state.json u3SlotFirst 1797040786157(12-12 10:59:46), 단계 3 은 12-13 10:59:46 부터. 근거 시각 12-12 19:19 은 단계 2 안. orch-ladder.js:255-277 은 L3 묶음 runs 의 반영 안 효력만 봄(L4 안 효력, 전환 상태 안 봄). orch-ladder.js:464-470 parseSteps 는 '- 단계 N:' 줄만 읽는데 12-10, 12-11 U3 문서는 '- 단계: 1) …' 형식이라 0개, plans.json 에 20261210125021_VISION 없음, orch-improve.js:855 로 한 번에 반영. concept_*.md 34개 중 단계 줄이 있는 문서 16개. events.jsonl selfcheck.autoapply 12-12 12:00~21:26 134건(ok true 92건). 줄 맨 앞 20261208234802_SELF 는 '앞 차례 대기: 20261209004406_SELF' 인데 applyQueue(orch-selfcheck.js:1630-1643)는 depWait 를 안 봄. 일부 겹침: 20261211194510_VISION(할 일 판정 함수, 단계 4 로 흡수), 20261205140212_VISION(반영 전 L4 안이 있으면 새 진단 안 함, 이 안에서 다루지 않음) · 진단 사다리 묶음 L4|struct|usercheck|U3 · 문서 .vibe/orch/vision/concept_20261212_L4_struct_usercheck_U3.md",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-propstate.js",
+    ".claude/skills/vmo-concept-review/SKILL.md",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "지금: 사다리는 L3 구조 개선안 1건의 효력 뒤에 같은 지적이 fail 이면 재발로 보고 L4 를 올리며, 나중에 반영된 L4 안의 효력과 전환 기간을 보지 않음. 새 개념: 재발은 그 묶음에서 효력이 가장 늦은 개념(L3, L4 합침)이 전환을 끝낸 뒤 같은 판정이 다시 참인 것만 셈. 전환 중 병행 판정은 fail 과 사건은 그대로 두고 사다리에서만 '전환 관찰 중' 대기로 둠. 개념 문서의 단계는 두 형식 모두 원장이 읽어, 원장이 열려 있는 동안 같은 묶음의 L4 진단을 다시 하지 않음. U3 의 AI 자리 빈 시간 판정은 유지하고, 할 일 목록에서 앞 차례 대기 안을 뺌.",
+  "verify": "1) node tools/VibeManager/test/t_orch_plans.js: 12-10, 12-11 U3 문서의 단계 줄을 넣은 시험 추가. 지금 parseSteps 가 읽는 줄 0개, 0개(grep 확인). 기대 4개, 5개. 2) node tools/VibeManager/test/t_orch_ladder.js: L3 효력 12-10 08:57, L4 효력 12-12 10:58:32, 전환 표시 있는 stuckProp 항목 12-12 19:19 을 넣음. 지금 실제 원장 ladder.json 은 L4|struct|usercheck|U3 status open. 기대 진단 대상 0건, 대기 1건. 반대 시험: 전환 표시가 없거나 until 뒤 항목이면 L4 1건. 3) node tools/VibeManager/test/t_orch_usercheck.js: 단계 2 stuckProp 가 fail 로 남고 transition.until 이 있음. 앞 차례가 pending 인 20261208234802_SELF 는 ready 0건(지금 result.json slotUse 상세의 ready 목록 첫 번째). 4) node tools/VibeManager/test/run_all.js 반영 전후 신규 FAIL 0건. 시험 실행 값은 반영 전 미측정.",
+  "rollback": "단계별 하위 안의 .bak 으로 대상 파일을 되돌림. 단계 2, 3 을 되돌리면 종전 L3 효력 기준으로 돌아감. 단계 3 만 끄려면 orch-usercheck.js 항목의 transition 칸을 뺌.",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "구조 개선안 20261205140427_SELF 효력(12-10 08:57) 뒤 3일 안에 묶음 L4|struct|usercheck|U3 의 L4 진단 3번째(12-10, 12-11, 12-12). 세 번째 근거 1건(12-12 19:19)은 20261210125021_VISION 효력(12-12 10:58:32) 뒤 24시간 전환 단계 2 의 병행 판정이라, U3 가 아닌 사다리의 재발 개념이 어긋남",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMO 가 감시 기준을 새것으로 바꾸는 동안 옛 기준이 낸 경고를 '고쳤는데 또 고장' 으로 잘못 세어 같은 문제를 거듭 진단하던 일이 없어집니다. 경고 표시는 지금처럼 남습니다.",
+    "risk": "바꾸는 중이라는 표시가 잘못 붙으면 실제로 다시 난 문제의 재진단이 최대 3일 늦어집니다.",
+    "undo": "백업한 파일로 되돌리면 지금의 재진단 기준으로 돌아갑니다."
+  },
+  "recurSig": {
+    "rules": [
+      "R12|S13|U3|stuckProp"
+    ],
+    "funcs": [
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "parseSteps"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "u3Stage"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "applyQueue"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

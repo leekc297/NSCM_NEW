@@ -3,7 +3,7 @@
   "at": "2026-12-04T23:35:47+09:00",
   "ms": 1796394947572,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "selftest_all.js 팩 이름 검사를 nscm 외 팩 이름도 받게 고침",
   "title": "selftest_all.js 팩 이름 검사를 NSCM 외 팩 이름도 받게 고침",
   "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes 는 축마다 nscm 이름 1개만 있음. 23:20:54 실행 결과 react19-vite-tailwind 오류 '축 tobeFe 팩 이름 react18-nscm 과 다름'",
@@ -135,6 +135,38 @@
       "at": "2026-12-05 16:12:57",
       "by": "사용자 지시(BATCH 반복 보완)",
       "what": "15:09 마무리된 P7 BATCH(B20261202_110738xxxxxx) 대기 표시가 남아 있어 해제. 그때 마무리 처리는 454행 수정 전 코드라 이 안을 풀지 않았음"
+    },
+    {
+      "at": "2026-12-12T11:42:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:42:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:41:56), 정의 정합 통과 · 백업 태그 20261212_self1142"
+    },
+    {
+      "at": "2026-12-12T11:42:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:48:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T11:48:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 시각은 RESULT at 값(UTC). [단독] 반영 전 2026-12-12T02:43:07Z 'SOME FAIL 팩 0/1', 종료 코드 1 → 반영 뒤 02:44:56Z 'ALL PASS 팩 1/1 · 키 빈칸 0팩 · 미검증 계약 1팩', 종료 코드 0. [전체] 반영 전 02:43:43Z 'SOME FAIL 팩 8/14 · 키 빈칸 5팩 · 미검증 계약 3팩', 종료 코드 1 → 반영 뒤 02:45:32Z 'ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 3팩', 종료 코드 0. [t_packs.js] 반영  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T11-42-57_claude_orch.log",
+      "sec": 222,
+      "costUsd": 0.8507604,
+      "files": [
+        "tools/packs/contract_v1.json",
+        "tools/packs/selftest_all.js"
+      ]
     }
   ],
   "self": true,
@@ -143,26 +175,23 @@
   "kind": "fix",
   "auto": true,
   "gated": true,
-  "autoTried": false,
-  "autoTries": 1,
-  "autoMs": 1796452353807,
-  "autoFp": "c073590bf6",
-  "applyStartMs": 1796452510025,
-  "aiEndMs": 1796452686512,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797043346500,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797043375785,
+  "aiEndMs": 1797043599728,
   "verifyJudge": {
-    "at": "2026-12-05T15:38:10+09:00",
+    "at": "2026-12-12T11:46:44+09:00",
     "verified": true,
     "text": "실행 통과 1건",
     "why": ""
   },
   "gate": {
-    "ok": false,
-    "text": "구문 검사 89개 파일 통과, 시험 237/238개 파일 통과(PASS 5891, FAIL 1), 정의 정합 통과, 시험 다시 실행 1개 파일 72.6초(다시 실패 1)",
-    "newBad": [
-      "S2 t_packs.js 실패: exit 1 · PASS 26 · FAIL 1 · FAIL R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 0(기대 1) / SOME FAIL"
-    ]
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0), 정의 정합 통과"
   },
-  "selfTag": "20261205_self1532",
+  "selfTag": "20261212_self1142",
   "needsReload": false,
   "hotLoaded": [],
   "reloadFiles": [],
@@ -175,20 +204,20 @@
       {
         "n": 1,
         "result": "pass",
-        "note": "node tools/packs/selftest_all.js --only react19-vite-tailwind: 반영 전(06:35:35Z) ok false, errors ['축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)'] → 반영 뒤(06:36:50Z) 'ALL PASS 팩 1/1 · 미검증 계약 1팩', unverified ['react19-vite-tailwind: genGate.scaffold']. node tools/packs/selftest_all.js: 반영 전(06:36:22Z) 'SOME FAIL 팩 7/13' → 반영 뒤(06:37:36Z) 'ALL PASS 팩 13/13'. NSCM 7팩(csharp-winforms, mssql(asisDb), react18-nscm, wijmo-flexgrid, springboot35-mybatis, oracle19c, db-first) ok true 반영 전후 같음, keyGaps 5팩, unverified 반영 전후 같음"
+        "note": "node tools/packs/selftest_all.js --only react19-vite-tailwind : 반영 전 ok false, errors 1건(축 tobeFe 팩 이름 react18-nscm 과 다름) → 반영 뒤 ok true, errors 0, unverified genGate.scaffold 1. node tools/packs/selftest_all.js : 반영 전 8/14 → 반영 뒤 14/14, NSCM 7팩은 ok, errors, keyGaps, unverified 가 반영 전과 같음"
       }
     ],
     "changed_files": [
       "tools/packs/selftest_all.js",
       "tools/packs/contract_v1.json"
     ],
-    "verify_result": "반영 전 → 반영 뒤: --only react19-vite-tailwind ok false(이름 오류 1건) → ok true(미검증 genGate.scaffold 1). 전체 팩 7/13 PASS → 13/13 PASS, NSCM 7팩 결과 변경 없음. node --check tools/packs/selftest_all.js 통과, contract_v1.json JSON 파싱 통과. 이름 검사 유지 확인: checkPack 에 name 'vue3-x', axis tobeFe 를 넣으면 errors ['축 tobeFe 팩 이름 react18-nscm, react19-vite-tailwind 과 다름(vue3-x)']. 마지막 실행 2026-12-05 15:37:49 KST",
-    "note": "selftest_all.js: 팩 이름이 axes[축].nscm 또는 axes[축].packs 에 있으면 통과(이름 중복 제거), 머리 주석 13줄 갱신. contract_v1.json: 축 7개에 packs 추가(tools/packs 팩 폴더 13개 기준). tobeFe 외 축에도 이미 있던 NSCM 외 팩 5개(powerbuilder, sp-first, express-mssql, mssql(tobeDb), tanstack-table-v8)를 넣어 반영 전 이름 오류 FAIL 5팩이 PASS 로 바뀜. 되돌리려면 그 이름을 packs 에서 뺌. missingPacks 계산은 nscm 이름 기준 그대로 둠. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음(VMO 게이트가 실행). CHANGELOG, 설치 폴더는 건드리지 않음."
+    "verify_result": "시각은 RESULT at 값(UTC). [단독] 반영 전 2026-12-12T02:43:07Z 'SOME FAIL 팩 0/1', 종료 코드 1 → 반영 뒤 02:44:56Z 'ALL PASS 팩 1/1 · 키 빈칸 0팩 · 미검증 계약 1팩', 종료 코드 0. [전체] 반영 전 02:43:43Z 'SOME FAIL 팩 8/14 · 키 빈칸 5팩 · 미검증 계약 3팩', 종료 코드 1 → 반영 뒤 02:45:32Z 'ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 3팩', 종료 코드 0. [t_packs.js] 반영 전 '결과 PASS 28 FAIL 0'(종료 코드 1, 기대 1) → 반영 뒤 '결과 PASS 28 FAIL 0'(종료 코드 0, 기대 0). [t_project_create.js] 반영 전 미측정 → 반영 뒤 'ALL PASS 54'",
+    "note": "먼저 반영된 4건(20261205164213, 20261208230500, 20261208230456, 20261205161939)은 이 문제를 풀지 않았음. 반영 직전에도 이름 오류가 6팩에 남아 있었음. 축 7개에 packs 를 넣음: asisLang +powerbuilder, tobeFe +react19-vite-tailwind, tobeGrid +tanstack-table-v8, tobeBe +express-mssql, tobeDb +mssql, devMode +sp-first, asisDb 는 mssql 만. t_packs.js 가 오류 문구를 그대로 비교해 문구는 바꾸지 않음. 목록에 없는 이름(mssql2)은 t_packs.js F1 에서 오류로 확인함. 앞으로 새 팩을 만들면 contract_v1.json 해당 축 packs 에 이름을 넣어야 통과함. run_all.js 전체는 VMO 게이트 대상이라 미실행",
+    "followups": []
   },
   "snap": "prop_20261204233547_SELF",
   "earlyClosed": "2026-12-05T15:38:10+09:00",
   "noWave": true,
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "appliedMs": 1797043718197
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-08T23:20:15+09:00",
   "ms": 1796739615889,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "profile.js 가 확정된 규모 등급 원장을 읽게 연결",
   "title": "profile.js 가 확정된 규모 등급 원장을 읽게 연결",
   "evidence": "profile.js TABLE 은 3.9.4 초안을 그대로 넣은 값임. tools/catalog/scale_profiles.json 은 같은 묶음의 다른 안이 고치는 중",
@@ -18,12 +18,97 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:14:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:15:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1414"
+    },
+    {
+      "at": "2026-12-13T14:15:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T14:17:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T14:17:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 14:15:12 반영 전 t_gen_profile.js 'ALL PASS  PASS 31' → 14:16:38 반영 뒤 'ALL PASS  PASS 37'. node --check 2개 파일 오류 없음. profile.js 를 쓰는 생성기 시험은 반영 전 → 반영 뒤 같음: t_gen_scale_diff.js PASS 25 → PASS 25, t_gen_db.js PASS 100 → PASS 100, g3b_tobe.js --selftest ALL PASS 6 → ALL PASS 6. run_all.js 전체는  · 변경 6개 파일 · 대상 목록 밖 변경 4개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_gen_db.js, tools/VibeManager/test/t_gen_profile.js",
+      "log": ".vibe\\logs\\2026-12-13T14-15-06_20261208232015SELF_claude_orch.log",
+      "sec": 113,
+      "costUsd": 0.9267282,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/generative/profile.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_profile.js",
+        "tools/catalog/scale_profiles.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:20+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230513_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797138882221,
+  "autoFp": "7378c1ebec",
+  "applyStartMs": 1797138906325,
+  "aiEndMs": 1797139019774,
+  "verifyJudge": {
+    "at": "2026-12-13T14:17:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1414",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797139025164,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_profile.js: 반영 전 'ALL PASS  PASS 31' → 반영 뒤 'ALL PASS  PASS 37'. 종전 표본 31건 통과, 추가 표본 6건 통과('PASS ⑧ 표 출처 = 원장, 빠진 항목 0', 'PASS ⑧ 원장 값 일치 10항목 × 4등급', 원장 값 변경 반영, 빠진 항목 = 초안, 깨진 원장 = 초안, 원장 없음 = 초안)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/profile.js",
+      "tools/VibeManager/test/t_gen_profile.js"
+    ],
+    "verify_result": "2026-12-13 14:15:12 반영 전 t_gen_profile.js 'ALL PASS  PASS 31' → 14:16:38 반영 뒤 'ALL PASS  PASS 37'. node --check 2개 파일 오류 없음. profile.js 를 쓰는 생성기 시험은 반영 전 → 반영 뒤 같음: t_gen_scale_diff.js PASS 25 → PASS 25, t_gen_db.js PASS 100 → PASS 100, g3b_tobe.js --selftest ALL PASS 6 → ALL PASS 6. run_all.js 전체는 지시대로 미실행",
+    "note": "원장 키 localeCurrency, codeNumbering, perfOps 는 생성기가 쓰는 i18n, codeScheme, perf 로 바꿔 읽음. 지금 원장 값과 초안 값은 10항목 × 4등급이 같아 생성 결과 변화 없음. t_gen_profile.js 는 targets 밖이지만 verify 의 '원장 값 일치 표본 추가'에 따라 고침. VMO 백업 대상에 없으면 profile.js 를 되돌릴 때 이 파일의 ⑧ 표본도 함께 되돌려야 함",
+    "followups": []
+  },
+  "snap": "prop_20261208232015_SELF",
+  "earlyClosed": "2026-12-13T14:17:05+09:00"
 }

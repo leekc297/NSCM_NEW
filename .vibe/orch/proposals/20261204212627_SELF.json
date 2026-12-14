@@ -3,7 +3,7 @@
   "at": "2026-12-04T21:26:27+09:00",
   "ms": 1796387187240,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "제안 엔진에 tools/catalog/components.json 기능표를 넘김",
   "title": "제안 엔진에 tools/catalog/components.json 기능표를 넘김",
   "evidence": "components.json 최상위 키 name, version, grid_features, kinds 등(배열 아님). vm-tobe-propose.propose 는 opts.catalog 배열({id,kind,paid,pack,features})을 기대해 panel 은 기본 CATALOG 를 씀",
@@ -21,7 +21,112 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13 12:09:51",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204200941_SELF): 마법사 패널이 컴포넌트 기능표 파일을 opts.catalog 로 넘김 / vm-wizard-panel.js:305 propose 호출은 o.proposeOpt 만 넘김. tools 폴더 js 검색에서 components.json 을 propose 에 넘기는 코드 0건. 기능표가 CORE/catalog/components.json(배열)과 tools/catalog/components.json(kinds 객체) 2개임"
+    },
+    {
+      "at": "2026-12-13T16:42:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T16:45:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1642"
+    },
+    {
+      "at": "2026-12-13T16:45:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T16:49:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 2개 통과(6.1초), 문장 규칙 위반 0 · 38.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js, vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T16:49:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 16:45) --selftest: SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS, components.json 변환 줄 없음. t_tobe_propose, t_wizard_panel 출력에 FAIL 0 → 반영 뒤(16:48) --selftest rc 0, 위 3줄 PASS + CATALOG PASS 변환 44개. t_tobe_propose PASS 227 FAIL 0, t_wizard_panel PASS 93 FAIL 0, t_tobe_propose_spec PASS 22  · 변경 15개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T16-45-13_20261204212627SELF_claude_orch.log",
+      "sec": 240,
+      "costUsd": 1.6500472000000002,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/mes/selftest.js",
+        "tools/packs/domain/scm/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:00:48+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 4개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T17:00:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 28 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 종료 코드 0 0.1s 오류 도메인 검사 entities.csv:6 attr_id 'ITEM_GRP_CD' 약어 'GRP' 가 glossary.csv abbr 에 없음 / 도메인 검사 entities.csv:7 attr_id 'UNIT_CD' 약어 'UNIT' 가 glossary. / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 · AI 편집 되돌림(대상 파일 4개) · 설치 폴더 다시 복사 2개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-13T17:13:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T17:16:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1713"
+    },
+    {
+      "at": "2026-12-13T17:16:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T17:16:32+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-13T08:00:48.143Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 4개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-13T17:18:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 2개 통과(0.6초), 문장 규칙 위반 0 · 68.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js, vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T17:18:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 16:45) --selftest: SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS, components.json 변환 줄 없음. t_tobe_propose, t_wizard_panel 출력에 FAIL 0 → 반영 뒤(16:48) --selftest rc 0, 위 3줄 PASS + CATALOG PASS 변환 44개. t_tobe_propose PASS 227 FAIL 0, t_wizard_panel PASS 93 FAIL 0, t_tobe_propose_spec PASS 22  · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-13T16-45-13_20261204212627SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/packs/domain/_lib/domain_check.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:21:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T17:20:03+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194550_SELF",
@@ -30,5 +135,60 @@
     "tools/VibeManager/test/t_tobe_propose.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-wizard-panel.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797149611706,
+  "autoFp": "2d6477480e",
+  "applyStartMs": 1797149791753,
+  "aiEndMs": 1797149804905,
+  "verifyJudge": {
+    "at": "2026-12-13T17:16:48+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 2개 통과(0.6초), 문장 규칙 위반 0 · 68.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1713",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js",
+    "vm-wizard-panel.js"
+  ],
+  "synced": [
+    "vm-tobe-propose.js",
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/vm-tobe-propose.js --selftest → rc 0. SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS, CATALOG PASS components.json 변환 44개(초안 24개), 안 3: NSCM 6개 중 6개 | SAMWON+wijmo-flexgrid 6개 중 6개 | SAMWON+ibsheet8 6개 중 6개"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_tobe_propose.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "반영 전(2026-12-13 16:45) --selftest: SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS, components.json 변환 줄 없음. t_tobe_propose, t_wizard_panel 출력에 FAIL 0 → 반영 뒤(16:48) --selftest rc 0, 위 3줄 PASS + CATALOG PASS 변환 44개. t_tobe_propose PASS 227 FAIL 0, t_wizard_panel PASS 93 FAIL 0, t_tobe_propose_spec PASS 22 FAIL 0, t_tobe_analyze PASS 32 FAIL 0, t_project_create PASS 61 FAIL 0, t_webview_syntax PASS 129 FAIL 0. node --check 4개 파일 rc 0. doc_style.py: vm-tobe-propose.js 위반 0 → 0, vm-wizard-panel.js 위반 0 → 0",
+    "note": "run_all.js 전체 시험은 지시대로 실행하지 않음. 마법사 실제 창 화면은 확인하지 않음. '일부'는 충족으로 세지 않음. JSON 에 판정 열이 없는 기능과 JSON 에 없는 컴포넌트는 초안 값을 남김. components.json 의 기능 값은 대부분 '미확인' 상태라 제안 순위도 그 값을 따름. 되돌리기 = toCatalog, catalogOf 삭제와 마법사 catalog 전달 삭제"
+  },
+  "snap": "prop_20261204212627_SELF",
+  "earlyClosed": "2026-12-13T17:18:01+09:00",
+  "waveMax": 3,
+  "appliedMs": 1797149881362,
+  "effectiveMs": 1797150003610,
+  "effectiveAt": "2026-12-13T17:20:03+09:00"
 }

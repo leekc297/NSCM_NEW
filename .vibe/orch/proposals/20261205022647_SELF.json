@@ -3,7 +3,7 @@
   "at": "2026-12-05T02:26:47+09:00",
   "ms": 1796405207664,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "팩 검사 도구가 nscm 밖 팩 이름을 실패로 판정",
   "title": "팩 검사 도구가 NSCM 밖 팩 이름을 실패로 판정",
   "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 errors. powerbuilder 실행 결과 '축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)'. SAMWON 용 팩(react19-vite-tailwind, express-mssql, tobe-db mssql)도 같은 규칙에 걸림(미확인)",
@@ -18,12 +18,93 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T11:56:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:57:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1156"
+    },
+    {
+      "at": "2026-12-12T11:57:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 11:58:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T11:58:14+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 편집 없음. 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 로 이름을 비교하고 tools/packs/contract_v1.json:15 packs 에 powerbuilder 가 있음. packs 목록에 없는 이름은 FAIL 이므로 새 팩은 목록에 추가해야 함. 기본 팩). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230917_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797044200264,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797044230522,
+  "aiEndMs": 1797044289367,
+  "heldFollowups": [
+    {
+      "title": "selftest_all.js missingPacks 가 축을 보지 않아 이름이 같은 다른 축 팩으로 빠진 팩을 가림",
+      "evidence": "tools/packs/selftest_all.js:174-175 가 r.name === nm 만 비교. asisDb 와 tobeDb 에 이름 mssql 팩이 1개씩 있음. 같은 비교식을 tobeDb mssql 만 있는 목록으로 돌린 결과 asisDb 없는 팩 [] (2026-12-12 11:57)",
+      "targets": [
+        "tools/packs/selftest_all.js"
+      ],
+      "before_after": "이름만 비교 → 축 key 와 이름을 함께 비교(r.axis === a.key && r.name === a.nscm)",
+      "verify": "tobeDb mssql 만 있는 결과 목록으로 없는 팩 계산: 지금 asisDb 0건 → 반영 뒤 1건(mssql). node tools/packs/selftest_all.js --no-run : 지금 14/14, missingPacks 0건 → 반영 뒤 같은 값",
+      "rollback": "selftest_all.js 174-175줄 되돌림",
+      "impact": "fix"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T11:58:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only powerbuilder --no-run : PACK powerbuilder errors [], ok true. RESULT packs 1, pass 1, fail 0, ok true"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 11:57:19 node tools/packs/selftest_all.js --only powerbuilder --no-run : 'ALL PASS 팩 1/1', errors 0, ok true. 개선안에 적힌 값은 errors 1, ok false 이고 이번 실행은 편집 없이 errors 0, ok true. 같은 시각 전체 --no-run : 'ALL PASS 팩 14/14', missingPacks 0건. 팩별 selftest 는 미실행",
+    "note": "편집 없음. 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 로 이름을 비교하고 tools/packs/contract_v1.json:15 packs 에 powerbuilder 가 있음. packs 목록에 없는 이름은 FAIL 이므로 새 팩은 목록에 추가해야 함. 기본 팩 없음 표시는 selftest_all.js:174-175 에 있음",
+    "followups": [
+      {
+        "title": "selftest_all.js missingPacks 가 축을 보지 않아 이름이 같은 다른 축 팩으로 빠진 팩을 가림",
+        "evidence": "tools/packs/selftest_all.js:174-175 가 r.name === nm 만 비교. asisDb 와 tobeDb 에 이름 mssql 팩이 1개씩 있음. 같은 비교식을 tobeDb mssql 만 있는 목록으로 돌린 결과 asisDb 없는 팩 [] (2026-12-12 11:57)",
+        "targets": [
+          "tools/packs/selftest_all.js"
+        ],
+        "before_after": "이름만 비교 → 축 key 와 이름을 함께 비교(r.axis === a.key && r.name === a.nscm)",
+        "verify": "tobeDb mssql 만 있는 결과 목록으로 없는 팩 계산: 지금 asisDb 0건 → 반영 뒤 1건(mssql). node tools/packs/selftest_all.js --no-run : 지금 14/14, missingPacks 0건 → 반영 뒤 같은 값",
+        "rollback": "selftest_all.js 174-175줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  }
 }

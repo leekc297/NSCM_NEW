@@ -12,5 +12,7 @@ if (fs.existsSync(path.join(root, 'tools', 'Harness', 'verify', 'mapping_checkde
 chk('속도 플랜 D1 설명 = E2E 병렬', /E2E 병렬/.test((by('SP').items.find(i => i.code === 'D1') || {}).desc || ''));
 const urf = path.join(root, 'tools', 'VibeManager', 'user_rules.json');
 if (fs.existsSync(urf)) { const n = (JSON.parse(fs.readFileSync(urf, 'utf8').replace(/^﻿/, '')).items || []).length; chk('사용자 지시 규칙 묶음 UR 항목 수 = user_rules.json items 수, 빈 설명 없음', by('UR').items.length === n && by('UR').items.every(i => i.code && i.desc), `${by('UR').items.length}/${n}`); }
+{ const pm = by('NM').items.find(i => /모드$/.test(i.code)) || {}; const t = (pm.code || '') + ' ' + (pm.desc || pm.name || ''); // 2026-12-02 사용자 지시 R360: 보기 모드 단추 이름은 언어와 관계없이 영문
+  chk('창 이름 묶음 보기 모드 항목 = 영문 이름(PULSE 모드, Pulse, Normal 단추), 한글 단추 이름 없음', /^[A-Z]+ 모드$/.test(pm.code || '') && /Pulse 단추/.test(t) && /Normal 단추/.test(t) && !/(일반|자비스) 단추/.test(t), pm.code || '항목 없음'); }
 chk('빈 설명 없음', g.every(x => x.items.every(i => i.code && (i.desc || i.name))), g.flatMap(x => x.items.filter(i => !(i.desc || i.name)).map(i => x.id + ':' + i.code)).join(','));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

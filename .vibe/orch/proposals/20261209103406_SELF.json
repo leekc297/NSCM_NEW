@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:06+09:00",
   "ms": 1796780046393,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vs code 확장 설치 원본 전환 계획",
   "title": "VS Code 확장 설치 원본 전환 계획",
   "evidence": "scripts/sync_install.js:9 vm = __dirname/.. (저장소 tools/VibeManager 기준). 설치 폴더 ~/.vscode/extensions/marisoft.vibe-manager-*. orch-selfcheck.js 도 설치 폴더 경로를 참조함",
@@ -18,10 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:19:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:19:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1219"
+    },
+    {
+      "at": "2026-12-09T12:19:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T12:26:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T12:26:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 반영 전: 문서 없음, 임시 설치 사본 --dry 다름 42 → 반영 뒤: 임시 사본 복사 후 --dry 다름 0(414개 이미 같음). doc_style.py install_plan.md 위반 7 → 0 · 변경 9개 파일 · 대상 목록 밖 변경 6개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/git_plan.md.style.csv, Doc/_doc_style/install_plan.md.style.csv, Doc/_doc_style/runtime_impact.md.style.csv, Doc/vm_multi_project/p9/core_root_design.md, Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+      "log": ".vibe\\logs\\2026-12-09T12-19-31_20261209103406SELF_claude_orch.log",
+      "sec": 431,
+      "costUsd": 1.2369797999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/git_plan.md.style.csv",
+        "Doc/_doc_style/install_plan.md.style.csv",
+        "Doc/_doc_style/runtime_impact.md.style.csv",
+        "Doc/vm_multi_project/p9/core_root_design.md",
+        "Doc/vm_multi_project/p9/git_plan.md",
+        "Doc/vm_multi_project/p9/install_plan.md",
+        "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+        "Doc/vm_multi_project/p9/runtime_impact.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:39:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796786347177,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796786369057,
+  "aiEndMs": 1796786802462,
+  "verifyJudge": {
+    "at": "2026-12-09T12:26:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1219",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796786810153,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/p9_install_verify/run.js: VibeCore/tools/VibeManager 임시 사본 + USERPROFILE=임시 home 의 설치 폴더 사본 대상 sync_install.js. 복사 전 --dry '이미 같음 372 · 다름 42' → 복사 '복사 후 같음 42 · 다름 0' → 복사 뒤 --dry '설치 폴더 1개 · 이미 같음 414 · 다름 0 · 구문 오류 0 · 거부 0' exit 0. 실제 설치 폴더 읽기 비교 real_dry.js '대상 414 · 같음 372 · 다름 42' 로 실제 설치본 손대지 않음 확인"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/install_plan.md"
+    ],
+    "verify_result": "2026-12-09 반영 전: 문서 없음, 임시 설치 사본 --dry 다름 42 → 반영 뒤: 임시 사본 복사 후 --dry 다름 0(414개 이미 같음). doc_style.py install_plan.md 위반 7 → 0",
+    "note": "개선안 문구 'VibeCore/vm' 은 move_list.csv:4280 기준 VibeCore/tools/VibeManager 로 적음. orch-selfcheck.js:63 의 CORE 루트 필드 이름은 core_root_design.md(같은 묶음 다른 안, 읽지 않음) 기준이라 미확인으로 기록. 이동 뒤 S3 값 미확인. 검증 스크립트 %TEMP%/p9_install_verify/run.js, real_dry.js 남김"
+  },
+  "snap": "prop_20261209103406_SELF",
+  "earlyClosed": "2026-12-09T12:26:50+09:00"
 }

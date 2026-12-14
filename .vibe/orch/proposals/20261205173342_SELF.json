@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:33:42+09:00",
   "ms": 1796459622884,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "요구 원장 계약에 screens.csv 화면 패턴 열과 spec pack 위치를 정함",
   "title": "요구 원장 계약에 screens.csv 화면 패턴 열과 Spec Pack 위치를 정함",
   "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 185줄 screens.csv 열 = 화면 ID, 이름, 메뉴 위치, 권한 그룹(패턴 열 없음). 392줄 3.11.7-1 은 화면 설계의 화면 패턴별 화면 수를 씀. needsFromSpec 은 pattern 또는 '화면 패턴' 열을 읽음. Spec Pack 출력 폴더 정의 없음(P11 미착수). 마법사는 specDir 바로 아래 screens.csv 로 임시 정함",
@@ -18,12 +18,117 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:19:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:19:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0919"
+    },
+    {
+      "at": "2026-12-13T09:19:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 09:23:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T09:23:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 09:23:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213092326_SELF"
+    },
+    {
+      "at": "2026-12-13T09:23:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. grep -n 'screens.csv' Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 반영 전(2026-12-13 09:19:45) 185행 '화면 ID, 이름, 메뉴 위치, 권한 그룹', 패턴 열 없음 → 반영 뒤(09:21:38) 185행 '화면 ID, 이름, 메뉴 위치, 권한 그룹, 화면 패턴(`pattern` 열)'. 194행에 Spec Pack 위치 Doc/spec/ 추가. git diff --stat = 3 insertions, 1 deletion · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T09-19-38_20261205173342SELF_claude_orch.log",
+      "sec": 216,
+      "costUsd": 0.744683,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:37:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162007_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797121151769,
+  "autoFp": "1edca8e0e5",
+  "applyStartMs": 1797121174983,
+  "aiEndMs": 1797121394145,
+  "verifyJudge": {
+    "at": "2026-12-13T09:23:23+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0919",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797121403879,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -n 'screens.csv' Doc/VM_MULTI_PROJECT_PLAN_20261202.md → 185:| screens.csv | 화면 ID, 이름, 메뉴 위치, 권한 그룹, 화면 패턴(`pattern` 열) | 요구사항, 메뉴 설계, 화면 설계서 |"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "grep -n 'screens.csv' Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 반영 전(2026-12-13 09:19:45) 185행 '화면 ID, 이름, 메뉴 위치, 권한 그룹', 패턴 열 없음 → 반영 뒤(09:21:38) 185행 '화면 ID, 이름, 메뉴 위치, 권한 그룹, 화면 패턴(`pattern` 열)'. 194행에 Spec Pack 위치 Doc/spec/ 추가. git diff --stat = 3 insertions, 1 deletion",
+    "note": "앞선 반영 20261209033121_SELF 뒤에도 185행에 패턴 열이 없어 반영함. Spec Pack 위치는 spec_build.py:129 와 vibe-ctx.js 242~244행(결정 K1)의 Doc/spec 을 따름. 원천 문서 폴더는 paths.spec 으로 따로 적음. pattern 값은 3.11.7-5 이름을 따름",
+    "followups": [
+      {
+        "title": "요구 원장 계약 specpack_v1.json 의 pattern 값 이름을 필요 기능 계산의 화면 패턴 이름과 맞춤",
+        "evidence": "tools/packs/specpack_v1.json:40 pattern 설명 = '조회, 조회저장, 마스터디테일, 팝업'. tools/VibeManager/vm-tobe-propose.js:307 PATTERNS = 조회 그리드, 마스터-디테일, 계획 편집, 간트, 대시보드, 단말 입력, 출력. 계약 값 4개로 needsFromSpec 실행 결과 needs 0건, unknown 4건",
+        "targets": [
+          "tools/packs/specpack_v1.json",
+          "tools/VibeManager/vm-tobe-propose.js",
+          "tools/VibeManager/test/t_tobe_propose.js"
+        ],
+        "before_after": "specpack_v1.json pattern 설명 4개 이름 → 플랜 3.8.1 과 같은 7개 이름, 세미콜론 구분. vm-tobe-propose.js PATTERN_ALIAS 에 조회 → 조회 그리드, 마스터디테일 → 마스터-디테일 추가. 조회저장, 팝업은 대응하는 패턴을 정한 뒤 추가. 시험 파일은 이름 미확인이라 needsFromSpec 을 부르는 기존 시험에 별칭 표본 추가",
+        "verify": "node -e \"const t=require('./tools/VibeManager/vm-tobe-propose.js');console.log(JSON.stringify(t.needsFromSpec([{pattern:'조회'},{pattern:'마스터디테일'}])))\" 의 unknown 건수. 반영 전: 계약 값 4개 입력에서 '조회', '마스터디테일' 둘 다 unknown(2026-12-13 측정) → 기대값 unknown 0건, patterns 2건",
+        "rollback": "specpack_v1.json pattern 설명과 PATTERN_ALIAS 추가분 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205173342_SELF",
+  "earlyClosed": "2026-12-13T09:23:23+09:00"
 }

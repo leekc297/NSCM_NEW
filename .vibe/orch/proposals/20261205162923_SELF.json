@@ -3,7 +3,7 @@
   "at": "2026-12-05T16:29:23+09:00",
   "ms": 1796455763549,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "chain runner dropasissteps 가 steps.json 작업 정의의 requiresasis 를 읽지 않음",
   "title": "chain-runner dropAsisSteps 가 steps.json 작업 정의의 requiresAsis 를 읽지 않음",
   "evidence": "tools/VibeManager/chain-runner.js:44-47 은 체인 단계 객체(s.requiresAsis)만 봄. steps.json 작업 정의 표시는 지금 쓰이지 않아 quick.json 체인 단계에 표시가 없는 새 체인은 AS-IS 단계를 건너뛰지 않음",
@@ -30,7 +30,78 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:52:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:53:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1752"
+    },
+    {
+      "at": "2026-12-12T17:53:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 18:00:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T18:02:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 15개 파일 통과, 시험 12개 통과(16.9초), 문장 규칙 위반 0 · 97.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 chain-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 18:02:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261212180205_SELF, 20261212180207_SELF"
+    },
+    {
+      "at": "2026-12-12T18:02:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤: 새 사례 2건 FAIL(SOME FAIL) → PASS(ALL PASS). node --check chain-runner.js rc=0. 2026-12-12 17:58:41 targets 의 시험 12개(chain_runner, chain_loop, chain_resume, chain_skip_post, chain_userstop, fail_step_no, gate_why, orch_hotreload, orch_usercheck, resume_failed, resume_inner, run_end) rc=0,  · 변경 20개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/history.js",
+      "log": ".vibe\\logs\\2026-12-12T17-53-11_20261205162923SELF_claude_orch.log",
+      "sec": 431,
+      "costUsd": 1.1495265999999997,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/VibeManager/vq-route.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:32+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161959_SELF",
@@ -48,7 +119,85 @@
     "tools/VibeManager/test/t_resume_inner.js",
     "tools/VibeManager/test/t_run_end.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065535840,
+  "autoFp": "6a9e8deb4d",
+  "applyStartMs": 1797065589211,
+  "aiEndMs": 1797066022193,
+  "verifyJudge": {
+    "at": "2026-12-12T18:00:26+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 15개 파일 통과, 시험 12개 통과(16.9초), 문장 규칙 위반 0 · 97.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1752",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "chain-runner.js"
+  ],
+  "appliedMs": 1797066124485,
+  "synced": [
+    "chain-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_chain_runner.js: 반영 전 ALL PASS(51건) → 반영 뒤 ALL PASS(54건), rc=0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_chain_runner.js 에 사례 3개 추가. 반영 전 '단계 표시 없음, 작업 정의 표시 있음' FAIL(status FAIL, 단계 2개) → 반영 뒤 PASS(status OK, 단계 1개, '표시 없는 AS-IS 추출 단계 건너뜀'). 찾는 함수 없이 부르는 사례도 FAIL → PASS. AS-IS 있음이면 그 단계를 실행함 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/chain-runner.js",
+      "tools/VibeManager/test/t_chain_runner.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 새 사례 2건 FAIL(SOME FAIL) → PASS(ALL PASS). node --check chain-runner.js rc=0. 2026-12-12 17:58:41 targets 의 시험 12개(chain_runner, chain_loop, chain_resume, chain_skip_post, chain_userstop, fail_step_no, gate_why, orch_hotreload, orch_usercheck, resume_failed, resume_inner, run_end) rc=0, ALL PASS. 그 뒤 chain-runner.js 공백 1곳을 고치고 17:59:48 구문 검사 rc=0, chain_runner, chain_skip_post, chain_resume 다시 ALL PASS. 문장 규칙: 'chain-runner.js | 문장 8 | 위반 0' → 'chain-runner.js | 문장 8 | 위반 0'. 전체 시험 run_all.js 는 묶음 규칙에 따라 미실행",
+    "note": "먼저 반영된 20261201104237_SELF 는 세션 상한 변경이라 이 문제를 해결하지 않았음. dropAsisSteps(steps, findTask) 로 바꾸고 ChainRunner.run 이 api.findTask 를 넘김. workbench.js:1757 은 targets 밖이라 고치지 않았고, findTask 없이 부르면 chain-runner.js 의 stepsFinder 가 .vibe/steps.json, 없으면 내장 steps.json 을 읽음. 나머지 시험 파일 11개는 고칠 것이 없어 그대로 둠",
+    "followups": [
+      {
+        "title": "창 체인이 dropAsisSteps 에 api.findTask 를 넘기도록 변경",
+        "evidence": "tools/VibeManager/workbench.js:1757 은 cr.dropAsisSteps(item.steps) 로 부름. 이때 chain-runner.js 는 gateRoot 로 .vibe/steps.json 을 찾는데, gateRoot 는 ChainRunner 를 만든 뒤에만 채워짐. ChainRunner 를 만들기 전 창 체인은 프로젝트의 .vibe/steps.json 표시를 읽지 않고 내장 steps.json 을 씀. NSCM 은 .vibe/steps.json 이 없음(2026-12-12 확인)",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/test/t_chain_skip_post.js"
+        ],
+        "before_after": "cr.dropAsisSteps(item.steps) → cr.dropAsisSteps(item.steps, this.api.findTask)",
+        "verify": "node tools/VibeManager/test/t_chain_skip_post.js: 지금 ALL PASS(20건). 시험 api 의 findTask 에만 requiresAsis 표시가 있는 작업을 창 체인으로 돌리는 사례를 추가하면 그 단계가 빠져야 함(반영 전 미측정)",
+        "rollback": "workbench.js .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "단독 작업 메뉴 '📋 대조표'(S1.recondash)에 requiresAsis 표시 없음",
+        "evidence": "steps.json 작업 정의 S1.recondash 는 requiresAsis true 인데 tools/VibeManager/quick.json:2789-2794 메뉴 항목에는 표시가 없음. chain-runner.js needsAsis 는 항목 표시와 chainId 만 보므로 AS-IS 없는 프로젝트에서 이 메뉴가 숨겨지지 않고 실행 대상이 됨. 정의와 항목을 대조한 결과 이런 항목은 1건",
+        "targets": [
+          "tools/VibeManager/quick.json"
+        ],
+        "before_after": "S1.recondash 항목에 requiresAsis 없음 → \"requiresAsis\": true 추가",
+        "verify": "quick.json 의 task 항목과 steps.json requiresAsis 작업을 node 로 대조: 지금 표시 빠진 항목 1건 → 기대 0건",
+        "rollback": "quick.json .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205162923_SELF",
+  "earlyClosed": "2026-12-12T18:02:04+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
 }

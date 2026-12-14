@@ -21,7 +21,9 @@ const POLL_MS = 5000;
 const TAIL_MS = 700;
 const HEALTH = { 8080: '/user/login', 5173: '/' };          // tools/Harness/verify/server_guard.py URL 과 같은 경로
 const LABEL = { 8080: 'BE', 5173: 'FE', 8086: 'AS-IS IIS' };
-const BAR_PORTS = [8080, 5173];
+// 2026-12-12 개선안 20261204105007_SELF: BE, FE 포트 = 팩 계약 값(orch-dict.js pack.bePort, pack.fePort). 위 8080, 5173 은 팩이나 포트 값이 없을 때 쓰는 기본값, init 이 루트를 정한 뒤 applyPorts 가 바꿈
+let BE_PORT = 8080, FE_PORT = 5173, portGen = 0;   // portGen = 포트가 바뀐 횟수. 예전 포트로 돌던 측정은 값이 달라지면 멈춤(pollNow)
+const BAR_PORTS = [BE_PORT, FE_PORT];
 
 const logs = {};                 // stream → [{text, cls}]
 const subs = new Set();          // fn(msg)
@@ -35,7 +37,18 @@ const two = n => String(n).padStart(2, '0');
 const stampFile = () => { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}-${two(d.getMinutes())}-${two(d.getSeconds())}`; };
 const hhmmss = ms => { const d = new Date(ms || Date.now()); return `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };
 function evt(type, data) { try { if (orchEv && vibeDir) { orchEv.init(vibeDir); orchEv.emit(type, data); } } catch { } }
-const streamOf = (port, name) => (Number(port) === 8080 || /\bBE\b/i.test(name || '') ? 'be' : Number(port) === 5173 || /\bFE\b/i.test(name || '') ? 'fe' : 'svc');
+function applyPorts(r) {
+  const val = (k, d) => { try { const n = Number(require('./orch-dict').pack[k](r)); return Number.isInteger(n) && n > 0 && n < 65536 ? n : d; } catch (ex) { errlog.note('server-service', `pack ${k}`, ex); return d; } };
+  const be = val('bePort', 8080), fe = val('fePort', 5173);
+  if (be === BE_PORT && fe === FE_PORT) return;
+  const beUrl = HEALTH[BE_PORT], feUrl = HEALTH[FE_PORT];
+  for (const p of [BE_PORT, FE_PORT]) { delete HEALTH[p]; delete LABEL[p]; }
+  for (const p of [BE_PORT, FE_PORT, be, fe]) delete states[p];   // 예전 프로젝트 포트는 상태 목록에서 뺌
+  BE_PORT = be; FE_PORT = fe; portGen++;
+  HEALTH[fe] = feUrl; LABEL[fe] = 'FE'; HEALTH[be] = beUrl; LABEL[be] = 'BE';
+  BAR_PORTS.splice(0, BAR_PORTS.length, ...new Set([be, fe]));
+}
+const streamOf = (port, name) => (Number(port) === BE_PORT || /\bBE\b/i.test(name || '') ? 'be' : Number(port) === FE_PORT || /\bFE\b/i.test(name || '') ? 'fe' : 'svc');
 
 // ── 포트 점유자 · 종료 (workbench.js 에서 옮김 — 1.7.9 · 1.8.1) ──
 function portOwnerInfo(port) {
@@ -140,15 +153,19 @@ function tcpOpen(port, host, ms) {
   return new Promise(res => { let done = false; const fin = v => { if (done) return; done = true; try { sk.destroy(); } catch { } res(v); };
     const sk = net.connect({ port, host }); sk.setTimeout(ms, () => fin(false)); sk.once('connect', () => fin(true)); sk.once('error', () => fin(false)); });
 }
+// 2026-12-12 개선안 20261211215102_REVIEW: 확장 호스트가 멈춘 동안 시간 제한이 지나면 서버가 응답했어도 시간 초과로 처리됨(12-04 ~ 12-11 8080 응답 없음 60초 초과 30건 중 29건이 멈춤 중 시작).
+//   시간 초과를 처리한 시각이 시작 + ms + LAG_MS 를 넘으면 'lag' 를 돌려주고, pollNow 는 그 포트 상태와 since 를 그대로 두고 다음 회차에 다시 잼
+const LAG_MS = 2000;
+/** 반환 true(응답) | false(응답 없음) | 'lag'(이벤트 루프 지연으로 판정 못 함) */
 function httpAlive(port, host, pth, ms) {
-  return new Promise(res => { let done = false; const fin = v => { if (done) return; done = true; res(v); };
-    try { const rq = http.get({ host, port, path: pth, timeout: ms }, r => { r.resume(); fin(true); }); rq.on('timeout', () => { try { rq.destroy(); } catch { } fin(false); }); rq.on('error', () => fin(false)); } catch { fin(false); } });
+  return new Promise(res => { let done = false; const t0 = Date.now(); const fin = v => { if (done) return; done = true; res(v); };
+    try { const rq = http.get({ host, port, path: pth, timeout: ms }, r => { r.resume(); fin(true); }); rq.on('timeout', () => { const late = Date.now() - t0 > ms + LAG_MS; try { rq.destroy(); } catch { } fin(late ? 'lag' : false); }); rq.on('error', () => fin(false)); } catch { fin(false); } });
 }
 async function probe(port) {
   for (const host of ['127.0.0.1', '::1']) {
     if (!(await tcpOpen(port, host, 1500))) continue;
     if (!HEALTH[port]) return 'up';
-    return (await httpAlive(port, host, HEALTH[port], 3000)) ? 'up' : 'listen';
+    const r = await httpAlive(port, host, HEALTH[port], 3000); return r === 'lag' ? 'lag' : r ? 'up' : 'listen';
   }
   return 'down';
 }
@@ -173,9 +190,9 @@ async function pollNow() {
   polling = true;
   try {
     const ports = [...new Set([...BAR_PORTS, ...[...servers.values()].map(s => Number(s.port)).filter(Boolean), ...Object.keys(states).map(Number)])];
-    let changed = false;
+    let changed = false; const gen = portGen;
     for (const port of ports) {
-      const now = await probe(port); const own = ownerOf(port);
+      const now = await probe(port); if (gen !== portGen) return; if (now === 'lag') continue; const own = ownerOf(port);
       const prev = states[port];
       const owner = now === 'down' ? '' : own ? 'vm' : 'external';
       if (!prev || prev.state !== now || prev.owner !== owner) {
@@ -198,14 +215,14 @@ const BE_APP_LOG = () => path.join(root, 'nscm-be', 'logs', 'nscm.log');
 const RECENT_BYTES = 256 * 1024;
 const logOn = { be: false, fe: false }; // 2026-11-20 사용자 지시: FE 도 기본 꺼짐
 function stopExt(port) { for (const k of [port, `${port}app`]) if (guardTail[k]) { try { guardTail[k](); } catch { /* 이미 멈춤 */ } delete guardTail[k]; } }
-function setLogOn(stream, on) { if (!Object.prototype.hasOwnProperty.call(logOn, stream)) return false; logOn[stream] = !!on; const port = stream === 'be' ? 8080 : 5173; stopExt(port); if (on && root) watchGuardLogs(true); return true; }
+function setLogOn(stream, on) { if (!Object.prototype.hasOwnProperty.call(logOn, stream)) return false; logOn[stream] = !!on; const port = stream === 'be' ? BE_PORT : FE_PORT; stopExt(port); if (on && root) watchGuardLogs(true); return true; }
 function watchGuardLogs(recent) {
   for (const port of BAR_PORTS) {
     if (guardTail[port]) continue;
     const stream = streamOf(port, ''); if (logOn[stream] === false) continue;
     const f = path.join(root, 'Doc', 'e2e', 'logs', `_server_${port}.log`);
     const from = file => { let s = 0; try { s = fs.statSync(file).size; } catch { return 0; } return recent ? Math.max(0, s - RECENT_BYTES) : s; };
-    const appLog = port === 8080 && fs.existsSync(BE_APP_LOG());
+    const appLog = port === BE_PORT && fs.existsSync(BE_APP_LOG());
     const tl = tailFile(f, ln => { if (ownerOf(port)) return; if (appLog && !/^====/.test(ln)) return; out(stream, ln + '\n'); }, from(f), { skipPartial: !!recent });   // VM 이 띄운 서버가 있으면 그 로그만 보인다 · BE 파일 로그를 읽으면 server_guard 기동 머리줄(====)만
     guardTail[port] = tl.stop;
     if (appLog) {
@@ -266,7 +283,7 @@ function start(p, it, cwd, name, say) {
     evt('server.state', { name, port: it.port || null, state: ok ? 'ready' : 'failed', ms_boot: Date.now() - t0, msg: String(msg || '').slice(0, 300), source: 'start' });
     if (ok) { s.ready = true; saveReg(); if (it.port) { const pv = states[it.port] || {}; states[it.port] = Object.assign({ port: it.port, label: LABEL[it.port] || `포트 ${it.port}`, state: 'listen', since: Date.now(), owner: 'vm', name }, pv, { bootSec: sec, owner: 'vm', name }); } pollOnce(); }
     // 기동 완료 알림 = 웹뷰 note(post type 'server') 한 경로만(R142). VS Code 알림은 실패 경고만 남김
-    if (!ok) Promise.resolve(vscode.window.showWarningMessage(`VIBEMATE ${name} ${String(msg).split('\n')[0]}`, 'Log 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', stream === 'be' ? 'belog' : stream === 'fe' ? 'felog' : 'board'); }, () => { });
+    if (!ok) Promise.resolve(vscode.window.showWarningMessage(`VIMAESTRO ${name} ${String(msg).split('\n')[0]}`, 'Log 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', stream === 'be' ? 'belog' : stream === 'fe' ? 'felog' : 'board'); }, () => { });
   };
   const onLine = ln => {
     out(stream, ln + '\n');
@@ -306,8 +323,8 @@ async function stop(p, it, name, say) {
   let acted = false;
   const occ = it.port ? portOwnerInfo(it.port) : null;
   if (occ) {
-    if (PROTECTED_PROC.test(occ.name)) { out(stream, `${name} 종료 중단: 포트 ${it.port} 점유 프로세스 ${occ.name}(${occ.pid}) 는 보호 대상(VPN/시스템). 수동 확인 필요.\n`, 'bad'); vscode.window.showErrorMessage(`VIBEMATE ${name}: 포트 ${it.port} 점유자 ${occ.name} 는 종료 금지 대상입니다.`); return { ok: false, why: 'protected' }; }
-    if (!expect.test(occ.name)) { out(stream, `${name} 종료 보류. 포트 ${it.port} 점유 프로세스가 예상(${it.expectProc || 'java|node'})과 다름: ${occ.name}(${occ.pid}). 직접 확인 후 종료하세요.\n`, 'warn'); vscode.window.showWarningMessage(`VIBEMATE ${name}: 포트 ${it.port} 점유자 ${occ.name}(${occ.pid}) 가 예상 프로세스와 달라 종료하지 않았습니다.`); return { ok: false, why: 'unexpected' }; }
+    if (PROTECTED_PROC.test(occ.name)) { out(stream, `${name} 종료 중단: 포트 ${it.port} 점유 프로세스 ${occ.name}(${occ.pid}) 는 보호 대상(VPN/시스템). 수동 확인 필요.\n`, 'bad'); vscode.window.showErrorMessage(`VIMAESTRO ${name}: 포트 ${it.port} 점유자 ${occ.name} 는 종료 금지 대상입니다.`); return { ok: false, why: 'protected' }; }
+    if (!expect.test(occ.name)) { out(stream, `${name} 종료 보류. 포트 ${it.port} 점유 프로세스가 예상(${it.expectProc || 'java|node'})과 다름: ${occ.name}(${occ.pid}). 직접 확인 후 종료하세요.\n`, 'warn'); vscode.window.showWarningMessage(`VIMAESTRO ${name}: 포트 ${it.port} 점유자 ${occ.name}(${occ.pid}) 가 예상 프로세스와 달라 종료하지 않았습니다.`); return { ok: false, why: 'unexpected' }; }
     out(stream, `⏹ ${name} 종료: 포트 ${it.port} 점유 ${occ.name}(${occ.pid}) 트리 종료 ${killTree(occ.pid) ? '요청됨' : '실패(권한?)'}\n`, 'warn'); acted = true;
   }
   for (const s of [...servers.values()]) {
@@ -322,7 +339,7 @@ async function stop(p, it, name, say) {
   for (let i = 0; it.port && i < 20; i++) { await new Promise(r => setTimeout(r, 1000)); if (!portOwnerInfo(it.port)) { freed = true; break; } }
   const sec = Math.round((Date.now() - t0) / 1000);
   if (freed) { out(stream, `${name} 종료 완료 (${sec}s)${it.port ? `, 포트 ${it.port} 해제` : ''}\n`, 'ok'); post({ type: 'server', name, state: 'stopped', sec }); }   // 종료 완료 알림 = 웹뷰 note 한 경로만(R142)
-  else { const still = portOwnerInfo(it.port); out(stream, `${name} 종료 요청 후 ${sec}s, 포트 ${it.port} 아직 점유: ${still ? still.name + ' ' + still.pid : '?'}\n`, 'bad'); vscode.window.showWarningMessage(`VIBEMATE ${name}: 포트 ${it.port} 가 아직 점유 중입니다 (${still ? still.name + ' ' + still.pid : '?'}).`); }
+  else { const still = portOwnerInfo(it.port); out(stream, `${name} 종료 요청 후 ${sec}s, 포트 ${it.port} 아직 점유: ${still ? still.name + ' ' + still.pid : '?'}\n`, 'bad'); vscode.window.showWarningMessage(`VIMAESTRO ${name}: 포트 ${it.port} 가 아직 점유 중입니다 (${still ? still.name + ' ' + still.pid : '?'}).`); }
   evt('server.state', { name, port: it.port || null, state: freed ? 'stopped' : 'stop-failed', ms_stop: Date.now() - t0, source: 'stop' });
   pollOnce();
   return { ok: freed, sec };
@@ -332,7 +349,7 @@ async function stop(p, it, name, say) {
 async function ensure(p, ports, serverItems, resolveCwd, say) {
   init(p);
   say = typeof say === 'function' ? say : () => { };
-  ports = ports && ports.length ? ports : [8080, 5173];
+  ports = ports && ports.length ? ports : [BE_PORT, FE_PORT];
   const label = pt => (LABEL[pt] ? `${LABEL[pt]} ${pt}` : `포트 ${pt}`);
   const need = ports.filter(pt => !portOwnerInfo(pt));
   if (!need.length) { say(`🔌 선행 확인: ${ports.map(label).join(' · ')} 기동 중(LISTEN)\n`, 'ok'); return true; }
@@ -351,7 +368,7 @@ async function ensure(p, ports, serverItems, resolveCwd, say) {
   const missing = ports.filter(pt => !portOwnerInfo(pt));
   if (rs.every(Boolean) && !missing.length) { say(`선행 완료: ${ports.map(label).join(' · ')} LISTEN\n`, 'ok'); return true; }
   say(`선행 실패: ${missing.map(label).join(' · ') || '기동 실패'} (VMO 창 BE Log / FE Log 확인) → E2E 를 실행하지 않습니다\n`, 'bad');
-  try { vscode.window.showWarningMessage(`VIBEMATE E2E 선행 실패: ${missing.map(label).join(' · ') || '서버 기동 실패'} (VMO 창 BE/FE Log 확인)`); } catch { }
+  try { vscode.window.showWarningMessage(`VIMAESTRO E2E 선행 실패: ${missing.map(label).join(' · ') || '서버 기동 실패'} (VMO 창 BE/FE Log 확인)`); } catch { }
   return false;
 }
 
@@ -362,11 +379,12 @@ function init(p, ctx) {
   if (p && p.root && !root) { root = p.root; vibeDir = p.vibeDir || path.join(p.root, '.vibe'); }
   if (!root || started) return;
   started = true;
+  applyPorts(root);
   try {
     let prio = 49;
     for (const port of BAR_PORTS) {
       const b = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, prio--);
-      b.command = { command: 'vibeManager.openOrchestra', title: 'VIBEMATE VMO', arguments: [port === 8080 ? 'belog' : 'felog'] };
+      b.command = { command: 'vibeManager.openOrchestra', title: 'VIMAESTRO VMO', arguments: [port === BE_PORT ? 'belog' : 'felog'] };
       b.text = `$(sync~spin) ${LABEL[port]} ${port}`; b.show(); bars[port] = b;
       if (ctx && ctx.subscriptions) ctx.subscriptions.push(b);
     }

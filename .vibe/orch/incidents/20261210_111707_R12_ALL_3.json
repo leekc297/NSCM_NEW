@@ -1,0 +1,156 @@
+{
+  "id": "20261210_111707_R12_ALL_3",
+  "at": "2026-12-10T11:17:07+09:00",
+  "ms": 1796869027947,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 13분 B20261203_REGROUP_R",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261203_REGROUP_R",
+  "count": 3,
+  "repeat": null,
+  "detail": "BATCH JOB B20261203_REGROUP_R 보완 프로젝트: 보완 단계 run, 끝 127/256, 마지막 끝 또는 시작 2026-12-10 11:03, 기준 5분 · 다음 항목 20261201045802_SELF 상태 pending · 대기 사유 기록 없음 · 자가진단 2026-12-10 11:13 개선안 반영 게이트 · 기록 .vibe/orch/batches/B20261203_REGROUP_R.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261203_REGROUP_R",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T12:31:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T12:34:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: BATCH JOB 우선권 30분 시계(orch-selfcheck.js:1404 lastEndOf, :1398 batchYield)가 BATCH JOB 이 자리를 얻지 못한 시간까지 셈. 11:09:42~11:44:54 목록 밖 사용자 승인 안 20261201113001_SELF 가 AI 자리를 잡은 동안 목록 안 마지막 기록이 11:14:04에 멈춰 11:44:04에 우선권이 풀렸고, 11:48:34부터 사건 조치 AI 6건이 10초 안팎 간격으로 이어져 orch-selfcheck.js:1684 가 자동 반영을 부르지 않음. 다음  · 허용 범위 밖 파일 변경 1개: tools/VibeManager/WORKLOG.md · 개선안 등록 20261210123421_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210123421_INC_2",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T12-31-10_claude_orch.log",
+      "sec": 186,
+      "turns": 28,
+      "costUsd": 1.7121899999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T12:34:28+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261210123421_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-10T13:29:44+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210123421_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T14:00:07+09:00",
+      "by": "VMO",
+      "what": "S13 항목 다시 나옴. 개선안 20261210123421_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T18:34:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210123421_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T18:49:15+09:00",
+      "by": "VMO",
+      "what": "S13 항목 다시 나옴. 개선안 20261210123421_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T08:37:36+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210123421_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "BATCH JOB 우선권 30분 시계(orch-selfcheck.js:1404 lastEndOf, :1398 batchYield)가 BATCH JOB 이 자리를 얻지 못한 시간까지 셈. 11:09:42~11:44:54 목록 밖 사용자 승인 안 20261201113001_SELF 가 AI 자리를 잡은 동안 목록 안 마지막 기록이 11:14:04에 멈춰 11:44:04에 우선권이 풀렸고, 11:48:34부터 사건 조치 AI 6건이 10초 안팎 간격으로 이어져 orch-selfcheck.js:1684 가 자동 반영을 부르지 않음. 다음 항목 20261201045802_SELF 는 11:06:58 창 다시 로드 뒤 pending 그대로임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 11:02~12:31 selfcheck, autoapply, claude.start/end, run.cut, user.stop 기록 대조",
+        "result": "11:06 단독 선택, 11:09~11:44 목록 밖 안 반영 2회 끊김, 11:48 뒤 사건 조치 연속 확인"
+      },
+      {
+        "grade": "A",
+        "what": "batch.json 과 목록 256건 개선안 상태로 lastEndOf 재계산",
+        "result": "applied 124, rejected 2, superseded 2, pending 128. lastEndOf 11:14:04(20261201120857_SELF 효력 기록), 우선권 해제 11:44:04"
+      },
+      {
+        "grade": "A",
+        "what": "orch-selfcheck.js:1371-1420, 1655-1689, orch-agent.js:654-672, orch-improve.js:655-681, orch-usercheck.js:1274-1293 읽기",
+        "result": "사건 조치 양보는 batchYield 결과만 보고, batchYield 의 30분 시계는 자리 점유 주체를 보지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 중복 대조(batchYield, lastEndOf, 양보)",
+        "result": "20261204090822_INC, 20261204191531_INC 는 원인이 달라 dupOf 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드를 고치지 않음. 2026-12-10 12:3x 원장 재계산값 = lastEndOf 11:14:04, 우선권 해제 11:44:04, BATCH JOB 끝 127/256 그대로",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "BATCH JOB 우선권 30분 시계에서 다른 일이 AI 자리를 잡은 시간과 창 다시 로드 시간을 뺌",
+      "evidence": "events.jsonl 2026-12-10 11:09:42~11:44:54 목록 밖 20261201113001_SELF 반영(사용자 승인) · lastEndOf 재계산 11:14:04 → 11:44:04 우선권 해제 · claude.start 사건 조치 11:48:34, 12:03:54, 12:14:25, 12:21:35, 12:29:28, 12:31:10 · orch-selfcheck.js:1398 `if (lim > 0 && now - lastEndOf(st, imp) > lim) return ''` · orch-selfcheck.js:1684 자리 사용 중이면 autoApplyNext 미호출 · 같은 시계 보정 이력 orch-selfcheck.js:1376-1383(12-03), 1405-1407(12-04)",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_batch_yield_starve.js"
+      ],
+      "before_after": "전: lastEndOf = lastEndMs, 목록 안 마지막 기록, 목록 안 반영 시작 중 늦은 값. 다른 일이 자리를 잡아 BATCH JOB 이 못 돈 시간도 30분에 들어감. 후: tick 이 BATCH JOB 시작 가능 항목(batchYield left 1건 이상)을 가진 채 자리가 BATCH 외 일(BATCH_LOCKS 아닌 current.id)에 잡혀 있거나 VMO 가 막 시작한 경우 batch.json starvedMs 를 지금 시각으로 씀. lastEndOf 가 starvedMs 도 후보로 씀. 단, 자리가 비어 있을 때 마지막 autoApplyNext 가 none 을 돌려준 경우(BATCH JOB 자체 막힘)에는 starvedMs 를 갱신하지 않아 종전처럼 30분 뒤 양보가 풀림.",
+      "verify": "node --check tools/VibeManager/orch-selfcheck.js · node tools/VibeManager/test/t_batch_yield_starve.js(재현: 목록 안 마지막 기록 11:06:58, 자리 점유 목록 밖 반영 11:09~11:44, 사건 조치 11:48 시점 batchYield('inc_R12') 결과. 지금 값 = 빈 문자열(양보 안 함, 원장 재계산). 기대 = 'BATCH JOB 반영 대기 N건 먼저'. 자리 빈 상태 autoApplyNext none 31분 뒤 = 빈 문자열 유지) · node tools/VibeManager/test/run_all.js · 반영 뒤 같은 BATCH JOB 에서 사건 조치 시작 사이에 목록 항목 반영 시작이 끼는지 events.jsonl 로 확인",
+      "rollback": "tools/VibeManager/orch-selfcheck.js.bak_<날짜>_self<시각>, orch-batch.js.bak_<날짜>_self<시각> 복원, 새 시험 파일 삭제",
+      "level": "L3",
+      "levelWhy": "같은 함수 lastEndOf 의 30분 시계 오판으로 BATCH JOB 이 자리를 뺏긴 사례 3건(12-03 10:03~11:26 주석 orch-selfcheck.js:1376-1378, 12-04 08:50~09:16 주석 :1405-1407, 12-10 11:44~12:33 이번 사건). 재발 2건 이상 조건 충족",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U43"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:lastEndOf",
+          "tools/VibeManager/orch-selfcheck.js:batchYield"
+        ],
+        "events": [
+          "claude.start source orch 사건 조치가 BATCH JOB phase run, 시작 가능 항목 있음 상태에서 batchYieldMin 경과로 자리 획득"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": [
+      {
+        "title": "U43 감지 상세에 AI 자리 점유 주체와 BATCH JOB 우선권 해제 시각 표시",
+        "evidence": "orch-usercheck.js:1292 why 가 다음 항목 waitNote 만 보아 이번 사건 상세가 '대기 사유 기록 없음'. 실제 점유 = 11:13:07 목록 밖 20261201113001_SELF 반영",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "전: 대기 사유 기록 없음. 후: 자리 점유 주체(목록 밖 반영 id 또는 사건 조치 라벨)와 우선권 해제 시각(lastEndOf + batchYieldMin)을 상세에 붙임",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js. 지금 상세 = '대기 사유 기록 없음'. 기대 = '자리 점유 목록 밖 반영 20261201113001_SELF' 포함",
+        "rollback": "tools/VibeManager/orch-usercheck.js.bak_<날짜>_self<시각> 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261210123421_INC",
+  "autoRec": "2026-12-10T12:34:28+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210123421_INC",
+    "at": "2026-12-10T12:34:28+09:00"
+  },
+  "progressAt": "2026-12-10T12:34:28+09:00",
+  "gone": true,
+  "lastAt": "2026-12-11T09:49:15.041Z",
+  "lastMs": 1796982555041
+}

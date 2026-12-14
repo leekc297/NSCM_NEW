@@ -1,68 +1,146 @@
 {
- "id": "20261203062703_SELF",
- "at": "2026-12-03T06:27:03+09:00",
- "ms": 1796246823305,
- "source": "self",
- "status": "pending",
- "sig": "ln 원장 흡수 orch ladder.js 때 안의 heldfollowups 등록",
- "title": "L4 원장 흡수(orch-ladder.js) 때 안의 heldFollowups 등록",
- "evidence": "orch-ladder.js:410 이 pending, apply-failed, approved 안을 superseded(absorbedInto)로 바꾸고 imp.save 만 함. 개선안 20261201160653_VISION 뒤 실패한 안의 추가 항목은 heldFollowups 에 보관되므로, 흡수된 안의 보관분은 등록 경로가 없음",
- "targets": [
-  "tools/VibeManager/orch-ladder.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_improve.js",
-  "tools/VibeManager/test/t_orch_ladder.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_propstate.js",
-  "tools/VibeManager/test/t_orch_proptarget.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_worklist.js"
- ],
- "before_after": "변경 전: 흡수 때 heldFollowups 그대로 남음. 변경 후: 흡수 직전 require('./orch-batch').releaseHeld(cur, imp) 를 불러 전부 등록",
- "verify": "node tools/VibeManager/test/t_orch_plans.js: 반영 전 흡수된 안에 heldFollowups 2건이 있어도 등록 0건(미측정) → 반영 뒤 2건 등록, heldFollowups 없음",
- "rollback": "orch-ladder.js 410행 releaseHeld 호출 1줄 삭제",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201160653_VISION",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_improve.js",
-  "tools/VibeManager/test/t_orch_ladder.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_propstate.js",
-  "tools/VibeManager/test/t_orch_proptarget.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_worklist.js"
- ],
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203062703_SELF",
+  "at": "2026-12-03T06:27:03+09:00",
+  "ms": 1796246823305,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln 원장 흡수 orch ladder.js 때 안의 heldfollowups 등록",
+  "title": "L4 원장 흡수(orch-ladder.js) 때 안의 heldFollowups 등록",
+  "evidence": "orch-ladder.js:410 이 pending, apply-failed, approved 안을 superseded(absorbedInto)로 바꾸고 imp.save 만 함. 개선안 20261201160653_VISION 뒤 실패한 안의 추가 항목은 heldFollowups 에 보관되므로, 흡수된 안의 보관분은 등록 경로가 없음",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "변경 전: 흡수 때 heldFollowups 그대로 남음. 변경 후: 흡수 직전 require('./orch-batch').releaseHeld(cur, imp) 를 불러 전부 등록",
+  "verify": "node tools/VibeManager/test/t_orch_plans.js: 반영 전 흡수된 안에 heldFollowups 2건이 있어도 등록 0건(미측정) → 반영 뒤 2건 등록, heldFollowups 없음",
+  "rollback": "orch-ladder.js 410행 releaseHeld 호출 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T08:08:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:11:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7433, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0808"
+    },
+    {
+      "at": "2026-12-10T08:11:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:13:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 16개 파일 통과, 시험 13개 통과(31.3초), 문장 규칙 위반 0 · 34.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-10T08:13:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 08:12. node --check orch-ladder.js, t_orch_plans.js 통과(SYNTAX_OK). t_orch_plans.js 반영 전 PASS 33 FAIL 1(added 0, held 2) → 반영 뒤 PASS 34 ALL PASS(added 2, held 0). t_orch_ladder.js PASS 104 ALL PASS(08:12:53). python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet = 'orch-l · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-10T08-11-17_20261203062703SELF_claude_orch.log",
+      "sec": 114,
+      "costUsd": 1.091242,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_plans.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T08:22:00+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201160653_VISION",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796857684099,
+  "autoFp": "e88c929055",
+  "applyStartMs": 1796857876981,
+  "aiEndMs": 1796857992075,
+  "verifyJudge": {
+    "at": "2026-12-10T08:13:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 16개 파일 통과, 시험 13개 통과(31.3초), 문장 규칙 위반 0 · 34.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0808",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796858032234,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_plans.js 반영 전 08:12:16 = FAIL 흡수된 안의 heldFollowups 2건 {\"added\":0,\"st\":\"superseded\",\"held\":2}, PASS 33, SOME FAIL → 반영 뒤 08:12:45 = PASS {\"added\":2,\"st\":\"superseded\",\"held\":0}, PASS 34, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_plans.js"
+    ],
+    "verify_result": "2026-12-10 08:12. node --check orch-ladder.js, t_orch_plans.js 통과(SYNTAX_OK). t_orch_plans.js 반영 전 PASS 33 FAIL 1(added 0, held 2) → 반영 뒤 PASS 34 ALL PASS(added 2, held 0). t_orch_ladder.js PASS 104 ALL PASS(08:12:53). python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet = 'orch-ladder.js | 문장 146 | 위반 0 |'(반영 전 0 → 반영 뒤 0). run_all.js 전체는 지시대로 실행 안 함(묶음 끝 VMO 게이트).",
+    "note": "orch-ladder.js absorbInto(441행)의 superseded 전환 직전에 require('./orch-batch').releaseHeld(cur, imp) 호출 1줄 추가(try, 실패 시 errlog). 시험 가짜 저장소 add 의 중복 판정을 sig 만에서 실제 orch-improve.js:98-99 와 같은 sig || title 로 맞춤. 종전 기준은 sig 없는 안끼리 undefined === undefined 로 중복 판정해 등록 0건이 나왔음. 시험 파일 targets 12개는 이번 변경과 무관해 고치지 않음. 되돌림 = orch-ladder.js 의 releaseHeld 호출 줄 삭제."
+  },
+  "snap": "prop_20261203062703_SELF",
+  "earlyClosed": "2026-12-10T08:13:52+09:00"
 }

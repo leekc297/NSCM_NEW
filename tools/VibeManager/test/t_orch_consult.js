@@ -31,6 +31,8 @@ chk('④ 처음 = 주기 도래', cs.due() === true);
   chk('③ 보고 last.md · meta', fs.existsSync(path.join(vibeDir, 'orch', 'consult', 'last.md')) && /개선안 1건 등록/.test(cs.meta().lastResult || ''));
   chk('④ 방금 돌았으면 주기 전', cs.due() === false);
   chk('⑤ 실행 기록 있음 = 첫 실행 종전대로 25분 뒤', cs.firstDelayMs() === 25 * 60000, String(cs.firstDelayMs()));
+  // 개선안 20261204075515_INC(U32): 기록이 2일 전이면(주기 1일 넘음) 창 다시 로드 뒤 60초
+  chk('⑤ 실행 기록이 2일 전 = 주기 넘음, 첫 실행 60초 뒤', cs.firstDelayMs(cs.meta().lastMs + 2 * 86400000) === 60000, String(cs.firstDelayMs(cs.meta().lastMs + 2 * 86400000)));
   setCfg({ consultEnabled: false }); chk('④ 끄기 = 자동 실행 안 함', (await cs.run(false)).skipped === '꺼짐' && cs.due(Date.now() + 9 * 86400000) === false);
   // 개선안 20261126192238_SELF: 스킬 찾는 곳 = ~/.claude/skills, .claude/skills, ~/.agents/skills, ~/.claude/plugins 아래 skills/<이름> · 못 찾은 스킬은 지시문에 '불러 보고 없으면 보고서에 적음'
   { const home = fs.mkdtempSync(path.join(os.tmpdir(), 'consult-home-')); const keepH = process.env.USERPROFILE; const keepH2 = process.env.HOME;
@@ -41,5 +43,20 @@ chk('④ 처음 = 주기 도래', cs.due() === true);
     const rp = cs.rolePrompt({ consultSkills: { db: ['db', 'nope-skill'] } }, 'DB 프로시저 성능');
     chk('못 찾은 역할 스킬 = 지시문에 불러 보고 없으면 보고서에 적는 줄', rp.sk.use.join() === 'db' && rp.sk.missing.join() === 'nope-skill' && rp.lines.some(l => /찾지 못한 역할 스킬 nope-skill/.test(l) && /스킬 없음: 이름/.test(l)), JSON.stringify(rp.sk));
     process.env.USERPROFILE = keepH; if (keepH2 == null) delete process.env.HOME; else process.env.HOME = keepH2; try { fs.rmSync(home, { recursive: true, force: true }); } catch { } }
+  // 개선안 20261205160706_INC: BATCH JOB 보류 상한(주기 + consultHoldMaxHours 기본 24시간) 넘기면 항목 사이 빈 때 1회 실행
+  { setCfg(); const evs = []; const EV = require(path.join(dir, 'orch-events')); const keepEmit = EV.emit; EV.emit = (type, data) => { evs.push(Object.assign({ type }, data)); };
+    let pst = 'pending'; const bt = { ready: () => true, state: () => ({ id: 'B1', topic: '보완', phase: 'run', order: ['P1'] }) };
+    const imp2 = Object.assign({}, imp, { list: () => [{ id: 'P1', title: 'x', status: pst, ms: Date.now() }] });
+    cs.init({ paths: () => ({ root, vibeDir }), noTimer: true, mods: { 'orch-agent': agent, 'orch-improve': imp2, 'orch-batch': bt } });
+    const metaF = path.join(vibeDir, 'orch', 'consult', 'meta.json'); const setLast = ms => fs.writeFileSync(metaF, JSON.stringify({ lastMs: ms, lastAt: 'x' }));
+    setLast(Date.now() - 3 * 86400000); let r = await cs.run(false);
+    chk('⑥ 마지막 3일 전 + BATCH JOB 진행 + 빈 때 = 실행 시작(consult.start, 보류 기록 없음)', r.ok && evs.some(e => e.type === 'consult.start' && /BATCH JOB B1/.test(e.overHold || '')) && !evs.some(e => e.type === 'consult.hold'), JSON.stringify({ r, evs: evs.map(e => e.type) }));
+    evs.length = 0; setLast(Date.now() - 2 * 3600000); r = await cs.run(false);
+    chk('⑥ 마지막 2시간 전 + BATCH JOB 진행 = 보류(consult.hold, 시작 없음)', /다음 주기/.test(r.skipped || '') && evs.some(e => e.type === 'consult.hold') && !evs.some(e => e.type === 'consult.start'), JSON.stringify({ r, evs: evs.map(e => e.type) }));
+    evs.length = 0; setLast(Date.now() - 3 * 86400000); pst = 'applying'; r = await cs.run(false);
+    chk('⑥ 마지막 3일 전 + 항목 반영 중(빈 때 아님) = 보류', /다음 주기/.test(r.skipped || '') && !evs.some(e => e.type === 'consult.start'), JSON.stringify({ r, evs: evs.map(e => e.type) }));
+    evs.length = 0; pst = 'pending'; r = await cs.run(true, 'DB');
+    chk('⑥ 직접 요청은 상한을 넘어도 종전대로 대기열', r.queued >= 1 && !evs.some(e => e.type === 'consult.start'), JSON.stringify(r));
+    EV.emit = keepEmit; }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

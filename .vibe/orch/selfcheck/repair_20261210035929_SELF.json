@@ -1,0 +1,139 @@
+{
+ "proposal": {
+  "id": "20261210035929_SELF",
+  "title": "웹뷰 파일별 --ok 정의와 초록 고정값(#3fb950, #56d364)을 지우고 glassCss 의 --ok 를 씀",
+  "evidence": "개선안 제목의 orchestra.js:32 등, webview-kit.js GLASS_VARS 에 --ok 추가됨(이번 반영)",
+  "targets": [
+   "tools/VibeManager/orchestra.js",
+   "glassCss 를 쓰는 다른 웹뷰 파일(대상 목록 미측정)",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_claude_usage.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_longsess.js",
+   "tools/VibeManager/test/t_longsess_hold.js",
+   "tools/VibeManager/test/t_orbit_ask.js",
+   "tools/VibeManager/test/t_orbit_board_cover.js",
+   "tools/VibeManager/test/t_orbit_runidle.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_bjrun.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_history.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_inc_time.js",
+   "tools/VibeManager/test/t_orch_ladder_card.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_orbit.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_unv.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_vision_history.js",
+   "tools/VibeManager/test/t_vma_vmo_label.js",
+   "tools/VibeManager/test/t_vma_win_label.js",
+   "tools/VibeManager/test/t_webview_kit.js",
+   "tools/VibeManager/test/t_webview_syntax.js",
+   "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "각 파일 :root 의 --ok 정의와 #3fb950, #56d364 고정값 삭제 → glassCss() 가 준 --ok 사용. glassCss 를 앞에 넣지 않는 파일은 먼저 넣음",
+  "verify": "grep -rnE '#3fb950|#56d364' tools/VibeManager --include=*.js 건수: 반영 전 미측정, 기대값 0(시험 파일 제외). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager ALL PASS",
+  "sig": "웹뷰 파일별 ok 정의와 초록 고정값 nfbn ndn 을 지우고 glasscss 의 ok 를 씀",
+  "check": "FU",
+  "selfKey": "FU|20261204092418_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "grep -rnE '#3fb950|#56d364' tools/VibeManager --include=*.js, 시험 파일 제외. 반영 전 28줄 → 반영 뒤 14줄, 기대값 0. orchestra.js 13줄 → 0, history.js 1줄 → 0. 남은 줄: jobs.js 4(동시 반영 중이라 수정 금지), workbench.js 3, orch-orbit.js 3, flow-panel.js 2, extension.js 1, menu-view.js 1(glassCss 를 쓰지 않아 targets 밖)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orchestra.js",
+   "tools/VibeManager/history.js"
+  ],
+  "verify_result": "2026-12-12 17:53 반영 전 → 17:56 반영 뒤. 초록 고정값(시험 파일 제외) 28줄 → 14줄, orchestra.js 와 history.js 는 0줄. t_webview_syntax.js ALL PASS → ALL PASS. node --check 2개 파일 통과(SYNTAX_OK). doc_style.py: 'orchestra.js | 문장 87 | 위반 0', 'history.js | 문장 51 | 위반 0'(반영 전과 같음). 관련 시험 12개 exit 0, FAIL 0: webview_kit 54, orch_usercheck 766, webview_theme_sel 31, orch_orbit 264, orch_history 108, vision_history 7, orch_ladder_card 50, wb_vma_style 47, orch_bjrun 88, orch_viewlist 50, orbit_board_cover 25, orch_plans 35. 전체 시험(run_all.js)은 지시대로 실행하지 않음",
+  "note": "대상 '다른 웹뷰 파일'은 glassCss( 호출 검색으로 history.js 1개로 확인함. 기대값 0은 이 안의 대상만으로 나올 수 없음: jobs.js 는 같은 묶음의 다른 안이 반영 중이고 나머지 5개 파일은 glassCss 를 쓰지 않음. history.js 는 VMO 백업(.bak_20261212_self1752)이 없어 되돌릴 때 253줄 ':root{' 뒤에 '--ok:var(--vscode-testing-iconPassed,#3fb950);' 를 다시 넣음. VS Code 창의 실제 색은 미확인. 시험 파일은 고치지 않음",
+  "followups": [
+   {
+    "title": "glassCss 를 쓰지 않는 웹뷰 6개 파일의 초록 고정값 14줄을 파랑 회색으로 바꿈",
+    "evidence": "2026-12-12 17:56 grep 결과: jobs.js:195,213,272,322 · workbench.js:2482,2666,2686 · orch-orbit.js:85,193,201 · flow-panel.js:195,246 · extension.js:860 · menu-view.js:240. 사용자 지시 R405(초록 계열 사용 안 함)",
+    "targets": [
+     "tools/VibeManager/jobs.js",
+     "tools/VibeManager/workbench.js",
+     "tools/VibeManager/orch-orbit.js",
+     "tools/VibeManager/flow-panel.js",
+     "tools/VibeManager/extension.js",
+     "tools/VibeManager/menu-view.js",
+     "tools/VibeManager/webview-kit.js"
+    ],
+    "before_after": "webview-kit.js 의 --ok 값을 상수로 내보냄 → jobs.js, workbench.js, extension.js, menu-view.js 의 --ok 와 flow-panel.js 의 --fok 가 그 상수를 씀. orch-orbit.js 의 var(--ok,#3fb950) → var(--ok). jobs.js:213,272 와 workbench.js:2666,2686 의 직접 지정 초록 → var(--ok). glassCss 전체는 넣지 않음(body 배경이 바뀜)",
+    "verify": "grep -rnE '#3fb950|#56d364' tools/VibeManager --include=*.js, 시험 파일 제외: 지금 14줄 → 기대값 0. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 지금 ALL PASS → ALL PASS",
+    "rollback": "각 파일 .bak 복원",
+    "impact": "fix"
+   },
+   {
+    "title": "orchestra.js 의 초록 배경 고정값 rgba(63,185,80) 을 --ok 로 바꿈",
+    "evidence": "orchestra.js:135, 358, 371 에 rgba(63,185,80,...) 배경이 남음. 글자색은 파랑 회색, 배경은 초록이라 같은 표지 안에서 색이 다름",
+    "targets": [
+     "tools/VibeManager/orchestra.js"
+    ],
+    "before_after": "rgba(63,185,80,.14), rgba(63,185,80,.16) → color-mix(in srgb,var(--ok) 14%,transparent), color-mix(in srgb,var(--ok) 16%,transparent)",
+    "verify": "grep -nE '63, ?185, ?80' tools/VibeManager/orchestra.js: 지금 3줄 → 기대값 0",
+    "rollback": "orchestra.js .bak 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "17:52:20 VMO 자동(게이트 통과 조건): 승인",
+  "17:52:53 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1752",
+  "17:52:59 VMO: 반영 시작",
+  "17:57:36 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "17:57:37 VMO: 대상 밖 파일 AI 편집 되돌림: tools/VibeManager/history.js",
+  "17:57:37 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-12 17:53 반영 전 → 17:56 반영 뒤. 초록 고정값(시험 파일 제외) 28줄 → 14줄, orchestra.js 와 history.js 는 0줄. t_webview_syntax.js ALL PASS → ALL PASS. node --check 2개 파일 통과(SYNTAX_OK). doc_style.py: 'orchestra.js | 문장 87 | 위반 0', 'history.js | 문장 51 | 위반 0'(반영 전과 같음). 관련 시험 12개 exit 0, FAI · AI 편집만 되돌림(대상 파일 36개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261210035929_SELF",
+ "heldFollowups": [
+  {
+   "title": "glassCss 를 쓰지 않는 웹뷰 6개 파일의 초록 고정값 14줄을 파랑 회색으로 바꿈",
+   "evidence": "2026-12-12 17:56 grep 결과: jobs.js:195,213,272,322 · workbench.js:2482,2666,2686 · orch-orbit.js:85,193,201 · flow-panel.js:195,246 · extension.js:860 · menu-view.js:240. 사용자 지시 R405(초록 계열 사용 안 함)",
+   "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-orbit.js",
+    "tools/VibeManager/flow-panel.js",
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/menu-view.js",
+    "tools/VibeManager/webview-kit.js"
+   ]
+  },
+  {
+   "title": "orchestra.js 의 초록 배경 고정값 rgba(63,185,80) 을 --ok 로 바꿈",
+   "evidence": "orchestra.js:135, 358, 371 에 rgba(63,185,80,...) 배경이 남음. 글자색은 파랑 회색, 배경은 초록이라 같은 표지 안에서 색이 다름",
+   "targets": [
+    "tools/VibeManager/orchestra.js"
+   ]
+  }
+ ],
+ "followups": []
+}

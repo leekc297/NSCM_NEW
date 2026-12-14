@@ -31,8 +31,14 @@ function norm(x) {
     const k = o.type === 'overtook' ? `overtook|${o.kind}` : `${o.type}|${o.noRunId}|${o.running}`; if (seenE.has(k)) continue; seenE.add(k); events.push(o);
   }
   if (!rules.length && !funcs.length && !events.length) return null;
-  const out = { rules, funcs, events }; if (unparsed.length) out.unparsed = unparsed; if (x.note) out.note = String(x.note).slice(0, 300); return out;
+  const out = { rules, funcs, events }; if (unparsed.length) out.unparsed = unparsed; if (x.note) out.note = String(x.note).slice(0, 300);
+  const broad = rules.filter(isBroadRule).map(r => `rule:${r}`).concat(events.filter(isBroadEvent).map(e => `event:${e.type}`)); if (broad.length) out.broad = broad;
+  return out;
 }
+// 개선안 20261210013334_SELF(L4 원장 20261204025953_VISION 단계 2): 넓은 조건 = 효력 뒤 사건 전부를 잡는 조건. 셈에 넣지 않고 broad 에 표시함
+//   R12 단독, 'R12|S숫자' 뒤 칸 없음(자가점검 항목 전체), events type incident(사건 이벤트 전체). 20261202091416_SELF 서명이 U8 과 원인이 다른 R12 사건까지 세어 L4 오판
+const isBroadRule = r => r === 'R12' || /^R12\|S\d+$/.test(r);
+const isBroadEvent = e => e && e.type === 'incident';
 
 /** 그 시각 실행 중 판정용: chain.start, chain.end 를 시각 순으로 보고 (ms, wb, screen) 에 열린 체인이 있는지 */
 function runningAt(events) {
@@ -63,14 +69,31 @@ function overtakes(events, kind) {
   return out;
 }
 
-/** 효력 뒤 재발 건수. o = { incidents: [{ rule, ms|at }], events: [events.jsonl 줄], sinceMs, untilMs } . 반환 { n, rules: { R14: n }, events: n, items } */
+const msOf = x => Number.isFinite(x.ms) ? x.ms : Date.parse(String(x.at || '').replace(' ', 'T'));
+/** 효력 뒤 재발 건수. o = { incidents: [{ rule, ms|at }], events: [events.jsonl 줄], sinceMs, untilMs, nowMs } .
+ *  반환 { n, rules: { R14: n }, events: n, items, base, baseFrom, baseTo, recur } + 넓은 조건이 있으면 broad, 셀 조건이 넓은 조건뿐이면 unmeasured true(n 0)
+ *  개선안 20261210013334_SELF: base = 효력 전 같은 길이 구간 [since - 길이, since) 건수. n ≤ base 면 recur false(재발 아님). baseCut = 이벤트 조건이 있는데 events 첫 줄이 기준 구간 시작보다 늦음(기준선 미확인) */
 function hits(sig, o) {
-  const s = norm(sig); const res = { n: 0, rules: {}, events: 0, items: [] }; if (!s) return res;
+  const s0 = norm(sig); const res = { n: 0, rules: {}, events: 0, items: [], base: 0, recur: false }; if (!s0) return res;
+  const s = Object.assign({}, s0, { rules: s0.rules.filter(r => !isBroadRule(r)), events: s0.events.filter(e => !isBroadEvent(e)) });
+  if (s0.broad) { res.broad = s0.broad; if (!s.rules.length && !s.events.length) { res.unmeasured = true; return res; } }
+  if (!s.rules.length && !s.events.length) return res;
   const since = Number.isFinite(o && o.sinceMs) ? o.sinceMs : 0; const until = Number.isFinite(o && o.untilMs) ? o.untilMs : Infinity;
-  const msOf = x => Number.isFinite(x.ms) ? x.ms : Date.parse(String(x.at || '').replace(' ', 'T'));
-  for (const inc of (o && o.incidents) || []) { const t = msOf(inc); if (!(t >= since && t <= until)) continue; const r = s.rules.find(en => ruleHit(en, inc)); if (!r) continue; res.rules[r] = (res.rules[r] || 0) + 1; res.n++; res.items.push({ kind: 'incident', rule: r, id: inc.id || '', ms: t }); }
+  const evs = (o && o.events) || []; const incs = (o && o.incidents) || [];
+  count(s, incs, evs, since, until, res);
+  // 기준선: 끝이 열려 있으면(untilMs 없음) nowMs, 없으면 지금 시각과 입력 마지막 시각 중 큰 값까지를 길이로 봄
+  let end = until; if (!Number.isFinite(end)) { end = Number.isFinite(o && o.nowMs) ? o.nowMs : Date.now(); for (const x of evs) { const t = msOf(x); if (t > end) end = t; } for (const x of incs) { const t = msOf(x); if (t > end) end = t; } }
+  const len = Math.max(0, end - since); const bFrom = since - len; const bTo = since - 1;
+  if (since > 0 && len > 0) { const b = { n: 0, rules: {}, events: 0, items: [] }; count(s, incs, evs, Math.max(0, bFrom), bTo, b); res.base = b.n; res.baseFrom = Math.max(0, bFrom); res.baseTo = bTo;
+    if (s.events.length) { let first = Infinity; for (const x of evs) { const t = msOf(x); if (t < first) first = t; } if (!(first <= res.baseFrom)) res.baseCut = true; } }
+  res.recur = res.n > res.base;
+  return res;
+}
+/** 구간 [since, until] 건수를 res 에 더함(사건 규칙, 이벤트 조건, 추월 조건) */
+function count(s, incs, evs, since, until, res) {
+  for (const inc of incs) { const t = msOf(inc); if (!(t >= since && t <= until)) continue; const r = s.rules.find(en => ruleHit(en, inc)); if (!r) continue; res.rules[r] = (res.rules[r] || 0) + 1; res.n++; res.items.push({ kind: 'incident', rule: r, id: inc.id || '', ms: t }); }
   if (s.events.length) {
-    const evs = (o && o.events) || []; const run = runningAt(evs);
+    const run = runningAt(evs);
     for (const e of evs) { const t = msOf(e); if (!(t >= since && t <= until)) continue;
       for (const c of s.events) { if (e.type !== c.type) continue; if (c.noRunId && e.runId) continue; if (c.running && !run(t - 1, e.wb, e.screen, e.pid)) continue;
         // runId 없는 줄 앞뒤 2초 안에 같은 화면, 같은 pid 의 runId 있는 같은 종류 줄이 있으면 짝 줄(Workbench 창 중지 단추가 VMW 작업 체인을 runId 로 따로 기록, 2026-11-25 03:19 SCP0005 등 4건)이라 재발 아님

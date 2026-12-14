@@ -1,0 +1,46 @@
+{
+  "id": "20261213054324_SELF",
+  "at": "2026-12-13T05:43:24+09:00",
+  "ms": 1797108204068,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch proptarget.js|저장소밖대상tempc은새파일표시를보기전에파일유무만보고돌려줌신규로적은새파일",
+  "title": "사용자 지시 R566 같은 문제: tools/VibeManager/orch-proptarget.js:104 저장소 밖 대상(%TEMP%/…, C:/…)은 새 파일 표시를 보기 전에 파일 유무만 보고 돌려줌. '(신규)' 로 적은 새 파일도 '대상 파일 없음' 으로 반영",
+  "evidence": "규칙 R566 \"VMO 반영 전 확인은 개선안이 새로 만들 파일을 기존 대상 파일과 구분해, 파일이 아직 없다는 이유로 실패 처리하지 않음\" (원래 지시 2026-12-10 00:36 \"추가 조치 진행해 주세요. 1) 반영 전 확인이 새로 만들 파일을 \"없음\"으로 실패 처리하는지 봐야 합니다. 반영 실패 진단 결과를 보고 판단할 일입니다. 2) AI 작업이 이어지는 동안 배치 점검이 밀리는 구조도 남아 있습니다. 다시 로드 뒤 24분 만에 첫 점검이 돌았습니다.\") · tools/VibeManager/orch-proptarget.js:104 const ab = envAbs(t); if (ab) { try { return !fs.existsSync(ab); } catch { return true; } }",
+  "targets": [
+    "tools/VibeManager/orch-proptarget.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_ladder_step_newfiles.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "before_after": "ab 분기에서 has(nf, norm(t)) 또는 newMark(t) 이면 먼저 false 를 돌려주고, 표시가 없을 때만 existsSync 로 판정함. fields() 109줄이 절대 경로 newFiles 를 버리므로 대상 끝 '(신규)' 표시로도 통과해야 함. 표시 없는 없는 파일은 종전대로 실패로 둠",
+  "verify": "node --check tools/VibeManager/orch-proptarget.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-proptarget.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMO 반영 전 확인은 개선안이 새로 만들 파일을 기존 대상 파일과 구분해, 파일이 아직 없다는 이유로 실패 처리하지 않음 규칙을 tools/VibeManager/orch-proptarget.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R566|tools/VibeManager/orch-proptarget.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_ladder_step_newfiles.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

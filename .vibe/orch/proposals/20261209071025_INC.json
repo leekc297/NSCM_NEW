@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:10:25+09:00",
   "ms": 1796767825308,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "n n sn 사건 n건 workbench.js package.json 원인이 같은 경로인지 대조",
   "title": "12-03 S3 사건 2건(workbench.js, package.json) 원인이 같은 경로인지 대조",
   "evidence": ".vibe/orch/incidents/20261203_193526_R12_ALL_2.json, _3.json resolved",
@@ -18,14 +18,109 @@
   "levelWhy": "",
   "incident": "20261209_033056_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:38:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:40:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0338"
+    },
+    {
+      "at": "2026-12-10T03:41:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 03:43:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T03:43:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 03:43:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210034321_SELF"
+    },
+    {
+      "at": "2026-12-10T03:43:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 실행. 반영 전 미측정 → 반영 뒤: _2(workbench.js 저장소 19:29/설치본 19:23)와 _3(package.json 저장소 19:30/설치본 18:54)가 19:35:26 같은 정기 점검(pid 40732)에서 생기고 20:14:49 다시 점검에서 함께 사라짐. 그 사이 VMO 자동 복사에 두 파일 없음(selfcheck.sync 3건 = CHANGELOG.md 2, vibe-ctx.js 1). 20:13:07 창 다시 로드 전에 다른 경로로 설치본에 복사됨(복사 주체 미확인, worklog 0 · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-41-01_20261209071025INC_claude_orch.log",
+      "sec": 136,
+      "costUsd": 0.8558936,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:11:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796841442599,
+  "autoFp": "f7fbaabbd8",
+  "testsChecked": true,
+  "applyStartMs": 1796841660598,
+  "aiEndMs": 1796841797557,
+  "verifyJudge": {
+    "at": "2026-12-10T03:43:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801951898089,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0338",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841801312,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전 미측정 항목. 대조를 실행함: incidents 의 R12|S3 사건 63건 수집(node -e), _2/_3 원문 Read, events.jsonl 12-03 19:20~20:16 selfcheck.sync 3건(CHANGELOG.md 2, vibe-ctx.js 1), activations.jsonl 20:13:07 pid 44072 창 다시 로드, ladder.json bundles 67건 중 S3 0건, worklog 12-03 19:0x~19:3x 두 파일 0건. 같은 경로 확인, L3 묶음 안 함으로 판정"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 실행. 반영 전 미측정 → 반영 뒤: _2(workbench.js 저장소 19:29/설치본 19:23)와 _3(package.json 저장소 19:30/설치본 18:54)가 19:35:26 같은 정기 점검(pid 40732)에서 생기고 20:14:49 다시 점검에서 함께 사라짐. 그 사이 VMO 자동 복사에 두 파일 없음(selfcheck.sync 3건 = CHANGELOG.md 2, vibe-ctx.js 1). 20:13:07 창 다시 로드 전에 다른 경로로 설치본에 복사됨(복사 주체 미확인, worklog 0건). 같은 서명 계열 S3 사건 63건(11-19~12-09) 중 62건이 조치 없이 다시 점검에서 해소, ladder.json S3 묶음 0건. 판정: 같은 경로(저장소 수정 뒤 설치본 복사 전 점검)의 일시 차이로 L2, L3 묶음 안 함",
+    "note": "읽기만 함(targets .vibe/orch/incidents, rollback '읽기만 함'). 원인 근거 tools/VibeManager/orch-selfcheck.js:132-142 diffInstalled/s3 = 해시 비교만 하고 최근 수정 유예 없음. 20261209_033056_R12_ALL(orch-roles.js) 은 아직 acting 상태라 확인 필요(범위 밖, 열지 않음). 이 진단은 별도 단계 표시를 남기지 않음: 결론 L2(사건 2건 같은 경로, 결함 남은 사례 0건).",
+    "followups": [
+      {
+        "title": "S3 설치본 차이 점검이 저장소 수정 직후 복사 전 상태를 사건으로 올림(63건 중 62건 조치 없이 해소)",
+        "evidence": ".vibe/orch/incidents R12|S3 63건(11-19~12-09), 62건 '다시 점검한 결과 S3 항목에서 사라짐' 또는 '에이전트 담당 아님' 해소, 1건(20261209_033056_R12_ALL) acting · tools/VibeManager/orch-selfcheck.js:132-142 해시 비교만 함 · 12-03 _2/_3 저장소 수정 6분 뒤 점검",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "변경 전 = 저장소와 설치본 해시가 다르면 바로 F(실패) 항목과 사건 생성 → 변경 후 = 저장소 mtime 이 점검 시각 기준 N분(설정값, 기본안 30분) 안이면 W(경고)로 내고 사건을 만들지 않음, N분 지나도 다르면 종전대로 F",
+        "verify": "node -e 로 incidents 의 R12|S3 사건 수를 셈: 지금 63건(2026-12-10 측정). 기대값 = 반영 뒤 7일 동안 새 R12|S3 사건 중 다시 점검에서 해소된 일시 차이 0건. test/t_*.js 에 '방금 고친 파일은 W, 오래된 차이는 F' 표본 추가",
+        "rollback": "orch-selfcheck.js 의 s3() 를 .bak 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209071025_INC",
+  "earlyClosed": "2026-12-10T03:43:21+09:00"
 }

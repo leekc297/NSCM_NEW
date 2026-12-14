@@ -1,0 +1,129 @@
+{
+ "proposal": {
+  "id": "20261203112618_REVIEW",
+  "title": "알림 사건(notice)도 같은 규칙, 서명, 화면이면 묶음 시간(dedupeMin) 안에서는 새 파일 대신 횟수만 올림",
+  "evidence": "집계 incidents.topRepeats R18|orphan n=222(전체 사건 417건의 53%). 11:25:52 재집계 223개, 2026-12-02 15:33:45 ~ 2026-12-03 11:23:02 사이 약 5분마다 1개(orch-mem.js memMin 5). 종류는 8개뿐이고 가장 많은 묶음은 107건(22580 asis_iis.cmd, 51308 pwsh). 원인: orch-watch.js:72 묶음 조건이 status resolved 를 빼는데, orch-watch.js:74 가 알림(o.notice)을 처음부터 resolved 로 만듦. 그래서 알림은 묶이지 않고 매번 새 파일이 됨. 알림 사건 전체 267건 중 R18|orphan 222, R5|reloadcut 10, R18|hold 7",
+  "targets": [
+   "tools/VibeManager/orch-watch.js",
+   "tools/VibeManager/test/t_orch_watch.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_incident_handler.js",
+   "tools/VibeManager/test/t_job_par.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_asked.js",
+   "tools/VibeManager/test/t_need_rec.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_orch_agent.js",
+   "tools/VibeManager/test/t_orch_agent_persist.js",
+   "tools/VibeManager/test/t_orch_agent_prediag.js",
+   "tools/VibeManager/test/t_orch_agent_q.js",
+   "tools/VibeManager/test/t_orch_ailimit.js",
+   "tools/VibeManager/test/t_orch_apply_recover.js",
+   "tools/VibeManager/test/t_orch_batch_yield.js",
+   "tools/VibeManager/test/t_orch_dict.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_lock_repeat.js",
+   "tools/VibeManager/test/t_orch_openfail.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_reloadcut.js",
+   "tools/VibeManager/test/t_orch_reloadmark.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+   "tools/VibeManager/test/t_orch_state_old.js",
+   "tools/VibeManager/test/t_orch_step_screen.js",
+   "tools/VibeManager/test/t_orch_stopleak.js",
+   "tools/VibeManager/test/t_orch_timeout_burst.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userstop.js",
+   "tools/VibeManager/test/t_orch_verify.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_orch_watch_fecpu.js",
+   "tools/VibeManager/test/t_orch_watch_gone.js",
+   "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_prompt_relate.js",
+   "tools/VibeManager/test/t_run_end.js",
+   "tools/VibeManager/test/t_s1_ctrl.js",
+   "tools/VibeManager/test/t_s8_reload_wait.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "변경 전: raise() 72줄이 열린 사건만 찾아서, 알림 사건은 5분마다 새 파일 → 변경 후: o.notice 이면 같은 rule, sig, screen 의 알림 사건(notice true)을 status 와 상관없이 ms 가 dedupeMin(30분) 안에 있는지 찾음. 있으면 count+1, lastAt, lastMs, detail, evidence 를 갱신하고 저장(새 파일, incident 이벤트 없음). 알림이 아닌 사건은 종전 조건 그대로",
+  "verify": "python 으로 .vibe/orch/incidents 의 sig R18|orphan 파일을 생성 시각 1시간 단위로 셈. 반영 전 시간당 약 11개(2026-12-02 15:33 ~ 12-03 11:23, 223개) → 반영 뒤 기대 시간당 2개 이하, 같은 파일 count 2 이상. node tools/VibeManager/test/t_orch_watch.js 에 시험 2건 추가: 같은 sig 알림 2회 = 파일 1개, count 2 / dedupeMin 지난 뒤 알림 = 새 파일. 시험 수 반영 전 미측정 → 반영 뒤 기대 +2",
+  "sig": "orch watch|notice dedupe"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "blocked",
+    "note": "반영 전 값: python 으로 .vibe/orch/incidents 의 sig R18|orphan 파일을 at 시각 1시간 단위로 셈 = total 1123, 100시간, 시간당 11.23개(최대 14), count 2 이상 0개. 반영 뒤 값은 설치 폴더 복사(VMO)와 창 다시 로드 뒤 새 사건이 쌓여야 잴 수 있음"
+   },
+   {
+    "n": 2,
+    "result": "blocked",
+    "note": "기대값 시간당 2개 이하, count 2 이상은 다시 로드 뒤 시간 경과가 필요함. 같은 동작은 시험 'PASS 같은 sig 알림 2회 = 파일 1개, count 2 ... 새 사건 1'로 확인함"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_watch.js tools/VibeManager: 'PASS 같은 sig 알림 2회 = 파일 1개, count 2, detail, evidence 갱신, 새 사건 1건 파일 1 · count 2 · 새 사건 1', 'PASS dedupeMin(30분) 지난 뒤 알림 = 새 파일 파일 2 · 새 사건 2', 'ALL PASS'. 74줄 조건을 종전 식으로 되돌리면 두 시험 FAIL('파일 2 · count 1 · 새 사건 2', 'SOME FAIL'). 수정을 되살린 뒤 다시 ALL PASS"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "PASS 줄 수: 반영 전 56(ALL PASS) → 반영 뒤 58(ALL PASS), +2"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-watch.js",
+   "tools/VibeManager/test/t_orch_watch.js"
+  ],
+  "verify_result": "2026-12-09. node --check tools/VibeManager/orch-watch.js 출력 없음(통과). t_orch_watch.js 반영 전 PASS 56 ALL PASS → 반영 뒤 PASS 58 ALL PASS. 수정을 뺀 실행에서 추가 2건 FAIL로 시험이 변경을 잡는 것을 확인함. python tools/Docs/doc_style.py tools/VibeManager/orch-watch.js --quiet 결과 'orch-watch.js | 문장 105 | 위반 0 |'(반영 전 0 → 반영 뒤 0). R18|orphan 반영 전 시간당 11.23개(1123개/100시간), 반영 뒤는 다시 로드 뒤 미측정",
+  "note": "orch-watch.js 74줄: o.notice 이면 같은 rule, sig, screen 이고 notice true 인 사건을 status 와 상관없이 ms 가 dedupeMin 안인지 찾음. 찾으면 기존 75줄 경로로 count+1, lastAt, lastMs, detail, evidence 를 저장함(새 파일, incident 이벤트 없음, listener isNew false). 알림이 아닌 사건은 종전 조건 그대로임. targets 의 다른 t_*.js 는 이번 변경에 필요 없어 고치지 않음. 전체 시험(run_all.js)은 지시대로 돌리지 않음(묶음 끝 VMO 게이트가 실행). 측정용 임시 파일 .vibe/tmp_* 4개 지움."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 108개 파일 실패 1, 시험 266/272개 파일 통과(PASS 6957, FAIL 11), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 5.8초(다시 실패 2)",
+  "newBad": [
+   "S2 t_orch_timeout_burst.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 새 실행(다른 로그) = 새 알림 1건 1 / SOME FAIL",
+   "S2 t_orch_watch_fecpu.js 실패: exit 1 · PASS 19 · FAIL 6 · FAIL 24시간 뒤 반복 = 새 알림 1 / FAIL 사이에 종료 0 = 처음부터 1 / FAIL 측정 실패(60초 초과) = 처음부터 1 / FAIL 종료 2 두 번 = 기록 2건과 알림 1건 [[1,2],0] / FAIL 재는 동안 실행 시작 = used false [[2,false,0]]"
+  ]
+ },
+ "history": [
+  "16:50:20 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 61개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "16:50:21 VMO: 게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/Harness/gate_baseline.tsv · 새로 어긋난 항목 2건은 개선안 실패로 세지 않음 · 대상 파일 61개 되돌림(orch-watch.js AI 편집 3건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도",
+  "17:04:25 VMO 자동(게이트 통과 조건): 승인",
+  "17:06:32 VMO: 반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1704",
+  "17:06:41 VMO: 반영 시작",
+  "17:06:45 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T07:50:20.850Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 61개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "17:08:44 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_timeout_burst.js, t_orch_watch_fecpu.js 5.8초 · 다시 실패 2건",
+  "17:08:48 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 2건: S2 t_orch_timeout_burst.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 새 실행(다른 로그) = 새 알림 1건 1 / SOME FAIL / S2 t_orch_watch_fecpu.js 실패: exit 1 · PASS 19 · FAIL 6 · FAIL 24시간 뒤 반복 = 새 알림 1 / FAIL 사이에 종료 0 = 처음부터 1 / FAIL 측정 실패(60초 초과) = 처음부터 1 / FAIL 종료 2 두 번 = 기록 2건과 알림 1건 [[1,2],0] / FAIL 재는 동안 실행 시작 = used false [[2,false,0]] · 구문 검사 108개 파일 실패 1, 시험 266/272개 파일 통과(PASS 6957, FAIL 11), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 5.8초(다시 실패 2) · 대상 파일 61개 복원(orch-watch.js AI 편집 3건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 1건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 2,
+ "depth": 0,
+ "root": "20261203112618_REVIEW",
+ "heldFollowups": [],
+ "followups": []
+}

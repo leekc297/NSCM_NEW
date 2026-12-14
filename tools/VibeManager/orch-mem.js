@@ -13,6 +13,8 @@
 const fs = require('fs');
 const path = require('path');
 const reg = require('./proc-registry');
+// 2026-12-10 개선안 20261204122139_INC: mem_state.json 쓰기 UNKNOWN open 실패(vm_errors.jsonl 12-03 ~ 12-09 8건) = 임시 파일 쓰고 바꾸기, 일시 실패 재시도
+const { writeFileAtomic } = require('./fs-retry');
 const cp = reg.cp('orch-mem');
 let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { /* 없음 */ }
 
@@ -99,16 +101,16 @@ async function tick(o) {
       top: m.top, vmRssMB: Math.round(vm.rss / 1048576), vmHeapMB: Math.round(vm.heapUsed / 1048576), vmLive: reg.live().length,
       killed: killed.map(p => ({ pid: p.pid, name: p.name, mb: p.mb, via: p.via || '', cmd: String(p.cmd || '').slice(0, 160) })), alert: j.alert.length, dupAlert: j.dupAlert.length };
     append(path.join(orch, 'mem.jsonl'), last, 2 * 1024 * 1024);
-    try { fs.writeFileSync(path.join(orch, 'mem_state.json'), JSON.stringify(last, null, 2), 'utf8'); } catch (e) { errlog.note('orch-mem', 'state', e); }
+    try { writeFileAtomic(path.join(orch, 'mem_state.json'), JSON.stringify(last, null, 2), 'utf8'); } catch (e) { errlog.note('orch-mem', 'state', e); }
     const say = raiseFn || (() => null);
-    if (j.hold) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|hold', title: `PC 메모리 부족. ${j.why}. VMO 자동 AI 작업 멈춤(직접 지시는 진행)`, detail: `상위 프로그램 ${m.top} · 측정 ${last.at}` });
+    if (j.hold) say('R18', { notice: true, dedupeNotice: true, ruleName: 'PC 메모리 부족', sig: 'R18|hold', title: `PC 메모리 부족. ${j.why}. VMO 자동 AI 작업 멈춤(직접 지시는 진행)`, detail: `상위 프로그램 ${m.top} · 측정 ${last.at}` });
     // 같은 pid 묶음은 한 번만 알림(새 pid 가 생기면 다시). 종전 = 5분마다 새 알림 → 오늘 흐름에 '해결' 반복
     const seen = k => new Set((prev[k] || []).map(Number));
     const fresh = (list, k) => { const s = seen(k); return list.some(p => !s.has(Number(p.pid))); };
     last.alertPids = j.alert.map(p => p.pid); last.dupPids = j.dupAlert.map(p => p.pid); last0 = { alertPids: last.alertPids, dupPids: last.dupPids };
-    try { fs.writeFileSync(path.join(orch, 'mem_state.json'), JSON.stringify(last, null, 2), 'utf8'); } catch (e) { errlog.note('orch-mem', 'state', e); }
-    if (j.alert.length && fresh(j.alert, 'alertPids')) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|orphan', title: `부모가 끝난 프로세스 ${j.alert.length}건(VM 원장에 없음, 자동 종료 안 함)`, detail: j.alert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.alert.map(p => p.pid) } });
-    if (j.dupAlert.length && fresh(j.dupAlert, 'dupPids')) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|dup', title: `같은 명령으로 도는 프로세스 중복 ${j.dupAlert.length}건(VM 원장에 없음)`, detail: j.dupAlert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.dupAlert.map(p => p.pid) } });
+    try { writeFileAtomic(path.join(orch, 'mem_state.json'), JSON.stringify(last, null, 2), 'utf8'); } catch (e) { errlog.note('orch-mem', 'state', e); }
+    if (j.alert.length && fresh(j.alert, 'alertPids')) say('R18', { notice: true, dedupeNotice: true, ruleName: 'PC 메모리 부족', sig: 'R18|orphan', title: `부모가 끝난 프로세스 ${j.alert.length}건(VM 원장에 없음, 자동 종료 안 함)`, detail: j.alert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.alert.map(p => p.pid) } });
+    if (j.dupAlert.length && fresh(j.dupAlert, 'dupPids')) say('R18', { notice: true, dedupeNotice: true, ruleName: 'PC 메모리 부족', sig: 'R18|dup', title: `같은 명령으로 도는 프로세스 중복 ${j.dupAlert.length}건(VM 원장에 없음)`, detail: j.dupAlert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.dupAlert.map(p => p.pid) } });
     return last;
   } catch (e) { errlog.note('orch-mem', 'tick', e); return null; } finally { busy = false; }
 }

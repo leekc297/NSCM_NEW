@@ -1,0 +1,28 @@
+{
+  "id": "20261214144845_INC",
+  "at": "2026-12-14T14:48:45+09:00",
+  "ms": 1797227325975,
+  "source": "incident",
+  "status": "pending",
+  "sig": "시험 실행기가 메모리 부족으로 n개씩 돌기 시작하면 메모리가 회복돼도 끝까지 n개로 돌아 n초 상한을 넘기는 결함",
+  "title": "시험 실행기가 메모리 부족으로 1개씩 돌기 시작하면 메모리가 회복돼도 끝까지 1개로 돌아 900초 상한을 넘기는 결함",
+  "evidence": "사건 20261214_144219_R12_ALL. events.jsonl 2026-12-14 13:06:55 게이트 907초, 13:11:29 273초(안 20261205202756_SELF). 안 history 'S2 시험 실행기 결과 없음: exit -2 [시간 초과]'. mem.jsonl freeMB 12:48:03 8185, 12:52:23 1587, 12:57:23 3533, 13:02:23 3602. tools/VibeManager/test/run_all.js:15-20(PAR 한 번 계산), :81-82(1개면 순차 반복). %TEMP%/vm_run_all_ms_ea0a5417430f.json 의 현재 시험 306개 합계 959.8초. selfTestTimeoutSec 900(orch-selfcheck.js:22)",
+  "targets": [
+    "tools/VibeManager/test/run_all.js",
+    "tools/VibeManager/test/t_run_all_par.js"
+  ],
+  "before_after": "변경 전: PAR 를 시작 때 한 번 계산하고 끝까지 씀. --json 실행은 끝날 때만 출력해 시간 초과 때 동시 개수와 진행 수가 남지 않음. 변경 후: 1) PAR 계산을 parOf() 함수로 바꾸고 시험 1개가 끝날 때마다 다시 계산함. 지금 개수보다 크면 작업자를 늘림. 기준 3072MB, 4096MB 와 개수 1, 4, 코어 절반(최대 8)은 그대로 두고 실행 중에 줄이지는 않음. 2) VM_TEST_PAR 를 준 실행은 그 값으로 고정함. 3) 동시 1개일 때 난 실패는 종전대로 바로 settle(solo false), 2개 이상일 때 난 실패는 종전대로 끝난 뒤 혼자 다시 돌림. 4) 결과의 par, parWhy 는 시작 값으로 두고 parMax, parUp[{sec, from, to, why}] 칸을 더함. 5) --json 이면 30초마다 stdout 에 'PROG 끝난 수/전체 동시 n 초 (시작 n: 사유)' 한 줄을 냄. RESULT 줄과 섞이지 않게 stderr 는 쓰지 않음. 6) t_run_all_par.js 에 os.freemem 을 1587MB → 3533MB 로 바꾸는 --require 대역 시험을 더함(parMax 4, parUp 1건, 계속 부족이면 parMax 1, VM_TEST_PAR=1 이면 parMax 1). 돌리는 시험 목록과 판정은 그대로임. 동작 사본 %TEMP%/u49_repro/vm/test/run_all.js. 대기 안 20261212213649_SELF 도 run_all.js 를 대상으로 하므로 고치기 직전에 다시 읽음",
+  "verify": "node --check tools/VibeManager/test/run_all.js · node tools/VibeManager/test/t_run_all_par.js tools/VibeManager(지금 ALL PASS → 새 대역 시험 포함 ALL PASS) · node tools/VibeManager/test/t_run_all_changed.js tools/VibeManager(지금 ALL PASS → ALL PASS) · 대역 시험 기대값: 1587MB → 3533MB 일 때 동시 개수 지금 1 고정 → 변경 뒤 4",
+  "rollback": "run_all.js, t_run_all_par.js 를 반영 전 백업(.bak_<날짜>_self<시각>)으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "실행 실패 1건(시험 실행기 900초 시간 초과)의 원인 수정. 최근 U49 사건 6건(12-13 2건, 12-14 4건)은 반영 전후 게이트를 합친 감지기 오판(20261213100521_INC)으로 기록돼 있어 원인이 다름. 같은 원인의 재발 2건 이상은 확인되지 않음",
+  "incident": "20261214_144219_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "changeKind": "defect",
+  "autoWaitMs": 1797228560193,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

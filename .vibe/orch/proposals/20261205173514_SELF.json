@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:35:14+09:00",
   "ms": 1796459714810,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "spec_build.py 가 project.json 을 프로젝트 폴더 바로 아래에서 찾음 생성 엔진은 vibe/project.json",
   "title": "spec_build.py 가 project.json 을 프로젝트 폴더 바로 아래에서 찾음(생성 엔진은 vibe/project.json)",
   "evidence": "spec_build.py 65줄 pj = os.path.join(project, 'project.json'). vm-project-create.js 68줄 rel 'vibe/project.json'. 이번 실행은 원천을 인자로 넘겨 피함",
@@ -18,12 +18,92 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:22:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:22:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0922"
+    },
+    {
+      "at": "2026-12-13T09:22:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T09:25:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T09:25:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: '원천 인자 없음, project.json paths.spec 없음: C:/Users/LG/AppData/Local/Temp/vm_p11_project\\project.json'(exit 1) → 반영 뒤: '원천 경로 없음: C:/Users/LG/AppData/Local/Temp/vm_p11_project\\Doc/spec_src'(exit 1, paths.spec 읽음, 폴더 없음). spec_build.py --selftest: 'PASS vibe/project.json paths.spec 먼저 읽음 | Doc/spec · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T09-22-58_20261205173514SELF_claude_orch.log",
+      "sec": 134,
+      "costUsd": 0.753658,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/spec/doc-spec/gen/spec_build.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:37:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162009_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797121351925,
+  "autoFp": "1edca8e0e5",
+  "applyStartMs": 1797121375270,
+  "aiEndMs": 1797121512820,
+  "verifyJudge": {
+    "at": "2026-12-13T09:25:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0922",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797121522676,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/spec/doc-spec/gen/spec_build.py --project C:/Users/LG/AppData/Local/Temp/vm_p11_project. 반영 전 '원천 인자 없음, project.json paths.spec 없음: ...\\project.json' → 반영 뒤 '원천 경로 없음: ...\\Doc/spec_src'. vibe/project.json 의 paths.spec(Doc/spec_src)을 읽음. 종료코드는 전후 1. 시험 프로젝트에 Doc/spec_src 폴더가 없어 원장 생성은 이 명령으로 확인하지 못했고 --selftest 추가 항목으로 확인함"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_build.py"
+    ],
+    "verify_result": "반영 전: '원천 인자 없음, project.json paths.spec 없음: C:/Users/LG/AppData/Local/Temp/vm_p11_project\\project.json'(exit 1) → 반영 뒤: '원천 경로 없음: C:/Users/LG/AppData/Local/Temp/vm_p11_project\\Doc/spec_src'(exit 1, paths.spec 읽음, 폴더 없음). spec_build.py --selftest: 'PASS vibe/project.json paths.spec 먼저 읽음 | Doc/spec_src/sample_spec.md', '결과 23/23 통과'. spec_scan.py --selftest: 'ALL PASS'. 2026-12-13 09:24 확인",
+    "note": "찾는 순서 = vibe/project.json, 없거나 paths.spec 이 비면 프로젝트 폴더 바로 아래 project.json. 자기 시험 1건 추가(22 → 23). %TEMP%/vm_p11_project 는 고치지 않음. 전체 시험(run_all.js)은 지시대로 미실행",
+    "followups": []
+  },
+  "snap": "prop_20261205173514_SELF",
+  "earlyClosed": "2026-12-13T09:25:22+09:00"
 }

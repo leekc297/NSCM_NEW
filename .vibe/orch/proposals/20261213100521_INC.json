@@ -1,0 +1,39 @@
+{
+  "id": "20261213100521_INC",
+  "at": "2026-12-13T10:05:21+09:00",
+  "ms": 1797123921703,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 게이트 소요 감지기가 반영 전 게이트와 반영 뒤 게이트를 한 게이트로 합쳐 n초 넘김 오판 기존 안과 같음",
+  "title": "U49 게이트 소요 감지기가 반영 전 게이트와 반영 뒤 게이트를 한 게이트로 합쳐 300초 넘김 오판(기존 안과 같음)",
+  "evidence": "events.jsonl 51153줄 195초, 51168줄 187초(propId 20261203215442_SELF, restaleNo 0, ran S1,S2,S4). 개선안 이력 08:47:58 반영 전 게이트, 08:48:14 AI 편집 다시 씀, 08:52:21 반영 실패. orch-usercheck.js gateDurationLong 의 묶음 조건 = 같은 pid, 간격 gapSec 60초 이하",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "변경 전: 같은 안 번호, 간격 60초 이하면 묶음. 변경 후: 여기에 restaleNo > 0, why 에 '다시 잼' 있음, 묶음 마지막 회차 ran 에 S2 없음 가운데 하나를 더함(20261209231239_INC 와 같음). 시험 표본에 이번 사례(같은 propId, S1,S2,S4 195초와 187초, 간격 42초, restaleNo 0 = 실패 0)를 더함",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 의 U49 시험 통과. 실제 events.jsonl 2026-12-12 09:47~12-13 09:47 구간의 300초 초과 묶음: 반영 전 1건 → 이 변경만으로 기대값 0건",
+  "rollback": "orch-usercheck.js 반영 전 백업으로 묶음 조건을 되돌리고 더한 시험을 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 묶음 조건의 오판이 2건 이상(20261209231239_INC 근거의 12-09 사건 6건, 이번 1건). 안 번호가 기록된 뒤에도 다시 남",
+  "incident": "20261213_094721_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U49"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "gateDurationLong"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

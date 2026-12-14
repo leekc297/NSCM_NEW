@@ -68,7 +68,7 @@ function oldNamesOf(brandText) {
     for (const r of l.matchAll(/([A-Za-z][A-Za-z0-9_]+) 에서 (?:이름을? )?바꿈/g)) names.add(r[1]);
     for (const r of l.matchAll(/그 전 이름 ([A-Za-z][A-Za-z0-9_]+)/g)) names.add(r[1]);
   }
-  return [...names].filter(n => !/^VIBEMATE$/i.test(n));
+  return [...names].filter(n => !/^VIMAESTRO$/i.test(n));
 }
 
 const HISTORY_RX = /(에서|로) (이름을? )?바꿈|예전 이름|그 전 이름|이름 바꿈|이름을 바꿈/;
@@ -217,7 +217,7 @@ function selftest() {
   // 사례 A: 코드와 맞는 문서 → 0건
   const okRows = R.map(r => `| ${r.k} | ${r.ko} | ${r.write.join(', ')} |`).join('\n');
   W('Doc/VMO_ROLES_PLAN_20990101.md', `# 플랜\n\n| 키 | 이름 | 쓰기 폴더 |\n|---|---|---|\n${okRows}\n\n- PULSE 보기(파일 이름 orch-orbit.js 는 유지)\n- 2026-12-08 ORBIT 에서 바꿈\n`);
-  W('Doc/VM_SAMPLE_20990101.md', '# VM 문서\n\n- VIBEMATE 기준 문서. Role 표 없음\n');
+  W('Doc/VM_SAMPLE_20990101.md', '# VM 문서\n\n- VIMAESTRO 기준 문서. Role 표 없음\n');
   const a = run({ root: tmp, 'no-write': true });
   ok(a.total === 0, `사례 A 0건이어야 함: ${JSON.stringify(a.counts)}`);
   ok(a.docsNoRoleTable.length === 1, `사례 A Role 표 없는 문서 1개: ${a.docsNoRoleTable}`);

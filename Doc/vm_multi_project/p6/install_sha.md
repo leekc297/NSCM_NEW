@@ -51,7 +51,10 @@
 
 | 파일 | 저장소 sha256 | 설치 폴더 sha256 | 결과 |
 |---|---|---|---|
-| extension.js | 59b048c8818c6f9143966d7e51df5da64fb53c1aa6c0a175844c45f5b5502ca1 | 55167fb802f5bc8995bf3004c5ea38546aa6366db95966d356f6ee6dff81d947 | 다름(복사 전) |
-| vm-wizard-panel.js | c0e9a4381aef877b1af39eaa9da3fac0cf1eeb2b371f25c46248842efe5dcd29 | fd7ad3279a33d9efdbde62e03411e9c440ff243d6055b68a2c28281dd8a0aec6 | 다름(복사 전) |
+| extension.js | 27ccf346bf03f3e40af1a964750c161894d4453884ba54a14349ca41bfb2d4ac | 27ccf346bf03f3e40af1a964750c161894d4453884ba54a14349ca41bfb2d4ac | 같음 |
+| vm-wizard-panel.js | bd00c980cad7cb1b687ecb70acdde0ea11a9416c4fa885a1608b692b2dd4f53f | bd00c980cad7cb1b687ecb70acdde0ea11a9416c4fa885a1608b692b2dd4f53f | 같음 |
+
+- 측정 2026-12-13 20:44:49, VMO 복사 뒤 같음 2/2(개선안 20261204230036_SELF)
+- 2026-12-04 22:50:20 저장소 값은 extension.js 59b048c8…, vm-wizard-panel.js c0e9a438…. 22:56:58 대조에서 설치 폴더와 같음 2/2. 이후 두 파일이 바뀌어 위 표는 2026-12-13 값임
 
 재측정: `node %TEMP%\vmo_224305_probe.js C:\Users\LG\.vscode\extensions\marisoft.vibe-manager-2.0.1 C:\Projects\NSCM` 와 `sha256sum` 두 파일

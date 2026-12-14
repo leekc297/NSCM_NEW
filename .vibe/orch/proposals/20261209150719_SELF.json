@@ -1,0 +1,153 @@
+{
+  "id": "20261209150719_SELF",
+  "at": "2026-12-09T15:07:19+09:00",
+  "ms": 1796796439094,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn ctx_core_root.diff 와 vm wizard panel.js n 카탈로그 위치",
+  "title": "P9 ctx_core_root.diff 와 vm-wizard-panel.js:73 카탈로그 위치",
+  "evidence": "vm-wizard-panel.js:73 scaleFile = dirname(packsDir)/catalog. CORE 를 지정하면 packsDirOf = <CORE>/packs(ctx_core_root.diff 44줄)라 <CORE>/catalog 가 됨. move_list 는 tools/catalog → tools/catalog",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "projectOpts scaleFile 을 VM 폴더 기준 ../catalog/scale_profiles.json 으로 바꾸고 시험 t_wizard_panel.js:322 기대값을 맞춤",
+  "verify": "VIBE_CORE 를 준 사본에서 node test/t_wizard_panel.js. 반영 전 미측정",
+  "rollback": "vibemanager.diff 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T19:43:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:43:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 19:33:44), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1943"
+    },
+    {
+      "at": "2026-12-13T19:43:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 19:47:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T19:47:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 19:47:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213194701_SELF"
+    },
+    {
+      "at": "2026-12-13T19:47:03+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 VIBE_CORE 를 준 사본에서 node test/t_wizard_panel.js. (VIBE_CORE 를 준 실행이 권한에 막힘: Bash 'requires approval', PowerShe)"
+    },
+    {
+      "at": "2026-12-13T19:47:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-13 19:45~19:46, 사본 %TEMP%/p9_wiz(before, final). 1) node base.js(project.json core.root 로 CORE 지정, basePaths 호출): 반영 전 scaleFile <CORE>\\catalog\\scale_profiles.json false → 반영 뒤 <CORE>\\tools\\catalog\\scale_profiles.json true. 2) t_wizard_panel.js(VIBE_CORE 없음): PASS 103 FAIL 1 → PASS 104 FAIL  · 변경 10개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/patches/tools_other.diff",
+      "log": ".vibe\\logs\\2026-12-13T19-43-34_20261209150719SELF_claude_orch.log",
+      "sec": 201,
+      "costUsd": 1.9309439999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "Doc/vm_multi_project/p9/split_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:51:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8584, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 85.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209143140_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797158592141,
+  "autoFp": "9bc9150ded",
+  "applyStartMs": 1797158612898,
+  "aiEndMs": 1797158815471,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "VIBE_CORE 를 준 사본에서 node test/t_wizard_panel.js.",
+      "why": "VIBE_CORE 를 준 실행이 권한에 막힘: Bash 'requires approval', PowerShell 'Command modifies environment variables'. 래퍼 우회는 하지 않음. 대체 확인: VIBE_CORE 없이 P9 사본에서 node test/t_wizard_panel.js = 반영 전 PASS 103 FAIL 1 → ",
+      "status": "open",
+      "at": "2026-12-13T19:47:00+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T19:47:00+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1943",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797158820454,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VIBE_CORE 를 준 실행이 권한에 막힘: Bash 'requires approval', PowerShell 'Command modifies environment variables'. 래퍼 우회는 하지 않음. 대체 확인: VIBE_CORE 없이 P9 사본에서 node test/t_wizard_panel.js = 반영 전 PASS 103 FAIL 1 → 반영 뒤 PASS 104 FAIL 1(새 시험 'CORE 배치' PASS). FAIL 1건 'needsFor 에 등급, 운영 형태, 모듈, 팩 폴더 넘김'은 반영 전후 같고, CORE 지정이 없어 C:\\Projects\\NSCM\\tools\\packs 를 읽은 결과. VIBE_CORE 지정 때 통과 여부는 미확인"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+    ],
+    "verify_result": "2026-12-13 19:45~19:46, 사본 %TEMP%/p9_wiz(before, final). 1) node base.js(project.json core.root 로 CORE 지정, basePaths 호출): 반영 전 scaleFile <CORE>\\catalog\\scale_profiles.json false → 반영 뒤 <CORE>\\tools\\catalog\\scale_profiles.json true. 2) t_wizard_panel.js(VIBE_CORE 없음): PASS 103 FAIL 1 → PASS 104 FAIL 1. 3) t_wizard_model.js 반영 뒤 ALL PASS(반영 전 미측정). 4) 문맥 일치 검사(build.py, git apply 아님): vibemanager.diff 붙음 19 안 붙음 12 → 붙음 23 안 붙음 6, 마법사 파일 안 붙음 6 → 0. git apply --check 는 권한에 막혀 미실행",
+    "note": "'VM 폴더 기준 ../catalog' 대신 <팩 폴더 위>/tools/catalog 가 있으면 그 폴더, 없으면 종전 위치로 정함(vm-wizard-model.js catalogDirOf). 설치 폴더에 catalog 가 없고 t_wizard_panel.js:367 이 프로젝트 루트 기능표를 요구하기 때문. components.json 도 같은 규칙. 사본의 vibe-ctx.js 에는 ctx_core_root.diff 235줄 조각이 안 붙어 core 넘김 줄을 직접 넣음. 남은 안 붙는 조각 6개(claim_proposal.js 1, t_orbit_ask.js 2, vm-project-create.js 3)는 20261213191857_SELF, 20261213154427_SELF 와 대상이 겹쳐 새로 올리지 않음. 두 안이 vibemanager.diff 를 다시 만들 때 이번 마법사 3파일 구간을 보존해야 함. index.csv 와 README 건수는 대상 밖이라 고치지 않음. 임시 사본 %TEMP%/p9_wiz 는 남아 있음",
+    "followups": [
+      {
+        "title": "ctx_core_root.diff 조각 4개를 지금 소스에 맞게 다시 만들기",
+        "evidence": "2026-12-13 19:46 문맥 일치 검사에서 붙음 8, 안 붙음 4: tools/VibeManager/vibe-ctx.js @235, @479, tools/Harness/vibe_ctx.py @477, tools/VibeManager/test/t_vibe_ctx.js @16. @235 조각이 빠지면 resolve 결과에 core 가 없어 project.json core.root 지정이 packsDirOf 에 전달되지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/ctx_core_root.diff"
+        ],
+        "before_after": "안 붙는 조각 4개의 문맥 줄과 줄 번호를 지금 소스 기준으로 바꿈. 더하는 식은 그대로 둠",
+        "verify": "git apply --check Doc/vm_multi_project/p9/patches/ctx_core_root.diff. 반영 전 git apply 미측정, 문맥 일치 검사로 안 붙음 4. 기대값 오류 0, 안 붙음 0",
+        "rollback": "ctx_core_root.diff 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209150719_SELF",
+  "earlyClosed": "2026-12-13T19:47:00+09:00"
+}

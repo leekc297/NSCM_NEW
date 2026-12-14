@@ -1,0 +1,28 @@
+{
+ "proposal": {
+  "id": "20261209021009_SELF",
+  "title": "G4 컴파일 환경 결정과 시험 전용 DB 접속 등록",
+  "evidence": "tools/DbConn/dbconn.json 접속은 asis(읽기 전용), tobe(사내 ZIOUI1) 둘뿐. ddl_compile.js 는 두 접속을 실행 금지로 막아 지금 어느 프로젝트도 컴파일 미측정",
+  "targets": [
+   "tools/DbConn/dbconn.json",
+   ".env.asis",
+   "<프로젝트>/vibe/gen/db/compile_env.json",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "결정 없음, 미측정 → 시험 전용 접속(예: gen_local)과 스키마를 등록하고 compile_env.json mode conn 기록",
+  "verify": "node tools/Harness/generative/ddl_compile.js <프로젝트> · 지금 값 '컴파일 미측정: 컴파일 환경 결정 없음' · 기대 '컴파일 오류 0 · 문장 N개 실행 N개' 또는 오류 건수",
+  "sig": "gn 컴파일 환경 결정과 시험 전용 db 접속 등록",
+  "check": "FU",
+  "selfKey": "FU|20261208230523_SELF"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "10:47:20 VMO: 반영 실패(준비 확인): 대상 파일 없음: <프로젝트>/vibe/gen/db/compile_env.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209021009_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

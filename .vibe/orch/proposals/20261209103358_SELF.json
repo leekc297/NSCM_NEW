@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:33:58+09:00",
   "ms": 1796780038591,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "nscm 에 남는 목록과 섞인 파일 나눔 목록",
   "title": "NSCM 에 남는 목록과 섞인 파일 나눔 목록",
   "evidence": "p5/pack_members.csv 열 '섞인 파일(Y/N)' 예: .claude/hooks/attach-context.ps1 Y(2~3줄). PROJECT 분류 399행(asset_class_summary.md:16). 프로젝트 전용 폴더 AsisLive, AsisLocal, Analysis, CloudPkg, CommonSync 와 harness.json, user_rules.json",
@@ -19,10 +19,118 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:07:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:09:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1207"
+    },
+    {
+      "at": "2026-12-09T12:09:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 12:13:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T12:13:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 12:14:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209121350_SELF"
+    },
+    {
+      "at": "2026-12-09T12:14:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(12:12:05): stay_list.csv, split_list.csv 없음(ls: No such file) → 겹침 대조 불가, split 0행 대 Y 747행. 반영 뒤(12:12:50): 이동 행 대 stay 겹침 0, move_list 전체 대 stay 겹침 0, Y 747행 = split 747행. 생성 출력 'stay 290 ... split 747 Counter({text: 651, rows: 96}) files 288' · 변경 5개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p9/refs_config.csv",
+      "log": ".vibe\\logs\\2026-12-09T12-09-39_20261209103358SELF_claude_orch.log",
+      "sec": 235,
+      "costUsd": 1.5157953999999998,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/p9_copy_resume.py",
+        "Doc/vm_multi_project/p9/refs_config.csv",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:38:59+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796785656399,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796785776827,
+  "aiEndMs": 1796786014423,
+  "verifyJudge": {
+    "at": "2026-12-09T12:13:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1207",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796786025586,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I -c 대조(2026-12-09 12:12:50): move_list 이동 행 vs stay_list 겹침 0, move_list 전체(제외 포함) vs stay_list 겹침 0, stay_list 중복 경로 0. pack_members 섞인 파일 Y 행 747 = split_list 행 747, 근거 줄 번호 목록 일치 True"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/stay_list.csv",
+      "Doc/vm_multi_project/p9/split_list.csv"
+    ],
+    "verify_result": "반영 전(12:12:05): stay_list.csv, split_list.csv 없음(ls: No such file) → 겹침 대조 불가, split 0행 대 Y 747행. 반영 뒤(12:12:50): 이동 행 대 stay 겹침 0, move_list 전체 대 stay 겹침 0, Y 747행 = split 747행. 생성 출력 'stay 290 ... split 747 Counter({text: 651, rows: 96}) files 288'",
+    "note": "생성 스크립트 %TEMP%/p9_stay_split.py(저장소 밖). stay_list 290행 = PROJECT 분류 134, 프로젝트 전용 폴더의 이동 목록 밖 파일 101, PROJECT+섞인 원문 41, PROJECT+전용 폴더 7, 섞인 원문 6, 값 파일 1. move_list 제외 13,787행은 move_list 에 사유가 있어 넣지 않음. split_list 방식은 inherit_format.md 2절과 7절(rows 키, text 자리표시, nscm_values.json:42) 기준. 대상 줄 미확인 94행(근거 줄에 줄 번호 없음). harness.json 은 move_list 이동이고 pack_members 에 없어 두 목록 어디에도 넣지 않음.",
+    "followups": [
+      {
+        "title": "harness.json, 프로젝트 전용 폴더 안 이동 행 재판정",
+        "evidence": "개선안 근거는 harness.json 과 AsisLive, AsisLocal, Analysis, CloudPkg, CommonSync 를 프로젝트 전용으로 적음. move_list.csv 는 harness.json 과 이 5개 폴더 안 322개 파일(AsisLive 36, AsisLocal 11, Analysis 266, CloudPkg 2, CommonSync 7)을 이동으로 올림",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv"
+        ],
+        "before_after": "이동 322개와 harness.json → 파일마다 남김, 이동, 나눔 판정과 사유 기재",
+        "verify": "move_list 이동 행 중 5개 폴더와 harness.json 건수, 지금 323(322 + harness.json). 기대: 재판정 사유가 적힌 행 수 = 323",
+        "rollback": "move_list.csv 를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103358_SELF",
+  "earlyClosed": "2026-12-09T12:13:45+09:00"
 }

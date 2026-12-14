@@ -65,6 +65,12 @@ const idle = async (ms = 15000) => { const t0 = Date.now(); while (Date.now() - 
   fs.writeFileSync = (f, ...a) => { if (/_R1_TWJ0001\.json(?:\.\d+\.t)?$/.test(String(f))) { const e = new Error('EPERM: operation not permitted, open'); e.code = 'EPERM'; throw e; } return realWrite(f, ...a); };
   let wj; try { wj = watch.raise('R1', { screen: 'TWJ0001', title: 'writeJson 실패 시험' }); } finally { fs.writeFileSync = realWrite; }
   chk('writeJson 실패 = 사건 파일 없음 + 오류 기록 1건', !!wj && !watch.get(wj.id) && errN() === e0 + 1, `기록=${errN() - e0}`);
+  // 8) 개선안 20261201033700_SELF: 대화 대기열을 둔 채 dispose = 대기열을 꺼내 새 claude 를 띄우지 않음
+  await idle(); try { fs.unlinkSync(path.join(vibeDir, 'got.txt')); } catch { }
+  agent.ask('닫기전'); await sleep(250); agent.ask('대기A'); agent.ask('대기B'); await sleep(50);
+  const qBefore = agent.queueList().length; const gBefore = got().length;
+  agent.dispose(); await sleep(2500);
+  chk('dispose 뒤 대기열 전송 없음(가짜 claude 호출 수 그대로)', qBefore === 2 && got().filter(x => /^대기/.test(x)).length === 0, `대기열=${qBefore} 전=${gBefore} 뒤=${got().join(',')}`);
   agent.dispose(); watch.dispose(); st.dispose(); await sleep(150); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

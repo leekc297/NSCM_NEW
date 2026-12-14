@@ -1,0 +1,29 @@
+{
+  "id": "20261209_151137_R12_ALL",
+  "at": "2026-12-09T15:11:37+09:00",
+  "ms": 1796796697868,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_run_end.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_run_end.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 61 · FAIL 3 · FAIL ④ 같은 runId 단계 시작 = R14 1건 · 근거 runId · by [] / FAIL R14 사건 = ④ 1건 [] / FAIL 사례 전부 서명 재판정: 재발 = ④ TST0004 R14 1건만 · runId 없는 체인 없는 창 중지(TST0011) 0건 {\"n\":0,\"rules\":{},\"per\":{}} / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_run_end.js",
+    "file": "t_run_end.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T15:20:21+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

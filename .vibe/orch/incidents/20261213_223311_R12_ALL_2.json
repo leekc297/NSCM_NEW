@@ -1,0 +1,100 @@
+{
+  "id": "20261213_223311_R12_ALL_2",
+  "at": "2026-12-13T22:33:11+09:00",
+  "ms": 1797168791498,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-13 21:35",
+  "screen": "",
+  "sig": "R12|S13|U51|1797165321609",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-13 21:35~2026-12-13 21:45 표본 3개 · 차이 최대 59.2%p · 2026-12-13 21:35 VMO 65.4% · taskMgr 27% / 2026-12-13 21:40 VMO 33.6% · taskMgr 49% / 2026-12-13 21:45 VMO 12.8% · taskMgr 72%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1797165321609",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T22:38:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T22:40:25+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213180801_SELF 에 붙임"
+    },
+    {
+      "at": "2026-12-13T22:40:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/orch-state.js:205~210 cpuCheck 가 typeperf 실행 전에 읽은 ctr.now 를 vmoCpu 로, 그 뒤 typeperf 가 잰 1초 값을 taskMgr 로 적어 2~3초 다른 시각의 값을 한 행에 기록함. orch-usercheck.js:1863~1879 cpuMetricMismatch 가 시각 차이를 거르지 않고 비교해 U51 실패로 올림. 사건 표본 3개는 2~3초 뒤 수집 값과 비교하면 차이가 15%p 미만임. · 같은 개선안이 이미 있음 20261213180801_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T22-38-35_claude_orch.log",
+      "sec": 104,
+      "turns": 16,
+      "costUsd": 0.8383320000000001,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213180801_SELF",
+    "at": "2026-12-13T22:40:25+09:00"
+  },
+  "progressAt": "2026-12-13T22:40:25+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-state.js:205~210 cpuCheck 가 typeperf 실행 전에 읽은 ctr.now 를 vmoCpu 로, 그 뒤 typeperf 가 잰 1초 값을 taskMgr 로 적어 2~3초 다른 시각의 값을 한 행에 기록함. orch-usercheck.js:1863~1879 cpuMetricMismatch 가 시각 차이를 거르지 않고 비교해 U51 실패로 올림. 사건 표본 3개는 2~3초 뒤 수집 값과 비교하면 차이가 15%p 미만임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "cpu_check.jsonl 사건 표본 3개와 282행을 cpu/samples.jsonl, samples.1.jsonl 의 초 단위 값과 대조",
+        "result": "15%p 이상 57행 → 기록 시각 +3초 값 기준 10행, 3회 이상 연속 구간 2곳 → 0곳"
+      },
+      {
+        "grade": "A",
+        "what": "같은 원인 개선안과 U51 사건 이력 조회",
+        "result": "20261213180801_SELF 가 같은 두 함수를 고치는 대기 안임. U51 사건 15건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-13 22:39 node -e 로 기록 대조 실행(읽기만 함). 코드 변경이 없어 자체 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L3",
+    "levelWhy": "같은 감지기 U51 사건 15건(2026-12-09~12-13). 이번 사건은 초 단위 대조로 오판을 확인했고 같은 원인의 앞선 안이 4건 이상 있어 '같은 규칙의 오판 2건 이상' 조건에 해당함. 원인을 고치는 안이 아직 반영되지 않아 L4 조건에는 해당하지 않음",
+    "proposal": {
+      "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정(20261213180801_SELF 와 같음)",
+      "dupOf": "20261213180801_SELF",
+      "level": "L3",
+      "levelWhy": "U51 사건 15건, 같은 원인의 앞선 안 4건 이상. 공통 원인 = cpuCheck 가 측정 시각이 다른 두 값을 한 행에 기록함",
+      "impact": "fix",
+      "evidence": "orch-state.js:205~210, orch-usercheck.js:1863~1879. 2026-12-13 22:39 대조: 21:35:21 기록 65.4/작업관리자 27 → +2.5초 수집 값 27.8, 21:40:34 33.6/49 → +1.8초 42.3, +2.8초 58.6, 21:45:34 12.8/72 → +3.0초 74.2. 282행 중 15%p 이상 57행 → +3초 값 기준 10행, 3회 이상 연속 구간 2곳 → 0곳",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261213180801_SELF 의 (3), (4)와 같음. 전 = typeperf 실행 전 ctr.now 를 vmoCpu 로 기록하고 24시간 안 행을 전부 비교. 후 = typeperf 종료 2초 뒤 samples.jsonl 에서 typeperf 시각과 1초 이하로 가장 가까운 행의 ctr 를 vmoCpu 로 기록(winAt, pair 칸 추가)하고 짝이 맞는 행만 비교",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js, t_cpu_sampler.js, t_batch_start_fast.js 통과(반영 전 미측정). 이번 사건 표본 3행(2026-12-13 21:35~21:45, pair 칸 없음)을 넣은 cpuMetricMismatch 결과: 지금 실패 1건(key S13|U51|1797165321609) → 반영 뒤 기대 0건",
+      "rollback": "20261213180801_SELF 의 되돌리기를 따름. 대상 파일을 반영 직전 백업으로 복원",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U51"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-state.js:cpuCheck",
+          "tools/VibeManager/orch-usercheck.js:cpuMetricMismatch"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261213180801_SELF"
+}

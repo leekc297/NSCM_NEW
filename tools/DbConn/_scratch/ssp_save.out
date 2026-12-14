@@ -1,0 +1,95 @@
+===== sqd 20261110 20261210
+4.9s
+ERR [] len 227266
+SSP_USAGE_U0.csv utf8 lines 3 data 1 other ['TAG,DB_NAME,D_FROM,D_TO,SAVED_AT', '']
+    ['"U0","ZIOUI1","20261110","20261210","2026-12-14 10:20:02"']
+SSP_USAGE_U1.csv utf8 lines 22 data 20 other ['TAG,PERIOD,SCREEN_ID,SCREEN_NAME,USER_CNT,OPEN_CNT,SEARCH_CN', '']
+SSP_USAGE_U2.csv utf8 lines 215 data 213 other ['TAG,SCREEN_ID,SCREEN_NAME,USER_ID,USER_NM,DEPT_ID,OPEN_CNT,S', '']
+SSP_USAGE_U3.csv utf8 lines 69 data 67 other ['TAG,PERIOD,USER_ID,USER_NM,DEPT_ID,SCREEN_CNT,OPEN_CNT,SEARC', '']
+    ['"U3","20261110 ~ 20261210","minyonglee1","이민용","LESIC","20","5317","38645","760","35","9326","54083","25","2026-11-10 08:59:19","2026-12-10 17:46:54"']
+SSP_USAGE_U4.csv utf8 lines 215 data 213 other ['TAG,USER_ID,USER_NM,DEPT_ID,SCREEN_ID,SCREEN_NAME,OPEN_CNT,S', '']
+SSP_USAGE_U5.csv utf8 lines 1273 data 1271 other ['TAG,USE_DATE,USE_HOUR,SCREEN_ID,USER_ID,OPEN_CNT,SEARCH_CNT,', '']
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ 
+===== sqd TODAY TODAY
+2.6s
+ERR [] len 3781
+SSP_USAGE_U0.csv utf8 lines 3 data 1 other ['TAG,DB_NAME,D_FROM,D_TO,SAVED_AT', '']
+    ['"U0","ZIOUI1","20261214","20261214","2026-12-14 10:20:05"']
+SSP_USAGE_U1.csv utf8 lines 22 data 20 other ['TAG,PERIOD,SCREEN_ID,SCREEN_NAME,USER_CNT,OPEN_CNT,SEARCH_CN', '']
+SSP_USAGE_U2.csv utf8 lines 1 data 0 other ['TAG,SCREEN_ID,SCREEN_NAME,USER_ID,USER_NM,DEPT_ID,OPEN_CNT,S']
+SSP_USAGE_U3.csv utf8 lines 1 data 0 other ['TAG,PERIOD,USER_ID,USER_NM,DEPT_ID,SCREEN_CNT,OPEN_CNT,SEARC']
+    []
+SSP_USAGE_U4.csv utf8 lines 1 data 0 other ['TAG,USER_ID,USER_NM,DEPT_ID,SCREEN_ID,SCREEN_NAME,OPEN_CNT,S']
+SSP_USAGE_U5.csv utf8 lines 1 data 0 other ['TAG,USE_DATE,USE_HOUR,SCREEN_ID,USER_ID,OPEN_CNT,SEARCH_CNT,']
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ 
+===== sqd-accept  
+1.2s
+ERR [] len 273
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+ force_print
+

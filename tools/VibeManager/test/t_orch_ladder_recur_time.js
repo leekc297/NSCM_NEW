@@ -134,6 +134,53 @@ const k10 = setupKind('k10', [U13_DET, U21_DET, U21_FIXK]);
 const k10l3 = keysOf(k10.cands).filter(k => /^L3\|usercheck\|/.test(k));
 chk('⑩(검증 ⑦) fix 개선안 효력(1795166000000) 뒤 항목 → L3 후보 1건(U21)', k10.L.proposalKind(U21_FIXK) === 'fix' && k10l3.length === 1 && k10l3[0] === 'L3|usercheck|U21', k10l3.join(','));
 chk('⑩(검증 ⑦) kind 저장값 우선(kind fix 이면 targets 무시)', k10.L.proposalKind(Object.assign({}, U21_DET, { kind: 'fix' })) === 'fix');
+// ⑪ 개선안 20261209165117_SELF(L4 원장 20261204025953_VISION 단계 1): 감지 조건 묶음(usercheck)은 효력 뒤 S13 fail 수로 L4 판정, 서명(R12 단독)은 why 에 표시만
+//   표본 = 20261202091416_SELF recurSig rules ["R12"], events type incident · 효력 뒤 R12 사건 1건 · S13|U8 fail 효력 전 1건(12-03 14:54)
+function setupSig(tag, afterN, orch) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), `ladrt-${tag}-`)); const vibeDir = path.join(root, '.vibe'); const now = Date.now(); const EFF = now - 24 * 3600000;
+  const W = (rel, v) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v)); return f; };
+  W('tools/Harness/harness.json', { orch: orch || {} }); W('tools/VibeManager/user_checks.json', { items: [] });
+  const FIX0 = { id: 'T_U8_FIX0', status: 'applied', sig: 'sn|fix|u8', title: '첫 보완', selfKey: 'S13|U8', check: 'S13', needsReload: false, appliedMs: EFF - 10 * 86400000, history: [], targets: ['tools/VibeManager/workbench.js'] };
+  const ST = { id: 'T_U8_STRUCT', status: 'applied', level: 'L3', title: '구조 보완', needsReload: false, appliedMs: EFF, history: [], targets: ['tools/VibeManager/orch-viewlist.js'], recurSig: { rules: ['R12'], funcs: [], events: [{ type: 'incident', noRunId: false, running: false }] } };
+  W('.vibe/orch/ladder.json', { bundles: { 'L3|usercheck|U8': { key: 'L3|usercheck|U8', level: 'L3', kind: 'usercheck', status: 'open', evidence: [], runs: [{ ms: EFF - 3600000, level: 'L3', proposal: 'T_U8_STRUCT' }] } }, day: '', dayRuns: 0 });
+  W('.vibe/orch/incidents/T_R12_after.json', { id: 'T_R12_after', rule: 'R12', ms: EFF + 3600000, title: 'S5 실행 오류: orch-batch.writeOpen 오류 3회' });
+  const items = [{ level: 'fail', what: 'U8 VMO prop 화면 표시 누락', detail: 'd', key: 'S13|U8|prop', uid: 'U8', ms: EFF - 4 * 3600000 }];
+  for (let i = 0; i < afterN; i++) items.push({ level: 'fail', what: 'U8 VMO prop 화면 표시 누락', detail: `효력 뒤 ${i + 1}`, key: `S13|U8|a${i}`, uid: 'U8', ms: EFF + (i + 2) * 3600000 });
+  W('.vibe/orch/selfcheck/result.json', { at: '', ms: now, checks: { S13: { items, ms: now } } });
+  delete require.cache[require.resolve(path.join(dir, 'orch-ladder'))]; const L = require(path.join(dir, 'orch-ladder'));
+  L.init({ paths: () => ({ root, vibeDir }), improve: { list: () => [FIX0, ST] }, ledger: { ready: () => true, init() { }, stats: () => null }, history: { stats: () => null } });
+  return { root, cands: L.scan() };
+}
+const g0 = setupSig('g0', 0); const g0k = keysOf(g0.cands); const g0b = g0.cands.find(b => b.key === 'L3|usercheck|U8');
+// 개선안 20261210013334_SELF: R12 단독, type incident = 넓은 조건이라 서명 재발을 세지 않음(종전 1건 → 0건). 개선안 20261210015831_SELF: why 표시 = 재발 미측정(넓은 조건)
+chk('⑪-1 효력 뒤 S13|U8 fail 0건, 서명 R12 단독(넓은 조건, 미측정) = L4|struct|usercheck|U8 미생성, L3 유지', !g0k.includes('L4|struct|usercheck|U8') && !!g0b && /효력 뒤 근거 0건 < 1/.test(g0b.why) && /재발 미측정\(넓은 조건 R12, incident\)\(표시만\)/.test(g0b.why) && !/서명 재발/.test(g0b.why), `${g0k.join(',')} · ${g0b && g0b.why}`);
+const g2 = setupSig('g2', 2); const g2b = g2.cands.find(b => b.key === 'L4|struct|usercheck|U8');
+chk('⑪-2 효력 뒤 S13|U8 fail 2건 = L4|struct|usercheck|U8 생성, 서명은 why 에 표시만', !!g2b && g2b.level === 'L4' && /효력 뒤 근거 1건 ≥ 1/.test(g2b.why) && /\(표시만\)/.test(g2b.why) && g2b.evidence.every(e => e.src !== 'recur'), g2b ? g2b.why : keysOf(g2.cands).join(','));
+const g3 = setupSig('g3', 0, { l4ByFileEdits: true });
+chk('⑪-3 l4ByFileEdits true(종전 동작) = 서명 안 봄, L4 미생성', !keysOf(g3.cands).includes('L4|struct|usercheck|U8') && !/서명/.test((g3.cands.find(b => b.key === 'L3|usercheck|U8') || {}).why || ''), keysOf(g3.cands).join(','));
+// ⑫ 개선안 20261210015831_SELF: 반복 수정 묶음(edits)은 효력 뒤 건수가 효력 전 같은 길이 구간 건수보다 많을 때만 L4
+function setupBase(tag, sig, before, after, evs) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), `ladrt-${tag}-`)); const vibeDir = path.join(root, '.vibe'); const now = Date.now(); const EFF = now - 24 * 3600000;
+  const W = (rel, v) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v)); };
+  W('tools/Harness/harness.json', { orch: {} }); W('tools/VibeManager/user_checks.json', { items: [] });
+  const ST = { id: 'T_STRUCT', status: 'applied', level: 'L3', title: '구조 보완', needsReload: false, appliedMs: EFF, history: [], targets: ['tools/VibeManager/workbench.js'], recurSig: sig };
+  W('.vibe/orch/ladder.json', { bundles: { 'L3|edits|workbench.js': { key: 'L3|edits|workbench.js', level: 'L3', kind: 'edits', status: 'open', evidence: [], runs: [{ ms: EFF - 3600000, level: 'L3', proposal: 'T_STRUCT' }] } }, day: '', dayRuns: 0 });
+  const rule = (sig.rules || [])[0]; const inc = (n, t0, k) => { for (let i = 0; i < n; i++) W(`.vibe/orch/incidents/T_${k}${i}.json`, { id: `T_${k}${i}`, rule, ms: t0 + i * 60000 }); };
+  if (rule) { inc(before, EFF - 5 * 3600000, 'before'); inc(after, EFF + 5 * 3600000, 'after'); }
+  if (evs) W('.vibe/orch/events.jsonl', evs(EFF).map(e => JSON.stringify(e)).join('\n') + '\n');
+  W('.vibe/orch/selfcheck/result.json', { at: '', ms: now, checks: { S9: { items: [{ key: 'S9|file|workbench.js', what: 'workbench.js 7일 안 변경 기록 9건' }] } } });
+  delete require.cache[require.resolve(path.join(dir, 'orch-ladder'))]; const L = require(path.join(dir, 'orch-ladder'));
+  L.init({ paths: () => ({ root, vibeDir }), improve: { list: () => [ST] }, ledger: { ready: () => true, init() { }, stats: () => null }, history: { stats: () => null } });
+  const cands = L.scan(); try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ }
+  return { l3: cands.find(b => b.key === 'L3|edits|workbench.js'), l4: cands.find(b => b.key === 'L4|struct|edits|workbench.js') };
+}
+const wy = x => ((x.l4 || x.l3) || {}).why || ''; const R14 = { rules: ['R14'], funcs: [], events: [] };
+const h1 = setupBase('h1', R14, 3, 2); chk('⑫-1 효력 전 3건, 효력 뒤 2건 = L4 미생성, why 에 두 건수', !h1.l4 && !!h1.l3 && /효력 뒤 2건 ≤ 효력 전 3건/.test(wy(h1)), wy(h1));
+const h2 = setupBase('h2', R14, 2, 2); chk('⑫-2 효력 전 2건, 효력 뒤 2건(같음) = L4 미생성', !h2.l4 && !!h2.l3 && /효력 뒤 2건 ≤ 효력 전 2건/.test(wy(h2)), wy(h2));
+const h3 = setupBase('h3', R14, 1, 2); chk('⑫-3 효력 전 1건, 효력 뒤 2건 = L4 생성, why 에 두 건수', !!h3.l4 && !h3.l3 && /서명 재발 2건\(R14 2\) · 효력 전 같은 길이 구간 1건/.test(wy(h3)), wy(h3));
+const h4 = setupBase('h4', { rules: ['R12'], funcs: [], events: [] }, 0, 2); chk('⑫-4 넓은 조건 R12 단독 = 재발 미측정, L4 미생성', !h4.l4 && !!h4.l3 && /재발 미측정\(넓은 조건 R12\), L4 올림 보류/.test(wy(h4)), wy(h4));
+const h5 = setupBase('h5', { rules: [], funcs: [], events: [{ type: 'chain.error' }] }, 0, 0, E => [{ type: 'chain.error', ms: E + 3600000 }]); chk('⑫-5 이벤트 기록이 기준 구간보다 늦게 시작 = 기준선 미확인 표시', !!h5.l4 && /기준선 미확인/.test(wy(h5)), wy(h5));
+for (const t of [g0, g2, g3]) { try { fs.rmSync(t.root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ } }
 for (const t of [k9, k10]) { try { fs.rmSync(t.root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ } }
 for (const t of [f6, f7, f8, f9]) { try { fs.rmSync(t.root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ } }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

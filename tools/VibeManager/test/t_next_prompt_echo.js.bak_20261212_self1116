@@ -1,0 +1,20 @@
+// 2026-12-10 사용자 지시 '방금 입력했던 프롬프트가 추천 프롬프트로 보임, 보완': next-prompt.js 가 보낸 글과 같거나 비슷한 추천을 버리는지 본다. Claude 호출 없음(vma-title.ai 가짜)
+const path = require('path'); const fs = require('fs');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : (x || '')); if (!c) ok = false; };
+const vt = require.resolve(path.join(dir, 'vma-title')); let reply = '';
+require.cache[vt] = { id: vt, filename: vt, loaded: true, exports: { ai: (p, body, o) => Promise.resolve(o.clean(reply)) } };
+const np = require(path.join(dir, 'next-prompt'));
+(async () => {
+  const ask = 'PULSE 모드에서 부하 내역을 좌측 가운데 보이던 것을 예전과 같이 상단 바로 올려서 표기 하도록 할게요. 전체를 펼쳐서 한꺼번에 보이도록 해주세요.';
+  chk('같은 뜻 다시 쓴 글 = 비슷함 0.6 이상', np.similar('PULSE 모드 부하 내역을 상단 바로 올려서 전체를 펼쳐 한꺼번에 보이도록 해 주세요', ask) >= np.ECHO_MIN);
+  chk('다른 일 = 0.6 미만', np.similar('VMO 확인 필요 단추가 오른쪽 끝에 보이는지 점검해 주세요', ask) < np.ECHO_MIN);
+  chk('VM 머리말 빼고 비교', np.similar('[화면 ID 없음 · VMA] 대상 = VM — 참고 후: Role 순서를 PM 먼저 바꿔 주세요', 'Role 순서를 PM 먼저 바꿔 주세요') === 1);
+  const o = { force: true };
+  reply = '부하 내역을 상단 바로 올려서 표기 하도록 해주세요'; chk('요청 글 되풀이 추천 = 버림(null)', (await np.make({}, ask, '결론', o)) === null);
+  reply = 'Role 순서를 PM 을 제일먼저 나오도록 수정해주세요'; chk('최근 보낸 다른 글 되풀이 = 버림', (await np.make({}, ask, '결론', Object.assign({ recent: ['ROLE 의 순서를 PM 을 제일먼저 나오도록 수정해주세요.'] }, o))) === null);
+  reply = 'VMO PULSE 모드 상단 부하 띠에서 TCP 값이 갱신되는지 점검해 주세요'; chk('새 지시 = 그대로', (await np.make({}, ask, '결론', o)) === reply);
+  const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+  chk('웹뷰가 최근 보낸 글(Console, 입력 이력)을 넘기고 확장이 make 에 recent 로 줌', /recent:us\.slice\(-5\)/.test(wb) && /PH\.list\.slice\(-5\)/.test(wb) && /recent: Array\.isArray\(m\.recent\)/.test(wb));
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+})();

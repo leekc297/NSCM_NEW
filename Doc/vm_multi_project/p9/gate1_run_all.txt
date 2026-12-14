@@ -1,0 +1,42 @@
+# P9 리허설 게이트 1 VM 시험 run_all.js 결과 기록 (개선안 20261209131953_SELF, 2026-12-09)
+# 명령 python -u Doc/vm_multi_project/p9/tools/p9_gates.py --gates 1 --force, 사본 1회, 저장소 1회
+# 사본 = --project %TEMP%\p9_rehearsal\NSCM --core %TEMP%\p9_rehearsal\VibeCore --out %TEMP%\p9_g1_1953_copy
+# 저장소 = --project C:\Projects\NSCM --core C:\Projects\NSCM --out %TEMP%\p9_g1_1953_repo
+# 실행 전 CheckList, 검증 실행 확인 = 두 실행 실행 중 0건
+
+[실행]
+실행 사본 통과/전체 238/270, PASS 6197, FAIL 52, 측정 2026-12-09 13:38:38 ~ 13:41:04, 종료 코드 1, 원문 %TEMP%\p9_g1_1953_copy\gate1_run_all.txt, 결과 %TEMP%\vm_run_all_result_cc5e41ba72ba.json
+실행 저장소 통과/전체 266/270, PASS 6931, FAIL 4, 측정 2026-12-09 13:41:09 ~ 13:42:35, 종료 코드 1, 원문 %TEMP%\p9_g1_1953_repo\gate1_run_all.txt
+대조 기준 p12 GATE_PASS 265/269, 두 실행 compare.json match=False
+
+[공통 실패 4건] 반영 전부터 저장소에서 실패하던 파일
+t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js
+사본의 t_ai_gate.js 는 quick.json 없음(ENOENT)으로도 멈췄으나 저장소에서도 실패하므로 공통으로 셈
+
+[사본에만 있는 실패 28건]
+원인 vibe-ctx.js projectRoot 자기 참조 0건
+원인 quick.json 없음 12건 t_chain_args.js, t_chain_loop.js, t_chain_runner.js, t_job_verdict.js, t_lk_job.js, t_perf_job.js, t_quick_tpl.js, t_uidesign_job.js, t_vm_settings_env.js, t_vq_route.js, t_wb_free.js, t_quick_common.js
+원인 user_rules.json 없음 1건 t_orch_userrule.js
+원인 미분류 15건 t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js, t_packs.js, t_project_create.js, t_wizard_model.js, t_wizard_panel.js, t_task_pick_edge.js, t_unv_gate.js, t_ops_struct.js, t_vm_intro.js, t_vibe_ctx.js, t_claim_proposal.js, t_orch_selfcheck.js, t_vm_settings.js
+원인별 건수 합 0 + 12 + 1 + 15 = 28 = 사본에만 있는 실패 건수
+
+[분류 근거]
+vibe-ctx.js 자기 참조 0건: 사본 VibeCore\tools\VibeManager\vibe-ctx.js 409줄이 const REPO = path.resolve(__dirname, '..', '..') 임. 파일 수정 시각 13:38:33(동시 반영 중인 게이트 3 안이 패치를 뺌). 13:12 실측 134건은 패치가 있던 때 값임
+quick.json 없음: 사본 VibeCore\tools\VibeManager\quick.json 없음(사본 NSCM 쪽에는 있음). 11건은 ENOENT open ...\VibeCore\tools\VibeManager\quick.json. t_quick_common.js 는 15줄 promptPanel.loadQuick(dir) 이 VibeCore 폴더에서 빈 목록을 받아 22줄 'quick.json 에 ⬆️ VM Source Backup 있음' 실패
+user_rules.json 없음: t_orch_userrule.js 9줄 ENOENT open ...\VibeCore\tools\VibeManager\user_rules.json. 사본 NSCM 쪽에는 있음
+미분류 15건의 실패 문구(원인 확인 안 함)
+  tools\packs 없음 7건: t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js '도메인 팩 없음: MES (...VibeCore\tools\packs\domain\mes\modules.csv)', t_packs.js 'Cannot find module ...VibeCore\tools\packs\selftest_all.js', t_project_create.js 'ENOENT ...VibeCore\tools\packs\contract_v1.json', t_wizard_model.js 'csharp-winforms 팩 있음 exists false', t_wizard_panel.js 'FE POPUP 목록 = tools/packs/tobe-fe 폴더'. VibeCore\tools\packs 폴더 없음, 사본 NSCM\tools\packs 있음
+  t_task_pick_edge.js 'Cannot find module ...VibeCore\tools\E2E\node_modules\playwright'
+  t_unv_gate.js tools\Harness\vibe_ctx.py 44줄 'partially initialized module vibe_ctx has no attribute project_root (most likely due to a circular import)'
+  t_ops_struct.js, t_vm_intro.js 'RuntimeError: vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님'
+  t_vibe_ctx.js 'C1 준비: ...VibeCore\vibe\project.json layout=null' 외 FAIL 13
+  t_claim_proposal.js 'claim = pending, apply-failed 만 맡음' 외 FAIL 5
+  t_orch_selfcheck.js 'TypeError: Cannot read properties of undefined (reading 'id')' t_orch_selfcheck.js:161
+  t_vm_settings.js 'extension cfg() = vm-settings + 처음 한 번 migrate'
+
+[게이트 1 판정]
+불합격. 사본에만 있는 실패 28건 남음
+남은 원인 quick.json 없음 12건, user_rules.json 없음 1건은 별도 개선안 대상(사본 VibeCore 이동 목록 보완)
+미분류 15건은 원인 확인 전이라 별도 진단 대상
+
+# 되돌리기: 이 파일 삭제

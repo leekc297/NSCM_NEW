@@ -23,6 +23,10 @@ const html = require(path.join(dir, 'orchestra.js')).html({ root, vibeDir: path.
 chk('③ 웹뷰: vsHist, vsHistBind, paintVision 연결, orch:visionOpen', /function vsHist\(h\)/.test(html) && /function vsHistBind\(\)/.test(html) && html.includes('vsHist(vsMeta&&vsMeta.history)') && /id="rConsHist"/.test(html) && html.includes('hh.hidden=!hs; vsHistBind();') && /id="rCons"/.test(html) && !/\+csBlock\(m\.consult\)/.test(html) && /type:'orch:visionOpen'/.test(html));
 // 2026-12-08 사용자 지시 'Role 컨설팅 항목 중 효과 없는 것 삭제': 지난 큰 그림 점검 목록과 그 개선안 이동 단추(data-vsids) 뺌. 개선안 목록 'id:' 거르기는 그대로
 chk('③ 지난 큰 그림 점검 목록 없음, 개념 재정립 문서 남음', !/function vsHist\(h\)\{[^\n]*h\.results/.test(html) && !/data-vsids/.test(html) && html.includes("'개념 재정립 문서 '") && /\/\^id:\/\.test\(ql\)/.test(html));
+// 2026-12-13 R474: 'id:' 여러 값은 쉼표, 공백, 줄바꿈으로 나눔(웹뷰로 나간 코드를 꺼내 실행)
+{ const m = html.match(/const qIds=(.*?:null);/); const f = m ? new Function('ql', 'return ' + m[1]) : () => null;
+  const r = ['id:a,b', 'id:a b', 'id:a\nb', 'id: a ,\t b,', 'id:a', 'id:', 'a b'].map(q => JSON.stringify(f(q)));
+  chk("③ 'id:' 여러 값 구분자 = 쉼표, 공백, 줄바꿈", r.join() === '["a","b"],["a","b"],["a","b"],["a","b"],["a"],[],null', r.join(' ')); }
 // 2026-11-27 09:50 창 다시 로드 뒤 wb.postVision 'p is not defined': postVision 은 그 자리에서 정의된 경로(wb.api.paths())로 visionHistory 를 부름
 { const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const line = (wsrc.split(/\r?\n/).find(l => /wb\.postVision = \(\) =>/.test(l)) || '');
   chk('④ postVision 이 visionHistory(wb.api.paths()) 를 부름(정의 안 된 p 아님)', line.includes('visionHistory(wb.api.paths())') && !/visionHistory\(p\)/.test(line), line.slice(0, 160)); }

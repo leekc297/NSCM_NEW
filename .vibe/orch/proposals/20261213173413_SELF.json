@@ -1,0 +1,30 @@
+{
+  "id": "20261213173413_SELF",
+  "at": "2026-12-13T17:34:13+09:00",
+  "ms": 1797150853414,
+  "source": "self",
+  "status": "pending",
+  "sig": "flow.js 지점 n 확정이 gnb_tobe.js 에 by 를 넘김",
+  "title": "flow.js 지점 3 확정이 g3b_tobe.js 에 --by 를 넘김",
+  "evidence": "tools/Harness/generative/flow.js:119 가 ['--commit', plan] 만 넘김. 118줄 주석 'g3b_tobe.js CLI 는 --by 를 받지 않음'은 20261209025054_SELF 반영 뒤 맞지 않음",
+  "targets": [
+    "tools/Harness/generative/flow.js"
+  ],
+  "before_after": "flow.js:119 ['--commit', plan] → ['--commit', plan].concat(o.by ? ['--by', o.by] : []), 118줄 주석을 확정한 사람을 tobe_stack.json by 에도 남긴다는 내용으로 수정. flow.js --approve 3 --by 김확정 → tobe_stack.json by '사람 확정' → '김확정'",
+  "verify": "지점 3 승인 대기 상태의 임시 프로젝트에서 node flow.js <루트> --approve 3 --by 김확정 뒤 vibe/tobe_stack.json by 값. 반영 전 미측정. 기대 = '김확정'. node tools/Harness/generative/flow.js --selftest 종료 코드 0",
+  "rollback": "flow.js 118, 119줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209025054_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

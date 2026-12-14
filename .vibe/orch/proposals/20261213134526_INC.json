@@ -1,0 +1,42 @@
+{
+  "id": "20261213134526_INC",
+  "at": "2026-12-13T13:45:26+09:00",
+  "ms": 1797137126359,
+  "source": "incident",
+  "status": "pending",
+  "sig": "원인 수정이 효력을 낸 rn 사건은 중복안이나 나중에 붙은 담당 안이 대기 중이어도 닫음 waitprop 판정 기준",
+  "title": "원인 수정이 효력을 낸 R12 사건은 중복안이나 나중에 붙은 담당 안이 대기 중이어도 닫음(waitProp 판정 기준)",
+  "evidence": "orch-selfcheck.js:881-885 waitProp 은 inc.proposal 과 inc.handler.ref 중 하나라도 pending, applying 이면 대기로 봄. 자기 안이 반영됐는지, 같은 서명을 고친 안이 효력을 냈는지 보지 않음. orch-improve.js linkIncidents 는 근거 글에 지적 번호가 있으면 주제가 다른 안도 handler 에 덮어씀. 사건 20261210_113606_R12_ALL 은 서명이 recurSig.rules 에 든 20261210125021_VISION 이 12-12 10:58:32 효력을 냈는데 20261210203938_INC(pending, park)와 20261212212940_VISION(pending) 때문에 열려 있고 12-13 13:41 Claude 가 다시 불림",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: waitProp = inc.proposal, handler.ref 중 pending 또는 applying 인 첫 안. 후: last = max(inc.lastMs, inc.ms) 로 두고 순서대로 판정. (1) status applied, effectiveMs > inc.ms, recurSig.rules 에 inc.sig 가 글자 그대로 든 안이 있고 max(last, effectiveMs) 뒤 24시간이 지났으면 '' (대기 아님). (2) inc.proposal 은 superseded 면 supersededBy 를 끝까지 따라가고(순환 막음), 그 안이 pending, applying 이면 그 id. (3) 그 안이 applied 이고 effectiveMs > last 면 handler.ref 와 상관없이 ''. (4) 그 밖에는 종전대로 handler.ref 가 pending, applying 이면 그 id. 개선안 폴더는 syncIncidents 한 번에 1번만 읽어 같이 씀. 항목이 다시 나오면 종전대로 새 사건이 올라감",
+  "verify": "1) node tools/VibeManager/test/t_orch_selfcheck.js 에 시험 추가: ① 자기 안 pending(park) + 같은 서명을 고친 안 효력 + 마지막 발생 뒤 24시간 지남 = 닫힘 ② ①에서 23시간 = 닫지 않음 ③ 자기 안 applied, 효력이 마지막 발생보다 뒤 + 담당 안 pending = 닫힘 ④ 자기 안 효력 뒤 같은 항목이 다시 남 + 담당 안 pending = 닫지 않음 ⑤ 자기 안 applied, effectiveMs 없음 + 담당 안 pending = 닫지 않음 ⑥ 자기 안 pending, 고친 안 없음 = 종전대로 닫지 않음. 기존 (바), (사) 시험 PASS 유지. 시험 실행 값은 반영 전 미측정. 2) 읽기 전용 모의(2026-12-13): 지금 식 대기 45건, 제안 식 43건",
+  "rollback": "orch-selfcheck.js waitProp 과 시험 파일을 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인 사례 2건: 20261210_113606_R12_ALL(중복안 보류), 20261210_202327_R12_ALL(자기 안 20261210202522_INC 는 12-12 20:17:51 효력, 담당 칸은 다른 안 20261213071018_SELF). 2026-12-13 개선안 대기로 열린 사건 45건 중 2건",
+  "incident": "20261210_113606_R12_ALL",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "이미 고친 문제의 사건이 다른 개선안을 기다리느라 계속 열려 있고 AI 가 같은 진단을 다시 하던 일이 줄어듭니다.",
+    "risk": "덜 고쳐진 문제의 사건이 먼저 닫히면, 같은 문제가 다시 날 때 새 사건으로 올라옵니다.",
+    "undo": "백업한 파일로 되돌리면 지금처럼 이어진 개선안이 끝날 때까지 사건이 열려 있습니다."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "waitProp"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

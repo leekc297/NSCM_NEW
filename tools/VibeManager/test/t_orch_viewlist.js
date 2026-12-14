@@ -154,12 +154,20 @@ const mkIncs = n => Array.from({ length: n }, (_, i) => { const ms = now - 12 * 
   chk('postProposals = pick(prop, listAll) + viewMs lastMsOf', /pick\('prop', orchImprove\.listAll\(\), 100\)/.test(lp) && /viewMs: vl\.lastMsOf\('prop', x\)/.test(lp));
   chk('postIncidents = pick(inc, listAll) + viewMs lastMsOf', /pick\('inc', orchWatch\.listAll\(\), 150\)/.test(li) && /viewMs: require\('\.\/orch-viewlist'\)\.lastMsOf\('inc', x\)/.test(li));
   chk('postProposals autoSkip 읽기 = map 밖 1곳', cnt(lp, 'scq.status().autoSkip') === 1 && lp.indexOf('scq.status().autoSkip') < lp.indexOf('.map(x =>'));
+  { // 2026-12-14 VM 창 멈춤: 저장 245건이 잇달아 와도 개선안 목록은 1번만 다시 그림, 창을 닫으면 예약도 지움
+    const src = wb.split(/\r?\n/).find(l => /const unP = \(\) =>/.test(l)) || ''; let fn = null, off = 0, posts = 0; const q = []; const st = (g, ms) => { q.push({ g, ms, on: true }); return q.length; }; const ct = i => { if (i) q[i - 1].on = false; };
+    const unP = new Function('orchImprove', 'wb', 'setTimeout', 'clearTimeout', `${src}\nreturn unP;`)({ on: g => { fn = g; return () => { off++; }; } }, { postProposals: () => { posts++; } }, st, ct);
+    for (let i = 0; i < 245; i++) fn(); const now = posts; const n1 = q.length; q.filter(z => z.on).forEach(z => { z.on = false; z.g(); });
+    chk('저장 245건 = 목록 갱신 1번(1초 뒤)', now === 0 && n1 === 1 && q[0].ms === 1000 && posts === 1, [now, n1, posts]);
+    fn(); const n2 = q.length; unP(); chk('다음 저장은 다시 예약, 창을 닫으면 예약과 구독 해제', n2 === 2 && !q[1].on && off === 1, [n2, off]); }
   const fMore = line(/^\s*function moreLine\(/); let more = null; try { more = new Function('KO', `${fMore}\nreturn moreLine;`)(true); } catch (e) { chk('moreLine 실행', false, e.message); }
   chk('orchestra.js 200건 넘으면 그 밖 N건 1줄', !!more && more(250, 200).indexOf('그 밖 50건, 검색으로 보임') >= 0 && more(200, 200) === '' && cnt(or, 'h+=moreLine(rows.length,200)') === 2);
   chk('noteUi 원본 시각 = orch-viewlist lastMsOf', /viewlist\.lastMsOf\('prop', p\)/.test(us) && /viewlist\.lastMsOf\('inc', i\)/.test(us) && /w\.listAll \? w\.listAll\(\)/.test(us));
 }
 // 경계: 빈 값, 숫자 at, n 0
 chk('lastMsOf 빈 값 = 0', vl.lastMsOf('prop', null) === 0 && vl.lastMsOf('inc', {}) === 0 && vl.lastMsOf('prop', { at: '글자' }) === 0);
+// 개선안 20261210165322_INC: 날짜만 있는 시각 = 로컬 자정(종전 UTC 자정 = 09:00)
+{ const d = { history: [{ at: '2026-12-10' }] }; const want = new Date(2026, 11, 10).getTime(); chk('날짜만 있는 시각 = 로컬 자정(화면, 감지기 같은 값)', vl.lastMsOf('prop', d) === want && !!web && web.prLast(d) === want, `${vl.lastMsOf('prop', d)} ${web && web.prLast(d)} ${want}`); }
 chk('pick n 0 = 끝나지 않은 행만', vl.pick('prop', [{ id: 'a', status: 'applied', ms: 2 }, { id: 'b', status: 'apply-failed', ms: 1 }, null], 0).map(x => x.id).join() === 'b');
 chk('pick 결과 = 마지막 활동 시각 내림차순', vl.pick('inc', [{ id: 'a', status: 'closed', ms: 1 }, { id: 'b', status: 'open', ms: 2 }, { id: 'c', status: 'resolved', ms: 3 }], 5).map(x => x.id).join() === 'c,b,a');
 

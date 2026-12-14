@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:23+09:00",
   "ms": 1796780063749,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "되돌리기 리허설",
   "title": "되돌리기 리허설",
   "evidence": "플랜 :505 '되돌리기 절차 시험'",
@@ -18,10 +18,60 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T13:58:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T14:00:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1358"
+    },
+    {
+      "at": "2026-12-09T14:00:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T14:10:18+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-09T14-00-46_20261209103423SELF_claude_orch.log",
+      "sec": 566,
+      "costUsd": 2.136486,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T14:11:51+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209141150_SELF 로 다시 올림(자동 반영). 원인 적용 세션(.vibe/logs/2026-12-09T14-00-46_20261209103423SELF_claude_orch.log)이 377줄에서 사본 전체 트리 해시(drive.py C, p9_rollback.py tree)를 run_in_background 로 띄우고 '전체 트리 해시를 백그라운드에서 재는 중입니다. 끝나면 이어서 적용 → 이동 → 되돌리기 → 대조를 진행합니다.'로 턴을 끝냄(duration_ms 545980, 결과 JSON 없음, exit 1, 14:10:18 반영 실패 기록). 백그라운드 출력 %TEMP%/p9_rbtest/C.log 0바이트(14:09:52)라 해시도 끊김. 끝난 단계는 %TEMP%/p9_rbtest/steps.jsonl 의 A1~A3(되돌리기 run 2148행, VibeCore 0파일), B(항목 17 내용 467파일 해시 일치, 14:09:47)까지임. 오래 걸린 원인은 Doc/vm_multi_project/p9/tools/p9_rollback.py:81 tree_hash 가 사본 전체 파일을 sha256 으로 읽는 구조이고, 이 해시를 C(항목 17 기준)와 F(되돌린 뒤) 두 번 재야 해서 반영 1회 시간 안에"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103404_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796792308244,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796792441735,
+  "aiEndMs": 1796793013186,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-09T14:11:50+09:00",
+    "decision": "revise",
+    "cause": "적용 세션(.vibe/logs/2026-12-09T14-00-46_20261209103423SELF_claude_orch.log)이 377줄에서 사본 전체 트리 해시(drive.py C, p9_rollback.py tree)를 run_in_background 로 띄우고 '전체 트리 해시를 백그라운드에서 재는 중입니다. 끝나면 이어서 적용 → 이동 → 되돌리기 → 대조를 진행합니다.'로 턴을 끝냄(duration_ms 545980, 결과 JSON 없음, exit 1, 14:10:18 반영 실패 기록). 백그라운드 출력 %TEMP%/p9_rbtest/C.log 0바이트(14:09:52)라 해시도 끊김. 끝난 단계는 %TEMP%/p9_rbtest/steps.jsonl 의 A1~A3(되돌리기 run 2148행, VibeCore 0파일), B(항목 17 내용 467파일 해시 일치, 14:09:47)까지임. 오래 걸린 원인은 Doc/vm_multi_project/p9/tools/p9_rollback.py:81 tree_hash 가 사본 전체 파일을 sha256 으로 읽는 구조이고, 이 해시를 C(항목 17 기준)와 F(되돌린 뒤) 두 번 재야 해서 반영 1회 시간 안에",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T14-10-29_claude_orch.log",
+    "costUsd": 0.7330448,
+    "sec": 81
+  },
+  "supersededBy": "20261209141150_SELF"
 }

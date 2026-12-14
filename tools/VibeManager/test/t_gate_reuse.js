@@ -35,7 +35,11 @@ const pre = () => go({ baseline: true });
   chk('user_rules.json, fixtures, 룰 문서 2개, dbconn.json, .env.asis, 패키지 A_DB = 실행', oth.every(x => x === '10'), oth.join());
   const c1 = await run2(V + 'CHANGELOG.md', CL(1) + OLD); const c2 = await run2(V + 'CHANGELOG.md', CL(2) + OLD); const c3 = await run2(V + 'CHANGELOG.md', CL(2) + OLD + '- 변경: z\n'); const c4 = await run2(V + 'CHANGELOG.md', CL(2) + OLD + '- 변경: z\n\n## 일자 없는 절\n- 변경: w\n');
   chk('CHANGELOG.md = 표본 절(11-26 이전, 일자 없음) 변경만 실행, 새 절은 재사용', [c1, c2, c3, c4].join() === '10,00,10,10', [c1, c2, c3, c4].join());
-  editS2(s => { s.status = 'fail'; }); a = await pre(); chk('S2 실패 저장 = 실행', a.n === 1, String(a.n));
+  // 개선안 20261210003109_INC: 반영 전 게이트는 실패가 있는 S2 도 지문이 같으면 재사용하고 실패 키를 넘김(종전 = 매번 실행)
+  editS2(s => { s.status = 'fail'; s.items = [{ level: 'fail', what: 't_x.js 실패', detail: 'FAIL x', key: 'S2|t_x.js' }]; }); a = await pre(); const hf = lastHist();
+  chk('S2 실패 저장, 같은 지문 = 반영 전 게이트 재사용, 실패 키 그대로', a.n === 0 && !a.g.ok && (a.g.detailKeys || []).includes('S2|t_x.js') && /재사용/.test(a.g.text) && JSON.stringify(hf.reused) === '["S2"]' && !hf.reuseWhy, `${a.n} ${JSON.stringify(a.g.detailKeys)} ${a.g.text}`);
+  editS2(s => { s.status = 'error'; }); a = await pre(); chk('S2 결과 fail 밖 상태 = 실행', a.n === 1, String(a.n));
+  editS2(s => { s.status = 'fail'; }); W('tools/VibeManager/a.js', 'module.exports = 44;\n'); a = await pre(); chk('S2 실패 저장 + VM 파일 변경 = 실행', a.n === 1 && lastHist().reuseWhy === 'VM 파일 변경', `${a.n} ${lastHist().reuseWhy}`);
   editS2(s => { s.at = new Date(Date.now() - 121 * 60000).toISOString(); }); a = await pre(); const n121 = a.n; editS2(s => { s.at = new Date(Date.now() - 119 * 60000).toISOString(); }); a = await pre();
   chk('120분 지남 = 실행(119분은 재사용)', n121 === 1 && a.n === 0, `${n121}/${a.n}`);
   // 시험이 도는 동안 VM 밖 파일이 바뀌면 stale 로 저장되고, 다른 점검 회차 뒤에도 남음
@@ -50,6 +54,16 @@ const pre = () => go({ baseline: true });
     fs.writeFileSync(f, body + 'z = 1\n'); a = await pre(); const h2 = lastHist();
     chk('VM 밖 파일 내용 변경 = 실행, 이유에 파일 이름', a.n === 1 && /VM 밖 파일 변경: .*tools\/Docs\/a\.py/.test(h2.reuseWhy || '') && /시험 다시 잼: VM 밖 파일 변경/.test(a.g.text), `${a.n} ${h2.reuseWhy} ${a.g.text}`);
     W('tools/VibeManager/a.js', 'module.exports = 33;\n'); a = await pre(); chk('VM 파일 변경 = 이유 VM 파일 변경', a.n === 1 && lastHist().reuseWhy === 'VM 파일 변경', lastHist().reuseWhy); }
+  // 개선안 20261201065647_REVIEW: 실행 중인 점검을 기다린 뒤 게이트, 게이트 뒤 정기 무거운 점검의 시험 재사용
+  { const SET = ['S1', 'S2', 'S4']; const tk = () => sc._heavyRun(Date.now(), sc.fingerprint(), SET);
+    await pre(); let n0 = calls(); const hv = sc.run(SET, '정기'); a = await pre(); await hv;
+    chk('무거운 점검 실행 중 반영 전 게이트 = 시험 실행 합 1회', calls() - n0 === 1 && a.g.ok, `${calls() - n0} ${a.g.text}`);
+    n0 = calls(); const lt = sc.run(['S1', 'S4'], '정기'); a = await go(); await lt; const hl = lastHist();
+    chk('가벼운 점검 실행 중 반영 뒤 게이트 = 시험 1회 실행', calls() - n0 === 1 && a.n === 1 && hl.ran.includes('S2') && !hl.reused, `${calls() - n0}/${a.n} ${JSON.stringify(hl.ran)}`);
+    editS2(s => { s.status = 'fail'; }); n0 = calls(); await tk(); const nf = calls() - n0;
+    chk('S2 실패 저장 뒤 정기 무거운 점검 = 시험 1회', nf === 1 && lastHist().ran.includes('S2'), String(nf));
+    await go(); n0 = calls(); await tk(); const h3 = lastHist();
+    chk('게이트 통과 뒤 같은 지문 정기 무거운 점검 = 시험 0회, 이력 reused S2', calls() - n0 === 0 && JSON.stringify(h3.reused) === '["S2"]' && !h3.ran.includes('S2'), `${calls() - n0} ${JSON.stringify(h3)}`); }
   try { sc.dispose && sc.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

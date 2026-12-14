@@ -1,0 +1,135 @@
+{
+  "id": "20261210063941_SELF",
+  "at": "2026-12-10T06:39:41+09:00",
+  "ms": 1796852381285,
+  "source": "self",
+  "status": "superseded",
+  "sig": "improve_discover_ignore.csv 가린 건수 n 예외 행 n건 추가 정리 n n n n 등록분",
+  "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 5건 추가 정리(12-02, 12-04 등록분)",
+  "evidence": "2026-12-10 05:02:57 scan(3) ignore_zero 5/12: session:1a09d305 '실제 화면에서 조건이 재사용되는 것은', 'EG022 의 .Div 선택 실패. ERROR 7건', session:a1e9e1e0 '클라우드 오류 원인은 미확인입니다', session:cb30e3d5 '운영 DB 이름이 SP에 남은 것으로 판정합니다', session:f0aafda2 '왜 빠졌는지는 미확인입니다'. 등록일 12-02, 12-04로 최근 3일 범위 밖",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "전: 가린 건수 0 행 5건. 후: 기간이 지난 행 5건을 뺌",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. 지금 잰 값 scan(3) ignore_zero 5/12, totals D1 2·D7 2. 기대값 ignore_zero 0/7, totals 그대로",
+  "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:56:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:56:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1856"
+    },
+    {
+      "at": "2026-12-12T18:56:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 18:58:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T18:58:58+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 반영 전(2026-12-12 18:57:09) '[discover] 최근 3일 · D1 2묶음 · 예외 7 · 원천 오류 0', 가린 건수 0 경고 10줄(예외 행 16) → 반영 뒤(18:57:52) '[discover] 최근 3일 · D1 2묶음 · 예외 7 · 원천 오류 0', 경고 5줄(예외 행 11). --selftest 는 반영 전후 'ALL PASS'. engine_selfcheck.py 전체와 run_all.js 는 묶음 지시에 따라 미실행 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-56-43_20261210063941SELF_claude_orch.log",
+      "sec": 130,
+      "costUsd": 0.6556068,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:14:28+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261212191427_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 낡음. 기대값 ignore_zero 0/7 은 2026-12-10 05:02:57 예외 행 12개일 때 잰 값임. 그 뒤 12-11 17:44 반영(tools/VibeManager/CHANGELOG.md:747)이 세션 13282a52 예외 4행을 추가해 반영 직전 예외 행이 16개였음. mapping_trace 행은 improve_discover.py:289 의 D3 최근 7일 조건에서 빠져 가린 건수 0 이 됨(mapping_trace.py 수정 시각 12-05 17:54:30). 12-12 18:57:52 반영 뒤 대상 5행의 경고는 사라졌고(10줄 → 5줄) totals 도 같았으나, 대상 밖 5행이 남아 v2 가 실패로 처리됨. 편집 내용의 결함은 확인되지 않음"
+    },
+    {
+      "at": "2026-12-12 19:14:28",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261212191427_SELF 에 포함됨(등록 안 함): improve_discover_ignore.csv 가린 건수 0 예외 행 5건 정리(mapping_trace 1행, 세션 13282a52 4행)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203130817_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797069358727,
+  "autoFp": "b6d45fd2cb",
+  "applyStartMs": 1797069401697,
+  "aiEndMs": 1797069533285,
+  "verifyJudge": {
+    "at": "2026-12-12T18:58:58+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --selftest. 반영 전 ALL PASS(18:57:01) → 반영 뒤 ALL PASS, FAIL 줄 0건(18:57:52)"
+      },
+      {
+        "n": 2,
+        "result": "fail",
+        "note": "improve_discover.py --days 3 --out <임시 파일> 실행. ignore_zero 10/16 → 5/11, totals D1 2 → D1 2(D7 은 편집 전부터 0), 예외 7 → 7, 원천 오류 0. 대상 5행은 경고에서 빠졌으나 기대값 0/7 과 다름. 남은 5행은 이 안의 대상 밖인 mapping_trace 1행과 세션 13282a52 4행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/improve_discover_ignore.csv"
+    ],
+    "verify_result": "반영 전(2026-12-12 18:57:09) '[discover] 최근 3일 · D1 2묶음 · 예외 7 · 원천 오류 0', 가린 건수 0 경고 10줄(예외 행 16) → 반영 뒤(18:57:52) '[discover] 최근 3일 · D1 2묶음 · 예외 7 · 원천 오류 0', 경고 5줄(예외 행 11). --selftest 는 반영 전후 'ALL PASS'. engine_selfcheck.py 전체와 run_all.js 는 묶음 지시에 따라 미실행",
+    "note": "5행 삭제는 개선안대로 끝남. v2 기대값 0/7 은 12-10 측정 기준(예외 행 12개)이며, 지금 파일은 편집 전 16행임. 이 안의 변경분은 가린 건수 0 행 5건 감소이고 totals 변화 없음. 되돌릴 이유가 되는 새 묶음이나 오류는 나오지 않아 반영 유지를 권장함. 먼저 반영된 20261209071920_SELF 는 4행을 추가한 안이라 이 안의 문제를 해결하지 않음",
+    "followups": [
+      {
+        "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 5건 정리(mapping_trace 1행, 세션 13282a52 4행)",
+        "evidence": "2026-12-12 18:57:52 improve_discover.py --days 3 경고 5줄: ^tools/Harness/verify/mapping_trace\\.py$ '## TODO — 검증 엔진 구현 대상', ^session:13282a52$ 'SCP0005 해시 불일치', '수정 주체는 미확인', '시험 파일까지 화면으로 잡는', '같은 작업인지는 미확인'. mapping_trace.py:2791 제목 문자열은 남아 있으나 D3 묶음으로 잡히지 않음. 세션 4행은 등록일 12-09",
+        "targets": [
+          "tools/Harness/rules/improve_discover_ignore.csv"
+        ],
+        "before_after": "전: 가린 건수 0 행 5건(예외 행 11). 후: 5행을 뺌(예외 행 6)",
+        "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. python tools/Harness/verify/improve_discover.py --days 3 --out <임시 파일> 의 가린 건수 0 경고 지금 5줄. 기대값: 위 5행의 경고가 0줄이고, 편집 직전과 직후의 totals 가 같음",
+        "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-12T19:14:26+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 낡음. 기대값 ignore_zero 0/7 은 2026-12-10 05:02:57 예외 행 12개일 때 잰 값임. 그 뒤 12-11 17:44 반영(tools/VibeManager/CHANGELOG.md:747)이 세션 13282a52 예외 4행을 추가해 반영 직전 예외 행이 16개였음. mapping_trace 행은 improve_discover.py:289 의 D3 최근 7일 조건에서 빠져 가린 건수 0 이 됨(mapping_trace.py 수정 시각 12-05 17:54:30). 12-12 18:57:52 반영 뒤 대상 5행의 경고는 사라졌고(10줄 → 5줄) totals 도 같았으나, 대상 밖 5행이 남아 v2 가 실패로 처리됨. 편집 내용의 결함은 확인되지 않음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-12T19-12-48_claude_orch.log",
+    "costUsd": 0.906236,
+    "sec": 98
+  },
+  "supersededBy": "20261212191427_SELF"
+}

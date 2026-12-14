@@ -1,0 +1,106 @@
+{
+  "id": "20261213_100711_R12_ALL",
+  "at": "2026-12-13T10:07:11+09:00",
+  "ms": 1797124031504,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 704분",
+  "screen": "",
+  "sig": "R12|S13|U27|aiUsage|stale",
+  "count": 1,
+  "repeat": null,
+  "detail": "lastTry 2026-12-13 10:00 · lastOk 2026-12-12 22:20 · nextMs 2026-12-13 10:11 · 갱신 주기 11분 · 기준 20분(주기 2배, 최대 20분) 넘음 · 마지막 오류 사용량 조회 실패: ECONNABORTED",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U27|aiUsage|stale",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T10:19:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T10:21:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 사용량 조회(tools/VibeManager/claude-usage.js tick0, fetchOnce)가 확장 메인 스레드에서 실행되고, 그 스레드가 06:32:11~10:20:35 의 13,703초 중 13,038초 멈춰 연결이 끊긴다(.vibe/orch/host_block.jsonl pid 11332, ai_usage_state.json 실패 20건이 멈춤 구간과 겹침). 같은 시각 별도 프로세스는 같은 주소에서 0.22~0.34초에 HTTP 401 응답을 받아 외부 연결은 정상이다. 대기 개선안 20261213024703_I · 같은 개선안이 이미 있음 20261213024703_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T10-19-24_claude_orch.log",
+      "sec": 129,
+      "turns": 22,
+      "costUsd": 0.9853872,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T11:42:35+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261213024703_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "사용량 조회(tools/VibeManager/claude-usage.js tick0, fetchOnce)가 확장 메인 스레드에서 실행되고, 그 스레드가 06:32:11~10:20:35 의 13,703초 중 13,038초 멈춰 연결이 끊긴다(.vibe/orch/host_block.jsonl pid 11332, ai_usage_state.json 실패 20건이 멈춤 구간과 겹침). 같은 시각 별도 프로세스는 같은 주소에서 0.22~0.34초에 HTTP 401 응답을 받아 외부 연결은 정상이다. 대기 개선안 20261213024703_INC 와 원인, 대상이 같다.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "ai_usage_state.json 실패 20건과 host_block.jsonl 멈춤 구간 대조",
+        "result": "20건 겹침, 멈춤 합계 13,038초/13,703초, 최대 398.14초"
+      },
+      {
+        "grade": "A",
+        "what": "별도 프로세스에서 api.anthropic.com 사용량 주소를 로그인 정보 없이 3번 호출",
+        "result": "HTTP 401 3번, 0.338초, 0.224초, 0.252초. 인증된 조회는 미실행"
+      },
+      {
+        "grade": "A",
+        "what": "저장소와 설치본 claude-usage.js 비교, 끝나지 않은 개선안 목록 대조",
+        "result": "두 파일 같음. 원인과 대상이 같은 안 20261213024703_INC(pending) 있음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "수정 검증 미실행. 코드를 바꾸지 않음. 원인 확인 = node C:/Users/LG/AppData/Local/Temp/blk_overlap.js(2026-12-13 10:20:35), curl 3번(10:20:13). 기존 안의 재현 시험은 다시 실행하지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261213024703_INC",
+      "title": "AI 주간 한도 조회를 별도 스레드(offthread.js)에서 실행해 확장 멈춤 중에도 연결이 끊기지 않게 함",
+      "sig": "ai 주간 한도 조회를 별도 스레드 offthread.js 에서 실행해 확장 멈춤 중에도 연결이 끊기지 않게 함",
+      "evidence": "사건 20261213_100711_R12_ALL. 2026-12-13 10:20 측정: lastOk 2026-12-12 22:20:47, 최근 실패 20건(06:32:11~10:11:15)이 host_block.jsonl pid 11332 멈춤 구간과 겹침. 06:32:11~10:20:35 13,703초 중 멈춤 13,038초, 최대 398.14초. 같은 주소를 별도 프로세스에서 로그인 정보 없이 호출하면 0.22~0.34초에 HTTP 401 응답. 메인 ECONNRESET 36.0초, worker 38ms 는 20261213024703_INC 에 적힌 재현 시험 값",
+      "targets": [
+        "tools/VibeManager/claude-usage.js",
+        "tools/VibeManager/test/t_claude_usage.js"
+      ],
+      "before_after": "전: tick0 이 메인 스레드에서 fetchOnce 를 부름. 후: offthread 가 켜져 있으면 worker 에서 조회하고 결과만 메인에 반영함. worker 호출 제한 시간 600초는 이번에 잰 최대 멈춤 398초보다 긺. offthread 가 꺼졌거나 worker 가 실패하면 종전 fetchOnce 로 조회. 조회 주기, 재시도 횟수, HTTP 429 와 토큰 만료 처리, 감지 기준 20분은 그대로 둠. 상세는 20261213024703_INC",
+      "verify": "node tools/VibeManager/test/t_claude_usage.js(worker 경로 시험 추가), node tools/VibeManager/test/t_offthread.js, node tools/VibeManager/test/run_all.js 통과. 반영 뒤 창 다시 로드 후 24시간 동안 ai_usage_state.json fails 중 멈춤 구간과 겹치는 연결 오류 건수. 지금 값 20건, 기대값 0건",
+      "rollback": "claude-usage.js, t_claude_usage.js 를 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 서명 R12|S13|U27|aiUsage|stale 이 20261211155419_INC 반영(2026-12-12 14:27) 뒤 3건(12-13 00:02, 05:50, 10:07) 다시 남. 공통 원인 = 멈추는 메인 스레드에서 조회를 실행함. L3 안 20261213024703_INC 는 아직 반영 전이라 L4 조건에 해당하지 않음",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U27|aiUsage|stale"
+        ],
+        "funcs": [
+          "claude-usage.js:tick0",
+          "claude-usage.js:fetchOnce"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261213024703_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213024703_INC",
+    "at": "2026-12-13T10:21:41+09:00"
+  },
+  "progressAt": "2026-12-13T10:21:41+09:00",
+  "gone": true
+}

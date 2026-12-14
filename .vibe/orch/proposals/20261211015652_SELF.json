@@ -1,0 +1,119 @@
+{
+  "id": "20261211015652_SELF",
+  "at": "2026-12-11T01:56:52+09:00",
+  "ms": 1796921812936,
+  "source": "self",
+  "status": "applied",
+  "sig": "batch job 카드 만들 요청 표시 시험 추가",
+  "title": "BATCH JOB 카드 '만들 요청' 표시 시험 추가",
+  "evidence": "tools/VibeManager/test/t_orch_batch.js:167 이 카드 대기 줄(data-bjg)만 검사하고 orchestra.js:989 의 r.producer 표시는 검사하지 않음. 이번 targets 에 t_orch_batch.js 가 없어 추가하지 못함",
+  "targets": [
+    "tools/VibeManager/test/t_orch_batch.js"
+  ],
+  "before_after": "producer 표시 검사 없음 → orchestra.js 원문에 \"!r.orphan&&r.producer&&r.producer.title\" 와 \"만들 요청: \" 이 있는지 chk 1줄 추가",
+  "verify": "node tools/VibeManager/test/t_orch_batch.js. 지금 값 = 해당 chk 없음(미측정). 기대값 = 새 chk PASS, 기존 FAIL 수 변화 없음",
+  "rollback": "t_orch_batch.js 에서 추가한 chk 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:23:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:24:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:12:35), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1823"
+    },
+    {
+      "at": "2026-12-12T18:24:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:26:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(32.8초) · 57.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T18:26:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. node --check 통과. node tools/VibeManager/test/t_orch_batch.js: 반영 전 해당 chk 없음, FAIL 0, ALL PASS → 반영 뒤 'PASS 카드 대기 줄에 만들 요청 표시', FAIL 0, ALL PASS. 실행 직후 시각 2026-12-12 18:25:14 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T18-24-45_20261211015652SELF_claude_orch.log",
+      "sec": 60,
+      "costUsd": 0.49843659999999995,
+      "files": [
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_project_roundtrip.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:34:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203085826_SELF",
+  "kind": "detector",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797067383774,
+  "autoFp": "f85b8accc3",
+  "applyStartMs": 1797067484713,
+  "aiEndMs": 1797067545672,
+  "verifyJudge": {
+    "at": "2026-12-12T18:25:51+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(32.8초) · 57.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1823",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797067608842,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js 를 편집 전과 뒤에 실행, 두 번 다 마지막 줄 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "편집 전 출력에 '카드 대기 줄에 만들 요청 표시' 줄 없음. 파일 검색에서도 orchestra.js 의 producer 표시를 보는 chk 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "편집 뒤 출력에 'PASS 카드 대기 줄에 만들 요청 표시' 있음. FAIL 0건 → 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "node --check 통과. node tools/VibeManager/test/t_orch_batch.js: 반영 전 해당 chk 없음, FAIL 0, ALL PASS → 반영 뒤 'PASS 카드 대기 줄에 만들 요청 표시', FAIL 0, ALL PASS. 실행 직후 시각 2026-12-12 18:25:14",
+    "note": "chk 는 orchestra.js:989 원문에 두 문자열이 있는지만 봄. 문구를 지웠을 때 FAIL 이 되는지는 orchestra.js 가 대상 밖이라 확인하지 않음. 전체 시험은 VMO 게이트가 실행",
+    "followups": []
+  },
+  "snap": "prop_20261211015652_SELF",
+  "earlyClosed": "2026-12-12T18:26:48+09:00"
+}

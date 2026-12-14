@@ -1,41 +1,319 @@
 {
- "id": "20261203130817_SELF",
- "at": "2026-12-03T13:08:17+09:00",
- "ms": 1796270897256,
- "source": "self",
- "status": "pending",
- "sig": "improve_discover_ignore.csv 가린 건수 n 예외 행 n건 추가 정리",
- "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 6건 추가 정리",
- "evidence": "2026-12-03 13:04:58 scan(3) ignore_zero 6/11. ENGINE_MASTER '미구현: 데이터전제 행 1단계 재측정' = _ENGINE_MASTER.md:1863(탐지 범위 1865~2014줄 밖). session:f9277565 '로그 테이블에 행이 남았는지는' = 2026-11-30 11:15 문장(최근 3일 기준 2026-11-30 13:03 이전). session:0af975be 3행, session:8a8d6c8b 1행 = session_work.json 같은 세션 문장 8건, 4건 중 일치 0건",
- "targets": [
-  "tools/Harness/rules/improve_discover_ignore.csv"
- ],
- "before_after": "전: 가린 건수 0 행 6건. 후: 기간이 지난 행 6건을 뺌",
- "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. 지금 잰 값은 scan(3) ignore_zero 6/11, totals D1 2·D2 2·D4 1·D7 9. 이 안의 변경만으로 기대하는 값은 ignore_zero 0/5, totals 그대로",
- "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201135538_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203130817_SELF",
+  "at": "2026-12-03T13:08:17+09:00",
+  "ms": 1796270897256,
+  "source": "self",
+  "status": "applied",
+  "sig": "improve_discover_ignore.csv 가린 건수 n 예외 행 n건 추가 정리",
+  "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 6건 추가 정리",
+  "evidence": "2026-12-03 13:04:58 scan(3) ignore_zero 6/11. ENGINE_MASTER '미구현: 데이터전제 행 1단계 재측정' = _ENGINE_MASTER.md:1863(탐지 범위 1865~2014줄 밖). session:f9277565 '로그 테이블에 행이 남았는지는' = 2026-11-30 11:15 문장(최근 3일 기준 2026-11-30 13:03 이전). session:0af975be 3행, session:8a8d6c8b 1행 = session_work.json 같은 세션 문장 8건, 4건 중 일치 0건",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "전: 가린 건수 0 행 6건. 후: 기간이 지난 행 6건을 뺌",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. 지금 잰 값은 scan(3) ignore_zero 6/11, totals D1 2·D2 2·D4 1·D7 9. 이 안의 변경만으로 기대하는 값은 ignore_zero 0/5, totals 그대로",
+  "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:01:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:01:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0501"
+    },
+    {
+      "at": "2026-12-10T05:01:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 05:03:42",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T05:03:42+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/improve_discover_ignore.csv, tools/harness/rules/improve_discover_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:09:43+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:43+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-01-56_20261203130817SELF_claude_orch.log",
+      "sec": 101,
+      "costUsd": 0.6987568,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Analysis/ssp_it_precheck/dbeaver.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:22:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:22:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0522"
+    },
+    {
+      "at": "2026-12-10T05:22:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:22:34+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:43.761Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:22:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/improve_discover_ignore.csv, tools/harness/rules/improve_discover_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:29:10+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:10+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-01-56_20261203130817SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:41:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:41:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0541"
+    },
+    {
+      "at": "2026-12-10T05:42:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:42:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:10.274Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:42:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/improve_discover_ignore.csv, tools/harness/rules/improve_discover_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:45:33+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:33+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 13건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-01-56_20261203130817SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:06:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:10:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0606"
+    },
+    {
+      "at": "2026-12-10T06:10:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:10:53+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:33.882Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:11:42+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/improve_discover_ignore.csv, tools/harness/rules/improve_discover_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:15:58+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:15:58+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:15:58+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-01-56_20261203130817SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/prereq.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:32:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:35:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0632"
+    },
+    {
+      "at": "2026-12-10T06:35:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:35:50+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:15:58.900Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:36:27+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/improve_discover_ignore.csv, tools/harness/rules/improve_discover_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:39:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 06:39:42",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210063941_SELF"
+    },
+    {
+      "at": "2026-12-10T06:39:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 05:02:16 반영 전 scan: ignore_zero 11건(파일 18행), totals {D1:2, D7:2}. selftest ALL PASS. 05:02:57 반영 뒤 selftest ALL PASS(PASS 50), scan ignore_zero 5건(파일 12행), totals {D1:2, D7:2}, ignored 8, errors [] · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-01-56_20261203130817SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/VibeManager/steps.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201135538_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796851943172,
+  "autoFp": "dd7d5ab19c",
+  "applyStartMs": 1796852149084,
+  "aiEndMs": 1796852167838,
+  "verifyJudge": {
+    "at": "2026-12-10T06:36:12+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0632",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796852380848,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 50줄, FAIL 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --days 3 --out %TEMP%/idisc_*.json: 반영 전 ignore_zero 11/18, totals D1 2·D7 2 → 반영 뒤 ignore_zero 5/12, totals D1 2·D7 2, errors 0. 이 안이 지목한 6행은 경고에서 빠짐. 기대값 0/5와 다른 5건은 안 작성 뒤(12-02, 12-04) 더해진 행으로, 이 안의 대상 밖이라 followups 에 적음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/improve_discover_ignore.csv"
+    ],
+    "verify_result": "2026-12-10 05:02:16 반영 전 scan: ignore_zero 11건(파일 18행), totals {D1:2, D7:2}. selftest ALL PASS. 05:02:57 반영 뒤 selftest ALL PASS(PASS 50), scan ignore_zero 5건(파일 12행), totals {D1:2, D7:2}, ignored 8, errors []",
+    "note": "삭제한 6행: ^ENGINE_MASTER$ '미구현: 데이터전제 행 1단계 재측정', ^session:0af975be$ 3행, ^session:8a8d6c8b$ 1행, ^session:f9277565$ 1행. 남은 가린 건수 0 행 5건(1a09d305 2행, a1e9e1e0, cb30e3d5, f0aafda2)은 범위 밖이라 고치지 않음",
+    "followups": [
+      {
+        "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 5건 추가 정리(12-02, 12-04 등록분)",
+        "evidence": "2026-12-10 05:02:57 scan(3) ignore_zero 5/12: session:1a09d305 '실제 화면에서 조건이 재사용되는 것은', 'EG022 의 .Div 선택 실패. ERROR 7건', session:a1e9e1e0 '클라우드 오류 원인은 미확인입니다', session:cb30e3d5 '운영 DB 이름이 SP에 남은 것으로 판정합니다', session:f0aafda2 '왜 빠졌는지는 미확인입니다'. 등록일 12-02, 12-04로 최근 3일 범위 밖",
+        "targets": [
+          "tools/Harness/rules/improve_discover_ignore.csv"
+        ],
+        "before_after": "전: 가린 건수 0 행 5건. 후: 기간이 지난 행 5건을 뺌",
+        "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. 지금 잰 값 scan(3) ignore_zero 5/12, totals D1 2·D7 2. 기대값 ignore_zero 0/7, totals 그대로",
+        "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203130817_SELF"
 }

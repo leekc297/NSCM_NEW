@@ -1,0 +1,128 @@
+{
+  "id": "20261213_223311_R12_ALL",
+  "at": "2026-12-13T22:33:11+09:00",
+  "ms": 1797168791145,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 게이트 시험 14건",
+  "screen": "",
+  "sig": "R12|S13|U21|게이트 시험|20261204191841_INC|1797164910000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 게이트 시험 14건 · 고친 안 반영 완료 32건 제외 · 반영할 수 없는 안 변경 없음 4건 제외 · 개선안 14개 · 마지막 2026-12-13 21:28 20261204191841_INC '반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FA' · 20261209193028_SELF 2026-12-13 16:09, 20261204034730_SELF 2026-12-13 16:24, 20261211090657_INC 2026-12-13 16:39, 20261210123618_INC 2026-12-13 18:03, 20261204191841_INC 2026-12-13 21:28",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|게이트 시험|20261204191841_INC|1797164910000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T22:34:51+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T22:38:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/orch-improve.js:193 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 담당을 붙여 t_orch_agent.js 가 반영 전부터 FAIL 3 이고(2026-12-13 22:35 재실행), :592 gateKey 가 실패 문장 속 개선안 번호를 빼지 않아 같은 실패를 새 실패로 셈. 고침 안 20261212192641_INC 는 orch-batch.js:39 urgent 조건에 들지 않아 BATCH JOB B20261212_102540 마무리 뒤 · 같은 개선안이 이미 있음 20261212192641_INC(pending, 자동 반영 순서 대기) · 기존 안에 더한 추가 항목 2건: 20261212214759_INC, 20261212215625_SELF",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T22-34-56_claude_orch.log",
+      "sec": 207,
+      "turns": 50,
+      "costUsd": 1.9476166000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T00:26:14+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212192641_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-14T12:10:46+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-improve.js:193 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 담당을 붙여 t_orch_agent.js 가 반영 전부터 FAIL 3 이고(2026-12-13 22:35 재실행), :592 gateKey 가 실패 문장 속 개선안 번호를 빼지 않아 같은 실패를 새 실패로 셈. 고침 안 20261212192641_INC 는 orch-batch.js:39 urgent 조건에 들지 않아 BATCH JOB B20261212_102540 마무리 뒤로 밀려 있음. 실패 14건 중 마지막 5건의 기록을 열어 확인했고 나머지 9건은 열지 않음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "마지막 실패 5건의 게이트 기록과 지금 소스 확인, t_orch_agent.js 단독 재실행",
+        "result": "5건 모두 새로 어긋난 항목이 t_orch_agent.js FAIL 3. 재실행 PASS 63, FAIL 3"
+      },
+      {
+        "grade": "A",
+        "what": "저장소 파일은 그대로 두고 메모리에서만 linkIncidents 에 acting 조건 1줄을 넣어 시험 2개 실행",
+        "result": "t_orch_agent.js PASS 66, FAIL 0. t_orch_improve.js PASS 119, FAIL 0"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-13 22:35~22:37 실행. node tools/VibeManager/test/t_orch_agent.js = PASS 63, FAIL 3. 메모리에서 1줄을 넣은 같은 시험 = ALL PASS(66), t_orch_improve.js = ALL PASS(119). 저장소에는 반영하지 않아 게이트 전체 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "기다리면 BATCH JOB 순서대로 반영됨. 먼저 멈추게 하려면 Claude Code 세션에 '개선안 20261212192641_INC 를 지금 반영'이라고 지시(orch-improve.js 1줄과 시험 추가). 자동 반영 안이라 VMO 화면에는 승인 단추가 없음",
+    "level": "L3",
+    "levelWhy": "같은 원인의 반영 실패 2건 이상(기록을 연 5건이 같은 시험, 같은 FAIL 3). 원인을 고치는 안은 조건 1줄(L2)이고 이미 등록돼 있음",
+    "proposal": {
+      "title": "linkIncidents 가 조치 중(acting) 사건은 selfKey 서명이 같을 때만 잇도록 조건 좁힘",
+      "dupOf": "20261212192641_INC",
+      "level": "L2",
+      "levelWhy": "조건 1줄이 만든 회귀. 되풀이는 이 안의 반영이 밀려서 생김",
+      "impact": "fix",
+      "evidence": "orch-improve.js:189 상태 조건에 acting 이 있고 :193 pr.incident 일치가 acting 사건에도 적용됨. 2026-12-13 22:35 t_orch_agent.js PASS 63, FAIL 3. 메모리에서 1줄을 넣으면 PASS 66, FAIL 0, t_orch_improve.js PASS 119, FAIL 0(22:37). 되돌려진 안 5건: 20261209193028_SELF, 20261204034730_SELF, 20261211090657_INC, 20261210123618_INC, 20261204191841_INC",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ],
+      "before_after": "전: open, need-user, acting 사건을 pr.incident 일치, selfKey 일치, S13 U번호 일치로 이음. 후: same 계산 줄 바로 뒤에 if (i.status === 'acting' && !same) continue; 를 넣어 acting 사건은 selfKey 일치만 이음. open, need-user 사건은 지금과 같음. t_orch_improve.js 에 acting 사건과 open 사건 시험을 더함",
+      "verify": "node tools/VibeManager/test/t_orch_agent.js: 지금 PASS 63, FAIL 3 → 반영 뒤 기대 PASS 66, FAIL 0. node tools/VibeManager/test/t_orch_improve.js: 지금 소스로는 반영 전 미측정 → 반영 뒤 기대 ALL PASS(새 시험 포함)",
+      "rollback": "orch-improve.js, t_orch_improve.js 를 반영 전 백업으로 되돌림"
+    },
+    "followups": [
+      {
+        "title": "지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함",
+        "dupOf": "20261212214759_INC",
+        "level": "L3",
+        "levelWhy": "고침 안이 밀린 동안 같은 원인의 반영 실패가 이어짐(24시간 게이트 시험 부류 14건)",
+        "impact": "fix",
+        "evidence": "2026-12-13 22:36 batch.json: 진행 251/482, 20261212192641_INC 와 20261212214759_INC 가 둘 다 deferred 에 있고 order 에 없음. result.json S2 실패 key 에 S2|t_orch_agent.js 가 있고 사건 20261212_192044_R12_ALL(sig R12|S2|t_orch_agent.js)의 proposal 이 20261212192641_INC 라 이 안의 조건 3가지에 맞음. 자동 반영 안은 orchestra.js:883 조건으로 승인 단추가 없어 사람이 앞당길 길도 없음",
+        "targets": [
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "기존 안 20261212214759_INC 의 내용과 같음",
+        "verify": "node tools/VibeManager/test/t_orch_batch_park.js: 반영 전 미측정 → 반영 뒤 기대 ALL PASS. 반영 뒤 batch.json deferred 에서 20261212192641_INC 가 빠짐(지금 있음)",
+        "rollback": "orch-batch.js 를 반영 전 백업으로 되돌림"
+      },
+      {
+        "title": "게이트 비교에서 실행마다 바뀌는 값은 같은 코드로 두 번 돌린 실패 문장의 차이로 찾아 빼고, 반영 전부터 있던 실패를 새 실패로 세지 않음",
+        "dupOf": "20261212215625_SELF",
+        "level": "L3",
+        "levelWhy": "같은 비교 결함으로 되돌려진 안 5건 확인",
+        "impact": "fix",
+        "evidence": "orch-improve.js:592 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 뺌. 되돌려진 5건의 newBad 문장에 실행마다 바뀌는 개선안 번호가 있음(20261213160847_INC, 20261213162318_INC, 20261213163819_INC, 20261213180057_INC, 20261213212617_INC). 5건의 실패 진단 기록에 반영 전후 시험 통과 파일 수와 FAIL 건수가 같다고 적혀 있음",
+        "targets": [
+          "tools/VibeManager/orch-improve.js"
+        ],
+        "before_after": "기존 안 20261212215625_SELF 의 내용과 같음",
+        "verify": "node tools/VibeManager/test/t_orch_gatekey.js: 반영 전 미측정 → 반영 뒤 기대 ALL PASS, 개선안 번호만 다른 실패 문장 2개를 같은 실패로 봄",
+        "rollback": "orch-improve.js 를 반영 전 백업으로 되돌림"
+      }
+    ]
+  },
+  "proposal": "20261212192641_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212192641_INC",
+    "at": "2026-12-13T22:38:30+09:00"
+  },
+  "progressAt": "2026-12-13T22:38:30+09:00",
+  "gone": true
+}

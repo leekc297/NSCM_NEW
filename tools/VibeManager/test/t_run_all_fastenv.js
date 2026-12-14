@@ -11,5 +11,6 @@ chk('② TEST_ENV = VM_TEST_NO_DESC 1, VM_TEST_CLAUDE_IDLE_MS 200, VM_TEST_REAL_
 if (process.env.VM_TEST_NO_DESC) chk('③ 자식 환경에 값 전달', process.env.VM_TEST_NO_DESC === '1' && process.env.VM_TEST_CLAUDE_IDLE_MS === '200', `${process.env.VM_TEST_NO_DESC}/${process.env.VM_TEST_CLAUDE_IDLE_MS}`);
 const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('④ workbench 후속 프로세스 조회 = VM_TEST_NO_DESC 1 일 때만 건너뜀', /function liveDescendants\(pid\) \{\r?\n  if \(!pid\) return \[\];\r?\n  if \(process\.env\.VM_TEST_NO_DESC === '1'\) return \[\];/.test(wb));
+chk('④ 비동기 조회(보고 뒤 settle)도 VM_TEST_NO_DESC 1 일 때만 건너뜀, 시한 8초, 시간 초과 1번 다시 조회', /const DESC_MS = 8000;\r?\nfunction liveDescendantsAsync\(pid, cb, left = 1\) \{\r?\n  if \(!pid\) return cb\(\[\]\);\r?\n  if \(process\.env\.VM_TEST_NO_DESC === '1'\) return cb\(\[\]\);/.test(wb) && /timeout: DESC_MS/.test(wb) && /const settle = after => \{[\s\S]{0,400}?liveDescendantsAsync\(child\.pid/.test(wb));
 chk('⑤ 결과 뒤 대기 = 환경변수 없으면 2500', /const IDLE_MS = Number\(process\.env\.VM_TEST_CLAUDE_IDLE_MS\) > 0 \? Number\(process\.env\.VM_TEST_CLAUDE_IDLE_MS\) : 2500; let idleTimer = null; let inputOpen = true; let afterResult = false;/.test(wb));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

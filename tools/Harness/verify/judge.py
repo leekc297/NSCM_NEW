@@ -87,6 +87,28 @@ def new_project_na(rows, stat, ctx=None):
     return n
 
 
+# G8 게이트(tools/Harness/generative/g8_test.js) 미검증 분류 칸(개선안 20261210002411_SELF, 2026-12-10)
+#   신규(생성) 프로젝트에서 판정이 미검증(ERROR)으로 남긴 행에 applicable_why = manual(W4 수동 검수), asisNA(AS-IS 대조), engineGap(W7 검사기 실행 불가)을 적는다.
+#   applicable 값은 바꾸지 않는다. applicable=N 이면 다음 판정(적용성 단계)과 CheckList(make_verify_docs.unverified_reason)가 그 행을 '적용 불가'로 빼서 미검증이 숨는다.
+#   전환 프로젝트 = 적지 않음(종전 그대로). 매 판정 W4/W7 행을 다시 분류할 때 이 칸도 비우고 다시 적는다
+G8_KIND_WHY = ('manual', 'asisNA', 'engineGap')
+
+
+def g8_kind_tag(r, kind, ctx=None):
+    """신규 프로젝트 미검증 행에 G8 분류(applicable_why)를 적음. 적었으면 True. applicable=N 행(적용성 근거)은 건드리지 않음"""
+    ctx = ctx or _judge_ctx()
+    if not ctx.get('new') or kind not in G8_KIND_WHY or r.get('applicable') == 'N':
+        return False
+    r['applicable_why'] = kind
+    return True
+
+
+def g8_w7_kind(checker, evidence=''):
+    """W7(검사기 실행 불가) 행의 G8 분류. AS-IS 대조 검사기(align_check.py, AS-IS 원천) = asisNA, 그 밖 = engineGap"""
+    s = f'{checker or ""} {evidence or ""}'
+    return 'asisNA' if re.search(r'AS-?IS|align_check\.py', s, re.I) else 'engineGap'
+
+
 def spec_no_source(rows, ctx=None):
     """신규 프로젝트 원천 없는 행 수(플랜 580줄, CheckList 머리 표시용). 요구 원장에서 나온 행(공통 GENERAL, CONFIRMED, DEFECT 와 대상 아님 행 제외) 중 asis_ref(원천 위치)가 빈 행. 전환 = None"""
     ctx = ctx or _judge_ctx()
@@ -739,7 +761,7 @@ def order_rule(rows, stat, mid, asis_id):
     stat.setdefault('ORDER_LAYOUT', 0)
     order_ann = ''
     import e2e_paths  # 2026-11-06: 화면별 E2E 요약 Doc/e2e/results/<ID>/_summary.csv 우선(없으면 공용 색인) — 동시 실행 화면끼리 덮어쓰기 방지
-    for x in read_csv(e2e_paths.summary_path(mid)):
+    for x in e2e_fresh_rows(mid):  # 20261203144154_SELF: 갱신 안 된 종류의 지난 행 제외(e2e_suite.json · J2 와 같은 기준)
         if (x.get('menu_id') or '').upper() == mid and x.get('kind') == 'smoke':
             order_ann = next((s_ for s_ in (x.get('annotations') or '').split(' || ') if '(기준표 순서)(order)' in s_), '') or order_ann
     mo = re.search(r'화면 (.+?) / 기준 (.+?)\s*$', order_ann)
@@ -1067,7 +1089,51 @@ def _dd_token_hit(tok, target, condition, expected):
     return bool(bound.search(cond) or bound.search(exp))
 
 
+def selftest():
+    """순수 판정 함수 9개 고정 표본(개선안 20261212024730_SELF). DB 접속, 파일 쓰기, ROOT 변경 없음. ctx 를 넘겨 맥락 해석기를 읽지 않음"""
+    res = []
+
+    def ck(name, got, exp):
+        ok = got == exp
+        res.append(ok)
+        print(f"{'PASS' if ok else 'FAIL'} {name} = {got!r}" + ('' if ok else f' (기대 {exp!r})'))
+
+    for r, exp in (({'source': 'ASIS_DIFF'}, True), ({'row_id': 'AD-1'}, True), ({'target': 'X · AS-IS 실구동'}, True),
+                   ({'asis_ref': 'golden a'}, True), ({'source': 'E2E'}, False)):
+        ck(f'asis_stage_row({r})', asis_stage_row(r), exp)
+    ck("g8_w7_kind('align_check.py')", g8_w7_kind('align_check.py'), 'asisNA')
+    ck("g8_w7_kind('x.py','AS-IS 원천')", g8_w7_kind('x.py', 'AS-IS 원천'), 'asisNA')
+    ck("g8_w7_kind('eg_auth.py','')", g8_w7_kind('eg_auth.py', ''), 'engineGap')
+    tgt = '후보 밖 값(비활성 등) 행에서 복사'
+    ck("p32_result('a','b')", p32_result('a', 'b'), None)
+    ck("p32_result(후보 밖, 원값 '/')[0]", p32_result(tgt, "원값 '/' Copy='x'")[0], 'NA')
+    ck("p32_result(후보 밖, 원값 'A')[0]", p32_result(tgt, "원값 'A' Copy='A'")[0], '판정필요')
+    ck('e4_from_f1(None,good,None)[0]', e4_from_f1(None, {'evidence': 'ok'}, None)[0], 'PASS')
+    r = e4_from_f1({'evidence': 'e'}, None, None)
+    ck('e4_from_f1(bad,None,None) ERROR [미검증]', (r[0], '[미검증]' in r[1]), ('ERROR', True))
+    r = e4_from_f1(None, None, None)
+    ck('e4_from_f1(None,None,None) ERROR F1 실저장 미실행', (r[0], 'F1 실저장 미실행' in r[1]), ('ERROR', True))
+    for s, exp in (('fromSiteIds', 'fromsite'), ('user', 'user'), ('p_user_id', 'puser')):
+        ck(f'_g9_stem({s!r})', _g9_stem(s), exp)
+    ck('_k3_popup_row(팝업 CELL)', _k3_popup_row({'target': 'SCP0001 팝업 X CELL:A'}), True)
+    ck('_k3_popup_row(조회)', _k3_popup_row({'target': '조회'}), False)
+    rows, stat = [{'source': 'ASIS_DIFF'}, {'source': 'E2E'}], {}
+    n = new_project_na(rows, stat, ctx={'new': True, 'stage2': {'applies': False, 'reason': 'r'}})
+    ck('new_project_na(신규) 바꾼 행, 첫 행, stat', (n, rows[0].get('result'), rows[1].get('result'), stat.get('NEW_PROJECT_NA')), (1, 'NA', None, 1))
+    ck('new_project_na(전환)', new_project_na([{'source': 'ASIS_DIFF'}], {}, ctx={'new': False}), 0)
+    ck("g8_kind_tag({},'manual',신규)", g8_kind_tag({}, 'manual', ctx={'new': True}), True)
+    ck("g8_kind_tag(applicable N,'manual',신규)", g8_kind_tag({'applicable': 'N'}, 'manual', ctx={'new': True}), False)
+    ck("g8_kind_tag({},'manual',전환)", g8_kind_tag({}, 'manual', ctx={'new': False}), False)
+    srows = [{'source': 'SEARCH', 'asis_ref': ''}, {'source': 'GENERAL'}, {'source': 'SEARCH', 'asis_ref': 'x'}]
+    ck('spec_no_source(전환)', spec_no_source(srows, ctx={'new': False}), None)
+    ck('spec_no_source(신규)', spec_no_source(srows, ctx={'new': True}), 1)
+    print(f"{'ALL PASS' if all(res) else 'SOME FAIL'} {sum(res)}/{len(res)}")
+    return 0 if all(res) else 1
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     ap.add_argument('--no-db', action='store_true')
@@ -2661,7 +2727,7 @@ def main():
             e2e_ids.add(r['row_id'])  # 직접 판정 — 뒤 규칙 상속이 덮지 않게
     # J2 — 이전 실행이 남긴 'E2E smoke/auth 요약' 중 메뉴 접근 권한 없는 그룹 기록(menuAccess=N · expected 없음)은 판정 근거가 아님 → NA (2026-10-28, v57~v60 허위 FAIL)
     stat.setdefault('J2_NOACCESS', 0)
-    try: import e2e_paths; summ_rows_cache = read_csv(e2e_paths.summary_path(mid))  # 2026-11-06 화면별 요약 우선
+    try: summ_rows_cache = e2e_fresh_rows(mid)  # 2026-11-06 화면별 요약 우선 · 20261203144154_SELF: 갱신 안 된 종류(auth 등)의 지난 행은 J2 근거에서 뺌
     except Exception: summ_rows_cache = []
     for r in rows:
         ev0 = r.get('evidence') or ''
@@ -4012,6 +4078,8 @@ def main():
     for r in rows:
         if r['result'] in ('판정필요', 'ERROR', 'NA') and (r.get('tobe_ref') or '') in ('W7 시나리오', 'W4 검사기 구현 대상(수동 검수)') and not (r.get('evidence') or '').startswith('[사용자판정]'):
             r['result'] = 'NOT_RUN'  # 이전 실행의 스윕 결과(시나리오 수동)는 매번 다시 분류한다 — 분류 규칙이 바뀌면 따라가게(2026-10-27)
+            if r.get('applicable') != 'N' and (r.get('applicable_why') or '') in G8_KIND_WHY:
+                r['applicable_why'] = ''  # G8 분류도 다시 적는다(개선안 20261210002411_SELF)
         if r['result'] != 'NOT_RUN':
             continue
         d = defs.get(r['rule_id'], {})
@@ -4027,6 +4095,7 @@ def main():
             # 자동 검사기가 없는 규칙 = 기계 판정 불가 → 사람 검수 항목(작업 원장 W4). 사용자 지시(2026-10-26/27): 판정필요는 A1 건수 차이 외 남기지 않음 → NA 로 분류하고 사유를 적는다
             # 2026-11-11 T248(사용자 결정 21:2x '미검증으로 표시'): 재지 못한 행을 해당없음(NA)에 섞지 않는다 — 미검증(ERROR)으로 드러낸다. 해당없음은 원문·메타 근거가 있는 것만
             r['result'] = 'ERROR'; r['evidence'] = f"[미검증] 자동 검사기 없음 — 검사기 구현 대상(작업 원장 W4): {d.get('how', rules_how(r['rule_id']))}"; r['tobe_ref'] = 'W4 검사기 구현 대상(수동 검수)'
+            g8_kind_tag(r, 'manual')
         elif r['source'] in ('CONFIRMED', 'DEFECT', 'GENERAL'):
             r['result'] = 'NA'; r['evidence'] = f"이 화면에 규칙 {r['rule_id']} 의 대상 요소·기능이 없음(같은 규칙의 판정 행 0) — 확정규칙·결함원장 공통 항목"; r['tobe_ref'] = '규칙 판정 상속(대상 없음)'
         elif r['rule_id'] == 'E2' and r['source'] == 'TRACE' and not re.search(r'DATE|YYYYMMDD|_DT|_YMD', (r.get('target') or '').upper()) and not re.search(r'"cell_control_object_type_code": "[^"]*(Date|Calendar)', r.get('condition') or ''):
@@ -4036,6 +4105,7 @@ def main():
             # 2026-11-26 T657: 이전 판정에서 붙인 같은 문구를 걷어낸 뒤 붙인다(종전엔 판정마다 하나씩 쌓임 · 11-14~15 원장 19화면에서 2~4번 반복)
             _ev0 = RX_W7_SUFFIX.sub('', r.get('evidence') or '').strip()
             r['result'] = 'ERROR'; r['evidence'] = (f"{_ev0} | " if _ev0 else '') + f"[미검증] 검사기({d.get('checker', '')[:60]})가 이 대상을 실행하지 못함 — 검증 엔진 확장 대상(작업 원장 W7)"; r['tobe_ref'] = 'W7 시나리오'  # 2026-11-11 T248: NA → ERROR(미검증)
+            g8_kind_tag(r, g8_w7_kind(d.get('checker', ''), _ev0))
 
     # ── P7(a) 2026-11-06: 콤보 후보 대조(B4)에서 AS-IS 에만 있는 후보가 1건 이상인데 '설명 불가(자동 대조 불가)' 로 NA 가 되면 실결함이 묻힌다
     #   (SCP0016 Div 81 Operation group 'ele' 누락 — 사용자 신고 · 원장 V-72ef7746 NA). AS-IS 전용 후보가 있으면 판정필요로 남겨 사람이 Division 별로 본다.

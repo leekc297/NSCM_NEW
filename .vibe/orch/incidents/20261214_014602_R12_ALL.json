@@ -1,0 +1,111 @@
+{
+  "id": "20261214_014602_R12_ALL",
+  "at": "2026-12-14T01:46:02+09:00",
+  "ms": 1797180362008,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-improve.restore 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-improve.restore | N_REVIEW orch-selfcheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_N_N / orch-improve.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261204193039_REVIEW orch-selfcheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_20261214_014049 / orch-improve.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-improve.js.bak_prerestore_20261214_014049 / t_orch_improve.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_improve.js.bak_prerestore_20261214_014049 / t_orch_selfcheck_stale.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_selfcheck_stale.js.bak_prerestore_20261214_014049 / t_orch_usercheck.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-improve.restore | N_REVIEW orch-selfcheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_N_N / orch-improve.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T01:50:27+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T01:52:27+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213022554_INC 에 붙임"
+    },
+    {
+      "at": "2026-12-14T01:52:27+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: restoreTargets(tools/VibeManager/orch-improve.js:748~779)가 AI 가 고치지 않은 대상 파일도 되돌리기로 넘겨 t_orch_usercheck.js 를 건너뛴 파일로 셈. 건너뛴 파일이 1개 있으면 되돌리기 기록 전체를 오류로 남김(orch-improve.js:775). 이 파일은 AI 종료 지문과 사본 지문이 316736|1797177478518 로 같고, 달라진 내용은 20261212032012_SELF 의 U87 시험임. 짝 사건 20261214_014601_R12_ALL 과 같은 되 · 같이 도는 반영이 바꾼 파일 5개: tools/VibeManager/extension.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_batch_slow.js · 허용 범위 밖 파일 변경 2개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv · 같은 개선안이 이미 있음 20261213022554_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T01-50-32_inc20261214014602R12ALL_claude_orch.log",
+      "sec": 108,
+      "turns": 20,
+      "costUsd": 1.2589728,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T01:52:40+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213022554_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-14T03:08:35+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라졌지만 개선안 20261213022554_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213022554_INC",
+    "at": "2026-12-14T01:52:40+09:00"
+  },
+  "progressAt": "2026-12-14T01:52:40+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "restoreTargets(tools/VibeManager/orch-improve.js:748~779)가 AI 가 고치지 않은 대상 파일도 되돌리기로 넘겨 t_orch_usercheck.js 를 건너뛴 파일로 셈. 건너뛴 파일이 1개 있으면 되돌리기 기록 전체를 오류로 남김(orch-improve.js:775). 이 파일은 AI 종료 지문과 사본 지문이 316736|1797177478518 로 같고, 달라진 내용은 20261212032012_SELF 의 U87 시험임. 짝 사건 20261214_014601_R12_ALL 과 같은 되돌리기 1번에서 나옴",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사본으로 덮은 4개 파일(orch-selfcheck.js, orch-improve.js, t_orch_improve.js, t_orch_selfcheck_stale.js)의 덮기 전 보관 파일, 반영 전 사본, after.json 지문 대조",
+        "result": "보관 파일 크기 4건이 AI 종료 때 크기와 같고 늘어난 줄은 이 개선안의 변경과 시험임. 지워진 다른 작업 편집 없음. 지금 파일 4개는 반영 전 사본과 같음"
+      },
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 의 restore 기록 345건과 대기 개선안 대조",
+        "result": "같은 문구로 건너뛴 오류 기록이 앞서 5건, 이번 포함 6건. 원인과 대상이 같은 대기 안 20261213022554_INC 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "수정 없음. node tools/VibeManager/test/t_orch_undo.js = ALL PASS(2026-12-14 01:51:42, 변경 전 기준값). 새 시험 t_restore_untouched.js 는 20261213022554_INC 반영 때 만들 파일이라 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠(20261213022554_INC 와 같음)",
+      "dupOf": "20261213022554_INC",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "'AI 실행 기록에 이 파일 편집 없음'으로 건너뛴 restore 오류 기록 6건(12-09 2건, 12-10 2건, 12-13 1건, 12-14 1건). AI 종료 지문이 사본과 같음을 확인한 사례는 20261205141942_INC(그 안의 근거 기록), 20261204193039_REVIEW(이번 대조) 2건이고 앞의 4건은 미확인",
+      "evidence": "vm_errors.jsonl 2026-12-14T01:40:49 restoreSkipped 1줄과 restore 오류 1줄이 같은 되돌리기에서 나옴. t_orch_usercheck.js 의 after.json 지문과 사본 지문 316736|1797177478518 로 같음. U87 글자 지금 파일 29곳, 사본 0곳. orch-improve.js:775 는 skipped 가 있으면 info 표시를 붙이지 않음",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_restore_untouched.js"
+      ],
+      "before_after": "변경 전 = 사본과 다른 대상 파일을 전부 undo.restoreFile 로 넘김. 변경 후 = AI 종료 지문이 사본 지문과 같고 지금 파일만 다르면 다른 작업의 편집으로 보고 그대로 둠. skipped, pr.wrote, restoreSkipped 에 넣지 않으므로 restore 기록도 info 로 남음. after.json 이 없거나 지문이 다르거나 opt.force 이면 종전 동작",
+      "verify": "node tools/VibeManager/test/t_restore_untouched.js(새 시험, 이번 사례를 표본에 넣음: 사본 복원 4개 + AI 가 고치지 않은 파일 1개). 지금 잰 값 = restoreSkipped 1줄, info 아닌 restore 1줄, pr.wrote 1개. 기대값 = restoreSkipped 0줄, info 아닌 restore 0줄, pr.wrote 없음, 다른 쪽 편집 유지. node tools/VibeManager/test/t_orch_undo.js ALL PASS 유지(지금 ALL PASS)",
+      "rollback": "orch-improve.js 를 반영 전 .bak 으로 되돌리고 t_restore_untouched.js 삭제",
+      "recurSig": {
+        "rules": [
+          "R12|S5|orch-improve.restoreSkipped"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:restoreTargets"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261213022554_INC",
+  "shownAt": "2026-12-14T01:52:33+09:00",
+  "shownMs": 1797180753572,
+  "autoRec": "2026-12-14T01:52:40+09:00",
+  "gone": true
+}

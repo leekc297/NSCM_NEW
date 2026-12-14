@@ -498,7 +498,7 @@ def a_strip_lines(text):
 
 
 class FileCtx:
-    """차이 있는 파일 1개의 원인 판정 자료. A 줄 번호 = \\n 기준, B 줄 번호 = \\r\\n, \\r, \\n 모두 줄바꿈."""
+    """차이 있는 파일 1개의 원인 판정 자료. A, B 줄 번호 = \\r\\n, \\n 기준. 단독 CR 은 두 구현 모두 줄 안 문자."""
 
     def __init__(self, path, B):
         with open(path, 'rb') as f:
@@ -512,7 +512,7 @@ class FileCtx:
         t = t.lstrip('﻿')
         a_text = t.replace('\r\n', '\n')
         self.a_lines = a_text.split('\n')
-        self.b_lines = a_text.replace('\r', '\n').split('\n')
+        self.b_lines = a_text.split('\n')
         self.lone_cr = a_text.count('\r')
         self.first_cr_line = a_text.count('\n', 0, a_text.find('\r')) + 1 if self.lone_cr else 0
         self.a_code = a_strip_lines(a_text)
@@ -544,7 +544,7 @@ LINE_KINDS = {'control', 'event_script', 'event_decl', 'function', 'variable', '
               'dw_column_ctl', 'dw_compute', 'srj_entry'}
 
 CAUSE_TEXT = {
-    'C02': '단독 CR 줄바꿈 문자: B 는 줄로 세고 A 는 세지 않아 이후 줄 번호, 줄 수가 다름',
+    'C02': '단독 CR 이 든 파일의 차이: 단독 CR 은 두 구현 모두 줄 안 문자라 줄 번호 기준은 같음',
     'C03': '잘린 파일(32,770바이트) 끝 문장: B 는 ; 없는 마지막 SQL 을 문장으로 냄, A 는 내지 않음',
     'C04': '중첩 블록 주석(/* 안 /*): B 는 중첩을 세어 바깥 */ 에서 닫고, A 는 첫 */ 에서 닫아 그 사이 코드를 읽음',
     'C05': '잘린 파일(32,770바이트) 마지막 줄이 중간에서 끊김(type 줄의 within 이 잘림): B 는 컨트롤로 읽고 A 는 읽지 않음',

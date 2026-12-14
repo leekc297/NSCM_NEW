@@ -1,0 +1,20 @@
+{
+  "name": "react18-nscm",
+  "axis": "tobeFe",
+  "label": "TO-BE FE React 18(메타 구동, call-proc)",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "written_at": "2026-12-04",
+  "proposal": "20261204080743_SELF",
+  "provides": ["tobeFacts", "genGate"],
+  "skills": { "required": [], "recommended": ["vercel-react-best-practices"] },
+  "requires_tools": ["node", "nscm-fe/node_modules/typescript"],
+  "entry": "contract.js",
+  "selftest": "selftest.js",
+  "impl": {
+    "tobeFacts": ["tools/TobeFacts/index.js", "tools/TobeFacts/framework.js", "tools/TobeFacts/db/export_tobe_meta.sql", "tools/TobeFacts/verify/crosscheck.py"],
+    "genGate": ["tools/Harness/gen.js", "tools/Harness/check.js", "tools/Harness/templates.js"]
+  },
+  "config": { "tobeFacts": "tools/TobeFacts/tobefacts.json", "genGate": "tools/Harness/harness.json" },
+  "note": "contract.js 는 기존 모듈을 감싸 계약 이름만 붙임. 기존 파일 동작은 바꾸지 않음"
+}

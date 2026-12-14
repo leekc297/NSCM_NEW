@@ -1,0 +1,98 @@
+{
+  "id": "20261210_010043_R12_ALL",
+  "at": "2026-12-10T01:00:43+09:00",
+  "ms": 1796832043883,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-usercheck.require flow-panel 오류 3회",
+  "screen": "",
+  "sig": "R12|S5|orch-usercheck.require flow-panel | Cannot find module 'vscode'",
+  "count": 1,
+  "repeat": null,
+  "detail": "Cannot find module 'vscode'\nRequire stack:\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\flow-panel.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-usercheck.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-selfcheck.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\vmo-engine.js · Require stack: < - c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\flow-panel.js · 마지막 2026-12-10T00:29:33+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-usercheck.require flow-panel | Cannot find module 'vscode'",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T02:23:21+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T02:24:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VMO 엔진 자식 프로세스에서 orch-usercheck.js:393 U14 감지기가 mod('flow-panel') 을 부르는데, flow-panel.js:8 이 파일 맨 위에서 require('vscode') 를 해 일반 node 에서 불러오기 실패함. 같은 원인의 개선안 20261210002528_INC 가 00:32:30 재취합 규칙으로 '보완' 묶음에 보류돼(park.group 보완, waitNote '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)') 반영되지 않았고, 지난 사건 20261210_001942_R12_ALL · 개선안 등록 20261210022407_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210022410_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T02-23-25_claude_orch.log",
+      "sec": 39,
+      "turns": 6,
+      "costUsd": 0.4869552,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T02:25:32+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VMO 엔진 자식 프로세스에서 orch-usercheck.js:393 U14 감지기가 mod('flow-panel') 을 부르는데, flow-panel.js:8 이 파일 맨 위에서 require('vscode') 를 해 일반 node 에서 불러오기 실패함. 같은 원인의 개선안 20261210002528_INC 가 00:32:30 재취합 규칙으로 '보완' 묶음에 보류돼(park.group 보완, waitNote '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)') 반영되지 않았고, 지난 사건 20261210_001942_R12_ALL 이 'S5 항목에서 사라짐'으로 닫힌 뒤 01:00 에 같은 서명으로 다시 올라옴.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261210002528_INC 상태 확인(.vibe/orch/proposals/20261210002528_INC.json, open_proposals.md:621)",
+        "result": "status pending, park 보완(2026-12-10 00:32:30 VMO 재취합 규칙), 반영 기록 없음"
+      },
+      {
+        "grade": "A",
+        "what": "tools/VibeManager 에서 node -e \"require('./flow-panel')\" 재현",
+        "result": "2026-12-10 02:23:42 ERR Cannot find module 'vscode'. vm_errors.jsonl 같은 오류 4줄"
+      }
+    ],
+    "changed_files": [],
+    "verify": "재현만 실행(2026-12-10 02:23:42, 오류 재현됨). 수정은 C 등급이고 같은 안이 대기 중이라 하지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261210002528_INC",
+      "title": "flow-panel.js 의 vscode 불러오기를 open() 안으로 옮김(20261210002528_INC 와 같은 안)",
+      "evidence": "사건 20261210_010043_R12_ALL · flow-panel.js:8 const vscode = require('vscode') · orch-usercheck.js:393 mod('flow-panel') · 2026-12-10 02:23:42 재현 ERR Cannot find module 'vscode'",
+      "targets": [
+        "tools/VibeManager/flow-panel.js"
+      ],
+      "before_after": "20261210002528_INC 의 before_after 와 같음",
+      "verify": "node -e \"require('./flow-panel')\" 지금 = ERR Cannot find module 'vscode', 기대 = loaded",
+      "rollback": "20261210002528_INC 의 rollback 과 같음",
+      "level": "L2",
+      "levelWhy": "같은 서명 2번째 사건이지만 원인 수정이 보류돼 반영 0건. 고친 뒤 재발 0건이라 L3 조건 아님"
+    },
+    "followups": [
+      {
+        "title": "원인 수정 개선안이 보류 중인 사건은 점검 항목이 잠시 사라져도 해결로 닫지 않음",
+        "evidence": "사건 20261210_001942_R12_ALL actions '다시 점검한 결과 S5 항목에서 사라짐' 으로 resolved, 같은 시각대 20261210002528_INC 는 pending(park 보완). 01:00:43 같은 서명 사건 20261210_010043_R12_ALL 다시 생성되고 Claude 조치 다시 호출됨",
+        "targets": [
+          "tools/VibeManager (사건 자동 해결 판정 코드, 함수 위치 미확인)"
+        ],
+        "before_after": "전: S5 항목이 다음 점검에 빠지면 연결 개선안이 pending 이어도 resolved, 재발 때 새 사건과 Claude 호출. 후: 연결 개선안이 pending 이나 park 상태면 사건을 '개선안 대기'로 두고 같은 서명 재발은 그 사건 count 만 올림",
+        "verify": "같은 서명 R12|S5|orch-usercheck.require flow-panel 사건 수 지금 2건(20261210_001942, 20261210_010043). 반영 전 다른 서명 미측정. 기대 = 개선안 pending 동안 같은 서명 새 사건 0건",
+        "rollback": "판정 코드 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261210022407_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210022407_INC",
+    "at": "2026-12-10T02:24:12+09:00"
+  },
+  "progressAt": "2026-12-10T02:24:12+09:00"
+}

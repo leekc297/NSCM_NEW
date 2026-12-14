@@ -50,7 +50,7 @@ const U = (w, f) => ({ weekly: { pct: w, resetsAt: fut }, windows: [{ type: 'sev
   chk('② 큰 그림 = 시작 표시, 지시문 만들기 전에 상한 검사(사람 지시 포함)', run.indexOf('agent.aiLimit()') > 0 && run.indexOf('agent.aiLimit()') < run.indexOf("say('start'") && run.indexOf('agent.aiLimit()') < run.indexOf('buildPrompt(c)') && !/!manual && L && L\.stop/.test(run.slice(0, 900)));
   const co = rd(path.join(dir, 'orch-consult.js')); const crun = co.slice(co.indexOf('async function run(manual, topic) {'));
   chk('② 컨설팅 = 요청 기록 전에 상한 검사(직접 요청 포함)', crun.indexOf('agent.aiLimit()') > 0 && crun.indexOf('agent.aiLimit()') < crun.indexOf("cev('consult.request'"));
-  const wb = rd(path.join(dir, 'workbench.js')); const ac = wb.slice(wb.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'), wb.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {') + 3000); // 2026-12-08 사람 입력 예외 줄이 늘어 3000
+  const wb = rd(path.join(dir, 'workbench.js')); const ac = require('./_src_range').fnBody(wb, '  askClaudeCore(p, prompt, harness, hmeta = {}) {', 'this.copilotEligible(hmeta)'); // 2026-12-09 개선안 20261209160405_SELF: 고정 3000자 대신 선언부터 Copilot 갈림까지
   chk('② VMU, VMA 대화, 체인 단계 = Claude, Copilot 갈림 전에 상한 검사', ac.indexOf("require('./ai-gate').check(p)") > 0 && ac.indexOf("require('./ai-gate').check(p)") < ac.indexOf('this.copilotEligible(hmeta)') && /limited: true/.test(ac));
   chk('② VMO 상단 자료 = d.ai.cap(상한 글, 멈춤)', /d\.ai\.cap = \{ weekly: cp0\.weekly[^}]*text: gt\.capText\(cp0, true\)[^}]*stop: !!L0\.stop/.test(wb));
   const br = rd(path.join(dir, 'copilot-bridge.js'));

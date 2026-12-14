@@ -1,0 +1,135 @@
+{
+  "id": "20261209120714_SELF",
+  "at": "2026-12-09T12:07:14+09:00",
+  "ms": 1796785634445,
+  "source": "self",
+  "status": "applied",
+  "sig": "리허설 환경 준비 이어 복사 저장소 안 스크립트 rn",
+  "title": "리허설 환경 준비 1/2: 저장소 안 이어 복사 스크립트(p9_copy_resume.py)로 사본 완성, 환경 기록 문서",
+  "evidence": "repair_20261209120007_SELF.json history 12:02:24 '대상 파일 없음: %TEMP%/p9_tools/p9_copy_resume.py' · tools/VibeManager/orch-proptarget.js:83 저장소 밖 대상은 존재 여부만 봄, :88 저장소 밖 newFiles 버림 · 앞 안 20261209103409_SELF 실패 원인 .vibe/logs/2026-12-09T11-28-58_claude_orch.log:137(원본 397,162파일), :204(robocopy 승인 확인), :233(81초에 40,000파일), 끝 줄 11:52:32 완료 알림 대기로 턴 종료, exit 1 · 사본 %TEMP%/p9_rehearsal/NSCM 에 일부 복사 남음(12-09 확인) (반영 실패한 20261209120007_SELF 를 고친 안 · 원인 12:02:24 준비 확인 실패(repair_20261209120007_SELF.json history). orch-selfcheck.js:974-975 가 orch-proptarget.js missing() 을 부르는데, orch-proptarget.js:83 은 %TEMP%/ 같은 저장소 밖 대상이면 실제 파일 유무만 보고 newFiles 칸과 신규 표시를 보지 않음. :88 fields() 도 상위 폴더가 저장소 안에 없는 newFiles 를 등록 때 버림. 그래서 %TEMP%/p9_tools/p9_copy_resume.py 처럼 저장소 밖에 새로 만들 파일은 늘 '대상 파일 없음'으로 막힘. %TEMP%/p9_tools 에 p9_copy_resume.py 없음(p9_copy.py, copy_tree.py, count_top.py, proc_check.py, manifest.py, p9_copy.log 만 있음, 12-09 확인). Doc/vm_multi_project/p9/rehearsal_env.md 는 before_after 근거로 새 파일 판정을 받아 막히지 않음. 저장소 밖 새 파일 판정 결함(orch-proptarget.js:83,88)은 이)",
+  "targets": [
+    "Doc/vm_multi_project/p9/p9_copy_resume.py",
+    "Doc/vm_multi_project/p9/rehearsal_env.md"
+  ],
+  "before_after": "전: 이어 복사 스크립트를 저장소 밖 %TEMP%/p9_tools 에 두어 준비 확인에서 막힘. 후: Doc/vm_multi_project/p9/p9_copy_resume.py(신규)가 원본 C:/Projects/NSCM 을 %TEMP%/p9_rehearsal/NSCM 으로 복사함. 제외 목록(.git, node_modules, .gradle)은 복사하지 않고, 크기와 수정 시각이 같은 파일은 건너뜀. 실행마다 --max-sec 480 에서 멈추고 'done N/M' 을 출력하며, 끝나면 'ALL DONE' 을 출력함. --count-only 는 원본, 사본 파일 수(제외 목록 밖)만 출력함. 반영 세션은 run_in_background, Monitor, 완료 알림 대기를 쓰지 않고, timeout 540000 전경 Bash 로 'ALL DONE' 이 나올 때까지 같은 명령을 반복함. 끝나면 Doc/vm_multi_project/p9/rehearsal_env.md(신규)에 원본, 사본 파일 수와 복사 시각, %TEMP%/p9_rehearsal/VibeCore 빈 폴더 확인 결과, CheckList·검증 프로세스 0건 확인 결과를 적음. 사본 전체 해시는 2/2 조각(다음 안)으로 넘김",
+  "verify": "python -c \"import os;print(os.path.exists('Doc/vm_multi_project/p9/p9_copy_resume.py'), os.path.exists('Doc/vm_multi_project/p9/rehearsal_env.md'))\" 반영 전 False False → 반영 뒤 기대 True True. python -u Doc/vm_multi_project/p9/p9_copy_resume.py C:/Projects/NSCM %TEMP%/p9_rehearsal/NSCM --count-only 원본, 사본 파일 수(제외 목록 밖) 반영 전 미측정 → 반영 뒤 기대 두 값 같음",
+  "rollback": "Doc/vm_multi_project/p9/p9_copy_resume.py, Doc/vm_multi_project/p9/rehearsal_env.md 삭제. %TEMP%/p9_rehearsal/NSCM 사본은 원본을 바꾸지 않으므로 그대로 두거나 폴더째 지움",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T12:07:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:09:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1208"
+    },
+    {
+      "at": "2026-12-09T12:10:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T12:29:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T12:29:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. v1 12:10:17 False False → 12:29:29 True True. v2 반영 전 미측정 → 12:29:20 src 359787 dst 359787 equal True. 복사 4회: 1회 480.7초 done 302452/359750, 2회 12:26:31 ALL DONE 359763/359763, 3회 12:28:00 ALL DONE 359779/359779, 4회 12:29:08 ALL DONE 359787/359787, 오류 0건, 사본에서 지움 0건. ast.parse 구문 확인 'syntax ok'. doc_ · 변경 16개 파일 · 대상 목록 밖 변경 10개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/_doc_style/git_plan.md.style.csv, Doc/_doc_style/install_plan.md.style.csv, Doc/_doc_style/runtime_impact.md.style.csv, Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+      "log": ".vibe\\logs\\2026-12-09T12-10-02_20261209120714SELF_claude_orch.log",
+      "sec": 1188,
+      "costUsd": 0.8949666000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/_doc_style/git_plan.md.style.csv",
+        "Doc/_doc_style/install_plan.md.style.csv",
+        "Doc/_doc_style/runtime_impact.md.style.csv",
+        "Doc/vm_multi_project/p9/core_root_design.md",
+        "Doc/vm_multi_project/p9/git_plan.md",
+        "Doc/vm_multi_project/p9/install_plan.md",
+        "Doc/vm_multi_project/p9/p9_copy_resume.py",
+        "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "Doc/vm_multi_project/p9/refs_config.csv",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/runtime_impact.md",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:39:09+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p9/p9_copy_resume.py",
+    "Doc/vm_multi_project/p9/rehearsal_env.md"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261209120007_SELF",
+  "repairRoot": "20261209103409_SELF",
+  "repairDepth": 2,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796785659284,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796785801285,
+  "aiEndMs": 1796786991087,
+  "verifyJudge": {
+    "at": "2026-12-09T12:29:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1208",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796786995619,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c os.path.exists(...) 반영 전 12:10:17 'False False' → 반영 뒤 12:29:29 'True True'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "p9_copy_resume.py C:/Projects/NSCM C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM --count-only 반영 전 미측정 → 12:29:20 'src 359787 dst 359787 only_src 0 only_dst 0 equal True'. 앞선 대조 12:26:59 src 359778/dst 359763, 12:28:14 src 359781/dst 359779 는 다른 세션이 원본에 새 파일을 만들던 중이라 차이가 남. 마지막 복사(12:29:08 ALL DONE) 직후 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/p9_copy_resume.py",
+      "Doc/vm_multi_project/p9/rehearsal_env.md"
+    ],
+    "verify_result": "v1 12:10:17 False False → 12:29:29 True True. v2 반영 전 미측정 → 12:29:20 src 359787 dst 359787 equal True. 복사 4회: 1회 480.7초 done 302452/359750, 2회 12:26:31 ALL DONE 359763/359763, 3회 12:28:00 ALL DONE 359779/359779, 4회 12:29:08 ALL DONE 359787/359787, 오류 0건, 사본에서 지움 0건. ast.parse 구문 확인 'syntax ok'. doc_style.py rehearsal_env.md '문장 19 | 위반 0'. VibeCore 0건, 검증 프로세스 0/388건(12:26:59)",
+    "note": "사본 %TEMP%/p9_rehearsal/NSCM 은 targets 밖 저장소 외부 경로이나 before_after 가 정한 복사 대상이라 2026-12-03 상시 지시(사람 승인 기다리지 않음)대로 진행함. run_in_background, Monitor 를 쓰지 않고 timeout 540000 전경 Bash 로 반복함. 사본 전체 해시는 2/2 조각(다음 안). 시험 중 생긴 Doc/vm_multi_project/p9/__pycache__ 는 지움. doc_style.py 가 Doc/_doc_style/rehearsal_env.md.style.csv 를 만들었을 수 있으나 생겼는지 확인하지 않음"
+  },
+  "snap": "prop_20261209120714_SELF",
+  "earlyClosed": "2026-12-09T12:29:55+09:00"
+}

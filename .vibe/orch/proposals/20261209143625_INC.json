@@ -1,0 +1,70 @@
+{
+  "id": "20261209143625_INC",
+  "at": "2026-12-09T14:36:25+09:00",
+  "ms": 1796794585780,
+  "source": "incident",
+  "status": "pending",
+  "sig": "열린 일 장부가 조치 상한에 걸린 서명 사건을 에이전트에 다시 넘기지 않고 진단 사다리 ln 묶음으로 넘김",
+  "title": "열린 일 장부가 조치 상한에 걸린 서명 사건을 에이전트에 다시 넘기지 않고 진단 사다리 L3 묶음으로 넘김",
+  "evidence": "orch-worklist.js:238-241 담당 VMO 사건을 agent.enqueue 로 넘김. orch-agent.js:408 attempts(sig) >= agentMaxAttempts(2) 이면 needUser 로 되돌리고 조치하지 않음. agent_attempts.json 'R7|응답 중 종료' 11회. orch-ladder.js scan(58행~) 묶음 출처 recur, edits, false, applyfail, usercheck, purpose, useraxis 이고 조치 상한 출처 없음. 사건 20261209_030920_R7_ALL, 20261209_034517_R7_ALL 의 actions 08:35, 09:15, 10:25, 10:27 기록",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_orch_ladder.js"
+  ],
+  "before_after": "변경 전: 상한에 걸린 서명의 need-user 사건을 60분마다 에이전트에 넘기고, 에이전트가 바로 되돌려 다시 넘김 3회 뒤 U3 실패가 남. 변경 후: (1) orch-agent.js 가 attempts 를 module.exports 에 내보냄. (2) orch-ladder.js scan 에 출처 'L3|attempts|<서명>'을 추가함. 조건은 agent_attempts.json 14일 시도 수가 agentMaxAttempts 이상이고 같은 서명의 열린 사건 또는 need-user 사건이 1건 이상인 것. 근거는 사건 id 와 시도 수. (3) orch-worklist.js build 는 담당 VMO 이고 R12 가 아닌 사건의 서명이 상한 이상이면 wait '구조 진단 대기(L3|attempts|<서명>)'를 적고, tick 은 에이전트에 넘기지 않음. L3 묶음이 개선안을 내면 기존 계약(orch-worklist.js:55-58)대로 '개선안 진행' 대기로 넘어감",
+  "verify": "node tools/VibeManager/test/t_orch_worklist.js 에 시험 추가: 사건 20261209_030920_R7_ALL 의 actions 와 attempts 11, 상한 2 를 넣고 tick 을 돌리면 agent.enqueue 0회, wait 에 'L3|attempts|R7|응답 중 종료'. node tools/VibeManager/test/t_orch_ladder.js 에 시험 추가: 같은 입력으로 scan 결과에 key 'L3|attempts|R7|응답 중 종료' 1건. 이어서 node tools/VibeManager/test/run_all.js 실행. 지금 값: .vibe/orch/selfcheck/result.json S13|U3|needUserVmo fail 2건(13:20). 기대값: 반영 뒤 같은 사건은 needUserVmo 대상에서 빠지고 L3 묶음 1건이 생김",
+  "rollback": "targets 5개 파일을 반영 전 백업(.bak)으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건: 장부의 다시 넘김 대상(에이전트)이 상한 때문에 조치하지 못하는 경로. 같은 감지기 U3 needUserVmo 재발 기록은 과거 사건 0건이라 L3 조건 재발 2건 미충족",
+  "incident": "20261209_132014_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11 15:13:08",
+      "by": "VMO",
+      "what": "앞 차례 20261209235057_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U3|needUserVmo"
+    ],
+    "funcs": [
+      {
+        "file": "orch-worklist.js",
+        "fn": "tick"
+      },
+      {
+        "file": "orch-worklist.js",
+        "fn": "build"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      }
+    ],
+    "events": [
+      {
+        "type": "need",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261209235057_SELF 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:08",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261209235057_SELF"
+  },
+  "autoWaitMs": 1802153588659,
+  "autoTried": false
+}

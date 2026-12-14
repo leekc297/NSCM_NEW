@@ -1,0 +1,79 @@
+{
+  "id": "20261211_115744_R12_ALL",
+  "at": "2026-12-11T11:57:44+09:00",
+  "ms": 1796957864286,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_proc_registry.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_proc_registry.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 22 · FAIL 1 · FAIL VM js 에 child_process 직접 require 없음 [\"orch-awake.js\"] / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_proc_registry.js",
+    "file": "t_proc_registry.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T11:57:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T11:58:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 다른 세션 작업 13e4a064 가 고치던 tools/VibeManager/orch-awake.js 가 child_process 를 직접 불러, test/t_proc_registry.js:14-15 직접 require 검사에 걸림. 지금 orch-awake.js:10 은 require('./proc-registry').cp('orch-awake') 로 원장을 거쳐 부름(파일 수정 2026-12-11 11:57, 사건 11:57:44). · 허용 범위 밖 파일 변경 3개: Doc/_doc_style/CHANGELOG.md.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261211115850_INC · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-11T11-58-05_inc20261211115744R12ALL_claude_orch.log",
+      "sec": 39,
+      "turns": 8,
+      "costUsd": 0.48026179999999996,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T12:13:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "다른 세션 작업 13e4a064 가 고치던 tools/VibeManager/orch-awake.js 가 child_process 를 직접 불러, test/t_proc_registry.js:14-15 직접 require 검사에 걸림. 지금 orch-awake.js:10 은 require('./proc-registry').cp('orch-awake') 로 원장을 거쳐 부름(파일 수정 2026-12-11 11:57, 사건 11:57:44).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-awake.js 의 child_process 부르는 줄 확인, t_proc_registry.js 단독 재실행",
+        "result": "orch-awake.js:10 원장 경유 확인, 시험 ALL PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-11 11:58:23 node tools/VibeManager/test/t_proc_registry.js tools/VibeManager → ALL PASS(.vibe/orch/selfcheck/t_procreg_now.txt)",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": null,
+    "level": "L2",
+    "levelWhy": "같은 서명 R12|S2|t_proc_registry.js 2건(12-09 msg-guard.js, 12-11 orch-awake.js). 대상 파일이 달라 같은 파일을 다시 고친 재발에 해당하지 않음. 이번 건은 다른 세션이 이미 고침",
+    "summary": "orch-awake.js 는 다른 세션 13e4a064 가 고치는 파일이라 이 세션은 수정하지 않음. 그 작업이 원장 경유로 바꿔 시험이 통과함",
+    "followups": [
+      {
+        "title": "새 VM js 파일이 child_process 를 직접 부르는 것을 작성 직후에 잡기",
+        "evidence": "같은 서명 사건 2건: 20261209_164752_R12_ALL(msg-guard.js:84), 20261211_115744_R12_ALL(orch-awake.js). 둘 다 다른 작업이 고치던 중 S2 자가진단이 잡음",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "전: 다른 작업이 아직 고치는 중인 파일(orch-busy 목록)도 S2 시험 실패로 바로 사건을 올림. 후: 실패 파일이 orch-busy 목록에 있으면 그 작업이 끝난 뒤 다시 시험하고, 그래도 실패하면 사건을 올림",
+        "verify": "node tools/VibeManager/test/t_proc_registry.js tools/VibeManager 지금 ALL PASS. 이 변경으로 줄어드는 사건 건수는 반영 전 미측정",
+        "rollback": "orch-selfcheck.js 를 .bak 백업본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "shownAt": "2026-12-11T11:58:54+09:00",
+  "shownMs": 1796957934253
+}

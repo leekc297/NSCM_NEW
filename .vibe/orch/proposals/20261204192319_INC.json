@@ -23,7 +23,13 @@
   "levelWhy": "같은 서명 R12|S13|U3|stuckProp 사건 22건(11-20~12-04), 12-04 하루 3건. 줄 맨 앞 안이 확인된 2건(11:36 앞 차례 대기, 15:03 남은 대기 시각)이 같은 원인(applyQueue 가 반영 루프 진입 조건을 따로 갖지 않음). 진단 사다리 묶음 L3|usercheck|U3 이 이미 열려 있음",
   "incident": "20261204_150322_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12 23:22:20",
+      "by": "VMO",
+      "what": "앞 차례 20261209073902_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R12|S13|U3|stuckProp"
@@ -48,5 +54,15 @@
     ]
   },
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "시간 초과 보류(앞 차례 20261209073902_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 23:22:20",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261209073902_INC"
+  },
+  "autoWaitMs": 1802269340297,
+  "autoTried": false
 }

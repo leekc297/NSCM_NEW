@@ -2,6 +2,8 @@
 //   사용: node test/t_gen_profile.js [VibeManager 폴더]
 //   등급 4(S, M, L, E) × 덮어쓰기 표본(없음, audit 덮어쓰기, GMP 규제, 덮어쓰기 + GMP) 통과 확인
 'use strict';
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const vm = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const P = require(path.join(vm, '..', 'Harness', 'generative', 'profile.js'));
@@ -38,6 +40,35 @@ const thrown = f => { try { f(); return false; } catch { return true; } };
 ok(thrown(() => P.effective('X')), '⑦ 등급 값 오류 = 예외');
 ok(thrown(() => P.effective('S', { nope: 'L' })), '⑦ 없는 항목 덮어쓰기 = 예외');
 ok(thrown(() => P.effective('S', { audit: 'Z' })), '⑦ 덮어쓰기 등급 값 오류 = 예외');
+
+// ⑧ 규모 등급 원장 연결(개선안 20261208232015_SELF): 원장 값 일치, 원장 값 변경 반영, 원장 없음·깨짐 = 초안
+const catFile = path.join(vm, '..', 'catalog', 'scale_profiles.json');
+const cat = JSON.parse(fs.readFileSync(catFile, 'utf8'));
+const keyOf = k => ({ localeCurrency: 'i18n', codeNumbering: 'codeScheme', perfOps: 'perf' }[k] || k);
+const src = P.TABLE_SOURCE || {};
+ok(src.from === 'catalog' && path.resolve(src.file) === path.resolve(catFile) && !src.missing.length, '⑧ 표 출처 = 원장, 빠진 항목 0', JSON.stringify(src));
+const diff = [];
+for (const it of cat.items) for (const g of P.GRADES) {
+  const x = P.effective(g).items[keyOf(it.key)];
+  if (!x || x.value !== it.values[g] || x.label !== it.label) diff.push(`${it.key}.${g}`);
+}
+ok(cat.items.length === 10 && !diff.length, `⑧ 원장 값 일치 ${cat.items.length}항목 × 4등급`, diff.join(','));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gen_profile_'));
+try {
+  const f = path.join(tmp, 'scale_profiles.json');
+  const c2 = JSON.parse(JSON.stringify(cat));
+  c2.items.find(i => i.key === 'perfOps').values.L = '시험 값';
+  c2.items = c2.items.filter(i => i.key !== 'screen');
+  fs.writeFileSync(f, JSON.stringify(c2));
+  const t2 = P.loadTable(f);
+  ok(P.effective('L', null, { table: t2.table }).items.perf.value === '시험 값', '⑧ 원장 값 변경 = 실효 값에 반영');
+  ok(t2.source.missing.join() === 'screen' && t2.table.screen.L === P.DRAFT_TABLE.screen.L, '⑧ 원장에 없는 항목 = 초안 값, missing 에 기록');
+  fs.writeFileSync(f, '{ 깨진 원장');
+  const t3 = P.loadTable(f);
+  ok(t3.source.from === 'draft' && /읽기 실패/.test(t3.source.error) && t3.table === P.DRAFT_TABLE, '⑧ 깨진 원장 = 초안 표, 사유 기록');
+  const t4 = P.loadTable(path.join(tmp, 'none.json'));
+  ok(t4.source.from === 'draft' && t4.table === P.DRAFT_TABLE, '⑧ 원장 없음 = 초안 표');
+} finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
 console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS  PASS ${pass}`);
 process.exit(fail ? 1 : 0);

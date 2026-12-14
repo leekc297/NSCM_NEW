@@ -1,0 +1,30 @@
+{
+  "id": "20261213164846_SELF",
+  "at": "2026-12-13T16:48:46+09:00",
+  "ms": 1797148126178,
+  "source": "self",
+  "status": "pending",
+  "sig": "scm 팩 glossary.csv 에 칸 이름 약어 n종 등록",
+  "title": "SCM 팩 glossary.csv 에 칸 이름 약어 34종 등록",
+  "evidence": "domain_check.js --all 의 domain-scm unregistered 39(entities.csv 31칸, industry 8칸). 계약 tools/packs/domainpack_v1.json:70 attr_id = glossary.csv abbr 조합",
+  "targets": [
+    "tools/packs/domain/scm/glossary.csv"
+  ],
+  "before_after": "약어 34종 없음 → GRP, UNIT, USE, REGION, MIN, LOT, SIZE, VALID, FROM, TO, PARENT, CHILD, PER, LOSS, WORK, START, WEEKS, BASE, CONFIRM, PRIORITY, ID, NET, REQ, HOUR, END, METHOD, MATERIAL, GRADE, WEIGHT, SHELF, EXPIRE, QC, EOL, ALT 행 추가(term_id, label_ko, label_en, abbr, kind, row_status 초안). MES 팩 glossary.csv 에 같은 약어가 있으면 그 라벨을 씀",
+  "verify": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm(지금 unregistered 39, ok false, 기대 unregistered 0, ok true). node tools/VibeManager/test/t_packs.js tools/VibeManager(지금 PASS 28 FAIL 2, 기대 FAIL 0)",
+  "rollback": "glossary.csv 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209005116_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

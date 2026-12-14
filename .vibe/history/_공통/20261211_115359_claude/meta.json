@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-11T11:53:59+09:00",
+  "end": "2026-12-11T11:58:44+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO의 BATCH JOB 실행 부분에 진행 중에만 Windows 깨어 있기 요청을 걸고, 끝나거나 멈추면 해제하도록 수정해 주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-11T11-53-59_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-05T18:00:23+09:00",
   "ms": 1796461223955,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "맥락 해석기 expectdir 를 요구 원장 투영 위치와 맞춤",
   "title": "맥락 해석기 expectDir 를 요구 원장 투영 위치와 맞춤",
   "evidence": "tools/Harness/vibe_ctx.py 481, 485줄 spec_dir = paths.spec 또는 Doc/spec, expectDir = spec_dir. tools/packs/spec/doc-spec/gen/spec_build.py 63~72줄 paths.spec = 원천 문서 입력 폴더, 129줄 원장 출력 = <프로젝트>/Doc/spec, spec_project.py 114~115줄 투영 = <Doc/spec>/screens. spec_project selftest 표본 project.json paths.spec='spec_src' 면 expectDir = px/spec_src(원천 xlsx 폴더)라 화면 사실 없음",
@@ -25,7 +25,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T10:49:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T10:53:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8359, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/verify/backlog_types.py, tools/Harness/verify/doc_proof.py, tools/Harness/verify/run_docs_batch.py), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1049"
+    },
+    {
+      "at": "2026-12-13T10:54:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 10:56:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T10:59:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(14.6초), 문장 규칙 위반 0 · 146.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 10:59:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261213105925_SELF, 20261213105932_SELF"
+    },
+    {
+      "at": "2026-12-13T10:59:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-13 10:55:05 반영 전 → 10:55:47 반영 뒤. px(paths.spec='spec_src') expectDir Doc\\spec → Doc\\spec. pl(paths.specLedger='ledger/req') expectDir Doc\\spec → ledger\\req. NSCM 덤프 diff 0(Python 149줄, JS 151줄). t_spec_ctx 는 시험만 더했을 때 'SOME FAIL PASS 20 FAIL 1' → 코드 반영 뒤 'ALL PASS 21'. t_orch_hotreload 'ALL · 변경 9개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T10-54-06_20261205180023SELF_claude_orch.log",
+      "sec": 158,
+      "costUsd": 0.9564383999999999,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_spec_ctx.js",
+        "tools/VibeManager/test/t_vision_history.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/test/t_vmo_engine.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T11:28:00+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 39.9초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:30:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161951_SELF",
@@ -38,7 +98,93 @@
     "tools/VibeManager/test/t_vibe_ctx.js",
     "tools/VibeManager/test/t_vm_projects.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797126552384,
+  "autoFp": "1c5a6dc2d6",
+  "applyStartMs": 1797126840608,
+  "aiEndMs": 1797127005435,
+  "verifyJudge": {
+    "at": "2026-12-13T10:56:55+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(14.6초), 문장 규칙 위반 0 · 146.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1049",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797127163514,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 시험 프로젝트 px(greenfield, paths.spec='spec_src')를 python 스크립트로 resolve(). python -c 대신 같은 호출을 담은 임시 파일로 실행. 반영 전(10:55:05) Python, JS 모두 expectDir=Doc\\spec, specDir=spec_src → 반영 뒤(10:55:47) 같은 값"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 <px>/Doc/spec 과 같음. 반영 전 값도 Doc\\spec 임(앞선 반영 20261205180027_SELF 결과). 이번 변경분은 paths.specLedger='ledger/req' 사례로 확인: 반영 전 Doc\\spec → 반영 뒤 ledger\\req (Python, JS 같음)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "NSCM resolve 덤프를 편집 전후로 줄 비교: 'NSCM py lines 149 diff 0', 'NSCM js lines 151 diff 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_spec_ctx.js"
+    ],
+    "verify_result": "2026-12-13 10:55:05 반영 전 → 10:55:47 반영 뒤. px(paths.spec='spec_src') expectDir Doc\\spec → Doc\\spec. pl(paths.specLedger='ledger/req') expectDir Doc\\spec → ledger\\req. NSCM 덤프 diff 0(Python 149줄, JS 151줄). t_spec_ctx 는 시험만 더했을 때 'SOME FAIL PASS 20 FAIL 1' → 코드 반영 뒤 'ALL PASS 21'. t_orch_hotreload 'ALL PASS 40', t_project_roundtrip 'ALL PASS 19/19', t_skills 'ALL PASS PASS 15', t_vibe_ctx 'ALL PASS 58', t_vm_projects 'ALL PASS 39'(10:55:54). node --check NODE_OK, py_compile PY_OK. 문장 규칙 'vibe-ctx.js | 문장 10 | 위반 0'(반영 전 0), 't_spec_ctx.js | 문장 15 | 위반 0'. 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "앞선 반영 20261205180027_SELF 가 expectDir = <doc>/spec 과 specDir(원천 문서) 분리를 이미 넣어, 남은 paths.specLedger 부분만 고침. specSrcDir 이름은 만들지 않음: 같은 값이 specDir 로 나와 있고 키를 더하면 NSCM 덤프 차이 0 조건에 어긋남. G7 생성 연결의 paths.spec 우선 사용은 대기 안 20261213091430_SELF 에 있어 다시 올리지 않음. 걸린 시간은 측정하지 않음",
+    "followups": [
+      {
+        "title": "요구 원장을 쓰는 도구 3개가 paths.specLedger 를 읽지 않음",
+        "evidence": "tools/packs/spec/doc-spec/gen/spec_build.py build() 는 out_dir 기본값이 <project>/Doc/spec, spec_project.py:114 는 spec_dir 기본값이 Doc/spec, tools/Harness/generative/g6_spec.js:241 은 <doc>/spec 고정. 맥락 해석기 expectDir 는 paths.specLedger 를 먼저 씀(vibe_ctx.py:484, vibe-ctx.js:244). 이 키를 채운 프로젝트는 쓰는 폴더와 읽는 폴더가 달라짐. spec_build.py, spec_project.py 는 paths.doc 도 읽지 않음",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_build.py",
+          "tools/packs/spec/doc-spec/gen/spec_project.py",
+          "tools/Harness/generative/g6_spec.js"
+        ],
+        "before_after": "기본 출력 폴더 = Doc/spec 고정(g6_spec.js 는 <doc>/spec) → paths.specLedger, 없으면 <doc>/spec. --out, --spec 인자가 있으면 종전처럼 인자 값",
+        "verify": "paths.specLedger='ledger/req' 시험 프로젝트에서 세 도구를 인자 없이 실행해 출력 폴더 확인. 지금 값 반영 전 미측정(소스 기준 Doc/spec), 기대값 ledger/req. 키가 없는 프로젝트는 출력 폴더 변화 없음. 각 도구 자기 시험 통과",
+        "rollback": "세 파일 .bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "coverage.py, gen_expect.py expect_src 의 Doc/spec 대체 분기를 맥락 해석기 expectDir 로 바꿈",
+        "evidence": "tools/Harness/verify/coverage.py:36~51 과 gen_expect.py:33~50 이 paths.spec 과 <doc>/spec 중 screens 폴더가 있는 쪽을 따로 고름. 해석기 expectDir 가 요구 원장 폴더를 내므로 대체 분기가 필요 없음. paths.specLedger 도 읽지 않아 해석기와 값이 다름. 개선안 20261205180023_SELF before_after 에 '그 뒤 삭제 대상'으로 적혔으나 targets 밖",
+        "targets": [
+          "tools/Harness/verify/coverage.py",
+          "tools/Harness/verify/gen_expect.py"
+        ],
+        "before_after": "신규 프로젝트 원천 폴더 = paths.spec 또는 <doc>/spec 을 screens 유무로 고름 → paths.specLedger, 없으면 <doc>/spec(맥락 해석기 expectDir 와 같은 값). 전환 프로젝트는 종전 Doc/asisfacts 그대로",
+        "verify": "paths.spec='spec_src', paths.specLedger='ledger/req' 시험 프로젝트(screens 폴더 없음)에서 두 파일 expect_src() 출력. 지금 값 반영 전 미측정(소스 기준 spec_src), 기대값 ledger/req. NSCM expect_src() 는 Doc/asisfacts, False 그대로",
+        "rollback": "두 파일 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205180023_SELF",
+  "earlyClosed": "2026-12-13T10:59:23+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
 }

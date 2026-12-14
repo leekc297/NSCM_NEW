@@ -1,28 +1,28 @@
-# VIBEMATE 명칭 기준
+# VIMAESTRO 명칭 기준
 
-2026-12-07 사용자 지시로 만듦. 2026-12-08 사용자 지시로 솔루션 이름을 VIMOBIT 에서 VIBEMATE 로 바꿈. 상품설명서, 소개 자료, 매뉴얼에서 이 문서를 기준으로 씀.
+2026-12-07 사용자 지시로 만듦. 2026-12-08 사용자 지시로 솔루션 이름을 VIMOBIT 에서 VIBEMATE 로 바꿈. 2026-12-14 사용자 지시로 VIMAESTRO 로 바꿈(VIBEMATE 가 성인용품 이름으로 쓰인다는 회신). 상품설명서, 소개 자료, 매뉴얼에서 이 문서를 기준으로 씀.
 
 ## 이름
 
 | 구분 | 값 |
 |---|---|
-| 솔루션 이름 | VIBEMATE(읽기 바이브메이트, 문장 안 표기 VibeMate) |
+| 솔루션 이름 | VIMAESTRO(읽기 비마에스트로, 문장 안 표기 Vimaestro) |
 | 약어 | VM |
-| 예전 이름 | VIMOBIT(2026-12-07~12-08), Vibe_Manager(Vibe Manager) |
+| 예전 이름 | VIBEMATE(2026-12-08~12-14), VIMOBIT(2026-12-07~12-08), Vibe_Manager(Vibe Manager) |
 | 작성자 표기 | MARISOFT |
 
 ## 이름 뜻
 
-VIBEMATE 는 'VIBE + MATE'를 결합한 합성어임. 바이브 코딩을 같이 하는 AI 동료라는 뜻. 약어 VM 과 모듈 약어 VMO, VMW, VMU, VMA 는 그대로 씀.
+VIMAESTRO 는 'VI + MAESTRO'를 결합한 합성어임. VI 는 바이브 코딩(Vibe coding)에서 따옴. 바이브 코딩을 지휘하는 AI 라는 뜻. 약어 VM 과 모듈 약어 VMO, VMW, VMU, VMA 는 그대로 씀.
 
 ## 모듈 이름
 
 | 약어 | 이름 | 역할 |
 |---|---|---|
-| VMO | VibeMate Orchestra | 감시, 자가진단, 보완, Role 작업을 지휘하고 조율하는 코어 모듈 |
-| VMW | VibeMate Work | 화면 단위 작업과 문서 업무를 처리하는 작업 모듈 |
-| VMA | VibeMate Agent | 사용자를 대신해 움직이는 AI 대화 모듈 |
-| VMU | VibeMate UI | 화면 ID 단위 체인과 진행을 보여주는 화면 모듈 |
+| VMO | Vimaestro Orchestra | 감시, 자가진단, 보완, Role 작업을 지휘하고 조율하는 코어 모듈 |
+| VMW | Vimaestro Work | 화면 단위 작업과 문서 업무를 처리하는 작업 모듈 |
+| VMA | Vimaestro Agent | 사용자를 대신해 움직이는 AI 대화 모듈 |
+| VMU | Vimaestro UI | 화면 ID 단위 체인과 진행을 보여주는 화면 모듈 |
 
 ## 화면 이름
 
@@ -32,7 +32,7 @@ VIBEMATE 는 'VIBE + MATE'를 결합한 합성어임. 바이브 코딩을 같이
 
 ## 바꾸지 않는 내부 이름
 
-화면에 보이는 이름만 VIBEMATE 로 씀. 아래는 설정, 설치, 명령 연결이 끊기지 않게 그대로 둠.
+화면에 보이는 이름만 VIMAESTRO 로 씀. 아래는 설정, 설치, 명령 연결이 끊기지 않게 그대로 둠.
 
 | 대상 | 값 |
 |---|---|

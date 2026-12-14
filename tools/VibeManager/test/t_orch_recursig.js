@@ -50,4 +50,24 @@ const t0 = 1000; const old = [{ type: 'chain.start', ms: t0, wb: 9, screen: 'TST
 const ho = rs.hits(OLD, { incidents: [{ rule: 'R14', ms: 5 }, { rule: 'R5', sig: 'R5|gone|chain|c', ms: 6 }, { rule: 'R5', sig: 'R5|reloadcut|vm', ms: 7 }], events: old, sinceMs: 0 });
 chk('종전 조건 표본: 사건 2 · user.stop 실행 중 1 · wait.start 2 = 5건', ho.n === 5 && ho.rules.R14 === 1 && ho.rules['R5|gone'] === 1 && ho.events === 3 && ho.items.filter(i => i.type === 'wait.start').length === 2, JSON.stringify(ho));
 
+// 5) 개선안 20261210013334_SELF: 넓은 조건 broad · 미측정 · 기준선 base
+const U8 = { rules: ['R12'], events: [{ type: 'incident', noRunId: false, running: false }] }; // 20261202091416_SELF 서명 원문
+const nb = rs.norm(U8);
+chk('R12 단독, type incident = broad 2건(rules, events 는 그대로 저장)', nb && JSON.stringify(nb.broad) === JSON.stringify(['rule:R12', 'event:incident']) && nb.rules.join() === 'R12' && nb.events.length === 1, JSON.stringify(nb));
+chk("'R12|S5' = broad · 'R12|S5|writeOpen' = broad 아님", JSON.stringify(rs.norm({ rules: ['R12|S5', 'R12|S5|writeOpen'] }).broad) === JSON.stringify(['rule:R12|S5']));
+chk('종전 서명(R14, R5|gone, user.stop) = broad 필드 없음', !('broad' in rs.norm(OLD)));
+const incU = [{ rule: 'R12', sig: 'R12|S5|writeOpen', ms: 5000 }, { rule: 'R12', sig: 'R12|S13|U21', ms: 6000 }];
+const hu = rs.hits(U8, { incidents: incU, events: [{ type: 'incident', ms: 5000 }], sinceMs: 4000, nowMs: 8000 });
+chk('넓은 조건뿐인 서명 = unmeasured, n 0, recur false', hu.unmeasured === true && hu.n === 0 && hu.recur === false && hu.items.length === 0, JSON.stringify(hu));
+const hm = rs.hits({ rules: ['R12', 'R14'] }, { incidents: incU.concat([{ rule: 'R14', ms: 7000 }]), sinceMs: 4000, nowMs: 8000 });
+chk('넓은 조건 + 좁은 조건 = 좁은 조건만 셈(R14 1), broad 표시', hm.n === 1 && hm.rules.R14 === 1 && !hm.rules.R12 && !hm.unmeasured && hm.broad.join() === 'rule:R12', JSON.stringify(hm));
+const incB = [{ rule: 'R14', ms: 1500 }, { rule: 'R14', ms: 2500 }, { rule: 'R14', ms: 4500 }];
+const hb = rs.hits({ rules: ['R14'] }, { incidents: incB, sinceMs: 4000, nowMs: 6000 });
+chk('효력 뒤 1건 ≤ 효력 전 같은 길이 구간(2000~3999) 1건 = recur false', hb.n === 1 && hb.base === 1 && hb.recur === false && hb.baseFrom === 2000 && hb.baseTo === 3999, JSON.stringify(hb));
+const hb2 = rs.hits({ rules: ['R14'] }, { incidents: incB.concat([{ rule: 'R14', ms: 5000 }]), sinceMs: 4000, nowMs: 6000 });
+chk('효력 뒤 2건 > 기준선 1건 = recur true', hb2.n === 2 && hb2.base === 1 && hb2.recur === true, JSON.stringify(hb2));
+chk('효력 시각 0 = 기준선 0, n 그대로', (() => { const r = rs.hits(OLD, { incidents: [{ rule: 'R14', ms: 5 }], events: [], sinceMs: 0 }); return r.n === 1 && r.base === 0 && r.recur === true; })());
+const hc = rs.hits({ events: ['wait.start'] }, { incidents: [], events: [{ type: 'wait.start', ms: 5000 }], sinceMs: 4000, nowMs: 6000 });
+chk('이벤트 조건인데 events 첫 줄이 기준 구간 시작(2000)보다 늦음 = baseCut', hc.baseCut === true && hc.n === 1, JSON.stringify(hc));
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

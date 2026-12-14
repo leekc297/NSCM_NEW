@@ -1,0 +1,27 @@
+{
+  "id": "20261212192644_INC",
+  "at": "2026-12-12T19:26:44+09:00",
+  "ms": 1797071204071,
+  "source": "incident",
+  "status": "pending",
+  "sig": "묶음 끝 게이트의 laterfix 가 자동으로 더한 시험 testsadded 을 뒤 차례 안이 고칠 시험으로 세지 않게 함",
+  "title": "묶음 끝 게이트의 laterFix 가 자동으로 더한 시험(testsAdded)을 뒤 차례 안이 고칠 시험으로 세지 않게 함",
+  "evidence": "tools/VibeManager/orch-improve.js:933 laterFix 는 대기 안의 targets 에 있는 시험 파일 실패를 되돌림 사유에서 뺌. targets 에는 addTestTargets(96줄)가 더한 회귀 시험도 들어 있음. 2026-12-12 19:11 게이트가 t_orch_agent.js FAIL 3 을 20261211184855_SELF 몫으로 넘겨 20261204085857_INC 의 회귀가 반영 완료로 남음. 그 안의 t_orch_agent.js 는 testsAdded 에 있음. 지금 순서표의 대기 안이 가리는 시험 파일 281개, testsAdded 를 빼면 48개이고 t_orch_agent.js 는 빠짐(19:25 측정). orch-batch.js:597 tgt 는 이미 testsAdded 를 빼고 셈",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "전: laterFix 가 q.targets 의 시험 파일 전부를 고칠 대상으로 봄. 후: q.testsAdded 에 있는 시험은 빼고 안이 직접 적은 시험만 봄. 직접 적은 시험의 실패를 되돌림 사유에서 빼는 동작은 그대로 둠. 시험 2건 추가: testsAdded 에만 있는 시험의 실패는 covered 0건, 직접 대상 시험의 실패는 covered 1건",
+  "verify": "node tools/VibeManager/test/t_orch_wave.js: 반영 전 미측정. 반영 뒤 기대 ALL PASS 와 새 시험 2건 PASS. 새 시험만 넣고 코드를 고치지 않은 상태에서는 testsAdded 사례가 FAIL 이어야 함",
+  "rollback": "orch-improve.js, t_orch_wave.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "판정 함수 laterFix 1곳의 오판. 이번에 회귀가 통과한 것을 확인한 사례는 t_orch_agent.js 1건",
+  "incident": "20261212_192044_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

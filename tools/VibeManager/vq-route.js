@@ -7,21 +7,25 @@ const fs = require('fs'); const path = require('path'); const cp = require('./pr
 const LOOKS = /쿼리|QUERY|\bSQL|회신|결과[^\n]{0,10}(보냅|보내)|VQ\||(ORA|PLS)-\d{5}|\d{2}번?\s*실행|경과 시간|-{25,}/i;
 const LIMIT_MS = 150000;
 
+// 2026-12-10 사용자 지시 R332('실행하지 말고 쿼리만 제공해주세요.') = 생성기에 --no-run 을 넘겨 사내 DB 실행 생략. '20번 실행 시 오류' 같은 글은 걸리지 않음
+const NO_RUN = /실행\s*하지\s*말|실행\s*없이|실행\s*금지|쿼리만\s*(제공|주세요|줘)/;
 function looks(text) { return LOOKS.test(String(text || '')); }
+function noRun(text) { return NO_RUN.test(String(text || '')); }
 function enabled(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h.orch && h.orch.vqPrepare === false); } catch { return true; } }
 function stamp(d = new Date()) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}_${d.getMilliseconds()}`; }
 
 /** 종료 코드와 결과 파일 → { state: none|ok|part|fail, md, rel, note } */
-function verdict(code, md, relOut) {
+function verdict(code, md, relOut, noRunReq) {
   if (code === 3) return { state: 'none' };
   if (!md || (code !== 0 && code !== 1)) return { state: 'fail' };
   const state = code === 0 ? 'ok' : 'part';
   // 2026-12-04 R323: 사용자가 회신한 실행 결과 해석(md 에 '## 회신 결과 해석')은 원인, 근거 값, 조치를 본문에 적음
   const reply = /^## 회신 결과 해석/m.test(md);
-  const note = ` [검증 쿼리 자동 회신 결과 ${relOut}. 이 내용은 사용자에게 이미 보임] 이 파일을 먼저 읽는다. 적힌 SQL 파일과 사내 실행 결과를 다시 만들거나 다시 조회하지 않고, 룰 문서를 새로 열지 않는다(10_RULES_KEEP A-12). `
+  const note = ` [검증 쿼리 자동 회신 결과 ${relOut}. 이 내용은 사용자에게 이미 보임] 이 파일을 먼저 읽는다. ${noRunReq ? '적힌 SQL 파일을 다시 만들지 않고' : '적힌 SQL 파일과 사내 실행 결과를 다시 만들거나 다시 조회하지 않고'}, 룰 문서를 새로 열지 않는다(10_RULES_KEEP A-12). `
     + (state === 'part' ? '자동 생성 못함, 오류로 적힌 항목만 이어서 처리한다. ' : '')
     + (reply ? `요청 가운데 이 결과에 없는 항목만 처리하고, 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크 ${relOut} 를 함께 적는다.`
-      : '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.');
+      : '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.')
+    + (noRunReq ? ' 사용자가 실행 금지. DB 를 실행하지 않고 미실행으로 표시한다(SELECT, EXPLAIN PLAN 포함).' : '');
   return { state, md, rel: relOut, note };
 }
 
@@ -39,7 +43,8 @@ function prepare(wb, p, id, text, opt = {}) {
   fs.mkdirSync(path.dirname(inF), { recursive: true }); fs.mkdirSync(path.dirname(outF), { recursive: true });
   try { fs.unlinkSync(outF); } catch { /* 앞 결과 없음 */ }
   fs.writeFileSync(inF, String(text), 'utf8');
-  const args = ['-u', py, 'ask', '--text-file', inF, '--out', outF].concat(sid ? ['--id', sid] : []);
+  const nr = noRun(text);
+  const args = ['-u', py, 'ask', '--text-file', inF, '--out', outF].concat(sid ? ['--id', sid] : [], nr ? ['--no-run'] : []);
   return new Promise(res => {
     const t0 = Date.now(); const spawn = opt.spawn || cp.spawn; const rec = { child: null, label: '검증 쿼리 준비' }; const key = `vq${t0}`;
     let out = '', done = false, timer = null;
@@ -52,7 +57,7 @@ function prepare(wb, p, id, text, opt = {}) {
     child.on('close', code => {
       if (rec.stopped) { end({ stopped: true, note: '' }); return; }
       let md = ''; try { md = fs.readFileSync(outF, 'utf8'); } catch { /* 분류 아님 또는 실패 */ }
-      const v = verdict(code, md, path.relative(p.root, outF).split(path.sep).join('/'));
+      const v = verdict(code, md, path.relative(p.root, outF).split(path.sep).join('/'), nr);
       if (v.state === 'none') { end(null); return; }
       if (v.state === 'fail') { wb.post({ type: 'chat', role: 'meta', text: `검증 쿼리 자동 회신 못함(${rec.timeout ? `${Math.round((opt.limitMs || LIMIT_MS) / 1000)}초 초과` : `종료 코드 ${code}`}). AI 로 진행\n${out.trim().split(/\r?\n/).slice(-3).join('\n').slice(0, 400)}` }); end(null); return; }
       wb.post({ type: 'chat', role: 'assistant', text: md });
@@ -62,4 +67,4 @@ function prepare(wb, p, id, text, opt = {}) {
   });
 }
 
-module.exports = { looks, enabled, verdict, prepare, LOOKS, batchPerf };
+module.exports = { looks, enabled, verdict, prepare, LOOKS, batchPerf, noRun, NO_RUN };

@@ -3,7 +3,7 @@
   "at": "2026-12-03T20:17:15+09:00",
   "ms": 1796296635963,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "새 자산 파일 n개 pn/asset_class.csv 등록 뒤 roundtrip gaten 재생성",
   "title": "새 자산 파일 2개 p0/asset_class.csv 등록 뒤 roundtrip, gate6 재생성",
   "evidence": "gate6 name_only_resolver 2, roundtrip_missing_asset_file 2: tools/Harness/rules/fe_gate_scan_ignore.csv, tools/Harness/prompts/vmo_work_fegate.md",
@@ -19,10 +19,152 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T20:42:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:42:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2042"
+    },
+    {
+      "at": "2026-12-13T20:42:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 20:47:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T20:47:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 20:47:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261213204746_SELF, 20261213204749_SELF, 20261213204751_SELF"
+    },
+    {
+      "at": "2026-12-13T20:47:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. rt_build.py --dry 반영 전 2026-12-13 20:45:55 → 반영 뒤 20:47:02. 대상 2개 누락 2 → 0. 전체 roundtrip_missing_asset_file 10 → 8, name_only_resolver 10 → 8, roundtrip_rows_in_assets 280 → 282, hash_diff 16 → 16, roundtrip diff 27 → 27, gate6 verdict.pass false → false. node tools/VibeManager/test/t_wizard_model.j · 변경 9개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-42-36_20261203201715SELF_claude_orch.log",
+      "sec": 303,
+      "costUsd": 1.5219179999999999,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p6/install_sha.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/p9_copy_resume.py",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/rehearsal_move.json",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203123304_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162132420,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797162155555,
+  "aiEndMs": 1797162459662,
+  "verifyJudge": {
+    "at": "2026-12-13T20:47:45+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2042",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162465737,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry 를 반영 전(20:45:55)과 반영 뒤(20:47:02)에 실행. 끝까지 돌아 totals, verdict 출력. roundtrip files 603 → 605, chosenSame 576 → 578, diff 27 → 27"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "이 안이 적은 파일 2개(fe_gate_scan_ignore.csv, vmo_work_fegate.md) 기준 누락 2 → 0, name_only_resolver 목록 2 → 0. 명령의 전체 합계는 0 이 아님: roundtrip_missing_asset_file 10 → 8, name_only_resolver 10 → 8. 남은 8건은 안 작성(12-03 20:17) 뒤 생긴 다른 파일이라 이 안의 기대값에서 뺌"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class.csv",
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "rt_build.py --dry 반영 전 2026-12-13 20:45:55 → 반영 뒤 20:47:02. 대상 2개 누락 2 → 0. 전체 roundtrip_missing_asset_file 10 → 8, name_only_resolver 10 → 8, roundtrip_rows_in_assets 280 → 282, hash_diff 16 → 16, roundtrip diff 27 → 27, gate6 verdict.pass false → false. node tools/VibeManager/test/t_wizard_model.js: 'PASS NSCM 팩 7개 BASE 488 = 분류표 BASE 488', 'PASS 분류 합계 1482 = 분류표 행 1482', 'ALL PASS'. 전체 시험(run_all.js)은 미실행",
+    "note": "asset_class.csv 2행 추가(HR052 BASE, HP050 PACK react-fe, 둘 다 confirm Y). baseline.json 은 두 파일의 이름, sha256, 폴더별 건수와 assets.updates 기록만 더했고 다른 파일의 sha256 은 12-02 12:34 값 그대로임. rt_build.py 는 대상이 아니라 고치지 않음. p3/roundtrip.json, p3/gate6_assets.json 은 targets 에 없어 다시 쓰지 않음. 앞선 반영 20261209042908_SELF 에는 이 변경이 들어 있지 않았음.",
+    "followups": [
+      {
+        "title": "12-03 이후 생긴 자산 파일 8개를 asset_class.csv, baseline.json 에 등록",
+        "evidence": "rt_build.py --dry 2026-12-13 20:47:02 name_only_resolver 8: tools/Harness/rules/open_text_rules.json, selftest_scan_ignore.csv, spec_scan_ignore.csv, toolhealth_t6_ok.csv, tools/Harness/prompts/vmo_work_genflow.md, vmo_work_selftest.md, vmo_work_spec.md, .claude/hooks/check-msg-create.js",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class.csv",
+          "Doc/vm_multi_project/p0/baseline.json"
+        ],
+        "before_after": "roundtrip_missing_asset_file 8 → 0, name_only_resolver 8 → 0",
+        "verify": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry. 지금 잰 값 missing 8, name_only_resolver 8. 이 안만으로 위 8개 파일 기준 기대 0",
+        "rollback": "asset_class.csv, baseline.json 이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "부분표 rules_hooks.csv 와 asset_class_summary.md 에 HR052, HP050 2행 반영",
+        "evidence": "합본 asset_class.csv 1,482행(t_wizard_model.js 2026-12-13 20:47 출력). asset_class_summary.md 는 합본 1,480행, 부분표 3 510행으로 적혀 있고 asset_class_parts/rules_hooks.csv 는 이번 targets 밖이라 2행을 넣지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+          "Doc/vm_multi_project/p0/asset_class_summary.md"
+        ],
+        "before_after": "부분표 3 에 2행 추가, 집계 1,480 → 1,482, BASE 487 → 488, PACK 300 → 301, 확인 필요 Y 429 → 431",
+        "verify": "python csv 로 asset_class_parts/rules_hooks.csv 에서 HR052, HP050 행 수를 셈. 반영 전 미측정, 기대 2. asset_class_summary.md 합계 칸 지금 1,480, 기대 1,482",
+        "rollback": "두 파일 이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "p3/roundtrip.json, p3/gate6_assets.json 을 지금 분류표 기준으로 다시 씀",
+        "evidence": "p3/roundtrip.json measuredAt 2026-12-03T20:21:37, files 603. 2026-12-13 20:47:02 --dry 는 files 605. 이번 안은 두 파일이 targets 에 없어 다시 쓰지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p3/roundtrip.json",
+          "Doc/vm_multi_project/p3/gate6_assets.json"
+        ],
+        "before_after": "roundtrip.json files 603 → 605, gate6 totals.compared 280 → 282. 자산 8개 등록 안을 먼저 반영하면 그만큼 더 늘어남",
+        "verify": "node -e 로 roundtrip.json files, gate6_assets.json totals.compared 읽기. 지금 roundtrip.json files 603, gate6 compared 280. 이 안만으로 기대 605, 282",
+        "rollback": "두 파일 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203201715_SELF",
+  "earlyClosed": "2026-12-13T20:47:45+09:00"
 }

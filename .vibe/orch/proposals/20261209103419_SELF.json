@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:19+09:00",
   "ms": 1796780059354,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "리허설 게이트 n fact pack n화면 해시",
   "title": "리허설 게이트 4(Fact Pack 3화면 해시)",
   "evidence": "플랜 4.3 :448 SCP0005, DMF0042, SSP0014",
@@ -18,10 +18,118 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T13:11:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:11:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1311"
+    },
+    {
+      "at": "2026-12-09T13:11:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 13:14:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T13:14:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 13:14:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209131443_SELF"
+    },
+    {
+      "at": "2026-12-09T13:14:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: Doc/vm_multi_project/p9/gate4_factpack.json 없음(생성 차이 미측정) → 반영 뒤: 사본 재생성 3화면(SCP0005 25/25, DMF0042 28/28, SSP0014 24/24 같음) 생성 차이 0, 기준에 없는 생성 0, pass true. 13:12:37 1차 실행은 실행 전 확인(engine_selfcheck.py pid 14728)으로 종료 코드 3, 13:12:47 --force 재실행 통과. 저장소 파일 다시 읽어 pass True rc 0 generated_diff 0  · 변경 6개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/ROLLBACK.md.style.csv, Doc/vm_multi_project/p9/gate5_ledger.json, Doc/vm_multi_project/p9/gate6_assets.json",
+      "log": ".vibe\\logs\\2026-12-09T13-11-45_20261209103419SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 0.9341257999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/ROLLBACK.md.style.csv",
+        "Doc/vm_multi_project/p9/ROLLBACK.md",
+        "Doc/vm_multi_project/p9/gate4_factpack.json",
+        "Doc/vm_multi_project/p9/gate5_ledger.json",
+        "Doc/vm_multi_project/p9/gate6_assets.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T13:19:07+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103409_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796789446642,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796789504039,
+  "aiEndMs": 1796789673916,
+  "verifyJudge": {
+    "at": "2026-12-09T13:14:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1311",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796789680898,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9_g4_run2 --ref Doc/vm_multi_project/p12 --gates 4 --force (2026-12-09 13:12:47~13:13:57). 출력 '작성 gate4_factpack.json pass=True'. pack rc 0, generated_diff 0, generated_not_in_baseline 0, generated_same_as_baseline 77/기준 125, P12 기준 합계와 같음(ref_totals_same true)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/gate4_factpack.json"
+    ],
+    "verify_result": "반영 전: Doc/vm_multi_project/p9/gate4_factpack.json 없음(생성 차이 미측정) → 반영 뒤: 사본 재생성 3화면(SCP0005 25/25, DMF0042 28/28, SSP0014 24/24 같음) 생성 차이 0, 기준에 없는 생성 0, pass true. 13:12:37 1차 실행은 실행 전 확인(engine_selfcheck.py pid 14728)으로 종료 코드 3, 13:12:47 --force 재실행 통과. 저장소 파일 다시 읽어 pass True rc 0 generated_diff 0 확인(13:15)",
+    "note": "AsisFacts.exe 는 VibeCore 사본 것(c682a101…)을 씀. 이동 전 해시 = 사본 p0/baseline.json. 지금 폴더 다름 DMF0042 edit_expect.csv, lock_rules.csv 2건은 pack 대상 밖이고 P12 기준값(current_diff 2)과 같음. 동시 반영 안 파일(rehearsal_move.json 등)은 읽지 않음",
+    "followups": [
+      {
+        "title": "p9_gates.py 실행 전 확인이 같은 묶음 게이트 실행을 CheckList 실행으로 봄",
+        "evidence": "Doc/vm_multi_project/p9/tools/p9_gates.py:46-47 BUSY_PAT 에 engine_selfcheck, ledger.py 포함. :157 은 p9_gates 명령줄만 뺌. 13:12:37 게이트 4 실행이 게이트 2 안의 engine_selfcheck.py(pid 14728) 때문에 종료 코드 3",
+        "targets": [
+          "Doc/vm_multi_project/p9/tools/p9_gates.py"
+        ],
+        "before_after": "게이트마다 겹침 패턴 구분 없음 → 게이트 4(Fact Pack 재생성)는 CheckList 계열(checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve)만 막음",
+        "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest 와 engine_selfcheck.py 실행 중 --gates 4 실행. 지금 잰 값 = 종료 코드 3(13:12:37), 기대값 = 측정 진행",
+        "rollback": "p9_gates.py 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103419_SELF",
+  "earlyClosed": "2026-12-09T13:14:40+09:00"
 }

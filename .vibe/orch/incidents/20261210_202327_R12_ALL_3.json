@@ -1,0 +1,120 @@
+{
+  "id": "20261210_202327_R12_ALL_3",
+  "at": "2026-12-10T20:23:27+09:00",
+  "ms": 1796901807590,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U45 BATCH JOB 병렬 0/3건 실행 167분 B20261203_REGROUP_R",
+  "screen": "",
+  "sig": "R12|S13|U45|B20261203_REGROUP_R",
+  "count": 2,
+  "repeat": null,
+  "detail": "BATCH JOB B20261203_REGROUP_R 보완 프로젝트: 보완 단계 run, 동시 수 10, 반영 중 0건, 시작할 수 있는 항목 20261203124928_SELF, 20261205202749_SELF, 20261201195838_SELF · 167분째(기준 2분) · 자가진단 2026-12-10 19:50~2026-12-10 19:52 개선안 반영 게이트, 2026-12-10 19:59~2026-12-10 20:01 개선안 반영 게이트, 2026-12-10 20:13~2026-12-10 20:15 개선안 반영 게이트 · 부하 CPU null%, 여유 메모리 4690MB · 대기 사유 20261203124928_SELF 앞 차례 대기: 20261205201938_INC, 20261201195838_SELF 준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js · 대기 요청 4건 · 기록 .vibe/orch/batches/B20261203_REGROUP_R.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U45|B20261203_REGROUP_R",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T20:27:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T20:31:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U45 감지기(tools/VibeManager/orch-usercheck.js:1341~1371 batchParallelUnderrun)가 동시 수를 batch_opts.json par(10)와 대상 겹침, 앞 차례로만 계산하고, 반영 쪽 메모리 상한(orch-selfcheck.js:1672~1677 waveCap: 여유 메모리 - max(3072, memReserveMB 6144), 600MB당 1건)을 보지 않음. 사건 시각 여유 메모리 4690MB면 상한 1건이라 반영 쪽은 순차로 진행했고(selfcheck.solo 14건,  · 허용 범위 밖 파일 변경 3개: tools/VibeManager/orch-consult.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js · 개선안 등록 20261210203111_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T20-27-14_inc20261210202327R12ALL3_claude_orch.log",
+      "sec": 232,
+      "turns": 34,
+      "costUsd": 1.5223398,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T20:31:15+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261210203111_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-10T20:38:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210203111_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T18:49:15+09:00",
+      "by": "VMO",
+      "what": "S13 항목 다시 나옴. 개선안 20261210203111_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T19:06:30+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210203111_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U45 감지기(tools/VibeManager/orch-usercheck.js:1341~1371 batchParallelUnderrun)가 동시 수를 batch_opts.json par(10)와 대상 겹침, 앞 차례로만 계산하고, 반영 쪽 메모리 상한(orch-selfcheck.js:1672~1677 waveCap: 여유 메모리 - max(3072, memReserveMB 6144), 600MB당 1건)을 보지 않음. 사건 시각 여유 메모리 4690MB면 상한 1건이라 반영 쪽은 순차로 진행했고(selfcheck.solo 14건, 17:30~20:23 autoapply 18건 중 묶음 2회 18:09, 18:24), 감지기는 0/3 정체로 오판함. 단독 기록 사유도 상한 1을 '같이 할 수 있는 안 없음'으로 남김(orch-selfcheck.js:1596).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 3건과 앞 차례 20261205201938_INC 상태, history 조회",
+        "result": "124928 = 20:21 앞 차례 반려 뒤 20:23:38 승인, 20:25:48 반영 시작. 195838 = 준비 확인 orchestra.js 다른 작업 중. 202749 = pending, 앞 차례 20261201090237_SELF_2 applied"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 17:30~ selfcheck.autoapply, selfcheck.solo 집계",
+        "result": "autoapply 18건(묶음 wave 2, 3 두 번), solo 14건 사유 전부 '같이 할 수 있는 안 없음(...)'"
+      },
+      {
+        "grade": "A",
+        "what": "harness.json orch 메모리 설정과 waveCap 식으로 상한 계산, mem.jsonl 17:30~20:30 여유 메모리 집계",
+        "result": "memReserveMB 6144, 여유 4690MB와 6001MB 모두 상한 1. mem.jsonl 32건 중 6744MB 이상 10건(최소 4390, 최대 11463)"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 U45, waveCap, 동시 건수 안 검색",
+        "result": "같은 원인 안 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 고친 파일 없음(C 등급 개선안). 2026-12-10 20:3x 기준 조회만 함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U45 감지기가 반영 쪽 부하·메모리 동시 건수 상한(waveCap)을 상한으로 쓰고, 단독 반영 기록에 상한 사유를 남김",
+      "evidence": "orch-usercheck.js:1344~1363 N=batch_opts par, 상한 계산에 waveCap 없음 · orch-selfcheck.js:1672~1677 waveCap 식, 여유 4690MB → 1건 · orch-selfcheck.js:1596 wv 1건이면 사유 '같이 할 수 있는 안 없음' · orch-batch.js:15 capInfo 는 메모리 안 변수(setCap)라 다른 모듈, worker 가 못 읽음 · events.jsonl 17:30~20:23 selfcheck.solo 14건 · 사건 20261210_202327_R12_ALL_3",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: 감지기 상한 = min(par, 같이 할 수 있는 수). 메모리 상한 1이어도 0/3 정체 사건. 단독 기록 사유는 '같이 할 수 있는 안 없음'. 후: orch-batch.js setCap 이 { n, why, ms } 를 .vibe/orch/batch_cap.json 에도 씀. 감지기는 이 파일 ms 가 10분 안이면 상한 = min(par, can, n). 반영 중 수가 그 상한 이상이면 기준 시각을 지우고, 상한 미달로 실패를 올릴 때는 detail 에 '부하 상한 n건(why)'을 넣음. orch-selfcheck.js:1596 은 waveCap 이 1을 돌려준 경우 사유를 '부하 상한 1건(여유 메모리 ...MB, 사용자 몫 ...MB)'로 씀. orch-selfcheck.js 는 20261203124928_SELF 가 반영 중이므로 고치기 직전에 다시 읽고 1596줄 사유 부분만 고침",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 U45 표본 추가: batch_cap.json { n:1, ms: now } + 반영 중 1건 + 시작할 수 있는 2건 3분째 = 실패 0, 반영 중 0건 3분째 = 실패 1(병렬 0/1), cap 파일 ms 20분 전 = 종전 판정. 기존 U45 표본 9건 통과 유지. 반영 전 미측정. 반영 뒤 기대값: 여유 메모리 6744MB 미만 구간에서 순차 반영 중이면 U45 사건 0건",
+      "rollback": "네 파일을 .bak_20261210_orch 백업으로 되돌리고 .vibe/orch/batch_cap.json 삭제",
+      "level": "L2",
+      "levelWhy": "U45 오판 1건(이 사건). 같은 서명 과거 사건 0건. U45 다른 사건 1건(B20261203_045209)은 원인 미확인이라 같은 원인 2건 조건 미충족",
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261210203111_INC",
+  "autoRec": "2026-12-10T20:31:15+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210203111_INC",
+    "at": "2026-12-10T20:31:15+09:00"
+  },
+  "progressAt": "2026-12-10T20:31:15+09:00",
+  "gone": true,
+  "lastAt": "2026-12-11T09:49:15.216Z",
+  "lastMs": 1796982555216
+}

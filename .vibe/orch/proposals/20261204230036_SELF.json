@@ -3,7 +3,7 @@
   "at": "2026-12-04T23:00:36+09:00",
   "ms": 1796392836599,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn/install_sha.md 마법사 읽는 위치 표 결과 열 다름 복사 전 갱신",
   "title": "p6/install_sha.md '마법사 읽는 위치' 표 결과 열 '다름(복사 전)' 갱신",
   "evidence": "install_sha.md 52~53줄 설치 폴더 sha256 55167fb8…, fd7ad327… '다름(복사 전)'. 22:56:58 sha256sum 설치 폴더 extension.js 59b048c8…, vm-wizard-panel.js c0e9a438… 로 저장소와 같음",
@@ -18,12 +18,93 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T20:44:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:44:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2044"
+    },
+    {
+      "at": "2026-12-13T20:44:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T20:45:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T20:45:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 20:44:49): 저장소와 설치 폴더 sha256 같음 2/2, '다름(복사 전)' 2줄 → 반영 뒤(20:45:09): 같음 2/2, '다름(복사 전)' 0줄. 출력: 27ccf346bf03f3e40af1a964750c161894d4453884ba54a14349ca41bfb2d4ac extension.js(저장소, 설치 폴더), bd00c980cad7cb1b687ecb70acdde0ea11a9416c4fa885a1608b692b2dd4f53f vm-wizard-panel.js(저장소, 설치 폴더) · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-44-33_20261204230036SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.5854418000000001,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p6/install_sha.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/rehearsal_move.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204224306_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162258495,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797162271952,
+  "aiEndMs": 1797162336162,
+  "verifyJudge": {
+    "at": "2026-12-13T20:45:42+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2044",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162342383,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "sha256sum 저장소, 설치 폴더(marisoft.vibe-manager-2.0.1) 2파일: extension.js 27ccf346… 양쪽 같음, vm-wizard-panel.js bd00c980… 양쪽 같음, 같음 2/2. install_sha.md '다름(복사 전)' 줄 수 2 → 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/install_sha.md"
+    ],
+    "verify_result": "반영 전(2026-12-13 20:44:49): 저장소와 설치 폴더 sha256 같음 2/2, '다름(복사 전)' 2줄 → 반영 뒤(20:45:09): 같음 2/2, '다름(복사 전)' 0줄. 출력: 27ccf346bf03f3e40af1a964750c161894d4453884ba54a14349ca41bfb2d4ac extension.js(저장소, 설치 폴더), bd00c980cad7cb1b687ecb70acdde0ea11a9416c4fa885a1608b692b2dd4f53f vm-wizard-panel.js(저장소, 설치 폴더)",
+    "note": "개선안 근거 해시(59b048c8…, c0e9a438…)는 2026-12-04 값이고 이후 두 파일이 바뀜. 설치 폴더 열만 바꾸면 저장소 열과 어긋나 저장소 열도 2026-12-13 실측값으로 바꿈. 12-04 값은 표 아래 측정 줄에 앞 8자로 남김. 두 파일이 다시 바뀌면 표 값은 2026-12-13 시점 기록임"
+  },
+  "snap": "prop_20261204230036_SELF",
+  "earlyClosed": "2026-12-13T20:45:42+09:00"
 }

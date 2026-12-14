@@ -1,42 +1,183 @@
 {
- "id": "20261203124926_SELF",
- "at": "2026-12-03T12:49:26+09:00",
- "ms": 1796269766583,
- "source": "self",
- "status": "pending",
- "sig": "dbeaver.build 가 asis 에 없는 vn 번호에서 keyerror 시트 쿼리 계획 시작일 program_name 기본값 정의 없음",
- "title": "dbeaver.build 가 ASIS 에 없는 v9 번호에서 KeyError, 시트 쿼리 계획 시작일·PROGRAM_NAME 기본값 정의 없음",
- "evidence": "tools/Analysis/ssp_it_precheck/dbeaver.py:154 mssql(i, ASIS[i][0]) 무조건 호출, :15 PLAN_OFFSET 에 VQ-18,19,23~26 없음, :13 DESC·:16 BASE_FIXED 에 PROGRAM_NAME 없음. 이번에는 gen_sql_files.py 가 setdefault 와 자체 행 생성으로 우회함",
- "targets": [
-  "tools/Analysis/ssp_it_precheck/dbeaver.py",
-  "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
- ],
- "before_after": "dbeaver.py 154줄: i in ASIS 일 때만 mssql, 아니면 '-'. PLAN_OFFSET 에 VQ-18:0, 19:0, 23:0, 24:1, 25:1, 26:0 추가. DESC·BASE_FIXED 에 PROGRAM_NAME 추가. 문자열 안 콜론을 바인드로 읽지 않게 oracle() rx 앞에서 가림. 그 뒤 gen_sql_files.py 의 우회 코드(setdefault, _lit_mask, 자체 v9 행 생성)를 D.build(v9) 로 되돌림",
- "verify": "python -u gen_sql_files.py 20261201 V10.xlsx scn.json <out> --no-db. 지금 값 = 'ORACLE 1237줄', '일괄실행 쿼리 38', '생성 블록에 없는 VQ 0'. 기대값 = 같은 출력(생성 시각 줄 제외 파일 내용 같음). python dbeaver_test.py 반영 전 미측정",
- "rollback": "dbeaver.py.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201131047_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203124926_SELF",
+  "at": "2026-12-03T12:49:26+09:00",
+  "ms": 1796269766583,
+  "source": "self",
+  "status": "applied",
+  "sig": "dbeaver.build 가 asis 에 없는 vn 번호에서 keyerror 시트 쿼리 계획 시작일 program_name 기본값 정의 없음",
+  "title": "dbeaver.build 가 ASIS 에 없는 v9 번호에서 KeyError, 시트 쿼리 계획 시작일·PROGRAM_NAME 기본값 정의 없음",
+  "evidence": "tools/Analysis/ssp_it_precheck/dbeaver.py:154 mssql(i, ASIS[i][0]) 무조건 호출, :15 PLAN_OFFSET 에 VQ-18,19,23~26 없음, :13 DESC·:16 BASE_FIXED 에 PROGRAM_NAME 없음. 이번에는 gen_sql_files.py 가 setdefault 와 자체 행 생성으로 우회함",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/dbeaver.py",
+    "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+  ],
+  "before_after": "dbeaver.py 154줄: i in ASIS 일 때만 mssql, 아니면 '-'. PLAN_OFFSET 에 VQ-18:0, 19:0, 23:0, 24:1, 25:1, 26:0 추가. DESC·BASE_FIXED 에 PROGRAM_NAME 추가. 문자열 안 콜론을 바인드로 읽지 않게 oracle() rx 앞에서 가림. 그 뒤 gen_sql_files.py 의 우회 코드(setdefault, _lit_mask, 자체 v9 행 생성)를 D.build(v9) 로 되돌림",
+  "verify": "python -u gen_sql_files.py 20261201 V10.xlsx scn.json <out> --no-db. 지금 값 = 'ORACLE 1237줄', '일괄실행 쿼리 38', '생성 블록에 없는 VQ 0'. 기대값 = 같은 출력(생성 시각 줄 제외 파일 내용 같음). python dbeaver_test.py 반영 전 미측정",
+  "rollback": "dbeaver.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:00:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:00:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0500"
+    },
+    {
+      "at": "2026-12-10T05:00:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:04:38+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 결과 JSON 없음 · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-00-43_20261203124926SELF_claude_orch.log",
+      "sec": 232,
+      "costUsd": 1.5223077999999997,
+      "files": [
+        "Doc/e2e/results/html/index.html",
+        "Doc/e2e/results/results.json",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "scripts/rules/inventory_check.py",
+        "tools/Analysis/ssp_it_precheck/dbeaver.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx"
+      ]
+    },
+    {
+      "at": "2026-12-11T17:01:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T17:01:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 17:00:51), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1701"
+    },
+    {
+      "at": "2026-12-11T17:01:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T17:14:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T17:14:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-11 17:04 반영 전 gen_sql_files.py: ORACLE 1237줄, 일괄실행 쿼리 38, 생성 블록에 없는 VQ 0 → 17:05 반영 뒤 같은 값, 로그 같음, 생성 시각 줄 제외 diff 0줄(133 파일). py_compile 두 파일 COMPILE-OK. dbeaver_test.py(17:05~17:12): 금지 형태 0, TO-BE 정상 27 오류 0 변환 전과 다름 0, AS-IS 문법 정상 13 열 이름 다름 0 · 변경 14개 파일 · 대상 목록 밖 변경 12개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, tools/VibeManager/WORKLOG.md, Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_EE_SIMU_ETD_차이확인_MSSQL_20261211.sql",
+      "log": ".vibe\\logs\\2026-12-11T17-01-19_claude_orch.log",
+      "sec": 682,
+      "costUsd": 1.2908979999999999,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/Analysis/ssp_it_precheck/dbeaver.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_EE_SIMU_ETD_차이확인_MSSQL_20261211.sql",
+        "Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_EE_SIMU_ETD_차이확인_ORACLE_20261211.sql",
+        "tools/DbConn/_scratch/gen_simu_etd_vq.py",
+        "tools/DbConn/_scratch/simu_cols.py",
+        "tools/DbConn/_scratch/simu_vq_ms.out",
+        "tools/DbConn/_scratch/simu_vq_ora.out",
+        "tools/DbConn/_scratch/simu_vq_run.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201131047_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796976063016,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796976078538,
+  "aiEndMs": 1796976762297,
+  "noWave": true,
+  "verifyJudge": {
+    "at": "2026-12-11T17:12:46+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1701",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796976873171,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u gen_sql_files.py 20261201 V10.xlsx(Temp 사본) scn.json(scn_rows.py 20261201) <out> --no-db 를 반영 전(before), 반영 뒤(after) 각 1회 실행. 둘 다 정상 종료, 실행 로그 diff 같음(LOG-SAME)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 출력 'ORACLE_20261201.sql : 1237줄', '일괄실행 ... 쿼리 38', '생성 블록에 없는 VQ 0' 으로 개선안의 지금 값과 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "diff -r -I '생성 20..-' before after = 0줄, 파일 133 = 133. 반영 뒤 'ORACLE 1237줄 · 일괄실행 쿼리 38 · 생성 블록에 없는 VQ 0'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 전 미측정. 반영 뒤 python -u dbeaver_test.py V10.xlsx --test-date 20261201: '① 금지 형태 0', '② TO-BE 종료 2026-12-11 17:12:16 · 정상 27 · 오류 0 · 변환 전과 다름 0', '③ AS-IS 종료 ... 문법 정상 13 · 문법 오류 0 · 열 이름 다름 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/dbeaver.py",
+      "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+    ],
+    "verify_result": "2026-12-11 17:04 반영 전 gen_sql_files.py: ORACLE 1237줄, 일괄실행 쿼리 38, 생성 블록에 없는 VQ 0 → 17:05 반영 뒤 같은 값, 로그 같음, 생성 시각 줄 제외 diff 0줄(133 파일). py_compile 두 파일 COMPILE-OK. dbeaver_test.py(17:05~17:12): 금지 형태 0, TO-BE 정상 27 오류 0 변환 전과 다름 0, AS-IS 문법 정상 13 열 이름 다름 0",
+    "note": "dbeaver.py: build 의 시트 번호 행에서 AS-IS 있는 번호만 mssql, 없으면 '-', 설명 꼬리 같은 조건. PLAN_OFFSET 에 VQ-18:0, 19:0, 23:0, 24:1, 25:1, 26:0. DESC, BASE_FIXED 에 PROGRAM_NAME. oracle() 에 _lit_mask(문자열 안 : 가림, 되돌림). gen_sql_files.py: setdefault 2줄, _lit_mask, 자체 v9 행 생성 → D.build(v9, test_date=T). 원본 xlsx 경로는 괄호 때문에 PowerShell 경로 검사에 걸려 Temp/vq_gen_20261211/V10.xlsx 로 복사해 사용"
+  },
+  "snap": "prop_20261203124926_SELF"
 }

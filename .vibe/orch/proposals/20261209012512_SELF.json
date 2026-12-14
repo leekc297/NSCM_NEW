@@ -3,7 +3,7 @@
   "at": "2026-12-09T01:25:12+09:00",
   "ms": 1796747112370,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "업무 분야를 바꾸면 고른 모듈 값을 비움",
   "title": "업무 분야를 바꾸면 고른 모듈 값을 비움",
   "evidence": "vm-wizard-panel.js setField: key === 'domain' 이면 st.tobe 값만 지우고 st.input.modules 는 그대로 둠. MES 모듈(MD, WO 등)을 고른 뒤 SCM 으로 바꾸면 MES 모듈 ID 가 남음",
@@ -20,7 +20,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T18:17:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:18:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8546, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1817"
+    },
+    {
+      "at": "2026-12-13T18:18:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T18:22:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(6.6초), 문장 규칙 위반 0 · 53.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T18:22:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 18:20 실행. t_wizard_panel.js: 기존 시험은 편집 전 ALL PASS. 새 시험 6개를 넣고 코드를 고치기 전 FAIL 4건(SOME FAIL, MES → SCM 뒤 modules [\"MD\",\"WO\",\"INV\"]) → 반영 뒤 ALL PASS(modules [\"INV\"], 안내 '업무 분야 변경(SCM): 모듈 목록에 없는 값 2개 뺌(MD, WO). 모듈 선택 칸에서 다시 고름'). t_dblscroll_orbit.js: ALL PASS → ALL PASS. node --check vm-wi · 변경 7개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T18-18-45_20261209012512SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 0.8402142,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T18:34:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 88.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T23:17:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T23:16:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230530_SELF",
@@ -28,7 +76,56 @@
   "testsAdded": [
     "tools/VibeManager/test/t_dblscroll_orbit.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-wizard-panel.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797153448703,
+  "autoFp": "dcdc73cb49",
+  "applyStartMs": 1797153524386,
+  "aiEndMs": 1797153663868,
+  "verifyJudge": {
+    "at": "2026-12-13T18:21:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(6.6초), 문장 규칙 위반 0 · 53.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1817",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1797153728912,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: 반영 전 FAIL 'MES → SCM' [\"MD\",\"WO\",\"INV\"](MD 남음) → 반영 뒤 PASS [\"INV\"](MD, WO 없음), ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "2026-12-13 18:20 실행. t_wizard_panel.js: 기존 시험은 편집 전 ALL PASS. 새 시험 6개를 넣고 코드를 고치기 전 FAIL 4건(SOME FAIL, MES → SCM 뒤 modules [\"MD\",\"WO\",\"INV\"]) → 반영 뒤 ALL PASS(modules [\"INV\"], 안내 '업무 분야 변경(SCM): 모듈 목록에 없는 값 2개 뺌(MD, WO). 모듈 선택 칸에서 다시 고름'). t_dblscroll_orbit.js: ALL PASS → ALL PASS. node --check vm-wizard-panel.js: SYNTAX_OK. doc_style.py vm-wizard-panel.js --quiet: 위반 0 → 0(문장 68). run_all.js 전체는 지시에 따라 미실행.",
+    "note": "setField 에서 업무 분야가 빈 값이 아닌 값에서 다른 값으로 바뀔 때 pruneModules 를 부름. 첫 입력은 변경으로 보지 않아 먼저 넣은 모듈 값을 유지함. INV 는 MES, SCM 팩에 같은 ID 로 있어 남음. 도메인 팩이 없는 분야로 바꾸면 모듈 값을 다 뺌. targets 중 t_dblscroll_orbit.js 는 이 동작을 검사하지 않아 고치지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261209012512_SELF",
+  "earlyClosed": "2026-12-13T18:22:08+09:00",
+  "effectiveMs": 1797171374727,
+  "effectiveAt": "2026-12-13T23:16:14+09:00"
 }

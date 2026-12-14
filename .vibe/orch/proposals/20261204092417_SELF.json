@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:24:17+09:00",
   "ms": 1796343857029,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|체인시작사건에창종류win가없고orchstatejsnchains기록도wi",
   "title": "사용자 지시 R404 같은 문제: tools/VibeManager/workbench.js:1549 체인 시작 사건에 창 종류(win)가 없고 orch-state.js:40 chains 기록도 win 을 남기지 않음. VMA 창에서 돈 체인이 VMO 카드(orc",
   "evidence": "규칙 R404 \"VM 창 목록은 VMO 메뉴, JARVIS, 사이드바, VM 아이콘 메뉴, 탭 이름 등 보이는 모든 곳에서 VMO, VMW, VMU, VMA 순서와 이름을 같게 쓰고 나머지 메뉴는 그 뒤에 둠\" (원래 지시 2026-12-03 19:58 \"다른 메뉴는 VMA 이후에 그대로 배치해주세요\") · tools/VibeManager/workbench.js:1549 const evCh = { wb: this.inst, screen: id, chain: item.chainId || '', chainLabel: item.label, runId: `${id}_${t0}`, job: this.jobId || '' };",
@@ -81,7 +81,57 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T13:13:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T13:13:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8955, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 13:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1313"
+    },
+    {
+      "at": "2026-12-14T13:13:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 13:15:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T13:26:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 13:27:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214132701_SELF"
+    },
+    {
+      "at": "2026-12-14T13:27:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14 13:14~13:15 실행. node --check workbench.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. evCh 의 win: 반영 전 없음(workbench.js:1925 원문) → 반영 뒤 있음, t_vma_win_label.js 'PASS ① 체인 사건(chain.*, step.*)에 win', ALL PASS. 반영 뒤 t_chain_abort, t_chain_resume, t_chain_loop, t_chain_skip_post, t_webview_syntax ALL PASS, · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-14T13-13-32_20261204092417SELF_claude_orch.log",
+      "sec": 106,
+      "costUsd": 0.800751,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:33:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T13:32:15+09:00"
+    }
+  ],
   "plain": {
     "what": "VM 창 목록은 VMO 메뉴, JARVIS, 사이드바, VM 아이콘 메뉴, 탭 이름 등 보이는 모든 곳에서 VMO, VMW, VMU, VMA 순서와 이름을 같게 쓰고 나머지 메뉴는 그 뒤에 둠 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -156,12 +206,62 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:24:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797221594582,
+  "autoFp": "ddf2ccf288",
+  "applyStartMs": 1797221612888,
+  "aiEndMs": 1797221718573,
+  "verifyJudge": {
+    "at": "2026-12-14T13:15:29+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801527862866,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261214_self1313",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797222416928,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_vma_win_label.js"
+    ],
+    "verify_result": "2026-12-14 13:14~13:15 실행. node --check workbench.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. evCh 의 win: 반영 전 없음(workbench.js:1925 원문) → 반영 뒤 있음, t_vma_win_label.js 'PASS ① 체인 사건(chain.*, step.*)에 win', ALL PASS. 반영 뒤 t_chain_abort, t_chain_resume, t_chain_loop, t_chain_skip_post, t_webview_syntax ALL PASS, t_wb_load 출력에 FAIL 줄 없음(시험 7개는 반영 전 미측정). doc_style workbench.js: 반영 전 위반 2 → 반영 뒤 위반 2. run_all.js 는 VMO 게이트 항목이라 실행하지 않음.",
+    "verify_items": [],
+    "note": "workbench.js 쪽만 반영함. orch-state.js 는 targets 밖이라 고치지 않았고, VMO 카드의 체인 표기는 followups 반영 뒤에 VMA 로 바뀜. orchestra.js 는 이미 c.win 을 받아 표기하므로 수정 불필요.",
+    "followups": [
+      {
+        "title": "orch-state.js 체인 상태와 상황(snapshot)에 창 종류(win) 저장, 전달",
+        "evidence": "orch-state.js:42 chain.start 처리의 chains.set 에 win 없음. orch-state.js:245 snapshot chains 에도 win 없음. 개선안 20261204092417_SELF 로 workbench.js:1925 사건에는 win 이 들어감. orchestra.js:660 은 win(c.wb,c.win) 으로 표기하므로 값이 없으면 VMU#n 으로 보임",
+        "targets": [
+          "tools/VibeManager/orch-state.js",
+          "tools/VibeManager/test/t_vma_win_label.js"
+        ],
+        "before_after": "orch-state.js:42 chains.set 값에 win: ev.win || '' 를 넣고, 245 줄 snapshot chains 에 win: c.win || '' 를 넣음. t_vma_win_label.js 에 win 'vma' 인 chain.start 를 적용한 뒤 snapshot().chains 의 win 이 'vma', win 없는 체인은 빈 값인지 보는 확인을 더함",
+        "verify": "node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager. 지금 값: ALL PASS(체인 snapshot 확인 없음), snapshot chains 의 win 은 반영 전 미측정(소스에 키 없음). 기대값: 추가한 확인 PASS, ALL PASS",
+        "rollback": "tools/VibeManager/orch-state.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204092417_SELF",
+  "effectiveMs": 1797222735177,
+  "effectiveAt": "2026-12-14T13:32:15+09:00"
 }

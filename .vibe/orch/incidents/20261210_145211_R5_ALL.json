@@ -1,0 +1,33 @@
+{
+  "id": "20261210_145211_R5_ALL",
+  "at": "2026-12-10T14:52:11+09:00",
+  "ms": 1796881931302,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|28084",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude AI 끝, 게이트 대기 상태 입니다. 게이트 대기 상태는 어떤 상태인가요? · 시작 14:51",
+  "evidence": {
+    "owner": 28084,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "AI 끝, 게이트 대기 상태 입니다. 게이트 대기 상태는 어떤 상태인가요?",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-10T14:52:11+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

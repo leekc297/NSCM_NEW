@@ -1,0 +1,34 @@
+{
+  "id": "20261212130905_SELF",
+  "at": "2026-12-12T13:09:05+09:00",
+  "ms": 1797048545770,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/harness/verify/impl_engine.py|화면폴더의시험파일까지fetxt에넣어구현흔적을찾음화면소스에없고시험파일주석에",
+  "title": "사용자 지시 R561 같은 문제: tools/Harness/verify/impl_engine.py:78 화면 폴더의 시험 파일까지 fe_txt 에 넣어 구현 흔적을 찾음. 화면 소스에 없고 시험 파일 주석에만 있는 MSG 코드도 '있음'이 됨(예: project-l",
+  "evidence": "규칙 R561 \"TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌\" (원래 지시 2026-12-09 00:47 \"planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요\") · tools/Harness/verify/impl_engine.py:78 if f.endswith(('.ts', '.tsx')):",
+  "targets": [
+    "tools/Harness/verify/impl_engine.py"
+  ],
+  "before_after": "파일 이름이 .test., .spec. 이거나 경로에 __tests__ 가 있으면 건너뜀. i18n_static.py 145 줄의 제외 조건과 같게 함.",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/impl_engine.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌 규칙을 tools/Harness/verify/impl_engine.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R561|tools/Harness/verify/impl_engine.py",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

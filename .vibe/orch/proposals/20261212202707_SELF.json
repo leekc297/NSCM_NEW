@@ -1,0 +1,29 @@
+{
+  "id": "20261212202707_SELF",
+  "at": "2026-12-12T20:27:07+09:00",
+  "ms": 1797074827943,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 업무 규칙 글에 파일명이 바로 앞에 없는 가운뎃점 줄 번호",
+  "title": "검증, 업무 규칙 글에 파일명이 바로 앞에 없는 가운뎃점 줄 번호",
+  "evidence": "after_dot.json SCP0096 'A 컬럼(558·600)의 의미는', SSP0005 'grid_code 196(인자 3), 274·280·290·301·303', SSP0012 '2곳(398·399행)에서', SSP0017 '4회(:386·387·389·390) 호출해' (두 시트 합쳐 8건)",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "drop_line_no 에서 '(N·M)', '(N·M행)', '(:N·M)' 괄호와 '파일명 N(인자 K), N·M' 목록의 3자리 이상 번호를 뺌. 'Rows[0·1]' 과 '인자 3' 은 남김",
+  "verify": "python .vibe/orch/scratch_lineno/measure.py after_dot2.json, dot_count.py after_dot2.json 의 any 줄에서 위 4개 형태를 셈. 지금 잰 값 8건, 기대값 0건. 업무 숫자 손실은 compare_v3.py 의 줄 번호 정의에 위 형태를 더해 after_dot.json 과 비교, 기대값 business_number_lost 0(반영 전 미측정)",
+  "rollback": "tools/Docs/make_docs.py 백업본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261211114456_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

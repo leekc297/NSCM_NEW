@@ -1,18 +1,16 @@
 {
- "lastMs": 1796188448413,
- "lastAt": "2026-12-02 14:14:08",
+ "lastMs": 1797070935822,
+ "lastAt": "2026-12-12 19:22:15",
  "manual": false,
- "topic": "방금 끝난 VM 작업: 체인 🔎 CheckList 전체기능 재점검 화면 SSP0046 실패(단계 1) · 4분 · 결과 Doc\\gen\\SSP0046\\FULLRUN.md / 작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1). 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.",
- "roles": [
-  "ui"
- ],
- "skills": [
-  "frontend-design"
- ],
+ "topic": "",
+ "roles": [],
+ "skills": [],
  "skillsMissing": [],
- "sec": 599,
- "log": ".vibe\\logs\\2026-12-02T14-08-55_claude_orch.log",
- "file": ".vibe/orch/consult/20261202_141411.md",
- "lastResult": "진단 9건, 로드맵 7건, 개선안 5건 등록",
- "summary": "SSP0046 실패 원인은 진입 확인에서 화면이 'Not Found'(404)로 열린 것이고, 결과 파일과 사건 제목의 '원장 없음'은 뒤따른 미검증 분류 줄이 원인을 가린 것임(문구 2건은 VMO 가 14:02~14:08 에 고침). 404 의 원인은 미확인이며 menu.csv ROUTE_PATH 'demand/shipment-request-ssp0046' 과 페이지 폴더 index.ts 는 둘 다 있음. 남은 결함은 같은 방법의 진입 재확인 65.1초, 엔진 점검 76.1초 뒤에야 진입 실패를 아는 순서, 판정 줄과 다음 할 일이 진입 실패를 말하지 않는 것, 작업 목록 끝 표기 'done · 실패 1'이며 5건을 올림."
+ "sec": 564,
+ "log": ".vibe\\logs\\2026-12-12T19-15-58_claude_orch.log",
+ "batchReq": "BQ20261212_192227",
+ "batchQueued": true,
+ "file": ".vibe/orch/consult/20261212_192227.md",
+ "lastResult": "진단 12건, 로드맵 8건, 개선안 5건 등록, BATCH JOB 요청 BQ20261212_192227",
+ "summary": "확장 호스트 멈춤의 주된 작업 2개를 CPU 프로파일에서 찾음. 변경 파일 61,196개를 도는 gitDirty 와 BATCH JOB 묶음 계산의 harness.json 반복 읽기임. CheckList 작업은 2026-12-02 04:20 이후 성공이 0건인데 그 뒤 tools/Harness, tools/E2E 대상 개선안 213건이 반영되어 UI MODE 전환 전 화면 1개 실행이 필요함."
 }

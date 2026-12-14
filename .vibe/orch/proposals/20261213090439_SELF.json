@@ -1,0 +1,29 @@
+{
+  "id": "20261213090439_SELF",
+  "at": "2026-12-13T09:04:39+09:00",
+  "ms": 1797120279085,
+  "source": "self",
+  "status": "pending",
+  "sig": "springbootn mybatis pack.json 의 gengate.check 검사기 없음 기록 갱신",
+  "title": "springboot35-mybatis pack.json 의 genGate.check '검사기 없음' 기록 갱신",
+  "evidence": "tools/packs/tobe-be/springboot35-mybatis/pack.json 11줄 contracts.genGate.check = null, reason '검사기가 tools 에 없음'. 개선안 20261204095423_SELF 로 check 가 구현됐으나 selftest_all.js 출력은 unverified ['genGate.scaffold,check'] 그대로임(2026-12-13 09:03)",
+  "targets": [
+    "tools/packs/tobe-be/springboot35-mybatis/pack.json"
+  ],
+  "before_after": "전: check null, reason 에 생성기와 검사기 둘 다 없음. 후: check 에 contract.js genGate.check 를 적고 reason 은 BE 생성기 없음만 남김. 값 형식은 selftest_all.js 가 읽는 형식에 맞춤",
+  "verify": "node tools/packs/selftest_all.js --only springboot35-mybatis 의 unverified. 지금 값 'genGate.scaffold,check', 기대값 'genGate.scaffold'",
+  "rollback": "pack.json contracts.genGate 를 이전 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204095423_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,39 @@
+diff --git a/tools/VibeManager/vm-wizard-model.js b/tools/VibeManager/vm-wizard-model.js
+--- a/tools/VibeManager/vm-wizard-model.js
++++ b/tools/VibeManager/vm-wizard-model.js
+@@ -151,7 +151,7 @@ function scanAsis(dir, opt) {
+   const fs = require('fs'); const path = require('path');
+   const o = opt || {};
+   const limitMs = Number.isFinite(o.limitMs) ? o.limitMs : SCAN_LIMIT_MS;
+-  const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
++  const packsDir = o.packsDir || path.join(__dirname, '..', '..', 'packs');
+   const t0 = Date.now(); const deadline = t0 + limitMs;
+   const counts = {}; const errors = []; let files = 0; let aborted = false;
+   if (!isAbsPath(dir) || !fs.existsSync(dir)) {
+@@ -227,7 +227,7 @@ function packNames(packs) {
+ function inheritPreview(packs, kind, opt) {
+   const fs = require('fs'); const path = require('path');
+   const o = opt || {};
+-  const root = o.root || path.join(__dirname, '..', '..');
++  const root = o.root || require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
+   const classFile = o.classFile || path.join(root, 'Doc', 'vm_multi_project', 'p0', 'asset_class.csv');
+   const specFile = o.specIndexFile || path.join(root, 'Doc', 'vm_multi_project', 'p3', 'spec_draft_index.csv');
+   if (kind !== undefined && !KINDS.includes(kind)) throw new Error(`프로젝트 종류 없음: ${kind}`);
+@@ -313,7 +313,7 @@ function domainPackName(domain, packsDir) {
+ }
+ function domainModules(domain, opt) {
+   const fs = require('fs'); const path = require('path');
+-  const o = opt || {}; const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
++  const o = opt || {}; const packsDir = o.packsDir || path.join(__dirname, '..', '..', 'packs');
+   const pack = domainPackName(domain, packsDir);
+   if (!pack) return { ok: false, domain: String(domain || ''), pack: null, file: '', rows: 0, modules: [], errors: [`도메인 팩 없음: ${domain || '(업무 분야 입력 없음)'}`] };
+   const file = path.join(packsDir, 'domain', pack, 'modules.csv');
+@@ -332,7 +332,7 @@ function domainModules(domain, opt) {
+ // 업무 분야 목록 = scale_profiles 의 domain 값 + 도메인 팩 폴더(목록에 없는 팩). 값마다 팩 유무
+ function domainChoices(profiles, packsDir) {
+   const fs = require('fs'); const path = require('path');
+-  const pd = packsDir || path.join(__dirname, '..', 'packs');
++  const pd = packsDir || path.join(__dirname, '..', '..', 'packs');
+   const inp = profiles && Array.isArray(profiles.inputs) ? profiles.inputs.find(i => i && i.key === 'domain') : null;
+   const vals = inp && Array.isArray(inp.values) ? inp.values.filter(v => typeof v === 'string' && v) : [];
+   let folders = [];

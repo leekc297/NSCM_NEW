@@ -1,0 +1,105 @@
+{
+ "at": "2026-12-14 07:30:25",
+ "area": {
+  "area": "SELFTEST",
+  "name": "검증 도구 자가 시험 추가",
+  "path_regex": "^tools/Harness/verify/selftest_scan\\.py$|^tools/Harness/prompts/vmo_work_selftest\\.md$|^tools/Harness/rules/selftest_scan_ignore\\.csv$",
+  "status": "covered",
+  "detector": "자가 시험 없는 검증 도구(selftest_scan.py S1 · 파일마다 묶음)",
+  "scan_cmd": "tools/Harness/verify/selftest_scan.py",
+  "hint": "tools/Harness/prompts/vmo_work_selftest.md",
+  "note": "VMO 개선안 20261204040426_SELF. 발굴 D4(improve_discover.py) 묶음 1개(64파일)가 진단 1회 1건이라 줄지 않아 이관",
+  "since": "2026-12-09 15:58",
+  "kinds": ""
+ },
+ "scanAt": "2026-12-14 00:26:04",
+ "totals": {
+  "S1": 52
+ },
+ "ignored": {
+  "tools/Harness/verify/_tmp_new_sort.py": "facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음) (tools/Harness/verify/_tmp_new_sort.py:4)",
+  "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)"
+ },
+ "items": [
+  {
+   "key": "S1|tools/Harness/verify/facts_popup_golden.py",
+   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 1(HEAD 뒤 내용 변경)",
+   "kind": "S1",
+   "prio": 1,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_popup_golden.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_popup_meta.py",
+   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 1(HEAD 뒤 내용 변경)",
+   "kind": "S1",
+   "prio": 1,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_popup_meta.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/asis_layout.py",
+   "what": "자가 시험 없는 검증 도구 asis_layout.py 143줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/asis_layout.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/asis_live.py",
+   "what": "자가 시험 없는 검증 도구 asis_live.py 158줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/asis_live.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/asis_live_ingest.py",
+   "what": "자가 시험 없는 검증 도구 asis_live_ingest.py 214줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/asis_live_ingest.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/checker_regress.py",
+   "what": "자가 시험 없는 검증 도구 checker_regress.py 133줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/checker_regress.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/checklist_selftest.py",
+   "what": "자가 시험 없는 검증 도구 checklist_selftest.py 130줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/checklist_selftest.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/cleanup_marker.py",
+   "what": "자가 시험 없는 검증 도구 cleanup_marker.py 223줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/cleanup_marker.py"
+   ]
+  }
+ ]
+}

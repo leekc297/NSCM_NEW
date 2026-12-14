@@ -1,11 +1,11 @@
 'use strict';
-// VIBEMATE 1.3.1 — FLOW 진척 패널: 화면별 단계(파싱→문서→GAP→생성→게이트→수선→PKG→등록→E2E) 상태를 산출물로 판정해 표 + 진행률로 보여준다.
+// VIMAESTRO 1.3.1 — FLOW 진척 패널: 화면별 단계(파싱→문서→GAP→생성→게이트→수선→PKG→등록→E2E) 상태를 산출물로 판정해 표 + 진행률로 보여준다.
 //   판정은 전부 파일 기반(기록 신뢰 X): Fact Pack / agent _gate.csv / Doc/documents xlsx / Doc/gap csv / Doc/gen(GEN_NOTES·CHECK·DOD·REPAIR·CHECK_PKG·_registration·_revert·PIPELINE) / 페이지 폴더 / Doc/e2e/results/_summary.csv
 // 2.0.2(2026-11-11 사용자 지시): FLOW 표 다시 구성 — 문서+Excel → '문서' 1칸 · Smoke/CRUD/Auth/Auth×CRUD → 'Test' 1칸 · '수선' → '보완' ·
 //   머리글 고정(요약 영역 + 표 머리글) · Doc/gen 버튼 삭제 · '★ 끝까지' → 'Batch Run' · 단일 색상 점·선 아이콘 디자인 ·
 //   머리글 영문 · 파이프라인 열 삭제 · 열 = 현재 일괄 작업 체인이 순서대로 실행하는 단계만(8열 · Test·Cloud 는 체인 밖 별도 액션이라 제외).
 //   판정(stageStatus)과 STAGES(내보내기 — UI Status·CSV 가 사용)는 13단계 그대로. 합친 칸은 화면 표시만 묶는다.
-const vscode = require('vscode');
+// 2026-12-10 개선안 20261210002528_INC: vscode 는 open() 안에서만 불러옴. VMO 엔진 프로세스(확장 밖 node)에서 targets() 를 쓸 수 있게 함.
 const fs = require('fs');
 const path = require('path');
 
@@ -240,6 +240,7 @@ display:flex;flex-direction:column;height:100%;min-height:0;font:12px/1.4 var(--
 .flow-tbl .fbtn{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;margin:0;border-radius:12px;border:1px solid color-mix(in srgb,var(--fa) 55%,transparent);background:transparent;color:var(--fa);font-size:11px;font-weight:600;cursor:pointer}
 .flow-tbl .fbtn:hover{background:var(--fa);color:var(--vscode-editor-background)}
 .flow-tbl .fbtn.off,.flow-tbl .fbtn.off:hover{opacity:.38;cursor:not-allowed;background:transparent;color:var(--fa)}
+.flow-tbl td.fc[aria-disabled=true]{opacity:.45;cursor:progress}.flow-tbl .fbtn:disabled,.flow-tbl .fbtn:disabled:hover{opacity:.38;cursor:progress;background:transparent;color:var(--fa)}
 .flow-tbl .fbtn svg{font-size:11px;fill:currentColor;stroke:none}
 .flow-tbl td.hint{text-align:center;color:var(--fd);padding:24px}
 /* ── 2026-11-20 사용자: FLOW 프리미엄 글래스모피즘(은은한 색감) · VMO·VMW·Workbench 와 같은 변수 ── */
@@ -270,6 +271,14 @@ display:flex;flex-direction:column;height:100%;min-height:0;font:12px/1.4 var(--
 .flow-root .fl-wrap::-webkit-scrollbar{width:8px;height:8px}.flow-root .fl-wrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 14%,transparent);border-radius:8px}
 @media (prefers-reduced-transparency:reduce){.flow-root .fl-head,.flow-root .fl-wrap,.flow-tbl th{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vscode-editor-background)}}
 `;
+
+// 개선안 20261210171306_SELF(R319): 실행 단추 잠금. 웹뷰 스크립트 공용(FLOW 독립 패널, VMU 창 FLOW 탭과 대시보드 탭).
+//   누르면 잠그고 요청에 lock 값을 붙임. 확장이 작업 시작, 중복, 취소 때 { type: 'runDone', lock } 을 보내면 풂. 잠근 채 다시 그려도 rlPaint 가 잠금을 유지
+const RUN_LOCK_JS = `const RLK=new Set();
+function rlKey(e){const d=e.dataset;return [d.act||d.action||'task',d.task||'',d.id||''].join('|');}
+function rlPaint(){document.querySelectorAll('td.fc,.fbtn[data-act],[data-action="run"]').forEach(e=>{const on=RLK.has(rlKey(e));if(e.tagName==='BUTTON')e.disabled=on;e.setAttribute('aria-disabled',on?'true':'false');});}
+function rlSend(e,m){const k=rlKey(e);if(RLK.has(k))return;RLK.add(k);rlPaint();vscode.postMessage(Object.assign({},m,{lock:k}));}
+function rlDone(k){if(RLK.delete(k))rlPaint();}`;
 
 // 표 본문(워크벤치 탭·독립 패널 공용). opts.csv = CSV 저장 버튼(독립 패널만)
 function body(p, rows, filter, opts) {
@@ -319,8 +328,10 @@ ${FLOW_CSS}body{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,
 <div class="vmo-aur" aria-hidden="true"><i></i><i></i><i></i></div>
 ${body(p, rows, filter, { csv: true })}
 <script>const vscode=acquireVsCodeApi();
-document.querySelectorAll('td.fc').forEach(td=>td.onclick=()=>vscode.postMessage({type:'task',task:td.dataset.task,id:td.dataset.id}));
-document.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>vscode.postMessage({type:b.dataset.act,id:b.dataset.id}));
+${RUN_LOCK_JS}
+window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='runDone')rlDone(m.lock);});
+document.querySelectorAll('td.fc').forEach(td=>td.onclick=()=>rlSend(td,{type:'task',task:td.dataset.task,id:td.dataset.id}));
+document.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>rlSend(b,{type:b.dataset.act,id:b.dataset.id}));
 document.getElementById('flow-rf').onclick=()=>vscode.postMessage({type:'refresh',filter:document.getElementById('flow-f').value});
 document.getElementById('flow-csv').onclick=()=>vscode.postMessage({type:'csv'});
 document.getElementById('flow-f').addEventListener('keydown',e=>{if(e.key==='Enter')vscode.postMessage({type:'refresh',filter:e.target.value});});
@@ -335,18 +346,20 @@ if(document.hasFocus())fRestore();else window.addEventListener('focus',fRestore,
 
 let panel = null;
 function open(api) {
+  const vscode = require('vscode');
   const render = (filter) => {
     const p = api.paths(); const rows = loadRows(p, filter);
     panel.webview.html = require('./tiptheme').inject(html(p, rows, filter)); panel._rows = rows;
   };
   if (panel) { panel.reveal(); render(panel._filter || ''); return; }
-  panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, VIBEMATE ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, VIMAESTRO ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
   panel.webview.onDidReceiveMessage(async m => {
-    const p = api.paths();
+    const p = api.paths(); const wb = require('./workbench');
+    const unlock = () => { try { if (panel) panel.webview.postMessage({ type: 'runDone', lock: m.lock }); } catch { /* 닫힌 창 */ } };
     if (m.type === 'refresh') { panel._filter = m.filter || ''; render(panel._filter); }
-    else if (m.type === 'task') await api.runTaskById(m.task, { id: m.id, ids: m.id, dir: pageDirOf(p, m.id) });
-    else if (m.type === 'pipeline') { if (!(await require('./workbench').runFlowEnd(m.id))) vscode.window.showWarningMessage('VIBEMATE: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
+    else if (m.type === 'task') await wb.untilRunStart(k => k === wb.taskRunKey(m.task, m.id), () => api.runTaskById(m.task, { id: m.id, ids: m.id, dir: pageDirOf(p, m.id) }), unlock);
+    else if (m.type === 'pipeline') { if (!(await wb.untilRunStart(k => k === wb.taskRunKey('chain', m.id), () => wb.runFlowEnd(m.id), unlock))) vscode.window.showWarningMessage('VIMAESTRO: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
     else if (m.type === 'open') api.openPath(path.join(p.genDir, m.id));
     else if (m.type === 'csv') { const out = path.join(p.vibeDir, 'reports', `flow_${require('./history').nowLocal().slice(0, 10)}.csv`); fs.mkdirSync(path.dirname(out), { recursive: true }); const rows = panel._rows || []; const head = ['id', 'asis', 'title', 'status', ...STAGES.map(s => s.key), 'dod', 'pipeline']; fs.writeFileSync(out, '﻿' + [head.join(','), ...rows.map(r => [r.id, r.asis, r.title, r.status, ...STAGES.map(s => r.s[s.key]), r.s.dod, r.s.pipeline].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','))].join('\n'), 'utf8'); vscode.window.showInformationMessage(`FLOW CSV → ${out}`); }
   });
@@ -357,4 +370,4 @@ function refresh() { if (panel) open._api && open(open._api); }
 // 워크벤치 내부 탭용: 전체 HTML 문서가 아닌 콘텐츠 영역만 반환
 function innerHtml(p, filter) { return body(p, loadRows(p, filter), filter, {}); }
 
-module.exports = { open, html, refresh, STAGES, COLS, stageStatus, triageSplit, targets, screenRules, innerHtml, FLOW_CSS };
+module.exports = { open, html, refresh, STAGES, COLS, stageStatus, triageSplit, targets, screenRules, innerHtml, FLOW_CSS, RUN_LOCK_JS };

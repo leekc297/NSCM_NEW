@@ -1,0 +1,85 @@
+{
+  "id": "20261212_093708_R12_ALL",
+  "at": "2026-12-12T09:37:08+09:00",
+  "ms": 1797035828998,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_orch_usercheck.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_orch_usercheck.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 750 · FAIL 1 · FAIL 원장 학습: U99 다음 새 항목 = U100, 개선안 selfKey 같은 번호  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_orch_usercheck.js",
+    "file": "t_orch_usercheck.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T09:37:09+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T09:38:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: t_orch_usercheck.js:9 가 실제 원장 user_checks.json 을 복사해 쓰고, 1174행에서 U99 를 넣은 뒤 1334행에서 다음 번호를 U100 으로 고정해 기대한다. 2026-12-12 09:30 개선안 20261212093021_SELF 등으로 원장 최대 번호가 U103(103건)이 되어 nextUid(orch-usercheck.js:2430)가 U104 를 내므로 기대값과 어긋난다. 운영 코드 결함은 없다(1330행 nextUid 시험 통과). · 개선안 등록 20261212093842_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T09-37-15_inc20261212093708R12ALL_claude_orch.log",
+      "sec": 84,
+      "turns": 17,
+      "costUsd": 0.7450658000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T11:33:02+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "t_orch_usercheck.js:9 가 실제 원장 user_checks.json 을 복사해 쓰고, 1174행에서 U99 를 넣은 뒤 1334행에서 다음 번호를 U100 으로 고정해 기대한다. 2026-12-12 09:30 개선안 20261212093021_SELF 등으로 원장 최대 번호가 U103(103건)이 되어 nextUid(orch-usercheck.js:2430)가 U104 를 내므로 기대값과 어긋난다. 운영 코드 결함은 없다(1330행 nextUid 시험 통과).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 재현 실행(출력 %TEMP%/t_uc_out.txt)",
+        "result": "exit 1, PASS 750, FAIL 1(634행 원장 학습: U99 다음 새 항목 = U100), 사건과 같음"
+      },
+      {
+        "grade": "A",
+        "what": "user_checks.json 최대 번호 조회",
+        "result": "103건, 최대 U103(U100 roleTaskFailCause, U101/U102 selfTestFail, U103 batchDetailRegenLoop)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-12 09:4x 재현 실행: exit 1, PASS 750, FAIL 1. 수정은 개선안이라 수정 뒤 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_orch_usercheck.js 원장 학습 시험이 실제 원장 최대 번호(U99 미만)를 가정해 실패",
+      "level": "L2",
+      "levelWhy": "결함 1건, 같은 서명 과거 사건 0건, 재발 조건 없음",
+      "evidence": "t_orch_usercheck.js:9 실제 원장 복사, :1174 U99 추가, :1334 U100 고정 기대. user_checks.json 최대 U103. 재현 출력 634행 FAIL. orch-usercheck.js:2430 nextUid 는 숫자 최대값 + 1 로 정상(1330행 PASS)",
+      "targets": [
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: 1174행 L.items.push({ id: 'U99', ... }), 1175행 i.uid === 'U99' && i.key === 'S13|U99|nodet', 1334행 u.id === 'U100' && selfKey === 'S13|U100'. 후: 1174행 앞에 const NOD = 'U' + Math.max(99, Number(uc.nextUid(L).slice(1))); 를 두고 id: NOD 로 넣음. 1175행 uid === NOD && key === `S13|${NOD}|nodet`. 1334행 const NEWU = 'U' + (Number(NOD.slice(1)) + 1); u.id === NEWU && selfKey === 'S13|' + NEWU, 시험 이름 '원장 학습: 감지기 없는 항목 다음 새 항목 = 최대 번호 + 1, selfKey 같은 번호'. 원장 103건이면 NOD = U104, 새 항목 = U105 로 기대",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 지금 exit 1, PASS 750, FAIL 1. 기대 exit 0, FAIL 0, PASS 751. 원장에 U104 이상이 더 들어가도 통과",
+      "rollback": "t_orch_usercheck.js 1174, 1175, 1334행을 종전 U99, U100 고정값으로 되돌림",
+      "impact": "fix"
+    }
+  },
+  "proposal": "20261212093842_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212093842_INC",
+    "at": "2026-12-12T09:38:44+09:00"
+  },
+  "progressAt": "2026-12-12T09:38:44+09:00"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-08T23:18:59+09:00",
   "ms": 1796739539679,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ag grid enterprise 프로젝트용 공용 그리드 subtitle 연결 앱 진입점 enterprise 모듈 등록 틀 없음",
   "title": "ag-grid-enterprise 프로젝트용 공용 그리드, SubTitle 연결, 앱 진입점 Enterprise 모듈 등록 틀 없음",
   "evidence": "tobe_stack.json warnings '메타 구동 템플릿은 wijmo-flexgrid 기준으로 만든 공용 그리드를 씀. 다른 그리드면 공용 그리드를 새로 만들어야 함'. 이번 생성 틀은 toColDefs 를 화면 파일 안에 두고 SubTitle 엑셀 연결을 TODO(공용)로 남김",
@@ -18,12 +18,115 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T17:33:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T17:33:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8524, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1733"
+    },
+    {
+      "at": "2026-12-13T17:33:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 17:42:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T17:42:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 17:42:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213174225_SELF"
+    },
+    {
+      "at": "2026-12-13T17:42:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 17:41 확인. (1) Tst0001Grid.tsx 'TODO(공용)' 반영 전 1 → 반영 뒤 0. Tst0001.tsx 도 1 → 0, TST0001~3 생성 파일 전체 0건. (2) node --check tools/Harness/templates.js 통과. (3) node tools/Harness/test/t_gen_check_smoke.js 출력 'ALL PASS'(PASS 13). (4) NSCM wijmo 경로 DMF0005, SCP0104, SSP0020 생성 파일 51 → 51, 다른 파일 0 · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T17-33-47_20261208231859SELF_claude_orch.log",
+      "sec": 512,
+      "costUsd": 2.7715979999999996,
+      "files": [
+        "tools/Harness/generative/scale_diff.js",
+        "tools/Harness/templates.js",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:47:09+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8552, FAIL 5), 정의 정합 통과, 문장 규칙 위반 3 → 3, 시험 다시 실행 2개 파일 87.7초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205194526_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797150815902,
+  "autoFp": "ce65a6e200",
+  "applyStartMs": 1797150826435,
+  "aiEndMs": 1797151339401,
+  "verifyJudge": {
+    "at": "2026-12-13T17:42:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1733",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797151344684,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "시험 프로젝트 사본(%TEMP%/vmo_flow_run 복사)에서 node tools/Harness/gen.js TST0001 실행(rc 0) 뒤 grep -c 'TODO(공용)' Tst0001Grid.tsx: 반영 전 1 → 반영 뒤 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/templates.js"
+    ],
+    "verify_result": "2026-12-13 17:41 확인. (1) Tst0001Grid.tsx 'TODO(공용)' 반영 전 1 → 반영 뒤 0. Tst0001.tsx 도 1 → 0, TST0001~3 생성 파일 전체 0건. (2) node --check tools/Harness/templates.js 통과. (3) node tools/Harness/test/t_gen_check_smoke.js 출력 'ALL PASS'(PASS 13). (4) NSCM wijmo 경로 DMF0005, SCP0104, SSP0020 생성 파일 51 → 51, 다른 파일 0. (5) ag-grid 33.3.2 형식 정의로 tsc 검사(임시 폴더): 공용 ag-grid 파일 오류 0, TST0001~3 페이지 오류 0. 같은 조합으로 만든 DMF0005, SSP0020 페이지에는 오류가 남음(tsc rc 2, 전체 오류 줄 48, pages 43). 확인한 줄은 SHEETS enum 과 procedures.d.ts 시트명 불일치, features/master 모듈 경로 미해석이고, GridApi<unknown>/GridApi<never> 불일치 2줄은 SHEETS 형식 오류와 같은 화면에서 나옴. 반영 전 틀의 tsc 결과는 미측정",
+    "note": "공용 파일 7개(index.ts, registerAgGrid.ts, toColDefs.ts, gridHost.ts, DataGrid.tsx, DataGrid.module.scss, SubTitle.tsx)는 ag-grid 조합일 때 Doc/gen/<ID>/packages/shared/src/ag-grid/ 에 생성됨. check.js 가 <SubTitle, DataGrid 이름으로 판정하므로 공용 부품 이름을 wijmo 공용과 같게 둠. 화면별 Grid.module.scss 는 공용 scss 로 옮겨 만들지 않음. ag-grid 33 이상 필요. 브라우저 동작과 eslint 는 미실행. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 검사용으로 ag-grid 패키지 4개를 npm pack 으로 %TEMP% 에 받았고 검사 뒤 지움",
+    "followups": [
+      {
+        "title": "gen.js --apply 가 공용 ag-grid 폴더(packages/shared/src/ag-grid)를 FE 루트로 복사하지 않음",
+        "evidence": "tools/Harness/gen.js 적용 구간의 fs.cpSync(path.join(outRoot, pageRel), target) 는 페이지 폴더만 복사함. ag-grid 조합 화면은 @shared/ag-grid 를 import 하므로 손으로 복사하기 전에는 모듈을 찾지 못함",
+        "targets": [
+          "tools/Harness/gen.js"
+        ],
+        "before_after": "--apply 때 페이지 폴더만 복사 → Doc/gen/<ID>/packages/ 가 있으면 FE 루트에 없는 파일만 복사하고 있는 파일은 그대로 둠",
+        "verify": "ag-grid 시험 프로젝트 사본에서 node tools/Harness/gen.js TST0001 --apply 뒤 <feRoot>/packages/shared/src/ag-grid 파일 수: 반영 전 미측정 → 기대 7",
+        "rollback": "gen.js 변경 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261208231859_SELF",
+  "earlyClosed": "2026-12-13T17:42:24+09:00"
 }

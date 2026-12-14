@@ -1,0 +1,59 @@
+{
+  "id": "20261210121419_INC",
+  "at": "2026-12-10T12:14:19+09:00",
+  "ms": 1796872459215,
+  "source": "incident",
+  "status": "pending",
+  "sig": "sn 재발 판정 바뀐 파일이 n개인 조회 안은 재발 감시에서 뺌",
+  "title": "S8 재발 판정: 바뀐 파일이 0개인 조회 안은 재발 감시에서 뺌",
+  "evidence": "orch-selfcheck.js:441-444 s8() 가 result.changed_files 를 보지 않고 '반영 완료' 시각부터 같은 rule, sig 사건을 셈. 20261209072554_INC result.changed_files [] · targets .vibe/orch/events.jsonl · gate '구문 검사 0개 파일'. 재발 20261210_050434_R7_ALL(05:04)은 실제 수정안 20261205142606_INC 반영(10:16) 전 사건임. 이 사건 20261210_055349_R12_ALL 이 그 오판",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_s8_nochange.js"
+  ],
+  "before_after": "전: applied 안이면 바뀐 파일 수와 상관없이 원 사건과 rule, sig 가 같은 뒤 사건을 재발로 셈. 후: s8() 루프에서 result.changed_files 가 빈 배열이고 history 반영 완료 줄의 files 에 CHANGELOG.md 말고 다른 파일이 없으면 재발로 세지 않고 info.noChange 에 안 id 를 남김. 나머지 안은 종전 판정",
+  "verify": "새 시험에 이 안 기록(changed_files [], files [CHANGELOG.md])과 05:04 사건을 넣으면 S8 항목 0건, changed_files 1개 이상인 안은 종전대로 1건. 지금 잰 값: 현 코드에서 이 조합 S8 항목 1건(사건 20261210_055349_R12_ALL). 기대값 0건. node --check orch-selfcheck.js, node tools/VibeManager/test/run_all.js",
+  "rollback": "orch-selfcheck.js 의 noChange 조건 줄 삭제와 새 시험 파일 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "S8 오판 1건(이 사건). S8 판정을 고치는 대기 안 4건(20261202165931_INC 판정 사유 갈래, 20261204085857_INC 사건 잇기, 20261204090329_SELF 재발 서명과 같은 원 사건, 20261204091010_INC 추가 항목 안)은 원인이 달라 dupOf 없음. 같은 원인 사례 2건 미확인이라 L3 아님",
+  "incident": "20261210_055349_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13 07:53:57",
+      "by": "VMO",
+      "what": "앞 차례 20261210123951_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "s8"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "R12|S8 사건의 개선안 result.changed_files 빈 배열"
+    ],
+    "broad": [
+      "rule:R12"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261210123951_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-13 07:53:57",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261210123951_INC"
+  },
+  "autoWaitMs": 1802300037261,
+  "autoTried": false
+}

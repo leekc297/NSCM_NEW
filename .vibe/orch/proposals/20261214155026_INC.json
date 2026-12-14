@@ -1,0 +1,29 @@
+{
+  "id": "20261214155026_INC",
+  "at": "2026-12-14T15:50:26+09:00",
+  "ms": 1797231026788,
+  "source": "incident",
+  "status": "pending",
+  "sig": "설정 분류표 settings_class.csv 의 vision n행을 package.json 설정 삭제 t_vm_settings.js 표본 키 변경과 한 번에 반영 n_self 대체",
+  "title": "설정 분류표 settings_class.csv 의 vision 2행을 package.json 설정 삭제, t_vm_settings.js 표본 키 변경과 한 번에 반영(20261214070218_SELF 대체)",
+  "evidence": "20261214070218_SELF 는 2026-12-14 10:27:27 병렬 게이트에서 'FAIL C8 분류표 행 38 = package.json 설정 36 (남음 vibeManager.orch.visionEnabled,vibeManager.orch.visionEveryDays)' 로 되돌려짐. tools/VibeManager/test/t_vibe_ctx.js:179~184 가 Doc/vm_multi_project/p6/settings_class.csv 행과 package.json 설정 키를 비교함. CSV 37행, 39행에 두 키가 있으나 20261214070218_SELF 의 targets 에 CSV 가 없어 1건씩 다시 반영해도 같은 FAIL 이 남. 원인이 일부만 같아 dupOf 는 쓰지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p6/settings_class.csv",
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/test/t_vm_settings.js"
+  ],
+  "before_after": "settings_class.csv: vibeManager.orch.visionEnabled(37행), vibeManager.orch.visionEveryDays(39행) 있음 → 2행 뺌. package.json: 같은 설정 블록 2개 있음 → 뺌, 마지막 항목이 되는 블록 뒤 쉼표도 뺌. t_vm_settings.js:45, 47 표본 키 orch.visionEveryDays → orch.offthread(저장값 false, 기본값 비교 true). 반영되면 20261214070218_SELF 는 대체로 닫음",
+  "verify": "1) grep -c 'vibeManager.orch.vision' Doc/vm_multi_project/p6/settings_class.csv: 지금 2(2026-12-14 15:49), 기대 0. 2) grep -c 'vibeManager.orch.vision' tools/VibeManager/package.json: 반영 전 다시 재지 않음(20261214070218_SELF 기록 2), 기대 0. 3) node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager: 반영 전 이번 조사 미측정, 기대 'C8 분류표 행 36 = package.json 설정 36 (없음 0, 남음 0)' PASS. 4) node tools/VibeManager/test/t_vm_settings.js tools/VibeManager: 반영 전 이번 조사 미측정, 기대 ALL PASS",
+  "rollback": "세 파일을 반영 전 사본으로 같이 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "게이트가 함께 보는 파일 1개가 대상에서 빠진 결함 1건",
+  "incident": "20261214_154824_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797232254791,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,143 @@
+{
+ "proposal": {
+  "id": "20261210133356_INC",
+  "title": "사건 조치 결과의 dupOf 개선안을 사건에 연결해 반영 대기로 둠(열린 일 장부가 60분마다 다시 넘기지 않음)",
+  "evidence": "orch-agent.js:462-465 는 out.proposal.title 이 있을 때만 propId 를 정함. out.dupOf 만 있으면 inc.proposal 이 비고, :481 이 '다시 진단' 권장안을 남기며 :483 autoNeedUser 가 다시 판정함. orch-worklist.js:56 은 inc.proposal 이 있어야 '개선안 진행' 대기로 보고, 없으면 :61 이 wait 빈 값을 돌려줘 :289 가 60분마다 다시 넘김. 사건 24건이 dupOf 는 있고 proposal 은 없음(예: 20261209_220930_R12_ALL_5 는 다시 넘김과 조치 시작 6번, 20261209_065333_R7_ALL 은 7번).",
+  "targets": [
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/test/t_orch_agent_dupof.js",
+   "tools/VibeManager/test/t_agent_after_result.js",
+   "tools/VibeManager/test/t_agent_all_incidents.js",
+   "tools/VibeManager/test/t_agent_bind_pending.js",
+   "tools/VibeManager/test/t_agent_lean.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_claude_login.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_improve_link.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_longsess.js",
+   "tools/VibeManager/test/t_need_asked.js",
+   "tools/VibeManager/test/t_need_rec.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_agent.js",
+   "tools/VibeManager/test/t_orch_agent_diag.js",
+   "tools/VibeManager/test/t_orch_agent_parinc.js",
+   "tools/VibeManager/test/t_orch_agent_persist.js",
+   "tools/VibeManager/test/t_orch_agent_prediag.js",
+   "tools/VibeManager/test/t_orch_agent_q.js",
+   "tools/VibeManager/test/t_orch_agent_real.js",
+   "tools/VibeManager/test/t_orch_ailimit.js",
+   "tools/VibeManager/test/t_orch_apply_recover.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_backup_gen.js",
+   "tools/VibeManager/test/t_orch_batch_yield.js",
+   "tools/VibeManager/test/t_orch_bg_endturn.js",
+   "tools/VibeManager/test/t_orch_consult.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_improve_prior.js",
+   "tools/VibeManager/test/t_orch_lock_repeat.js",
+   "tools/VibeManager/test/t_orch_longrun.js",
+   "tools/VibeManager/test/t_orch_outside_adddir.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_postcheck.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_propwait.js",
+   "tools/VibeManager/test/t_orch_roles.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+   "tools/VibeManager/test/t_orch_state_deldrop.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_verify.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_orch_watch_gone.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_plan_release.js",
+   "tools/VibeManager/test/t_preflight_batch_deps.js",
+   "tools/VibeManager/test/t_preflight_newfile.js",
+   "tools/VibeManager/test/t_proc_registry.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_prompt_relate.js",
+   "tools/VibeManager/test/t_run_end.js",
+   "tools/VibeManager/test/t_s8_reload_wait.js",
+   "tools/VibeManager/test/t_selfcheck_batchbook.js",
+   "tools/VibeManager/test/t_tokwatch.js",
+   "tools/VibeManager/test/t_vmo_engine.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "변경 전: :462 if (out.proposal && out.proposal.title) 일 때만 propId 를 정함. 변경 후: 그 뒤에 '!propId 이고 out.dupOf 가 있으면' 분기를 더함. 분기 안에서 require('./orch-improve').get(out.dupOf) 로 개선안을 읽고 상태가 pending, approved, applying, apply-failed 이면 propId = out.dupOf, autoProp = autoPropOk(propId) 로 둠. 그 개선안의 history 에 {at, what: '사건 <inc.id> 같은 원인'} 을 더해 save 하고, notes 에 '같은 개선안에 연결 <id>(<status>)' 를 남김. 상태가 끝난 안이거나 찾지 못한 안이면 종전대로 연결하지 않음. 결과로 patch.proposal 에 dupOf 가 들어가 :481 rec 가 생기지 않고, worklist :59 가 '개선안 <id> 진행' 대기로 봄. 시험 t_orch_agent_dupof.js: dupOf 가 pending 안 = patch.proposal 연결, wait '개선안 진행'. dupOf 가 applied 안 = 연결하지 않음. dupOf 가 없는 안 = 종전과 같음.",
+  "verify": "node tools/VibeManager/test/t_orch_agent_dupof.js 통과, node tools/VibeManager/test/t_orch_agent.js 와 t_orch_worklist.js 통과. 지금 잰 값(2026-12-10 13:3x): dupOf 가 있고 proposal 이 없는 사건 24건. 이번 변경만으로 기대하는 값: 반영 뒤 새로 생긴 dupOf 사건 가운데 대상 안이 열린 상태인 사건은 inc.proposal 이 연결되고 열린 일 장부 다시 넘김 0번. 기존 24건은 소급하지 않음.",
+  "sig": "사건 조치 결과의 dupof 개선안을 사건에 연결해 반영 대기로 둠 열린 일 장부가 n분마다 다시 넘기지 않음"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "t_orch_agent_dupof.js: 반영 전 파일 없음(MODULE_NOT_FOUND) → 반영 뒤 PASS 12, ALL PASS. t_orch_worklist.js: ALL PASS → ALL PASS. t_orch_agent.js: exit 1, FAIL 3 → exit 1, FAIL 3. 실패 3건은 이름이 같음(자동 반영 기준 밖 개선안 = 승인 대기 / 같은 제목 2번 = 1건 / (마) 조치가 도는 중 되살리기). 앞 2건은 요청의 '반영 전부터 어긋난 항목'에 이름이 있고, 3번째는 편집 전 실행에서 실패를 확인함. 새 실패 0건"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": ".vibe/orch/incidents 를 node -e 로 셈. agent.dupOf 가 있고 proposal 이 없는 사건 26건(편집 전, 2026-12-12 21:01). 개선안 작성 때 24건"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "임시 폴더와 가짜 claude 로 확인함. dupOf 가 pending, approved, applying, apply-failed 인 사건 4건 모두 proposal 연결, needUserContract 의 wait = '개선안 <id> 진행', rec 없음. 장부 tick 을 돌려 다시 넘김 횟수를 세지는 않음. 운영 사건의 다시 넘김 0번은 새 코드가 올라간 뒤 관찰 대상이라 미확인"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "추가한 분기는 새 조치 결과를 처리할 때만 실행됨. 기존 사건 파일을 고치는 코드는 넣지 않았고 사건 파일도 고치지 않음"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/test/t_orch_agent_dupof.js"
+  ],
+  "verify_result": "2026-12-12 21:01:11~21:02:50, 반영 전 → 반영 뒤. t_orch_agent_dupof.js: 파일 없음 → 'ALL PASS'(PASS 12). t_orch_worklist.js: 'ALL PASS' → 'ALL PASS'. t_orch_agent.js: 'SOME FAIL' FAIL 3 → 'SOME FAIL' 같은 FAIL 3. doc_style.py orch-agent.js: '문장 176 | 위반 0' → '문장 178 | 위반 0'. 반영 뒤만 실행: node --check orch-agent.js 출력 없음(오류 0), t_agent_bind_pending.js 'ALL PASS', t_need_user_auto.js 'ALL PASS'. run_all.js 전체는 실행하지 않음(VMO 게이트가 실행)",
+  "note": "앞서 반영된 20261203095819_INC(bindPending)는 같은 서명 과거 사건의 proposal 을 보고 묶으므로 dupOf 만 있는 결과는 풀지 못함. orch-agent.js 의 개선안 등록 블록 바로 뒤에 dupOf 분기를 더함. 나머지 targets 시험 파일은 고칠 내용이 없어 그대로 둠. t_orch_agent.js 의 기존 실패 3건은 이번 범위 밖이라 원인 미확인."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8297, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 25.3초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212210515_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612122"
+  ]
+ },
+ "history": [
+  "20:58:35 VMO 자동(게이트 통과 조건): 승인",
+  "20:58:35 VMO: 자동 반영 안 대상에 시험 75개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_agent_all_incidents.js, tools/VibeManager/test/t_agent_bind_pending.js, tools/VibeManager/test/t_agent_lean.js, tools/VibeManager/test/t_ai_gate.js, tools/VibeManager/test/t_apply_stale_code.js",
+  "21:00:58 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8285, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/verify/session_work_scan.py), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self2058",
+  "21:00:58 VMO: 대상 시험 t_orch_agent.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 1건), 원인 미확인",
+  "21:01:04 VMO: 반영 시작",
+  "21:05:54 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 25.3초 · 다시 실패 1건",
+  "21:05:57 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261212210515_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612122 · 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8297, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 25.3초(다시 실패 1) · 대상 파일 77개 복원(orch-agent.js AI 편집 1건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261210133356_INC",
+ "heldFollowups": [],
+ "followups": []
+}

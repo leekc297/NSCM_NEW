@@ -38,6 +38,8 @@ chk('VMO 가 띄운 실행(첫 요청 vm-orchestra.md 글)은 세션으로 보�
     chk(`VMO 글이 6000자 뒤에 있어도 뺌 ${e}`, !run(e, NOTE + '가'.repeat(8000) + '\n.claude/agents/vm-orchestra.md 의 지킬 것을 따른다.'));
   }
   chk('sdk-cli 이고 실행 룰 글이 없으면 뺌', !run('sdk-cli', '다른 도구 호출'));
+  // 2026-12-10 개선안 20261201140640_SELF(R332): 실행 금지 요청 규칙 17) 이 붙고 1) ~ 16) 은 그대로
+  chk('실행 룰 17) 쿼리만 요청 = DB 실행 없음, 미실행 표시', /17\) 사용자가 실행하지 말라고 하거나 쿼리만 달라고 하면 DB 실행\(SELECT, EXPLAIN PLAN, CALL, EXEC, DML 포함\) 없이/.test(NOTE) && /미실행으로 적음/.test(NOTE) && /8\) 산출물 자체 검증은 보고 전/.test(NOTE) && /16\) 보고는/.test(NOTE) && NOTE.indexOf('16) ') < NOTE.indexOf('17) '));
   fs.rmSync(f5);
 }
 W(path.join(home, '.claude', 'projects', key, 's4.jsonl'), [JSON.stringify({ type: 'custom-title', customTitle: '보완 세션' }), JSON.stringify({ type: 'last-prompt', lastPrompt: '계속 진행' }), line(1, 'claude-desktop', 'Edit', { file_path: path.join(root, 'tools', 'VibeManager', 'd.js') })].join('\n'));
@@ -71,5 +73,21 @@ W(path.join(root, 'tools', 'Harness', 'harness.json'), { orch: { busyCheck: fals
 chk('끄기(busyCheck false) = 빈 글', B.note(P, { now, home, fresh: true, proposals: ps }) === '');
 W(path.join(root, 'tools', 'Harness', 'harness.json'), { orch: {} });
 chk('고치는 것이 없으면 빈 글', B.note(P, { now: now + 9e6, home, fresh: true, proposals: [] }) === '');
-fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(home, { recursive: true, force: true });
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+// 2026-12-11 개선안 20261205202751_SELF(R415): sessionsAsync, noteAsync = offthread 켬이면 worker, 꺼짐이면 종전 동기 호출. 결과는 동기 호출과 같음
+(async () => {
+  W(path.join(home, '.claude', 'projects', key, 's7.jsonl'), [JSON.stringify({ type: 'custom-title', customTitle: '비동기 세션' }), line(1, 'claude-desktop', 'Edit', { file_path: path.join(root, 'tools', 'VibeManager', 'd.js') })].join('\n'));
+  const o = { now, home, fresh: true, proposals: ps }; const ns = B.note(P, o), ss = JSON.stringify(B.sessions(root, { home }));
+  chk('동기 기준값이 비어 있지 않음(s7 세션, 맡은 안)', ns !== '' && /s7/.test(ss), ss);
+  const OT = require(path.join(dir, 'offthread')); OT.enable(false);
+  chk('offthread 꺼짐: noteAsync, sessionsAsync = 동기 결과', (await B.noteAsync(P, o)) === ns && JSON.stringify(await B.sessionsAsync(root, { home })) === ss);
+  if (OT.enable(true)) {
+    try {
+      const n2 = await B.noteAsync(Object.assign({ fn() { } }, P), o), s2 = JSON.stringify(await B.sessionsAsync(root, { home }));
+      const st = OT.status().pools.busy;
+      chk('offthread 켬: worker busy 에서 돌고 결과는 동기와 같음', n2 === ns && s2 === ss && st && st.calls === 2, JSON.stringify({ st, same: [n2 === ns, s2 === ss] }));
+    } finally { OT.enable(false); }
+  } else chk('worker_threads 없음: 켬 시험 건너뜀', true);
+})().catch(e => chk('비동기 호출 예외 없음', false, String(e && e.stack || e))).finally(() => {
+  fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(home, { recursive: true, force: true });
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+});

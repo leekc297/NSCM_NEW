@@ -1,9 +1,9 @@
 {
- "at": "2026-12-05 19:24:49",
- "runs": 1752,
- "fingerprint": "a64f098e1410a2c6084dd9e3bd775b58b1a77379",
+ "at": "2026-12-13 08:02:43",
+ "runs": 1759,
+ "fingerprint": "4e8bedea68f0ff5cc2ae0277659f26f9e87f5530",
  "totals": {
-  "A1": 33,
+  "A1": 39,
   "A2": 210,
   "A3": 9,
   "A4": 45,
@@ -11,7 +11,7 @@
   "A6": 1
  },
  "remain_screens": {
-  "A1": 4,
+  "A1": 3,
   "A2": 0,
   "A3": 2,
   "A4": 0,
@@ -19,100 +19,6 @@
   "A6": 0
  },
  "clusters": [
-  {
-   "key": "A1|화면 열기 실패: no response within Ns (cmd=open)",
-   "kind": "A1",
-   "what": "화면 열기 실패: no response within 180s (cmd=open)",
-   "count": 24,
-   "screens": [
-    "DMF0081",
-    "SCP0014",
-    "SCP0095"
-   ],
-   "remain": [
-    {
-     "screen": "DMF0081",
-     "runs": [
-      "run_20261112_185550",
-      "run_20261112_214238",
-      "run_20261113_103302_acts",
-      "run_20261114_134541_acts_pre_cboBucketType_i0",
-      "run_20261114_134930_acts_pre_cboBucketType_i1",
-      "run_20261114_135321_acts_pre_cboBucketType_i2",
-      "run_20261114_135710_acts_pre_chkColor_cT",
-      "run_20261114_140101_acts_pre_chkColor_cF",
-      "run_20261114_140450_acts_pre_cboAS_cT",
-      "run_20261114_140841_acts_pre_cboAS_cF",
-      "run_20261114_231348_acts_pre_cboBucketType_i1",
-      "run_20261114_231738_acts_pre_cboBucketType_i2",
-      "run_20261114_232130_acts_pre_chkColor_cT",
-      "run_20261115_005554_acts_pre_cboBucketType_i1",
-      "run_20261115_005944_acts_pre_cboBucketType_i2",
-      "run_20261115_010334_acts_pre_chkColor_cT",
-      "run_20261115_010723_acts_pre_chkColor_cF",
-      "run_20261115_011113_acts_pre_cboAS_cT",
-      "run_20261115_011503_acts_pre_cboAS_cF"
-     ],
-     "last_fail": "2026-11-15 01:15:03",
-     "latest": "FAIL 2026-11-12 21:46:40.367"
-    },
-    {
-     "screen": "SCP0095",
-     "runs": [
-      "run_20261112_201359",
-      "run_20261112_224313",
-      "run_20261113_050005",
-      "run_20261113_115536_acts"
-     ],
-     "last_fail": "2026-11-13 11:55:36",
-     "latest": "FAIL 2026-11-13 05:03:36.886"
-    }
-   ],
-   "resolved": [
-    {
-     "screen": "SCP0014",
-     "runs": [
-      "run_20261112_222707"
-     ],
-     "ok_at": "2026-11-13 00:11:48"
-    }
-   ],
-   "later_other": [],
-   "refs": [
-    "Doc/asislive/DMF0081/run_20261112_185550/run.json",
-    "Doc/asislive/DMF0081/run_20261112_214238/run.json",
-    "Doc/asislive/DMF0081/run_20261113_103302_acts/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_134541_acts_pre_cboBucketType_i0/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_134930_acts_pre_cboBucketType_i1/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_135321_acts_pre_cboBucketType_i2/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_135710_acts_pre_chkColor_cT/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_140101_acts_pre_chkColor_cF/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_140450_acts_pre_cboAS_cT/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_140841_acts_pre_cboAS_cF/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_231348_acts_pre_cboBucketType_i1/acts.json",
-    "Doc/asislive/DMF0081/run_20261114_231738_acts_pre_cboBucketType_i2/acts.json"
-   ],
-   "samples": [
-    {
-     "screen": "DMF0081",
-     "ref": "Doc/asislive/DMF0081/run_20261112_185550/run.json",
-     "at": "2026-11-12 18:55:50",
-     "text": "화면 열기 실패: no response within 180s (cmd=open)"
-    },
-    {
-     "screen": "SCP0014",
-     "ref": "Doc/asislive/SCP0014/run_20261112_222707/run.json",
-     "at": "2026-11-12 22:27:07",
-     "text": "화면 열기 실패: no response within 180s (cmd=open)"
-    },
-    {
-     "screen": "SCP0095",
-     "ref": "Doc/asislive/SCP0095/run_20261112_201359/run.json",
-     "at": "2026-11-12 20:13:59",
-     "text": "화면 열기 실패: no response within 180s (cmd=open)"
-    }
-   ]
-  },
   {
    "key": "A3|증거 미측정: 그리드 헤더",
    "kind": "A3",
@@ -203,6 +109,164 @@
    ]
   },
   {
+   "key": "A1|화면 열기 실패: no response within Ns (cmd=open)",
+   "kind": "A1",
+   "what": "화면 열기 실패: no response within 180s (cmd=open)",
+   "count": 24,
+   "screens": [
+    "DMF0081",
+    "SCP0014",
+    "SCP0095"
+   ],
+   "remain": [
+    {
+     "screen": "DMF0081",
+     "runs": [
+      "run_20261112_185550",
+      "run_20261112_214238",
+      "run_20261113_103302_acts",
+      "run_20261114_134541_acts_pre_cboBucketType_i0",
+      "run_20261114_134930_acts_pre_cboBucketType_i1",
+      "run_20261114_135321_acts_pre_cboBucketType_i2",
+      "run_20261114_135710_acts_pre_chkColor_cT",
+      "run_20261114_140101_acts_pre_chkColor_cF",
+      "run_20261114_140450_acts_pre_cboAS_cT",
+      "run_20261114_140841_acts_pre_cboAS_cF",
+      "run_20261114_231348_acts_pre_cboBucketType_i1",
+      "run_20261114_231738_acts_pre_cboBucketType_i2",
+      "run_20261114_232130_acts_pre_chkColor_cT",
+      "run_20261115_005554_acts_pre_cboBucketType_i1",
+      "run_20261115_005944_acts_pre_cboBucketType_i2",
+      "run_20261115_010334_acts_pre_chkColor_cT",
+      "run_20261115_010723_acts_pre_chkColor_cF",
+      "run_20261115_011113_acts_pre_cboAS_cT",
+      "run_20261115_011503_acts_pre_cboAS_cF"
+     ],
+     "last_fail": "2026-11-15 01:15:03",
+     "latest": "FAIL 2026-11-12 21:46:40.367"
+    }
+   ],
+   "resolved": [
+    {
+     "screen": "SCP0014",
+     "runs": [
+      "run_20261112_222707"
+     ],
+     "ok_at": "2026-11-13 00:11:48"
+    }
+   ],
+   "later_other": [
+    {
+     "screen": "SCP0095",
+     "runs": [
+      "run_20261112_201359",
+      "run_20261112_224313",
+      "run_20261113_050005",
+      "run_20261113_115536_acts"
+     ],
+     "later_fail_at": "2026-12-13 07:40:00"
+    }
+   ],
+   "refs": [
+    "Doc/asislive/DMF0081/run_20261112_185550/run.json",
+    "Doc/asislive/DMF0081/run_20261112_214238/run.json",
+    "Doc/asislive/DMF0081/run_20261113_103302_acts/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_134541_acts_pre_cboBucketType_i0/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_134930_acts_pre_cboBucketType_i1/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_135321_acts_pre_cboBucketType_i2/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_135710_acts_pre_chkColor_cT/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_140101_acts_pre_chkColor_cF/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_140450_acts_pre_cboAS_cT/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_140841_acts_pre_cboAS_cF/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_231348_acts_pre_cboBucketType_i1/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_231738_acts_pre_cboBucketType_i2/acts.json"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0081",
+     "ref": "Doc/asislive/DMF0081/run_20261112_185550/run.json",
+     "at": "2026-11-12 18:55:50",
+     "text": "화면 열기 실패: no response within 180s (cmd=open)"
+    },
+    {
+     "screen": "SCP0014",
+     "ref": "Doc/asislive/SCP0014/run_20261112_222707/run.json",
+     "at": "2026-11-12 22:27:07",
+     "text": "화면 열기 실패: no response within 180s (cmd=open)"
+    },
+    {
+     "screen": "SCP0095",
+     "ref": "Doc/asislive/SCP0095/run_20261112_201359/run.json",
+     "at": "2026-11-12 20:13:59",
+     "text": "화면 열기 실패: no response within 180s (cmd=open)"
+    }
+   ]
+  },
+  {
+   "key": "A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+   "kind": "A1",
+   "what": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+   "count": 10,
+   "screens": [
+    "SCP0095",
+    "SCP0100"
+   ],
+   "remain": [
+    {
+     "screen": "SCP0095",
+     "runs": [
+      "run_20261211_181503",
+      "run_20261211_185102",
+      "run_20261211_190840",
+      "run_20261213_073318",
+      "run_20261213_074000"
+     ],
+     "last_fail": "2026-12-13 07:40:00",
+     "latest": "FAIL 2026-12-13 07:45:39.372"
+    }
+   ],
+   "resolved": [
+    {
+     "screen": "SCP0100",
+     "runs": [
+      "run_20261112_202109",
+      "run_20261112_224951",
+      "run_20261113_050656",
+      "run_20261113_120146_acts",
+      "run_20261211_182233"
+     ],
+     "ok_at": "2026-12-13 06:27:59"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SCP0095/run_20261211_181503/run.json",
+    "Doc/asislive/SCP0095/run_20261211_185102/run.json",
+    "Doc/asislive/SCP0095/run_20261211_190840/run.json",
+    "Doc/asislive/SCP0095/run_20261213_073318/run.json",
+    "Doc/asislive/SCP0095/run_20261213_074000/run.json",
+    "Doc/asislive/SCP0100/run_20261112_202109/run.json",
+    "Doc/asislive/SCP0100/run_20261112_224951/run.json",
+    "Doc/asislive/SCP0100/run_20261113_050656/run.json",
+    "Doc/asislive/SCP0100/run_20261113_120146_acts/acts.json",
+    "Doc/asislive/SCP0100/run_20261211_182233/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0095",
+     "ref": "Doc/asislive/SCP0095/run_20261211_181503/run.json",
+     "at": "2026-12-11 18:15:03",
+     "text": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)"
+    },
+    {
+     "screen": "SCP0100",
+     "ref": "Doc/asislive/SCP0100/run_20261112_202109/run.json",
+     "at": "2026-11-12 20:21:09",
+     "text": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)"
+    }
+   ]
+  },
+  {
    "key": "A1|화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSC",
    "kind": "A1",
    "what": "화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SSP\\Plan\\SSP0020_Delegate.UIL.DLL' 또는 여기에 종속되어 있는 파일이나 어셈블리 중 ",
@@ -253,44 +317,6 @@
      "ref": "Doc/asislive/SSP0060/run_20261113_132635_acts/acts.json",
      "at": "2026-11-13 13:26:35",
      "text": "화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SSP\\Plan\\SSP0060_ShipmentPlan.UIL.DLL' 또는 여기에 종속되어 있는 파일이나 어셈블리 중 하나를 로드할 수 없습니다. 지정된 파일을 찾을 수 없습니다."
-    }
-   ]
-  },
-  {
-   "key": "A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
-   "kind": "A1",
-   "what": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
-   "count": 4,
-   "screens": [
-    "SCP0100"
-   ],
-   "remain": [
-    {
-     "screen": "SCP0100",
-     "runs": [
-      "run_20261112_202109",
-      "run_20261112_224951",
-      "run_20261113_050656",
-      "run_20261113_120146_acts"
-     ],
-     "last_fail": "2026-11-13 12:01:46",
-     "latest": "FAIL 2026-11-13 05:08:34.967"
-    }
-   ],
-   "resolved": [],
-   "later_other": [],
-   "refs": [
-    "Doc/asislive/SCP0100/run_20261112_202109/run.json",
-    "Doc/asislive/SCP0100/run_20261112_224951/run.json",
-    "Doc/asislive/SCP0100/run_20261113_050656/run.json",
-    "Doc/asislive/SCP0100/run_20261113_120146_acts/acts.json"
-   ],
-   "samples": [
-    {
-     "screen": "SCP0100",
-     "ref": "Doc/asislive/SCP0100/run_20261112_202109/run.json",
-     "at": "2026-11-12 20:21:09",
-     "text": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)"
     }
    ]
   },
@@ -1287,6 +1313,13 @@
      "ok_at": "2026-11-12 20:20:05"
     },
     {
+     "screen": "SCP0100",
+     "runs": [
+      "run_20261112_185300"
+     ],
+     "ok_at": "2026-12-13 06:27:59"
+    },
+    {
      "screen": "SCP0101",
      "runs": [
       "run_20261112_185301"
@@ -1677,14 +1710,7 @@
      "runs": [
       "run_20261112_185254"
      ],
-     "later_fail_at": "2026-11-13 11:55:36"
-    },
-    {
-     "screen": "SCP0100",
-     "runs": [
-      "run_20261112_185300"
-     ],
-     "later_fail_at": "2026-11-13 12:01:46"
+     "later_fail_at": "2026-12-13 07:40:00"
     }
    ],
    "refs": [

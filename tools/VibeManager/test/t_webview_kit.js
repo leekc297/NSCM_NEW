@@ -63,6 +63,44 @@ function fakeDom() {
 chk('script(): 백틱, ${ 없음(웹뷰 템플릿 문자열 안에 넣어도 안전)', !kit.script().includes(BT) && !kit.script().includes('${'));
 chk("script(['drag']): kitDrag 만", kit.script(['drag']).includes('function kitDrag') && !kit.script(['drag']).includes('function mdHtml'));
 chk('glassCss: :root, body, .glass, 투명도 줄이기', /^:root\{--fg:/.test(kit.glassCss()) && kit.glassCss().includes('.glass{background:var(--g1)') && kit.glassCss().includes('prefers-reduced-transparency') && !kit.glassCss(false).includes('prefers-reduced-transparency'));
+// R405(2026-12-03 사용자 지시 '초록색 계열 사용 안 함'): 성공 표시 색 --ok 는 glassCss 한 곳에서 VMA 와 같은 파랑 회색으로 정의하고 초록 고정값을 쓰지 않음
+chk('glassCss: --ok = VMA 파랑 회색, 초록 고정값 없음', kit.glassCss().includes('--ok:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 55%,#8b93a7)') && kit.glassCss(false).includes('--ok:') && !/#3fb950|#56d364/i.test(kit.glassCss()));
+// 2-1. Ctrl+휠 확대, 축소 kitZoom(R408, 개선안 20261210055458_SELF): 가짜 상태 객체 st, 가짜 요소에서 실행. 공용 파일이 페이지 변수 vscode 를 쓰지 않음
+{
+  const mkZ = (state) => {
+    const st = { v: state, getState() { return this.v; }, setState(v) { this.v = v; } };
+    const hs = {}; const props = {}; const body = { kids: [], appendChild(n) { this.kids.push(n); } };
+    const tgt = { style: { setProperty(k, v) { props[k] = v; } }, addEventListener(t, f, o) { hs[t] = { f, o }; } };
+    const document = { body, querySelector: s => (s === '#log' ? tgt : null), createElement: () => ({ hidden: true, textContent: '' }) };
+    const timers = []; const order = [];
+    const ctx = vm.createContext({ document, st, Math, Number, String, Object, setTimeout: (f) => { timers.push(f); return timers.length; }, clearTimeout() { },
+      opt: { before: () => { order.push('before'); return 7; }, after: (b) => { order.push('after:' + b); } } });
+    vm.runInContext(kit.script(['zoom']), ctx);
+    const wheel = (dy, ctrl) => { let p = 0; hs.wheel.f({ ctrlKey: ctrl !== false, deltaY: dy, preventDefault() { p++; } }); return p; };
+    return { st, props, body, hs, ctx, timers, order, wheel, z: () => vm.runInContext("kitZoom(st,'#log','log',opt)", ctx) };
+  };
+  const a = mkZ({ sideW: 300 }); const za = a.z();
+  chk('kitZoom: 저장 배율 없으면 1, --cz 1, 휠 처리기 passive false', za.get() === 1 && a.props['--cz'] === '1' && a.hs.wheel && a.hs.wheel.o.passive === false);
+  const b = mkZ({ kitZoom: { log: 1.3, chat: 0.8 } });
+  chk('kitZoom: 저장 배율로 시작', b.z().get() === 1.3 && b.props['--cz'] === '1.3');
+  const pv = a.wheel(-100);
+  chk('kitZoom: Ctrl+휠 위 = +0.1, 기본 동작 막음, 상태 저장', pv === 1 && za.get() === 1.1 && a.props['--cz'] === '1.1' && a.st.v.kitZoom.log === 1.1, JSON.stringify(a.st.v));
+  chk('kitZoom: 다른 상태 키 유지', a.st.v.sideW === 300);
+  b.wheel(100); chk('kitZoom: 다른 key 배율 유지(chat 0.8), 휠 아래 = -0.1', b.st.v.kitZoom.chat === 0.8 && b.st.v.kitZoom.log === 1.2, JSON.stringify(b.st.v));
+  for (let i = 0; i < 20; i++) a.wheel(-100);
+  chk('kitZoom: 최대 2배', za.get() === 2 && a.props['--cz'] === '2');
+  for (let i = 0; i < 30; i++) a.wheel(100);
+  chk('kitZoom: 최소 0.6배', za.get() === 0.6 && a.st.v.kitZoom.log === 0.6);
+  const before = za.get(); const pn = a.wheel(-100, false);
+  chk('kitZoom: Ctrl 없는 휠은 그대로 넘김', pn === 0 && za.get() === before);
+  chk('kitZoom: 배율 표시 1개, 900ms 뒤 숨김', a.body.kids.length === 1 && a.body.kids[0].textContent === '60%' && a.body.kids[0].hidden === false && (a.timers[a.timers.length - 1](), a.body.kids[0].hidden === true));
+  chk('kitZoom: opt.before 값이 opt.after 로 넘어감', a.order[0] === 'before' && a.order[1] === 'after:7');
+  chk('kitZoom: 같은 요소에 다시 부르면 같은 객체, 처리기 1번', a.z() === za);
+  chk('kitZoom: 대상 요소 없으면 null', vm.runInContext("kitZoom(st,'#none','x')", a.ctx) === null);
+  const c = mkZ(undefined); chk('kitZoom: 상태 없음(getState undefined) = 1에서 시작, 저장', c.z().get() === 1 && (c.wheel(-1), c.st.v.kitZoom.log === 1.1));
+  chk("script(['zoom']): kitZoom 만", kit.script(['zoom']).includes('function kitZoom') && !kit.script(['zoom']).includes('function kitDrag') && !kit.script(['zoom']).includes('function mdHtml'));
+  chk('kitZoom: 함수 글에 페이지 변수 vscode 없음', !/(^|[^-\w])vscode\b/.test(kit.kitZoom.toString()));
+}
 
 // 3. 웹뷰 파일에 복사본이 없고 공용 모듈을 씀
 const src = f => fs.readFileSync(path.join(dir, f), 'utf8');
@@ -73,6 +111,8 @@ chk('selectAll 가로채기 복사본 0', cnt(/document\.execCommand=function/g)
 chk('setPointerCapture 복사본 0', cnt(/setPointerCapture/g) === 0, String(cnt(/setPointerCapture/g)));
 chk('.glass 기본 규칙 복사본 0', cnt(/\.glass\{background:var\(--g1\);border:1px solid var\(--gb\);border-radius:12px/g) === 0);
 for (const f of files) chk(`${f}: webview-kit.js 사용`, src(f).includes("require('./webview-kit')"));
+// R405(개선안 20261212181545_SELF): glassCss 를 쓰는 웹뷰 2개는 --ok 를 다시 정의하지 않고 초록 고정값을 쓰지 않음
+for (const f of ['orchestra.js', 'history.js']) { const hit = src(f).match(/--ok\s*:|#3fb950|#56d364|63,\s*185,\s*80/gi) || []; chk(`${f}: --ok 정의, 초록 고정값 0곳`, hit.length === 0, String(hit.length)); }
 // 3-1. VMW 로그 높이 경계 막대(2026-11-30 개선안 20261130071222_SELF, R179): jobs.js 코드를 가짜 DOM 에서 실행
 {
   const js = src('jobs.js').split(String.fromCharCode(13)).join(''); const a = js.indexOf('function setLogH('), b = js.indexOf('function mdEl(');
@@ -95,4 +135,62 @@ try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () 
   chk('orch-userrule SCOPE_FILES 맨 앞 = webview-kit.js', u.SCOPE_FILES[0] === 'webview-kit.js');
   chk('orch-userrule 지시문에 공용 모듈 묶음 지시', /webview-kit\.js 로 한 1건으로 묶는다/.test(u.buildPrompt([])));
 } catch (e) { chk('orch-userrule 불러오기', false, e.message); }
+// 5. VMO Agent 탭 응답 대기 이중 진자(규칙 R461, 개선안 20261210001446_SELF): orchestra.js 의 진자 코드와 agAdd 를 가짜 DOM 에서 실행
+{ const src = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8').replace(/\r/g, ''); const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+  const a = src.indexOf('const DP={'), z = src.indexOf('\nfunction agStatus(s)', a); const code = a >= 0 && z > a ? src.slice(a, z).split('\\\\').join('\\') : '';
+  chk('진자: orchestra.js 에 코드 있음', !!code);
+  if (code) {
+    const mk = (cls) => ({ className: cls || '', kids: [], at: {}, par: null, shown: true, html: '', setAttribute(k, v) { this.at[k] = Number(v); }, get lastChild() { return this.kids[this.kids.length - 1]; },
+      remove() { if (this.par) this.par.kids = this.par.kids.filter(x => x !== this); this.par = null; }, appendChild(n) { n.remove(); this.kids.push(n); n.par = this; },
+      set innerHTML(v) { this.html = v; this.q = {}; for (const m of v.matchAll(/class="(dp[a-z0-9]+)"/g)) this.q['.' + m[1]] = mk(m[1]); }, querySelector(c) { return this.q[c] || null; }, getClientRects() { return this.shown ? [1] : []; } });
+    const box = mk('log'); box.scrollHeight = 100; box.scrollTop = 0; box.clientHeight = 100; let rafs = [], tms = []; let made = null;
+    const ctx = vm.createContext({ Math, Number, String, $: () => box, scroller: () => box, add: () => box.appendChild(mk('line')), document: { createElement: () => (made = mk()) },
+      requestAnimationFrame: f => rafs.push(f), cancelAnimationFrame() { rafs = []; }, setTimeout: f => tms.push(f), clearTimeout() { tms = []; } });
+    vm.runInContext(code, ctx); const ev = k => vm.runInContext("agAdd({kind:'" + k + "',at:'2026-12-12T10:00:00',text:'x',ok:true})", ctx); const n = () => box.kids.filter(x => x.className === 'agdp').length;
+    ev('text'); chk('진자: 시작 전에는 없음', n() === 0);
+    ev('start'); chk('진자: start = 맨 끝 줄에 1개', n() === 1 && box.lastChild === made);
+    ev('tool'); ev('text'); chk('진자: 줄이 붙어도 맨 끝 1개', n() === 1 && box.lastChild === made);
+    const seen = new Set(); let fin = true;
+    for (let i = 0; i < 600; i++) { const f = rafs; rafs = []; f.forEach(g => g(16 * (i + 1))); const b = made.q['.dpb2'].at, c = made.q['.dpc'].at, j = made.q['.dpb1'].at; fin = fin && Number.isFinite(b.cx) && c.cx === j.cx && c.cy === j.cy; seen.add(b.cx.toFixed(1) + ',' + b.cy.toFixed(1)); }
+    chk('진자: 600 그림 동안 값 유한, 끝 추 위치 300곳 넘음, 흰 점 = 가운데 관절 자리', fin && seen.size > 300, seen.size);
+    box.kids = []; vm.runInContext('dpPut()', ctx); chk('진자: Console 을 지워도 응답 중이면 다시 붙음', n() === 1);
+    made.shown = false; { const f = rafs; rafs = []; f.forEach(g => g(99999)); } chk('진자: 탭이 가려지면 그림 요청 없음, 0.5초 뒤 다시 봄', rafs.length === 0 && tms.length === 1);
+    made.shown = true; { const f = tms; tms = []; f.forEach(g => g()); } chk('진자: 다시 보이면 이어서 움직임', rafs.length === 1);
+    ev('end'); chk('진자: end = 없어지고 멈춤', n() === 0 && rafs.length === 0 && tms.length === 0);
+    const g = /<svg class="dpend"[^>]*>(.*?)<\/svg>/; const norm = h => ((g.exec(h) || [])[1] || '').replace(/ (id|class)="[^"]*"/g, '');
+    chk('진자: 선, 원, 반지름, 순서 = workbench.js 그림과 같음', !!norm(wb) && norm(wb) === norm(made.html), norm(made.html));
+  }
+  const css = (s, p) => ['.dpend{', '.dpend line{', '.dpend circle{', '.dpend .dpc{'].map(k => { const i = s.indexOf(p + ' ' + k); return i < 0 ? '' : s.slice(i + p.length, s.indexOf('}', i)); }).join('|');
+  chk('진자: 크기, 굵기 .7, 가운데 흰색 = workbench.js 진행 줄과 같음', css(src, '.agdp') === css(wb, '.ccsp') && css(src, '.agdp').includes('stroke-width:.7') && css(src, '.agdp').includes('#f4f6fb'));
+  chk('진자: 상태의 busy, Console 지우기 단추와 연결', src.includes('dpRun(s.busy);') && src.includes("if(b.dataset.clear==='agB') dpPut();")); }
+// 6. VMO 입력칸 권장 글(규칙 R426, 개선안 20261205202800_SELF): html() 결과의 코드를 가짜 입력칸에서 실행
+{ const page = require(path.join(dir, 'orchestra.js')).html({ language: 'ko', root: dir }, {}).replace(/\r/g, '');
+  const a = page.indexOf('const SG={'), z = page.indexOf('\nfunction agSend()', a); const code = a >= 0 && z > a ? page.slice(a, z) : '';
+  chk('권장 글: orchestra.js 에 코드 있음', !!code);
+  if (code) {
+    const ta = { value: '', placeholder: '기본', cls: false, classList: { toggle: (c, on) => { ta.cls = on; } } }; const agq = { childNodes: [] }; const posts = [];
+    const ctx = vm.createContext({ KO: true, MD_BT: BT, AH: { list: ['앞 요청'] }, $: id => (id === 'agq' ? agq : ta), ahShow: v => { ta.value = v; }, vscode: { postMessage: m => posts.push(m) } });
+    vm.runInContext(code, ctx); const call = (f, ...x) => { ctx.x = x; return vm.runInContext(f + '(...x)', ctx); };
+    const talk = (ans, live) => { ta.value = ''; for (const m of [{ kind: 'user', text: '요청' }, { kind: 'text', text: '중간 글' }, { kind: 'text', text: ans }, { kind: 'end', ok: true }]) call('sgEvt', m, live); };
+    let pd = 0; const key = (k, o) => call('sgTake', Object.assign({ key: k, preventDefault() { pd++; } }, o));
+    chk('권장 글: 없으면 Tab 은 기본 동작', key('Tab') === false && pd === 0);
+    const want = '남은 항목 진행해 주세요. 1) A 확인 2) B 수정';
+    talk(['결과', '', '## 남은 항목', '- **A** 확인', '  - 하위', '- [B](x.js) 수정'].join(NL), true);
+    chk('권장 글: 남은 항목 = 흐린 글, AI 에 묻지 않음', ta.placeholder === want + '   [Tab 또는 → 누르면 입력]' && ta.cls === true && posts.length === 0, ta.placeholder);
+    chk('권장 글: Shift+Tab, 조합 중, 글이 있을 때는 넣지 않음', key('Tab', { shiftKey: true }) === false && key('Tab', { isComposing: true }) === false && (ta.value = 'x', key('ArrowRight') === false) && pd === 0);
+    ta.value = ''; chk('권장 글: Tab = 입력, 안내 글 되돌림', key('Tab') === true && pd === 1 && ta.value === want && ta.placeholder === '기본' && ta.cls === false, ta.value);
+    talk('남은 항목: C 확인.', true); chk('권장 글: → 키 = 입력', key('ArrowRight') === true && ta.value === '남은 항목 진행해 주세요. C 확인', ta.value);
+    talk(['추가 조치', '- D'].join(NL), true); chk('권장 글: 추가 조치', ta.placeholder.startsWith('추가 조치 진행해 주세요. D '), ta.placeholder);
+    talk(['남은 항목', '- 점검 쿼리 클라우드 실행 결과 회신 대기'].join(NL), true); chk('권장 글: 회신 대기가 먼저', ta.placeholder.startsWith('추천: 점검 결과 회신합니다.'), ta.placeholder);
+    talk('고쳤습니다. 남은 항목 없음', true); const q = posts[0] || { recent: [] };
+    chk('권장 글: 남은 항목 없음 = 기본 추천, sugg:ask 1번', posts.length === 1 && q.type === 'sugg:ask' && q.ask === '요청' && q.recent[0] === '앞 요청' && /남은 항목 없음/.test(q.result) && ta.placeholder.startsWith('추천: 이번 변경 결과를'), JSON.stringify(q));
+    call('sgAi', { seq: q.seq - 1, text: '옛 답' }); chk('권장 글: 다른 번호의 답은 버림', !ta.placeholder.includes('옛 답'));
+    call('sgAi', { seq: q.seq, text: 'E 를 시험해 주세요' }); chk('권장 글: sugg:rec 로 바꿈', ta.placeholder.startsWith('추천: E 를 시험해 주세요'), ta.placeholder);
+    call('sgEvt', { kind: 'user', text: '새 요청' }, true); call('sgAi', { seq: q.seq, text: '늦은 답' }); chk('권장 글: 새 대화가 시작되면 지우고 늦은 답은 버림', ta.placeholder === '기본');
+    call('sgEvt', { kind: 'text', text: '남은 항목: G' }, true); call('sgEvt', { kind: 'end', ok: true, id: 'INC1' }, true); chk('권장 글: 사건 조치 끝은 대상 아님', ta.placeholder === '기본');
+    call('sgEvt', { kind: 'end', ok: false }, true); chk('권장 글: 실패한 대화는 권장 안 함', ta.placeholder === '기본' && posts.length === 1);
+    talk('끝났습니다', false); chk('권장 글: 되살린 기록은 글만, AI 에 묻지 않음', posts.length === 1 && ta.placeholder.startsWith('추천: '));
+    agq.childNodes = [1]; talk('남은 항목: F', true); chk('권장 글: 대기열이 있으면 권장 안 함', ta.placeholder === '기본');
+  }
+  chk('권장 글: 키, 메시지, 색 연결', page.includes('if(sgTake(e)) return; ahKey(e);') && page.includes("if(m.type==='sugg:rec'){ sgAi(m); return; }") && page.includes('agAdd(m); sgEvt(m,true);') && page.includes('sgEvt(x,false);') && page.includes('textarea.sugg::placeholder')); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

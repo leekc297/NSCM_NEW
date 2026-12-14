@@ -1,0 +1,65 @@
+// 2026-12-03 사용자 지시 "Extension Host 멈춤 해소 4번": 확장 메인 스레드 멈춤을 기록하고, 멈춘 동안 돌던 VM 작업 이름을 같이 남긴다.
+//   배경 = 12-03 22:30:19~22:41:09 VM 30초 타이머가 650초 돌지 못했는데 VS Code 가 그 구간 CPU 프로파일을 남기지 않아 어느 작업이 막았는지 가르지 못함.
+//   방법 = 1초 타이머 지연. 지연이 blockMs(기본 2,000ms) 이상이면 1건. 작업 이름 = begin/end 로 표시한 VM 작업 중 그 구간에 돌던 것(시작, 끝 시각 포함)
+//   + 같은 시각 VS Code 가 저장한 exthost-*.cpuprofile(임시 폴더, 멈춘 뒤 60초 안 저장분) 경로.
+//   기록 = .vibe/orch/host_block.jsonl(한 줄 1건) + events.jsonl type host.block. 기록은 멈춤이 끝나고 30초 뒤 1번(프로파일 저장을 기다림)
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
+let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'); } catch { /* 오류 기록 모듈 없음 */ }
+
+const REG = global.__vmHostLag || (global.__vmHostLag = { timer: null, seq: 0, active: new Map(), recent: [], last: 0, opts: {}, blocks: 0 });
+const TICK_MS = 1000; const KEEP_MS = 15 * 60000;
+
+/** 작업 시작 표시. 반환 = 끝낼 때 넘길 번호 */
+function begin(name) { const id = ++REG.seq; REG.active.set(id, { name: String(name || '').slice(0, 120), t0: Date.now() }); return id; }
+/** 작업 끝 표시 */
+function end(id) {
+  const a = REG.active.get(id); if (!a) return; REG.active.delete(id);
+  const t1 = Date.now(); REG.recent.push({ name: a.name, t0: a.t0, t1 });
+  const cut = t1 - KEEP_MS; while (REG.recent.length && (REG.recent[0].t1 < cut || REG.recent.length > 400)) REG.recent.shift();
+}
+/** fn 을 작업 이름으로 감싸 실행(동기, Promise 모두) */
+function wrap(name, fn) {
+  const id = begin(name); let r;
+  try { r = fn(); } catch (e) { end(id); throw e; }
+  if (r && typeof r.then === 'function') return r.then(v => { end(id); return v; }, e => { end(id); throw e; });
+  end(id); return r;
+}
+/** from~to 구간에 돌던 작업(끝난 것 + 아직 도는 것) */
+function tasksIn(from, to) {
+  const out = [];
+  for (const r of REG.recent) if (r.t1 >= from && r.t0 <= to) out.push({ name: r.name, t0: r.t0, t1: r.t1, ms: r.t1 - r.t0 });
+  for (const a of REG.active.values()) if (a.t0 <= to) out.push({ name: a.name, t0: a.t0, t1: 0, ms: to - a.t0, running: true });
+  return out.sort((a, b) => b.ms - a.ms).slice(0, 20);
+}
+/** VS Code 가 멈춘 확장 프로세스를 프로파일해 임시 폴더에 둔 파일 중 from 뒤 to+60초 안 저장분 */
+function profilesNear(from, to) {
+  const dir = REG.opts.tmpDir || os.tmpdir(); const out = [];
+  let ents = []; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of ents) { if (!e.isFile() || !/^exthost-.*\.cpuprofile$/.test(e.name)) continue; try { const m = fs.statSync(path.join(dir, e.name)).mtimeMs; if (m >= from && m <= to + 60000) out.push({ file: path.join(dir, e.name), mtimeMs: m }); } catch { /* 지워짐 */ } }
+  return out.sort((a, b) => a.mtimeMs - b.mtimeMs).slice(0, 5);
+}
+const loc = ms => (orchEv && orchEv.nowLocal ? orchEv.nowLocal(ms) : new Date(ms).toISOString());
+function record(b) {
+  REG.blocks++;
+  const rec = { at: loc(b.from), from: loc(b.from), to: loc(b.to), ms: b.ms, tasks: b.tasks.map(t => ({ name: t.name, ms: t.ms, start: loc(t.t0).slice(11, 19), end: t.t1 ? loc(t.t1).slice(11, 19) : '', running: !!t.running })), profiles: profilesNear(b.from, b.to).map(p => p.file), pid: process.pid };
+  try { const vd = REG.opts.vibeDir || (REG.opts.paths ? REG.opts.paths().vibeDir : ''); if (vd) { const f = path.join(vd, 'orch', 'host_block.jsonl'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.appendFileSync(f, JSON.stringify(rec) + '\n', 'utf8'); } } catch (e) { errlog.note('host-lag', 'record', e); }
+  try { if (orchEv && REG.opts.emit !== false) orchEv.emit('host.block', { ms: rec.ms, from: rec.from, to: rec.to, tasks: rec.tasks.slice(0, 5).map(t => `${t.name} ${t.ms}ms`), profiles: rec.profiles.length }); } catch { /* 기록 실패는 판정에 영향 없음 */ }
+  if (REG.opts.onBlock) { try { REG.opts.onBlock(rec); } catch { /* 구독자 오류 무시 */ } }
+  return rec;
+}
+function tick() {
+  const now = Date.now(); const gap = now - REG.last - TICK_MS; const from = REG.last + TICK_MS; REG.last = now;
+  if (gap < (REG.opts.blockMs || 2000)) return null;
+  const b = { from, to: now, ms: gap, tasks: tasksIn(from, now) };
+  const t = setTimeout(() => record(b), REG.opts.recordDelayMs != null ? REG.opts.recordDelayMs : 30000); if (t.unref) t.unref();
+  return b;
+}
+/** o = { paths() 또는 vibeDir, blockMs, recordDelayMs, tmpDir, emit, onBlock } */
+function start(o) { stop(); REG.opts = o || {}; REG.last = Date.now(); REG.timer = setInterval(tick, TICK_MS); if (REG.timer.unref) REG.timer.unref(); return true; }
+function stop() { if (REG.timer) { clearInterval(REG.timer); REG.timer = null; } }
+function status() { return { on: !!REG.timer, active: REG.active.size, recent: REG.recent.length, blocks: REG.blocks }; }
+module.exports = { begin, end, wrap, start, stop, status, tasksIn, profilesNear, _tick: tick, _record: record };

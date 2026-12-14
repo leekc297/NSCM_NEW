@@ -3,7 +3,7 @@
   "at": "2026-12-05T05:21:31+09:00",
   "ms": 1796415691492,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "selftest_all.js 팩 이름 검사가 nscm 팩 이름만 허용",
   "title": "selftest_all.js 팩 이름 검사가 NSCM 팩 이름만 허용",
   "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류. 2026-12-05 05:20 --no-run 전체 실행에서 express-mssql, mssql(tobe-db), react19-vite-tailwind, sp-first 4팩이 같은 오류이고, 이번 반영 뒤 powerbuilder 도 같은 오류",
@@ -19,12 +19,68 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T12:09:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:10:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1209"
+    },
+    {
+      "at": "2026-12-12T12:10:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T12:10:51+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 이미 해결됨. 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 로 이름을 비교하고, 13줄 주석에 20261204233547_SELF 가 적혀 있음. tools/packs/contract_v1.json:15~21 의 7개 축에 packs 허용 목록이 있음. 파일 수정 0건). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230917_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797044978493,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797045010476,
+  "aiEndMs": 1797045046810,
+  "verifyJudge": {
+    "at": "2026-12-12T12:10:51+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --no-run 실행. 출력 'ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 3팩'. 개선안 작성 때 값은 'SOME FAIL 팩 7/11'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 출력에서 PACK 14줄의 errors 가 전부 [] 이고 이름 불일치 0건. powerbuilder, react19-vite-tailwind, express-mssql, mssql(tobeDb), sp-first 5팩 ok:true"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "node tools/packs/selftest_all.js --no-run, 2026-12-12 12:10:28. 개선안 작성 때 'SOME FAIL 팩 7/11'(개선안 기재값) → 지금 'ALL PASS 팩 14/14', RESULT fail 0, missingPacks [], 이름 불일치 0건. 이번에 편집이 없어 실행은 1회이고 반영 전후 값이 같음. 팩별 selftest 는 --no-run 이라 미실행",
+    "note": "이미 해결됨. 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 로 이름을 비교하고, 13줄 주석에 20261204233547_SELF 가 적혀 있음. tools/packs/contract_v1.json:15~21 의 7개 축에 packs 허용 목록이 있음. 파일 수정 0건",
+    "followups": []
+  }
 }

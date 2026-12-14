@@ -1,0 +1,160 @@
+{
+  "id": "20261212061702_SELF",
+  "at": "2026-12-12T06:17:02+09:00",
+  "ms": 1797023822395,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch consult.js|컨설팅결과양식의role값목록에securitypmngl이없음n행설명에는",
+  "title": "사용자 지시 R534 같은 문제: tools/VibeManager/orch-consult.js:121 컨설팅 결과 양식의 role 값 목록에 security, pm, 4gl 이 없음. 124행 설명에는 8개가 있어 두 줄이 다름",
+  "evidence": "규칙 R534 \"Role 을 추가하면 Role 정의, 컨설팅 역할, 스킬 목록, Dictionary, 화면 표시에 같은 작업에서 같이 등록함\" (원래 지시 2026-12-08 10:15 \"Role 에 보안전문가가 누락되었네요. 보안전문가 role 도 추가해주세요.\") · tools/VibeManager/orch-consult.js:121 \"role_tasks\": [ { \"role\": \"dba|solution|fe|dbeng|consultant\", \"title\": \"\", \"text\": \"할 일, 근거 파일, 끝난 기준\" } ]",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "before_after": "role 값 목록을 orch-roles.js KEYS 에서 만들어 넣음(require('./orch-roles').KEYS 또는 roles().map(r=>r.k).join('|')). Role 추가 때 이 줄을 따로 고치지 않게 함",
+  "verify": "node --check tools/VibeManager/orch-consult.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-consult.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T17:49:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:50:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1749"
+    },
+    {
+      "at": "2026-12-12T17:50:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:58:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(9.3초), 문장 규칙 위반 0 · 316.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-consult.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T17:58:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-12 17:51 실행(반영 전 → 반영 뒤). buildPrompt 의 role_tasks role 값: 'dba|solution|fe|dbeng|consultant'(5개) → 'pm|consultant|dba|dbeng|security|solution|fe|4gl'(8개). node --check orch-consult.js: 오류 출력 없음 → 오류 출력 없음. t_orch_consult_roles.js: ALL PASS(12건) → ALL PASS(13건, 추가 시험 출력 'PASS role_tasks 양식의  · 변경 10개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T17-50-49_20261212061702SELF_claude_orch.log",
+      "sec": 152,
+      "costUsd": 0.5787076,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:20+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:17+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "plain": {
+    "what": "Role 을 추가하면 Role 정의, 컨설팅 역할, 스킬 목록, Dictionary, 화면 표시에 같은 작업에서 같이 등록함 규칙을 tools/VibeManager/orch-consult.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R534|tools/VibeManager/orch-consult.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065361094,
+  "autoFp": "8c6842191d",
+  "applyStartMs": 1797065448169,
+  "aiEndMs": 1797065601495,
+  "verifyJudge": {
+    "at": "2026-12-12T17:53:27+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(9.3초), 문장 규칙 위반 0 · 316.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1749",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-consult.js"
+  ],
+  "appliedMs": 1797065923477,
+  "synced": [
+    "orch-consult.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/test/t_orch_consult_roles.js"
+    ],
+    "verify_result": "2026-12-12 17:51 실행(반영 전 → 반영 뒤). buildPrompt 의 role_tasks role 값: 'dba|solution|fe|dbeng|consultant'(5개) → 'pm|consultant|dba|dbeng|security|solution|fe|4gl'(8개). node --check orch-consult.js: 오류 출력 없음 → 오류 출력 없음. t_orch_consult_roles.js: ALL PASS(12건) → ALL PASS(13건, 추가 시험 출력 'PASS role_tasks 양식의 role 값 = orch-roles KEYS'). 반영 뒤만 실행: t_orch_consult.js, t_u33_consult.js, t_consult_batch.js, t_consult_wait.js 각각 ALL PASS(반영 전 미측정). doc_style.py orch-consult.js: 위반 0 → 위반 0.",
+    "verify_items": [],
+    "note": "v1 은 VMO 게이트 판정 항목이라 verify_items 에 넣지 않음. run_all.js 는 묶음 반영 지시에 따라 미실행. 나머지 대상 시험 파일 11개는 고치지 않았고 실행하지 않음. orch-roles.js 는 같은 묶음의 다른 안이 반영 중이라 고치지 않았고, KEYS 선언과 ROLES 정의 줄만 Grep 으로 확인함.",
+    "followups": []
+  },
+  "snap": "prop_20261212061702_SELF",
+  "earlyClosed": "2026-12-12T17:58:43+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
+}

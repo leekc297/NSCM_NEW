@@ -1,0 +1,27 @@
+{
+  "id": "20261213024710_INC",
+  "at": "2026-12-13T02:47:10+09:00",
+  "ms": 1797097630701,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 점검 간격이 길어 판정을 건너뛴 회차를 항목 사라짐 해결 으로 처리하지 않게 함",
+  "title": "U27 감지기가 점검 간격이 길어 판정을 건너뛴 회차를 '항목 사라짐'(해결)으로 처리하지 않게 함",
+  "evidence": "orch-usercheck.js:1044~1045 는 앞 점검과 간격이 selfLightMin 의 2배(기본 20분)를 넘으면 빈 배열을 반환함. 2026-12-13 02:17:02 S13 결과에 U27 항목 0건이고 02:18:29 사건 20261213_000230_R12_ALL 이 '다시 점검한 결과 S13 항목에서 사라짐'으로 resolved 됨. 그때 ai_usage_state.json 마지막 정상 조회는 22:20:47(약 236분 전), 기록 pid 11332 는 살아 있음. 이 조건에서 빈 결과를 내는 경로는 이 건너뛰기뿐임(코드 대조, 그 회차의 u27Seen 값은 미확인)",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "전: 점검 간격이 20분을 넘으면 상태와 상관없이 판정 결과 없음. 후: 간격이 넘어도 같은 확장 pid 가 그 사이 조회를 시도한 기록(lastTry 가 앞 점검 시각보다 새로움)이 있으면 절전이 아니므로 종전 기준대로 판정함. 시도 기록이 없으면(PC 절전, 창 닫힘) 종전대로 건너뜀",
+  "verify": "node tools/VibeManager/test/t_usercheck_u17_u28.js 에 시험 추가. 앞 점검 30분 전 + lastTry 2분 전 + lastOk 236분 전 + ECONNRESET = stale 실패 1건, 앞 점검 37분 전 + lastTry 37분 전(절전) = 0건 유지. 지금 값: 실제 02:17 회차 0건, 시험 표본으로는 반영 전 미측정. 기대값: 1건과 0건",
+  "rollback": "orch-usercheck.js aiUsageStale 의 건너뛰기 조건과 시험을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건(사건 20261213_000230_R12_ALL 이 잘못 닫힘). 같은 원인의 다른 사례는 미확인",
+  "incident": "20261213_001802_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

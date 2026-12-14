@@ -1,0 +1,160 @@
+{
+  "id": "20261211153345_INC",
+  "at": "2026-12-11T15:33:45+09:00",
+  "ms": 1796970825649,
+  "source": "incident",
+  "status": "applied",
+  "sig": "t_harness_psn_parse.js 의 powershell n 시간 제한을 n초에서 n초로 늘리고 걸린 시간 출력",
+  "title": "t_harness_ps1_parse.js 의 PowerShell 5.1 시간 제한을 30초에서 120초로 늘리고 걸린 시간 출력",
+  "evidence": "t_harness_ps1_parse.js:12 timeout 30000, :13 ETIMEDOUT 을 FAIL 로 셈. 2026-12-11 15:28 측정에서 powershell.exe 기동만 33108~36004ms. 사건 20261211_152133_R12_ALL, 같은 서명 20261210_113605_R12_ALL(고친 기록 없이 사라짐)",
+  "targets": [
+    "tools/VibeManager/test/t_harness_ps1_parse.js"
+  ],
+  "before_after": "전: spawnSync('powershell.exe', ..., { timeout: 30000 }), 시간 초과면 FAIL. 후: timeout 120000. PASS, FAIL 줄 끝에 걸린 ms 를 붙임. 머리 주석의 '시간 초과(30초)'를 '시간 초과(120초, 이 PC 5.1 기동 33~36초 측정 2026-12-11)'로 바꿈. 파서는 powershell.exe(5.1) 그대로 두고, 시간 초과와 출력 해석 실패는 지금처럼 FAIL 로 셈",
+  "verify": "node tools/VibeManager/test/t_harness_ps1_parse.js. 지금 값 = FAIL ETIMEDOUT(30.1초). 기대 = PASS new-screen.ps1 구문 오류 0, 걸린 시간 약 33~40초. 이어서 node tools/VibeManager/test/run_all.js 의 S2 목록에서 t_harness_ps1_parse.js 가 빠지는지 확인",
+  "rollback": "t_harness_ps1_parse.js 를 반영 전 백업으로 되돌림(timeout 30000)",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "실행 실패 1종. 같은 서명 2건이지만 앞 건은 고친 기록 없이 닫혀 L3 조건(고친 뒤 재발)에 해당하지 않음",
+  "incident": "20261211_152133_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T11:36:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:37:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:36:21), 정의 정합 통과 · 백업 태그 20261212_self1136"
+    },
+    {
+      "at": "2026-12-12T11:37:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:40:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(8.3초) · 35.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T11:40:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 지금 값 = FAIL ETIMEDOUT(30.1초). (PowerShell 기동이 33초 이상 걸리는 환경 상태가 지금 없어 FAIL ETIMEDOUT 을 그대로 ) / v4 이어서 node tools/VibeManager/test/run_all.js 의 S2 목록에서 t_harness_ps1_parse.js 가 빠지는지 확인 (run_all.js 전체 시험은 묶음 지시로 실행하지 않음. 묶음 마지막 안이 끝난 뒤 VMO 게이트가 실행)"
+    },
+    {
+      "at": "2026-12-12T11:40:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 2건. 그대로 실행: 반영 전 PASS new-screen.ps1 구문 오류 0(걸린 시간 미측정) → 반영 뒤 PASS new-screen.ps1 구문 오류 0 (345ms), ALL PASS. 35초 대기를 넣은 실행: 제한 30000 은 FAIL ETIMEDOUT (30018ms) → 제한 120000 은 PASS (35355ms). node --check 오류 출력 없음. 확인 시각 2026-12-12 11:37:49, 11:39:04 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T11-37-24_20261211153345INC_claude_orch.log",
+      "sec": 124,
+      "costUsd": 0.507545,
+      "files": [
+        "tools/VibeManager/test/t_harness_ps1_parse.js",
+        "tools/packs/selftest_all.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:42:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "t_harness_ps1_parse.js",
+        "fn": "spawnSync"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "R12|S2|t_harness_ps1_parse.js ETIMEDOUT"
+    ],
+    "broad": [
+      "rule:R12"
+    ]
+  },
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797043010351,
+  "autoFp": "63fd7b5f34",
+  "testsChecked": true,
+  "applyStartMs": 1797043043378,
+  "aiEndMs": 1797043168374,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "지금 값 = FAIL ETIMEDOUT(30.1초).",
+      "why": "PowerShell 기동이 33초 이상 걸리는 환경 상태가 지금 없어 FAIL ETIMEDOUT 을 그대로 재현하지 못함. 반영 전 실행 값은 PASS(걸린 시간 미측정). 대체 확인: 35초 대기를 넣고 제한 30000 으로 실행하면 FAIL powershell.exe 실행 실패 ETIMEDOUT (30018ms)",
+      "status": "open",
+      "at": "2026-12-12T11:39:32+09:00"
+    },
+    {
+      "n": 4,
+      "text": "이어서 node tools/VibeManager/test/run_all.js 의 S2 목록에서 t_harness_ps1_parse.js 가 빠지는지 확인",
+      "why": "run_all.js 전체 시험은 묶음 지시로 실행하지 않음. 묶음 마지막 안이 끝난 뒤 VMO 게이트가 실행함",
+      "status": "open",
+      "at": "2026-12-12T11:39:32+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T11:39:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(8.3초) · 35.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1136",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797043208255,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_harness_ps1_parse.js 반영 뒤 출력: PASS new-screen.ps1 구문 오류 0 (345ms), ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "PowerShell 기동이 33초 이상 걸리는 환경 상태가 지금 없어 FAIL ETIMEDOUT 을 그대로 재현하지 못함. 반영 전 실행 값은 PASS(걸린 시간 미측정). 대체 확인: 35초 대기를 넣고 제한 30000 으로 실행하면 FAIL powershell.exe 실행 실패 ETIMEDOUT (30018ms)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "PASS, 구문 오류 0 은 기대와 같음. 걸린 시간은 기대 33~40초와 달리 345ms 임(지금은 기동이 빠름). 35초 대기를 넣은 실행은 timeout 120000, PASS new-screen.ps1 구문 오류 0 (35355ms)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 지시로 실행하지 않음. 묶음 마지막 안이 끝난 뒤 VMO 게이트가 실행함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_harness_ps1_parse.js"
+    ],
+    "verify_result": "그대로 실행: 반영 전 PASS new-screen.ps1 구문 오류 0(걸린 시간 미측정) → 반영 뒤 PASS new-screen.ps1 구문 오류 0 (345ms), ALL PASS. 35초 대기를 넣은 실행: 제한 30000 은 FAIL ETIMEDOUT (30018ms) → 제한 120000 은 PASS (35355ms). node --check 오류 출력 없음. 확인 시각 2026-12-12 11:37:49, 11:39:04",
+    "note": "개선안의 '지금 값 FAIL ETIMEDOUT' 은 2026-12-12 반영 전 실행에서 재현되지 않음. 35초 대기는 node -e 로 실행 중에만 넣었고 파일에는 남지 않음. PowerShell 기동이 2026-12-11 에 33~36초 걸린 원인은 미확인. 기동이 120초를 넘으면 종전처럼 FAIL 로 셈"
+  },
+  "snap": "prop_20261211153345_INC",
+  "earlyClosed": "2026-12-12T11:40:08+09:00"
+}

@@ -1,0 +1,69 @@
+('SCM_DNM_SCS_PROD_PLAN', 1121469, 23840, '2026-11-25')
+('SCM_DNM_SCS_SHIP_RESULT', 24499, 592, '2026-11-25')
+('SCM_DNM_SCS_STOCK', 240198, 4376, '2026-11-25')
+('SCM_MST_SITE_ITEM', 146448, 4694, '2026-12-02')
+('SCM_SYS_CALENDAR_M', 15340, 392, '2026-11-25')
+('SSP_ANL_SHIP_CONFIRM', 484052, 23312, '2026-11-24')
+('SSP_ANL_SHIP_REQ_P', 11588, 240, '2026-12-01')
+('IDX01_SCM_DNM_SCS_PROD_PLAN', 'DIVISION_ID,CUTOFF_DATE,SCM_SITE_ID')
+('IX01_GT_0026_PIVOT', 'MEASURE,ROW_NUM')
+('IX01_GT_0026_PIVOT_TEMP', 'ITEM_ID')
+('IX01_GT_0026_REQUESTOR', 'DIVISION_ID,ITEM_ID,FROM_SITE,TO_SITE,BOD_ID,MEASURE')
+('IX01_GT_0026_RESULT', 'DIVISION_ID,ITEM_ID,FROM_SITE,TO_SITE,MEASURE')
+('IX01_GT_0026_ROWDATA', 'DIVISION_ID,ITEM_ID,FROM_SITE,TO_SITE,MEASURE,YYYYMMDD,BOD_ID')
+SQL_ID fvvwqcqahm67g
+--------------------
+INSERT INTO GT_0026_ROWDATA ( DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, 
+MEASURE, YYYYMMDD, BOD_ID, QTY , INCOTERMS, TRANSPORT_MODE, FCST_TYPE, 
+SEQ, LAST_UPDATED_BY, LAST_UPDATE_DATE, REMARK ) SELECT /*+ 
+NO_MERGE(IA) NO_PUSH_PRED(IA) */ A.DIVISION_ID , A.ITEM_ID , 
+A.SCM_SITE_ID AS FROM_SITE , '-' AS TO_SITE , 'PACK_FP' AS MEASURE , 
+A.PROD_DATE AS YYYYMMDD , '-' AS BOD_ID , SUM(NVL(A.PROD_QTY, 0)) AS 
+QTY , '-' AS INCOTERMS , '-' AS TRANSPORT_MODE , '-' AS FCST_TYPE , 4 
+AS SEQ , '-' AS LAST_UPDATED_BY , NULL AS LAST_UPDATE_DATE , '-' AS 
+REMARK FROM SCM_DNM_SCS_PROD_PLAN A , ( SELECT DIVISION_ID , 
+MAX(CUTOFF_DATE) AS CUTOFF_DATE , PACK_MODEL_CODE , SCM_SITE_ID FROM 
+SCM_DNM_SCS_PROD_PLAN GROUP BY DIVISION_ID , PACK_MODEL_CODE , 
+SCM_SITE_ID ) IA , SCM_MST_SITE C WHERE A.DIVISION_ID = IA.DIVISION_ID 
+AND A.CUTOFF_DATE = IA.CUTOFF_DATE AND A.PACK_MODEL_CODE = 
+IA.PACK_MODEL_CODE AND A.SCM_SITE_ID = IA.SCM_SITE_ID AND C.DIVISION_ID 
+= A.DIVISION_ID AND C.SCM_SITE_ID = A.SCM_SITE_ID AND C.SITE_TYPE = 
+'PLANT' AND C.VALID_YN = 'Y' AND C.OSP_YN = 'Y' AND C.OPERATION_GROUP = 
+'P' AND A.DIVISION_ID = :B3 AND A.PROD_DATE >= :B2 AND A.PROD_DATE <= 
+:B1 GROUP BY A.DIVISION_ID , A.SCM_SITE_ID , A.ITEM_ID , A.PROD_DATE
+ 
+Plan hash value: 2219958897
+ 
+------------------------------------------------------------------------------------------------------
+| Id  | Operation                                 | Name                        | Rows  | Cost (%CPU)|
+------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT                          |                             |       |     5 (100)|
+|   1 |  LOAD TABLE CONVENTIONAL                  | GT_0026_ROWDATA             |       |            |
+|   2 |   HASH GROUP BY                           |                             |     1 |     5  (40)|
+|*  3 |    HASH JOIN                              |                             |     1 |     4  (25)|
+|   4 |     NESTED LOOPS                          |                             |     1 |     1   (0)|
+|   5 |      NESTED LOOPS                         |                             |     1 |     1   (0)|
+|*  6 |       TABLE ACCESS BY INDEX ROWID BATCHED | SCM_MST_SITE                |     1 |     0   (0)|
+|*  7 |        INDEX RANGE SCAN                   | IDX04_SCM_MST_SITE          |     1 |     0   (0)|
+|*  8 |       INDEX RANGE SCAN                    | IDX01_SCM_DNM_SCS_PROD_PLAN |     1 |     1   (0)|
+|*  9 |      TABLE ACCESS BY INDEX ROWID          | SCM_DNM_SCS_PROD_PLAN       |     1 |     1   (0)|
+|  10 |     VIEW                                  |                             |     1 |     3  (34)|
+|  11 |      SORT GROUP BY                        |                             |     1 |     3  (34)|
+|* 12 |       FILTER                              |                             |       |            |
+|  13 |        TABLE ACCESS BY INDEX ROWID BATCHED| SCM_DNM_SCS_PROD_PLAN       |     1 |     2   (0)|
+|* 14 |         INDEX RANGE SCAN                  | IDX01_SCM_DNM_SCS_PROD_PLAN |     1 |     2   (0)|
+------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("A"."DIVISION_ID"="IA"."DIVISION_ID" AND "A"."CUTOFF_DATE"="IA"."CUTOFF_DATE" 
+              AND "A"."PACK_MODEL_CODE"="IA"."PACK_MODEL_CODE" AND "A"."SCM_SITE_ID"="IA"."SCM_SITE_ID")
+   6 - filter(("C"."OSP_YN"='Y' AND "C"."OPERATION_GROUP"='P'))
+   7 - access("C"."DIVISION_ID"=:B3 AND "C"."SITE_TYPE"='PLANT' AND "C"."VALID_YN"='Y')
+   8 - access("A"."DIVISION_ID"=:B3 AND "C"."SCM_SITE_ID"="A"."SCM_SITE_ID")
+       filter("C"."SCM_SITE_ID"="A"."SCM_SITE_ID")
+   9 - filter(("A"."PROD_DATE">=:B2 AND "A"."PROD_DATE"<=:B1))
+  12 - filter(:B1>=:B2)
+  14 - access("DIVISION_ID"=:B3)
+ 

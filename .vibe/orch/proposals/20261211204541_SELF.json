@@ -1,0 +1,113 @@
+{
+  "id": "20261211204541_SELF",
+  "at": "2026-12-11T20:45:41+09:00",
+  "ms": 1796989541482,
+  "source": "self",
+  "status": "applied",
+  "sig": "align_check.py 에 selftest 추가 인자 처리 read_args 정렬 값 변환 norm 고정 표본",
+  "title": "align_check.py 에 --selftest 추가(인자 처리 read_args, 정렬 값 변환 NORM 고정 표본)",
+  "evidence": "입력 key S1|tools/Harness/verify/align_check.py prio 1(HEAD 뒤 내용 변경, 180줄). 순수 함수 read_args tools/Harness/verify/align_check.py:57-77, 정렬 값 변환 표 NORM :26. main :81 이 read_args 를 먼저 부르고 '-' 인자는 rc 2(:71-72)라 지금 --selftest 를 주면 사용법만 찍고 rc 2로 끝남. 정렬 판정 PASS/FAIL/NA/판정필요는 main 안 :138-164 에 묶여 있고 따로 부를 함수가 없음. DB 접속은 main :94 에서만 함.",
+  "targets": [
+    "tools/Harness/verify/align_check.py"
+  ],
+  "before_after": "반영 전: --selftest 를 주면 read_args 가 rc 2를 돌려줘 사용법만 찍음. 반영 뒤: 파일 끝 `if __name__ == '__main__':` 에 `if '--selftest' in sys.argv: sys.exit(selftest())` 를 sys.exit(main()) 보다 앞에 둠. selftest() 는 DB 접속, 파일 쓰기 없이 아래 표본을 대조하고 끝에 ALL PASS 면 0, SOME FAIL 이면 1로 끝냄. 표본과 기대값: read_args(['SCP0104']) → ('SCP0104', None, None), read_args(['SCP0104','--asis','SCP0104A']) → ('SCP0104','SCP0104A',None), read_args(['--help']) → (None,None,0), read_args(['-h']) → (None,None,0), read_args(['SCP0104','--asiss','X']) → (None,None,2), read_args(['SCP0104','--asis']) → (None,None,2), read_args([]) → (None,None,2), read_args(['A','B']) → (None,None,2), NORM['CENTER'] → 'C', NORM['GENERAL'] → 'L', NORM['RIGHT'] → 'R', NORM.get('X') → None, CR099_TAG == '[CR-099]'. main, read_args, 판정, 출력 csv, 종료 코드는 바꾸지 않음.",
+  "verify": "1) python tools/Harness/verify/align_check.py --selftest → 반영 전 rc 2(사용법 출력, :71-72 기준 소스 확인) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/align_check.py rc 0. 변이 확인: 표본 read_args(['SCP0104','--asiss','X']) 의 기대 rc 를 2에서 None 으로 뒤집으면 SOME FAIL, rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS, python tools/Harness/verify/selftest_scan.py 실행 결과에서 S1|tools/Harness/verify/align_check.py 묶음 1건이 빠짐(반영 전 S1 62건 중 1건, 2026-12-11 07:28 스캔 값 → 반영 뒤 기대 61). 3) python tools/Harness/verify/engine_selfcheck.py 의 SELFTEST_PY 실행 대상이 1건 늘고 align_check.py 실패 0. 표본 결과는 반영 전 미측정(이번 세션 python 실행 권한 없음, 소스를 손으로 따라가 계산함). 기록: Doc/verify/_ENGINE_MASTER.md 에 '- 12-11 HH:MM 추가: align_check.py --selftest 13표본' 한 줄.",
+  "rollback": "align_check.py 에 더한 selftest 함수와 __main__ 의 --selftest 분기 두 줄을 지움(반영 전 .bak 백업 복원).",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11T21:04:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T21:06:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self2104"
+    },
+    {
+      "at": "2026-12-11T21:06:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T21:11:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T21:11:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-11 21:06~21:08. align_check.py --selftest rc 2 → ALL PASS 13/13 rc 0, 변이 SOME FAIL 12/13 rc 1, py_compile ok. selftest_scan --selftest ALL PASS, 묶음 61 → 60(align_check.py 빠짐). engine_selfcheck PASS, SELFTEST_PY 신규 0, PY 실행 105 → 106 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-11T21-06-38_claude_orch.log",
+      "sec": 124,
+      "costUsd": 0.8944187999999997,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/align_check.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/align_check.py",
+  "kind": "fix",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796990644954,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796990797092,
+  "aiEndMs": 1796990922374,
+  "verifyJudge": {
+    "at": "2026-12-11T21:08:46+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261211_self2104",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796991066701,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/align_check.py --selftest: 반영 전 Exit code 2(사용법 출력) → 반영 뒤 'ALL PASS  PASS 13  FAIL 0' rc 0. py_compile 'py_compile ok'. 변이(임시 사본 _mut_align_check.py, read_args(['SCP0104','--asiss','X']) 기대 (None,None,None)): 'mut rc 1 SOME FAIL  PASS 12  FAIL 1', 사본 삭제"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest → 'ALL PASS'. selftest_scan.py 실행 결과(.vibe/orch/selfcheck/work_SELFTEST.json): 반영 전 21:07:00 cluster_count 61, align_check 포함 True → 반영 뒤 21:07:19 cluster_count 60, align_check 포함 False. 개선안의 반영 전 62는 앞선 20261211204545_SELF(facts_auth.py)가 1건을 먼저 빼서 61이었음. 차이 1건 일치"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py: '[selfcheck] full · 43.8초 · ... SELFTEST_PY 0(신규 0) ... selftest JS 49개·PY 106개 실행(DB 필요 4개 미실행)', '[selfcheck] PASS'. selftest_py_ran 반영 전 105(21:06:32) → 반영 뒤 106(21:08:12). 결과에 align_check 실패 문자열 없음. Doc/verify/_ENGINE_MASTER.md 에 '- 12-11 21:08 추가: align_check.py --selftest 13표본 ...' 한 줄 추가"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/align_check.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-11 21:06~21:08. align_check.py --selftest rc 2 → ALL PASS 13/13 rc 0, 변이 SOME FAIL 12/13 rc 1, py_compile ok. selftest_scan --selftest ALL PASS, 묶음 61 → 60(align_check.py 빠짐). engine_selfcheck PASS, SELFTEST_PY 신규 0, PY 실행 105 → 106",
+    "note": "selftest() 함수와 __main__ 의 --selftest 분기만 추가함. main, read_args, 판정, csv, 종료 코드는 바꾸지 않음. 모듈 머리의 oracledb, ora import 는 그대로라 selftest 도 import 는 하지만 DB 접속은 하지 않음. 반영 전 묶음 수는 개선안 값 62가 아닌 61이었음(앞선 개선안 20261211204545_SELF 반영분). 처음 측정 명령은 여러 명령을 묶어 권한 확인에 걸렸고, 명령을 하나씩 나눠 같은 측정을 함. 임시 출력 .vibe/tmp_*.txt 는 지움."
+  },
+  "snap": "prop_20261211204541_SELF"
+}

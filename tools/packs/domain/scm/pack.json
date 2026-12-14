@@ -1,0 +1,59 @@
+{
+  "pack": "domain-scm",
+  "name": "domain-scm",
+  "axis": "domain",
+  "label": "도메인 팩(SCM 계획)",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "domainpack_ref": "tools/packs/domainpack_v1.json",
+  "row_status": "초안",
+  "provides": ["domainPack"],
+  "contracts": {
+    "domainPack": {
+      "modules": null,
+      "entities": null,
+      "processes": null,
+      "uiPatterns": null,
+      "industry": null,
+      "glossary": null,
+      "seed": null,
+      "rules": null,
+      "needs": null,
+      "bundles": null,
+      "reason": "팩 자료 파일만 있고 계약 함수 파일 없음. 함수 10개 미검증",
+      "when_missing": "미검증"
+    }
+  },
+  "skills": { "required": [], "recommended": [] },
+  "requires": [],
+  "requires_note": "자료 파일만 있음. DB 접속, 외부 모듈 없음",
+  "selftest": "../_lib/domain_check.js",
+  "selftest_note": "팩 폴더에 selftest.js 없음(2026-12-13). 공용 도메인 검사기를 씀. selftest.js 작성 = 개선안 20261208235232_SELF",
+  "applies_when_kind": ["generative"],
+  "files": {
+    "modules": "modules.csv",
+    "entities": "entities.csv",
+    "processes": "processes.md",
+    "uiPatterns": "ui_patterns",
+    "industry": "industry",
+    "glossary": "glossary.csv",
+    "seed": "seed",
+    "rules": "rules",
+    "needs": "needs.json",
+    "bundles": "bundles.json"
+  },
+  "members": [
+    { "path": "tools/packs/domain/scm/modules.csv", "edit": false },
+    { "path": "tools/packs/domain/scm/entities.csv", "edit": false },
+    { "path": "tools/packs/domain/scm/processes.md", "edit": false },
+    { "path": "tools/packs/domain/scm/glossary.csv", "edit": false },
+    { "path": "tools/packs/domain/scm/needs.json", "edit": false },
+    { "path": "tools/packs/domain/scm/bundles.json", "edit": false },
+    { "path": "tools/packs/domain/scm/ui_patterns", "edit": false },
+    { "path": "tools/packs/domain/scm/industry", "edit": false },
+    { "path": "tools/packs/domain/scm/seed", "edit": false },
+    { "path": "tools/packs/domain/scm/rules", "edit": false }
+  ],
+  "written_at": "2026-12-13",
+  "proposal": "20261209010106_SELF"
+}

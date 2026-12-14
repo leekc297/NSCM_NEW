@@ -1,0 +1,30 @@
+{
+  "id": "20261212192226_VISION",
+  "at": "2026-12-12T19:22:26+09:00",
+  "ms": 1797070946593,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 자가진단에 마지막 checklist 성공 뒤 쌓인 하네스 ene 반영 건수와 다음 행동 표시",
+  "title": "컨설팅: 자가진단에 마지막 CheckList 성공 뒤 쌓인 하네스, E2E 반영 건수와 다음 행동 표시",
+  "evidence": "events.jsonl job.end 마지막 성공 2026-12-02 04:20(J20261201_200901). 그 뒤 4건은 fail, paused, interrupted, cancel. 2026-12-02 17:26 이후 반영된 안 993건 중 tools/Harness, tools/E2E 대상 213건. orch-selfcheck.js:386~421 S6 은 변경 기록의 미확인 문구만 세고 실제 화면 실행 간격은 보지 않음. orch-*.js 에 마지막 CheckList 성공 시각을 보는 코드 없음(Grep 0건)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_self_realrun.js"
+  ],
+  "before_after": "전: 화면 실행 없이 하네스 반영이 쌓여도 자가진단에 표시가 없음. 후: S6 첫머리에 주의 1줄을 더함. 내용은 마지막 성공 시각, 그 뒤 tools/Harness, tools/E2E 대상 반영 건수, 그 뒤 실패와 중단 건수, 다음 행동 'VMW 에서 화면 1개 CheckList 실행'. 성공 = 1화면 이상 done. 반영 20건 이상이고 3일 넘게 성공이 없을 때만 나옴. 사건은 만들지 않고 CheckList 도 자동으로 실행하지 않음",
+  "verify": "반영할 때: node tools/VibeManager/test/t_self_realrun.js(성공 뒤 반영 19건과 20건, 2일과 4일, 성공 기록 없음, 취소만 있는 작업, 성공 뒤 주의가 사라짐), node tools/VibeManager/test/t_orch_selfcheck.js, node tools/VibeManager/test/run_all.js. 반영 뒤 확인: selfcheck/result.json S6 첫 항목에 마지막 성공 2026-12-02 04:20 과 반영 건수가 나옴. 2026-12-02 17:26 이후로 잰 값은 213건이고 04:20~17:26 구간은 미측정",
+  "rollback": "orch-selfcheck.js 를 반영 전 사본으로 되돌리고 t_self_realrun.js 를 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_self_realrun.js"
+  ],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

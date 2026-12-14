@@ -40,6 +40,7 @@ cloud_pkg — 클라우드 이관 패키지 결정적 빌더 (2026-10-30 신설 
       인덱스·제약이 쓰는 컬럼, 값 변환 실패, NOT NULL 적용 실패 = 바꾸지 않고 Output 에 MANUAL 줄.
       가상 컬럼, IDENTITY, LONG 등 변경 문장을 만들지 못한 컬럼 = README 와 경고(이관 목록 아래)에 테이블.컬럼, 사내 값, 사유.
       99_ROLLBACK 은 영구 테이블을 DROP 하지 않음(데이터 보존) — 컬럼 원복은 MANUAL.
+      05_BACKUP 이 영구 테이블 행을 ZB_<tag>_D<nn> 로 CTAS 보관(2026-12-10, 행 수 상한 CLOUD_PKG_ZB_MAX_ROWS 기본 1,000,000 · 넘으면 WARN).
   - 공용 객체(화면 소유가 아닌 참조 객체) = 넣지 않는다. 00 PRECHECK 에서 존재·VALID·컬럼 누락·컬럼 속성(타입·길이·NULL) 차이만 확인.
     이 화면 몫 패치 파일(Doc/gen/<ID>/<공용객체>_*_<ID>.sql · 룰 H14)이 있으면 25_SHARED_*_<ID>.sql 로 동봉.
   - META = 화면 전용 행 MERGE(없으면 INSERT · 값이 다르면 UPDATE) / 공용·권한·메뉴 행 = 없을 때만 INSERT /
@@ -1287,6 +1288,20 @@ def zb(tag, suffix):
     return f'ZB_{tag}_{suffix}'[:128]
 
 
+# 2026-12-10 VMO 20261203170734_SELF: 05_BACKUP 이 영구 테이블 행을 ZB_<tag>_D<nn> 로 CTAS 보관(10_DDL copy_col 이 원 컬럼을 DROP 하므로).
+# 클라우드 행 수가 상한을 넘으면 보관하지 않고 WARN 줄 출력. 상한 = 환경 변수 CLOUD_PKG_ZB_MAX_ROWS(기본 1,000,000행)
+try:
+    ZB_DATA_MAX_ROWS = int(os.environ.get('CLOUD_PKG_ZB_MAX_ROWS') or 1000000)
+except ValueError:
+    ZB_DATA_MAX_ROWS = 1000000
+
+
+def zb_data_names(tag, D, tabs):
+    """{영구 테이블: ZB 데이터 표 이름} — 05 와 99 가 같은 이름을 씀"""
+    perm = [t for t in tabs if not D['tables'][t]['temp']]
+    return {t: zb(tag, 'D%02d' % i) for i, t in enumerate(perm, 1)}
+
+
 def build_05_99(ctx, D, inc_code, inc_tabs, metas):
     tag = ctx['tag']
     # 05 BACKUP
@@ -1296,7 +1311,22 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
     B.append("DECLARE\n    v CLOB;\n    PROCEDURE mk(p_tab VARCHAR2, p_sql CLOB) IS n PLS_INTEGER;\n    BEGIN\n"
              "        SELECT COUNT(*) INTO n FROM USER_TABLES WHERE TABLE_NAME = p_tab;\n"
              "        IF n > 0 THEN DBMS_OUTPUT.PUT_LINE('SKIP    ' || p_tab || ' (이미 백업됨 — 첫 백업 유지)'); RETURN; END IF;\n"
-             "        EXECUTE IMMEDIATE p_sql;\n        DBMS_OUTPUT.PUT_LINE('BACKUP  ' || p_tab);\n    END;\nBEGIN")
+             "        EXECUTE IMMEDIATE p_sql;\n        DBMS_OUTPUT.PUT_LINE('BACKUP  ' || p_tab);\n    END;\n"
+             "    /* 영구 테이블 행 보관(10_DDL 타입 변경·줄임이 원 컬럼을 DROP 하기 전 원래 값). 행 수가 p_max 넘으면 보관 안 함 */\n"
+             "    PROCEDURE mkd(p_zb VARCHAR2, p_tab VARCHAR2, p_max NUMBER) IS n PLS_INTEGER;\n    BEGIN\n"
+             "        SELECT COUNT(*) INTO n FROM USER_TABLES WHERE TABLE_NAME = p_zb;\n"
+             "        IF n > 0 THEN DBMS_OUTPUT.PUT_LINE('SKIP    ' || p_zb || ' (이미 백업됨 — 첫 백업 유지)'); RETURN; END IF;\n"
+             "        SELECT COUNT(*) INTO n FROM USER_TABLES WHERE TABLE_NAME = p_tab;\n"
+             "        IF n = 0 THEN DBMS_OUTPUT.PUT_LINE('NODATA  ' || p_tab || ' (클라우드에 없음 — 데이터 보관 대상 없음)'); RETURN; END IF;\n"
+             "        EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || p_tab INTO n;\n"
+             "        IF n > p_max THEN\n"
+             "            DBMS_OUTPUT.PUT_LINE('WARN    ' || p_tab || ' ' || n || '행 > 보관 상한 ' || p_max || '행 — 데이터 보관 안 함. 10_DDL 타입 변경 전에 따로 백업');\n"
+             "            RETURN;\n        END IF;\n"
+             "        EXECUTE IMMEDIATE 'CREATE TABLE ' || p_zb || ' AS SELECT * FROM ' || p_tab;\n"
+             "        DBMS_OUTPUT.PUT_LINE('BACKUP  ' || p_zb || ' (' || p_tab || ' ' || n || '행)');\n"
+             "    EXCEPTION WHEN OTHERS THEN\n"
+             "        DBMS_OUTPUT.PUT_LINE('WARN    ' || p_tab || ' 데이터 보관 실패 ' || SQLERRM || ' — 10_DDL 타입 변경 전에 따로 백업');\n"
+             "    END;\nBEGIN")
     B.append(acct_guard(['CREATE TABLE']).rstrip('\n'))
     code_names = sorted({n for n, t in inc_code})
     tabs = list(inc_tabs)
@@ -1323,6 +1353,8 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
                "AND NOT EXISTS (SELECT 1 FROM USER_CONSTRAINTS K WHERE K.INDEX_NAME = I.INDEX_NAME)")
         B += clob_assign('v', sql)
         B.append(f"    mk('{zb(tag, 'IDX')}', v);")
+        for t, zd in zb_data_names(tag, D, tabs).items():
+            B.append(f"    mkd('{zd}', '{t}', {ZB_DATA_MAX_ROWS});  -- 영구 테이블 행 보관")
     for i, m in enumerate(metas, 1):
         if not m['inc_rows']:
             continue
@@ -1371,6 +1403,7 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
                 # R322: 영구 테이블은 10_DDL 이 컬럼을 바꿔도 DROP 하지 않음(데이터 보존) — 차이만 알림
                 R.append(f"            DBMS_OUTPUT.PUT_LINE('MANUAL  {t} 컬럼 속성이 백업과 다름 — 자동 원복 안 함(데이터 보존). 백업 SIG: ' || DBMS_LOB.SUBSTR(v, 3000, 1));")
                 R.append(f"            DBMS_OUTPUT.PUT_LINE('        현재 SIG: ' || cur_sig('{t}'));")
+                R.append(f"            DBMS_OUTPUT.PUT_LINE('        원래 값 = 05_BACKUP 표 {zb_data_names(tag, D, tabs)[t]}' || CASE WHEN has('{zb_data_names(tag, D, tabs)[t]}') THEN '' ELSE ' (없음 — 보관 안 됨)' END);")
                 R.append(f"        END IF;")
                 R.append(f"    END IF;")
                 continue

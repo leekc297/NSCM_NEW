@@ -1,0 +1,149 @@
+{
+  "id": "20261210_115113_R12_ALL_2",
+  "at": "2026-12-10T11:51:13+09:00",
+  "ms": 1796871073350,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U66 보고 완료 뒤 턴 종료까지 68초 2026-12-10 11:43",
+  "screen": "",
+  "sig": "R12|S13|U66|20261210_113928_claude|1796870607712",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261210_113928_claude console.jsonl, 최종 보고 2026-12-10 11:42 '요청대로 A(멈춤 띠)는 빼고 B(입력 칩)만 남겼습니다. 시험은 통과했고 설치 폴더에도 복사했습니다. 실행', 턴 끝 2026-12-10 11:43(run done), 보고 뒤 도구 0건",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U66|20261210_113928_claude|1796870607712",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T12:39:51+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-10T14:00:08+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 73분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-10T16:46:29+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T16:49:00+09:00",
+      "by": "VMO 에이전트",
+      "grade": "A",
+      "what": "조치: 원인 확인. 최종 보고 11:42:19 → claude.result 11:43:07(48초, Stop hook 구간) → run done 11:43:27(20.0초, workbench.js:931 프로세스 조회 spawnSync 시한 20000ms 초과로 확인 불가) → claude.end 11:43:33. 같은 문구 기록 console.jsonl 1건. 지금 Get-CimInstance 0.77초(16:47:59). 개선안 올림(VM 코드, 비동기 조회). 담당 = VMO 개선안 반영. 기다림 사유 없음"
+    },
+    {
+      "at": "2026-12-10T16:48:53+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 68초 = Stop hook 구간 48.4초(최종 보고 11:42:19.2 → claude.result 11:43:07.7, 보고 뒤 도구 0건) + VM 후속 프로세스 조회 시간 초과 20.0초(claude.result 11:43:07.7 → run done 11:43:27.7). 20초는 workbench.js:930-932 liveDescendants 가 Get-CimInstance 를 spawnSync(timeout 20000)로 돌려 시한에 걸린 것이며, 동기 호출이라 그동안 확장 메인 스레드가 멈춘다. 48초 구간의 ho · 개선안 등록 20261210164852_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T16-46-33_claude_orch.log",
+      "sec": 136,
+      "turns": 27,
+      "costUsd": 1.2689268,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T15:37:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210164852_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-14T04:32:54+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "68초 = Stop hook 구간 48.4초(최종 보고 11:42:19.2 → claude.result 11:43:07.7, 보고 뒤 도구 0건) + VM 후속 프로세스 조회 시간 초과 20.0초(claude.result 11:43:07.7 → run done 11:43:27.7). 20초는 workbench.js:930-932 liveDescendants 가 Get-CimInstance 를 spawnSync(timeout 20000)로 돌려 시한에 걸린 것이며, 동기 호출이라 그동안 확장 메인 스레드가 멈춘다. 48초 구간의 hook 별 소요는 미측정(harness-stop-gate.ps1 22-42줄 DB_ONLY 경로 = nscm-fe git status -uall + 해시 + 기준선 쓰기, auto-improve-on-stop.js 15줄 = 데스크톱 세션 아니면 바로 종료).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl 1~16줄, events.jsonl 11:42:10~11:43:40 구간, workbench.js:925-940·1455-1470·1576-1592, harness-stop-gate.ps1 전문, auto-improve-on-stop.js 전문 확인",
+        "result": "구간을 48.4초(Stop hook)와 20.0초(프로세스 조회 시간 초과)로 나눔"
+      },
+      {
+        "grade": "A",
+        "what": "Get-CimInstance Win32_Process 단독 실행 소요 측정 2026-12-10 16:47:58",
+        "result": "0.77초, 프로세스 377개. 11:43 시점 지연 원인은 미확인(11:42:24~28 host.block 4초 있음)"
+      },
+      {
+        "grade": "A",
+        "what": "Stop hook, nscm-fe git status 소요 측정 시도",
+        "result": "권한 확인에서 막혀 미측정"
+      },
+      {
+        "grade": "A",
+        "what": "사건 파일 .vibe/orch/incidents/20261210_115113_R12_ALL_2.json actions 에 조치 결과, 담당, 기다림 사유 없음 기록",
+        "result": "기록함(actions 4건)"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261210_115113_R12_ALL_2.json"
+    ],
+    "verify": "미실행. 코드 수정이 없어 시험 대상 없음. 근거 측정 = Get-CimInstance 0.77초(2026-12-10 16:47:59), console.jsonl 시각 차 48.4초·20.0초",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "VMA·VMU 보고 뒤 후속 프로세스 조회를 비동기로 바꾸고, 시간 초과일 때 1번 다시 조회",
+      "level": "L2",
+      "levelWhy": "U66 같은 서명 과거 사건 0건. console.jsonl 의 '후속 작업 확인 불가' 기록 1건. 재발 2건 미만이라 L3 조건 미충족",
+      "dupOf": "",
+      "evidence": "workbench.js:930-932 spawnSync('powershell', Get-CimInstance, timeout 20000). 사건 실행의 claude.result 1796870587669 → run done 1796870607712 = 20043ms, 문구 '후속 작업 확인 불가(프로세스 조회 실패)'(workbench.js:1462). 같은 조회 지금 0.77초(16:47:59)",
+      "targets": [
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_run_all_fastenv.js"
+      ],
+      "before_after": "전: settle() 이 liveDescendants 를 동기 호출하고 시한 20초 초과면 '확인 불가'로 끝냄. 그 20초 동안 확장 메인 스레드가 멈춤. 후: settle 경로는 비동기 조회(cp.execFile, 시한 8초)를 쓰고, 시간 초과면 1번만 다시 조회한 뒤 '확인 불가'로 끝냄. 중지 경로(1297줄)와 감시 인계(1582, 1586줄)는 그대로 둠. workbench.js 는 다른 작업도 고치므로 Edit 로 해당 줄만 고침. t_run_all_fastenv.js ④ 정규식이 함수 머리를 보므로 새 함수 이름에 맞춰 시험을 더함",
+      "verify": "node --check tools/VibeManager/workbench.js. node tools/VibeManager/test/run_all.js 통과. 시험 추가: 조회가 시한을 넘기는 가짜 명령에서 settle 이 1번 다시 조회한 뒤 '확인 불가'로 끝나고 그동안 이벤트 루프가 막히지 않음(setInterval 틱 수로 확인). 기대값: 보고 뒤 run done 까지 최대 16초(8초 x 2), 확장 멈춤 0초. 지금 값 = 20.0초 동기 멈춤 1건",
+      "rollback": "workbench.js.bak_<yyyymmdd>_orch 로 되돌리고 설치 폴더에 다시 복사",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/workbench.js:liveDescendants",
+          "tools/VibeManager/workbench.js:settle"
+        ],
+        "events": [
+          "run done 문구 '후속 작업 확인 불가'"
+        ]
+      },
+      "impact": "fix",
+      "followups": [
+        {
+          "title": "Stop hook 소요 기록(harness-stop-gate.ps1 시작·끝 시각을 events.jsonl 에 남김)",
+          "evidence": "최종 보고 → claude.result 48.4초, 도구 0건. hook 별 소요 기록 없음(harness-stop-gate.ps1 은 UI/DB MODE 게이트 대상이 있을 때만 proc.start, proc.end 를 씀, 62-68줄. DB_ONLY 경로 22-42줄은 기록 없음)",
+          "targets": [
+            "tools/Harness/hooks/harness-stop-gate.ps1"
+          ],
+          "before_after": "전: DB_ONLY 에서 git status -uall, 해시, 기준선 쓰기 소요가 기록되지 않음. 후: 시작과 끝에 type stophook.db_only, ms_run, 상태 줄 수를 events.jsonl 에 1줄씩 남김. 동작은 바꾸지 않음",
+          "verify": "반영 전 미측정. 반영 뒤 VMA 턴 1번을 끝내고 events.jsonl 의 stophook.db_only ms_run 과 claude.result - 최종 보고 간격을 대조. 이 안만으로 바뀌는 값 = 기록 줄 생김, 소요 변화 없음",
+          "rollback": "harness-stop-gate.ps1.bak 로 되돌림",
+          "impact": "fix",
+          "plain": "AI 답변이 끝난 뒤 마무리 점검이 몇 초 걸렸는지 기록만 남깁니다. 기록이 잘못되면 점검 시간이 비어 보이고, 백업 파일로 되돌립니다."
+        }
+      ]
+    }
+  },
+  "proposal": "20261210164852_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210164852_INC",
+    "at": "2026-12-10T16:48:53+09:00"
+  },
+  "progressAt": "2026-12-10T16:48:53+09:00",
+  "gone": true
+}

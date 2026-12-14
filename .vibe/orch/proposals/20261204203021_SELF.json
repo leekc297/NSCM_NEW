@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:30:21+09:00",
   "ms": 1796383821725,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_tobe_propose.js 에 aifill 시험 추가",
   "title": "t_tobe_propose.js 에 aiFill 시험 추가",
   "evidence": "aiFill 시험이 vm-tobe-propose.js --selftest 에만 있음. run_all.js 는 test/t_*.js 만 돌림",
@@ -18,10 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T18:46:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:47:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:32:32), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1847"
+    },
+    {
+      "at": "2026-12-13T18:47:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T18:49:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(8.1초) · 36.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T18:49:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: 같은 명령 ALL PASS, aiFill 줄 0건 → 반영 뒤: ALL PASS, PASS 239건, aiFill 줄 6건. 출력 인용: 'PASS aiFill 빈 항목 0개 = 호출 0 빈 항목 0, 호출 0', 'PASS aiFill 빈 항목 2개 = 대체 함수 1회 빈 항목 logic,feTemplate, 호출 1', 'PASS aiFill 도구 = Read, Glob, Grep Read,Glob,Grep', 'PASS aiFill 팩 표시 = 기능표 pack 값만 팩 있음 wijmo-flexgrid 팩 있음 / a · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T18-47-51_20261204203021SELF_claude_orch.log",
+      "sec": 81,
+      "costUsd": 0.8449177999999999,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/test/t_tobe_propose.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:01:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 86초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194537_SELF",
   "kind": "detector",
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797155203201,
+  "autoFp": "c75ee3d872",
+  "applyStartMs": 1797155270339,
+  "aiEndMs": 1797155352232,
+  "verifyJudge": {
+    "at": "2026-12-13T18:49:17+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(8.1초) · 36.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1847",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797155396033,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tobe_propose.js tools/VibeManager 실행. 마지막 줄 ALL PASS, FAIL 줄 0건, PASS 239건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 ALL PASS, aiFill 줄 0건 → 반영 뒤 ALL PASS, 'PASS aiFill' 줄 6건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "반영 전: 같은 명령 ALL PASS, aiFill 줄 0건 → 반영 뒤: ALL PASS, PASS 239건, aiFill 줄 6건. 출력 인용: 'PASS aiFill 빈 항목 0개 = 호출 0 빈 항목 0, 호출 0', 'PASS aiFill 빈 항목 2개 = 대체 함수 1회 빈 항목 logic,feTemplate, 호출 1', 'PASS aiFill 도구 = Read, Glob, Grep Read,Glob,Grep', 'PASS aiFill 팩 표시 = 기능표 pack 값만 팩 있음 wijmo-flexgrid 팩 있음 / app 팩 없음'. node --check 오류 출력 없음. 확인 시각 2026-12-13 18:49",
+    "note": "전체 시험(run_all.js)은 지시대로 실행하지 않음. 파일 끝 결과 출력과 process.exit 는 aiFill 시험 뒤로 옮김. 되돌릴 때는 12번 블록을 지우고 마지막 줄을 종전 console.log, process.exit 로 복원함. aiFill 코드를 틀리게 바꿔 FAIL 을 보는 확인은 미실행",
+    "followups": []
+  },
+  "snap": "prop_20261204203021_SELF",
+  "earlyClosed": "2026-12-13T18:49:56+09:00"
 }

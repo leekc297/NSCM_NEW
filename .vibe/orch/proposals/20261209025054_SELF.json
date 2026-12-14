@@ -3,7 +3,7 @@
   "at": "2026-12-09T02:50:54+09:00",
   "ms": 1796752254483,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gnb_tobe.js cli 에 by 인자 추가",
   "title": "g3b_tobe.js CLI 에 --by 인자 추가",
   "evidence": "tools/Harness/generative/g3b_tobe.js:150-155 CLI 가 --test, --commit, --packs 만 읽음. run() 은 o.by 를 받음(88줄)",
@@ -18,12 +18,127 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T17:31:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T17:31:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8524, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1731"
+    },
+    {
+      "at": "2026-12-13T17:31:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 17:34:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T17:34:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 17:34:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213173413_SELF"
+    },
+    {
+      "at": "2026-12-13T17:34:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(2026-12-13 17:32:44) '[뒤에 둔 --by] tobe_stack.json by = 사람 확정', --by 를 루트 앞에 두면 'exit 2 오류 project.json 없음: C:\\Projects\\NSCM\\김확정\\vibe\\project.json' → 반영 뒤(17:33:07) '[--by 김확정] tobe_stack.json by = 김확정', '[뒤에 둔 --by] tobe_stack.json by = 김확정'. --by 없음 = '사람 확정' 그대로. node --check 통과(SYNTAX_OK). g · 변경 10개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T17-31-25_20261209025054SELF_claude_orch.log",
+      "sec": 161,
+      "costUsd": 0.7745253999999999,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:47:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8552, FAIL 5), 정의 정합 통과, 문장 규칙 위반 3 → 3, 시험 다시 실행 2개 파일 87.7초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230528_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797150673667,
+  "autoFp": "ecd18c9822",
+  "applyStartMs": 1797150684489,
+  "aiEndMs": 1797150846810,
+  "verifyJudge": {
+    "at": "2026-12-13T17:34:12+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1731",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797150852447,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 프로젝트(vm_p12_mes_l 의 project.json, model.json 사본, testMode false)에서 node g3b_tobe.js <루트> 로 제안을 만든 뒤 --commit <권장안> --by 김확정 실행. 종료 코드 0, vibe/tobe_stack.json by = 김확정"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 '김확정' = 측정값 '김확정'. 반영 전 값 '사람 확정'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g3b_tobe.js"
+    ],
+    "verify_result": "반영 전(2026-12-13 17:32:44) '[뒤에 둔 --by] tobe_stack.json by = 사람 확정', --by 를 루트 앞에 두면 'exit 2 오류 project.json 없음: C:\\Projects\\NSCM\\김확정\\vibe\\project.json' → 반영 뒤(17:33:07) '[--by 김확정] tobe_stack.json by = 김확정', '[뒤에 둔 --by] tobe_stack.json by = 김확정'. --by 없음 = '사람 확정' 그대로. node --check 통과(SYNTAX_OK). g3b_tobe.js --selftest 'ALL PASS 6'. t_gen_flow.js 'ALL PASS 73'. 전체 시험(run_all.js)은 지시대로 미실행",
+    "note": "CLI 의 run() 호출에 by: val('--by') 추가, 위치 인자 제외 목록에 --by 추가, 사용법 문구 2곳 수정. 앞선 반영 20261209033119_SELF, 20261209045955_SELF 에는 --by 변경이 없었음. before_after 의 flow.js --approve 3 --by 경로는 flow.js 가 --by 를 넘기지 않아 아직 '사람 확정'이며 flow.js 는 대상 밖이라 followups 에 적음. 임시 프로젝트와 확인 스크립트는 삭제함",
+    "followups": [
+      {
+        "title": "flow.js 지점 3 확정이 g3b_tobe.js 에 --by 를 넘김",
+        "evidence": "tools/Harness/generative/flow.js:119 가 ['--commit', plan] 만 넘김. 118줄 주석 'g3b_tobe.js CLI 는 --by 를 받지 않음'은 20261209025054_SELF 반영 뒤 맞지 않음",
+        "targets": [
+          "tools/Harness/generative/flow.js"
+        ],
+        "before_after": "flow.js:119 ['--commit', plan] → ['--commit', plan].concat(o.by ? ['--by', o.by] : []), 118줄 주석을 확정한 사람을 tobe_stack.json by 에도 남긴다는 내용으로 수정. flow.js --approve 3 --by 김확정 → tobe_stack.json by '사람 확정' → '김확정'",
+        "verify": "지점 3 승인 대기 상태의 임시 프로젝트에서 node flow.js <루트> --approve 3 --by 김확정 뒤 vibe/tobe_stack.json by 값. 반영 전 미측정. 기대 = '김확정'. node tools/Harness/generative/flow.js --selftest 종료 코드 0",
+        "rollback": "flow.js 118, 119줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209025054_SELF",
+  "earlyClosed": "2026-12-13T17:34:12+09:00"
 }

@@ -29,7 +29,7 @@ const said = []; const x = { list: () => P, get: id => M.get(id), save: p => M.s
   chk('② 상태 파일 없음 = closeIfDone null', (await B.closeIfDone(x)) === null);
   // ③ orchestra.js 화면 숨김 조건 문구
   const src = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
-  chk('③ 숨김 조건 = 상태 없음 또는 run 이고 끝 수 = 전체 수, 진행 중 항목 없음', src.includes("const idle=!(s&&p)||(s.phase==='run'&&p.total>0&&p.done>=p.total&&!(p.curs&&p.curs.length));"));
+  chk('③ 숨김 조건 = 상태 없음 또는 run 이고 끝 수 = 전체 수, 진행 중 항목 없음', src.includes("function bjIdle(s,p){ return !(s&&p)||(s.phase==='run'&&p.total>0&&p.done>=p.total&&!(p.curs&&p.curs.length)&&!p.cur); }") && src.includes('const idle=bjIdle(s,p);'));
   const sc = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8');
   chk('③ AI 한도 멈춤 분기에서 closeIfDone 부름', /bjWait\('AI 주간 한도 멈춤'\); try \{ const bt = batchM\(\);[^\n]*closeIfDone/.test(sc));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

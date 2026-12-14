@@ -3,7 +3,7 @@
   "at": "2026-12-04T13:02:34+09:00",
   "ms": 1796356954623,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "host.block 사건의 멈춘 시간 ms 이 emit 변경 뒤 기록에서 빠짐",
   "title": "host.block 사건의 멈춘 시간(ms)이 emit 변경 뒤 기록에서 빠짐",
   "evidence": "tools/VibeManager/host-lag.js:50 orchEv.emit('host.block', { ms: rec.ms, ... }). rec.ms 는 멈춘 시간이고 종전에는 사건 시각 ms 를 덮어썼음. 이번 변경 뒤 ms 는 기록 시각으로 남고 멈춘 시간은 사건에 남지 않음. host_block.jsonl 에는 그대로 남음",
@@ -19,7 +19,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T14:27:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:27:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1427"
+    },
+    {
+      "at": "2026-12-12T14:28:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:30:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(8.9초), 문장 규칙 위반 0 · 43.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 host-lag.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T14:30:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 Grep 'host.block' .vibe/orch/events.jsonl 새 줄에 blockMs 가 있음. (실제 .vibe/orch/events.jsonl 의 host.block 줄 중 blockMs 가 있는 줄은 )"
+    },
+    {
+      "at": "2026-12-12T14:30:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-12 14:28 실행. (1) node tools/VibeManager/test/t_offthread.js tools/VibeManager: host-lag.js 수정 전 'FAIL ⑥ events.jsonl host.block 사건에 멈춘 시간 blockMs', 'SOME FAIL' → 수정 뒤 'PASS ⑥ events.jsonl host.block 사건에 멈춘 시간 blockMs', '\"ms\":1797053333348 ... \"blockMs\":2590', 'ALL PASS'. (2) node tools/VibeM · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-12T14-28-03_20261204130234SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.6487042000000001,
+      "files": [
+        "tools/VibeManager/host-lag.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_offthread.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:51+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-12T17:06:42+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201065648_REVIEW_3",
@@ -27,5 +76,65 @@
   "testsAdded": [
     "tools/VibeManager/test/t_offthread.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797053262729,
+  "autoFp": "12e7266868",
+  "applyStartMs": 1797053281347,
+  "aiEndMs": 1797053356787,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "Grep 'host.block' .vibe/orch/events.jsonl 새 줄에 blockMs 가 있음.",
+      "why": "실제 .vibe/orch/events.jsonl 의 host.block 줄 중 blockMs 가 있는 줄은 반영 전 0건(14:28:11, host.block 9155건), 편집 뒤에도 0건(14:28:56). 실행 중인 확장은 설치 폴더의 종전 코드를 써서 설치 복사와 창 다시 로드 뒤에 확인 가능함. 대신 t_offthread.js 에서 임시 폴더 ev",
+      "status": "open",
+      "at": "2026-12-12T14:29:21+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T14:29:21+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(8.9초), 문장 규칙 위반 0 · 43.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1427",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "host-lag.js"
+  ],
+  "appliedMs": 1797053405607,
+  "synced": [
+    "host-lag.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실제 .vibe/orch/events.jsonl 의 host.block 줄 중 blockMs 가 있는 줄은 반영 전 0건(14:28:11, host.block 9155건), 편집 뒤에도 0건(14:28:56). 실행 중인 확장은 설치 폴더의 종전 코드를 써서 설치 복사와 창 다시 로드 뒤에 확인 가능함. 대신 t_offthread.js 에서 임시 폴더 events.jsonl 로 같은 내용을 확인함: 편집 전 FAIL(blockMs 없음), 편집 뒤 PASS(blockMs 2590)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/host-lag.js",
+      "tools/VibeManager/test/t_offthread.js"
+    ],
+    "verify_result": "2026-12-12 14:28 실행. (1) node tools/VibeManager/test/t_offthread.js tools/VibeManager: host-lag.js 수정 전 'FAIL ⑥ events.jsonl host.block 사건에 멈춘 시간 blockMs', 'SOME FAIL' → 수정 뒤 'PASS ⑥ events.jsonl host.block 사건에 멈춘 시간 blockMs', '\"ms\":1797053333348 ... \"blockMs\":2590', 'ALL PASS'. (2) node tools/VibeManager/test/t_vmo_engine.js tools/VibeManager: 수정 뒤 'ALL PASS'(반영 전 미측정). (3) node --check 2개 파일: 'syntax ok'. (4) python tools/Docs/doc_style.py tools/VibeManager/host-lag.js --quiet: 위반 0 → 위반 0. (5) 실제 events.jsonl 의 blockMs 있는 host.block 줄: 0건 → 0건(설치 복사와 창 다시 로드 전). 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "host-lag.js 55행의 emit 인자 이름 1곳을 ms 에서 blockMs 로 바꿈(개선안의 50행은 앞선 반영으로 55행이 됨). t_offthread.js 는 ⑥ 시험이 임시 폴더에 사건을 기록하게 하고 blockMs 확인 1건을 더함. tools 안 js, py, json, csv 에서 'host.block' 문자열이 있는 파일은 host-lag.js 1개임. 엔진 프로세스는 emit 이 false 라 host.block 사건을 내지 않으며 이번에 바꾸지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261204130234_SELF",
+  "earlyClosed": "2026-12-12T14:30:05+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

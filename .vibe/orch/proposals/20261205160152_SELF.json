@@ -3,7 +3,7 @@
   "at": "2026-12-05T16:01:52+09:00",
   "ms": 1796454112500,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "crosscheck_pb.py filectx 설명과 cn 문구를 바뀐 b 줄 기준에 맞춤",
   "title": "crosscheck_pb.py FileCtx 설명과 C02 문구를 바뀐 B 줄 기준에 맞춤",
   "evidence": "crosscheck_pb.py 501행 FileCtx 주석 'B 줄 번호 = \\r\\n, \\r, \\n 모두 줄바꿈', 515행 b_lines 가 \\r 을 줄바꿈으로 나눔, 547행 C02 문구. pb_parse.py read_source 는 이제 CRLF 만 줄바꿈",
@@ -18,12 +18,123 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:00:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:00:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0900"
+    },
+    {
+      "at": "2026-12-13T09:00:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 09:06:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T09:06:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 09:06:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213090613_SELF"
+    },
+    {
+      "at": "2026-12-13T09:06:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 09:01~09:04 실행. 구문: python -m py_compile 통과. 자기 시험: 'crosscheck_pb.py selftest 26/26', 'ALL PASS'(반영 전 26/26 → 반영 뒤 26/26). 교차검증: 반영 전 '차이 1227행, 차이 있는 파일 502 / 3864' → 반영 뒤 '차이 1227행, 차이 있는 파일 502 / 3864'. 원인별 목록에 C02 없음(0 → 0). 전후 crosscheck.json 을 diff 로 비교한 결과 실행 시각, 소요 초, C02 문구만 다름 · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, tools/VibeManager/test/t_vm_settings_env.js, tools/VibeManager/vm-settings-env.js",
+      "log": ".vibe\\logs\\2026-12-13T09-00-43_20261205160152SELF_claude_orch.log",
+      "sec": 318,
+      "costUsd": 0.8467990000000001,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+        "tools/packs/tobe-be/springboot35-mybatis/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:36:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205000556_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797120002648,
+  "autoFp": "17791476b1",
+  "applyStartMs": 1797120040161,
+  "aiEndMs": 1797120361684,
+  "verifyJudge": {
+    "at": "2026-12-13T09:06:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0900",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797120371654,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "crosscheck_pb.py --selftest 26/26 ALL PASS(반영 전 26/26). --root C:/Projects/SAMWON_PartnerERP/asis_source 전체 3864파일: C02 0 → 0, 차이 행 1227 → 1227, 원인 미분류 0 → 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"
+    ],
+    "verify_result": "2026-12-13 09:01~09:04 실행. 구문: python -m py_compile 통과. 자기 시험: 'crosscheck_pb.py selftest 26/26', 'ALL PASS'(반영 전 26/26 → 반영 뒤 26/26). 교차검증: 반영 전 '차이 1227행, 차이 있는 파일 502 / 3864' → 반영 뒤 '차이 1227행, 차이 있는 파일 502 / 3864'. 원인별 목록에 C02 없음(0 → 0). 전후 crosscheck.json 을 diff 로 비교한 결과 실행 시각, 소요 초, C02 문구만 다름",
+    "note": "교차검증 출력은 %TEMP%/pbxc_before, pbxc_after 에 두었고 Doc/vm_multi_project/p7/crosscheck.json 은 갱신하지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 대기 개선안 20261205154518_SELF 의 b_lines 부분은 이번 반영으로 끝났고 unresolved 비교 종류 추가는 남음",
+    "followups": [
+      {
+        "title": "crosscheck_pb.py classify 가 단독 CR 파일의 차이를 C02 로 먼저 분류하는 규칙 제거",
+        "evidence": "classify() 의 'if ctx.lone_cr and (kind == file or ...): return cause(C02)' 와 comment_mismatch() 의 'if self.lone_cr' 조건은 B 가 단독 CR 을 줄로 세던 때의 규칙. 두 구현의 줄 기준이 같아져, 단독 CR 파일에 새 차이가 생기면 다른 원인이 C02 로 덮이고 원인 미분류로 드러나지 않음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"
+        ],
+        "before_after": "classify 의 C02 조기 반환, comment_mismatch 의 lone_cr 조건, CAUSE_TEXT 의 C02, FileCtx 의 lone_cr 와 first_cr_line 삭제. 자기 시험에 단독 CR 이 든 표본에서 B 이벤트 1행을 빼면 '원인 미분류'로 나오는 검사 1개 추가",
+        "verify": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --selftest 지금 26/26 → 27/27. --root C:/Projects/SAMWON_PartnerERP/asis_source --out <임시 폴더> 지금 차이 행 1227, C02 0, 원인 미분류 0 → 같은 값",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205160152_SELF",
+  "earlyClosed": "2026-12-13T09:06:11+09:00"
 }

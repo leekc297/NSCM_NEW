@@ -1,0 +1,39 @@
+{
+  "id": "SSP0026",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0026] · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0026/__asis-actions__.md · Doc/asisfacts/screens/SSP0026/ · VALIDATION 취합(검증 작업 대조 원천)",
+  "start": "2026-12-09T18:13:43+09:00",
+  "end": "2026-12-09T18:33:30+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0026",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0026",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "조회 속도 개선 요청,",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vmu",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-09T18-13-43_claude_wb4.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-12-09T18:33:30+09:00",
+  "changed": []
+}

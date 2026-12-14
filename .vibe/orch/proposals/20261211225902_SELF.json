@@ -1,0 +1,171 @@
+{
+  "id": "20261211225902_SELF",
+  "at": "2026-12-11T22:59:02+09:00",
+  "ms": 1796997542157,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|commontaskopensvmu",
+  "title": "사용자 지적 감지기 추가 U82 commonTaskOpensVmu: VM SOURCE BACKUP 실행 때 화면과 상관없는 VMU 창이 뜸",
+  "evidence": "사용자 지적(2026-12-07T10:03:46+09:00) \"VM SOURCE BACKUP 시 VMU 가 기동되고 있습니다. VMO 의 TASK LOG 에 보이면 될 것 같은데 VMU 기동 사유 확인 해서 보완 해주세요.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 commonTaskOpensVmu 없음 → 추가. 판정: 화면 ID 없는 공통 작업(소스 백업, 서버 기동, 소스 다운로드) 실행 시각 앞뒤 10초 안에 VMU 창 열림 기록이 생기면 실패 · 읽을 기록: .vibe/orch/events.jsonl 의 작업 시작 type, command 필드와 VMU 패널 열림 기록, .vibe/history 세션 meta.json 의 화면 ID. user_checks.json U82 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T00:06:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T00:09:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0006"
+    },
+    {
+      "at": "2026-12-14T00:09:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T00:16:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(13.2초), 문장 규칙 위반 0 · 67초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-14T00:16:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: 반영 전 ALL PASS(U82 시험 0건, 원장 U82 pending-detector, DETECTORS 에 commonTaskOpensVmu 없음) → 반영 뒤 ALL PASS(U82 시험 11건 PASS, 원장 U82 active). node --check orch-usercheck.js 오류 없음. doc_style.py orch-usercheck.js: 위반 0 → 위반 0(문장 484 → 488). 실기록 12-04~12-14 판정: 12-07 1건 fail('⬆️ Source Bac · 변경 11개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_improve.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-14T00-09-57_20261211225902SELF_claude_orch.log",
+      "sec": 300,
+      "costUsd": 1.9693962,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_improve.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/spec_scan.py.diff"
+      ]
+    },
+    {
+      "at": "2026-12-14T00:20:39+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8663, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 89.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U82",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797174392891,
+  "autoFp": "1c8107a4b9",
+  "applyStartMs": 1797174595585,
+  "aiEndMs": 1797174896816,
+  "verifyJudge": {
+    "at": "2026-12-14T00:15:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(13.2초), 문장 규칙 위반 0 · 67초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0006",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797174968782,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 'ALL PASS', FAIL 줄 0. U82 시험 11건 PASS(통과 표본, 실패 표본, 종류 미확인 warn, check() 연결 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_usercheck.js: 반영 전 ALL PASS(U82 시험 0건, 원장 U82 pending-detector, DETECTORS 에 commonTaskOpensVmu 없음) → 반영 뒤 ALL PASS(U82 시험 11건 PASS, 원장 U82 active). node --check orch-usercheck.js 오류 없음. doc_style.py orch-usercheck.js: 위반 0 → 위반 0(문장 484 → 488). 실기록 12-04~12-14 판정: 12-07 1건 fail('⬆️ Source Backup' 10:02, VMU 창 키 mxckfvg8dfe593, 6초 앞, SSP0045), 나머지 날짜 0건. 관련 시험 t_orch_ladder, t_orch_usercheck_u21_cause, t_usercheck_u17_u28, t_orch_userrule, t_orch_history_kind 종료 코드 0. 확인 시각 2026-12-14 00:14:31",
+    "note": "events.jsonl 에 VMU 패널 열림 기록이 없어 .vibe/orch/vma/<창 키> 의 앞 8자(창을 만든 시각, vma-restore.js newKey)를 열림 시각으로 씀. 공통 작업 시각은 events.jsonl quick.route 와 .vibe/history/_공통/*_menu_*/meta.json 에서 읽음. 화면 ID 도 VMA 표시도 없는 창은 warn. 사용자가 VMU 를 직접 열고 10초 안에 공통 작업을 눌러도 fail 로 나옴(승인된 판정 기준). targets 의 나머지 시험 파일 22개는 U82 와 관련된 변경이 없어 고치지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261211225902_SELF",
+  "earlyClosed": "2026-12-14T00:16:08+09:00"
+}

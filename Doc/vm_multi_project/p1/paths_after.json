@@ -1,12 +1,12 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-02 14:39:00",
-  "command": "node Doc/vm_multi_project/p1/p1_paths_diff.js --print",
+  "made": "2026-12-13 22:53:19",
+  "command": "node Doc/vm_multi_project/p1/p1_paths_diff.js --no-claude-version",
   "cwd": "C:\\Projects\\NSCM",
   "workspaceFolders": [
     "C:\\Projects\\NSCM"
   ],
-  "key_count": 33,
+  "key_count": 35,
   "values": {
     "root": "C:\\Projects\\NSCM",
     "toolsDir": "C:\\Projects\\NSCM\\tools\\AsisFacts",
@@ -14,11 +14,11 @@
     "outDir": "C:\\Projects\\NSCM\\Doc\\asisfacts",
     "tobeDir": "C:\\Projects\\NSCM\\nscm-fe",
     "tobeOutDir": "C:\\Projects\\NSCM\\Doc\\tobefacts",
-    "rulesDir": "C:\\Projects\\NSCM\\rules",
+    "rulesDir": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
     "gapDir": "C:\\Projects\\NSCM\\Doc\\gap",
     "genDir": "C:\\Projects\\NSCM\\Doc\\gen",
     "vibeDir": "C:\\Projects\\NSCM\\.vibe",
-    "extDir": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+    "extDir": "C:\\Projects\\NSCM\\tools\\VibeManager",
     "promptsDir": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
     "dbconnDir": "C:\\Projects\\NSCM\\tools\\DbConn",
     "reconDir": "C:\\Projects\\NSCM\\tools\\Recon",
@@ -31,16 +31,17 @@
     "python": "python",
     "powershell": "powershell",
     "node": "node",
-    "claude": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
-    "claudeModel": "",
+    "claude": "claude",
+    "claudeModelSet": "",
+    "planModel": "",
     "modelList": [
+      {
+        "id": "claude-fable-5-2",
+        "label": "Fable 5.2"
+      },
       {
         "id": "claude-opus-5-5",
         "label": "Opus 5.5"
-      },
-      {
-        "id": "claude-fable-5-1",
-        "label": "Fable 5.1"
       },
       {
         "id": "claude-sonnet-5-5",
@@ -63,6 +64,7 @@
         "label": "haiku (최신 Haiku 별칭)"
       }
     ],
+    "claudeModel": "claude-opus-5-5",
     "permissionMode": "bypassPermissions",
     "language": "ko",
     "claudeDelay": 6000,
@@ -144,14 +146,60 @@
       "required": [],
       "recommended": []
     },
-    "source": "walkup",
+    "screens": {},
+    "source": "env:VIBE_PROJECT",
     "file": "C:\\Projects\\NSCM\\vibe\\project.json",
-    "warnings": []
+    "warnings": [],
+    "specDir": "C:\\Projects\\NSCM\\Doc\\spec",
+    "expectDir": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+    "stages": {
+      "1": {
+        "applies": true,
+        "reason": ""
+      },
+      "2": {
+        "applies": true,
+        "reason": ""
+      },
+      "3": {
+        "applies": true,
+        "reason": ""
+      },
+      "4": {
+        "applies": true,
+        "reason": ""
+      },
+      "5": {
+        "applies": true,
+        "reason": ""
+      },
+      "6": {
+        "applies": true,
+        "reason": ""
+      },
+      "7": {
+        "applies": true,
+        "reason": ""
+      },
+      "8": {
+        "applies": true,
+        "reason": ""
+      },
+      "9": {
+        "applies": true,
+        "reason": ""
+      },
+      "10": {
+        "applies": true,
+        "reason": ""
+      }
+    },
+    "tobeStack": "C:\\Projects\\NSCM\\vibe\\tobe_stack.json",
+    "tobeRules": "C:\\Projects\\NSCM\\tools\\Harness\\rules\\tobe_rule_registry.csv"
   },
   "sources": {
-    "extDir": "installed extension",
-    "root": "walkup",
-    "projectRoot": "package.json default",
+    "extDir": "repo tools/VibeManager",
+    "root": "env:VIBE_PROJECT",
     "harnessDir": "package.json default",
     "toolsDir": "package.json default",
     "outDir": "package.json default",
@@ -168,6 +216,7 @@
     "nodeCommand": "package.json default",
     "claudeCommand": "package.json default",
     "claudeModel": "package.json default",
+    "planModel": "package.json default",
     "modelList": "package.json default",
     "defaultPermissionMode": "package.json default",
     "language": "user:C:\\Users\\LG\\AppData\\Roaming\\Code\\User\\settings.json",

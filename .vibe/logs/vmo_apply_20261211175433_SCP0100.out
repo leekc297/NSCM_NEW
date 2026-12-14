@@ -1,0 +1,17 @@
+[asis_live_auto] 메뉴 목록 SP 응답 6.3초 · 273행(계정 jaeuk.shin · 그룹 ADMIN)
+[asis_live_auto] SCP0100: IIS Express 8086 이미 기동 중(건드리지 않음)
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\AsisLive\asis_live_run.py SCP0100
+[세부 1/4] 환경 점검 (로컬 서버 8086 · 접속 주소 · 호스트)
+[세부 2/4] 런처 기동·로그인 (저장된 값으로 OK)
+[AS-IS 메뉴 데우기] UP_FX_GetGSCMAuthenticationMenuList 0.56초 · 255행
+[AS-IS 실측 화면] 창 없이 실행 + 캡처(harness.json asisLiveView=capture)
+[세부 3/4] 화면 열기·조회·덤프·캡처 SCP0100
+[AS-IS 캡처] 4장 → Doc\asislive\SCP0100\run_20261211_182233\captures
+@@LINK 📷 AS-IS 캡처|Doc/asislive/SCP0100/run_20261211_182233/captures
+[AS-IS 실측 화면] 방식 capture · 투명 처리한 창 4 · 캡처 4장 Doc\asislive\SCP0100\run_20261211_182233\captures
+[세부 4/4] 서버 호출 기록 수집·산출물 정리·게이트 판정
+게이트: 열림=False · 그리드 헤더 컬럼=0 · 데이터 행=0 · 캡처=0 · 화면 호출=0(인자 있음 0) · 대화상자=0
+@@LINK 📂 AS-IS 실측 폴더|Doc/asislive/SCP0100/run_20261211_182233
+@@LINK 📄 AS-IS 실측 요약|Doc/asislive/SCP0100/run_20261211_182233/summary.md
+[FAIL] SCP0100 AS-IS 실측 FAIL — 화면 열기 실패: TimeoutException: UI thread busy (modal dialog?) (exit 2)
+[asis_live_auto] SCP0100: asis_live_run 종료코드 2 — 화면 열기·조회 실패

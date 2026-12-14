@@ -38,6 +38,17 @@ function propView(d) {
     LATER];
   return { text: `VMO BATCH JOB 이 사람 승인을 기다림: ${cut(d.title, 160)}`, detail, buttons };
 }
+/** 문구(MSG) 생성 확인 팝업 내용. r = msg-guard 원장 행 */
+function msgView(r) {
+  const ids = (r.ids || []).filter(x => !/^&V_/.test(x));
+  const detail = [['요청한 곳', cut(`${r.by || ''}${r.label ? ` · ${r.label}` : ''} · ${r.at}`, 200)], ['대상', cut(r.file || `명령 안 SQL: ${r.cmd}`, 260)], ['문구 생성 문장', `${r.n}건`]];
+  if (ids.length) detail.push(['문구 ID', cut(ids.join(', '), 300)]);
+  const buttons = [
+    { label: '승인', desc: r.rerun ? '막혔던 명령을 VM 이 1번 실행해 사내 DB 에 문구를 만듦. 결과 기록 .vibe/orch/msg_runs' : '승인만 기록함(비밀번호가 든 명령이라 VM 이 다시 실행하지 않음). 24시간 안 같은 내용 실행이 통과' },
+    { label: '거부', desc: '문구를 만들지 않음. 같은 내용을 다시 넣으려 하면 계속 막힘' },
+    LATER];
+  return { text: `문구(MSG) 생성 확인 ${r.id}: ${cut(r.file || '명령 안 SQL', 120)}, 문장 ${r.n}건`, detail, buttons };
+}
 /** 범위 확정 사람 결정 질문 팝업 내용. 선택지(options)가 없던 질문은 권장안 1개 + 나중에 */
 function qView(d) {
   const detail = [['질문', cut(d.question || d.title, 400)]];
@@ -57,7 +68,10 @@ function optsOf(h) {
 
 /** 지금 사람 판단을 기다리는 일. deps = { imp, eligible(p) } (시험용 주입) */
 function pending(deps) {
-  const out = []; const st = readSt(); if (!st) return out;
+  const out = [];
+  // 2026-12-09 사용자 지시 'BATCH JOB, VM 에서 MSG 를 생성하는 케이스가 있으면 생성하지 않도록. 생성 시 사용자 확인 후 데이터 생성': 막힌 문구 생성 요청(msg-guard.js 원장). BATCH JOB 유무와 상관없이 물음, 자동 결정 없음
+  try { for (const r of require('./msg-guard').pending(path.join(P().vibeDir, 'orch'))) out.push({ key: `msg:${r.id}`, kind: 'msg', id: r.id, r }); } catch { /* 원장 없음 */ }
+  const st = readSt(); if (!st) return out;
   if (st.phase === 'run' && Array.isArray(st.order) && deps && deps.imp) {
     for (const id of st.order) {
       const p = deps.imp.get(id); if (!p || p.status !== 'pending' || p.approvedWait || p.userHold) continue;
@@ -82,6 +96,14 @@ function tick(deps) {
     if (d.kind === 'q' && d.rec && autoMin === 0) { if (decideQ(d.i, `권장안(${d.rec})`, 'VMO 자동(권장안, 사용자 지시 2026-12-04 전체 자동)')) done.push(d.key); shown.delete(d.key); continue; }
     if (d.kind === 'q' && d.firstMs && autoMin > 0 && now - d.firstMs >= autoMin * 60000) { if (decideQ(d.i, `권장안${d.rec ? `(${d.rec})` : ''}`, `VMO 자동(${autoMin}분 응답 없음, 권장안)`)) done.push(d.key); shown.delete(d.key); continue; }
     const t = shown.get(d.key) || 0; if (now - t < REASK_MS) continue; shown.set(d.key, now);
+    if (d.kind === 'msg') {
+      const v = msgView(d.r); const g = require('./msg-guard'); const od = path.join(P().vibeDir, 'orch');
+      Promise.resolve(ask(v.text, v.buttons, { key: d.key, detail: v.detail })).then(async a => {
+        if (a === '승인') { g.approve(od, d.id, '사용자(선택 창)'); emit('decide.msg', { id: d.id, choice: '승인' }); if (d.r.rerun) { try { await g.runApproved(od, d.id, '사용자(선택 창)'); } catch { /* 원장에 기록 */ } } }
+        else if (a === '거부') { g.deny(od, d.id, '사용자(선택 창)', '선택 창에서 거부'); emit('decide.msg', { id: d.id, choice: '거부' }); }
+      }, () => { });
+      continue;
+    }
     if (d.kind === 'q') {
       markAsk(d.i); const v = qView(d);
       Promise.resolve(ask(`${v.text}${autoMin > 0 ? ` (${autoMin}분 안에 고르지 않으면 권장안으로 진행)` : ''}`, v.buttons, { key: d.key, detail: v.detail, auto: autoMin > 0 ? `${autoMin}분 응답 없으면 권장안` : '' })).then(a => {
@@ -106,4 +128,4 @@ function init(opts) {
   timer = setInterval(() => { try { tick(opts.deps ? opts.deps() : null); } catch { /* 다음 주기 */ } }, every); if (timer.unref) timer.unref();
 }
 function dispose() { if (timer) clearInterval(timer); timer = null; shown.clear(); }
-module.exports = { init, dispose, tick, pending, decideQ, recOf, REASK_MS, propView, qView, optsOf, LATER };
+module.exports = { init, dispose, tick, pending, decideQ, recOf, REASK_MS, propView, qView, msgView, optsOf, LATER };

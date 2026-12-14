@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:24:18+09:00",
   "ms": 1796343858156,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/webview kit.js|vma와vmuconsole만초록을뺌workbenchjsn나머지웹뷰글",
   "title": "사용자 지시 R405 같은 문제: tools/VibeManager/webview-kit.js:110 VMA 와 VMU Console 만 초록을 뺌(workbench.js:2700). 나머지 웹뷰 글자색은 초록 계열을 그대로 씀: orchestra.js:32, j",
   "evidence": "규칙 R405 \"VM 웹뷰 글자색은 VS Code 테마 전경색을 쓰고 초록 계열 고정색을 쓰지 않으며 CONSOLE 글자 크기는 Claude Code 와 같게 씀\" (원래 지시 2026-12-03 20:25 \"VMA 의 FONT COLOR 가 맘에 들지 않네요. 초록색 계열은 보기 좋지 않네요. FONT SIZE 도 클로드코드처럼 좀 더 줄이고 FONT COLOR 도 초록색 사용하지 마세요.\") · tools/VibeManager/webview-kit.js:110 function glassCss(reduce) { return reduce === false ? GLASS_VARS : `${GLASS_VARS}\\n${GLASS_REDUCE}`; }",
@@ -20,7 +20,78 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:52:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:55:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0352"
+    },
+    {
+      "at": "2026-12-10T03:55:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 03:58:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T03:59:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(13.8초), 문장 규칙 위반 0 · 64.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 03:59:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210035929_SELF"
+    },
+    {
+      "at": "2026-12-10T03:59:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 03:56:02 반영 전: node --check 통과, t_webview_kit ALL PASS, t_job_runner ALL PASS, t_webview_syntax ALL PASS, doc_style 'webview-kit.js | 문장 0 | 위반 0 |'. 2026-12-10 03:56:54 반영 뒤: node --check 통과, t_webview_kit ALL PASS(새 시험 'PASS glassCss: --ok = VMA 파랑 회색, 초록 고정값 없음'), t_job_runner ALL PASS · 변경 20개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_wb_vmu_twin.js, Doc/_doc_style/t_orch_ledger.js.style.csv, tools/VibeManager/test/t_flow_panel_novscode.js",
+      "log": ".vibe\\logs\\2026-12-10T03-55-31_20261204092418SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 0.639633,
+      "files": [
+        "tools/Analysis/verify_query/ora_guide.csv",
+        "tools/DbConn/dbconn.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orch-mem.js",
+        "tools/VibeManager/prompt-relate.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_orch_busy.js",
+        "tools/VibeManager/test/t_orch_ledger.js",
+        "tools/VibeManager/test/t_proc_registry.js",
+        "tools/VibeManager/test/t_prompt_relate.js",
+        "tools/VibeManager/test/t_vma_restore.js",
+        "tools/VibeManager/test/t_wb_vmu_twin.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vma-restore.js",
+        "tools/VibeManager/webview-kit.js",
+        "Doc/_doc_style/t_orch_ledger.js.style.csv",
+        "tools/VibeManager/test/t_flow_panel_novscode.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:31:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
   "plain": {
     "what": "VM 웹뷰 글자색은 VS Code 테마 전경색을 쓰고 초록 계열 고정색을 쓰지 않으며 CONSOLE 글자 크기는 Claude Code 와 같게 씀 규칙을 tools/VibeManager/webview-kit.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -34,12 +105,69 @@
     "tools/VibeManager/test/t_job_runner.js",
     "tools/VibeManager/test/t_webview_kit.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:24:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796842346800,
+  "autoFp": "f7fbaabbd8",
+  "applyStartMs": 1796842530572,
+  "aiEndMs": 1796842699508,
+  "verifyJudge": {
+    "at": "2026-12-10T03:58:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801527862866,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(13.8초), 문장 규칙 위반 0 · 64.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0352",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "webview-kit.js"
+  ],
+  "appliedMs": 1796842769531,
+  "synced": [
+    "webview-kit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/webview-kit.js 통과(반영 전, 반영 뒤). node tools/VibeManager/test/t_webview_kit.js 반영 전 ALL PASS → 반영 뒤 ALL PASS, 새 줄 'PASS glassCss: --ok = VMA 파랑 회색, 초록 고정값 없음'. node tools/VibeManager/test/t_job_runner.js ALL PASS → ALL PASS. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager ALL PASS → ALL PASS. run_all.js 전체는 묶음 지시(다른 안 편집 섞임)에 따라 실행하지 않음, 묶음 끝 VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/webview-kit.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "2026-12-10 03:56:02 반영 전: node --check 통과, t_webview_kit ALL PASS, t_job_runner ALL PASS, t_webview_syntax ALL PASS, doc_style 'webview-kit.js | 문장 0 | 위반 0 |'. 2026-12-10 03:56:54 반영 뒤: node --check 통과, t_webview_kit ALL PASS(새 시험 'PASS glassCss: --ok = VMA 파랑 회색, 초록 고정값 없음'), t_job_runner ALL PASS, t_webview_syntax ALL PASS, doc_style 'webview-kit.js | 문장 0 | 위반 0 |' (0 → 0)",
+    "note": "GLASS_VARS :root 에 --ok:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 55%,#8b93a7) 추가(workbench.js:3035 body.vma 값과 같음). 본문 글자색 var(--vscode-foreground) 계열 변경 없음. t_job_runner.js 는 이 안과 관계된 줄이 없어 고치지 않음. before_after 의 '각 파일의 --ok 정의와 #3fb950, #56d364 고정값 삭제'는 orchestra.js 등 targets 밖 파일이라 고치지 않고 followups 로 넘김.",
+    "followups": [
+      {
+        "title": "웹뷰 파일별 --ok 정의와 초록 고정값(#3fb950, #56d364)을 지우고 glassCss 의 --ok 를 씀",
+        "evidence": "개선안 제목의 orchestra.js:32 등, webview-kit.js GLASS_VARS 에 --ok 추가됨(이번 반영)",
+        "targets": [
+          "tools/VibeManager/orchestra.js",
+          "glassCss 를 쓰는 다른 웹뷰 파일(대상 목록 미측정)"
+        ],
+        "before_after": "각 파일 :root 의 --ok 정의와 #3fb950, #56d364 고정값 삭제 → glassCss() 가 준 --ok 사용. glassCss 를 앞에 넣지 않는 파일은 먼저 넣음",
+        "verify": "grep -rnE '#3fb950|#56d364' tools/VibeManager --include=*.js 건수: 반영 전 미측정, 기대값 0(시험 파일 제외). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager ALL PASS",
+        "rollback": "각 파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204092418_SELF",
+  "earlyClosed": "2026-12-10T03:59:29+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-01T10:47:26+09:00",
   "ms": 1796089646225,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "belog nested bak copies delete n",
   "title": "BE 로그 사본의 사본 6개 삭제(nscm-be/logs *.bak_20261123_self*.bak_20261127_self*, 106,084,617,866바이트)",
   "evidence": "diag_in.json S10 belog 항목. 2026-12-01 nscm-be/logs 목록에서 .bak_ 가 2번 붙은 파일 7개. 이 중 마지막 수정이 7일 지난 것 6개: nscm.20261114.log 계열 4개(각 25,588,795,959바이트, 수정 11-14 23:59:46), nscm.20261115.log 계열 2개(각 1,864,717,015바이트, 수정 11-15 07:08:16). 20261126223020_SELF_2 이력은 11-27 10:24 와 12:43 반영이 만든 사본이라고 적음(levelWhy, history). 그 안의 targets 5개에는 이 6개가 없음. nscm.20261115.log.bak_20261123_self1121.bak_20261127_self1029 는 수정 11-27 10:38 이라 7일 기준 전이므로 뺌. 원본 사본과 바이트 크기는 같고 내용 비교는 미실행. orch-selfcheck.js:822 DEL_OK 에 .log.bak_ 가 없고, modeBlocked(orch-selfcheck.js 준비 확인)가 DB MODE 에서 nscm-be/ 대상을 막음",
@@ -43,6 +43,11 @@
       "at": "2026-12-04T11:01:07+09:00",
       "by": "VMO",
       "what": "보류 해제: 2026-12-04 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 그 밖은 전부 자동'. 새 기준 자동 반영 대상(.claude 아래 = 권한 확인 없는 반영 세션, BE 로그 사본 = VMO 직접 삭제)"
+    },
+    {
+      "at": "2026-12-10T03:34:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료, 생성물 삭제 0개(되돌릴 수 없음). 기록 .vibe/orch/selfcheck/delete_log.jsonl"
     }
   ],
   "deletes": [
@@ -62,20 +67,17 @@
   "check": "S10",
   "selfKey": "S10|belog|nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-03 18:26:24",
-    "by": "사용자 지시 2026-12-03 재취합",
-    "from": "묶음 밖"
-  },
-  "autoWaitMs": 1801473984264,
   "autoTried": false,
   "waitNote": "자동 반영 순서 대기(2026-12-04 사용자 지시 전체 자동)",
   "approvedWait": {
     "by": "사용자",
     "ms": 1796336718450,
     "why": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029, nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1245, nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1029 외 3개)",
-    "nextMs": 1796781104287,
+    "nextMs": 1796841423309,
     "tries": 1
-  }
+  },
+  "auto": true,
+  "autoMs": 1796841275535,
+  "appliedMs": 1796841275535,
+  "needsApproval": ""
 }

@@ -80,7 +80,69 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T11:43:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T11:45:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1143"
+    },
+    {
+      "at": "2026-12-13T11:45:01+09:00",
+      "by": "VMO",
+      "what": "대상 시험 t_orch_agent.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 8건), 원인 미확인"
+    },
+    {
+      "at": "2026-12-13T11:45:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T12:15:21+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213121503_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T12:21:02+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 29.7초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T12:21:04+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 63개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T12:21:04+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213121756_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 63개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T11-45-17_20261204140253SELF_claude_orch.log",
+      "sec": 375,
+      "costUsd": 0.9855414,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_resume_wave.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-13 12:21:43",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 38분 48초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202174938_SELF",
@@ -148,5 +210,28 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "시간 초과 보류(반영 시도 38분 48초, 따로 보완)",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797129775391,
+  "autoFp": "18114c43dd",
+  "applyStartMs": 1797129913934,
+  "aiEndMs": 1797130292329,
+  "verifyJudge": {
+    "at": "2026-12-13T11:51:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-13 12:21:43",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 2328
+  },
+  "autoWaitMs": 1802316103747
 }

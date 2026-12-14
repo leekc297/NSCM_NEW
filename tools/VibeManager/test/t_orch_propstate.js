@@ -15,6 +15,8 @@ chk('repair.retry = open, 실패 뒤 재진단 있음', st('R3') === 'open' && p
   chk('병렬 실패 줄 = lastFailMs 에 잡힘, 그 앞 재진단은 실패 뒤 재진단 아님', ps.lastFailMs(W1) === Date.parse(T2) && !ps.repairAfterFail(W1), ps.lastFailMs(W1)); }
 chk('되풀이 참조 C1 → C2 → C1 = 멈춤, open', st('C1') === 'open' && ps.lastOf(all.C1, by) === all.C1);
 chk('가리키는 안 없음 = null(keepLast 면 그 앞의 안), open', ps.lastOf(all.G, by) === null && ps.lastOf(all.G, by, true) === all.G && st('G') === 'open');
+{ const pk = { group: '보완' }; const s = o => ps.stateOf(Object.assign({ id: 'PK', park: pk }, o), by); // 개선안 20261209073902_INC
+  chk('보류(park) 대기 안 = park, 사람 판단 대기가 같이 있으면 hold, 반영 완료 안 = done, 대기 아닌 안 = open', s({ status: 'pending' }) === 'park' && s({ status: 'pending', userHold: true }) === 'hold' && s({ status: 'applied' }) === 'done' && s({ status: 'rejected' }) === 'open' && ps.isParked({ status: 'pending', userHold: true, park: pk }) && !ps.isParked({ status: 'pending' })); }
 chk('없는 안 = open, null', ps.stateOf(null, by) === 'open' && ps.lastOf(undefined, by) === null);
 { const left = ['orch-usercheck.js', 'orch-ladder.js', 'orch-worklist.js'].filter(f => /status === 'superseded' && \w+\.supersededBy/.test(fs.readFileSync(path.join(dir, f), 'utf8'))); chk('3파일에 따로 둔 대체 안 따라가기 식 0곳', left.length === 0, left.join(',')); }
 { // 개선안 20261130104056_SELF: 열린 일 장부(orch-worklist build)의 사람 판단 대기 = stateOf. needsUser 만 있는 안은 stateOf 는 open, 장부는 대기(재추출 실패 사람 확인)

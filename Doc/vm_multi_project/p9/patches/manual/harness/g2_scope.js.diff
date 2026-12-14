@@ -1,0 +1,12 @@
+diff --git a/tools/Harness/generative/g2_scope.js b/tools/Harness/generative/g2_scope.js
+--- a/tools/Harness/generative/g2_scope.js
++++ b/tools/Harness/generative/g2_scope.js
+@@ -12,7 +12,7 @@
+ const path = require('path');
+ const G1 = require('./g1_interview.js');
+ 
+-const PACKS_DEFAULT = path.join(__dirname, '..', '..', 'packs', 'domain');
++const PACKS_DEFAULT = path.join(__dirname, '..', '..', '..', 'packs', 'domain');
+ const GRADES = ['S', 'M', 'L', 'E'];
+ const COLS = ['모듈', '화면ID', '이름', '패턴', '필수', '등급 출처'];
+ const norm = s => String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase();

@@ -2,7 +2,7 @@
  "proposal": "20261209033114_SELF",
  "generator": "Doc/vm_multi_project/p12/scale_compare.py",
  "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
- "at": "2026-12-09 08:54:16",
+ "at": "2026-12-13 17:28:28",
  "source": {
   "S": {
    "answersFrom": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s\\vibe\\project.json",
@@ -18,11 +18,11 @@
     "perf": "S",
     "test": "S"
    },
-   "screens": 5,
+   "screens": 6,
    "patterns": [
     "query_grid"
    ],
-   "db_tables": 5,
+   "db_tables": 6,
    "auth_tables": 3,
    "g3_gate": true,
    "g3_orphans": [],
@@ -42,7 +42,7 @@
     "perf": "L",
     "test": "L"
    },
-   "screens": 24,
+   "screens": 25,
    "patterns": [
     "dashboard",
     "field_input",
@@ -68,7 +68,7 @@
   "checks": 38,
   "check_mismatch": 0,
   "proposal_diff": 20,
-  "disk_diffs": 0,
+  "disk_diffs": 2,
   "empty_fields": 0
  },
  "items": [
@@ -253,7 +253,7 @@
      "L_expect": true,
      "S_actual": true,
      "L_actual": true,
-     "S_evidence": "업무 표 5개 중 등록·수정 칸 없는 표 0개",
+     "S_evidence": "업무 표 6개 중 등록·수정 칸 없는 표 0개",
      "L_evidence": "업무 표 16개 중 등록·수정 칸 없는 표 0개",
      "match": true,
      "why": "S '등록·수정 칸', L 은 '+' 로 포함"
@@ -403,8 +403,8 @@
      "L_expect": true,
      "S_actual": true,
      "L_actual": true,
-     "S_evidence": "엑셀 업로드 동작 열린 화면 5개 (MD_ITEM,MD_PROCESS,WO_LIST,PRD_LIST,INV_STOCK)",
-     "L_evidence": "엑셀 업로드 동작 열린 화면 10개 (MD_ITEM,MD_PROCESS,MD_WORKCENTER,WO_LIST,WO_PLAN,PRD_LIST,QC_ITEM,QC_LIST,INV_STOCK,EQP_MASTER)",
+     "S_evidence": "엑셀 업로드 동작 열린 화면 6개 (MD_ITEM,MD_PROCESS,WO_LIST,PRD_LIST,INV_STOCK,INV_TRANS_LIST)",
+     "L_evidence": "엑셀 업로드 동작 열린 화면 11개 (MD_ITEM,MD_PROCESS,MD_WORKCENTER,WO_LIST,WO_PLAN,PRD_LIST,QC_ITEM,QC_LIST,INV_STOCK,INV_TRANS_LIST,EQP_MASTER)",
      "match": true,
      "why": "S '엑셀 업로드', L 은 '+' 로 포함"
     },
@@ -465,8 +465,8 @@
      "L_expect": true,
      "S_actual": true,
      "L_actual": true,
-     "S_evidence": "단일 그리드 화면 5개",
-     "L_evidence": "단일 그리드 화면 9개",
+     "S_evidence": "단일 그리드 화면 6개",
+     "L_evidence": "단일 그리드 화면 10개",
      "match": true,
      "why": "S '단일 그리드, 기본 CRUD'. scale_profiles screen.gen.L patterns 에 '단일 그리드 CRUD' 포함"
     },
@@ -551,7 +551,7 @@
      "L_expect": true,
      "S_actual": true,
      "L_actual": true,
-     "S_evidence": "FK 있는 업무 표 3개 중 FK 칸 인덱스 3개",
+     "S_evidence": "FK 있는 업무 표 4개 중 FK 칸 인덱스 4개",
      "L_evidence": "FK 있는 업무 표 14개 중 FK 칸 인덱스 14개",
      "match": true,
      "why": "S '기본 인덱스'. scale_profiles perfOps.gen.S 'PK + 외래키 칸 인덱스'"
@@ -625,8 +625,8 @@
      "L_expect": true,
      "S_actual": true,
      "L_actual": true,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
      "match": true,
      "why": "S 'CRUD', L 은 '+' 로 포함"
     },
@@ -637,8 +637,8 @@
      "L_expect": true,
      "S_actual": false,
      "L_actual": true,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
      "match": true,
      "why": "M '+ 권한' 부터. scale_profiles test.gen.L kinds 권한 포함"
     },
@@ -649,8 +649,8 @@
      "L_expect": true,
      "S_actual": false,
      "L_actual": true,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
      "match": true,
      "why": "L '+ 대량 데이터, 동시성'"
     },
@@ -661,8 +661,8 @@
      "L_expect": false,
      "S_actual": false,
      "L_actual": false,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, blocked): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, blocked): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
      "match": true,
      "why": "E '+ 부하, 장애 복구' 만 해당"
     }
@@ -674,22 +674,22 @@
   {
    "kind": "권장안",
    "S": "SAMWON+react-hook-form+sheetjs",
-   "L": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
-  },
-  {
-   "kind": "안 L 에만",
-   "S": "",
-   "L": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
-  },
-  {
-   "kind": "안 L 에만",
-   "S": "",
-   "L": "NSCM+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
+   "L": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch"
   },
   {
    "kind": "안 L 에만",
    "S": "",
    "L": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch"
+  },
+  {
+   "kind": "안 L 에만",
+   "S": "",
+   "L": "SAMWON+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch"
+  },
+  {
+   "kind": "안 L 에만",
+   "S": "",
+   "L": "NSCM+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+react-pivottable+javers+spring-batch"
   },
   {
    "kind": "안 S 에만",
@@ -703,7 +703,7 @@
   },
   {
    "kind": "안 S 에만",
-   "S": "NSCM+tanstack-table-v8+react-hook-form+sheetjs",
+   "S": "NSCM+react-hook-form",
    "L": ""
   },
   {
@@ -794,7 +794,7 @@
     "G5": "done",
     "G6": "done",
     "G7": "done",
-    "G8": "failed"
+    "G8": "done"
    }
   },
   "L": {
@@ -807,7 +807,22 @@
     "tobe_proposal.json",
     "test.json"
    ],
-   "diffs": [],
+   "diffs": [
+    {
+     "file": "vibe/gen/scope.csv",
+     "gen_only": [
+      "INV_TRANS_LIST"
+     ],
+     "disk_only": []
+    },
+    {
+     "file": "vibe/gen/tobe_proposal.json",
+     "recommended": {
+      "gen": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch",
+      "disk": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
+     }
+    }
+   ],
    "steps": {
     "G1": "done",
     "G2": "done",
@@ -818,7 +833,7 @@
     "G5": "done",
     "G6": "done",
     "G7": "done",
-    "G8": "failed"
+    "G8": "done"
    }
   }
  },

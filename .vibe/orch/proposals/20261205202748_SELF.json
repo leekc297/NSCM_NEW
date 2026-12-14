@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:27:48+09:00",
   "ms": 1796470068593,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "userrule|rn|tools/vibemanager/webview kit.js|ctrl휠글자확대축소가vmuvmaconsolechatworkbenchjs",
   "title": "사용자 지시 R408 같은 문제: tools/VibeManager/webview-kit.js:90 Ctrl+휠 글자 확대·축소가 VMU, VMA Console(#chat, workbench.js:3450)에만 있음. 아래 곳에는 wheel 처리기가 없음. wo",
   "evidence": "규칙 R408 \"VM 웹뷰에서 글을 보이는 영역(CONSOLE, 로그, 결과 표)은 Ctrl+휠로 글자 확대, 축소함\" (원래 지시 2026-12-03 20:58 \"VMU, VMA 의 console 창에서 Ctrl+스크롤 시 확대/축소 되도록 해주세요.\") · tools/VibeManager/webview-kit.js:90 const PARTS = {",
@@ -20,7 +20,251 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:48:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:51:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0448"
+    },
+    {
+      "at": "2026-12-10T04:51:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 04:55:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T04:58:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(39.5초), 문장 규칙 위반 0 · 176.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 04:58:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210045803_SELF"
+    },
+    {
+      "at": "2026-12-10T04:58:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS → ALL PASS(kitZoom 7건 추가: '남긴 배율로 시작(logs 1.3), 없으면 1', 'Ctrl+휠 위 = 10% 확대 ... {\"other\":1,\"kitZoom\":{\"logs\":1.4}}', '배율 표시 140%', ' · 변경 19개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T04-51-09_20261205202748SELF_claude_orch.log",
+      "sec": 230,
+      "costUsd": 0.9758264000000001,
+      "files": [
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vq-route.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:09:59+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:59+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:13:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:15:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513"
+    },
+    {
+      "at": "2026-12-10T05:15:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:15:36+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:59.875Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10 05:16:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T05:20:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(12.4초), 문장 규칙 위반 0 · 209.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:20:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS → ALL PASS(kitZoom 7건 추가: '남긴 배율로 시작(logs 1.3), 없으면 1', 'Ctrl+휠 위 = 10% 확대 ... {\"other\":1,\"kitZoom\":{\"logs\":1.4}}', '배율 표시 140%', ' · 변경 18개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-09_20261205202748SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vq-route.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:27+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:32:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:34:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532"
+    },
+    {
+      "at": "2026-12-10T05:34:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:34:53+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:26.865Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10 05:35:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T05:36:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(22.3초), 문장 규칙 위반 0 · 58.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:36:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS → ALL PASS(kitZoom 7건 추가: '남긴 배율로 시작(logs 1.3), 없으면 1', 'Ctrl+휠 위 = 10% 확대 ... {\"other\":1,\"kitZoom\":{\"logs\":1.4}}', '배율 표시 140%', ' · 변경 17개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-09_20261205202748SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vq-route.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:37+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:37+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:48:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:50:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0548"
+    },
+    {
+      "at": "2026-12-10T05:50:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:50:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:37.017Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10 05:50:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T05:52:23+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · 구문 검사 110개 파일 실패 2, 시험 276/278개 파일 통과(PASS 7389, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 대상 파일 3개 복원(webview-kit.js AI 편집 1건만 되돌림(반영 전과 같음) / t_webview_kit.js AI 편집 1건만 되돌림(반영 전과 같음))",
+      "log": ".vibe\\logs\\2026-12-10T04-51-09_20261205202748SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:55:00+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261210055458_SELF 로 다시 올림(자동 반영). 원인 반영 안이 webview-kit.js 에 넣은 kitZoom 이 웹뷰 페이지 변수 vscode 를 직접 불렀음(webview-kit.js:95 에 3곳, workbench.js:3573 의 getState/setState 코드를 그대로 옮김). vscode 는 페이지마다 선언하는 이름이고(workbench.js:3164, orchestra.js:593, history.js:268), 공용 파일에서는 정의 안 된 이름이 됨. 정의 안 된 이름 검사(selfcheck-s1.js:18~25, 허용 목록에 vscode 없음)가 2026-12-10 05:45:37, 05:52:23 게이트에서 두 번 막음. 반영 쪽 자체 시험 t_webview_kit.js 는 통과했으므로 환경 문제가 아니고 안의 설계 문제임"
+    }
+  ],
   "plain": {
     "what": "VM 웹뷰에서 글을 보이는 영역(CONSOLE, 로그, 결과 표)은 Ctrl+휠로 글자 확대, 축소함 규칙을 tools/VibeManager/webview-kit.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -34,12 +278,83 @@
     "tools/VibeManager/test/t_job_runner.js",
     "tools/VibeManager/test/t_webview_kit.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 20:28:03",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796849319046,
+  "autoFp": "980a2222d8",
+  "applyStartMs": 1796849434533,
+  "aiEndMs": 1796849437301,
+  "verifyJudge": {
+    "at": "2026-12-10T05:50:41+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801654083593,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 110개 파일 실패 2, 시험 276/278개 파일 통과(PASS 7389, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0",
+    "newBad": [
+      "S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)"
+    ]
+  },
+  "selfTag": "20261210_self0532",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "webview-kit.js"
+  ],
+  "synced": [
+    "webview-kit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/webview-kit.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS → ALL PASS(kitZoom 7건 추가: '남긴 배율로 시작(logs 1.3), 없으면 1', 'Ctrl+휠 위 = 10% 확대 ... {\"other\":1,\"kitZoom\":{\"logs\":1.4}}', '배율 표시 140%', '최대 2배, 최소 0.6배 2,0.6', \"script(['zoom']): kitZoom 만\" 등 PASS). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: ALL PASS → ALL PASS. node tools/VibeManager/test/t_job_runner.js tools/VibeManager: ALL PASS → ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/webview-kit.js --quiet: '문장 0 | 위반 0' → '문장 0 | 위반 0'. run_all.js 전체는 묶음 지시로 미실행(VMO 게이트가 묶음 끝에 1회)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 은 VMO 게이트 판정 항목. 그중 node --check, t_webview_syntax.js 는 실행함(둘 다 통과). run_all.js 전체는 묶음 지시로 실행하지 않음"
+      }
+    ],
+    "note": "workbench.js, orchestra.js, history.js 는 targets 밖이라 호출 연결(종전 CZ, czSet, czWatch 교체 포함)은 followups 로 남김. t_job_runner.js 는 고칠 내용이 없어 손대지 않음(반영 뒤 ALL PASS). 현재 화면 동작은 바뀌지 않음. orchestra.js 는 script() 전체를 끼워 넣으므로 kitZoom 정의만 들어가고 호출은 없음",
+    "followups": [
+      {
+        "title": "VMU, VMA Console, VMW 로그 칸, 파일 탭, VMO 로그, 이력 창에서 webview-kit kitZoom 호출(R408)",
+        "evidence": "workbench.js:3571~3577 CZ, czSet, czWatch 는 #chat 에만 있음 · workbench.js:3636 script(['md','sel','cl']) 에 zoom 없음 · orchestra.js:1167 script() · history.js:268 script(['drag']) 에 zoom 없음",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/history.js",
+          "tools/VibeManager/test/t_webview_kit.js"
+        ],
+        "before_after": "workbench.js 의 script 목록에 'zoom' 을 넣고 CZ, czSet, czWatch 를 kitZoom('#chat','chat') 로 바꿈. 종전 chatZoom 상태값 이관과 chatStick, chatScroll 스크롤 고정 유지 필요. 로그 칸, 파일 탭 선택자에 kitZoom 추가. orchestra.js 는 kitZoom('.log','orchLog'), history.js 는 script(['drag','zoom']) 뒤 kitZoom('#r','hist')",
+        "verify": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager · node tools/VibeManager/test/t_webview_kit.js tools/VibeManager. 지금 값: 3개 파일의 kitZoom 호출 0건. 기대값: 3개 파일 모두 호출 1건 이상, workbench.js 의 czWatch 정의 0건",
+        "rollback": "3개 파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205202748_SELF",
+  "earlyClosed": "2026-12-10T05:36:51+09:00",
+  "noWave": true,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-10T05:54:58+09:00",
+    "decision": "revise",
+    "cause": "반영 안이 webview-kit.js 에 넣은 kitZoom 이 웹뷰 페이지 변수 vscode 를 직접 불렀음(webview-kit.js:95 에 3곳, workbench.js:3573 의 getState/setState 코드를 그대로 옮김). vscode 는 페이지마다 선언하는 이름이고(workbench.js:3164, orchestra.js:593, history.js:268), 공용 파일에서는 정의 안 된 이름이 됨. 정의 안 된 이름 검사(selfcheck-s1.js:18~25, 허용 목록에 vscode 없음)가 2026-12-10 05:45:37, 05:52:23 게이트에서 두 번 막음. 반영 쪽 자체 시험 t_webview_kit.js 는 통과했으므로 환경 문제가 아니고 안의 설계 문제임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-10T05-52-39_claude_orch.log",
+    "costUsd": 1.0897558,
+    "sec": 139
+  },
+  "supersededBy": "20261210055458_SELF"
 }

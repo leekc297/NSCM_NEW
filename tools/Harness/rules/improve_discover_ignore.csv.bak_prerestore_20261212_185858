@@ -1,0 +1,12 @@
+source,pattern,reason,decided_at,by
+^tools/Harness/verify/mapping_trace\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인
+^ENGINE_MASTER$,spdMain_ClipboardPasted:6556·6577·6582 묶음 2개 5건,lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52),2026-11-29,VMO 확인
+^ENGINE_MASTER$,traptest RESULT PASS 와 facts_scan 묶음 2bcf4e21 확인,_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv default:part_service 0건,2026-11-29,VMO 확인
+^ENGINE_MASTER$,"축소 스캔 미실행, 컴파일 미확인, 반영 뒤 수치 미측정|묶음 6753fe69 0 확인","_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 WRAPS_FOX_REQUEST 733, 6753fe69 없음",2026-11-29,VMO 확인
+^ENGINE_MASTER$,run\.ps1 전체 실행이 끝난 뒤 INPUT_MIXED 0,_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13),2026-11-29,VMO 확인
+^ENGINE_MASTER$,남은 UNKNOWN 54칸 = DMF0045,"_ENGINE_MASTER.md:2005·2007 L1 20 → 4 → 0, work_LOCKFACTS.json 12-02 01:50:12 totals 에 L1 없음, DMF0045 edit_expect.csv UNKNOWN 0",2026-12-02,VMO 확인
+^ENGINE_MASTER$,BATCH JOB 요청 BQ20261130_104034,"B20261130_104034.md:4 진행 39/39, 80행 마무리 12-01 01:25:43(사람 결정 11건은 그 파일에 남음)",2026-12-02,VMO 확인
+^session:13282a52$,SCP0005 해시 불일치,"세션 13282a52 12-09 00:50 t_packs PASS 28 FAIL 0, 세션 줄 10332",2026-12-09,VMO 확인
+^session:13282a52$,수정 주체는 미확인,"procedures.d.ts 뒤 해시 불일치는 12-08 23:47 TO-BE 재추출로 해소, 12-09 00:50 t_packs PASS, 세션 줄 10239·10332",2026-12-09,VMO 확인
+^session:13282a52$,시험 파일까지 화면으로 잡는,"12-09 00:50 시험 파일 3개 files.csv role test, _index.csv test.ts 0개, 세션 줄 10332",2026-12-09,VMO 확인
+^session:13282a52$,같은 작업인지는 미확인,"domain-mes 팩 12-09 00:50 t_packs 통과, 세션 줄 10332",2026-12-09,VMO 확인

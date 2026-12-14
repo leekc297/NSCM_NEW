@@ -1,4 +1,4 @@
-"""화면 정합검증 한 번에 실행 — VIBEMATE '🔎 화면 정합검증' 이 부르는 진입점
+"""화면 정합검증 한 번에 실행 — VIMAESTRO '🔎 화면 정합검증' 이 부르는 진입점
 
   python tools/Harness/verify/run_verify.py <MENU_ID> [--asis <AS-IS ID>] [--skip-e2e] [--scope DB_ONLY|DB_FE]
   python tools/Harness/verify/run_verify.py <MENU_ID> --resume-docs   # 판정(judge)·추적까지 끝나고 문서 생성(exit 8)에서 멈춘 실행을 문서 단계부터 재개(E2E 재실행 없음)
@@ -909,7 +909,27 @@ def selftest():
         chk('입장 7: 측정 지연 4초, 입장 = sec_wait 는 경과 102초', _r is True and [x[0] for x in _ev] == ['wait.start', 'wait.end'] and _ev[1][1] - _ev[0][1] == _ev[1][2] == 102 and _ev[1][3] is False and '1분 42초 대기 후' in _o)
         _ev.clear(); _fresh(_B, (99.0, 100)); _r, _o = _go('SSP0014', verifyLoadWaitMaxMin=1)
         chk('입장 7: 측정 지연 4초, 포기(최대 1분) = sec_wait 는 경과 68초', isinstance(_r, str) and [x[0] for x in _ev] == ['wait.start', 'wait.end'] and _ev[1][1] - _ev[0][1] == _ev[1][2] == 68 and _ev[1][3] is True)
+        # 8) 개선안 20261201204533_INC: 대기 사유가 바뀌면 wait.update(마지막 사유), 같은 사유면 남기지 않음
+        _ev8 = []
+        _g.update(load_now=lambda: _cl['load'], oev=lambda t, **k: _ev8.append((t, k.get('why'))))
+        _fresh(_B, (99.0, 2019))
+        def _h8():
+            if _cl['n'] == 2:
+                _cl['load'] = (99.0, 1012)
+            elif _cl['n'] == 4:
+                _cl['load'] = (30.0, 3317)
+        _cl['hook'] = _h8; _r, _o = _go('SSP0014')
+        _t8 = [x[0] for x in _ev8]
+        chk('입장 8: 사유 바뀜 = wait.start(첫 사유) 뒤 wait.update 1번(마지막 사유), 입장 wait.end', _r is True and _t8 == ['wait.start', 'wait.update', 'wait.end'] and '2019MB' in _ev8[0][1] and '1012MB' in _ev8[1][1])
         _g.update(load_now=lambda: _cl['load'], oev=lambda *x, **k: None)
+        # 9) 개선안 20261202081840_SELF: 주인이 내용을 쓰기 전에 중단돼 남은 빈 _run.admit.lock
+        _al = os.path.join(_e2, '_run.admit.lock')
+        def _empty(age):
+            open(_al, 'w').close(); os.utime(_al, (_cl['t'] - age, _cl['t'] - age))
+        _fresh(_B); _empty(121); _r, _o = _go('SSP0014')
+        chk('입장 9: 만든 지 121초 지난 빈 입장 잠금 = 지우고 입장', _r is True and '내용 없는 입장 잠금' in _o and '실행 중' in _o)
+        _fresh(_B); _empty(10); _cl['hook'] = _stop; _r, _o = _go('SSP0014')
+        chk('입장 9: 만든 지 10초 지난 빈 입장 잠금 = 유지하고 대기', _r == 'stop' and '다른 화면이 입장 중' in _o and '내용 없는 입장 잠금' not in _o and os.path.exists(_al) and os.path.getsize(_al) == 0)
         # 6) lang_retry 는 입장 대기 표식을 보지 않음
         json.dump({'ko': {'why': 'T200'}}, open(os.path.join(_d, 'lang_texts.json'), 'w', encoding='utf-8'))
         def _lang():
@@ -922,6 +942,52 @@ def selftest():
         chk('입장 6: 언어 전환 대기 표식이 있으면 종전처럼 I2 재실행', _rn == [1])
     finally:
         ROOT = _root; _g.update(_gl); shutil.rmtree(_d, ignore_errors=True)
+    # 2026-12-10 개선안 20261202083153_SELF: 시험 데이터 구간, 잠금, 슬롯 대기 sec_wait = wait.start 부터 wait.end 까지의 초(잠금 확인 1번에 7초 지연)
+    _d = tempfile.mkdtemp(); _gl = {k: _g[k] for k in ('time', 'oev', 'subprocess', '_pid_alive', '_proc_chain')}
+    _T0 = 1796076000.0; _wc = {'t': _T0, 'n': 0, 'free': 0, 'rel': 0}; _wev = []
+    def _wslp(s): _wc['t'] += s
+    def _wrun(args, **k):
+        _wc['t'] += 7
+        if args[2] == 'release':
+            _wc['rel'] += 1; return types.SimpleNamespace(returncode=0, stderr='')
+        _wc['n'] += 1
+        return types.SimpleNamespace(returncode=0 if _wc['n'] > _wc['free'] else 1, stderr='다른 실행이 잡음')
+    _dfp = os.path.join(_d, 'Doc', 'e2e', '_run.dbwin.ZZZ0001.lock')
+    def _walive(p):
+        _wc['t'] += 7; _wc['n'] += 1
+        if _wc['n'] > _wc['free']:
+            os.remove(_dfp)
+        return True
+    def _wgo(free, fn, *a):
+        _wc.update(t=_T0, n=0, free=free, rel=0); _wev.clear()
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            r = fn(*a)
+        return r, o.getvalue()
+    def _wsec(exp, gave):
+        return ([x[0] for x in _wev] == ['wait.start', 'wait.end'] and _wev[1][1] - _wev[0][1] == _wev[1][2] == exp and _wev[1][3] is gave)
+    try:
+        ROOT = _d; os.makedirs(os.path.dirname(_dfp))
+        _g.update(time=types.SimpleNamespace(time=lambda: _wc['t'], sleep=_wslp, strftime=time.strftime), oev=lambda t, **k: _wev.append((t, _wc['t'], k.get('sec_wait'), k.get('gave_up'))),
+                  subprocess=types.SimpleNamespace(run=_wrun), _pid_alive=_walive, _proc_chain=lambda: (0, '', ''))
+        json.dump({'pid': 111}, open(_dfp, 'w', encoding='utf-8')); _r, _o = _wgo(3, dbwin_acquire, 'ZZZ0001')
+        _DBWIN.pop('fp', None); os.remove(_dfp)
+        chk('대기 초 1: 시험 데이터 구간 확인 7초 지연, 획득 = sec_wait 경과 141초(종전 120)', _r is True and _wsec(141, False) and '2분 21초 대기 후' in _o)
+        json.dump({'pid': 111}, open(_dfp, 'w', encoding='utf-8')); _r, _o = _wgo(99, dbwin_acquire, 'ZZZ0001', 1)
+        chk('대기 초 1: 시험 데이터 구간 포기(최대 1분) = sec_wait 경과 74초(종전 60)', _r is False and _wsec(74, True))
+        _r, _o = _wgo(3, verify_lock_acquire, 'ZZZ0001')
+        chk('대기 초 2: 화면 잠금 확인 7초 지연, 획득 = sec_wait 경과 111초(종전 90)', _r is True and _wsec(111, False) and '1분 대기 후' in _o)
+        _r, _o = _wgo(99, verify_lock_acquire, 'ZZZ0001', 60)
+        chk('대기 초 2: 화면 잠금 포기(최대 60초) = sec_wait 경과 74초(종전 60)', _r is False and _wsec(74, True))
+        _r, _o = _wgo(0, verify_lock_acquire, 'ZZZ0001')
+        chk('대기 초 2: 바로 잡으면 대기 이벤트 없음', _r is True and not _wev and '잠금 획득' not in _o)
+        _r, _o = _wgo(5, verify_slot_acquire, 'ZZZ0001', 2)
+        chk('대기 초 3: 슬롯 2개 확인 7초씩 지연, 슬롯 1 획득 = sec_wait 경과 88초(종전 60)', _r == 1 and _wsec(88, False) and '슬롯 1 획득 — 1분 대기 후' in _o)
+        _r, _o = _wgo(99, verify_slot_acquire, 'ZZZ0001', 2, 60)
+        chk('대기 초 3: 슬롯 포기(최대 60초) = sec_wait 경과 88초(종전 60), verify 잠금 풀기 1번', _r is None and _wsec(88, True) and _wc['rel'] == 1)
+        _r, _o = _wgo(1, verify_slot_acquire, 'ZZZ0001', 3)
+        chk('대기 초 3: 바로 잡으면 대기 이벤트 없음, 사용 문구', _r == 1 and not _wev and '슬롯 1/3 사용' in _o)
+    finally:
+        ROOT = _root; _g.update(_gl); _DBWIN.pop('fp', None); shutil.rmtree(_d, ignore_errors=True)
     print('selftest','OK' if ok else 'FAIL'); return 0 if ok else 1
 
 
@@ -1109,8 +1175,10 @@ def _proc_chain(depth=4):
 
 
 def dbwin_acquire(mid, max_min=120):
-    fp = os.path.join(ROOT, 'Doc', 'e2e', f'_run.dbwin.{mid}.lock'); waited = 0; told = False
+    # 2026-12-10 개선안 20261202083153_SELF: 대기 초 = 첫 대기(wait.start) 시각부터의 경과 초(종전 30초씩 더함 · 잠금 확인 시간 빠짐)
+    fp = os.path.join(ROOT, 'Doc', 'e2e', f'_run.dbwin.{mid}.lock'); waited = 0; told = False; t0 = None
     while True:
+        waited = 0 if t0 is None else int(time.time() - t0)
         try:
             fd = os.open(fp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
@@ -1119,7 +1187,7 @@ def dbwin_acquire(mid, max_min=120):
                 _pp, _pn, _pc = _proc_chain()
                 json.dump({'pid': os.getpid(), 'started': time.strftime('%Y-%m-%d %H:%M:%S'), 'args': ' '.join(sys.argv[1:]), 'ppid': _pp, 'parent': _pn, 'chain': _pc}, f, ensure_ascii=False)
             _DBWIN['fp'] = fp
-            if waited:
+            if t0 is not None:
                 print(f'[INFO] {mid} 시험 데이터 구간 잠금 획득 — {waited // 60}분 {waited % 60}초 대기 후 시작', flush=True)
                 oev('wait.end', kind='dbwin', screen=mid, sec_wait=waited, gave_up=False)
             return True
@@ -1138,11 +1206,70 @@ def dbwin_acquire(mid, max_min=120):
             if not told:
                 print(f"[WAIT] 같은 화면({mid})의 다른 검증 실행이 시험 데이터 구간(시작~시험 행 정리)에 있음 — PID {cur.get('pid')} · 시작 {cur.get('started')} · 인자 '{cur.get('args')}'. 끝나면 시작(최대 {max_min}분)", flush=True); told = True
                 oev('wait.start', kind='dbwin', screen=mid, blocker_pid=cur.get('pid'), why=f"같은 화면 검증 실행(시작 {cur.get('started')})", max_sec=max_min * 60)
+                t0 = time.time()
+            waited = int(time.time() - t0)
             if waited >= max_min * 60:
                 print(f'[FAIL] {mid} 시험 데이터 구간 잠금 대기 {max_min}분 초과 — {fp} 확인', flush=True)
                 oev('wait.end', kind='dbwin', screen=mid, sec_wait=waited, gave_up=True)
                 return False
-            time.sleep(30); waited += 30
+            time.sleep(30)
+
+
+def verify_lock_acquire(mid, max_sec=120 * 60):
+    """2026-10-28 화면별 잠금(runlock 'verify <ID>') 대기. 잡으면 True, 최대 대기 초과면 False.
+    2026-12-10 개선안 20261202083153_SELF: 대기 초 = wait.start 시각부터의 경과 초(종전 30초씩 더함)."""
+    t0 = None
+    while True:
+        lock = subprocess.run(['node', 'runlock.js', 'acquire', 'verify', mid], cwd=E2E, capture_output=True, text=True, encoding='utf-8')
+        if not lock.returncode:
+            break
+        if t0 is None:
+            print(lock.stderr.strip()); print(f'[WAIT] 같은 화면({mid})의 E2E 가 진행 중 — 끝나면 이어서 실행(최대 120분 대기)', flush=True)
+            oev('wait.start', kind='lock', screen=mid, why=(lock.stderr or '').strip()[:300], max_sec=max_sec)
+            t0 = time.time()
+        waited = int(time.time() - t0)
+        if waited >= max_sec:
+            print(f'[FAIL] {mid} E2E 잠금 대기 120분 초과 — 이전 실행을 확인(tools/E2E: node runlock.js status)')
+            oev('wait.end', kind='lock', screen=mid, sec_wait=waited, gave_up=True)
+            return False
+        time.sleep(30)
+    if t0 is not None:
+        waited = int(time.time() - t0)
+        print(f'[INFO] {mid} 잠금 획득 — {waited // 60}분 대기 후 시작', flush=True)
+        oev('wait.end', kind='lock', screen=mid, sec_wait=waited, gave_up=False)
+    return True
+
+
+def verify_slot_acquire(mid, max_par, max_sec=120 * 60):
+    """2026-10-29 동시 E2E 상한(슬롯 잠금) 대기. 잡은 슬롯 번호, 최대 대기 초과면 None(verify 잠금 풀고).
+    2026-12-10 개선안 20261202083153_SELF: 대기 초 = wait.start 시각부터의 경과 초(종전 30초씩 더함)."""
+    slot, t0 = None, None
+    while slot is None:
+        for i in range(max_par):
+            s = subprocess.run(['node', 'runlock.js', 'acquire', 'slot', str(i)], cwd=E2E, capture_output=True, text=True, encoding='utf-8')
+            if not s.returncode:
+                slot = i
+                break
+        if slot is not None:
+            break
+        if t0 is None:
+            print(f'[WAIT] 동시 E2E 상한 {max_par}개가 모두 실행 중 — 빈 슬롯이 나면 이어서 실행(최대 120분 대기 · tools/E2E: node runlock.js status)', flush=True)
+            oev('wait.start', kind='slot', screen=mid, why=f'동시 E2E 상한 {max_par}개 실행 중', max_sec=max_sec)
+            t0 = time.time()
+        waited = int(time.time() - t0)
+        if waited >= max_sec:
+            print(f'[FAIL] {mid} E2E 슬롯 대기 120분 초과 — 실행 중인 E2E 를 확인(tools/E2E: node runlock.js status)')
+            oev('wait.end', kind='slot', screen=mid, sec_wait=waited, gave_up=True)
+            subprocess.run(['node', 'runlock.js', 'release', 'verify', mid], cwd=E2E, capture_output=True)
+            return None
+        time.sleep(30)
+    if t0 is not None:
+        waited = int(time.time() - t0)
+        print(f'[INFO] {mid} E2E 슬롯 {slot} 획득 — {waited // 60}분 대기 후 시작', flush=True)
+        oev('wait.end', kind='slot', screen=mid, sec_wait=waited, gave_up=False)
+    else:
+        print(f'[INFO] {mid} E2E 슬롯 {slot}/{max_par} 사용', flush=True)
+    return slot
 
 
 def dbwin_release():
@@ -1986,46 +2113,19 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
             print(f"[FAIL] {' · '.join(f'{n}({urls[n]})' for n in down)} 미응답(최대 2분 재시도 뒤) — 서버 기동 후 다시 실행(☕ BE Start / 🎨 FE Start). E2E 판정 없이 문서를 만들려면 --skip-e2e")
             return 5
         # 2026-10-28: 화면별 잠금(runlock 'verify <ID>') — 다른 화면의 CheckList 는 동시에 돌고, 같은 화면만 끝나기를 기다린다(최대 120분 · 30초 폴링)
-        waited = 0
-        while True:
-            lock = subprocess.run(['node', 'runlock.js', 'acquire', 'verify', mid], cwd=E2E, capture_output=True, text=True, encoding='utf-8')
-            if not lock.returncode:
-                break
-            if waited == 0:
-                print(lock.stderr.strip()); print(f'[WAIT] 같은 화면({mid})의 E2E 가 진행 중 — 끝나면 이어서 실행(최대 120분 대기)', flush=True)
-                oev('wait.start', kind='lock', screen=mid, why=(lock.stderr or '').strip()[:300], max_sec=120 * 60)
-            if waited >= 120 * 60:
-                print(f'[FAIL] {mid} E2E 잠금 대기 120분 초과 — 이전 실행을 확인(tools/E2E: node runlock.js status)')
-                oev('wait.end', kind='lock', screen=mid, sec_wait=waited, gave_up=True)
-                return 4
-            time.sleep(30); waited += 30
-        if waited:
-            print(f'[INFO] {mid} 잠금 획득 — {waited // 60}분 대기 후 시작', flush=True)
-            oev('wait.end', kind='lock', screen=mid, sec_wait=waited, gave_up=False)
+        if not verify_lock_acquire(mid):   # 2026-12-10 개선안 20261202083153_SELF: 대기 루프를 함수로 옮김(대기 초 = 경과 초)
+            return 4
         # 2026-10-29: 동시 E2E 상한(슬롯 잠금) — 5화면 동시 실행에서 BE 커넥션 풀(maxPoolSize 10) 고갈 → 로그인 401(-9998)·콤보 60초 대기 → 검증엔진(@trace) 미기동(SCP0020·SCP0096·SCP0111 21:24~26)
         #   + CPU 포화로 15분 타임아웃(SCP0111 B1·B2). e2e.config.json verifyMaxConcurrent(기본 3 · 환경변수 VERIFY_MAX_CONCURRENT) 개까지만 동시에 E2E 를 돌리고 넘치면 빈 슬롯까지 대기(30초 폴링 · 최대 120분).
         # 2026-11-05 사용자 지시: 동시 상한 해제 — 0(또는 음수) = 무제한(슬롯 잠금 생략). 값 미설정일 때만 기본 3.
         _mp = os.environ.get('VERIFY_MAX_CONCURRENT')
         if _mp is None or str(_mp).strip() == '': _mp = cfg.get('verifyMaxConcurrent', 3)
         max_par = int(_mp)
-        slot, waited = None, 0
-        while max_par > 0 and slot is None:
-            for i in range(max_par):
-                s = subprocess.run(['node', 'runlock.js', 'acquire', 'slot', str(i)], cwd=E2E, capture_output=True, text=True, encoding='utf-8')
-                if not s.returncode:
-                    slot = i
-                    break
-            if slot is not None:
-                break
-            if waited == 0:
-                print(f'[WAIT] 동시 E2E 상한 {max_par}개가 모두 실행 중 — 빈 슬롯이 나면 이어서 실행(최대 120분 대기 · tools/E2E: node runlock.js status)', flush=True)
-                oev('wait.start', kind='slot', screen=mid, why=f'동시 E2E 상한 {max_par}개 실행 중', max_sec=120 * 60)
-            if waited >= 120 * 60:
-                print(f'[FAIL] {mid} E2E 슬롯 대기 120분 초과 — 실행 중인 E2E 를 확인(tools/E2E: node runlock.js status)')
-                oev('wait.end', kind='slot', screen=mid, sec_wait=waited, gave_up=True)
-                subprocess.run(['node', 'runlock.js', 'release', 'verify', mid], cwd=E2E, capture_output=True)
+        slot = None
+        if max_par > 0:   # 2026-12-10 개선안 20261202083153_SELF: 슬롯 대기 루프를 함수로 옮김(대기 초 = 경과 초, 획득 문구도 함수 안)
+            slot = verify_slot_acquire(mid, max_par)
+            if slot is None:
                 return 4
-            time.sleep(30); waited += 30
         if max_par <= 0:
             # 2026-11-06 사용자 지시: "컴의 부하가 허용하면 멀티작업 · 동시 수행이 안 되는 항목은 대기 후 진행" — verifyMaxConcurrent 0 = 부하 기반 자동 입장
             adm = admit_by_load(mid, cfg)
@@ -2033,10 +2133,6 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
                 print(f'[FAIL] {mid} 부하 대기 초과 — {adm}')
                 subprocess.run(['node', 'runlock.js', 'release', 'verify', mid], cwd=E2E, capture_output=True)
                 return 4
-        elif waited:
-            print(f'[INFO] {mid} E2E 슬롯 {slot} 획득 — {waited // 60}분 대기 후 시작', flush=True)
-            oev('wait.end', kind='slot', screen=mid, sec_wait=waited, gave_up=False)
-        else: print(f'[INFO] {mid} E2E 슬롯 {slot}/{max_par} 사용', flush=True)
         try:
             out_dir = os.path.join(ROOT, 'Doc', 'verify', mid)
             res_json = os.path.join(out_dir, 'e2e_results.json')
@@ -2682,19 +2778,61 @@ COVERAGE_RC = 0
 GATE_WARN = []  # 2026-11-06: 문서 생성 뒤 검사기 게이트 경고(종료코드에 반영하지 않음 · 봉투 warnings)
 
 
-def load_now():
-    """실측 (CPU 사용률 %, 여유 메모리 MB) — Win32_Processor.LoadPercentage 평균 · Win32_OperatingSystem.FreePhysicalMemory. 실패 = (None, None).
-    11-06 10:18:53 실측 1회 3.3초(CPU 21 · 여유 5,657MB / 32,327MB)."""
-    # 2026-11-10 T214(SSP0023 18:39~ 57분 입장 대기): Win32_Processor.LoadPercentage 가 100 으로 고정 보고 — 같은 시각(19:36) 성능 카운터
-    #   '\Processor(_Total)\% Processor Time' 3회 30.8·30.9·32.1% · '% Processor Utility' 58.8·56.2% · 프로세스별 합 약 25%. 성능 카운터 3회(1초) 평균을 쓰고 실패 시만 WMI
-    ps = ("try { $c=[math]::Round(((Get-Counter '\Processor(_Total)\% Processor Time' -SampleInterval 1 -MaxSamples 3 -ErrorAction Stop).CounterSamples | Measure-Object -Property CookedValue -Average).Average,1) }"
-          " catch { $c=(Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average };"
-          "$o=Get-CimInstance Win32_OperatingSystem; '{0} {1}' -f $c,[int]($o.FreePhysicalMemory/1024)")
+# 2026-12-10 개선안 20261210014704_SELF 단계 3: 입장 판단 CPU = harness.json orch.cpuSource 'counter' 이면 VM 수집 프로세스(cpu-sampler.js) 기록의
+#   orch.cpuAvgSec(기본 30)초 평균. VM 입장(job-runner.js admitCpu, orch-selfcheck.js admitCpu)과 같은 파일 CPU_FILE 을 읽음.
+#   기록이 30초 넘게 멈췄거나(VS Code 꺼짐 등) cpuSource 'oscpus' 이면 CPU 미측정(단계 4, 20261210020851_SELF 에서 Get-Counter 3초 측정 삭제). 판단에 쓴 출처 = LOAD_SRC['src']
+CPU_FILE = '.vibe/orch/cpu/samples.jsonl'
+LOAD_SRC = {'src': ''}
+
+
+def counter_avg(now_ms=None, stale_sec=30):
+    """(평균, 1초 값 개수) 또는 None(cpuSource 'counter' 아님, 수집 꺼짐, 기록 없음, 기록 멈춤)"""
     try:
-        o = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True, timeout=60).stdout.split()
-        return float(o[0]), int(o[1])
+        o = json.load(open(_harness_path(), encoding='utf-8-sig')).get('orch') or {}
     except Exception:
-        return None, None
+        o = {}
+    if o.get('cpuSource', 'oscpus') != 'counter' or o.get('cpuSampler') is False:
+        return None
+    avg_sec = int(o.get('cpuAvgSec') or 30)
+    f = os.path.join(ROOT, *CPU_FILE.split('/'))
+    try:
+        with open(f, 'rb') as fh:
+            fh.seek(0, 2); size = fh.tell(); n = min(size, max(8192, avg_sec * 200)); fh.seek(size - n)
+            lines = fh.read(n).decode('utf-8', 'replace').splitlines()
+        if n < size:
+            lines = lines[1:]
+    except OSError:
+        return None
+    rows = []
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue  # 쓰는 중인 줄
+        if isinstance(r, dict) and isinstance(r.get('ctr'), (int, float)) and (r.get('ms') or 0) > 0:
+            rows.append(r)
+    if not rows:
+        return None
+    last = rows[-1]; now_ms = time.time() * 1000 if now_ms is None else now_ms
+    if now_ms - last['ms'] > stale_sec * 1000:
+        return None
+    win = [r['ctr'] for r in rows if r['ms'] > last['ms'] - avg_sec * 1000]
+    return round(sum(win) / len(win), 1), len(win)
+
+
+def load_now():
+    """(CPU 사용률 %, 여유 메모리 MB). CPU = VM 수집 기록(CPU_FILE) 평균만 씀. 기록 없음, 멈춤, cpuSource 'counter' 아님 = CPU None(부하 미측정).
+    여유 메모리 = Win32_OperatingSystem.FreePhysicalMemory, 실패 = None.
+    2026-12-10 개선안 20261210020851_SELF 단계 4: run_verify 자체 CPU 측정(Get-Counter 3초, WMI LoadPercentage) 삭제. 호출자(admit, e2e_shard, eg_chain)는
+    CPU None 을 미측정으로 보고 입장, 작업자 늘림을 보수적으로 처리함. job-runner.js 수집 기록 멈춤 = null 과 같은 처리"""
+    c = counter_avg()
+    LOAD_SRC['src'] = f'카운터 평균 1초 값 {c[1]}개({CPU_FILE})' if c is not None else f'수집 기록 없음({CPU_FILE})'
+    try:
+        o = subprocess.run(['powershell', '-NoProfile', '-Command', "'{0}' -f [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)"], capture_output=True, text=True, timeout=60).stdout.split()
+        mem = int(o[0])
+    except Exception:
+        mem = None
+    return (c[0] if c is not None else None), mem
 
 
 def _alive(pid):
@@ -2838,6 +2976,9 @@ def admit_by_load(mid, cfg):
         _admit_wait_drop(mid)
 
 
+ADMIT_EMPTY_STALE_SEC = 120  # 내용 없는 _run.admit.lock 을 주인 중단으로 보는 경과 초(개선안 20261202081840_SELF)
+
+
 def _admit_loop(mid, cfg):
     """2026-11-06 부하 기반 동시 E2E 입장(verifyMaxConcurrent 0).
     · 2026-12-02 개선안 20261201072653_INC: 첫 대기 때 표식 _run.admitwait.<ID>.lock(pid, since, at)을 만들고 30초마다 at 갱신. 유효 표식의 화면은
@@ -2866,6 +3007,12 @@ def _admit_loop(mid, cfg):
                     os.remove(adm); continue
                 why = f"다른 화면({info.get('id')})이 방금 시작해 부하 상승 대기 중({int(float(info['until']) - time.time())}초 남음)"
             except (json.JSONDecodeError, ValueError):
+                # 2026-12-10 개선안 20261202081840_SELF: 만든 지 ADMIT_EMPTY_STALE_SEC 넘은 빈 잠금 = 주인이 내용을 쓰기 전에 중단된 것 → 지우고 다시 시도
+                try:
+                    if os.path.getsize(adm) == 0 and time.time() - os.path.getmtime(adm) > ADMIT_EMPTY_STALE_SEC:
+                        os.remove(adm); print(f'[INFO] {mid} 내용 없는 입장 잠금(만든 지 {ADMIT_EMPTY_STALE_SEC}초 넘음) 삭제 후 다시 시도', flush=True); continue
+                except FileNotFoundError:
+                    continue
                 why = '다른 화면이 입장 중'  # 막 생성되어 내용이 아직 없음
             except FileNotFoundError:
                 continue
@@ -2884,7 +3031,7 @@ def _admit_loop(mid, cfg):
                 ok, why = len(others) <= 1, f'부하 측정 실패 — 실행 중 {len(others)}개({",".join(others)})' + (' · 1개 이하라 입장' if len(others) <= 1 else ' · 측정 복구까지 대기')
             else:
                 ok = cpu < cpu_max and mem >= mem_min
-                why = f'실행 중 {len(others)}개({",".join(others)}) · CPU {cpu:.0f}%(기준 <{cpu_max:.0f}) · 여유 메모리 {mem}MB(기준 ≥{mem_min})'
+                why = f'실행 중 {len(others)}개({",".join(others)}) · CPU {cpu:.0f}%({LOAD_SRC["src"] + ", " if LOAD_SRC["src"] else ""}기준 <{cpu_max:.0f}) · 여유 메모리 {mem}MB(기준 ≥{mem_min})'
             if ok:
                 with open(adm, 'w', encoding='utf-8') as fh:
                     json.dump({'pid': os.getpid(), 'id': mid, 'at': time.time(), 'until': time.time() + ramp}, fh)
@@ -2897,6 +3044,8 @@ def _admit_loop(mid, cfg):
             print(f'[WAIT] {mid} 부하 기준 초과·입장 대기 — {why} · 30초 뒤 다시 잼(최대 {wait_max // 60}분)', flush=True)
             if last_print < 0:
                 oev('wait.start', kind='admit', screen=mid, why=why[:300], max_sec=wait_max)
+            elif why != last_why:  # 개선안 20261201204533_INC: 사유가 바뀌면 마지막 사유를 남김(시작 시각은 wait.start 그대로)
+                oev('wait.update', kind='admit', screen=mid, why=why[:300])
             last_why, last_print = why, waited
         if waited >= wait_max:
             oev('wait.end', kind='admit', screen=mid, sec_wait=waited, gave_up=True, why=why[:300])

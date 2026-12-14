@@ -1,0 +1,168 @@
+{
+  "id": "20261209150720_SELF",
+  "at": "2026-12-09T15:07:20+09:00",
+  "ms": 1796796440991,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn gen_patches.py 가 손으로 넣은 vibemanager.diff 절을 보존하도록",
+  "title": "P9 gen_patches.py 가 손으로 넣은 vibemanager.diff 절을 보존하도록",
+  "evidence": "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py 는 refs.csv 에서 diff 를 새로 만듦. 이 안과 이전 안(백업 self1335, self1350)이 넣은 시험 파일, 팩 경로 절은 생성 대상이 아님",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+  ],
+  "before_after": "수동 절 폴더(patches/manual/<묶음>/*.diff)를 생성 결과 뒤에 붙이고 같은 파일 절은 수동 절을 우선",
+  "verify": "gen_patches.py 다시 실행 뒤 vibemanager.diff 절 21개 유지. 반영 전 미측정",
+  "rollback": "gen_patches.py 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T19:15:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:16:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:59:45), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1915"
+    },
+    {
+      "at": "2026-12-13T19:16:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 19:18:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T19:18:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 19:19:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261213191857_SELF, 20261213191859_SELF"
+    },
+    {
+      "at": "2026-12-13T19:19:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 19:18 python %TEMP%/p9gen/check.py (gen_patches.main() 임시 폴더 출력). 반영 전: diffs vibemanager 10(없음 11, 내용 다름 1). 반영 뒤: diffs vibemanager 21, manual {vibemanager: 12}, manual_replaced [orch-dict.js], 'vibemanager now 21 gen 21 same files True content diff []'. 오류 입력: 중복, 묶음 다름, 머리 없음, 폴더 이름 오 · 변경 15개 파일 · 대상 목록 밖 변경 14개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p9/patches/manual/vibemanager/claim_proposal.js.diff, Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff, Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff, Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_packs.js.diff",
+      "log": ".vibe\\logs\\2026-12-13T19-16-29_20261209150720SELF_claude_orch.log",
+      "sec": 142,
+      "costUsd": 1.1890008,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/claim_proposal.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_packs.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_project_create.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vibe_ctx.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_model.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_panel.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-tobe-propose.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-model.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-panel.js.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:26:56+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.8초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209143140_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797156929068,
+  "autoFp": "9bc9150ded",
+  "applyStartMs": 1797156988271,
+  "aiEndMs": 1797157131323,
+  "verifyJudge": {
+    "at": "2026-12-13T19:18:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1915",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797157136119,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "gen_patches.py 의 main() 을 출력만 임시 폴더로 바꿔 실행. 반영 전 vibemanager 10절 → 반영 뒤 21절. 출력: 'vibemanager now 21 gen 21 same files True content diff []'. 제자리 실행은 같은 묶음 안이 고치는 harness.diff 를 덮어써서 하지 않음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/claim_proposal.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vibe_ctx.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-model.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-panel.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-tobe-propose.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_packs.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_project_create.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_model.js.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_panel.js.diff"
+    ],
+    "verify_result": "2026-12-13 19:18 python %TEMP%/p9gen/check.py (gen_patches.main() 임시 폴더 출력). 반영 전: diffs vibemanager 10(없음 11, 내용 다름 1). 반영 뒤: diffs vibemanager 21, manual {vibemanager: 12}, manual_replaced [orch-dict.js], 'vibemanager now 21 gen 21 same files True content diff []'. 오류 입력: 중복, 묶음 다름, 머리 없음, 폴더 이름 오류 4건 STOP. git apply --check 는 권한 승인이 필요해 미실행. 대신 원문 대조에서 6개 파일 12개 구간이 지금 소스와 맞지 않음",
+    "note": "수동 절 폴더는 before_after 에 적힌 patches/manual 이며 지금 vibemanager.diff 의 절을 그대로 옮김. 저장소의 diff 와 index.csv 는 다시 만들지 않음. index.csv 판정에는 수동 절을 넣지 않아 다시 만들면 수동 절이 있는 행도 '수동'으로 나올 수 있음. 반영 전 비교 때 harness.diff 를 1회 읽음(지시 위반, 수정 없음)",
+    "followups": [
+      {
+        "title": "P9 vibemanager 수동 절 6개 파일을 지금 소스에 맞게 다시 만들기",
+        "evidence": "2026-12-13 19:18 대조에서 claim_proposal.js 1, t_orbit_ask.js 2, t_wizard_panel.js 1, vm-project-create.js 3, vm-wizard-model.js 4, vm-wizard-panel.js 1 구간의 원문이 지금 소스에 없음. 예: vm-wizard-model.js:164 는 basePaths().packsDir 를 씀",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/manual/vibemanager",
+          "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+        ],
+        "before_after": "맞지 않는 12개 구간을 지금 소스 기준으로 다시 작성. basePaths() 로 옮겨진 경로는 basePaths() 정의 쪽 변경으로 바꾸고 필요 없는 구간은 뺌",
+        "verify": "git apply --check Doc/vm_multi_project/p9/patches/vibemanager.diff 종료 코드 0. 반영 전 원문 불일치 12구간(git apply 는 미측정), 기대 0구간",
+        "rollback": "수동 절 파일과 vibemanager.diff 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 docs, packs, tools_other, e2e, harness 의 생성기 밖 절도 수동 절 폴더로 보존",
+        "evidence": "2026-12-13 생성 결과와 지금 diff 비교: docs 13 → 12, packs 20 → 15, tools_other 57 → 56, harness 344 → 343 으로 절이 줄고, e2e 는 13절 중 8절 내용이 다름. 손으로 넣은 절과 소스가 바뀌어 달라진 절이 섞여 있어 구분 필요",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/manual"
+        ],
+        "before_after": "손으로 넣은 절만 골라 patches/manual/<묶음>/ 에 파일별로 저장. 소스가 바뀌어 달라진 절은 새 생성 결과를 씀",
+        "verify": "gen_patches.py 를 임시 폴더 출력으로 실행해 묶음별 절 수 비교. 반영 전 docs 12, packs 15, tools_other 56, harness 343 → 기대 docs 13, packs 20, tools_other 57, harness 344(harness 는 병렬 안 반영 뒤 다시 잼)",
+        "rollback": "추가한 수동 절 파일 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209150720_SELF",
+  "earlyClosed": "2026-12-13T19:18:56+09:00"
+}

@@ -1,0 +1,149 @@
+{
+  "id": "20261212105655_SELF",
+  "at": "2026-12-12T10:56:55+09:00",
+  "ms": 1797040615248,
+  "source": "self",
+  "status": "applied",
+  "sig": "식을 해석하지 못한 n행 손 판정 rn",
+  "title": "식을 해석하지 못한 수동 행 손 판정 1조각: tools_other 19행",
+  "evidence": "Doc/vm_multi_project/p9/patches/index.csv 처리 '수동' 121행 중 묶음 tools_other, 사유 '경로 식 해석 안 됨' 또는 '변수 X 해석 안 됨' 19행(refs 번호 178, 179, 269, 272, 1370, 1378, 1379, 1380, 1384, 1385, 1387, 1388, 1389, 1392, 1398, 1405, 1408, 1410, 1422, 파일 16개). 12-12 verify_patches.py 에서 tools_other apply_check rc 0, checked 57. 고정 경로 cmd, ps1 행(README_refs_patches.md:46 F2)은 제외. 원래 안 20261209125651_SELF 는 대상 칸 글롭 때문에 반영 준비 확인에서 멈춤 (반영 실패한 20261209125651_SELF 를 고친 안 · 원인 대상 칸에 글롭 'Doc/vm_multi_project/p9/patches/*.diff' 를 적어 반영 준비 확인이 '대상 파일 없음'으로 멈춤(repair_20261209125651_SELF.json history 10:47:31, Claude 호출 없음). 12-12 verify_patches.py 실행 결과 수동 121건(cmd, ps1 고정 경로 18건 제외 103건: vibemanager 50, harness 22, tools_other 19, e2e 8, docs 2, packs 2). vibemanager, harness 묶음은 apply_check rc 1이라 pass false 이므로 원래 기대값 'pass true 유지'도 지금 성립하지 않음. 103행 한 번에는 범위가 큼)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "Doc/vm_multi_project/p9/patches/tools_other.diff"
+  ],
+  "before_after": "tools_other 수동 19행 → 행마다 원문 식을 읽고 '변경' 또는 '그대로'로 판정해 사유 칸에 근거를 적음. '변경' 행은 tools_other.diff 에 그 파일 절을 손으로 넣음. gen_patches.py 는 다시 돌리지 않음(대기 안 20261209150720_SELF 반영 전에는 손으로 넣은 절이 덮어써짐). 나머지 84행(vibemanager 50, harness 22, e2e 8, docs 2, packs 2)은 다음 조각",
+  "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 출력에서 by_act 수동 반영 전 121 → 반영 뒤 기대 102. empty_act 반영 전 0건 → 반영 뒤 0건 유지, change_rows_without_diff 반영 전 0건 → 반영 뒤 0건 유지, diff_dup_files 반영 전 0 → 반영 뒤 0 유지, apply_check.tools_other.rc 반영 전 0 → 반영 뒤 0 유지, syntax_new_errors 반영 전 0건 → 반영 뒤 0건 유지",
+  "rollback": "index.csv, tools_other.diff 를 반영 전 백업(.bak_<yyyymmdd>_orch)으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T21:37:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:37:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2137"
+    },
+    {
+      "at": "2026-12-13T21:37:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 21:42:49",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T21:42:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 21:42:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213214250_SELF"
+    },
+    {
+      "at": "2026-12-13T21:42:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 21:41:57 verify_patches.py: by_act 그대로 791→799, 변경 594→605, 수동 134→115, 보류 50→50. empty_act [] → [], change_rows_without_diff [] → [], diff_dup_files 0→0, apply_check.tools_other rc 0→0(checked 40→50), syntax_new_errors [] → []. 스크립트 종료 코드는 반영 전후 1(vibemanager, harness, e2e, packs apply_c · 변경 16개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T21-37-57_20261212105655SELF_claude_orch.log",
+      "sec": 286,
+      "costUsd": 1.9501656,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+        "Doc/vm_multi_project/p11/sample_expect.csv",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:59:38+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8635, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103403_SELF",
+  "kind": "fix",
+  "repairOf": "20261209125651_SELF",
+  "repairRoot": "20261209125651_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797165415783,
+  "autoFp": "01c3254a86",
+  "applyStartMs": 1797165476054,
+  "aiEndMs": 1797165763635,
+  "verifyJudge": {
+    "at": "2026-12-13T21:42:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2137",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797165769341,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py. by_act 수동 반영 전 134 → 반영 뒤 115(19건 감소, 기대 감소분 121-102=19 와 같음). 절대값 102 와는 다름: 편집 전에 이미 134 였고, 늘어난 13건은 이번 대상이 아닌 tools/Analysis 의 '이동하지 않는 파일(move_list 구분 남김)' 행임(index.csv.bak_20261209_self1350 과 대조). empty_act 0 → 0, change_rows_without_diff 0 → 0, diff_dup_files 0 → 0, apply_check.tools_other.rc 0 → 0(checked 40 → 50), syntax_new_errors 0 → 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/index.csv",
+      "Doc/vm_multi_project/p9/patches/tools_other.diff"
+    ],
+    "verify_result": "2026-12-13 21:41:57 verify_patches.py: by_act 그대로 791→799, 변경 594→605, 수동 134→115, 보류 50→50. empty_act [] → [], change_rows_without_diff [] → [], diff_dup_files 0→0, apply_check.tools_other rc 0→0(checked 40→50), syntax_new_errors [] → []. 스크립트 종료 코드는 반영 전후 1(vibemanager, harness, e2e, packs apply_check rc 1, unlinked 38행. 반영 전부터 같음). index.csv 바뀐 줄 19, tools_other.diff 에서 지운 종전 줄 0. 분리 배치 임시 사본에 적용 rc 0: pivot_col_limit, test_pivot_col_limit, batch_duration_rank ROOT = 프로젝트 폴더, consult_followup 'SELFTEST PASS', doc_drift 'selftest PASS', noop_apply 'ALL PASS 3', fail_cause 역할 수 8, test_combo_sql_lint 'FAIL 0건', test_batch_duration_rank '결과 PASS'. asis_live_fill, golden, gen_golden_cases 는 적용과 구문만 확인, 실행은 미확인",
+    "note": "19행 = 변경 11(178, 179, 269, 272, 1378, 1379, 1380, 1384, 1387, 1388, 1392), 그대로 8(1370, 1385, 1389, 1398, 1405, 1408, 1410, 1422). doc_drift.js 138, 139행과 noop_apply.js 93, 96행은 CORE 로 이동하는 파일을 읽어 같은 절에서 toolsRoot() 로 같이 바꿈. gen_patches.py 는 다시 돌리지 않음. 다시 돌리면 이번 절 10개가 덮어써짐(보존 안 20261213191859_SELF 대기). 저장소 원본 소스는 고치지 않음",
+    "followups": [
+      {
+        "title": "fail_cause.js 가 분리 배치에서 프로젝트 harness.json 을 읽게 하는 P9 패치 추가",
+        "evidence": "tools/Role/pm/fail_cause.js:34 가 root/tools/Harness/harness.json 을 읽음. 분리 배치의 harness.json 위치는 project.json paths.harness 또는 vibe/harness.json(tools/VibeManager/vibe-ctx.js projHarnessFile). 파일이 없으면 readJson 이 {} 를 돌려주어 orch.roles 쓰기 범위 덮어쓰기가 빠짐. refs.csv 에는 이 파일의 30행만 있고 34행은 없음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/tools_other.diff"
+        ],
+        "before_after": "34행 path.join(root, 'tools', 'Harness', 'harness.json') → vibe-ctx.js harnessFileOf(root) 결과. tools_other.diff 에 fail_cause.js 절 1개 추가",
+        "verify": "grep -c 'diff --git a/tools/Role/pm/fail_cause.js' Doc/vm_multi_project/p9/patches/tools_other.diff 지금 0(추가 절 10개와 종전 40개에 없음) → 기대 1. verify_patches.py apply_check.tools_other.rc 지금 0 → 기대 0 유지",
+        "rollback": "tools_other.diff 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212105655_SELF",
+  "earlyClosed": "2026-12-13T21:42:49+09:00"
+}

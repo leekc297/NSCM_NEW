@@ -26,4 +26,22 @@ for (const b of blocks) {
 for (const id of keep) chk(`PULSE keep '${id}' 이 상황판에 있음`, seg.includes(`id="${id}"`));
 const rs = J.OBJS.find(o => o.k === 'rstat'); chk('Role 진행 현황 객체 = 상황판 칸(bRoleBox), 건수 bRoleN', rs && rs.keep.includes('bRoleBox') && rs.cnt === 'bRoleN');
 const note = J.OBJS.find(o => o.k === 'note'); chk('알림 객체 = 긴 대화 알림 포함', note && note.keep.includes('bLong'));
+// 사용자 지시 R542: 숫자 묶음(0/0/0)은 글자 그대로, 항목 이름과 건수는 마우스를 올리면 title 로 보임(객체 단추, 펼친 칸 머리)
+{
+  const src = require('fs').readFileSync(path.join(dir, 'orch-orbit.js'), 'utf8').replace(/\r/g, '');
+  const p = src.indexOf('  function num(s)'), q = src.indexOf('  setInterval(function () { if (on &&', p); const code = p >= 0 && q > p ? src.slice(p, q) : '';
+  chk('R542 num, stat, refresh 함수를 찾음', /function stat\(o\)/.test(code) && /function refresh\(force\)/.test(code));
+  const run = (o, cell, KO) => {
+    const c1 = { textContent: '' }, c2 = { textContent: '' }; const n = { dataset: {}, title: '', querySelector: () => c1 }; const hd = { dataset: {}, title: '', querySelector: () => c2 };
+    const el = Object.assign({ style: {}, closest: () => null }, cell);
+    new Function('O', 'nodes', 'slots', '$', 'band', 'KO', 'let on = true, refT = 0, zI = -1; function zHeal() { }\n' + code + '\nrefresh(true);')([o], [n], { 0: { hd } }, id => (id === o.cnt ? el : null), { querySelector: () => null }, KO);
+    return { c: c1.textContent, hc: c2.textContent, t: n.title, ht: hd.title };
+  };
+  const r = run(rs, { textContent: ' (0/2/5)', title: '전체 진행 0 / 대기 2 / 완료 5' }, true);
+  chk('R542 칸 글자 = 숫자 묶음 그대로', r.c === '(0/2/5)' && r.hc === '(0/2/5)', r.c);
+  chk('R542 객체 단추 title = 항목 이름과 건수', r.t === 'Role 진행 현황 · 전체 진행 0 / 대기 2 / 완료 5', r.t);
+  chk('R542 펼친 칸 머리 title = 항목 이름과 건수', r.ht === r.t, r.ht);
+  const e = run(rs, { textContent: ' (0/2/5)', title: 'all run 0 / wait 2 / done 5' }, false); chk('R542 영어 title', e.t === 'Role status · all run 0 / wait 2 / done 5' && e.ht === e.t, e.t);
+  const f = run(J.OBJS.find(o => o.k === 'flow'), { textContent: '오늘 3건', title: '' }, true); chk('R542 원본 칸에 title 없으면 종전 표시', f.t === '오늘 흐름 · 오늘 3건' && f.ht === '', f.t);
+}
 process.exit(ok ? 0 : 1);

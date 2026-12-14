@@ -111,10 +111,38 @@ def answer_code(v):
     return ANSWER_WORDS.get(v, ANSWER_WORDS.get(v.upper(), v.upper()))
 
 
+def selftest():
+    """2026-12-11 VMO 20261211204543_SELF: 순수 함수 고정 표본(답 변환, 답한 사람 구분, AI 근거 없음, 그룹 분류, 질문 문구). 파일 쓰기·DB 없음."""
+    res = []
+    def chk(name, got, exp):
+        ok = got == exp; res.append(ok)
+        print(('PASS ' if ok else 'FAIL ') + f'{name} → {got!r}' + ('' if ok else f' (기대 {exp!r})'))
+    for v, e in (('같다', 'P'), ('다르다', 'F'), ('해당없음', 'N'), ('pass', 'P'), ('na', 'N'), ('', '')):
+        chk(f'answer_code({v!r})', answer_code(v), e)
+    chk("who(by='')", who({'by': ''}), (None, ''))
+    chk("who(by='claude')", who({'by': 'claude'}), ('ai', 'claude'))
+    chk("who(by='홍길동')", who({'by': '홍길동'}), ('human', '홍길동'))
+    chk('ai_evidence({})', ai_evidence({}), (False, '근거 인용(evidence_ref·evidence_quote) 없음'))
+    chk("group_of('골든 DIFF')", group_of('골든 DIFF'), '조회 결과(A1) — AS-IS dev DB 와 데이터 차이 해석')
+    chk("group_of('구현 후 검증')", group_of('구현 후 검증'), '구현 대기(W1 미구현 행 구현 후 자동 재검증) — 사람 결정 불필요')
+    chk("group_of('xyz')", group_of('xyz'), '기타')
+    chk('question_of(target 없음)', question_of({'rule_id': '__NONE__', 'target': ''}, '라벨 명칭 변경 — 기준표·메타 결정 확인'), "'라벨 명칭 변경' 실측 결과가 AS-IS 와 같은가?")
+    chk('question_of(target 있음)', question_of({'rule_id': '__NONE__', 'target': 'Grid1.COL'}, '기타'), "Grid1.COL 의 '기타' 실측 결과가 AS-IS 와 같은가?")
+    print(f'ALL PASS ({len(res)}표본)' if all(res) else f'SOME FAIL  PASS {sum(res)}  FAIL {len(res) - sum(res)}')
+    return 0 if all(res) else 1
+
+
 def main():
     a = sys.argv[1:]
-    if not a: print(__doc__); return 2
-    mid = a[0].upper(); apply = '--apply' in a
+    # 2026-12-10 VMO 20261204041644_SELF: 모르는 '-' 인자는 쓰기 전에 막음(허용 = --apply)
+    if '--help' in a or '-h' in a:
+        print(__doc__); return 0
+    bad = [x for x in a if x.startswith('-') and x not in ('--apply',)]
+    if bad:
+        print(f'[ERROR] 모르는 옵션 {" ".join(bad)}'); print(__doc__); return 2
+    pos = [x for x in a if not x.startswith('-')]
+    if not pos: print(__doc__); return 2
+    mid = pos[0].upper(); apply = '--apply' in a
     od = os.path.join(DOC, 'verify', mid); lp = os.path.join(od, 'verify_ledger.csv'); dp = os.path.join(od, 'decisions.csv')
     led = rdcsv(lp)
     if not led: print(f'[ERROR] 원장 없음 {lp}'); return 2
@@ -178,4 +206,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     sys.exit(main())

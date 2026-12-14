@@ -1,6 +1,6 @@
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
-// VIBEMATE 1.3.1 — 작업 이력: 화면(ID) 단위 작업 전/후 스냅샷(.vibe/history/<ID>/<ts>_<task>/{before,after}) + 화면별/일자별 목록 + 파일 diff
+// VIMAESTRO 1.3.1 — 작업 이력: 화면(ID) 단위 작업 전/후 스냅샷(.vibe/history/<ID>/<ts>_<task>/{before,after}) + 화면별/일자별 목록 + 파일 diff
 //   대상(FE): 페이지 폴더(nscm-fe/features/<f>/src/pages/<dir>) 전체 · 대상(DB 객체): Doc/gen/<ID>/<ID>_PKG.sql, _registration.sql, _revert.sql
 //   before = 작업 시작 직전 · after = 작업 종료 시(없으면 열람 시점의 현재 상태와 비교)
 const vscode = require('vscode');
@@ -128,6 +128,35 @@ function tailText(f, max = 40000) {
 }
 /** 2026-11-24 사용자: Console 클릭 = Console 에 보였던 내용 그대로 다시 보기. 반환 [{ text, cls }]
  *   작업 로그 = 머리 줄(▶ 이름, $ 명령) + 원문 줄 + 끝 줄(■ 종료 exit N, 로그 경로) · AI 실행 로그(stream-json) = 답변, 도구 호출, 결과 줄 */
+/** Claude Code 도구 머리 줄 = 이름(대상). Bash = 명령 첫 줄, 파일 도구 = 프로젝트 기준 경로, Grep, Glob = 패턴, Agent = 설명 */
+function ccHead(name, inp, root) {
+  const i = inp || {}; const n = String(name || 'Tool'); const cut = (s, k) => { s = String(s == null ? '' : s); return s.length > k ? s.slice(0, k) + '…' : s; };
+  const rel = f => { const s = String(f || ''); try { const r = path.relative(root || '', s); return s && r && !r.startsWith('..') && !path.isAbsolute(r) ? r.split(path.sep).join('/') : s.replace(/\\/g, '/'); } catch { return s; } };
+  let a;
+  if (/^(Bash|PowerShell)$/.test(n)) a = cut(String(i.command || '').split(/\r?\n/)[0], 160) + (/\n/.test(String(i.command || '')) ? ' …' : '');
+  else if (/^(Read|Write|Edit|MultiEdit)$/.test(n)) a = rel(i.file_path);
+  else if (n === 'NotebookEdit') a = rel(i.notebook_path);
+  else if (n === 'Grep') a = `pattern: "${cut(i.pattern, 120)}"${i.path ? `, path: "${rel(i.path)}"` : ''}${i.glob ? `, glob: "${i.glob}"` : ''}`;
+  else if (n === 'Glob') a = `pattern: "${cut(i.pattern, 120)}"${i.path ? `, path: "${rel(i.path)}"` : ''}`;
+  else if (n === 'Agent' || n === 'Task') a = cut(i.description, 160);
+  else if (n === 'WebFetch') a = cut(i.url, 160);
+  else if (n === 'WebSearch') a = cut(i.query, 160);
+  else { let s = ''; try { s = JSON.stringify(i); } catch { } a = cut(s === '{}' ? '' : s, 160); }
+  return `${n}(${a || ''})`;
+}
+/** Claude Code 결과 줄 = ⎿ 요약. 구조화 결과(tool_use_result)가 있으면 Read N lines, Found N files, Updated +N -M. 없으면 앞 3줄 + 남은 줄 수 */
+function ccOut(text, tr, err) {
+  const pre = '  ⎿  '; const pad = '     '; const t = tr && typeof tr === 'object' ? tr : null;
+  if (!err && t) {
+    if (t.file && typeof t.file.numLines === 'number') return `${pre}Read ${t.file.numLines} lines\n`;
+    if (Array.isArray(t.structuredPatch)) { let add = 0, del = 0; for (const h of t.structuredPatch) for (const x of (Array.isArray(h.lines) ? h.lines : [])) { if (String(x)[0] === '+') add++; else if (String(x)[0] === '-') del++; } return `${pre}${t.type === 'create' ? 'Wrote' : 'Updated'} · ${add} additions, ${del} removals\n`; }
+    if (typeof t.numFiles === 'number' && t.mode !== 'content') return `${pre}Found ${t.numFiles} file${t.numFiles === 1 ? '' : 's'}\n`;
+  }
+  const L = String(text || '').replace(/\r/g, '').split('\n').filter((x, k, a) => !(k === a.length - 1 && x === ''));
+  if (!L.length) return `${pre}(No content)\n`;
+  const show = L.slice(0, 3).map(x => (x.length > 300 ? x.slice(0, 300) + '…' : x));
+  return pre + show.join('\n' + pad) + (L.length > 3 ? `\n${pad}… +${L.length - 3} lines` : '') + '\n';
+}
 function replayLines(p, it, file) {
   let raw = ''; try { raw = fs.readFileSync(file, 'utf8'); } catch { return [{ text: `로그 파일 없음: ${file}\n`, cls: 'bad' }]; }
   const out = []; const rel = path.relative(p.root, file).split(path.sep).join('/');
@@ -136,13 +165,16 @@ function replayLines(p, it, file) {
     const k = raw.indexOf('--- output ---'); const head = k >= 0 ? raw.slice(0, k) : ''; const body = k >= 0 ? raw.slice(k + 15) : raw;
     const cmd = (head.match(/^\$ .*$/m) || [''])[0]; const pr = (head.split('--- prompt ---')[1] || '').trim();
     out.push({ text: `▶ ${(it && (it.label || it.note)) || 'AI Agent'} \n`, cls: 'cmd' }); if (cmd) out.push({ text: `  ${cmd.slice(0, 300)}\n`, cls: 'cmd' });
-    if (pr) out.push({ text: `💬 ${pr.slice(0, 2000)}\n`, cls: '' });
+    if (pr) out.push({ text: `> ${pr.slice(0, 2000)}\n`, cls: 'cmd' });
+    // 2026-12-10 개선안 20261204092415_SELF(R402): 다시 보기도 Claude Code 화면 양식(● 답변, ● 도구(대상), ⎿ 결과)으로 그림.
+    //   줄마다 원문 stream-json 줄(raw, 2만 자까지)을 함께 넘겨 Console 렌더(workbench ccTool, ccRes)가 원문으로 다시 그릴 수 있게 함
+    const RAW_MAX = 20000; const raw1 = s => (s.length <= RAW_MAX ? s : undefined);
     for (const ln of body.split(/\r?\n/)) {
       const s = ln.trim(); if (!s) continue; let j = null; try { j = JSON.parse(s); } catch { out.push({ text: s + '\n', cls: '' }); continue; }
-      const c = (j.message && j.message.content) || [];
-      if (j.type === 'assistant') for (const x of c) { if (x.type === 'text' && x.text) out.push({ text: `🤖 ${x.text}\n`, cls: '' }); else if (x.type === 'tool_use') out.push({ text: `🔧 ${x.name} ${JSON.stringify(x.input || {}).slice(0, 300)}\n`, cls: 'cmd' }); }
-      else if (j.type === 'user') for (const x of c) { if (x.type === 'tool_result') { const t = Array.isArray(x.content) ? x.content.map(y => y.text || '').join(' ') : String(x.content || ''); out.push({ text: `   ↳ ${t.replace(/\s+/g, ' ').slice(0, 400)}\n`, cls: x.is_error ? 'bad' : '' }); } }
-      else if (j.type === 'result') out.push({ text: `■ ${j.subtype === 'success' && !j.is_error ? '완료' : '실패'}${j.duration_ms ? ` · ${Math.round(j.duration_ms / 1000)}초` : ''}${j.num_turns ? ` · ${j.num_turns}턴` : ''}\n`, cls: j.is_error ? 'bad' : 'ok' });
+      const c = (j.message && Array.isArray(j.message.content) && j.message.content) || []; const r = raw1(s);
+      if (j.type === 'assistant') for (const x of c) { if (x.type === 'text' && x.text) out.push({ text: `● ${x.text}\n`, cls: '', kind: 'text', raw: r }); else if (x.type === 'tool_use') out.push({ text: `● ${ccHead(x.name, x.input, p.root)}\n`, cls: 'cmd', kind: 'tool', id: x.id || '', raw: r }); }
+      else if (j.type === 'user') for (const x of c) { if (x.type === 'tool_result') { const t = Array.isArray(x.content) ? x.content.map(y => y.text || '').join('\n') : String(x.content || ''); out.push({ text: ccOut(t, j.tool_use_result, x.is_error), cls: x.is_error ? 'bad' : '', kind: 'result', id: x.tool_use_id || '', raw: r }); } }
+      else if (j.type === 'result') out.push({ text: `■ ${j.subtype === 'success' && !j.is_error ? '완료' : '실패'}${j.duration_ms ? ` · ${Math.round(j.duration_ms / 1000)}초` : ''}${j.num_turns ? ` · ${j.num_turns}턴` : ''}\n`, cls: j.is_error ? 'bad' : 'ok', kind: 'end', raw: r });
     }
   } else {
     out.push({ text: `▶ ${(it && it.label) || path.basename(file)} \n`, cls: 'cmd' }); if (it && it.note) out.push({ text: `  $ ${it.note}\n`, cls: 'cmd' });
@@ -186,7 +218,7 @@ let panel = null;
 function open(api) {
   const render = () => { const p = api.paths(); panel.webview.html = require('./tiptheme').inject(html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || '', liveOf(p))); };
   if (panel) { panel.reveal(); render(); return; }
-  panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, VIBEMATE ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, VIMAESTRO ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
   panel.webview.onDidReceiveMessage(async m => {
     const p = api.paths();
@@ -218,7 +250,7 @@ function html(items, mode, sel, isLive) {
   }
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${GLASS_CSS}
-:root{--ok:var(--vscode-testing-iconPassed,#3fb950);--warn:var(--vscode-editorWarning-foreground,#d29922);--bad:var(--vscode-errorForeground,#f85149)}
+:root{--warn:var(--vscode-editorWarning-foreground,#d29922);--bad:var(--vscode-errorForeground,#f85149)}
 .it:focus-visible,.f:focus-visible,a.wb:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}
 body{font:12px var(--vscode-font-family);color:var(--vscode-foreground);margin:0;display:flex;height:100vh}
 #l{width:46%;overflow:auto;padding:8px 10px;border-right:1px solid var(--vscode-editorWidget-border,#444)}#r{flex:1;overflow:auto;padding:8px 12px}
@@ -339,4 +371,4 @@ function innerHtml(p, mode, sel, src, view, win) {
   </div>`;
 }
 
-module.exports = { isVma, begin, finish, event, list, open, SNAP_TASKS, GLASS_CSS, innerHtml, afterLabel, nowLocal, fmtLocal, addLog, consoleLogs, tailText, replayLines, recStart, recAdd, recStop, recRead, hasRec };
+module.exports = { isVma, begin, finish, event, list, open, SNAP_TASKS, GLASS_CSS, innerHtml, afterLabel, nowLocal, fmtLocal, addLog, consoleLogs, tailText, replayLines, ccHead, ccOut, recStart, recAdd, recStop, recRead, hasRec };

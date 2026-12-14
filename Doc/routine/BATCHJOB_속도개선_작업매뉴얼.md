@@ -56,6 +56,7 @@
   - 대상 SP 원문을 사내 ZIOUI1 `ALL_SOURCE` 에서 새로 읽고 LAST_DDL_TIME, 줄 수를 적음(hook #152)
   - SP 와 하위 SP 의 COMMIT, AUTONOMOUS_TRANSACTION, 메일 발송(PKG_SEND_MAIL), I/F 가드(RETURN 조건)를 원문에서 찾음
   - 작업 스크립트 첫 줄에 `ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR` 를 둠
+- 도구: `python -u tools/Gen/batch_perf_bench.py fetch <SP>... --dir <진단 폴더>` 를 먼저 씀(원문 `<SP>.ASIS.sql`, LAST_DDL_TIME, 줄 수, ORA_HASH 합, 인자, 부르는 객체 → fetch.json). 종료 코드 1 이상이면 종전처럼 스크립트를 써서 진행
 - 도구: 진단 폴더의 `fetch` 모드 스크립트(`09_apply_tuning.py fetch`, `02_mail_guard.py fetch`)
 - 산출물: `_artifacts/_diagnostics/<대상>_PERF_<YYYYMMDD>/` 폴더, `<SP>.ASIS.sql`
 - 넘어가는 기준: 원문 파일 저장, COMMIT 위치와 메일, I/F 가드 위치 목록 작성
@@ -67,6 +68,7 @@
   - JOB 이름을 받으면 JOB 단계 SP 전부를 대상에 넣음(JOB_PR_SSP_PLN_SHIP_PLAN_40 = BALANCE → CONFIRM_BATCH_40 → SHIP_PLAN_40 → MAIL)
   - 원문 정적 후보: SELECT 목록 함수, 행마다 도는 스칼라 서브쿼리, 조건 없는 이력 테이블 FULL 읽기, 같은 뷰 반복 읽기, WHILE 반복, 행마다 COUNT, 사업부 조건 누락
   - 원천 데이터 최종 일자와 행 수를 적음. 사내 물량이 클라우드와 다르면 SP 전체 대신 문장 단위로 잼
+- 도구: `python -u tools/Gen/batch_perf_bench.py hist <SP> --dir <진단 폴더>` 를 먼저 씀(SCM_SYS_LOG_BATCH 최근 60행, ASH 14일 MODULE별 SQL_ID 상위 → hist.json). 종료 코드 1 이상이면 종전처럼 스크립트를 써서 진행
 - 산출물: `Doc/PERF_점검/BATCH/<모듈>/<대상>_로컬개선요소_<YYYYMMDD>.md` (예 `SHIP_PLAN_40_3SP_로컬개선요소_20261126.md`: 로컬 실행 이력, 로컬 측정, 정적 후보 표, 클라우드 회신 분석)
 - 넘어가는 기준: 단계별 후보 표 작성, 사내 실행 가능 여부 판정(COMMIT, 메일, 가드)
 
@@ -88,6 +90,7 @@
   - 같은 세션 ASH 를 SQL_ID 별로 집계하고 상위 문장의 계획 줄별 표본을 봄(0-b)
   - 2초 이상 문장만 대상으로 고름(#129 §0.4). 0행인데 오래 걸리는 문장을 먼저 의심
   - SP 를 끝까지 돌릴 수 없으면(COMMIT 해서 사내 자료를 바꾸는 배치) 문장을 원형 그대로 떼어 SELECT 로 재고 ROLLBACK
+- 도구: `python -u tools/Gen/batch_perf_bench.py run <SP> --args args.json --result-sql result.sql --label <라벨> [--agg] [--ds0]` 과 `diff <전 json> <후 json>` 을 먼저 씀(MODULE 표시, 읽기 블록, temp 쓰기, 문장별 초 상위 15, 결과 행 수, 해시, 수량 합, ROLLBACK). COMMIT 하는 SP 는 COMMIT 을 뺀 시험 사본으로 잼. 종료 코드 1 이상이면 종전처럼 스크립트를 써서 진행
 - 도구: `03_measure.py <라벨>`, `04_ash_sqlid.py SID SERIAL from to`, `05_plan_lines.py`
 - 산출물: `03_measure_BASE1.log`, `04_ash_BASE1.log`, `05_plan_<SQL_ID>.log`
 - 넘어가는 기준: 병목 SQL_ID 와 원문 줄 번호, 계획 줄, 소요(초)를 표로 적음

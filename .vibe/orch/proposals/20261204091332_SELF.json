@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:13:32+09:00",
   "ms": 1796343212941,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|batchprematuredone",
   "title": "사용자 지적 감지기 추가 U59 batchPrematureDone: P4 요청 343건 중 212건 완료, 131건 실행 중인데 P4 를 완료로 판정함",
   "evidence": "사용자 지적(2026-12-03T17:45:42+09:00) \"현재의 P4 PROJECT내 343건 중 212건 완료되었고 나머지는 지금 실행중입니다. 그런데 왜 P4 가 완료되었다고 판단하는 거죠?\"",
@@ -40,7 +40,65 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T21:31:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:34:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2131"
+    },
+    {
+      "at": "2026-12-13T21:34:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 21:40:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T21:41:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 21개 통과(13.2초), 문장 규칙 위반 0 · 71.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-13 21:41:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213214132_SELF"
+    },
+    {
+      "at": "2026-12-13T21:41:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: 반영 전(2026-12-13 21:34) PASS 811, FAIL 0, ALL PASS, U59 표본 없음 → 반영 뒤(21:38~21:39) PASS 823, FAIL 0, ALL PASS. node --check orch-usercheck.js 통과. doc_style.py orch-usercheck.js --quiet: 위반 0 → 0. 원장 U59 status pending-detector → active. 실제 기록 읽기 실행(21:39): 현재 0건, 2026-12-12 08:00  · 변경 12개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T21-34-23_20261204091332SELF_claude_orch.log",
+      "sec": 348,
+      "costUsd": 1.4575604,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+        "Doc/vm_multi_project/p11/sample_expect.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:59:36+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8635, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U59",
@@ -67,5 +125,68 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797165062636,
+  "autoFp": "01c3254a86",
+  "applyStartMs": 1797165261716,
+  "aiEndMs": 1797165610855,
+  "verifyJudge": {
+    "at": "2026-12-13T21:40:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 21개 통과(13.2초), 문장 규칙 위반 0 · 71.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2131",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797165691038,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 종료 코드 0, ALL PASS, PASS 823, FAIL 0. U59 표본 12건(실패, 경고, 정상) 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_usercheck.js: 반영 전(2026-12-13 21:34) PASS 811, FAIL 0, ALL PASS, U59 표본 없음 → 반영 뒤(21:38~21:39) PASS 823, FAIL 0, ALL PASS. node --check orch-usercheck.js 통과. doc_style.py orch-usercheck.js --quiet: 위반 0 → 0. 원장 U59 status pending-detector → active. 실제 기록 읽기 실행(21:39): 현재 0건, 2026-12-12 08:00 기준 B20261203_REGROUP_R 실패 1건(남은 29건). 전체 시험 run_all.js 는 묶음 지시에 따라 미실행",
+    "note": "targets 의 나머지 시험 파일 20개는 고칠 내용이 없어 손대지 않음. 사용자 중단으로 마무리한 요청은 before_after 에 없던 구분으로 warn 처리함. 2026-12-03 P4 원 사례는 요청 자체가 25/25 로 기록되고 남은 일은 별도 BATCH JOB B20261203_045209 에 있어 이 판정으로는 잡히지 않음",
+    "followups": [
+      {
+        "title": "완료로 기록된 요청에서 넘긴 추가 항목이 다음 BATCH JOB 에 남아 있으면 요청 진척에 함께 표시",
+        "evidence": "batch_history.jsonl: B20261202_110738xxx(P4) 2026-12-03 04:04:06 n25 ended25 left0. 사용자 지적 17:45 에는 B20261203_045209(n279, 04:52:09~12-04 03:10:12)가 실행 중. U59 batchPrematureDone 은 before_after 의 '같은 요청 항목' 기준이라 deferred 를 세지 않음. 지적의 343건 집계 출처는 미확인",
+        "targets": [
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/test/t_orch_batch.js"
+        ],
+        "before_after": "orch-batch.js projOf 는 요청 단위 끝 건수(done/total)만 냄 → 마무리된 요청의 deferred 중 아직 끝나지 않은 건수를 함께 내고 화면에 '요청 항목 끝, 넘긴 항목 N건 진행 중'으로 표시",
+        "verify": "node tools/VibeManager/test/t_orch_batch.js tools/VibeManager → ALL PASS, 넘긴 항목이 남은 표본에서 N건 표시. 반영 전 미측정",
+        "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204091332_SELF",
+  "earlyClosed": "2026-12-13T21:41:31+09:00"
 }

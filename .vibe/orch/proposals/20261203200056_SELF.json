@@ -3,7 +3,7 @@
   "at": "2026-12-03T20:00:56+09:00",
   "ms": 1796295656392,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "quick 계층 파일이 지금 quick.json 과 다름 다시 나누기",
   "title": "quick 계층 파일이 지금 quick.json 과 다름 → 다시 나누기",
   "evidence": "2026-12-03 19:59:57 vibe_merge.merge(manifest_entry.json) 결과 203632바이트 sha 4d77cc84...(manifest_entry 기록과 같음). 지금 tools/VibeManager/quick.json 은 206346바이트 sha 65f51d29... 라 다름",
@@ -23,10 +23,115 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T21:05:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:05:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:57:51), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2105"
+    },
+    {
+      "at": "2026-12-13T21:05:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T21:09:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T21:09:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. vibe_merge.merge(manifest_entry) 대 quick.json: 반영 전 DIFF(206702 대 212581바이트, 2026-12-13 21:08:38) → 반영 뒤 MATCH(212581 대 212581바이트, sha 82208bfe1401f110, 21:08:44). split.js --check: 반영 전 same false, rows 101, src_rows 92 → 반영 뒤 same true, rows 92, src_rows 92 · 변경 10개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T21-05-46_20261203200056SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 1.0950118,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p3/layers/quick/frame.json",
+        "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+        "tools/VibeManager/test/t_task_pick.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:13:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 84.4초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203152630_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797163534731,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797163545729,
+  "aiEndMs": 1797163739817,
+  "verifyJudge": {
+    "at": "2026-12-13T21:09:05+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2105",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797163745846,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 tools/Harness/vibe_merge.py merge(manifest_entry.json) 실행. 21:08:44 출력 'MATCH merged 212581 82208bfe1401f110 src 212581 82208bfe1401f110'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 재측정 21:08:38 'DIFF merged 206702 a2039b6288bfec85 src 212581 82208bfe1401f110'. DIFF 는 개선안과 같음. 바이트 수는 개선안의 203632 대 206346 과 다름. 계층은 12-03 22:21 에 20261203123303_SELF 가 다시 나눴고 quick.json 은 12-12 18:27 에 바뀜"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 MATCH. node Doc/vm_multi_project/p3/layers/quick/split.js --check 출력 same true, rows 92, src_rows 92"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+      "Doc/vm_multi_project/p3/layers/quick/frame.json",
+      "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json"
+    ],
+    "verify_result": "vibe_merge.merge(manifest_entry) 대 quick.json: 반영 전 DIFF(206702 대 212581바이트, 2026-12-13 21:08:38) → 반영 뒤 MATCH(212581 대 212581바이트, sha 82208bfe1401f110, 21:08:44). split.js --check: 반영 전 same false, rows 101, src_rows 92 → 반영 뒤 same true, rows 92, src_rows 92",
+    "note": "분류는 asset_class.csv title = label 대응. 이름이 바뀐 4행(VMO, VMW, VMU, VM Source Backup)은 실행 명령이 같은 예전 행의 분류를 씀. 분류표에 없는 6행(LOOKUP 이관 회신 비교, VMA, 설정, AI 주간 한도 상한, AI 5시간 한도 상한, VMO Role 적용)은 PROJECT 로 두고 unclassified 에 적음. split.js 는 분류표 100행과 원문 92행이 달라 옵션 없이 실행하면 멈추므로 그 함수를 불러 쓰는 임시 스크립트(%TEMP%/vmo_q56/resplit.js)로 나눔. 분류표 갱신은 열린 개선안 20261203224105_SELF 대상이라 새로 올리지 않음. quick.json 이 다시 바뀌면 계층도 다시 나눠야 함. 전체 시험은 지시대로 실행하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261203200056_SELF",
+  "earlyClosed": "2026-12-13T21:09:05+09:00"
 }

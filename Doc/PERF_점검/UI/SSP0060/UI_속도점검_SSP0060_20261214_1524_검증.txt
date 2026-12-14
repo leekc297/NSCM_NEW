@@ -1,0 +1,58 @@
+SQL*Plus 실행 확인 (사내 ZIOUI1, 2026-12-14). 오류 줄 0건. 프로시저별 행 수와 소요
+MNU_BTN_CD                                                                                                                                             |~| SHT_NM                                                                                                                                                                                                   |~|        CNT |~| AVG_TOTAL_SEC |~| MAX_TOTAL_SEC |~| AVG_DB_SEC |~| MAX_DB_SEC |~|    ERR_CNT |~| LAST_DAT
+===== [U4-0] 저장 프로시저 COMMIT 막기(재실행 전 필수)
+===== [U4-1] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN
+V_13 ROWS = 415 , COLS = 54
+V_14 ROWS = 186 , COLS = 11
+PROC_SEC  = 0.28
+FETCH_SEC = 0.05
+TOTAL_SEC = 0.33
+===== [U4-2] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL
+V_13 ROWS = 38579 , COLS = 13
+PROC_SEC  = 0.00
+FETCH_SEC = 0.42
+TOTAL_SEC = 0.42
+===== [U4-3] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN_DETAIL
+V_20 ROWS = 400 , COLS = 68
+PROC_SEC  = 0.00
+FETCH_SEC = 0.66
+TOTAL_SEC = 0.66
+===== [U4-4] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_SHIPMENT_DIVISION
+V_3 ROWS = 3 , COLS = 3
+V_4 ROWS = 4 , COLS = 3
+PROC_SEC  = 0.01
+FETCH_SEC = 0.00
+TOTAL_SEC = 0.01
+===== [U4-5] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_SHIPMENT_RESULT
+V_17 ROWS = 227 , COLS = 17
+PROC_SEC  = 0.15
+FETCH_SEC = 0.04
+TOTAL_SEC = 0.19
+===== [U4-6] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_ERP_SO_NO_CNT
+V_3 ROWS = 1 , COLS = 1
+PROC_SEC  = 0.00
+FETCH_SEC = 0.06
+TOTAL_SEC = 0.06
+===== [U4-7] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS
+V_3 ROWS = 0 , COLS = 1
+V_4 ROWS = 0 , COLS = 1
+V_5 ROWS = 0 , COLS = 1
+PROC_SEC  = 0.00
+FETCH_SEC = 0.00
+TOTAL_SEC = 0.00
+===== [U4-8] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_HOLD_STOCK
+V_11 ROWS = 0 , COLS = 12
+PROC_SEC  = 0.00
+FETCH_SEC = 0.02
+TOTAL_SEC = 0.02
+===== [U4-9] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_MES_STOCK
+V_12 ROWS = 0 , COLS = 9
+PROC_SEC  = 0.00
+FETCH_SEC = 0.00
+TOTAL_SEC = 0.00
+===== [U4-10] 조회 1회 재실행 PKG_SSP0060.P_SSP0060_GET_OWMS_DETAIL
+V_12 ROWS = 20251 , COLS = 25
+PROC_SEC  = 0.00
+FETCH_SEC = 0.63
+TOTAL_SEC = 0.63
+SRC_OBJECT                                                                                                                       |~|   SRC_LINE |~| SQL_ID        |~| CHILD_NUMBER |~| EXECUTIONS |~| ELAPSED_SEC |~| SEC_PER_EXEC |~|    CPU_SEC |~| BUFFER_GETS |~| DISK_READS |~| ROWS_PROCESSED |~| PLAN_HASH_VALUE |~| LAST_ACT |~| SQL_TEXT

@@ -1,0 +1,161 @@
+{
+  "id": "20261213154423_SELF",
+  "at": "2026-12-13T15:44:23+09:00",
+  "ms": 1797144263736,
+  "source": "self",
+  "status": "applied",
+  "sig": "맥락 해석기 harness.json 상대 경로 값 절대 경로 해석 읽는 쪽만 rn",
+  "title": "맥락 해석기 harness.json 읽기에서 상대 경로 값을 프로젝트 루트 기준 절대 경로로 풂(json 값은 그대로)",
+  "evidence": "실패한 안 20261209125648_SELF 의 앞부분만 나눈 첫 조각. tools/VibeManager/vibe-ctx.js:503 readMerged, 506 readHarnessOf, 509 loadHarness 와 tools/Harness/vibe_ctx.py:708 load_harness 는 읽은 값을 그대로 돌려줌. harness.json 2~14줄 경로 13개가 C:\\\\Projects\\\\NSCM 절대 경로라 상대 값으로 바꾸려면 읽는 쪽이 먼저 풀어야 함. 같은 편집을 2026-12-13 15:36 에 시험한 기록: t_vibe_ctx.js ALL PASS 68 → 70, vibe_ctx.py --selftest 46 → 48, t_spec_ctx 36, t_skills 18, t_vm_projects 39, t_project_roundtrip 19, t_orch_hotreload 40 통과. 편집 원문은 .vibe/logs/2026-12-13T15-34-39_20261209125648SELF_claude_orch.log 192~202줄 (반영 실패한 20261209125648_SELF 를 고친 안 · 원인 검증 기대값과 범위가 잘못됨. verify 의 'by_act 보류 50 → 0' 은 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py:32-33 이 index.csv 처리 열을 세는 값인데 index.csv 와 보류를 적는 gen_patches.py:479 가 targets 밖이라 반영해도 50 그대로임(반영 세션 2026-12-13 15:36 기록 50 → 50, 진단 때 index.csv 보류 50행). 보류 50행 중 targets 파일은 harness.json 13행뿐임. before_after 뒷부분(json 값 상대화)은 harness.json 원문 값을 직접 쓰는 도구(tools/Harness/check.js:15, gen.js:14, verify/judge.py:883 등, 반영 세션 기록)가 targets 밖이라 이 안에서 할 수 없음. 앞부분(읽는 쪽 경로 해석)은 시험을 통과했으나 v1 불합격으로 15:37:35 에 되돌려짐)",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "harness.json 값을 원문 그대로 돌려줌 → 경로 키 13개(feRoot, beRoot, asisOutDir, asisSrcRoot, tobeOutDir, genOutDir, analysisRoot, gapDir, rulesDir, tobePkgDir, dbconnDir, vibeRulesDir, verifyDir)의 값이 상대 경로면 프로젝트 루트에 붙여 절대 경로로 돌려줌. 절대 경로, 빈 값, 없는 키는 그대로 둠. vibe-ctx.js 는 absHarnessPaths(h, root) 를 만들어 loadHarness, readHarnessOf 에 적용하고 내보냄. vibe_ctx.py 는 abs_harness_paths(h, root) 를 만들어 load_harness 에 적용함. t_vibe_ctx.js 에 H5 시험 2건, vibe_ctx.py 자체 시험에 2건을 더함. harness.json, index.csv 는 고치지 않음(보관된 추가 항목 2건에서 처리)",
+  "verify": "1) node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 68(반영 세션 2026-12-13 15:36 측정, 진단 때는 미측정) → 반영 뒤 H5 2건이 늘어 ALL PASS 70, H1·H4 의 NSCM 값 비교 줄은 PASS 유지. 2) python tools/Harness/vibe_ctx.py --selftest: 반영 전 ALL PASS (46)(진단 때 측정) → 반영 뒤 2건이 늘어 ALL PASS (48). 3) Grep 'absHarnessPaths|abs_harness_paths' 로 tools 의 js, py: 반영 전 파일 0개 → 반영 뒤 targets 의 vibe-ctx.js, vibe_ctx.py 에 있음",
+  "rollback": "vibe-ctx.js, vibe_ctx.py, t_vibe_ctx.js 를 반영 전 백업으로 되돌림. json 값을 바꾸지 않아 다른 파일은 되돌릴 것 없음",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T21:39:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:39:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2139"
+    },
+    {
+      "at": "2026-12-13T21:39:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T21:42:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(2.7초), 문장 규칙 위반 0 · 3.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T21:42:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-13 21:39~21:41 실행. t_vibe_ctx.js 'ALL PASS  68' → 'ALL PASS  70'. vibe_ctx.py --selftest 'ALL PASS (46)' → 'ALL PASS (48)'. Grep 0개 → 2개 파일. node --check vibe-ctx.js 통과. doc_style.py --quiet: 'vibe-ctx.js | 문장 11 | 위반 0'(반영 전 0), 'vibe_ctx.py | 문장 80 | 위반 0'. 반영 뒤 추가 실행(반영 전 미측정): t_orch_hot · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T21-39-38_20261213154423SELF_claude_orch.log",
+      "sec": 149,
+      "costUsd": 0.9861664,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:59:37+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8635, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T23:17:45+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T23:16:14+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103403_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "repairOf": "20261209125648_SELF",
+  "repairRoot": "20261209125648_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797165547574,
+  "autoFp": "fc320fabc6",
+  "applyStartMs": 1797165573103,
+  "aiEndMs": 1797165727511,
+  "verifyJudge": {
+    "at": "2026-12-13T21:42:14+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(2.7초), 문장 규칙 위반 0 · 3.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2139",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797165737671,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 68(21:39:54) → 반영 뒤 ALL PASS 70(21:41:20). H5 2건 PASS, H1·H4 NSCM 값 비교 줄 PASS 유지(키 42)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/vibe_ctx.py --selftest: 반영 전 ALL PASS (46) → 반영 뒤 ALL PASS (48). 더한 2건 PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "Grep 'absHarnessPaths|abs_harness_paths' tools 의 js, py: 반영 전 파일 0개 → 반영 뒤 2개(tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-13 21:39~21:41 실행. t_vibe_ctx.js 'ALL PASS  68' → 'ALL PASS  70'. vibe_ctx.py --selftest 'ALL PASS (46)' → 'ALL PASS (48)'. Grep 0개 → 2개 파일. node --check vibe-ctx.js 통과. doc_style.py --quiet: 'vibe-ctx.js | 문장 11 | 위반 0'(반영 전 0), 'vibe_ctx.py | 문장 80 | 위반 0'. 반영 뒤 추가 실행(반영 전 미측정): t_orch_hotreload 40, t_project_create 61, t_project_roundtrip 19/19, t_skills 18, t_spec_ctx 36, t_vm_projects 39, t_wizard_panel ALL PASS",
+    "note": "harnessDir 만 받은 호출에서도 기준 폴더가 있도록 harnessAt 이 root 를 함께 돌려줌. 키 목록 HARNESS_PATH_KEYS 도 내보냄. harness.json, index.csv 는 고치지 않음. check.js, gen.js, judge.py 처럼 harness.json 을 직접 읽는 도구는 상대 값을 풀지 못하므로 json 값은 절대 경로로 둠(코드 주석에 적음). 시험 7개를 묶은 명령은 권한 설정에 막혀 하나씩 실행함. run_all.js 전체 시험은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261213154423_SELF",
+  "earlyClosed": "2026-12-13T21:42:17+09:00",
+  "effectiveMs": 1797171374727,
+  "effectiveAt": "2026-12-13T23:16:14+09:00"
+}

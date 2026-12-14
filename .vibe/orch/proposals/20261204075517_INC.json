@@ -3,12 +3,33 @@
   "at": "2026-12-04T07:55:17+09:00",
   "ms": 1796338517017,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 감지기 안내 문구 창 연 뒤 첫 실행 n분 고정 을 실제 대기 값으로 바꿈",
   "title": "U32 감지기 안내 문구 '창 연 뒤 첫 실행 25분 고정' 을 실제 대기 값으로 바꿈",
   "evidence": "tools/VibeManager/orch-usercheck.js:954 주석, 978 detail 문구가 25분 고정을 적음. 이번 안 반영 뒤에는 주기를 넘으면 60초라 문구가 틀려짐",
   "targets": [
-    "tools/VibeManager/orch-usercheck.js"
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "detail '창 연 뒤 첫 실행 25분 고정(orch-consult.js init)' → orch-consult firstDelayMs() 값을 분으로 적음",
   "verify": "node tools/VibeManager/test/t_orch_usercheck.js : 반영 전 미측정, 기대 FAIL 0. 같은 파일을 고치는 20261204044617_SELF 와 함께 반영",
@@ -18,14 +39,117 @@
   "levelWhy": "",
   "incident": "20261204_072240_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T19:19:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T19:19:05+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 21개 더함: tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_offthread.js, tools/VibeManager/test/t_orch_batch_park.js, tools/VibeManager/test/t_orch_ccwork.js"
+    },
+    {
+      "at": "2026-12-09T19:20:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7009, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self1919"
+    },
+    {
+      "at": "2026-12-09T19:20:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T19:23:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7012, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09T19:23:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 반영 전 → 반영 뒤. t_orch_usercheck.js: ALL PASS(FAIL 0) → ALL PASS(FAIL 0, U32 시험 3건 추가). 반영 뒤 detail 예 '창 연 뒤 첫 실행 대기 1분(orch-consult.js firstDelayMs)'. node --check orch-usercheck.js: 출력 없음. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 327 | 위반 0' → '문장 327 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T19-20-52_20261204075517INC_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.8754736,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
   "kind": "detector",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 08:00:55",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796811543460,
+  "autoFp": "8ec6ed3666",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796811651032,
+  "aiEndMs": 1796811738258,
+  "verifyJudge": {
+    "at": "2026-12-09T19:22:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801522855072,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7012, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self1919",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796811838979,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js 반영 전 ALL PASS(FAIL 0줄) → 반영 뒤 ALL PASS(FAIL 0줄, 새 시험 3건 포함: 'U32 firstDelayMs 없음 = 첫 실행 대기 미확인, 25분 고정 문구 없음', 'U32 firstDelayMs 60000 = 첫 실행 대기 1분', 'U32 firstDelayMs 25분 = 첫 실행 대기 25분')"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 반영 전 → 반영 뒤. t_orch_usercheck.js: ALL PASS(FAIL 0) → ALL PASS(FAIL 0, U32 시험 3건 추가). 반영 뒤 detail 예 '창 연 뒤 첫 실행 대기 1분(orch-consult.js firstDelayMs)'. node --check orch-usercheck.js: 출력 없음. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 327 | 위반 0' → '문장 327 | 위반 0'",
+    "note": "U32 fail detail 의 '창 연 뒤 첫 실행 25분 고정(orch-consult.js init)' 을 '창 연 뒤 첫 실행 대기 <firstDelayMs()/60000>분(orch-consult.js firstDelayMs)' 로 바꿈. 모듈이 준비되지 않았거나(ready false) 함수가 없으면 '미확인'. 954줄 주석도 같은 내용으로 고침. 같은 파일 대상 20261204044617_SELF 의 consult.hold 판정은 이미 들어 있어 건드리지 않음. targets 의 다른 test 파일 19개는 이번 문구 변경과 관련 없어 고치지 않음."
+  },
+  "snap": "prop_20261204075517_INC"
 }

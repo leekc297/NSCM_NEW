@@ -57,4 +57,6 @@ namespace TrapI
         void L() { Data.RunPath(q, "T_T"); }
     }
     public class OpenT { void O() { var t = new TwoCtor("DM.T_TS_"); } }
+    // 2026-12-11 개선안 20261203090806_SELF: 종전 합집합 경로에서 생성 지점 메서드 매개변수가 남으면 {?this.필드} 로 둠
+    public class OpenTP { void O(string pp) { var t = new TwoCtor(pp); } }
 }

@@ -1,0 +1,146 @@
+{
+  "id": "20261209231036_INC",
+  "at": "2026-12-09T23:10:36+09:00",
+  "ms": 1796825436290,
+  "source": "incident",
+  "status": "applied",
+  "sig": "msg guard.js 승인 뒤 실행을 프로세스 원장 경유로 바꿈",
+  "title": "msg-guard.js 승인 뒤 실행을 프로세스 원장 경유로 바꿈",
+  "evidence": "tools/VibeManager/msg-guard.js:84 const cp = require('child_process'). test/t_proc_registry.js:14 정규식 /require\\((['\"])child_process\\1\\)/ 에 걸림. 2026-12-09 23:10:08 재실행 PASS 21 FAIL 1. 다른 파일 예 claude-login.js:11 require('./proc-registry').cp('claude-login'). proc-registry.js:45-48 cp() 는 raw child 를 그대로 돌려주고, init 전이면 기록만 건너뜀(proc-registry.js:24)",
+  "targets": [
+    "tools/VibeManager/msg-guard.js",
+    "tools/VibeManager/test/t_msg_guard.js"
+  ],
+  "before_after": "msg-guard.js:84 변경 전 'const cp = require('child_process');' → 변경 후 'const cp = require('./proc-registry').cp('msg-guard'); // VM 하위 프로세스 원장(proc-registry) 경유'. 나머지 줄 변경 없음. 승인한 문구 생성 명령을 실행하면 .vibe/orch/procs.jsonl 에 start, end 가 남고, VM 창을 닫을 때 정리 대상이 됨",
+  "verify": "node --check tools/VibeManager/msg-guard.js. node tools/VibeManager/test/t_proc_registry.js tools/VibeManager 지금 PASS 21 FAIL 1 → 기대 PASS 22 FAIL 0 ALL PASS. msg-guard 시험 파일이 있으면 그 시험도 실행(반영 전 미측정). node tools/VibeManager/test/run_all.js tools/VibeManager 지금 CHANGELOG.md:141 기준 FAIL 2 → 기대 FAIL 1(t_spec_ctx.js 만 남음)",
+  "rollback": "msg-guard.js:84 를 'const cp = require('child_process');' 로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 서명 과거 사건 0건, 2026-12-09 새로 만든 파일 1개의 1줄 결함. 재발 조건 없음",
+  "incident": "20261209_164752_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T03:41:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:41:29+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 1개 더함: tools/VibeManager/test/t_msg_guard.js"
+    },
+    {
+      "at": "2026-12-10T03:42:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0341"
+    },
+    {
+      "at": "2026-12-10T03:42:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:43:12+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 줄이 이미 개선안 내용으로 바뀌어 있어 고치지 않음. t_msg_guard.js 는 targets 에 있으나 추가할 시험이 없어 수정하지 않음. 줄 끝 주석 문구는 before_after 의 '// VM 하위 프로세스 원장(proc-registry) 경유'와 다른 '/* 하위 프로세스 원장 경유(t_proc_registry 규칙) */' 이고 동작은 ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T03:43:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.6초), 문장 규칙 위반 0 · 17.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:43:30+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 node tools/VibeManager/test/run_all.js tools/VibeManager 지금 CHANGELOG.md:141 기준 FAIL 2 → 기대 FAIL 1(t_spec_ctx.js 만 남음) (run_all.js 전체 시험은 이 요청 지시로 실행하지 않음. 다른 안 편집이 섞이므로 묶음의 마지막 안이)"
+    },
+    {
+      "at": "2026-12-10T03:43:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건. 2026-12-10 03:42 실행. msg-guard.js:84 에 'const cp = require('./proc-registry').cp('msg-guard');' 가 이미 있음. node --check → CHECK_OK. t_proc_registry PASS 21 FAIL 1 → PASS 22 FAIL 0 ALL PASS. t_msg_guard PASS 35 FAIL 0. doc_style 'msg-guard.js | 문장 24 | 위반 0 |'(반영 전 0 → 0, 늘지 않음). run_all.js 는 묶음 끝 VMO  · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-42-05_20261209231036INC_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.5055158000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796841687433,
+  "autoFp": "f7fbaabbd8",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_msg_guard.js"
+  ],
+  "applyStartMs": 1796841724722,
+  "aiEndMs": 1796841788978,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "node tools/VibeManager/test/run_all.js tools/VibeManager 지금 CHANGELOG.md:141 기준 FAIL 2 → 기대 FAIL 1(t_spec_ctx.js 만 남음)",
+      "why": "run_all.js 전체 시험은 이 요청 지시로 실행하지 않음. 다른 안 편집이 섞이므로 묶음의 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행함",
+      "status": "open",
+      "at": "2026-12-10T03:43:12+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T03:43:12+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.6초), 문장 규칙 위반 0 · 17.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0341",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841809951,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/msg-guard.js → CHECK_OK"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_proc_registry.js tools/VibeManager → PASS 22 FAIL 0, 'PASS VM js 에 child_process 직접 require 없음', 'ALL PASS'(반영 전 PASS 21 FAIL 1)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_msg_guard.js tools/VibeManager → 't_msg_guard PASS 35 FAIL 0'(반영 전 미측정)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 이 요청 지시로 실행하지 않음. 다른 안 편집이 섞이므로 묶음의 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행함"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 03:42 실행. msg-guard.js:84 에 'const cp = require('./proc-registry').cp('msg-guard');' 가 이미 있음. node --check → CHECK_OK. t_proc_registry PASS 21 FAIL 1 → PASS 22 FAIL 0 ALL PASS. t_msg_guard PASS 35 FAIL 0. doc_style 'msg-guard.js | 문장 24 | 위반 0 |'(반영 전 0 → 0, 늘지 않음). run_all.js 는 묶음 끝 VMO 게이트 몫이라 미실행.",
+    "note": "대상 줄이 이미 개선안 내용으로 바뀌어 있어 고치지 않음. t_msg_guard.js 는 targets 에 있으나 추가할 시험이 없어 수정하지 않음. 줄 끝 주석 문구는 before_after 의 '// VM 하위 프로세스 원장(proc-registry) 경유'와 다른 '/* 하위 프로세스 원장 경유(t_proc_registry 규칙) */' 이고 동작은 같음."
+  },
+  "snap": "prop_20261209231036_INC",
+  "earlyClosed": "2026-12-10T03:43:30+09:00"
+}

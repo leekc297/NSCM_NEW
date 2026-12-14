@@ -18,7 +18,7 @@
     "hasResult": true,
     "lastType": "keep_alive"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -47,6 +47,11 @@
       "turns": 31,
       "costUsd": 1.2318056000000004,
       "files": []
+    },
+    {
+      "at": "2026-12-10T09:11:29+09:00",
+      "by": "VMA",
+      "what": "오류 아님으로 닫음: 2026-12-05T13:05:20 실행이 정상 결과(성공)를 낸 뒤 VMO 가 끊어 exit 1(결과 뒤 끊기). 12-10 orch-watch.js 가 이 경우 사건을 만들지 않게 고침. 종전 상태 acting"
     }
   ],
   "rec": "끊긴 작업(개선안 반영 NSCM 회귀 게이트 1~6 측정)을 새 세션으로 1회 다시 실행. 다른 개선안이 이미 끝낸 작업이면 다시 실행하지 않고 그 근거를 적어 해결 처리",

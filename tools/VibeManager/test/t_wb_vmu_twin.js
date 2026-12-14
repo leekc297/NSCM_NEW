@@ -32,4 +32,6 @@ const k2 = vr.newKey(); wbm._vma.vmaSaveMeta({ vmaKey: k2, free: true, claudeSes
 chk('③ VMA meta = 화면 ID 빈 값(종전 그대로)', (vr.loadMeta(P, k2) || {}).id === '' && vr.loadMeta(P, k2).title === '작업');
 const k3 = vr.newKey(); wbm._vma.vmaSaveMeta({ vmaKey: k3, free: false, api: { paths: () => P } });
 chk('③ getState 없는 창 = 오류 없이 저장', !!vr.loadMeta(P, k3));
+chk('③ 창 정보 저장 = 임시 파일에 쓰고 바꿈, 임시 파일 남지 않음(개선안 20261204122137_INC)', !fs.readdirSync(vr.dirOf(P)).some(f => /\.t$/.test(f)) && /writeFileAtomic \|\| fr\.writeFileSyncRetry\)\(metaOf\(p, k\)/.test(fs.readFileSync(path.join(dir, 'vma-restore.js'), 'utf8')));
+try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 정리 실패 무시 */ }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -1,0 +1,102 @@
+{
+ "id": "SCP0095",
+ "started": "2026-12-13 07:33:18.650",
+ "tool": "asis_live_run.py",
+ "steps": [
+  {
+   "step": "open",
+   "cmd": "open",
+   "at": "2026-12-13 07:33:45.147",
+   "in_menu": true,
+   "open_timed_out": true,
+   "ui_busy_sec": 210,
+   "ok": false,
+   "error": "TimeoutException: UI thread busy (modal dialog?)",
+   "done": "2026-12-13 07:37:15.808",
+   "open_diag": {
+    "forms": [
+     "GSCM_MainForm",
+     "AlertForm"
+    ],
+    "dialogs": [
+     {
+      "at": "2026-12-13 07:35:15.157",
+      "kind": "form",
+      "form_type": "AlertForm",
+      "caption": "New SCM DM System Go-Live",
+      "text": "",
+      "buttons": [],
+      "action": "held"
+     }
+    ]
+   }
+  },
+  {
+   "step": "shot_open_fail",
+   "cmd": "shot",
+   "at": "2026-12-13 07:37:16",
+   "ok": true,
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0095\\run_20261213_073318\\shots\\SCP0095_00_open_fail.png",
+   "width": 1280,
+   "height": 768,
+   "missed": 0
+  },
+  {
+   "step": "sweep",
+   "ok": true,
+   "left": 0,
+   "dialogs_open": 0,
+   "closed": 0,
+   "error": null
+  }
+ ],
+ "status": "FAIL",
+ "gate": {
+  "opened": false,
+  "grid_headers": false,
+  "grid_rows": false,
+  "shots": 1,
+  "calls": 0,
+  "calls_with_params": 0
+ },
+ "client_base_url": "http://localhost:8086/",
+ "other_launchers": [],
+ "scenario": null,
+ "menu_warm_sec": 0.64,
+ "menu_warm_rows": 255,
+ "user_id": "jaeuk.shin",
+ "prev_user_id": "jaeuk.shin",
+ "main": {
+  "title": "SCM DEV ",
+  "user": "DEV ENV : Login : 신재욱 [업무혁신.SCM PI.공급/생산SCM PI팀]",
+  "menu_count": 255
+ },
+ "dialogs": [
+  {
+   "at": "2026-12-13 07:35:15.157",
+   "kind": "form",
+   "form_type": "AlertForm",
+   "caption": "New SCM DM System Go-Live",
+   "text": "",
+   "buttons": [],
+   "action": "held"
+  }
+ ],
+ "popups_closed": [],
+ "counts": {
+  "controls": 0,
+  "layout_items": 0,
+  "grids": 0,
+  "sheets": 0,
+  "header_cols": 0,
+  "data_rows": 0,
+  "grid_rows": 0,
+  "calls_total": 14,
+  "calls_screen": 0,
+  "calls_find": 0,
+  "dialogs": 1
+ },
+ "why": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+ "ended": "2026-12-13 07:38:51.743",
+ "exit": 2
+}

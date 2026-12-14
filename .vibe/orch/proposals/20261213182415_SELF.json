@@ -1,0 +1,32 @@
+{
+  "id": "20261213182415_SELF",
+  "at": "2026-12-13T18:24:15+09:00",
+  "ms": 1797153855739,
+  "source": "self",
+  "status": "pending",
+  "sig": "tanstack table vn 화면 틀을 만들고 gen.js 허용 그리드를 templates.js grids 로 합침",
+  "title": "tanstack-table-v8 화면 틀을 만들고 gen.js 허용 그리드를 templates.js GRIDS 로 합침",
+  "evidence": "gen.js:38 GEN_GRIDS 와 templates.js GRIDS 가 같은 값을 따로 가짐. 틀 있는 그리드 2종이 유료라 org.paidOk=false 입력에서 proposeGen 안 0개(2026-12-13 실측)",
+  "targets": [
+    "tools/Harness/templates.js",
+    "tools/Harness/gen.js",
+    "tools/Harness/generative/g3b_tobe.js"
+  ],
+  "before_after": "틀 2종, 목록 2곳 → tanstack-table-v8 틀을 더한 3종, gen.js 가 templates.js GRIDS 를 읽음. g3b_tobe.js S7 의 고정 그리드 표본은 틀 없는 다른 그리드로 바꿈",
+  "verify": "g3b_tobe.js proposeGen 에 needs grid.virtual(선택), scale S, tenancy single, org.paidOk=false 를 넣은 안 수: 지금 0, 기대 1 이상. 그 안으로 flow.js --until G7 실행 시 genOk = 화면 수(반영 전 미측정)",
+  "rollback": "대상 3개 파일 반영 전 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209042905_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

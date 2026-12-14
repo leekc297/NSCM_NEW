@@ -1,0 +1,176 @@
+{
+  "id": "20261210072322_SELF",
+  "at": "2026-12-10T07:23:22+09:00",
+  "ms": 1796855002677,
+  "source": "self",
+  "status": "applied",
+  "sig": "버튼 실행 대상 고르기에서 처리기 이름 파생 컨트롤 팝업 폼 다른 화면 소스 컨트롤 빼기",
+  "title": "버튼 실행 대상 고르기에서 처리기 이름 파생 컨트롤, 팝업 폼, 다른 화면 소스 컨트롤 빼기",
+  "evidence": "Doc/verify/_REPORT_asislive_btnfail_20261203.md 처리기 이름 다름 11건, 팝업 소속 22건, 다른 화면 또는 사본 소스 7건. tools/AsisLive/asis_live_scen_run.py:100~117 plan() 이 entry 의 event:X_Click 과 event:this.Y.Click 을 둘 다 누를 컨트롤로 넣고 src 파일이 팝업, 다른 화면이어도 메인 화면에서 누름",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_run.py"
+  ],
+  "before_after": "entry 에 event:this.Y.Click 이 있으면 X_Click 파생 이름 제외, src 가 메뉴 클래스 파일(screen_src_file)과 다르면 팝업 분기로 넘김 → 메인 화면 '컨트롤 없음' 실패 대상 40건 제외",
+  "verify": "python tools/AsisLive/asis_live_scen_run.py <ID> --plan 으로 47건 화면의 실행 대상 수 비교. 반영 전 미측정. 기대값 = 처리기 이름 다름 11건, 팝업 소속 22건, 다른 화면 소스 7건이 실행 대상에서 빠짐",
+  "rollback": ".bak 백업으로 asis_live_scen_run.py 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T07:31:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T07:31:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8350, FAIL 4)(반영 전 시험 결과 재사용, 잰 시각 07:10:57), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self0731"
+    },
+    {
+      "at": "2026-12-13T07:31:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 07:46:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T07:46:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 07:47:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213074658_SELF"
+    },
+    {
+      "at": "2026-12-13T07:47:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 07:45 실행. 반영 전 → 반영 뒤: 처리기 이름 다름 11 → 0, 팝업 소속 22 → 0, 다른 화면 소스 7 → 0(실행 대상 기준). 27개 화면 버튼 합계 149 → 102. python -m py_compile 통과. 백업본과 145개 화면 비교 출력: 'todo 423 -> 341 added []', off_main 33, alias 49, 사유 없이 빠진 버튼 0건. 처리기 이름으로 빠진 것 중 누를 버튼이 없어진 분기는 SCP0126 exitButton 1건이며 연결된 btnExit 가 팝업  · 변경 42개 파일 · 대상 목록 밖 변경 41개: Doc/asislive/SCP0095/latest.json, Doc/asislive/SCP0095/run_20261213_073318/_cmd/001.res.json, Doc/asislive/SCP0095/run_20261213_073318/_cmd/002.res.json, Doc/asislive/SCP0095/run_20261213_073318/_cmd/003.res.json, Doc/asislive/SCP0095/run_20261213_073318/_cmd/004.res.json, Doc/asislive/SCP0095/run_20261213_073318/_cmd/005.res.json",
+      "log": ".vibe\\logs\\2026-12-13T07-31-35_20261210072322SELF_claude_orch.log",
+      "sec": 911,
+      "costUsd": 2.0680164,
+      "files": [
+        "Doc/asislive/SCP0095/latest.json",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/001.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/002.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/003.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/004.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/005.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/006.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/007.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/008.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/009.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/010.res.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/_cmd/_ready.txt",
+        "Doc/asislive/SCP0095/run_20261213_073318/calls.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/captures/001_open_LogIn.jpg",
+        "Doc/asislive/SCP0095/run_20261213_073318/captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/SCP0095/run_20261213_073318/captures/003_end.jpg",
+        "Doc/asislive/SCP0095/run_20261213_073318/controls.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/grids.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/run.json",
+        "Doc/asislive/SCP0095/run_20261213_073318/shots/SCP0095_00_open_fail.png",
+        "Doc/asislive/SCP0095/run_20261213_073318/summary.md",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/001.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/002.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/003.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/004.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/005.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/006.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/007.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/008.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/009.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/010.res.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/_cmd/_ready.txt",
+        "Doc/asislive/SCP0095/run_20261213_074000/calls.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/captures/001_open_LogIn.jpg",
+        "Doc/asislive/SCP0095/run_20261213_074000/captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/SCP0095/run_20261213_074000/captures/003_end.jpg",
+        "Doc/asislive/SCP0095/run_20261213_074000/controls.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/grids.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/run.json",
+        "Doc/asislive/SCP0095/run_20261213_074000/shots/SCP0095_00_open_fail.png",
+        "Doc/asislive/SCP0095/run_20261213_074000/summary.md"
+      ]
+    },
+    {
+      "at": "2026-12-13T07:53:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8361, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.2초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203090811_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797114667865,
+  "autoFp": "91db918082",
+  "applyStartMs": 1797114691720,
+  "aiEndMs": 1797115606159,
+  "verifyJudge": {
+    "at": "2026-12-13T07:46:56+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0731",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797115616046,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/AsisLive/asis_live_scen_run.py <26개 화면> --plan 을 백업본과 수정본으로 실행해 비교. 버튼 수 예: DMF0003 9 → 6, DMF0043 4 → 2, DMF0051 8 → 6, SCP0007 2 → 0, SCP0050 5 → 0, SCP0107 3 → 1, SCP0121 2 → 0, SCP0126 6 → 0, SSP0046 6 → 4, SCP0104 3 → 2. 실패 기록 50건의 27개 화면(DMF0048 포함) 합계 149 → 102"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "_scen_run_fail.csv 와 원인 분류 보고서를 plan() 결과와 대조. 처리기 이름 다름 11건, 팝업 소속 22건, 다른 화면 소스 7건이 실행 대상 40건 → 0건. SCP0126 lbl_Today(연결 끊긴 처리기, 팝업 원문) 1건도 함께 빠짐"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_scen_run.py"
+    ],
+    "verify_result": "2026-12-13 07:45 실행. 반영 전 → 반영 뒤: 처리기 이름 다름 11 → 0, 팝업 소속 22 → 0, 다른 화면 소스 7 → 0(실행 대상 기준). 27개 화면 버튼 합계 149 → 102. python -m py_compile 통과. 백업본과 145개 화면 비교 출력: 'todo 423 -> 341 added []', off_main 33, alias 49, 사유 없이 빠진 버튼 0건. 처리기 이름으로 빠진 것 중 누를 버튼이 없어진 분기는 SCP0126 exitButton 1건이며 연결된 btnExit 가 팝업 소속임. 전에 눌린 기록이 있는데 메인 화면에 없는 컨트롤로 빠진 것은 SCP0126 btnOK 1건이며 SCP0126_SingleDatePopup 에만 선언돼 있고 당시 기록은 호출 0건, 팝업 0건임. 런처 실측은 미실행",
+    "note": "개선안 문구대로 파일이 다르면 모두 빼면 전에 눌린 DMF0003, DMF0021, DMF0042, DMF0051, DMF0081 버튼도 빠져, 메인 폼 원문에 같은 이름이 있으면 남기는 조건을 더함. 팝업 분기로 넘김은 건너뛴 목록에 사유와 원문 파일 이름을 남기는 것까지임. plan() 시간은 145개 화면 합계 0.3초 → 98.9초(원문 파일 찾기, 화면마다 1번 저장해 다시 씀). 측정용 임시 파일 %TEMP%/bf_* 는 삭제 명령이 승인 대기로 막혀 남음",
+    "followups": [
+      {
+        "title": "팝업 안 버튼 분기를 팝업을 연 상태에서 누르는 단계 추가",
+        "evidence": "20261210072322_SELF 반영 뒤 팝업 소속 22건(SCP0050 btnLeft, SCP0121 btnRight, SSP0046 btnLeft 등)이 plan() 건너뛴 목록에 '팝업 분기 · 메인 화면에 없는 컨트롤' 로만 남음. asis_live_scen_run.py 의 plan() 건너뛴 목록을 받아 실행하는 코드는 이번 검색에서 찾지 못함",
+        "targets": [
+          "tools/AsisLive/asis_live_scen_run.py"
+        ],
+        "before_after": "건너뛴 목록 기록만 있음 → 원문에서 팝업을 여는 버튼이나 셀을 찾아 팝업을 연 뒤 그 안의 버튼을 누르고 결과를 acts.json 에 기록. 저장 계열과 상태 변경 이름 규칙은 그대로 적용",
+        "verify": "python tools/AsisLive/asis_live_scen_run.py SCP0050 SCP0121 SSP0046 --plan. 지금 값 = 버튼 0, 0, 4. 기대값 = 팝업 안 버튼 대상 수가 SCP0050 5, SCP0121 2, SSP0046 2 로 따로 출력됨",
+        "rollback": ".bak 백업으로 asis_live_scen_run.py 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261210072322_SELF",
+  "earlyClosed": "2026-12-13T07:46:56+09:00"
+}

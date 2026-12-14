@@ -1,0 +1,115 @@
+{
+  "id": "20261213190946_SELF",
+  "at": "2026-12-13T19:09:46+09:00",
+  "ms": 1797156586740,
+  "source": "self",
+  "status": "applied",
+  "sig": "분류 원장에 없는 소스 n건 분류 rn",
+  "title": "분류 원장에 없는 소스 5건 분류(검증을 대상 5행으로 한정)",
+  "evidence": "level L2, levelWhy: 검증 기준 오류 1건. 대상 5건 = tools/Role/security/secret_scan.py, tools/Role/security/test_secret_scan.py, tools/Role/security/skills/role-security-secret-scan/SKILL.md, tools/Role/security/skills/role-security-secret-tracked/SKILL.md, tools/VibeManager/templates/project/.env.example.tpl. 2026-12-13 19:09 측정: new_assets_class.csv 1565행 중 5건 행 0건, asset_class.csv 와 pack_members.csv 에도 없음. 지난 반영이 만든 5행은 Doc/vm_multi_project/p9/new_assets_class.csv.bak_prerestore_20261213_185301 끝에 있음(1570행, 앞부분 바이트가 지금 원장과 같음, 중복 0, 빈 분류 0, confirm Y 0). 저장소 전체의 나머지 미분류 54건은 보관된 추가 항목에서 다룸 (반영 실패한 20261209120611_SELF 를 고친 안 · 원인 검증 기대값이 대상 밖 파일 상태에 걸림. 입력 파일 proposal.verify 는 저장소 전체의 미분류 소스 건수(.pyc, .vsix, .log 제외)를 5 → 0 으로 기대했으나, 반영 때 잰 값은 59(2026-12-13 18:51:40) → 54(18:52:20)임. 대상 5건은 5 → 0 으로 분류됨. 남은 54건은 2026-12-09 11:15 뒤 생긴 파일로 반영 결과에 기록됨. history 18:53:01 에 v2 실패로 편집이 되돌려졌고, 2026-12-13 19:09:17 측정에서 new_assets_class.csv 는 1565행, 대상 5건 행 0건임. 게이트는 실행 전이라 gate 는 null 임)",
+  "targets": [
+    "Doc/vm_multi_project/p9/new_assets_class.csv"
+  ],
+  "before_after": "대상 5건 행 없음 → 원장 끝에 5행 추가. 분류 값 = secret_scan.py, role-security-secret-scan/SKILL.md, role-security-secret-tracked/SKILL.md 는 BASE-TPL, test_secret_scan.py, .env.example.tpl 은 BASE. 위 사본의 마지막 5행을 원본 파일의 근거 줄과 대조한 뒤 그대로 옮김. 사본 파일 전체로 덮어쓰지 않고 행만 추가함(그 사이 다른 안이 행을 더했으면 보존). 중간에 끼우지 않아 move_list.csv 의 원장 줄 번호 참조가 유지됨. move_list.csv 는 이 안에서 고치지 않음",
+  "verify": "1) grep -cE \"tools/Role/security/(test_)?secret_scan\\.py,|role-security-secret-(scan|tracked)/SKILL\\.md,|templates/project/\\.env\\.example\\.tpl,\" Doc/vm_multi_project/p9/new_assets_class.csv : 반영 전 0(2026-12-13 19:09:08) → 반영 뒤 기대 5. 2) python csv.DictReader(encoding utf-8-sig)로 원장을 읽어 file 열이 대상 5건인 행을 셈: 반영 전 행 0, 서로 다른 file 0 → 반영 뒤 기대 행 5, 서로 다른 file 5, class 또는 evidence 빈 행 0, class 는 BASE-TPL 3, BASE 2. 저장소 전체 미분류 건수는 이 안의 판정에 쓰지 않음",
+  "rollback": "추가한 5행 삭제 또는 반영 직전 백업(.bak)으로 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T22:43:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:47:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/rules/improve_discover_ignore.csv), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2243"
+    },
+    {
+      "at": "2026-12-13T22:47:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:48:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T22:48:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(2026-12-13 22:47:56): grep 0, 전체 1565행, 대상 행 0, 1169346바이트. 반영(22:48:26): 'bytes 1169346 -> 1174673 앞부분 보존 True'. 반영 뒤: grep 5, 전체 1570행, 대상 행 5, 서로 다른 file 5, 빈 class/evidence 0, BASE-TPL 3, BASE 2 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-13T22-47-35_20261213190946SELF_claude_orch.log",
+      "sec": 61,
+      "costUsd": 0.6580798,
+      "files": [
+        "Doc/vm_multi_project/p9/new_assets_class.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T23:00:13+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.3초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103357_SELF_2",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261209120611_SELF",
+  "repairRoot": "20261209120611_SELF",
+  "repairDepth": 1,
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797169363208,
+  "autoFp": "f6b8229624",
+  "applyStartMs": 1797169654324,
+  "aiEndMs": 1797169717277,
+  "verifyJudge": {
+    "at": "2026-12-13T22:48:43+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2243",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797169723464,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -cE (verify 1 의 식) new_assets_class.csv: 반영 전 0 → 반영 뒤 5. 기대 5"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python csv.DictReader(utf-8-sig): 반영 전 전체 1565행, 대상 행 0 → 반영 뒤 출력 '전체 1570 대상 행 5 서로 다른 file 5 빈 class/evidence 0 {BASE-TPL: 3, BASE: 2} 열 수 어긋남 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/new_assets_class.csv"
+    ],
+    "verify_result": "반영 전(2026-12-13 22:47:56): grep 0, 전체 1565행, 대상 행 0, 1169346바이트. 반영(22:48:26): 'bytes 1169346 -> 1174673 앞부분 보존 True'. 반영 뒤: grep 5, 전체 1570행, 대상 행 5, 서로 다른 file 5, 빈 class/evidence 0, BASE-TPL 3, BASE 2",
+    "note": "사본 new_assets_class.csv.bak_prerestore_20261213_185301 의 마지막 5행을 파일 끝에 덧붙임. 사본 전체로 덮어쓰지 않음. 근거 인용 9곳 대조: 8곳 일치, test_secret_scan.py:39 1곳은 큰따옴표를 작은따옴표로 적은 표기 차이(기존 원장 같은 표기 166곳). move_list.csv 는 고치지 않음. 전체 시험은 묶음 지시에 따라 실행하지 않음"
+  },
+  "snap": "prop_20261213190946_SELF",
+  "earlyClosed": "2026-12-13T22:48:43+09:00"
+}

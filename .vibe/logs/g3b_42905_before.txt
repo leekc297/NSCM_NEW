@@ -1,0 +1,26 @@
+P12_MES_S C:\Users\LG\AppData\Local\Temp\vm_p12_mes_s  생성 정상 · flow 종료 코드 0 · 12.1초
+  G1   done     게이트 True 종료 코드 0 64ms 산출 2 없음 0
+  G2   done     게이트 True 종료 코드 0 62ms 산출 2 없음 0
+  G3   done     게이트 True 종료 코드 0 72ms 산출 1 없음 0
+  G3B  done     게이트 True 종료 코드 0 80ms 산출 1 없음 0
+  G4   done     게이트 True 종료 코드 0 94ms 산출 6 없음 0
+  G4A  done     게이트 True 종료 코드 0 74ms 산출 6 없음 0
+  G5   done     게이트 True 종료 코드 0 66ms 산출 2 없음 0
+  G6   done     게이트 True 종료 코드 0 89ms 산출 9 없음 0
+  G7   done     게이트 True 종료 코드 0 1682ms 산출 1 없음 0
+  G8   done     게이트 True 종료 코드 0 9730ms 산출 1 없음 0
+  범위 화면 6 · DB 표 6 · 권한 표 3 · 자동 확정 [1, 2, 3, 4, 5]
+P12_MES_L C:\Users\LG\AppData\Local\Temp\vm_p12_mes_l  생성 정상 · flow 종료 코드 0 · 52.6초
+  G1   done     게이트 True 종료 코드 0 66ms 산출 2 없음 0
+  G2   done     게이트 True 종료 코드 0 64ms 산출 2 없음 0
+  G3   done     게이트 True 종료 코드 0 68ms 산출 1 없음 0
+  G3B  done     게이트 True 종료 코드 0 125ms 산출 1 없음 0
+  G4   done     게이트 True 종료 코드 0 148ms 산출 6 없음 0
+  G4A  done     게이트 True 종료 코드 0 133ms 산출 6 없음 0
+  G5   done     게이트 True 종료 코드 0 96ms 산출 2 없음 0
+  G6   done     게이트 True 종료 코드 0 136ms 산출 9 없음 0
+  G7   done     게이트 True 종료 코드 0 9202ms 산출 1 없음 0
+  G8   done     게이트 True 종료 코드 0 42465ms 산출 1 없음 0
+  범위 화면 25 · DB 표 50 · 권한 표 8 · 자동 확정 [1, 2, 3, 4, 5]
+어긋남 0 · NSCM 쓰기 0 · 65.6초
+결과 → Doc/vm_multi_project/p12/flow_test.json

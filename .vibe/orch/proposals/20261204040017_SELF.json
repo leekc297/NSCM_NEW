@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:00:17+09:00",
   "ms": 1796324417944,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn 콤보 변경 붙여넣기 바뀐 칸 검사 예외 n행을 team customer customern measure scmsiteidn 까지 넓힘",
   "title": "DMF0003 콤보 변경·붙여넣기 바뀐 칸 검사 예외 19행을 Team, Customer, Customer40, Measure, ScmSiteId40 까지 넓힘",
   "evidence": "입력 key 6개: L2|e.Column == ...Customer), ...CustomerN), ...Team), ...Measure), ...ScmSiteIdN), L2|iCol == ...ScmSiteIdN). 원문 DMF0003_MktFcst.cs spdMain_ComboSelChange:3291 else-if 사슬 3297 Division, 3374 Team, 3406 Customer, 3413 Customer40, 3421 ScmSiteId, 3517 ScmSiteId40, 3531 Measure, 3556 FcstType. 잠금 3482, 3502, 3507(ScmSiteId 가지), 3573, 3588, 3598(FcstType 가지) 조건에 앞 가지 부정 원자가 붙음(lock_rules.csv 191행 cond). spdMain_ClipboardPasted:6491 iCol 루프 6499 ScmSiteId40, 6510 ScmSiteId, 잠금 6556, 6577, 6582. e.Column = 사용자가 방금 바꾼 칸, iCol = 붙여넣은 범위 열이라 화면 값으로 평가할 재료 없음. 기존 예외 19행(2026-11-29 03:37) 패턴 끝 '(?:FcstType|ScmSiteId)\\b' 는 ScmSiteId40 에서 \\b 가 맞지 않고 Team, Customer, Customer40, Measure 는 패턴에 없음. 같은 근거 21행(Division), 8행(DIVISION_ID)",
@@ -20,17 +20,110 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T06:55:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:58:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0655"
+    },
+    {
+      "at": "2026-12-10T06:58:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:01:48+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/lockfacts_scan_ignore.csv, tools/harness/rules/lockfacts_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T07:04:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T07:04:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-10 06:59 반영 전 '[lockfacts_scan] 52화면 · L2 80 · L3 24 · L5 0 · L6 0 · 묶음 38개 · 예외 796' → 07:01 반영 뒤 '52화면 · L2 53 · L3 24 · L5 0 · L6 0 · 묶음 32개 · 예외 823'. 대상 6묶음 27건 → 0, 이 예외 행 일치 24 → 51. lockfacts_scan.py --selftest ALL PASS · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T06-58-26_20261204040017SELF_claude_orch.log",
+      "sec": 198,
+      "costUsd": 0.9527292,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/eg_chain.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L2|e.Column == siMain.GetColumnIndex(DefColumns.Customer)",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796853295699,
+  "autoFp": "aa6774dac7",
+  "applyStartMs": 1796853504688,
+  "aiEndMs": 1796853703961,
+  "verifyJudge": {
+    "at": "2026-12-10T07:01:48+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0655",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796853868450,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --out .vibe/orch/selfcheck/lf_before_20261204040017.json(12-10 06:59:43) → lf_after_20261204040017.json(07:01:15). 대상 L2 묶음 e.Column Customer 6, CustomerN 6, Team 6, Measure 3, ScmSiteIdN 3, iCol ScmSiteIdN 3 = 6묶음 27건 → 0묶음 0건. 사라진 key 6개가 이 6개와 일치함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "totals L2 80 → 53(27 감소), L3 24 → 24, 묶음 38 → 32, 새 묶음 0, count 바뀐 묶음 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "ignored '콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사…' 24 → 51, 바뀐 ignored 항목은 이것 1개(다른 사유 '콤보 변경 이벤트의 바뀐 칸 검사' 176 그대로)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "출력 줄 'L5 0' 반영 전 0 → 반영 뒤 0. 추가 확인 lockfacts_scan.py --selftest ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-10 06:59 반영 전 '[lockfacts_scan] 52화면 · L2 80 · L3 24 · L5 0 · L6 0 · 묶음 38개 · 예외 796' → 07:01 반영 뒤 '52화면 · L2 53 · L3 24 · L5 0 · L6 0 · 묶음 32개 · 예외 823'. 대상 6묶음 27건 → 0, 이 예외 행 일치 24 → 51. lockfacts_scan.py --selftest ALL PASS",
+    "note": "19행만 Edit 로 고침(편집 직전 다시 읽음). pattern 끝 '\\b' → '\\)', 가지 ScmSiteId40, Team, Customer, Customer40, Measure 추가, reason 근거 줄 교체, decided_at 2026-12-10 07:00(date 실행값). 개선안은 새 T번호를 T838 다음으로 적었으나 파일 끝이 T840 이라 T841 로 씀. 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 마지막 VMO 게이트가 돌리므로 실행하지 않음. 보조 스크립트 .vibe/orch/selfcheck/lf_pick.py 와 반영 전후 스캔 JSON 2개를 남김"
+  },
+  "snap": "prop_20261204040017_SELF"
 }

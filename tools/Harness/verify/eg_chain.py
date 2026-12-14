@@ -34,6 +34,46 @@ def fresh(path):
             os.remove(p)
 
 
+# 2026-12-10 20261204040729_SELF: --calls 실행이 끊겨도 고르지 않은 호출 결과가 상위 결과에서 사라지지 않게 보관 파일로 둔다
+#   (12-03 18:55 SCP0005 --calls 0,2,3,5 가 call 0 시험 2개 뒤 끊겨 popup_results.json 에 call 0 만 남음)
+CALLS_KEEP = '_calls_keep.json'
+
+
+def write_json_atomic(path, obj):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def _calls_sorted(rows):
+    return sorted({str(x.get('call')) for x in rows}, key=lambda s: (not s.isdigit(), int(s) if s.isdigit() else 0, s))
+
+
+def calls_keep_restore(pd):
+    """시작 때 보관 파일이 남아 있으면 앞 --calls 실행이 끊긴 것. 보관 결과를 상위 결과 앞에 되돌리고 보관 파일을 지운다. 되돌린 건수 또는 None"""
+    kp = os.path.join(pd, CALLS_KEEP)
+    if not os.path.exists(kp):
+        return None
+    try:
+        k = json.load(open(kp, encoding='utf-8'))
+    except (OSError, ValueError) as ex:
+        print(f'[eg_chain] 앞 --calls 보관 파일을 읽지 못함({type(ex).__name__}), 되돌리지 않고 {CALLS_KEEP}.bad 로 옮김', flush=True)
+        os.replace(kp, kp + '.bad'); return None
+    n = 0
+    for name, old in (k.get('files') or {}).items():
+        oc = {str(x.get('call')) for x in old}
+        cur = [x for x in jload(os.path.join(pd, name), []) if str(x.get('call')) not in oc]
+        write_json_atomic(os.path.join(pd, name), old + cur); n += len(old)
+    os.remove(kp)
+    before, after = [str(x) for x in (k.get('before') or [])], _calls_sorted(jload(os.path.join(pd, 'popup_results.json'), []))
+    miss = [c for c in before if c not in after]
+    print(f'[eg_chain] 앞 --calls 실행 끊김, 보관 결과 {n}건 되돌림', flush=True)
+    print(f"[eg_chain] 호출 번호 대조: 앞 상위 파일 {','.join(before) or '없음'} · 되돌린 뒤 {','.join(after) or '없음'}"
+          + (f" · 빠짐 {','.join(miss)}(앞 실행이 고른 호출 {','.join(k.get('sel') or [])})" if miss else ' · 같음'), flush=True)
+    return n
+
+
 def all_read(mid, files):
     """2026-11-20 D1: 지난 차례 실행 기록(e2e_test_kind.jsonl · lib/writeguard.ts)에서 이 스펙들의 시험이 1개 이상 있고 전부 서버 상태를 바꾸지 않았는가"""
     seen = {}
@@ -283,6 +323,46 @@ def sim_split():
                 ('전체 흐름: 권한 시험 3개 빠짐 없이 합침, 콤보 덤프 있음', sorted(x['target'] for x in au) == sorted(at) and os.path.exists(os.path.join(ad, 'eg_combos.json')) and len([1 for s_, _, _, _ in cmds if s_ == 'eg_auth']) == 2)]
 
 
+def sim_calls_cut():
+    """2026-12-10: --calls 0 실행이 호출 0 결과 일부만 쓰고 예외로 끊긴 뒤, 다음 시작에서 고르지 않은 호출(1, 2) 결과를 되돌리는가. 브라우저, DB, 실제 Doc 폴더를 쓰지 않는다"""
+    import contextlib, io, tempfile
+    with tempfile.TemporaryDirectory() as root:
+        pd = os.path.join(root, 'Doc', 'verify', 'ZZ9998', 'eg', 'popup'); os.makedirs(pd)
+        old = [{'call': c, 'cls': 'Pop', 'trig': f'b{c}', 'check': 'K', 'result': 'PASS'} for c in (0, 1, 2)]
+        json.dump(old, open(os.path.join(pd, 'popup_results.json'), 'w', encoding='utf-8')); json.dump([{'call': c} for c in (0, 1, 2)], open(os.path.join(pd, 'popup_rowsets.json'), 'w', encoding='utf-8'))
+        st = {'cut': True}
+
+        def fake(cmd, env=None, cwd=None, timeout=None):
+            if cmd[0] != 'node':
+                return 0
+            json.dump([dict(old[0], result='FAIL')], open(os.path.join(env['E2E_RESULTS'], 'popup_results.json'), 'w', encoding='utf-8'))
+            if st['cut']:
+                raise RuntimeError('가짜 끊김')
+            json.dump([{'call': 0}], open(os.path.join(env['E2E_RESULTS'], 'popup_rowsets.json'), 'w', encoding='utf-8'))
+            return 0
+        g = globals(); keep = (g['run'], g['ROOT'], sys.argv); out = io.StringIO(); cut_ok = False
+        try:
+            g['run'], g['ROOT'] = fake, root
+            sys.argv = ['eg_chain.py', 'ZZ9998', '--calls', '0']
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    main()
+            except RuntimeError:
+                cut_ok = True
+            mid_calls = _calls_sorted(jload(os.path.join(pd, 'popup_results.json'), [])); kept = os.path.exists(os.path.join(pd, CALLS_KEEP))
+            st['cut'] = False
+            with contextlib.redirect_stdout(out):
+                rc_ = main()
+        finally:
+            g['run'], g['ROOT'], sys.argv = keep
+        pr = jload(os.path.join(pd, 'popup_results.json'), []); rs = jload(os.path.join(pd, 'popup_rowsets.json'), [])
+        return [('--calls 끊김: 끊긴 직후 상위 결과는 고른 호출 0 만, 보관 파일 남음', cut_ok and mid_calls == ['0'] and kept),
+                ('--calls 끊김 뒤 다음 시작에서 고르지 않은 호출 결과 되돌림(호출 0,1,2 · 호출 0 은 새 결과 · 보관 파일 지움 · 알림 줄)',
+                 rc_ == 0 and _calls_sorted(pr) == ['0', '1', '2'] and len(pr) == 3 and [x['result'] for x in pr if x['call'] == 0] == ['FAIL']
+                 and sorted(x['call'] for x in rs) == [0, 1, 2] and not os.path.exists(os.path.join(pd, CALLS_KEEP))
+                 and '앞 --calls 실행 끊김, 보관 결과 4건 되돌림' in out.getvalue())]   # 결과 2행 + 팝업 목록 2행
+
+
 def selftest():
     import tempfile
     ok = True
@@ -333,7 +413,7 @@ def selftest():
     chk('부하 기준 밖 = 둘째 작업자는 받지 않음, 빠짐 없음', run_pool(list(range(6)), lambda j, k: (done2.append((j, k)), _tm.sleep(.01)), 3, lambda: False, 0, 0, lambda s_: _tm.sleep(.005)) == 1 and sorted(j for j, _ in done2) == list(range(6)))
     done3 = []
     chk('부하 기준 안 = 여러 작업자, 중복 0', run_pool(list(range(12)), lambda j, k: (done3.append(j), _tm.sleep(.03)), 3, lambda: True, 0, 0, lambda s_: _tm.sleep(.005)) >= 2 and sorted(done3) == list(range(12)))
-    for nm, good in sim_split():
+    for nm, good in sim_split() + sim_calls_cut():
         chk(nm, good)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
@@ -353,6 +433,7 @@ def main():
 
     sel = [x.strip() for x in a.calls.split(',') if x.strip().isdigit()]
     keep = {}
+    calls_keep_restore(pd)   # 2026-12-10: 앞 --calls 실행이 끊겼으면 보관 결과부터 되돌림(재사용 판단, 호출 고르기보다 먼저)
     # 2026-11-29 R280: guard = 쓰기 차단 보호 환경. 로그인 세션 재사용(nscm.ts:28)은 끔 — eg_auth 는 계정을 바꿔 로그인하므로 차례 실행과 같은 로그인 절차로 둠
     guard = {}
     penv = dict(base, EG_META='1', CL_RESULTS=os.path.join(pd, 'e2e.json'), E2E_RESULTS=pd, PLAYWRIGHT_JSON_OUTPUT_NAME=os.path.join(pd, 'results.json'), **({'EG_CALLS': ','.join(sel)} if sel else {}))
@@ -478,6 +559,8 @@ def main():
                 except (OSError, ValueError):
                     keep[n] = []
         prev = jload(os.path.join(pd, 'popup_results.json'), []); ms = call_ms(jload(os.path.join(pd, 'results.json'), {}))
+        if sel:   # 2026-12-10: 지우기 전에 보관 파일로 저장. 정상 끝(시간 제한 124 포함)에 합친 뒤 지움, 끊기면 다음 시작에서 되돌림
+            write_json_atomic(os.path.join(pd, CALLS_KEEP), {'sel': sel, 'before': _calls_sorted(prev), 'files': keep})
         fresh(pd)
         facts_p()
         if split['n'] > 1 and not sel and split_popup(prev, ms):
@@ -491,8 +574,10 @@ def main():
                 new = json.load(open(os.path.join(pd, n), encoding='utf-8'))
             except (OSError, ValueError):
                 new = []
-            json.dump(old + new, open(os.path.join(pd, n), 'w', encoding='utf-8'), ensure_ascii=False)
+            write_json_atomic(os.path.join(pd, n), old + new)
             print(f'[eg_chain] {n}: 고른 호출 {",".join(sel)} 새 결과 {len(new)} + 다른 호출 지난 결과 {len(old)}', flush=True)
+        if sel and os.path.exists(os.path.join(pd, CALLS_KEEP)):
+            os.remove(os.path.join(pd, CALLS_KEEP))
         golden()
 
     def auth():

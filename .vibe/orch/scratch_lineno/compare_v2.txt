@@ -1,0 +1,42 @@
+SCP0096 design 업무숫자손실 453 x1 | nput Value 라벨에는 * 가 없습니다, 근거: props.csv 453·598·584, 필수 여부는 확인 필요 1 V1
+SCP0096 design 업무숫자손실 598 x1 |  Value 라벨에는 * 가 없습니다, 근거: props.csv 453·598·584, 필수 여부는 확인 필요 1 V16 날짜
+SCP0096 design 업무숫자손실 584 x1 | ue 라벨에는 * 가 없습니다, 근거: props.csv 453·598·584, 필수 여부는 확인 필요 1 V16 날짜/버킷,
+SCP0096 design 업무숫자손실 196 x1 |  50 Y/N 콤보 컬럼으로 만듭니다, 근거: grid_code.csv 196·203, 확정. 위치 0 을 빼는 의도는 확인 
+SCP0096 design 업무숫자손실 203 x1 | Y/N 콤보 컬럼으로 만듭니다, 근거: grid_code.csv 196·203, 확정. 위치 0 을 빼는 의도는 확인 필요 1
+SCP0096 design 업무숫자손실 350 x1 | 1 V19 표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=chk
+SCP0096 design 업무숫자손실 355 x1 | 0), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·35
+SCP0096 design 업무숫자손실 675 x1 |  Input Value 활성 여부가 바뀝니다, 근거: props.csv 675·679, 분기 조건 확인 필요
+SCP0096 design 업무숫자손실 679 x1 | ut Value 활성 여부가 바뀝니다, 근거: props.csv 675·679, 분기 조건 확인 필요
+SCP0096 analysis 업무숫자손실 453 x1 | nput Value 라벨에는 * 가 없습니다, 근거: props.csv 453·598·584, 필수 여부는 확인 필요 1 B-
+SCP0096 analysis 업무숫자손실 598 x1 |  Value 라벨에는 * 가 없습니다, 근거: props.csv 453·598·584, 필수 여부는 확인 필요 1 B-16 날
+SCP0096 analysis 업무숫자손실 584 x1 | ue 라벨에는 * 가 없습니다, 근거: props.csv 453·598·584, 필수 여부는 확인 필요 1 B-16 날짜/버킷
+SCP0096 analysis 업무숫자손실 196 x1 |  50 Y/N 콤보 컬럼으로 만듭니다, 근거: grid_code.csv 196·203, 확정. 위치 0 을 빼는 의도는 확인 
+SCP0096 analysis 업무숫자손실 203 x1 | Y/N 콤보 컬럼으로 만듭니다, 근거: grid_code.csv 196·203, 확정. 위치 0 을 빼는 의도는 확인 필요 1
+SCP0096 analysis 업무숫자손실 350 x1 |  B-19 표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=chk
+SCP0096 analysis 업무숫자손실 355 x1 | 0), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·35
+SCP0096 analysis 업무숫자손실 675 x1 |  Input Value 활성 여부가 바뀝니다, 근거: props.csv 675·679, 분기 조건 확인 필요 계산 · 잠금 규
+SCP0096 analysis 업무숫자손실 679 x1 | ut Value 활성 여부가 바뀝니다, 근거: props.csv 675·679, 분기 조건 확인 필요 계산 · 잠금 규칙 1 
+SSP0005 design 업무숫자손실 840 x1 | D_ 계층에 따라 Visible을 반전합니다, 근거: grid_code 840·843·854, 접두어의 업무 의미는 확인 필요
+SSP0005 design 업무숫자손실 843 x1 | 층에 따라 Visible을 반전합니다, 근거: grid_code 840·843·854, 접두어의 업무 의미는 확인 필요 1 V
+SSP0005 design 업무숫자손실 854 x1 | 라 Visible을 반전합니다, 근거: grid_code 840·843·854, 접두어의 업무 의미는 확인 필요 1 V22 저
+SSP0005 analysis 업무숫자손실 840 x1 | D_ 계층에 따라 Visible을 반전합니다, 근거: grid_code 840·843·854, 접두어의 업무 의미는 확인 필요
+SSP0005 analysis 업무숫자손실 843 x1 | 층에 따라 Visible을 반전합니다, 근거: grid_code 840·843·854, 접두어의 업무 의미는 확인 필요 1 B
+SSP0005 analysis 업무숫자손실 854 x1 | 라 Visible을 반전합니다, 근거: grid_code 840·843·854, 접두어의 업무 의미는 확인 필요 1 B-22 
+SSP0015 design 업무숫자손실 7449 x1 | 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458 1 V87 EngProcessingC
+SSP0015 design 업무숫자손실 7458 x1 | 는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458 1 V87 EngProcessingChk는 S
+SSP0015 analysis 업무숫자손실 7449 x1 | 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458 1 B-87 EngProcessing
+SSP0015 analysis 업무숫자손실 7458 x1 | 는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458 1 B-87 EngProcessingChk는 
+SSP0026 design 업무숫자손실 2921 x1 | W_는 표시하고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 1 V73 Bucke
+SSP0026 design 업무숫자손실 2925 x1 | 고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 1 V73 Bucket이 MONT
+SSP0026 design 업무숫자손실 2930 x1 | chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 1 V73 Bucket이 MONTHLY이면 D
+SSP0026 design 업무숫자손실 2937 x1 | et이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941 1 V74 chkPastPerio
+SSP0026 design 업무숫자손실 2941 x1 | THLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941 1 V74 chkPastPeriod가 해제되어
+SSP0026 design 업무숫자손실 3604 x1 | et합니다. Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629 1 V81 Shipment Req
+SSP0026 design 업무숫자손실 3629 x1 | Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629 1 V81 Shipment Request De
+SSP0026 analysis 업무숫자손실 2921 x1 | W_는 표시하고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 1 B-73 Buck
+SSP0026 analysis 업무숫자손실 2925 x1 | 고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 1 B-73 Bucket이 MON
+SSP0026 analysis 업무숫자손실 2930 x1 | chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 1 B-73 Bucket이 MONTHLY이면 
+SSP0026 analysis 업무숫자손실 2937 x1 | et이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941 1 B-74 chkPastPeri
+SSP0026 analysis 업무숫자손실 2941 x1 | THLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941 1 B-74 chkPastPeriod가 해제되
+SSP0026 analysis 업무숫자손실 3604 x1 | et합니다. Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629 1 B-81 Shipment Re
+SSP0026 analysis 업무숫자손실 3629 x1 | Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629 1 B-81 Shipment Request D

@@ -34,6 +34,18 @@ const sleep = t => new Promise(r => setTimeout(r, t)); const waitFor = async (fn
   const q2 = rq(); chk('되살린 뒤 파일에 그 사건만', Array.isArray(q2) && q2.length >= 1 && q2.every(x => x.id === ia), JSON.stringify(q2));
   // 개선안 20261130215843_VISION: 가짜 claude 로 실제 프로세스를 띄워 확인(hang = 답 없이 대기, ok = 결과 JSON)
   await sleep(300); // 되살린 사건의 drain 이 끝나게(agentEnabled false = 건너뜀)
+  // 개선안 20261201033659_SELF: 확장 프로세스가 claude 종료 전에 끝나 running 으로 남은 사건 = 되살릴 때 그 시도 1회를 뺌. 대기만 하던 사건은 시도 수 그대로
+  {
+    const af = path.join(vibeDir, 'orch', 'agent_attempts.json'); const sigA = 'R14|t|1'; const sigC = 'R1|t|3'; const t1 = Date.now() - 60000; const t2 = Date.now() - 1000; const t3 = Date.now() - 2000;
+    fs.writeFileSync(af, JSON.stringify({ [sigA]: [t1, t2], [sigC]: [t3] }));
+    watch.update(ia, { status: 'acting' }, { by: '시험', what: '조치 중(창 종료 모의)' }); watch.update(ic, { status: 'acting' }, { by: '시험', what: '조치 중(대기 항목 모의)' });
+    fs.writeFileSync(qf, JSON.stringify([{ id: ia, manual: false, extra: '', running: true, attMs: t2 }, { id: ic, manual: false, extra: '' }]));
+    agent.restoreQueue(); const ah = JSON.parse(fs.readFileSync(af, 'utf8'));
+    chk('running 사건 되살림 = 그 시도 1회 뺌(2 → 1, 앞 시도 남음)', JSON.stringify(ah[sigA]) === JSON.stringify([t1]), JSON.stringify(ah[sigA]));
+    chk('running 아닌 사건 되살림 = 시도 수 그대로(1)', JSON.stringify(ah[sigC]) === JSON.stringify([t3]), JSON.stringify(ah[sigC]));
+    chk('running 사건 되살림 = 열림', (watch.get(ia) || {}).status === 'open', (watch.get(ia) || {}).status);
+    fs.writeFileSync(af, '{}'); watch.update(ic, { status: 'open' }, { by: '시험', what: '열림' }); await sleep(300);
+  }
   const fake = path.join(root, 'fake.js');
   fs.writeFileSync(fake, [
     "const fs=require('fs');let d=false;process.stdin.on('data',()=>{if(d)return;d=true;fs.appendFileSync('.vibe/calls.txt','x\\n');",
@@ -52,6 +64,7 @@ const sleep = t => new Promise(r => setTimeout(r, t)); const waitFor = async (fn
   mode('hang'); const v1 = mk(1); await waitFor(() => calls() === 1);
   const q3 = rq(); chk('실행 중 사건이 agent_queue.json 에 남음', !!(q3 && q3.some(x => x.id === v1 && x.running)), JSON.stringify(q3));
   chk('조치 시작 때 시도 1회', att('R1|v|1') === 1, att('R1|v|1'));
+  chk('실행 중 항목에 시도 시각(attMs) 저장', !!(q3 && q3.some(x => x.id === v1 && x.running && Number(x.attMs) > 0)), JSON.stringify(q3)); // 개선안 20261201033659_SELF
   // 개선안 20261201150350_SELF: 되살리기는 지금 조치 중인 사건을 건너뜀
   agent.restoreQueue(); const gr = watch.get(v1);
   chk('되살리기 = 실행 중 사건 상태 그대로(acting)', gr.status === 'acting' && agent.status().current === v1, `${gr.status} ${agent.status().current}`);

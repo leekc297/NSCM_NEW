@@ -102,4 +102,14 @@ function sessions(root, o) {
   }
   return out.sort((a, b) => b.at - a.at).slice(0, o.max || 20);
 }
-module.exports = { sessions, collect, overlap, note, sessionEdits, propBusy, filesInText, sessionDirs, relTo, _memo: memo };
+/** 2026-12-11 개선안 20261205202751_SELF(규칙 R415 'VM 확장의 큰 파일 읽기와 세션 기록 스캔은 확장 메인 스레드에서 하지 않고 worker 로 돌림')
+ *  offthread.enabled()(확장 활성화 때 켬)이면 worker 'busy' 에서 이 모듈의 sessions, note 를 부름. 60초 memo 는 worker 안 모듈에 남음.
+ *  꺼져 있거나(시험, claim_proposal.js 와 둘만 복사한 경우) offthread.js 가 없으면 종전 동기 호출. worker 가 실패하면 기록하고 동기 호출로 결과를 냄 */
+function offCall(fn, args) {
+  const sync = () => module.exports[fn](...args); let ot = null; try { ot = require('./offthread'); } catch { ot = null; }
+  if (!ot || !ot.enabled()) return Promise.resolve().then(sync);
+  return ot.call('busy', { module: 'orch-busy.js', fn, args: ot.plain(args) }, { timeoutMs: 120000 }).catch(e => { errlog.note('orch-busy', `offthread ${fn}`, e); return sync(); });
+}
+const sessionsAsync = (root, o) => offCall('sessions', [root, o || {}]);
+const noteAsync = (x, o) => offCall('note', [x || {}, o || {}]); // x 의 harnessDir 도 vibe-ctx.harnessFileOf 가 씀(함수 값은 plain 이 뺌)
+module.exports = { sessions, collect, overlap, note, sessionEdits, propBusy, filesInText, sessionDirs, relTo, sessionsAsync, noteAsync, _memo: memo };

@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:24:50+09:00",
   "ms": 1796768690736,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "자가진단 sn 가 동시 실행에서만 실패한 시험 parrerun 과 게이트에서 흔들린다고 뺀 시험을 원장에 쌓고 n일 안에 n번 이상이면 진단 항목으로 올림",
   "title": "자가진단 S2 가 동시 실행에서만 실패한 시험(parRerun)과 게이트에서 흔들린다고 뺀 시험을 원장에 쌓고, 7일 안에 2번 이상이면 진단 항목으로 올림",
   "evidence": "tools/VibeManager/test/run_all.js:77 동시 실행 실패 뒤 혼자 통과하면 again.parRerun, out.parRerun 에만 남기고 ok true. tools/VibeManager/orch-selfcheck.js:111 은 !x.ok 만 항목으로 만들고 :115 상세에 parRerun 없음. tools/VibeManager/orch-improve.js:502, :506 은 한 번만 실패한 시험을 '흔들리는 시험으로 보고 제외'하고 개선안 log 에만 남김(.vibe/orch/proposals 기록 17건, t_orch_agent.js 13건, t_orch_batch_yield.js 1건 20261201104235_SELF). 세션 13282a52 12-08 23:36 't_orch_batch_yield 전체 실행 실패 원인 확인해주세요' → 8번 동시 실행으로 재현 → 시험 대기 보정(CHANGELOG.md:487, :490). CHANGELOG.md:514 '전체 시험 FAIL 8파일 … t_orch_batch_yield(단독 실행 통과)'.",
@@ -106,7 +106,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T08:01:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T08:02:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7921, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 08:01:45), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0802"
+    },
+    {
+      "at": "2026-12-12T08:02:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T08:11:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 299/300개 파일 통과(PASS 7937, FAIL 1), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T08:11:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-12 08:09:16 node tools/VibeManager/test/run_all.js tools/VibeManager --only t_selfcheck_flaky_ledger,t_gate_flaky_rerun,t_run_all_par,t_orch_selfcheck,t_gate_reuse,t_s2_slow,t_orch_selfcheck_stale → 'ALL OK  파일 7/7  PASS 169  FAIL 0'. node --check orch-selfcheck.js, orch-improve.js 통과. pytho · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T08-02-12_20261209072450SELF_claude_orch.log",
+      "sec": 454,
+      "costUsd": 1.9923275999999999,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_selfcheck_flaky_ledger.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T10:59:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T10:58:32+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_selfcheck_flaky_ledger.js"
   ],
@@ -202,7 +242,62 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797030115014,
+  "autoFp": "02fbfa6340",
+  "applyStartMs": 1797030130967,
+  "aiEndMs": 1797030586216,
+  "verifyJudge": {
+    "at": "2026-12-12T08:09:50+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 299/300개 파일 통과(PASS 7937, FAIL 1), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261212_self0802",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797030702539,
+  "synced": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_selfcheck_flaky_ledger.js tools/VibeManager → PASS 16, ALL PASS(parRerun 1회 = 원장 1줄, 항목 0건 · 2회 = S2|flaky|t_x.js 항목 1건(warn) · 30일 지난 줄 제거 · flakyRecheck drop 기록 1줄 src gate id P_TEST · 게이트 전체 경로 drop 1줄). 반영 전 사본에서는 'FAIL 예외 TypeError: sc._flakyFile is not a function'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_gate_flaky_rerun.js 반영 전 PASS 26 ALL PASS → 반영 뒤 PASS 26 ALL PASS · t_run_all_par.js 반영 전 PASS 17 ALL PASS → 반영 뒤 PASS 17 ALL PASS(반영 전 값 = 편집을 되돌린 임시 사본에서 잼)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_selfcheck_flaky_ledger.js"
+    ],
+    "verify_result": "2026-12-12 08:09:16 node tools/VibeManager/test/run_all.js tools/VibeManager --only t_selfcheck_flaky_ledger,t_gate_flaky_rerun,t_run_all_par,t_orch_selfcheck,t_gate_reuse,t_s2_slow,t_orch_selfcheck_stale → 'ALL OK  파일 7/7  PASS 169  FAIL 0'. node --check orch-selfcheck.js, orch-improve.js 통과. python tools/Docs/doc_style.py orch-selfcheck.js orch-improve.js --quiet → 'orch-selfcheck.js | 문장 451 | 위반 1 | 수식어 1', 'orch-improve.js | 문장 252 | 위반 0'(반영 전 1, 0 과 같음). v2 반영 전 → 반영 뒤: t_gate_flaky_rerun PASS 26 → 26, t_run_all_par PASS 17 → 17.",
+    "note": "s2() 가 j.parRerun 을 flaky_tests.jsonl 에 {at, ms, file, first, src:'s2'} 로 덧붙이고, 7일 안 같은 파일 2회 이상이면 W 항목(키 S2|flaky|<파일>, flaky:true)을 더함. info.parRerun 에 파일 목록. flakyRecheck 의 drop(시험만 다시 실행, 게이트 전체 다시 실행 두 경로)을 sc.flakyNote 로 {src:'gate', id} 기록하고 호출 2곳(waveFinal, 반영 게이트)에서 안 id 를 넘김. 원장은 쓸 때 30일 지난 줄 제거. S2 상태가 경고여도 경고가 흔들림 항목뿐이면 시험 결과 재사용(s2ReuseWhy), 설치 폴더 동기화(okNow) 조건은 종전 ok 와 같게 봄(s2Pass). 게이트 ok, bad 판정은 실패 항목만 보므로 바뀌지 않음. 처음 반영에서 info 의 parRerun 위치 때문에 t_s2_slow.js(소스 문구 'skipped: j.skipped, slow }' 정적 검사)가 FAIL 했고, 위치를 앞으로 옮겨 PASS 4. 편집 전 기준값은 편집 뒤 되돌린 임시 사본(%TEMP%/pre_flaky, 측정 뒤 삭제)에서 잼. 먼저 반영된 안 8건은 S2 parRerun 원장을 다루지 않음(orch-selfcheck.js s2() 반영 전 본문에 parRerun 처리 없음)."
+  },
+  "snap": "prop_20261209072450_SELF",
+  "effectiveMs": 1797040712394,
+  "effectiveAt": "2026-12-12T10:58:32+09:00"
 }

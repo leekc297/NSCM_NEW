@@ -37,20 +37,8 @@ for s in SCN['sections']:
         for v in vs: use.setdefault(v, []).append((no, r[3].split('\n')[0], (r[6] or '').split('\n')[0]))
 # 2026-12-03 VMO 20261201131047_SELF(R330): 시트 VQ-01 ~ 32 중 사전점검 항목이 가리키는 번호를 빠짐없이 넣음(종전 VQ-27 · VQ-31 만)
 v9 = [[q.cell(r, c).value for c in range(1, 7)] for r in range(2, 34) if q.cell(r, 1).value in use and q.cell(r, 1).value not in {x[0] for x in D.VQ}]
-# 시트 쿼리의 계획 시작일 · 새 바인드 기본값(dbeaver.py 정의에 없는 것만 채움). 81·82 · Packer 산출 결과 = 시험일 - 1, 81·82 · 전극 진행 행 · 40 · 전극 결과 = 시험일
-for k, off in (('VQ-18', 0), ('VQ-19', 0), ('VQ-23', 0), ('VQ-24', 1), ('VQ-25', 1), ('VQ-26', 0)): D.PLAN_OFFSET.setdefault(k, off)
-D.DESC.setdefault('PROGRAM_NAME', '프로그램'); D.BASE_FIXED.setdefault('PROGRAM_NAME', 'PR_SSP_ANL_SHIP_PLAN_40')
-rows = D.build(None, test_date=T)
-
-
-def _lit_mask(sql, back=False):
-    """문자열 안 : (형식 'HH24:MI' 등)을 바인드로 읽지 않게 잠시 바꿈"""
-    return sql.replace('\x01', ':') if back else re.sub(r"'[^'\n]*'", lambda m: m.group(0).replace(':', '\x01'), sql)
-
-
-for i, cat, what, tabs, point, tv in v9:   # AS-IS 대조 쿼리가 있는 번호(VQ-27 · 31)는 MSSQL 도 씀, 없으면 '-'
-    rows.append([i, cat, what + (f' (검증쿼리 시트 {i} 와 같은 쿼리 · AS-IS 대조용)' if i in D.ASIS else f' (검증쿼리 시트 {i} 와 같은 쿼리)'), tabs, point,
-                 _lit_mask(D.oracle(i, _lit_mask(tv)), True), D.mssql(i, D.ASIS[i][0]) if i in D.ASIS else '-'])
+# 2026-12-11 VMO 20261203124926_SELF: 시트 쿼리 계획 시작일, PROGRAM_NAME 기본값, 문자열 안 : 가림, AS-IS 없는 번호 '-' = dbeaver.py 정의(종전 이 파일 setdefault, _lit_mask, 자체 행 생성)
+rows = D.build(v9, test_date=T)
 miss_vq = sorted(set(use) - {r[0] for r in rows}, key=lambda v: int(v[3:]))
 if miss_vq: sys.exit(f'[FAIL] 사전점검 항목이 가리키는 쿼리 중 생성 블록에 없는 번호 {miss_vq}')
 BAR = '-- ' + '=' * 110

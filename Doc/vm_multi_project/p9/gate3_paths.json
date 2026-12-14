@@ -1,0 +1,1552 @@
+{
+  "proposal": "20261209132229_SELF",
+  "made": "2026-12-09 13:39:04",
+  "command": "node %TEMP%/p9_g3/g3_paths.js C:\\Projects\\NSCM C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore C:\\Users\\LG\\AppData\\Local\\Temp\\p9_g3\\out.json",
+  "patch_change": "vibemanager.diff 에서 tools/VibeManager/vibe-ctx.js hunk 2개(@@ -95 def 줄, @@ -391 REPO 줄) 뺌. index.csv refs 1525, 1527 처리 그대로. 리허설 사본 2곳 vibe-ctx.js 98, 409줄 원본 식",
+  "before_measure": {
+    "made": "2026-12-09 13:38:17",
+    "load_error_cases": 3,
+    "out_of_design_total": 105,
+    "error": "TypeError: require(...).projectRoot is not a function (vibe-ctx.js:409)"
+  },
+  "after_measure": {
+    "made": "2026-12-09 13:39:04",
+    "load_error_cases": 0,
+    "out_of_design_total": 0,
+    "out_of_design_keys": []
+  },
+  "reference_cases_note": "참고 측정(메모리에서 REPO 줄만 종전 식으로 바꿔 불러옴)은 사본에 바꿀 줄이 없어 Error: 바꿀 줄 없음 3경우. 사본이 종전 식이 되어 판정 측정과 같은 값이므로 참고 측정은 더 쓰지 않음",
+  "installed": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+  "before_meta": {
+    "module": "C:\\Projects\\NSCM\\tools\\VibeManager\\vibe-ctx.js",
+    "ws": "C:\\Projects\\NSCM",
+    "extensionPath": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+    "root_source": "walkup",
+    "keys": 35,
+    "extra": {
+      "coreRoot": "(함수 없음)",
+      "coreSource": "(함수 없음)",
+      "toolsRoot": "C:\\Projects\\NSCM\\tools",
+      "packsDir": "C:\\Projects\\NSCM\\tools\\packs"
+    },
+    "warnings": [],
+    "cfg_source": {
+      "projectRoot": "package.json default",
+      "harnessDir": "package.json default",
+      "toolsDir": "package.json default",
+      "outDir": "package.json default",
+      "tobeDir": "package.json default",
+      "tobeOutDir": "package.json default",
+      "rulesDir": "package.json default",
+      "gapDir": "package.json default",
+      "genDir": "package.json default",
+      "dbconnDir": "package.json default",
+      "reconDir": "package.json default",
+      "e2eDir": "package.json default",
+      "pythonCommand": "package.json default",
+      "powershell": "package.json default",
+      "nodeCommand": "package.json default",
+      "claudeCommand": "package.json default",
+      "claudeModel": "package.json default",
+      "planModel": "package.json default",
+      "modelList": "package.json default",
+      "defaultPermissionMode": "package.json default",
+      "language": "user",
+      "claudeStartupDelayMs": "package.json default",
+      "agentDriver": "package.json default",
+      "agentModel": "package.json default",
+      "excludeScreenPatterns": "package.json default",
+      "envFiles": "package.json default"
+    }
+  },
+  "cases": [
+    {
+      "case": "(가) 사본, VIBE_CORE 없음, 설치 폴더로 실행",
+      "keys": "35→35",
+      "same": 35,
+      "changed_by_core_move": [],
+      "out_of_design": [],
+      "rows": [
+        {
+          "key": "root",
+          "before": "C:\\Projects\\NSCM",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+          "after_norm": "C:\\Projects\\NSCM",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "toolsDir",
+          "before": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\AsisFacts",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "harnessDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "outDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\asisfacts",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "tobeDir",
+          "before": "C:\\Projects\\NSCM\\nscm-fe",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\nscm-fe",
+          "after_norm": "C:\\Projects\\NSCM\\nscm-fe",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "tobeOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\tobefacts",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "rulesDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\rules",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "gapDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\gap",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\gap",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\gap",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "genDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\gen",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\gen",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\gen",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "vibeDir",
+          "before": "C:\\Projects\\NSCM\\.vibe",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\.vibe",
+          "after_norm": "C:\\Projects\\NSCM\\.vibe",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "extDir",
+          "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "after_raw": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "after_norm": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "changed_by_core_move": false,
+          "design_expect": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "design_ok": true,
+          "design_why": "설치 폴더 그대로(install_plan.md 2절)"
+        },
+        {
+          "key": "promptsDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\prompts",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "dbconnDir",
+          "before": "C:\\Projects\\NSCM\\tools\\DbConn",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\DbConn",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\DbConn",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "reconDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Recon",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Recon",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Recon",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "e2eDir",
+          "before": "C:\\Projects\\NSCM\\tools\\E2E",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\E2E",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\E2E",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "dbOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\db",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\db",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\db",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "reconOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\recon",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\recon",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\recon",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "e2eOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\e2e",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\e2e",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\e2e",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "goldenDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\golden",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\golden",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\golden",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "checklistDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\UI_CHECKLIST",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "python",
+          "before": "python",
+          "after_raw": "python",
+          "after_norm": "python",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "powershell",
+          "before": "powershell",
+          "after_raw": "powershell",
+          "after_norm": "powershell",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "node",
+          "before": "node",
+          "after_raw": "node",
+          "after_norm": "node",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claude",
+          "before": "claude",
+          "after_raw": "claude",
+          "after_norm": "claude",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeModelSet",
+          "before": "",
+          "after_raw": "",
+          "after_norm": "",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "planModel",
+          "before": "",
+          "after_raw": "",
+          "after_norm": "",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "modelList",
+          "before": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "after_raw": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "after_norm": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeModel",
+          "before": "claude-opus-5-5",
+          "after_raw": "claude-opus-5-5",
+          "after_norm": "claude-opus-5-5",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "permissionMode",
+          "before": "bypassPermissions",
+          "after_raw": "bypassPermissions",
+          "after_norm": "bypassPermissions",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "language",
+          "before": "ko",
+          "after_raw": "ko",
+          "after_norm": "ko",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeDelay",
+          "before": 6000,
+          "after_raw": 6000,
+          "after_norm": 6000,
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "agentDriver",
+          "before": "claude-cli",
+          "after_raw": "claude-cli",
+          "after_norm": "claude-cli",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "agentModel",
+          "before": "claude-opus-5-5",
+          "after_raw": "claude-opus-5-5",
+          "after_norm": "claude-opus-5-5",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "excludeScreens",
+          "before": [
+            "^DM0\\d+"
+          ],
+          "after_raw": [
+            "^DM0\\d+"
+          ],
+          "after_norm": [
+            "^DM0\\d+"
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "envFiles",
+          "before": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "after_raw": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "after_norm": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        }
+      ],
+      "after_meta": {
+        "module": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\vibe-ctx.js",
+        "fix": false,
+        "ws": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+        "extensionPath": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+        "env": {},
+        "root_source": "walkup",
+        "warnings": [],
+        "extra": {
+          "coreRoot": "C:\\Projects\\NSCM",
+          "coreSource": "legacy",
+          "toolsRoot": "C:\\Projects\\NSCM\\tools",
+          "packsDir": "C:\\Projects\\NSCM\\tools\\packs"
+        },
+        "extra_raw": {
+          "coreRoot": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+          "coreSource": "legacy",
+          "toolsRoot": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools",
+          "packsDir": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\packs"
+        }
+      }
+    },
+    {
+      "case": "(나) 사본, VIBE_CORE = 사본 CORE, 설치 폴더로 실행",
+      "keys": "35→35",
+      "same": 35,
+      "changed_by_core_move": [],
+      "out_of_design": [],
+      "rows": [
+        {
+          "key": "root",
+          "before": "C:\\Projects\\NSCM",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+          "after_norm": "C:\\Projects\\NSCM",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "toolsDir",
+          "before": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\AsisFacts",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "harnessDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "outDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\asisfacts",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "tobeDir",
+          "before": "C:\\Projects\\NSCM\\nscm-fe",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\nscm-fe",
+          "after_norm": "C:\\Projects\\NSCM\\nscm-fe",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "tobeOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\tobefacts",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "rulesDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\rules",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "gapDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\gap",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\gap",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\gap",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "genDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\gen",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\gen",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\gen",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "vibeDir",
+          "before": "C:\\Projects\\NSCM\\.vibe",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\.vibe",
+          "after_norm": "C:\\Projects\\NSCM\\.vibe",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "extDir",
+          "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "after_raw": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "after_norm": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "changed_by_core_move": false,
+          "design_expect": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "design_ok": true,
+          "design_why": "설치 폴더 그대로(install_plan.md 2절)"
+        },
+        {
+          "key": "promptsDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\prompts",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "dbconnDir",
+          "before": "C:\\Projects\\NSCM\\tools\\DbConn",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\DbConn",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\DbConn",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "reconDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Recon",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Recon",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Recon",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "e2eDir",
+          "before": "C:\\Projects\\NSCM\\tools\\E2E",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\E2E",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\E2E",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "dbOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\db",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\db",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\db",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "reconOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\recon",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\recon",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\recon",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "e2eOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\e2e",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\e2e",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\e2e",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "goldenDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\golden",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\golden",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\golden",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "checklistDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\UI_CHECKLIST",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "python",
+          "before": "python",
+          "after_raw": "python",
+          "after_norm": "python",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "powershell",
+          "before": "powershell",
+          "after_raw": "powershell",
+          "after_norm": "powershell",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "node",
+          "before": "node",
+          "after_raw": "node",
+          "after_norm": "node",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claude",
+          "before": "claude",
+          "after_raw": "claude",
+          "after_norm": "claude",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeModelSet",
+          "before": "",
+          "after_raw": "",
+          "after_norm": "",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "planModel",
+          "before": "",
+          "after_raw": "",
+          "after_norm": "",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "modelList",
+          "before": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "after_raw": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "after_norm": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeModel",
+          "before": "claude-opus-5-5",
+          "after_raw": "claude-opus-5-5",
+          "after_norm": "claude-opus-5-5",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "permissionMode",
+          "before": "bypassPermissions",
+          "after_raw": "bypassPermissions",
+          "after_norm": "bypassPermissions",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "language",
+          "before": "ko",
+          "after_raw": "ko",
+          "after_norm": "ko",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeDelay",
+          "before": 6000,
+          "after_raw": 6000,
+          "after_norm": 6000,
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "agentDriver",
+          "before": "claude-cli",
+          "after_raw": "claude-cli",
+          "after_norm": "claude-cli",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "agentModel",
+          "before": "claude-opus-5-5",
+          "after_raw": "claude-opus-5-5",
+          "after_norm": "claude-opus-5-5",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "excludeScreens",
+          "before": [
+            "^DM0\\d+"
+          ],
+          "after_raw": [
+            "^DM0\\d+"
+          ],
+          "after_norm": [
+            "^DM0\\d+"
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "envFiles",
+          "before": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "after_raw": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "after_norm": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        }
+      ],
+      "after_meta": {
+        "module": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\vibe-ctx.js",
+        "fix": false,
+        "ws": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+        "extensionPath": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+        "env": {
+          "VIBE_CORE": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore"
+        },
+        "root_source": "walkup",
+        "warnings": [],
+        "extra": {
+          "coreRoot": "<CORE>",
+          "coreSource": "env:VIBE_CORE",
+          "toolsRoot": "<CORE>\\tools",
+          "packsDir": "<CORE>\\packs"
+        },
+        "extra_raw": {
+          "coreRoot": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore",
+          "coreSource": "env:VIBE_CORE",
+          "toolsRoot": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools",
+          "packsDir": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs"
+        }
+      }
+    },
+    {
+      "case": "(다) 사본, VIBE_CORE = 사본 CORE, 확장 개발 호스트(CORE tools/VibeManager)로 실행",
+      "keys": "35→35",
+      "same": 34,
+      "changed_by_core_move": [
+        "extDir"
+      ],
+      "out_of_design": [],
+      "rows": [
+        {
+          "key": "root",
+          "before": "C:\\Projects\\NSCM",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+          "after_norm": "C:\\Projects\\NSCM",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "toolsDir",
+          "before": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\AsisFacts",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "harnessDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "outDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\asisfacts",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "tobeDir",
+          "before": "C:\\Projects\\NSCM\\nscm-fe",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\nscm-fe",
+          "after_norm": "C:\\Projects\\NSCM\\nscm-fe",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "tobeOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\tobefacts",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "rulesDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\rules",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "gapDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\gap",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\gap",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\gap",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "genDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\gen",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\gen",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\gen",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "vibeDir",
+          "before": "C:\\Projects\\NSCM\\.vibe",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\.vibe",
+          "after_norm": "C:\\Projects\\NSCM\\.vibe",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "extDir",
+          "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager",
+          "after_norm": "<CORE>\\tools\\VibeManager",
+          "changed_by_core_move": true,
+          "design_expect": "<CORE>\\tools\\VibeManager",
+          "design_ok": true,
+          "design_why": "확장 개발 호스트 = 실행 중 확장 폴더(install_plan.md 3절)"
+        },
+        {
+          "key": "promptsDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Harness\\prompts",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "dbconnDir",
+          "before": "C:\\Projects\\NSCM\\tools\\DbConn",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\DbConn",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\DbConn",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "reconDir",
+          "before": "C:\\Projects\\NSCM\\tools\\Recon",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\Recon",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\Recon",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "e2eDir",
+          "before": "C:\\Projects\\NSCM\\tools\\E2E",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\tools\\E2E",
+          "after_norm": "C:\\Projects\\NSCM\\tools\\E2E",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "dbOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\db",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\db",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\db",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "reconOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\recon",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\recon",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\recon",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "e2eOutDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\e2e",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\e2e",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\e2e",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "goldenDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\golden",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\golden",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\golden",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "checklistDir",
+          "before": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+          "after_raw": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM\\Doc\\UI_CHECKLIST",
+          "after_norm": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "python",
+          "before": "python",
+          "after_raw": "python",
+          "after_norm": "python",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "powershell",
+          "before": "powershell",
+          "after_raw": "powershell",
+          "after_norm": "powershell",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "node",
+          "before": "node",
+          "after_raw": "node",
+          "after_norm": "node",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claude",
+          "before": "claude",
+          "after_raw": "claude",
+          "after_norm": "claude",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeModelSet",
+          "before": "",
+          "after_raw": "",
+          "after_norm": "",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "planModel",
+          "before": "",
+          "after_raw": "",
+          "after_norm": "",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "modelList",
+          "before": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "after_raw": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "after_norm": [
+            {
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
+            },
+            {
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
+            },
+            {
+              "id": "claude-sonnet-5-5",
+              "label": "Sonnet 5.5"
+            },
+            {
+              "id": "claude-haiku-5-5",
+              "label": "Haiku 5.5"
+            },
+            {
+              "id": "opus",
+              "label": "opus (최신 Opus 별칭)"
+            },
+            {
+              "id": "sonnet",
+              "label": "sonnet (최신 Sonnet 별칭)"
+            },
+            {
+              "id": "haiku",
+              "label": "haiku (최신 Haiku 별칭)"
+            }
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeModel",
+          "before": "claude-opus-5-5",
+          "after_raw": "claude-opus-5-5",
+          "after_norm": "claude-opus-5-5",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "permissionMode",
+          "before": "bypassPermissions",
+          "after_raw": "bypassPermissions",
+          "after_norm": "bypassPermissions",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "language",
+          "before": "ko",
+          "after_raw": "ko",
+          "after_norm": "ko",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "claudeDelay",
+          "before": 6000,
+          "after_raw": 6000,
+          "after_norm": 6000,
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "agentDriver",
+          "before": "claude-cli",
+          "after_raw": "claude-cli",
+          "after_norm": "claude-cli",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "agentModel",
+          "before": "claude-opus-5-5",
+          "after_raw": "claude-opus-5-5",
+          "after_norm": "claude-opus-5-5",
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "excludeScreens",
+          "before": [
+            "^DM0\\d+"
+          ],
+          "after_raw": [
+            "^DM0\\d+"
+          ],
+          "after_norm": [
+            "^DM0\\d+"
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        },
+        {
+          "key": "envFiles",
+          "before": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "after_raw": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "after_norm": [
+            ".env.asis",
+            "tools/AsisFacts/asisfacts.json",
+            "tools/TobeFacts/tobefacts.json",
+            "tools/Harness/harness.json",
+            ".claude/settings.json",
+            "tools/DbConn/dbconn.json"
+          ],
+          "changed_by_core_move": false,
+          "design_expect": "전후 같음",
+          "design_ok": true,
+          "design_why": "프로젝트 루트 기준 키, CORE 이동으로 바뀌지 않음(core_root_design.md 3절 resolve 결과 키 수 종전 그대로)"
+        }
+      ],
+      "after_meta": {
+        "module": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\vibe-ctx.js",
+        "fix": false,
+        "ws": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+        "extensionPath": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\VibeManager",
+        "env": {
+          "VIBE_CORE": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore"
+        },
+        "root_source": "walkup",
+        "warnings": [],
+        "extra": {
+          "coreRoot": "<CORE>",
+          "coreSource": "env:VIBE_CORE",
+          "toolsRoot": "<CORE>\\tools",
+          "packsDir": "<CORE>\\packs"
+        },
+        "extra_raw": {
+          "coreRoot": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore",
+          "coreSource": "env:VIBE_CORE",
+          "toolsRoot": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools",
+          "packsDir": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\packs"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "20261211_152133_R12_ALL",
+  "at": "2026-12-11T15:21:33+09:00",
+  "ms": 1796970093107,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_harness_ps1_parse.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_harness_ps1_parse.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 0 · FAIL 1 · FAIL powershell.exe 실행 실패 ETIMEDOUT / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_harness_ps1_parse.js",
+    "file": "t_harness_ps1_parse.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T15:21:45+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T15:33:49+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 env: 이 PC 에서 Windows PowerShell 5.1(powershell.exe) 기동만 33~36초 걸리고, tools/VibeManager/test/t_harness_ps1_parse.js:12 의 시간 제한은 30000ms 라 :13 에서 ETIMEDOUT FAIL 로 끝남. 시험만 따로 돌려도 같게 남(15:26:28 → 15:26:58). pwsh.exe 기동은 412ms, ParseFile 결과 ERRCOUNT=0 이라 new-screen.ps1 구문 오류는 없음. 5.1 기동이 느린 이유는 미확인. · 수정 1개 파일 · 개선안 등록 20261211153345_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261211153347_INC",
+      "grade": "B",
+      "log": ".vibe\\logs\\2026-12-11T15-21-49_inc20261211152133R12ALL_claude_orch.log",
+      "sec": 709,
+      "turns": 17,
+      "costUsd": 0.6853834000000001,
+      "files": [
+        "tools/E2E/gen-e2e.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T15:51:50+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261211153345_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T11:42:05+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "env",
+    "cause": "이 PC 에서 Windows PowerShell 5.1(powershell.exe) 기동만 33~36초 걸리고, tools/VibeManager/test/t_harness_ps1_parse.js:12 의 시간 제한은 30000ms 라 :13 에서 ETIMEDOUT FAIL 로 끝남. 시험만 따로 돌려도 같게 남(15:26:28 → 15:26:58). pwsh.exe 기동은 412ms, ParseFile 결과 ERRCOUNT=0 이라 new-screen.ps1 구문 오류는 없음. 5.1 기동이 느린 이유는 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "t_harness_ps1_parse.js 따로 실행(15:26:28~15:26:58)",
+        "result": "FAIL powershell.exe 실행 실패 ETIMEDOUT, 30.1초"
+      },
+      {
+        "grade": "A",
+        "what": "node spawnSync 로 powershell.exe, pwsh.exe 기동 시간 측정(timeout 120000)",
+        "result": "powershell.exe 36004ms(stdin 넘기지 않으면 33108ms), pwsh.exe 412ms, pwsh ParseFile 463ms ERRCOUNT=0"
+      },
+      {
+        "grade": "A",
+        "what": "new-screen.ps1 실행 셸 확인",
+        "result": "new-screen.ps1:3, harness-gen-context.ps1:29 가 powershell -File(5.1)로 실행함. 파서를 pwsh 로 바꾸면 5.1 에서 안 되는 문법을 못 잡으므로 5.1 유지"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-11 15:26:58 node tools/VibeManager/test/t_harness_ps1_parse.js → FAIL ETIMEDOUT(재현). 15:28~15:30 기동 측정 결과는 위 actions. 수정은 하지 않아 수정 뒤 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_harness_ps1_parse.js 의 PowerShell 5.1 시간 제한을 30초에서 120초로 늘리고 걸린 시간 출력",
+      "evidence": "t_harness_ps1_parse.js:12 timeout 30000, :13 ETIMEDOUT 을 FAIL 로 셈. 2026-12-11 15:28 측정에서 powershell.exe 기동만 33108~36004ms. 사건 20261211_152133_R12_ALL, 같은 서명 20261210_113605_R12_ALL(고친 기록 없이 사라짐)",
+      "level": "L2",
+      "levelWhy": "실행 실패 1종. 같은 서명 2건이지만 앞 건은 고친 기록 없이 닫혀 L3 조건(고친 뒤 재발)에 해당하지 않음",
+      "targets": [
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ],
+      "before_after": "전: spawnSync('powershell.exe', ..., { timeout: 30000 }), 시간 초과면 FAIL. 후: timeout 120000. PASS, FAIL 줄 끝에 걸린 ms 를 붙임. 머리 주석의 '시간 초과(30초)'를 '시간 초과(120초, 이 PC 5.1 기동 33~36초 측정 2026-12-11)'로 바꿈. 파서는 powershell.exe(5.1) 그대로 두고, 시간 초과와 출력 해석 실패는 지금처럼 FAIL 로 셈",
+      "verify": "node tools/VibeManager/test/t_harness_ps1_parse.js. 지금 값 = FAIL ETIMEDOUT(30.1초). 기대 = PASS new-screen.ps1 구문 오류 0, 걸린 시간 약 33~40초. 이어서 node tools/VibeManager/test/run_all.js 의 S2 목록에서 t_harness_ps1_parse.js 가 빠지는지 확인",
+      "rollback": "t_harness_ps1_parse.js 를 반영 전 백업으로 되돌림(timeout 30000)",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_harness_ps1_parse.js:spawnSync"
+        ],
+        "events": [
+          "R12|S2|t_harness_ps1_parse.js ETIMEDOUT"
+        ]
+      },
+      "impact": "fix",
+      "dupOf": ""
+    },
+    "followups": [
+      {
+        "title": "Windows PowerShell 5.1 기동 33~36초 원인 확인",
+        "evidence": "2026-12-11 15:28 측정 powershell.exe -NoProfile 'Write-Output ok' 36004ms, pwsh.exe 412ms",
+        "targets": [
+          "미확인(PC 환경)"
+        ],
+        "before_after": "원인을 찾으면 5.1 을 띄우는 VM 기능 전체(workbench.js, orch-state.js, server-service.js 의 powershell.exe 호출)의 대기 시간이 줄어듦",
+        "verify": "node -e 로 powershell.exe 기동 ms 측정. 지금 33108~36004ms, 기대는 원인 확인 뒤 정함(반영 전 미측정)",
+        "rollback": "해당 없음(조사)",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261211153345_INC",
+  "snap": "20261211_152133_R12_ALL",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261211153345_INC",
+    "at": "2026-12-11T15:33:49+09:00"
+  },
+  "progressAt": "2026-12-11T15:33:49+09:00",
+  "gone": true
+}

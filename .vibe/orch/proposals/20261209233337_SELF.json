@@ -1,0 +1,139 @@
+{
+  "id": "20261209233337_SELF",
+  "at": "2026-12-09T23:33:37+09:00",
+  "ms": 1796826817862,
+  "source": "self",
+  "status": "applied",
+  "sig": "toolhealth_scan tn 에 원문 확인으로 결함 아님이 된 도구 예외 표를 두어 같은 후보를 다시 올리지 않음",
+  "title": "toolhealth_scan T6 에 원문 확인으로 결함 아님이 된 도구 예외 표를 두어 같은 후보를 다시 올리지 않음",
+  "evidence": "T6 항목 T6|tools/Harness/verify/facts_cellclear.py|argv, facts_cellrules.py, facts_combosrc.py, facts_combovalues.py, facts_dyncols.py, facts_gridcols.py 6건은 원문상 결함 아님(summary 의 파일:줄). toolhealth_scan.py 는 T5 에만 설계된 종료 코드 표(tools/Harness/rules/toolhealth_rc.csv, :14, :311)가 있고 T6 예외 표는 없음(:6-14, grep 'ignore' 결과). 같은 6건이 _artifacts/_th_scan_20261203.json 에도 있었고(facts_defcols 예시 :502) 이번 입력에 다시 올라옴. 다음 진단마다 같은 원문 확인을 되풀이함.",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py",
+    "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ],
+  "before_after": "반영 전: T6 후보는 원문 확인으로 결함 아님이 나와도 다음 실행에 다시 묶음으로 올라옴. 반영 뒤: toolhealth_t6_ok.csv(열 tool, argv_line, write_line, reason)에 있는 도구는 argv 줄과 첫 쓰기 줄의 원문이 표와 같을 때만 T6 묶음에서 빼고 ignored 에 '결함 아님 <reason>' 건수로 적음. 두 줄 중 하나라도 바뀌면 종전대로 묶음에 올림. 표 형식이 틀리면 종전대로 묶고 ignored 에 '표 읽기 실패'. 처음 6행 = facts_cellclear(:104/:96 폴더 없음 FileNotFoundError), facts_cellrules(:99/:351 같은 사유), facts_combosrc(:471/:746 files 없음 rc 1), facts_combovalues(:38/:97 combo_src.csv 없음 rc 0), facts_dyncols(:93/:146 FileNotFoundError), facts_gridcols(:122/:58 isdir 아님 rc 1). toolhealth_scan.py 는 대기 안 20261209072307_SELF 도 고치므로 고치기 직전에 다시 읽고 T6 거르기 부분만 더함.",
+  "verify": "1) python tools/Harness/verify/toolhealth_scan.py --selftest: 반영 전 시험 수 미측정 → 반영 뒤 기대 = 반영 전 + 3(표에 있고 줄 같음 = 제외, 줄 바뀜 = 다시 묶음, 표 형식 틀림 = 종전대로 묶음) ALL PASS. 2) python tools/Harness/verify/toolhealth_scan.py 실행 결과 T6 묶음: 이 6개 key 반영 전 6(입력 scanAt 2026-12-09 22:48:38) → 반영 뒤 0, ignored '결함 아님' 합계 6. 3) python tools/Harness/verify/engine_selfcheck.py PASS. 반영 뒤 Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 한 줄.",
+  "rollback": "toolhealth_t6_ok.csv 를 지우면 종전과 같이 6건이 묶음에 올라옴. toolhealth_scan.py 는 .bak_<yyyymmdd>_orch 로 되돌림.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T07:47:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:49:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7428, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0747"
+    },
+    {
+      "at": "2026-12-10T07:49:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:52:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 3개(tools/Harness/verify/toolhealth_scan.py, tools/Harness/rules/toolhealth_t6_ok.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T07:56:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7429, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T07:56:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 3) python tools/Harness/verify/engine_selfcheck.py PASS. 반영 뒤 Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 한 줄. (engine_selfcheck.py 전체 실행은 이번 지시(전체 시험 미실행, 다른 안 편집이 섞임)로 하지)"
+    },
+    {
+      "at": "2026-12-10T07:56:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. py_compile 통과. --selftest 25 ALL PASS(07:50:32) → 28 ALL PASS(07:51:23). 스캔 T6 63 → 57, 대상 6개 key 6 → 0, ignored '결함 아님' 6(07:51:31, 결과 .vibe/orch/selfcheck/work_VERIFY.json). engine_selfcheck 미실행(blocked) · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-10T07-49-51_20261209233337SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.056792,
+      "files": [
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    }
+  ],
+  "newFiles": [
+    "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/facts_cellclear.py|argv",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796856417789,
+  "autoFp": "6b913182c1",
+  "applyStartMs": 1796856590453,
+  "aiEndMs": 1796856718902,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "3) python tools/Harness/verify/engine_selfcheck.py PASS. 반영 뒤 Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 한 줄.",
+      "why": "engine_selfcheck.py 전체 실행은 이번 지시(전체 시험 미실행, 다른 안 편집이 섞임)로 하지 않음. 묶음 끝 VMO 게이트가 1회 실행함. Doc/verify/_ENGINE_MASTER.md 한 줄 추가는 targets 밖이고 같은 묶음의 다른 안이 고치는 파일이라 하지 않음",
+      "status": "open",
+      "at": "2026-12-10T07:52:03+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T07:52:03+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7429, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0747",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796856989760,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py --selftest: 반영 전 2026-12-10 07:50:32 시험 25건 ALL PASS → 반영 뒤 07:51:23 시험 28건 ALL PASS(+3: 'PASS T6 결함 아님 표에 있고 두 줄 같음 = 묶음에서 빼고 ignored 에 사유와 건수, 표 바꾸면 지문 바뀜', 'PASS T6 결함 아님 표에 있어도 쓰기 줄 원문이 바뀌면 다시 묶음', 'PASS T6 결함 아님 표 형식이 틀리면 종전대로 묶고 ignored 에 표 읽기 실패')"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py: 반영 전 07:50:37 '묶음 63개 · T6 63 · 예외 7', 대상 6개 key 6건(facts_cellclear :104/:96 등 입력과 줄 번호 같음) → 반영 뒤 07:51:31 '묶음 57개 · T6 57 · 예외 13', 대상 6개 key 0건, ignored '결함 아님' 합계 6, 표 읽기 실패 0"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체 실행은 이번 지시(전체 시험 미실행, 다른 안 편집이 섞임)로 하지 않음. 묶음 끝 VMO 게이트가 1회 실행함. Doc/verify/_ENGINE_MASTER.md 한 줄 추가는 targets 밖이고 같은 묶음의 다른 안이 고치는 파일이라 하지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/toolhealth_scan.py",
+      "tools/Harness/rules/toolhealth_t6_ok.csv"
+    ],
+    "verify_result": "py_compile 통과. --selftest 25 ALL PASS(07:50:32) → 28 ALL PASS(07:51:23). 스캔 T6 63 → 57, 대상 6개 key 6 → 0, ignored '결함 아님' 6(07:51:31, 결과 .vibe/orch/selfcheck/work_VERIFY.json). engine_selfcheck 미실행(blocked)",
+    "note": "표 칸 형식 = 'N: 원문'(argv_line, write_line). 줄 번호와 원문이 둘 다 같을 때만 뺌. 지문 대상에 toolhealth_t6_ok.csv 추가. 고치기 직전에 toolhealth_scan.py 를 다시 읽었고 T6 거르기, 지문, 시험 부분만 Edit 함. followup: 묶음 끝난 뒤 Doc/verify/_ENGINE_MASTER.md 에 '- 12-10 07:51 추가: toolhealth_scan T6 결함 아님 표(toolhealth_t6_ok.csv 6행)' 한 줄 필요"
+  },
+  "snap": "prop_20261209233337_SELF"
+}

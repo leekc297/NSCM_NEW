@@ -1,54 +1,136 @@
 {
- "id": "20261202181545_SELF",
- "at": "2026-12-02T18:15:45+09:00",
- "ms": 1796202945952,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/orch dict.js|사전탭설명은모드단추를자비스단추일반단추로적음화면단추글자는언어설정과관계없이j",
- "title": "사용자 지시 R360 같은 문제: tools/VibeManager/orch-dict.js:75 사전 탭 설명은 모드 단추를 '자비스 단추', '일반 단추'로 적음. 화면 단추 글자는 언어 설정과 관계없이 Jarvis, Normal 이라 이름이 다름",
- "evidence": "규칙 R360 \"VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함\" (원래 지시 2026-12-02 17:44 \"그리고 자비스/일반 모드 는 영문으로 보이도록 해주세요.\") · tools/VibeManager/orch-dict.js:75 ['자비스 모드', 'VMO 보기 방식. 상단 자비스 단추로 전환, ... 일반 단추로 복귀(orch-orbit.js, orch-voice.js)']",
- "targets": [
-  "tools/VibeManager/orch-dict.js",
-  "tools/VibeManager/test/t_orch_dict.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_watch_fecpu.js"
- ],
- "before_after": "항목 이름을 'JARVIS 모드'로, 설명의 '상단 자비스 단추' → '상단 Jarvis 단추', '일반 단추로 복귀' → 'Normal 단추로 복귀'로 바꿈. 사전을 거치는 다른 모드 이름 문구도 영문 JARVIS, NORMAL 로 맞춤",
- "verify": "node --check tools/VibeManager/orch-dict.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/orch-dict.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함 규칙을 tools/VibeManager/orch-dict.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R360|tools/VibeManager/orch-dict.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_orch_dict.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_watch_fecpu.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202181545_SELF",
+  "at": "2026-12-02T18:15:45+09:00",
+  "ms": 1796202945952,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch dict.js|사전탭설명은모드단추를자비스단추일반단추로적음화면단추글자는언어설정과관계없이j",
+  "title": "사용자 지시 R360 같은 문제: tools/VibeManager/orch-dict.js:75 사전 탭 설명은 모드 단추를 '자비스 단추', '일반 단추'로 적음. 화면 단추 글자는 언어 설정과 관계없이 Jarvis, Normal 이라 이름이 다름",
+  "evidence": "규칙 R360 \"VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함\" (원래 지시 2026-12-02 17:44 \"그리고 자비스/일반 모드 는 영문으로 보이도록 해주세요.\") · tools/VibeManager/orch-dict.js:75 ['자비스 모드', 'VMO 보기 방식. 상단 자비스 단추로 전환, ... 일반 단추로 복귀(orch-orbit.js, orch-voice.js)']",
+  "targets": [
+    "tools/VibeManager/orch-dict.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "before_after": "항목 이름을 'JARVIS 모드'로, 설명의 '상단 자비스 단추' → '상단 Jarvis 단추', '일반 단추로 복귀' → 'Normal 단추로 복귀'로 바꿈. 사전을 거치는 다른 모드 이름 문구도 영문 JARVIS, NORMAL 로 맞춤",
+  "verify": "node --check tools/VibeManager/orch-dict.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-dict.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T04:02:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:02:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0402"
+    },
+    {
+      "at": "2026-12-10T04:02:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:06:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(64.6초), 문장 규칙 위반 1 · 93.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-dict.js"
+    },
+    {
+      "at": "2026-12-10T04:06:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:03:19. node --check orch-dict.js, t_orch_dict.js: CHECK_OK. t_orch_dict.js: ALL PASS(반영 전 ALL PASS). 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet: 반영 전 'orch-dict.js | 문장 209 | 위반 1 | 수식어 1' → 반영 뒤 같은 출력. 1건 → 1건으로 늘지 않음 · 변경 7개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/orch-dict.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-02-29_20261202181545SELF_claude_orch.log",
+      "sec": 114,
+      "costUsd": 0.7551940000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_log_retention.js",
+        "tools/VibeManager/test/t_orch_dict.js",
+        "Doc/_doc_style/orch-dict.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:28+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함 규칙을 tools/VibeManager/orch-dict.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R360|tools/VibeManager/orch-dict.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796842929224,
+  "autoFp": "c819307812",
+  "applyStartMs": 1796842947995,
+  "aiEndMs": 1796843063488,
+  "verifyJudge": {
+    "at": "2026-12-10T04:04:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(64.6초), 문장 규칙 위반 1 · 93.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0402",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-dict.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796843161851,
+  "synced": [
+    "orch-dict.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-dict.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/t_orch_dict.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 검사 'PASS 창 이름 묶음 보기 모드 항목 = 영문 이름(PULSE 모드, Pulse, Normal 단추)' 포함). 종전 문구 '일반 단추로 복귀'를 넣으면 새 검사 조건이 FAIL. run_all.js 전체는 묶음 지시('전체 시험은 실행하지 않는다')에 따라 미실행이며 VMO 게이트가 실행함. orch-dict.js 는 웹뷰 템플릿 파일이 아니라 t_webview_syntax.js 는 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-dict.js",
+      "tools/VibeManager/test/t_orch_dict.js"
+    ],
+    "verify_result": "2026-12-10 04:03:19. node --check orch-dict.js, t_orch_dict.js: CHECK_OK. t_orch_dict.js: ALL PASS(반영 전 ALL PASS). 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet: 반영 전 'orch-dict.js | 문장 209 | 위반 1 | 수식어 1' → 반영 뒤 같은 출력. 1건 → 1건으로 늘지 않음",
+    "note": "개선안이 짚은 75줄 '자비스 모드' 항목은 반영 전에 이미 105줄 'PULSE 모드'(2026-12-08 ORBIT → PULSE 이름 변경)로 바뀌어 있었고 '상단 Pulse 단추'도 영문이었음. 남은 '일반 단추로 복귀'만 'Normal 단추로 복귀'로 고침. 근거는 orch-orbit.js:846 단추 글자 'Normal' : 'Pulse'. 이력 문구 '그 전 이름 JARVIS(자비스) 모드'는 유지함. targets 중 t_orch_selfapply.js, t_orch_watch_fecpu.js 에는 해당 문구가 없어 고치지 않음"
+  },
+  "snap": "prop_20261202181545_SELF",
+  "earlyClosed": "2026-12-10T04:06:01+09:00"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:02:44+09:00",
   "ms": 1796320964484,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch agent|codeaction behind ai slot",
   "title": "AI 를 쓰지 않는 사건 처리(R6, R7, R8, R9 코드 조치와 agentRules 밖 사건 담당 기록)를 AI 자리 대기 밖의 즉시 처리로 분리",
   "evidence": "orch-agent.js:440, :445, :455, :459~:463, :554. orch-selfcheck.js:1151~:1162. 사건 20261203_185814_R9_SCP0005, 20261203_224251_R6_ALL, 20261203_235532_R7_ALL, 20261203_134320_R6_ALL(792분). activations.jsonl 193~194 줄 19:06:34 잠금 정리 뒤에도 R9 사건이 02:56 까지 열림. · 진단 사다리 묶음 L3|usercheck|U3",
@@ -71,7 +71,51 @@
   "levelWhy": "U3 해결 뒤 재발(효력 12-03 07:24, 23:59 → 재발 12-04 02:55). 같은 원인 사례 8건(R6 3, R7 3, R9 2), 첫 기록까지 182~792분.",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11T12:11:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T12:13:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 111개 파일 실패 1, 시험 297/298개 파일 통과(PASS 7858, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1211"
+    },
+    {
+      "at": "2026-12-11T12:13:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T12:21:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 111개 파일 실패 1, 시험 297/298개 파일 통과(PASS 7865, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11T12:21:47+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 2) 사건 파일 집계(python 으로 12월 R6~R9 사건의 생성부터 첫 VMO 기록까지 시간): 반영 전 14건 중 8건이 120분 초과 → 반영 뒤 기대: 효력 시각 뒤 생긴 R6~R9 사건 중 120분 초과 (python 으로 .vibe/orch/incidents/202612*_R[6789]_*.json 의 ms 부)"
+    },
+    {
+      "at": "2026-12-11T12:21:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-11 12시 무렵 실행. node --check orch-agent.js, t_orch_batch_yield.js, t_batch_start_fast.js 통과. t_orch_batch_yield.js: 반영 전 ALL PASS(기존 검사) → 반영 뒤 ALL PASS(47, 새 검사 7건 포함). run_all.js: 반영 뒤 첫 실행 'FAIL t_batch_start_fast.js ① 사건 조치 양보 정규식' → 정규식을 새 조건에 맞춘 뒤 'SOME FAIL 파일 297/298 PASS 7865 FAIL 1', · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-11T12-13-32_20261204030244SELF_claude_orch.log",
+      "sec": 389,
+      "costUsd": 1.5943776000000003,
+      "files": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_batch_start_fast.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:53+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
   "plain": {
     "what": "서버 회복 확인, 죽은 잠금 정리, Claude 종료 분류처럼 AI 를 부르지 않는 처리를 BATCH JOB 이나 다른 AI 작업이 끝나기를 기다리지 않고 사건이 생길 때 바로 합니다.",
     "risk": "R6 서버 재기동이 실행 중인 BATCH JOB 반영과 같은 시각에 돌 수 있습니다. 재기동 판단 조건(codeAction 안)은 바꾸지 않습니다.",
@@ -161,12 +205,69 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 03:10:12",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796958695530,
+  "autoFp": "5000e92841",
+  "applyStartMs": 1796958810973,
+  "aiEndMs": 1796959200936,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "2) 사건 파일 집계(python 으로 12월 R6~R9 사건의 생성부터 첫 VMO 기록까지 시간): 반영 전 14건 중 8건이 120분 초과 → 반영 뒤 기대: 효력 시각 뒤 생긴 R6~R9 사건 중 120분 초과 0건.",
+      "why": "python 으로 .vibe/orch/incidents/202612*_R[6789]_*.json 의 ms 부터 첫 VMO 기록까지 시간 집계. 반영 전 2026-12-11 측정 = 64건 중 120분 초과 26건(VMO 기록 없음 2건 포함). 반영 뒤 값은 VMO 가 설치 폴더로 복사하고 창을 다시 로드한 뒤(효력 시각) 새 R6~R9 사건이 생겨야 잴 ",
+      "status": "open",
+      "at": "2026-12-11T12:20:05+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-11T12:20:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801505412479,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 111개 파일 실패 1, 시험 297/298개 파일 통과(PASS 7865, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self1211",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1796959306929,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch_yield.js tools/VibeManager → ALL PASS(47). 새 블록: 반영이 AI 자리를 잡음, 반영 중 R9(잠금 파일 없음) 바로 resolved, R6(포트 up) 바로 resolved, R12(agentRules 밖) handler.by selfdiag + progressAt 기록(open 유지), R6, R9, R12 는 대기열에 안 들어가고 R5 만 1건, R5 는 조치 없이 open. 반영 전 미측정(시험 없음). quickPass 호출을 막은 Red 확인 = 새 검사 4건 FAIL({\"s\":\"open\",\"a\":[]}, {\"q0\":0,\"ql\":4}) → 되살린 뒤 PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "python 으로 .vibe/orch/incidents/202612*_R[6789]_*.json 의 ms 부터 첫 VMO 기록까지 시간 집계. 반영 전 2026-12-11 측정 = 64건 중 120분 초과 26건(VMO 기록 없음 2건 포함). 반영 뒤 값은 VMO 가 설치 폴더로 복사하고 창을 다시 로드한 뒤(효력 시각) 새 R6~R9 사건이 생겨야 잴 수 있음(시간 경과, 창 다시 로드 필요)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_batch_yield.js",
+      "tools/VibeManager/test/t_batch_start_fast.js"
+    ],
+    "verify_result": "2026-12-11 12시 무렵 실행. node --check orch-agent.js, t_orch_batch_yield.js, t_batch_start_fast.js 통과. t_orch_batch_yield.js: 반영 전 ALL PASS(기존 검사) → 반영 뒤 ALL PASS(47, 새 검사 7건 포함). run_all.js: 반영 뒤 첫 실행 'FAIL t_batch_start_fast.js ① 사건 조치 양보 정규식' → 정규식을 새 조건에 맞춘 뒤 'SOME FAIL 파일 297/298 PASS 7865 FAIL 1', 남은 실패 t_spec_ctx.js(N1 NSCM 반환 키 35개 = 종전 33키)는 반영 전부터 어긋난 항목. python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet → 'orch-agent.js | 문장 174 | 위반 0'(반영 전 0 → 반영 뒤 0). v2 사건 집계 반영 전 64건 중 120분 초과 26건 → 반영 뒤 미측정(효력 시각 뒤 사건 필요)",
+    "note": "먼저 반영된 안(20261203095819_INC 등 8건)은 대기열 진입 경로를 바꾸지 않았음. 12-10 incImmediate 변경 뒤에도 drain(orch-agent.js:610)은 busy 이면 parIncTry(부하 기준 loadOk, agentRules 안 사건만)만 해서, R6~R9 코드 조치는 반영이 자리를 잡은 동안 막혀 있었음. 그래서 이번 안 전체를 반영함. 추가: enqueue 앞 quickPass(id), restoreQueue 는 enqueue 를 거쳐 같이 적용. markOutside(inc)를 drain 과 quickPass 가 같이 씀. yieldInc 에 QUICK_RULES, agentRuleOk 조건 추가. 같은 사건 중복 코드 조치는 quickRun 집합으로 막음. 코드 조치가 false 를 돌려주거나 VMO 가 꺼져 있으면 종전처럼 대기열로 감. 시험 init 에 포트 18997 = up 인 serverSvc 모형을 넣음(기존 검사 영향 없음, 47건 통과). 되돌림 = enqueue 의 quickPass 호출 1곳, yieldInc 조건, drain 의 markOutside 호출을 종전 코드로 되돌리고 시험 블록을 지움."
+  },
+  "snap": "prop_20261204030244_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

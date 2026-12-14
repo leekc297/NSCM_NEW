@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:23:05+09:00",
   "ms": 1796768585610,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "uat 안내서 캡처 표시 도구 인자 검사 추가",
   "title": "UAT 안내서 캡처 표시 도구 인자 검사 추가",
   "evidence": "T6 입력 1건(사람이 맡은 문서 도구 영역). annotate.py:6-7 CAP=argv[1], OUT=argv[2] 를 검사 없이 받고 7줄에서 OUT 폴더 생성, 22줄 im.save. '<캡처 폴더> --bogus' 면 '--bogus' 폴더를 만들고 캡처가 있으면 이미지 저장, 없으면 12줄 FileNotFoundError 후 빈 폴더가 남음. 호출자 검색 결과 0건.",
@@ -18,17 +18,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:17:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:17:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0417"
+    },
+    {
+      "at": "2026-12-10T04:17:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:18:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T04:18:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. py_compile annotate.py → compile_ok. run_v.py before → after: --help rc 1→0, -h rc 1→0, --bogus rc 1→2, '<cap> --bogus' rc 0·생성 12 → rc 2·생성 0. 정상 실행 PNG 11개 이름·크기 같음. toolhealth_scan T6 annotate 키 1→0. 시각 2026-12-10 04:18:07 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-17-09_20261209072305SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 0.7186826000000002,
+      "files": [
+        "tools/Docs/uat_guide/annotate.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "T6|tools/Docs/uat_guide/annotate.py|argv",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:26:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843818643,
+  "autoFp": "47ff4e9b98",
+  "applyStartMs": 1796843828144,
+  "aiEndMs": 1796843901885,
+  "verifyJudge": {
+    "at": "2026-12-10T04:18:26+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
   },
-  "autoWaitMs": 1801952798086,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0417",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796843906290,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 폴더(tempfile.mkdtemp)에서 python annotate.py --help / -h / --bogus / <Doc/UAT_화면변경안내> --bogus 실행(%TEMP%/ann_v/run_v.py). 반영 뒤 rc 0,0,2,2, 출력 = 사용법 1줄"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 실측: '<cap> --bogus' rc 0, '--bogus' 폴더 1 + PNG 11 생성(created 12). --help/-h/--bogus 는 rc 1 IndexError, 생성 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 새 폴더·파일 0(4경우), 종료 코드 0·0·2·2. 정상 '<cap> <out>' rc 0, PNG 11개 이름·크기 반영 전과 같음(T01_ssp0046_overview.png 208300 등)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py --out <json>: annotate 키 반영 전 'T6|tools/Docs/uat_guide/annotate.py|argv' 1건 → 반영 뒤 0건(rc 0 둘 다)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/uat_guide/annotate.py"
+    ],
+    "verify_result": "py_compile annotate.py → compile_ok. run_v.py before → after: --help rc 1→0, -h rc 1→0, --bogus rc 1→2, '<cap> --bogus' rc 0·생성 12 → rc 2·생성 0. 정상 실행 PNG 11개 이름·크기 같음. toolhealth_scan T6 annotate 키 1→0. 시각 2026-12-10 04:18:07",
+    "note": "6~9줄에 USAGE, 인자 검사 분기 추가(인자 2개, '-' 시작 없음일 때만 진행. --help/-h 는 0, 그 밖은 2). 폴더 생성(OUT.mkdir) 전에 끝냄. 시험 스크립트와 출력 %TEMP%/ann_v. 전체 시험(run_all.js)은 지시대로 실행 안 함."
+  },
+  "snap": "prop_20261209072305_SELF",
+  "earlyClosed": "2026-12-10T04:18:26+09:00"
 }

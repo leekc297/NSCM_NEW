@@ -1,41 +1,122 @@
 {
- "id": "20261203124920_SELF",
- "at": "2026-12-03T12:49:20+09:00",
- "ms": 1796269760628,
- "source": "self",
- "status": "pending",
- "sig": "sspn 설계서 조회조건에 상세 폼 입력칸 n행이 들어감",
- "title": "SSP0202 설계서 조회조건에 상세 폼 입력칸 10행이 들어감",
- "evidence": "반영 뒤 SSP0202 4.조회조건·버튼에 usrLayoutControl3(panel1) 안의 txtRequestNo~txtRejectReason 10행이 '입력칸'으로 나옴. 상세 폼 컨트롤이고 조회조건 아님",
- "targets": [
-  "tools/Docs/make_docs.py"
- ],
- "before_after": "build_design 조회조건 행을 controls.csv parent 기준으로 조회조건 영역(UsrConditionPanel 아래) 컨트롤만 남김",
- "verify": "probe_make_docs.py SSP0202 4.조회조건·버튼 행 수. 지금 조회조건 17행(입력칸 10행 포함) → 기대 7행. SCP0111, DMF0045 차이 없음",
- "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201154712_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203124920_SELF",
+  "at": "2026-12-03T12:49:20+09:00",
+  "ms": 1796269760628,
+  "source": "self",
+  "status": "applied",
+  "sig": "sspn 설계서 조회조건에 상세 폼 입력칸 n행이 들어감",
+  "title": "SSP0202 설계서 조회조건에 상세 폼 입력칸 10행이 들어감",
+  "evidence": "반영 뒤 SSP0202 4.조회조건·버튼에 usrLayoutControl3(panel1) 안의 txtRequestNo~txtRejectReason 10행이 '입력칸'으로 나옴. 상세 폼 컨트롤이고 조회조건 아님",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "build_design 조회조건 행을 controls.csv parent 기준으로 조회조건 영역(UsrConditionPanel 아래) 컨트롤만 남김",
+  "verify": "probe_make_docs.py SSP0202 4.조회조건·버튼 행 수. 지금 조회조건 17행(입력칸 10행 포함) → 기대 7행. SCP0111, DMF0045 차이 없음",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-11T10:08:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T10:10:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7831, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self1008"
+    },
+    {
+      "at": "2026-12-11T10:10:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T10:17:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 295/296개 파일 통과(PASS 7832, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T10:17:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-11 10:14:34. python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. probe 출력: 'SSP0202 before 16 after 7 input after 0 DIFF', 'SCP0111 before 9 after 9 input after 0 same', 'DMF0045 before 10 after 10 input after 0 same'. diff bak_20261211_self1008 대비 변경은 690~701줄 추가, 707줄 추가, 716줄 조건 추가 · 변경 7개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/make_docs.py.style.csv, Doc/PERF_점검/BATCH/SSP/BATCH_SSP_PLAN_DATE_생성_MSSQL_20261211.sql, Doc/PERF_점검/BATCH/SSP/BATCH_SSP_PLAN_DATE_생성_ORACLE_20261211.sql, tools/DbConn/_scratch/PR_SCM_MST_PLAN_mssql_20261211.sql, tools/DbConn/_scratch/asis_mstplan.py, tools/DbConn/_scratch/plandate_run_checks.py",
+      "log": ".vibe\\logs\\2026-12-11T10-10-50_20261203124920SELF_claude_orch.log",
+      "sec": 262,
+      "costUsd": 1.3803610000000002,
+      "files": [
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Docs/make_docs.py",
+        "Doc/PERF_점검/BATCH/SSP/BATCH_SSP_PLAN_DATE_생성_MSSQL_20261211.sql",
+        "Doc/PERF_점검/BATCH/SSP/BATCH_SSP_PLAN_DATE_생성_ORACLE_20261211.sql",
+        "tools/DbConn/_scratch/PR_SCM_MST_PLAN_mssql_20261211.sql",
+        "tools/DbConn/_scratch/asis_mstplan.py",
+        "tools/DbConn/_scratch/plandate_run_checks.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201154712_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796951333733,
+  "autoFp": "34dea1375d",
+  "applyStartMs": 1796951449660,
+  "aiEndMs": 1796951713298,
+  "verifyJudge": {
+    "at": "2026-12-11T10:15:17+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 295/296개 파일 통과(PASS 7832, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1008",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796951821276,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/vmo_probe/probe_cond.py SSP0202,SCP0111,DMF0045 (make_docs.py 저장 반복 앞까지 실행해 build_design 의 '4.조회조건·버튼' 조회조건 행 수를 셈). 저장소에 probe_make_docs.py 없음(Glob tools/**/probe_make_docs*.py 0건)이라 같은 측정 스크립트를 %TEMP% 에 둠"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "SSP0202 반영 전 16행(입력칸 9행) → 반영 뒤 7행(입력칸 0행). 남은 행 = Division, Request Date, From Site, Status, Change Type, Requestor, Model. 개선안의 17행, 입력칸 10행은 지금 원천에서 다시 잰 값 16행, 9행과 다름(빠진 행 = txtRequestNo~txtRejectReason 9칸)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "SCP0111 9행 → 9행, DMF0045 10행 → 10행. before.json, after.json 행 내용 비교 결과 same"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "2026-12-11 10:14:34. python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. probe 출력: 'SSP0202 before 16 after 7 input after 0 DIFF', 'SCP0111 before 9 after 9 input after 0 same', 'DMF0045 before 10 after 10 input after 0 same'. diff bak_20261211_self1008 대비 변경은 690~701줄 추가, 707줄 추가, 716줄 조건 추가뿐임. doc_style.py 로 추가 주석 2줄만 검사한 결과 위반 0건. 파일 전체 위반 29건은 기존 문구에서 나옴",
+    "note": "원인: SSP0202 controls.csv 에서 txtRequestNo~txtRejectReason 의 parent 경로 = usrLayoutControl3 < panel1 < splitContainer1.Panel2 이고, 조회조건 영역 = usrConditionPanel1(splitContainer1.Panel1). build_design 694줄(종전)은 컨트롤 유형만 거름. 조치: controls.csv parent 를 따라 UsrConditionPanel 아래가 아닌 컨트롤을 조회조건에서 뺌(명세 경로, 대체 경로 둘 다). 조회조건 영역이 없는 화면과 controls.csv 에 없는 이름은 종전대로 둠. 먼저 반영된 안 3건(20261203110751_SELF, 20261201195718_SELF, 20261202071254_SELF_2)은 Fact Pack 읽기, 작성자, 인자 검사 변경이고 조회조건 거름과 무관함(make_docs.py:281, 72-74, 43-60). 측정 스크립트 = %TEMP%/vmo_probe/probe_cond.py, probe_chain.py (저장소 밖)"
+  },
+  "snap": "prop_20261203124920_SELF"
 }

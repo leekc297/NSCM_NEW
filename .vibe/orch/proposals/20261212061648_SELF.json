@@ -1,0 +1,129 @@
+{
+  "id": "20261212061648_SELF",
+  "at": "2026-12-12T06:16:48+09:00",
+  "ms": 1797023808043,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/prompt panel.js|claudecode터미널을새로열때plan모드여도기본opuspclaudem",
+  "title": "사용자 지시 R524 같은 문제: tools/VibeManager/prompt-panel.js:30 Claude Code 터미널을 새로 열 때 Plan 모드여도 기본 Opus(p.claudeModel getter)로 띄움. 플랜 수립 때 Fable 로 바꾸지 않",
+  "evidence": "규칙 R524 \"새 창, 새 세션의 기본 모델은 Opus 최상위 모델로 두고, 플랜 수립 때만 Fable 로 바꾼 뒤 플랜이 끝나면 Opus 로 자동으로 되돌림\" (원래 지시 2026-12-08 08:04 \"vm 사용시 새창을 열거나 할 때, 기본적으로 모델은 Opus의 최상위 모델을 사용하도록 해주세요. 하지만 플랜을 수립할 때는 일시적으로 플랜 수립시만 Fable 을 사용하도록 해주세요. 플랜 종료 시 Opus 로 자동 전환되도록 해주세요. 이때 모델의 사용은 자동전환 되도록 해주세요.\") · tools/VibeManager/prompt-panel.js:30 const model = (p.claudeModel ? ` --model ${p.claudeModel}` : '') + ` --permission-mode ${p.permissionMode}`;",
+  "targets": [
+    "tools/VibeManager/prompt-panel.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "require('./model-list').pick(p, p.permissionMode, p.claudeModelSet) 로 --model 을 정함. 대화형이라 ExitPlanMode 뒤 되돌림이 없으므로 Plan 일 때는 /model 로 Opus 로 돌아가는 안내를 같이 보내거나 workbench.js 1084행 방식(플랜 종료 감지 → 기본 모델)을 따름",
+  "verify": "node --check tools/VibeManager/prompt-panel.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/prompt-panel.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T04:33:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T04:33:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8853, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 04:26:17), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0433"
+    },
+    {
+      "at": "2026-12-14T04:33:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T04:36:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 4개 통과(0.4초), 문장 규칙 위반 0 · 14.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 prompt-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T04:36:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14 04:35 실행. 반영 전 → 반영 뒤: node --check prompt-panel.js 통과 → 통과(출력 없음). t_quick_tpl.js ALL PASS(16건) → ALL PASS(20건, ④-4 4건 추가). t_quick_common.js ALL PASS → ALL PASS. 반영 뒤만 실행: t_tiptheme.js ALL PASS, t_webview_theme_sel.js ALL PASS, t_webview_syntax.js ALL PASS(반영 전 미측정). Plan 터미널 명령: 반영 전  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-14T04-34-00_20261212061648SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 0.8905046000000001,
+      "files": [
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/test/t_quick_tpl.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:43:49+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8882, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 80.7초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-14T05:13:31+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T05:11:56+09:00"
+    }
+  ],
+  "plain": {
+    "what": "새 창, 새 세션의 기본 모델은 Opus 최상위 모델로 두고, 플랜 수립 때만 Fable 로 바꾼 뒤 플랜이 끝나면 Opus 로 자동으로 되돌림 규칙을 tools/VibeManager/prompt-panel.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R524|tools/VibeManager/prompt-panel.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797190384065,
+  "autoFp": "05df4ac6a2",
+  "applyStartMs": 1797190438673,
+  "aiEndMs": 1797190550251,
+  "verifyJudge": {
+    "at": "2026-12-14T04:35:57+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 4개 통과(0.4초), 문장 규칙 위반 0 · 14.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0433",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "prompt-panel.js"
+  ],
+  "appliedMs": 1797190573137,
+  "synced": [
+    "prompt-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/prompt-panel.js",
+      "tools/VibeManager/test/t_quick_tpl.js"
+    ],
+    "verify_items": [],
+    "verify_result": "2026-12-14 04:35 실행. 반영 전 → 반영 뒤: node --check prompt-panel.js 통과 → 통과(출력 없음). t_quick_tpl.js ALL PASS(16건) → ALL PASS(20건, ④-4 4건 추가). t_quick_common.js ALL PASS → ALL PASS. 반영 뒤만 실행: t_tiptheme.js ALL PASS, t_webview_theme_sel.js ALL PASS, t_webview_syntax.js ALL PASS(반영 전 미측정). Plan 터미널 명령: 반영 전 소스는 --model ${p.claudeModel}(기본 모델, 소스로 확인하고 실행하지 않음) → 반영 뒤 시험 출력 'claude --model claude-fable-5-2 --permission-mode plan', 단추를 누르면 '/model claude-opus-5-5', bypassPermissions 는 'claude --model claude-opus-5-5 --permission-mode bypassPermissions'. doc_style.py: 0(요청문에 적힌 값) → 'prompt-panel.js | 문장 17 | 위반 0 |'. run_all.js 는 VMO 게이트 몫이라 실행하지 않음.",
+    "note": "ensureClaude 가 model-list.pick(p, p.permissionMode, p.claudeModelSet) 으로 --model 을 정함. Plan 이고 플랜 모델과 기본 모델이 다르면 안내와 '기본 모델로 전환' 단추를 띄움. 플랜 종료 뒤 복귀는 자동이 아니고 단추 또는 /model 입력이 필요함. 자동 전송은 권한 확인 창에 Enter 가 들어가 승인될 위험이 있어 넣지 않음. 앞선 반영 20261204185543_SELF 는 git-upload 경로 변경이라 이 안과 겹치지 않음. t_quick_common.js, t_tiptheme.js, t_webview_theme_sel.js 는 고칠 것이 없어 그대로 둠. prompt-panel.js 에 14줄이 늘어 vm-state-key.js 의 prompt-panel.js 줄 번호 표기가 더 밀림. 대기 개선안 20261212175450_SELF 가 그 줄 번호를 다룸. VS Code 실제 터미널 동작은 미확인."
+  },
+  "snap": "prop_20261212061648_SELF",
+  "earlyClosed": "2026-12-14T04:36:13+09:00",
+  "effectiveMs": 1797192716788,
+  "effectiveAt": "2026-12-14T05:11:56+09:00"
+}

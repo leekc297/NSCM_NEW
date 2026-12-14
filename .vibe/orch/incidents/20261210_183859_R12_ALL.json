@@ -1,0 +1,190 @@
+{
+  "id": "20261210_183859_R12_ALL",
+  "at": "2026-12-10T18:38:59+09:00",
+  "ms": 1796895539970,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_offthread.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_offthread.js",
+  "count": 8,
+  "repeat": null,
+  "detail": "exit 1 · PASS 14 · FAIL 1 · FAIL ④ S1 worker = 같은 스레드  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_offthread.js",
+    "file": "t_offthread.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T18:39:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T18:40:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/t_offthread.js:72 가 S1 검사 결과(q1, q2)를 JSON.stringify 전체로 비교함. 결과의 hidden 칸(selfcheck-s1.js:88 `${hs.hits.length}건 · ${hs.ms}ms`)에 실행 시간이 들어 있어 부하 때 두 호출 ms 가 1 이상 다르면 실패함. 같은 회차 ④ 같은 스레드 검사(항목 2건)는 통과했으므로 항목은 같음. 실패 회차의 q2 값 기록은 없어 시간 칸만 달랐는지는 미확인임 · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_orch_selfcheck.js · 개선안 등록 20261210184011_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T18-39-04_inc20261210183859R12ALL_claude_orch.log",
+      "sec": 64,
+      "turns": 14,
+      "costUsd": 0.6082482,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T18:55:45+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T19:04:35+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T19:15:11+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T20:43:32+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T21:00:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T22:31:38+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-10T22:52:22+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T06:47:39+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T07:28:23+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T09:49:43+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T09:57:34+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T10:10:44+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T10:19:19+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T10:58:55+09:00",
+      "by": "VMO",
+      "what": "S2 항목 다시 나옴. 개선안 20261210184011_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T11:22:02+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261210184011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T11:33:01+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/t_offthread.js:72 가 S1 검사 결과(q1, q2)를 JSON.stringify 전체로 비교함. 결과의 hidden 칸(selfcheck-s1.js:88 `${hs.hits.length}건 · ${hs.ms}ms`)에 실행 시간이 들어 있어 부하 때 두 호출 ms 가 1 이상 다르면 실패함. 같은 회차 ④ 같은 스레드 검사(항목 2건)는 통과했으므로 항목은 같음. 실패 회차의 q2 값 기록은 없어 시간 칸만 달랐는지는 미확인임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node test/t_offthread.js 단독 재실행(2026-12-10 18:39)",
+        "result": "PASS 15, FAIL 0, ALL PASS. 실패가 간헐적임을 확인함"
+      },
+      {
+        "grade": "A",
+        "what": "selfcheck-s1.scan 을 VM 폴더로 3번 호출",
+        "result": "hidden 칸 0건 · 537ms, 528ms, 522ms. 호출마다 값이 다름"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-10 18:39 node tools/VibeManager/test/t_offthread.js 실행, ALL PASS. 같은 시각 scan 3번 호출에서 hidden ms 가 537, 528, 522 로 달랐음. 수정은 하지 않았으므로 수정 뒤 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_offthread.js ④ S1 worker 비교에서 실행 시간(ms) 칸 제외",
+      "level": "L2",
+      "levelWhy": "시험 1개의 오판 1건임. 같은 서명 R12|S2|t_offthread.js 과거 사건 0건이라 L3 올림 조건에 맞지 않음",
+      "evidence": "t_offthread.js:72 JSON.stringify(q1) === JSON.stringify(q2). selfcheck-s1.js:88 hidden 칸에 `· ${hs.ms}ms`. 18:39 scan 3번 호출 hidden 537ms, 528ms, 522ms. 사건 20261210_183859_R12_ALL detail 'FAIL ④ S1 worker = 같은 스레드', 같은 회차 '④ S1 같은 스레드' PASS",
+      "targets": [
+        "tools/VibeManager/test/t_offthread.js"
+      ],
+      "before_after": "전: chk('④ S1 worker = 같은 스레드', JSON.stringify(q1) === JSON.stringify(q2)). 후: const norm = q => JSON.stringify({ ...q, hidden: String(q.hidden).replace(/ · \\d+ms$/, ''), undef: String(q.undef).replace(/ · \\d+ms$/, '') }); chk('④ S1 worker = 같은 스레드(실행 시간 칸 제외)', norm(q1) === norm(q2), norm(q1) === norm(q2) ? '' : `${norm(q1)} / ${norm(q2)}`)",
+      "verify": "node tools/VibeManager/test/t_offthread.js 를 10번 실행해 10번 ALL PASS 인지 확인함. 지금은 1번 실행해 ALL PASS 이고 10번 반복은 반영 전 미측정임. 반증 확인: norm 안에서 q2.items 를 하나 빼면 ④ 가 FAIL 이고 두 결과를 출력하는지 확인함. node tools/VibeManager/test/run_all.js 통과",
+      "rollback": "tools/VibeManager/test/t_offthread.js 72줄을 JSON.stringify(q1) === JSON.stringify(q2) 비교로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_offthread.js:④ S1 worker 비교"
+        ],
+        "events": [
+          "R12|S2|t_offthread.js detail '④ S1 worker = 같은 스레드'"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261210184011_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210184011_INC",
+    "at": "2026-12-10T18:40:12+09:00"
+  },
+  "progressAt": "2026-12-10T18:40:12+09:00",
+  "gone": true,
+  "lastAt": "2026-12-11T01:58:55.782Z",
+  "lastMs": 1796954335782
+}

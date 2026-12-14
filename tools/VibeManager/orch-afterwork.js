@@ -51,7 +51,7 @@ function topicOf(evs) {
     const min = e.ms_run ? Math.round(e.ms_run / 60000) : null;
     return `체인 ${e.chainLabel || e.chain || ''}${e.screen ? ` 화면 ${e.screen}` : ''} ${e.ok ? '성공' : `실패(${e.failName || `단계 ${e.failNo || '-'}`})`}${min != null ? ` · ${min}분` : ''}${e.hold ? ` · 보류 ${e.hold}` : ''}${e.repairs ? ` · 보완 ${e.repairs}` : ''}${e.md ? ` · 결과 ${e.md}` : ''}`;
   });
-  return `방금 끝난 VM 작업: ${parts.join(' / ')}. 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.`;
+  return `${require('./orch-consult').AUTO_TOPIC} ${parts.join(' / ')}. 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.`;
 }
 
 /** 작업 종료 뒤 한 번 실행 — 반환 { ok, scan, diag, consult, apply } | { skipped } */
@@ -79,6 +79,7 @@ async function runOnce(evs, manual) {
       const cons = mod('orch-consult');
       if (!cons) out.consult = { skip: 'orch-consult 없음' };
       else if (c.consultEnabled === false) out.consult = { skip: '컨설팅 꺼짐' };
+      else if (!manual && mod('orch-vision').byRole(c)) out.consult = { skip: 'Role 컨설턴트가 맡음(orch.improveByRole)' }; // 2026-12-10 사용자 지시 '겹치는 기능 제거': 작업 뒤 컨설팅 = Role 컨설턴트 스스로 점검과 겹침. Role 이 멈춰 있으면 종전대로 돎(20261210173840_INC)
       else if (!manual && m.consultMs && now - m.consultMs < gap) out.consult = { skip: `간격 전(${Math.round((gap - (now - m.consultMs)) / 60000)}분 남음)` };
       else {
         if (!cons.ready || !cons.ready()) cons.init({ paths: getPaths, noTimer: true });

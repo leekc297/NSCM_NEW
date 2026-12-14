@@ -10,7 +10,7 @@
      - attachment queued_command = 응답 중 끼워 넣은 글('[추가 요청: ...]' 머리말 뒤)
   2) .vibe/history/*/*/meta.json source = menu, chain (VM 메뉴, 연속 실행) = 횟수만
 결과 = .vibe/prompt_catalog/prompts.jsonl, catalog.json, Doc/VM_PROMPT_CATALOG_<날짜>.md
-사용: python tools/VibeManager/scripts/prompt_catalog.py [--root C:/Projects/NSCM] [--no-cache] [--selftest] [--refresh [--ai]] (refresh = 당일 글 추가 취합, Doc md 안 씀, 끝에 pick.json)
+사용: python tools/VibeManager/scripts/prompt_catalog.py [--root C:/Projects/NSCM] [--no-cache] [--no-md] [--selftest] [--refresh [--ai]] (refresh = 당일 글 추가 취합, Doc md 안 씀, 끝에 pick.json)
 """
 import json, os, re, sys, glob, time, hashlib, collections, statistics
 
@@ -642,8 +642,10 @@ def selftest():
 
 
 if __name__ == '__main__':
-    if '--selftest' in sys.argv: sys.exit(0 if selftest() else 1)
     a = sys.argv[1:]
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--refresh', '--root', '--no-cache', '--no-md', '--ai')]
+    if bad: print('모르는 옵션', ' '.join(bad)); print(__doc__); sys.exit(2)  # 취합, Doc md 쓰기 전에 끝냄
+    if '--selftest' in a: sys.exit(0 if selftest() else 1)
     if '--refresh' in a:
         sys.exit(refresh(a[a.index('--root') + 1] if '--root' in a else ROOT, [x for x in a if x != '--refresh']))
     main(a)

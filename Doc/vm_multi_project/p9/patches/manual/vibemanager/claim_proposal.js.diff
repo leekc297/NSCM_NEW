@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/claim_proposal.js b/tools/VibeManager/claim_proposal.js
+--- a/tools/VibeManager/claim_proposal.js
++++ b/tools/VibeManager/claim_proposal.js
+@@ -12,7 +12,7 @@
+ //     자기 세션 편집은 뺌(CLAUDE_CODE_SESSION_ID 또는 --session <세션 id>). 시험 파일과 기록 문서 겹침은 종전대로 WARN 만 냄. 끄기 = harness.json orch.busyCheck false(종전 WARN 만 남음)
+ const fs = require('fs'); const path = require('path');
+ const argv0 = process.argv.slice(2); const ri = argv0.indexOf('--root'); const rootArg = ri >= 0 ? argv0.splice(ri, 2)[1] : '';
+-const root = rootArg ? path.resolve(rootArg) : path.resolve(__dirname, '..', '..'); const dir = path.join(root, '.vibe', 'orch', 'proposals');
++const root = rootArg ? path.resolve(rootArg) : require(path.join(__dirname, 'vibe-ctx.js')).projectRoot(); const dir = path.join(root, '.vibe', 'orch', 'proposals');
+ const si = argv0.indexOf('--session'); const mySession = String((si >= 0 ? argv0.splice(si, 2)[1] : process.env.CLAUDE_CODE_SESSION_ID) || '').slice(0, 8);
+ const normT = t => String(t || '').replace(/\\/g, '/').replace(/\s*\(.*$/, '').trim().replace(/^\.\//, '');
+ const activeClaims = (exceptId, who) => { const out = []; for (const n of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) { let q; try { q = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch { continue; } if (q.id !== exceptId && q.claimedBy && q.claimedBy !== who && Number(q.autoWaitMs) > Date.now() && /^(pending|apply-failed|approved)$/.test(q.status) && !q.userHold) out.push(q); } return out; };

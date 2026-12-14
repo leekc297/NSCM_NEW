@@ -1,0 +1,12 @@
+diff --git a/tools/Harness/generative/g6_spec.js b/tools/Harness/generative/g6_spec.js
+--- a/tools/Harness/generative/g6_spec.js
++++ b/tools/Harness/generative/g6_spec.js
+@@ -24,7 +24,7 @@
+ 
+ const APPROVAL = { no: 5, name: '화면 설계 확정', plan: '3.9.6 G6 확정 4(G5 API 계약과 같이)', decision: 'D26', by: '생성 흐름' };
+ const TOOLS_DIR = path.join(__dirname, '..', '..');
+-const CONTRACT_FILE = path.join(TOOLS_DIR, 'packs', 'specpack_v1.json');
++const CONTRACT_FILE = path.join(TOOLS_DIR, '..', 'packs', 'specpack_v1.json');
+ const OUT_JSON = 'vibe/gen/spec_pack.json';
+ const FILES = ['screens.csv', 'controls.csv', 'grid_columns.csv', 'actions.csv', 'validations.csv', 'data.csv', 'rules.csv', 'sources.csv'];
+ const AUDIT_IDS = ['REG_ID', 'REG_DT', 'UPD_ID', 'UPD_DT'];

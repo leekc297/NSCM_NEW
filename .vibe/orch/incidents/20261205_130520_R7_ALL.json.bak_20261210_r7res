@@ -1,0 +1,106 @@
+{
+  "id": "20261205_130520_R7_ALL",
+  "at": "2026-12-05T13:05:20+09:00",
+  "ms": 1796443520714,
+  "rule": "R7",
+  "ruleName": "Claude 비정상 종료",
+  "title": "Claude 비정상 종료 (exit 1). 응답 중 종료",
+  "screen": "",
+  "sig": "R7|응답 중 종료",
+  "count": 1,
+  "repeat": null,
+  "detail": "(stderr 없음)",
+  "evidence": {
+    "log": ".vibe\\logs\\2026-12-05T12-58-27_20261204230939SELF_claude_orch.log",
+    "label": "개선안 반영 NSCM 회귀 게이트 1~6 측정",
+    "source": "orch",
+    "cls": "응답 중 종료",
+    "hasResult": true,
+    "lastType": "keep_alive"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T14:20:38+09:00",
+      "by": "VMO",
+      "what": "Claude 종료 분류 응답 중 종료. stderr 와 로그(.vibe\\logs\\2026-12-05T12-58-27_20261204230939SELF_claude_orch.log) 확인. 권장안: 끊긴 작업(개선안 반영 NSCM 회귀 게이트 1~6 측정)을 새 세션으로 1회 다시 실행. 다른 개선안이 이미 끝낸 작업이면 다시 실행하지 않고 그 근거를 적어 해결 처리",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-05T14:20:44+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 끊긴 작업(개선안 반영 NSCM 회귀 게이트 1~6 측정)을 새 세션으로 1회 다시 실행. 다른 개선안이 이미 끝낸 작업이면 다시 실행하지 않고 그 근거를 적어 해결 처리). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-05T14:24:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T14:26:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-agent.js:364 가 결과 줄(success)을 받은 뒤 15초 안에 끝나지 않은 CLI 를 taskkill 로 끊어 exit 1 이 됨(events.jsonl 26158행 afterResultKill true, hasResult true, resultError false). orch-watch.js:346~355 가 afterResultKill 을 보지 않고 exit 1 을 '응답 중 종료' R7 로 올림. 작업은 끝났음(로그 216행 result success, 개선안 20261204230939_SELF appli · 개선안 등록 20261205142606_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T14-24-29_claude_orch.log",
+      "sec": 94,
+      "turns": 31,
+      "costUsd": 1.2318056000000004,
+      "files": []
+    }
+  ],
+  "rec": "끊긴 작업(개선안 반영 NSCM 회귀 게이트 1~6 측정)을 새 세션으로 1회 다시 실행. 다른 개선안이 이미 끝낸 작업이면 다시 실행하지 않고 그 근거를 적어 해결 처리",
+  "autoRec": "2026-12-05T14:20:44+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-agent.js:364 가 결과 줄(success)을 받은 뒤 15초 안에 끝나지 않은 CLI 를 taskkill 로 끊어 exit 1 이 됨(events.jsonl 26158행 afterResultKill true, hasResult true, resultError false). orch-watch.js:346~355 가 afterResultKill 을 보지 않고 exit 1 을 '응답 중 종료' R7 로 올림. 작업은 끝났음(로그 216행 result success, 개선안 20261204230939_SELF applied 13:06:55, 결과 파일 6개 있음)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "로그 216~217행, 개선안 20261204230939_SELF.json, events.jsonl 26158행, Doc/vm_multi_project/p7/gate1~6 파일 확인",
+        "result": "작업 끝남. 다시 실행하지 않음(권장안의 '이미 끝낸 작업이면 다시 실행하지 않음' 적용)"
+      },
+      {
+        "grade": "A",
+        "what": "같은 분류 사건과 afterResultKill 기록 집계",
+        "result": "events.jsonl afterResultKill true 7건. 12-04~05 '응답 중 종료' 사건 중 lastType keep_alive 5건(111002, 150234, 171934, 220324, 130520), 그 5건의 afterResultKill 개별 대조는 미확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-05 14:2x Grep: 로그 216행 \"subtype\":\"success\" \"is_error\":false, events.jsonl 26158행 exit 1 · hasResult true · afterResultKill true · resultError false, Glob Doc/vm_multi_project/p7/gate* 6개. 코드 수정 없음이라 시험 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "결과 줄을 정상으로 받은 뒤 VMO 가 끊은 Claude 실행(afterResultKill)을 R7 비정상 종료로 올리지 않음",
+      "evidence": "events.jsonl 26158행(exit 1, hasResult true, afterResultKill true, resultError false) · orch-agent.js:364 결과 뒤 taskkill, :382 이 경우 ok 판정 · orch-watch.js:346~355 afterResultKill 미확인 · 같은 분류 사건 keep_alive 5건(20261204_111002, 150234, 171934, 220324, 20261205_130520) · afterResultKill true 기록 7건",
+      "targets": [
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js"
+      ],
+      "before_after": "변경 전: claude.end exit 1 이면 afterResultKill true 여도 R7 '응답 중 종료' 사건 생성 → VMO 에이전트 호출과 재실행 권장. 변경 후: hasResult true, resultError false, afterResultKill true 이면 R7 을 올리지 않고 넘어감. 결과 줄이 없거나 is_error 인 경우는 종전대로 R7",
+      "verify": "확인 명령 = node tools/VibeManager/test/t_orch_watch.js 에 26158행 값을 넣은 표본 추가(exit 1, hasResult true, afterResultKill true, resultError false → R7 0건 · 같은 값에 afterResultKill false → R7 1건) 그리고 node tools/VibeManager/test/run_all.js tools/VibeManager. 지금 값 = 반영 전 미측정. 기대값 = 첫 표본 R7 0건, 둘째 표본 R7 1건, run_all FAIL 0",
+      "rollback": "orch-watch.js, t_orch_watch.js 를 반영 전 백업으로 되돌림",
+      "level": "L3",
+      "levelWhy": "같은 규칙(R7)의 같은 원인 오판이 2건 이상(이 사건 1건 직접 확인, keep_alive 같은 분류 5건, afterResultKill true 기록 7건). 공통 원인 = 감시기가 orch-agent 의 결과 뒤 종료 표시를 읽지 않음",
+      "recurSig": {
+        "rules": [
+          "R7"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-watch.js:onEvent"
+        ],
+        "events": [
+          "claude.end exit 1 hasResult true afterResultKill true resultError false 뒤 R7 응답 중 종료"
+        ]
+      },
+      "impact": "fix"
+    }
+  },
+  "proposal": "20261205142606_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205142606_INC",
+    "at": "2026-12-05T14:26:07+09:00"
+  },
+  "progressAt": "2026-12-05T14:26:07+09:00"
+}

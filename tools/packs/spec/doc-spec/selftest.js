@@ -6,9 +6,10 @@
 // T2 contract_v1.json spec 축(위치 무관) 필수 계약이 provides 안에 있음
 // T3 ledger_ref(specpack_v1.json) 요구 원장 파일 8종
 // T4 members 파일 존재, edit=false
-// T5 planned 파일은 있으면 그대로 두고 없으면 미검증 수만 표시(실패 아님)
+// T5 planned 생성기 중 있는 파일마다 --selftest 실행, 종료 코드 0 이 아니면 FAIL. 없는 파일은 미검증 수만 표시(실패 아님)
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 const results = [];
@@ -51,10 +52,24 @@ try {
   const miss = pack.members.filter(m => !fs.existsSync(path.join(ROOT, m.path)));
   T('T4 members', !miss.length && pack.members.every(m => m.edit === false), `${pack.members.length}개 · 없음 ${miss.length}개${miss.length ? ' ' + miss.map(m => m.path).join(',') : ''}`);
 
-  // T5 (정보만)
+  // T5
   const planned = pack.planned || [];
   const notYet = planned.filter(p => !fs.existsSync(path.join(__dirname, p.path)));
-  console.log(`INFO 생성기 ${planned.length}개 중 아직 없음 ${notYet.length}개(specLedger 함수 미검증)`);
+  if (notYet.length) console.log(`INFO 생성기 ${planned.length}개 중 아직 없음 ${notYet.length}개(미검증) ${notYet.map(p => p.path).join(',')}`);
+  const runs = planned.filter(p => !notYet.includes(p)).map(p => {
+    const r = spawnSync('python', ['-u', path.join(__dirname, p.path), '--selftest'],
+      { cwd: ROOT, encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+    const lines = `${r.stdout || ''}\n${r.stderr || ''}`.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const ok = !r.error && r.status === 0;
+    console.log(`  ${ok ? '통과' : '실패'} ${p.path} | ${lines.find(x => x.startsWith('결과 ')) || '결과 줄 없음'}`);
+    if (!ok) {
+      const why = lines.filter(x => x.startsWith('FAIL'));
+      console.log(`    종료 코드 ${r.status}${r.error ? ' ' + r.error.message : ''} | ${(why.length ? why : lines.slice(-3)).join(' / ').slice(0, 600)}`);
+    }
+    return { path: p.path, ok };
+  });
+  const bad = runs.filter(r => !r.ok);
+  if (runs.length) T('T5 생성기 자기 시험', !bad.length, `${runs.length}개 중 통과 ${runs.length - bad.length}개${bad.length ? ' · 실패 ' + bad.map(r => r.path).join(',') : ''}`);
 } catch (e) {
   T('예외', false, e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : String(e));
 }

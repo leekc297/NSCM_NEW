@@ -1,0 +1,47 @@
+{
+  "id": "20261213170853_SELF",
+  "at": "2026-12-13T17:08:53+09:00",
+  "ms": 1797149333443,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/vm settings panel.js|설정화면의파일탭상단에다시읽기편집기로열기만있고파일위치를탐색기로여는단추가없음",
+  "title": "사용자 지시 R585 같은 문제: tools/VibeManager/vm-settings-panel.js:98 설정 화면의 파일 탭 상단에 다시 읽기, 편집기로 열기만 있고 파일 위치를 탐색기로 여는 단추가 없음",
+  "evidence": "규칙 R585 \"파일을 열어 보이는 VM 화면은 상단에 그 파일 위치를 탐색기로 여는 단추를 둠\" (원래 지시 2026-12-10 17:54 \"VMA, VMU 에서 링크파일 실행해서 TEXT EDIT 열었을 때 상단에 해당 위치를 열수 있도록 Explor 버턴도 추가해주세요.\") · tools/VibeManager/vm-settings-panel.js:98 p.innerHTML='<div class=\"fbar\"><button class=\"b\" data-fr=\"1\">다시 읽기</button>'+(m.canEditor?'<button class=\"b\" data-fe=\"1\">편집기로 열기</button>':'')",
+  "targets": [
+    "tools/VibeManager/vm-settings-panel.js",
+    "tools/VibeManager/test/t_copilot_lm.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js"
+  ],
+  "before_after": "fbar 에 '탐색기' 단추를 더해 {type:'envReveal',file:m.path} 를 보내고, onMsg 에서 파일이 있으면 revealFileInOS 를 실행함. 파일이 없으면 기존 '파일 없음' 경고를 씀. 이름은 workbench.js 단추(탐색기)와 같게 함",
+  "verify": "node --check tools/VibeManager/vm-settings-panel.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/vm-settings-panel.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "파일을 열어 보이는 VM 화면은 상단에 그 파일 위치를 탐색기로 여는 단추를 둠 규칙을 tools/VibeManager/vm-settings-panel.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R585|tools/VibeManager/vm-settings-panel.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_copilot_lm.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

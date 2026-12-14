@@ -62,7 +62,7 @@ function rows(api) {
     }
     if (!r.valueLabel) { const o = r.options.find(x => x.value === r.value); r.valueLabel = o ? String(o.label).replace(/\s*\(기본\)$/, '') : (r.value || '(없음)'); }
     r.cat = catOf(r); return r;
-  }).concat(roleUseRow(H, items.length));
+  }).concat(roleUseRow(H, items.length), nextPromptRow(H, items.length + 1), historyAutoRows(H, items.length + 2));
 }
 /** 2026-12-08 사용자 지시 '설정에서 사용할 Role 을 멀티로 선택': VMO 묶음 'VMO 사용할 Role'(여러 개 고름). 값 = 쓸 Role 키를 쉼표로(ROLES 순서). 저장 = set_role_use.py → orch.roleUse */
 function roleUseRow(H, i) {
@@ -74,9 +74,57 @@ function roleUseRow(H, i) {
     valueLabel: pick.length ? R.ROLES.filter(x => pick.includes(x.k)).map(x => x.en).join(', ') : `전부(${all.length}개)`, cat: 'VMO', item: { kind: 'role-use' } }];
 }
 
+/** 2026-12-12 개선안 20261212020219_SELF(사용자 지시 R499): 추천 프롬프트 AI 켜기, 끄기. 읽는 곳 = next-prompt.js enabled()(false 만 끔, 키 없음 = 켬) */
+function nextPromptRow(H, i) {
+  const raw = getKey(H.j, 'orch.nextPromptAi'); const on = raw !== false;
+  return [{ i, kind: 'orch-flag', label: '추천 프롬프트 AI (켜기 / 끄기)', label_en: 'AI next prompt on/off', hint: 'VMA, VMU 실행이 끝나면 다음에 보낼 지시문 1개를 AI 로 받아 입력 칸에 연하게 보임. 끄면 기본 추천 글만 보임.', key: 'orch.nextPromptAi', script: '',
+    options: [{ value: 'ON', label: '켜기(기본)', description: '켜기(기본): 실행이 끝나면 AI 를 한 번 불러 추천 글을 받음' }, { value: 'OFF', label: '끄기', description: '끄기: AI 를 부르지 않고 기본 추천 글만 보임' }],
+    value: on ? 'ON' : 'OFF', valueLabel: on ? '켜기' : '끄기', isDef: raw == null, cat: 'VMO', item: { kind: 'orch-flag' } }];
+}
+/** 2026-12-13 개선안 20261212020217_SELF(사용자 지시 R499): 작업 이력 자동 수집 켜기, 끄기와 주기(분). 읽는 곳 = orch-history.js autoCfg()(true 만 켬, 주기 기본 60, 최소 5). 이력 탭 체크 상자와 같은 값 */
+function historyAutoRows(H, i) {
+  const raw = getKey(H.j, 'orch.historyAuto'); const on = raw === true; const rm = getKey(H.j, 'orch.historyAutoMin'); const min = Math.max(5, Number(rm) || 60);
+  const mins = [...new Set([10, 30, 60, 120, 240, min])].sort((a, b) => a - b);
+  return [{ i, kind: 'orch-flag', label: '작업 이력 자동 수집 (켜기 / 끄기)', label_en: 'Auto-collect work history on/off', hint: 'VMO Issues > History 탭의 자동 수집 체크 상자와 같은 값. 켜면 정한 주기마다 작업 이력 원장을 갱신함. AI 호출 없음.', key: 'orch.historyAuto', script: '',
+    options: [{ value: 'ON', label: '켜기', description: '켜기: 정한 주기마다 작업 이력을 모음' }, { value: 'OFF', label: '끄기(기본)', description: "끄기(기본): History 탭의 '지금 수집'을 누를 때만 모음" }],
+    value: on ? 'ON' : 'OFF', valueLabel: on ? '켜기' : '끄기', isDef: raw == null, cat: 'VMO', item: { kind: 'orch-flag' } },
+  { i: i + 1, kind: 'orch-flag', num: true, label: '작업 이력 자동 수집 주기', label_en: 'Work history collect interval', hint: '자동 수집을 켰을 때 마지막 수집 뒤 이 시간이 지나면 다시 모음.', key: 'orch.historyAutoMin', script: '',
+    options: mins.map(n => ({ value: String(n), label: `${n}분${n === 60 ? '(기본)' : ''}`, description: `마지막 수집 뒤 ${n}분이 지나면 다시 모음` })),
+    value: String(min), valueLabel: `${min}분`, isDef: rm == null, cat: 'VMO', item: { kind: 'orch-flag' } }];
+}
+/** harness.json 원문에서 orch.<name> 참, 거짓, 숫자 값만 바꾼 글. 키가 없으면 orch 첫 줄에 넣음. orch 가 없거나 다른 값이 달라지면 null */
+function orchFlagText(text, name, on) {
+  const want = JSON.parse(text); const m = /"orch"\s*:\s*\{(\s*)/.exec(text);
+  if (!m || !want.orch || typeof want.orch !== 'object') return null;
+  const had = Object.prototype.hasOwnProperty.call(want.orch, name); want.orch[name] = on;
+  const at = m.index + m[0].length; const head = text.slice(0, at); const rest = text.slice(at);
+  const out = had ? head + rest.replace(new RegExp('("' + name + '"\\s*:\\s*)(true|false|null|-?\\d+(?:\\.\\d+)?)'), (x, a) => a + on)
+    : head + '"' + name + '": ' + on + (rest.startsWith('}') ? '' : ',' + m[1]) + rest;
+  try { require('assert').deepStrictEqual(JSON.parse(out), want); return out; } catch { return null; }
+}
+/** orch-flag 항목 저장. 반환 { ok, code, out } */
+function saveOrchFlag(p, row, value) {
+  if (!row.options.some(o => o.value === value)) return { ok: false, code: -1, out: '고를 수 없는 값' };
+  try {
+    if (row.key === 'orch.historyAuto') { // 이력 탭 체크 상자와 같은 저장 함수. 저장 뒤 값을 다시 읽어 확인
+      const on = value === 'ON'; const r = require('./orch-history').setAuto(on); if (!r.ok) return { ok: false, code: 3, out: r.why };
+      return getKey(harnessOf(p).j, row.key) === on ? { ok: true, code: 0, out: `${row.label} = ${on ? '켬' : '끔'}` } : { ok: false, code: 3, out: `저장 뒤 harness.json 의 ${row.key} 값이 바뀌지 않음` };
+    }
+    const f = require('./vibe-ctx').harnessFileOf(p); const raw = fs.readFileSync(f, 'utf8'); const bom = raw.charCodeAt(0) === 0xFEFF ? raw[0] : '';
+    const out = orchFlagText(raw.slice(bom.length), row.key.replace(/^orch\./, ''), row.num ? Number(value) : value === 'ON');
+    if (out == null) return { ok: false, code: 3, out: `harness.json 의 ${row.key} 를 바꾸지 못함(orch 절 확인 필요)` };
+    fs.writeFileSync(f, bom + out, 'utf8'); return { ok: true, code: 0, out: `${row.label} = ${row.num ? value + '분' : value === 'ON' ? '켬' : '끔'}` };
+  } catch (e) { return { ok: false, code: 3, out: `harness.json 쓰기 실패: ${e.message}` }; }
+}
+
 /** 고른 값으로 그 항목 작업을 바로 실행. 반환 Promise<{ ok, code, out }> */
 function runOption(api, row, value) {
   const p = api.paths();
+  if (row.kind === 'orch-flag') {
+    const r = saveOrchFlag(p, row, value);
+    try { api.record('workbench', `설정 화면 ${row.label} → ${value} (exit ${r.code})`); } catch { /* 기록 실패는 무시 */ }
+    return Promise.resolve(r);
+  }
   return new Promise(resolve => {
     let file, args;
     if (row.kind === 'work-mode') { const code = value === 'DB_FE' ? 'DB_FE' : 'DB_ONLY'; file = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'verify', 'set_scope.py'); args = [code]; }
@@ -98,4 +146,4 @@ function runOption(api, row, value) {
     });
   });
 }
-module.exports = { rows, runOption, CATS, VALUES, flagDefaults, catOf };
+module.exports = { rows, runOption, CATS, VALUES, flagDefaults, catOf, orchFlagText };

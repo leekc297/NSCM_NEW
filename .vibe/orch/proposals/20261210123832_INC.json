@@ -1,0 +1,26 @@
+{
+  "id": "20261210123832_INC",
+  "at": "2026-12-10T12:38:32+09:00",
+  "ms": 1796873912827,
+  "source": "incident",
+  "status": "pending",
+  "sig": "cpu 비교 기록을 같은 n초끼리 짝짓고 un 감지기는 새 방식 기록만 판정 n_inc 와 같음",
+  "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정(20261210123618_INC 와 같음)",
+  "evidence": "이 사건 표본 4행 기준. cpu_check.jsonl 02:06:51Z vmo 43.4 taskMgr 23, samples 11:06:55 ctr 23.8 / 02:11:52Z vmo 11.4 taskMgr 56, samples 11:11:53 ctr 54.3 / 02:16:53Z vmo 12.2 taskMgr 30, samples 11:16:53 ctr 33.6 / 02:22:15Z vmo 14.7(vmoAt 69.2초 전) taskMgr 30, samples 11:22:18 ctr 29.8. orch-usercheck.js:1683-1696, orch-state.js:206-211",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "20261210123618_INC 와 같음",
+  "verify": "20261210123618_INC 와 같음. 추가 기대값: 반영 뒤 이 사건 key S13|U51|1796868411116 이 다시 걸리지 않음. 반영 전에 측정한 값 없음",
+  "rollback": "20261210123618_INC 와 같음(대상 3개 파일 백업 복원)",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건(같은 서명 과거 사건 0건). 같은 원인 안 20261210123618_INC 는 대기 상태라 반영 뒤 재발 없음. L3 조건 미충족",
+  "incident": "20261210_112426_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261210123618_INC(다시 세운 20261213180801_SELF)"
+}

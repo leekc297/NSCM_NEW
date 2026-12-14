@@ -11,7 +11,12 @@ u = jr.unvOf('\n↻ 반복 3회차 없음(반복 끝): continue = 0 · 미검증
 chk('반복 끝 줄 → 마지막 건수', u && u.round === 3 && u.go === false && u.total === 22 && u.actionable === 0, JSON.stringify(u));
 u = jr.unvOf('\n↻ 반복 2회차 진행: continue = 1 · 미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건 · 앞 회차 41건보다 62건 늘어남(새 행 64건, 사유 새 규칙 50)\n');
 chk('R325 나눈 건수 줄 → 두 값 + 결정, 집계', u && u.round === 2 && u.total === 103 && u.actionable === 13 && u.decide === 7 && u.aggregate === 40, JSON.stringify(u));
-chk('R325 옛 줄 = 결정, 집계 없음', !('decide' in jr.unvOf('↻ 반복 1회차 진행: x · 미검증 30건 · 처리 대상 13건')));
+// 개선안 20261204161208_SELF: 늘어난 사유 → u.added (jobs.js unvAdded 가 title 에 표시)
+chk('R325 증가 사유 → added', u && u.added && u.added.prev === 41 && u.added.delta === 62 && u.added.rows === 64 && JSON.stringify(u.added.byReason) === '{"새 규칙":50}', JSON.stringify(u && u.added));
+u = jr.unvOf('\n↻ 반복 2회차 진행: continue = 1 · 미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건 · 앞 회차 41건보다 62건 늘어남(새 행 64건, 사유 새 규칙 50, 부분 재측정 14, 유형 엔진 64)\n');
+chk('R325 workbench 줄 = 사유만 담고 유형은 뺌', u && u.added && JSON.stringify(u.added.byReason) === '{"새 규칙":50,"부분 재측정":14}', JSON.stringify(u && u.added));
+chk('R325 늘지 않은 줄 = added 없음', !('added' in jr.unvOf('↻ 반복 2회차 진행: x · 미검증 30건 · 처리 대상 13건 · 결정 7건 · 집계 10건')));
+chk('R325 옛 줄 = 결정, 집계 없음',!('decide' in jr.unvOf('↻ 반복 1회차 진행: x · 미검증 30건 · 처리 대상 13건')));
 chk('건수 없는 줄 = 없음', jr.unvOf('\n↻ 반복 2회차 없음(반복 끝): 직전 회차가 분류 결과를 갱신하지 않음\n') === null && jr.unvOf('[OK] 판정 끝') === null);
 // 개선안 20261202043221_VISION_2: 해소 원장 회차 줄 → 열린 행, 닫힘, 전체
 u = jr.unvOf('\n↻ 반복 1회차 진행: open = 3 · 해소 원장 열린 행 3건, 닫힘 148건, 전체 158건\n');

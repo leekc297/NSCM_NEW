@@ -1,0 +1,608 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+테스트결과,G20,수식어,362개 모두 숫자 칸,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: [자동] 값 있는 편집 구간 수량 셀 편집: [대상 아님] 동적 기간 칸 362개 모두 숫자 칸 아님(메타 dataType 0:362, 값 종류 Y,N, 2행 확인), 수량 셀 편집 전제 없음, 저장 요청 0, 편집기 null, search:0행·신규0·호출1·요청6 → type:2행·신규0·호출4·요청10 → 끝:2행·신규0·호출4·요청10, 문서 자동 생성 P19, AS-IS 동적 칸 {'D': 53, 'W': 4, 'M': 3}, SAVE
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,I20,수식어,362개 모두 숫자 칸,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"검사 대상 아님: [자동] 값 있는 편집 구간 수량 셀 편집: [대상 아님] 동적 기간 칸 362개 모두 숫자 칸 아님(메타 dataType 0:362, 값 …",문장
+테스트결과,G34,수식어,값·원복값 모두 재조회에,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 수정값·원복값 모두 재조회에 그대로(변형 없음), 수정 저장 경로 강제(edit-save), [1s] 수정 입력 완료, [2s] 저장 응답 SAVE:200 요청={""divisionId"":""81"",""plantSiteId"":""KR02239900_81-P"",""yyyymmdd"":""20261119"",""measure"":""SHIPMENT WORKING DAY"",""shipmentYn"":""N"",""workingTimeDefault"":"""",""isSaveDefault"":""N"",""userId"":""min 응답={""code"":""0"",""message"":""success"",""result"":{""o_result_cursor"":[{""RESULT_CNT"":1,""RESULT_CODE"":""S""}],""DATARESULT"":[]}} | SEARCH:200 | SEARCH:200 | SEARCH:200 알림=성공적으로 저장되었습니다.
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F58,용어,", '_' 폴백 노출 0",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FE 사용 코드 전부 3개 언어 등록, '_' 폴백 노출 0",문장
+테스트결과,G61,용어,면 '_' 폴백 0 AS-,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"■ 실측: 진입 화면 '_' 폴백 0
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G110,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP PlantByDivisionOperOsp3 @SetChangedControl (SCP0096_Shipment_Working_Day_OSP.cs:423 ← SCP0096_Shipment_W), 표현 NAME
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G119,기호,재조회 없음 → 콤보 재요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 상속(TRACE T-f68979f8): 'Div' → '40 Mobility & IT Battery' 변경, 콤보 재요청 1건, 하위 clbPlantSite(사전 선택 'CS-ENERTECH_PAC') 'CS-ENERTECH_PACK ​'→'​' 후보 3→20(변경), AS-IS 핸들러 CboDivision_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보 재요청 0건 정상)
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F136,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+테스트결과,E161,기호,ex()) ▸ if (s,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: for (iCol <= spreadInfo.GetMaxColumnIndex()) ▸ if (spreadInfo.GetColumnTag(iCol).IndexOf(""W_"") == 0 || spreadInfo.GetColumnTag(iCol).IndexOf(""M_"") == 0)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:408 SCP0096_Shipment_Working_Day_OSP.SetLockSumColumn
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E162,기호,null) ▸ if (f,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: if (fps != null) ▸ if (fps.Name == ""spdMain"")
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:291 SCP0096_Shipment_Working_Day_OSP.EditButton
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E163,기호,null) ▸ if (f,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: if (fps != null) ▸ if (fps.Name == ""spdMain"")
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:292 SCP0096_Shipment_Working_Day_OSP.EditButton
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E164,기호,null) ▸ if (f,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: if (fps != null) ▸ if (fps.Name == ""spdMain"")
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:289 SCP0096_Shipment_Working_Day_OSP.EditButton
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,G193,수식어,TO-BE 모두 Inser,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: AS-IS·TO-BE 모두 Insert 없음(AS-IS 근거 [V-5bf21eb5] Insert 없음(수정 저장형), 대상 칸 해석 불가: DataUtil.checkRequiredOfSpread), 신규행 조건 대상 없음, Insert 버튼 비노출, 신규행 조건 행은 이 화면에 측정 대상 없음(입력 검증·연쇄·표시 검사는 기존행으로 계속)
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,E260,기호,"Day"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: if (pDayWeekCode == ""SelectDay"") ▸ if (selCells.Length < 1)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:705 SCP0096_Shipment_Working_Day_OSP.BtnInput_Click
+■ 판정 출처: E2E @verify 버튼 모달 @11-19 10:02",문장
+테스트결과,E262,기호,: try ▸ if (f,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ catch ((Exception ex))
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:635 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:01",문장
+테스트결과,E262,기호,"ain"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ catch ((Exception ex))
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:635 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:01",문장
+테스트결과,E262,기호,alse) ▸ if (i,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ catch ((Exception ex))
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:635 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:01",문장
+테스트결과,E262,기호,> 0) ▸ catch,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ catch ((Exception ex))
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:635 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:01",문장
+테스트결과,E264,기호,: try ▸ if (f,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ try ▸ if (t.Success)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:625 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E264,기호,"ain"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ try ▸ if (t.Success)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:625 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E264,기호,alse) ▸ if (i,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ try ▸ if (t.Success)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:625 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E264,기호,> 0) ▸ try ▸,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ try ▸ if (t.Success)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:625 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E264,기호,▸ try ▸ if (t,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false) ▸ if (iCount > 0) ▸ try ▸ if (t.Success)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:625 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @trace @11-19 10:02",문장
+테스트결과,E277,기호,: try ▸ if (f,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:520 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @verify @11-19 10:02",문장
+테스트결과,E277,기호,"ain"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: try ▸ if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMain) == false)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:520 SCP0096_Shipment_Working_Day_OSP.SaveData_Main
+■ 판정 출처: E2E @verify @11-19 10:02",문장
+테스트결과,F331,주어,"r), 사유: 이 화면은 신규행 In",문맥으로 아는 주어 삭제,"제외·해당없음 사유·근거(룰·지시·원문·이동 위치) 존재: 근거 없으면 사람 확인, GAP 1행, 요지: 필터링 상태 신규행 Insert 시 필터 유지 (keepRowVisibleUnderFilter), 사유: 이 화면은 신규행 Insert 없음(pivot 셀 편집 전용, Insert=NO-OP D00-4d/CRUD:INSERT). 신규행 개념 부재 → 해당없음",문장
+테스트결과,F358,주어,"조회, 사유: 이 화면은 Column",문맥으로 아는 주어 삭제,"같은 조건으로 AS-IS SP 논리를 TO-BE 데이터에 적용한 행수·키 집합과 비교: GAP 1행, 요지: 컬럼 설정 적용 시 Reset 후 재조회, 사유: 이 화면은 Column/Measure 설정 UI 진입점 없음(SHEET_MEASURE 0행). admin 메타 변경은 Search refetch 로 반영",문장
+테스트결과,G423,기호,재조회 없음 → 콤보 재요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 'Div' → '40 Mobility & IT Battery' 변경, 콤보 재요청 1건, 하위 clbPlantSite(사전 선택 'CS-ENERTECH_PAC') 'CS-ENERTECH_PACK ​'→'​' 후보 3→20(변경), AS-IS 핸들러 CboDivision_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보 재요청 0건 정상)
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G427,기호,재조회 없음 → 콤보 재요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: AS-IS 핸들러 ClbPlantSite_SelectedIndexChanged 본문 비어 있음(SCP0096_Shipment_Working_Day_OSP.cs:665), 하위 연쇄 없음, 'Plant Site' → 'CS-ENERTECH_PACK' 변경, 콤보 재요청 0건, 하위 (없음), AS-IS 핸들러 ClbPlantSite_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보 재요청 0건 정상), AS-IS 하위 대상 미식별: 재요청 여부만 판정
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,E434,기호,Rows) ▸ else,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: et: COL, name: SAT, labels: [""SAT""], popup: False, asisCombo: False, raws: [""InitSpreadDateColumn:208 spdInfo.Sheet().ColumnHeader.Cells[2, spdInfo.GetMaxColumnIndex()].ForeColor = sDayCode == DefColumnsLabel.SAT ? Color.Blue : Color.Red [foreach (DataRow dr in dsSpdTitle.Tables[0].Rows) ▸ else of (sColumnName.IndexOf(\""B_\"") > 0) ▸ if (sDayCode == DefColumns]""], asisRequired: False, tobeRequired: False, noAssign: True
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipme",문장
+테스트결과,E434,기호,> 0) ▸ if (s,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: et: COL, name: SAT, labels: [""SAT""], popup: False, asisCombo: False, raws: [""InitSpreadDateColumn:208 spdInfo.Sheet().ColumnHeader.Cells[2, spdInfo.GetMaxColumnIndex()].ForeColor = sDayCode == DefColumnsLabel.SAT ? Color.Blue : Color.Red [foreach (DataRow dr in dsSpdTitle.Tables[0].Rows) ▸ else of (sColumnName.IndexOf(\""B_\"") > 0) ▸ if (sDayCode == DefColumns]""], asisRequired: False, tobeRequired: False, noAssign: True
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipme",문장
+테스트결과,G444,기호,초기화 없음 → 유지 AS,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 조회 2행 → 'Plant Site' 변경('CS-ENERTECH_PACK') 후 2행(그리드별 2), 자동 재조회 0건, 기대 AS-IS 핸들러에 그리드 초기화 없음 → 유지
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F528,주어,"조회, 사유: 이 화면은 Column",문맥으로 아는 주어 삭제,"조회조건 값 변경 → 조회 인자·결과 반영: GAP 1행, 요지: 컬럼 설정 적용 시 Reset 후 재조회, 사유: 이 화면은 Column/Measure 설정 UI 진입점 없음(SHEET_MEASURE 0행). admin 메타 변경은 Search refetch 로 반영",문장
+테스트결과,F601,주어,"조회, 사유: 이 화면은 Column",문맥으로 아는 주어 삭제,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: 컬럼 설정 적용 시 Reset 후 재조회, 사유: 이 화면은 Column/Measure 설정 UI 진입점 없음(SHEET_MEASURE 0행). admin 메타 변경은 Search refetch 로 반영",문장
+테스트결과,F675,틀,있으면 오류가 아니라 TO-BE,'A가 아니라 B' 틀 → B 만 쓰기,AS-IS 의 CHK 컬럼이 TO-BE 그리드 컬럼에 없어도 행 머리 선택기와 머리글 전체 선택이 있으면 오류가 아니라 TO-BE 룰이다(PASS 로 근거 표시). 선택기가 없으면 종전대로 FAIL. CHK 컬럼을 그대로 표시한 화면(SSP0003 등)도 정상이다.,문장
+테스트결과,F676,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트결과,F681,번역투,가 되지 않는 경우(실행 오류,'~의 경우' → '~은' · '~이면' · '~할 때',값 불일치는 AS-IS DEV DB 와 사내(TO-BE) DB 의 데이터 차이로 생길 수 있으므로 오류가 아니라 판정필요로 둔다. 오류(FAIL)로 도출하는 것은 TO-BE 조회 자체가 되지 않는 경우(실행 오류)뿐이다.,문장
+테스트결과,F681,틀,으므로 오류가 아니라 판정필요로,'A가 아니라 B' 틀 → B 만 쓰기,값 불일치는 AS-IS DEV DB 와 사내(TO-BE) DB 의 데이터 차이로 생길 수 있으므로 오류가 아니라 판정필요로 둔다. 오류(FAIL)로 도출하는 것은 TO-BE 조회 자체가 되지 않는 경우(실행 오류)뿐이다.,문장
+테스트결과,G686,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G687,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G692,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: Team 조건 없음, Plant Site 후보 = AS-IS 원천 PASS(차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일)
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F698,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트결과,F713,수식어,오류' 로 명확히 보인다. 시,삭제,"⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SYN_MISSING·PRIV_MISSING·TARGET_MISSING·INVALID) 테스트가 제대로 돌지 못하면 ① 그 오류를 CheckList '조치 필요' 1번에 객체명·원인·조치 SQL(CREATE SYNONYM/GRANT)과 함께 명기하고 ② 같은 행에 'CheckList 재작성 요청'(조치 뒤 재실행해야 실제 검증이 시작됨)을 기재한다 ③ 못 돈 항목은 FAIL/해당없음이 아니라 미검증(차단) ④ 시노님은 syn_fix 가 자동 추가(SCM_MGR CREATE ANY SYNONYM)하고 오류 발생 이력을 Doc/verify/_s",문장
+테스트결과,F713,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SYN_MISSING·PRIV_MISSING·TARGET_MISSING·INVALID) 테스트가 제대로 돌지 못하면 ① 그 오류를 CheckList '조치 필요' 1번에 객체명·원인·조치 SQL(CREATE SYNONYM/GRANT)과 함께 명기하고 ② 같은 행에 'CheckList 재작성 요청'(조치 뒤 재실행해야 실제 검증이 시작됨)을 기재한다 ③ 못 돈 항목은 FAIL/해당없음이 아니라 미검증(차단) ④ 시노님은 syn_fix 가 자동 추가(SCM_MGR CREATE ANY SYNONYM)하고 오류 발생 이력을 Doc/verify/_s",문장
+테스트결과,F713,틀,L/해당없음이 아니라 미검증(차,'A가 아니라 B' 틀 → B 만 쓰기,"⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SYN_MISSING·PRIV_MISSING·TARGET_MISSING·INVALID) 테스트가 제대로 돌지 못하면 ① 그 오류를 CheckList '조치 필요' 1번에 객체명·원인·조치 SQL(CREATE SYNONYM/GRANT)과 함께 명기하고 ② 같은 행에 'CheckList 재작성 요청'(조치 뒤 재실행해야 실제 검증이 시작됨)을 기재한다 ③ 못 돈 항목은 FAIL/해당없음이 아니라 미검증(차단) ④ 시노님은 syn_fix 가 자동 추가(SCM_MGR CREATE ANY SYNONYM)하고 오류 발생 이력을 Doc/verify/_s",문장
+테스트결과,G715,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E3 대상 일치 1행이 모두 NA, [V-5bf21eb5] DataUtil.checkRequiredOfSpread: Insert 없음(수정 저장형), 대상 칸 해석 불가: DataUtil.checkRequiredOfSpread
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,F719,틀,사는 메시지가 아니라 편집 가능,'A가 아니라 B' 틀 → B 만 쓰기,"TO-BE 는 편집 버튼이 없다. 화면을 조회할 때 편집 가능한 상태면 자동으로 편집 모드가 적용되어 편집 가능 컬럼의 배경색이 바뀌고 편집 가능 상태로 동작하면 된다. 편집 불가일 때는 조회만 되면 된다. AS-IS 편집 버튼 경로의 안내 메시지는 TO-BE 에 없어도 정상이다(메시지 유무를 오류로 판정하지 않는다). 검사는 메시지가 아니라 편집 가능 상태일 때 편집 가능 컬럼의 배경색·편집 가능 여부, 편집 불가 상태일 때 편집이 막히는지를 본다. 반대로 편집 권한이 있는 사용자가 화면을 열고 조회했는데 편집이 불가하면 그것은 오류(FAIL)다.",문장
+테스트결과,F729,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트결과,F748,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+테스트결과,F760,수식어,상 컬럼은 실제로 병합되지 않,삭제,"TO-BE 그리드의 셀 세로 병합은 화면이 정한 키(그룹) 컬럼만 적용한다(예 BOD: BodGrid MERGE_COLUMNS 9개, Division·Customer·From Site·From City·To Site·To City·To Site VMI·Incoterms·Trans Mode). 값 컬럼(Priority·Route Id·Lead Time·Valid 등)은 AS-IS 가 메타 기본(FPMerge.Restricted)으로 전부 병합하더라도 병합하지 않는다. 공용 CustomMergeManager 는 왼쪽 컬럼이 병합된 범위 안에서만 병합하므로, 비병합 컬럼 오른쪽에 둔 병합 대상 컬럼은 실제로 병합되지 않아도 오류가 아니다(설계 확인 권고만).",문장
+테스트결과,F767,틀,것은 오류가 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,"SCP·SSP 화면의 컬럼(그리드·팝업 그리드) 명칭과 조회조건 명칭 'Valid' 는 'Active' 로 변경한다(일괄 적용). ① AS-IS 라벨 'Valid'(또는 'Valid*') 이 TO-BE 에서 'Active' 로 바뀐 것은 오류가 아니라 PASS 다. ② 실제 개발·보완 시 TO-BE 에 'Valid' 로 남아 있는 라벨(메타 SHEET_COLUMNS.COLUMN_LABEL_NAME, 조회조건 기준표 tobe_name, Form 라벨, 화면 실측 헤더)은 'Active' 로 변경해야 한다(잔존 = FAIL, 보완 대상). 비교는 '*'·대소문자·공백을 무시한 전체 일치('Valid From/To'·'Route Valid' 등 복합 명칭은 대상이 아님, 사용자 확인 뒤 label_alias.csv 에 행 추가). 별칭 정본 = tools/Harness/rules/label_alias.csv.",문장
+테스트결과,F768,틀,등) 결함이 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,"SCP·SSP 화면의 조회조건은 조회조건 기준표(tools/Harness/rules/search_cond.csv, 40_SEARCH_COND.md)에 USE 로 정의된 조건만, 기준표 라벨(tobe_name)로 사용한다(순서는 판정 대상 제외, CR-098). 기준표 라벨이 AS-IS 명칭과 달라도(Division→Div, Input Status→Status, Valid→Active 등) 결함이 아니라 PASS 다. 기준표가 제외·이동(DROP/SUNSET/MERGED/BUTTON_AREA/IN_CALENDAR 등)한 AS-IS 조건이 조회영역에 없는 것도 결함이 아니다(NA). 결함 = 기준표 조건 누락, 기준표에 없는 조건 노출, 라벨이 기준표와 다름(순서 다름은 결함 아님, CR-098, 2026-11-09). 조회조건으로도 쓰이는 컬럼의 그리드 헤더 라벨은 기준표 라벨과 같게 쓰고(예 SSP Incoterms), 그 외 그리드 컬럼 라벨은 SHEET_COLUMNS 메타 라벨이",문장
+테스트결과,F771,용어,럼·'_' 폴백/코드 노출,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"TO-BE 메타 공통 셀 팝업은 TO-BE 팝업 룰을 따른다, 제목 없음, 조회 건수 표시 없음, ↓ 키 행 이동 없음은 결함이 아니다(PASS 로 근거 표시). 같은 팝업의 버튼 순서(OK→CLOSE)·No. 컬럼·'_' 폴백/코드 노출 제목은 종전대로 검사하고 화면 고유 팝업(조회조건 돋보기 팝업 등)은 대상이 아니다.",문장
+테스트결과,F793,틀,차이는 오류가 아니라 TO-BE,'A가 아니라 B' 틀 → B 만 쓰기,TO-BE 는 특정 권한 하나만 쓰지 않고 USER_ID 기준으로 그 사용자가 가진 권한을 합집합으로 사용한다. AS-IS 가 한 권한만으로 판정해 막던 것이 TO-BE 에서 다른 보유 권한으로 허용되는 차이는 오류가 아니라 TO-BE 에서 바뀐 룰이다. 검사기의 권한 기대값도 보유 권한 합집합 기준으로 계산한다.,문장
+테스트결과,G795,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G795,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G795,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G795,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,F817,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트결과,G840,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B3 대상 일치 1행이 모두 NA, [V-b76a3794] 조회조건 Plant Site: [화면 초기(선택 Div=81)] AS-IS 원천에 정렬 근거(ORDER BY) 없음, 순서 기준 없음, 원천 UP_FX_GetCommonDataList_SCP PlantByDivisionOperOsp3 @SetChangedControl (SCP0
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G842,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G843,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G844,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F846,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트결과,G848,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: Team 조건 없음, Plant Site 후보 = AS-IS 원천 PASS(차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일)
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G850,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0, [T-46eaf186] clbPlantSite / Plant Site: AS-IS 핸들러 ClbPlantSite_SelectedIndexChanged 본문 비어 있음(SCP0096_Shipment_Working_Day_OSP.cs:665), 하위 연쇄 없음, 'Plant Site' → 'CS-ENERTECH_PACK' | [EG-bde3e8b3] SCP0096 연쇄 후보 Plant Site: 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, TO-BE 19건, AS-IS 18건
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F858,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트결과,F878,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트결과,F885,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트결과,F908,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트결과,F953,수식어,Sheet 모두 초기화,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),재조회 시 2·3번 Sheet 모두 초기화,문장
+테스트결과,F972,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트결과,G993,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 A7 대상 일치 1행이 모두 NA, [V-9ff07d45] DM0003_GET_BUCKET_TYPE_CODE: 비교 대상 아님, 짝 표: TO-BE 대응 없음, AS-IS 결과 미사용(SCP0096_Shipment_Working_Day_OSP.cs:136 dtBucketType = GetBucketType(), dtBucketType 를 읽는 곳 없음)
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1013,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B3 대상 일치 1행이 모두 NA, [V-b76a3794] 조회조건 Plant Site: [화면 초기(선택 Div=81)] AS-IS 원천에 정렬 근거(ORDER BY) 없음, 순서 기준 없음, 원천 UP_FX_GetCommonDataList_SCP PlantByDivisionOperOsp3 @SetChangedControl (SCP0
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1018,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1019,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1020,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1021,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1022,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1023,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1024,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1025,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1026,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1027,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1028,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1029,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1030,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1031,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1032,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1033,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B4 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1050,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1051,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1052,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1053,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1054,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1055,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0, [V-9cbddc43] 조회조건 Plant Site: [화면 초기(선택 Div=81)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 1 ['AU000062_81-P'], 원천 UP_FX_GetCommonDataList_SCP Plan
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1058,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 B5 대상 일치 1행이 모두 NA, [T-30489568] COLUMN_NAME: 실측: COLUMN_NAME 은 콤보 검사 대상 아님, AS-IS 그리드 컬럼 아님(grid_effective.csv 6개·cell_rules.csv 에 없음), combo_src.csv 에 콤보 원천 없음, 데이터 테이블 컬럼
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1085,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0, [T-46eaf186] clbPlantSite / Plant Site: AS-IS 핸들러 ClbPlantSite_SelectedIndexChanged 본문 비어 있음(SCP0096_Shipment_Working_Day_OSP.cs:665), 하위 연쇄 없음, 'Plant Site' → 'CS-ENERTECH_PACK' | [EG-bde3e8b3] SCP0096 연쇄 후보 Plant Site: 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, TO-BE 19건, AS-IS 18건
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1086,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0, [T-46eaf186] clbPlantSite / Plant Site: AS-IS 핸들러 ClbPlantSite_SelectedIndexChanged 본문 비어 있음(SCP0096_Shipment_Working_Day_OSP.cs:665), 하위 연쇄 없음, 'Plant Site' → 'CS-ENERTECH_PACK' | [EG-bde3e8b3] SCP0096 연쇄 후보 Plant Site: 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, TO-BE 19건, AS-IS 18건
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1100,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트결과,F1143,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트결과,F1145,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+테스트결과,F1188,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트결과,G1195,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-9d8c3fc2] clbPlantSite / Plant Site: clbPlantSite: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1198,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-9d8c3fc2] clbPlantSite / Plant Site: clbPlantSite: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,F1199,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트결과,G1199,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-9d8c3fc2] clbPlantSite / Plant Site: clbPlantSite: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1200,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-9d8c3fc2] clbPlantSite / Plant Site: clbPlantSite: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1205,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-9d8c3fc2] clbPlantSite / Plant Site: clbPlantSite: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1210,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-9d8c3fc2] clbPlantSite / Plant Site: clbPlantSite: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,F1213,수식어,키 의미가 명확한 메시지(AS,꾸밈말 삭제 — 대상만 적기,중복 키 의미가 명확한 메시지(AS-IS 동일 의미),문장
+테스트결과,G1215,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 E4 대상 일치 1행이 모두 NA, [T-cd12d0b0] cboDivision / Division / Div / 部门: cboDivision: 이 대상에 연결된 AS-IS 메시지 문장 없음, 업무 검증 메시지 대상 아님
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,F1276,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트결과,G1278,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 F4 대상 일치 1행이 모두 NA, [T-2ab58ec9] DM0003_GET_BUCKET_TYPE_CODE: DM0003_GET_BUCKET_TYPE_CODE: AS-IS 공통 룩업/코드 SP, TO-BE 는 콤보 메타(SCM_ADM_CMBO_SQL_M)·공통 PKG 로 대체해 화면 PROC_M 배선이 없는 것이 정상, 후보 값은 B1~B4·D5 행에서
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,G1283,수식어,"치 1행이 모두 NA, [",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 규칙 F4 대상 일치 1행이 모두 NA, [T-2ab58ec9] DM0003_GET_BUCKET_TYPE_CODE: DM0003_GET_BUCKET_TYPE_CODE: AS-IS 공통 룩업/코드 SP, TO-BE 는 콤보 메타(SCM_ADM_CMBO_SQL_M)·공통 PKG 로 대체해 화면 PROC_M 배선이 없는 것이 정상, 후보 값은 B1~B4·D5 행에서
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,F1320,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트결과,F1404,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).,문장
+테스트결과,F1409,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).,문장
+테스트결과,F1426,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트결과,D1472,용어,"arch' 폴백 0, 컬럼",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"[DMF0020 결함 일반화] 조회 단추 라벨 코드 LBL00112('Search(F5)' KO·EN·CN) 등록·사용: 화면 기본값 'Search' 폴백 0, 컬럼·조회조건 라벨(명칭)",문장
+테스트결과,F1481,수식어,·Name 모두 검색,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Team 단일 조건으로 ID·Name 모두 검색,문장
+테스트결과,D1505,용어,"arch' 폴백 0, 메타",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"[DMF0020 결함 일반화] 조회 단추 라벨 코드 LBL00112('Search(F5)' KO·EN·CN) 등록·사용: 화면 기본값 'Search' 폴백 0, 메타(SHEET_COLUMNS) 등록",문장
+테스트결과,F1513,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),조건·결과 모두 영문,문장
+테스트결과,F1522,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),조건·결과 모두 영문,문장
+테스트결과,G1531,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1531,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1531,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1531,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1532,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1532,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1532,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1532,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1533,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 17행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-c1a7e694] SCP0096 EG369 DELETE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-6aed3e42] SCP0096 EG369 DELETE 버튼 CR-070 Div 82, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-44917b5a",문장
+테스트결과,G1533,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 17행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-c1a7e694] SCP0096 EG369 DELETE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-6aed3e42] SCP0096 EG369 DELETE 버튼 CR-070 Div 82, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-44917b5a",문장
+테스트결과,G1533,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 17행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-c1a7e694] SCP0096 EG369 DELETE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-6aed3e42] SCP0096 EG369 DELETE 버튼 CR-070 Div 82, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-44917b5a",문장
+테스트결과,G1533,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 17행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-c1a7e694] SCP0096 EG369 DELETE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-6aed3e42] SCP0096 EG369 DELETE 버튼 CR-070 Div 82, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-44917b5a",문장
+테스트결과,G1534,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 37행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82abfa] SCP0096 EG369 SAVE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-87",문장
+테스트결과,G1534,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 37행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82abfa] SCP0096 EG369 SAVE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-87",문장
+테스트결과,G1534,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 37행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82abfa] SCP0096 EG369 SAVE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-87",문장
+테스트결과,G1534,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 37행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82abfa] SCP0096 EG369 SAVE 버튼 CR-070 Div 81, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-87",문장
+테스트결과,G1535,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1535,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1535,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,G1535,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 J2 판정 52행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-f446c934] SCP0096 EG369 SAVE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-3300d4a0] SCP0096 EG369 INSERT 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-48f9f14c] SCP0096 EG369 DELETE 버튼 CR-070 Div 40, 조회 전: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070 | [EG-0a82a",문장
+테스트결과,F1576,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트결과,G1597,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-2ea3425c] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1597,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-2ea3425c] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1597,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-2ea3425c] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1597,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-2ea3425c] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1598,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 18행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SC",문장
+테스트결과,G1598,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 18행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SC",문장
+테스트결과,G1598,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 18행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SC",문장
+테스트결과,G1598,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 18행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-75b0b141] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SC",문장
+테스트결과,G1599,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-8fc4e221] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-4c494bea] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1599,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-8fc4e221] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-4c494bea] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1599,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-8fc4e221] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-4c494bea] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1599,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-8fc4e221] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP Tester: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-4c494bea] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCM ",문장
+테스트결과,G1600,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 27행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-26df92c2] SCP0096 EG411 SAVE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-I | [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP ",문장
+테스트결과,G1600,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 27행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-26df92c2] SCP0096 EG411 SAVE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-I | [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP ",문장
+테스트결과,G1600,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 27행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-26df92c2] SCP0096 EG411 SAVE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-I | [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP ",문장
+테스트결과,G1600,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 규칙 K4 판정 27행 중 FAIL 0, 판정필요 0, 미검증 0, [EG-26df92c2] SCP0096 EG411 SAVE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-I | [EG-c11cfdd4] SCP0096 EG411 INSERT 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH | [EG-82f56109] SCP0096 EG411 DELETE 버튼 조회 전 SCP/40/SCP ",문장
+테스트결과,F1618,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트결과,F1620,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트결과,F1645,수식어,·Name 모두 검색,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Team 단일 조건으로 ID·Name 모두 검색,문장
+테스트결과,F1646,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트결과,E1675,수식어,정 17개 모두 권한 보유,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 방법: 소스·SP 정적 분석 + 화면 메타(DB) 조회
+■ 조건: Division 권한이 없는 계정(시험 데이터 준비, 테스트 계정 17개 모두 권한 보유), Sales Plan 진입 → Division 빈 값 상태로 Search
+■ 기준: AS-IS 실제 동작과 같아야 함 / TO-BE 확정 규칙(CR)을 지켜야 함
+■ AS-IS 근거: 결함원장 GAP-212 (DMF0021 Sales Plan), 이 화면에 같은 형태의 오류가 있는지
+■ 판정 출처: 직접 실측 없음(상속 안 함)",문장
+테스트결과,G1698,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, TO-BE 19건, AS-IS 18건
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1732,기호,부 확인 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: [정적 판정] [사용자 확정 11-18, CR-112] 조회조건 라벨 누락 2개(Input Value, Day of the week)는 TO-BE 에서 버튼 영역 '입력'(Bulk Update) 팝업으로 옮긴 칸(ShipmentWorkingDayOspInputModal.tsx:92~). 나머지 조회조건 라벨 3개 일치, 판정 사용자 2026-11-18, 원 판정(ERROR): 조회조건 라벨 일치 3, 누락 2: Input Value, Day of the week, TO-BE 룰(라벨 변경 CR-092, 필수 표시 CR-077 등) 해당 여부 확인 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1811,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1811,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1812,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1812,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1813,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1813,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1814,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1814,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1815,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1815,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1816,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1816,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1817,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1817,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1818,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1818,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1819,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1819,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1820,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1820,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1821,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1821,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1822,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1822,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1823,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1823,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1824,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1824,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1825,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1825,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1826,기호,v 권한 없음 → 비노출,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 없음 → 비노출,문장
+테스트결과,G1826,기호,"v 권한 없음 → 비노출,",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 없음 → 비노출, 실제 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1827,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1827,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1828,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1828,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1829,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1829,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1830,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1830,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1831,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1831,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1832,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1832,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1833,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1833,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1834,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Div 권한 있음 → 기능 있으면 노출,문장
+테스트결과,G1834,기호,v 권한 있음 → 기능 있으,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 Div 권한 있음 → 기능 있으면 노출, 실제 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1835,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1835,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1836,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1836,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1837,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1837,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1838,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1838,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1839,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1839,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1840,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1840,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1841,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1841,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1842,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1842,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1843,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1843,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1844,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1844,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1845,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1845,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1846,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1846,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1847,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1847,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1848,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1848,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1849,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1849,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1850,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1850,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1851,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1851,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1852,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1852,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1853,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1853,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1854,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1854,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1855,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1855,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1856,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1856,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1857,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1857,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1858,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1858,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1859,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1859,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1860,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1860,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1861,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1861,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1871,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1871,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1872,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1872,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1873,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1873,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1874,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1874,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1875,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1875,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1876,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1876,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1877,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1877,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1878,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1878,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1879,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) DELETE 없음 → 비노출(CR-070),문장
+테스트결과,G1879,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) DELETE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1880,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1880,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1881,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1881,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1882,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1882,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1883,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1883,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1884,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1884,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1885,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1885,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1886,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1886,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1887,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1887,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1888,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) INSERT 없음 → 비노출(CR-070),문장
+테스트결과,G1888,기호,SERT 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) INSERT 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1889,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1889,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1890,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1890,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1891,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1891,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1892,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1892,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1893,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1893,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1894,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1894,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1895,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1895,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1896,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070),문장
+테스트결과,G1896,기호,SAVE 있음 → 진입 직후,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070), 실제 조회 전 노출, 조회 후 노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,F1897,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정: useTabBtnPermissions) SAVE 없음 → 비노출(CR-070),문장
+테스트결과,G1897,기호,SAVE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 실측: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissions) SAVE 없음 → 비노출(CR-070), 실제 조회 전 비노출, 조회 후 비노출, AS-IS PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV, CR-070
+AS-IS 와 같게 동작합니다.",문장
+테스트결과,G1940,용어,"8, 병렬 call-proc 첫 응답",call-proc → 서버 호출(규칙 19),"■ 실측: [시험 검사 CM-003, FAIL 승격 전(화면 2개 이상 사용자 확인 뒤 check_maturity.csv status=confirmed)] T98, 병렬 call-proc 첫 응답 기준 허위 FAIL, 실측: WORKING_TIME_DEFAULT r1 → 6, 저장 요청 1.5초 지연 동안 로딩 표시 0회, 대조군 조회 지연 때는 38회 관측, 표본 45개·저장 구간 1503ms
+■ 기계 원판정 실패 → 최종 확인 필요(설계 결정·사용자 판정 반영)
+기계로 결론을 내지 못해 사람이 확인해야 합니다.",문장
+테스트결과,G1946,수식어,TO-BE 모두 Inser,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"■ 실측: AS-IS·TO-BE 모두 Insert 없음(AS-IS 근거 [V-5bf21eb5] Insert 없음(수정 저장형), 대상 칸 해석 불가: DataUtil.checkRequiredOfSpread), 신규행 조건 대상 없음, [측정 경로 없음] Insert 버튼 없음
+이 화면·데이터에서는 검사 대상이 아닙니다.",문장
+테스트결과,F1948,수식어,로 두 행 모두 재조회에,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"저장 1회로 두 행 모두 재조회에 반영, 칸 밀림 없음, 원복 확인",문장
+테스트결과,F1975,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1976,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1977,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1978,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1979,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1980,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1981,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1982,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1983,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1984,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1985,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1986,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1987,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1988,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1989,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1990,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1991,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1992,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1993,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1994,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1995,추측,racle)일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"같은 인자 조회 결과의 키 집합이 AS-IS 와 같다, 단독행 차이는 데이터 차이(DEV MSSQL≠사내 Oracle)일 수 있어 판정필요(사용자 결정 2026-11-06), 2026-11-11 사용자 결정(CR-101): TO-BE 조회 자체가 실패(ERR_TOBE)하면 FAIL, 2026-11-16 사용자 결정(CR-105): 행·키 집합 차이는 AS-IS DEV 와 사내 DB 의 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). TO-BE 조회 실패(ERR_TOBE)만 FAIL",문장
+테스트결과,F1997,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F1998,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F1999,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2000,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2001,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2002,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2003,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2004,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2005,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2006,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2007,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2008,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2009,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2010,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2011,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2012,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2013,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2014,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2015,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2016,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2017,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트결과,F2041,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2042,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2043,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2044,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2045,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2046,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2047,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2048,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2049,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2050,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2051,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2052,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2053,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2054,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2055,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2056,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2057,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2058,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2059,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2060,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+테스트결과,F2061,틀,"FAIL 이 아니라 판정필요,",'A가 아니라 B' 틀 → B 만 쓰기,"키가 같은 행의 모든 공통 컬럼 값이 AS-IS 와 같다(정규화 norm_rules.csv 적용): 불일치 셀은 diff/<proc>.csv 에 키|컬럼|AS-IS|TO-BE, 2026-11-11 사용자 결정(CR-101): 값 불일치는 AS-IS DEV 와 사내 DB 의 데이터 차이로 생길 수 있어 FAIL 이 아니라 판정필요, 2026-11-16 사용자 결정(CR-105): 값 불일치는 데이터 차이라 판정에서 뺀다(해당없음, 근거 표시). 화면 판정은 컬럼 집합(A5)·정렬(A6)·조건 로직으로 한다",문장
+실패 상세,C55,기호,ex()) ▸ if (s,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"■ 방법: 화면 자동 조작(E2E)
+■ 조건: for (iCol <= spreadInfo.GetMaxColumnIndex()) ▸ if (spreadInfo.GetColumnTag(iCol).IndexOf(""W_"") == 0 || spreadInfo.GetColumnTag(iCol).IndexOf(""M_"") == 0)
+■ 기준: AS-IS 실제 동작과 같아야 함
+■ AS-IS 근거: SCP0096_Shipment_Working_Day_OSP.cs:408 SCP0096_Shipment_Working_Day_OSP.SetLockSumColumn
+■ 판정 출처: E2E @trace @11-19 10:02",문장

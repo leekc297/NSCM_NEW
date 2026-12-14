@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:35:12+09:00",
   "ms": 1796459712177,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "신규 프로젝트 project.json 에 to be 구성 항목이 들어가지 않음",
   "title": "신규 프로젝트 project.json 에 TO-BE 구성 항목이 들어가지 않음",
   "evidence": "tobe_confirm.json confirm.diffs = [{path: vibe/project.json, what: 'tobe 항목 없음'}]. vm-project-create.js apply 가 project.json 을 먼저 쓰고, vm-tobe-propose.js 402~408줄 commit 은 있는 project.json 을 고치지 않음",
@@ -23,7 +23,79 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T15:04:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T15:04:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1504"
+    },
+    {
+      "at": "2026-12-13T15:04:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 15:07:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T15:08:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 4개 통과(5.8초), 문장 규칙 위반 0 · 79.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T15:08:46+09:00",
+      "by": "VMO",
+      "what": "changed_files 에 결과 JSON 에 없던 대상 파일 1개 더함: tools/VibeManager/test/t_wizard_panel.js"
+    },
+    {
+      "at": "2026-12-13 15:08:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213150846_SELF"
+    },
+    {
+      "at": "2026-12-13T15:08:48+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node %TEMP%/vm_p11_tools/p11_confirm.js 뒤 confirm.diffs: 지금 1건(tobe 항목 없음) → 기대 0건, vibe/project.json tobe.plan = 권장안 id (node %TEMP%/vm_p11_tools/p11_confirm.js 를 반영 전후 실행함. confirm)"
+    },
+    {
+      "at": "2026-12-13T15:08:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-13 15:06 확인. (1) p11_confirm.js: 반영 전 '차이 3' → 반영 뒤 '차이 2'(project.json 항목 없어짐, 남은 2건은 12-05 시험 폴더의 기존 파일). (2) t_tobe_propose.js: 새 시험을 먼저 넣고 실행해 FAIL 7건, 그중 '생성 → 확정 ... 차이 1건 vibe/project.json:tobe 항목 없음' → 반영 뒤 '차이 0건', ALL PASS. (3) 반영 뒤 t_tobe_propose_spec.js ALL PASS, t_project_create · 변경 11개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p11/tobe_confirm.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T15-04-23_20261205173512SELF_claude_orch.log",
+      "sec": 175,
+      "costUsd": 1.3386234000000004,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p11/tobe_confirm.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_agent_after_result.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wb_vma_bgonly.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T15:22:31+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8521, FAIL 3), 정의 정합 통과, 문장 규칙 위반 4 → 4, 시험 다시 실행 1개 파일 21.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T15:52:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T15:50:40+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162009_SELF",
@@ -34,7 +106,79 @@
     "tools/VibeManager/test/t_tobe_propose_spec.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-tobe-propose.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797141846583,
+  "autoFp": "b06fb2bc06",
+  "applyStartMs": 1797141862790,
+  "aiEndMs": 1797142038914,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node %TEMP%/vm_p11_tools/p11_confirm.js 뒤 confirm.diffs: 지금 1건(tobe 항목 없음) → 기대 0건, vibe/project.json tobe.plan = 권장안 id",
+      "why": "node %TEMP%/vm_p11_tools/p11_confirm.js 를 반영 전후 실행함. confirm.diffs 3건 → 2건, vibe/project.json 항목은 없어짐. project.json tobe.plan = NSCM+react-pivottable = 권장안 id. 기대 0건은 빈 시험 폴더가 전제인데 %TEMP%/vm_p11_proje",
+      "status": "open",
+      "at": "2026-12-13T15:07:26+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T15:07:26+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 4개 통과(5.8초), 문장 규칙 위반 0 · 79.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1504",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797142125993,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node %TEMP%/vm_p11_tools/p11_confirm.js 를 반영 전후 실행함. confirm.diffs 3건 → 2건, vibe/project.json 항목은 없어짐. project.json tobe.plan = NSCM+react-pivottable = 권장안 id. 기대 0건은 빈 시험 폴더가 전제인데 %TEMP%/vm_p11_project 에 2026-12-05 파일이 남아 tobe_stack.json, tobe_rule_registry.csv 2건이 '있는 파일과 내용 다름(덮지 않음)'으로 나옴. 폴더 이름 변경(mv)과 TEMP 변경 실행이 권한 승인 요구로 막혀 스크립트의 빈 폴더 값은 미측정. 같은 순서(plan → apply → commit)를 빈 임시 폴더에서 재는 시험은 차이 1건 → 0건, tobe.plan = 고른 안"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "2026-12-13 15:06 확인. (1) p11_confirm.js: 반영 전 '차이 3' → 반영 뒤 '차이 2'(project.json 항목 없어짐, 남은 2건은 12-05 시험 폴더의 기존 파일). (2) t_tobe_propose.js: 새 시험을 먼저 넣고 실행해 FAIL 7건, 그중 '생성 → 확정 ... 차이 1건 vibe/project.json:tobe 항목 없음' → 반영 뒤 '차이 0건', ALL PASS. (3) 반영 뒤 t_tobe_propose_spec.js ALL PASS, t_project_create.js ALL PASS 61, t_wizard_panel.js ALL PASS. (4) node --check vm-tobe-propose.js 오류 없음. (5) doc_style.py: vm-tobe-propose.js 위반 0 → 0, vm-project-create.js 위반 0 → 0. run_all.js 전체는 지시대로 미실행",
+    "note": "commit 반환값에 added(있는 파일에 tobe 키만 더한 project.json) 추가. 종전 시험의 '미리 둔 project.json 도 sha256 같음' 기대는 이 안의 동작과 달라 project.json 만 빼고, 다른 키와 앞 글이 그대로인지 보는 시험으로 바꿈. vm-project-create.js 는 앞선 반영 20261204212625_SELF 로 tobe 입력을 이미 받아 고치지 않음. 확인 스크립트 실행으로 Doc/vm_multi_project/p11/tobe_confirm.json 이 2026-12-13 값으로 다시 쓰였고 %TEMP%/vm_p11_project/vibe/project.json 에 tobe 가 더해짐. 그 시험 폴더는 tobe.plan(NSCM+react-pivottable)과 12-05 tobe_stack.json plan(NSCM+ag-grid-enterprise)이 다름. 빈 폴더로 다시 재려면 %TEMP%/vm_p11_project 를 지우고 스크립트를 실행함",
+    "followups": [
+      {
+        "title": "마법사 8번 결과 문구가 있는 project.json 에 tobe 를 더한 때에도 '있는 파일이라 고치지 않음'으로 나옴",
+        "evidence": "vm-wizard-panel.js:399 가 생성 결과 written 만 보고 문구를 정함. 개선안 20261205173512_SELF 뒤 commit 은 있는 project.json 에 tobe 키가 없으면 더하고 added 에 적음. writeTobe 는 added 를 읽지 않음",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js",
+          "tools/VibeManager/test/t_wizard_panel.js"
+        ],
+        "before_after": "projectJson 문구를 commit 앞에서 정함 → commit 뒤 c.added 에 vibe/project.json 이 있으면 '있는 파일에 tobe 더함', 생성 때 썼으면 'tobe 넣음', 나머지는 '있는 파일이라 고치지 않음'. 395줄 주석도 같은 내용으로 고침",
+        "verify": "node tools/VibeManager/test/t_wizard_panel.js 에 tobe 없는 project.json 이 있는 루트에서 확정 → 생성하는 시험 추가. created.tobe.projectJson: 반영 전 미측정(코드상 '있는 파일이라 고치지 않음') → 기대 '있는 파일에 tobe 더함', ALL PASS",
+        "rollback": "두 파일 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205173512_SELF",
+  "earlyClosed": "2026-12-13T15:08:46+09:00",
+  "effectiveMs": 1797144640817,
+  "effectiveAt": "2026-12-13T15:50:40+09:00"
 }

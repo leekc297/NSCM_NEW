@@ -1,0 +1,32 @@
+{
+  "id": "20261209231523_INC",
+  "at": "2026-12-09T23:15:23+09:00",
+  "ms": 1796825723530,
+  "source": "incident",
+  "status": "superseded",
+  "sig": "un 게이트 소요 감지기가 안 id 없는 다른 개선안 게이트를 합치는 오판 수정",
+  "title": "U49 게이트 소요 감지기가 안 id 없는 다른 개선안 게이트를 합치는 오판 수정",
+  "evidence": "orch-usercheck.js:1438 은 안 id(빈 값 포함)로 묶음. events.jsonl 2026-12-09 03:16:32(117초), 03:19:11(104초), 03:21:33(109초) 세 줄 모두 안 id 없음. 20261209031104_SELF 반영 완료 03:19:13",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "변경 전: 안 id 없는 회차를 60초 간격이면 한 묶음으로 합침(417초 fail). 변경 후: 안 id 없는 회차는 사이에 selfcheck.autoapply 기록이 있으면 묶음을 나눔(276초, 109초로 통과)",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 03:16, 03:19, 03:21 세 줄과 03:19:13 autoapply 줄 표본 추가. 지금 값 = fail 1건(417초), 기대값 = fail 0건",
+  "rollback": "orch-usercheck.js 의 .bak 사본으로 되돌림",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "같은 서명 과거 사건 0건이고 감지기 오판 1건임. L3 올림 조건 해당 없음",
+  "incident": "20261209_220929_R12_ALL_3",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T03:40:51+09:00",
+      "by": "VMO 반영 20261209231724_INC",
+      "what": "중복 닫음. 같은 대상(tools/VibeManager/orch-usercheck.js), 같은 원인(안 id 없는 다른 게이트를 합침)인 20261209231239_INC 하나만 반영함. 되돌림 = status pending, dupOf, supersededBy 지움"
+    }
+  ],
+  "kind": "detector",
+  "waitNote": "앞 차례 대기: 20261209231239_INC",
+  "dupOf": "20261209231239_INC",
+  "supersededBy": "20261209231239_INC"
+}

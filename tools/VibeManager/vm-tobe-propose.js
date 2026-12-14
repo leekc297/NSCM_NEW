@@ -1,16 +1,19 @@
 // 2026-12-04 개선안 20261204194536_SELF: TO-BE 구성 제안 엔진(플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.11.3, 3.11.7, 결정 D23 D24 D27)
 //   propose({ needs, scale, tenancy, org, fixed }, opts) = 안 3개(권장 1 + 대안 2)
 //     후보 원천 순서(D24): 1 검증된 팩 조합 → 2 같은 PC 다른 프로젝트 설정(opts.projects) → 3 AI 제안(opts.ai, 빈 항목만 채움, 읽기 전용)
-//     필수 기능을 못 채우는 후보는 뺌(D27). 순위 = 선택 기능 충족 수, 팩 유무, 유료 여부, 규모 적합
+//     필수 기능을 못 채우는 후보는 뺌(D27). 순위 = 맞지 않는 조합 경고 수(적은 안 먼저), 선택 기능 충족 수, 팩 유무, 유료 여부, 규모 적합
 //     안마다 항목 값, 이유, 맞는 규모, 팩 유무, 유료 여부, 다른 안과 다른 항목, 필요 기능 n개 중 m개, 못 채운 기능(추가 컴포넌트 후보 또는 직접 개발)
 //     기능표에 제공 컴포넌트가 없는 기능(결재, 마스킹 등)은 어느 후보도 못 채우므로 거르기에서 빼고 devOnly 와 안마다 '직접 개발'(common)로 표시
 //     수치(성능, 소요)는 후보에 measured 가 있을 때만 metrics 로 내보냄
+//     fixed 키는 두 종류. 제안 키(db: 'mssql')는 같은 값만 남김. 분석 키('fe.framework': 'react 18', vm-tobe-analyze toFixed 결과)는 PACK_VIEW 대응표로 바꿔 다른 후보를 뺌
+//     분석 값에 맞는 팩이 후보에 하나도 없는 항목(예: vue)은 거르지 않고 결과 noPack 과 안 이유에 적음
 //   check(items) = 맞지 않는 조합 경고(확정은 막지 않음, block 항상 false)
-//   컴포넌트 기능표 기본값은 일반 지식 초안. 팩 프로브로 확인하지 않아 confirmed=false(미확인). opts.catalog 로 CORE/catalog/components.json 내용을 넘기면 그 값을 씀
+//   컴포넌트 기능표 기본값은 일반 지식 초안. 팩 프로브로 확인하지 않아 confirmed=false(미확인). opts.catalog 로 tools/catalog/components.json 내용(객체)을 넘기면 toCatalog 변환값을 씀. 배열이면 그대로 씀
 //   사용: node vm-tobe-propose.js --selftest
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { fitsPack } = require('./vm-tobe-analyze');
 
 // 필요 기능 id → 이름(3.11.7 표의 기능)
 const FEATURES = {
@@ -34,7 +37,7 @@ const DOMAIN_NEEDS = {
   BI: ['chart', 'pivot', 'periodCompare'],
 };
 
-// 컴포넌트 기능표 초안(CORE/catalog/components.json 이 생기기 전 기본값). confirmed=false = 제품 문서 기준, 팩 프로브 미확인
+// 컴포넌트 기능표 초안(opts.catalog 가 없을 때 기본값). confirmed=false = 제품 문서 기준, 팩 프로브 미확인
 const CATALOG = [
   { id: 'wijmo-flexgrid', kind: 'grid', paid: true, pack: true, features: ['grid.virtual', 'grid.multiHeader', 'grid.bulkEdit', 'grid.merge', 'grid.tree', 'grid.freeze', 'grid.group', 'grid.masterDetail', 'excel.io'] },
   { id: 'wijmo-olap', kind: 'pivot', paid: true, pack: false, features: ['pivot'] },
@@ -123,6 +126,51 @@ function needsFor(domain, opts) {
   return out;
 }
 
+// 2026-12-13 개선안 20261204212627_SELF: tools/catalog/components.json → 기능표 배열
+//   toCatalog(json) = [{ id, name, kind, paid, pack, features, partial, confirmed }]. kinds 배열이 없으면 null
+//     기능 = support '지원'만. '일부'는 partial 에 적고 충족으로 세지 않음. '미지원', '모름'은 뺌
+//     id = pack 값, 없으면 CATALOG_ID(초안 기능표 id), 없으면 이름을 소문자와 '-' 로 바꾼 값. 같은 id 후보(AG Grid 와 AG Grid Enterprise 피벗)는 기능을 합침
+//     paid = license 에 '유료' 있음. pack = json pack 또는 초안 pack. confirmed = 지원 기능 전부 status '확인됨'
+//     초안에 있고 json 에 판정 열이 없는 기능(grid.masterDetail, periodCompare)과 json 에 없는 컴포넌트(uppy, spring-batch 등)는 초안 값을 남김
+const CATALOG_ID = { 'AG Grid': 'ag-grid-enterprise', 'AG Grid Enterprise 피벗': 'ag-grid-enterprise', 'TanStack Table': 'tanstack-table-v8', 'Apache ECharts': 'echarts',
+  'Wijmo FlexChart': 'wijmo-chart', 'Spring WebSocket + STOMP': 'spring-websocket', 'i18next / react-i18next': 'i18next',
+  '브라우저 키보드 입력형 스캐너': 'keyboard-scanner', '사내 그룹웨어 결재 연동': 'groupware-approval', 'DB 다국어 메타': 'db-i18n-meta' };
+const CATALOG_KIND = { schedule: 'gantt', fileIO: 'file', print: 'output', fieldDevice: 'terminal' };
+// 그리드 외 종류의 기능 문구 → 기능 id. 문구가 맞지 않으면(달력, PDF, 바코드 생성) 기능 없음
+const KIND_FEATURE = { schedule: [[/간트/, 'gantt']], fileIO: [[/Excel/i, 'excel.io']], print: [[/보고서/, 'report'], [/라벨 출력(?!은 별도)/, 'label']] };
+function toCatalog(json) {
+  if (!json || !Array.isArray(json.kinds)) return null;
+  const draft = new Map(CATALOG.map(c => [c.id, c])); const out = new Map();
+  for (const k of json.kinds) {
+    const rules = KIND_FEATURE[k.key] || [[/./, PACK_REF[k.key] || k.key]];
+    for (const c of k.candidates || []) {
+      const id = c.pack || CATALOG_ID[c.name] || String(c.name).toLowerCase().replace(/[^0-9a-z가-힣.]+/g, '-').replace(/^-|-$/g, '');
+      const rows = k.key === 'grid'
+        ? Object.entries(c.features || {}).map(([key, v]) => ({ ids: [PACK_REF[`grid.${key}`] || `grid.${key}`], v }))
+        : (Array.isArray(c.features) ? c.features : []).map(v => ({ ids: rules.filter(([re]) => re.test(v.label || '')).map(r => r[1]), v }));
+      const d = draft.get(id);
+      if (!out.has(id)) out.set(id, { id, name: c.name, kind: d ? d.kind : CATALOG_KIND[k.key] || k.key, paid: false, pack: !!(d && d.pack), features: k.key === 'grid' ? ['grid.basic'] : [], partial: [], confirmed: true, judged: new Set() });
+      const e = out.get(id);
+      if (/유료/.test(c.license || '')) e.paid = true;
+      if (c.pack) e.pack = true;
+      for (const { ids, v } of rows) for (const f of ids) {
+        e.judged.add(f);
+        if (v.support === '지원') { if (!e.features.includes(f)) e.features.push(f); if (v.status !== '확인됨') e.confirmed = false; }
+        else if (v.support === '일부') e.partial.push(f);
+      }
+    }
+  }
+  for (const d of CATALOG) {
+    const e = out.get(d.id);
+    if (!e) { out.set(d.id, d); continue; }
+    const keep = d.features.filter(f => !e.judged.has(f) && !e.features.includes(f));
+    if (keep.length) { e.features.push(...keep); e.confirmed = false; }
+  }
+  return [...out.values()].map(c => { const r = Object.assign({}, c, { confirmed: c.confirmed && c.features.length > 0 }); delete r.judged; return r; });
+}
+// opts.catalog: 배열 = 그대로, components.json 객체 = 변환, 없거나 형식이 다르면 초안
+const catalogOf = (v) => (Array.isArray(v) ? v : toCatalog(v) || CATALOG);
+
 // 맞지 않는 조합 경고. 확정은 막지 않음
 function check(items) {
   const s = items || {}; const w = [];
@@ -174,7 +222,7 @@ function variants(bases, needs, cat) {
 
 function propose(input, opts) {
   const inp = input || {}; const o = opts || {};
-  const cat = (o.catalog || CATALOG).map(c => Object.assign({ confirmed: false, features: [] }, c));
+  const cat = catalogOf(o.catalog).map(c => Object.assign({ confirmed: false, features: [] }, c));
   // 2026-12-05 20261205162006_SELF: inp.spec(요구 원장 screens.csv) 이 있으면 패턴별 화면 수로 만든 필요 기능을 더함. 같은 id 는 inp.needs 값을 씀
   const spec = inp.spec != null ? needsFromSpec(inp.spec, o.spec) : null;
   const given = normNeeds(inp.needs); const gid = new Set(given.map(n => n.id));
@@ -183,7 +231,10 @@ function propose(input, opts) {
   const provided = new Set(cat.flatMap(c => c.features));
   const devOnly = needs.filter(n => !provided.has(n.id));
   const req = needs.filter(n => n.required && provided.has(n.id)); const opt = needs.filter(n => !n.required && provided.has(n.id));
-  const org = inp.org || {}; const fixed = inp.fixed || {};
+  const org = inp.org || {};
+  // 2026-12-13 20261204212631_SELF: 점이 있는 키 = 소스 분석 값. 제안 항목과 키 체계가 달라 항목 값에 섞지 않고 대응표로 비교
+  const fixed = {}; const analysis = {};
+  for (const [k, v] of Object.entries(inp.fixed || {})) (k.includes('.') ? analysis : fixed)[k] = v;
   const packs = o.packStacks || PACK_STACKS;
   const projects = (o.projects || []).map(p => Object.assign({ source: 'project', why: `같은 PC 프로젝트 ${p.id} 설정` }, p, { source: 'project' }));
   const base = packs.concat(projects);
@@ -201,30 +252,46 @@ function propose(input, opts) {
     return Object.assign({}, s, { items, itemSrc, empty: KEYS.filter(k => !items[k]) });
   });
 
-  const excluded = []; const ok = [];
+  // 분석 값에 맞는 후보가 하나도 없는 항목은 거르지 않음(거르면 안 0개)
+  const misfit = new Map(pool.map(s => [s, fitsPack(analysis, s.items)]));
+  const noPack = KEYS.filter(k => pool.some(s => s.items[k]) && pool.every(s => !s.items[k] || misfit.get(s).some(b => b.item === k)))
+    .map(k => { const b = pool.flatMap(s => misfit.get(s)).find(x => x.item === k); return { item: k, key: b.key, value: b.fixed }; });
+  const open = new Set(noPack.map(n => n.item));
+
+  const excluded = []; const ok = []; const missed = []; let byAnalysis = 0;
   for (const s of pool) {
     const conflict = Object.keys(fixed).filter(k => s.items[k] !== fixed[k] && s.itemSrc[k] !== 'fixed');
     if (conflict.length) { excluded.push({ id: s.id, why: `있는 층 값과 다름: ${conflict.map(k => `${k}=${s.items[k]}(있는 값 ${fixed[k]})`).join(', ')}` }); continue; }
+    const off = misfit.get(s).filter(b => !open.has(b.item));
+    if (off.length) { byAnalysis++; excluded.push({ id: s.id, why: `소스 분석 값과 다름: ${off.map(b => `${b.item}=${b.pack}(${b.key} 분석 값 ${b.fixed})`).join(', ')}` }); continue; }
     if (inp.tenancy && s.tenancy && !s.tenancy.includes(inp.tenancy)) { excluded.push({ id: s.id, why: `운영 형태 ${inp.tenancy} 미지원` }); continue; }
     const paid = isPaid(s, cat);
     if (org.paidOk === false && paid.length) { excluded.push({ id: s.id, why: `유료 라이브러리 사용 불가 조건: ${paid.join(', ')}` }); continue; }
     const f = features(s, cat);
     const reqMiss = req.filter(n => !f.has(n.id));
-    if (reqMiss.length) { excluded.push({ id: s.id, why: `필수 기능 못 채움: ${reqMiss.map(n => n.label).join(', ')}` }); continue; }
+    if (reqMiss.length) { missed.push({ s, miss: reqMiss }); excluded.push({ id: s.id, why: `필수 기능 못 채움: ${reqMiss.map(n => n.label).join(', ')}` }); continue; }
     const optMet = opt.filter(n => f.has(n.id)).length;
     const scaleFit = !inp.scale || !s.scale || s.scale.includes(inp.scale);
     const compIds = new Set([...(s.components || []), ...Object.values(s.items)]);
     const packMissing = cat.filter(c => compIds.has(c.id) && !c.pack).map(c => c.id).concat(s.source === 'ai' ? Object.keys(s.items).filter(k => s.itemSrc[k] === 'ai') : []);
     const hasPack = (s.source === 'pack' || s.source === 'variant') && !packMissing.length;
     const team = Array.isArray(org.teamTech) ? org.teamTech.filter(t => Object.values(s.items).some(v => String(v).toLowerCase().includes(String(t).toLowerCase()))).length : 0;
-    ok.push({ s, f, optMet, scaleFit, paid, packMissing, hasPack, team });
+    ok.push({ s, f, optMet, scaleFit, paid, packMissing, hasPack, team, warnings: check(s.items).warnings });
   }
-  ok.sort((a, b) => b.optMet - a.optMet || (b.hasPack - a.hasPack) || (a.paid.length > 0) - (b.paid.length > 0) || (b.scaleFit - a.scaleFit) || b.team - a.team
+  // 2026-12-13 20261205173513_SELF: check() 경고 수가 첫 정렬 키. 경고 0 후보가 있으면 권장안은 경고 0
+  ok.sort((a, b) => a.warnings.length - b.warnings.length || b.optMet - a.optMet || (b.hasPack - a.hasPack) || (a.paid.length > 0) - (b.paid.length > 0) || (b.scaleFit - a.scaleFit) || b.team - a.team
     || SRC_ORDER[a.s.source] - SRC_ORDER[b.s.source] || a.packMissing.length - b.packMissing.length || String(a.s.id).localeCompare(String(b.s.id)));
 
   // 안 3개: 서로 항목 값이 같은 후보는 하나만
+  const keyOf = (s) => JSON.stringify([KEYS.map(k => s.items[k]), [...(s.components || [])].sort()]);
   const pick = []; const seen = new Set();
-  for (const c of ok) { const key = JSON.stringify([KEYS.map(k => c.s.items[k]), [...(c.s.components || [])].sort()]); if (seen.has(key)) continue; seen.add(key); pick.push(c); if (pick.length === 3) break; }
+  for (const c of ok) { const key = keyOf(c.s); if (seen.has(key)) continue; seen.add(key); pick.push(c); if (pick.length === 3) break; }
+  // 2026-12-13 20261204215621_SELF: 3안이 같은 기본 조합 변형뿐이면 마지막 안을 기본 조합이 다른 후보 중 순위가 가장 앞선 것으로 바꿈(없으면 그대로)
+  const baseOf = (c) => c.s.base || c.s.id;
+  if (pick.length === 3 && pick.every(c => baseOf(c) === baseOf(pick[0]))) {
+    const other = ok.find(c => baseOf(c) !== baseOf(pick[0]));
+    if (other) pick[2] = other;
+  }
 
   const plans = pick.map((c, i) => {
     const s = c.s;
@@ -236,10 +303,11 @@ function propose(input, opts) {
     if (c.hasPack) reasons.push('팩 있음'); else reasons.push(`팩 없음(${c.packMissing.join(', ') || s.source}), 팩 만들기 BATCH JOB 필요`);
     reasons.push(c.paid.length ? `유료 ${c.paid.join(', ')}` : '유료 라이브러리 없음');
     if (inp.scale) reasons.push(c.scaleFit ? `규모 ${inp.scale} 맞음` : `규모 ${inp.scale} 기준 밖`);
+    for (const n of noPack) reasons.push(`소스 분석 값 ${n.key} ${n.value} 에 맞는 팩 없음`);
     const plan = { rank: i + 1, recommended: i === 0, id: s.id, name: s.name, source: s.source, items: s.items, itemSrc: s.itemSrc, components: s.components || [], empty: s.empty,
       reasons, scale: s.scale || [], scaleFit: c.scaleFit, pack: c.hasPack, packMissing: c.packMissing, paid: c.paid.length > 0, paidItems: c.paid,
       coverage: { total: needs.length, met: needs.length - unmet.length, text: `${needs.length}개 중 ${needs.length - unmet.length}개`, unmet },
-      warnings: check(s.items).warnings };
+      warnings: c.warnings };
     if (s.measured && typeof s.measured === 'object') plan.metrics = s.measured;
     return plan;
   });
@@ -252,8 +320,31 @@ function propose(input, opts) {
   const emptyItems = plans.flatMap(p => p.empty.map(key => ({ plan: p.id, key, items: Object.assign({}, p.items) })));
   const res = { plans, excluded, needs, devOnly: devOnly.map(n => ({ id: n.id, label: n.label, required: n.required })), aiUsed, emptyItems };
   if (spec) res.spec = spec;
-  if (plans.length < 3) res.short = `필수 기능을 채우는 후보 ${plans.length}개. 안 3개를 못 채움(필수 기능을 선택으로 바꾸거나 컴포넌트 기능표 보강 필요)`;
+  if (noPack.length) res.noPack = noPack;
+  if (plans.length < 3) res.short = `필수 기능을 채우는 후보 ${plans.length}개. 안 3개를 못 채움(필수 기능을 선택으로 바꾸거나 컴포넌트 기능표 보강 필요)${byAnalysis ? `. 소스 분석 값과 달라 뺀 후보 ${byAnalysis}개` : ''}`;
+  if (!plans.length) {
+    const relax = relaxOf(missed, keyOf);
+    if (relax.length) {
+      res.relax = relax;
+      res.short += `. 마법사 4번 0단계에서 필수를 선택으로 바꿀 기능: ${relax.map(x => `${x.labels.join(', ')}(바꾸면 안 ${x.plans}개)`).join(' 또는 ')}`;
+    }
+  }
   return res;
+}
+
+// 2026-12-13 개선안 20261204200942_SELF: 안 0개일 때 필수에서 선택으로 바꿀 기능 안내(예: SCM + 유료 라이브러리 사용 불가)
+//   missed = 필수 기능만 못 채워 빠진 후보 [{ s, miss }]. 못 채운 기능 수가 가장 적은 묶음을 안 수가 많은 순으로 3개까지 돌려줌
+//   필수 기능을 못 채우는 후보를 빼는 기준(D27)은 그대로라 plans 는 0개로 둠
+function relaxOf(missed, keyOf) {
+  if (!missed.length) return [];
+  const min = Math.min(...missed.map(m => m.miss.length)); const out = new Map();
+  for (const m of missed) {
+    const ids = m.miss.map(n => n.id); const k = ids.join('|');
+    if (ids.length !== min || out.has(k)) continue;
+    const fit = new Set(missed.filter(x => x.miss.every(n => ids.includes(n.id))).map(x => keyOf(x.s)));
+    out.set(k, { ids, labels: m.miss.map(n => n.label), plans: Math.min(3, fit.size) });
+  }
+  return [...out.values()].sort((a, b) => b.plans - a.plans).slice(0, 3);
 }
 
 // 2026-12-04 개선안 20261204194537_SELF: AI 제안 호출부(플랜 3.11.3-1-3). 원천 1, 2 로 채우지 못한 항목만 1번 묶어 물음
@@ -279,7 +370,7 @@ function aiParse(text) {
 async function aiFill(emptyItems, opts) {
   const o = opts || {}; const list = (emptyItems || []).filter(e => e && e.key);
   if (!list.length) return { calls: 0, candidates: [], prompt: '' };
-  const cat = o.catalog || CATALOG;
+  const cat = catalogOf(o.catalog);
   const prompt = aiPrompt(list);
   const callOpts = { label: 'TO-BE 구성 빈 항목 AI 제안', permissionMode: 'default', allowedTools: AI_TOOLS.slice() };
   const run = typeof o.run === 'function' ? o.run : (p, co) => require('./orch-agent').runClaude(p, co);
@@ -296,10 +387,12 @@ async function aiFill(emptyItems, opts) {
 }
 
 // 2026-12-04 개선안 20261204194538_SELF: TO-BE 확정 결과 생성(플랜 3.11.5, 3.11.7-6)
-//   commit(root, choice, opts) → { written, same, diffs, stack, rules, layout }
+//   commit(root, choice, opts) → { written, added, same, diffs, stack, rules, layout }. added = 있는 파일에 tobe 키만 더한 project.json
 //   choice = { plan(propose 안 또는 id), items(항목 조정 뒤 값), src({키: 'analysis'|'proposal'|'manual'}), plans(propose 안 3개), needs, by, at, why({키: 근거}) }
 //   만드는 것: vibe/project.json tobe, vibe/tobe_stack.json, vibe/rules/tobe_rule_registry.csv 초안, 계층 미리보기(layout) 폴더 틀
-//   있는 파일은 덮지 않음. 내용이 같으면 same, 다르면 diffs 에 차이만 적음. opts.dryRun = 쓰지 않고 결과만
+//   있는 파일은 덮지 않음(project.json 은 tobe 키가 없을 때 그 키만 더함). 내용이 같으면 same, 다르면 diffs 에 차이만 적음. opts.dryRun = 쓰지 않고 결과만
+//   확정 기록(2026-12-13 개선안 20261204203948_SELF): <project.json paths.doc, 없으면 Doc>/tobe_decisions.md 끝에 '시각, 고른 안, 확정한 사람' 1줄. 있는 줄은 그대로 두고 같은 줄이 있으면 더하지 않음
+//     같은 확정인지는 at 으로 가름. choice.at 을 안 주면 부를 때마다 새 시각이라 1줄씩 늘어남. 새 파일 = written, 줄 더함 = added, 같은 줄 있음 = same
 // TO-BE RULE 등록부 헤더(tools/Harness/rules/tobe_rule_registry.csv 와 같은 14열)
 const REG_HEADER = ['rule_id', 'kind', 'scope', 'detect_rules', 'title', 'requirement', 'phase', 'enforcers', 'declared_harness', 'origin', 'decided_at', 'status', 'source', 'integrity'];
 const SRC_LABEL = { analysis: '분석', proposal: '제안 선택', manual: '직접 입력' };
@@ -399,6 +492,34 @@ function ruleRows(items, lay, plan, at) {
   return rows;
 }
 
+// project.json 글 끝 } 앞에 tobe 키를 끼움. 앞 글, BOM, 줄바꿈 방식은 그대로 둠(개선안 20261205173512_SELF)
+function addTobe(text, tobe, hasKeys) {
+  const eol = /\r\n/.test(text) ? '\r\n' : '\n';
+  const tail = /\s*\}(\s*)$/.exec(text);
+  const body = JSON.stringify({ tobe }, null, 2).slice(1).replace(/\n/g, eol);
+  return text.slice(0, tail.index) + (hasKeys ? ',' : '') + body + tail[1];
+}
+
+const DECISION_FILE = 'tobe_decisions.md';
+const DECISION_HEAD = ['# TO-BE 구성 확정 기록', '', '| 시각 | 고른 안 | 확정한 사람 |', '|---|---|---|'];
+// 결정 목록에 확정 1줄을 더함. 있는 글과 줄바꿈 방식은 그대로 둠
+function addDecision(root, d, dryRun) {
+  let doc = ''; try { doc = JSON.parse(fs.readFileSync(path.join(root, 'vibe', 'project.json'), 'utf8').replace(/^﻿/, '')).paths.doc; } catch (e) { doc = ''; }
+  const rel = path.join(typeof doc === 'string' && doc.trim() ? doc.trim() : 'Doc', DECISION_FILE); const abs = path.join(root, rel);
+  const cell = (v, none) => String(v || none).replace(/\s*[\r\n]+\s*/g, ' ').replace(/\|/g, '\\|');
+  const line = `| ${cell(d.at, '')} | ${cell(d.plan, '직접 입력')} | ${cell(d.by, '미기재')} |`;
+  const out = (state) => ({ path: rel.replace(/\\/g, '/'), state });
+  if (!fs.existsSync(abs)) {
+    if (!dryRun) { fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.writeFileSync(abs, DECISION_HEAD.concat(line, '').join('\n'), { flag: 'wx' }); }
+    return out('written');
+  }
+  const cur = fs.readFileSync(abs, 'utf8');
+  if (cur.split(/\r?\n/).includes(line)) return out('same');
+  const eol = /\r\n/.test(cur) ? '\r\n' : '\n';
+  if (!dryRun) fs.appendFileSync(abs, (cur && !cur.endsWith('\n') ? eol : '') + line + eol);
+  return out('added');
+}
+
 function commit(root, choice, opts) {
   const o = opts || {}; const c = choice || {};
   const plans = Array.isArray(c.plans) ? c.plans : [];
@@ -415,7 +536,7 @@ function commit(root, choice, opts) {
   const axes = {}; for (const k of Object.keys(items)) if (items[k]) axes[k] = { value: items[k], src: srcOf(k), srcText: SRC_LABEL[srcOf(k)] };
   const lay = layout(items, o);
   const needs = normNeeds(c.needs);
-  const cat = (o.catalog || CATALOG);
+  const cat = catalogOf(o.catalog);
   const comps = Array.from(new Set([...(plan ? plan.components || [] : []), ...Object.values(items)]));
   const patterns = Object.keys(PATTERNS).map(name => ({ pattern: name, components: cat.filter(x => comps.includes(x.id) && x.features.some(f => PATTERNS[name].includes(f))).map(x => x.id) })).filter(x => x.components.length);
   const stack = {
@@ -435,7 +556,7 @@ function commit(root, choice, opts) {
     { path: 'vibe/tobe_stack.json', content: JSON.stringify(stack, null, 2) + '\n' },
     { path: 'vibe/rules/tobe_rule_registry.csv', content: csv },
   ].concat(lay.files);
-  const res = { written: [], same: [], diffs: [], stack, rules: rows.length, layout: lay };
+  const res = { written: [], added: [], same: [], diffs: [], stack, rules: rows.length, layout: lay };
   for (const f of out) {
     const abs = path.join(root, f.path);
     let cur = null; try { cur = fs.readFileSync(abs, 'utf8'); } catch (e) { cur = null; }
@@ -444,20 +565,26 @@ function commit(root, choice, opts) {
       res.written.push(f.path); continue;
     }
     if (f.projectJson) {
-      // 있는 project.json 은 고치지 않고 tobe 항목 차이만 보고
+      // 있는 project.json: tobe 키가 없으면 그 키만 더함. 있으면 고치지 않고 차이만 보고
       let j = null; try { j = JSON.parse(cur.replace(/^﻿/, '')); } catch (e) { j = null; }
-      const curTobe = j && j.tobe ? JSON.stringify(j.tobe) : '';
-      if (curTobe === JSON.stringify(tobe)) res.same.push(f.path);
-      else res.diffs.push({ path: f.path, what: !j ? 'JSON 아님' : (!j.tobe ? 'tobe 항목 없음' : 'tobe 항목 값 다름'), want: tobe, have: j && j.tobe ? j.tobe : null });
+      if (!j || typeof j !== 'object' || Array.isArray(j)) { res.diffs.push({ path: f.path, what: 'JSON 아님', want: tobe, have: null }); continue; }
+      if (!('tobe' in j)) {
+        if (!o.dryRun) fs.writeFileSync(abs, addTobe(cur, tobe, Object.keys(j).length > 0));
+        res.added.push(f.path); continue;
+      }
+      if (JSON.stringify(j.tobe) === JSON.stringify(tobe)) res.same.push(f.path);
+      else res.diffs.push({ path: f.path, what: 'tobe 항목 값 다름', want: tobe, have: j.tobe });
       continue;
     }
     if (cur === f.content) res.same.push(f.path);
     else res.diffs.push({ path: f.path, what: '있는 파일과 내용 다름(덮지 않음)', wantLen: f.content.length, haveLen: cur.length });
   }
+  const dec = addDecision(root, { at, plan: planId, by }, !!o.dryRun);
+  res[dec.state].push(dec.path);
   return res;
 }
 
-module.exports = { propose, check, needsFor, needsFromSpec, aiFill, commit, layout, FEATURES, DOMAIN_NEEDS, CATALOG, PACK_STACKS, KEYS, REG_HEADER, PATTERNS, PACK_REF, GRADES, PACKS_DIR };
+module.exports = { propose, toCatalog, check, needsFor, needsFromSpec, aiFill, commit, layout, FEATURES, DOMAIN_NEEDS, CATALOG, PACK_STACKS, KEYS, REG_HEADER, PATTERNS, PACK_REF, GRADES, PACKS_DIR };
 
 if (require.main === module && process.argv.includes('--selftest')) {
   const r = propose({ needs: needsFor('SCM'), scale: 'L', tenancy: 'single' });
@@ -483,6 +610,14 @@ if (require.main === module && process.argv.includes('--selftest')) {
     const marks = a2.candidates.length === 2 && a2.candidates.every(c => c.why && typeof c.pack === 'boolean' && c.packText === '팩 없음');
     const ok2 = e2.length === 2 && n2 === 1 && a2.calls === 1 && ro && marks;
     console.log(ok2 ? 'AIFILL2 PASS' : 'AIFILL2 FAIL', `빈 항목 ${e2.length}(${e2.map(e => `${e.plan}.${e.key}`).join(',')}), 대체 함수 호출 ${n2}, 도구 ${seen && seen.allowedTools.join(',')}, 후보 ${a2.candidates.map(c => `${c.key}=${c.value}[${c.packText}] ${c.why}`).join(' / ')}`);
-    process.exit(ok && ok1 && ok2 ? 0 : 1);
+    // components.json 변환값으로 제안. 파일이 없는 곳(설치 폴더)은 건너뜀
+    let ok3 = true; const cf = path.join(__dirname, '..', 'catalog', 'components.json');
+    if (fs.existsSync(cf)) {
+      const cj = JSON.parse(fs.readFileSync(cf, 'utf8').replace(/^\uFEFF/, '')); const cv = toCatalog(cj) || [];
+      const r3 = propose({ needs: needsFor('SCM'), scale: 'L', tenancy: 'single' }, { catalog: cj });
+      ok3 = cv.length > 0 && r3.plans.length === 3 && r3.plans.every(p => !p.coverage.unmet.some(u => u.required && u.fix.type === 'component'));
+      console.log(ok3 ? 'CATALOG PASS' : 'CATALOG FAIL', `components.json 변환 ${cv.length}개(초안 ${CATALOG.length}개), 안 ${r3.plans.length}: ${r3.plans.map(p => `${p.id} ${p.coverage.text}`).join(' | ')}`);
+    } else console.log('CATALOG 건너뜀: 파일 없음', cf);
+    process.exit(ok && ok1 && ok2 && ok3 ? 0 : 1);
   })();
 }

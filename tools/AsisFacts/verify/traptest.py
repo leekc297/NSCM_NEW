@@ -20,6 +20,8 @@ exp = {
  'T_IV_T_VIA': {'active'}, 'T_IL_T_OK': {'active'}, '{?this.definition_path}T_FACTORY': {'active'},
  'T_PA_T_LOAD': {'active'}, 'T_PB_T_LOAD': {'active'}, 'T_PA_T_HELP': {'active'}, 'T_PB_T_HELP': {'active'},
  'T_TN_T_T': {'active'}, 'T_TS_T_T': {'active'},
+ # 2026-12-11 개선안 20261203090806_SELF: 종전 합집합 경로에서 생성 지점 매개변수(OpenTP pp)는 {?this.q}. 종전 {p:pp}T_T 는 unexpected 로 FAIL
+ '{?this.q}T_T': {'active'},
  'T_COMMENT_4': {'commented'}, 'T_COMMENT_5': {'commented'}, 'T_INACTIVE_1': {'inactive'},
 }
 fail = 0

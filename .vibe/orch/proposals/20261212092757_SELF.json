@@ -1,0 +1,148 @@
+{
+  "id": "20261212092757_SELF",
+  "at": "2026-12-12T09:27:57+09:00",
+  "ms": 1797035277009,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch orbit.js|pulse의role진행현황항목과펼친칸머리에마우스를올리면n숫자묶음만보이",
+  "title": "사용자 지시 R542 같은 문제: tools/VibeManager/orch-orbit.js:617 PULSE 의 Role 진행 현황 항목과 펼친 칸 머리에 마우스를 올리면 '(0/0/0)' 숫자 묶음만 보이고 진행, 대기, 완료 이름이 없음",
+  "evidence": "규칙 R542 \"상황판 건수 표시는 숫자 묶음(0/0/0)만 보이고 항목 이름과 건수는 마우스를 올리면 title 로 보임\" (원래 지시 2026-12-08 11:20 \"VMO 의 Overview 에 보이는 Role 별 진행건수를 ( 0/0/0 ) 으로 수량 건수만 보이게 하고 마우스가 위로 올라갔을 때 (진행 0 / 대기 0 / 완료 0) 으로보이도록 해주세요.\") · tools/VibeManager/orch-orbit.js:617 n.title = (KO ? o.ko : o.en) + (s.t ? ' · ' + s.t : '');",
+  "targets": [
+    "tools/VibeManager/orch-orbit.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "before_after": "stat(o) 가 원본 칸(e)의 title 도 돌려주게 함(raw 항목은 { t, l, tip: e.title }). 617줄 n.title, 618줄 sl.hd.title 에 tip 이 있으면 'Role 진행 현황 · 진행 n / 대기 n / 완료 n' 으로 붙임. 칸 안의 글자는 숫자 묶음 그대로 둠",
+  "verify": "node --check tools/VibeManager/orch-orbit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-orbit.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:23:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:24:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:12:35), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1823"
+    },
+    {
+      "at": "2026-12-12T18:24:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:28:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(14.3초), 문장 규칙 위반 0 · 74.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T18:28:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-12 18:25~18:26 실행. 반영 전 → 반영 뒤. (1) node --check orch-orbit.js: CHECK_OK → CHECK_OK. (2) t_orbit_board_cover.js 에 더한 R542 시험 6개: 반영 전 원본(.bak_20261212_self1823)으로 실행하면 exit 1, FAIL 3건('FAIL R542 객체 단추 title = 항목 이름과 건수 Role 진행 현황 · (0/2/5)') → exit 0, FAIL 0건('PASS R542 객체 단추 title = 항목 이름과  · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T18-24-53_20261212092757SELF_claude_orch.log",
+      "sec": 134,
+      "costUsd": 0.9929410000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_job_par.js",
+        "tools/VibeManager/test/t_orbit_board_cover.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_project_roundtrip.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:34:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "plain": {
+    "what": "상황판 건수 표시는 숫자 묶음(0/0/0)만 보이고 항목 이름과 건수는 마우스를 올리면 title 로 보임 규칙을 tools/VibeManager/orch-orbit.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R542|tools/VibeManager/orch-orbit.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-orbit.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797067384810,
+  "autoFp": "f85b8accc3",
+  "applyStartMs": 1797067492244,
+  "aiEndMs": 1797067627848,
+  "verifyJudge": {
+    "at": "2026-12-12T18:27:13+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(14.3초), 문장 규칙 위반 0 · 74.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1823",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-orbit.js"
+  ],
+  "appliedMs": 1797067707770,
+  "synced": [
+    "orch-orbit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-orbit.js",
+      "tools/VibeManager/test/t_orbit_board_cover.js"
+    ],
+    "verify_items": [],
+    "verify_result": "2026-12-12 18:25~18:26 실행. 반영 전 → 반영 뒤. (1) node --check orch-orbit.js: CHECK_OK → CHECK_OK. (2) t_orbit_board_cover.js 에 더한 R542 시험 6개: 반영 전 원본(.bak_20261212_self1823)으로 실행하면 exit 1, FAIL 3건('FAIL R542 객체 단추 title = 항목 이름과 건수 Role 진행 현황 · (0/2/5)') → exit 0, FAIL 0건('PASS R542 객체 단추 title = 항목 이름과 건수 Role 진행 현황 · 전체 진행 0 / 대기 2 / 완료 5', 'PASS R542 펼친 칸 머리 title', 'PASS R542 칸 글자 = 숫자 묶음 그대로 (0/2/5)'). (3) 반영 뒤 t_dblscroll_orbit, t_jv_bh_v, t_jv_bj_cols, t_jv_blackhole, t_jv_fontsync, t_orbit_ask, t_orbit_runidle, t_orch_orbit, t_webview_syntax 9개 exit 0, FAIL 0건. 이 중 t_orch_orbit, t_orbit_runidle 은 반영 전에도 ALL PASS, 나머지 7개의 반영 전 값은 미측정. (4) doc_style.py orch-orbit.js --quiet: 위반 0(지시문의 반영 전 값) → 위반 0. run_all.js 전체는 VMO 게이트 몫이라 미실행. t_orch_improve.js 는 이 변경과 관련 없는 orch-improve.js 시험이라 미실행.",
+    "note": "v1 은 VMO 게이트 판정 항목이라 verify_items 는 비움. 먼저 반영된 20261212000045_SELF(R488 블랙홀 멈춤)는 이 문제를 다루지 않아 그대로 남아 있었음. 바뀐 줄은 611, 617, 618 이고 전체 줄 수는 1187 그대로임. 문구는 상황판 bRoleN 의 title(orchestra.js:731 '전체 진행 n / 대기 n / 완료 n')을 그대로 씀. 실제 PULSE 창에서 마우스 올림 확인은 미실행.",
+    "followups": []
+  },
+  "snap": "prop_20261212092757_SELF",
+  "earlyClosed": "2026-12-12T18:28:27+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
+}

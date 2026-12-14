@@ -53,6 +53,10 @@ try {
   const s5 = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'proposals', `${a5.id}.json`), 'utf8'));
   chk('⑤ add(): deletes 는 targets 에 있는 것 1건만 저장', JSON.stringify(s5.deletes) === JSON.stringify([V + 'a.js']), s5.deletes);
   chk('⑤ add(): newFiles 는 저장소에 없고 상위 폴더가 있는 것 1건만 저장', JSON.stringify(s5.newFiles) === JSON.stringify([V + 'b_new.js']), s5.newFiles);
+  // 2026-12-10 새 폴더 안 새 파일(tools/Gen/pkg_perf_bench.py 실례): 맨 앞 폴더가 있으면 newFiles 로 저장, 준비 확인 없음 0건
+  const a6 = im.add({ title: '생성기 추가', evidence: 'x', targets: [V + 'a.js', 'tools/NewGen/bench.py'], newFiles: ['tools/NewGen/bench.py', 'zz_none/sub/x.py'], sig: 'ptgt-newdir' }, 'review'); const q6 = im.get(a6.id);
+  chk('⑥ 새 폴더 안 새 파일 = newFiles 저장(맨 앞 폴더 없는 경로는 버림)', JSON.stringify(q6.newFiles) === JSON.stringify(['tools/NewGen/bench.py']), q6.newFiles);
+  chk('⑥ 새 폴더 안 새 파일 = 준비 확인 없는 대상 0건', require(path.join(dir, 'orch-proptarget')).missing(q6, root).length === 0, require(path.join(dir, 'orch-proptarget')).missing(q6, root));
   const b5 = im.add({ title: '칸 없는 안', evidence: 'x', targets: [V + 'a.js'], newFiles: [], deletes: [], sig: 'ptgt-none' }, 'review'); const q5 = im.get(b5.id);
   chk('⑤ 빈 배열 = 칸을 두지 않음', !('deletes' in q5) && !('newFiles' in q5));
 

@@ -1,0 +1,43 @@
+{
+  "id": "20261212_132209_R6_ALL",
+  "at": "2026-12-12T13:22:09+09:00",
+  "ms": 1797049329768,
+  "rule": "R6",
+  "ruleName": "서버 이상",
+  "title": "서버 응답 없음. FE 포트 5173 열림 · HTTP 응답 없음 76초",
+  "screen": "",
+  "sig": "R6|listen|5173",
+  "count": 1,
+  "repeat": null,
+  "detail": "VM 밖에서 띄운 서버",
+  "evidence": {
+    "port": 5173,
+    "owner": "external"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T13:23:13+09:00",
+      "by": "VMO",
+      "what": "서버 재기동 시작. NSCM FE (현재 listen)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T13:25:27+09:00",
+      "by": "VMO",
+      "what": "서버 재기동 완료. NSCM FE 128s",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T13:32:45+09:00",
+      "by": "VMO 사후 검증",
+      "what": "서버 재기동 판정: 맞음. 포트 5173 응답"
+    }
+  ],
+  "vmoCheck": {
+    "entry": "I20261212_132527_17",
+    "verdict": "ok",
+    "at": "2026-12-12T13:32:45+09:00"
+  }
+}

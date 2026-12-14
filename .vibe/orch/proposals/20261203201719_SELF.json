@@ -3,7 +3,7 @@
   "at": "2026-12-03T20:17:19+09:00",
   "ms": 1796296639743,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "게이트 n 기준선 갱신 또는 pn 시작 뒤 수정 n건 판정 정리",
   "title": "게이트 6 기준선 갱신 또는 P3 시작 뒤 수정 8건 판정 정리",
   "evidence": "hash_diff_after_p3_start 8: request-ledger-and-subclause-mapping.md, checker_scan_fixed.csv, improve_discover_ignore.csv, lockfacts_scan_ignore.csv, map_screen.csv, ui_design_split.csv, vmo_work_areas.csv, vmo_work_facts.md(12-02 22:30 이후 수정)",
@@ -18,10 +18,124 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T21:31:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:34:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2131"
+    },
+    {
+      "at": "2026-12-13T21:34:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 21:40:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T21:40:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 21:40:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213214002_SELF"
+    },
+    {
+      "at": "2026-12-13T21:40:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. rt_build.py --dry 반영 전(2026-12-13 21:38 이전): hash_diff 16, hash_diff_by_p3 15, hash_diff_p1_known 1, resolver_vs_disk_mismatch 0, pass false. 반영 뒤(21:39 이전): hash_diff 8, hash_diff_by_p3 7, hash_diff_p1_known 1, resolver_vs_disk_mismatch 0, pass false. 안에 적힌 8개 파일은 반영 뒤 hash_diff 목록에 0건. name_diff 8 · 변경 12개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T21-34-38_20261203201719SELF_claude_orch.log",
+      "sec": 314,
+      "costUsd": 1.403722,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+        "Doc/vm_multi_project/p11/sample_expect.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:59:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8635, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203123304_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/baseline.json",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797165064930,
+  "autoFp": "01c3254a86",
+  "applyStartMs": 1797165277756,
+  "aiEndMs": 1797165592934,
+  "verifyJudge": {
+    "at": "2026-12-13T21:40:00+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2131",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797165600734,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "기준선 갱신 방법 = 안에 적힌 8개 파일의 sha256 을 지금 디스크 값으로 바꾸고 종전 값을 assets.updates 에 남김. 명령 python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry. 안에 적힌 8개 파일의 hash_diff 줄 8 → 0. 전체 hash_diff_by_p3 는 15 → 7 이고 0 이 아님. 남은 7건은 안에 없는 파일(12-04~12-12 수정)이라 followups 로 올림"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "rt_build.py --dry 반영 전(2026-12-13 21:38 이전): hash_diff 16, hash_diff_by_p3 15, hash_diff_p1_known 1, resolver_vs_disk_mismatch 0, pass false. 반영 뒤(21:39 이전): hash_diff 8, hash_diff_by_p3 7, hash_diff_p1_known 1, resolver_vs_disk_mismatch 0, pass false. 안에 적힌 8개 파일은 반영 뒤 hash_diff 목록에 0건. name_diff 8, roundtrip_diff 75 는 전후 같음. 백업 대비 git diff --numstat 추가 63줄, 삭제 8줄(21:39:11). JSON 읽기 통과",
+    "note": "8개 파일은 반영 완료, 검증 통과한 개선안이 고친 것으로 기록됨(updates.rehashed.last_applied). 첫 두 번의 쓰기 시도는 직렬화 형식 확인에서 멈춰 파일을 바꾸지 않았고, 세 번째에 해당 글자만 바꿈. 게이트 6 전체는 pass false 임. p3/gate6_assets.json 은 대상 밖이라 다시 쓰지 않아 verdict.hash_diff_by_p3 8(12-03 20:21 측정)이 남아 있고, 다시 쓰기는 대기 안 20261213204751_SELF, 이름 차이 8건은 20261213204746_SELF 가 다룸",
+    "followups": [
+      {
+        "title": "게이트 6 기준선에 12-04 이후 수정된 자산 파일 7개의 해시 반영 여부 판정",
+        "evidence": "rt_build.py --dry 2026-12-13 21:39 hash_diff after_p3_start 7: tools/Harness/rules/vmo_generators.csv(12-12 08:42), tools/Harness/prompts/vmo_work_asislive.md, vmo_work_formscen.md, vmo_work_gencand.md(12-10 04:10), .claude/hooks/README.md(12-09 16:42), .claude/hooks/attach-context.ps1(12-10 12:44), .claude/hooks/auto-improve-on-stop.js(12-04 11:17). 7개를 고친 개선안이나 승인 기록은 미확인",
+        "targets": [
+          "Doc/vm_multi_project/p0/baseline.json"
+        ],
+        "before_after": "파일마다 고친 개선안 또는 사용자 지시 기록을 확인한 것만 sha256 을 지금 값으로 바꾸고 assets.updates 에 종전 값을 남김. hash_diff_by_p3 7 → 0(7개 다 확인된 때)",
+        "verify": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry 의 gate6 verdict hash_diff_by_p3. 지금 잰 값 7, 이 안만으로 기대 0(그 사이 다른 자산 파일 수정이 없을 때)",
+        "rollback": "baseline.json 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203201719_SELF",
+  "earlyClosed": "2026-12-13T21:40:00+09:00"
 }

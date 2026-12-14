@@ -1,0 +1,27 @@
+{
+  "id": "20261212120631_INC",
+  "at": "2026-12-12T12:06:31+09:00",
+  "ms": 1797044791543,
+  "source": "incident",
+  "status": "pending",
+  "sig": "감지기를 고치는 개선안이 대기 중이면 같은 지적 번호의 새 key 를 새 사건으로 올리지 않고 기존 사건 횟수만 올림",
+  "title": "감지기를 고치는 개선안이 대기 중이면 같은 지적 번호의 새 key 를 새 사건으로 올리지 않고 기존 사건 횟수만 올림",
+  "evidence": "orch-selfcheck.js:874, 880 은 key 가 같을 때만 기존 사건에 연결함. U50 key 는 S13|U50|<마지막 안 id>(orch-usercheck.js:1596)라 반려마다 바뀜. 개선안 20261210122129_INC 하나를 두고 사건 4건이 생겼고 앞 3건의 Claude 비용 합계 2.28 USD. open_proposals.md 에서 orch-selfcheck.js 대상 안의 제목을 보았고 같은 안을 찾지 못함",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: key 가 다르면 watch.raise 로 새 사건을 만듦. 후: syncIncidents 에서 S13|U<n> 항목이면 같은 U<n> 의 열린 R12 사건을 찾음. 그 사건의 waitProp 개선안 recurSig.funcs 에 user_checks.json 의 U<n> detector 함수가 있으면 새 사건 없이 count 와 새 key, detail 만 기록함. recurSig.funcs 가 없거나 함수가 다르면 종전대로 새 사건을 만듦. 닫기 루프(886행)는 이번 점검의 다른 key 가 같은 사건에 연결돼 있으면 gone 표시를 하지 않음",
+  "verify": "t_orch_selfcheck.js 에 표본 추가: U50 사건과 대기 안(funcs humanWaitOverReject)이 있을 때 key 가 다른 U50 항목 → 새 사건 0건, count 2. funcs 없는 안 → 새 사건 1건. 안이 applied → 새 사건 1건. node tools/VibeManager/test/t_orch_selfcheck.js 통과. 지금 잰 값: 개선안 1건에 열린 U50 사건 4건. 기대: 같은 조건에서 새 사건 0건. 시험 반영 전 미측정",
+  "rollback": "VMO 가 반영 전에 만든 백업에서 대상 파일 2개 복원",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "개선안 1건을 두고 같은 원인의 새 사건이 4건 생김. 공통 원인은 key 일치로만 중복을 막는 syncIncidents",
+  "incident": "20261212_120208_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

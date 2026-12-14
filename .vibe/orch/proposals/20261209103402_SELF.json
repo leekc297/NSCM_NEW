@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:02+09:00",
   "ms": 1796780042579,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "맥락 해석기 core 위치 설계와 패치 임시 복사본 전용",
   "title": "맥락 해석기 CORE 위치 설계와 패치(임시 복사본 전용)",
   "evidence": "vibe-ctx.js:306-311 packsDirOf = <root>/tools/packs 고정. :283-286 assetLists 계층이 프로젝트 1개뿐. vibe_ctx.py:604-610 tools_root 같은 식. project.json:6 core '>=3.0' 은 판 조건만 있고 위치 키 없음",
@@ -19,10 +19,106 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:14:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:14:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1214"
+    },
+    {
+      "at": "2026-12-09T12:14:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T12:27:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T12:27:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤: 저장소 t_vibe_ctx.js ALL PASS 55(12:18:25) → 패치 사본 PASS 60 FAIL 1(12:26:00, FAIL 은 사본 위치 C1 이고 패치 전 사본도 같은 FAIL 1). vibe_ctx.py --selftest 46 → 46 PASS. t_spec_ctx 17/2 → 17/2. 저장소 tools/ 대상 3파일 바이트 변경 0(12:26:56). doc_style.py core_root_design.md 문장 40 위반 0 · 변경 11개 파일 · 대상 목록 밖 변경 6개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/_doc_style/git_plan.md.style.csv, Doc/_doc_style/install_plan.md.style.csv, Doc/_doc_style/runtime_impact.md.style.csv, Doc/vm_multi_project/p9/refs.csv",
+      "log": ".vibe\\logs\\2026-12-09T12-14-59_20261209103402SELF_claude_orch.log",
+      "sec": 745,
+      "costUsd": 2.9355198000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/_doc_style/git_plan.md.style.csv",
+        "Doc/_doc_style/install_plan.md.style.csv",
+        "Doc/_doc_style/runtime_impact.md.style.csv",
+        "Doc/vm_multi_project/p9/core_root_design.md",
+        "Doc/vm_multi_project/p9/git_plan.md",
+        "Doc/vm_multi_project/p9/install_plan.md",
+        "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "Doc/vm_multi_project/p9/runtime_impact.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:39:07+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796786061112,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796786097268,
+  "aiEndMs": 1796786844827,
+  "verifyJudge": {
+    "at": "2026-12-09T12:27:29+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1214",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796786849828,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 복사본 %TEMP%/p9ctx/work 에서 node tools/VibeManager/test/t_vibe_ctx.js (2026-12-09 12:26:00) = PASS 60 FAIL 1. 새 시험 R1~R6 6건 PASS(R6 JS·Python 5사례 차이 0). FAIL 1 = C1 사본 위치(기본 projectRoot C:\\Projects\\NSCM, 차이 19)이고 패치 전 사본 base 도 PASS 54 FAIL 1 같은 C1. 새 시험을 패치 전 코드에 돌리면 'vc.coreRootOf is not a function' 예외로 실패(빨강 확인). python vibe_ctx.py --selftest 패치 전후 ALL PASS (46). t_spec_ctx 패치 전후 PASS 17 FAIL 2 같음. git apply 충돌 0, 적용본 = work 3파일 바이트 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 git diff --stat tools/ = 3 files(gate_baseline.tsv, CHANGELOG.md, WORKLOG.md, 다른 세션 편집), md5 d43badeb. 반영 뒤 git -C C:/Projects/NSCM diff 는 권한 확인 창에서 막혀 다시 돌리지 못함. 대신 12:26:56 node checkdiff.js 로 저장소 tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py, tools/VibeManager/test/t_vibe_ctx.js 가 반영 전 사본과 바이트 같음(true 3건) 확인. 이번 작업의 Write/Edit 대상은 %TEMP% 와 Doc/vm_multi_project/p9 2파일뿐이고 tools/ 아래는 쓰지 않음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+      "Doc/vm_multi_project/p9/core_root_design.md"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 저장소 t_vibe_ctx.js ALL PASS 55(12:18:25) → 패치 사본 PASS 60 FAIL 1(12:26:00, FAIL 은 사본 위치 C1 이고 패치 전 사본도 같은 FAIL 1). vibe_ctx.py --selftest 46 → 46 PASS. t_spec_ctx 17/2 → 17/2. 저장소 tools/ 대상 3파일 바이트 변경 0(12:26:56). doc_style.py core_root_design.md 문장 40 위반 0",
+    "note": "CORE 위치 순서 = VIBE_CORE → project.json core.root(core 객체일 때) → legacy-in-repo 면 프로젝트 루트(종전) → C:\\Projects\\VibeCore. 지정했을 때만 toolsRoot=<CORE>/tools, packsDirOf=<CORE>/packs(move_list.csv tools/packs → packs). assetLists 계층 CORE → PACK → PROJECT, legacy 지정 없음은 종전 1계층과 layers 키 그대로. resolve project 에 core 는 객체일 때만 넣어 NSCM 키 수 그대로. 저장소 tools/ 에는 적용하지 않음. 범위 밖(extension.js:782 packsDirOf 호출에 env 전달, core.version 판 조건 검사)은 설계 문서 6절에 적음. 시험용 스크립트는 %TEMP%/p9ctx_tools(mkcopy.js, mkdiff.js, checkdiff.js)"
+  },
+  "snap": "prop_20261209103402_SELF",
+  "earlyClosed": "2026-12-09T12:27:29+09:00"
 }

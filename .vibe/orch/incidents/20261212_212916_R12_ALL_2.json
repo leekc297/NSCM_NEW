@@ -1,0 +1,100 @@
+{
+  "id": "20261212_212916_R12_ALL_2",
+  "at": "2026-12-12T21:29:16+09:00",
+  "ms": 1797078556741,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: Role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌리고, U32 감지기는 Role 이관으로 꺼진 상태를 실패",
+  "screen": "",
+  "sig": "R12|S8|20261210173840_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261210173840_INC 반영 2026-12-12 16:49 · 재발 20261212_192044_R12_ALL_2 · 서명 R12|S13|U32",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261210173840_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T21:39:37+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T21:41:38+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S8 재발 오판. tools/VibeManager/orch-selfcheck.js s8() 의 서명 분기가 hs.n > 0 이면 재발로 올리고 orch-recursig.js hits() 의 recur(n > base)를 쓰지 않음. 재발로 센 20261212_192044_R12_ALL_2 는 Role 꺼짐이 아닌 U32 감지기 오판(orch-usercheck.js consultCadence 가 consult.hold 만 읽음)이고 20261212193025_INC 가 대기 중임. 개선안 20261210173840_INC 는 효력 뒤 · 개선안 등록 20261212214136_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T21-39-42_claude_orch.log",
+      "sec": 110,
+      "turns": 17,
+      "costUsd": 1.1280884,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212214136_INC",
+    "at": "2026-12-12T21:41:38+09:00"
+  },
+  "progressAt": "2026-12-12T21:41:38+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S8 재발 오판. tools/VibeManager/orch-selfcheck.js s8() 의 서명 분기가 hs.n > 0 이면 재발로 올리고 orch-recursig.js hits() 의 recur(n > base)를 쓰지 않음. 재발로 센 20261212_192044_R12_ALL_2 는 Role 꺼짐이 아닌 U32 감지기 오판(orch-usercheck.js consultCadence 가 consult.hold 만 읽음)이고 20261212193025_INC 가 대기 중임. 개선안 20261210173840_INC 는 효력 뒤 컨설팅이 19:15:58 시작, 19:22:27 정상 끝남으로 동작 확인됨.",
+    "level": "L2",
+    "levelWhy": "S8 판정식 1곳의 오판. 같은 원인의 대기 안 20261211154921_INC 가 있어 새 구조 안을 만들지 않음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl consult.* 와 consult/meta.json 을 창 로드 2026-12-12 17:05:12 뒤로 대조",
+        "result": "consult.* 20건, 첫 기록 17:07:59 hold, 19:15:58 start, 19:22:27 end ok true, 개선안 5건 등록"
+      },
+      {
+        "grade": "A",
+        "what": "20261210173840_INC 재발 서명을 orch-recursig.js hits() 로 S8 과 같은 24시간 창에서 다시 계산",
+        "result": "n 1, base 1, recur false"
+      },
+      {
+        "grade": "A",
+        "what": "끝나지 않은 개선안 목록에서 같은 원인 대조",
+        "result": "S8 판정식 = 20261211154921_INC, U32 감지기 = 20261212193025_INC"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-12 21:40 실행. node tools/VibeManager/test/t_improve_by_role.js tools/VibeManager = ALL PASS(10건, Role 꺼짐이면 타이머 띄움 시험 포함). hits() 재계산 n 1, base 1, recur false. 코드 변경이 없어 S8 수정 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "자가진단 S8 이 재발 서명 hits 결과의 재발 판정(recur)을 써서 판정함(U32 사례 추가, 대기 안과 같음)",
+      "dupOf": "20261211154921_INC",
+      "level": "L2",
+      "levelWhy": "판정식 1곳의 오판. 20261211154921_INC 와 원인, 대상이 같음",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S8|20261210173840_INC"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:s8"
+        ],
+        "events": []
+      },
+      "evidence": "사건 20261212_212916_R12_ALL_2. orch-selfcheck.js s8() 'if (hs.n > 0)'. 20261210173840_INC 서명 R12|S13|U32, 효력 2026-12-12 17:05:12, selfRepeatWatchHours 24 에서 n 1, base 1, recur false(21:40 계산). 재발로 센 20261212_192044_R12_ALL_2 의 원인은 U32 감지기가 consult.request, wait, start, end 를 읽지 않은 것(20261212193025_INC 대기)",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "before_after": "변경 전: 서명 건수 n 이 1 이상이면 재발 항목을 올림. 변경 후: hs.recur 가 true(n > base)일 때만 올리고 detail 에 효력 뒤 건수와 기준 건수를 적음. 20261211154921_INC 와 같음",
+      "verify": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 에 표본 추가: 서명 R12|S13|U32, 효력 뒤 24시간 창 1건, 기준 구간 1건이면 S8 항목 0건. 기준 구간 0건이면 1건. 지금 잰 값 = result.json S8(2026-12-12 21:28:24)의 S8|20261210173840_INC 1건. 이 변경만으로 기대하는 값 = 같은 사건 자료에서 0건",
+      "rollback": "orch-selfcheck.js, t_orch_selfcheck.js 의 .bak 복원"
+    },
+    "followups": []
+  },
+  "proposal": "20261212214136_INC"
+}

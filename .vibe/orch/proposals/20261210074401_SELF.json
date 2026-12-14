@@ -1,0 +1,145 @@
+{
+  "id": "20261210074401_SELF",
+  "at": "2026-12-10T07:44:01+09:00",
+  "ms": 1796856241427,
+  "source": "self",
+  "status": "applied",
+  "sig": "prompt_catalog.py 모르는 옵션이면 사용법만 출력",
+  "title": "prompt_catalog.py 모르는 옵션이면 사용법만 출력",
+  "evidence": "tools/VibeManager/scripts/prompt_catalog.py:646-649 sys.argv[1:] 를 그대로 main 에 넘김 · main 554줄 write_md → 379줄 Doc/VM_PROMPT_CATALOG_<일자>.md 쓰기 · toolhealth_scan T6 이 (645, 379)로 검출",
+  "targets": [
+    "tools/VibeManager/scripts/prompt_catalog.py"
+  ],
+  "before_after": "전: 모르는 옵션(--foo)을 줘도 카탈로그 md 를 다시 씀. 후: 목록(--selftest, --refresh, --root, --no-cache, --no-md, --ai)에 없는 '-' 인자면 사용법만 출력하고 2로 끝남",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py 실행 뒤 T6 prompt_catalog.py 검출 지금 1건 → 기대 0건 · prompt_catalog.py --selftest ALL PASS 유지",
+  "rollback": "prompt_catalog.py 를 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:51:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:53:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1851"
+    },
+    {
+      "at": "2026-12-12T18:53:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 18:57:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T18:57:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12 18:58:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212185759_SELF"
+    },
+    {
+      "at": "2026-12-12T18:58:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 18:55 까지 실행. (1) toolhealth_scan.t6_check(prompt_catalog.py): 반영 전 (645, 379) → 반영 뒤 None. (2) python tools/Harness/verify/toolhealth_scan.py --out <임시>: prompt_catalog.py 검출 반영 전 0건 → 반영 뒤 0건(전체 묶음 42개 → 38개는 같은 묶음의 다른 안이 함께 고치는 중이라 이 변경의 효과로 보지 않음). (3) prompt_catalog.py --selftest: 반영  · 변경 16개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_orch_viewlist.js",
+      "log": ".vibe\\logs\\2026-12-12T18-53-58_20261210074401SELF_claude_orch.log",
+      "sec": 232,
+      "costUsd": 1.0266666,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-viewlist.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/scripts/prompt_catalog.py",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_viewlist.js",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:11:34+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8239, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 27.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261211184855_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201061750_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797069088240,
+  "autoFp": "ac9b5dc246",
+  "applyStartMs": 1797069236897,
+  "aiEndMs": 1797069470034,
+  "verifyJudge": {
+    "at": "2026-12-12T18:57:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1851",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797069477815,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "toolhealth_scan.py(--out 임시 파일) 반영 뒤 prompt_catalog.py 검출 0건, prompt_catalog.py --selftest 'ALL PASS'. 단 반영 전 전체 스캔도 0건이었음(T6_DIRS 34행에 tools/VibeManager 없음). 개선안의 '지금 1건'은 t6_check 직접 적용에서만 재현됨: 반영 전 (645, 379) → 반영 뒤 None"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/scripts/prompt_catalog.py"
+    ],
+    "verify_result": "2026-12-12 18:55 까지 실행. (1) toolhealth_scan.t6_check(prompt_catalog.py): 반영 전 (645, 379) → 반영 뒤 None. (2) python tools/Harness/verify/toolhealth_scan.py --out <임시>: prompt_catalog.py 검출 반영 전 0건 → 반영 뒤 0건(전체 묶음 42개 → 38개는 같은 묶음의 다른 안이 함께 고치는 중이라 이 변경의 효과로 보지 않음). (3) prompt_catalog.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS. (4) prompt_catalog.py --foo: 반영 전 미실행 → 반영 뒤 '모르는 옵션 --foo' + 사용법, 종료 코드 2, Doc/VM_PROMPT_CATALOG_20261212.md 없음, catalog.json 시각 10:50:51 그대로. (5) prompt_catalog.py --refresh --root C:/Projects/NSCM: 정상 끝, 'pick.json 작업 1904개'. (6) node tools/VibeManager/test/t_task_pick.js tools/VibeManager: ALL PASS",
+    "note": "사용법 줄에 빠져 있던 --no-md 를 함께 적음. 스캔은 기본 결과 파일 work_VERIFY.json 을 덮지 않게 --out 임시 파일로 실행함. run_all.js 는 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "toolhealth_scan T6 범위에 tools/VibeManager/scripts 추가",
+        "evidence": "tools/Harness/verify/toolhealth_scan.py:34 T6_DIRS = DIRS + tools/Docs, tools/AsisLive, tools/Gen. tools/VibeManager/scripts 가 없어 prompt_catalog.py 는 t6_check 로 (645, 379) 검출되는데도 전체 스캔 출력에 나오지 않았음(2026-12-12 반영 전 실행)",
+        "targets": [
+          "tools/Harness/verify/toolhealth_scan.py"
+        ],
+        "before_after": "전: tools/VibeManager/scripts 의 파이썬 도구는 T6 대상 밖. 후: T6_DIRS 에 tools/VibeManager/scripts 를 넣고 t6_area 70~76행이 이 경로의 영역을 돌려주는지 확인해 필요하면 함께 고침",
+        "verify": "모르는 옵션 검사가 없는 표본을 자체 시험의 tools/VibeManager/scripts 자리에 두고 python tools/Harness/verify/toolhealth_scan.py --selftest 실행. 기대: 표본 1건 검출, ALL PASS. 이 폴더의 다른 도구 검출 건수는 반영 전 미측정",
+        "rollback": "toolhealth_scan.py 를 반영 전 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261210074401_SELF",
+  "earlyClosed": "2026-12-12T18:57:57+09:00"
+}

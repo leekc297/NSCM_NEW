@@ -28,6 +28,22 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   { const g = fs.readFileSync(f, 'utf8').trim().split(String.fromCharCode(10)).map(l => JSON.parse(l)).filter(e => e.type === 'wait.gone');
     chk('사라진 대기 = wait.gone 사건 1건(종류 · 화면 · PID · 경과 초)', g.length === 1 && g[0].kind === 'dbwin' && g[0].screen === 'NEW0001' && g[0].waiter_pid === 999998 && g[0].sec_wait === null && g[0].sec_upper >= 1790, JSON.stringify(g)); } // 개선안 20261120103659_SELF: 살아 있는 것을 못 본 대기 = sec_wait null · 상한 sec_upper
   chk('상황판 대기 목록에 죽은 프로세스 없음', st.snapshot().waits.every(x => x.screen !== 'NEW0001'), JSON.stringify(st.snapshot().waits.map(x => x.screen)));
+  // 개선안 20261203082747_INC (a): 기록 파일이 줄어 처음부터 다시 읽을 때 옛 실행(2026-11-25), 이 VM 이 마지막으로 받은 사건보다 이른 실행을 넣지 않음
+  //   실측 사고: events.jsonl:4774 proc.start(11-25, 주인 12548) 가 다시 읽기로 상태에 들어가 R5 사건이 남
+  fs.writeFileSync(f, line({ at: 'x', ms: Date.parse('2026-11-25T00:00:00Z'), type: 'proc.start', src: 'py', pid: process.pid, procId: 'old1125', childPid: process.pid, screen: 'OLD1125', label: 'old1125', log: '' })
+    + line({ at: 'x', ms: Date.now() - 3600000, type: 'proc.start', src: 'py', pid: process.pid, procId: 'old1h', childPid: process.pid, screen: 'OLD0060', label: 'old1h', log: '' }));
+  await sleep(2600);
+  { const ps = st.snapshot().procs.filter(x => /^OLD/.test(x.screen)); chk('다시 읽기 = 옛 실행 넣지 않음(11-25 줄, 마지막 받은 사건보다 이른 줄)', ps.length === 0, JSON.stringify(ps.map(x => x.screen))); }
+  fs.appendFileSync(f, line({ at: 'x', ms: Date.now(), type: 'proc.start', src: 'py', pid: process.pid, procId: 'new1', childPid: process.pid, screen: 'NEW0003', label: 'new1', log: '' }));
+  await sleep(2600);
+  chk('다시 읽은 뒤 새 줄은 넣음', st.snapshot().procs.some(x => x.screen === 'NEW0003'), JSON.stringify(st.snapshot().procs.map(x => x.screen)));
+  // (b): 주인 = 이 프로세스, 하위 PID = 없는 번호인 실행은 로그가 멈춰도 진행 없음 사건을 올리지 않음(정리는 sweep 의 gone 경로)
+  { const lg = path.join(root, 'dead.log'); fs.writeFileSync(lg, 'x'); const past = (Date.now() - 3600000) / 1000; fs.utimesSync(lg, past, past);
+    st.apply({ ms: Date.now() - 3600000, type: 'proc.start', src: 'vm', pid: process.pid, procId: 'dead1', childPid: 999995, screen: 'DEAD001', label: 'S8.dead', log: 'dead.log' });
+    w.tick();
+    const r5 = got.filter(x => x.rule === 'R5' && x.screen === 'DEAD001' && /^진행 없음/.test(x.title || ''));
+    chk('하위 PID 없는 실행 = 진행 없음 사건 0건', r5.length === 0, JSON.stringify(r5.map(x => x.title)));
+    chk('상황판 실행 목록에 dead 표시', st.snapshot().procs.some(x => x.screen === 'DEAD001' && x.dead === true), JSON.stringify(st.snapshot().procs.filter(x => x.screen === 'DEAD001'))); }
   w.dispose(); st.dispose(); await sleep(100); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

@@ -1,0 +1,332 @@
+20261123192155_SELF_2 applied | tools/E2E/lib/rowstate.ts
+20261124043432_SELF_2 applied | tools/VibeManager/workbench.js
+20261129043432_SELF applied | tools/Harness/rules/vmo_work_areas.csv,tools/Harness/verify/session_work_scan.py
+20261201022120_SELF applied | tools/VibeManager/orch-history.js,tools/VibeManager/test/t_orch_history.js,tools/VibeManager/test/t_fs_retry.js,tools/VibeManager/test/t_orch_histauto.js,tools/VibeManager/test/t_orch_history_kind.js,
+   04:49:04 승인
+   04:51:40 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449
+   04:51:44 반영 시작
+   05:00:45 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(68.1초), 문장 규칙 위반 0 · 255.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)
+   05:00:45 반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교:
+   05:10:05 AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:10:05 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 15건 
+   05:13:37 승인
+   05:16:06 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:16:09 반영 시작
+   05:16:10 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:10:05.542Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:22:40 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(25.7초), 문장 규칙 위반 0 · 344.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)
+   05:22:40 반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교:
+   05:29:32 AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:32 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 15건 
+   05:32:54 승인
+   05:35:21 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532
+   05:35:25 반영 시작
+   05:35:26 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:32.309Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:41:48 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(78.4초), 문장 규칙 위반 0 · 340.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)
+   05:41:48 반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교:
+   05:45:51 AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:51 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 13건 
+20261201061750_SELF applied | tools/Harness/verify/toolhealth_scan.py
+   04:53:35 승인
+   04:55:59 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0453
+   04:56:05 반영 시작
+   04:59:19 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 
+   04:59:19 먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림
+   05:09:40 AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:40 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 
+   05:17:39 승인
+   05:20:57 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0517
+   05:21:02 반영 시작
+   05:21:03 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:40.098Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:21:10 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 
+   05:21:10 먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림
+   05:29:06 AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:06 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 
+   05:36:59 승인
+   05:39:30 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0537
+   05:39:36 반영 시작
+   05:39:37 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:06.409Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:39:44 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 242~264줄에 (함수, 이름) 값 추적, 바깥 함수·모듈 맨 위 범위, global·nonlocal 처리가 이미 들어가 있음(12-01 18:41 백업과 19:09 백업 사이에 반영, HEAD 에 있음). 지금 미커밋 41줄은 다른 안의 reach_wl 변경이라 
+   05:39:44 먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림
+   05:45:29 AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:29 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 
+20261201140641_SELF applied | tools/VibeManager/vq-route.js,tools/VibeManager/test/t_vq_route.js
+   04:48:56 승인
+   04:51:25 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0448
+   04:51:29 반영 시작
+   04:55:34 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(3.1초), 문장 규칙 위반 0 · 95.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vq-route.js(실행 중 체인 0개일 때 알림)
+   04:55:36 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 04:52:28 → 반영 뒤 04:52:58. node --check tools/VibeManager/vq-route.js: CHECK_OK → CHECK_OK. node tools/VibeManager/test/t_vq_route.js tools/VibeManager: PASS 27, FA
+   05:09:54 AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:54 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:13:30 승인
+   05:15:51 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:15:56 반영 시작
+   05:15:57 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:54.194Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:17:46 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(13.5초), 문장 규칙 위반 0 · 58.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vq-route.js(실행 중 체인 0개일 때 알림)
+   05:17:47 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 04:52:28 → 반영 뒤 04:52:58. node --check tools/VibeManager/vq-route.js: CHECK_OK → CHECK_OK. node tools/VibeManager/test/t_vq_route.js tools/VibeManager: PASS 27, FA
+   05:29:18 AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:18 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:32:46 승인
+   05:35:09 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532
+   05:35:13 반영 시작
+   05:35:14 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:18.598Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:36:47 먼저 종료 안 함: 시험 실패: S2 t_vq_route.js 실패: exit 1 · PASS 31 · FAIL 1 · FAIL verify_query.py selftest FAIL [1] 이상 20줄 + [5] 이상 1줄 = [5] 줄 남음, [1] 은 앞 5줄과 나머지 건수 / SOME FAIL. 묶음 게이트를 기다림
+   05:45:26 AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:26 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 
+20261201175302_SELF applied | tools/VibeManager/steps.json,tools/VibeManager/quick.json,tools/VibeManager/test/t_lk_job.js
+   04:49:12 승인
+   04:51:55 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449
+   04:52:00 반영 시작
+   04:54:55 먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림
+   05:09:38 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:38 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 3개) · 15건 이하 묶음으로 
+   05:13:45 승인
+   05:16:17 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:16:20 반영 시작
+   05:16:21 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:38.960Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:17:17 먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림
+   05:29:04 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:04 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 3개) · 15건 이하 묶음으로 
+   05:33:02 승인
+   05:35:32 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0533
+   05:35:36 반영 시작
+   05:35:37 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:04.413Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:36:21 먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림
+   05:45:25 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:25 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 
+20261202113809_SELF applied | tools/VibeManager/quick.json,tools/Analysis/perf_check/perf_check.py,tools/VibeManager/test/t_perf_job.js
+20261202201841_SELF applied | tools/VibeManager/orch-selfcheck.js,tools/VibeManager/orch-improve.js,tools/VibeManager/test/t_orch_improve.js,tools/VibeManager/test/t_engine_gate.js,tools/VibeManager/test/t_apply_stale_code.js,tool
+20261203170727_SELF applied | tools/Analysis/verify_query/verify_query.py
+   04:48:51 승인
+   04:51:18 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0448
+   04:51:22 반영 시작
+   04:54:19 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   04:54:19 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:53 python -m py_compile verify_query.py → COMPILE_OK. selftest 반영 전 'FAIL 이상 [1] 20줄 + [5] 1줄 = [1] 5줄, 나머지 건수, [5] 줄 표시 / SOME FAIL 1' → 반영 뒤 'ALL PASS', 
+   05:09:52 AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:52 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이
+   05:13:26 승인
+   05:15:44 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:15:47 반영 시작
+   05:15:48 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:52.069Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:17:10 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:17:10 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:53 python -m py_compile verify_query.py → COMPILE_OK. selftest 반영 전 'FAIL 이상 [1] 20줄 + [5] 1줄 = [1] 5줄, 나머지 건수, [5] 줄 표시 / SOME FAIL 1' → 반영 뒤 'ALL PASS', 
+   05:29:16 AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:16 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이
+   05:32:40 승인
+   05:35:01 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532
+   05:35:05 반영 시작
+   05:40:04 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:40:04 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -m py_compile verify_query.py → compile_ok. selftest 반영 전 05:36:52 SOME FAIL 1(새 시험 1건) → 반영 뒤 05:39:29 ALL PASS(2026-12-10). 고친 뒤 첫 실행 05:37:06 의 FAIL 은 시험이 '- 이
+   05:45:45 AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:45 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이
+   05:59:28 승인
+20261204085338_INC applied | tools/VibeManager/orch-agent.js,tools/VibeManager/test/t_agent_after_result.js,tools/VibeManager/test/t_agent_all_incidents.js,tools/VibeManager/test/t_agent_lean.js,tools/VibeManager/test/t_ai_gate.j
+   04:24:48 승인
+   04:24:48 자동 반영 안 대상에 시험 67개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_agent_all_incidents.js, tools/VibeManager/test/t_agent_lean.js, tools/VibeManager/test/t_ai_gate.js, too
+   04:26:32 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0424
+   04:26:37 반영 시작
+   04:27:37 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 확인 항목이라 코드 수정 없음. 원인은 실행 중이던 VM 이 고치기 전 orch-agent.js 를 그대로 쓴 것이고 창 다시 로드(08:09) 뒤 해소됨. before_after 의 '다시 불러오기 안내 또는 실행 중 모듈 판 비교 표시'는 만들지 않고 followups 로 넘김.). 게이트로 확인
+   04:29:17 게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   04:29:19 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:27:14. 로그 1행 대조 결과: 반영 전(12-04 08:00:22 로그) --add-dir 없음 → 지금(12-10 04:08~04:26 로그 12개) 모두 있음. 원인: 08:00 실행 VM pid 13492 가 07:29:56 수정 전 orch-agent.js 를 메모
+20261204091442_INC pending | tools/VibeManager/orch-consult.js,tools/VibeManager/test/t_orch_consult.js,tools/VibeManager/test/t_ai_gate.js,tools/VibeManager/test/t_consult_batch.js,tools/VibeManager/test/t_consult_wait.js,tools/
+   04:49:08 승인
+   04:49:08 자동 반영 안 대상에 시험 12개 더함: tools/VibeManager/test/t_ai_gate.js, tools/VibeManager/test/t_consult_batch.js, tools/VibeManager/test/t_consult_wait.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager
+   04:51:47 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449
+   04:51:52 반영 시작
+   04:53:05 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:217-218 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. 창 다시 로드 뒤 events.
+   04:53:19 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 14개 파일 통과, 시험 13개 통과(8.5초), 문장 규칙 위반 0 · 13.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   04:53:19 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:52 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드(orch-consult.js:218, t_orch_consult.js:35). t_orch_consult.js 종료코드 0, PASS 15 FAIL 0, ALL PASS. node --check orch-c
+   05:09:50 AI 편집 결과 보관(다시 반영 때 대상 파일 14개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:51 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 14개) · 설치 폴더 다시 복사 0개 · 15건 
+   05:13:41 승인
+   05:16:11 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:16:15 반영 시작
+   05:16:16 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:50.977Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 14개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:16:59 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:217-218 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. 창 다시 로드 뒤 events.
+   05:22:58 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 14개 파일 통과, 시험 13개 통과(24.6초), 문장 규칙 위반 0 · 359초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:22:58 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:52 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드(orch-consult.js:218, t_orch_consult.js:35). t_orch_consult.js 종료코드 0, PASS 15 FAIL 0, ALL PASS. node --check orch-c
+   05:29:33 AI 편집 결과 보관(다시 반영 때 대상 파일 14개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:33 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 14개) · 설치 폴더 다시 복사 0개 · 15건 
+   05:32:58 승인
+   05:35:27 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0533
+   05:35:30 반영 시작
+   05:35:31 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:33.391Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 14개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:36:10 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:217-218 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. 창 다시 로드 뒤 events.
+   05:42:12 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 14개 파일 통과, 시험 13개 통과(71.9초), 문장 규칙 위반 0 · 360.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:42:12 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:52 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드(orch-consult.js:218, t_orch_consult.js:35). t_orch_consult.js 종료코드 0, PASS 15 FAIL 0, ALL PASS. node --check orch-c
+   05:45:52 AI 편집 결과 보관(다시 반영 때 대상 파일 14개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:52 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 14개) · 설치 폴더 다시 복사 0개 · 13건 
+20261204233545_SELF applied | tools/packs/tobe-fe/react19-vite-tailwind/pack.json,tools/packs/tobe-fe/react19-vite-tailwind/contract.js,tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
+20261205202748_SELF superseded | tools/VibeManager/webview-kit.js,tools/VibeManager/test/t_job_runner.js,tools/VibeManager/test/t_webview_kit.js
+   04:48:43 승인
+   04:51:02 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0448
+   04:51:07 반영 시작
+   04:58:02 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(39.5초), 문장 규칙 위반 0 · 176.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)
+   04:58:05 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS
+   05:09:59 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:59 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:13:15 승인
+   05:15:31 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:15:35 반영 시작
+   05:15:36 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:59.875Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:20:07 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(12.4초), 문장 규칙 위반 0 · 209.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)
+   05:20:07 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS
+   05:29:26 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:27 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:32:30 승인
+   05:34:48 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532
+   05:34:52 반영 시작
+   05:34:53 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:26.865Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:36:51 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(22.3초), 문장 규칙 위반 0 · 58.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js(실행 중 체인 0개일 때 알림)
+   05:36:51 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:54 기준(반영 전 → 반영 뒤). node --check tools/VibeManager/webview-kit.js: 출력 없음 → 출력 없음. node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS
+   05:45:37 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:37 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 13건 이
+   05:48:41 승인
+   05:50:30 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0548
+   05:50:34 반영 시작
+   05:50:35 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:37.017Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:52:23 반영 실패. 게이트에서 새로 어긋난 항목 1건: S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · 구문 검사 110개 파일 실패 2, 시험 276/278개 파일 통과(PASS 7389, FAIL 5), 정의 정합
+   05:55:00 반영 실패 진단: 안을 고쳐 20261210055458_SELF 로 다시 올림(자동 반영). 원인 반영 안이 webview-kit.js 에 넣은 kitZoom 이 웹뷰 페이지 변수 vscode 를 직접 불렀음(webview-kit.js:95 에 3곳, workbench.js:3573 의 getState/setState 코드를 그대로 옮김). vscode 는
+20261209070758_INC applied | tools/VibeManager/run-rule.js,tools/VibeManager/test/t_longsess.js,tools/VibeManager/test/t_orch_busy.js,tools/VibeManager/test/t_tokwatch.js,tools/VibeManager/test/t_wb_priority.js,tools/VibeManager/
+   04:49:00 승인
+   04:49:00 자동 반영 안 대상에 시험 5개 더함: tools/VibeManager/test/t_longsess.js, tools/VibeManager/test/t_orch_busy.js, tools/VibeManager/test/t_tokwatch.js, tools/VibeManager/test/t_wb_priority.js, tools/VibeManager/test
+   04:51:32 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449
+   04:51:37 반영 시작
+   04:56:39 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(8.7초), 문장 규칙 위반 0 · 151.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js
+   04:56:39 반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) 반영 뒤 S17 스캔 결과에서 S17|T2|169db30876 이 빠짐. 지금 값은 fail, 경고 4번 연속(result.json 07:02:58). 이 변경만으로 기대하는 값은 반영 뒤 새 반영 세션의 do (반영 뒤 새 반영 세션 기록이 생겨야 잴 수 있음(설치 폴더 복사 뒤 VMO 가 띄우는 다음 
+   04:56:39 반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 게이트 판정 1건. 2026-12-10 04:51:45 반영 전: node --check 통과, v2 false, doc_style 'run-rule.js | 문장 15 | 위반 0'. 04:52:38 반영 뒤: node --check run-rule.js CHECK_OK, t_lo
+   05:09:55 AI 편집 결과 보관(다시 반영 때 대상 파일 6개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:55 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 5개, 되돌리지 못함 tools/VibeManage
+   05:13:33 승인
+   05:15:59 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:16:04 반영 시작
+   05:16:05 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:55.558Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 6개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:17:44 먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 35 · FAIL 4 · FAIL T5: 간격 18,998초(캐시 만료) = 끊김 0, 만료 1 {"b":1} / FAIL T5: 압축 직후(간격 72초) = 끊김 0, 압축 1 {"b":1} / FAIL T5: cache_read 유지 + cc 6만 = 끊김 0
+   05:29:05 AI 편집 결과 보관(다시 반영 때 대상 파일 6개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:05 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 6개) · 15건 이하 묶음으로 
+   05:32:50 승인
+   05:35:15 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532
+   05:35:19 반영 시작
+   05:35:20 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:05.423Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 6개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:37:05 먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL. 묶음 게이트를 기다림
+   05:45:27 AI 편집 결과 보관(다시 반영 때 대상 파일 6개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:27 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 
+20261209101259_INC applied | tools/VibeManager/orch-agent.js,tools/VibeManager/test/t_agent_after_result.js,tools/VibeManager/test/t_agent_all_incidents.js,tools/VibeManager/test/t_agent_lean.js,tools/VibeManager/test/t_ai_gate.j
+   04:29:42 승인
+   04:29:42 자동 반영 안 대상에 시험 67개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_agent_all_incidents.js, tools/VibeManager/test/t_agent_lean.js, tools/VibeManager/test/t_ai_gate.js, too
+   04:31:22 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0429
+   04:31:27 반영 시작
+   04:39:37 게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7379, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)
+   04:39:37 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:3x. 원인: 세션 로그 .vibe/logs/2026-12-09T03-08-29_20261208230534SELF_claude_orch.log 90~94줄 백그라운드 Bash(task b9p1pi2tr) 뒤 첫 결과 줄 '실행 중입니다', 95~99줄 task_notificat
+20261209231241_INC applied | tools/VibeManager/orch-selfcheck.js,tools/VibeManager/test/t_agent_after_result.js,tools/VibeManager/test/t_apply_stale_code.js,tools/VibeManager/test/t_batch_dep_stall.js,tools/VibeManager/test/t_bat
+   04:42:33 승인
+   04:42:33 자동 반영 안 대상에 시험 70개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_start_f
+   04:44:15 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7379, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0442
+   04:44:19 반영 시작
+   04:48:14 게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)
+   04:48:14 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:45 측정. node --check orch-selfcheck.js → CHECK_OK. node test/t_orch_selfcheck_stale.js → 'PASS ⑦ 반영 중 안 id 기본값 = 6시간 안에 시작한 NEW 만(OLD, 시작 시각 없음, 끝난 안 빠짐) ["
+20261209235049_SELF pending | tools/VibeManager/orch-orbit.js,tools/VibeManager/test/t_dblscroll_orbit.js,tools/VibeManager/test/t_jv_bh_v.js,tools/VibeManager/test/t_jv_bj_cols.js,tools/VibeManager/test/t_jv_blackhole.js,tools/Vi
+   04:49:20 승인
+   04:52:10 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449
+   04:52:15 반영 시작
+   04:57:38 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(34.4초), 문장 규칙 위반 0 · 168.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)
+   04:57:38 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 04:52:48 반영 전: node --check tools/VibeManager/orch-orbit.js → check-ok · node test/t_jv_blackhole.js → ALL PASS(23항목) · doc_style orch-orbit.js → '문장 71 | 위반 0'. 04:53:
+   05:09:58 AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:58 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 15건 
+   05:13:53 승인
+   05:16:28 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:16:31 반영 시작
+   05:16:32 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:58.524Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:22:20 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(25.7초), 문장 규칙 위반 0 · 310.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)
+   05:22:20 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 04:52:48 반영 전: node --check tools/VibeManager/orch-orbit.js → check-ok · node test/t_jv_blackhole.js → ALL PASS(23항목) · doc_style orch-orbit.js → '문장 71 | 위반 0'. 04:53:
+   05:29:31 AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:31 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 15건 
+   05:33:09 승인
+   05:35:43 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0533
+   05:35:47 반영 시작
+   05:35:48 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:31.107Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:41:15 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(78.4초), 문장 규칙 위반 0 · 293.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)
+   05:41:15 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 04:52:48 반영 전: node --check tools/VibeManager/orch-orbit.js → check-ok · node test/t_jv_blackhole.js → ALL PASS(23항목) · doc_style orch-orbit.js → '문장 71 | 위반 0'. 04:53:
+   05:45:48 AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:49 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 13건 
+20261210001449_SELF pending | tools/VibeManager/next-prompt.js,tools/VibeManager/test/t_decide_popup_np.js,tools/VibeManager/test/t_sugg_reply.js
+   04:49:16 승인
+   04:52:03 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449
+   04:52:07 반영 시작
+   04:55:09 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(3.2초), 문장 규칙 위반 0 · 56초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)
+   04:55:15 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. 반영 전 → 반영 뒤: node --check next-prompt.js 통과 → 통과(시험 2개도 SYNTAX_OK). doc_style next-prompt.js '문장 6 | 위반 0' → '문장 7 | 위반 0'. node test/t_decide_popup_np.j
+   05:09:53 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:53 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:13:49 승인
+   05:16:22 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:16:26 반영 시작
+   05:16:27 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:53.125Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:17:33 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(0.3초), 문장 규칙 위반 0 · 26.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)
+   05:17:33 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. 반영 전 → 반영 뒤: node --check next-prompt.js 통과 → 통과(시험 2개도 SYNTAX_OK). doc_style next-prompt.js '문장 6 | 위반 0' → '문장 7 | 위반 0'. node test/t_decide_popup_np.j
+   05:29:17 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:17 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:33:05 승인
+   05:35:38 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0533
+   05:35:41 반영 시작
+   05:35:42 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:17.007Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:36:25 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(0.4초), 문장 규칙 위반 0 · 7.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)
+   05:36:26 반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. 반영 전 → 반영 뒤: node --check next-prompt.js 통과 → 통과(시험 2개도 SYNTAX_OK). doc_style next-prompt.js '문장 6 | 위반 0' → '문장 7 | 위반 0'. node test/t_decide_popup_np.j
+   05:45:35 AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:36 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 13건 이
+20261210001840_INC pending | tools/VibeManager/orch-tokwatch.js,tools/VibeManager/test/t_tokwatch.js
+   04:53:30 승인
+   04:53:43 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0453
+   04:53:49 반영 시작
+   05:01:58 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(2.2초), 문장 규칙 위반 0 · 171.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)
+   05:01:58 반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-10 04:56 node --check orch-tokwatch.js SYNTAX_OK · t_tokwatch.js ALL PASS(39) · 실제 세션 T5 끊김 11번(2.1M) → 0번, 경고 연속 횟수 5 → 0(사본 확인) · doc_style orch-tok
+   05:10:08 AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:10:08 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 15건 이
+   05:17:14 승인
+   05:17:20 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0517
+   05:17:25 반영 시작
+   05:17:26 AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_tokwatch.js)
+   05:23:21 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(0.5초), 문장 규칙 위반 0 · 60.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)
+   05:23:21 반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-10 05:21:34 node --check orch-tokwatch.js, t_tokwatch.js SYNTAX_OK. t_tokwatch.js 반영 전 FAIL 4건(05:17:50) → 반영 뒤 PASS 39, ALL PASS. 실제 세션 기록 T5 끊김 11번(
+   05:29:34 AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:34 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개, 되돌리지 못함 tools/VibeManage
+   05:36:32 승인
+   05:36:37 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0536
+   05:36:41 반영 시작
+   05:36:42 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:34.431Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:39:28 먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL. 묶음 게이트를 기다림
+   05:45:28 AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:28 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 
+20261210022407_INC applied | tools/VibeManager/flow-panel.js,tools/VibeManager/test/t_flow_panel_novscode.js,tools/VibeManager/test/t_orch_coreauto.js,tools/VibeManager/test/t_orch_hotreload.js,tools/VibeManager/test/t_orch_userc
+   04:48:47 승인
+   04:48:47 자동 반영 안 대상에 시험 8개 더함: tools/VibeManager/test/t_flow_panel_novscode.js, tools/VibeManager/test/t_orch_coreauto.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_usercheck.js
+   04:51:10 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0448
+   04:51:15 반영 시작
+   04:52:29 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: flow-panel.js:8 은 주석만 남았고 맨 위 require('vscode') 없음. flow-panel.js:338 open() 첫 줄에서 vscode 를 불러옴. test/t_flow_panel_novscode.js 있음. 같은 안 20261210002528_INC(status applie
+   04:52:47 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 8개 통과(14.3초), 문장 규칙 위반 0 · 18.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   04:52:47 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:51:33 실행. 반영 전(이번 측정 시점, 이미 반영된 상태) node -e require('./flow-panel') = loaded → 반영 뒤(파일 변경 없음) = loaded. node --check flow-panel.js 오류 없음. node test/t_flow_
+   05:09:48 AI 편집 결과 보관(다시 반영 때 대상 파일 9개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:09:49 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 9개) · 설치 폴더 다시 복사 0개 · 15건 이
+   05:13:21 승인
+   05:15:38 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513
+   05:15:42 반영 시작
+   05:15:43 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:48.370Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 9개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:16:41 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: flow-panel.js:8 은 주석만 남았고 맨 위 require('vscode') 없음. flow-panel.js:338 open() 첫 줄에서 vscode 를 불러옴. test/t_flow_panel_novscode.js 있음. 같은 안 20261210002528_INC(status applie
+   05:21:16 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 8개 통과(206.1초), 문장 규칙 위반 0 · 274.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:21:16 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:51:33 실행. 반영 전(이번 측정 시점, 이미 반영된 상태) node -e require('./flow-panel') = loaded → 반영 뒤(파일 변경 없음) = loaded. node --check flow-panel.js 오류 없음. node test/t_flow_
+   05:29:29 AI 편집 결과 보관(다시 반영 때 대상 파일 9개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:29:29 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 9개) · 설치 폴더 다시 복사 0개 · 15건 이
+   05:32:35 승인
+   05:34:55 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532
+   05:34:59 반영 시작
+   05:35:00 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:29.004Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 9개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:35:56 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: flow-panel.js:8 은 주석만 남았고 맨 위 require('vscode') 없음. flow-panel.js:338 open() 첫 줄에서 vscode 를 불러옴. test/t_flow_panel_novscode.js 있음. 같은 안 20261210002528_INC(status applie
+   05:37:08 게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 8개 통과(14.3초), 문장 규칙 위반 0 · 71.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:37:08 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:51:33 실행. 반영 전(이번 측정 시점, 이미 반영된 상태) node -e require('./flow-panel') = loaded → 반영 뒤(파일 변경 없음) = loaded. node --check flow-panel.js 오류 없음. node test/t_flow_
+   05:45:38 AI 편집 결과 보관(다시 반영 때 대상 파일 9개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)
+   05:45:38 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 9개) · 설치 폴더 다시 복사 0개 · 13건 이
+   05:55:23 승인
+   05:57:11 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0555
+   05:57:16 반영 시작
+   05:57:18 AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:38.107Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 9개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎
+   05:57:23 대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: flow-panel.js:8 은 주석만 남았고 맨 위 require('vscode') 없음. flow-panel.js:338 open() 첫 줄에서 vscode 를 불러옴. test/t_flow_panel_novscode.js 있음. 같은 안 20261210002528_INC(status applie
+   05:59:03 게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가
+   05:59:03 반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:51:33 실행. 반영 전(이번 측정 시점, 이미 반영된 상태) node -e require('./flow-panel') = loaded → 반영 뒤(파일 변경 없음) = loaded. node --check flow-panel.js 오류 없음. node test/t_flow_

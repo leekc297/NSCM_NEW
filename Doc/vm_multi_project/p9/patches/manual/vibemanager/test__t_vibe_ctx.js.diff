@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/test/t_vibe_ctx.js b/tools/VibeManager/test/t_vibe_ctx.js
+--- a/tools/VibeManager/test/t_vibe_ctx.js
++++ b/tools/VibeManager/test/t_vibe_ctx.js
+@@ -56,7 +56,7 @@
+     const hit = ws.find(f => fs.existsSync(path.join(f.uri.fsPath, c.get('toolsDir') || 'tools/AsisFacts')));
+     if (hit) return hit.uri.fsPath;
+     for (const f of ws) { let d = f.uri.fsPath; for (let i = 0; i < 3; i++) { if (fs.existsSync(path.join(d, 'tools', 'AsisFacts'))) return d; d = path.dirname(d); } }
+-    const def = process.platform === 'win32' ? 'C:\\Projects\\NSCM' : path.join(process.env.HOME || '', 'Projects', 'NSCM');
++    const def = process.platform === 'win32' ? require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot() : path.join(process.env.HOME || '', 'Projects', 'NSCM');
+     return fs.existsSync(def) ? def : (ws[0] ? ws[0].uri.fsPath : '');
+   };
+   const root = normDrive(findRoot());

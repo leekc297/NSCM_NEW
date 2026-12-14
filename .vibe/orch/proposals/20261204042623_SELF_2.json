@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:26:23+09:00",
   "ms": 1796325983886,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|pregateslow",
   "title": "사용자 지적 감지기 추가 U52 preGateSlow: BATCH JOB Script 항목 133, 160, 185, 191번이 반영 전 점검에서 28분 넘게 머묾",
   "evidence": "사용자 지적(2026-12-03T13:49:45+09:00) \"BATCH JOB 진행 중인 항목 중 아래 항목의 시간이 왜 이렇게 많이 소요되는지 확인 해주세요. <pasted_content id=\"2fb2\"> BATCH JOB 보완 VMO 125/342 완료 ● AI Agent 34번 AsisLive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔 · AI 가 고치는 중 · 7분 29초째 ● AI Agent 102번 게이트 5 원장 재생성 경로 확정(ledger.py 단독 재생성 행 수가 지금 원장의 49~59%) · AI 가 고치는 중 · 7분 46초째 ● Script 133\"",
@@ -40,7 +40,120 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T22:04:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:06:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8618, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2204"
+    },
+    {
+      "at": "2026-12-13T22:06:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:13:17+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js, t_packs.js 85초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T22:13:21+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 1개: tools/VibeManager/WORKLOG.md"
+    },
+    {
+      "at": "2026-12-13T22:13:22+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 23개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T22:13:22+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/WORKLOG.md · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 23개 되돌림(orch-usercheck.js AI 편집 1건만 되돌림(반영 전과 같음) / user_checks.json AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-13T22:42:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:47:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/rules/improve_discover_ignore.csv), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2242"
+    },
+    {
+      "at": "2026-12-13T22:47:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:47:08+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/orch-usercheck.js)"
+    },
+    {
+      "at": "2026-12-13 22:51:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T22:53:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 21개 통과(12.8초), 문장 규칙 위반 0 · 80.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-13 22:53:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213225320_SELF"
+    },
+    {
+      "at": "2026-12-13T22:53:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 22:51 실행. t_orch_usercheck.js: 반영 전 ALL PASS(PASS 825줄, U52 시험 0건, 원장 U52 pending-detector) → 반영 뒤 ALL PASS(PASS 837줄, FAIL 0줄, U52 시험 12건, 원장 U52 active). node --check orch-usercheck.js 오류 출력 없음. doc_style.py orch-usercheck.js --quiet: 위반 0(반영 전 0). 실제 기록으로 preGateSlow 1회 실행: 0건, 7ms. 전체 · 변경 27개 파일 · 대상 목록 밖 변경 11개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+      "log": ".vibe\\logs\\2026-12-13T22-47-10_20261204042623SELF2_claude_orch.log",
+      "sec": 280,
+      "costUsd": 1.6297362000000004,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/new_assets_class.csv",
+        "Doc/vm_multi_project/p9/p9_refs_count.py",
+        "Doc/vm_multi_project/p9/p9_refs_scan.py",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/ddl_check.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/g2_scope.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/g6_spec.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/g7_build.js.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T23:00:20+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.3초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U52",
@@ -67,5 +180,68 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/WORKLOG.md)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797169360302,
+  "autoFp": "f6b8229624",
+  "applyStartMs": 1797169627158,
+  "aiEndMs": 1797169909876,
+  "verifyJudge": {
+    "at": "2026-12-13T22:51:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1797168202105,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 21개 통과(12.8초), 문장 규칙 위반 0 · 80.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2242",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797169999430,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 마지막 줄 ALL PASS, PASS 837줄, FAIL 0줄. U52 통과 표본, 실패 표본, 원장 확인 12건 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-13 22:51 실행. t_orch_usercheck.js: 반영 전 ALL PASS(PASS 825줄, U52 시험 0건, 원장 U52 pending-detector) → 반영 뒤 ALL PASS(PASS 837줄, FAIL 0줄, U52 시험 12건, 원장 U52 active). node --check orch-usercheck.js 오류 출력 없음. doc_style.py orch-usercheck.js --quiet: 위반 0(반영 전 0). 실제 기록으로 preGateSlow 1회 실행: 0건, 7ms. 전체 시험 run_all.js 는 지시에 따라 미실행",
+    "note": "batch.json 항목에 stage, stageStartedAt 칸이 없고 gate_blocked.jsonl 에 검사별 소요 칸이 없음. 단계는 orch-batch.js:423 stepOf 와 같은 조건으로 개선안 기록에서 읽고, 검사별 소요는 selfcheck/result.json 에서 읽음. 기준값은 원장 params(stepMin 10, groupMin 8, groupSec 60)로 바꿀 수 있음. targets 의 나머지 시험 파일 20개는 고칠 내용이 없어 손대지 않음",
+    "followups": [
+      {
+        "title": "t_orch_usercheck.js 에서 사라진 U59 batchPrematureDone 시험 표본 되살리기",
+        "evidence": "지금 tools/VibeManager/test/t_orch_usercheck.js 에 U59 문구 0줄. 사본 t_orch_usercheck.js.bak_prerestore_20261213_215927 에는 17줄(1101~1120행). 감지기(orch-usercheck.js batchPrematureDone)와 원장 U59 active 는 남아 있음. 사라진 경위는 미확인",
+        "targets": [
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "U59 시험 블록 없음 → 사본 1101~1118행 블록과 원장 확인 목록의 U59 항목을 다시 넣음. 파일 전체를 사본으로 되돌리지 않음",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, 출력에 U59 PASS 줄 있음. 지금 값: ALL PASS, 시험 파일의 U59 문구 0줄",
+        "rollback": "t_orch_usercheck.js 를 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204042623_SELF_2",
+  "earlyClosed": "2026-12-13T22:53:19+09:00"
 }

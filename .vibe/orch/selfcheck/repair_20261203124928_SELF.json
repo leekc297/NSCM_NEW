@@ -1,0 +1,62 @@
+{
+ "proposal": {
+  "id": "20261203124928_SELF",
+  "title": "개선안 verify 문구의 verify_query 자체 시험 명령 형식 정정",
+  "evidence": "verify_query.py 사용법 마지막 줄 'python -u verify_query.py selftest'. '--selftest' 로 실행하면 사용법 출력 후 rc 2(12:41 실측)",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js 또는 개선안 생성 문구(어느 쪽이 '--selftest' 를 적는지 미확인)"
+  ],
+  "before_after": "전: verify 문구에 'verify_query.py --selftest'(rc 2, 시험 안 돎). 후: 'verify_query.py selftest'",
+  "verify": "python tools/Analysis/verify_query/verify_query.py selftest → 지금 ALL PASS. 문구를 만드는 위치는 반영 전 미측정",
+  "sig": "개선안 verify 문구의 verify_query 자체 시험 명령 형식 정정",
+  "check": "FU",
+  "selfKey": "FU|20261202071254_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python tools/Analysis/verify_query/verify_query.py selftest: 반영 전 20:26:43 ALL PASS(PASS 포함 57줄) → 반영 뒤 20:27:46 ALL PASS(57줄)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "문구를 만드는 위치를 확인함. 출처 개선안 20261202110609_SELF(source self, verify 'verify_query.py --selftest'). 지시문 위치 4곳 orch-improve.js:57 VERIFY_RULE(자가진단, 반영 실패 진단이 같이 씀), orch-selfcheck.js:953 엔진 게이트 설명, orch-consult.js:114, orch-checkerscan.js:111. 반영 전 4곳 모두 '--selftest' 한 형식만 안내함 → 반영 뒤 사용법 형식 기준과 verify_query.py selftest 예시로 바뀜. grep 'verify_query.py --selftest' tools/VibeManager/orch-*.js 결과 0건. t_orch_improve.js 새 시험 'VERIFY_RULE: 자체 시험은 사용법 형식(verify_query.py selftest)' PASS, 파일 전체 ALL PASS"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-consult.js",
+   "tools/VibeManager/orch-checkerscan.js",
+   "tools/VibeManager/test/t_orch_improve.js"
+  ],
+  "verify_result": "2026-12-10 20:26:43 반영 전 verify_query.py selftest ALL PASS → 20:27:46 반영 뒤 ALL PASS. 20:27:38 node --check 5개 파일 통과(SYNTAX_OK). node tools/VibeManager/test/t_orch_improve.js 결과 ALL PASS, 새 시험 PASS. grep 'verify_query.py --selftest' tools/VibeManager/orch-*.js 0건",
+  "note": "targets 의 '개선안 생성 문구'는 VERIFY_RULE(orch-improve.js)과 생성기 지시문 3곳으로 확인해 함께 고침. orch-sessionwork.js:118,122 의 '--selftest'는 새 탐지기가 지켜야 할 형식이라 고치지 않음. run_all.js 전체 시험, 정의 정합 검사, 설치 폴더 복사, CHANGELOG 기록은 VMO 게이트가 하므로 실행하지 않음."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7762, FAIL 6), 정의 정합 통과, 시험 다시 실행 3개 파일 1.3초(다시 실패 3)",
+  "newBad": [
+   "S2 t_checkerscan.js 실패: exit 1 · PASS 23 · FAIL 1 · FAIL VERIFY_RULE 검사기 진단 지시문에 포함(반영 전 N → 반영 뒤 기대 M), engine_selfcheck 줄 유지  / SOME FAIL"
+  ]
+ },
+ "history": [
+  "18:26:24 사용자: BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목",
+  "20:23:38 VMO 자동(게이트 통과 조건): 승인",
+  "20:25:43 VMO: 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7762, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self2023",
+  "20:25:48 VMO: 반영 시작",
+  "20:29:53 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_checkerscan.js, t_spec_ctx.js, t_tokwatch.js 1.3초 · 다시 실패 1건",
+  "20:29:57 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_checkerscan.js 실패: exit 1 · PASS 23 · FAIL 1 · FAIL VERIFY_RULE 검사기 진단 지시문에 포함(반영 전 N → 반영 뒤 기대 M), engine_selfcheck 줄 유지  / SOME FAIL · 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7762, FAIL 6), 정의 정합 통과, 시험 다시 실행 3개 파일 1.3초(다시 실패 3) · 대상 파일 0개 복원",
+  "20:29:57 VMO: 대상 밖 파일 AI 편집 되돌림: tools/VibeManager/orch-checkerscan.js, tools/VibeManager/orch-consult.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_improve.js"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203124928_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

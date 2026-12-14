@@ -1,0 +1,133 @@
+{
+  "id": "20261212093423_SELF",
+  "at": "2026-12-12T09:34:23+09:00",
+  "ms": 1797035663545,
+  "source": "self",
+  "status": "applied",
+  "sig": "applicability.py 에 selftest 추가 규칙 적용 여부 decide 고정 표본",
+  "title": "applicability.py 에 --selftest 추가(규칙 적용 여부 decide 고정 표본)",
+  "evidence": "입력 key S1|tools/Harness/verify/applicability.py(160줄). main 131~156 은 위치 인자 없으면 사용법 출력 rc 2(133~134). 순수 함수 decide(rule_id, F, table) 97~113: 표 미등록 → UNKNOWN, 기능 중 하나라도 True → Y, None 섞이면 UNKNOWN, 전부 False → N '대상 없음(근거: …)'. 탐지기 없는 기능은 F.get 기본값 None(105줄)이라 UNKNOWN. screen_facts 41~90 은 저장소 사실 파일을 읽어 표본에서 뺌.",
+  "targets": [
+    "tools/Harness/verify/applicability.py"
+  ],
+  "before_after": "반영 전 = --selftest 는 '--' 로 시작해 args 에서 빠지고 사용법 출력 rc 2(132~134). 반영 뒤 = main() 첫 줄 `if '--selftest' in sys.argv: return selftest()`. selftest() 표본: F = {ALWAYS:(True,'a'), GRID:(False,'g'), SAVE:(None,'s')}, table = {R1:{feature:'GRID|ALWAYS'}, R2:{feature:'GRID'}, R3:{feature:'GRID|SAVE'}, R4:{feature:'NOPE'}}. 기대 decide R1 → Y(why 'ALWAYS: a'), R2 → N(why '대상 없음(근거: GRID: g)'), R3 → UNKNOWN(why '사실 파일 없음 — …'), R4 → UNKNOWN(기능 NOPE 탐지기 없음), R9 → UNKNOWN(why '규칙→기능표 미등록(R9)…'). 끝에 ALL PASS rc 0 또는 SOME FAIL rc 1. 파일 읽기, 쓰기, DB 없음. 판정, 출력, 종료 코드는 바꾸지 않음.",
+  "verify": "1) python tools/Harness/verify/applicability.py --selftest → 반영 전 미측정(코드상 사용법 출력 rc 2) → 반영 뒤 기대 ALL PASS rc 0. 2) python -m py_compile tools/Harness/verify/applicability.py → 오류 0. 3) 뒤집기 확인: R2 기대를 'Y' 로 바꿔 실행하면 SOME FAIL rc 1. 4) python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS, 실행 결과 clusters 에서 S1|tools/Harness/verify/applicability.py 빠짐(S1 합계 반영 전 56 → 반영 뒤 기대 1 감소). 5) python tools/Harness/verify/engine_selfcheck.py → SELFTEST_PY 신규 실패 0. 6) Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가: applicability.py --selftest(decide 고정 표본 5건)' 한 줄(시각은 반영 때 date 실행값)",
+  "rollback": "tools/Harness/verify/applicability.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T09:57:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T09:58:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:55:32), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261212_self0957"
+    },
+    {
+      "at": "2026-12-12T09:58:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T10:03:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T10:03:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 12-12 10:00 기준. applicability.py --selftest 반영 전 rc 2(사용법) → 반영 뒤 ALL PASS rc 0. py_compile 오류 0. 뒤집기 SOME FAIL 1 rc 1. selftest_scan --selftest ALL PASS, S1 54 → 53(applicability 빠짐). engine_selfcheck 반영 전후 신규 실패 0, PASS, PY selftest 110 → 111개 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-12T09-58-10_claude_orch.log",
+      "sec": 169,
+      "costUsd": 0.8989412000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/applicability.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/applicability.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797037025098,
+  "autoFp": "04c72a3e5c",
+  "applyStartMs": 1797037088892,
+  "aiEndMs": 1797037258761,
+  "verifyJudge": {
+    "at": "2026-12-12T10:01:03+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261212_self0957",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797037426499,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/applicability.py --selftest 반영 전 실측: 사용법(__doc__) 출력, Exit code 2"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 같은 명령: PASS 5줄(R1 Y 'ALWAYS: a', R2 N '대상 없음(근거: GRID: g)', R3 UNKNOWN, R4 UNKNOWN '기능 NOPE 탐지기 없음', R9 UNKNOWN '규칙→기능표 미등록(R9)') 뒤 'ALL PASS', rc 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -m py_compile tools/Harness/verify/applicability.py 출력 없음, 오류 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "R2 기대를 'Y' 로 바꾼 사본 %TEMP%/ap_flip.py --selftest: 'FAIL R2 전부 False → N', 'SOME FAIL 1', Exit code 1. 원본은 그대로"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "selftest_scan.py --selftest ALL PASS(8건). --out 실행 totals S1 반영 전 54(applicability 묶음 있음) → 반영 뒤 53(applicability 묶음 없음), 1 감소. 반영 전 56 이 54 인 이유 = 같은 BATCH 의 앞선 반영 2건(_ENGINE_MASTER.md 2055~2056줄)"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "engine_selfcheck.py 반영 전후 둘 다 'SELFTEST_PY 0(신규 0)' 등 전 항목 신규 0, '[selfcheck] PASS'. PY selftest 110 → 111개 실행"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "Doc/verify/_ENGINE_MASTER.md 2057줄 '- 12-12 10:00 추가: applicability.py --selftest(decide 고정 표본 5건)...' 추가(date 실행값 12-12 10:00)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/applicability.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "12-12 10:00 기준. applicability.py --selftest 반영 전 rc 2(사용법) → 반영 뒤 ALL PASS rc 0. py_compile 오류 0. 뒤집기 SOME FAIL 1 rc 1. selftest_scan --selftest ALL PASS, S1 54 → 53(applicability 빠짐). engine_selfcheck 반영 전후 신규 실패 0, PASS, PY selftest 110 → 111개",
+    "note": "selftest() 를 main 앞에 추가하고 main 첫 줄에 --selftest 분기를 넣음. decide, screen_facts, apply, 기존 출력과 종료 코드는 그대로임. 개선안의 반영 전 S1 56 은 같은 BATCH 의 앞선 반영 2건으로 이미 54 였음. 감소량 1은 기대와 같음. 뒤집기 확인 사본 %TEMP%/ap_flip.py 남음(저장소 밖). followups 없음."
+  },
+  "snap": "prop_20261212093423_SELF"
+}

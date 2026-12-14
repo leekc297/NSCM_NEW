@@ -1,0 +1,162 @@
+{
+  "id": "20261209235050_SELF",
+  "at": "2026-12-09T23:50:50+09:00",
+  "ms": 1796827850986,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch orbit.js|로봇이앉은자리py에서유영으로넘어갈때wn만큼튐태어난뒤첫점프도born위치cy",
+  "title": "사용자 지시 R446 같은 문제: tools/VibeManager/orch-orbit.js:1118 로봇이 앉은 자리 p.y 에서 유영으로 넘어갈 때 + w/2 만큼 튐. 태어난 뒤 첫 점프도 born 위치(c.y + 8*zf, 1125줄)가 아닌 coreAt(",
+  "evidence": "규칙 R446 \"웹뷰 애니메이션 궤적은 시작, 전환 지점에서 꺾이지 않고 곡선으로 이어짐\" (원래 지시 2026-12-04 09:25 \"유형을 시작할 때 각지게 꺽어지는 부분은 없도록 해주세요. 나머지는 만족 스럽습니다.\") · tools/VibeManager/orch-orbit.js:1118 place(Math.max(w / 2, Math.min(sr.width - w / 2, h.x + Math.cos(a) * r)), Math.max(w, Math.min(sr.height, h.y + Math.sin(a) * r + bob + w / 2)), k, k, ...",
+  "targets": [
+    "tools/VibeManager/orch-orbit.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "before_after": "drift 의 + w / 2 를 (w / 2) * e 로 바꿔 0 에서 시작함. 1108줄 출발점은 cur 이 없으면 coreAt() 에 y + 8 * zf() 를 더해 born 마지막 위치와 맞춤",
+  "verify": "node --check tools/VibeManager/orch-orbit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-orbit.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T04:05:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:05:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0405"
+    },
+    {
+      "at": "2026-12-10T04:05:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:11:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(9.8초), 문장 규칙 위반 0 · 149.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T04:11:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 2026-12-09T19:06:24Z → 반영 뒤 2026-12-09T19:08:31Z. node --check tools/VibeManager/orch-orbit.js: exit 0 → exit 0. node test/t_webview_syntax.js .: 'ALL PASS' → 'ALL PASS'. 대상 시험 t_dblscroll_orbit, t_jv_bh_v, t_jv_bj_cols, t_jv_blackhole, t_jv_fontsync, t_orbit_ask, t_orbit_board_cover, t_orbit_r · 변경 17개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/history.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-selfcheck.js",
+      "log": ".vibe\\logs\\2026-12-10T04-05-42_20261209235050SELF_claude_orch.log",
+      "sec": 213,
+      "costUsd": 0.8766522000000003,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/routine/UI_속도개선_작업매뉴얼.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/claim_proposal.js",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_orbit.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:39+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:48+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰 애니메이션 궤적은 시작, 전환 지점에서 꺾이지 않고 곡선으로 이어짐 규칙을 tools/VibeManager/orch-orbit.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R446|tools/VibeManager/orch-orbit.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843109842,
+  "autoFp": "f36297be09",
+  "applyStartMs": 1796843136465,
+  "aiEndMs": 1796843355078,
+  "verifyJudge": {
+    "at": "2026-12-10T04:09:19+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(9.8초), 문장 규칙 위반 0 · 149.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0405",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-orbit.js"
+  ],
+  "appliedMs": 1796843509180,
+  "synced": [
+    "orch-orbit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-orbit.js",
+      "tools/VibeManager/test/t_orch_orbit.js"
+    ],
+    "verify_result": "반영 전 2026-12-09T19:06:24Z → 반영 뒤 2026-12-09T19:08:31Z. node --check tools/VibeManager/orch-orbit.js: exit 0 → exit 0. node test/t_webview_syntax.js .: 'ALL PASS' → 'ALL PASS'. 대상 시험 t_dblscroll_orbit, t_jv_bh_v, t_jv_bj_cols, t_jv_blackhole, t_jv_fontsync, t_orbit_ask, t_orbit_board_cover, t_orbit_runidle, t_orch_improve, t_orch_orbit: exit 0 → exit 0(t_orch_orbit 'ALL PASS', 새 항목 'PASS 유영 시작 위치 = 앉은 자리(튀지 않음)', 'PASS 첫 점프 출발점 = 태어난 자리(coreAt + 8*zf)'). red 확인: 옛 식 'bob + w / 2' 사본에서 'FAIL 유영 시작 위치 = 앉은 자리(튀지 않음)', 'SOME FAIL'. python tools/Docs/doc_style.py orch-orbit.js --quiet: '문장 71 | 위반 0' → '문장 71 | 위반 0'. run_all.js 전체는 묶음 지시로 미실행(VMO 게이트가 묶음 끝에 1회 실행).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트 판정 항목. 참고로 node --check orch-orbit.js exit 0, t_webview_syntax ALL PASS 를 실행해 확인함. run_all.js 는 묶음 지시로 미실행"
+      }
+    ],
+    "note": "drift 의 + w / 2 → + (w / 2) * e(orch-orbit.js:1124). 첫 점프 출발점 coreAt() → { x: c0.x, y: c0.y + 8 * zf() }(orch-orbit.js:1114, born 의 place(c.x, c.y + 8 * zf()) 와 같음). t_orch_orbit.js 161줄 기존 검사 정규식을 새 출발점 식으로 맞추고 R446 시험 3건 추가. 설치 폴더와 CHANGELOG 는 건드리지 않음."
+  },
+  "snap": "prop_20261209235050_SELF",
+  "earlyClosed": "2026-12-10T04:11:49+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
+}

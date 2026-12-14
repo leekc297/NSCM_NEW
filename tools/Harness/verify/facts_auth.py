@@ -319,7 +319,45 @@ def btn_auth_div(cx, mid, acc):
     return out
 
 
+def selftest():
+    """개선안 20261211204545_SELF: guard 정규형 순수 함수(bal, split, norm_expr, norm_guard, collect_cases) 고정 표본 16개. DB 접속, 파일 쓰기 없음"""
+    cases = [
+        ("bal('(a)(b)')", bal('(a)(b)'), True),
+        ("bal(')(')", bal(')('), False),
+        ("split('a || (b || c)')", split('a || (b || c)', '||'), ['a', '(b || c)']),
+        ('norm_expr DIV==', norm_expr('strDIVISION_ID == "40"'), 'DIV=="40"'),
+        ('norm_expr DIV Substring', norm_expr('sDivision.Substring(0, 2) == "81"'), 'DIV[0:2]=="81"'),
+        ('norm_expr GROUP!=', norm_expr('UserInfoContext.Current["NowGroupID"].ToString() != "ADMIN"'), 'GROUP!="ADMIN"'),
+        ('norm_expr CTL', norm_expr('cboX.SelectedValue == "Y"'), 'CTL(cboX)=="Y"'),
+        ('norm_expr &&', norm_expr('(a && b)'), '(RAW(a)) && (RAW(b))'),
+        ('norm_expr !', norm_expr('!flag'), '!(RAW(flag))'),
+        ('norm_expr true', norm_expr('true'), 'TRUE'),
+        ('norm_guard if ▸ try', norm_guard('if (strDIVISION_ID == "40") ▸ try', {}), '(DIV=="40")'),
+        ('norm_guard switch case', norm_guard('switch (strDIVISION_ID) case "40":', {}), '((DIV=="40"))'),
+        ('norm_guard switch default', norm_guard('switch (strDIVISION_ID) case "40": default:', {'strDIVISION_ID': {'40', '81'}}), '((DIV!="81"))'),
+        ('norm_guard catch', norm_guard('catch (Exception)', {}), '(FALSE)'),
+        ('norm_guard 빈 값', norm_guard('', {}), ''),
+        ('collect_cases switch', collect_cases([{'class': 'C', 'method': 'M', 'guard': 'switch (sDivision) case "40": case "81":'}])[('C', 'M')]['sDivision'], {'40', '81'}),
+    ]
+    bad = 0
+    for name, got, exp in cases:
+        ok = got == exp
+        bad += not ok
+        print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else f' got={got!r} exp={exp!r}'))
+    print('ALL PASS' if not bad else f'SOME FAIL {bad}/{len(cases)}')
+    return 1 if bad else 0
+
+
+HELP_OPTS = ('--help', '-h')
+
+
 def main():
+    # 개선안 20261209072303_SELF: 옵션 없음. '-' 인자가 있으면 폴더를 만들거나 DB 에 접속하지 않고 사용법 출력.
+    #   --help, -h = 종료 코드 0, 그 밖 = 2(종전 '-' 인자를 말없이 버리고 접속, 결과 파일 씀)
+    bad = [a for a in sys.argv[1:] if a.startswith('-')]
+    if bad:
+        print(__doc__)
+        return 0 if all(a in HELP_OPTS for a in bad) else 2
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith('-')]
     from dbconn import connect
     os.makedirs(OUT, exist_ok=True)
@@ -337,4 +375,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
+    sys.exit(main())

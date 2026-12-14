@@ -1,0 +1,85 @@
+{
+  "id": "20261209_220929_R12_ALL_3",
+  "at": "2026-12-09T22:09:29+09:00",
+  "ms": 1796821769935,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 417초(기준 300초) 안 id 없음",
+  "screen": "",
+  "sig": "R12|S13|U49||1796753675749",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-09 03:14~2026-12-09 03:21 회차 3개: 2026-12-09 03:16 S1,S2,S4 117초 · 2026-12-09 03:19 S1,S2,S4 104초 · 2026-12-09 03:21 S1,S2,S4 109초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49||1796753675749",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T23:12:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T23:15:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U49 게이트 소요 감지기(tools/VibeManager/orch-usercheck.js:1438)가 안 id(propId) 칸으로 회차를 묶음. 2026-12-09 17:18 이전 게이트 기록에는 안 id가 없어 서로 다른 안의 게이트가 한 묶음으로 합쳐짐. 03:14:35~03:19:11 은 20261209031104_SELF 게이트로 276초이고 03:19:13 에 반영이 끝남. 03:19:44~03:21:33 은 다른 안의 게이트임(어느 안인지 미확인). 합친 소요가 417초로 계산됨 · 개선안 등록 20261209231523_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T23-12-49_claude_orch.log",
+      "sec": 150,
+      "turns": 9,
+      "costUsd": 0.6625204,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T03:29:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U49 게이트 소요 감지기(tools/VibeManager/orch-usercheck.js:1438)가 안 id(propId) 칸으로 회차를 묶음. 2026-12-09 17:18 이전 게이트 기록에는 안 id가 없어 서로 다른 안의 게이트가 한 묶음으로 합쳐짐. 03:14:35~03:19:11 은 20261209031104_SELF 게이트로 276초이고 03:19:13 에 반영이 끝남. 03:19:44~03:21:33 은 다른 안의 게이트임(어느 안인지 미확인). 합친 소요가 417초로 계산됨",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 03:10~03:30 selfcheck, autoapply 기록 조회와 전체 반영 게이트 기록 2117줄의 안 id 유무 집계",
+        "result": "안 id 있는 줄 74건, 첫 기록 2026-12-09T17:18:26, 그 뒤 안 id가 빠진 줄 0건. 20261209031104_SELF 반영 완료 03:19:13"
+      },
+      {
+        "grade": "A",
+        "what": ".vibe/orch/open_proposals.md 에서 같은 원인 개선안 조회",
+        "result": "592행 20261209231239_INC 가 같은 원인(안 id 없는 다른 안 게이트를 합쳐 300초 넘김 오판), 같은 대상(orch-usercheck.js)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드를 고치지 않았고 진단 조회만 함(2026-12-09 23:1x). 감지기 수정 검증은 20261209231239_INC 반영 때 test/t_orch_usercheck.js 로 함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U49 게이트 소요 감지기가 안 id 없는 다른 개선안 게이트를 합치는 오판 수정",
+      "evidence": "orch-usercheck.js:1438 은 안 id(빈 값 포함)로 묶음. events.jsonl 2026-12-09 03:16:32(117초), 03:19:11(104초), 03:21:33(109초) 세 줄 모두 안 id 없음. 20261209031104_SELF 반영 완료 03:19:13",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "변경 전: 안 id 없는 회차를 60초 간격이면 한 묶음으로 합침(417초 fail). 변경 후: 안 id 없는 회차는 사이에 selfcheck.autoapply 기록이 있으면 묶음을 나눔(276초, 109초로 통과)",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 03:16, 03:19, 03:21 세 줄과 03:19:13 autoapply 줄 표본 추가. 지금 값 = fail 1건(417초), 기대값 = fail 0건",
+      "rollback": "orch-usercheck.js 의 .bak 사본으로 되돌림",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건이고 감지기 오판 1건임. L3 올림 조건 해당 없음",
+      "dupOf": "20261209231239_INC"
+    }
+  },
+  "proposal": "20261209231523_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209231523_INC",
+    "at": "2026-12-09T23:15:25+09:00"
+  },
+  "progressAt": "2026-12-09T23:15:25+09:00"
+}

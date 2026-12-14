@@ -18,12 +18,52 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T15:10:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T15:10:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1510"
+    },
+    {
+      "at": "2026-12-13T15:10:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T15:11:15+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: Doc/vm_multi_project/p12/scale_compare.py:206-212 가 전자서명을 SIGN_ID 칸 또는 TB_ESIGN 으로 판정하고, 보존 정책 표는 이력·감사 등급 E 일 때만 셈(20261209060258_SELF, 이어서 20261209080103_SELF. tools/VibeManager/CHANGELOG.md:4312-4326). g4_db.js:125 서명 칸은 audit E 에서만 생성. g4_db.js:134 SYS_RETENTION_POLICY 는 audit E 또 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T15-10-36_20261209062829SELF_claude_orch.log",
+      "sec": 33,
+      "costUsd": 0.5552232,
+      "files": [
+        "Doc/vm_multi_project/p12/scale_compare.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209045958_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/Harness/generative/g4_db.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797142225112,
+  "autoFp": "9afe9d60d8",
+  "applyStartMs": 1797142235510,
+  "aiEndMs": 1797142269648,
+  "verifyJudge": {
+    "at": "2026-12-13T15:11:14+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "noWave": true
 }

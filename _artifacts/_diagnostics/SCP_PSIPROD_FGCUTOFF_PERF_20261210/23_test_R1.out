@@ -1,0 +1,138 @@
+=== 00_PRECHECK.sql 10:50:17 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+=== 1. 접속 DB
+
+DB_NAME
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NOW
+-------------------
+ZIOUI1
+2026-12-10 10:50:18
+
+
+=== 2. 지금 두 프로시저를 실행 중인 세션 (0행일 때 적용)
+
+선택된 레코드가 없습니다.
+
+=== 3. 임시 테이블 GT_PSIP_ONHAND (적용 전 0행이면 05_CREATE_GT.sql 이 만듦. 있으면 칸 13개)
+
+ COLUMN_ID COLUMN_NAME
+---------- --------------------------------------------------------------------------------------------------------------------------------
+DATA_TYPE
+--------------------------------------------------------------------------------------------------------------------------------
+	 1 DIVISION_ID
+VARCHAR2
+
+	 2 PLAN_START_YYYYMMDD
+VARCHAR2
+
+	 3 PLAN_TYPE
+VARCHAR2
+
+	 4 SEQ
+NUMBER
+
+	 5 OPERATION_GROUP
+VARCHAR2
+
+	 6 SITE_ID
+VARCHAR2
+
+	 7 ITEM_ID
+VARCHAR2
+
+	 8 YYYYMMDD
+VARCHAR2
+
+	 9 STOCK_TYPE
+VARCHAR2
+
+	10 PSI_BOH_QTY
+NUMBER
+
+	11 PSI_EOH_QTY
+NUMBER
+
+	12 ORIGIN_DIVISION_ID
+VARCHAR2
+
+	13 ELECTRODE_TYPE
+VARCHAR2
+
+
+13 행이 선택되었습니다.
+
+=== 4. 대상 프로시저 상태 (VALID, APPLIED_YN = N 이면 적용 대상)
+
+OBJECT_NAME															 STATUS  LAST_DDL	     A
+-------------------------------------------------------------------------------------------------------------------------------- ------- ------------------- -
+LINES_HASH
+-----------------------------------------------------------------------------------
+PR_SCP_ANL_PSI_PRODUCTION													 VALID	 2026-12-05 16:20:22 N
+835 / 1891180533102
+
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF												 VALID	 2026-12-05 16:11:08 N
+255 / 591061878937
+
+
+=== 5. 사내 적용 전 원문 줄 수 (참고): PR_SCP_ANL_PSI_PRODUCTION 835줄, PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 255줄
+=== 05_CREATE_GT.sql 10:50:21 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+[건너뜀] GT_PSIP_ONHAND 있음
+[권한] RL_SCM_SEL SELECT
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+
+   COL_CNT
+----------
+	13
+=== 10_PATCH.sql 10:50:22 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+=== PR_SCP_ANL_PSI_PRODUCTION
+[적용] PR_SCP_ANL_PSI_PRODUCTION
+PR_SCP_ANL_PSI_PRODUCTION 컴파일 오류 0건
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+=== PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF
+[적용] PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 컴파일 오류 0건
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+=== 90_VERIFY.sql 10:50:24 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+=== 1. 상태 (VALID, ERR_CNT 0, 표식 수 PSI_PRODUCTION ONHANDGT 9 + DS2 1, FG_CUTOFF FGCDEL 1 + DS2 1)
+
+OBJECT_NAME															 STATUS  LAST_DDL		ERR_CNT   MARK_CNT    DS2_CNT	   LINES
+-------------------------------------------------------------------------------------------------------------------------------- ------- ------------------- ---------- ---------- ---------- ----------
+PR_SCP_ANL_PSI_PRODUCTION													 VALID	 2026-12-10 10:50:23	      0 	 9	    1	     849
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF												 VALID	 2026-12-10 10:50:24	      0 	 1	    1	     257
+
+=== 2. 사내 적용본 줄 수 (참고, 클라우드 원문이 사내와 같았다면 위 LINES 와 같음): PR_SCP_ANL_PSI_PRODUCTION 849줄, PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 257줄
+=== 3. 부르는 객체 중 INVALID (0행이어야 함)
+
+선택된 레코드가 없습니다.
+
+=== 4. GT_PSIP_ONHAND 칸 수 (13)
+
+   COL_CNT
+----------
+	13
+
+=== 5. 보관한 원문 (2행)
+
+OBJ_NAME															 LAST_DDL	     SAVED_AT		      CHARS
+-------------------------------------------------------------------------------------------------------------------------------- ------------------- ------------------- ----------
+PR_SCP_ANL_PSI_PRODUCTION													 2026-12-05 16:20:22 2026-12-10 10:50:23      65953
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF												 2026-12-05 16:11:08 2026-12-10 10:50:24       9703
+  PR_SCP_ANL_PSI_PRODUCTION ('VALID', '2026-12-10 10:50:23') 오류 0 원문 = TOBE
+  PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF ('VALID', '2026-12-10 10:50:24') 오류 0 원문 = TOBE
+== 전체 OK

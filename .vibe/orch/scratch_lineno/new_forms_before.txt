@@ -1,0 +1,195 @@
+fileNM DMF0045 design | ,...) 3가지입니다. 어느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195
+fileNM DMF0045 design | W_가 두 조건에 모두 해당하므로 최종 상태는 확인 필요입니다, 근거: grid_code 2152/2157
+fileNM DMF0045 design | ay]를 조회합니다. 조회값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811
+fileNM DMF0045 analysis | ,...) 3가지입니다. 어느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195
+fileNM DMF0045 analysis | W_가 두 조건에 모두 해당하므로 최종 상태는 확인 필요입니다, 근거: grid_code 2152/2157
+fileNM DMF0045 analysis | ay]를 조회합니다. 조회값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811
+fileNM SCP0005 design | 귀 실행을 막으려고 Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: L
+fileNM SCP0005 analysis | 귀 실행을 막으려고 Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: L
+fileNM SSP0005 design | 는 셀 변경 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821
+fileNM SSP0005 design | SpdMain_Changed는 처리 중 자기 재호출을 막습니다, 근거: events 878/902
+fileNM SSP0005 analysis | 는 셀 변경 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821
+fileNM SSP0005 analysis | SpdMain_Changed는 처리 중 자기 재호출을 막습니다, 근거: events 878/902
+fileNM SSP0015 design | P_PLAN_P, SSP_PLAN_VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218
+fileNM SSP0015 analysis | P_PLAN_P, SSP_PLAN_VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218
+fileNM SSP0020 design | atee.Text에 넣는다, 근거: meta_reads 791~795, props 793/795, 사실. 793과 795 중 어느 쪽을 쓰는
+fileNM SSP0020 design | 박스 토글은 활성 시트 RowCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실
+fileNM SSP0020 analysis | atee.Text에 넣는다, 근거: meta_reads 791~795, props 793/795, 사실. 793과 795 중 어느 쪽을 쓰는
+fileNM SSP0020 analysis | 박스 토글은 활성 시트 RowCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실
+fileNM SSP0023 design | 날짜·버킷 표시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP00
+fileNM SSP0023 analysis | 날짜·버킷 표시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP00
+fileNM SSP0026 design | (SSP0026_GET_RESULT_DETAIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120
+fileNM SSP0026 design | 니다. W_는 두 조건에 모두 걸리며, 이는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914
+fileNM SSP0026 analysis | (SSP0026_GET_RESULT_DETAIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120
+fileNM SSP0026 analysis | 니다. W_는 두 조건에 모두 걸리며, 이는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914
+fileNM SSP0060 design | _ANL_SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건
+fileNM SSP0060 design | _ANL_SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253
+fileNM SSP0060 analysis | _ANL_SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건
+fileNM SSP0060 analysis | _ANL_SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253
+== fileNM 28
+regi SCP0007 design | SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMain_CellDoubleC
+regi SCP0007 design | 15 재등록), 그리고 spdMain_CellDoubleClick 안에서(1073 해제 / 1104 재등록) 이벤트를 잠시 해제한다. 프로그램이 값을 넣
+regi SCP0007 analysis | SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMain_CellDoubleC
+regi SCP0007 analysis | 15 재등록), 그리고 spdMain_CellDoubleClick 안에서(1073 해제 / 1104 재등록) 이벤트를 잠시 해제한다. 프로그램이 값을 넣
+== regi 4
+func DMF0045 design | 날짜·버킷 규칙: DAILY: D_·W_ 컬럼 Visible=true(2152), 이어서 M_·W_ 컬럼 Visible=ch
+func DMF0045 design | true(2152), 이어서 M_·W_ 컬럼 Visible=chkSum.Checked(2157). W_가 두 조건에 모두 해당하므로 최종 상
+func DMF0045 design | 날짜·버킷 규칙: WEEKLY: D_ 숨김(2164), W_ 표시(2168), M_ = chkSu
+func DMF0045 design | 날짜·버킷 규칙: WEEKLY: D_ 숨김(2164), W_ 표시(2168), M_ = chkSum.Checked(217
+func DMF0045 design | : D_ 숨김(2164), W_ 표시(2168), M_ = chkSum.Checked(2173), 근거: grid_code
+func DMF0045 design | 날짜·버킷 규칙: MONTHLY: D_·W_ 숨김(2180), M_ 표시(2184), 근거: grid_c
+func DMF0045 design | 날짜·버킷 규칙: MONTHLY: D_·W_ 숨김(2180), M_ 표시(2184), 근거: grid_code
+func DMF0045 analysis | 날짜·버킷 규칙: DAILY: D_·W_ 컬럼 Visible=true(2152), 이어서 M_·W_ 컬럼 Visible=ch
+func DMF0045 analysis | true(2152), 이어서 M_·W_ 컬럼 Visible=chkSum.Checked(2157). W_가 두 조건에 모두 해당하므로 최종 상
+func DMF0045 analysis | 날짜·버킷 규칙: WEEKLY: D_ 숨김(2164), W_ 표시(2168), M_ = chkSu
+func DMF0045 analysis | 날짜·버킷 규칙: WEEKLY: D_ 숨김(2164), W_ 표시(2168), M_ = chkSum.Checked(217
+func DMF0045 analysis | : D_ 숨김(2164), W_ 표시(2168), M_ = chkSum.Checked(2173), 근거: grid_code
+func DMF0045 analysis | 날짜·버킷 규칙: MONTHLY: D_·W_ 숨김(2180), M_ 표시(2184), 근거: grid_c
+func DMF0045 analysis | 날짜·버킷 규칙: MONTHLY: D_·W_ 숨김(2180), M_ 표시(2184), 근거: grid_code
+func SCP0020 design | ("Plant")이면 ChangeSheet(0)/InitSheet(0)/SetSheetHeaderColumn(438). 아니면 ChangeSheet(1)/Init
+func SCP0020 design | n(438). 아니면 ChangeSheet(1)/InitSheet(1)/SetSheetHeaderColumn(449). siMain.ActiveSheet.Visi
+func SCP0020 analysis | ("Plant")이면 ChangeSheet(0)/InitSheet(0)/SetSheetHeaderColumn(438). 아니면 ChangeSheet(1)/Init
+func SCP0020 analysis | n(438). 아니면 ChangeSheet(1)/InitSheet(1)/SetSheetHeaderColumn(449). siMain.ActiveSheet.Visi
+func SCP0028 design | T합니다, 분기 조건: MERGE와 DELETE가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은
+func SCP0028 design | E와 DELETE가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은 확인 필요입니다
+func SCP0028 design | 조회조건 구성 규칙: btnInput_Click(265), btnDelete_Click(293), S
+func SCP0028 design | 조회조건 구성 규칙: btnInput_Click(265), btnDelete_Click(293), SetChangedControl(160)도
+func SCP0028 design | Input_Click(265), btnDelete_Click(293), SetChangedControl(160)도 GetCheckedListValue를 호출
+func SCP0028 analysis | T합니다, 분기 조건: MERGE와 DELETE가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은
+func SCP0028 analysis | E와 DELETE가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은 확인 필요입니다
+func SCP0028 analysis | 조회조건 구성 규칙: btnInput_Click(265), btnDelete_Click(293), S
+func SCP0028 analysis | 조회조건 구성 규칙: btnInput_Click(265), btnDelete_Click(293), SetChangedControl(160)도
+func SCP0028 analysis | Input_Click(265), btnDelete_Click(293), SetChangedControl(160)도 GetCheckedListValue를 호출
+func SCP0096 design | 표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=ch
+func SCP0096 design | =true(350), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·3
+func SCP0096 design | Checked=false(DefineProperty), Designer Visible=false(346), 근거: props.csv, 확정. 런타임에
+func SCP0096 analysis | 표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=ch
+func SCP0096 analysis | =true(350), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·3
+func SCP0096 analysis | Checked=false(DefineProperty), Designer Visible=false(346), 근거: props.csv, 확정. 런타임에
+func SCP0111 design | 저장 SP는 SCP0111_SAVE_INTEGRATION_PSI_ADMIN(1379)과 SCP0111_SAVE_INTEGRATIO
+func SCP0111 design | P0111_SAVE_INTEGRATION_PSI_ADMIN(1379)과 SCP0111_SAVE_INTEGRATION_PSI(1637) 두 가지입니다, 근거: flow.csv, 분
+func SCP0111 design | aveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205)을 조회하고, dtTemp.Rows[0].CO
+func SCP0111 design | ookupCommon(1205)을 조회하고, dtTemp.Rows[0].CODE(1213), dtToMonth.Rows[k].CODE(
+func SCP0111 analysis | 저장 SP는 SCP0111_SAVE_INTEGRATION_PSI_ADMIN(1379)과 SCP0111_SAVE_INTEGRATIO
+func SCP0111 analysis | P0111_SAVE_INTEGRATION_PSI_ADMIN(1379)과 SCP0111_SAVE_INTEGRATION_PSI(1637) 두 가지입니다, 근거: flow.csv, 분
+func SCP0111 analysis | aveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205)을 조회하고, dtTemp.Rows[0].CO
+func SCP0111 analysis | ookupCommon(1205)을 조회하고, dtTemp.Rows[0].CODE(1213), dtToMonth.Rows[k].CODE(
+func SSP0015 design | umn, 컬럼 Tag 접두어 기준)<br>· DAILY: D_·W_ → Visible=true(2116). M_·W_ → Visible=chkSum(
+func SSP0015 design | LY: D_·W_ → Visible=true(2116). M_·W_ → Visible=chkSum(2121)<br>· WEEKLY: D_ → false(
+func SSP0015 design |  Visible=chkSum(2121)<br>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → c
+func SSP0015 design | 21)<br>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → chkSum(2137)<br>· 
+func SSP0015 design | D_ → false(2128). W_ → true(2132). M_ → chkSum(2137)<br>· MONTHLY: D_·W_ → fa
+func SSP0015 design | M_ → chkSum(2137)<br>· MONTHLY: D_·W_ → false(2144). M_ → true(2148)<br>· DA
+func SSP0015 design | br>· MONTHLY: D_·W_ → false(2144). M_ → true(2148)<br>· DAILY일 때 W_의 최종 값(2
+func SSP0015 design | 1114).<br>· DAY_CODE가 SAT이면 Blue, SUN이면 Red로 표시한다(1118).<br>· 3단 헤더(LARGE/SMALL_
+func SSP0015 design |  시트가 잠기지 않았고(IsLock=false) 행이 1개 이상이면 → Value=false(8618)<br>· 잠긴 시트이면 → 현재 값이 tru
+func SSP0015 design | alse(8618)<br>· 잠긴 시트이면 → 현재 값이 true일 때 false(8653), false일 때 true(8657), 근거
+func SSP0015 design | 면 → 현재 값이 true일 때 false(8653), false일 때 true(8657), 근거: grid_code.csv
+func SSP0015 analysis | umn, 컬럼 Tag 접두어 기준)<br>· DAILY: D_·W_ → Visible=true(2116). M_·W_ → Visible=chkSum(
+func SSP0015 analysis | LY: D_·W_ → Visible=true(2116). M_·W_ → Visible=chkSum(2121)<br>· WEEKLY: D_ → false(
+func SSP0015 analysis |  Visible=chkSum(2121)<br>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → c
+func SSP0015 analysis | 21)<br>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → chkSum(2137)<br>· 
+func SSP0015 analysis | D_ → false(2128). W_ → true(2132). M_ → chkSum(2137)<br>· MONTHLY: D_·W_ → fa
+func SSP0015 analysis | M_ → chkSum(2137)<br>· MONTHLY: D_·W_ → false(2144). M_ → true(2148)<br>· DA
+func SSP0015 analysis | br>· MONTHLY: D_·W_ → false(2144). M_ → true(2148)<br>· DAILY일 때 W_의 최종 값(2
+func SSP0015 analysis | 1114).<br>· DAY_CODE가 SAT이면 Blue, SUN이면 Red로 표시한다(1118).<br>· 3단 헤더(LARGE/SMALL_
+func SSP0015 analysis |  시트가 잠기지 않았고(IsLock=false) 행이 1개 이상이면 → Value=false(8618)<br>· 잠긴 시트이면 → 현재 값이 tru
+func SSP0015 analysis | alse(8618)<br>· 잠긴 시트이면 → 현재 값이 true일 때 false(8653), false일 때 true(8657), 근거
+func SSP0015 analysis | 면 → 현재 값이 true일 때 false(8653), false일 때 true(8657), 근거: grid_code.csv
+func SSP0023 design | ng 콤보를 동적으로 만듭니다(1718, 1차 분석서). 콤보 데이터는 GetCheckedListValue(1691)와 CODE/NAME을 씁니다.
+func SSP0023 analysis | ng 콤보를 동적으로 만듭니다(1718, 1차 분석서). 콤보 데이터는 GetCheckedListValue(1691)와 CODE/NAME을 씁니다.
+func SSP0026 design | 상세 저장 SP는 SSP0026_SAVE_SHIP_REQ_DETAIL_PACK(1783)과 SSP0026_SAVE_SHIP_REQ_D
+func SSP0026 design | SP0026_SAVE_SHIP_REQ_DETAIL_PACK(1783)과 SSP0026_SAVE_SHIP_REQ_DETAIL_CELL(1860)입니다. 분기 조건은 확인 필요입니다, 근거:
+func SSP0026 analysis | 상세 저장 SP는 SSP0026_SAVE_SHIP_REQ_DETAIL_PACK(1783)과 SSP0026_SAVE_SHIP_REQ_D
+func SSP0026 analysis | SP0026_SAVE_SHIP_REQ_DETAIL_PACK(1783)과 SSP0026_SAVE_SHIP_REQ_DETAIL_CELL(1860)입니다. 분기 조건은 확인 필요입니다, 근거:
+func SSP0201 design | e Request의 REMARKS는 메타에서 '기본' 표시이지만 코드가 Width=0(619)을 지정합니다.
+func SSP0201 design | 날짜·기간 규칙: 조회 기간(drpPeriod)의 기본값은 GetDayRange(2721) → SCP.SCM0001_GET_SCP_DA
+func SSP0201 analysis | e Request의 REMARKS는 메타에서 '기본' 표시이지만 코드가 Width=0(619)을 지정합니다.
+func SSP0201 analysis | 날짜·기간 규칙: 조회 기간(drpPeriod)의 기본값은 GetDayRange(2721) → SCP.SCM0001_GET_SCP_DA
+func SSP0202 design |  chkSaveYN, Approval만, 판정 근거: Tables[0].CNT(1141), Tables[1].CNT(1147, 116
+func SSP0202 design | GetErpIFCheck, 3버튼 공통, 판정 근거: Tables[0].result_code(998), 메시지 원문: 확인 필요
+func SSP0202 design | 저장은 SaveData(875) 한 곳에서 SSP0202_SAVE_SHIPM
+func SSP0202 design | 저장한 뒤에는 FindData_Main(611)으로 목록을 다시 조회합니다, 근거: flow
+func SSP0202 analysis |  chkSaveYN, Approval만, 판정 근거: Tables[0].CNT(1141), Tables[1].CNT(1147, 116
+func SSP0202 analysis | GetErpIFCheck, 3버튼 공통, 판정 근거: Tables[0].result_code(998), 메시지 원문: 확인 필요
+func SSP0202 analysis | 저장은 SaveData(875) 한 곳에서 SSP0202_SAVE_SHIPM
+func SSP0202 analysis | 저장한 뒤에는 FindData_Main(611)으로 목록을 다시 조회합니다, 근거: flow
+== func 82
+eseo SSP0022 design | M 표시 규칙: Bucket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSum.Check
+eseo SSP0022 design | ket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSum.Checked로 다시 설정. 최
+eseo SSP0022 analysis | M 표시 규칙: Bucket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSum.Check
+eseo SSP0022 analysis | ket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSum.Checked로 다시 설정. 최
+eseo SSP0023 design | _ (일): 표시, _W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어씀
+eseo SSP0023 design | W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어씀), _M_ (월): 
+eseo SSP0023 analysis | _ (일): 표시, _W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어씀
+eseo SSP0023 analysis | W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어씀), _M_ (월): 
+== eseo 8
+slashpair DMF0045 design | 니다. 어느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195
+slashpair DMF0045 design | 모두 해당하므로 최종 상태는 확인 필요입니다, 근거: grid_code 2152/2157
+slashpair DMF0045 design | 다. 조회값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811
+slashpair DMF0045 analysis | 니다. 어느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195
+slashpair DMF0045 analysis | 모두 해당하므로 최종 상태는 확인 필요입니다, 근거: grid_code 2152/2157
+slashpair DMF0045 analysis | 다. 조회값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811
+slashpair SCP0005 design | Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: L
+slashpair SCP0005 design |  함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM 합산 여부
+slashpair SCP0005 analysis | Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: L
+slashpair SCP0005 analysis |  함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM 합산 여부
+slashpair SCP0020 design | 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 I
+slashpair SCP0020 design | 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID는 확인 필요
+slashpair SCP0020 analysis | 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 I
+slashpair SCP0020 analysis | 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID는 확인 필요
+slashpair SCP0041 design | _Main, FindData_Pack, FindData_Pack은 3곳(712/713/718)에서 사용. 718의 대상 컨트롤은 
+slashpair SCP0041 analysis | _Main, FindData_Pack, FindData_Pack은 3곳(712/713/718)에서 사용. 718의 대상 컨트롤은 
+slashpair SCP0111 design | 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205
+slashpair SCP0111 design | s[0].CODE(1213), dtToMonth.Rows[k].CODE(1247/1516), dtMonth.Rows[k].CODE(1
+slashpair SCP0111 design | ].CODE(1247/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: endpoin
+slashpair SCP0111 analysis | 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205
+slashpair SCP0111 analysis | s[0].CODE(1213), dtToMonth.Rows[k].CODE(1247/1516), dtMonth.Rows[k].CODE(1
+slashpair SCP0111 analysis | ].CODE(1247/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: endpoin
+slashpair SSP0005 design | 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821
+slashpair SSP0005 design | _Changed는 처리 중 자기 재호출을 막습니다, 근거: events 878/902
+slashpair SSP0005 analysis | 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821
+slashpair SSP0005 analysis | _Changed는 처리 중 자기 재호출을 막습니다, 근거: events 878/902
+slashpair SSP0015 design | PLAN_VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218
+slashpair SSP0015 design | ION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218
+slashpair SSP0015 design | Shipment PSI(Mobility & IT) 시트(776/778)와 Shipment PSI(Packer) 시
+slashpair SSP0015 design | T) 시트(776/778)와 Shipment PSI(Packer) 시트(803/805)는 MergePolicy.Always를 쓴다
+slashpair SSP0015 design | ch)에서는 SHIP_TO와 SHIPTO_DESCRIPTION을 숨긴다(4991/4992), 근거: grid_code.csv
+slashpair SSP0015 design | 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458
+slashpair SSP0015 analysis | PLAN_VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218
+slashpair SSP0015 analysis | ION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218
+slashpair SSP0015 analysis | Shipment PSI(Mobility & IT) 시트(776/778)와 Shipment PSI(Packer) 시
+slashpair SSP0015 analysis | T) 시트(776/778)와 Shipment PSI(Packer) 시트(803/805)는 MergePolicy.Always를 쓴다
+slashpair SSP0015 analysis | ch)에서는 SHIP_TO와 SHIPTO_DESCRIPTION을 숨긴다(4991/4992), 근거: grid_code.csv
+slashpair SSP0015 analysis | 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458
+slashpair SSP0020 design | ext에 넣는다, 근거: meta_reads 791~795, props 793/795, 사실. 793과 795 중 어느 쪽을 쓰는
+slashpair SSP0020 design | 시트 RowCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실
+slashpair SSP0020 analysis | ext에 넣는다, 근거: meta_reads 791~795, props 793/795, 사실. 793과 795 중 어느 쪽을 쓰는
+slashpair SSP0020 analysis | 시트 RowCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실
+slashpair SSP0023 design | 버킷 표시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP00
+slashpair SSP0023 design | 작을 합니다. 헤더 CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을 클릭하
+slashpair SSP0023 analysis | 버킷 표시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP00
+slashpair SSP0023 analysis | 작을 합니다. 헤더 CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을 클릭하
+slashpair SSP0026 design | ULT_DETAIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120
+slashpair SSP0026 design |  걸리며, 이는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914
+slashpair SSP0026 design | W_는 표시하고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930
+slashpair SSP0026 design | et이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941
+slashpair SSP0026 design | et합니다. Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629
+slashpair SSP0026 analysis | ULT_DETAIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120
+slashpair SSP0026 analysis |  걸리며, 이는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914
+slashpair SSP0026 analysis | W_는 표시하고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930
+slashpair SSP0026 analysis | et이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941
+slashpair SSP0026 analysis | et합니다. Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629
+slashpair SSP0060 design | : BLOCK_YN, PERIOD, 위치: chkERPIFBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756
+slashpair SSP0060 design | FBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756/765), 메시지 원문: 확인 필요
+slashpair SSP0060 design | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건
+slashpair SSP0060 design | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253
+slashpair SSP0060 design | _YN과 PERIOD로 확인합니다. 메인은 chkERPIFBlockYn(3568/3577), 팝업은 ChkERPIFBlockYn(75
+slashpair SSP0060 design | BlockYn(3568/3577), 팝업은 ChkERPIFBlockYn(756/765)입니다, 근거: meta_reads, 미확정
+slashpair SSP0060 analysis | : BLOCK_YN, PERIOD, 위치: chkERPIFBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756
+slashpair SSP0060 analysis | FBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756/765), 메시지 원문: 확인 필요
+slashpair SSP0060 analysis | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건
+slashpair SSP0060 analysis | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253
+slashpair SSP0060 analysis | _YN과 PERIOD로 확인합니다. 메인은 chkERPIFBlockYn(3568/3577), 팝업은 ChkERPIFBlockYn(75
+slashpair SSP0060 analysis | BlockYn(3568/3577), 팝업은 ChkERPIFBlockYn(756/765)입니다, 근거: meta_reads, 미확정
+== slashpair 68

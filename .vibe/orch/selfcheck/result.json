@@ -3,26 +3,19 @@
   "S1": {
    "id": "S1",
    "name": "구문",
-   "status": "fail",
-   "count": 1,
-   "items": [
-    {
-     "level": "fail",
-     "what": "workbench.js 정의 안 된 이름 'cwd'",
-     "detail": "4902, 4905줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
-     "key": "S1|undef|workbench.js|cwd",
-     "file": "workbench.js"
-    }
-   ],
+   "status": "ok",
+   "count": 0,
+   "items": [],
    "info": {
-    "files": 107,
-    "undef": "1건 · 1445ms",
-    "thread": "worker"
+    "files": 112,
+    "undef": "0건 · 1367ms",
+    "thread": "같은 스레드",
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:43:36+09:00",
-   "ms": 2034,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:53:27+09:00",
+   "ms": 2228,
+   "fp": "595be2c656"
   },
   "S3": {
    "id": "S3",
@@ -32,21 +25,21 @@
    "items": [
     {
      "level": "fail",
-     "what": "orch-roles.js 내용 다름",
-     "detail": "저장소 54938바이트 2026-12-09 03:06 / 설치본 54285바이트 2026-12-08 23:18",
-     "key": "S3|orch-roles.js",
-     "file": "orch-roles.js"
+     "what": "vm-settings-env.js 내용 다름",
+     "detail": "저장소 15889바이트 2026-12-13 09:02 / 설치본 13486바이트 2026-12-12 17:53",
+     "key": "S3|vm-settings-env.js",
+     "file": "vm-settings-env.js"
     }
    ],
    "info": {
-    "compared": 133,
+    "compared": 138,
     "diff": 1,
     "missing": 0
    },
    "note": "",
-   "at": "2026-12-09T10:25:40+09:00",
+   "at": "2026-12-14T15:48:24+09:00",
    "ms": 0,
-   "fp": "893ae6c481"
+   "fp": "595be2c656"
   },
   "S4": {
    "id": "S4",
@@ -55,15 +48,16 @@
    "count": 0,
    "items": [],
    "info": {
-    "tasks": 182,
-    "menuItems": 90,
+    "tasks": 185,
+    "menuItems": 92,
     "commands": 31,
-    "inventoryExit": 0
+    "inventoryExit": 0,
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:45:06+09:00",
-   "ms": 671,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:53:27+09:00",
+   "ms": 417,
+   "fp": "595be2c656"
   },
   "S5": {
    "id": "S5",
@@ -75,85 +69,116 @@
     "windowMin": 60,
     "recentSigs": 0,
     "recent": 0,
-    "week": 222,
+    "week": 248,
     "top": [
      {
-      "sig": "orch-ladder.tick | require(...).harnessFileOf is not a function",
-      "count": 72,
-      "lastAt": "2026-12-03T07:20:45+09:00",
-      "msg": "require(...).harnessFileOf is not a function"
-     },
-     {
       "sig": "workbench.jvDiag | UNKNOWN: unknown error, open '<path>'",
-      "count": 58,
-      "lastAt": "2026-12-09T06:32:34+09:00",
+      "count": 108,
+      "lastAt": "2026-12-09T14:49:26+09:00",
       "msg": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\pulse_diag.json'"
      },
      {
-      "sig": "orch-batch.writeOpen | UNKNOWN: unknown error, open '<path>'",
-      "count": 55,
-      "lastAt": "2026-12-08T23:45:11+09:00",
-      "msg": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\open_proposals.md'"
+      "sig": "orch-usercheck.vmoCadence | undefined is not a function",
+      "count": 57,
+      "lastAt": "2026-12-14T12:10:15+09:00",
+      "msg": "undefined is not a function"
      },
      {
       "sig": "vma-restore.saveMeta | UNKNOWN: unknown error, open '<path>'",
-      "count": 11,
-      "lastAt": "2026-12-08T10:10:24+09:00",
+      "count": 31,
+      "lastAt": "2026-12-09T18:30:57+09:00",
       "msg": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\vma\\mx7iy0u559c315.json'"
      },
      {
-      "sig": "orch-selfcheck.S13 | require(...).harnessFileOf is not a function",
-      "count": 8,
-      "lastAt": "2026-12-03T06:55:30+09:00",
-      "msg": "require(...).harnessFileOf is not a function"
+      "sig": "orch-batch.writeOpen | UNKNOWN: unknown error, open '<path>'",
+      "count": 10,
+      "lastAt": "2026-12-14T14:42:39+09:00",
+      "msg": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\open_proposals.md'"
      },
      {
-      "sig": "orch-selfcheck.worklistCycle | require(...).harnessFileOf is not a function",
+      "sig": "orch-usercheck.require flow-panel | Cannot find module 'vscode'",
+      "count": 9,
+      "lastAt": "2026-12-10T03:48:42+09:00",
+      "msg": "Cannot find module 'vscode'\nRequire stack:\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\flow-panel.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-usercheck.js\n- c"
+     },
+     {
+      "sig": "orch-selfcheck.engine S2 | 엔진 멈춤",
       "count": 8,
-      "lastAt": "2026-12-03T06:55:54+09:00",
-      "msg": "require(...).harnessFileOf is not a function"
+      "lastAt": "2026-12-13T23:15:55+09:00",
+      "msg": "엔진 멈춤"
      },
      {
       "sig": "orch-mem.state | UNKNOWN: unknown error, open '<path>'",
-      "count": 6,
-      "lastAt": "2026-12-09T05:38:35+09:00",
+      "count": 3,
+      "lastAt": "2026-12-09T18:19:29+09:00",
       "msg": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\mem_state.json'"
      },
      {
-      "sig": "orch-selfcheck.S1 | worker 멈춤",
+      "sig": "orch-improve.replayTake | UNKNOWN: unknown error, copyfile '<path>' -> '<path>'",
+      "count": 3,
+      "lastAt": "2026-12-10T05:35:07+09:00",
+      "msg": "UNKNOWN: unknown error, copyfile 'C:\\Projects\\NSCM\\.vibe\\orch\\snap\\prop_20261203170727_SELF\\replay\\files\\tools\\Analysis\\verify_query\\verify_query.py' -> 'C:\\Projects\\NSCM\\tools\\Analysis\\verify_query\\v"
+     },
+     {
+      "sig": "orch-improve.restoreSkipped | N_INC 되돌리지 않은 파일 tools/VibeManager/test/t_tokwatch.js(반영 뒤 다른 쪽이 고침)",
       "count": 2,
-      "lastAt": "2026-12-04T01:09:47+09:00",
-      "msg": "worker 멈춤"
+      "lastAt": "2026-12-10T05:29:34+09:00",
+      "msg": "20261210001840_INC 되돌리지 않은 파일 tools/VibeManager/test/t_tokwatch.js(반영 뒤 다른 쪽이 고침)"
      },
      {
-      "sig": "orch-improve.restore | N_SELF REPORT.md AI 편집 N건만 되돌림(반영 전과 같음) / gateN_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/pN/gateN_assets.json.bak_prerestore_N_N / changed_outside.md AI 편집 N건만 되돌림(반영 전",
-      "count": 1,
-      "lastAt": "2026-12-04T03:43:26+09:00",
-      "msg": "20261204031256_SELF REPORT.md AI 편집 9건만 되돌림(반영 전과 같음) / gate6_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/p4/gate6_assets.json.bak_prerestore_20261204_034326 / changed_outs"
+      "sig": "orch-improve.keepReplay | ENOENT: no such file or directory, open '<path>'",
+      "count": 2,
+      "lastAt": "2026-12-10T05:45:53+09:00",
+      "msg": "ENOENT: no such file or directory, open 'C:\\Projects\\NSCM\\.vibe\\orch\\snap\\prop_20261203130810_SELF\\replay\\replay.json'"
      },
      {
-      "sig": "orch-history.collect worker | worker 멈춤",
+      "sig": "orch-improve.restoreSkipped | N_INC 되돌리지 않은 파일 tools/VibeManager/test/t_orch_history_kind.js(반영 뒤 다른 쪽이 고침)",
       "count": 1,
-      "lastAt": "2026-12-04T15:21:12+09:00",
-      "msg": "worker 멈춤"
+      "lastAt": "2026-12-09T16:02:30+09:00",
+      "msg": "20261204191839_INC 되돌리지 않은 파일 tools/VibeManager/test/t_orch_history_kind.js(반영 뒤 다른 쪽이 고침)"
+     },
+     {
+      "sig": "orch-improve.restore | N_INC orch-usercheck.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+      "count": 1,
+      "lastAt": "2026-12-09T16:02:30+09:00",
+      "msg": "20261204191839_INC orch-usercheck.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음"
+     },
+     {
+      "sig": "orch-improve.restoreSkipped | N_REVIEW 되돌리지 않은 파일 tools/VibeManager/test/t_orch_history_kind.js(반영 뒤 다른 쪽이 고침)",
+      "count": 1,
+      "lastAt": "2026-12-09T16:02:32+09:00",
+      "msg": "20261203112618_REVIEW 되돌리지 않은 파일 tools/VibeManager/test/t_orch_history_kind.js(반영 뒤 다른 쪽이 고침)"
+     },
+     {
+      "sig": "orch-improve.restore | N_REVIEW orch-watch.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+      "count": 1,
+      "lastAt": "2026-12-09T16:02:32+09:00",
+      "msg": "20261203112618_REVIEW orch-watch.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음"
+     },
+     {
+      "sig": "orch-improve.restore | N_INC run-rule.js AI 편집 N건만 되돌림(반영 전과 같음) / t_longsess.js AI 편집 N건만 되돌림(반영 전과 같음) / t_tokwatch.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+      "count": 1,
+      "lastAt": "2026-12-10T05:09:55+09:00",
+      "msg": "20261209070758_INC run-rule.js AI 편집 2건만 되돌림(반영 전과 같음) / t_longsess.js AI 편집 1건만 되돌림(반영 전과 같음) / t_tokwatch.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음"
      }
-    ]
+    ],
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:34+09:00",
-   "ms": 3,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:04+09:00",
+   "ms": 19,
+   "fp": "595be2c656"
   },
   "S6": {
    "id": "S6",
    "name": "미확인 추적",
    "status": "warn",
-   "count": 1371,
+   "count": 1816,
    "items": [
     {
      "level": "warn",
-     "what": "묶음 요약 1371건",
-     "detail": "다음 행동 = 창 다시 로드 1회(창 로드 대기 14건이 화면 확인만 남음). 창 로드 뒤 화면 확인만 남음 865건(일괄 확인 단추로 처리), 창 로드 대기 14건, 실측 미실행 68건, 사용자 승인 대기 1건, 그 밖 423건. 7일 넘은 항목 1037건",
+     "what": "묶음 요약 1816건",
+     "detail": "다음 행동 = 창 다시 로드 1회(창 로드 대기 23건이 화면 확인만 남음). 창 로드 뒤 화면 확인만 남음 1215건(일괄 확인 단추로 처리), 창 로드 대기 23건, 실측 미실행 86건, 사용자 승인 대기 1건, 그 밖 491건. 7일 넘은 항목 1277건",
      "key": "S6|groups"
     },
     {
@@ -161,6 +186,114 @@
      "what": "2026-11-20 상황판 A 관제실 · 하단 시간별 흐름 · 반영 실패 자동 해결 · 되돌림 충돌 방지 · 기동 알림 중복",
      "detail": "승인 대기 중 \"고친 안\"이 필요한 실패 안 1건(20261119232523_SELF doc_style.py, 20261119232524_SELF_3 문구 6개 모듈)은 다음 tick 부터 진단 대상.",
      "key": "S6|CL:2026-11-20:mc5y2l#10eb7814b7"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-13 VMO 자가 보완: AI 호출 용도 집계에 Role 작업과 BATCH JOB 계획 용도 추가('그 밖' 19",
+     "detail": "run_all.js 는 지시대로 미실행",
+     "key": "S6|CL:2026-12-13:15mdauq#b99b0d0d0d"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-13 VMO 자가 보완: ps1 Split-Path 중첩, ts·psm1 루트 계산 패턴 추가 조사",
+     "detail": "전체 시험(run_all.js)은 지시대로 미실행",
+     "key": "S6|CL:2026-12-13:12lplf7#af50215353"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-13 VMO 자가 보완: MES 도메인 팩 pack.json 추가",
+     "detail": "run_all.js 전체는 미실행(묶음",
+     "key": "S6|CL:2026-12-13:c3h7uh#7552dc699e"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-12 VMO 자가 보완: gen_param_map_manual.py, incident_ctx.py 옵션 이름 검사",
+     "detail": "engine_selfcheck 미실행(VMO 게이트 몫)",
+     "key": "S6|CL:2026-12-12:1niaxby#125aa9c512"
+    },
+    {
+     "level": "warn",
+     "what": "실측 미실행 2건: 전체 시험 run_all.js 는 지시대로 미실행",
+     "detail": "VMO 자가 보완: FE 팩 계약 tobeFe.port 추가 / VMO 자가 보완: asset_class 부분표 3: 하네스 규칙, 프롬프트, 실행 hook, .claude · 가장 오래된 날짜 2026-12-02",
+     "key": "S6|G|unrun|b6d88fb7b5"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-12 VMO 자가 보완: 자가진단 시험(S2) 도중 VM 파일이 바뀌면 실패한 시험만 바뀐 소스로 1번 다시 돌린",
+     "detail": "전체 시험은 묶음 지시에 따라 미실행",
+     "key": "S6|CL:2026-12-12:145k5eq#dcaef9b5b9"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-12 VMO 자가 보완: t_spec_ctx.js N1 기대 키 목록에 12-08 추가 키 claudeModelS",
+     "detail": "run_all.js 미실행",
+     "key": "S6|CL:2026-12-12:1x7u6fm#5daa55dc69"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-11 VMO 자가 보완: 종전 합집합 경로(생성자 2개 이상, 대입 2건 이상, private 아닌 필드)에서 매",
+     "detail": "dotnet build(반영 전 측정용)이 세션 권한 차단( )으로 막혀 C# 컴파일과 traptest 는 반영 전 → 반영 뒤 모두 미실행.",
+     "key": "S6|CL:2026-12-11:1mej9s1#8ff541b81b"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-11 VMO 자가 보완: 라벨 명칭 검사가 처음 보이는 그리드에서만 칸을 찾아 다른 시트 그리드의 칸을 '기계 판",
+     "detail": "시험 목록 로드(v2)는 권한 차단으로 미실행.",
+     "key": "S6|CL:2026-12-11:1wk5osa#2159963ac6"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-11 VMO 자가 보완: 라벨 명칭 검사가 처음 보이는 그리드에서만 칸을 찾아 다른 시트 그리드의 칸을 '기계 판",
+     "detail": "라벨 명칭 행 수(v3)는 다음 CheckList 뒤 확인 대상이라 미실행",
+     "key": "S6|CL:2026-12-11:1wk5osa#c82aec69a4"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-11 VMO 자가 보완: 팝업 선택값 반영 검사가 측정을 멈춘 행(트리거 그리드 0행, 셀 위치 확인 불가, 팝업",
+     "detail": "playwright --list 는 권한 승인 차단으로 미실행.",
+     "key": "S6|CL:2026-12-11:1rprcon#2beb9bfc32"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-11 VMO 자가 보완: BATCH JOB 양보에 기다린 쪽별 대기 상한을 두고, 양보한 사건에 대기 기록을 남김",
+     "detail": "반영 뒤 확인 1건: 4) 관찰: 효력 시작 뒤 BATCH JOB run 중 R7·R12 사건 첫 조치까지 걸린 시간. 반영 전 실측 최대 251분, 반영 뒤 batchYieldMaxWaitMin + 반영 1건 시간 이하 기대(반영 뒤 값 미측정).",
+     "key": "S6|CL:2026-12-11:1e3tvkq#f7aa18beea"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-10 VMO 자가 보완: toolhealth_scan T6 에 원문 확인으로 결함 아님이 된 도구 예외 표를 두어",
+     "detail": "engine_selfcheck 미실행(blocked)",
+     "key": "S6|CL:2026-12-10:1ptmt62#e42782fd6f"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-10 VMO 자가 보완: make_test_report.py 부록 호출 ID 확인",
+     "detail": "전체 시험은 묶음 지시로 미실행",
+     "key": "S6|CL:2026-12-10:10jgmxj#49ec97a7f9"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-10 VMO 자가 보완: 엔진 점검이 프로세스 시작 실패(종료 코드 3221225794, 오류 문구 없음)를 구문",
+     "detail": "engine_selfcheck.py 전체와 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+     "key": "S6|CL:2026-12-10:ouh4te#18a1f10858"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-10 VMO 자가 보완: 모르는 '-' 옵션을 거르기만 하지 말고 막기(combo_oracle, decisions",
+     "detail": "v4 전체 미실행(묶음 지시), --quick PASS",
+     "key": "S6|CL:2026-12-10:18e1m70#bf5c8d1973"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-10 VMO 자가 보완: 검증 쿼리(SQL ERROR, 사용자 이력)에 실행 여부 입력과 --no-run 추가",
+     "detail": "verify_query.py --selftest: 사용법 문구만 출력, 종료 코드 0 아님(하위 명령 이름 차이로 시험 미실행)",
+     "key": "S6|CL:2026-12-10:1gal17u#b40c04b9d9"
+    },
+    {
+     "level": "warn",
+     "what": "2026-12-10 VMO 자가 보완: 사용자 지시 R418 같은 문제: tools/DbConn/dbconn.py:95 공용 접",
+     "detail": "run_all.js 반영 전 → 반영 뒤 둘 다 미실행(묶음 지시로 blocked)",
+     "key": "S6|CL:2026-12-10:1oornqg#42a53c3954"
     },
     {
      "level": "warn",
@@ -227,12 +360,6 @@
      "what": "2026-12-02 VMO 자가 보완: 4 합치기 도구 JavaScript 판",
      "detail": "항목 5 시험은 파일 없어 미실행",
      "key": "S6|CL:2026-12-02:1yecuhj#9fa3ce47a1"
-    },
-    {
-     "level": "warn",
-     "what": "2026-12-02 VMO 자가 보완: asset_class 부분표 3: 하네스 규칙, 프롬프트, 실행 hook, .claude",
-     "detail": "전체 시험 run_all.js 는 지시대로 미실행",
-     "key": "S6|CL:2026-12-02:860nel#b6d88fb7b5"
     },
     {
      "level": "warn",
@@ -350,105 +477,21 @@
     },
     {
      "level": "warn",
-     "what": "2026-11-27 VMO 자가 보완: resolveSrc 가 같은 메서드의 '다른 칸이면 return' 문장에서 원천 칸을 읽",
-     "detail": "playwright --list 는 권한 차단으로 미실행",
-     "key": "S6|CL:2026-11-27:lk495b#058d625c76"
+     "what": "창 로드 대기 7건: VS Code 실화면(창 다시 로드 필요)",
+     "detail": "VMO 자가 보완: 새 프로젝트 만들기 명령에서 마법사 패널 열기 연결 / VMO 자가 보완: 끊긴 뒤 프로젝트 AS-IS 유무가 바뀌어 다시 이어 실행이 거부될 때 거부 문구가 원인 / VMO 자가 보완: 사용자 지시 R484 같은 문제: tools/VibeManager/extension.js / VMO 자가 보완: WORKBENCH 상태 타일, 메뉴 트리가 chkCounts 의 처리대상, 결정, 집계, / VMO 자가 보완: quick.json 항목에 kinds 거르기 추가 외 2건 · 가장 오래된 날짜 2026-12-14 · 다음 행동 창 다시 로드",
+     "key": "S6|G|reload|1ecf827ae4"
     },
     {
      "level": "warn",
-     "what": "2026-11-27 VMO 자가 보완: 원장 생성과 원천 읽기가 DefColumns 외 상수(DefPack 등)와 변수 칸(iC",
-     "detail": "v3 권한 차단으로 미실행.",
-     "key": "S6|CL:2026-11-27:pui9cp#cddd3c634e"
+     "what": "2026-12-14 VMO 자가 보완: 새 프로젝트 만들기 명령에서 마법사 패널 열기 연결",
+     "detail": "반영 뒤 확인 1건: 실화면 확인은 창 다시 로드 필요(반영 전 미측정). · 그 뒤 창 로드 기록 없음",
+     "key": "S6|CL:2026-12-14:1msb0tq#e666db9ffa"
     },
     {
      "level": "warn",
-     "what": "실측 미실행 5건: Playwright 실측 미실행",
-     "detail": "Claude Code 세션 묶음 S-C: 폼 저장형 시나리오 생성기 5차, 다른 측정에 맡긴 45건 → 0건 / Claude Code 세션 묶음 S-C: 폼 저장형 시나리오 생성기 4차, 표본 없는 7화면 = TO-BE  / Claude Code 세션 묶음 S-C: 폼 저장형 시나리오 생성기 3차, 측정 보류 20건 → 0건 / Claude Code 세션 묶음 S-C: 폼 저장형 시나리오 생성기 2차 패턴, 38화면 보류 0건 / Claude Code 세션 묶음 S-C: 폼 저장형 시나리오 생성기 form_scen_gen.py · 가장 오래된 날짜 2026-11-26",
-     "key": "S6|G|unrun|94a35256aa"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-26 Source Backup 에 영상이 계속 들어가던 제외 규칙 보완",
-     "detail": "미실행(사용자 승인 대기): 이미 추적 중인 영상, 스냅샷의 추적 해제(git rm -r --cached)와 미push 커밋 4건 다시 묶기(git reset --soft origin/main 뒤 1건 커밋, force-push 없음)",
-     "key": "S6|CL:2026-11-26:14q7r5s#94cc200176"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-26 VMO 미반영 개선안 병렬 보완: 묶음 S-A 검사 하네스 12건",
-     "detail": "DB 실행 미실행",
-     "key": "S6|CL:2026-11-26:1celpp5#00b691650e"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-26 Claude Code 세션 묶음 S-C: VMO 미반영 개선안 3건 처리",
-     "detail": "Playwright 실측은 미실행.",
-     "key": "S6|CL:2026-11-26:b1w1xh#4849ae3fc5"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-26 CheckList 체인 소요 개선 2~7",
-     "detail": "감시 타이머 미실행 ERROR 표시는 자기 분할 행만.",
-     "key": "S6|CL:2026-11-26:w0eu2v#53f17f8c7f"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-26 CheckList 체인 소요 개선 2~7",
-     "detail": "sqllog 캐시 실제 DB 읽기(미실행), 다음 체인 단계별 소요(미측정).",
-     "key": "S6|CL:2026-11-26:w0eu2v#3fcd194cfa"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-26 CheckList 체인 소요 개선 2~7",
-     "detail": "지문 계산이 바뀌어 다음 1회는 AS-IS 실측을 새로 함.",
-     "key": "S6|CL:2026-11-26:w0eu2v#beddfd65d7"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-20 업무 작업 중지 뒤 체인이 다음 단계를 계속 띄우던 결함",
-     "detail": "다시 로드 때 job-runner.dispose 가 남은 프로세스를 끊음(실측 필요)",
-     "key": "S6|CL:2026-11-20:e148xe#3aad367b28"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 VMO 개선안 2 반영: VMO 에이전트 호출은 종료 전 게이트 건너뜀 · 결과 뒤 비정상 종료 처리",
-     "detail": "개선안 검증 기준 중  는 실제 Claude 호출이 필요해 미실행.",
-     "key": "S6|CL:2026-11-19:1h16avd#266651e15c"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 오케스트라 P7: 창 없는 체인 실행기 ChainRunner",
-     "detail": "플랜 7절 검증 12(같은 화면에서 추출 전후 FULLRUN.md 비교)는 VS Code 실행이 필요해 미실행.",
-     "key": "S6|CL:2026-11-19:180mdf5#1596a37391"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 오케스트라 P6: CheckList 반복 대응",
-     "detail": "수정 권한(B 등급)으로 실제 사건을 조치한 사례는 미실행.",
-     "key": "S6|CL:2026-11-19:10r80rb#7ce70815c6"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 오케스트라 P5: 상시 개선안 — 제시 → 사용자 승인 → 반영",
-     "detail": "실제 Claude 로 분석·반영한 사례는 미실행.",
-     "key": "S6|CL:2026-11-19:2wha2k#cdf25941b3"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 오케스트라 P4: 에이전트 조치",
-     "detail": "실제 사건에 실제 Claude 가 조치한 사례는 미실행.",
-     "key": "S6|CL:2026-11-19:p7h7r5#0f0cbd8cb5"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 오케스트라 P4: 에이전트 조치",
-     "detail": "R6 서버 재기동 코드 조치는 시험 미실행.",
-     "key": "S6|CL:2026-11-19:p7h7r5#179dd0fed8"
-    },
-    {
-     "level": "warn",
-     "what": "2026-11-19 오케스트라 P0~P3: 사건 기록 · 서버 분리 · 오케스트라 창 · 감시기",
-     "detail": "플랜 7절 검증 1~6·11 미실행.",
-     "key": "S6|CL:2026-11-19:1yssti0#73c95fa1f7"
+     "what": "2026-12-14 VMO 자가 보완: WORKBENCH 상태 타일, 메뉴 트리가 chkCounts 의 처리대상, 결정, 집계,",
+     "detail": "반영 뒤 확인 1건: 반영 전 화면 표시는 미측정(창 다시 로드 필요). · 그 뒤 창 로드 기록 없음",
+     "key": "S6|CL:2026-12-14:1jztfia#8490e90d97"
     },
     {
      "level": "warn",
@@ -464,26 +507,8 @@
     },
     {
      "level": "warn",
-     "what": " VMO 오판 자가 판단: 개입 장부 · 사후 검증 · 오판 자동 처리 · 관찰 모드 · S14 · U20",
-     "detail": "VS Code 실화면과 실제 운영 판정 수는 미확인(S14 로 확인) · 그 뒤 창 로드 기록 없음",
-     "key": "S6|CL:nodate:ly3a6x#bb4df9a512"
-    },
-    {
-     "level": "warn",
-     "what": " VMO 개선안 영향 구분(impact core|fix) · 사용자 승인 = VM 근간 로직 변경(core)만",
-     "detail": "미확인: 실행 중인 VMO 는 창 다시 로드 전까지 종전 코드라 3건은 다시 로드 뒤 자동 반영 시작 · 그 뒤 창 로드 기록 없음",
-     "key": "S6|CL:nodate:1txyokb#01a6c27689"
-    },
-    {
-     "level": "warn",
-     "what": " VMO 되돌림 = AI 가 한 편집만 거꾸로 적용(orch-undo.js 신규)",
-     "detail": "VS Code 창 다시 로드 전에는 실행 중 VMO 가 종전 코드로 되돌림(13:48:34 SELF_2 되돌림도 종전 방식) · 그 뒤 창 로드 기록 없음",
-     "key": "S6|CL:nodate:1i3gli#0e1f8d162b"
-    },
-    {
-     "level": "warn",
-     "what": "창 로드 뒤 화면 확인만 남음 674건: VS Code 실화면(창 다시 로드 필요)",
-     "detail": "VMO 자가 보완: 마법사가 AI 생성 프로젝트 입력 5개를 project.json 에 쓰지 않음 / VMO 자가 보완: VM 메뉴·단계에 생성 흐름 작업 연결 / VMO 자가 보완: 마법사 업무 분야·모듈 목록을 도메인 팩에서 읽음 / VMO 자가 보완: 제안 엔진 필요 기능 원천을 도메인 팩으로 / VMO 자가 보완: VMO 영역 표 프로젝트 종류 열과 요구 원장 영역 3행, 영역 고르기 종류 거르기 외 669건 · 가장 오래된 날짜 2026-11-19 · 다음 행동 화면 확인(일괄 확인 단추)",
+     "what": "창 로드 뒤 화면 확인만 남음 1009건: VS Code 실화면(창 다시 로드 필요)",
+     "detail": "VMO 자가 보완: 사용자 지시 R404 같은 문제: tools/VibeManager/workbench.js / 설치본 orch-propstate.js 를 저장소 판으로 복사 / VMO 자가 보완: 사용자 지시 R419 같은 문제: tools/VibeManager/workbench.js / VMO 자가 보완: 사용자 지시 R421 같은 문제: tools/VibeManager/workbench.js / VMO 자가 보완: Console 다시 보기(replay)에서 원문 줄(raw)을 workbench Cons 외 1004건 · 가장 오래된 날짜 2026-11-19 · 다음 행동 화면 확인(일괄 확인 단추)",
      "key": "S6|G|loaded|1ecf827ae4"
     },
     {
@@ -513,24 +538,25 @@
    ],
    "info": {
     "groups": {
-     "loaded": 865,
-     "reload": 14,
-     "unrun": 68,
+     "loaded": 1215,
+     "reload": 23,
+     "unrun": 86,
      "approval": 1,
-     "etc": 423,
-     "over7": 1037
+     "etc": 491,
+     "over7": 1277
     },
-    "total": 1371,
-    "open": 1371,
-    "confirmed": 0,
+    "total": 1844,
+    "open": 1816,
+    "confirmed": 28,
     "dropped": 0,
-    "reloadOpen": 879,
-    "reloadLoaded": 865
+    "reloadOpen": 1238,
+    "reloadLoaded": 1215,
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:34+09:00",
-   "ms": 9,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:04+09:00",
+   "ms": 60,
+   "fp": "595be2c656"
   },
   "S7": {
    "id": "S7",
@@ -540,232 +566,279 @@
    "items": [
     {
      "level": "warn",
-     "what": "미해결 사건 90시간째: 20261205_161247_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 2건 선행 파일 없음 Doc/vm_multi_project/p7/GATE_PASS · 상태 acting",
-     "key": "S7|stale|20261205_161247_R12_ALL"
+     "what": "미해결 사건 28시간째: 20261213_114234_R12_ALL",
+     "detail": "R12 VM 자가진단 S17 토큰 낭비: 큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-ladder.js(경고 3번 연속) · 상태 acting",
+     "key": "S7|stale|20261213_114234_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 90시간째: 20261205_161246_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/hold/RESUME_SAMWON_PB · 상태 acting",
-     "key": "S7|stale|20261205_161246_R12_ALL"
+     "what": "미해결 사건 28시간째: 20261213_114233_R12_ALL",
+     "detail": "R12 VM 자가진단 S17 토큰 낭비: 같은 개선안 20261204030917_SELF 를 6개 세션이 반영(4.9M 토큰) · 상태 acting",
+     "key": "S7|stale|20261213_114233_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 90시간째: 20261205_161126_R4_ALL",
-     "detail": "R4 BATCH JOB 대기 요청 막힘. VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분): 선행 파일 Doc/vm_multi_project/p7/GATE_PASS 없음, 만들 요청 없음 · 상태 acting",
-     "key": "S7|stale|20261205_161126_R4_ALL"
+     "what": "미해결 사건 30시간째: 20261213_100711_R12_ALL",
+     "detail": "R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 704분 · 상태 acting",
+     "key": "S7|stale|20261213_100711_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 90시간째: 20261205_161125_R4_ALL",
-     "detail": "R4 BATCH JOB 대기 요청 막힘. VM 멀티 프로젝트 P8 SAMWON 시범: 선행 파일 Doc/vm_multi_project/p7/GATE_PASS 없음, 만들 요청 없음 · 상태 acting",
-     "key": "S7|stale|20261205_161125_R4_ALL"
+     "what": "미해결 사건 30시간째: 20261213_100710_R12_ALL",
+     "detail": "R12 VM 자가진단 S3 설치본 차이: vm-settings-env.js 내용 다름 · 상태 acting",
+     "key": "S7|stale|20261213_100710_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 91시간째: 20261205_152235_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxxg1 · 상태 acting",
-     "key": "S7|stale|20261205_152235_R12_ALL"
+     "what": "미해결 사건 30시간째: 20261213_094721_R12_ALL",
+     "detail": "R12 VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 425초(기준 300초) 20261203215442_SELF · 상태 acting",
+     "key": "S7|stale|20261213_094721_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 93시간째: 20261205_130520_R7_ALL",
-     "detail": "R7 Claude 비정상 종료 (exit 1). 응답 중 종료 · 상태 acting",
-     "key": "S7|stale|20261205_130520_R7_ALL"
+     "what": "미해결 사건 32시간째: 20261213_080323_R12_ALL",
+     "detail": "R12 VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: t_orch_usercheck.js 원장 학습 시험이 실제 원장 최대 번호(U99 미만)를 가정해 실패 · 상태 acting",
+     "key": "S7|stale|20261213_080323_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 108시간째: 20261204_220551_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 4건 · 상태 acting",
-     "key": "S7|stale|20261204_220551_R12_ALL"
+     "what": "미해결 사건 33시간째: 20261213_071453_R12_ALL",
+     "detail": "R12 VM 자가진단 S2 시험: t_orch_usercheck.js 실패 · 상태 acting",
+     "key": "S7|stale|20261213_071453_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 113시간째: 20261204_172207_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 2건 · 상태 acting",
-     "key": "S7|stale|20261204_172207_R12_ALL"
+     "what": "미해결 사건 34시간째: 20261213_052958_R12_ALL",
+     "detail": "R12 VM 자가진단 S17 토큰 낭비: 큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js(경고 3번 연속) · 상태 acting",
+     "key": "S7|stale|20261213_052958_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 119시간째: 20261204_111313_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 4건 · 상태 acting",
-     "key": "S7|stale|20261204_111313_R12_ALL"
+     "what": "미해결 사건 37시간째: 20261213_021828_R12_ALL",
+     "detail": "R12 VM 자가진단 S17 토큰 낭비: 같은 개선안 20261205142214_INC 를 6개 세션이 반영(8.2M 토큰) · 상태 acting",
+     "key": "S7|stale|20261213_021828_R12_ALL"
     },
     {
      "level": "warn",
-     "what": "미해결 사건 122시간째: 20261204_080409_R12_ALL",
-     "detail": "R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 3건 · 상태 acting",
-     "key": "S7|stale|20261204_080409_R12_ALL"
+     "what": "미해결 사건 37시간째: 20261213_021827_R12_ALL",
+     "detail": "R12 VM 자가진단 S5 실행 오류: orch-improve.restore 오류 1회(새 서명) · 상태 acting",
+     "key": "S7|stale|20261213_021827_R12_ALL"
     }
    ],
    "info": {
-    "lastTickAt": "2026-12-09T10:25:13+09:00",
+    "lastTickAt": "2026-12-14T15:47:47+09:00",
     "started": true,
-    "incidents7d": 1000,
+    "incidents7d": 331,
     "byRule": {
      "R15": 0,
      "R1": 0,
      "R2": 0,
      "R3": 0,
-     "R4": 3,
-     "R5": 15,
-     "R6": 8,
-     "R7": 27,
+     "R4": 0,
+     "R5": 14,
+     "R6": 67,
+     "R7": 17,
      "R8": 0,
      "R13": 0,
-     "R9": 2,
+     "R9": 0,
      "R10": 0,
      "R11": 0,
-     "R12": 142,
+     "R12": 241,
      "R14": 0,
      "R16": 0,
-     "R18": 813
+     "R17": 0,
+     "R18": 25,
+     "R19": 91
     },
     "zeroRules": [
      "R15",
      "R1",
      "R2",
      "R3",
+     "R4",
      "R8",
      "R13",
+     "R9",
      "R10",
      "R11",
      "R14",
-     "R16"
+     "R16",
+     "R17"
     ],
-    "acted": 1000,
-    "resolved": 972,
-    "needUser": 4,
+    "acted": 331,
+    "resolved": 251,
+    "needUser": 0,
     "needUserOwner": {
      "user": 0,
-     "vmo": 4
+     "vmo": 0
     },
-    "stale": 11,
+    "stale": 58,
     "agent": {
      "on": true,
      "enabled": true,
      "busy": false,
      "queued": 0,
      "askQueued": 0,
-     "perHour": 2,
+     "perHour": 3,
      "maxPerHour": 6
     },
-    "eventsBytes": 9311851,
+    "eventsBytes": 497556,
     "engine": {
      "state": "pass",
-     "at": "2026-12-09 10:21:09"
+     "at": "2026-12-14 15:37:45"
     }
    },
    "note": "",
-   "at": "2026-12-09T10:25:34+09:00",
-   "ms": 51,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:04+09:00",
+   "ms": 111,
+   "fp": "595be2c656"
   },
   "S8": {
    "id": "S8",
    "name": "개선안 효과",
-   "status": "ok",
-   "count": 0,
-   "items": [],
+   "status": "fail",
+   "count": 5,
+   "items": [
+    {
+     "level": "fail",
+     "what": "개선안 반영 뒤 같은 사건 1건: t_orch_usercheck.js 원장 학습 시험이 실제 원장 최대 번호(U99 미만)를 가정해 실패",
+     "detail": "개선안 20261212093842_INC 반영 2026-12-12 10:52 · 재발 20261213_071453_R12_ALL",
+     "key": "S8|20261212093842_INC",
+     "proposal": "20261212093842_INC"
+    },
+    {
+     "level": "fail",
+     "what": "개선안 반영 뒤 같은 사건 78건: U67, U68 감지기 postReportNoInput 에서 보고 뒤 시간 중 같은 확장 pid 의 멈춤 구",
+     "detail": "개선안 20261211172330_INC 반영 2026-12-13 19:45 · 재발 이벤트 78건 · 서명 R12, claude.end",
+     "key": "S8|20261211172330_INC",
+     "proposal": "20261211172330_INC"
+    },
+    {
+     "level": "fail",
+     "what": "개선안 반영 뒤 같은 사건 3건: AI 주간 한도 조회가 네트워크 오류로 실패하면 1분 뒤 다시 시도(최대 3번), HTTP 429와 토큰 만",
+     "detail": "개선안 20261211155419_INC 반영 2026-12-12 14:27 · 재발 20261213_100711_R12_ALL, 20261213_055013_R12_ALL, 20261213_000230_R12_ALL · 서명 R12|S13|U27|aiUsage|stale, incident",
+     "key": "S8|20261211155419_INC",
+     "proposal": "20261211155419_INC"
+    },
+    {
+     "level": "fail",
+     "what": "개선안 반영 뒤 같은 사건 1건: Role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌리고, U32 감지기는 Role 이관으로 꺼진 상태를 실패",
+     "detail": "개선안 20261210173840_INC 반영 2026-12-12 16:49 · 재발 20261212_192044_R12_ALL_2 · 서명 R12|S13|U32",
+     "key": "S8|20261210173840_INC",
+     "proposal": "20261210173840_INC"
+    },
+    {
+     "level": "fail",
+     "what": "개선안 반영 뒤 같은 사건 18건: resume 시작 때 Claude CLI 가 내는 빈 결과(0턴)를 보고로 세지 않음",
+     "detail": "개선안 20261210024501_INC 반영 2026-12-13 18:27 · 재발 이벤트 18건 · 서명 R12|S13|U67, R12|S13|U68, claude.result",
+     "key": "S8|20261210024501_INC",
+     "proposal": "20261210024501_INC"
+    }
+   ],
    "info": {
-    "applied": 147,
-    "waitingReload": 0
+    "applied": 292,
+    "waitingReload": 10,
+    "siblingPending": [
+     "20261212084132_INC",
+     "20261211083346_INC"
+    ],
+    "bySig": 13,
+    "waitingOldestAt": "2026-12-14T13:43:44+09:00"
    },
    "note": "",
-   "at": "2026-12-09T10:25:34+09:00",
-   "ms": 60,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:04+09:00",
+   "ms": 174,
+   "fp": "595be2c656"
   },
   "S9": {
    "id": "S9",
    "name": "반복 수정",
    "status": "warn",
-   "count": 24,
+   "count": 18,
    "items": [
     {
      "level": "warn",
-     "what": "pack.json 7일 안 변경 기록 158건",
-     "detail": "2026-12-03 부터, 전체 159건, 세션 수정 0건",
-     "key": "S9|file|pack.json",
-     "file": "pack.json"
-    },
-    {
-     "level": "warn",
-     "what": "contract.js 7일 안 변경 기록 148건",
-     "detail": "2026-12-03 부터, 전체 148건, 세션 수정 0건",
-     "key": "S9|file|contract.js",
-     "file": "contract.js"
-    },
-    {
-     "level": "warn",
-     "what": "selftest.js 7일 안 변경 기록 122건",
-     "detail": "2026-12-03 부터, 전체 122건, 세션 수정 0건",
-     "key": "S9|file|selftest.js",
-     "file": "selftest.js"
-    },
-    {
-     "level": "warn",
-     "what": "sp-first.md 7일 안 변경 기록 31건",
-     "detail": "2026-12-03 부터, 전체 31건, 세션 수정 0건",
-     "key": "S9|file|sp-first.md",
-     "file": "sp-first.md"
-    },
-    {
-     "level": "warn",
-     "what": "factpack.js 7일 안 변경 기록 29건",
-     "detail": "2026-12-03 부터, 전체 29건, 세션 수정 0건",
-     "key": "S9|file|factpack.js",
-     "file": "factpack.js"
-    },
-    {
-     "level": "warn",
-     "what": "orch-improve.js 7일 안 변경 기록 20건",
-     "detail": "2026-12-03 부터, 전체 106건, 세션 수정 359건",
-     "key": "S9|file|orch-improve.js",
-     "file": "orch-improve.js"
-    },
-    {
-     "level": "warn",
-     "what": "workbench.js 7일 안 변경 기록 19건",
-     "detail": "2026-12-03 부터, 전체 226건, 세션 수정 950건",
-     "key": "S9|file|workbench.js",
-     "file": "workbench.js"
-    },
-    {
-     "level": "warn",
-     "what": "REPORT.md 7일 안 변경 기록 15건",
-     "detail": "2026-12-03 부터, 전체 21건, 세션 수정 0건",
-     "key": "S9|file|REPORT.md",
-     "file": "REPORT.md"
-    },
-    {
-     "level": "warn",
-     "what": "extension.js 7일 안 변경 기록 15건",
-     "detail": "2026-12-03 부터, 전체 58건, 세션 수정 163건",
-     "key": "S9|file|extension.js",
-     "file": "extension.js"
-    },
-    {
-     "level": "warn",
-     "what": "changed_outside.md 7일 안 변경 기록 12건",
-     "detail": "2026-12-03 부터, 전체 15건, 세션 수정 0건",
-     "key": "S9|file|changed_outside.md",
-     "file": "changed_outside.md"
-    },
-    {
-     "level": "warn",
-     "what": "orch-selfcheck.js 7일 안 변경 기록 12건",
-     "detail": "2026-12-03 부터, 전체 104건, 세션 수정 321건",
+     "what": "orch-selfcheck.js 7일 안 변경 기록 29건",
+     "detail": "2026-12-08 부터, 전체 146건, 세션 수정 480건",
      "key": "S9|file|orch-selfcheck.js",
      "file": "orch-selfcheck.js"
     },
     {
      "level": "warn",
-     "what": "orch-usercheck.js 7일 안 변경 기록 12건",
-     "detail": "2026-12-03 부터, 전체 87건, 세션 수정 245건",
+     "what": "orch-usercheck.js 7일 안 변경 기록 27건",
+     "detail": "2026-12-08 부터, 전체 145건, 세션 수정 395건",
      "key": "S9|file|orch-usercheck.js",
      "file": "orch-usercheck.js"
+    },
+    {
+     "level": "warn",
+     "what": "workbench.js 7일 안 변경 기록 18건",
+     "detail": "2026-12-08 부터, 전체 263건, 세션 수정 1017건",
+     "key": "S9|file|workbench.js",
+     "file": "workbench.js"
+    },
+    {
+     "level": "warn",
+     "what": "orch-improve.js 7일 안 변경 기록 18건",
+     "detail": "2026-12-08 부터, 전체 133건, 세션 수정 431건",
+     "key": "S9|file|orch-improve.js",
+     "file": "orch-improve.js"
+    },
+    {
+     "level": "warn",
+     "what": "orch-agent.js 7일 안 변경 기록 13건",
+     "detail": "2026-12-08 부터, 전체 69건, 세션 수정 183건",
+     "key": "S9|file|orch-agent.js",
+     "file": "orch-agent.js"
+    },
+    {
+     "level": "warn",
+     "what": "orch-batch.js 7일 안 변경 기록 13건",
+     "detail": "2026-12-08 부터, 전체 47건, 세션 수정 121건",
+     "key": "S9|file|orch-batch.js",
+     "file": "orch-batch.js"
+    },
+    {
+     "level": "warn",
+     "what": "orch-history.js 7일 안 변경 기록 12건",
+     "detail": "2026-12-08 부터, 전체 43건, 세션 수정 111건",
+     "key": "S9|file|orch-history.js",
+     "file": "orch-history.js"
+    },
+    {
+     "level": "warn",
+     "what": "orchestra.js 7일 안 변경 기록 11건",
+     "detail": "2026-12-08 부터, 전체 147건, 세션 수정 372건",
+     "key": "S9|file|orchestra.js",
+     "file": "orchestra.js"
+    },
+    {
+     "level": "warn",
+     "what": "make_docs.py 7일 안 변경 기록 11건",
+     "detail": "2026-12-08 부터, 전체 30건, 세션 수정 0건",
+     "key": "S9|file|make_docs.py",
+     "file": "make_docs.py"
+    },
+    {
+     "level": "warn",
+     "what": "orch-watch.js 7일 안 변경 기록 10건",
+     "detail": "2026-12-08 부터, 전체 68건, 세션 수정 195건",
+     "key": "S9|file|orch-watch.js",
+     "file": "orch-watch.js"
+    },
+    {
+     "level": "warn",
+     "what": "orch-ladder.js 7일 안 변경 기록 9건",
+     "detail": "2026-12-08 부터, 전체 47건, 세션 수정 132건",
+     "key": "S9|file|orch-ladder.js",
+     "file": "orch-ladder.js"
+    },
+    {
+     "level": "warn",
+     "what": "orch-state.js 7일 안 변경 기록 5건",
+     "detail": "2026-12-08 부터, 전체 27건, 세션 수정 68건",
+     "key": "S9|file|orch-state.js",
+     "file": "orch-state.js"
     },
     {
      "level": "warn",
@@ -775,127 +848,91 @@
     },
     {
      "level": "warn",
-     "what": "같은 지시 9건",
-     "detail": "계속 개선항목 찾아서 진행",
-     "key": "S9|ask|24209909a0"
-    },
-    {
-     "level": "warn",
      "what": "같은 지시 8건",
      "detail": "계속 개선항목 찾아서 진행해줘",
      "key": "S9|ask|ee2615e0cb"
     },
     {
      "level": "warn",
-     "what": "같은 지시 5건",
-     "detail": "VMO 보완은 대상 전체 범위를 먼저 확정하고 플랜을 세운 뒤 목록 순서대로 하나씩 끝까지 진행하며, 도중에 생긴 추가 항목은 목록을 마무리한 뒤 다음 묶음으로 일괄 진행함",
-     "key": "S9|ask|5a5753b074"
+     "what": "같은 지시 6건",
+     "detail": "계속 개선항목 찾아서 진행",
+     "key": "S9|ask|24209909a0"
     },
     {
      "level": "warn",
      "what": "같은 지시 5건",
-     "detail": "VMO 에서 속도개선 관련 항목에 대해서나 보완 항목에 대해서 보완 진행 시 아래의 절차로 진행했으면 좋겠습니다. 속도 개선 관련 항목이면 속도 개선 관련 보완 필요 항목에 대해서 대상에 대해서 전체의 범위를 먼저 확정한 후, 이 범위에 대한 플랜을 수립하고, 플랜 수립 후 전체 개선 ",
-     "key": "S9|ask|078f2ce1db"
-    },
-    {
-     "level": "warn",
-     "what": "같은 지시 4건",
      "detail": "작업 종료 시 개선항목 찾아서 진행을 자동으로 진행되도록 해주세요",
      "key": "S9|ask|40e4279ead"
-    },
-    {
-     "level": "warn",
-     "what": "같은 지시 3건",
-     "detail": "사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림",
-     "key": "S9|ask|4df82d6e53"
-    },
-    {
-     "level": "warn",
-     "what": "같은 지시 3건",
-     "detail": "VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.",
-     "key": "S9|ask|d3c3e94758"
-    },
-    {
-     "level": "warn",
-     "what": "같은 지시 2건",
-     "detail": "웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임",
-     "key": "S9|ask|33c6fedf1f"
-    },
-    {
-     "level": "warn",
-     "what": "같은 지시 2건",
-     "detail": "개발자가 보는 화면분석서, UI 설계서는 분석 내역을 나열하지 않고 분류별, 기능 단위로 취합하고 AI 산출물 느낌의 단어를 쓰지 않음",
-     "key": "S9|ask|eccc26d31c"
-    },
-    {
-     "level": "warn",
-     "what": "같은 지시 2건",
-     "detail": "분석된 내용을 나열하는 형식으로 문서에 붙이는 것이 아니라, 내부의 CATEGORY 을 잘 분류하고 취합할 것들은 취합/정리해서 시인성을 높이는 것이 중요합니다",
-     "key": "S9|ask|733a9c5fa0"
     },
     {
      "level": "warn",
      "what": "같은 지시 2건",
      "detail": "병렬로 펼쳐서 진행",
      "key": "S9|ask|96f684b576"
+    },
+    {
+     "level": "warn",
+     "what": "같은 지시 2건",
+     "detail": "개선안 1번 승인할게요, 반영해주세요.",
+     "key": "S9|ask|fa3c49f4ee"
     }
    ],
    "info": {
-    "collectedAt": "2026-12-09T10:15:35+09:00",
-    "repeatFiles": 40,
-    "repeatAsks": 13
+    "collectedAt": "2026-12-14T14:51:23+09:00",
+    "repeatFiles": 13,
+    "repeatAsks": 6,
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:34+09:00",
-   "ms": 2,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:04+09:00",
+   "ms": 3,
+   "fp": "595be2c656"
   },
   "S10": {
    "id": "S10",
    "name": "용량",
-   "status": "warn",
-   "count": 2,
-   "items": [
-    {
-     "level": "warn",
-     "what": ".vibe/logs/2026-11-23T11-24-48_NSCM_BE.log 1.6GB",
-     "detail": "마지막 수정 2026-12-04 22:23",
-     "key": "S10|log|2026-11-23T11-24-48_NSCM_BE.log",
-     "file": ".vibe/logs/2026-11-23T11-24-48_NSCM_BE.log",
-     "gb": 1.6
-    },
-    {
-     "level": "warn",
-     "what": "nscm-be/logs/nscm.20261203.log 1.6GB",
-     "detail": "마지막 수정 2026-12-03 22:54 · BE 로컬 파일 로그(logback-spring.xml local FILE, config-local.yml logging.file.path ./logs) · 정리와 로그 수준 조정은 사용자 승인 대상",
-     "key": "S10|belog|nscm.20261203.log",
-     "file": "nscm-be/logs/nscm.20261203.log",
-     "gb": 1.6
-    }
-   ],
+   "status": "ok",
+   "count": 0,
+   "items": [],
    "info": {
-    "logsGB": 3.9,
-    "logFiles": 4682,
-    "bigFiles": 1,
-    "bakRepo": 11138,
-    "bakInstalled": 2098,
-    "snapDirs": 1212,
-    "beLogsGB": 2.2,
-    "beLogFiles": 9,
-    "beBigFiles": 1,
-    "diskFreeGB": 1406.1
+    "logsGB": 0.8,
+    "logFiles": 3099,
+    "bigFiles": 0,
+    "bakRepo": 30188,
+    "bakInstalled": 2549,
+    "snapDirs": 1862,
+    "beLogsGB": 0.2,
+    "beLogFiles": 10,
+    "beBigFiles": 0,
+    "diskFreeGB": 1275.4,
+    "bakKeep": {
+     "moved": 0,
+     "bytes": 0,
+     "kept": 1079,
+     "skipped": 0,
+     "fail": 0
+    },
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:34+09:00",
-   "ms": 282,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:05+09:00",
+   "ms": 575,
+   "fp": "595be2c656"
   },
   "S11": {
    "id": "S11",
    "name": "고정 문구",
    "status": "warn",
-   "count": 5,
+   "count": 6,
    "items": [
+    {
+     "level": "warn",
+     "what": "orch-batch.js 문장 규칙 위반 2건",
+     "detail": "수식어 1 번역투 1",
+     "key": "S11|orch-batch.js",
+     "file": "orch-batch.js",
+     "n": 2
+    },
     {
      "level": "warn",
      "what": "workbench.js 문장 규칙 위반 2건",
@@ -903,14 +940,6 @@
      "key": "S11|workbench.js",
      "file": "workbench.js",
      "n": 2
-    },
-    {
-     "level": "warn",
-     "what": "orch-batch.js 문장 규칙 위반 1건",
-     "detail": "수식어 1",
-     "key": "S11|orch-batch.js",
-     "file": "orch-batch.js",
-     "n": 1
     },
     {
      "level": "warn",
@@ -930,14 +959,15 @@
     }
    ],
    "info": {
-    "files": 107,
-    "violations": 5,
-    "report": ".vibe/orch/selfcheck/doc_style"
+    "files": 112,
+    "violations": 6,
+    "report": ".vibe/orch/selfcheck/doc_style",
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:11:52+09:00",
-   "ms": 2280,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:02+09:00",
+   "ms": 2332,
+   "fp": "595be2c656"
   },
   "S12": {
    "id": "S12",
@@ -946,62 +976,44 @@
    "count": 0,
    "items": [],
    "info": {
-    "orchKeys": 74,
-    "settings": 37
+    "orchKeys": 79,
+    "settings": 38,
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:11:52+09:00",
-   "ms": 48,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:03+09:00",
+   "ms": 98,
+   "fp": "595be2c656"
   },
   "S2": {
    "id": "S2",
    "name": "시험",
    "status": "fail",
-   "count": 5,
+   "count": 2,
    "items": [
     {
      "level": "fail",
-     "what": "t_ai_gate.js 실패",
-     "detail": "exit 1 · PASS 32 · FAIL 1 · FAIL ② VMU, VMA 대화, 체인 단계 = Claude, Copilot 갈림 전에 상한 검사  / SOME FAIL",
-     "key": "S2|t_ai_gate.js",
-     "file": "t_ai_gate.js"
+     "what": "t_packs.js 실패",
+     "detail": "exit 1 · PASS 28 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 종료 코드 0 0.1s 오류 도메인 검사 entities.csv:6 attr_id 'ITEM_GRP_CD' 약어 'GRP' 가 glossary.csv abbr 에 없음 / 도메인 검사 entities.csv:7 attr_id 'UNIT_CD' 약어 'UNIT' 가 glossary. / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL",
+     "key": "S2|t_packs.js",
+     "file": "t_packs.js"
     },
     {
-     "level": "fail",
-     "what": "t_copilot_lm.js 실패",
-     "detail": "exit 1 · PASS 38 · FAIL 1 · FAIL ④ askClaudeCore 첫 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore  / SOME FAIL",
-     "key": "S2|t_copilot_lm.js",
-     "file": "t_copilot_lm.js"
-    },
-    {
-     "level": "fail",
-     "what": "t_orch_batch.js 실패",
-     "detail": "exit 1 · PASS 85 · FAIL 0 · Node.js v24.22.2",
-     "key": "S2|t_orch_batch.js",
-     "file": "t_orch_batch.js"
-    },
-    {
-     "level": "fail",
-     "what": "t_spec_ctx.js 실패",
-     "detail": "exit 1 · PASS 18 · FAIL 1 · FAIL N1 NSCM 반환 키 35개 = 종전 33키 / SOME FAIL  PASS 18  FAIL 1",
-     "key": "S2|t_spec_ctx.js",
-     "file": "t_spec_ctx.js"
-    },
-    {
-     "level": "fail",
-     "what": "t_wb_donemark.js 실패",
-     "detail": "exit 1 · PASS 13 · FAIL 1 · FAIL ⑨ 이력 기록 3곳 win  / SOME FAIL",
-     "key": "S2|t_wb_donemark.js",
-     "file": "t_wb_donemark.js"
+     "level": "warn",
+     "what": "S2 t_orch_usercheck.js 동시 실행에서 흔들림 5회",
+     "detail": "7일 안 5회(s2) · 첫 실패 FAIL U62 check() 결과에 U62 실패  / FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패  · 마지막 2026-12-14T15:03:00+09:00",
+     "key": "S2|flaky|t_orch_usercheck.js",
+     "file": "t_orch_usercheck.js",
+     "flaky": true
     }
    ],
    "info": {
-    "files": 269,
-    "ok": 264,
-    "pass": 6900,
-    "fail": 4,
-    "sec": 88.1,
+    "files": 306,
+    "ok": 305,
+    "pass": 8994,
+    "fail": 2,
+    "sec": 159.5,
+    "parRerun": [],
     "skipped": [
      "t_orch_agent_real.js",
      "t_orch_agent_diag.js"
@@ -1009,67 +1021,98 @@
     "slow": [
      {
       "file": "t_agent_after_result.js",
-      "sec": 64
+      "sec": 77.8
      },
      {
       "file": "t_job_par.js",
-      "sec": 54.1
+      "sec": 69.9
      },
      {
       "file": "t_orch_wave.js",
-      "sec": 51.6
+      "sec": 61.5
      },
      {
-      "file": "t_packs.js",
-      "sec": 42.2
+      "file": "t_orch_selfcheck_stale.js",
+      "sec": 58.9
      },
      {
-      "file": "t_wave_early_close.js",
-      "sec": 36.3
+      "file": "t_orch_selfapply.js",
+      "sec": 55.5
      }
-    ]
+    ],
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:45:05+09:00",
-   "ms": 88594,
-   "fp": "893ae6c481",
-   "extFp": "ac507c4023",
-   "stale": true,
-   "staleWhy": "VM 파일 변경"
+   "at": "2026-12-14T15:48:00+09:00",
+   "ms": 159692,
+   "fp": "595be2c656",
+   "extFp": "8f3b8c9306"
   },
   "S13": {
    "id": "S13",
    "name": "사용자 지적",
    "status": "fail",
-   "count": 11,
+   "count": 24,
    "items": [
     {
      "level": "warn",
-     "what": "U3 자동 반영 대기 577건(지금 줄에 설 수 있는 안 없음)",
-     "detail": "최근 시도 2026-12-09 10:25 · 최근 간격 중앙값 7분(간격 75개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 run 65분째, BATCH JOB 목록 밖 577건 · 1. 20261203120203_SELF 20261201072653_INC 재발 서명에서 규칙 R4 와 wait.start 조건을  (8544분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 2. 20261201022120_SELF 자가진단 미확인 추적(S6)이 반영 뒤 값이 있는 확인 줄을 '반영 전 미측정' 때문에 남 (12004분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 3. 20261201022120_SELF_2 자가진단 S15 가 AI 진단을 하지 않는 L2 묶음에도 '다음 점검 때 진단' 이라고 적 (12004분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 4. 20261201033659_SELF 확장 프로세스가 claude 종료 이벤트 전에 끝나면 시도 1회가 남음 (11929분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 5. 20261201033700_SELF dispose 뒤 대화 대기열(p",
+     "what": "U3 자동 반영 대기 347건(줄 정체 표시, 실패 판정은 AI 자리 빈 시간)",
+     "detail": "같은 안이 줄 맨 앞에서 66분(2주기 29분 넘음) · 최근 시도 2026-12-14 15:44 · 최근 간격 중앙값 15분(간격 35개 실측) · 줄 맨 앞 20261205055958_SELF 66분째 · BATCH JOB 단계 run 3189분째, 준비 확인 2건, BATCH JOB 목록 밖 254건 · 보완 프로젝트 보류 173건 제외 · 1. 20261205055958_SELF 묶음 끝 게이트가 관계없는 팩 시험 실패로 이 안을 되돌림 (13548분 · 앞 차례 대기: 20261205014838_SELF(다시 세운 20261212134331_SELF)) / 2. 20261211083346_INC 모든 반영 게이트를 막는 시험의 수정 안은 자동 반영 줄 앞으로 보냄 (4754분 · 앞 차례 대기: 20261211080113_INC(다시 세운 20261212221406_SELF)) / 3. 20261209074443_INC 실행 중 BATCH JOB 의 멈춤을 고치는 안을 그 BATCH JOB 마무리 뒤로 미루지 (7683분 · 앞 차례 대기: 20261211080113_INC(다시 세운 20261212221406_SELF)) / 4. 202612051",
      "key": "S13|U3|propQueue",
      "uid": "U3",
      "quote": "VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지"
     },
     {
      "level": "warn",
-     "what": "U3 승인 뒤 사유가 있어 기다리는 개선안 5건",
-     "detail": "기준 30분 · 20261201155212_SELF DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 (승인 뒤 10763분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-09 10:31) / 20261202092746_INC 20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반 (승인 뒤 10060분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-09 10:31) / 20261126223020_SELF_2 BE 로그 백업 사본 4개 삭제(nscm-be/logs *.log.bak_20261123_ (승인 뒤 7381분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시",
+     "what": "U3 AI 자리 빈 지 3분, 할 일 91건",
+     "detail": "AI 자리 마지막 사용 끝 2026-12-14 15:44 · 기준 2주기 20분 · 지금 시작할 수 있는 일: 반영 91건(20261205055958_SELF, 20261211083346_INC, 20261209074443_INC), 사건 0건 · 24시간 AI 실행: 기타 AI 일 10번(끝 10), 진단 3번(끝 3), 개선안 반영 35번(결과 33, 끊김 2), 사건 에이전트 13번(끝 13) · 끊긴 반영 2건 · 창 다시 로드 3번",
+     "key": "S13|U3|slotUse",
+     "uid": "U3",
+     "quote": "VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지"
+    },
+    {
+     "level": "warn",
+     "what": "U3 승인 뒤 사유가 있어 기다리는 개선안 3건",
+     "detail": "기준 30분 · 20261201155212_SELF DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 (승인 뒤 18285분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-14 15:53) / 20261202092746_INC 20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반 (승인 뒤 17583분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-14 15:53) / 20261203190022_SELF SCP0005 팝업 크게 조절 뒤 오른쪽 아래 핸들을 가리는 클래스 없는 최상위 div 확 (승인 뒤 14902분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도",
      "key": "S13|U3|approvedQueue",
      "uid": "U3",
      "quote": "VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지"
     },
     {
+     "level": "warn",
+     "what": "U17 VMW 작업 목록 판정 못 함",
+     "detail": ".vibe/jobs 폴더 17개인데 job-runner.list(30) 0건(초기화 전이거나 목록 함수 오류)",
+     "key": "S13|U17|emptyList",
+     "uid": "U17",
+     "quote": "VMW 에 J20261120_115055 목록은 보이지 않습니다."
+    },
+    {
      "level": "fail",
-     "what": "U32 창 로드 뒤 컨설팅 미기동 158분",
-     "detail": "창 로드 2026-12-09 07:47(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
-     "key": "S13|U32|1796770071620",
+     "what": "U21 VMO 반영 실패 24시간 게이트 시험 26건",
+     "detail": "원인 부류 게이트 시험 26건 · 다른 부류(부류마다 2건 미만이면 따로 올리지 않음) 실행 끊김 1, 반영 안 됨 2 · 고친 안 반영 완료 33건 제외 · 반영할 수 없는 안 변경 없음 6건 제외 · 개선안 26개 · 마지막 2026-12-14 10:07 20261210180620_SELF '반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FA' · 20261210045803_SELF 2026-12-14 08:09, 20261211092841_SELF 2026-12-14 08:58, 20261209074721_SELF 2026-12-14 09:13, 20261211092839_SELF 2026-12-14 09:31, 20261210180620_SELF 2026-12-14 10:07",
+     "key": "S13|U21|게이트 시험|20261210180620_SELF|1797210448000",
+     "uid": "U21",
+     "quote": "추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에"
+    },
+    {
+     "level": "fail",
+     "what": "U21 VMO 반영 실패 24시간 반영 안 됨 2건",
+     "detail": "원인 부류 반영 안 됨 2건 · 다른 부류(부류마다 2건 미만이면 따로 올리지 않음) 게이트 시험 26, 실행 끊김 1 · 고친 안 반영 완료 33건 제외 · 반영할 수 없는 안 변경 없음 6건 제외 · 개선안 2개 · 마지막 2026-12-14 15:04 20261204213557_SELF '반영 실패. 반영 안 됨: 반려 권장, 재시도 불필요. 안 작성(2026-12-04) 뒤 사용자 지시 R494(2026-12-07 14:28, ' · 20261212061655_SELF 2026-12-14 06:59, 20261204213557_SELF 2026-12-14 15:04",
+     "key": "S13|U21|반영 안 됨|20261204213557_SELF|1797228275000",
+     "uid": "U21",
+     "quote": "추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에"
+    },
+    {
+     "level": "warn",
+     "what": "U32 컨설팅 대기(BATCH JOB B20261212_102540(보완) 진행 중) 136분, 마지막 미룸 15:32",
+     "detail": "창 로드 2026-12-14 13:32(activations.jsonl) · 마지막 컨설팅 2026-12-12 19:22(진단 12건, 로드맵 8건, 개선안 5건 등록, BATCH JOB 요청 BQ20261212_192227) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 로드 뒤 미룸 기록 3건(events.jsonl consult.hold) · 마지막 미룸 뒤 60분 + 10분 넘게 새 기록이 없으면 fail",
+     "key": "S13|U32|1797222735177",
      "uid": "U32",
      "quote": "리로드 했습니다.\nVMO 의 컨설팅 기능 기동되도록 해주세요."
     },
     {
      "level": "warn",
-     "what": "U35 승인한 개선안 대기 7380분(사유 있음) 20261203190022_SELF",
+     "what": "U35 승인한 개선안 대기 14902분(사유 있음) 20261203190022_SELF",
      "detail": "SCP0005 팝업 크게 조절 뒤 오른쪽 아래 핸들을 가리는 클래스 없는 최상위 div 확인 · 상태 pending · 사용자 승인 2026-12-04 07:25 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx)",
      "key": "S13|U35|20261203190022_SELF",
      "uid": "U35",
@@ -1077,7 +1120,7 @@
     },
     {
      "level": "warn",
-     "what": "U35 승인한 개선안 대기 10060분(사유 있음) 20261202092746_INC",
+     "what": "U35 승인한 개선안 대기 17583분(사유 있음) 20261202092746_INC",
      "detail": "20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반영 대기 대신 화면별 보완 판정 항목으로 옮김 · 상태 pending · 사용자 승인 2026-12-02 10:45 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePr",
      "key": "S13|U35|20261202092746_INC",
      "uid": "U35",
@@ -1085,7 +1128,7 @@
     },
     {
      "level": "warn",
-     "what": "U35 승인한 개선안 대기 10763분(사유 있음) 20261201155212_SELF",
+     "what": "U35 승인한 개선안 대기 18285분(사유 있음) 20261201155212_SELF",
      "detail": "DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 · 상태 pending · 사용자 승인 2026-12-01 23:02 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePr",
      "key": "S13|U35|20261201155212_SELF",
      "uid": "U35",
@@ -1093,73 +1136,146 @@
     },
     {
      "level": "warn",
-     "what": "U35 승인한 개선안 대기 7380분(사유 있음) 20261201104726_SELF",
-     "detail": "BE 로그 사본의 사본 6개 삭제(nscm-be/logs *.bak_20261123_self*.bak_20261127_self*, 106,084 · 상태 pending · 사용자 승인 2026-12-04 07:25 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029, n",
-     "key": "S13|U35|20261201104726_SELF",
-     "uid": "U35",
-     "quote": "VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요."
+     "what": "U41 BATCH JOB 사용자 보류 연쇄 요청 2건 Doc/vm_multi_project/p7/GATE_PASS",
+     "detail": "만들 요청 BQ20261205_SAMWON_PB SAMWON·PowerBuilder 상세 재개(P7 남은 일) · 이 요청은 재개 파일 Doc/vm_multi_project/hold/RESUME_SAMWON_PB 대기 · 기다리는 요청 BQ20261202_110738xxxxxxx VM 멀티 프로젝트 P8 SAMWON 시범, BQ20261202_110738xxxxxxxx VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분)",
+     "key": "S13|U41|hold|Doc/vm_multi_project/p7/GATE_PASS",
+     "uid": "U41",
+     "quote": "VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?"
     },
     {
      "level": "warn",
-     "what": "U35 승인한 개선안 대기 7381분(사유 있음) 20261126223020_SELF_2",
-     "detail": "BE 로그 백업 사본 4개 삭제(nscm-be/logs *.log.bak_20261123_self*, 54.9GB)와 스냅샷 사본 폴더 삭제 · 상태 pending · 사용자 승인 2026-12-04 07:24 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-be/logs/nscm.20261114.log.bak_20261123_self1121, nscm-be/logs/nscm.20261",
-     "key": "S13|U35|20261126223020_SELF_2",
-     "uid": "U35",
-     "quote": "VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요."
+     "what": "U43 BATCH JOB B20261212_102540 처리 속도 시간당 6.9건",
+     "detail": "run 시작 2026-12-12 10:38 뒤 53.2시간, 끝 369/507, 남은 항목 138건 · 기록 .vibe/orch/batches/B20261212_102540.md",
+     "key": "S13|U43|rate|B20261212_102540",
+     "uid": "U43",
+     "quote": "VMO의 BATCH JOB 이 다음 스텝으로 진행이 되지 않고 있습니다.\n그리고 VMO 상단에 사용자판단이 글자가 보이지 않도록 작은 BOX 로 보입니다. 원인확인 및 보완해주세요"
     },
     {
      "level": "fail",
-     "what": "U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxxxxxxg1",
-     "detail": "BATCH JOB B20261202_110738xxxxxxxxxxxg1 VM 멀티 프로젝트 P9 VibeCore 분리 GATE 판정 단계 run · 화면 보고 2026-12-09 10:25 카드 없음",
-     "key": "S13|U37|card|B20261202_110738xxxxxxxxxxxg1",
-     "uid": "U37",
-     "quote": "VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?"
+     "what": "U49 개선안 반영 게이트 384초(기준 300초) 20261211092841_SELF",
+     "detail": "2026-12-14 08:50~2026-12-14 08:56 회차 2개: 2026-12-14 08:53 S1,S2,S4 189초 · 2026-12-14 08:56 S1,S2,S4 177초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+     "key": "S13|U49|20261211092841_SELF|1797205807025",
+     "uid": "U49",
+     "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요"
     },
     {
      "level": "fail",
-     "what": "U41 BATCH JOB 요청 2건 선행 파일 없음 Doc/vm_multi_project/p7/GATE_PASS",
-     "detail": "막힌 요청 BQ20261202_110738xxxxxxx 5413분(기준 10분) · 막힌 요청 BQ20261202_110738xxxxxxxx 5413분(기준 10분) · 기다리는 요청 BQ20261202_110738xxxxxxx VM 멀티 프로젝트 P8 SAMWON 시범, BQ20261202_110738xxxxxxxx VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분) · 만들 요청 없음 · 기록 미확인 · REPORT Doc/vm_multi_project/p7/REPORT.md",
-     "key": "S13|U41|Doc/vm_multi_project/p7/GATE_PASS",
-     "uid": "U41",
-     "quote": "VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?"
+     "what": "U49 개선안 반영 게이트 355초(기준 300초) 20261210180620_SELF",
+     "detail": "2026-12-14 09:59~2026-12-14 10:05 회차 2개: 2026-12-14 10:02 S1,S2,S4 173초 · 2026-12-14 10:05 S1,S2,S4 167초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+     "key": "S13|U49|20261210180620_SELF|1797209999356",
+     "uid": "U49",
+     "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요"
     },
     {
      "level": "fail",
-     "what": "U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/hold/RESUME_SAMWON_PB",
-     "detail": "막힌 요청 BQ20261205_SAMWON_PB 5421분(기준 10분) · 기다리는 요청 BQ20261205_SAMWON_PB SAMWON·PowerBuilder 상세 재개(P7 남은 일) · 만들 요청 없음 · 기록 미확인 · REPORT Doc/vm_multi_project/hold/REPORT.md",
-     "key": "S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB",
-     "uid": "U41",
-     "quote": "VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?"
+     "what": "U49 개선안 반영 게이트 494초(기준 300초) 20261212192641_INC",
+     "detail": "2026-12-14 10:42~2026-12-14 10:50 회차 2개: 2026-12-14 10:45 S1,S2,S4 230초 · 2026-12-14 10:50 S1,S2,S4 233초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+     "key": "S13|U49|20261212192641_INC|1797212522957",
+     "uid": "U49",
+     "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요"
+    },
+    {
+     "level": "fail",
+     "what": "U49 개선안 반영 게이트 1181초(기준 300초) 20261205202756_SELF",
+     "detail": "2026-12-14 12:51~2026-12-14 13:11 회차 2개: 2026-12-14 13:06 S1,S2,S4 907초 · 2026-12-14 13:11 S1,S2,S4 273초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+     "key": "S13|U49|20261205202756_SELF|1797220308069",
+     "uid": "U49",
+     "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요"
+    },
+    {
+     "level": "fail",
+     "what": "U49 개선안 반영 게이트 686초(기준 300초) 20261204092417_SELF",
+     "detail": "2026-12-14 13:15~2026-12-14 13:26 회차 2개: 2026-12-14 13:23 S1,S2 459초(VM 파일 변경: orch-afterwork.js, orch-consult.js, test/t_orch_consult_roles.js) · 2026-12-14 13:26 S1,S2,S4 206초 다시 잼 1 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+     "key": "S13|U49|20261204092417_SELF|1797221728832",
+     "uid": "U49",
+     "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요"
+    },
+    {
+     "level": "fail",
+     "what": "U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-13 21:35",
+     "detail": "cpu_check.jsonl 2026-12-13 21:35~2026-12-13 21:45 표본 3개 · 차이 최대 59.2%p · 2026-12-13 21:35 VMO 65.4% · taskMgr 27% / 2026-12-13 21:40 VMO 33.6% · taskMgr 49% / 2026-12-13 21:45 VMO 12.8% · taskMgr 72%",
+     "key": "S13|U51|1797165321609",
+     "uid": "U51",
+     "quote": "작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요."
+    },
+    {
+     "level": "fail",
+     "what": "U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-14 03:45",
+     "detail": "cpu_check.jsonl 2026-12-14 03:45~2026-12-14 03:55 표본 3개 · 차이 최대 30.4%p · 2026-12-14 03:45 VMO 0% · taskMgr 19% / 2026-12-14 03:50 VMO 45.6% · taskMgr 76% / 2026-12-14 03:55 VMO 16.9% · taskMgr 37%",
+     "key": "S13|U51|1797187513587",
+     "uid": "U51",
+     "quote": "작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요."
+    },
+    {
+     "level": "fail",
+     "what": "U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 11분 연속 2026-12-14 04:05",
+     "detail": "cpu_check.jsonl 2026-12-14 04:05~2026-12-14 04:15 표본 3개 · 차이 최대 49.8%p · 2026-12-14 04:05 VMO 6.8% · taskMgr 25% / 2026-12-14 04:10 VMO 68.4% · taskMgr 25% / 2026-12-14 04:15 VMO 7.2% · taskMgr 57%",
+     "key": "S13|U51|1797188724358",
+     "uid": "U51",
+     "quote": "작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요."
+    },
+    {
+     "level": "fail",
+     "what": "U101 VM 시험 t_orch_batch_yield.js 전체 실행에서만 실패 1번",
+     "detail": "최근 24시간 · 2026-12-14 13:36 자가진단 'FAIL BATCH JOB 없음 + kick = R12 대기열에서 꺼냄 {\"on\":true,\"mode\":\"acceptEdits\",\"askQueued\":0,\"busy\":true,\"c' · 단독 실행은 통과 · 기준 1번",
+     "key": "S13|U101|t_orch_batch_yield.js",
+     "uid": "U101",
+     "quote": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+    },
+    {
+     "level": "fail",
+     "what": "U101 VM 시험 t_project_roundtrip.js 전체 실행에서만 실패 1번",
+     "detail": "최근 24시간 · 2026-12-14 13:49 자가진단 'FAIL P3 NSCM .vibe 파일 2172개(사건 2162개, 실행 기록 8개) sha256 같음, jobs 목록 18개 같음 (다른 파일 1)' · 단독 실행은 통과 · 기준 1번",
+     "key": "S13|U101|t_project_roundtrip.js",
+     "uid": "U101",
+     "quote": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+    },
+    {
+     "level": "fail",
+     "what": "U101 VM 시험 t_orch_usercheck.js 전체 실행에서만 실패 3번",
+     "detail": "최근 24시간 · 2026-12-13 18:59 자가진단 'FAIL U67 실패 표본: 3턴 보고 뒤 입력 없는 2턴 결과 = 실패 1 []' / 2026-12-14 10:50 자가진단 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패' / 2026-12-14 15:03 자가진단 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패' · 단독 실행은 통과 · 기준 1번",
+     "key": "S13|U101|t_orch_usercheck.js",
+     "uid": "U101",
+     "quote": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+    },
+    {
+     "level": "warn",
+     "what": "WB VMU 입력 2건 학습이 읽지 못함",
+     "detail": "24시간 안 runs.log 입력 25건 중 세션 기록 짝 없음 2건: 2026-12-14 10:56 클라우드 QA 에서 2026/12/11 일 SSP020 / 2026-12-14 13:10 결과 회신합니다.",
+     "key": "S13|WB|unread",
+     "uid": "WB"
     }
    ],
    "info": {
-    "ledger": 71,
-    "active": 44,
+    "ledger": 111,
+    "active": 77,
     "per": {
      "U1": 0,
      "U2": 0,
-     "U3": 2,
+     "U3": 3,
      "U4": 0,
-     "U5": 2,
+     "U5": 3,
      "U6": 0,
-     "U7": 2,
+     "U7": 3,
      "U8": 0,
      "U9": 0,
      "U10": 0,
      "U11": 0,
+     "U12": 0,
      "U13": 0,
      "U14": 0,
      "U15": 0,
      "U16": 0,
-     "U17": 0,
+     "U17": 1,
      "U18": 0,
      "U19": 0,
      "U20": 0,
-     "U21": 0,
+     "U21": 2,
      "U22": 0,
      "U23": 0,
      "U24": 0,
      "U25": 0,
+     "U26": 0,
      "U27": 0,
      "U28": 0,
      "U29": 0,
@@ -1168,132 +1284,178 @@
      "U32": 1,
      "U33": 0,
      "U34": 0,
-     "U35": 5,
+     "U35": 3,
      "U36": 0,
-     "U37": 1,
+     "U37": 0,
      "U38": 0,
      "U39": 0,
-     "U41": 2,
+     "U40": 0,
+     "U41": 1,
      "U42": 0,
-     "U43": 0,
-     "U44": 0,
+     "U43": 1,
+     "U44": 1,
      "U45": 0,
      "U46": 0,
-     "U47": 0
+     "U47": 0,
+     "U48": 0,
+     "U49": 5,
+     "U50": 0,
+     "U51": 3,
+     "U52": 0,
+     "U59": 0,
+     "U60": 0,
+     "U61": 0,
+     "U62": 0,
+     "U63": 0,
+     "U64": 0,
+     "U65": 0,
+     "U66": 0,
+     "U67": 0,
+     "U68": 0,
+     "U69": 0,
+     "U70": 0,
+     "U71": 0,
+     "U73": 0,
+     "U74": 0,
+     "U82": 0,
+     "U84": 0,
+     "U87": 0,
+     "U88": 0,
+     "U90": 0,
+     "U92": 0,
+     "U93": 0,
+     "U95": 0,
+     "U100": 0,
+     "U101": 3
     },
-    "coveredUntil": "2026-12-04T08:14:19+09:00",
-    "lastLearnAt": "2026-12-09T07:37:21+09:00",
-    "lastLearn": "새 프롬프트 40건: 기존 감지기 2 · 새 감지기 개선안 3 · 사용자 지시 규칙 16(같은 규칙 10) · 지적 아님 14",
-    "newPrompts": 357,
-    "wbInputs": 30,
-    "wbUnread": 0,
-    "scan": "worker 2026-12-09T10:25:34+09:00 141ms",
+    "coveredUntil": "2026-12-14T06:22:25+09:00",
+    "lastLearnAt": "2026-12-14T07:24:50+09:00",
+    "lastLearn": "새 프롬프트 12건: 기존 감지기 0 · 새 감지기 개선안 0 · 사용자 지시 규칙 2(같은 규칙 0) · 지적 아님 10",
+    "newPrompts": 26,
+    "wbInputs": 25,
+    "wbUnread": 2,
+    "scan": "같은 스레드",
     "learnStarted": true,
     "userRule": {
-     "rules": 444,
-     "active": 444,
-     "lastAt": "2026-12-09T07:47:19+09:00",
-     "lastResult": "규칙 16개 점검: 남은 곳 3, 개선안 3, 이미 올라간 안 0",
+     "rules": 591,
+     "active": 591,
+     "lastAt": "2026-12-14T09:56:02+09:00",
+     "lastResult": "규칙 2개 점검: 남은 곳 6, 개선안 6, 이미 올라간 안 0",
      "due": {
       "due": false,
       "why": "주기 전"
      }
     },
-    "userRuleStarted": false
+    "userRuleStarted": false,
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:36+09:00",
-   "ms": 1492,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:10+09:00",
+   "ms": 5379,
+   "fp": "595be2c656"
   },
   "S14": {
    "id": "S14",
    "name": "개입 정확도",
    "status": "warn",
-   "count": 2,
+   "count": 7,
    "items": [
     {
      "level": "warn",
-     "what": "FU 개입 효과 없음 17건",
+     "what": "BQ 개입 효과 없음 6건",
+     "detail": "개입 뒤에도 같은 문제가 남음",
+     "key": "S14|BQ|noeffect"
+    },
+    {
+     "level": "warn",
+     "what": "FU 개입 효과 없음 41건",
      "detail": "개입 뒤에도 같은 문제가 남음",
      "key": "S14|FU|noeffect"
     },
     {
      "level": "warn",
-     "what": "BQ 개입 효과 없음 216건",
+     "what": "incident 개입 효과 없음 12건",
      "detail": "개입 뒤에도 같은 문제가 남음",
-     "key": "S14|BQ|noeffect"
+     "key": "S14|incident|noeffect"
+    },
+    {
+     "level": "warn",
+     "what": "self 개입 효과 없음 2건",
+     "detail": "개입 뒤에도 같은 문제가 남음",
+     "key": "S14|self|noeffect"
+    },
+    {
+     "level": "warn",
+     "what": "S16 개입 효과 없음 9건",
+     "detail": "개입 뒤에도 같은 문제가 남음",
+     "key": "S14|S16|noeffect"
+    },
+    {
+     "level": "warn",
+     "what": "S13 개입 효과 없음 12건",
+     "detail": "개입 뒤에도 같은 문제가 남음",
+     "key": "S14|S13|noeffect"
+    },
+    {
+     "level": "warn",
+     "what": "S6 개입 효과 없음 3건",
+     "detail": "개입 뒤에도 같은 문제가 남음",
+     "key": "S14|S6|noeffect"
     }
    ],
    "info": {
     "days": 7,
-    "total": 862,
-    "ok": 613,
+    "total": 751,
+    "ok": 660,
     "false": 0,
-    "noeffect": 233,
-    "unknown": 11,
-    "pending": 2,
+    "noeffect": 86,
+    "unknown": 0,
+    "pending": 5,
     "react": 0,
-    "observe": []
+    "observe": [],
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:36+09:00",
-   "ms": 3,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:10+09:00",
+   "ms": 6,
+   "fp": "595be2c656"
   },
   "S15": {
    "id": "S15",
    "name": "진단 사다리",
    "status": "warn",
-   "count": 5,
+   "count": 1,
    "items": [
     {
      "level": "warn",
-     "what": "L2 진단 대기: 사용자 지적 U32 첫 감지(동작 수정 없음)",
-     "detail": "올림 조건 감지기 개선안 1건 효력(2026-11-26 18:23) 뒤 2026-12-09 07:47 첫 감지 · 동작 수정 개선안 반영 없음 · 다음 점검 때 진단",
-     "key": "S15|wait|L2|usercheck-first|U32"
-    },
-    {
-     "level": "warn",
-     "what": "L2 진단 대기: 사용자 지적 U41 첫 감지(동작 수정 없음)",
-     "detail": "올림 조건 감지기 개선안 1건 효력(2026-12-03 11:36) 뒤 2026-12-05 16:12 첫 감지 · 동작 수정 개선안 반영 없음 · 다음 점검 때 진단",
-     "key": "S15|wait|L2|usercheck-first|U41"
-    },
-    {
-     "level": "warn",
-     "what": "L2 진단 대기: 사용자 지적 U37 첫 감지(동작 수정 없음)",
-     "detail": "올림 조건 감지기 개선안 1건 효력(2026-12-02 06:09) 뒤 2026-12-09 10:11 첫 감지 · 동작 수정 개선안 반영 없음 · 다음 점검 때 진단",
-     "key": "S15|wait|L2|usercheck-first|U37"
-    },
-    {
-     "level": "warn",
-     "what": "개념 재정립 승인 대기: 개념 재정립: VMO CPU 사용량 측정 원천을 Windows 성능 카운터 하나로 모으고 1초 값과 30초 평균을 나눠 표시, 입장 판단은 평균",
-     "detail": "개선안 20261209043116_VISION · 문서 .vibe/orch/vision/concept_20261209_L4_useraxis_cpuMetricMismatch.md",
-     "key": "S15|l4|L4|useraxis|cpuMetricMismatch"
-    },
-    {
-     "level": "warn",
-     "what": "개념 재정립 승인 대기: 개념 재정립: VMO 판단 작업 실행 위치(확장 실행 프로세스 안 tick → 별도 VMO 엔진 프로세스), 12-09 근거 갱신",
-     "detail": "개선안 20261209043339_VISION · 문서 .vibe/orch/vision/concept_20261209_L4_useraxis_extHostBlock.md",
-     "key": "S15|l4|L4|useraxis|extHostBlock"
+     "what": "L3 진단 대기: extension.js 대상 개선안 반영 실패 2건(7일)",
+     "detail": "올림 조건 반영 실패 2건 ≥ 2 · 다음 점검 때 진단",
+     "key": "S15|wait|L3|applyfail|extension.js"
     }
    ],
    "info": {
-    "L3": 1,
-    "L4": 3,
+    "L3": 4,
+    "L4": 0,
     "dayRuns": 5,
-    "total": 30
+    "total": 30,
+    "recordOnly": 3,
+    "recordOnlyKeys": [
+     "L2|usercheck-first|U51",
+     "L2|usercheck-first|U49",
+     "L2|usercheck-first|U101"
+    ],
+    "proc": "engine"
    },
    "note": "",
-   "at": "2026-12-09T10:25:36+09:00",
-   "ms": 143,
-   "fp": "893ae6c481"
+   "at": "2026-12-14T15:48:11+09:00",
+   "ms": 420,
+   "fp": "595be2c656"
   },
   "S16": {
    "id": "S16",
    "name": "검사기 판정 결함",
    "status": "warn",
-   "count": 122,
+   "count": 119,
    "items": [
     {
      "level": "warn",
@@ -1416,38 +1578,17 @@
     },
     {
      "level": "warn",
-     "what": "세션 작업 놓친 것 점검 VM·VMO 코드 세션 10개 · 편집 1942회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
-     "detail": "0af975be VM 기능개선, f0aafda2 VMO 상단 빈 노란 BOX, e0cb01f9 VMO 배치 잡 진행 중단, a02a1add Vmo 배치 gate pass 실패",
+     "what": "세션 작업 놓친 것 점검 VM·VMO 코드 세션 3개 · 편집 563회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
+     "detail": "0af975be VM 기능개선, 13282a52 VM 기능개선3, 2ae3fef0 VM 기능개선 -  지정 2",
      "key": "S16|W|G|VM",
-     "rows": 1942
+     "rows": 563
     },
     {
      "level": "warn",
-     "what": "세션 작업 놓친 것 점검 검증 도구(그 밖) 세션 3개 · 편집 54회 · 파일 12개 · 맡은 점검 도구 결함(toolhealth_scan.py T1~T6)",
-     "detail": "0af975be VM 기능개선, d352ef74 마지막 세션 프롬프트와 작업 내용, 13282a52 VM 기능개선3",
+     "what": "세션 작업 놓친 것 점검 검증 도구(그 밖) 세션 2개 · 편집 3회 · 파일 3개 · 맡은 점검 도구 결함(toolhealth_scan.py T1~T6)",
+     "detail": "0af975be VM 기능개선, 13282a52 VM 기능개선3",
      "key": "S16|W|G|VERIFY",
-     "rows": 54
-    },
-    {
-     "level": "warn",
-     "what": "세션 작업 놓친 것 점검 CheckList 검사기 판정 세션 1개 · 편집 38회 · 파일 13개 · 맡은 점검 S16 원장 판정 결함(checker_defect_scan.py · orch-checkerscan diagLe",
-     "detail": "0af975be VM 기능개선",
-     "key": "S16|W|G|CHECKER",
-     "rows": 38
-    },
-    {
-     "level": "warn",
-     "what": "세션 작업 놓친 것 점검 CheckList 속도 저하 세션 1개 · 편집 10회 · 파일 2개 · 맡은 점검 CheckList 속도 저하 묶음(chkspeed_scan.py P1~P7)",
-     "detail": "0af975be VM 기능개선",
-     "key": "S16|W|G|CHKSPEED",
-     "rows": 10
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.GetColumnIndex(DefColumns.PROJ 12건/1화면",
-     "detail": "DMF0006 spdMain_CellDoubleClick:1077, DMF0006 spdMain_CellDoubleClick:1087, DMF0006 spdMain_CellDoubleClick:1088",
-     "key": "S16|A|LOCKFACTS|L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.G",
-     "rows": 12
+     "rows": 3
     },
     {
      "level": "warn",
@@ -1455,27 +1596,6 @@
      "detail": "DMF0049 EditButton:419, DMF0049 EditButton:423, DMF0049 EditButton:435, DMF0049 EditButton:444",
      "key": "S16|A|LOCKFACTS|L2|clbPlanResult.SelectedItem.ToString() == \"Plan\"",
      "rows": 10
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 e.Column == siMain.GetColumnIndex(DefColumns.Customer) 6건/1화면",
-     "detail": "DMF0003 spdMain_ComboSelChange:3482, DMF0003 spdMain_ComboSelChange:3502, DMF0003 spdMain_ComboSelChange:3507, DMF0003 spdMain_ComboSelChange:3573",
-     "key": "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Customer)",
-     "rows": 6
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 e.Column == siMain.GetColumnIndex(DefColumns.CustomerN) 6건/1화면",
-     "detail": "DMF0003 spdMain_ComboSelChange:3482, DMF0003 spdMain_ComboSelChange:3502, DMF0003 spdMain_ComboSelChange:3507, DMF0003 spdMain_ComboSelChange:3573",
-     "key": "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.CustomerN)",
-     "rows": 6
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 e.Column == siMain.GetColumnIndex(DefColumns.Team) 6건/1화면",
-     "detail": "DMF0003 spdMain_ComboSelChange:3482, DMF0003 spdMain_ComboSelChange:3502, DMF0003 spdMain_ComboSelChange:3507, DMF0003 spdMain_ComboSelChange:3573",
-     "key": "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Team)",
-     "rows": 6
     },
     {
      "level": "warn",
@@ -1500,27 +1620,6 @@
     },
     {
      "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 e.Column == siMain.GetColumnIndex(DefColumns.Measure) 3건/1화면",
-     "detail": "DMF0003 spdMain_ComboSelChange:3573, DMF0003 spdMain_ComboSelChange:3588, DMF0003 spdMain_ComboSelChange:3598",
-     "key": "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Measure)",
-     "rows": 3
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 e.Column == siMain.GetColumnIndex(DefColumns.ScmSiteIdN) 3건/1화면",
-     "detail": "DMF0003 spdMain_ComboSelChange:3573, DMF0003 spdMain_ComboSelChange:3588, DMF0003 spdMain_ComboSelChange:3598",
-     "key": "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.ScmSiteIdN)",
-     "rows": 3
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 iCol == siMain.GetColumnIndex(DefColumns.ScmSiteIdN) 3건/1화면",
-     "detail": "DMF0003 spdMain_ClipboardPasted:6556, DMF0003 spdMain_ClipboardPasted:6577, DMF0003 spdMain_ClipboardPasted:6582",
-     "key": "S16|A|LOCKFACTS|L2|iCol == siMain.GetColumnIndex(DefColumns.ScmSiteIdN)",
-     "rows": 3
-    },
-    {
-     "level": "warn",
      "what": "AS-IS 잠금 사실 해석 L2 iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + N 3건/1화면",
      "detail": "DMF0042 InsertRow:1470, DMF0042 InsertRow:1406, DMF0042 InsertRow:1469",
      "key": "S16|A|LOCKFACTS|L2|iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + N",
@@ -1531,13 +1630,6 @@
      "what": "AS-IS 잠금 사실 해석 L3 DMF0082 SetLockRange 근사 칸 범위 3건/1화면",
      "detail": "DMF0082 SetLockRange:9261, DMF0082 SetLockRange:9271, DMF0082 SetLockRange:9276",
      "key": "S16|A|LOCKFACTS|L3|DMF0082 SetLockRange 근사 칸 범위",
-     "rows": 3
-    },
-    {
-     "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L3 SSP0046 EditButton 근사 칸 범위 3건/1화면",
-     "detail": "SSP0046 EditButton:557, SSP0046 EditButton:563, SSP0046 EditButton:574",
-     "key": "S16|A|LOCKFACTS|L3|SSP0046 EditButton 근사 칸 범위",
      "rows": 3
     },
     {
@@ -1563,52 +1655,87 @@
     },
     {
      "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N 2건/1화면",
-     "detail": "DMF0006 spdMain_CellDoubleClick:1087, DMF0006 spdMain_CellDoubleClick:1088",
-     "key": "S16|A|LOCKFACTS|L2|popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N",
+     "what": "AS-IS 잠금 사실 해석 L2 siMain.GetColumnIndex(\"M_\" + nowYYYYMM) > siMain.GetColumnIndex(DefColumns.MEASURE) + N 2건/1화면",
+     "detail": "DMF0049 EditButton:423, DMF0049 InsertRow:1072",
+     "key": "S16|A|LOCKFACTS|L2|siMain.GetColumnIndex(\"M_\" + nowYYYYMM) > siMain.GetColumnInd",
      "rows": 2
     },
     {
      "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 sColName.IndexOf(\"D_\") == N 2건/1화면",
-     "detail": "DMF0003 spdMain_CellDoubleClick:2817",
-     "key": "S16|A|LOCKFACTS|L2|sColName.IndexOf(\"D_\") == N",
-     "rows": 2
+     "what": "AS-IS 잠금 사실 해석 L2 _division_type == N 1건/1화면",
+     "detail": "SCP0104 Insert_Row_Assign:5421",
+     "key": "S16|A|LOCKFACTS|L2|_division_type == N",
+     "rows": 1
     },
     {
      "level": "warn",
-     "what": "AS-IS 잠금 사실 해석 L2 siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\" 2건/1화면",
-     "detail": "SCP0007 SpdMain_ClipboardPasted:1263, SCP0007 SpdMain_ClipboardPasted:1265",
-     "key": "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"",
-     "rows": 2
+     "what": "AS-IS 잠금 사실 해석 L2 iCurCol - N > iStartCol 1건/1화면",
+     "detail": "DMF0044 EditButton:337",
+     "key": "S16|A|LOCKFACTS|L2|iCurCol - N > iStartCol",
+     "rows": 1
     },
     {
      "level": "warn",
-     "what": "보완 대상 발굴 D1 진행 기록의 남은 일·미확인 14건/0화면",
-     "detail": "Doc/verify/_ENGINE_MASTER.md:1895, Doc/verify/_ENGINE_MASTER.md:1923, Doc/verify/_ENGINE_MASTER.md:1937, Doc/verify/_ENGINE_MASTER.md:1966",
+     "what": "AS-IS 잠금 사실 해석 L2 iResultCol > iStartCol 1건/1화면",
+     "detail": "SSP0046 InsertRow:1059",
+     "key": "S16|A|LOCKFACTS|L2|iResultCol > iStartCol",
+     "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 잠금 사실 해석 L2 int.Parse(sPeriod[N].Substring(N, N)) <= Convert.ToUIntN(DateTime.Now.ToString(\"yyyyMM\")) 1건/1화면",
+     "detail": "DMF0021 EditButton:1075",
+     "key": "S16|A|LOCKFACTS|L2|int.Parse(sPeriod[N].Substring(N, N)) <= Convert.ToUIntN(Date",
+     "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 잠금 사실 해석 L2 strSel_Division.Length==N 1건/1화면",
+     "detail": "SCP0007 InsertButton:411",
+     "key": "S16|A|LOCKFACTS|L2|strSel_Division.Length==N",
+     "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 잠금 사실 해석 L3 SSP0046 InsertRow 근사 칸 범위 1건/1화면",
+     "detail": "SSP0046 InsertRow:1059",
+     "key": "S16|A|LOCKFACTS|L3|SSP0046 InsertRow 근사 칸 범위",
+     "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "보완 대상 발굴 D1 진행 기록의 남은 일·미확인 13건/0화면",
+     "detail": "Doc/verify/_ENGINE_MASTER.md:1923, Doc/verify/_ENGINE_MASTER.md:1937, Doc/verify/_ENGINE_MASTER.md:1966, Doc/verify/_ENGINE_MASTER.md:1976",
      "key": "S16|A|DISCOVER|D1|ENGINE_MASTER",
-     "rows": 14
+     "rows": 13
     },
     {
      "level": "warn",
-     "what": "보완 대상 발굴 D4 자가 시험 없는 검증 도구(최근 바뀜) 3건/0화면",
-     "detail": "tools/Harness/verify/judge.py, tools/Harness/verify/make_verify_docs.py, tools/Harness/verify/verify_if_stale.py",
-     "key": "S16|A|DISCOVER|D4|selftest",
+     "what": "보완 대상 발굴 D1 VM CHANGELOG 의 미확인 항목 8건/0화면",
+     "detail": "tools/VibeManager/CHANGELOG.md:27, tools/VibeManager/CHANGELOG.md:31, tools/VibeManager/CHANGELOG.md:39, tools/VibeManager/CHANGELOG.md:47",
+     "key": "S16|A|DISCOVER|D1|CHANGELOG",
+     "rows": 8
+    },
+    {
+     "level": "warn",
+     "what": "보완 대상 발굴 D7 사람 세션 미확인·남은 일 735f591e VM 기능개선3 3건/0화면",
+     "detail": "세션 735f591e 2026-12-14 13:19, 세션 735f591e 2026-12-14 13:21",
+     "key": "S16|A|DISCOVER|D7|session:735f591e",
      "rows": 3
-    },
-    {
-     "level": "warn",
-     "what": "보완 대상 발굴 D7 사람 세션 미확인·남은 일 13282a52 VM 기능개선3 5건/0화면",
-     "detail": "세션 13282a52 2026-12-08 23:29, 세션 13282a52 2026-12-08 23:45, 세션 13282a52 2026-12-08 23:49",
-     "key": "S16|A|DISCOVER|D7|session:13282a52",
-     "rows": 5
     },
     {
      "level": "warn",
      "what": "보완 대상 발굴 D7 사람 세션 미확인·남은 일 0af975be VM 기능개선 3건/0화면",
-     "detail": "세션 0af975be 2026-12-07 18:18, 세션 0af975be 2026-12-07 18:27, 세션 0af975be 2026-12-07 18:38",
+     "detail": "세션 0af975be 2026-12-14 11:33, 세션 0af975be 2026-12-14 11:52, 세션 0af975be 2026-12-14 11:55",
      "key": "S16|A|DISCOVER|D7|session:0af975be",
      "rows": 3
+    },
+    {
+     "level": "warn",
+     "what": "보완 대상 발굴 D7 사람 세션 미확인·남은 일 2ae3fef0 VM 기능개선 -  지정 2 2건/0화면",
+     "detail": "세션 2ae3fef0 2026-12-14 13:15, 세션 2ae3fef0 2026-12-14 13:23",
+     "key": "S16|A|DISCOVER|D7|session:2ae3fef0",
+     "rows": 2
     },
     {
      "level": "warn",
@@ -1714,10 +1841,45 @@
      "detail": "(공통) excuteQuryException:306",
      "key": "S16|A|FACTS|U|3170ad14|fox 후보식 {?string.Empty}",
      "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 사실 추출기(잠금 외) UNRESOLVED fox 후보식 {?lstSQL[jdx]} 1건/0화면",
+     "detail": "(공통) excuteQuryException:306",
+     "key": "S16|A|FACTS|U|5f747d56|fox 후보식 {?lstSQL[jdx]}",
+     "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 사실 추출기(잠금 외) UNRESOLVED fox 후보식 SELECT NEXT VALUE FOR {?arg:p_sequence_name}; 1건/0화면",
+     "detail": "(공통) Execute:579",
+     "key": "S16|A|FACTS|U|976c1b39|fox 후보식 SELECT NEXT VALUE FOR {?arg:p_sequence_nam",
+     "rows": 1
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 실측(런처) A3 증거 미측정: 그리드 헤더 9건/4화면",
+     "detail": "Doc/asislive/FP06969/run_20261112_211453/run.json, Doc/asislive/FP06969/run_20261113_005344/run.json, Doc/asislive/FP06969/run_20261113_050850/run.json, Doc/asislive/FP88888/run_20261112_193055/run.json",
+     "key": "S16|A|ASISLIVE|A3|증거 미측정: 그리드 헤더",
+     "rows": 9
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 실측(런처) A1 화면 열기 실패: no response within 180s (cmd=open) 24건/3화면",
+     "detail": "Doc/asislive/DMF0081/run_20261112_185550/run.json, Doc/asislive/DMF0081/run_20261112_214238/run.json, Doc/asislive/DMF0081/run_20261113_103302_acts/acts.json, Doc/asislive/DMF0081/run_20261114_134541_acts_pre_cboBucketType_i0/acts.json",
+     "key": "S16|A|ASISLIVE|A1|화면 열기 실패: no response within Ns (cmd=open)",
+     "rows": 24
+    },
+    {
+     "level": "warn",
+     "what": "AS-IS 실측(런처) A1 화면 열기 실패: TimeoutException: UI thread busy (modal dialog?) 10건/2화면",
+     "detail": "Doc/asislive/SCP0095/run_20261211_181503/run.json, Doc/asislive/SCP0095/run_20261211_185102/run.json, Doc/asislive/SCP0095/run_20261211_190840/run.json, Doc/asislive/SCP0095/run_20261213_073318/run.json",
+     "key": "S16|A|ASISLIVE|A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+     "rows": 10
     }
    ],
    "info": {
-    "at": "2026-12-04 16:41:22",
+    "at": "2026-12-13 02:17:42",
     "ledgers": 59,
     "rows": 123470,
     "ignored": 12497,
@@ -1725,25 +1887,24 @@
     "sessionWork": {
      "areas": {
       "LOCKFACTS": {
-       "at": "2026-12-04 01:06:29",
+       "at": "2026-12-13 03:13:24",
        "totals": {
         "L5": 0,
         "L6": 0,
-        "L2": 80,
-        "L3": 24
+        "L2": 26,
+        "L3": 17
        },
-       "clusters": 38,
-       "ignored": 1399
+       "clusters": 16,
+       "ignored": 1458
       },
       "DISCOVER": {
-       "at": "2026-12-09 10:25:38",
+       "at": "2026-12-14 15:48:16",
        "totals": {
-        "D1": 1,
-        "D4": 1,
-        "D7": 2
+        "D1": 2,
+        "D7": 3
        },
-       "clusters": 4,
-       "ignored": 8
+       "clusters": 5,
+       "ignored": 7
       },
       "FORMSCEN": {
        "at": "2026-12-03 19:02:38",
@@ -1754,7 +1915,7 @@
        "ignored": 0
       },
       "FACTS": {
-       "at": "2026-12-09 00:24:04",
+       "at": "2026-12-11 18:34:08",
        "totals": {
         "UNRESOLVED": 55,
         "WRAPS_FOX_REQUEST": 733,
@@ -1762,16 +1923,16 @@
         "COMBO_UNRESOLVED": 61,
         "TOBE_PACK": 0,
         "INPUT_MIXED": 0,
-        "INPUT_STALE": 0,
+        "INPUT_STALE": 1,
         "INPUT_ORDER": 0
        },
        "clusters": 15,
        "ignored": 34
       },
       "ASISLIVE": {
-       "at": "2026-12-05 19:24:49",
+       "at": "2026-12-13 08:02:43",
        "totals": {
-        "A1": 33,
+        "A1": 39,
         "A2": 210,
         "A3": 9,
         "A4": 45,
@@ -1782,34 +1943,35 @@
        "ignored": 145
       },
       "CHKSPEED": {
-       "at": "2026-12-09 00:24:07",
-       "totals": {
-        "P1": 3,
-        "P2": 1,
-        "P3": 3,
-        "P6": 1,
-        "P8": 2
-       },
-       "clusters": 10,
-       "ignored": 1121
+       "at": "2026-12-14 00:26:03",
+       "totals": {},
+       "clusters": 0,
+       "ignored": 29
       },
       "GENCAND": {
-       "at": "2026-12-09 10:25:40",
+       "at": "2026-12-14 15:48:17",
        "totals": {
-        "G1": 15,
-        "G2": 4,
-        "G3": 25
+        "G1": 10,
+        "G3": 2
        },
-       "clusters": 44,
-       "ignored": 969
+       "clusters": 12,
+       "ignored": 23
+      },
+      "SELFTEST": {
+       "at": "2026-12-14 15:48:17",
+       "totals": {
+        "S1": 52
+       },
+       "clusters": 52,
+       "ignored": "0facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음) (tools/Harness/verify/_tmp_new_sort.py:4)판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)"
       },
       "VERIFY": {
-       "at": "2026-12-09 10:12:03",
+       "at": "2026-12-14 15:48:23",
        "totals": {
-        "T6": 88
+        "T6": 42
        },
-       "clusters": 88,
-       "ignored": 7
+       "clusters": 42,
+       "ignored": 16
       },
       "FE": {
        "at": "2026-12-03 15:01:49",
@@ -1824,112 +1986,120 @@
       }
      },
      "sessionWork": {
-      "at": "2026-12-09 10:25:37",
-      "sessions": 27,
-      "areas": 23,
+      "at": "2026-12-14 15:48:11",
+      "sessions": 15,
+      "areas": 22,
       "totals": {
        "W": 0,
-       "G": 4,
-       "trows_dropped": 19
+       "G": 2,
+       "trows_dropped": 15
       }
      }
-    }
+    },
+    "proc": "engine"
    },
    "note": "",
-   "scanMs": 4315,
-   "scanEnd": "2026-12-09T10:25:40+09:00",
-   "at": "2026-12-09T10:25:40+09:00",
-   "ms": 4315,
-   "fp": "893ae6c481"
+   "scanMs": 12658,
+   "scanEnd": "2026-12-14T15:48:23+09:00",
+   "at": "2026-12-14T15:48:23+09:00",
+   "ms": 12660,
+   "fp": "595be2c656"
   },
   "S17": {
    "id": "S17",
    "name": "토큰 낭비",
    "status": "fail",
-   "count": 3,
+   "count": 4,
    "items": [
     {
      "level": "fail",
-     "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/packs/domain/_lib/domain_check.js(경고 6번 연속)",
-     "detail": "5번, 결과 109K 자, 뒤 응답이 다시 읽은 추정 1.1M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 0bfb22fc, 2704cc08, 45bd4434, 61d655f9, c6c9df32. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-     "key": "S17|T2|169db30876"
+     "what": "같은 개선안 20261204042623_SELF_2 를 5개 세션이 반영(6.7M 토큰)",
+     "detail": "24시간 안 세션 5개(편집 없음 0개), 처음 2026-12-13T14:23, 마지막 2026-12-13T15:14. 세션 01c1d8c2, 41689a32, 41bdef58, 6fed0f5e, 99103ca4. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+     "key": "S17|T1|20261204042623_SELF_2"
     },
     {
      "level": "fail",
-     "what": "편집 없이 끝난 반영 세션 8개",
-     "detail": "8개 10.9M 토큰. 안 20261209080108_SELF, 20261209013439_SELF, 20261209092210_SELF, 20261209032438_SELF, 20261209062826_SELF, 20261209080105_SELF. 세션 0446f00e, 05810b43, 0fb82c2d, 225d325a, 532a307c, 62a73403. 세션 끝 보고에서 편집하지 않은 이유(이미 반영, before_after 비어 있음, 시험 대기)를 보고 띄우기 전에 코드로 가를 수 있는 것을 찾음. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-     "key": "S17|T3"
+     "what": "같은 개선안 20261210164852_INC 를 6개 세션이 반영(5.3M 토큰)",
+     "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T23:25, 마지막 2026-12-13T22:04. 세션 0b4857bf, 1d85d8b5, 259fb7f6, 882c1787, b24e9588, e37e93d1. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+     "key": "S17|T1|20261210164852_INC"
     },
     {
      "level": "fail",
-     "what": "같은 읽기, 명령 반복 385번(경고 18번 연속)",
-     "detail": "편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 Bash cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/exte 11번 / Bash cd /c/Projects/NSCM/tools/VibeManager; ext=~/.vscode/ex 7번 / Bash cd \"$TEMP/uat_render\" && PYTHONPATH=\"$TEMP/pymupdf_lib\" 6번 / Bash cd /c/Projects/NSCM; timeout # python tools/Role/dbeng/ 5번 / Bash cd C:/Projects/NSCM; date '+%F %T'; node C:/Users/LG/Ap 4번. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-     "key": "S17|T4"
+     "what": "같은 개선안 20261210024501_INC 를 6개 세션이 반영(4.8M 토큰)",
+     "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T09:47, 마지막 2026-12-13T10:38. 세션 154c21d2, 312200fa, 4189a2ea, 55591ae2, 98599f28, a9c05253. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+     "key": "S17|T1|20261210024501_INC"
+    },
+    {
+     "level": "fail",
+     "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-usercheck.js(경고 12번 연속)",
+     "detail": "10번, 결과 260K 자, 뒤 응답이 다시 읽은 추정 1.3M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 01c1d8c2, 2a55e148, 41689a32, 41bdef58, 4724686d. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+     "key": "S17|T2|d9ba3d769b"
     }
    ],
    "info": {
     "hours": 24,
-    "sessions": 319,
-    "ctx": 421740866,
+    "sessions": 284,
+    "ctx": 550740853,
     "byKind": {
      "vmo-apply": {
-      "sessions": 88,
-      "resp": 1676,
-      "ctx": 139333820
-     },
-     "vmo-check": {
-      "sessions": 25,
-      "resp": 320,
-      "ctx": 30294545
-     },
-     "vm": {
-      "sessions": 177,
-      "resp": 2347,
-      "ctx": 230686763
+      "sessions": 182,
+      "resp": 1783,
+      "ctx": 188635997
      },
      "vmo-other": {
-      "sessions": 21,
-      "resp": 213,
-      "ctx": 15034996
+      "sessions": 45,
+      "resp": 386,
+      "ctx": 40833003
      },
-     "vmo-batch": {
-      "sessions": 8,
-      "resp": 90,
-      "ctx": 6390742
+     "vmo-check": {
+      "sessions": 54,
+      "resp": 463,
+      "ctx": 47098795
+     },
+     "vm": {
+      "sessions": 3,
+      "resp": 1327,
+      "ctx": 274173058
      }
     },
-    "bigResults": 33,
-    "firstMed": 56306,
-    "firstN": 142,
-    "sameCalls": 385,
-    "cacheBreaks": 8,
-    "skipped": [],
-    "ms": 167
+    "bigResults": 150,
+    "firstMed": 61291,
+    "firstN": 281,
+    "sameCalls": 7,
+    "cacheBreaks": 0,
+    "cacheExpire": 16,
+    "cacheCompact": 5,
+    "cacheModel": 0,
+    "cacheKept": 8,
+    "skipped": [
+     "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 306MB"
+    ],
+    "ms": 246,
+    "proc": "engine"
    },
    "note": "",
-   "scanMs": 171,
-   "scanMsAt": 1796777156364,
-   "scanEnd": "2026-12-09T09:45:56+09:00",
-   "at": "2026-12-09T10:25:40+09:00",
-   "ms": 0,
-   "fp": "893ae6c481"
+   "scanMs": 251,
+   "scanMsAt": 1797230904134,
+   "scanEnd": "2026-12-14T15:48:24+09:00",
+   "at": "2026-12-14T15:48:24+09:00",
+   "ms": 252,
+   "fp": "595be2c656"
   }
  },
- "at": "2026-12-09T10:45:06+09:00",
- "ms": 1796780706234,
+ "at": "2026-12-14T15:53:27+09:00",
+ "ms": 1797231207963,
  "why": "개선안 반영 게이트",
  "ran": [
   "S1",
-  "S2",
   "S4"
  ],
- "fp": "893ae6c481",
+ "fp": "595be2c656",
  "summary": {
   "fail": 5,
-  "warn": 8,
-  "ok": 4,
+  "warn": 7,
+  "ok": 5,
   "skip": 0,
-  "failItems": 14
+  "failItems": 24
  },
  "newIncidents": [
   "20261120_150101_R12_ALL",
@@ -1951,30 +2121,33 @@
  },
  "autoSyncDocs": {
   "ok": true,
-  "at": "2026-12-09T10:25:40+09:00",
+  "at": "2026-12-14T15:48:24+09:00",
   "by": "VMO 자동(기록 문서)",
-  "tag": "20261209_sync1025",
+  "tag": "20261214_sync1548",
   "copied": [
    "CHANGELOG.md"
   ],
   "fail": []
  },
  "styleL1": {
-  "at": "2026-12-09T10:12:03+09:00",
+  "at": "2026-12-14T15:48:24+09:00",
   "up": [
-   "orch-batch.js 0 → 1",
+   "orch-batch.js 0 → 2",
    "orch-dict.js 0 → 1",
    "orch-selfcheck.js 0 → 1",
    "workbench.js 0 → 2"
   ],
   "open": "20261203150018_SELF"
  },
- "stale": true,
- "staleFp": "16ff5b4052",
+ "stale": false,
+ "staleFp": "6f264a9328",
  "autoRegistry": {
-  "at": "2026-12-09T09:54:35+09:00",
+  "at": "2026-12-09T16:56:30+09:00",
   "added": [
-   "tools/Harness/verify/judge_msgcsv_selftest.py"
+   "tools/DbConn/msg_guard.py"
   ]
- }
+ },
+ "reused": [
+  "S2"
+ ]
 }

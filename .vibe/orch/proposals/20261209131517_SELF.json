@@ -1,0 +1,112 @@
+{
+  "id": "20261209131517_SELF",
+  "at": "2026-12-09T13:15:17+09:00",
+  "ms": 1796789717910,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 n 이 core 계층이 실제로 쓰이는 경우를 시험하지 못함 사본 nscm 에 자산이 남아 전부 project 가 이김",
+  "title": "게이트 6 이 CORE 계층이 실제로 쓰이는 경우를 시험하지 못함(사본 NSCM 에 자산이 남아 전부 PROJECT 가 이김)",
+  "evidence": "Doc/vm_multi_project/p9/gate6_assets.json totals.after_win_by_layer {NSCM:286}, shadowed_same_hash 191",
+  "targets": [
+    "Doc/vm_multi_project/p9/rehearsal_move.json"
+  ],
+  "before_after": "이동 목록에서 CORE 로 옮긴 자산을 사본 NSCM 에서 지우는 단계 확인 → 게이트 6 다시 측정",
+  "verify": "gate6.js 다시 실행 시 after_win_by_layer 에 CORE 건수 191 이상이고 빠진 이름 0, 불일치 0. 반영 전 미측정",
+  "rollback": "사본 다시 복사(p9_copy_resume.py)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T20:41:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:41:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2041"
+    },
+    {
+      "at": "2026-12-13T20:41:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T20:46:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T20:46:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. gate6.js(sha256 b3c44b30...) 2026-12-13 20:44:28 반영 전: \"pass\":false, \"missing_after\":4, \"hash_mismatch\":10, \"shadowed_same_hash\":191, \"after_win_by_layer\":{\"NSCM\":286} → 20:45:03 반영 뒤: \"pass\":true, \"before_names\":290, \"after_names\":290, \"missing_after\":0, \"hash_mismatch\":0, \"shadowed_same_hash\":0, \" · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-41-55_20261209131517SELF_claude_orch.log",
+      "sec": 240,
+      "costUsd": 1.1548596000000004,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p6/install_sha.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/p9_copy_resume.py",
+        "Doc/vm_multi_project/p9/rehearsal_move.json",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103422_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162089348,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797162114234,
+  "aiEndMs": 1797162355629,
+  "verifyJudge": {
+    "at": "2026-12-13T20:46:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2041",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162361820,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/p9_gate6_work/gate6.js C:/Projects/NSCM <사본 NSCM> <사본 VibeCore> 실행. 반영 전 after_win_by_layer {NSCM:286}, missing_after 4, hash_mismatch 10, pass false → 반영 뒤 {CORE:191, NSCM:99}, missing_after 0, hash_mismatch 0, pass true. 기록을 쓴 뒤 1회 더 실행해 같은 값"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/rehearsal_move.json"
+    ],
+    "verify_result": "gate6.js(sha256 b3c44b30...) 2026-12-13 20:44:28 반영 전: \"pass\":false, \"missing_after\":4, \"hash_mismatch\":10, \"shadowed_same_hash\":191, \"after_win_by_layer\":{\"NSCM\":286} → 20:45:03 반영 뒤: \"pass\":true, \"before_names\":290, \"after_names\":290, \"missing_after\":0, \"hash_mismatch\":0, \"shadowed_same_hash\":0, \"after_win_by_layer\":{\"CORE\":191,\"NSCM\":99}. p9_move.py copy rc 0 같음=184 복사=7, delete rc 0 삭제=191",
+    "note": "저장소 밖 변경은 리허설 사본(%TEMP%/p9_rehearsal)뿐임. 12-09 사본 뒤 원본에서 바뀐 자산 10건과 새 자산 4건을 사본에 다시 복사한 뒤 측정함. 사본 NSCM 은 자산 191건이 지워진 상태로 둠. PACK 계층이 이긴 건수는 0이라 PACK 우선순위는 미시험. 원본 자산이 다시 바뀌면 사본과 불일치가 또 나옴. 측정 출력은 %TEMP%/p9_gate6_self131517(before.json, after.json, after2.json)"
+  },
+  "snap": "prop_20261209131517_SELF",
+  "earlyClosed": "2026-12-13T20:46:01+09:00"
+}

@@ -1,0 +1,149 @@
+{
+  "id": "20261210_055349_R12_ALL_2",
+  "at": "2026-12-10T05:53:49+09:00",
+  "ms": 1796849629553,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 2건",
+  "screen": "",
+  "sig": "R12|S13|U50|20261203090808_SELF",
+  "count": 1,
+  "repeat": null,
+  "detail": "24시간 안 · 작업 모드 DB_ONLY · 20261203170706_SELF 반려 2026-12-10 03:49 · 처리 가능 대상 Doc/tobefacts/screens/DMD0001, Doc/tobefacts/screens/DMF0005_01, Doc/tobefacts/screens/DMF0021_01 외 1개 / 20261203090808_SELF 반려 2026-12-10 03:52 · 처리 가능 대상 .vibe/orch/proposals/20261202132921_SELF.json, .vibe/orch/proposals/20261202165312_SELF.json, .vibe/orch/proposals/20261202175604_SELF.json 외 1개",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U50|20261203090808_SELF",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T12:14:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T12:21:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U50 감지기 humanWaitOverReject(tools/VibeManager/orch-usercheck.js:1497-1499)가 VMO 반려를 모두 처리 가능한 안의 오판으로 셈. 반영 실패 진단의 reject 는 할 일 없는 안만 고름(orch-selfcheck.js:1258). 진단이 reject 로 판정하면 repair.decision 에 reject 가 남음(orch-selfcheck.js:1318-1321). 감지기는 이 칸을 보지 않음. 20261203170706_SELF 는 대상 폴더 4개가 없고, 2026120 · 개선안 등록 20261210122129_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T12-14-25_claude_orch.log",
+      "sec": 422,
+      "turns": 13,
+      "costUsd": 0.8209862,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T20:23:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210122129_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:17+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 3108분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:22+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:43+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 84분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:53:28+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:14+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 148분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T06:08:23+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U50 감지기 humanWaitOverReject(tools/VibeManager/orch-usercheck.js:1497-1499)가 VMO 반려를 모두 처리 가능한 안의 오판으로 셈. 반영 실패 진단의 reject 는 할 일 없는 안만 고름(orch-selfcheck.js:1258). 진단이 reject 로 판정하면 repair.decision 에 reject 가 남음(orch-selfcheck.js:1318-1321). 감지기는 이 칸을 보지 않음. 20261203170706_SELF 는 대상 폴더 4개가 없고, 20261203090808_SELF 는 대상 4건과 대체할 안이 applied 임(2026-12-10 12:19 확인). 두 반려 모두 맞는 판단임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 2건의 repair, history, reason 칸 조회",
+        "result": "두 건 모두 repair.decision reject, 사유 '할 일 없음'"
+      },
+      {
+        "grade": "A",
+        "what": "ls 로 Doc/tobefacts/screens/DMD0001, DMF0005_01, DMF0021_01, DMF0035_01 확인",
+        "result": "4개 모두 없음"
+      },
+      {
+        "grade": "A",
+        "what": "20261202132921_SELF, 20261202165312_SELF, 20261202175604_SELF, 20261202233533_SELF, 20261203043317_SELF 상태 조회",
+        "result": "5건 모두 applied"
+      },
+      {
+        "grade": "A",
+        "what": "7일 안 VMO 반려 6건과 reject 경로 대조(orch-selfcheck.js:1303, 1319, 1321, 1325)",
+        "result": "진단 reject 경로만 repair.decision reject 를 남김. 포기 경로 3곳은 남기지 않음"
+      },
+      {
+        "grade": "A",
+        "what": ".vibe/orch/open_proposals.md 528줄에서 U50, humanWaitOverReject, 반려 검색",
+        "result": "같은 원인의 안 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 수정 파일이 없어 돌릴 시험이 없음. 개선안 반영 뒤 node tools/VibeManager/test/t_orch_usercheck.js 로 확인. 2026-12-10 12:19 조회값: 대상 폴더 4개 없음, 개선안 5건 applied",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U50 감지기가 할 일 없어 반려한 안(진단 decision reject)을 처리 가능한 안으로 세지 않게 함",
+      "evidence": "사건 20261210_055349_R12_ALL_2 · 20261203170706_SELF(대상 폴더 4개 없음, 반려 03:49), 20261203090808_SELF(대상 4건 applied, 반려 03:52) · reject 기준 orch-selfcheck.js:1258 · decision 기록 orch-selfcheck.js:1318-1321 · 감지기 orch-usercheck.js:1497-1499",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: humanWaitOverReject 가 VMO 반려를 전부 처리 가능한 안으로 셈. 후: kind 반려일 때 p.repair 를 읽음. 문자열이면 JSON.parse 하고 decision === 'reject' 이고 cause 가 있으면 셈에서 뺌. 포기로 끝난 반려는 계속 셈(같은 원래 안 반복 실패, 진단 결과 없음 2번, 고친 안 내용 빔). 머리 주석에 제외 조건 1줄 추가. 시험에 진단 reject 반려 0건, 포기 반려 1건 표본 추가",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에서 U50 기존 시험 전부 통과 · 새 표본 '진단 reject + cause 있음 = 0', '진단 결과 없음 2번 반려 = 실패 1' 통과 · 지금 S13|U50|20261203090808_SELF 1건(대상 2건). 이 변경만으로 다음 자가진단에서 이 key 0건 기대",
+      "rollback": "git checkout HEAD -- tools/VibeManager/orch-usercheck.js tools/VibeManager/test/t_orch_usercheck.js",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건. 같은 사건 1건 안에서 반려 2건을 오판함. 재발 2건 이상, 같은 규칙 오판 2건 이상(사건 기준) 조건에 들지 않음",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:humanWaitOverReject"
+        ],
+        "events": [
+          "S13|U50 detail 에 repair.decision reject 인 안 포함"
+        ]
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261210122129_INC",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213000637_SELF",
+    "at": "2026-12-13T00:06:41+09:00"
+  },
+  "progressAt": "2026-12-13T00:06:41+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": ""
+}

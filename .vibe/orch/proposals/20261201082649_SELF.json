@@ -1,50 +1,140 @@
 {
- "id": "20261201082649_SELF",
- "at": "2026-12-01T08:26:49+09:00",
- "ms": 1796081209488,
- "source": "self",
- "status": "pending",
- "sig": "탐지기 kn kn 도 다시 진단 기준 낮춤에 넣음",
- "title": "탐지기 K7, K8 도 다시 진단 기준 낮춤에 넣음",
- "evidence": "checker_scan.json(12-01 07:22:28) detectors 에 K7, K8 이 있음. orch-checkerscan.js lowerSeen 은 승인 범위대로 행이 없으면 0 을 K1~K6 에만 적용함. K7, K8 은 행이 1행 이상 남았을 때만 낮아지고 0행이 되면 seen 이 그대로 남음",
- "targets": [
-  "tools/VibeManager/orch-checkerscan.js",
-  "tools/VibeManager/test/t_checkerscan.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_afterwork.js",
-  "tools/VibeManager/test/t_orch_proptarget.js"
- ],
- "before_after": "변경 전: /^S16\\|K[1-6]$/ 만 0 으로 낮춤. 변경 후: 이번 스캔 detectors 에 있는 탐지기 id 전부를 0 으로 낮춤",
- "verify": "node tools/VibeManager/test/t_checkerscan.js(시험 추가: seen K7 3 · 현재 0행 → 0)",
- "rollback": "orch-checkerscan.js lowerSeen 의 정규식을 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201014606_SELF_2",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_afterwork.js",
-  "tools/VibeManager/test/t_orch_proptarget.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201082649_SELF",
+  "at": "2026-12-01T08:26:49+09:00",
+  "ms": 1796081209488,
+  "source": "self",
+  "status": "applied",
+  "sig": "탐지기 kn kn 도 다시 진단 기준 낮춤에 넣음",
+  "title": "탐지기 K7, K8 도 다시 진단 기준 낮춤에 넣음",
+  "evidence": "checker_scan.json(12-01 07:22:28) detectors 에 K7, K8 이 있음. orch-checkerscan.js lowerSeen 은 승인 범위대로 행이 없으면 0 을 K1~K6 에만 적용함. K7, K8 은 행이 1행 이상 남았을 때만 낮아지고 0행이 되면 seen 이 그대로 남음",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "before_after": "변경 전: /^S16\\|K[1-6]$/ 만 0 으로 낮춤. 변경 후: 이번 스캔 detectors 에 있는 탐지기 id 전부를 0 으로 낮춤",
+  "verify": "node tools/VibeManager/test/t_checkerscan.js(시험 추가: seen K7 3 · 현재 0행 → 0)",
+  "rollback": "orch-checkerscan.js lowerSeen 의 정규식을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T03:52:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:54:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0352"
+    },
+    {
+      "at": "2026-12-10T03:54:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:57:40+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: orch-checkerscan.js:93 의 정규식이 이미 /^S16\\|K[1-9]$/ 이고 주석에 개선안 20261201125314_SELF 가 적혀 있음. 2026-12-03 06:19 CHANGELOG 의 중복 대기안 4쌍 기록 (2)가 이 안과 20261201125314_SELF 를 같은 파일, 같은 원인으로 묶음. before_after 의 '이번). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T03:59:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 4개 통과(14.1초), 문장 규칙 위반 0 · 99.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:59:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 03:56. node --check orch-checkerscan.js 오류 없음. t_checkerscan.js 모든 항목 PASS, 마지막 줄 ALL PASS. doc_style.py orch-checkerscan.js --quiet → '문장 22 | 위반 0'(반영 전 0 → 반영 뒤 0). · 변경 17개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_wb_vmu_twin.js, tools/VibeManager/test/t_flow_panel_novscode.js",
+      "log": ".vibe\\logs\\2026-12-10T03-55-00_20261201082649SELF_claude_orch.log",
+      "sec": 155,
+      "costUsd": 0.5726262,
+      "files": [
+        "tools/Analysis/verify_query/ora_guide.csv",
+        "tools/DbConn/dbconn.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orch-mem.js",
+        "tools/VibeManager/prompt-relate.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_orch_ledger.js",
+        "tools/VibeManager/test/t_proc_registry.js",
+        "tools/VibeManager/test/t_prompt_relate.js",
+        "tools/VibeManager/test/t_vma_restore.js",
+        "tools/VibeManager/test/t_wb_vmu_twin.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vma-restore.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_flow_panel_novscode.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201014606_SELF_2",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-checkerscan.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796842342263,
+  "autoFp": "f7fbaabbd8",
+  "applyStartMs": 1796842497457,
+  "aiEndMs": 1796842654974,
+  "verifyJudge": {
+    "at": "2026-12-10T03:57:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 4개 통과(14.1초), 문장 규칙 위반 0 · 99.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0352",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796842759551,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_checkerscan.js → ALL PASS. '⑦ K7~K9 행 없음 → 0, 탐지기 아닌 K10 유지' PASS: seen K7 4→0, K8 2→0, K9 3→0, K10 5 유지. 기대값 'seen K7, 현재 0행 → 0' 과 일치. 반영 전과 반영 뒤가 같음(코드 변경 없음)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 03:56. node --check orch-checkerscan.js 오류 없음. t_checkerscan.js 모든 항목 PASS, 마지막 줄 ALL PASS. doc_style.py orch-checkerscan.js --quiet → '문장 22 | 위반 0'(반영 전 0 → 반영 뒤 0).",
+    "note": "orch-checkerscan.js:93 의 정규식이 이미 /^S16\\|K[1-9]$/ 이고 주석에 개선안 20261201125314_SELF 가 적혀 있음. 2026-12-03 06:19 CHANGELOG 의 중복 대기안 4쌍 기록 (2)가 이 안과 20261201125314_SELF 를 같은 파일, 같은 원인으로 묶음. before_after 의 '이번 스캔 detectors 에 있는 id 전부' 방식은 detectors 에서 빠진 K7, K8 을 0 으로 낮추지 못하고 기존 시험 ⑦(detectors 에 K9 만 둠)을 깨뜨리므로 바꾸지 않음. 시험은 t_checkerscan.js:77-78 ⑦이 같은 경우를 이미 확인해 새로 넣지 않음. t_fs_retry.js, t_orch_afterwork.js, t_orch_proptarget.js 는 고칠 것이 없어 손대지 않음."
+  },
+  "snap": "prop_20261201082649_SELF",
+  "earlyClosed": "2026-12-10T03:59:19+09:00"
 }

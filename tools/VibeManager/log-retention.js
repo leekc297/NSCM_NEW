@@ -3,7 +3,7 @@
 //   .vibe/logs/2026-11-23T11-24-48_NSCM_BE.log 64.24GB(11-23 기동 BE 출력 1개 파일).
 //   대상 1 = nscm-be/logs/nscm.<yyyymmdd>.log 와 그 .bak_ 사본: 파일 이름의 날짜(사본은 수정 시각)가 보관 일수보다 오래됨. 오늘 로그 nscm.log 는 대상 아님
 //   대상 2 = .vibe/logs 의 VM 서버 출력 로그 <yyyy-mm-ddThh-mm-ss>_<대문자 이름>.log 와 분할 파일 _partN(_yyyymmdd).log: 수정 시각이 보관 일수보다 오래됨.
-//            실행 중 서버가 쓰는 파일(.vibe/orch/servers.json logF)은 대상 아님. Claude 실행 기록(*_claude_*.log), CheckList 로그는 이름 모양이 달라 대상 아님
+//            실행 중 서버가 쓰는 파일(.vibe/orch/servers.json logF)은 대상 아님. Claude 실행 기록(*_claude_*.log), CheckList 로그도 수정 시각 기준으로 지움(R350)
 //   설정: harness.json orch.logKeepDays(기본 7, 0 = 끔), orch.logRetention false = 끔. 기록 .vibe/orch/log_retention.jsonl
 'use strict';
 const fs = require('fs'); const path = require('path');
@@ -12,6 +12,11 @@ const DAY = 86400000;
 const BE_DAILY = /^nscm\.(\d{8})\.log(\.bak_.*)?$/i;
 const SERVER_LOG = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}_[A-Z][A-Z0-9]*(?:_[A-Z][A-Z0-9]*)*(?:_part\d+(?:_\d{8})?)?\.log$/;
 const RUNS_DAILY = /^runs_(\d{8})\.log$/;
+// 개선안 20261202174944_SELF(R350): .vibe/logs 의 Claude 실행 기록(<시각>_..claude_..log)과 CheckList 로그(<시각>_..CheckList..log), .vibe/orch 회전 파일
+const CLAUDE_LOG = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}_.*claude_.*\.log$/;
+const CHECKLIST_LOG = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}_.*CheckList.*\.log$/i;
+//   .1.jsonl = 크기 상한 회전(proc-registry, orch-mem), _<yyyymmdd>.jsonl = 날짜 파일. events_<yyyymmdd_hhmmss>.jsonl 은 orch-improve.js:138 이 비용 기준으로 읽어 대상 아님
+const ORCH_ROTATED = /^[a-z][a-z0-9_]*?(?:\.1|_(\d{8}))\.jsonl$/i;
 const dayEnd = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8) + 1).getTime(); // 그 날짜가 끝나는 시각
 const low = s => String(s).replace(/\\/g, '/').toLowerCase();
 function readJson(f, d) { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } }
@@ -34,9 +39,17 @@ function candidates(o) {
   }
   const vDir = path.join(vibeDir, 'logs');
   for (const n of ls(vDir)) {
-    if (!SERVER_LOG.test(n)) continue; const full = path.join(vDir, n); if (active.has(low(full))) continue; // 실행 중 서버가 쓰는 파일. 그 서버의 분할 파일(_partN)은 날짜 기준으로 지움
+    const kind = SERVER_LOG.test(n) ? '서버 출력 로그' : CLAUDE_LOG.test(n) ? 'Claude 실행 기록' : CHECKLIST_LOG.test(n) ? 'CheckList 로그' : '';
+    if (!kind) continue; const full = path.join(vDir, n); if (active.has(low(full))) continue; // 실행 중 서버가 쓰는 파일. 그 서버의 분할 파일(_partN)은 날짜 기준으로 지움
     let st; try { st = fs.statSync(full); } catch { continue; } if (st.mtimeMs >= limit) continue;
-    out.push({ file: path.relative(root, full).replace(/\\/g, '/'), full, bytes: st.size, why: `서버 출력 로그, 수정 ${new Date(st.mtimeMs).toISOString().slice(0, 10)}` });
+    out.push({ file: path.relative(root, full).replace(/\\/g, '/'), full, bytes: st.size, why: `${kind}, 수정 ${new Date(st.mtimeMs).toISOString().slice(0, 10)}` });
+  }
+  // 대상 4 = .vibe/orch 회전 파일. 날짜 파일은 이름 날짜(오늘 파일 제외), .1.jsonl 은 수정 시각 기준
+  const oDir = path.join(vibeDir, 'orch'); const ymdNow = require('./runs-log').ymd(now);
+  for (const n of ls(oDir)) {
+    const m = ORCH_ROTATED.exec(n); if (!m || /^events_/i.test(n)) continue; const full = path.join(oDir, n); let st; try { st = fs.statSync(full); } catch { continue; }
+    if (m[1] ? (m[1] === ymdNow || dayEnd(m[1]) >= limit) : st.mtimeMs >= limit) continue;
+    out.push({ file: path.relative(root, full).replace(/\\/g, '/'), full, bytes: st.size, why: m[1] ? `회전 파일 날짜 ${m[1]}` : `회전 파일, 수정 ${new Date(st.mtimeMs).toISOString().slice(0, 10)}` });
   }
   // 대상 3 = .vibe/runs_<yyyymmdd>.log(VM 실행 기록 날짜 파일, runs-log.js): 이름 날짜가 보관 일수보다 오래됨. 오늘 파일, 옛 runs.log 는 대상 아님(개선안 20261204152707_SELF)
   const today = require('./runs-log').ymd(now);
@@ -64,4 +77,4 @@ if (require.main === module) { // node log-retention.js <저장소> [--dry] [--d
   for (const x of r.failed) console.log(`실패 ${x.file} ${x.err}`);
   console.log(`합계 ${r.removed.length}개 ${(r.bytes / 1073741824).toFixed(2)}GB · 보관 ${r.keepDays}일`);
 }
-module.exports = { prune, candidates, activeLogs, BE_DAILY, SERVER_LOG, RUNS_DAILY };
+module.exports = { prune, candidates, activeLogs, BE_DAILY, SERVER_LOG, RUNS_DAILY, CLAUDE_LOG, CHECKLIST_LOG, ORCH_ROTATED };

@@ -2,6 +2,7 @@
 // springboot35-mybatis 팩 자기 시험. 실행: node tools/packs/tobe-be/springboot35-mybatis/selftest.js
 // 계약 값이 현재 VM 코드 값과 같은지 봄. 종료 코드 0 = 전부 통과, 1 = 하나라도 어긋남
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const c = require('./contract.js');
 
@@ -47,8 +48,42 @@ ok('rules', rl[0] === '.claude/rules/01-be.md' && missing.length === 0, `${rl.le
 ok('provides', JSON.stringify(c.provides) === JSON.stringify(['tobeBe.endpoints', 'tobeBe.logDir', 'tobeBe.port']), c.provides.join(', '));
 ok('skills', c.skills().includes('java-springboot'), c.skills().join(', '));
 
-// 7. genGate 없음 = null(미검증)
-ok('genGate 미검증', c.genGate.scaffold() === null && c.genGate.check() === null, 'scaffold, check = null');
+// 7. genGate.check = BE 금지 패턴 위반 검출(개선안 20261204095423_SELF). 표본은 임시 폴더에만 씀. scaffold 는 생성기 없음 = null
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pack-springboot35-'));
+try {
+  const put = (name, lines) => { const f = path.join(tmp, name); fs.writeFileSync(f, lines.join('\n'), 'utf8'); return f; };
+  const bad = put('BadController.java', [
+    'public class BadController {',
+    '    @Autowired',
+    '    private FooService fooService;',
+    '    public ResponseEntity<BaseResponse> a() {',
+    '        System.out.println("x");',
+    '        // System.out.println("주석");',
+    '        return ResponseEntity.ok(r);',
+    '    }',
+    '    public ResponseEntity<byte[]> img() {',
+    '        return ResponseEntity.ok(bytes);',
+    '    }',
+    '}',
+  ]);
+  const good = put('GoodController.java', [
+    '@RequiredArgsConstructor',
+    'public class GoodController extends BaseController {',
+    '    private final FooService fooService;',
+    '    public ResponseEntity<BaseResponse> a() {',
+    '        return successResponseEntity(fooService.list());',
+    '    }',
+    '}',
+  ]);
+  const hits = c.genGate.check([bad, good]);
+  const got = hits ? hits.map((h) => `${path.basename(h.file)}:${h.line} ${h.rule}`).sort() : null;
+  const want = ['BadController.java:2 R07_AUTOWIRED_FIELD', 'BadController.java:5 R03_CONSOLE_PRINTLN', 'BadController.java:7 R09_RESPONSE_ENTITY'];
+  ok('genGate.check 위반 검출', JSON.stringify(got) === JSON.stringify(want), got ? `${got.length}건 ${got.join(', ')}` : 'null');
+  const clean = c.genGate.check([good]);
+  ok('genGate.check 위반 없음 = []', Array.isArray(clean) && clean.length === 0, JSON.stringify(clean));
+  const none = [c.genGate.check(), c.genGate.check([]), c.genGate.check([path.join(tmp, '없음.java')]), c.genGate.check([put('a.txt', ['x'])])];
+  ok('genGate 미검증 = null', c.genGate.scaffold() === null && none.every((v) => v === null), `인자 없음, 빈 목록, 없는 파일, 대상 아닌 확장자 = ${JSON.stringify(none)}`);
+} finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
 // 8. 쓰기 0: contract.js 에 파일 쓰기 호출 없음
 const csrc = fs.readFileSync(path.join(__dirname, 'contract.js'), 'utf8');

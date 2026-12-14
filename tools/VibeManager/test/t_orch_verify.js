@@ -32,6 +32,13 @@ chk('115806_VISION_2: 다음 CheckList 실행 뒤 = 반영 뒤 확인', whens(V8
 chk('인용 안 마침표에서 나누지 않음', v.items("반영 뒤 7일 동안 history 에 '반영 실패. 검증 실패' 가 있는 개선안 0건").length === 1);
 chk('시험 파일을 함께 적은 항목은 게이트 판정으로 빼지 않음', whens('node tools/VibeManager/test/t_orch_watch_gone.js 에 시험 2건 추가. node tools/VibeManager/test/run_all.js 통과', true) === 'apply,gate');
 chk('반영 뒤, 삭제 뒤 같은 말은 반영할 때 실행', whens('반영 뒤 grep 결과 0건. 삭제 뒤 두 파일 없음') === 'apply,apply');
+// 개선안 20261201055142_SELF: ' · ' 로 이은 게이트 명령만 있는 사용자 지시 규칙 verify(orch-userrule.js) = 게이트 판정
+const VG1 = 'node --check tools/VibeManager/webview-kit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js';
+const VG2 = 'node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js';
+chk('게이트 명령 조각만(구문 검사, run_all, 웹뷰 시험) = gated true 에서 gate', whens(VG1, true) === 'gate' && whens(VG2, true) === 'gate', `${whens(VG1, true)} / ${whens(VG2, true)}`);
+chk('게이트 명령 조각만이어도 gated false 면 apply', whens(VG1, false) === 'apply' && whens(VG2, false) === 'apply', `${whens(VG1, false)} / ${whens(VG2, false)}`);
+chk('다른 시험 파일이 섞이면 apply', whens('t_orch_history.js 시험 추가 · node tools/VibeManager/test/run_all.js', true) === 'apply' && whens('node --check tools/VibeManager/a.js · node tools/VibeManager/test/t_webview_syntax.js', true) === 'apply', whens('t_orch_history.js 시험 추가 · node tools/VibeManager/test/run_all.js', true));
+chk('쉼표로 이은 글(005819_INC)은 종전 결과', whens(V819, true) === 'apply,later' && whens(V819) === 'apply,later', `${whens(V819, true)} / ${whens(V819)}`);
 chk('빈 글 = 항목 없음', v.items('').length === 0 && v.items(null).length === 0);
 
 // 개선안 20261130063644_SELF: 'date 실행값' 은 다음 실행이 아님, '미실행.' 단독 조각은 항목이 아님. 표본 = 반영된 개선안 verify 원문
@@ -64,6 +71,21 @@ const L419 = v.items(V419);
   chk('판정: 반영 뒤 확인 항목뿐 = 합격, 확인 목록 1건', j.verified === true && j.post.length === 1, JSON.stringify(j.post)); }
 { const pl = v.promptLines(L419).join('\n'); chk('지시문: 항목 4줄과 시점, verify_items 형식', /v3 \(반영 뒤 확인/.test(pl) && /v1 \(반영할 때 실행\)/.test(pl) && pl.includes('verify_items') && pl.includes('blocked'), pl.slice(0, 200)); chk('지시문: 항목 없으면 빈 배열', v.promptLines([]).length === 0); }
 
+// 개선안 20261205140646_SELF: 작업 항목(work)의 기대값 실패 = 작업이 찾은 결함(합격 판정에 쓰지 않음). 표본 = 반영 실패한 두 안의 verify 원문
+const V943 = '위반 0'; const V725 = 'run_all FAIL 0, engine_selfcheck·inventory_check PASS, paths 33키 차이 0, 3화면 Fact Pack 해시 차이 0, 원장 행 차이 0';
+const WK = { gated: true, work: true, targets: ['Doc/vm_multi_project/p7/_doc_style/ (신규)'] };
+const failAll = (t, o) => { const L = v.items(t, o); return v.judge(L, { applied: true, verified: false, verify_items: L.map(x => ({ n: x.n, result: 'fail', note: 'tools/packs/dev-mode/sp-first/rules/sp-first.md 26행 위반 1건' })) }, o); };
+{ const j = failAll(V943, WK); chk('20261204230943_SELF: 작업 항목의 위반 0 실패 = 합격, 찾은 결함 1건', j.verified === true && j.findings.length === 1 && j.fails.length === 0 && /찾은 결함 1건/.test(v.summary(j)), JSON.stringify([j.verified, j.findings.length, j.why])); }
+{ const j = failAll(V725, WK); chk('20261202234725_SELF_2: 작업 항목의 FAIL 0, PASS, 차이 0 실패 = 합격, 찾은 결함 1건', j.verified === true && j.findings.length === 1 && j.fails.length === 0, JSON.stringify([j.verified, j.findings.length, j.why])); }
+{ const a = failAll(V943, { gated: true }); const b = failAll(V725, { gated: true }); chk('일반 개선안(work 없음)의 같은 입력은 불합격 유지', a.verified === false && a.fails.length === 1 && a.findings.length === 0 && b.verified === false && b.fails.length === 1, JSON.stringify([a.why, b.why])); }
+{ const w = t => v.items(t, WK).map(x => x.when).join(','); chk('작업 항목: 산출물 이름이 든 확인, 변경 전후 값은 반영할 때 실행', w('_doc_style 폴더에 csv 있음, 위반 0') === 'apply' && w('묶음 위반 3 → 0') === 'apply' && w('REPORT.md 행 수 3') === 'apply' && w('다음 CheckList 실행 뒤 FAIL 0') === 'later', w('묶음 위반 3 → 0'));
+  const L = v.items('_doc_style 폴더 있음. 위반 0', WK); const j = v.judge(L, { applied: true, verified: true, verify_items: [{ n: 1, result: 'fail' }, { n: 2, result: 'fail' }] }, WK); chk('작업 항목: 산출물 확인이 실패하면 불합격', L.map(x => x.when).join() === 'apply,result' && j.verified === false && j.fails.length === 1 && j.findings.length === 1, j.why);
+  const no = v.judge(L.slice(1), { applied: true, verified: false }, WK); chk('작업 항목: 항목 결과를 내지 않으면 종전처럼 verified 값', no.legacy === true && no.verified === false);
+  chk('지시문: 작업 결과 줄은 작업 항목에만', v.promptLines(L).join('\n').includes('"finding"') && !v.promptLines(v.items(V943)).join('\n').includes('"finding"')); }
+chk('isWork: 결과 파일 자리만, 코드와 룰 대상은 아님', v.isWork(WK) && !v.isWork({ work: true, targets: ['Doc/a.md', 'tools/x.py'] }) && !v.isWork({ work: true, targets: ['Doc/_rules_v2/a.md'] }) && !v.isWork({ targets: ['Doc/a.md'] }) && !v.isWork({ work: true, targets: [] }));
+{ const F = [{ n: 1, text: V943, note: 'tools/a/b.md 26행' }, { n: 2, text: 'FAIL 0', note: '' }]; const a = v.findingFollowups(F, {}, { id: 'P', title: 'T', targets: ['Doc/r/ (신규)'] }); const b = v.findingFollowups(F, { followups: [{ finding: 1 }] }, { id: 'P', title: 'T', targets: ['Doc/r/'] });
+  chk('찾은 결함 → 추가 항목: 대상은 note 의 파일 또는 산출물, AI 가 낸 번호는 뺌', a.length === 2 && a[0].targets.join() === 'tools/a/b.md' && a[1].targets.join() === 'Doc/r/' && a.every(x => x.title && x.evidence) && b.length === 1 && b[0].finding === 2, JSON.stringify(a.map(x => x.targets))); }
+
 // 승인 → 반영 → 판정(가짜 claude). 000419_VISION 과 같은 verify 로 종전에는 되돌려지던 결과가 반영 완료가 되는지 본다
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
@@ -75,8 +97,8 @@ const fake = path.join(vibeDir, 'fake_claude.js'); fs.mkdirSync(vibeDir, { recur
 fs.writeFileSync(fake, `
 const fs=require('fs'),path=require('path');let inp='';let done=false;process.stdin.on('data',d=>{inp+=d;if(inp.includes('\\n'))go();});
 function go(){if(done)return;done=true;const mode=fs.readFileSync(path.join('.vibe','mode.txt'),'utf8').trim();const out=o=>console.log(JSON.stringify(o));
- fs.writeFileSync(path.join('Doc','a.txt'),'value: 2\\n');
- const items=mode==='items-ok'?[{n:1,result:'pass',note:'계획 있음'},{n:2,result:'pass',note:'U2 PASS 6'},{n:4,result:'blocked',note:'CheckList 실행이 필요'}]:[{n:1,result:'pass'},{n:2,result:'fail',note:'U2 FAIL 5'},{n:4,result:'blocked'}];
+ if(mode.startsWith('work')){if(mode==='work-find'){fs.mkdirSync('Doc/rep',{recursive:true});fs.writeFileSync('Doc/rep/r.csv','sp-first.md,1\\n');}}else fs.writeFileSync(path.join('Doc','a.txt'),'value: 2\\n');
+ const items=mode.startsWith('work')?[{n:1,result:'fail',note:'tools/packs/rules/sp-first.md 26행 위반 1건'}]:mode==='items-ok'?[{n:1,result:'pass',note:'계획 있음'},{n:2,result:'pass',note:'U2 PASS 6'},{n:4,result:'blocked',note:'CheckList 실행이 필요'}]:[{n:1,result:'pass'},{n:2,result:'fail',note:'U2 FAIL 5'},{n:4,result:'blocked'}];
  const j={applied:true,already_applied:false,verified:false,verify_items:items,changed_files:['Doc/a.txt'],verify_result:'1) 통과 2) '+(mode==='items-ok'?'통과':'실패')+' 3) 4) 미실행',note:''};
  out({type:'system',subtype:'init',session_id:'s'});
  out({type:'assistant',message:{content:[{type:'text',text:'결과\\n\`\`\`json\\n'+JSON.stringify(j)+'\\n\`\`\`'}]}});
@@ -99,6 +121,15 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   W('Doc/a.txt', 'value: 1\n'); cp.execSync('git add -A && git -c user.email=t@t -c user.name=t commit -q -m reset --allow-empty', { cwd: root, windowsHide: true, stdio: 'ignore' });
   setMode('items-fail'); const id2 = mk('verify items fail'); const r2 = await im.approve(id2, '사용자'); const p2 = im.get(id2);
   chk('반영: 실행한 항목 실패 1건 → 반영 실패, 파일 되돌림, 확인 목록 없음', r2.ok === false && p2.status === 'apply-failed' && /value: 1/.test(R('Doc/a.txt')) && !p2.postChecks && p2.history.some(h => /^반영 실패\. 검증 실패: 실행한 항목 실패 1건\(v2\)/.test(h.what)), JSON.stringify(p2.history.slice(-1).map(h => h.what.slice(0, 160))));
+  // 개선안 20261205140646_SELF: 작업 항목이 결함을 찾으면 반영 완료, 산출물 유지, 결함은 추가 항목으로 등록. 산출물이 없으면 반영 실패
+  const mkw = (t, work) => im.add({ title: t, evidence: 'e', targets: ['Doc/rep/ (신규)'], before_after: '없음 → 결과 파일', verify: V943, rollback: '삭제', impact: 'core', work }, 'vision').id;
+  setMode('work-none'); const w0 = mkw('산출물 없는 작업', true); const q0 = await im.approve(w0, '사용자'); const g0 = im.get(w0);
+  chk('작업 반영: 산출물 폴더가 없으면 반영 실패', q0.ok === false && g0.status === 'apply-failed' && g0.history.some(h => /산출물 없음: Doc\/rep/.test(h.what)), JSON.stringify(g0.history.slice(-1)));
+  setMode('work-find'); const w1 = mkw('문서 검사 작업', true); const q1 = await im.approve(w1, '사용자'); const g1 = im.get(w1); const fu = im.list().filter(x => x.selfKey === `FU|${w1}`);
+  chk('작업 반영: 위반을 찾아도 반영 완료, 산출물 유지, 이력에 찾은 결함 1건', q1.ok === true && g1.work === true && g1.status === 'applied' && fs.existsSync(path.join(root, 'Doc/rep/r.csv')) && g1.history.some(h => /^작업 결과: 찾은 결함 1건/.test(h.what)), JSON.stringify(g1.history.slice(-3).map(h => h.what.slice(0, 160))));
+  chk('작업 반영: 찾은 결함이 추가 항목 1건으로 등록', fu.length === 1 && fu[0].targets[0] === 'tools/packs/rules/sp-first.md' && !fu[0].work, JSON.stringify(fu.map(x => [x.title, x.targets])));
+  const w2 = mkw('표시 없는 같은 안'); const q2 = await im.approve(w2, '사용자'); chk('일반 개선안: 같은 결과는 반영 실패 유지', q2.ok === false && im.get(w2).status === 'apply-failed');
+  const w3 = im.get(im.add({ title: '코드 대상 작업 표시', evidence: 'e', targets: ['tools/x.py'], verify: V943, work: true }, 'vision').id); chk('등록: 코드 대상이면 work 를 저장하지 않고 이력에 적음', w3.work === undefined && /표시를 뺌/.test(w3.history[0].what));
   im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

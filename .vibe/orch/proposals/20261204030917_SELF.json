@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:09:17+09:00",
   "ms": 1796321357025,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ln|propwait|holdback",
   "title": "반영 대기 전이를 함수 1개(holdBack)로 모으고, 반영 시작 때 사람 승인을 지우지 않고 applyBy 로 들고 감",
   "evidence": "orch-improve.js:584~600(noteWait, holdApproval, holdPreflight), 618~625(holdStaleCode), 635~637(세션 경로 직접 쓰기), 784(waveBack), 791(waveOwnFail), 803(delete approvedWait), 842(isDropped, noteWait 없음), 854(busy), 866(창 종료 끊김), 909(겹침 보류, noteWait 없음), 1033~1041(refreshNext, noteSkipped). orch-selfcheck.js:1086(retry 가 status, autoTried 직접 씀). orch-usercheck.js:203~207(U3 apOver 가 nextMs 를 읽음). CHANGELOG L18, L41, L49, L233, L256, L264, L1851, L1859. 사건 20261202_000107_R12_ALL, 20261203_080443_R12_ALL_2 · 진단 사다리 묶음 L3|edits|orch-improve.js",
@@ -98,7 +98,57 @@
   "levelWhy": "orch-improve.js 7일 결함 수정 22건(기준 4건 초과). 같은 원인 결함 절 8개(L18, L41, L49, L233, L256, L264, L1851, L1859, 12-03 06:48 ~ 12-04 02:48). 11-27 L3 안 2건 반영 뒤 다른 원인으로 다시 쌓인 것이라 L4 아님",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:07:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:10:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8117, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1707"
+    },
+    {
+      "at": "2026-12-12T17:10:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 17:24:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T17:26:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 303/303개 파일 통과(PASS 8136, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 17:26:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212172630_SELF"
+    },
+    {
+      "at": "2026-12-12T17:26:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-12 17:10~17:23 실행. 반영 전 → 반영 뒤: status pending 직접 쓰기 orch-improve.js 11 → 1, orch-selfcheck.js 2 → 1, approvedWait 직접 쓰기 4 → 1. t_orch_propwait.js 반영 전 코드 'PASS 7 FAIL 9' → 반영 뒤 'PASS 18 FAIL 0 ALL PASS'. node --check 3개 파일 CHECK_OK. node test/run_all.js . 'ALL OK 파일 303/303 PASS 8136 FAIL 0 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T17-10-27_20261204030917SELF_claude_orch.log",
+      "sec": 830,
+      "costUsd": 2.7718816000000004,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_propwait.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T20:19:39+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_propwait.js"
   ],
@@ -223,5 +273,86 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797062859568,
+  "autoFp": "05e21f101f",
+  "applyStartMs": 1797063025761,
+  "aiEndMs": 1797063857015,
+  "verifyJudge": {
+    "at": "2026-12-12T17:24:22+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 303/303개 파일 통과(PASS 8136, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261212_self1707",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797063988315,
+  "synced": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"\\.status = 'pending'\" orch-improve.js: 반영 전 11 → 반영 뒤 1(768행 holdBack 안)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c \"\\.status = 'pending'\" orch-selfcheck.js: 반영 전 2(1505, 1934행) → 반영 뒤 1(1934행 recoverStale)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "grep -c \"approvedWait = \" orch-improve.js: 반영 전 4(안에 적힌 3은 안 작성 때 값. 그 뒤 recoverInterrupted 에 1곳 늘어 있었음) → 반영 뒤 1(noteWait 안). 세던 줄 1곳은 주석이라 문구를 '칸'으로 바꿈"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node test/t_orch_propwait.js .: 반영 전 파일 없음 → 반영 뒤 'PASS 18 FAIL 0', 'ALL PASS'. 같은 시험을 반영 전 코드로 실행: 'PASS 7 FAIL 9'. 겹침 보류, 동시 건수 줄임, 창 다시 로드 대기의 승인 이력 사례가 FAIL 로 나와 안의 예상과 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_propwait.js"
+    ],
+    "verify_result": "2026-12-12 17:10~17:23 실행. 반영 전 → 반영 뒤: status pending 직접 쓰기 orch-improve.js 11 → 1, orch-selfcheck.js 2 → 1, approvedWait 직접 쓰기 4 → 1. t_orch_propwait.js 반영 전 코드 'PASS 7 FAIL 9' → 반영 뒤 'PASS 18 FAIL 0 ALL PASS'. node --check 3개 파일 CHECK_OK. node test/run_all.js . 'ALL OK 파일 303/303 PASS 8136 FAIL 0'(17:23:48, 107.4초). 반영 전 전체 시험은 실행하지 않음(미측정). 문장 규칙 위반 orch-improve.js 0 → 0, orch-selfcheck.js 1 → 1, t_orch_propwait.js 0.",
+    "note": "holdBack(pr, by, o) 로 recoverInterrupted, holdApproval, holdPreflight, holdStaleCode, 세션 경로, waveRun 오류, waveFinal, waveBack, 동시 건수 줄임, 사건 조치 중 보류, 창 종료 끊김, 다른 작업과 겹침, revert, 반영 실패 진단 retry, held 반환 뒤 되돌림을 모음. applyBy 는 반영 완료, 반영 실패 확정, 이미 해결됨 대체, 되돌리기 때 지움. 먼저 종료한 안은 묶음 끝 게이트 통과 때 지움. 반영을 시작하지 않은 안에 남은 옛 applyBy 로는 승인을 만들지 않음. 10분 보류는 approvedWait.holdMs 로 승인 대기열(waitBlock)에서도 지킴. 이력 1줄 제한은 주기마다 다시 부르는 자리(holdPreflight, holdStaleCode, 세션 경로)에서 lastBlock 으로 판정하고, waveFinal 은 이력 줄 수로 EARLY_REVERT_MAX 를 세므로 매번 적음. 20261203230155_SELF(waveFinal 승인 유지)는 이 변경에 들어감. 나머지 대상 시험 파일은 고칠 것이 없어 그대로 둠. 비교용 사본과 편집 스크립트가 %TEMP%/hb 에 남아 있음. 실화면 미확인(창 다시 로드 필요).",
+    "followups": [
+      {
+        "title": "창 다시 로드 때 반영 시작 전이던 안(recoverStale)도 holdBack 으로 대기로 돌려 사람 승인을 유지",
+        "evidence": "orch-selfcheck.js:1934 는 승인(approved) 상태이고 '반영 시작' 이력이 없는 안을 status, autoTried 만 직접 써서 대기로 돌림. approveHeld 가 이 시점 전에 approvedWait 를 지우고 applyBy 로 옮기므로 반영 전 게이트 도중 창을 다시 로드하면 사람 승인이 대기 안에 남지 않음. 반영 시작 뒤 끊긴 안은 recoverInterrupted 가 승인을 되살림. 소스로 확인했고 재현 시험은 하지 않음",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_propwait.js"
+        ],
+        "before_after": "변경 전: cur.status = 'pending'; cur.autoTried = false; 이력 직접 추가 뒤 save. 변경 후: imp.holdBack(cur, '', { why: '반영 시작 전 창 다시 로드로 끊김', logWhat: 지금 이력 문구 }) 호출. applyBy 가 사람이면 approvedWait 로 되살아남. 시도 횟수 처리는 지금과 같음",
+        "verify": "1) grep -c \"\\.status = 'pending'\" tools/VibeManager/orch-selfcheck.js: 지금 1 → 기대 0. 2) t_orch_propwait.js 에 status approved, applyBy 사용자, '반영 시작' 이력 없는 안으로 recoverStale 을 부르는 사례 추가: 반영 전 미측정 → 기대 approvedWait.by '사용자', ALL PASS",
+        "rollback": "orch-selfcheck.js, t_orch_propwait.js 의 .bak_<태그> 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204030917_SELF",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
 }

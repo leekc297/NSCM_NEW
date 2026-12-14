@@ -816,6 +816,12 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == '--selftest':
+    a = sys.argv[1:]
+    # 2026-12-12 VMO 20261212102805_SELF: 모르는 옵션, 화면 ID 없음, --asis 값 없음이면 사용법만 찍고 끝냄. 종전엔 '--help' 가 화면 ID 로 들어가 Doc/verify/--HELP 를 만듦
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--asis')]
+    no_val = '--asis' in a and (a.count('--asis') > 1 or a[-1] == '--asis' or a[a.index('--asis') + 1].startswith('-'))
+    if bad or no_val or not a or a[0] == '--asis':
+        print(__doc__); sys.exit(0 if bad and set(bad) <= {'-h', '--help'} else 2)
+    if '--selftest' in a:
         sys.exit(selftest())
     main()

@@ -1,0 +1,146 @@
+{
+  "id": "20261211_155148_R12_ALL",
+  "at": "2026-12-11T15:51:48+09:00",
+  "ms": 1796971908806,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U67 VMA 마지막 보고 뒤 353초 실행 2026-12-11 15:49",
+  "screen": "",
+  "sig": "R12|S13|U67|2|1796971772455",
+  "count": 1,
+  "repeat": null,
+  "detail": "events.jsonl 창 2 실행 '오늘 수행한 BATCH JOB 시작시간, 종료시간, 소요시간 목록을 오라클, MSSQL 각각 쿼리 제공해주세' 첫 보고 2026-12-11 15:43, 마지막 보고 2026-12-11 15:43, 끝 2026-12-11 15:49(종료 0), 중간 보고 0회",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U67|2|1796971772455",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T15:54:30+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-11T17:19:30+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 80분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-11T17:23:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T17:25:05+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U67 감지기 postReportNoInput 오판임. orch-usercheck.js:1626 tail = claude.end ms - 마지막 claude.result ms 가 확장 호스트(pid 32432) 멈춤 구간을 빼지 않음. Claude 실행은 15:43:39 결과 뒤 출력 없이 끝났고(.vibe/logs/2026-12-11T15-40-28_claude_wb2.log 63줄 마지막 줄 = result end_turn), host_block.jsonl 7093줄 15:43:40~15:49:11(331703ms), 7094줄 · 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md · 같은 개선안이 이미 있음 20261211172330_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-11T17-23-50_inc20261211155148R12ALL_claude_orch.log",
+      "sec": 67,
+      "turns": 12,
+      "costUsd": 0.7882110000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T17:25:06+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261211172330_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-12T16:12:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261211172330_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:12+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 479분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:11+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:38+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T02:51:24+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U67 감지기 postReportNoInput 오판임. orch-usercheck.js:1626 tail = claude.end ms - 마지막 claude.result ms 가 확장 호스트(pid 32432) 멈춤 구간을 빼지 않음. Claude 실행은 15:43:39 결과 뒤 출력 없이 끝났고(.vibe/logs/2026-12-11T15-40-28_claude_wb2.log 63줄 마지막 줄 = result end_turn), host_block.jsonl 7093줄 15:43:40~15:49:11(331703ms), 7094줄 15:49:12~15:49:31(18757ms) 동안 확장이 멈춰 claude.end 가 15:49:32 에 기록됨. 353초 중 350.5초가 멈춤 구간임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 15:35~15:50 창 2 claude.* 줄 추출",
+        "result": "15:43:39 claude.result(wb 2, pid 32432), 15:49:32 claude.end(exit 0, stoppedBy 없음), 사이 claude.label·claude.result 없음"
+      },
+      {
+        "grade": "A",
+        "what": "실행 로그 .vibe/logs/2026-12-11T15-40-28_claude_wb2.log 끝 25줄 확인",
+        "result": "마지막 줄 = result(stop_reason end_turn). 결과 뒤 도구 호출, 출력 없음"
+      },
+      {
+        "grade": "A",
+        "what": "host_block.jsonl 7093~7094줄 확인",
+        "result": "pid 32432 멈춤 331703ms + 18757ms, 보고 뒤 구간과 겹침"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 대조",
+        "result": "20261211172330_INC(같은 시각 U68 사건, 같은 원인·대상 orch-usercheck.js postReportNoInput) 대기 중. 새 안 대신 dupOf 연결. 멈춤 원인은 20261211172335_INC 가 맡음"
+      },
+      {
+        "grade": "A",
+        "what": "사건 조치 결과 기록(열린 일 장부 재넘김 응답)",
+        "result": "조치 = 원인 확인 후 기존 개선안 연결, 담당 = 개선안 20261211172330_INC 반영, 기다림 사유 = 그 안 반영 대기"
+      }
+    ],
+    "changed_files": [],
+    "verify": "파일 수정 없음, 시험 미실행(고친 것 없음). 근거 확인 2026-12-11 17:2x: host_block.jsonl 7093~7094줄, 실행 로그 63줄, orch-usercheck.js:1616~1639 직접 읽음",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261211172330_INC",
+    "waitWhy": "개선안 20261211172330_INC 반영 대기(같은 원인·대상)",
+    "proposal": {
+      "title": "U67, U68 감지기 postReportNoInput 에서 보고 뒤 시간 중 같은 확장 pid 의 멈춤 구간(host_block.jsonl)을 빼고 판정",
+      "dupOf": "20261211172330_INC",
+      "evidence": "사건 20261211_155148_R12_ALL(U67) = 기존 안 근거 사건 20261211_155149_R12_ALL(U68)과 같은 실행(wb 2, claude.end 1796971772455). orch-usercheck.js:1626, host_block.jsonl 7093~7094줄, 실행 로그 마지막 줄 result",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "기존 안 20261211172330_INC 와 같음",
+      "verify": "기존 안 20261211172330_INC 와 같음. 지금 값: 이 사건 fail(353초). 기대값: 멈춤 350.5초 제외 뒤 2.5초로 fail 0건",
+      "rollback": "기존 안 20261211172330_INC 와 같음",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1건. 같은 서명 과거 사건 0건, L3 조건(재발 2건 이상) 미충족"
+    }
+  },
+  "proposal": "20261211172330_INC",
+  "autoRec": "2026-12-11T17:25:06+09:00",
+  "handler": {
+    "by": "agent",
+    "ref": "20261213210557_INC",
+    "at": "2026-12-13T21:05:59+09:00"
+  },
+  "progressAt": "2026-12-13T21:05:59+09:00",
+  "gone": true
+}

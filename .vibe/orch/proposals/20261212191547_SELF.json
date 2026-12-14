@@ -1,0 +1,156 @@
+{
+  "id": "20261212191547_SELF",
+  "at": "2026-12-12T19:15:47+09:00",
+  "ms": 1797070547131,
+  "source": "self",
+  "status": "pending",
+  "sig": "vmo_work_areas.csv 열 모자란 행 since kinds 끝 칸 빠짐 rn",
+  "title": "vmo_work_areas.csv 열이 모자란 26행의 끝 칸(since, kinds) 채우기",
+  "evidence": "level L2, levelWhy: 안 작성 결함 1건(반영 시도 1번). 2026-12-12 19:15 python csv 측정: 머리줄 열 10개, 35행 중 kinds None 26행, since None 14행. 열 8개 14행 = CHECKER, VM, VERIFY_PERF, RULES, HOOKS, DB, BE, ARTIFACT, ANALYSIS, DOCS_TOOL, HARNESS_NEXT, ASIS, DOC, CLAUDE. 열 9개 12행 = DISCOVER, CHKSPEED, GENCAND, SELFTEST, VERIFY, FE, HARNESS_DOC, HARNESS, TOOLS, ORCHSTATE, VIBE, CLOUDPKG. 동작 영향 없음: orch-sessionwork.js:45 는 빠진 칸을 빈 문자열로 읽고 :49 는 빈 kinds 를 모든 종류로 처리하며, session_work_scan.py:241 은 since 의 None 과 빈 문자열을 같게 처리함. 앞선 안 20261209030416_SELF 는 GENCAND 1행만 고쳐 검증 v1 불합격 (반영 실패한 20261209030416_SELF 를 고친 안 · 원인 안의 변경 범위와 검증 기대값이 어긋남. before_after 는 GENCAND 1행만 고치는데 verify v1 은 전 행의 kinds 가 None 이 아니기를 요구함. tools/Harness/rules/vmo_work_areas.csv 는 35행 중 26행이 열 8개 또는 9개라(2026-12-12 19:15 측정) GENCAND 를 고쳐도 25행이 남음(반영 세션 18:57:55 측정 None 26 → 25). 기대값 34행, conversion 29 도 SELFTEST 행(12행)이 추가되기 전 값임. 게이트 실패나 환경 문제 기록은 없음(gate null, history 18:59:05 검증 실패 v1).)",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "열 8개인 행 끝에 쉼표 2개, 열 9개인 행 끝에 쉼표 1개를 더해 전 행을 열 10개로 맞춤. 대상은 반영 직전 파일에서 열이 10개보다 적은 행 전부(지금 26행). 다른 칸 값, 행 순서, CRLF 줄바꿈, BOM 없음 상태는 그대로 둠",
+  "verify": "1) python csv.DictReader(encoding utf-8-sig, newline '')로 vmo_work_areas.csv 의 kinds 가 None 인 행 수: 반영 전 26 → 반영 뒤 기대 0. since 가 None 인 행 수: 반영 전 14 → 반영 뒤 기대 0. 2) 반영 직전 백업과 행마다 비교(백업 행의 모자란 칸은 빈 문자열로 봄): 값이 달라진 행 기대 0(메모리 계산 0), 행 수는 백업과 같음(지금 35), 바뀐 줄 수는 백업에서 열이 10개보다 적은 행 수와 같음(지금 26). 3) orch-sessionwork.js 를 init 한 뒤 areas('conversion'), areas('greenfield') 행 수가 반영 직전 값과 같음(지금 30, 29. python 으로 같은 규칙을 계산한 값이며 18:57 반영 세션의 node 측정값과 같음)",
+  "rollback": "반영 직전 백업(.bak)으로 vmo_work_areas.csv 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12 19:15:48",
+      "by": "VMO",
+      "what": "반영 실패한 20261209030416_SELF 의 추가 항목 1건 포함됨: vmo_work_areas.csv 나머지 25행의 빠진 끝 칸(since, kinds) 채우기"
+    },
+    {
+      "at": "2026-12-13T21:38:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:40:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2138"
+    },
+    {
+      "at": "2026-12-13T21:41:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T21:41:59+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/rules/vmo_work_areas.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T21:59:22+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js, t_packs.js 81.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T21:59:22+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T21:59:22+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213215630_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 1개) · 6건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T21-41-06_20261212191547SELF_claude_orch.log",
+      "sec": 46,
+      "costUsd": 0.6358387999999999,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T22:43:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:47:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/rules/improve_discover_ignore.csv), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2243"
+    },
+    {
+      "at": "2026-12-13T22:47:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:47:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-13T12:59:22.448Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-13T22:47:58+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/rules/vmo_work_areas.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T23:00:12+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js, t_packs.js 88.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T23:00:12+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T23:00:12+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213225632_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T21-41-06_20261212191547SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "tools/Harness/rules/vmo_work_areas.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13 23:00:22",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 38분 47초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208230532_SELF",
+  "kind": "fix",
+  "repairOf": "20261209030416_SELF",
+  "repairRoot": "20261209030416_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797169362234,
+  "autoFp": "f6b8229624",
+  "applyStartMs": 1797169644761,
+  "aiEndMs": 1797169673312,
+  "verifyJudge": {
+    "at": "2026-12-13T22:47:58+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-13 23:00:22",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 2327
+  },
+  "autoWaitMs": 1802354422693,
+  "waitNote": "시간 초과 보류(반영 시도 38분 47초, 따로 보완)"
+}

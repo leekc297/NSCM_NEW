@@ -1,41 +1,273 @@
 {
- "id": "20261203170714_SELF",
- "at": "2026-12-03T17:07:14+09:00",
- "ms": 1796285234069,
- "source": "self",
- "status": "pending",
- "sig": "버튼 단계 목록 scen_only_run.txt 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
- "title": "버튼 단계 목록(scen_only_run.txt) 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
- "evidence": "계획 출력 시험 2026-12-03 16:37:24: '이 도구의 진입 경로가 아닌 목록 행' SCP0005 9/9, SCP0028 1/1, SSP0014 6/6, SSP0005 8/8, DMF0042 23/32. 목록 밖이지만 정적 판정이 없어 남긴 분기도 SSP0005 7, DMF0042 6",
- "targets": [
-  "tools/AsisLive/asis_live_screen.py"
- ],
- "before_after": "전: classify 의 run 묶음 규칙이 plan()(진입점 = 버튼 Click 이고 아직 실행 안 된 분기)과 다른 분기를 담음. 후: run 묶음을 plan() 대상과 같은 진입점 규칙으로 만듦(원인 확인 뒤)",
- "verify": "python -u _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py. 지금 값: '진입 경로 아닌 목록 행' SCP0005 9, DMF0042 23. 기대값: 0에 가까워짐. 원인 미확인이라 기대값 확정 전",
- "rollback": "asis_live_screen.py 를 반영 전 백업으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201103046_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203170714_SELF",
+  "at": "2026-12-03T17:07:14+09:00",
+  "ms": 1796285234069,
+  "source": "self",
+  "status": "applied",
+  "sig": "버튼 단계 목록 scen_only_run.txt 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
+  "title": "버튼 단계 목록(scen_only_run.txt) 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
+  "evidence": "계획 출력 시험 2026-12-03 16:37:24: '이 도구의 진입 경로가 아닌 목록 행' SCP0005 9/9, SCP0028 1/1, SSP0014 6/6, SSP0005 8/8, DMF0042 23/32. 목록 밖이지만 정적 판정이 없어 남긴 분기도 SSP0005 7, DMF0042 6",
+  "targets": [
+    "tools/AsisLive/asis_live_screen.py"
+  ],
+  "before_after": "전: classify 의 run 묶음 규칙이 plan()(진입점 = 버튼 Click 이고 아직 실행 안 된 분기)과 다른 분기를 담음. 후: run 묶음을 plan() 대상과 같은 진입점 규칙으로 만듦(원인 확인 뒤)",
+  "verify": "python -u _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py. 지금 값: '진입 경로 아닌 목록 행' SCP0005 9, DMF0042 23. 기대값: 0에 가까워짐. 원인 미확인이라 기대값 확정 전",
+  "rollback": "asis_live_screen.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:03:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:04:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0504"
+    },
+    {
+      "at": "2026-12-10T05:04:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:06:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:06:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -m py_compile tools/AsisLive/asis_live_screen.py → compile-ok. classify 5화면 다시 실행: 단계별 동적 run SCP0005 2, SCP0028 2, SSP0014 1, SSP0005 7, DMF0042 15. plan_check.py 반영 전(2026-12-10 05:04:54) → 반영 뒤(05:05:51): 진입 경로 아닌 목록 행 SCP0005 9→0, SCP0028 1→0, SSP0014 6→0, SSP0005 8→0, DMF0042 23→0. 실행 분기 · 변경 16개 파일 · 대상 목록 밖 변경 13개: Doc/asislive/DMF0042/scen_only_input.txt, Doc/asislive/DMF0042/scen_only_run.txt, Doc/asislive/SCP0005/scen_only_input.txt, Doc/asislive/SCP0005/scen_only_run.txt, Doc/asislive/SCP0028/scen_only_run.txt, Doc/asislive/SSP0005/scen_only_input.txt",
+      "log": ".vibe\\logs\\2026-12-10T05-04-06_20261203170714SELF_claude_orch.log",
+      "sec": 136,
+      "costUsd": 1.3693928000000002,
+      "files": [
+        "Doc/asislive/DMF0042/scen_only_input.txt",
+        "Doc/asislive/DMF0042/scen_only_run.txt",
+        "Doc/asislive/SCP0005/scen_only_input.txt",
+        "Doc/asislive/SCP0005/scen_only_run.txt",
+        "Doc/asislive/SCP0028/scen_only_run.txt",
+        "Doc/asislive/SSP0005/scen_only_input.txt",
+        "Doc/asislive/SSP0005/scen_only_run.txt",
+        "Doc/asislive/SSP0014/scen_only_input.txt",
+        "Doc/asislive/SSP0014/scen_only_run.txt",
+        "tools/AsisLive/asis_live_screen.py",
+        "tools/Harness/README.md",
+        "tools/Harness/verify/prereq.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "_artifacts/_diagnostics/scen_run_only_20261203/after_20261210.txt",
+        "_artifacts/_diagnostics/scen_run_only_20261203/before_20261210.txt",
+        "_artifacts/_diagnostics/scen_run_only_20261203/inspect.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:13+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:20:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:20:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0520"
+    },
+    {
+      "at": "2026-12-10T05:20:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:21:58+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안 변경이 이미 들어가 있어 편집하지 않음. 범위 밖: cells 단계 목록의 진입 경로 아닌 행 SCP0005 7, SCP0028 3, SSP0014 1, SSP0005 7, DMF0042 41 남음. cells 는 이번 안 대상(run) 밖이라 고치지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:21:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:21:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -u plan_check.py(2026-12-10) → run 목록 진입 경로 아닌 행: SCP0005 '목록 2행 · 실행 분기 2 … 진입 경로가 아닌 목록 행 0', SCP0028 0, SSP0014 0, SSP0005 '목록 7행 … 0', DMF0042 '목록 15행 · 실행 분기 15 … 진입 경로가 아닌 목록 행 0'. 반영 전 → 반영 뒤 = 편집 없음, 같은 값. diff bak_20261210_self0520·bak_20261203_self1710 ↔ 현 파일 차이 없음 · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, _artifacts/_diagnostics/scen_run_only_20261203/before_now.txt",
+      "log": ".vibe\\logs\\2026-12-10T05-20-46_20261203170714SELF_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.7655002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-tokwatch.js",
+        "_artifacts/_diagnostics/scen_run_only_20261203/before_now.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:30+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:30+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:40:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:40:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0540"
+    },
+    {
+      "at": "2026-12-10T05:40:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:40:36+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:30.114Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:40:40+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안 변경이 이미 들어가 있어 편집하지 않음. 범위 밖: cells 단계 목록의 진입 경로 아닌 행 SCP0005 7, SCP0028 3, SSP0014 1, SSP0005 7, DMF0042 41 남음. cells 는 이번 안 대상(run) 밖이라 고치지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:40:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:40:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -u plan_check.py(2026-12-10) → run 목록 진입 경로 아닌 행: SCP0005 '목록 2행 · 실행 분기 2 … 진입 경로가 아닌 목록 행 0', SCP0028 0, SSP0014 0, SSP0005 '목록 7행 … 0', DMF0042 '목록 15행 · 실행 분기 15 … 진입 경로가 아닌 목록 행 0'. 반영 전 → 반영 뒤 = 편집 없음, 같은 값. diff bak_20261210_self0520·bak_20261203_self1710 ↔ 현 파일 차이 없음 · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-20-46_20261203170714SELF_claude_orch.log",
+      "sec": 0,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T05:45:47+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:47+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T16:58:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T16:59:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 16:51:51), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1658"
+    },
+    {
+      "at": "2026-12-11T16:59:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T16:59:09+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:47.868Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-11T16:59:15+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안 변경이 이미 들어가 있어 편집하지 않음. 범위 밖: cells 단계 목록의 진입 경로 아닌 행 SCP0005 7, SCP0028 3, SSP0014 1, SSP0005 7, DMF0042 41 남음. cells 는 이번 안 대상(run) 밖이라 고치지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-11T17:00:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T17:00:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -u plan_check.py(2026-12-10) → run 목록 진입 경로 아닌 행: SCP0005 '목록 2행 · 실행 분기 2 … 진입 경로가 아닌 목록 행 0', SCP0028 0, SSP0014 0, SSP0005 '목록 7행 … 0', DMF0042 '목록 15행 · 실행 분기 15 … 진입 경로가 아닌 목록 행 0'. 반영 전 → 반영 뒤 = 편집 없음, 같은 값. diff bak_20261210_self0520·bak_20261203_self1710 ↔ 현 파일 차이 없음 · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-20-46_20261203170714SELF_claude_orch.log",
+      "sec": 0,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201103046_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796975929749,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796975948437,
+  "aiEndMs": 1796975951259,
+  "verifyJudge": {
+    "at": "2026-12-11T16:59:15+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1658",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py 실행(2026-12-10), 출력 before_now.txt. 5화면 15조합 rc 오류 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "run 단계 '이 도구의 진입 경로가 아닌 목록 행' SCP0005 9→0, SCP0028 1→0, SSP0014 6→0, SSP0005 8→0, DMF0042 23→0(12-03 16:37 out.txt → 12-10 before_now.txt). 기대값 0 근접 충족"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "원인 확인: asis_live_screen.py:172 RUN_KIND run = 'button:' in entry 이고 12-01 08:22, 12-03 16:30 백업에도 같음. 12-03 측정의 어긋남은 그 전에 만든 목록 파일 때문이었음. scen_only_run.txt 가 12-10 05:05:48 에 현 코드로 다시 만들어진 뒤 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "python -u plan_check.py(2026-12-10) → run 목록 진입 경로 아닌 행: SCP0005 '목록 2행 · 실행 분기 2 … 진입 경로가 아닌 목록 행 0', SCP0028 0, SSP0014 0, SSP0005 '목록 7행 … 0', DMF0042 '목록 15행 · 실행 분기 15 … 진입 경로가 아닌 목록 행 0'. 반영 전 → 반영 뒤 = 편집 없음, 같은 값. diff bak_20261210_self0520·bak_20261203_self1710 ↔ 현 파일 차이 없음",
+    "note": "개선안 변경이 이미 들어가 있어 편집하지 않음. 범위 밖: cells 단계 목록의 진입 경로 아닌 행 SCP0005 7, SCP0028 3, SSP0014 1, SSP0005 7, DMF0042 41 남음. cells 는 이번 안 대상(run) 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261203170714_SELF",
+  "earlyClosed": "2026-12-10T05:40:40+09:00",
+  "noWave": true,
+  "appliedMs": 1796976052294
 }

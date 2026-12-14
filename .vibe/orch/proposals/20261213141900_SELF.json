@@ -1,0 +1,30 @@
+{
+  "id": "20261213141900_SELF",
+  "at": "2026-12-13T14:19:00+09:00",
+  "ms": 1797139140610,
+  "source": "self",
+  "status": "pending",
+  "sig": "scale_profiles.json 조직 키 번호 다국어 통화 gen 이름과 gn_db.js 생성 이름 맞추기",
+  "title": "scale_profiles.json 조직 키, 번호, 다국어·통화 gen 이름과 g4_db.js 생성 이름 맞추기",
+  "evidence": "2026-12-13 측정(G4.build 공통 표와 gen 표 목록 대조). codeNumbering M: 프로필 TB_CODE_GRP, TB_CODE / 생성 SYS_CODE_GRP, SYS_CODE. codeNumbering L: 프로필 TB_NUM_RULE, TB_NUM_SEQ / 생성 SYS_NUM_RULE. localeCurrency E: 프로필 TB_CURRENCY, TB_EXCH_RATE / 생성 SYS_CURRENCY, SYS_EXCH_RATE. orgKey keyColumns: 프로필 COMP_CD / 생성 COMPANY_CD(g4_db.js ORG_COLS)",
+  "targets": [
+    "tools/catalog/scale_profiles.json",
+    "tools/VibeManager/test/t_gen_db.js"
+  ],
+  "before_after": "전: 세 항목의 표, 칸 이름이 생성기와 다름. 후: 이름만 다른 표와 칸(SYS_CODE_GRP, SYS_CODE, SYS_NUM_RULE, SYS_CURRENCY, SYS_EXCH_RATE, COMPANY_CD)을 생성기 이름으로 맞춤",
+  "verify": "t_gen_db.js 에 이름만 다른 표 5개와 orgKey keyColumns 대조 추가. 지금 값 = 표 5개와 COMP_CD 불일치, 기대 0",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209015744_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

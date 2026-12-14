@@ -24,6 +24,14 @@ const fake = (code, md, delay = 5) => (cmd, args) => { const c = new EventEmitte
   chk('회신 = Console 답변 1건 + 소요 1건, AI 지시 붙음', r && r.note && wb.posts.filter(x => x.role === 'assistant').length === 1 && wb.posts.some(x => /자동 회신 [\d.]+초/.test(x.text)), JSON.stringify(wb.posts.map(x => x.role)));
   chk('화면 ID 전달', fake.last[fake.last.indexOf('--id') + 1] === 'SSP0046');
   chk('끝나면 실행 목록에서 빠짐, 요청 임시 파일 지움', wb.procs.size === 0 && fs.readdirSync(path.join(root, '.vibe', 'tmp')).length === 0);
+  // 2026-12-10 R332 실행 금지 글 = --no-run 전달 + 미실행 안내. '20번 실행 시 오류' 는 걸리지 않음
+  chk('실행 금지 글 감지', vq.noRun('실행하지 말고 쿼리만 제공해주세요.') && !vq.noRun('클라우드에서 20번 실행 시 아래 오류 발생'));
+  chk('기본 = --no-run 없음', !fake.last.includes('--no-run'));
+  wb = mk(); r = await vq.prepare(wb, p, 'SSP0046', '검증쿼리 실행하지 말고 쿼리만 제공해주세요.', { spawn: fake(0, '결과') });
+  chk('실행 금지 = --no-run 전달, note 에 미실행', fake.last.includes('--no-run') && r && /실행 금지\. DB 를 실행하지 않고 미실행으로 표시/.test(r.note));
+  chk("실행 금지 note 에 '사내 실행 결과' 없음, 기본 note 에는 있음", r && !/사내 실행 결과/.test(r.note) && /적힌 SQL 파일을 다시 만들지 않고/.test(r.note) && /사내 실행 결과/.test(vq.verdict(0, 'md', 'a').note), (String(r && r.note).match(/적힌 SQL[^,]*/) || [''])[0]);
+  wb = mk(); r = await vq.prepare(wb, p, 'SSP0046', '클라우드에서 20번 실행 시 아래 오류 발생 ORA-01031', { spawn: fake(0, '결과') });
+  chk('20번 실행 오류 글 = --no-run 없음', !fake.last.includes('--no-run') && r && !/실행 금지/.test(r.note));
   wb = mk(); r = await vq.prepare(wb, p, 'SSP0046', '쿼리 뜻이 뭔가요', { spawn: fake(3, '') }); chk('요청 아님 = 글 없이 AI 로', r === null && wb.posts.length === 0);
   wb = mk(); r = await vq.prepare(wb, p, 'SSP0046', '검증쿼리', { spawn: fake(1, '') }); chk('결과 없음 = 알림 1건 뒤 AI 로', r === null && wb.posts.length === 1 && /AI 로 진행/.test(wb.posts[0].text));
   wb = mk(); { const pr = vq.prepare(wb, p, '', '검증쿼리', { spawn: fake(1, '', 30) }); for (const [, x] of wb.procs) x.stopped = true; r = await pr; } chk('중지 단추 = AI 를 부르지 않음', r && r.stopped && wb.posts.length === 0);

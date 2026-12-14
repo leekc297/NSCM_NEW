@@ -1,0 +1,43 @@
+{
+  "id": "20261213024703_INC",
+  "at": "2026-12-13T02:47:03+09:00",
+  "ms": 1797097623930,
+  "source": "incident",
+  "status": "pending",
+  "sig": "ai 주간 한도 조회를 별도 스레드 offthread.js 에서 실행해 확장 멈춤 중에도 연결이 끊기지 않게 함",
+  "title": "AI 주간 한도 조회를 별도 스레드(offthread.js)에서 실행해 확장 멈춤 중에도 연결이 끊기지 않게 함",
+  "evidence": "ai_usage_state.json: lastOk 2026-12-12 22:20:47, 실패 20건(ECONNRESET 12, ECONNABORTED 8). host_block.jsonl: 실패 20건 전부 멈춤 구간과 겹침, 12-13 00시대 멈춤 합계 3,484초. 재현 시험: 메인 12초씩 막음 = ECONNRESET 36.0초, 같은 때 worker = 38ms 응답. claude-usage.js fetchOnce, tick0 이 메인 스레드에서 실행됨. 멈춤 자체를 줄이는 안은 20261212192216_VISION(gitDirty)으로 따로 대기 중이며 이 안과 대상 파일이 겹치지 않음",
+  "targets": [
+    "tools/VibeManager/claude-usage.js",
+    "tools/VibeManager/test/t_claude_usage.js"
+  ],
+  "before_after": "전: tick0 이 메인 스레드에서 fetchOnce 를 부름. 후: 1) fetchJob(vibeDir) 추가. worker 안에서 apiVibe 를 정하고 fetchOnce 를 돌려 { ok, why, retryAfter, value } 를 Promise 로 반환. 토큰은 반환하지 않음. 2) tick0 의 기본 조회를 fetchAny 로 바꿈. offthread.enabled() 이면 offthread.call('usage', { module: 'claude-usage.js', fn: 'fetchJob', args: [apiVibe] }, { timeoutMs: 600000 }) 을 부르고, 결과로 메인의 apiLast, apiErr 를 채운 뒤 종전 재시도 계산을 함. timeoutMs 600000 은 측정한 최대 멈춤 354초보다 긴 값(메인이 멈춘 동안 호출 타이머가 먼저 끝나는 것을 막음). 3) 호출이 끝나면 offthread.stop('usage') 로 worker 를 끝냄. 4) offthread 가 꺼졌거나 worker 호출이 실패하면 오류를 기록하고 종전 fetchOnce 로 조회. 10분 주기, 60초 재시도 3번, HTTP 429 처리, 토큰 만료 처리, U27 기준 20분은 그대로 둠",
+  "verify": "반영할 때: 1) node tools/VibeManager/test/t_claude_usage.js 에 시험 추가. offthread 켜짐 = worker 경로 1번 호출, 메인 fetchOnce 0번 / 꺼짐 = fetchOnce 1번 / worker 실패 = fetchOnce 1번 / worker 결과에 토큰 없음 / worker 결과 ok = apiState().last 채워짐 / worker 결과 ECONNRESET = 60초 뒤 재시도. 지금 값: 추가 시험 없음, 기존 시험 ALL PASS. 기대값: 추가 시험 포함 ALL PASS. 2) 재현 시험: 자식 프로세스에 둔 로컬 서버로 메인을 막은 상태에서 worker 조회가 막힘 시간 안에 서버 응답을 받음. 지금 잰 값(실제 주소) = 메인 ECONNRESET 36.0초, worker 38ms. 3) node tools/VibeManager/test/t_offthread.js, node tools/VibeManager/test/run_all.js 통과. 반영 뒤 확인: 창 다시 로드 뒤 24시간 동안 ai_usage_state.json fails 중 host_block.jsonl 멈춤 구간과 겹치는 ECONNRESET, ECONNABORTED 건수. 지금 값 20건, 기대값 0건",
+  "rollback": "claude-usage.js, t_claude_usage.js 를 반영 전 백업으로 되돌림. 급하면 설정 orch.offthread 를 false 로 두면 종전 메인 스레드 조회로 돌아감(다른 worker 작업도 함께 메인 스레드로 돌아감)",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 서명 R12|S13|U27|aiUsage|stale 이 앞서 7건, 개선안 20261211155419_INC 반영과 창 다시 로드 뒤 1건(20261213_000230_R12_ALL) 다시 남. 공통 원인 = 조회가 멈추는 메인 스레드에서 실행됨. L3 반영 뒤 재발이라 L4 문구 조건에도 걸리나, 앞 안의 원인 판단이 틀렸고 목적과 감지 기준은 맞아 L3 로 판정",
+  "incident": "20261213_001802_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U27|aiUsage|stale"
+    ],
+    "funcs": [
+      {
+        "file": "claude-usage.js",
+        "fn": "tick0"
+      },
+      {
+        "file": "claude-usage.js",
+        "fn": "fetchOnce"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

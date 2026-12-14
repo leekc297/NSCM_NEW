@@ -3,7 +3,7 @@
   "at": "2026-12-04T21:26:31+09:00",
   "ms": 1796387191425,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "소스 분석 값과 맞지 않는 후보를 제안에서 뺌",
   "title": "소스 분석 값과 맞지 않는 후보를 제안에서 뺌",
   "evidence": "플랜 3.11.1 '있는 층 값과 맞지 않는 후보는 제안에서 뺌'. 분석 값 키(fe.framework 'react 18')와 제안 키(fe 'react18-nscm') 체계가 달라 propose fixed 로 넘기면 전 후보가 빠짐. 지금은 분석 값을 덮어쓰기만 함",
@@ -22,7 +22,72 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:09:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:09:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1409"
+    },
+    {
+      "at": "2026-12-13T14:09:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:13:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:14:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 3개 통과(6.5초), 문장 규칙 위반 0 · 42.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-analyze.js, vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T14:14:33+09:00",
+      "by": "VMO",
+      "what": "changed_files 에 결과 JSON 에 없던 대상 파일 1개 더함: tools/VibeManager/test/t_wizard_panel.js"
+    },
+    {
+      "at": "2026-12-13 14:14:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213141434_SELF"
+    },
+    {
+      "at": "2026-12-13T14:14:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 14:10~14:13 실행. 반영 전 → 반영 뒤: NSCM 분석 값 + SCM 필요 기능 = 안 3개, 제외 14건 → 안 2개, 제외 18건(소스 분석 값과 달라 뺀 후보 17개). SAMWON 분석 값 + ERP 필요 기능 = 안 3개, 제외 10건 → 안 1개, 제외 15건(소스 분석 값과 달라 뺀 후보 14개). node --check 2개 파일 SYNTAX_OK. t_tobe_analyze.js ALL PASS → ALL PASS(fitsPack 시험 4건 추가). t_tobe_propose.js AL · 변경 9개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T14-10-00_20261204212631SELF_claude_orch.log",
+      "sec": 226,
+      "costUsd": 1.8836005999999998,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/test/t_tobe_analyze.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-project-create.js",
+        "tools/VibeManager/vm-tobe-analyze.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T14:43:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T14:42:09+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194550_SELF",
@@ -32,5 +97,74 @@
     "tools/VibeManager/test/t_tobe_propose.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797138574509,
+  "autoFp": "4caba268d7",
+  "applyStartMs": 1797138598729,
+  "aiEndMs": 1797138826429,
+  "verifyJudge": {
+    "at": "2026-12-13T14:13:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 3개 통과(6.5초), 문장 규칙 위반 0 · 42.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1409",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-analyze.js",
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797138873604,
+  "synced": [
+    "vm-tobe-analyze.js",
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "verify 원문이 '반영 전 미측정'이라 analyze → toFixed → propose(fixed) 를 편집 전후로 실행해 비교함. NSCM 소스: 안 3개(SAMWON+ag-grid-enterprise 포함) → 2개(NSCM+react-pivottable, NSCM+wijmo-olap). SAMWON 소스: 안 3개(NSCM 형 1개, wijmo 그리드 1개 포함) → 1개(SAMWON+jasperreports+sheetjs+dinero.js)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-analyze.js",
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_analyze.js",
+      "tools/VibeManager/test/t_tobe_propose.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "2026-12-13 14:10~14:13 실행. 반영 전 → 반영 뒤: NSCM 분석 값 + SCM 필요 기능 = 안 3개, 제외 14건 → 안 2개, 제외 18건(소스 분석 값과 달라 뺀 후보 17개). SAMWON 분석 값 + ERP 필요 기능 = 안 3개, 제외 10건 → 안 1개, 제외 15건(소스 분석 값과 달라 뺀 후보 14개). node --check 2개 파일 SYNTAX_OK. t_tobe_analyze.js ALL PASS → ALL PASS(fitsPack 시험 4건 추가). t_tobe_propose.js ALL PASS → ALL PASS(분석 값 시험 7건 추가). t_tobe_propose_spec.js ALL PASS(반영 뒤만 실행). t_wizard_panel.js ALL PASS → ALL PASS. vm-tobe-propose.js --selftest = SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS. doc_style.py = vm-tobe-analyze.js 위반 0 → 0, vm-tobe-propose.js 위반 0 → 0. run_all.js 는 지시대로 실행하지 않음",
+    "note": "앞선 반영 2건(20261205173513_SELF, 20261208230514_SELF)에는 이 안의 내용이 없어 반영함. t_wizard_panel.js 는 이 안의 targets 에 있으나 같은 묶음의 다른 안이 고치는 파일이라 편집하지 않고 실행만 함. 마법사가 분석 값을 propose 에 넘기는 연결은 하지 않음(followups). 업무 로직 위치는 SP 호출과 SQL 문이 둘 다 0건이면 비교하지 않음. 분석 값 2개를 같이 채우는 팩 조합이 없으면(react 18 + mssql) 안 0개이고 short 에 뺀 후보 수를 적음. 되돌리기 = 대응표 PACK_VIEW, fitsPack 과 vm-tobe-propose.js 의 호출부를 같이 삭제",
+    "followups": [
+      {
+        "title": "마법사 4번이 TO-BE 소스 분석 값(toFixed 결과)을 제안 엔진 fixed 로 넘김",
+        "evidence": "20261204212631_SELF 로 propose 가 분석 키를 받아 후보를 거르게 됨. 개선안 근거에 '지금은 분석 값을 덮어쓰기만 함'으로 적혀 있음. vm-wizard-panel.js 는 병렬 안의 대상이라 읽지 않았고 현재 호출부 코드는 미확인",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js",
+          "tools/VibeManager/test/t_wizard_panel.js"
+        ],
+        "before_after": "분석 뒤 안을 만들 때 분석 값을 넘기지 않고 항목 값만 덮어씀 → 분석 결과가 있으면 toFixed 결과를 propose 의 fixed 로 넘기고, noPack 과 short 문구를 안 화면에 표시. 안 0개면 항목별 조정으로 넘어갈 수 있게 함",
+        "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager. 지금 값 ALL PASS(2026-12-13 14:13). 반영 뒤 기대값 = FE react 18, 그리드 tanstack table 8 인 소스를 분석한 뒤 만든 안의 fe 가 react18-nscm, grid 가 tanstack-table-v8 인 시험 1건을 더해 ALL PASS. 이 시험의 반영 전 값은 미측정",
+        "rollback": "vm-wizard-panel.js 의 propose 호출에서 fixed 전달 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204212631_SELF",
+  "earlyClosed": "2026-12-13T14:14:33+09:00",
+  "effectiveMs": 1797140529790,
+  "effectiveAt": "2026-12-13T14:42:09+09:00"
 }

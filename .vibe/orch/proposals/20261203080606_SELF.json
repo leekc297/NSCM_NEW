@@ -1,41 +1,148 @@
 {
- "id": "20261203080606_SELF",
- "at": "2026-12-03T08:06:06+09:00",
- "ms": 1796252766665,
- "source": "self",
- "status": "pending",
- "sig": "session_work_scan.py open 쓰기 호출 중 파일 풀지 못한 쓰기가 전부 빈 n건 분석",
- "title": "session_work_scan.py: open 쓰기 호출 중 파일, 풀지 못한 쓰기가 전부 빈 139건 분석",
- "evidence": "12-03 07:56 재현: 세션 983개, 11-25T00:00Z 뒤 open 쓰기 꼴이 든 Write/Bash/PowerShell 호출 1579건 중 out.files 0 이고 풀지 못한 쓰기 없음 139건(예: 1a09d305 11-25T07:35:59, 11-30T01:11:55, 11-30T12:25:44 Write). 이번 안 대상 3건 외 꼴은 원인 미분석",
- "targets": [
-  "tools/Harness/verify/session_work_scan.py"
- ],
- "before_after": "전: 139건이 편집 0, 풀지 못한 쓰기 0으로 집계에서 빠짐. 후: 꼴별로 원인을 나눠 경로를 풀거나 풀지 못한 쓰기로 셈",
- "verify": "같은 재현 스크립트(세션 jsonl 을 읽어 cmd_edits 와 CeOut.files 를 셈)로 전부 빈 건수를 다시 잼. 지금 139건, 기대값은 분석 뒤 정함(반영 전 미측정)",
- "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202071654_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203080606_SELF",
+  "at": "2026-12-03T08:06:06+09:00",
+  "ms": 1796252766665,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py open 쓰기 호출 중 파일 풀지 못한 쓰기가 전부 빈 n건 분석",
+  "title": "session_work_scan.py: open 쓰기 호출 중 파일, 풀지 못한 쓰기가 전부 빈 139건 분석",
+  "evidence": "12-03 07:56 재현: 세션 983개, 11-25T00:00Z 뒤 open 쓰기 꼴이 든 Write/Bash/PowerShell 호출 1579건 중 out.files 0 이고 풀지 못한 쓰기 없음 139건(예: 1a09d305 11-25T07:35:59, 11-30T01:11:55, 11-30T12:25:44 Write). 이번 안 대상 3건 외 꼴은 원인 미분석",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: 139건이 편집 0, 풀지 못한 쓰기 0으로 집계에서 빠짐. 후: 꼴별로 원인을 나눠 경로를 풀거나 풀지 못한 쓰기로 셈",
+  "verify": "같은 재현 스크립트(세션 jsonl 을 읽어 cmd_edits 와 CeOut.files 를 셈)로 전부 빈 건수를 다시 잼. 지금 139건, 기대값은 분석 뒤 정함(반영 전 미측정)",
+  "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T08:08:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:11:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7433, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0808"
+    },
+    {
+      "at": "2026-12-10T08:11:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 08:18:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T08:18:41+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/session_work_scan.py, tools/harness/verify/session_work_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T08:21:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 08:21:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210082158_SELF"
+    },
+    {
+      "at": "2026-12-10T08:21:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 08:18 전후 KST. python -m py_compile → COMPILE_OK. python -X utf8 tools/Harness/verify/session_work_scan.py --selftest → 'PASS 명령 편집 ㉒ 부르지 않은 함수 ...', 'ALL PASS'. 재현 반영 전 {\"sessions\": 3156, \"calls\": 2486, \"empty\": 14} → 반영 뒤 {\"sessions\": 3156, \"calls\": 2487, \"empty\": 6}. 전체 시험(run_all.js, e · 변경 10개 파일 · 대상 목록 밖 변경 2개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T08-11-24_20261203080606SELF_claude_orch.log",
+      "sec": 433,
+      "costUsd": 1.7747066000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_plans.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202071654_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796857684958,
+  "autoFp": "e88c929055",
+  "applyStartMs": 1796857883233,
+  "aiEndMs": 1796858317101,
+  "verifyJudge": {
+    "at": "2026-12-10T08:18:41+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0808",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796858517605,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/swsrepro/repro.py tools/Harness/verify <out> 을 반영 전후로 실행함. 세션 3156개, 11-25T00:00Z 뒤 open 쓰기 꼴 호출 중 files 0 이고 풀지 못한 쓰기 없음: 반영 전 {calls 2486, empty 14} → 반영 뒤 {calls 2487, empty 6}. 남은 6건(315187a6, 37b6bfbb 2건, 4c3b04e3, adeb9d3d, b5e8ee33)은 시험 문자열, 주석 안 open 글이라 실제 쓰기 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "개선안 기준 139건은 앞선 안 20261203080605_SELF, 20261201130154_SELF 반영 뒤 지금 14건으로 잼. 분석 뒤 기대값 6건(쓰기 없는 문자열, 주석)으로 정했고 반영 뒤 6건으로 일치함. 원인: 단계 상한 20000 도달 4건 → 풀지 못한 쓰기 1, 직접 부르지 않은 함수(사전, exec, ThreadPool map) 4건 → 07b5f54a 는 Doc/vm_multi_project/p5/gate1_run_all.txt, gate2_selfcheck.txt 로 풀림, 나머지 3건은 풀지 못한 쓰기 1"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py"
+    ],
+    "verify_result": "2026-12-10 08:18 전후 KST. python -m py_compile → COMPILE_OK. python -X utf8 tools/Harness/verify/session_work_scan.py --selftest → 'PASS 명령 편집 ㉒ 부르지 않은 함수 ...', 'ALL PASS'. 재현 반영 전 {\"sessions\": 3156, \"calls\": 2486, \"empty\": 14} → 반영 뒤 {\"sessions\": 3156, \"calls\": 2487, \"empty\": 6}. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행 안 함(VMO 게이트 몫)",
+    "note": "변경: CePy.run 이 본문을 돈 뒤 단계 상한(CE_STEPS 20000)을 넘었고 쓰기 호출이 있으면 풀지 못한 쓰기 1로 셈. 새 함수 CePy.loose 는 쓰기가 든 함수를 아무도 부르지 않았으면 모르는 인자로 1번씩 돌림(안쪽 함수까지 4차례, 함수마다 단계 상한 새로 셈). 새 함수 ce_has_write 는 open 의 쓰기 모드나 변수 모드, write_text, write_bytes 를 찾고 읽기 모드 open 은 뺌. REC_V 7 → 8. 자기 시험 ㉒ 추가. 재현 기준 세션 수가 개선안(983)과 다름: 이번에는 c--projects-nscm* 폴더 세션 3156개 전부를 읽음. 재현 스크립트 %TEMP%/swsrepro/repro.py, diag.py.",
+    "followups": [
+      {
+        "title": "session_work_scan.py: 1~17KB 파이썬 패치 스크립트 4건이 단계 상한 20000에 닿아 쓰기 경로를 풀지 못함",
+        "evidence": "29b1c17f 12-02T10:31:49(1272자) steps 20010, 3d49747b 12-05T04:11:42 steps 20012, e595efc4 12-09T03:11:31 steps 20030, f8adc43c 12-02T15:57:14 steps 20023. 이번 안 반영 뒤 이 4건은 풀지 못한 쓰기 1로만 셈",
+        "targets": [
+          "tools/Harness/verify/session_work_scan.py"
+        ],
+        "before_after": "전: 상한에 닿으면 뒤의 open 쓰기 경로를 풀지 못함. 후: 단계를 많이 쓰는 꼴(큰 목록 반복, 쓰기와 관계없는 반복)을 찾아 줄이거나 건너뛰어 경로를 풂",
+        "verify": "python %TEMP%/swsrepro/diag.py tools/Harness/verify <before.json> 로 4건의 steps, files 를 잼. 지금 4건 steps 20010~20030, files 0. 기대값 반영 전 미측정",
+        "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203080606_SELF"
 }

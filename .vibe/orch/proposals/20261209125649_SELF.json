@@ -1,0 +1,30 @@
+{
+  "id": "20261209125649_SELF",
+  "at": "2026-12-09T12:56:49+09:00",
+  "ms": 1796788609762,
+  "source": "self",
+  "status": "pending",
+  "sig": "cmd psn 고정 경로 n행 프로젝트 루트 얻는 방법 정함",
+  "title": "cmd, ps1 고정 경로 18행 프로젝트 루트 얻는 방법 정함",
+  "evidence": "index.csv 처리 수동, 파일 끝 .cmd 10행, .ps1 8행",
+  "targets": [
+    "tools/AsisFacts/grid.cmd",
+    "tools/DbConn/db.cmd",
+    "tools/Harness/hooks/check-asis-harness.ps1",
+    "tools/Harness/hooks/harness-gen-context.ps1"
+  ],
+  "before_after": "C:\\Projects\\NSCM 고정 → VIBE_PROJECT 또는 vibe_ctx.py 출력값, 도구 경로는 %~dp0 또는 $PSScriptRoot 기준",
+  "verify": "index.csv cmd·ps1 수동 지금 18 → 기대 0. hook ps1 은 승인 대상",
+  "rollback": "diff 묶음에서 해당 절 제거",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103403_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

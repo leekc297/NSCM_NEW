@@ -1,0 +1,36 @@
+{
+  "id": "20261213_055013_R12_ALL",
+  "at": "2026-12-13T05:50:13+09:00",
+  "ms": 1797108613513,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 447분",
+  "screen": "",
+  "sig": "R12|S13|U27|aiUsage|stale",
+  "count": 1,
+  "repeat": null,
+  "detail": "lastTry 2026-12-13 05:43 · lastOk 2026-12-12 22:20 · nextMs 2026-12-13 05:54 · 갱신 주기 11분 · 기준 20분(주기 2배, 최대 20분) 넘음 · 마지막 오류 사용량 조회 시간 초과(15초)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U27|aiUsage|stale",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T06:08:27+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T07:14:56+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": ""
+}

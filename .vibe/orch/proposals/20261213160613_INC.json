@@ -1,0 +1,48 @@
+{
+  "id": "20261213160613_INC",
+  "at": "2026-12-13T16:06:13+09:00",
+  "ms": 1797145573140,
+  "source": "incident",
+  "status": "pending",
+  "sig": "설치 폴더 복사와 다시 읽기 전에 부르는 모듈에 그 함수가 있는지 확인하고 없으면 그 모듈도 함께 복사하거나 다시 읽기를 미룸",
+  "title": "설치 폴더 복사와 다시 읽기 전에 부르는 모듈에 그 함수가 있는지 확인하고, 없으면 그 모듈도 함께 복사하거나 다시 읽기를 미룸",
+  "evidence": "사건 20261213_160222_R12_ALL(S5|orch-usercheck.vmoCadence). vm_errors.jsonl 2026-12-13 15:49:08, 16:01:39 스택 orch-usercheck.js:263:156. 설치본 orch-propstate.js 2775바이트 isParked 0건, 저장소 3119바이트 isParked 3건(19, 26, 29행). sync_log.jsonl 07:30:34 tag 20261213_self0715 copied = orch-usercheck.js 1개. orch-selfcheck.js:206-215 syncInstalled 는 넘겨받은 파일만 복사, 230행 waitDep 은 같은 묶음(list) 안의 파일만 봄, 55행 staleHot 은 부르는 파일의 수정 시각만 봄. t_orch_hotreload.js 의 'v2 dep.js 를 넘기지 않은 호출 = 종전처럼 다시 읽음' 시험이 실행 중 dep 에 함수 f 가 없는데도 다시 읽는 동작을 통과로 둠. 저장소 orch-selfcheck.js:1632 도 propState.isParked 를 불러 이 파일만 복사되면 applyQueue 가 같은 오류를 냄. 관련 안 20261213001630_INC(끊긴 반영 AI 종료), 20261213101909_INC(스크립트 편집 파일 복사)는 원인이 다름",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-propstate.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: syncInstalled(files)는 넘겨받은 파일만 복사하고, hotReload 는 같은 묶음에 든 파일만 확인함. 후: (1) 소스에서 const X = require('./Y') 뒤의 X.이름 과 require('./Y').이름 을 뽑아 Y 의 module.exports 에 없는 이름을 돌려주는 함수 missingCalls 를 둠. 지역 변수가 X 를 가리는 오탐을 막기 위해 '저장소 Y 에는 있고 설치본 Y 에는 없는 이름'만 셈. exports 를 정적으로 읽지 못하면 미확인으로 적고 종전대로 처리. (2) syncInstalled 는 복사할 파일마다 missingCalls 를 보고, 빠진 이름이 있는 Y 를 복사 목록에 더함(더한 파일에도 되풀이). 부르는 쪽보다 Y 를 먼저 복사하고 sync_log.jsonl 에 deps 로 파일과 이름을 적음. 게이트는 저장소 전체 상태로 시험하므로 복사 뒤 설치본이 시험한 조합과 맞음. 반영 되돌림이 함께 복사한 파일도 다루도록 반환값 copied 에 넣음. (3) hotReload 와 staleHot 은 부르는 HOT 목록 밖 모듈이 require.cache 에 있고 그 exports 에 새 소스가 부르는 이름이 없으면 다시 읽지 않고 창 다시 로드 대상으로 넘기며 사유 '<파일>: <모듈>.<이름> 없음, 창 로드 대기' 를 적음. (4) orch-propstate.js 는 내용을 고치지 않음. 대상에 넣어 이번 반영의 설치 폴더 복사에 orch-selfcheck.js 와 함께 들어가게 함. 이것으로 U3, U5, U7 오류도 창 다시 로드 뒤 없어짐",
+  "verify": "1) node tools/VibeManager/test/t_orch_hotreload.js tools/VibeManager: 지금 ALL PASS 40(2026-12-13 16:04). v2 시험을 '실행 중 dep.js 에 f 없음 = 다시 읽지 않고 창 로드 대상'으로 바꾸고, f 가 있으면 다시 읽음, staleHot 도 같은 조건이면 제외 2건을 더함. 기대 ALL PASS 42. 2) node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 지금 ALL PASS. 이번 사건 입력(설치본 orch-propstate 에 isParked 없음, 복사 요청 orch-usercheck.js 1개) 시험을 더함. 지금 값 copied 1개와 호출 오류 'undefined is not a function'(16:05:29 재현), 기대 copied 2개(orch-propstate.js 먼저)와 오류 0건. 12-03 입력(새 함수 harnessFileOf 를 부르는 파일만 복사)도 같은 시험에 넣음. 3) 반영 뒤 저장소와 설치본 orch-propstate.js 비교: 지금 다름, 기대 같음. 4) 효력 확인: 창 다시 로드 뒤 첫 S13 점검에서 vm_errors.jsonl 의 orch-usercheck.vmoCadence 새 줄 0건",
+  "rollback": "orch-selfcheck.js 와 시험 2개를 백업 태그 사본으로 되돌림. 설치본 orch-propstate.js 는 되돌리지 않음(되돌리면 이번 오류가 다시 남)",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(설치본과 실행 중 모듈의 새 코드, 옛 코드 섞임) 2건: 2026-12-03 harnessFileOf 78회, 2026-12-13 isParked 2회. 앞 사례를 고친 20261203065708_INC 반영 뒤 다시 남",
+  "incident": "20261213_160222_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "syncInstalled"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "hotReload"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "staleHot"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "20261213022840_INC",
+  "at": "2026-12-13T02:28:40+09:00",
+  "ms": 1797096520726,
+  "source": "incident",
+  "status": "pending",
+  "sig": "반영을 되돌릴 때 ai 가 손대지 않은 대상 파일은 되돌리지 못함 으로 적지 않고 그대로 둠",
+  "title": "반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠",
+  "evidence": "vm_errors.jsonl:684, 685(2026-12-13 01:24:58). 20261205141942_INC 의 AI 편집 0건, after.json 지문이 반영 전 사본과 같음. 00:57 편집은 20261212092759_SELF 실행 기록에 있음. 20261205141942_INC 의 wrote 칸에 AI 가 쓰지 않은 두 파일이 들어감",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_restore_untouched.js"
+  ],
+  "before_after": "20261213022554_INC 와 같음. 변경 전 = 사본과 다른 대상 파일을 전부 undo.restoreFile 로 넘김. 변경 후 = AI 종료 지문이 사본과 같은 파일은 다른 작업의 편집으로 보고 그대로 두며 skipped, pr.wrote, 오류 기록에 넣지 않음",
+  "verify": "node tools/VibeManager/test/t_restore_untouched.js(새 시험). AI 종료 지문이 사본과 같고 그 뒤 다른 쪽이 고친 파일: 지금 값 restoreSkipped 1줄, restore 오류 1줄(vm_errors.jsonl:684, 685). 기대값 둘 다 0줄, pr.wrote 없음, 다른 쪽 편집 유지. node tools/VibeManager/test/t_orch_undo.js 통과 유지(이번 조치에서는 반영 전 미측정)",
+  "rollback": "orch-improve.js 를 반영 전 .bak 으로 되돌리고 t_restore_untouched.js 삭제",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인의 오판 2건 이상이면 L3. 20261213022554_INC 가 집계한 5건(12-09 2건, 12-10 2건, 12-13 1건)을 인용했고 이번에 직접 확인한 것은 12-13 1건",
+  "incident": "20261213_021827_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

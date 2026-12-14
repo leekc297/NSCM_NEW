@@ -18,10 +18,95 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T02:22:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T02:29:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8307, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0222"
+    },
+    {
+      "at": "2026-12-13T02:29:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T02:41:55+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/verify/facts_lockrules.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T03:02:42+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 33.2초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T03:02:42+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T03:02:42+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213025938_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T02-29-45_20261204001506SELF_claude_orch.log",
+      "sec": 719,
+      "costUsd": 1.4421178000000003,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/asisfacts/screens/SSP0015/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0200/lock_rules.csv",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/verify/engine_selfcheck.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/make_ui_test_sheet.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_dblscroll_orbit.js",
+        "tools/VibeManager/test/t_orbit_runidle.js",
+        "tools/VibeManager/test/t_orch_batch_closeidle.js"
+      ]
+    },
+    {
+      "at": "2026-12-13 03:03:17",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 41분 33초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203042219_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "시간 초과 보류(반영 시도 41분 33초, 따로 보완)",
+  "autoTried": false,
+  "auto": true,
+  "gated": true,
+  "autoTries": 0,
+  "autoMs": 1797096104730,
+  "autoFp": "8a73595a5c",
+  "applyStartMs": 1797096582506,
+  "aiEndMs": 1797097304851,
+  "verifyJudge": {
+    "at": "2026-12-13T02:41:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-13 03:03:17",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 2493
+  },
+  "autoWaitMs": 1802282597750
 }

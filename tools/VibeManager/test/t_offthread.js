@@ -69,7 +69,10 @@ const same = (a, b) => a.length === b.length && a.every((q, i) => key(q) === key
   const q1 = require(path.join(dir, 'selfcheck-s1')).scan(arg);
   const q2 = await ot.call('selfcheck', { module: 'selfcheck-s1.js', fn: 'scan', args: [arg] });
   chk('④ S1 같은 스레드 = 구문 오류 1 + JSON 오류 1', q1.items.length === 2 && q1.files === 2, JSON.stringify(q1.items.map(i => i.key)));
-  chk('④ S1 worker = 같은 스레드', JSON.stringify(q1) === JSON.stringify(q2));
+  // 개선안 20261210222929_SELF: hidden, undef 칸의 실행 시간(' · Xms')은 부하에 따라 달라 지우고 비교(items, files 는 그대로)
+  const noMs = q => q && JSON.stringify(Object.assign({}, q, { hidden: String(q.hidden || '').replace(/ · \d+ms/g, ''), undef: String(q.undef || '').replace(/ · \d+ms/g, '') }));
+  chk('④ S1 worker = 같은 스레드', noMs(q1) === noMs(q2), `${noMs(q1)} / ${noMs(q2)}`);
+  chk('④ ms 만 다른 두 결과 = 같음', noMs({ items: [], files: 1, undef: '0건 · 3ms', hidden: '0건 · 12ms' }) === noMs({ items: [], files: 1, undef: '0건 · 40ms', hidden: '0건 · 7ms' }) && noMs({ items: [], files: 1, hidden: '0건 · 1ms' }) !== noMs({ items: [], files: 2, hidden: '0건 · 1ms' }));
   // ⑤ 오류
   let rej = ''; try { await ot.call('selfcheck', { module: 'selfcheck-s1.js', fn: 'nope', args: [] }); } catch (e) { rej = e.message; }
   chk('⑤ 없는 함수 = 거절', /함수 없음/.test(rej), rej.slice(0, 80));
@@ -78,13 +81,16 @@ const same = (a, b) => a.length === b.length && a.every((q, i) => key(q) === key
   ot.stopAll(); ot.enable(false);
   // ⑥ 멈춤 기록
   const hl = require(path.join(dir, 'host-lag'));
-  const hv = path.join(root, 'hl'); hl.start({ vibeDir: hv, recordDelayMs: 0, emit: false, tmpDir: path.join(root, 'none') });
+  const hv = path.join(root, 'hl'); require(path.join(dir, 'orch-events')).init(hv); hl.start({ vibeDir: hv, recordDelayMs: 0, tmpDir: path.join(root, 'none') });
   await new Promise(r => setTimeout(r, 1100));
   hl.wrap('시험 동기 작업', () => { const t = Date.now() + 3500; while (Date.now() < t) { /* 메인 스레드 멈춤 */ } });
   await new Promise(r => setTimeout(r, 1500)); hl.stop();
   const f = path.join(hv, 'orch', 'host_block.jsonl'); const rows = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(x => JSON.parse(x)) : [];
   chk('⑥ 3.5초 멈춤 = 기록 1건(타이머 지연 2초 이상)', rows.length === 1 && rows[0].ms >= 2000, JSON.stringify(rows.map(r => r.ms)));
   chk('⑥ 기록에 멈춘 동안 돈 작업 이름', rows.length === 1 && rows[0].tasks.some(t => t.name === '시험 동기 작업' && t.ms >= 3400), JSON.stringify(rows[0] && rows[0].tasks));
+  // 개선안 20261204130234_SELF: 사건 줄의 ms 는 기록 시각, 멈춘 시간은 blockMs
+  const ef = path.join(hv, 'orch', 'events.jsonl'); const evh = fs.existsSync(ef) ? fs.readFileSync(ef, 'utf8').trim().split('\n').map(x => JSON.parse(x)).filter(x => x.type === 'host.block') : [];
+  chk('⑥ events.jsonl host.block 사건에 멈춘 시간 blockMs', evh.length === 1 && rows.length === 1 && evh[0].blockMs === rows[0].ms && evh[0].ms > 1e12, JSON.stringify(evh));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });

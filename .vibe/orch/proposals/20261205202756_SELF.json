@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:27:56+09:00",
   "ms": 1796470076280,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|vmo창orchwb은panels에서빠져있음에이전트입력창작업이끝날때orch",
   "title": "사용자 지시 R419 같은 문제: tools/VibeManager/workbench.js:4299 VMO 창(orchWB)은 panels 에서 빠져 있음. 에이전트 입력창 작업이 끝날 때(orch-agent.js:594 say('end')) doneMark 호",
   "evidence": "규칙 R419 \"작업 창의 프롬프트 작업이 끝나면 포커스와 관계없이 탭 이름에 완료 표시를 붙임\" (원래 지시 2026-12-03 23:25 \"VMA 에 프롬프트 입력 후 작업 진행 후 작업 완료 시점에 FOCUS 가 다른곳에 있다면 TABPAGE 의 명칭부분에 종료 표시를 할 수 있도록 기능 추가 해주세요.\") · tools/VibeManager/workbench.js:4299 wb.panel = panel; if (orch) orchWB = wb; else { panels.add(wb); lastWB = wb; retitle(); }",
@@ -92,7 +92,61 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T12:48:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T12:49:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8949, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 12:43:31), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1248"
+    },
+    {
+      "at": "2026-12-14T12:49:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 12:51:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T13:11:29+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 시험 실행기 결과 없음: exit -2 · \n[시간 초과])"
+    },
+    {
+      "at": "2026-12-14T13:11:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8955, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 13:11:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214131133_SELF"
+    },
+    {
+      "at": "2026-12-14T13:11:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-14 12:49:58) → 반영 뒤(12:51:22). node --check workbench.js: 통과 → 통과(CHECK_OK). t_wb_donemark.js: ALL PASS(VMO 창 시험 없음) → ALL PASS(VMO 창 시험 ⑪ 6건 추가). t_webview_syntax.js: 반영 전 미측정 → ALL PASS. doc_style.py workbench.js: 위반 2 → 위반 2. 12:50:57 실행에서 t_wb_vmu_twin.js, t_decide_popup_np.js, t_vm · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T12-49-21_20261205202756SELF_claude_orch.log",
+      "sec": 136,
+      "costUsd": 1.0979716,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_wb_donemark.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:33:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T13:32:15+09:00"
+    }
+  ],
   "plain": {
     "what": "작업 창의 프롬프트 작업이 끝나면 포커스와 관계없이 탭 이름에 완료 표시를 붙임 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -178,12 +232,62 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 20:28:03",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797220122513,
+  "autoFp": "36dc549124",
+  "applyStartMs": 1797220161602,
+  "aiEndMs": 1797220297234,
+  "verifyJudge": {
+    "at": "2026-12-14T12:51:47+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801654083593,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8955, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261214_self1248",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797221490761,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_wb_donemark.js"
+    ],
+    "verify_result": "반영 전(2026-12-14 12:49:58) → 반영 뒤(12:51:22). node --check workbench.js: 통과 → 통과(CHECK_OK). t_wb_donemark.js: ALL PASS(VMO 창 시험 없음) → ALL PASS(VMO 창 시험 ⑪ 6건 추가). t_webview_syntax.js: 반영 전 미측정 → ALL PASS. doc_style.py workbench.js: 위반 2 → 위반 2. 12:50:57 실행에서 t_wb_vmu_twin.js, t_decide_popup_np.js, t_vma_restore.js ALL PASS, t_wb_load.js FAIL 줄 없음. 이 4개는 그 뒤 workbench.js 공백 1자를 고치고 다시 돌리지 않음. run_all.js 전체는 VMO 게이트 판정 대상이라 미실행. 실제 VS Code 창 확인은 미실행.",
+    "verify_items": [],
+    "note": "앞선 반영 8건에 이 변경은 없었음(반영 전 doneMark 는 panels 에 있는 창만 표시). 바꾼 곳: VMO 창에도 완료 로고(wb.icons) 준비, orchDoneMark 추가, 에이전트 알림 구독에서 호출, doneFocusWatch 대상에 orchWB 추가, 시험용 내보내기(_done) 3개 추가. 표시 대상은 id 없는 end(입력창 대화)로 한정함. before_after 는 'end' 전체로도 읽히나 제목이 '에이전트 입력창 작업이 끝날 때'라 좁은 쪽으로 반영함. targets 의 나머지 시험 파일은 고칠 것이 없어 그대로 둠.",
+    "followups": [
+      {
+        "title": "VMO 탭이 활성이어도 입력창 작업이 끝나면 완료 표시(R419 '포커스와 관계없이')",
+        "evidence": "tools/VibeManager/workbench.js orchDoneMark 가 wb.panel.active 이면 표시하지 않음(승인된 before_after 조건). VMA, VMU 의 doneMark 는 활성, 초점과 상관없이 표시함(t_wb_donemark.js ②, ③)",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/test/t_wb_donemark.js"
+        ],
+        "before_after": "orchDoneMark 의 wb.panel.active 조건을 빼고, VMO 입력창에서 다음 프롬프트를 보낼 때(orch:agentAsk) doneClear 를 부름. 시험 ⑪ 'VMO 탭 활성 = 표시 안 함'을 '활성이어도 표시, 다음 프롬프트에 지움'으로 바꿈",
+        "verify": "node tools/VibeManager/test/t_wb_donemark.js tools/VibeManager. 지금 값: 'VMO 탭 활성 = 표시 안 함' PASS(활성일 때 orchDoneMark 반환 false). 기대값: 활성일 때 반환 true, 다음 프롬프트에 원래 로고, ALL PASS",
+        "rollback": "두 파일을 반영 전 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205202756_SELF",
+  "effectiveMs": 1797222735177,
+  "effectiveAt": "2026-12-14T13:32:15+09:00"
 }

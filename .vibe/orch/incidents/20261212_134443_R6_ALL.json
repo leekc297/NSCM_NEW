@@ -1,0 +1,26 @@
+{
+  "id": "20261212_134443_R6_ALL",
+  "at": "2026-12-12T13:44:43+09:00",
+  "ms": 1797050683681,
+  "rule": "R6",
+  "ruleName": "서버 이상",
+  "title": "서버 응답 없음. FE 포트 5173 열림 · HTTP 응답 없음 67초",
+  "screen": "",
+  "sig": "R6|listen|5173",
+  "count": 1,
+  "repeat": null,
+  "detail": "VM 밖에서 띄운 서버",
+  "evidence": {
+    "port": 5173,
+    "owner": "external"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T13:46:14+09:00",
+      "by": "VMO",
+      "what": "포트 5173 응답 회복 확인. 조치 없음"
+    }
+  ]
+}

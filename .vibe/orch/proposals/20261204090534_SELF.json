@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:05:34+09:00",
   "ms": 1796342734311,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "승인된 저장소 밖 대상 add dir",
   "title": "승인된 저장소 밖 대상 경로를 반영 실행 작업 폴더로 더함(열린 안과 같음)",
   "evidence": "orch-agent.js:306, orch-improve.js:853, orch-selfcheck.js:948 · 진단 사다리 묶음 L3|applyfail|p1_scratch",
@@ -92,7 +92,60 @@
   "levelWhy": "같은 원인 반영 실패 2건(12-03 11:59, 12-04 08:00) ≥ 2",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T18:35:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:37:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:34:10), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1835"
+    },
+    {
+      "at": "2026-12-12T18:37:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:40:15+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 20261204085337_INC 가 2026-12-12 17:48:11 반영 완료되어 이 안의 문제가 해결돼 있음. 근거: orch-improve.js:630-640 applyPerm(634행 승인 이력 조건, 636-637행 임시 폴더와 outsideAutoRoots 제외, 638-639행 상위 폴더를 addDirs 로 넘김), orch-improve.js:1073 runClaude 호출에 applyPerm(pr) 전달, orch-agent.js:376 opts.addDirs 를 --add-dir 로 더함. 이 안 · AI 편집만 되돌림(대상 파일 75개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-37-53_20261204090534SELF_claude_orch.log",
+      "sec": 135,
+      "costUsd": 0.7593416000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/verify/facts_popup_accounts.py",
+        "tools/Harness/verify/facts_popup_golden.py",
+        "tools/Harness/verify/facts_popup_meta.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/incident_ctx.py",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:47:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:47:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1847"
+    },
+    {
+      "at": "2026-12-12T18:47:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:50:14+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204085337_INC 으로 이미 해결됨(AI 확인: 20261204085337_INC(2026-12-12 17:48:11 반영 완료)로 해결됨. 근거: tools/VibeManager/orch-improve.js:630 applyPerm 이 승인 이력이 있는 안의 저장소 밖 대상 상위 폴더를 addDirs 로 넘기고(639행), 임시 폴더와 outsideAutoRoots 아래는 뺌. orch-improve.). 고치지 않고 대체 처리"
+    }
+  ],
   "plain": {
     "what": "열린 안 20261204085337_INC 와 같은 내용이라 새로 올리지 않음",
     "risk": "없음",
@@ -196,5 +249,38 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797068819401,
+  "autoFp": "ac9b5dc246",
+  "applyStartMs": 1797068852937,
+  "aiEndMs": 1797069009268,
+  "verifyJudge": {
+    "at": "2026-12-12T18:50:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "supersededBy": "20261204085337_INC",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204085337_INC",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "1) node tools/VibeManager/test/t_orch_outside_adddir.js: PASS 11, FAIL 0. 승인 안은 C:/Users/LG 1개, 승인 없는 안과 임시 폴더 아래는 빈 목록. 2) node tools/VibeManager/test/run_all.js tools/VibeManager: ALL OK 파일 304/304 PASS 8234 FAIL 0. 3) ls -d /c/Users/LG/p1_scratch /c/Users/LG/p1_gs_end.txt: 둘 다 No such file or directory, 기대 0개와 같음. 재반영으로 지워진 것인지는 미확인. 4) 반영 로그 1행 확인은 실행 못 함: 20261202163134_SELF status 가 rejected 라 재반영 로그가 나오지 않음. 합격 근거는 1), 2), 3)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 18:47:51 시작. 편집이 없어 반영 전 값과 반영 뒤 값이 같음. t_orch_outside_adddir.js PASS 11, FAIL 0 → 같음. run_all.js 'ALL OK 파일 304/304 PASS 8234 FAIL 0 재실행 0 112.8s' → 같음. node --check orch-agent.js, orch-improve.js 통과. doc_style.py --quiet: orch-agent.js 위반 0, orch-improve.js 위반 0(기준 0, 0)",
+    "note": "20261204085337_INC(2026-12-12 17:48:11 반영 완료)로 해결됨. 근거: tools/VibeManager/orch-improve.js:630 applyPerm 이 승인 이력이 있는 안의 저장소 밖 대상 상위 폴더를 addDirs 로 넘기고(639행), 임시 폴더와 outsideAutoRoots 아래는 뺌. orch-improve.js:1073 runClaude 호출이 applyPerm(pr) 결과를 넘김. tools/VibeManager/orch-agent.js:376 이 opts.addDirs 를 --add-dir 로 더함. 이 안의 before_after 는 그 안과 같아 남은 부분 없음. 18:40:15 앞 시도도 같은 결론이었음",
+    "followups": []
+  }
 }

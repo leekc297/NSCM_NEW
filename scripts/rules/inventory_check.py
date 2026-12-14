@@ -302,7 +302,7 @@ def registry_rows():
         stem = os.path.splitext(b)[0]
         ent = []
         if b in stages and p.startswith(('tools/Harness/verify/', 'tools/AsisLive/', 'tools/DbConn/', 'tools/E2E/')):
-            ent.append('체인 ' + '·'.join(stages[b]))
+            ent.append('체인 ' + '·'.join(stages[b]) + '(run_verify)')  # 개선안 20261203130810_SELF: 진입 열에 run_verify 단계 연결을 적음(예 cond_plan.py = 체인 facts(run_verify))
         if b == 'run_verify.py':
             ent.append('체인 진입점')
         if p.startswith('tools/Harness/verify/') and f"'{b}'" in egc and b != 'eg_chain.py':

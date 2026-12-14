@@ -15,13 +15,13 @@ const q = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8').repla
 const G = t => q.groups.find(t);
 const env = G(g => g.title === '환경설정'), sg = G(g => g.area === 'settings'), hg = G(g => g.area === 'harness'), git = G(g => /^Git/.test(g.title)), ov = G(g => g.title === 'Module'); // 2026-12-08 'VM 모듈' → 'Module' // 2026-12-07 'Overview & Reports' → 'VM 모듈'
 // 2026-12-07 사용자 '새 AI 터미널 도 메뉴 삭제. VMO, VMW, VMU, VMA 까지 4개의 메뉴만', 'Overview & Reports 라는 이름을 하위의 메뉴에 맞춰서 변경'
-chk('Module(예전 VM 모듈, Overview & Reports) = VMO, VMW, VMU, VMA 4개, 영문 Module, 하위 = 약어 - VibeMate 풀네임', ov && ov.title_en === 'Module' && ov.items.map(x => x.label.replace(/^\S+ /, '')).join() === 'VMO - VibeMateOrchestra,VMW - VibeMateWork,VMU - VibeMateUI,VMA - VibeMateAgent' && ov.items.map(x => x.command).join() === 'vibeManager.openOrchestra,vibeManager.openJobs,vibeManager.openWorkbench,vibeManager.openWorkbenchFree' && !q.groups.some(g => /^Overview/.test(g.title)));
+chk('Module(예전 VM 모듈, Overview & Reports) = VMO, VMW, VMU, VMA 4개, 영문 Module, 하위 = 약어 - Vimaestro 풀네임', ov && ov.title_en === 'Module' && ov.items.map(x => x.label.replace(/^\S+ /, '')).join() === 'VMO - VimaestroOrchestra,VMW - VimaestroWork,VMU - VimaestroUI,VMA - VimaestroAgent' && ov.items.map(x => x.command).join() === 'vibeManager.openOrchestra,vibeManager.openJobs,vibeManager.openWorkbench,vibeManager.openWorkbenchFree' && !q.groups.some(g => /^Overview/.test(g.title)));
 chk('환경설정 그룹 = ⚙️ 설정 1개(openSettings)', env && env.items.length === 1 && env.items[0].command === 'vibeManager.openSettings' && env.area === 'common');
 const steps = JSON.parse(fs.readFileSync(path.join(dir, 'steps.json'), 'utf8'));
 const tasks = []; (function w(x) { if (Array.isArray(x)) x.forEach(w); else if (x && typeof x === 'object') { if (x.id && x.kind) tasks.push(x); Object.values(x).forEach(w); } })(steps);
 const findTask = id => tasks.find(t => t.id === id) || null;
 const isSetting = it => it.kind === 'work-mode' || (it.kind === 'task' && ((findTask(it.task) || {}).inputs || []).some(i => Array.isArray(i.options) && i.options.length));
-chk('설정 항목 그룹 15개 = 값을 고르는 항목만(작업 모드 + 선택지 있는 작업, 12-07 AI 주간, 5시간 상한 2개 더함)', sg && sg.items.length === 15 && sg.items.every(isSetting), sg ? sg.items.filter(x => !isSetting(x)).map(x => x.label).join(', ') : '');
+chk('설정 항목 그룹 16개 = 값을 고르는 항목만(작업 모드 + 선택지 있는 작업, 12-07 AI 주간, 5시간 상한 2개 더함, 12-10 VMO Role 적용)', sg && sg.items.length === 16 && sg.items.every(isSetting), sg ? sg.items.filter(x => !isSetting(x)).map(x => x.label).join(', ') : '');
 const hl = hg ? hg.items.map(x => x.label).join('|') : '';
 chk('룰, Hook, 하네스 그룹 = 설정 파일 7개(harness.json 포함)', hg && hg.items.length === 7 && /harness\.json/.test(hl) && /asisfacts\.json/.test(hl) && /tobefacts\.json/.test(hl) && /e2e\.config\.json/.test(hl) && /users\.json/.test(hl) && /\.env\.asis/.test(hl) && /steps\.json/.test(hl));
 // 2026-12-07 사용자 'SOURCE BACKUP - GIT CATEGORY 아래 위치 확인했습니다'
@@ -46,8 +46,8 @@ chk('사이드바 환경설정 = 그룹 항목(⚙️ 설정)만, 현재 설정�
   chk('메뉴: 진행 현황 = NSCM 전환 단계, 완료 정의 2개 하위(2026-12-07)', /progress: \['Progress', '진행 현황'\]/.test(ext) && /out\.push\(\{ key: 'progress', kind: 'cats', title: T\('progress'\), icon: '🚦', subs: \[\n\s+\{ key: 'steps', kind: 'cat'[^\n]+\n\s+\{ key: 'dod', kind: 'cat'/.test(ms) && (ms.match(/key: 'steps'/g) || []).length === 1 && (ms.match(/key: 'dod'/g) || []).length === 1
     && /if \(s\.kind === 'cats'\) return \(s\.subs \|\| \[\]\)\.map\(x => \{ const it = new vscode\.TreeItem\(`\$\{x\.icon\} \$\{x\.title\}`, vscode\.TreeItemCollapsibleState\.Collapsed\); it\.section = x; return it; \}\)/.test(ext)
     && /'🚦': 'chartline'/.test(fs.readFileSync(path.join(dir, 'menu-view.js'), 'utf8'))); }
-chk('룰, Hook, 하네스 = 설정 파일 묶음(cfg, quick.json area harness)', /cfg: \['설정 파일 \(하네스, AS-IS, TO-BE, E2E, DB 접속, 단계 정의\)'/.test(ext) && /if \(el\.group === 'cfg'\) \{ const g = \(promptPanel\.loadQuick\(p\.extDir, p\.root\)\.groups \|\| \[\]\)\.find\(x => x\.area === 'harness'\)/.test(ext) && /String\(it\.path \|\| ''\)\.replace\(\/\\\$\\\{root\\\}\/g, p\.root\)/.test(ext));
-chk('VMO 공통 메뉴 = area common 만(설정 항목 그룹 안 보임), 환경설정 = ⚙️ 설정 + 스킬 표', /groups\.filter\(g => g\.area === 'common'\)/.test(wb) && /g\.title === '환경설정' \? \[SKILL_ITEM\]/.test(wb));
+chk('룰, Hook, 하네스 = 설정 파일 묶음(cfg, quick.json area harness)', /cfg: \['설정 파일 \(하네스, AS-IS, TO-BE, E2E, DB 접속, 단계 정의\)'/.test(ext) && /if \(el\.group === 'cfg'\) \{ const g = workbench\.quickByKind\(promptPanel\.loadQuick\(p\.extDir, p\.root\)\.groups, projectKind\(p\.root\)\)\.find\(x => x\.area === 'harness'\)/.test(ext) && /String\(it\.path \|\| ''\)\.replace\(\/\\\$\\\{root\\\}\/g, p\.root\)/.test(ext));
+chk('VMO 공통 메뉴 = area common 만(설정 항목 그룹 안 보임), 환경설정 = ⚙️ 설정 + 스킬 표', /groups = quickByKind\(promptPanel\.loadQuick\(p\.extDir, p\.root\)\.groups, projectKind\(p\.root\)\)\.filter\(g => g\.area === 'common'\)/.test(wb) && /g\.title === '환경설정' \? \[SKILL_ITEM\]/.test(wb));
 chk('설정 화면 탭 = 환경설정(처음) · VM 설정 · VS Code 설정', /<button data-t="env" class="on">환경설정<\/button><button data-t="vm">VM 설정<\/button><button data-t="code">VS Code 설정<\/button>/.test(pn));
 chk('현재 값 표시 = 현재 값 배지 + 지금 값 단추 ✓, 같은 값 다시 누르면 실행 안 함', /현재 값 <b>/.test(pn) && /\(on\?'✓ ':''\)/.test(pn) && /aria-pressed/.test(pn) && /if\(b\.classList\.contains\('cur'\)\)return;/.test(pn));
 chk('작업 모드 바꾸면 열린 VM 창 표시 맞춤(broadcastWorkMode)', /module\.exports\.broadcastWorkMode = p =>/.test(wb) && /api\.broadcastWorkMode\(api\.paths\(\)\)/.test(pn));
@@ -65,7 +65,7 @@ const buildArgs = (t, vars) => { const a = []; for (const x of t.args || []) { c
 const recs = []; const api = { paths: () => ({ root: tmp, extDir: dir, harnessDir: hdir, python: 'python', language: 'ko' }), findTask, subst, buildArgs, record: (k, n) => recs.push([k, n]) };
 const E = require(path.join(dir, 'vm-settings-env'));
 const rows = E.rows(api); const by = re => rows.find(r => re.test(r.label)) || {};
-chk('AS-IS 없는 프로젝트 = AS-IS 실측 화면 항목 숨김(14개 + VMO 사용할 Role 1개)', rows.length === 15 && !rows.some(r => /AS-IS 실측/.test(r.label)), String(rows.length));
+chk('AS-IS 없는 프로젝트 = AS-IS 실측 화면 항목 숨김(15개 + VMO 사용할 Role 1개, 12-10 VMO Role 적용, 12-12 추천 프롬프트 AI, 12-13 작업 이력 자동 수집과 주기 더함)', rows.length === 19 && new Set(rows.map(r => r.i)).size === 19 && !rows.some(r => /AS-IS 실측/.test(r.label)), String(rows.length));
 chk('작업 모드 = harness.json repairScope DB_FE → UI/DB MODE', by(/작업 모드/).value === 'DB_FE' && by(/작업 모드/).valueLabel === 'UI/DB MODE' && by(/작업 모드/).isDef === false);
 chk('AI 검토 false → OFF, 표시 끄기', by(/^🧠 AI 검토/).value === 'OFF' && /^끄기/.test(by(/^🧠 AI 검토/).valueLabel));
 chk('키 없음 = 작업 기본값 + 기본값 표시(snapAutoApprove → OFF)', by(/스냅샷 자동 승인/).value === 'OFF' && by(/스냅샷 자동 승인/).isDef === true);
@@ -88,13 +88,34 @@ chk('하위 프로세스 = proc-registry 경유(child_process 직접 require 없
     chk('선택지 밖 값 = 실행 안 함', !r3.ok && runs.length === 2);
     chk('실행 기록 남김', recs.length === 2 && /설정 화면/.test(recs[0][1]));
     // 2026-12-08 사용자 지시 '설정에서 사용할 Role 을 멀티로 선택'
-    const ru = by(/VMO 사용할 Role/); chk('VMO 사용할 Role = 여러 개 고름, Role 8개(4GL 포함), 키 없음 = 전부(기본), VMO 묶음', ru.multi === true && ru.kind === 'role-use' && ru.options.length === 8 && ru.options.map(o => o.value).join() === 'consultant,pm,dba,dbeng,security,solution,fe,4gl' && ru.value === ru.options.map(o => o.value).join(',') && ru.isDef === true && ru.cat === 'VMO' && /전부/.test(ru.valueLabel) && ru.key === 'orch.roleUse', JSON.stringify(ru).slice(0, 300));
+    const ru = by(/VMO 사용할 Role/); chk('VMO 사용할 Role = 여러 개 고름, Role 8개(4GL 포함), 키 없음 = 전부(기본), VMO 묶음', ru.multi === true && ru.kind === 'role-use' && ru.options.length === 8 && ru.options.map(o => o.value).join() === 'pm,consultant,dba,dbeng,security,solution,fe,4gl' && ru.value === ru.options.map(o => o.value).join(',') && ru.isDef === true && ru.cat === 'VMO' && /전부/.test(ru.valueLabel) && ru.key === 'orch.roleUse', JSON.stringify(ru).slice(0, 300));
     const hj0 = fs.readFileSync(path.join(hdir, 'harness.json'), 'utf8'); fs.writeFileSync(path.join(hdir, 'harness.json'), JSON.stringify(Object.assign(JSON.parse(hj0), { orch: { roleUse: ['fe', 'dba', 'xx'] } })));
     const ru2 = E.rows(api).find(r => r.kind === 'role-use'); chk('orch.roleUse 읽기 = ROLES 순서, 모르는 키 뺌, 영문 이름', ru2.value === 'dba,fe' && ru2.values.join() === 'dba,fe' && ru2.valueLabel === 'DBA, FE Engineer' && ru2.isDef === false, JSON.stringify([ru2.value, ru2.valueLabel]));
     fs.writeFileSync(path.join(hdir, 'harness.json'), hj0); const n0 = runs.length;
     const q1 = await E.runOption(api, ru, 'fe,consultant'); chk('고른 Role 저장 = set_role_use.py ROLES 순서 쉼표 목록', q1.ok && path.basename(runs[n0].args[0]) === 'set_role_use.py' && runs[n0].args[1] === 'consultant,fe', JSON.stringify(runs[n0]));
     await E.runOption(api, ru, ru.options.map(o => o.value).join(',')); chk('전부 고름 = ALL(키 지움)', runs[n0 + 1].args[1] === 'ALL');
     const q3 = await E.runOption(api, ru, ''); const q4 = await E.runOption(api, ru, 'dba,xx'); chk('0개, 모르는 키 = 실행 안 함', !q3.ok && /1개 이상/.test(q3.out) && !q4.ok && runs.length === n0 + 2);
+    // 2026-12-12 개선안 20261212020219_SELF(R499): 추천 프롬프트 AI 켜기, 끄기
+    const NP = require(path.join(dir, 'next-prompt')); const hf = path.join(hdir, 'harness.json'); const np = () => E.rows(api).find(r => r.key === 'orch.nextPromptAi') || {}; const n1 = runs.length;
+    chk('추천 프롬프트 AI = VMO 묶음, 키 없음 = 켜기(기본값), 단추 켜기, 끄기', np().cat === 'VMO' && np().value === 'ON' && np().valueLabel === '켜기' && np().isDef === true && np().options.map(o => o.label).join() === '켜기(기본),끄기' && NP.enabled(api.paths()) === true);
+    const o1 = await E.runOption(api, np(), 'OFF'); const j1 = JSON.parse(fs.readFileSync(hf, 'utf8')); const off = j1.orch.nextPromptAi; delete j1.orch.nextPromptAi;
+    chk('추천 프롬프트 AI 끄기 저장 = false, 다른 값 그대로, next-prompt.js 꺼짐', o1.ok && off === false && JSON.stringify(j1) === JSON.stringify(JSON.parse(hj0)) && np().value === 'OFF' && np().valueLabel === '끄기' && np().isDef === false && NP.enabled(api.paths()) === false, JSON.stringify(o1));
+    const o2 = await E.runOption(api, np(), 'ON'); chk('추천 프롬프트 AI 켜기 저장 = true, 하위 프로세스 없음', o2.ok && np().value === 'ON' && np().isDef === false && NP.enabled(api.paths()) === true && runs.length === n1, JSON.stringify(o2));
+    const o3 = await E.runOption(api, np(), 'xx'); chk('추천 프롬프트 AI 선택지 밖 값 = 저장 안 함', !o3.ok && np().value === 'ON');
+    const src = '{\n  "note": 1,\n  "orch": {\n    "a": { "b": 1 },\n    "c": true\n  }\n}\n'; const add = E.orchFlagText(src, 'nextPromptAi', false);
+    chk('추천 프롬프트 AI 원문 = 그 줄만 더함, 빈 orch 에 넣음, orch 없음 = null', add === src.replace('    "a"', '    "nextPromptAi": false,\n    "a"') && JSON.parse(E.orchFlagText('{"orch": {}}', 'nextPromptAi', false)).orch.nextPromptAi === false && E.orchFlagText('{"x": 1}', 'nextPromptAi', false) === null, add);
+    fs.writeFileSync(hf, hj0);
+    // 2026-12-13 개선안 20261212020217_SELF(R499): 작업 이력 자동 수집 켜기, 끄기와 주기. 이력 탭 체크 상자(orch-history autoCfg)와 같은 값
+    const OH = require(path.join(dir, 'orch-history')); OH.init({ paths: () => Object.assign({ vibeDir: path.join(tmp, '.vibe') }, api.paths()), sessionDirs: [], writeMd: false, timer: false });
+    const ha = () => E.rows(api).find(r => r.key === 'orch.historyAuto') || {}; const hm = () => E.rows(api).find(r => r.key === 'orch.historyAutoMin') || {}; const n2 = runs.length;
+    chk('이력 자동 수집 = VMO 묶음, 키 없음 = 끄기, 60분(기본값), autoCfg 와 같음', ha().cat === 'VMO' && hm().cat === 'VMO' && ha().value === 'OFF' && ha().isDef === true && hm().value === '60' && hm().isDef === true && OH.autoCfg().on === false && OH.autoCfg().min === 60);
+    const a1 = await E.runOption(api, ha(), 'ON'); chk('이력 자동 수집 켜기 = 이력 탭 값도 켬', a1.ok && ha().value === 'ON' && ha().isDef === false && OH.status().auto.on === true, JSON.stringify(a1));
+    const a2 = await E.runOption(api, hm(), '30'); const a3 = await E.runOption(api, hm(), '120'); chk('이력 수집 주기 저장 = 새 키, 있는 숫자 바꿈, autoCfg 120분', a2.ok && a3.ok && hm().value === '120' && hm().valueLabel === '120분' && OH.autoCfg().min === 120, JSON.stringify([a2, a3]));
+    OH.setAuto(false); chk('이력 탭에서 끄면 설정 화면도 끄기', ha().value === 'OFF' && ha().isDef === false);
+    const a4 = await E.runOption(api, hm(), '7'); const j2 = JSON.parse(fs.readFileSync(hf, 'utf8')); delete j2.orch.historyAuto; delete j2.orch.historyAutoMin;
+    chk('선택지 밖 주기 = 저장 안 함, 다른 값 그대로, 하위 프로세스 없음', !a4.ok && hm().value === '120' && JSON.stringify(j2) === JSON.stringify(JSON.parse(hj0)) && runs.length === n2);
+    fs.writeFileSync(hf, hj0.replace('"orch":{', '"orch":{"historyAutoMin":45,')); chk('목록에 없는 지금 주기(45분)도 선택지에 나옴', hm().value === '45' && hm().options.some(o => o.value === '45'));
+    fs.writeFileSync(hf, hj0);
   } finally { delete api._execFile; }
   // 5. 설정 화면 파일 열기 = VMU 안 띄우고 편집기에 바로(2026-12-07 사용자 '설정에서 파일 오픈 시 VMU 기동 없이 파일 오픈')
   {
@@ -125,6 +146,43 @@ chk('하위 프로세스 = proc-registry 경유(child_process 직접 require 없
       chk('트리 항목 열기 = VMU 안 띄움, 줄 전달', !/openWorkbench/.test(oi) && /openPath\(t, node\.line \|\| 0\)/.test(oi));
       const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
       chk('VMU, VMA 안 링크 = 그 창 탭(wb.openTab) 유지', /case 'tab:open': wb\.openTab\(p, m\.file/.test(wb));
+    } finally { Module._load = load0; }
+  }
+  // 6. 개선안 20261212020221_SELF(R497): FLOW, Task History, Revision = VMU 가 없으면 VMU 를 만들지 않고 단독 패널
+  {
+    const Module = require('module'); const load0 = Module._load; const made = [], posted = []; let recv = null; let warn = '';
+    const any = new Proxy(function () { }, { get: (t, k) => (k === 'then' || k === Symbol.toPrimitive ? undefined : any), apply: () => any, construct: () => any });
+    const win = { createWebviewPanel: kind => { made.push(kind); return { webview: { html: '', postMessage: m => { posted.push(m); return Promise.resolve(true); }, onDidReceiveMessage: f => { recv = f; } }, reveal() { }, onDidDispose() { } }; }, showWarningMessage: async () => warn };
+    const fakeVs = new Proxy({}, { get: (t, k) => (k === 'window' ? new Proxy(win, { get: (o, n) => o[n] || any }) : k === 'ViewColumn' ? { One: 1 } : any) });
+    Module._load = function (r, ...a) { return r === 'vscode' ? fakeVs : load0.call(this, r, ...a); };
+    try {
+      for (const n of ['extension', 'workbench', 'history', 'flow-panel']) delete require.cache[path.join(dir, n + '.js')];
+      const T = require(path.join(dir, 'extension'))._taskHist; const wbm = require(path.join(dir, 'workbench')); const panels = wbm._done.panels;
+      const src = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8');
+      for (const c of ['openFlow', 'openTaskHistory', 'openHistory']) { const l = src.split('\n').find(x => x.includes(`registerCommand('vibeManager.${c}'`)) || ''; chk(`${c} = openWorkbench 먼저 부르지 않음, 열린 VMU 확인 뒤 단독 패널`, /showInOpenVmu\(wbApi\(\)/.test(l) && !/openWorkbench/.test(l), l.trim()); }
+      const r6 = path.join(tmp, 'R6'); const vibeDir = path.join(r6, '.vibe'); const hd = path.join(vibeDir, 'history', 'SCP0028', '20261212_100000_t'); fs.mkdirSync(hd, { recursive: true });
+      fs.writeFileSync(path.join(hd, 'meta.json'), JSON.stringify({ id: 'SCP0028', task: 'claude', label: '시험 실행', scope: 'none', start: '2026-12-12T10:00:00+09:00', end: '2026-12-12T10:01:00+09:00', exit: 0, afterMode: 'end' }));
+      fs.writeFileSync(path.join(hd, 'console.jsonl'), [{ type: 'chat', role: 'user', text: '질문' }, { type: 'claude', state: 'start' }, { type: 'chat', role: 'thinking', text: '생각' }, { type: 'out', stream: 'task', text: '출력\n', cls: 'ok' }].map(m => JSON.stringify({ t: 1, m })).join('\n'));
+      const api6 = { paths: () => ({ root: r6, vibeDir, extDir: dir }) };
+      let shown = 0; const show = () => { shown++; return true; };
+      chk('열린 VMU 없음 = 탭 안 열고 false, 창 안 만듦', T.showInOpenVmu(api6, show) === false && shown === 0 && made.length === 0);
+      const vma = { panel: { reveal() { } }, free: true }; panels.add(vma);
+      chk('VMA 창만 있음 = VMU 로 세지 않음', T.showInOpenVmu(api6, show) === false && shown === 0 && made.length === 0);
+      let rev = 0; const vmu = { panel: { reveal() { rev++; } }, free: false }; panels.add(vmu);
+      chk('열린 VMU 있음 = 그 창을 앞으로, 탭 열기, 새 창 없음', T.showInOpenVmu(api6, show) === true && shown === 1 && rev === 1 && made.length === 0);
+      panels.delete(vma); panels.delete(vmu);
+      T.open(api6); T.open(api6);
+      chk('Task History 단독 패널 = 2번 열어도 1개, VMU 아님', made.join() === 'vibeManager.taskHistory', made.join());
+      await recv({ type: 'draw' });
+      chk('단독 패널 = 파일 변경 없는 실행(scope none)도 나옴', /시험 실행/.test(posted[posted.length - 1].html) && /data-hsrc="prompt"/.test(posted[posted.length - 1].html));
+      await recv({ type: 'select', dir: hd }); chk('행 선택 = 상세, Console 다시 보기 단추', /hist-rec/.test(posted[posted.length - 1].html));
+      await recv({ type: 'console', dir: hd }); const rp = posted[posted.length - 1];
+      chk('Console 다시 보기 = 녹화 글(생각 줄 뺌)', rp.type === 'replay' && rp.lines.map(x => x.text).join('') === '> 질문\n출력\n', JSON.stringify(rp.lines));
+      chk('이력에 연결 안 된 로그 파일 = 읽지 않음', T.lines(api6.paths(), { dir: hd, logs: [] }, path.join(dir, 'package.json'))[0].cls === 'bad');
+      warn = '삭제'; await recv({ type: 'delete', dir: vibeDir }); chk('목록에 없는 폴더 삭제 요청 = 지우지 않음', fs.existsSync(hd));
+      await recv({ type: 'delete', dir: hd }); chk('이력 삭제 = 그 폴더만 지움', !fs.existsSync(hd) && fs.existsSync(vibeDir));
+      const js = (T.html().match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new Function(js); } catch (e) { syn = e.message; }
+      chk('Task History 웹뷰 스크립트 구문', js.length > 500 && !syn, syn);
     } finally { Module._load = load0; }
   }
   fs.rmSync(tmp, { recursive: true, force: true });

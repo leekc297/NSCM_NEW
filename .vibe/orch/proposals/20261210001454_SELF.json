@@ -1,0 +1,116 @@
+{
+  "id": "20261210001454_SELF",
+  "at": "2026-12-10T00:14:54+09:00",
+  "ms": 1796829294211,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/routine_work.json|ui속도개선은대상부분을여러개고를수있는데n행typechecksbatchj",
+  "title": "사용자 지시 R473 같은 문제: tools/VibeManager/routine_work.json:76 UI 속도개선은 대상 부분을 여러 개 고를 수 있는데(62행 type checks), BATCH JOB 속도개선(31행 0단계)처럼 대상별 소요를 먼저 재고 긴 ",
+  "evidence": "규칙 R473 \"여러 대상을 받는 속도 개선 업무는 클라우드 실행 기록 소요를 먼저 조회해 소요가 큰 대상부터 진행함\" (원래 지시 2026-12-04 15:08 \"BATCH JOB 속도개선의 경우 멀티 선택을 한 경우에 클라우드에서 LOG 을 통한 목록별 소요시간을 먼저 확인 한 후 속도가 많이 걸리는 것 부터 우선순위를 잡아서 진행할 수 있도록 하고자 합니다. 이부분도 작업 로직에 추가해주세요.\") · tools/VibeManager/routine_work.json:76 \"text\": \"{화면ID} 화면 {구분} 속도를 개선합니다.\\n대상 부분: {대상부분}\\n...1. 대상 부분의 호출 프로시저를 로컬(사내 ZIOUI1)에서 먼저 실행해 걸린 시간과 병목 문장을 찾고 개선해 주세요.",
+  "targets": [
+    "tools/VibeManager/routine_work.json"
+  ],
+  "before_after": "text 에 '0. 대상 부분이 2개 이상이면 클라우드 실행 기록(UI 속도 점검 쿼리)으로 부분별 소요를 먼저 확인하고 오래 걸리는 부분부터 1~3을 진행' 줄을 넣음. Doc/routine/UI_속도개선_작업매뉴얼.md 에도 같은 단계를 적음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/routine_work.json.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T04:06:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:06:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0406"
+    },
+    {
+      "at": "2026-12-10T04:07:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:09:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T04:09:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-10 04:07:30): node -e require(routine_work.json) 'json ok' · t_task_pick.js ALL PASS · t_task_pick_edge.js ALL PASS. 반영 뒤(04:08:01): 'json ok true'(0단계 문구 포함 확인) · t_task_pick.js ALL PASS · t_task_pick_edge.js ALL PASS · doc_style.py 'UI_속도개선_작업매뉴얼.md | 문장 194 | 위반 0'. run_all.js 전체는 묶음 · 변경 10개 파일 · 대상 목록 밖 변경 4개: Doc/routine/UI_속도개선_작업매뉴얼.md, tools/VibeManager/CHANGELOG.md, tools/VibeManager/claim_proposal.js, tools/VibeManager/orch-selfcheck.js",
+      "log": ".vibe\\logs\\2026-12-10T04-07-06_20261210001454SELF_claude_orch.log",
+      "sec": 134,
+      "costUsd": 0.7927697999999999,
+      "files": [
+        "Doc/routine/UI_속도개선_작업매뉴얼.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/claim_proposal.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_orch_orbit.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:34+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "여러 대상을 받는 속도 개선 업무는 클라우드 실행 기록 소요를 먼저 조회해 소요가 큰 대상부터 진행함 규칙을 tools/VibeManager/routine_work.json 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R473|tools/VibeManager/routine_work.json",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843212953,
+  "autoFp": "5b04df2739",
+  "applyStartMs": 1796843224439,
+  "aiEndMs": 1796843359767,
+  "verifyJudge": {
+    "at": "2026-12-10T04:09:24+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0406",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796843364670,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/routine_work.json",
+      "Doc/routine/UI_속도개선_작업매뉴얼.md"
+    ],
+    "verify_result": "반영 전(2026-12-10 04:07:30): node -e require(routine_work.json) 'json ok' · t_task_pick.js ALL PASS · t_task_pick_edge.js ALL PASS. 반영 뒤(04:08:01): 'json ok true'(0단계 문구 포함 확인) · t_task_pick.js ALL PASS · t_task_pick_edge.js ALL PASS · doc_style.py 'UI_속도개선_작업매뉴얼.md | 문장 194 | 위반 0'. run_all.js 전체는 묶음 지시대로 미실행(VMO 게이트 판정)",
+    "verify_items": [],
+    "note": "verify v1(run_all, 웹뷰 시험)은 VMO 게이트 판정 항목이라 실행하지 않음. routine_work.json 은 웹뷰 스크립트가 아니라 t_webview_syntax 대상 아님. 매뉴얼 수정은 before_after 에 적힌 범위임. 이 안 대상 밖에서 더 고칠 것 없음"
+  },
+  "snap": "prop_20261210001454_SELF",
+  "earlyClosed": "2026-12-10T04:09:24+09:00"
+}

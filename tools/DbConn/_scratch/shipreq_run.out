@@ -1,0 +1,39 @@
+ORA SR-1 rows 12 1.0s
+ORA SR-2 rows 147 0.0s
+ORA SR-3 rows 3 0.0s
+ORA SR-4 rows 0 0.0s
+ORA SR-5 rows 0 0.0s
+ORA SR-6 rows 0 0.0s
+MS SR-1 rows 12 1.3s
+MS SR-2 rows 147 0.1s
+MS SR-3 rows 3 0.1s
+MS SR-4 rows 0 0.2s
+MS SR-5 rows 0 0.6s
+MS SR-6 rows 0 0.0s
+SR-1 compare: ORA 12 MS 12 same 11 only_ORA 1 only_MS 1
+   ORA only ('DM_PLN_SHIPMENT_REQ', '40', 'PLANT', '2E+1', '8', '1002152008', '20261211', '20261231')
+   MS  only ('DM_PLN_SHIPMENT_REQ', '40', 'PLANT', '19', '8', '1002142009', '20261211', '20261231')
+    ('DM_PLN_SHIPMENT_REQ', '40', 'PLANT', '2E+1', '8', '1002152008', '20261211', '20261231', '20261201 09:43:29')
+    ('DM_PLN_SHIPMENT_REQ', '40', 'SALES', '64', '23', '47256424', '20261211', '20261231', '20261117 17:01:11')
+    ('DM_PLN_SHIPMENT_REQ', '81', 'PLANT', '11', '2', '509605.4272', '20261211', '20261224', '20261119 14:33:47')
+    ('DM_PLN_SHIPMENT_REQ', '81', 'SALES', '466', '46', '1639746', '20261211', '20261231', '20261203 22:29:21')
+    ('DM_PLN_SHIPMENT_REQ', '81_HD', 'SALES', '2', '2', '2', '20261224', '20261224', '20261118 10:56:58')
+    ('DM_PLN_SHIPMENT_REQ', '81_HG', 'SALES', '8', '2', '355612', '20261211', '20261225', '20261117 21:44:28')
+    ('DM_PLN_SHIPMENT_REQ', '81_HM', 'SALES', '17', '1', '2335391', '20261211', '20261231', '20261117 21:54:09')
+    ('DM_PLN_SHIPMENT_REQ', '82', 'PLANT', '4.6E+2', '29', '4526887', '20261211', '20261231', '20261121 02:02:44')
+    ('DM_PLN_SHIPMENT_REQ', '82', 'SALES', '233', '35', '6242', '20261211', '20261231', '20261119 01:56:57')
+    ('SSP_ANL_SHIP_REQ_EE', '40', 'EE', '25', '8', '8013625', '20261212', '20261231', '20261120 07:40:54')
+    ('SSP_ANL_SHIP_REQ_EE', '81', 'EE', '1E+1', '6', '3.7045E+6', '20261213', '20261228', '20261203 14:48:16')
+    ('SSP_ANL_SHIP_REQ_P', '40', 'PACKER', '36', '2E+1', '1058369', '20261211', '20261228', '20261117 17:00:51')
+SR-2 compare: ORA 147 MS 147 same 146 only_ORA 1 only_MS 1
+   ORA only ('DM_PLN_SHIPMENT_REQ', '40', 'PLANT', '20261221', '3', '309325.968')
+   MS  only ('DM_PLN_SHIPMENT_REQ', '40', 'PLANT', '20261221', '2', '299326.968')
+SR-3 compare: ORA 3 MS 3 same 2 only_ORA 1 only_MS 1
+   ORA only ('DM_PLN_SHIPMENT_REQ', '1281', '0', '0', '305', '0', '0')
+   MS  only ('DM_PLN_SHIPMENT_REQ', '1.28E+3', '0', '0', '305', '0', '0')
+    ('DM_PLN_SHIPMENT_REQ', '1281', '0', '0', '305', '0', '0')
+    ('SSP_ANL_SHIP_REQ_EE', '35', '0', '0', '0', '0', '0')
+    ('SSP_ANL_SHIP_REQ_P', '36', '0', '0', '0', '0', '0')
+SR-4 compare: ORA 0 MS 0 same 0 only_ORA 0 only_MS 0
+SR-5 compare: ORA 0 MS 0 same 0 only_ORA 0 only_MS 0
+SR-6 compare: ORA 0 MS 0 same 0 only_ORA 0 only_MS 0

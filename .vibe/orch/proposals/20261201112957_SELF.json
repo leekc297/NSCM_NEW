@@ -1,82 +1,190 @@
 {
- "id": "20261201112957_SELF",
- "at": "2026-12-01T11:29:57+09:00",
- "ms": 1796092197163,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmo실행카드가합계와처리대상만보이고사람확인은title에만있음결정집계증가사",
- "title": "사용자 지시 R325 같은 문제: tools/VibeManager/orchestra.js:1137 VMO 실행 카드가 합계와 처리 대상만 보이고 사람 확인은 title 에만 있음. 결정, 집계, 증가 사유 없음",
- "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/VibeManager/orchestra.js:1137 (KO?'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건':'unverified '+u.total+' · actionable '+u.actionable)+'</span>'; }",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "orch-state.js:46 chain.unv 스냅샷에 decide, aggregate, added 를 더하고 aUnv 칩에 결정, 집계 건수를 보임. 증가 사유는 title. t_orch_unv.js:15 가 칩 문구를 그대로 찾으므로 함께 고침.",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/VibeManager/orchestra.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R325|tools/VibeManager/orchestra.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201112957_SELF",
+  "at": "2026-12-01T11:29:57+09:00",
+  "ms": 1796092197163,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmo실행카드가합계와처리대상만보이고사람확인은title에만있음결정집계증가사",
+  "title": "사용자 지시 R325 같은 문제: tools/VibeManager/orchestra.js:1137 VMO 실행 카드가 합계와 처리 대상만 보이고 사람 확인은 title 에만 있음. 결정, 집계, 증가 사유 없음",
+  "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/VibeManager/orchestra.js:1137 (KO?'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건':'unverified '+u.total+' · actionable '+u.actionable)+'</span>'; }",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "orch-state.js:46 chain.unv 스냅샷에 decide, aggregate, added 를 더하고 aUnv 칩에 결정, 집계 건수를 보임. 증가 사유는 title. t_orch_unv.js:15 가 칩 문구를 그대로 찾으므로 함께 고침.",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T18:24:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T18:26:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7731, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1824"
+    },
+    {
+      "at": "2026-12-10T18:26:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 18:28:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T18:28:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 20개 파일 통과, 시험 17개 통과(5.4초), 문장 규칙 위반 0 · 8.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 18:28:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210182823_SELF"
+    },
+    {
+      "at": "2026-12-10T18:28:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 18:27 반영 전 → 반영 뒤. node --check tools/VibeManager/orchestra.js: check-ok → check-ok. node tools/VibeManager/test/t_orch_unv.js: 9건 ALL PASS → 15건 ALL PASS(추가: '새 사건 = 결정 7, 집계 40, 늘어남 +62 칩' PASS, '늘어난 사유 = title' PASS, '옛 사건 = 종전 문구, 결정, 집계 없음' PASS). node tools/VibeManager/test/t_webvie · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orchestra.js.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/DbConn/_scratch/ssp_mssql_run_each.out",
+      "log": ".vibe\\logs\\2026-12-10T18-26-36_20261201112957SELF_claude_orch.log",
+      "sec": 92,
+      "costUsd": 0.8894672000000001,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_orch_unv.js",
+        "tools/DbConn/_scratch/ssp_mssql_run_each.out"
+      ]
+    },
+    {
+      "at": "2026-12-10T18:33:15+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T18:32:20+09:00"
+    }
+  ],
+  "plain": {
+    "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R325|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796894682226,
+  "autoFp": "9b767f0fb9",
+  "applyStartMs": 1796894796036,
+  "aiEndMs": 1796894888873,
+  "verifyJudge": {
+    "at": "2026-12-10T18:28:12+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 20개 파일 통과, 시험 17개 통과(5.4초), 문장 규칙 위반 0 · 8.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self1824",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796894902019,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_unv.js"
+    ],
+    "verify_result": "2026-12-10 18:27 반영 전 → 반영 뒤. node --check tools/VibeManager/orchestra.js: check-ok → check-ok. node tools/VibeManager/test/t_orch_unv.js: 9건 ALL PASS → 15건 ALL PASS(추가: '새 사건 = 결정 7, 집계 40, 늘어남 +62 칩' PASS, '늘어난 사유 = title' PASS, '옛 사건 = 종전 문구, 결정, 집계 없음' PASS). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: ALL PASS → ALL PASS(PASS 126). python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: '위반 0' → '위반 0'. run_all.js 전체는 묶음 지시로 실행 안 함(VMO 게이트).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 은 VMO 게이트 판정 항목이고 run_all.js 전체 실행은 묶음 지시로 금지됨. 같은 범위의 node --check orchestra.js(check-ok), t_orch_unv.js(ALL PASS 15건), t_webview_syntax.js(ALL PASS)를 대신 실행함"
+      }
+    ],
+    "note": "aUnv 가 u.decide, u.aggregate, u.added 를 쓰도록 고침(orchestra.js:1235~1239, aUnvAdd 추가). 값이 없으면 종전 문구 유지. before_after 의 orch-state.js:46(지금 48행) 스냅샷 확장은 대상 목록 밖이라 고치지 않음. 그 결과 실제 칩에 결정, 집계는 orch-state 후속 반영 뒤에 나옴. workbench.js:1852, 1863 은 decide, aggregate, added 를 사건에 이미 넣고 있음.",
+    "followups": [
+      {
+        "title": "orch-state.js chain.unv 스냅샷에 decide, aggregate, added 보존",
+        "evidence": "tools/VibeManager/orch-state.js:48 c.unv = { round, go, total, actionable, human, at } 만 남김. workbench.js:1852 uSplit{decide,aggregate}, 1863 added{prev,delta,rows,byReason,...} 를 chain.unv 사건에 싣지만 스냅샷에서 빠짐. 그래서 orchestra.js aUnv 칩에 결정, 집계가 나오지 않음",
+        "targets": [
+          "tools/VibeManager/orch-state.js",
+          "tools/VibeManager/test/t_orch_unv.js"
+        ],
+        "before_after": "orch-state.js:48 c.unv 에 decide: ev.decide, aggregate: ev.aggregate(숫자일 때만), added: ev.added || null 추가. t_orch_unv.js 에 decide, aggregate, added 를 실은 chain.unv 사건 → 스냅샷 보존 검사 추가",
+        "verify": "node tools/VibeManager/test/t_orch_unv.js tools/VibeManager · 지금 스냅샷 unv 에 decide 키 없음(반영 전 미측정, 코드 48행 확인) · 기대값 = 스냅샷 unv.decide 7, aggregate 40, added.delta 62",
+        "rollback": "orch-state.js 48행 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201112957_SELF",
+  "earlyClosed": "2026-12-10T18:28:22+09:00",
+  "effectiveMs": 1796895140592,
+  "effectiveAt": "2026-12-10T18:32:20+09:00"
 }

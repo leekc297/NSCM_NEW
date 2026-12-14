@@ -1,0 +1,170 @@
+{
+  "id": "20261210075354_SELF",
+  "at": "2026-12-10T07:53:54+09:00",
+  "ms": 1796856834952,
+  "source": "self",
+  "status": "applied",
+  "sig": "quick.json 이 .vibe/quick.json n절 때문에 경로 키로 나뉘어 이름만 적힌 n절이 결함 집계에서 빠짐",
+  "title": "quick.json 이 .vibe/quick.json 1절 때문에 경로 키로 나뉘어 이름만 적힌 83절이 결함 집계에서 빠짐",
+  "evidence": "반영 뒤 byNameAmbig quick.json withSrc 83, edits 89, paths [tools/VibeManager/quick.json, .vibe/quick.json]. .vibe/quick.json 절 1건. 반영 전 byFile quick.json 116절",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "before_after": "변경 전: 저장소 밖 실행 사본(.vibe/ 아래)도 경로 1개로 셈. 변경 후: .vibe/ 아래 경로가 전체 경로 중 1절 이하이면 경로 집합에서 빼서 quick.json 을 이름 키로 유지함",
+  "verify": "C:/Users/LG/AppData/Local/Temp/oh141503/snap.js 로 worklog 재집계. 지금 값 = byFile quick.json 없음, tools/VibeManager/quick.json 34절. 기대값 = byFile quick.json 116절(반영 전과 같음). 반영 전 미측정",
+  "rollback": "orch-history.js 원본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:42:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:43:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:39:24), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1442"
+    },
+    {
+      "at": "2026-12-12T14:43:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:51:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 20개 파일 통과, 시험 17개 통과(64.4초), 문장 규칙 위반 0 · 279.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T14:51:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-12 14:43~14:47. snap.js 재집계: byFile quick.json 없음 → 117절, tools/VibeManager/quick.json 35절 → 없음, .vibe/quick.json 1절 → 없음, byNameAmbig quick.json 81절 → 없음. 분리 전 소스를 지금 worklog 로 돌린 값 117절과 같음. node --check 2개 파일 SYNTAX_OK. doc_style.py orch-history.js: 'orch-history.js | 문장 47 | 위반 0' → '문장  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T14-43-27_20261210075354SELF_claude_orch.log",
+      "sec": 202,
+      "costUsd": 0.9834447999999999,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T15:03:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8044, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-12T17:06:30+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205141503_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797054144114,
+  "autoFp": "66833635eb",
+  "applyStartMs": 1797054205757,
+  "aiEndMs": 1797054409193,
+  "verifyJudge": {
+    "at": "2026-12-12T14:46:54+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 20개 파일 통과, 시험 17개 통과(64.4초), 문장 규칙 위반 0 · 279.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1442",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1797054694226,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/oh141503/snap.js 로 worklog.jsonl 재집계. 반영 전 before_1212.json(14:43:43, keys 1525), 반영 뒤 after_1212.json(14:44:40, keys 1524). 달라진 키 3개(quick.json, tools/VibeManager/quick.json, .vibe/quick.json), repeatFiles 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 실측: byFile quick.json undefined, tools/VibeManager/quick.json 35절, .vibe/quick.json 1절, byNameAmbig quick.json withSrc 81, edits 89. 안에 적힌 34절과 1절 차이가 있음. 안을 만든 2026-12-10 뒤 worklog 가 바뀜"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 byFile quick.json 117절(defect 20, request 80, propagate 17, edits 89). 기대값 116절은 2026-12-10 worklog 기준(before.json c 116). 경로 분리 전 소스 orch-history.js.bak_20261210_self0747 을 지금 worklog 로 돌린 값도 117절, defect 20, request 80, propagate 17, edits 89 로 같아 '반영 전과 같음' 조건에 맞음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "2026-12-12 14:43~14:47. snap.js 재집계: byFile quick.json 없음 → 117절, tools/VibeManager/quick.json 35절 → 없음, .vibe/quick.json 1절 → 없음, byNameAmbig quick.json 81절 → 없음. 분리 전 소스를 지금 worklog 로 돌린 값 117절과 같음. node --check 2개 파일 SYNTAX_OK. doc_style.py orch-history.js: 'orch-history.js | 문장 47 | 위반 0' → '문장 47 | 위반 0'. 시험 17개 FAIL 0: t_orch_history PASS 108, t_orch_history_kind PASS 83(새 시험 2건 포함), t_orch_ladder PASS 116, t_orch_usercheck PASS 751, t_orch_selfcheck PASS 74, t_orch_usercheck_u21_cause ALL PASS, t_vmo_engine ALL PASS, 나머지 10개 exit 0 FAIL 0. run_all.js 는 묶음 지시에 따라 미실행",
+    "note": "먼저 반영된 20261210002153_SELF, 20261205141155_SELF 로는 해결되지 않았음(반영 전 실측에서 quick.json 이름 키 없음). .vibe/ 경로가 2절 이상이거나 다른 경로가 남지 않는 이름은 종전 동작을 유지함. targets 의 나머지 시험 파일 16개는 고칠 내용이 없어 실행만 함",
+    "followups": []
+  },
+  "snap": "prop_20261210075354_SELF",
+  "earlyClosed": "2026-12-12T14:51:34+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
+}

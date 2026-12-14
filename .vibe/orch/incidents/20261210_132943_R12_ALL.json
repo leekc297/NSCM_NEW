@@ -1,0 +1,127 @@
+{
+  "id": "20261210_132943_R12_ALL",
+  "at": "2026-12-10T13:29:43+09:00",
+  "ms": 1796876983472,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 340초(기준 300초) 안 id 없음",
+  "screen": "",
+  "sig": "R12|S13|U49||1796875285049",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-10 13:01~2026-12-10 13:07 회차 3개: 2026-12-10 13:03 S1,S2,S4 113초(VM 파일 변경) · 2026-12-10 13:05 S1,S2,S4 110초 다시 잼 1(VM 파일 변경) · 2026-12-10 13:07 S1,S2,S4 117초 다시 잼 2(VM 파일 변경) · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49||1796875285049",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T16:44:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T16:46:28+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 12-10 13:01~13:07 개선안 20261201045802_SELF 반영 전 게이트가 340초 걸렸고 오판이 아님. 회차마다 시험 전체를 끝까지 돈 뒤에야 VM 파일 변경을 알아채 2번 더 잼(orch-selfcheck.js:850 은 회차 끝에만 지문을 비교하고, :945 는 바로 다시 잼). 파일을 바꾼 곳은 다른 세션 CL:2026-12-10:iuairr(13:02:27 orch-watch.js, orchestra.js, workbench.js 백업, 13:06:57 test/t_orbit_ask.js). 안 id 빈  · 개선안 등록 20261210164625_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 2건: 20261209162457_SELF, 20261210003109_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T16-44-08_claude_orch.log",
+      "sec": 134,
+      "turns": 17,
+      "costUsd": 1.0263668,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T15:37:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210164625_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T13:06:06+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "12-10 13:01~13:07 개선안 20261201045802_SELF 반영 전 게이트가 340초 걸렸고 오판이 아님. 회차마다 시험 전체를 끝까지 돈 뒤에야 VM 파일 변경을 알아채 2번 더 잼(orch-selfcheck.js:850 은 회차 끝에만 지문을 비교하고, :945 는 바로 다시 잼). 파일을 바꾼 곳은 다른 세션 CL:2026-12-10:iuairr(13:02:27 orch-watch.js, orchestra.js, workbench.js 백업, 13:06:57 test/t_orbit_ask.js). 안 id 빈 값은 orch-improve.js:791, :879 가 gate 에 propId 를 넘기지 않고 반영 시작(13:07:13) 전이라 gateApplyingIds(orch-selfcheck.js:499) 대상이 아니어서 생김.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 12-10 12:59~13:08 줄, 반영 게이트 selfcheck 줄 다시 잼 순번 집계, proposals/20261201045802_SELF.json history, VM 파일 수정 시각, worklog.jsonl, orch-selfcheck.js :107-117 :498-503 :723-724 :828-833 :850 :936-945, orch-usercheck.js :1453-1479 확인",
+        "result": "13:03:18 113초, 13:05:08 110초, 13:07:05 117초 3회차 모두 stale true, propId 빈 값. 다시 잼 순번 2까지 간 게이트 12-10 00:45, 13:07, 14:43, 15:15, 16:07 5건(restaleNo 칸은 12-09 부터 기록됨). U49 감지기 묶음 계산은 이 사건에서 맞음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단만 하고 파일을 고치지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "반영 게이트 시험 도중 VM 파일이 바뀌면 그 회차를 바로 멈추고 파일이 조용해진 뒤 다시 잼",
+      "evidence": "orch-selfcheck.js:850 은 회차 끝에만 지문을 비교함. :945 는 stale 이면 기다리지 않고 바로 S1, S2, S4 를 다시 돌림(최대 2번). s2()(:107-109)는 run_all.js 를 끝까지 기다림. events.jsonl 12-10 13:03:18 113초, 13:05:08 110초, 13:07:05 117초 3회차 모두 stale true 이고 340초를 쓰고도 바뀌지 않은 상태로 잰 결과 없음(history '점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요'). 다시 잼 순번 2 게이트 5건(12-10 00:45, 13:07, 14:43, 15:15, 16:07). 파일을 바꾼 곳은 다른 세션 CL:2026-12-10:iuairr",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js"
+      ],
+      "before_after": "변경 전 = 게이트 회차가 S2 를 끝까지 돈 뒤 지문을 비교하고, 바뀌었으면 바로 다시 잼(회차당 90~119초). 변경 후 = 게이트 회차의 S2 실행 중 fingerprint() 와 extFp() 를 gateFpPollSec(10)초마다 비교함. 바뀌면 run_all.js 자식 프로세스 트리를 멈추고 stale 로 끝냄. 다시 재기 전 지문이 gateQuietSec(20)초 동안 같을 때까지 기다리고, 기다린 시간은 selfcheck 줄 waitSec 칸에 남김. 다시 잼 횟수 2번, 통과 판정, 새 실패 비교는 그대로임. 끄기 = harness.json orch.gateFpPoll false",
+      "verify": "node tools/VibeManager/test/t_orch_selfcheck_stale.js 에 시험 추가: 가짜 s2 실행 30초 중 5초에 지문 변경 = 회차가 15초 안에 stale 로 끝남. 지문이 20초 조용한 뒤에만 다음 회차 시작. 지금 잰 값 = 12-10 13:01~13:07 게이트 340초(회차 3개, 모두 끝까지 실행). 이 변경만으로 기대하는 값 = stale 회차는 변경을 알아챈 뒤 10초 안에 끝남. 반영 뒤 같은 상황의 소요는 미측정",
+      "rollback": "orch-selfcheck.js 반영 전 백업으로 되돌리거나 harness.json orch.gateFpPoll false",
+      "level": "L3",
+      "levelWhy": "다시 잼 순번 2 까지 간 반영 게이트가 12-09 기록 시작 뒤 5건이고 원인 구조가 같음(회차 끝에만 지문을 비교하고 기다리지 않고 다시 잼). 사례 하나를 막는 안이 아니고 게이트 다시 잼 흐름 자체를 고침",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:gate",
+          "tools/VibeManager/orch-selfcheck.js:s2"
+        ],
+        "events": [
+          "selfcheck why 개선안 반영 게이트 restaleNo 2 stale true"
+        ]
+      },
+      "plain": ""
+    },
+    "followups": [
+      {
+        "title": "반영 전 게이트 기록에 안 id 넘기기",
+        "dupOf": "20261209162457_SELF",
+        "evidence": "orch-improve.js:791, :879 sc.gate({ targets, baseline: true }) 에 propId 없음. 12-10 13:03~13:07 selfcheck propId 빈 값",
+        "targets": [
+          "tools/VibeManager/orch-improve.js"
+        ],
+        "before_after": "열린 안 그대로",
+        "verify": "열린 안 그대로",
+        "rollback": "열린 안 그대로",
+        "impact": "fix"
+      },
+      {
+        "title": "앞 시험 결과에 실패가 있어도 지문이 같으면 반영 전 게이트가 시험을 재사용",
+        "dupOf": "20261210003109_INC",
+        "evidence": "proposals/20261201045802_SELF.json history 13:07:05 '시험 다시 잼: 앞 S2 결과 fail'",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "열린 안 그대로",
+        "verify": "열린 안 그대로",
+        "rollback": "열린 안 그대로",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261210164625_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210164625_INC",
+    "at": "2026-12-10T16:46:28+09:00"
+  },
+  "progressAt": "2026-12-10T16:46:28+09:00",
+  "gone": true
+}

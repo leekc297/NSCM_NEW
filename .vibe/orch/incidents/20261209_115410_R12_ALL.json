@@ -1,0 +1,84 @@
+{
+  "id": "20261209_115410_R12_ALL",
+  "at": "2026-12-09T11:54:10+09:00",
+  "ms": 1796784850387,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 59분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796781262116",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-09 10:54(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796781262116",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T14:31:46+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T14:32:32+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림 · 원인 engine: U32 감지기(tools/VibeManager/orch-usercheck.js:965-979 consultCadence)는 창 로드 시각, 마지막 컨설팅 시각(meta.json lastMs 2026-12-02 14:14), 실행 중 여부만 보고 BATCH JOB 때문에 미룬 기록(consult.hold)은 읽지 않음. 창 로드 10:54:22(pid 33428) 뒤 25분이 지난 11:19:23 에 첫 컨설팅 확인이 돌았고, BATCH JOB B20261202_110738xxxxxxxxxxxx 진행 중이라 orch-consult.j",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T14-31-51_claude_orch.log",
+      "sec": 38,
+      "turns": 6,
+      "costUsd": 0.5355702,
+      "files": []
+    },
+    {
+      "at": "2026-12-09T14:32:42+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 원인(U32 감지기(tools/VibeManager/orch-usercheck.js:965-979 consultCadence)는 창 로드 시각, 마지막 컨설팅 시각(meta.json lastMs 2026-12-02 14:)을 다시 진단해 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-09T14:39:37+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-09T16:03:56+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 84분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-09T17:13:13+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U32 감지기(tools/VibeManager/orch-usercheck.js:965-979 consultCadence)는 창 로드 시각, 마지막 컨설팅 시각(meta.json lastMs 2026-12-02 14:14), 실행 중 여부만 보고 BATCH JOB 때문에 미룬 기록(consult.hold)은 읽지 않음. 창 로드 10:54:22(pid 33428) 뒤 25분이 지난 11:19:23 에 첫 컨설팅 확인이 돌았고, BATCH JOB B20261202_110738xxxxxxxxxxxx 진행 중이라 orch-consult.js:157 이 미룸(events.jsonl consult.hold 11:19:23, 11:54:26, 12:54:26, 13:54:27). 감지기가 이 미룸을 미기동 59분으로 올린 오판임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "meta.json, activations.jsonl, events.jsonl 의 consult.* 기록, orch-consult.js:21-59, 142-160, 209-222, orch-usercheck.js:951-979, open_proposals.md 확인",
+        "result": "창 로드 25분 뒤부터 1시간마다 consult.hold 기록 확인. 감지기에 consult.hold 확인 없음. 원인과 대상이 같은 대기 개선안 20261209091437_INC(pending, 대상 orch-usercheck.js, orch-consult.js) 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 수정한 파일 없음. 같은 원인의 대기 개선안 20261209091437_INC 가 반영되면 그 게이트에서 확인함",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261209091437_INC",
+    "level": "L3",
+    "levelWhy": "같은 감지기의 같은 오판(BATCH JOB 미룸 또는 창 로드 뒤 25분 대기를 미기동 fail 로 올림)이 대기 개선안 4건으로 되풀이됨(20261204085704_INC, 20261204191632_INC, 20261205142036_INC, 20261209091437_INC). 4건 모두 반영 전이라 새 구조 안을 올리지 않고 기존 안에 dupOf 로 연결함",
+    "proposal": null,
+    "followups": [],
+    "summary": "U32 사건 20261209_115410_R12_ALL 은 감지기 오판임. 컨설팅은 BATCH JOB 진행 중이라 미뤄졌고(consult.hold 4회), 감지기가 이 기록을 보지 않음. 원인과 대상이 같은 대기 개선안 20261209091437_INC 에 dupOf 로 연결함."
+  },
+  "rec": "원인(U32 감지기(tools/VibeManager/orch-usercheck.js:965-979 consultCadence)는 창 로드 시각, 마지막 컨설팅 시각(meta.json lastMs 2026-12-02 14:)을 다시 진단해 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치",
+  "autoRec": "2026-12-09T14:32:42+09:00"
+}

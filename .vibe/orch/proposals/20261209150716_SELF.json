@@ -1,0 +1,158 @@
+{
+  "id": "20261209150716_SELF",
+  "at": "2026-12-09T15:07:16+09:00",
+  "ms": 1796796436012,
+  "source": "self",
+  "status": "superseded",
+  "sig": "pn harness.diff gn_scope.js 팩 경로를 core /packs 로",
+  "title": "P9 harness.diff: g2_scope.js 팩 경로를 <CORE>/packs 로",
+  "evidence": "tools/Harness/generative/g2_scope.js:15 PACKS_DEFAULT = path.join(__dirname, '..', '..', 'packs', 'domain'). 이동 뒤 <CORE>/tools/packs/domain 을 봄. 사본 게이트 1 15:04:21 t_gen_db.js, t_gen_scale_diff.js '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)', t_gen_flow.js ⑨ 같은 문구",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/harness.diff"
+  ],
+  "before_after": "g2_scope.js:15 '..', '..', 'packs' → '..', '..', '..', 'packs'(VibeCore 루트 packs)",
+  "verify": "p9_gates.py --gates 1 사본 실행. 지금 사본에만 있는 실패 8(15:04:21) → 기대 5 이하",
+  "rollback": "harness.diff 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T19:15:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:16:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:59:45), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1915"
+    },
+    {
+      "at": "2026-12-13T19:16:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 19:22:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T19:22:22+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-13 19:19~19:21 실행. [반영 전] 리허설 사본에서 t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js 종료 코드 1, '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)'. [반영 뒤] VibeCore 사본을 따로 복사해 git apply --include=g2_scope.js rc 0('Applied patch ... cleanly'), node --check 0,  · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T19-16-36_20261209150716SELF_claude_orch.log",
+      "sec": 341,
+      "costUsd": 1.5189171999999997,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/claim_proposal.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_packs.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_project_create.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vibe_ctx.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_model.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_panel.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-tobe-propose.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-model.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-panel.js.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:36:31+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261213193630_SELF 로 다시 올림(자동 반영). 원인 안의 기대값이 변경 범위와 맞지 않음. g2_scope.js:15 한 줄만 고치는 안인데 기대값은 사본 전용 실패 8 → 5 이하였고, 2026-12-13 19:21 개별 실행 값은 7임(repair_20261209150716_SELF.json verify_items 2). 남은 실패 중 t_gen_db.js 는 tools/Harness/generative/ddl_check.js:22(after_t_gen_db.js.txt 73줄 '금지어 목록 ... ddl_check.js 기본 목록', PASS 99 FAIL 1), t_gen_flow.js 는 g6_spec.js:27(ENOENT VibeCore\\tools\\packs\\specpack_v1.json)이 원인임. 이동 뒤 팩은 VibeCore/packs 에 있고 VibeCore/tools/packs 는 없음. 환경 문제 기록은 없음. 검증 실패로 AI 편집이 되돌려져 지금 harness.diff 에 g2_scope.js 절이 없음"
+    },
+    {
+      "at": "2026-12-13 19:36:31",
+      "by": "VMO",
+      "what": "보관한 추가 항목 2건은 고친 안 20261213193630_SELF 에 포함됨(등록 안 함): P9 harness.diff: ddl_check.js, g6_spec.js, g7_build.js 팩 경로를 <CORE>/packs 로 / P9 harness.diff 의 손으로 넣은 g2_scope.js 절이 패치 다시 만들 때 남도록 함"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209143140_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797156930067,
+  "autoFp": "9bc9150ded",
+  "applyStartMs": 1797156995841,
+  "aiEndMs": 1797157337864,
+  "verifyJudge": {
+    "at": "2026-12-13T19:22:22+09:00",
+    "verified": false,
+    "text": "실패 1건, 실행 못 함 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "p9_gates.py --gates 1 은 run_all.js 전체를 돌림. 이번 묶음 지시가 전체 시험 실행을 금지해 실행하지 않음. 대신 같은 cwd, VIBE_PROJECT, VIBE_CORE 로 사본 전용 실패 8개 시험을 하나씩 실행함"
+      },
+      {
+        "n": 2,
+        "result": "fail",
+        "note": "사본 전용 실패 8개(15:04:21 사본 실패 12 - 저장소에서도 실패하는 4)를 개별 실행. 반영 전 8 → 반영 뒤 7(19:21:34). 기대 5 이하 미달. t_gen_scale_diff.js 종료 코드 1 → 0. t_gen_db.js 는 ddl_check.js:22, t_gen_flow.js 는 g6_spec.js:27 의 같은 종류 경로 때문에 계속 실패. 나머지 5개(t_claim_proposal, t_orch_selfcheck, t_task_pick_edge, t_vibe_ctx, t_vm_settings_env)는 전후 모두 실패. 게이트 1 전체 값은 미측정"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/harness.diff"
+    ],
+    "verify_result": "2026-12-13 19:19~19:21 실행. [반영 전] 리허설 사본에서 t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js 종료 코드 1, '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)'. [반영 뒤] VibeCore 사본을 따로 복사해 git apply --include=g2_scope.js rc 0('Applied patch ... cleanly'), node --check 0, 3개 시험의 '도메인 팩 없음' 문구 0건. t_gen_scale_diff.js 'ALL PASS PASS 25', t_gen_db.js 'SOME FAIL PASS 99 FAIL 1'(금지어 목록이 기본 목록으로 떨어짐), t_gen_flow.js ENOENT 'VibeCore\\tools\\packs\\specpack_v1.json'. 사본 전용 실패 8개 개별 실행 8 → 7. harness.diff 는 백업 대비 12줄 추가, 나머지 동일. 저장소 지금 원문 git apply --check 는 전후 모두 rc 1, 실패 파일 3개 동일(align_check.py, ledger_diff.py, meta_live_check.py), g2_scope.js 는 실패 목록에 없음",
+    "note": "before_after 의 변경은 반영함. 기대값 5 이하는 이 변경만으로 나오지 않음. 임시 사본에서 ddl_check.js:22, g6_spec.js:27, g7_build.js:26 까지 고치면 t_gen_db.js 'ALL PASS PASS 100', t_gen_flow.js 'ALL PASS 73'(19:21:06)이고, 8개 중 남는 실패는 계산으로 5개임. 이 3줄은 승인 범위 밖이라 고치지 않고 followups 에 적음. 게이트 7 → 5 를 이 안의 합격 조건으로 두려면 followups 1 과 묶어 판정해야 함. index.csv 746행(g2_scope.js:15)은 처리 '수동' 그대로이며 대상 밖이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "P9 harness.diff: ddl_check.js, g6_spec.js, g7_build.js 팩 경로를 <CORE>/packs 로",
+        "evidence": "tools/Harness/generative/ddl_check.js:22 path.join(__dirname,'..','..','packs',...), g6_spec.js:27 path.join(TOOLS_DIR,'packs','specpack_v1.json'), g7_build.js:26 path.join(HARNESS_DIR,'..','packs',...). 이동 뒤 <CORE>/tools/packs 를 봄. 19:20:30 t_gen_db.js FAIL 1, 19:20:33 t_gen_flow.js ENOENT VibeCore\\tools\\packs\\specpack_v1.json. 대기 안 20261209125653_SELF 는 index.csv 의 packsDirOf 필요 5행만 대상이라 ddl_check.js:22 만 겹치고 g6_spec.js, g7_build.js 는 빠져 있음(index.csv 749행은 g6_spec.js:26 을 '그대로'로 판정). 그 안의 g2_scope.js:15 는 이번에 반영됨",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/harness.diff"
+        ],
+        "before_after": "ddl_check.js:22 '..','..','packs' → '..','..','..','packs' / g6_spec.js:27 TOOLS_DIR,'packs' → TOOLS_DIR,'..','packs' / g7_build.js:26 HARNESS_DIR,'..','packs' → HARNESS_DIR,'..','..','packs'",
+        "verify": "리허설 사본에 harness.diff 의 generative 절을 적용하고 node <사본>/tools/VibeManager/test/t_gen_db.js, t_gen_flow.js 를 VIBE_PROJECT, VIBE_CORE 를 사본으로 두고 실행. 지금 종료 코드 1, 1 → 기대 0, 0(임시 사본에서 19:21:06 확인). 사본 전용 실패 8개 중 지금 7 → 기대 5",
+        "rollback": "harness.diff 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 harness.diff 의 손으로 넣은 g2_scope.js 절이 패치 다시 만들 때 남도록 함",
+        "evidence": "index.csv 746행 g2_scope.js:15 처리 '수동'. 생성 대상이 아니라 손으로 넣은 절임. 대기 안 20261213154427_SELF 가 gen_patches.py 로 harness.diff 를 다시 만듦. 반영 중인 20261209150720_SELF 는 제목 기준 vibemanager.diff 절만 보존 대상이고 그 코드는 이번에 읽지 않아 harness.diff 보존 여부는 미확인",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+        ],
+        "before_after": "손으로 넣은 절 보존 대상 vibemanager.diff → vibemanager.diff, harness.diff. 이미 harness.diff 도 보존하면 변경 없음",
+        "verify": "gen_patches.py 를 임시 출력 폴더로 실행한 뒤 harness.diff 의 'diff --git a/tools/Harness/generative/g2_scope.js' 절 수. 지금 파일 1, 다시 만든 뒤 값은 반영 전 미측정 → 기대 1",
+        "rollback": "gen_patches.py 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-13T19:36:29+09:00",
+    "decision": "revise",
+    "cause": "안의 기대값이 변경 범위와 맞지 않음. g2_scope.js:15 한 줄만 고치는 안인데 기대값은 사본 전용 실패 8 → 5 이하였고, 2026-12-13 19:21 개별 실행 값은 7임(repair_20261209150716_SELF.json verify_items 2). 남은 실패 중 t_gen_db.js 는 tools/Harness/generative/ddl_check.js:22(after_t_gen_db.js.txt 73줄 '금지어 목록 ... ddl_check.js 기본 목록', PASS 99 FAIL 1), t_gen_flow.js 는 g6_spec.js:27(ENOENT VibeCore\\tools\\packs\\specpack_v1.json)이 원인임. 이동 뒤 팩은 VibeCore/packs 에 있고 VibeCore/tools/packs 는 없음. 환경 문제 기록은 없음. 검증 실패로 AI 편집이 되돌려져 지금 harness.diff 에 g2_scope.js 절이 없음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-13T19-34-02_claude_orch.log",
+    "costUsd": 1.4780856,
+    "sec": 147
+  },
+  "supersededBy": "20261213193630_SELF"
+}

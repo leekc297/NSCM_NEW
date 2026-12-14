@@ -1,0 +1,84 @@
+{
+  "id": "20261209194956_SELF",
+  "at": "2026-12-09T19:49:56+09:00",
+  "ms": 1796813396346,
+  "source": "self",
+  "status": "superseded",
+  "sig": "harness.json 에 orch.unbycause 키를 적어 환경설정에서 보이게 함",
+  "title": "harness.json 에 orch.u21ByCause 키를 적어 환경설정에서 보이게 함",
+  "evidence": "orch-usercheck.js U21 은 x.cfg.u21ByCause !== false 로 켬. tools/Harness/harness.json 에 키 없음(Grep u21 0건)",
+  "targets": [
+    "tools/Harness/harness.json"
+  ],
+  "before_after": "전: 키 없음(기본 켬). 후: orch.u21ByCause true",
+  "verify": "node -e 로 harness.json orch.u21ByCause 읽어 true 확인. 반영 전 undefined",
+  "rollback": "키 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T04:57:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T04:57:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8337, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0457"
+    },
+    {
+      "at": "2026-12-13T04:57:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T04:58:48+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261210025907_SELF 으로 이미 해결됨(AI 확인: 20261210025907_SELF(status applied)의 changed_files 에 tools/Harness/harness.json 이 있고, 현재 파일 104줄에 \"u21ByCause\": true 가 있음. before_after 의 '후' 상태와 같아 고치지 않음. 환경설정 화면 표시는 미확인). 고치지 않고 대체 처리"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204121911_INC",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797105416077,
+  "autoFp": "617f8f868b",
+  "applyStartMs": 1797105438785,
+  "aiEndMs": 1797105516711,
+  "verifyJudge": {
+    "at": "2026-12-13T04:58:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "supersededBy": "20261210025907_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261210025907_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 tools/Harness/harness.json 의 orch.u21ByCause 읽음. 출력 'true boolean' (2026-12-13 04:57:50)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "이번 작업 시작 때 값은 이미 true(04:57:31). 키를 넣은 앞선 반영 직전 백업 harness.json.bak_20261210_self0302(2026-12-10 02:41:49)를 node -e 로 읽어 undefined 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "node -e 로 orch.u21ByCause 읽음. 앞선 반영 전(harness.json.bak_20261210_self0302) undefined → 현재 harness.json true. 이번 작업에서는 편집이 없어 시작 때 true, 끝 true. 2026-12-13 04:57:31 ~ 04:57:50 과 그 직후 백업 비교 실행",
+    "note": "20261210025907_SELF(status applied)의 changed_files 에 tools/Harness/harness.json 이 있고, 현재 파일 104줄에 \"u21ByCause\": true 가 있음. before_after 의 '후' 상태와 같아 고치지 않음. 환경설정 화면 표시는 미확인"
+  }
+}

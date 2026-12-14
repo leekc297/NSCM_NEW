@@ -1,0 +1,27 @@
+{
+  "id": "20261212193542_INC",
+  "at": "2026-12-12T19:35:42+09:00",
+  "ms": 1797071742047,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 반영 실패 진단 시각을 진행으로 세고 다음 항목을 앞 차례 대기가 아닌 안에서 고름",
+  "title": "U43 감지기가 반영 실패 진단 시각을 진행으로 세고, 다음 항목을 앞 차례 대기가 아닌 안에서 고름",
+  "evidence": "사건 20261212_192044_R12_ALL_3. orch-usercheck.js:1387~1388 의 기준 시각은 lastEndMs, applyStartMs, selfcheck.autoapply 만 봄. events.jsonl selfcheck.repair 19:14:31(20261210063941_SELF), 19:15:51(20261209030416_SELF)은 목록 안 항목의 진단인데 세지 않음. 같은 판정을 하는 orch-selfcheck.js:1571 lastEndOf 는 repair.at 을 셈. orch-usercheck.js:1391 next 는 끝나지 않은 첫 안이라 20261208234802_SELF(앞 차례 대기)를 적음. 19:31:52 목록의 대기 안 341건 중 대기 사유가 빈 안 120건. 열린 안 20261210123421_INC_2 는 자리 점유 주체 표시, 20261205142423_INC 는 앞 차례의 사유 덧붙임이라 이 두 가지는 들어 있지 않음",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 반영 실패 진단 중인 시간도 멈춤으로 세고, 목록 첫 안의 '앞 차례 대기'를 사유로 적음. 후: 1) 기준 시각에 목록 안 id 의 selfcheck.repair 시각을 더함. 2) next 는 waitNote 가 '앞 차례 대기' 또는 '준비 확인'으로 시작하지 않는 첫 안을 먼저 고르고, 없으면 종전처럼 첫 안을 씀. 3) 상세에 대기 사유가 없는 안의 건수를 적음. 5분 기준과 key 는 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 추가: 마지막 끝 8분 전 + 목록 안 selfcheck.repair 4분 전 = U43 실패 0건, selfcheck.repair 6분 전 = 실패 1건(6분), 목록 밖 id 의 selfcheck.repair = 종전대로 8분, 첫 안이 앞 차례 대기이고 둘째 안의 사유가 비었으면 상세의 다음 항목 = 둘째 안. 새 표본은 반영 전 미측정. 이번 사건 값 = 8분, 다음 항목 20261208234802_SELF. 기대값 = 같은 시각에 실패 0건",
+  "rollback": "두 파일을 반영 전 사본으로 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "감지기 사유 오표시와 경과 시간 계산 결함 1건. 멈춤 자체의 공통 원인은 20261212131316_INC 가 맡음",
+  "incident": "20261212_192044_R12_ALL_3",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

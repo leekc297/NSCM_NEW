@@ -1,0 +1,56 @@
+{
+  "id": "20261209235054_SELF",
+  "at": "2026-12-09T23:50:54+09:00",
+  "ms": 1796827854452,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch decide.js|pending의대상이문구생성batchjob승인안범위확정질문뿐임자동승인이건",
+  "title": "사용자 지시 R449 같은 문제: tools/VibeManager/orch-decide.js:74 pending() 의 대상이 문구 생성, BATCH JOB 승인 안, 범위 확정 질문뿐임. 자동 승인이 건너뛴 사람 확인 사건(권장안 없음, 금지 목록 대상, 범",
+  "evidence": "규칙 R449 \"사람 판단으로 멈춘 대기는 보기 모드와 관계없이 그 자리에서 고르는 선택 팝업을 띄우고 권장안을 첫 선택지로 둠\" (원래 지시 2026-12-04 09:58 \"혹시 사용자 판단이 필요해서 멈춰있는 경우라면 자비스 모드라도 팝업이나 바로 의사결정 할 수 있도록 선택 창을 띄워주세요. 일반 모드에서도 팝업이나 바로 의사결정 할 수 있도록 선택 창 띄워주세요. 그리고 이전에도 이야기 했지만 사용자 판단은 최소화 합니다. 이점 반드시 유념해주세요.\") · tools/VibeManager/orch-decide.js:74 const st = readSt(); if (!st) return out;",
+  "targets": [
+    "tools/VibeManager/orch-decide.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_msg_guard.js",
+    "tools/VibeManager/test/t_orch_decide.js"
+  ],
+  "before_after": "orch-agent 의 watch.list 에서 status need-user 이고 autoRec 이 없는 사건을 kind 'inc' 로 넣음. 선택지 = 권장안(rec 또는 '다시 진단')을 첫 번째로, '닫기', '나중에'. 고르면 orch-agent enqueue 나 상태 변경을 부름. ORBIT, 일반 모드 공통으로 decide-popup 에 보냄",
+  "verify": "node --check tools/VibeManager/orch-decide.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-decide.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11 15:13:10",
+      "by": "VMO",
+      "what": "앞 차례 20261209235057_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "plain": {
+    "what": "사람 판단으로 멈춘 대기는 보기 모드와 관계없이 그 자리에서 고르는 선택 팝업을 띄우고 권장안을 첫 선택지로 둠 규칙을 tools/VibeManager/orch-decide.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R449|tools/VibeManager/orch-decide.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_msg_guard.js",
+    "tools/VibeManager/test/t_orch_decide.js"
+  ],
+  "waitNote": "시간 초과 보류(앞 차례 20261209235057_SELF 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:10",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261209235057_SELF"
+  },
+  "autoWaitMs": 1802153590607,
+  "autoTried": false
+}

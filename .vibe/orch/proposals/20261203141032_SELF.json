@@ -1,41 +1,269 @@
 {
- "id": "20261203141032_SELF",
- "at": "2026-12-03T14:10:32+09:00",
- "ms": 1796274632712,
- "source": "self",
- "status": "pending",
- "sig": "harness readme 가 테스트결과서 시트 이름을 as is 실측 으로 적음",
- "title": "Harness README 가 테스트결과서 시트 이름을 'AS-IS 실측'으로 적음",
- "evidence": "tools/Harness/README.md:144 테스트결과서 'AS-IS 실측'",
- "targets": [
-  "tools/Harness/README.md"
- ],
- "before_after": "144행 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'",
- "verify": "README.md 144행 문구 확인. 지금 값 'AS-IS 실측'. 기대값 'AS-IS 실행 화면'",
- "rollback": "144행 문구 원복",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201162701_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203141032_SELF",
+  "at": "2026-12-03T14:10:32+09:00",
+  "ms": 1796274632712,
+  "source": "self",
+  "status": "applied",
+  "sig": "harness readme 가 테스트결과서 시트 이름을 as is 실측 으로 적음",
+  "title": "Harness README 가 테스트결과서 시트 이름을 'AS-IS 실측'으로 적음",
+  "evidence": "tools/Harness/README.md:144 테스트결과서 'AS-IS 실측'",
+  "targets": [
+    "tools/Harness/README.md"
+  ],
+  "before_after": "144행 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'",
+  "verify": "README.md 144행 문구 확인. 지금 값 'AS-IS 실측'. 기대값 'AS-IS 실행 화면'",
+  "rollback": "144행 문구 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:01:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:01:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0501"
+    },
+    {
+      "at": "2026-12-10T05:01:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:02:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:02:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. README.md 144행 테스트결과서 시트 이름 'AS-IS 실측' → 'AS-IS 실행 화면'. 반영 전 = Read 144행, 반영 뒤 = sed -n '144p' 출력, 2026-12-10 05:02:21 · 변경 12개 파일 · 대상 목록 밖 변경 8개: Doc/verify/_engine_selfcheck.json, Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx.style.csv, Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx",
+      "log": ".vibe\\logs\\2026-12-10T05-01-31_20261203141032SELF_claude_orch.log",
+      "sec": 59,
+      "costUsd": 0.42188200000000003,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/Harness/README.md",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:09+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:09+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:22:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:22:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0522"
+    },
+    {
+      "at": "2026-12-10T05:22:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:22:11+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/Harness/README.md)"
+    },
+    {
+      "at": "2026-12-10T05:23:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:23:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 → 반영 뒤: README.md:144 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'. 명령 sed -n '144p' tools/Harness/README.md | grep -o \"테스트결과서 '[^']*'\" 출력 \"테스트결과서 'AS-IS 실행 화면'\", 2026-12-10 05:23:21 · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T05-22-12_20261203141032SELF_claude_orch.log",
+      "sec": 86,
+      "costUsd": 0.42061599999999993,
+      "files": [
+        "tools/Harness/README.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:35+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:41:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:41:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0541"
+    },
+    {
+      "at": "2026-12-10T05:41:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:41:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:35.507Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:41:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:41:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 → 반영 뒤: README.md:144 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'. 명령 sed -n '144p' tools/Harness/README.md | grep -o \"테스트결과서 '[^']*'\" 출력 \"테스트결과서 'AS-IS 실행 화면'\", 2026-12-10 05:23:21 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-22-12_20261203141032SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/README.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:50+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T17:24:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T17:25:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 17:23:39), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1724"
+    },
+    {
+      "at": "2026-12-11T17:25:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T17:25:20+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:50.044Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-11T17:27:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T17:27:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 → 반영 뒤: README.md:144 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'. 명령 sed -n '144p' tools/Harness/README.md | grep -o \"테스트결과서 '[^']*'\" 출력 \"테스트결과서 'AS-IS 실행 화면'\", 2026-12-10 05:23:21 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-22-12_20261203141032SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/README.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201162701_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796977477974,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796977517858,
+  "aiEndMs": 1796977522908,
+  "verifyJudge": {
+    "at": "2026-12-11T17:25:30+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1724",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "sed -n '144p' tools/Harness/README.md 로 144행을 뽑아 문구 확인함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 Read 144행 출력: 테스트결과서 'AS-IS 실측'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 출력: 테스트결과서 'AS-IS 실행 화면' (2026-12-10 05:23:21)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/README.md"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: README.md:144 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'. 명령 sed -n '144p' tools/Harness/README.md | grep -o \"테스트결과서 '[^']*'\" 출력 \"테스트결과서 'AS-IS 실행 화면'\", 2026-12-10 05:23:21",
+    "note": "144행 문구만 Edit 로 고침. 같은 줄의 화면설계서, UI분석서 '부록.AS-IS 실행 화면' 문구는 그대로 둠. md 문서라 구문 검사, 시험 대상 아님"
+  },
+  "snap": "prop_20261203141032_SELF",
+  "earlyClosed": "2026-12-10T05:41:33+09:00",
+  "noWave": true,
+  "appliedMs": 1796977645343
 }

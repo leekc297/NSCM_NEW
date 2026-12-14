@@ -1,0 +1,150 @@
+{
+ "proposal": {
+  "id": "20261209125648_SELF",
+  "title": "설정 json 경로 값 상대화 전 읽는 쪽 경로 해석 추가",
+  "evidence": "index.csv 처리 보류 50행(harness.json 13, e2e.config.json 6, tobefacts.json 5, steps.json 5 등), refs_config.csv",
+  "targets": [
+   "tools/Harness/vibe_ctx.py",
+   "tools/VibeManager/vibe-ctx.js",
+   "tools/Harness/harness.json",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_skills.js",
+   "tools/VibeManager/test/t_spec_ctx.js",
+   "tools/VibeManager/test/t_vibe_ctx.js",
+   "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "절대 경로 C:\\Projects\\NSCM\\... 값 → 상대 값을 project_root 기준으로 풀고, 그 뒤 json 값을 상대 경로로 바꿈",
+  "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 by_act 보류 지금 50 → 기대 0",
+  "sig": "설정 json 경로 값 상대화 전 읽는 쪽 경로 해석 추가",
+  "check": "FU",
+  "selfKey": "FU|20261209103403_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 by_act 보류: 반영 전 50 → 반영 뒤 50(기대 0). 이 수는 index.csv 처리 열을 세는 값이고 index.csv 는 targets 밖이라 고치지 않음. 보류 50행 중 targets 파일은 harness.json 13행뿐임"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/vibe-ctx.js",
+   "tools/Harness/vibe_ctx.py",
+   "tools/VibeManager/test/t_vibe_ctx.js"
+  ],
+  "verify_result": "2026-12-13 15:36 실행, 반영 전 → 반영 뒤. v1 by_act 보류 50 → 50(불합격). t_vibe_ctx.js ALL PASS 68 → ALL PASS 70(H5 2건 추가, 'P1 JS·Python 5함수 9사례 값 차이 0'). vibe_ctx.py --selftest ALL PASS (46) → ALL PASS (48). 반영 뒤만 실행: node --check 와 py_compile SYNTAX_OK, t_spec_ctx ALL PASS 36, t_skills ALL PASS 18, t_vm_projects ALL PASS 39, t_project_roundtrip ALL PASS 19/19, t_orch_hotreload ALL PASS 40. 문장 규칙 vibe-ctx.js 위반 0(기준 0). 전체 시험 run_all.js 는 지시대로 미실행",
+  "note": "before_after 의 앞부분(읽는 쪽 경로 해석)만 반영함. 뒷부분(json 값 상대화)은 하지 않음. harness.json 을 직접 읽어 경로 값을 그대로 쓰는 도구가 targets 밖에 남아 있어, 값을 먼저 바꾸면 실행 폴더가 저장소 루트가 아닐 때 경로가 틀어짐. harness.json 은 이번에 고치지 않음(git 의 M 표시는 앞선 변경). verify_patches.py 전체 결과는 편집 전부터 pass false, 종료 코드 1이었음(vibemanager, harness, e2e, packs diff 가 현재 소스에 적용되지 않음).",
+  "followups": [
+   {
+    "title": "harness.json 을 직접 읽는 도구를 맥락 해석기 경유로 바꾼 뒤 경로 13개 상대화",
+    "evidence": "tools/Harness/check.js:15, gen.js:14, gap.js:12, pipeline.js:14, snapshot.js:11, repair-loop.js:18, check-pkg.js:9, gen-pkg.js:15, gen-register-sql.js:15, actions-checklist.js:11, suggest-rules.js:10, mine-examples.js:12, tools/Recon/recon.js:21, verify/judge.py:883,908,2882, verify/gen_param_map.py:52,67,105,126, verify/llm_review.py:164, new-screen.ps1:11, tools/packs/tobe-fe/react18-nscm/contract.js:25, selftest.js:41 이 원문 값을 그대로 씀. verify/fe_gate_scan.py:175, tools/DbConn 3개(golden.py, gen_golden_cases.py, export_tobe_meta.py)는 읽는 방식 확인 필요",
+    "targets": [
+     "tools/Harness/check.js",
+     "tools/Harness/gen.js",
+     "tools/Harness/gap.js",
+     "tools/Harness/pipeline.js",
+     "tools/Harness/snapshot.js",
+     "tools/Harness/repair-loop.js",
+     "tools/Harness/check-pkg.js",
+     "tools/Harness/gen-pkg.js",
+     "tools/Harness/gen-register-sql.js",
+     "tools/Harness/actions-checklist.js",
+     "tools/Harness/suggest-rules.js",
+     "tools/Harness/mine-examples.js",
+     "tools/Harness/new-screen.ps1",
+     "tools/Recon/recon.js",
+     "tools/Harness/verify/judge.py",
+     "tools/Harness/verify/gen_param_map.py",
+     "tools/Harness/verify/llm_review.py",
+     "tools/Harness/verify/fe_gate_scan.py",
+     "tools/DbConn/golden.py",
+     "tools/DbConn/gen_golden_cases.py",
+     "tools/DbConn/export_tobe_meta.py",
+     "tools/packs/tobe-fe/react18-nscm/contract.js",
+     "tools/packs/tobe-fe/react18-nscm/selftest.js",
+     "tools/Harness/harness.json"
+    ],
+    "before_after": "JSON.parse(harness.json), json.load(harness.json) 원문 값 사용 → 읽은 값에 vibe-ctx absHarnessPaths(h, root), vibe_ctx abs_harness_paths(h, root) 적용(--config 로 받은 파일 포함). 읽는 도구를 다 바꾼 뒤 harness.json 2~14줄을 상대 경로로 바꿈. t_vibe_ctx.js L1, H1, H4 는 원문과 글자 비교라 해석한 값과 비교하도록 같이 바꿈",
+    "verify": "harness.json 안 C:\\\\Projects\\\\NSCM 줄 수 지금 13 → 기대 0. nscm-fe 폴더에서 도구를 실행한 결과가 루트에서 실행한 결과와 같은지 대조(반영 전 미측정)",
+    "rollback": "harness.json 과 도구 파일을 백업으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "나머지 설정 json 보류 37행 처리와 P9 패치 목록(index.csv, diff) 다시 만들기",
+    "evidence": "index.csv 보류 50행 중 harness.json 밖 37행: asisfacts.json 3개 파일 9행, dbconn.json 2, e2e.config.json 6, tsconfig.json 1, tobefacts.json 5, package.json 1, env.json 3, steps.json 5, values.nscm.json 2, user_rules.json 3. 보류 값은 gen_patches.py:479 에서 정해짐. verify_patches.py 의 apply_check 는 vibemanager, harness, e2e, packs 가 rc 1",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+     "Doc/vm_multi_project/p9/patches/index.csv",
+     "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+     "Doc/vm_multi_project/p9/patches/harness.diff",
+     "Doc/vm_multi_project/p9/patches/e2e.diff",
+     "Doc/vm_multi_project/p9/patches/packs.diff"
+    ],
+    "before_after": "설정 json 행 일괄 보류 → 파일마다 읽는 코드를 확인해 변경, 그대로, 수동으로 나누고 현재 소스 기준으로 diff 를 다시 만듦. 읽는 쪽을 바꾸지 않은 행은 보류로 남김",
+    "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 by_act 보류 지금 50 → 기대 0, apply_check rc 1 묶음 지금 4 → 기대 0",
+    "rollback": "patches 폴더 파일을 백업으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "15:32:06 VMO 자동(게이트 통과 조건): 승인",
+  "15:34:33 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8504, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1532",
+  "15:34:38 VMO: 반영 시작",
+  "15:37:35 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "15:37:35 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-13 15:36 실행, 반영 전 → 반영 뒤. v1 by_act 보류 50 → 50(불합격). t_vibe_ctx.js ALL PASS 68 → ALL PASS 70(H5 2건 추가, 'P1 JS·Python 5함수 9사례 값 차이 0'). vibe_ctx.py --selftest ALL PASS (46) → ALL PASS (48). 반영 뒤만 실행: node --check 와 py_compile SYNTAX_OK, t_spec_ctx ALL PASS 36, t_skills · AI 편집만 되돌림(대상 파일 9개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209125648_SELF",
+ "heldFollowups": [
+  {
+   "title": "harness.json 을 직접 읽는 도구를 맥락 해석기 경유로 바꾼 뒤 경로 13개 상대화",
+   "evidence": "tools/Harness/check.js:15, gen.js:14, gap.js:12, pipeline.js:14, snapshot.js:11, repair-loop.js:18, check-pkg.js:9, gen-pkg.js:15, gen-register-sql.js:15, actions-checklist.js:11, suggest-rules.js:10, mine-examples.js:12, tools/Recon/recon.js:21, verify/judge.py:883,908,2882, verify/gen_param_map.py:52,67,105,126, verify/llm_review.py:164, new-screen.ps1:11, tools/packs/tobe-fe/react18-nscm/contract.js:25, selftest.js:41 이 원문 값을 그대로 씀. verify/fe_gate_scan.py:175, tools/DbConn 3개(golden.py, gen_golden_cases.py, export_tobe_meta.py)는 읽는 방식 확인 필요",
+   "targets": [
+    "tools/Harness/check.js",
+    "tools/Harness/gen.js",
+    "tools/Harness/gap.js",
+    "tools/Harness/pipeline.js",
+    "tools/Harness/snapshot.js",
+    "tools/Harness/repair-loop.js",
+    "tools/Harness/check-pkg.js",
+    "tools/Harness/gen-pkg.js",
+    "tools/Harness/gen-register-sql.js",
+    "tools/Harness/actions-checklist.js",
+    "tools/Harness/suggest-rules.js",
+    "tools/Harness/mine-examples.js",
+    "tools/Harness/new-screen.ps1",
+    "tools/Recon/recon.js",
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/verify/gen_param_map.py",
+    "tools/Harness/verify/llm_review.py",
+    "tools/Harness/verify/fe_gate_scan.py",
+    "tools/DbConn/golden.py",
+    "tools/DbConn/gen_golden_cases.py",
+    "tools/DbConn/export_tobe_meta.py",
+    "tools/packs/tobe-fe/react18-nscm/contract.js",
+    "tools/packs/tobe-fe/react18-nscm/selftest.js",
+    "tools/Harness/harness.json"
+   ]
+  },
+  {
+   "title": "나머지 설정 json 보류 37행 처리와 P9 패치 목록(index.csv, diff) 다시 만들기",
+   "evidence": "index.csv 보류 50행 중 harness.json 밖 37행: asisfacts.json 3개 파일 9행, dbconn.json 2, e2e.config.json 6, tsconfig.json 1, tobefacts.json 5, package.json 1, env.json 3, steps.json 5, values.nscm.json 2, user_rules.json 3. 보류 값은 gen_patches.py:479 에서 정해짐. verify_patches.py 의 apply_check 는 vibemanager, harness, e2e, packs 가 rc 1",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/e2e.diff",
+    "Doc/vm_multi_project/p9/patches/packs.diff"
+   ]
+  }
+ ],
+ "followups": []
+}

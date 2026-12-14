@@ -5,7 +5,7 @@ const path = require('path'); const fs = require('fs'); const os = require('os')
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'imprule-')); const vibeDir = path.join(root, '.vibe');
 const hj = path.join(root, 'tools', 'Harness', 'harness.json'); fs.mkdirSync(path.dirname(hj), { recursive: true });
-const setH = (all, scope) => fs.writeFileSync(hj, JSON.stringify({ repairScope: scope, orch: { agentEnabled: false, autoApplyAll: all, coreAutoApply: true, visionAutoApply: true } }));
+const setH = (all, scope, deny) => fs.writeFileSync(hj, JSON.stringify({ repairScope: scope, orch: Object.assign({ agentEnabled: false, autoApplyAll: all, coreAutoApply: true, visionAutoApply: true }, deny ? { autoDenyKeys: deny } : {}) }));
 setH(true, 'DB_ONLY');
 const p = { root, vibeDir, extDir: path.join(root, 'installed') };
 const sc = require(path.join(dir, 'orch-selfcheck')); sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false });
@@ -31,6 +31,18 @@ for (const [all, scope] of [[true, 'DB_ONLY'], [true, 'DB_FE'], [false, 'DB_ONLY
   }
   const rule = imp.IMPACT_RULE;
   chk(`[${all}/${scope}] IMPACT_RULE 마지막 문장 = approvalNote`, rule.endsWith(note) && rule.startsWith(imp.IMPACT_RULE_BASE.slice(0, 40)), rule.slice(-120));
+}
+// 2026-12-04 11시 사용자 지시(금지 목록만 승인): 저장소 밖 경로는 autoDenyKeys 에 outside 가 있을 때만 막음. 임시 폴더는 outsideOk 로 항상 자동(개선안 20261209163307_SELF)
+{
+  const tmpT = { impact: 'fix', title: '임시 파일', targets: [path.join(os.tmpdir(), 'vmo_x/a.js')] };
+  const homeT = { impact: 'fix', title: '홈 작업 파일', targets: [path.join(os.homedir(), 'p1_scratch/a.txt')] };
+  setH(true, 'DB_ONLY');
+  let e = sc.autoEligible(tmpT); chk('저장소 밖 %TEMP% 경로, 금지 목록 기본 = 자동', e.ok === true, e.why || '');
+  e = sc.autoEligible(homeT); chk('저장소 밖 사용자 홈 경로, 금지 목록 기본 = 자동', e.ok === true, e.why || '');
+  setH(true, 'DB_ONLY', ['asisSource', 'workMode', 'dbModeFeBe', 'outside']);
+  e = sc.autoEligible(tmpT); chk('저장소 밖 %TEMP% 경로, 금지 목록에 outside = 자동(임시 폴더)', e.ok === true, e.why || '');
+  e = sc.autoEligible(homeT); chk('저장소 밖 사용자 홈 경로, 금지 목록에 outside = 승인', e.ok === false && /저장소 밖 경로/.test(e.why || ''), e.why || '');
+  setH(true, 'DB_ONLY');
 }
 chk('impactRule() 와 IMPACT_RULE 같음', imp.impactRule() === imp.IMPACT_RULE);
 chk('core·fix 정의 유지', /core = VM 근간 로직 변경/.test(imp.IMPACT_RULE) && /fix = 결함 수정/.test(imp.IMPACT_RULE));

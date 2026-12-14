@@ -3,7 +3,7 @@
   "at": "2026-12-04T15:36:30+09:00",
   "ms": 1796366190425,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_project_roundtrip.js 의 nscm .vibe 변경 없음 확인이 날짜 파일 runs_ yyyymmdd .log 를 보지 않음",
   "title": "t_project_roundtrip.js 의 NSCM .vibe 변경 없음 확인이 날짜 파일 runs_<yyyymmdd>.log 를 보지 않음",
   "evidence": "tools/VibeManager/test/t_project_roundtrip.js:46 add(path.join(v, 'runs.log')) 만 sha 비교. 반영 뒤 VM 은 runs_<yyyymmdd>.log 에 씀",
@@ -18,10 +18,93 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T18:23:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:24:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:12:35), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1823"
+    },
+    {
+      "at": "2026-12-12T18:24:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:26:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(9초) · 19초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T18:26:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check 통과. node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager: 반영 전 'P3 NSCM .vibe 파일 2078개(사건 2075개) sha256 같음', 19/19 → 반영 뒤 'P3 NSCM .vibe 파일 2085개(사건 2075개, 실행 기록 8개) sha256 같음', 'ALL PASS 19/19'. 2026-12-12 18:25:25 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-12T18-24-15_20261204153630SELF_claude_orch.log",
+      "sec": 105,
+      "costUsd": 0.5667668,
+      "files": [
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_project_roundtrip.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:34:20+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204152707_SELF",
   "kind": "detector",
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797067379636,
+  "autoFp": "f85b8accc3",
+  "applyStartMs": 1797067453882,
+  "aiEndMs": 1797067560002,
+  "verifyJudge": {
+    "at": "2026-12-12T18:26:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(9초) · 19초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1823",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797067585287,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager: 반영 전 ALL PASS 19/19, 비교 파일 2078개(사건 2075개) → 반영 뒤 ALL PASS 19/19, 비교 파일 2085개(사건 2075개, 실행 기록 8개). 증가 7개 = .vibe/runs_<yyyymmdd>.log 7개"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_project_roundtrip.js"
+    ],
+    "verify_result": "node --check 통과. node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager: 반영 전 'P3 NSCM .vibe 파일 2078개(사건 2075개) sha256 같음', 19/19 → 반영 뒤 'P3 NSCM .vibe 파일 2085개(사건 2075개, 실행 기록 8개) sha256 같음', 'ALL PASS 19/19'. 2026-12-12 18:25:25",
+    "note": "runsLog.files(v, 0) 이 옛 runs.log 를 포함하므로 종전 add(runs.log) 를 대신함. 모듈은 다른 모듈과 같이 인자로 받은 VM 폴더에서 읽음(path.join(VM, 'runs-log.js')). P3 통과 문구에 실행 기록 파일 수를 더함. 전체 시험 run_all.js 는 지시대로 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261204153630_SELF",
+  "earlyClosed": "2026-12-12T18:26:25+09:00"
 }

@@ -36,7 +36,7 @@ const store = {}; const put = x => { store[x.id] = JSON.parse(JSON.stringify(x))
 put(P1); put(P2);
 let seq = 0;
 const improve = { list: () => Object.values(store), get: id => (store[id] ? JSON.parse(JSON.stringify(store[id])) : null), save: x => { store[x.id] = JSON.parse(JSON.stringify(x)); return x; },
-  add: (o, src) => { const dup = Object.values(store).find(x => x.sig === o.sig && /^(pending|approved|applying|applied|rejected)$/.test(x.status)); if (dup) return { dup: dup.id, status: dup.status }; const id = `SUB${++seq}`; store[id] = Object.assign({ id, status: 'pending', source: src, history: [] }, o); return { id }; },
+  add: (o, src) => { const dup = Object.values(store).find(x => (x.sig || x.title) === (o.sig || o.title) && /^(pending|approved|applying|applied|rejected)$/.test(x.status)); if (dup) return { dup: dup.id, status: dup.status }; const id = `SUB${++seq}`; store[id] = Object.assign({ id, status: 'pending', source: src, history: [] }, o); return { id }; },
   effectiveMsOf: x => Number(x.appliedMs) || null };
 let calls = 0;
 const agent = { withLock: (k, fn) => fn(), say() { }, lastJsonBlock: () => ({ summary: 's', doc: '# 개념 재정립', proposal: { title: '개념 재정립: 다시', impact: 'core', evidence: 'x', targets: ['tools/VibeManager/orch-selfcheck.js', 'tools/VibeManager/orch-worklist.js'], before_after: 'a', verify: 'v', rollback: 'r', sig: 'again' } }), runClaude: async () => { calls++; return { ok: true, text: '', log: 'x.log', ms: 1 }; } };
@@ -58,6 +58,10 @@ W('.vibe/orch/ladder.json', { day: '', dayRuns: 0, bundles: { 'L4|useraxis|vmoCa
   const keys0 = L.scan().filter(b => b.level === 'L4').map(b => b.key).sort();
   chk('준비: 같은 축 L4 묶음 2개가 올림 후보', keys0.includes('L4|useraxis|vmoCadence') && keys0.includes('L4|purpose|VMO가10분간격으로열린문제를진단조치함'), keys0.join(','));
   const ladBak = fs.readFileSync(path.join(od, 'ladder.json'), 'utf8'); const storeBak = JSON.stringify(store);
+  //   개선안 20261209043907_SELF: 앞 진단 안 20261124000237_VISION 이 pending 이면 그 묶음은 '구조 개선안 반영 대기'(재진단 1건). 종전 동작 대조는 그 안을 반려로 두고 셈
+  const ta = await L.tick({ noRun: true }); const wb = L.readLadder().bundles['L4|purpose|VMO가10분간격으로열린문제를진단조치함'];
+  chk('대조-0 앞 진단 안 pending = 목적 묶음 wait, 표시에 안 id', calls === 0 && wb.status === 'wait' && /20261124000237_VISION/.test(wb.statusLabel || ''), `${wb.status} ${wb.statusLabel} skipped ${ta.skipped}`);
+  fs.writeFileSync(path.join(od, 'ladder.json'), ladBak); store['20261124000237_VISION'].status = 'rejected';
   const t0 = await L.tick(); chk('대조(l4PlanEnabled false): L4 재진단 2건(종전 동작)', calls === 2 && t0.ran.filter(r => r.level === 'L4').length === 2, `calls ${calls}`);
   fs.writeFileSync(path.join(od, 'ladder.json'), ladBak); for (const k of Object.keys(store)) delete store[k]; Object.assign(store, JSON.parse(storeBak));
 
@@ -127,6 +131,9 @@ W('.vibe/orch/ladder.json', { day: '', dayRuns: 0, bundles: { 'L4|useraxis|vmoCa
   //   단계 줄 = concept_20261124_L4_useraxis_vmoCadence.md 전환 절 원문
   { const ap = L.readPlans(); ap.plans[pl.id].status = 'done'; fs.writeFileSync(path.join(od, 'vision', 'plans.json'), JSON.stringify(ap));
     store['20261124000237_VISION'] = JSON.parse(JSON.stringify(P2));
+    // 개선안 20261203062703_SELF: 흡수되는 안의 보관 추가 항목(heldFollowups)은 흡수 직전 등록
+    store['20261124000237_VISION'].heldFollowups = [{ title: '흡수 시험 추가 항목 1', evidence: 'e1', targets: ['tools/VibeManager/zz_held1.js'] }, { title: '흡수 시험 추가 항목 2', evidence: 'e2', targets: ['tools/VibeManager/zz_held2.js'] }];
+    const fu0 = Object.values(store).filter(x => x.selfKey === 'FU|20261124000237_VISION').length;
     W('.vibe/orch/vision/concept_20261124_L4_useraxis_vmoCadence.md', ['## 전환',
       '- 단계 1: 원장 파일과 orch-ladder.js 검사만 넣음. 확인 = 같은 축 L4|useraxis|vmoCadence, L4|purpose|... 재진단 0건 시험, 20261120183740_VISION 과 20261124000237_VISION 이 원장 1건으로 묶임.',
       '- 단계 2: orch-improve.js verify 분리와 관찰 열린 일. 확인 = 20261120183740_VISION verify 4번이 관찰 항목으로 분류되고 반영 게이트가 1~3번만 봄(재현 시험).',
@@ -136,6 +143,8 @@ W('.vibe/orch/ladder.json', { day: '', dayRuns: 0, bundles: { 'L4|useraxis|vmoCa
     put({ id: '20261124000718_VISION', source: 'vision', status: 'applying', level: 'L4', impact: 'core', title: '개념 재정립: VMO 진단·조치 주기 3차', targets: ['tools/VibeManager/orch-improve.js', 'tools/VibeManager/orch-ladder.js', 'tools/VibeManager/orch-worklist.js', 'tools/VibeManager/orch-selfcheck.js', 'tools/VibeManager/orch-usercheck.js', 'tools/VibeManager/orch-agent.js', 'tools/VibeManager/orchestra.js', 'tools/Harness/harness.json', 'tools/VibeManager/test/t_orch_plans.js(신규)', '.vibe/orch/vision/plans.json(신규)'], evidence: '진단 사다리 묶음 L4|useraxis|vmoCadence · 문서 .vibe/orch/vision/concept_20261124_L4_useraxis_vmoCadence.md', history: [] });
     const q3 = L.planFromProposal('20261124000718_VISION', { doneSteps: [1, 2], keepStatus: true });
     chk('흡수 단계 = 단계 4(변경 글에 id), 단계 1(확인 글에만 id, 끝난 단계) 아님', q3 && q3.steps.find(s => s.absorbed === '20261124000237_VISION').n === 4 && !q3.steps[0].absorbed && q3.steps.length === 5, q3 && JSON.stringify(q3.steps.map(s => [s.n, s.status, s.absorbed || ''])));
+    { const fu = Object.values(store).filter(x => x.selfKey === 'FU|20261124000237_VISION'); const ab = store['20261124000237_VISION'];
+      chk('흡수된 안의 heldFollowups 2건 = 흡수 때 등록, heldFollowups 없음', fu.length - fu0 === 2 && ab.status === 'superseded' && !('heldFollowups' in ab), JSON.stringify({ added: fu.length - fu0, st: ab.status, held: (ab.heldFollowups || []).length })); }
     chk('keepStatus = 반영 중인 원장 안 상태 그대로', store['20261124000718_VISION'].status === 'applying');
     chk('단계 3 하위 안 대상 = orch-worklist.js, orch-selfcheck.js, t_orch_worklist.js', (() => { L.planProgress(now); const s3 = L.readPlans().plans['20261124000718_VISION'].steps[2]; const t = (store[s3.proposal] || {}).targets || []; return t.includes('tools/VibeManager/orch-worklist.js') && t.includes('tools/VibeManager/orch-selfcheck.js') && t.includes('tools/VibeManager/test/t_orch_worklist.js'); })()); }
 

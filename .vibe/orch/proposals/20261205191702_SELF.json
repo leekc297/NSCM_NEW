@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:17:02+09:00",
   "ms": 1796465822883,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "끊긴 뒤 프로젝트 as is 유무가 바뀌어 다시 이어 실행이 거부될 때 거부 문구가 원인과 다름",
   "title": "끊긴 뒤 프로젝트 AS-IS 유무가 바뀌어 다시 이어 실행이 거부될 때 거부 문구가 원인과 다름",
   "evidence": "t_chain_runner.js 시험 출력 'sum: 체인 정의가 끊길 때와 달라 재개할 수 없음(quick.json 단계가 바뀜)'. 원인은 vibe/project.json asis false → true 로 AS-IS 단계가 다시 들어간 것",
@@ -96,7 +96,42 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T14:22:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T14:22:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8974, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 14:22:26), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1422"
+    },
+    {
+      "at": "2026-12-14T14:22:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T14:28:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8978, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 chain-runner.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T14:28:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-14 14:24 ~ 14:25 실행. t_chain_runner.js 거부 문구: 반영 전 'quick.json 단계가 바뀜' → 반영 뒤 '프로젝트 AS-IS 유무가 끊길 때와 다름', ALL PASS. 추가 시험 4건 PASS. t_chain_resume.js ALL PASS, t_resume_failed.js ALL PASS(두 시험은 반영 뒤에만 실행). node --check workbench.js, chain-runner.js 오류 출력 없음. doc_style.py 위반: workbench.js 2 → 2 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T14-22-50_20261205191702SELF_claude_orch.log",
+      "sec": 186,
+      "costUsd": 1.1523052,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162002_SELF",
@@ -180,7 +215,61 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797225757804,
+  "autoFp": "7783d8f2a8",
+  "applyStartMs": 1797225770669,
+  "aiEndMs": 1797225956875,
+  "verifyJudge": {
+    "at": "2026-12-14T14:26:01+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8978, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261214_self1422",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "chain-runner.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797226113079,
+  "synced": [
+    "chain-runner.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_chain_runner.js tools/VibeManager 실행. 반영 전 ALL PASS, 거부 문구 '(quick.json 단계가 바뀜)'. 반영 뒤 ALL PASS. verify 원문의 인자 '.' 은 저장소 루트에서 chain-runner 모듈을 찾지 못해(MODULE_NOT_FOUND) 폴더 인자를 tools/VibeManager 로 바꿔 실행함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 출력 'PASS 끊긴 뒤 AS-IS 있음으로 바뀜 = 다시 이어 실행 거부, 기록 남음', sum '체인 정의가 끊길 때와 달라 재개할 수 없음(프로젝트 AS-IS 유무가 끊길 때와 다름). 처음부터 실행하세요'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/chain-runner.js",
+      "tools/VibeManager/test/t_chain_runner.js"
+    ],
+    "verify_result": "2026-12-14 14:24 ~ 14:25 실행. t_chain_runner.js 거부 문구: 반영 전 'quick.json 단계가 바뀜' → 반영 뒤 '프로젝트 AS-IS 유무가 끊길 때와 다름', ALL PASS. 추가 시험 4건 PASS. t_chain_resume.js ALL PASS, t_resume_failed.js ALL PASS(두 시험은 반영 뒤에만 실행). node --check workbench.js, chain-runner.js 오류 출력 없음. doc_style.py 위반: workbench.js 2 → 2, chain-runner.js 0 → 0.",
+    "note": "진행 기록에 asisDropped(true/false)를 추가함. 값이 없는 옛 기록은 종전 문구를 씀. targets 의 나머지 시험 파일은 고칠 내용이 없어 수정하지 않음. run_all.js 전체는 실행하지 않음(VMO 게이트 S2 가 실행). 창에서 실행한 체인의 거부 문구는 별도 시험 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261205191702_SELF"
 }

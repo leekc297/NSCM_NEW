@@ -1,0 +1,232 @@
+{
+  "id": "20261210001446_SELF",
+  "at": "2026-12-10T00:14:46+09:00",
+  "ms": 1796829286464,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmoagent탭입력칸aginn행이답을기다리는동안startendvm로",
+  "title": "사용자 지시 R461 같은 문제: tools/VibeManager/orchestra.js:1011 VMO Agent 탭 입력칸(agIn, 582행)이 답을 기다리는 동안(start ~ end) VM 로고 모양 이중 진자 표시가 없음",
+  "evidence": "규칙 R461 \"응답 대기 이중 진자는 VM 로고 모양(시작점 원, 가운데 흰색)으로 그리고 프롬프트를 받는 모든 입력창에 같게 씀\" (원래 지시 2026-12-04 12:58 \"이중관절운동 아이콘의 시작점을 동그란 포인트를 두고, 가운데를 화이트 계열로 하면 vm 의 로고를 가지고 움직이는 모양이로 보일 것 같아요... 작업해주세요.\") · tools/VibeManager/orchestra.js:1011 if(m.kind==='start') add('agB','\\\\n▶ '+t+'  '+(m.text||'')+'\\\\n','cmd');",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "workbench.js 의 진자 그림(#dpend, dpB1c 가운데 흰색 원)과 움직임 계산(dpTick)을 webview-kit.js 공용 함수로 옮김. orchestra.js 는 kind 'start' 에서 agB 마지막 줄에 그림을 붙이고 'end' 에서 뗌. 선 굵기 .7, 시작점 원, 가운데 흰색 #f4f6fb 는 VMA, VMU 와 같은 값을 씀",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:35:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:38:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:34:10), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1835"
+    },
+    {
+      "at": "2026-12-12T18:38:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 18:41:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T18:43:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 36개 파일 통과, 시험 35개 통과(11.4초), 문장 규칙 위반 0 · 68.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 18:43:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212184305_SELF"
+    },
+    {
+      "at": "2026-12-12T18:43:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤(2026-12-12 18:38~18:41). node --check orchestra.js: 통과 → 통과(check_ok). t_webview_syntax.js: ALL PASS → ALL PASS. t_webview_kit.js: ALL PASS(진자 시험 0건) → ALL PASS(진자 시험 12건 추가, 'PASS 진자: 600 그림 동안 값 유한, 끝 추 위치 300곳 넘음, 흰 점 = 가운데 관절 자리 589', 'PASS 진자: end = 없어지고 멈춤'). orchestra.js 진자 코드: 0곳 · 변경 15개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orchestra.js.style.csv, Doc/verify/_ENGINE_MASTER.md",
+      "log": ".vibe\\logs\\2026-12-12T18-38-09_20261210001446SELF_claude_orch.log",
+      "sec": 219,
+      "costUsd": 1.5262012,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/verify/facts_popup_accounts.py",
+        "tools/Harness/verify/facts_popup_golden.py",
+        "tools/Harness/verify/facts_popup_meta.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/incident_ctx.py",
+        "tools/Harness/verify/measure_by_site_check.py",
+        "tools/Harness/verify/menu_auth_sync.py",
+        "tools/Harness/verify/meta_live_check.py",
+        "tools/Harness/verify/popup_args_check.py",
+        "tools/Harness/verify/popup_data_check.py",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:46:42+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-12T20:19:30+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "plain": {
+    "what": "응답 대기 이중 진자는 VM 로고 모양(시작점 원, 가운데 흰색)으로 그리고 프롬프트를 받는 모든 입력창에 같게 씀 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R461|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797068131203,
+  "autoFp": "f6c35664a4",
+  "applyStartMs": 1797068288036,
+  "aiEndMs": 1797068507955,
+  "verifyJudge": {
+    "at": "2026-12-12T18:41:53+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 36개 파일 통과, 시험 35개 통과(11.4초), 문장 규칙 위반 0 · 68.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1835",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797068583870,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-12 18:38~18:41). node --check orchestra.js: 통과 → 통과(check_ok). t_webview_syntax.js: ALL PASS → ALL PASS. t_webview_kit.js: ALL PASS(진자 시험 0건) → ALL PASS(진자 시험 12건 추가, 'PASS 진자: 600 그림 동안 값 유한, 끝 추 위치 300곳 넘음, 흰 점 = 가운데 관절 자리 589', 'PASS 진자: end = 없어지고 멈춤'). orchestra.js 진자 코드: 0곳 → 있음. doc_style.py orchestra.js --quiet: 위반 0(반영 전 기준값) → '문장 87 | 위반 0'. targets 시험 파일 35개 개별 실행(반영 뒤만): 'files 35 bad 0'. run_all.js 전체는 지시대로 실행하지 않음(VMO 게이트가 판정)",
+    "verify_items": [],
+    "note": "before_after 의 webview-kit.js 공용 함수 이전은 하지 않음. webview-kit.js, workbench.js 가 targets 에 없어 orchestra.js 안에 같은 식과 같은 값으로 구현함. 그림과 CSS 값이 workbench.js 와 같은지는 t_webview_kit.js 가 대조함. 열린 안 20261205202758_SELF(R425)는 같은 자리의 응답 대기 표시라 반영 전 이번 변경으로 해결됐는지 확인 필요. 실제 VS Code 창 표시는 미확인",
+    "followups": [
+      {
+        "title": "이중 진자 그림과 운동 계산을 webview-kit.js 공용 함수로 옮겨 workbench.js, orchestra.js 복사본 제거",
+        "evidence": "개선안 20261210001446_SELF 의 before_after 에 적혀 있으나 webview-kit.js, workbench.js 가 targets 에 없어 반영하지 않음. 운동식(dpAcc, dpStep, dpKeep, dpDraw)이 workbench.js 3206~3223줄과 orchestra.js agAdd 앞에 1벌씩 있음",
+        "targets": [
+          "tools/VibeManager/webview-kit.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/test/t_webview_kit.js",
+          "tools/VibeManager/test/t_wb_vma_style.js",
+          "tools/VibeManager/test/t_wb_ccview.js"
+        ],
+        "before_after": "변경 전: 파일 2개에 같은 운동식과 그림, CSS. 변경 뒤: webview-kit.js 에 진자 함수와 CSS 1벌을 두고 두 파일이 불러 씀. workbench.js 원문을 찾는 t_wb_vma_style.js ⑪, ⑮, ⑯, ⑰ 과 t_wb_ccview.js 는 새 위치에 맞춤",
+        "verify": "grep -c 'function dpAcc' tools/VibeManager/webview-kit.js tools/VibeManager/workbench.js tools/VibeManager/orchestra.js : 지금 0, 1, 1(소스 읽은 값) → 기대 1, 0, 0. node tools/VibeManager/test/t_webview_kit.js, t_wb_vma_style.js, t_wb_ccview.js, t_webview_syntax.js 통과(t_wb_vma_style.js, t_wb_ccview.js 는 반영 전 미측정)",
+        "rollback": "대상 파일의 .bak_<날짜>_self<시각> 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261210001446_SELF",
+  "earlyClosed": "2026-12-12T18:43:04+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
+}

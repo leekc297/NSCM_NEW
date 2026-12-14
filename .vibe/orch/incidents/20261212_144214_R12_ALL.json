@@ -1,0 +1,160 @@
+{
+  "id": "20261212_144214_R12_ALL",
+  "at": "2026-12-12T14:42:14+09:00",
+  "ms": 1797054134155,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 6건",
+  "screen": "",
+  "sig": "R12|S13|U50|20261210174116_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "24시간 안 · 작업 모드 DB_ONLY · 20261204040426_SELF_2 반려 2026-12-11 17:40 · 처리 가능 대상 tools/Harness/rules/improve_discover_ignore.csv / 20261209021009_SELF 반려 2026-12-12 10:55 · 처리 가능 대상 tools/DbConn/dbconn.json, .env.asis, <프로젝트>/vibe/gen/db/compile_env.json 외 1개 / 20261205124736_SELF 반려 2026-12-12 13:20 · 처리 가능 대상 tools/packs/selftest_all.js, tools/packs/contract_v1.json / 20261210203209_INC 반려 2026-12-12 13:48 · 처리 가능 대상 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_apply_stale_code.js 외 77개 / 20261210173950_INC 반려 2026-12-12 13:53 · 처",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U50|20261210174116_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T14:45:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T14:47:11+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 감지기 오판. tools/VibeManager/orch-usercheck.js:1562 아래 humanWaitOverReject 가 VMO 반려를 대상 경로와 before_after 유무로만 세고 반려 진단(p.repair.decision, cause)을 읽지 않음. 이번 6건은 repair.decision 이 reject 이고 cause 가 있는 안으로, 선행 안이 이미 해결했거나 대상이 없어 할 일이 없음. 대기 안 20261210122129_INC 와 원인, 대상이 같음 · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfcheck_stale.js · 개선안 등록 20261212144709_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T14-45-35_inc20261212144214R12ALL_claude_orch.log",
+      "sec": 87,
+      "turns": 17,
+      "costUsd": 0.9293503999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T21:29:18+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212144709_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:08+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 162분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:05+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:35+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:50:36+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:06+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 151분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T06:02:10+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T06:04:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 감지기 오판. tools/VibeManager/orch-usercheck.js:1587 humanWaitOverReject 가 VMO 반려를 대상 경로와 before_after 유무로만 세고 p.repair.decision, cause 를 읽지 않음. 다시 넘어온 원인은 사건 handler 가 20261213000637_SELF(selfdiag)로 바뀌어 orch-worklist.js:99 의 '개선안 진행' 대기 조건에서 빠진 것이며 대기 안 20261213004643_INC 가 다룸 · 같은 개선안이 이미 있음 20261210122129_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T06-02-19_claude_orch.log",
+      "sec": 105,
+      "turns": 12,
+      "costUsd": 0.8951027999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T08:03:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "감지기 오판. tools/VibeManager/orch-usercheck.js:1587 humanWaitOverReject 가 VMO 반려를 대상 경로와 before_after 유무로만 세고 p.repair.decision, cause 를 읽지 않음. 다시 넘어온 원인은 사건 handler 가 20261213000637_SELF(selfdiag)로 바뀌어 orch-worklist.js:99 의 '개선안 진행' 대기 조건에서 빠진 것이며 대기 안 20261213004643_INC 가 다룸",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "최근 24시간 VMO 반려 7건에 대기 안 20261210122129_INC 의 제외 조건(decision reject 이고 cause 있음) 적용",
+        "result": "남는 건수 0"
+      },
+      {
+        "grade": "A",
+        "what": "05:55 자가진단 결과에서 U50 조회",
+        "result": "key S13|U50|20261211184853_SELF 로 6건이 걸려 있음. 이 사건 key 만 사라졌고 결함은 남음"
+      },
+      {
+        "grade": "A",
+        "what": "열린 일 장부가 다시 넘긴 원인 확인",
+        "result": "대기 안 20261213004643_INC 와 같은 원인. 새 안 올리지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "기다림 사유 확인",
+        "result": "20261210122129_INC 반영 대기(안의 waitNote: 다른 세션이 tools/VibeManager/orch-usercheck.js 를 고치는 중). 20261212144709_INC 는 같은 안"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-13 06:03 node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager = ALL PASS(수정 전 코드 기준). node 읽기 스크립트로 반려 7건에 제외 조건을 적용해 남는 건수 0. 감지기 수정은 미실행(개선안 반영 때 실행)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261210122129_INC",
+      "title": "U50 감지기가 할 일 없어 반려한 안(진단 decision reject)을 처리 가능한 안으로 세지 않게 함",
+      "evidence": "사건 20261212_144214_R12_ALL · 2026-12-13 06:02 기준 24시간 VMO 반려 7건(20261202163134_SELF, 20261205124736_SELF, 20261209021009_SELF, 20261210173950_INC, 20261210174116_INC, 20261210203209_INC, 20261211184853_SELF)의 repair.decision 이 reject 이고 cause 있음 · tools/VibeManager/orch-usercheck.js:1587 humanWaitOverReject 에 p.repair 읽기 없음 · 12-10 부터 U50 사건 6건 · 20261212144709_INC 도 같은 안",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: humanWaitOverReject 가 VMO 반려를 대상 경로와 before_after 유무로만 셈. 후: 반려 안의 p.repair 를 읽어(문자열이면 JSON.parse) decision 이 reject 이고 cause 가 있으면 셈에서 뺌. 진단 결과 없이 포기로 끝난 반려는 계속 셈",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 지금 ALL PASS(2026-12-13 06:03). 반영 뒤 기존 시험과 새 표본(진단 reject 이고 cause 있음 = 0건, 진단 결과 없는 반려 = 실패 1건) 통과. 지금 자가진단 U50 1건(반려 6건), 제외 조건 적용 뒤 0건 기대",
+      "rollback": "VMO 반영 전 백업으로 두 파일 복원",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 규칙(U50) 오판 사건 6건으로 '같은 규칙의 오판 2건 이상' 조건에 해당. 수정안이 아직 반영되지 않아 수정 뒤 재발은 아님",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U50"
+        ],
+        "funcs": [
+          "orch-usercheck.js:humanWaitOverReject"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261210122129_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210122129_INC",
+    "at": "2026-12-13T06:04:12+09:00"
+  },
+  "progressAt": "2026-12-13T06:04:12+09:00",
+  "gone": true
+}

@@ -41,6 +41,20 @@ const screenItem = items.find(x => x.needsId);
     const line = ext.split(/\n/).find(l => l.includes("registerCommand('vibeManager.runQuick'")) || '';
     const a = line.indexOf('quickCommon('), b = line.indexOf("executeCommand('vibeManager.openWorkbench')");
     chk('runQuick: quickCommon 이 openWorkbench 보다 먼저', a > 0 && b > a, `quickCommon@${a} openWorkbench@${b}`);
+    // 4) 개선안 20261209030411_SELF: 항목 kinds = 그 프로젝트 종류에서만 메뉴에 보임
+    const src = [{ title: 'A', items: [{ label: '공통' }, { label: '전환', kinds: ['conversion'] }] }, { title: 'B', items: [{ label: '신규', kinds: ['greenfield'] }] }, { title: 'C', items: [] }];
+    const names = k => wbm.quickByKind(src, k).map(g => g.title + ':' + g.items.map(x => x.label).join('+')).join('|');
+    chk('kinds: conversion', names('conversion') === 'A:공통+전환|C:', names('conversion'));
+    chk('kinds: greenfield', names('greenfield') === 'A:공통|B:신규|C:', names('greenfield'));
+    chk('kinds: 종류 값 없음 = conversion, 원본 그대로', names('') === names('conversion') && src[0].items.length === 2 && src[1].items.length === 1);
+    const cnt = gs => gs.reduce((s, g) => s + (g.items || []).length, 0); const all = promptPanel.loadQuick(dir, root).groups;
+    const hidden = all.flatMap(g => g.items || []).filter(x => x.kinds && !x.kinds.includes('conversion')).length;
+    chk('quick.json conversion 항목 수 = 전체 - 다른 종류 전용', cnt(wbm.quickByKind(all, 'conversion')) === cnt(all) - hidden, cnt(all) + '/' + hidden);
+    chk('project.json 없음 = conversion', wbm.projectKind(root) === 'conversion', wbm.projectKind(root));
+    fs.mkdirSync(path.join(root, 'vibe'), { recursive: true }); fs.writeFileSync(path.join(root, 'vibe', 'project.json'), JSON.stringify({ id: 'T', name: 'T', kind: 'greenfield' }));
+    chk('project.json kind 읽음', wbm.projectKind(root) === 'greenfield', wbm.projectKind(root));
+    const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    chk('메뉴를 그리는 3곳(사이드바, 설정 파일, VMO 공통)이 거르기를 부름', ext.split('workbench.quickByKind(promptPanel.loadQuick(').length === 3 && wsrc.includes('= quickByKind(promptPanel.loadQuick('));
   } catch (e) { chk('예외 없음', false, e && e.stack); }
   finally { try { fs.rmSync(root, { recursive: true, force: true }); } catch { } }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

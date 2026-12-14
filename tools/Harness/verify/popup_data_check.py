@@ -325,5 +325,27 @@ def main():
     return 0
 
 
+def selftest():
+    """DB 없이 도는 원문 해석 함수 시험"""
+    src = "const SH = 'Main';\nconst M = { a: 'S1', b: 'S2' };\napi.post(`/admin/menu/${ID}/measure`, { sheetNm: M[k], divisionId: div });\napi.post(`/admin/menu/${ID}/column`, body);\n"
+    calls = tobe_meta_calls({'p.tsx': src}, lambda f: f)
+    cases = [('문자열 상수', const_values({'p.tsx': src}, 'SH'), ['Main']), ('레코드 상수', const_values({'p.tsx': src}, 'M'), ['S1', 'S2']), ('없는 상수', const_values({'p.tsx': src}, 'X'), []),
+             ('메타 조회 호출', [(c['kind'], c['line'], c['sheets'], c['div'], bool(c['error'])) for c in calls], [('measure', 3, ['S1', 'S2'], 'div', False), ('column', 4, [], '', True)])]
+    bad = 0
+    for nm, got, want in cases:
+        bad += 0 if got == want else 1
+        print(f"{'OK ' if got == want else 'NG '} {nm} → {got}(기대 {want})")
+    print(f'{len(cases) - bad}/{len(cases)}')
+    return 1 if bad else 0
+
+
 if __name__ == '__main__':
+    a = sys.argv[1:]
+    # 2026-12-12 VMO 20261212102805_SELF: 모르는 옵션, 화면 ID 없음, --asis 값 없음이면 사용법만 찍고 끝냄. 종전엔 '--help' 가 화면 ID 로 들어가 Doc/verify/--HELP 를 만듦
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--asis')]
+    no_val = '--asis' in a and (a.count('--asis') > 1 or a[-1] == '--asis' or a[a.index('--asis') + 1].startswith('-'))
+    if bad or no_val or not a or a[0] == '--asis':
+        print(__doc__); sys.exit(0 if bad and set(bad) <= {'-h', '--help'} else 2)
+    if '--selftest' in a:
+        sys.exit(selftest())
     sys.exit(main())

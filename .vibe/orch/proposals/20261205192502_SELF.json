@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:25:02+09:00",
   "ms": 1796466302030,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py backlog_types.py run_docs_batch.py 가 traceback 으로 멈춤",
   "title": "신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py, backlog_types.py, run_docs_batch.py 가 Traceback 으로 멈춤",
   "evidence": "na_tools.json 8, 15, 36번: FileNotFoundError Doc/verify/defects_classified.csv(doc_proof.py:127), _proof_backlog_detail.csv(backlog_types.py:86-87), _doc_proof_rows.csv(run_docs_batch.py:31). doc_proof.py 는 ASIS_NA 낱말이 36줄 주석에만 있고 127줄 읽기 앞에 판정 없음",
@@ -20,12 +20,185 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T01:13:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T01:13:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8292, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 23:48:12), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0113"
+    },
+    {
+      "at": "2026-12-13T01:13:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T01:16:14+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 6개(tools/Harness/verify/doc_proof.py, tools/Harness/verify/backlog_types.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T01:24:53+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 26.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T01:24:53+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T01:24:53+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213012204_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 3개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T01-13-40_20261205192502SELF_claude_orch.log",
+      "sec": 144,
+      "costUsd": 1.193295,
+      "files": [
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/doc_proof.py",
+        "tools/Harness/verify/run_docs_batch.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T10:23:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T10:26:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8359, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 10:03:01), 정의 정합 통과, 문장 규칙 위반 1, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1023"
+    },
+    {
+      "at": "2026-12-13T10:27:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T10:27:05+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-12T16:24:53.700Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-13T10:27:17+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 6개(tools/Harness/verify/doc_proof.py, tools/Harness/verify/backlog_types.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T10:37:57+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 29.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T10:37:57+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T10:37:57+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213103500_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 3개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T01-13-40_20261205192502SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/doc_proof.py",
+        "tools/Harness/verify/run_docs_batch.py"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:32:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T15:34:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8994, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 15:32:19), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1532"
+    },
+    {
+      "at": "2026-12-14T15:34:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T15:34:14+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-13T01:37:57.573Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-14T15:37:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8994, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14T15:37:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 01:14~01:15. na_tools.py --only 8,15,36: 오류 종료 3 → 0(대상 아님 0 → 3). NSCM doc_proof.py 결과 줄 수 92/750/5 → 92/750/5. 반영 뒤 추가 확인: doc_proof.py --selftest 'ALL PASS PASS 16 FAIL 0', backlog_types.py --selftest 'selftest 12/12', 빈 임시 폴더 표본(전환 rc 2, 신규 rc 0) 6건 PASS, run_docs_batch.py --only ZZZ0 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-13T01-13-40_20261205192502SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/doc_proof.py",
+        "tools/Harness/verify/run_docs_batch.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161957_SELF_2",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797229960429,
+  "autoFp": "595be2c656",
+  "applyStartMs": 1797230054369,
+  "aiEndMs": 1797230054484,
+  "verifyJudge": {
+    "at": "2026-12-14T15:34:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8994, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261214_self1532",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797230265801,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/na_tools.py --only 8,15,36: 반영 전 '오류 종료 3(known 0, unknown 3) · 대상 아님 0' → 반영 뒤 '오류 종료 0 · 대상 아님 3 · NSCM 쓰기 0'. NSCM python tools/Harness/verify/doc_proof.py 결과 파일 줄 수(머리글 포함): 반영 전 _doc_proof.csv 92, _doc_proof_rows.csv 750, _doc_proof_c.csv 5 → 반영 뒤 92, 750, 5. 콘솔 집계도 같음(입증 561, 반쪽 169, 미입증 11, 기계검출불가 8)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/doc_proof.py",
+      "tools/Harness/verify/backlog_types.py",
+      "tools/Harness/verify/run_docs_batch.py"
+    ],
+    "verify_result": "2026-12-13 01:14~01:15. na_tools.py --only 8,15,36: 오류 종료 3 → 0(대상 아님 0 → 3). NSCM doc_proof.py 결과 줄 수 92/750/5 → 92/750/5. 반영 뒤 추가 확인: doc_proof.py --selftest 'ALL PASS PASS 16 FAIL 0', backlog_types.py --selftest 'selftest 12/12', 빈 임시 폴더 표본(전환 rc 2, 신규 rc 0) 6건 PASS, run_docs_batch.py --only ZZZ0000 '대상 0메뉴, BATCH_DONE', py_compile 3개 파일 오류 없음",
+    "note": "앞선 반영 20261209233051_SELF 는 doc_proof.py 에 --selftest 만 추가해 이 안의 변경은 들어 있지 않았음. run_docs_batch.py 는 전환 프로젝트에서 map_screen.csv 가 없을 때도 [ERROR] 와 종료 코드 2 를 냄. engine_selfcheck.py 전체와 run_all.js 는 지시대로 미실행(VMO 게이트 몫). 검증 때 NSCM 의 Doc/verify/_doc_proof.csv, _doc_proof_rows.csv, _doc_proof_c.csv 가 다시 쓰임. 표본 시험 파일은 %TEMP%/vmo_self_192502/t_missing_src.py 에 남음",
+    "followups": []
+  },
+  "snap": "prop_20261205192502_SELF"
 }

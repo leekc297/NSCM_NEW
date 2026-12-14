@@ -8,16 +8,22 @@ function lastOf(p, byId, keepLast) {
   return q;
 }
 const msOf = t => { const v = Date.parse(String(t || '').replace(' ', 'T')); return Number.isFinite(v) ? v : 0; };
-/** 마지막 반영 실패 시각('반영 실패 진단' 줄은 재진단 기록이라 뺌). 병렬 묶음 실패 줄('병렬 반영에서 합격하지 못함', 개선안 20261201180703_SELF)도 셈. 기록이 없으면 등록 시각 */
-function lastFailMs(p) { const f = ((p && p.history) || []).filter(h => /^(반영 실패(?!\s*진단)|병렬 반영에서 합격하지 못함)/.test(String(h.what || '').trim())); return f.length ? msOf(f[f.length - 1].at) : Number(p && p.ms) || 0; }
+/** history 글이 반영 실패 기록인가(개선안 20261205142214_INC). 재진단 줄 '반영 실패 진단'과 안내 글 '반영 실패한 <id> 의 추가 항목'은 아님.
+ *  '반영 실패(준비 확인)'은 실패로 봄: BATCH JOB 재시도(orch-batch retryCause '대상 파일 없음')와 실패 뒤 재진단 판정이 이 줄을 씀. U21 은 orch-usercheck applyFailKind 가 준비 확인 줄을 따로 뺌 */
+const isFailLine = w => /^반영 실패(?!한|\s*진단)/.test(String(w || '').trim());
+/** 마지막 반영 실패 시각(isFailLine). 병렬 묶음 실패 줄('병렬 반영에서 합격하지 못함', 개선안 20261201180703_SELF)도 셈. 기록이 없으면 등록 시각 */
+function lastFailMs(p) { const f = ((p && p.history) || []).filter(h => isFailLine(h.what) || /^병렬 반영에서 합격하지 못함/.test(String(h.what || '').trim())); return f.length ? msOf(f[f.length - 1].at) : Number(p && p.ms) || 0; }
 /** 마지막 반영 실패 뒤 재진단 시각. 없으면 0 */
 function repairAfterFail(p) { const ra = p && p.repair && p.repair.at ? msOf(p.repair.at) : 0; return ra && ra >= lastFailMs(p) ? ra : 0; }
-/** done = 반영 완료(대체 안을 따라간 마지막 안 포함) · hold = 사람 판단 대기(userHold, 또는 마지막 실패 뒤 재진단 stop) · open = 그 밖 */
+/** 보류(park)한 대기 안인가(개선안 20261209073902_INC). 사람 판단 대기와 같이 있어도 true. 반영 줄(orch-selfcheck applyQueue)과 U3 대기 수가 같이 씀 */
+const isParked = p => !!(p && p.park && p.status === 'pending');
+/** done = 반영 완료(대체 안을 따라간 마지막 안 포함) · hold = 사람 판단 대기(userHold, 또는 마지막 실패 뒤 재진단 stop) · park = 보류한 대기 안(hold 가 먼저) · open = 그 밖 */
 function stateOf(p, byId) {
   if (!p) return 'open'; if (p.status === 'applied') return 'done';
   if (p.status === 'superseded') { const q = lastOf(p, byId); if (q && q !== p && q.status === 'applied') return 'done'; }
   if (p.userHold) return 'hold';
   if (p.repair && p.repair.decision === 'stop' && repairAfterFail(p)) return 'hold';
+  if (isParked(p)) return 'park';
   return 'open';
 }
-module.exports = { lastOf, stateOf, lastFailMs, repairAfterFail };
+module.exports = { lastOf, stateOf, isParked, isFailLine, lastFailMs, repairAfterFail };

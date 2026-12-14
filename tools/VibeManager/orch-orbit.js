@@ -217,6 +217,14 @@ body.jv #jvBand.jvl:hover .jvb{opacity:.85}
 body.jv #jvBand.jvl .jvb s{font-size:8.25px;min-width:45px}
 body.jv #jvBand.jvl .jvb b{font-size:9px;font-weight:500;min-width:45px;text-align:right}
 body.jv #jvBand.jvl .jvb i{width:27px;height:2.5px}
+/* 2026-12-10 사용자 지시 'PULSE 모드에서 부하 내역을 좌측 가운데에서 예전과 같이 상단 바로 올려서, 전체를 펼쳐서 한꺼번에, FONT 와 선을 투명하게 해서 은은하게':
+   상단 바(VMO 제목, 음성 단추 뒤)에 가로로 항목 5개를 다 펼침(위로 흐르는 넘김 없음). 테두리, 배경 없음. 글자 불투명도 .45(마우스를 올리면 .8), 막대 = 옅은 선(바탕 .08, 값 .5) */
+body.jv .top #jvBand.jvt{position:static;flex:1 1 auto;min-width:0;height:24px;padding:0 6px;gap:14px;border:none;background:transparent;box-shadow:none;z-index:auto;overflow:hidden;flex-direction:row;align-items:center}
+body.jv .top #jvBand.jvt .sp{flex:0 0 4px}body.jv .top>#jvBand.jvt~.sp{flex:0 0 4px}
+body.jv .top #jvBand.jvt>.jvb:first-child{margin-left:auto}
+body.jv .top #jvBand.jvt .jvb{opacity:.45;transition:opacity .2s}body.jv .top #jvBand.jvt:hover .jvb{opacity:.8}
+body.jv .top #jvBand.jvt .jvb s{font-size:10px}body.jv .top #jvBand.jvt .jvb b{font-size:11px;font-weight:500}
+body.jv .top #jvBand.jvt .jvb i{width:36px;height:2px;background:rgba(128,128,128,.08)}body.jv .top #jvBand.jvt .jvb i u{opacity:.5}
 #jvBand .jvdup{display:none!important}body.jv #jvBand.jvl .jvdup{display:flex!important}body.jv #jvBand.jvl.jvanim{scroll-snap-type:none}
 /* 2026-12-03 사용자 지시: 상세 보기 방식 라디오(오른쪽 칸 / ZOOM). ZOOM = 고른 객체 안으로 확대해 들어가고, 안의 영역을 누르면 한 단계 더 확대, ZOOM OUT 으로 한 단계씩 나옴 */
 #jvView{display:none}
@@ -600,14 +608,14 @@ function client() {
     if (!o.cnt) return { t: '', l: '' };
     const e = [].concat(o.cnt).map(function (id) { return $(id); }).find(function (x) { return x && x.style.display !== 'none' && !(x.closest('[hidden]')) && String(x.textContent || '').trim(); }); if (!e) return { t: '', l: '' }; // 건수 칸 여러 개 = 앞에서부터 보이는 칸
     const tx = String(e.textContent || '').trim(); if (!tx) return { t: '', l: '' };
-    if (o.raw) return { t: tx.length > 18 ? tx.slice(0, 17) + '…' : tx, l: num(tx) ? o.lvl : '' };
+    if (o.raw) return { t: tx.length > 18 ? tx.slice(0, 17) + '…' : tx, l: num(tx) ? o.lvl : '', tip: String(e.title || '') }; // 사용자 지시 R542: 숫자 묶음(0/0/0)의 항목 이름은 원본 칸 title 에 있음
     const n = num(tx); return { t: n ? String(n) : '', l: n ? o.lvl : '' };
   }
   function refresh(force) {
     if (!on) return; const t = Date.now(); if (!force && t - refT < 1200) return; refT = t; if (zI >= 0 && !force) zHeal();
     O.forEach(function (o, i) { const s = stat(o); const n = nodes[i]; const c = n.querySelector('.jv-c'); if (c.textContent !== s.t) c.textContent = s.t; if (n.dataset.l !== s.l) n.dataset.l = s.l;
-      n.title = (KO ? o.ko : o.en) + (s.t ? ' · ' + s.t : '');
-      const sl = slots[i]; if (sl) { const sc = sl.hd.querySelector('.jv-c'); if (sc.textContent !== s.t) sc.textContent = s.t; sl.hd.dataset.l = s.l; } });
+      const tt = s.tip || s.t; n.title = (KO ? o.ko : o.en) + (tt ? ' · ' + tt : '');
+      const sl = slots[i]; if (sl) { const sc = sl.hd.querySelector('.jv-c'); if (sc.textContent !== s.t) sc.textContent = s.t; sl.hd.dataset.l = s.l; const ht = s.tip ? n.title : ''; if (sl.hd.title !== ht) sl.hd.title = ht; } });
     const rb = band.querySelector('.jvb[data-k=run]'); if (rb) { const r = num(($('bRunN') || {}).textContent); rb.querySelector('b').textContent = String(r) + (KO ? '건' : ''); rb.dataset.c = r ? '' : 'na'; }
   }
   setInterval(function () { if (on && document.visibilityState !== 'hidden') refresh(false); }, 1500);
@@ -634,11 +642,16 @@ function client() {
   setInterval(bandStep, 3000);
   window.jvLoad = function (L) {
     L = L || {}; const na = KO ? '미측정' : 'n/a';
-    const cpuC = L.cpu == null ? 'na' : L.cpu >= 80 ? 'bad' : L.cpu >= 65 ? 'warn' : '';
+    // 2026-12-10 개선안 20261210012218_SELF 단계 2: load.cpuShow 있으면 큰 값 = 카운터 지금(1초), 작은 글 = 30초 평균, 측정 시각, 입장 판단 값. 없으면 종전 표시
+    const cs = L.cpuShow; const cv = cs ? cs.pct : L.cpu;
+    const cpuC = cv == null ? 'na' : cv >= 80 ? 'bad' : cv >= 65 ? 'warn' : '';
     const memC = L.memFreeMB == null ? 'na' : L.memFreeMB < 3072 ? 'bad' : L.memFreeMB < 4608 ? 'warn' : '';
     const tcpC = L.tcp == null ? 'na' : L.tcp >= 14000 ? 'bad' : L.tcp >= 12000 ? 'warn' : '';
     const w = typeof aiWk === 'function' ? aiWk(L) : null; const r = num(($('bRunN') || {}).textContent);
-    band.innerHTML = bar('CPU', L.cpu == null ? na : L.cpu + '%', L.cpu, cpuC, KO ? '입장 기준 < 80%' : 'admit < 80%')
+    const ct = L.ctr; const ctrTxt = !ct ? '' : (ct.now == null || ct.stale) ? (KO ? ' · 카운터 미측정' : ' · counter n/a') : (KO ? ' · 카운터 1초 ' + Math.round(ct.now) + '% · 30초 평균 ' + Math.round(ct.avg) + '%' : ' · counter 1s ' + Math.round(ct.now) + '% · 30s avg ' + Math.round(ct.avg) + '%'); // 2026-12-10 개선안 20261209221206_SELF 단계 1
+    const adm = cs ? (KO ? ' · 입장 판단 값 ' + (cs.admit == null ? na : cs.admit + '%') : ' · admit value ' + (cs.admit == null ? na : cs.admit + '%')) : '';
+    const csTxt = !cs ? ctrTxt : cs.stale ? (KO ? ' · 카운터 미측정' + (cs.hms ? ' · 마지막 측정 ' + cs.hms : '') : ' · counter n/a' + (cs.hms ? ' · last ' + cs.hms : '')) + adm : (KO ? ' · 지금(1초) · ' + cs.avgSec + '초 평균 ' + cs.avg + '% · 측정 ' + cs.hms : ' · now (1s) · ' + cs.avgSec + 's avg ' + cs.avg + '% · at ' + cs.hms) + adm;
+    band.innerHTML = bar('CPU', cv == null ? na : cv + '%', cv, cpuC, (KO ? '입장 기준 < 80%' : 'admit < 80%') + csTxt)
       + bar(KO ? '여유 메모리' : 'Free mem', L.memFreeMB == null ? na : L.memFreeMB.toLocaleString() + 'MB', L.memTotalMB ? 100 * L.memFreeMB / L.memTotalMB : null, memC, (KO ? '기준 ≥ 3,072MB · 전체 ' : 'min 3,072MB · total ') + (L.memTotalMB || 0).toLocaleString() + 'MB')
       + bar('TCP', L.tcp == null ? na : L.tcp.toLocaleString(), L.tcp == null ? null : 100 * L.tcp / 16000, tcpC, KO ? '경고 12,000 · 중단 14,000' : 'warn 12,000 · stop 14,000')
       + bar(KO ? 'AI 주간' : 'AI weekly', w ? w.pct + '%' : na, w ? w.pct : null, w ? w.cls : 'na', w ? w.title : '')
@@ -786,7 +799,7 @@ function client() {
     // 2026-12-02 사용자 지시: 멈춘 뒤 포커스가 벗어나면 다시 흐름. 들어올 때 세운 표시만 보면 나가는 신호(pointerleave)를 놓쳤을 때 계속 멈춰 있음 → 매 프레임 실제 :hover 로 판단
     const hv = bj.matches(':hover') && document.hasFocus(); if (bjHover && !hv) bjPos = bj.scrollTop; bjHover = hv;
     if (max <= 1) { bjPos = 0; if (bj.scrollTop) bj.scrollTop = 0; }
-    else if (!bjHover && t >= bjWait) {
+    else if (!bjHover && !window.jvHold && t >= bjWait) { // R488 은하 회전이 멈추면 자동 스크롤도 멈춤
       if (bjPos >= max - 0.5) { if (!bj.dataset.end) { bj.dataset.end = '1'; bjWait = t + BJ_HOLD; } else { delete bj.dataset.end; bjPos = 0; bj.scrollTop = 0; } }
       else { bjPos = Math.min(max, bjPos + BJ_SPEED * dt / 1000); bj.scrollTop = bjPos; }
     }
@@ -830,7 +843,7 @@ function client() {
 
   const bandMark = document.createComment('jv:band'); band.parentNode.insertBefore(bandMark, band);
   // 2026-12-08 사용자 지시: PULSE 모드 부하 띠 = 원래 자리에 두고 왼쪽 가운데 세로 고정(class jvl). 보기 방식 라디오(jvView) = 상단 오른쪽(Normal 단추 왼쪽, 빈칸 .sp 뒤). 일반 모드 = 둘 다 원래 자리
-  function bandTop(v) { if (bandMark.parentNode && band.previousSibling !== bandMark) bandMark.parentNode.insertBefore(band, bandMark.nextSibling); band.classList.toggle('jvl', !!v); const vw = $('jvView'); const sp = document.querySelector('.top>.sp'); if (!vw) return; if (v && sp) sp.parentNode.insertBefore(vw, sp.nextSibling); else if (band.parentNode) band.parentNode.insertBefore(vw, band.nextSibling); }
+  function bandTop(v) { /* 2026-12-10 사용자 지시: PULSE = 상단 바 제목 뒤 가로 펼침(class jvt, 12-07 방식), 왼쪽 가운데 보드(jvl) 쓰지 않음 */ const h1 = document.querySelector('.top h1'); if (v && h1) h1.parentNode.insertBefore(band, h1.nextSibling); else if (bandMark.parentNode && band.previousSibling !== bandMark) bandMark.parentNode.insertBefore(band, bandMark.nextSibling); band.classList.remove('jvl'); band.classList.toggle('jvt', !!(v && h1)); band.scrollTop = 0; const vw = $('jvView'); const sp = document.querySelector('.top>.sp'); if (!vw) return; if (v && sp) sp.parentNode.insertBefore(vw, sp.nextSibling); else if (band.parentNode) band.parentNode.insertBefore(vw, band.nextSibling); }
   // 2026-12-08 사용자 'pulse 모드에서 음성인식 아이콘을 왼쪽 VMO 오른쪽으로': PULSE 모드 = 음성 단추를 제목(VMO) 바로 뒤, 부하 띠 앞에 둠. 일반 모드 = 원래 자리(Pulse 단추 옆, 숨김)
   const micEl = $('jvMic'), micMark = document.createComment('jv:mic'); if (micEl && micEl.parentNode) micEl.parentNode.insertBefore(micMark, micEl);
   function micTop(v) { const h1 = document.querySelector('.top h1'); if (!micEl) return; if (v && h1) h1.parentNode.insertBefore(micEl, h1.nextSibling); else if (!v && micMark.parentNode) micMark.parentNode.insertBefore(micEl, micMark.nextSibling); }
@@ -873,7 +886,7 @@ function bhClient() {
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const bx = bh.getContext('2d'), mx = mc.getContext('2d'); const TAU = Math.PI * 2;
   const R = 24, TILT = 0.28, W = 300, H = 300; // 사건의 지평선 반지름, 원반 눈높이(세로 압축), 그림 크기(CSS px)
-  let light = false, raf = 0, run = false, last = 0, flare = 0, dpr = 0, MW = 0, MH = 0, snapAt = 0, absorbed = 0, prev = new Map();
+  let light = false, raf = 0, run = false, last = 0, ht = 0, flare = 0, dpr = 0, MW = 0, MH = 0, snapAt = 0, absorbed = 0, prev = new Map();
   // 2026-12-04 08:2x 사용자 지시 '블랙홀 느낌 = 가운데 V 핵 정도, 검은 계열. 지금은 너무 화려함': 핵(.jv-core)과 같은 틀(원 + 테 + 고리)을 검은 색으로.
   //   원반, 별, 우주 배경은 뺌. 회전 = 테 위 옅은 호 2개가 천천히 돎. 흡수 = 고리가 바깥에서 안으로 줄며 사라짐(핵의 퍼지는 고리와 반대), 회색 먼지가 나선으로 빨려 듦
   // 2026-12-04 사용자 지시 '오른쪽 위에 바짝, 조금 더 작게, 그냥 보면 거의 안 보이고 자세히 보면 보이는 정도': 0.75 배(반지름 15 → 10.7px), 위치 = 무대 모서리에서 46px, 투명도 0.34
@@ -966,6 +979,7 @@ function bhClient() {
   //   출렁임은 sin²(πu) 를 곱해 출발과 흡수 직전에는 0 이라 시작 이음, 흡수 나선과 이어짐이 그대로(꺾임 없음)
   function wild() { const r = Math.random; return { bg: 0.15 + r() * 0.3, ae: Math.PI * (0.5 + r() * 0.18), pw: 1.1 + r() * 0.7, sq: 0.6 + r() * 0.25, wa: 0.03 + r() * 0.04, wf: 1 + r() * 1.5, wp: r() * TAU, ta: 0.03 + r() * 0.05, tf: 1 + r() * 1.2, tp: r() * TAU }; }
   function stepMet(m, dt, T) {
+    if (!dt) return; // R488 멈춤: 같은 자리 점이 쌓여 꼬리가 사라지는 것을 막음
     m.t += dt;
     if (m.ph === 0) { if (m.t >= 1400) { m.ph = 1; m.t = 0; m.sx = m.x; m.sy = m.y; m.r0 = Math.max(R * 4, Math.hypot(m.y - T.y, m.x - T.x)); m.a0 = Math.atan2(m.y - T.y, m.x - T.x); if (m.a0 < 0) m.a0 += TAU; m.sw = Math.max(Math.PI * 0.3, m.a0 - (m.rnd ? m.rnd.ae : Math.PI * 0.58)); } return; } // 카드 윤곽이 줄며 운석이 됨
     if (m.ph === 1) {
@@ -980,10 +994,12 @@ function bhClient() {
       // 2026-12-04 사용자 지시 '블랙홀은 3D 로 저 뒤쪽, 운석이 오른쪽에 어느 정도 오면 계속 가면서 뒤로 가며 작아지는 느낌': 깊이 크기 m.k.
       //   흐름의 45% 까지는 앞(1), 그 뒤 블랙홀로 갈수록 뒤로 멀어져 0.22 까지 작아짐
       const dz = Math.max(0, Math.min(1, (u - 0.45) / 0.55)); m.k = 1 - 0.78 * dz * dz * (3 - 2 * dz);
-      if ((u > 0.6 && Math.hypot(T.x - m.x, T.y - m.y) < CR * 3.4) || u >= 1) { m.ph = 2; m.t = 0; m.ang = Math.atan2(m.y - T.y, m.x - T.x); m.rad = Math.max(CR * 1.2, Math.hypot(m.y - T.y, m.x - T.x)); m.k0 = m.k; }
+      if ((u > 0.6 && Math.hypot(T.x - m.x, T.y - m.y) < CR * 3.4) || u >= 1) { m.ph = 2; m.t = 0; m.ang = Math.atan2(m.y - T.y, m.x - T.x); m.rad = Math.max(CR * 1.2, Math.hypot(m.y - T.y, m.x - T.x)); m.k0 = m.k; m.sq0 = 1; }
     } else {
+      // 2026-12-10 R446: ph 1 끝 위치는 눌림 없이 잰 rad, ang 이라 세로 눌림을 1 → 0.5 로 부드럽게 바꿔 전환 첫 그림이 튀지 않음
       const u = Math.min(1, m.t / 3000); m.ang -= dt * (0.0015 + u * 0.0045); const rr = m.rad * (1 - u) + CR * 0.2 * u;
-      m.x = T.x + Math.cos(m.ang) * rr; m.y = T.y + Math.sin(m.ang) * rr * 0.5; m.k = m.k0 * (1 - u) + 0.04 * u; // 뒤쪽 기울어진 면에서 돌며 더 작아져 사라짐
+      const sqs = u * u * (3 - 2 * u), sq0 = m.sq0 === undefined ? 0.5 : m.sq0, sq = sq0 * (1 - sqs) + 0.5 * sqs;
+      m.x = T.x + Math.cos(m.ang) * rr; m.y = T.y + Math.sin(m.ang) * rr * sq; m.k = m.k0 * (1 - u) + 0.04 * u; // 뒤쪽 기울어진 면에서 돌며 더 작아져 사라짐
       if (u >= 1) { m.done = true; absorbed++; flare = 1; rings.push({ r: CR, al: 1 }); }
     }
     m.tr.push({ x: m.x, y: m.y, k: m.k === undefined ? 1 : m.k }); if (m.tr.length > 110) m.tr.shift();
@@ -1018,9 +1034,10 @@ function bhClient() {
   }
   function bhTick(t) {
     raf = 0; if (!run) return;
-    const dt = last ? Math.min(50, t - last) : 16; last = t; fit();
+    // 2026-12-12 R488: 은하 회전이 멈추면(window.jvHold) dt 0 으로 블랙홀, 유성도 멈추고 그리기만 함. 고리 시각 ht 도 dt 만큼만 감
+    const hold = !!window.jvHold, dt = hold ? 0 : last ? Math.min(50, t - last) : 16; last = t; ht += dt; fit();
     if (t - snapAt > 300) { prev = cards(); snapAt = t; } // 카드 위치는 스크롤, 배율로 바뀜
-    step(dt); drawHole(t);
+    step(dt); drawHole(ht);
     const T = hole();
     for (const m of mets) { stepMet(m, dt, T); for (let i = m.sp.length - 1; i >= 0; i--) { const s = m.sp[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.al -= dt * 0.002; if (s.al <= 0) m.sp.splice(i, 1); } }
     for (let i = mets.length - 1; i >= 0; i--) if (mets[i].done) mets.splice(i, 1);
@@ -1067,7 +1084,9 @@ function hopClient() {
     if (!b.contains('jvgm-obj')) out.push.apply(out, stage.querySelectorAll('#jvRing .jv-m'));
     return out.filter(function (n) { return n.offsetParent !== null; });
   }
-  function spot(n) { const r = n.getBoundingClientRect(); return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + 2 }; }
+  // 2026-12-11 R445 '멀어질수록 작고 흐리게': 앉은 객체 깊이 k = (zIndex - 10) / 200(client 가 zIndex = 110 + z*100, z -1~1 로 줌). 깊이 값이 없으면 1(맨 앞)
+  function depth(n) { const z = Number(n.style.zIndex); return z > 0 ? Math.max(0, Math.min(1, (z - 10) / 200)) : 1; }
+  function spot(n) { const r = n.getBoundingClientRect(); return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + 2, k: depth(n) }; }
   function choose() {
     const all = pool().filter(function (n) { return n !== cur; }); const front = all.filter(function (n) { return Number(n.style.zIndex || 0) >= 150; });
     const p = front.length ? front : all; if (!p.length) return null;
@@ -1078,9 +1097,10 @@ function hopClient() {
   function label(n) { const b = n.querySelector('b'), c = n.querySelector('.jv-c'); const t = b ? b.textContent : String(n.title || n.textContent || '').split(' · ')[0]; return (t + (c && c.textContent ? '  ' + c.textContent : '')).trim(); }
   // 2026-12-07 사용자 '사이즈를 20% 정도 줄이고, 확대/축소 시 사이즈 같이': 기본 40 → 8px(사용자 11:1x 정정 '현재의 20% 사이즈, 1/5'. 먼저 적용한 32px 는 잘못 해석) → 16px(11:2x '너무 작음, 지금의 2배'), 휠 확대/축소 배율(window.jvFz, 객체 글자와 같은 값)을 곱함. 말풍선 글자, 점프 높이도 같은 배율
   function zf() { const z = Number(window.jvFz); return z > 0 ? z : 1; }
-  function place(x, y, sx, sy, rot) { const z = zf(), w = 16 * z; if (el.dataset.w !== w.toFixed(1)) { el.dataset.w = w.toFixed(1); el.style.width = el.style.height = w.toFixed(1) + 'px'; bub.style.fontSize = (11 * z).toFixed(1) + 'px'; } el.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - w).toFixed(1) + 'px)'; const s = el.firstChild; if (s) s.style.transform = 'scale(' + (sx * face).toFixed(3) + ',' + sy.toFixed(3) + ') rotate(' + (rot || 0).toFixed(1) + 'deg)'; }
-  function showBub(n, x, y) { const t = label(n); /* 2026-12-07 사용자 'Enter 글자는 빼는 게 좋겠음' */ if (bub.textContent !== t) bub.textContent = t; bub.style.opacity = '1'; bub.style.transform = 'translate(' + (x - bub.offsetWidth / 2).toFixed(1) + 'px,' + (y - 16 * zf() - 22).toFixed(1) + 'px)'; }
-  function dust(x, y) { for (let i = 0; i < 6; i++) { const d = document.createElement('i'); d.className = 'jvHopDust'; stage.appendChild(d); const vx = (5 + Math.random() * 4) * (i % 2 ? 1 : -1); const a = d.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 0.9 }, { transform: 'translate(' + (x + vx) + 'px,' + (y - 3 - Math.random() * 3) + 'px) scale(.3)', opacity: 0 }], { duration: 560, easing: 'ease-out' }); a.onfinish = function () { d.remove(); }; } }
+  //   place 의 d = 깊이(0 뒤 ~ 1 앞). 크기 16px × 배율 × (0.62 + 0.38d), 불투명도 0.32 + 0.68d(객체 불투명도 식과 같음). d 를 안 주면(태어남) 크기 그대로, 불투명도는 부른 쪽이 정함
+  function place(x, y, sx, sy, rot, d) { const z = zf(), w = 16 * z * (d == null ? 1 : 0.62 + 0.38 * d); if (d != null) el.style.opacity = (0.32 + 0.68 * d).toFixed(3); if (el.dataset.w !== w.toFixed(1)) { el.dataset.w = w.toFixed(1); el.style.width = el.style.height = w.toFixed(1) + 'px'; bub.style.fontSize = (11 * z).toFixed(1) + 'px'; } el.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - w).toFixed(1) + 'px)'; const s = el.firstChild; if (s) s.style.transform = 'scale(' + (sx * face).toFixed(3) + ',' + sy.toFixed(3) + ') rotate(' + (rot || 0).toFixed(1) + 'deg)'; }
+  function showBub(n, x, y) { const t = label(n); /* 2026-12-07 사용자 'Enter 글자는 빼는 게 좋겠음' */ if (bub.textContent !== t) bub.textContent = t; bub.style.opacity = '1'; bub.style.transform = 'translate(' + (x - bub.offsetWidth / 2).toFixed(1) + 'px,' + (y - (Number(el.dataset.w) || 16 * zf()) - 22).toFixed(1) + 'px)'; }
+  function dust(x, y) { if (reduce) return; for (let i = 0; i < 6; i++) { const d = document.createElement('i'); d.className = 'jvHopDust'; stage.appendChild(d); const vx = (5 + Math.random() * 4) * (i % 2 ? 1 : -1); const a = d.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 0.9 }, { transform: 'translate(' + (x + vx) + 'px,' + (y - 3 - Math.random() * 3) + 'px) scale(.3)', opacity: 0 }], { duration: 560, easing: 'ease-out' }); a.onfinish = function () { d.remove(); }; } }
   // 2026-12-07 사용자 '캐릭터가 5분 정도 돌아다닌 후에는 블랙홀로 천천히 유영, 블랙홀로 들어간 다음에는 핵에서 다시 태어남'
   //   life = 점프해 다닌 시간(창이 보이고 확대가 아닐 때만 셈). 300초가 되면 객체에 앉아 있다가 st 'drift': 그 자리에서 블랙홀(#jvBH) 가운데로
   //   블랙홀 가까이에서 0.8바퀴 도는 나선을 그리며(무대 안으로 자름) 16초 동안 천천히 떠감. 위아래로 흔들리고, 가까워질수록 작아지고 빨리 돌며 끝 15% 에서 사라짐.
@@ -1099,24 +1119,26 @@ function hopClient() {
       if (u < 220) { const k = u / 220; sy = 0.72 + 0.28 * k; sx = 1.18 - 0.18 * k; } // 착지 눌림
       else if (u > wait - 260) { const k = Math.min(1, (u - (wait - 260)) / 260); sy = 1 - 0.22 * k; sx = 1 + 0.12 * k; } // 도약 준비
       else sy = 1 + Math.sin(u / 180) * 0.03;
-      place(p.x, p.y, sx, sy, 0); showBub(cur, p.x, p.y);
+      place(p.x, p.y, sx, sy, 0, p.k); showBub(cur, p.x, p.y);
       if (life >= LIFE && u > 400) { startDrift(t); return; } // 착지 눌림 뒤면 언제든(프레임이 드문 때도 놓치지 않게)
       if (u > wait) { nxt = choose(); t0 = t; if (nxt) { st = 'air'; paint('air'); bub.style.opacity = '0'; } }
       return;
     }
     if (!nxt || !nxt.isConnected || nxt.offsetParent === null) { nxt = choose(); t0 = t; if (!nxt) { if (cur) { st = 'sit'; paint('sit'); } return; } }
-    const a = cur && cur.isConnected ? spot(cur) : coreAt(), b = spot(nxt), D = Math.hypot(b.x - a.x, b.y - a.y), dur = 700 + Math.min(700, D * 1.5), u = Math.min(1, (t - t0) / dur);
+    // 태어난 뒤 첫 점프 출발점 = born 마지막 위치(c.y + 8*zf). 핵 가운데에서 출발하면 8*zf 만큼 튐(R446)
+    const c0 = coreAt(), a = cur && cur.isConnected ? spot(cur) : { x: c0.x, y: c0.y + 8 * zf() }, b = spot(nxt), D = Math.hypot(b.x - a.x, b.y - a.y), dur = 700 + Math.min(700, D * 1.5), u = Math.min(1, (t - t0) / dur);
     const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, H = (36 + D * 0.32) * Math.min(1.4, zf());
-    face = b.x >= a.x ? 1 : -1; place(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e - Math.sin(Math.PI * u) * H, 0.92, 1.12, (u - 0.5) * 30 * face);
+    const ka = a.k == null ? 1 : a.k; // 태어난 자리 출발이면 깊이 1(태어남 크기와 같음)
+    face = b.x >= a.x ? 1 : -1; place(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e - Math.sin(Math.PI * u) * H, 0.92, 1.12, (u - 0.5) * 30 * face, ka + (b.k - ka) * e);
     if (u >= 1) { cur = nxt; nxt = null; st = 'sit'; t0 = t; wait = 1400 + Math.random() * 1200; paint('sit'); dust(b.x, b.y); }
   }
-  function startDrift(t) { const p = cur ? spot(cur) : coreAt(), h = holeAt(); dr = { a: Math.atan2(p.y - h.y, p.x - h.x), r: Math.max(1, Math.hypot(p.x - h.x, p.y - h.y)) }; st = 'drift'; t0 = t; cur = nxt = null; paint('air'); bub.style.opacity = '0'; }
+  function startDrift(t) { const p = cur ? spot(cur) : coreAt(), h = holeAt(); dr = { a: Math.atan2(p.y - h.y, p.x - h.x), r: Math.max(1, Math.hypot(p.x - h.x, p.y - h.y)), k: p.k == null ? 1 : p.k }; st = 'drift'; t0 = t; cur = nxt = null; paint('air'); bub.style.opacity = '0'; }
   function drift(t) {
-    const h = holeAt(), u = Math.min(1, (t - t0) / DRIFT), e = u * u * (3 - 2 * u), w = 16 * zf();
+    const h = holeAt(), u = Math.min(1, (t - t0) / DRIFT), e = u * u * (3 - 2 * u), dk = dr.k == null ? 1 : dr.k, w = 16 * zf() * (0.62 + 0.38 * dk);
     const r = dr.r * (1 - e), a = dr.a + Math.pow(e, 4) * Math.PI * 1.6, bob = Math.sin((t - t0) / 650) * 6 * (1 - e); // 도는 것은 블랙홀 가까이에서(e^4). 미리보기에서 e 비례 회전이 무대 밖(-148, -207)으로 나가 바꿈
     const k = 1 - 0.85 * Math.pow(u, 1.6); face = 1;
-    place(Math.max(w / 2, Math.min(sr.width - w / 2, h.x + Math.cos(a) * r)), Math.max(w, Math.min(sr.height, h.y + Math.sin(a) * r + bob + w / 2)), k, k, ((t - t0) / 1000) * 40 * (0.3 + 2 * u));
-    el.style.opacity = u > 0.85 ? Math.max(0, (1 - u) / 0.15).toFixed(3) : '1';
+    place(Math.max(w / 2, Math.min(sr.width - w / 2, h.x + Math.cos(a) * r)), Math.max(w, Math.min(sr.height, h.y + Math.sin(a) * r + bob + (w / 2) * e)), k, k, ((t - t0) / 1000) * 40 * (0.3 + 2 * u), dk);
+    el.style.opacity = ((0.32 + 0.68 * dk) * (u > 0.85 ? Math.max(0, (1 - u) / 0.15) : 1)).toFixed(3); // R445 출발 객체 깊이 유지
     if (u >= 1) { st = 'gone'; gone = 0; life = 0; el.style.opacity = '0'; }
   }
   function born(t) {
@@ -1133,7 +1155,9 @@ function hopClient() {
     } else lastT = 0;
     raf = requestAnimationFrame(hopTick);
   }
-  function hopStart() { if (reduce) { el.style.display = 'none'; bub.style.display = 'none'; return; } if (!run) { run = true; cur = nxt = null; st = 'born'; t0 = -1; life = 0; lastT = 0; el.style.opacity = '0'; raf = requestAnimationFrame(hopTick); } }
+  // 2026-12-09 사용자 'PULSE MODE 에서 외계인을 살렸는데, 보이지 않습니다': 실제 창 기록(pulse_diag.json 12-09 15:02) = 움직임 줄이기 켜짐(reduce true, Windows 애니메이션 표시 끔).
+  //   종전 = 움직임 줄이기면 로봇을 숨기고(display none) 끝냄 → 설정 orbitAlien 을 켜도 안 보임. 설정에서 켠 것 = 사용자가 보겠다고 고른 것이라 움직임 줄이기와 관계없이 보임(12-08 자동 회전과 같은 기준). 착지 먼지만 끔
+  function hopStart() { el.style.display = ''; bub.style.display = ''; if (!run) { run = true; cur = nxt = null; st = 'born'; t0 = -1; life = 0; lastT = 0; el.style.opacity = '0'; raf = requestAnimationFrame(hopTick); } }
   // 2026-12-07 사용자 '설정에서 외계인을 사용안함으로 변경했을 때, 잔상이 그대로 남아 있습니다': 종전 멈춤 = 움직임만 멈추고 로봇이 마지막 자리에 남음.
   //   멈추면 로봇 숨김(opacity 0, 그림 지움), 말풍선 숨김, 남은 먼지 지움. 다시 켜면 hopStart 가 태어남(born)부터 그림
   function hopStop() { run = false; if (raf) cancelAnimationFrame(raf); raf = 0; cur = nxt = null; bub.style.opacity = '0'; el.style.opacity = '0'; el.innerHTML = ''; el.dataset.pose = ''; stage.querySelectorAll('.jvHopDust').forEach(function (d) { try { d.getAnimations().forEach(function (a) { a.cancel(); }); } catch (e) { } d.remove(); }); }

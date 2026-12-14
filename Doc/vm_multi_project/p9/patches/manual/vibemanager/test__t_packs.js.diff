@@ -1,0 +1,19 @@
+diff --git a/tools/VibeManager/test/t_packs.js b/tools/VibeManager/test/t_packs.js
+--- a/tools/VibeManager/test/t_packs.js
++++ b/tools/VibeManager/test/t_packs.js
+@@ -14,13 +14,13 @@ const cp = require('child_process');
+ 
+ const VM = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+ const REPO = path.resolve(VM, '..', '..');
+-const SA = path.join(REPO, 'tools', 'packs', 'selftest_all.js');
++const SA = path.join(REPO, 'packs', 'selftest_all.js');
+ let fails = 0, passes = 0;
+ const ok = (c, m) => { if (c) { passes++; console.log('PASS ' + m); } else { fails++; console.log('FAIL ' + m); } };
+ 
+ let sa;
+ try { sa = require(SA); } catch (e) { console.log('LOAD_FAIL selftest_all.js ' + e.message); process.exit(1); }
+-const cv = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
++const cv = JSON.parse(fs.readFileSync(path.join(REPO, 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
+ 
+ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 't_packs_'));
+ try {

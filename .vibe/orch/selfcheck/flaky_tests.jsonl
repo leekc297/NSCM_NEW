@@ -1,0 +1,7 @@
+{"at":"2026-12-13T01:46:15+09:00","ms":1797093975062,"file":"t_orch_usercheck.js","first":"FAIL U62 check() 결과에 U62 실패 ","src":"s2"}
+{"at":"2026-12-13T08:51:05+09:00","ms":1797119465850,"file":"t_orch_usercheck.js","first":"FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패 ","src":"s2"}
+{"at":"2026-12-13T18:59:45+09:00","ms":1797155985035,"file":"t_orch_usercheck.js","first":"FAIL U67 실패 표본: 3턴 보고 뒤 입력 없는 2턴 결과 = 실패 1 []","src":"s2"}
+{"at":"2026-12-14T10:50:15+09:00","ms":1797213015855,"file":"t_orch_usercheck.js","first":"FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패 ","src":"s2"}
+{"at":"2026-12-14T13:36:44+09:00","ms":1797223004139,"file":"t_orch_batch_yield.js","first":"FAIL BATCH JOB 없음 + kick = R12 대기열에서 꺼냄 {\"on\":true,\"mode\":\"acceptEdits\",\"askQueued\":0,\"busy\":true,\"current\":\"20261214_133526_R12_ALL\",\"queued\":1,\"enabled\":true,\"perHour\":1,\"maxPerHour\":6}","src":"s2"}
+{"at":"2026-12-14T13:49:07+09:00","ms":1797223747403,"file":"t_project_roundtrip.js","first":"FAIL P3 NSCM .vibe 파일 2172개(사건 2162개, 실행 기록 8개) sha256 같음, jobs 목록 18개 같음 (다른 파일 1)","src":"s2"}
+{"at":"2026-12-14T15:03:00+09:00","ms":1797228180213,"file":"t_orch_usercheck.js","first":"FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패 ","src":"s2"}

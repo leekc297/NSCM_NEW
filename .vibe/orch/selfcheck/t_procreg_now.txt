@@ -1,0 +1,24 @@
+PASS VM js 에 child_process 직접 require 없음 
+PASS spawn 시작 기록 
+PASS 살아 있는 목록 
+PASS killAll = keep 아닌 것만 
+PASS killAll 뒤 프로세스 끝남 
+PASS keep 프로세스는 살아 있음 
+PASS kill, end 기록 
+PASS execFile 콜백 결과 그대로 
+PASS history 에 시작·끝 
+PASS spawnSync 그대로 
+PASS 원장 프로세스, 그 자식 = 자동 종료 
+PASS 원장 밖, pid 재사용 = 알림만 
+PASS 중복 = 늦게 뜬 것 알림 
+PASS 커밋 83.1% = hold 아님 
+PASS 커밋 86.6% = hold 
+PASS 사용 가능 2000MB < 3072MB = hold 
+PASS 서버 띄운 셸(gradlew bootRun, npm run dev) = 자손이 포트를 안 들어도 제외, 다른 셸은 알림 
+PASS 같은 pid 묶음 = 1번만 알림(종전 5분마다) 
+PASS 새 pid 가 생기면 다시 알림 
+PASS 창 다시 로드 뒤에도 같은 묶음 = 알리지 않음(mem_state alertPids) 
+PASS 없어졌다 다시 생기면 알림 
+PASS mem_state.json 쓰기 = writeFileAtomic, 임시 파일 0개 
+PASS 메모리 hold = aiLimit stop 
+ALL PASS

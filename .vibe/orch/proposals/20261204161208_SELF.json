@@ -3,7 +3,7 @@
   "at": "2026-12-04T16:12:08+09:00",
   "ms": 1796368328135,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "job runner.js unvof 가 회차 줄의 증가 사유 앞 회차 n건보다 n건 늘어남 새 행 사유 를 u.added 로 담지 않음",
   "title": "job-runner.js unvOf 가 회차 줄의 증가 사유(앞 회차 n건보다 n건 늘어남, 새 행, 사유)를 u.added 로 담지 않음",
   "evidence": "tools/VibeManager/job-runner.js:548 정규식이 '· 결정 (\\d+)건 · 집계 (\\d+)건' 까지만 읽음. t_job_unv.js:12 시험 줄의 '앞 회차 41건보다 62건 늘어남(새 행 64건, 사유 새 규칙 50)' 은 버려짐",
@@ -49,7 +49,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T14:26:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:26:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1426"
+    },
+    {
+      "at": "2026-12-12T14:26:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:35:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 31개 통과(63.9초), 문장 규칙 위반 0 · 405.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T14:35:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 14:27:00 반영 전 t_job_unv.js: unvOf 결과 {round 2, total 103, actionable 13, decide 7, aggregate 40}, added 없음. 14:27:22 새 시험 추가 뒤 소스 편집 전: 'FAIL R325 증가 사유 → added', 'FAIL R325 workbench 줄 = 사유만 담고 유형은 뺌', SOME FAIL → 14:27:57 반영 뒤: 'PASS R325 증가 사유 → added {\"prev\":41,\"delta\":62,\"rows\":64,\"b · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T14-26-42_20261204161208SELF_claude_orch.log",
+      "sec": 122,
+      "costUsd": 0.8128101999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/host-lag.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_job_unv.js",
+        "tools/VibeManager/test/t_offthread.js",
+        "tools/VibeManager/test/t_orch_orbit.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:54+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-12T17:06:41+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201112956_SELF",
@@ -86,5 +134,57 @@
     "tools/VibeManager/test/t_vi_job.js",
     "tools/VibeManager/test/t_wb_jobstop.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797053182669,
+  "autoFp": "d55d9e11b7",
+  "applyStartMs": 1797053201556,
+  "aiEndMs": 1797053325072,
+  "verifyJudge": {
+    "at": "2026-12-12T14:28:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 31개 통과(63.9초), 문장 규칙 위반 0 · 405.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1426",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1797053735770,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "resolved_by": "",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_job_unv.js tools/VibeManager → ALL PASS. added = {\"prev\":41,\"delta\":62,\"rows\":64,\"byReason\":{\"새 규칙\":50}}"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_job_unv.js"
+    ],
+    "verify_result": "2026-12-12 14:27:00 반영 전 t_job_unv.js: unvOf 결과 {round 2, total 103, actionable 13, decide 7, aggregate 40}, added 없음. 14:27:22 새 시험 추가 뒤 소스 편집 전: 'FAIL R325 증가 사유 → added', 'FAIL R325 workbench 줄 = 사유만 담고 유형은 뺌', SOME FAIL → 14:27:57 반영 뒤: 'PASS R325 증가 사유 → added {\"prev\":41,\"delta\":62,\"rows\":64,\"byReason\":{\"새 규칙\":50}}', 'PASS R325 workbench 줄 = 사유만 담고 유형은 뺌 {...\"byReason\":{\"새 규칙\":50,\"부분 재측정\":14}}', ALL PASS. node --check job-runner.js 오류 없음. t_chain_loop.js ALL PASS, t_job_runner.js ALL PASS. doc_style job-runner.js 위반 0 → 0",
+    "note": "workbench.js:1860 줄은 사유 뒤에 ', 유형 …' 이 붙어 개선안 정규식 그대로면 유형 건수가 byReason 에 섞임. 유형 앞에서 끊도록 정규식을 바꿈. targets 의 나머지 시험 파일은 고치지 않았고 t_chain_loop.js, t_job_runner.js 외에는 실행하지 않음(전체 시험은 VMO 게이트). VMW 카드 실화면 확인은 하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261204161208_SELF",
+  "earlyClosed": "2026-12-12T14:35:35+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

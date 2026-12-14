@@ -1,0 +1,29 @@
+{
+  "id": "20261212174231_SELF",
+  "at": "2026-12-12T17:42:31+09:00",
+  "ms": 1797064951587,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_project_roundtrip.js n행 주석의 메모 키 n종을 n종으로",
+  "title": "t_project_roundtrip.js 10행 주석의 메모 키 5종을 6종으로",
+  "evidence": "tools/VibeManager/test/t_project_roundtrip.js:10 'P2 메모 키 5종(vm-state-key.js KEYS)'. KEYS 는 6종이고 시험 출력도 '메모 키 6종'",
+  "targets": [
+    "tools/VibeManager/test/t_project_roundtrip.js"
+  ],
+  "before_after": "10행 주석 '메모 키 5종' → '메모 키 6종'. 코드 변경 없음",
+  "verify": "Grep '메모 키 5종' tools/VibeManager/test/t_project_roundtrip.js → 지금 1건, 반영 뒤 기대 0건. node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager → 지금 ALL PASS 19/19, 반영 뒤 기대 같음",
+  "rollback": "주석 1줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204124405_SELF",
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

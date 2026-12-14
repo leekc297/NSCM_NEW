@@ -3,12 +3,33 @@
   "at": "2026-12-09T07:11:31+09:00",
   "ms": 1796767891003,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 감지기가 batch job 때문에 미룬 컨설팅을 미기동 fail 로 올림",
   "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅을 미기동 fail 로 올림",
   "evidence": "events.jsonl pid 7272 보류 기록 8건(12-09 00:02:10 ~ 06:38:31), orch-usercheck.js:965-981",
   "targets": [
-    "tools/VibeManager/orch-usercheck.js"
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "20261204044617_SELF 와 같음",
   "verify": "20261204044617_SELF 와 같음",
@@ -18,14 +39,137 @@
   "levelWhy": "감지기 오판 1건. 대기 중인 안 20261204044617_SELF 가 반영되지 않아 되풀이되며, 반영 뒤 재발한 기록이 없어 L3 조건(해결 뒤 다시 걸림)에 해당하지 않음",
   "incident": "20261208_235254_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T19:12:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T19:12:02+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 21개 더함: tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_offthread.js, tools/VibeManager/test/t_orch_batch_park.js, tools/VibeManager/test/t_orch_ccwork.js"
+    },
+    {
+      "at": "2026-12-09T19:13:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7009, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self1912"
+    },
+    {
+      "at": "2026-12-09T19:13:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 19:14:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T19:14:58+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 변경(consult.hold 를 사유 있는 대기 warn 으로 판정)은 orch-usercheck.js:978-981 에 이미 있고 t_orch_usercheck.js 에 시험 사례도 있어 파일을 고치지 않음. 사건 20261208_235254_R12_ALL 의 fail 은 창 로드 23:37 뒤 15분(23:52)에 났고 첫 consult.hold ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-09T19:16:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7009, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 19:16:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209191635_SELF"
+    },
+    {
+      "at": "2026-12-09T19:16:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 19:2x 실행. 반영 전 → 반영 뒤가 같음(코드 변경 없음, 이전 안 20261204044617_SELF 가 orch-usercheck.js:978-981 에 반영해 둠). node --check orch-usercheck.js: check-ok. node tools/VibeManager/test/t_orch_usercheck.js: ALL PASS(U32 줄 479~492 전부 PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T19-13-49_20261209071131INC_claude_orch.log",
+      "sec": 64,
+      "costUsd": 0.7317152,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv"
+      ]
+    }
+  ],
   "kind": "detector",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 07:11:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796811118742,
+  "autoFp": "8ec6ed3666",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796811227089,
+  "aiEndMs": 1796811293522,
+  "verifyJudge": {
+    "at": "2026-12-09T19:14:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801951898089,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7009, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self1912",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796811394586,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js: ALL PASS. U32 14건 PASS. '창 로드 뒤 BATCH JOB 미룸 5분 전 = warn 1건', '마지막 미룸 뒤 100분 = fail', '12-04 표본 창 로드 08:08, 미룸 08:33, now 08:51 = fail 아님(warn 1건)', '창 로드(40분 전) 전 미룸만 있음 = fail'. grep -c 'U32\\|consultCadence' t_orch_usercheck.js: 안 작성 때 11 → 지금 15. 실데이터 12-04 상황 = warn(기대값 일치)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-09 19:2x 실행. 반영 전 → 반영 뒤가 같음(코드 변경 없음, 이전 안 20261204044617_SELF 가 orch-usercheck.js:978-981 에 반영해 둠). node --check orch-usercheck.js: check-ok. node tools/VibeManager/test/t_orch_usercheck.js: ALL PASS(U32 줄 479~492 전부 PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 327 | 위반 0 | 제외 1'. 위반 0 → 0",
+    "note": "대상 변경(consult.hold 를 사유 있는 대기 warn 으로 판정)은 orch-usercheck.js:978-981 에 이미 있고 t_orch_usercheck.js 에 시험 사례도 있어 파일을 고치지 않음. 사건 20261208_235254_R12_ALL 의 fail 은 창 로드 23:37 뒤 15분(23:52)에 났고 첫 consult.hold 는 00:02 에 기록됨. graceMin 10분이 orch-consult.js:217 firstDelayMs 25분보다 짧아서 생긴 판정이며 이번 안 범위 밖이라 followups 에 적음.",
+    "followups": [
+      {
+        "title": "U32 감지기 판정 시작 시각을 컨설팅 첫 실행 대기 25분 뒤로 맞춤",
+        "evidence": "incidents/20261208_235254_R12_ALL.json: 창 로드 23:37, fail 23:52(15분), 첫 consult.hold 00:02. orch-usercheck.js:976 from = A + grace(graceMin 10, user_checks.json U32). orch-consult.js:217 firstDelayMs = lastMs 있으면 25분",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "창 로드 때 이미 주기를 넘은 경우 판정 시작 = 창 로드 + 10분 → 창 로드 + orch-consult firstDelayMs() + graceMin(마지막 기록 있으면 35분, 없으면 11분)",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 '창 로드 15분, 마지막 컨설팅 있음, 미룸 없음 = 통과' 사례 추가. 지금 값: 같은 상황에서 fail(사건 20261208_235254 재현). 기대값: 판정 없음. 반영 전 미측정(사례 미작성)",
+        "rollback": "orch-usercheck.js from 계산 줄을 A + grace 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209071131_INC"
 }

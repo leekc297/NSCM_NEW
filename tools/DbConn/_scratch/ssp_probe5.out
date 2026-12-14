@@ -1,0 +1,329 @@
+## PR_SSP_ANL_SHIP_PLAN_EE V_SCP_PLAN_START_YYYYMMDD [1265, 1277]
+1253                AND L.LOOKUP_TYPE(+) = 'ELECTRODE_ASSY_PLANT_MAPPING'
+1254                AND L.VALID_YN(+)    = 'Y'
+1255                AND X.COMPANY_ID     = V_C_COMPANY_ID
+1256                AND L.SEGMENT2       = NVL(X.ASSY_PLANT_ID, L.SEGMENT2);
+1257 
+1258             /*-------------------------------------------------------------------------------------------------------------
+1259             1-3.#TMP_SCP_PROD_PLAN
+1260                 SCP_ANL_PRODUCTION_PLAN ,FN PLAN
+1261             --------------------------------------------------------------------------------------------------------------*/
+1262             DELETE FROM GT_SPEE_SCP_PROD_PLAN;
+1263 
+1264             /* SCP EE FINAL PLAN INFO : 원본 루프 안 DECLARE @v = '' / 'FN' / 0 -> 회사마다 다시 초기화 */
+1265             V_SCP_PLAN_START_YYYYMMDD := NULL;
+1266             V_SCP_PLAN_TYPE           := 'FN';
+1267             V_SCP_SEQ                 := 0;
+1268 
+1269             /* 원본 SELECT TOP 1 @v.. = .. ORDER BY PLAN_START_YYYYMMDD DESC, PLAN_TYPE_ORDER DESC, PLAN_SEQ DESC
+1270                - 0행이면 변수 유지 -> NO_DATA_FOUND 만 처리
+1271                - MSSQL DESC 는 NULL 을 마지막에 둠 -> Oracle 은 DESC 시 NULL 이 먼저 -> PLAN_TYPE_ORDER(NULL 허용) 에 NULLS LAST
+1272                - NVARCHAR(8)/(30) 변수 대입 잘림 -> SUBSTR */
+1273             BEGIN
+1274                 SELECT SUBSTR(A.PLAN_START_YYYYMMDD, 1, 8)
+1275                      , SUBSTR(A.PLAN_TYPE, 1, 30)
+1276                      , A.PLAN_SEQ
+1277                   INTO V_SCP_PLAN_START_YYYYMMDD
+1278                      , V_SCP_PLAN_TYPE
+1279                      , V_SCP_SEQ
+1280                   FROM SCP_PLAN_VERSION_V A
+1281                  WHERE 1 = 1
+1282                 /*
+1283                    AND    A.DIVISION_ID = CASE WHEN @c_company_id = 'G670' THEN 'EE_UC'
+1284                                                WHEN @c_company_id = 'G740' THEN 'EE_HM'
+1285                                                WHEN @c_company_id = 'G820' THEN 'EE_ST'
+1286                                                ELSE 'EE' END
+1287                 */
+--
+1265             V_SCP_PLAN_START_YYYYMMDD := NULL;
+1266             V_SCP_PLAN_TYPE           := 'FN';
+1267             V_SCP_SEQ                 := 0;
+1268 
+1269             /* 원본 SELECT TOP 1 @v.. = .. ORDER BY PLAN_START_YYYYMMDD DESC, PLAN_TYPE_ORDER DESC, PLAN_SEQ DESC
+1270                - 0행이면 변수 유지 -> NO_DATA_FOUND 만 처리
+1271                - MSSQL DESC 는 NULL 을 마지막에 둠 -> Oracle 은 DESC 시 NULL 이 먼저 -> PLAN_TYPE_ORDER(NULL 허용) 에 NULLS LAST
+1272                - NVARCHAR(8)/(30) 변수 대입 잘림 -> SUBSTR */
+1273             BEGIN
+1274                 SELECT SUBSTR(A.PLAN_START_YYYYMMDD, 1, 8)
+1275                      , SUBSTR(A.PLAN_TYPE, 1, 30)
+1276                      , A.PLAN_SEQ
+1277                   INTO V_SCP_PLAN_START_YYYYMMDD
+1278                      , V_SCP_PLAN_TYPE
+1279                      , V_SCP_SEQ
+1280                   FROM SCP_PLAN_VERSION_V A
+1281                  WHERE 1 = 1
+1282                 /*
+1283                    AND    A.DIVISION_ID = CASE WHEN @c_company_id = 'G670' THEN 'EE_UC'
+1284                                                WHEN @c_company_id = 'G740' THEN 'EE_HM'
+1285                                                WHEN @c_company_id = 'G820' THEN 'EE_ST'
+1286                                                ELSE 'EE' END
+1287                 */
+1288                    AND A.DIVISION_ID = CASE WHEN V_C_COMPANY_ID = V_G670 THEN 'EE_UC'
+1289                                             WHEN V_C_COMPANY_ID = V_G740 THEN 'EE_HM'
+1290                                             WHEN V_C_COMPANY_ID = V_G820 THEN 'EE_ST'
+1291                                             WHEN V_C_COMPANY_ID = V_G870 THEN 'EE_HD'
+1292                                             WHEN V_C_COMPANY_ID = V_G880 THEN 'EE_HG'  /* G880 (2025-07-22) */
+1293                                             ELSE 'EE' END
+1294                    AND A.PLAN_CYCLE  = 'WEEKLY'
+1295                    AND A.PLAN_TYPE   = 'FN'
+1296                  ORDER BY A.PLAN_START_YYYYMMDD DESC
+1297                         , A.PLAN_TYPE_ORDER DESC NULLS LAST
+1298                         , A.PLAN_SEQ DESC
+1299                  FETCH FIRST 1 ROWS ONLY;
+--
+## PR_SSP_ANL_SHIP_PLAN_40 V_PLAN_START_YYYYMMDD [151, 185, 187]
+139     V_G182                  VARCHAR2(20 CHAR);
+140     V_A010A                 VARCHAR2(20 CHAR);
+141     V_G182A                 VARCHAR2(20 CHAR);
+142 
+143     /* 임시 실행시간 확인용 */
+144     V_START_TIME            DATE := SYSDATE;
+145     V_EXEC_TIME             VARCHAR2(10 CHAR) := '';
+146     V_TOTAL_SEC             NUMBER;
+147     V_SMS_DESC              VARCHAR2(4000 CHAR);
+148     V_SMS_REQ               VARCHAR2(10 CHAR) := '';
+149 
+150     V_COMPANY_ID            VARCHAR2(30 CHAR) := '';
+151     V_PLAN_START_YYYYMMDD   VARCHAR2(8 CHAR) := '';
+152     V_DIVISION_ID           VARCHAR2(30 CHAR) := '';
+153     V_PLAN_TYPE             VARCHAR2(30 CHAR) := 'SP';
+154     V_SEQ                   INTEGER := 1;
+155 
+156     /* DATA 생성 시작/마지막/CUTOFF 일자 */
+157     V_DATA_START_YYYYMMDD   VARCHAR2(8 CHAR) := '';
+158     V_DATA_END_YYYYMMDD     VARCHAR2(8 CHAR) := '';
+159     V_DATA_CUTOFF_YYYYMMDD  VARCHAR2(8 CHAR) := '';
+160 
+161     V_PLAN_ID               VARCHAR2(4000 CHAR);
+162     V_OWMS_COUNT            INTEGER := 0;
+163     V_OWMS_IF_COUNT         INTEGER := 0;      /* [C20200601-000370] OWMS I/F 수신 여부 체크 */
+164     V_TCO_COUNT             INTEGER := 0;
+165     V_STOCK_CNT             INTEGER := 0;
+166     V_PLAN_CNT              INTEGER := 0;
+167     V_CNT                   INTEGER := 0;
+168 
+169     V_LAST_PLAN_START_YYYYMMDD  VARCHAR2(8 CHAR) := '';
+170     V_LAST_PLAN_TYPE        VARCHAR2(30 CHAR) := 'SP';
+171     V_LAST_SEQ              INTEGER := 1;
+172 
+173 
+--
+173 
+174     V_X_INT                 INTEGER := 1;
+175     V_X_MEASURE             VARCHAR2(100 CHAR);
+176 
+177     V_ERR_MSG               VARCHAR2(1000 CHAR);
+178 BEGIN
+179     /* [E20261126-DS2] GTT(통계 없음) 행 수 추정용. 클라우드 optimizer_dynamic_sampling = 0 (2026-11-26 확인) */
+180     EXECUTE IMMEDIATE 'ALTER SESSION SET optimizer_dynamic_sampling = 2';
+181 
+182 
+183     V_COMPANY_ID          := P_COMPANY_ID;
+184     V_DIVISION_ID         := P_DIVISION_ID;
+185     V_PLAN_START_YYYYMMDD := TO_CHAR(SYSDATE, 'YYYYMMDD');                                   /* CONVERT(char(8), GETDATE(), 112) */
+186     V_DATA_START_YYYYMMDD := TO_CHAR(SYSDATE - 1, 'YYYYMMDD');                               /* CONVERT(char(8), DATEADD(DD,-1,GETDATE()),112) */
+187     V_DATA_END_YYYYMMDD   := TO_CHAR(TO_DATE(V_PLAN_START_YYYYMMDD, 'YYYYMMDD') + 84, 'YYYYMMDD'); /* 12주(84일) */
+188     V_DATA_CUTOFF_YYYYMMDD := V_DATA_START_YYYYMMDD;
+189 
+190     /* NERP 매핑코드 */
+191     V_G182  := FN_GET_LOOKUP_VALUE('PR_SSP_ANL_SHIP_PLAN_40', 'G182');
+192     V_A010A := FN_GET_LOOKUP_VALUE('PR_SSP_ANL_SHIP_PLAN_40', 'A010A');
+193     V_G182A := FN_GET_LOOKUP_VALUE('PR_SSP_ANL_SHIP_PLAN_40', 'G182A');
+194 
+195     SELECT COUNT(*)
+196       INTO V_PLAN_CNT
+197       FROM SSP_ANL_SHIP_PLAN_40
+198      WHERE 1 = 1
+199        AND DIVISION_ID         = V_DIVISION_ID
+200        AND PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+201        AND MEASURE             = 'SHIP_CONFIRM'
+202        AND ATTRIBUTE10         = V_COMPANY_ID
+203     ;
+204 
+205     SELECT CASE WHEN A.TOT_CNT <> B.PASS_CNT THEN 1 ELSE 0 END
+206       INTO V_STOCK_CNT
+207       FROM (
+--
+175     V_X_MEASURE             VARCHAR2(100 CHAR);
+176 
+177     V_ERR_MSG               VARCHAR2(1000 CHAR);
+178 BEGIN
+179     /* [E20261126-DS2] GTT(통계 없음) 행 수 추정용. 클라우드 optimizer_dynamic_sampling = 0 (2026-11-26 확인) */
+180     EXECUTE IMMEDIATE 'ALTER SESSION SET optimizer_dynamic_sampling = 2';
+181 
+182 
+183     V_COMPANY_ID          := P_COMPANY_ID;
+184     V_DIVISION_ID         := P_DIVISION_ID;
+185     V_PLAN_START_YYYYMMDD := TO_CHAR(SYSDATE, 'YYYYMMDD');                                   /* CONVERT(char(8), GETDATE(), 112) */
+186     V_DATA_START_YYYYMMDD := TO_CHAR(SYSDATE - 1, 'YYYYMMDD');                               /* CONVERT(char(8), DATEADD(DD,-1,GETDATE()),112) */
+187     V_DATA_END_YYYYMMDD   := TO_CHAR(TO_DATE(V_PLAN_START_YYYYMMDD, 'YYYYMMDD') + 84, 'YYYYMMDD'); /* 12주(84일) */
+188     V_DATA_CUTOFF_YYYYMMDD := V_DATA_START_YYYYMMDD;
+189 
+190     /* NERP 매핑코드 */
+191     V_G182  := FN_GET_LOOKUP_VALUE('PR_SSP_ANL_SHIP_PLAN_40', 'G182');
+192     V_A010A := FN_GET_LOOKUP_VALUE('PR_SSP_ANL_SHIP_PLAN_40', 'A010A');
+193     V_G182A := FN_GET_LOOKUP_VALUE('PR_SSP_ANL_SHIP_PLAN_40', 'G182A');
+194 
+195     SELECT COUNT(*)
+196       INTO V_PLAN_CNT
+197       FROM SSP_ANL_SHIP_PLAN_40
+198      WHERE 1 = 1
+199        AND DIVISION_ID         = V_DIVISION_ID
+200        AND PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+201        AND MEASURE             = 'SHIP_CONFIRM'
+202        AND ATTRIBUTE10         = V_COMPANY_ID
+203     ;
+204 
+205     SELECT CASE WHEN A.TOT_CNT <> B.PASS_CNT THEN 1 ELSE 0 END
+206       INTO V_STOCK_CNT
+207       FROM (
+208             SELECT COUNT(*)  AS TOT_CNT
+209               FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+--
+## PR_SSP_ANL_SHIP_PLAN_EE SCP_ANL_SHIPMENT_PLAN_SEMI [1447]
+1435                          , MAX(FS.OPERATION_GROUP)      AS FROM_SITE_OPERATION_GROUP
+1436                          , TS.COMPANY_ID                AS TO_COMPANY_ID
+1437                          , TS.DIVISION_ID               AS TO_DIVISION_ID
+1438                          , TS.PLANT_ID                  AS TO_PLANT_ID
+1439                          , TS.SCM_SITE_ID               AS TO_SITE
+1440                          , MAX(TS.OPERATION_GROUP)      AS TO_SITE_OPERATION_GROUP
+1441                          , V.MODEL_ID                   AS MODEL_ID
+1442                          , P.ITEM_ID                    AS ITEM_ID
+1443                          , ROUND(SUM(P.QTY), 0)         AS QTY
+1444                          , P.BOD_ID                     AS BOD_ID
+1445                          , P.YYYYMMDD                   AS ETD_DATE
+1446                          , FN_GET_SSP_ETA_DATE(FS.DIVISION_ID, P.BOD_ID, P.YYYYMMDD) AS ETA_DATE
+1447                       FROM SCP_ANL_SHIPMENT_PLAN_SEMI P   /* SCP_ANL_SHIPMENT_PLAN_SEMI P WITH(NOLOCK) */
+1448                          , SCM_MST_SITE FS                /* FROM_SITE 기준 */
+1449                          , SCM_MST_SITE TS                /* TO_SITE 기준 */
+1450                          , SSP_MST_SITE_ITEM_EE_V V
+1451                      WHERE FS.DIVISION_ID       = P.ORIGIN_FROM_DIVISION_ID
+1452                        AND FS.SCM_SITE_ID       = P.FROM_SITE
+1453                        AND TS.DIVISION_ID       = P.ORIGIN_TO_DIVISION_ID
+1454                        AND TS.SCM_SITE_ID       = P.TO_SITE
+1455                        AND V.DIVISION_ID        = P.ORIGIN_FROM_DIVISION_ID
+1456                        AND V.SCM_SITE_ID        = P.FROM_SITE
+1457                        AND V.ITEM_ID            = P.ITEM_ID
+1458                     /*
+1459                        AND   P.DIVISION_ID         = CASE WHEN @c_company_id = 'G670' THEN 'EE_UC'
+1460                                                           WHEN @c_company_id = 'G740' THEN 'EE_HM'
+1461                                                           WHEN @c_company_id = 'G820' THEN 'EE_ST'
+1462                                                           ELSE 'EE' END
+1463                     */
+1464                        AND P.MEASURE            = 'SHIP_PLAN_AMEND'
+1465                        AND P.QTY                > 0
+1466                        AND P.DIVISION_ID        = CASE WHEN V_C_COMPANY_ID = V_G670 THEN 'EE_UC'
+1467                                                        WHEN V_C_COMPANY_ID = V_G740 THEN 'EE_HM'
+1468                                                        WHEN V_C_COMPANY_ID = V_G820 THEN 'EE_ST'
+1469                                                        WHEN V_C_COMPANY_ID = V_G870 THEN 'EE_HD'
+--
+## PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40 SCP_ANL_SHIPMENT_PLAN_SEMI [382]
+370              , 'SCP_SHIP_PLAN'   AS MEASURE
+371              , SP.YYYYMMDD
+372              , SP.BOD_ID
+373              , NVL(SP.QTY, 0)    AS QTY
+374              , BOD.INCOTERMS
+375              , BOD.TRANSPORT_MODE
+376              /* , ISNULL(SP.FCST_TYPE,'') AS FCST_TYPE */
+377              , '-'               AS FCST_TYPE
+378              , 1                 AS SEQ
+379              , SP.LAST_UPDATED_BY
+380              , SP.LAST_UPDATE_DATE
+381              , '-'               AS REMARK
+382           FROM SCP_ANL_SHIPMENT_PLAN_SEMI SP
+383 
+384             , (
+385                   SELECT DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, PLAN_SEQ, PLAN_ID, MODELING_ID, SORT_SEQ
+386                        , ROW_NUMBER() OVER (PARTITION BY DIVISION_ID
+387                                                 ORDER BY PLAN_START_YYYYMMDD DESC, SORT_SEQ ASC, PLAN_SEQ DESC
+388                                            ) ROW_NUM
+389                     FROM
+390                     (
+391                         SELECT DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, PLAN_SEQ, PLAN_ID, MODELING_ID
+392                              , CASE WHEN PLAN_TYPE = 'PR' THEN 4
+393                                     WHEN PLAN_TYPE = 'MA' THEN 3
+394                                     WHEN PLAN_TYPE = 'SE' THEN 2
+395                                     WHEN PLAN_TYPE = 'FN' THEN 1
+396                                     ELSE 9
+397                                END AS SORT_SEQ
+398                           FROM SCP_PLAN_VERSION_V
+399                          WHERE 1 = 1
+400                            AND DIVISION_ID          = V_P_DIVISION_ID   /* 변수 */
+401                            AND PLAN_CYCLE           = 'WEEKLY'
+402                            /* 191219 FN만 조회 */
+403                            /* AND    plan_type       NOT IN ('TE', 'TM') */
+404                            AND PLAN_TYPE            = 'FN'
+--
+## PR_SSP_ANL_SHIP_REQ_SEMI SCP_ANL_SHIPMENT_PLAN_SEMI [201, 278]
+189          , 'PLANT'        AS SITE_TYPE
+190          /* PJ20209642 : BOD LT 1단계 개발 */
+191          /* , sp.yyyymmdd */
+192          /* AS-IS 는 문자 yyyymmdd + 숫자 Before_lt 의 숫자 덧셈(날짜 덧셈 아님) */
+193          , CASE WHEN BOD.SEGMENT3 = 'A' THEN SP.YYYYMMDD
+194                 ELSE TO_CHAR(TO_NUMBER(SP.YYYYMMDD) + BOD.BEFORE_LT)
+195            END            AS YYYYMMDD
+196          , SP.QTY
+197          , V_USER_ID      AS CREATED_BY
+198          , SYSDATE        AS CREATION_DATE
+199          , V_USER_ID      AS LAST_UPDATED_BY
+200          , SYSDATE        AS LAST_UPDATE_DATE
+201       FROM SCP_ANL_SHIPMENT_PLAN_SEMI SP
+202          , SCP_MST_BOD_N_V            BOD  /* 20210707 PJ20209643 scp_mst_bod_v 에서 scp_mst_bod_n_v로 변경 */
+203          , SCM_MST_SITE               FS
+204          , SCM_MST_SITE               TS
+205          /* 20211012 추가 키가 겹치는 경우 제외 */
+206          , DM_PLN_SHIPMENT_REQ        E
+207      WHERE SP.DIVISION_ID      = BOD.DIVISION_ID
+208        AND SP.BOD_ID           = BOD.BOD_ID
+209        AND SP.DIVISION_ID      = FS.DIVISION_ID
+210        AND SP.FROM_SITE        = FS.SCM_SITE_ID
+211        AND SP.DIVISION_ID      = TS.DIVISION_ID
+212        AND SP.TO_SITE          = TS.SCM_SITE_ID
+213        AND SP.DIVISION_ID      = E.DIVISION_ID(+)
+214        AND SP.BOD_ID           = E.BOD_ID(+)
+215        AND SP.ITEM_ID          = E.ITEM_ID(+)
+216        AND SP.YYYYMMDD         = E.YYYYMMDD(+)
+217        AND E.MEASURE(+)        = 'SHIP_REQ'
+218        AND TS.PLANT_ID        <> FS.PLANT_ID
+219        AND FS.SITE_TYPE        = 'PLANT'
+220        /* START E20260202-000140 [SCM PI] PACK TO PACK BIZ 추가 */
+221        AND (   (FS.OPERATION_GROUP = 'A' AND FS.OSP_YN = 'N')
+222             OR (FS.OPERATION_GROUP = 'P' AND SP.DIVISION_ID = '40' AND FS.OSP_YN = 'N')
+223             OR (FS.OPERATION_GROUP = 'P' AND SP.DIVISION_ID = '82')
+--
+266          , SP.FROM_SITE   AS PLANT_SITE_ID
+267          , 'PLANT'        AS SITE_TYPE
+268          /* PJ20209642 : BOD LT 1단계 개발 */
+269          /* , sp.yyyymmdd */
+270          , CASE WHEN BOD.SEGMENT3 = 'A' THEN SP.YYYYMMDD
+271                 ELSE TO_CHAR(TO_NUMBER(SP.YYYYMMDD) + BOD.BEFORE_LT)
+272            END            AS YYYYMMDD
+273          , SP.QTY
+274          , V_USER_ID      AS CREATED_BY
+275          , SYSDATE        AS CREATION_DATE
+276          , V_USER_ID      AS LAST_UPDATED_BY
+277          , SYSDATE        AS LAST_UPDATE_DATE
+278       FROM SCP_ANL_SHIPMENT_PLAN_SEMI SP
+279          , SCP_MST_BOD_N_V            BOD  /* 20210707 PJ20209643 scp_mst_bod_v 에서 scp_mst_bod_n_v로 변경 */
+280          , SCM_MST_SITE               FS
+281          , SCM_MST_SITE               TS
+282          /* 20211012 추가 키가 겹치는 경우 제외 */
+283          , DM_PLN_SHIPMENT_REQ        E
+284      WHERE SP.DIVISION_ID      = BOD.DIVISION_ID
+285        AND SP.BOD_ID           = BOD.BOD_ID
+286        AND SP.DIVISION_ID      = FS.DIVISION_ID
+287        AND SP.FROM_SITE        = FS.SCM_SITE_ID
+288        AND SP.DIVISION_ID      = TS.DIVISION_ID
+289        AND SP.TO_SITE          = TS.SCM_SITE_ID
+290        AND SP.DIVISION_ID      = E.DIVISION_ID(+)
+291        AND SP.BOD_ID           = E.BOD_ID(+)
+292        AND SP.ITEM_ID          = E.ITEM_ID(+)
+293        AND SP.YYYYMMDD         = E.YYYYMMDD(+)
+294        AND E.MEASURE(+)        = 'SHIP_REQ'
+295        AND TS.PLANT_ID        <> FS.PLANT_ID
+296        AND FS.SITE_TYPE        = 'PLANT'
+297        /* START E20260202-000140 [SCM PI] PACK TO PACK BIZ 추가 */
+298        AND (   (FS.OPERATION_GROUP = 'A' AND FS.OSP_YN = 'N')
+299             OR (FS.OPERATION_GROUP = 'P' AND SP.DIVISION_ID = '40' AND FS.OSP_YN = 'N')
+300             OR (FS.OPERATION_GROUP = 'P' AND SP.DIVISION_ID = '82')
+--

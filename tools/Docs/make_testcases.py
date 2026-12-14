@@ -41,6 +41,16 @@ sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))  # asis_variant
 from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 
 TODAY = datetime.date.today().strftime('%Y-%m-%d')
+# 2026-12-11 VMO 20261201195718_SELF: 문서 생성 업무 입력값(Doc/gen/<ID>/_doc_inputs.json 의 author, date)을 작성 표시에 씀. 파일이 없으면 종전처럼 TODAY, 작성자 없음
+def doc_inputs(ID):
+    """(작성일, 작성자). 파일이 없거나 값이 비면 (TODAY, ''). make_docs.doc_inputs 와 같은 규칙"""
+    f = os.path.join(ROOT, 'Doc', 'gen', ID, '_doc_inputs.json')
+    if not os.path.isfile(f): return TODAY, ''
+    try:
+        d = json.load(open(f, encoding='utf-8-sig'))
+    except Exception as e:
+        print(f'[{ID}] [WARN] 문서 입력값 파일 읽기 실패, 작성일 {TODAY}, 작성자 빈칸으로 씀: {e}'); return TODAY, ''
+    return (str(d.get('date') or '').strip() or TODAY), str(d.get('author') or '').strip()
 FONT_NAME = '맑은 고딕'
 BASE_F = Font(name=FONT_NAME, size=10); BOLD_F = Font(name=FONT_NAME, size=10, bold=True)
 TITLE_F = Font(name=FONT_NAME, size=14, bold=True, color='1F4E79')
@@ -851,7 +861,8 @@ def build(ID):
     allt = [t for _, B in sheets for t in B.tcs]
     # 0.개요
     ov = Plain(wb.create_sheet('0.개요'), [26, 70, 18, 18, 18, 18])
-    ov.title(f'{S.ID} {S.name} — 단위테스트', f'작성 {TODAY} · 실제 사용자 흐름(디자인 → 조회조건 → 조회 → INSERT → UPDATE → 저장 → DELETE → 팝업 → 권한·Division) 순 · 정합검증 원장의 자동검증 결과를 행마다 연결')
+    dd, da = doc_inputs(S.ID)
+    ov.title(f'{S.ID} {S.name} — 단위테스트', f'작성 {dd}' + (f', 작성자 {da}' if da else '') + ' · 실제 사용자 흐름(디자인 → 조회조건 → 조회 → INSERT → UPDATE → 저장 → DELETE → 팝업 → 권한·Division) 순 · 정합검증 원장의 자동검증 결과를 행마다 연결')
     for k, v in [('화면', f'{S.ID} {S.name}'), ('메뉴 경로', S.menu_path), ('TO-BE 배선', '\n'.join(f"{r.get('sheet')}/{r.get('btn')} → {r.get('proc')}" for r in S.proc_meta) or '원천 없음'),
                  ('저장 대상 테이블', ', '.join(f"{t}({'/'.join(sorted(o))})" for t, o in S.tgt_tables.items()) or '원천 없음'),
                  ('시트 구성', ('Division 별 시트 — ' + ', '.join(n for n, _ in sheets)) if S.split else "단일 시트 '테스트' — Division 별 별도 작업 없음"),
@@ -1011,8 +1022,25 @@ def save(wb, ID, name, out):
     return p
 
 
+def cli_arg_error(a):
+    """실행 인자 검사. 모르는 옵션이나 값 없는 --out 이면 오류 문구, 정상이면 ''"""
+    i = 0
+    while i < len(a):
+        x = a[i]
+        if x == '--out':
+            if i + 1 >= len(a) or a[i + 1].startswith('--'): return '--out 값 없음'
+            i += 2; continue
+        if x.startswith('-') and x not in ('--help', '-h'): return f'모르는 옵션 {x}'
+        i += 1
+    return ''
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]; out = os.path.join(ROOT, 'Doc', '단위테스트')
+    # 2026-12-10 VMO 20261202071254_SELF_2: 사용법에 없는 옵션, 값 없는 --out 이면 문서를 만들지 않고 사용법만 출력(--help, -h 만이면 0, 그 밖 2)
+    err = cli_arg_error(args)
+    if err: print(f'인자 오류: {err}'); print(__doc__); sys.exit(2)
+    if any(x in ('--help', '-h') for x in args): print(__doc__); sys.exit(0)
     if '--out' in args: i = args.index('--out'); out = args[i + 1]; args = args[:i] + args[i + 2:]
     ids = [a.upper() for a in args if not a.startswith('--')]
     if not ids: sys.exit(__doc__)

@@ -1,0 +1,126 @@
+{
+  "id": "20261210042056_SELF",
+  "at": "2026-12-10T04:20:56+09:00",
+  "ms": 1796844056805,
+  "source": "self",
+  "status": "applied",
+  "sig": "verify_query.py selftest 에 no run run n 시험 추가와 개선안 verify 명령을 selftest 로 정정",
+  "title": "verify_query.py selftest 에 --no-run, --run N 시험 추가와 개선안 verify 명령을 'selftest' 로 정정",
+  "evidence": "verify_query.py selftest 출력 55건 중 no-run, 미실행 표본 0건(Grep 'no-run|미실행' 0건). 개선안 verify 의 '--selftest' 는 사용법만 출력하고 종료 코드 0 아님",
+  "targets": [
+    "tools/Analysis/verify_query/verify_query.py"
+  ],
+  "before_after": "selftest 에 make --run N 경로의 files[].norun=True, at='미실행' 확인 1건 추가",
+  "verify": "python -u tools/Analysis/verify_query/verify_query.py selftest. 지금 PASS 55, no-run 시험 0건. 기대 PASS 56 이상, no-run 시험 1건 PASS",
+  "rollback": "verify_query.py .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:51:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:53:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1852"
+    },
+    {
+      "at": "2026-12-12T18:54:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:55:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T18:55:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -u tools/Analysis/verify_query/verify_query.py selftest. 반영 전 PASS 56, no-run 시험 0건 → 반영 뒤 PASS 57, FAIL 0, no-run 시험 1건 PASS, 종료 코드 0, ALL PASS (2026-12-12 18:55:16). 실행 생략 분기, --no-run 해석, --run N 해석을 메모리에서 하나씩 빼면 3번 다 종료 코드 1, 새 시험만 FAIL (18:55:06). 시험 전후 Doc/verify/_vq/runs.jsonl, INDEX.c · 변경 9개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/test/t_orch_viewlist.js",
+      "log": ".vibe\\logs\\2026-12-12T18-54-06_20261210042056SELF_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.8024287999999999,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/scripts/prompt_catalog.py",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_viewlist.js",
+        "tools/Harness/rules/toolhealth_t6_ok.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:11:32+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8239, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 27.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261211184855_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202110609_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797069089331,
+  "autoFp": "ac9b5dc246",
+  "applyStartMs": 1797069244809,
+  "aiEndMs": 1797069343929,
+  "verifyJudge": {
+    "at": "2026-12-12T18:55:49+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1852",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797069349162,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Analysis/verify_query/verify_query.py selftest: 종료 코드 0, 마지막 줄 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 사본(.bak_20261212_self1852) selftest: no-run 시험 0건으로 일치. PASS 는 56건으로 개선안에 적힌 55건과 1건 다름(개선안 건수 오기, 반영 전 출력 줄을 다시 세어 확인)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 PASS 57건(기대 56 이상), FAIL 0건, 'PASS --no-run, --run N = 사내 실행 0번, 미실행 표시' 1건"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/verify_query/verify_query.py"
+    ],
+    "verify_result": "python -u tools/Analysis/verify_query/verify_query.py selftest. 반영 전 PASS 56, no-run 시험 0건 → 반영 뒤 PASS 57, FAIL 0, no-run 시험 1건 PASS, 종료 코드 0, ALL PASS (2026-12-12 18:55:16). 실행 생략 분기, --no-run 해석, --run N 해석을 메모리에서 하나씩 빼면 3번 다 종료 코드 1, 새 시험만 FAIL (18:55:06). 시험 전후 Doc/verify/_vq/runs.jsonl, INDEX.csv 수정 시각 변화 없음",
+    "note": "20261203170727_SELF 는 회신 이상 줄 제한 건이라 이 안의 문제를 해결하지 않음. selftest 함수에만 시험 1건을 더했고 make 동작 코드는 바꾸지 않음. 실제 DB 접속으로 make --no-run 을 돌리는 확인은 하지 않음(대역 사용). run_all.js 전체 시험은 묶음 지시에 따라 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261210042056_SELF",
+  "earlyClosed": "2026-12-12T18:55:49+09:00"
+}

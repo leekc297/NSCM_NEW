@@ -1,0 +1,110 @@
+{
+  "id": "20261210192344_SELF",
+  "at": "2026-12-10T19:23:44+09:00",
+  "ms": 1796898224912,
+  "source": "self",
+  "status": "applied",
+  "sig": "t_offthread.js sn worker 비교에서 걸린 시간 ms 을 빼고 비교",
+  "title": "t_offthread.js ④ S1 worker 비교에서 걸린 시간(ms)을 빼고 비교",
+  "evidence": "tools/VibeManager/selfcheck-s1.js:88 반환값 hidden '${hs.ms}ms', undef '${u.ms}ms'. tools/VibeManager/test/t_offthread.js:72 JSON.stringify(q1) === JSON.stringify(q2) 통째 비교. 2026-12-10 run_all 반영 전 통과, 반영 뒤와 단독 재실행에서 FAIL",
+  "targets": [
+    "tools/VibeManager/test/t_offthread.js"
+  ],
+  "before_after": "q1, q2 통째 비교 → items, files 와 hidden, undef 의 건수 부분만 비교('· NNms' 제거)",
+  "verify": "node tools/VibeManager/test/t_offthread.js tools/VibeManager 지금 PASS 14 FAIL 1(④ S1 worker) → 기대 PASS 15 FAIL 0",
+  "rollback": "t_offthread.js:72 비교식을 종전 JSON.stringify 통째 비교로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T11:11:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:11:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 11:10:25), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self1111"
+    },
+    {
+      "at": "2026-12-12T11:11:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:12:21+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261210222929_SELF 와 원인, 대상이 같은 안. t_offthread.js:72-75 에 반영돼 있어 편집하지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-12T11:12:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(12.6초) · 21.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T11:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 PASS 14 FAIL 1(개선안에 적힌 값, 이번에 재지 않음. 변경이 이미 들어가 있음) → 지금 PASS 16 FAIL 0. 출력 줄 'PASS ④ S1 worker = 같은 스레드', 'PASS ④ ms 만 다른 두 결과 = 같음', 'ALL PASS'. node --check tools/VibeManager/test/t_offthread.js 출력 없음(구문 오류 0). 2026-12-12 11:11:59 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-12T11-11-38_20261210192344SELF_claude_orch.log",
+      "sec": 39,
+      "costUsd": 0.47897900000000004,
+      "files": [
+        "tools/VibeManager/test/t_spec_ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:16:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 실패 1, 시험 301/301개 파일 통과(PASS 7959, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203071837_SELF",
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797041461615,
+  "autoFp": "fe03309bda",
+  "applyStartMs": 1797041497169,
+  "aiEndMs": 1797041537899,
+  "verifyJudge": {
+    "at": "2026-12-12T11:12:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(12.6초) · 21.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1111",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797041563214,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_offthread.js tools/VibeManager 실행. PASS 16 FAIL 0, 마지막 줄 'ALL PASS'. 'PASS ④ S1 worker = 같은 스레드' 확인. 기대 PASS 15 보다 1건 많은 것은 20261210222929_SELF 가 75줄에 더한 시험 1건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전 PASS 14 FAIL 1(개선안에 적힌 값, 이번에 재지 않음. 변경이 이미 들어가 있음) → 지금 PASS 16 FAIL 0. 출력 줄 'PASS ④ S1 worker = 같은 스레드', 'PASS ④ ms 만 다른 두 결과 = 같음', 'ALL PASS'. node --check tools/VibeManager/test/t_offthread.js 출력 없음(구문 오류 0). 2026-12-12 11:11:59",
+    "note": "20261210222929_SELF 와 원인, 대상이 같은 안. t_offthread.js:72-75 에 반영돼 있어 편집하지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261210192344_SELF",
+  "earlyClosed": "2026-12-12T11:12:43+09:00"
+}

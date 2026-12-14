@@ -5,7 +5,7 @@ const path = require('path'); const fs = require('fs'); const os = require('os')
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vision-')); const vibeDir = path.join(root, '.vibe'); const mem = path.join(root, 'mem');
 for (const d of [path.join(vibeDir, 'orch'), path.join(root, 'tools', 'Harness'), mem]) fs.mkdirSync(d, { recursive: true });
-fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { visionRetired: false } })); // 2026-12-08 큰 그림 점검 끔(기본). 아래 시험은 다시 켠 상태로 종전 동작 확인
+fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { visionRetired: false, improveByRole: false } })); // 2026-12-08 큰 그림 점검 끔(기본). 아래 시험은 다시 켠 상태로 종전 동작 확인
 fs.writeFileSync(path.join(mem, 'feedback_vmo_self_heal_restart_20261120.md'), 'VMO 목적 = 화면이 안 열리면 스스로 원인·해결·다시 실행');
 fs.writeFileSync(path.join(mem, 'feedback_other.md'), '관계없는 메모리');
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
@@ -40,7 +40,7 @@ v.init({ paths: () => ({ root, vibeDir }), vmDir: dir, memDir: mem, planFile: pa
   chk('impact fix 라도 자동 범위 밖(FE) = 사용자 승인', sc.autoEligible({ source: 'vision', impact: 'fix', targets: ['nscm-fe/apps/web/src/a.tsx'], title: '안' }).ok === false);
   const imp = require(path.join(dir, 'orch-improve'));
   chk('지시문 구분 기준에 core·fix 정의', /core = VM 근간 로직 변경/.test(imp.IMPACT_RULE) && /fix = 결함 수정/.test(imp.IMPACT_RULE));
-  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { visionAutoApply: true, visionRetired: false } }));
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { visionAutoApply: true, visionRetired: false, improveByRole: false } }));
   chk('visionAutoApply true 면 VM 코드 대상 자동 반영 가능', sc.autoEligible(pr).ok === true);
   chk('같은 대상 self 안 = 종전대로 자동', sc.autoEligible(Object.assign({}, pr, { source: 'self' })).ok === true);
   // 개선안 20261126155824_SELF(L4 원장 20261125000242_VISION 단계 2): CheckList 시간 목적 = 효력 뒤 1판 실측으로만 판정(checklistEffect · 지시문 1-2)

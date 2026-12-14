@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T12:58:24+09:00",
+  "end": "2026-12-10T13:09:26+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "vmo 의 상단, 사람 확인 필요 항목 에 대해서 확인처리하거나, 제거,  보류 할 수 있도록 버턴을 추가해주세요. 확인처리하면 창이동없이 작업 실행하고 사람확인 필요에서 제거해주세요. 일괄 제거, 일괄 보류, 일괄 확인 하거나, 보류 시 1시간 이후에 다시 알림정보를 제공할 수 있도록 해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T12-58-24_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

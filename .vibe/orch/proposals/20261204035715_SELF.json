@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:57:15+09:00",
   "ms": 1796324235614,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "팝업 선택값 반영 검사가 측정을 멈춘 행 트리거 그리드 n행 셀 위치 확인 불가 팝업 열림 감지 실패 을 fail 과 값이 하나도 반영되지 않음 으로 적는 결함",
   "title": "팝업 선택값 반영 검사가 측정을 멈춘 행(트리거 그리드 0행, 셀 위치 확인 불가, 팝업 열림 감지 실패)을 FAIL 과 '값이 하나도 반영되지 않음'으로 적는 결함",
   "evidence": "입력 key S16|C|M4. 원장 SSP0015 T-1e790a5d, SSP0021 T-82350dfd, SSP0023 T-e9267327 증거 '[검사기 미검증] ERP_SO_NO 트리거 그리드 0행(…T305) — 팝업에서 가져온 값이 행에 하나도 반영되지 않음'. Doc/e2e/specs/_trace.spec.ts:1841, :1846, :1852, :1866, :1867 이 측정을 멈추고 done.ok=false 로 넣는다. :1887 은 이것을 'FAIL'과 '팝업에서 가져온 값이 행에 하나도 반영되지 않음'으로, :1888 은 FAIL 과 같은 꼬리로 적는다. tools/Harness/verify/judge.py:3358 RX_TOOLFAIL 이 결과만 미검증으로 바꾸고 꼬리 문장은 남긴다. 팝업을 열지 못한 행에 값 미반영이라는 측정 결과가 적혀 결과와 증거가 어긋난다.",
@@ -18,17 +18,111 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11T16:25:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T16:25:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 16:24:39), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1625"
+    },
+    {
+      "at": "2026-12-11T16:25:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T16:30:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T16:30:26+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 증거에 '트리거 그리드 0행'과 '하나도 반영되지 않음'이 같이 있는 행 수 확인: 반영 전 76행(스캔 2026-12-04 01:05:3 (다음 실행이 있어야 확인) / v2 tools/E2E 에서 VERIFY_ID=SSP0060 npx playwright test ../../Doc/e2e/specs/_trace.spec.ts --list 로드 정상. (tools/E2E 에서 VERIFY_ID=SSP0060 npx playwright test ../../Doc)"
+    },
+    {
+      "at": "2026-12-11T16:30:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-11 engine_selfcheck 반영 전 PASS(99.6초) → 반영 뒤 PASS(46.6초, TSC 0 신규 0). playwright --list 는 권한 승인 차단으로 미실행. v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 0행) · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-11T16-25-13_20261204035715SELF_claude_orch.log",
+      "sec": 210,
+      "costUsd": 0.7536962,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/verify/_engine_selfcheck.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|C|M4|측정 실패 증거 꼬리",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796973897804,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796973912055,
+  "aiEndMs": 1796974123346,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 증거에 '트리거 그리드 0행'과 '하나도 반영되지 않음'이 같이 있는 행 수 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 0행(측정을 멈춘 행은 '[측정 실패]' 문장만 남음).",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-11T16:28:47+09:00"
+    },
+    {
+      "n": 2,
+      "text": "tools/E2E 에서 VERIFY_ID=SSP0060 npx playwright test ../../Doc/e2e/specs/_trace.spec.ts --list 로드 정상.",
+      "why": "tools/E2E 에서 VERIFY_ID=SSP0060 npx playwright test ../../Doc/e2e/specs/_trace.spec.ts --list 를 Bash(env 앞붙임, 앞붙임 없음), PowerShell 로 시도했고 모두 'This command requires approval' 로 권한 승인 차단됨. 반영 전, 반영 뒤 둘 다 ",
+      "status": "open",
+      "at": "2026-12-11T16:28:47+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-11T16:28:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1625",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796974226310,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS(full 99.6초, TSC 0, SELFTEST_JS 49, PY 104, 신규 0) → 반영 뒤 PASS(full 46.6초, TSC 0(신규 0), JS_SYNTAX 0, SPEC_SIZE 0)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "tools/E2E 에서 VERIFY_ID=SSP0060 npx playwright test ../../Doc/e2e/specs/_trace.spec.ts --list 를 Bash(env 앞붙임, 앞붙임 없음), PowerShell 로 시도했고 모두 'This command requires approval' 로 권한 승인 차단됨. 반영 전, 반영 뒤 둘 다 미실행"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_trace.spec.ts"
+    ],
+    "verify_result": "2026-12-11 engine_selfcheck 반영 전 PASS(99.6초) → 반영 뒤 PASS(46.6초, TSC 0 신규 0). playwright --list 는 권한 승인 차단으로 미실행. v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 0행)",
+    "note": "20261204035714_SELF 는 넣을 칸 0개 항목만 NA 로 빼는 수정(:1826-1833)이라 이번 문제를 해결하지 않아 이번 안을 반영함. 변경: done 타입에 measured?: boolean 추가(:1842), 팝업을 열고 고른 경우만 measured:true(:1891), 판정 직전 !d.measured 면 put(row,'ERROR','[측정 실패] '+d.ev) 후 continue(:1894). 측정을 멈추는 done.set 5곳(트리거 그리드 0행, 셀 위치 확인 불가 2곳, T311 신규 행 없음, 팝업 열림 감지 실패)은 measured 가 없어 FAIL 과 '하나도 반영되지 않음' 꼬리가 붙지 않음. :2856 W4d 쪽 같은 꼬리는 이 안의 대상 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261204035715_SELF"
 }

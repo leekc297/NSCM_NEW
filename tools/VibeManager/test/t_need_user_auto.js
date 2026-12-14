@@ -37,8 +37,15 @@ sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docSt
   chk('⑦ orch.needUserAuto false = 하지 않음', agent.autoNeedUser() === 0 && g(i8).status === 'need-user');
   HJ({ autoDenyKeys: [] });
   chk('⑧ 사용자가 금지 목록을 비우면 AS-IS 안도 자동', agent.autoNeedUser() >= 1 && g(i7).status === 'acting');
+  // 개선안 20261210222929_SELF: 업무 작업에서 중지(job.item.end cancel)한 화면의 사람 확인 사건은 자동 재조치 안 함
+  const mkS = (scr, sig) => { const i = watch.raise('R1', { screen: scr, sig, title: sig, evidence: {} }); watch.update(i.id, { status: 'need-user', agent: { next_for_user: 'tools/VibeManager/orch-batch.js 확인 뒤 개선안 반영' } }, { by: 'VMO', what: '사용자 확인 필요' }); return i.id; };
+  const i10 = mkS('SSPX01', 'na|cancel'); const i11 = mkS('SSPX02', 'na|nocancel');
+  watch.onEvent({ type: 'job.item.end', job: 'J_T', screen: 'SSPX01', status: 'cancel', ms: Date.now() });
+  agent.autoNeedUser();
+  chk('⑩ cancel 뒤 그 화면 사건 = 사람 확인 그대로, 중지 표시와 기록', g(i10).status === 'need-user' && !g(i10).autoRec && !!g(i10).cancelHold && g(i10).cancelJob === 'J_T' && (g(i10).actions || []).some(a => /중지\(cancel\)/.test(a.what)), g(i10));
+  chk('⑪ 중지 안 한 다른 화면 사건 = 종전대로 자동 진행', g(i11).status === 'open' && !!g(i11).autoRec && !g(i11).cancelHold, g(i11));
   const src = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
-  chk('⑨ 조치 결과가 사람 확인이면 바로 다시 판정, 창이 열린 동안 1분마다 판정, 닫으면 멈춤', src.includes("if (patch.status === 'need-user') setTimeout(autoNeedUser, 100);") && src.includes('needTimer = setInterval(autoNeedUser, opts.needAutoMs || 60000)') && src.includes('if (needTimer) { clearInterval(needTimer); needTimer = null; }'));
+  chk('⑨ 조치 결과가 사람 확인이면 바로 다시 판정, 창이 열린 동안 1분마다 판정, 닫으면 멈춤', src.includes("if (patch.status === 'need-user') setTimeout(autoNeedUser, 100);") && src.includes('needTimer = setInterval(() => { autoNeedUser();') && src.includes('opts.needAutoMs || 60000)') && src.includes('if (needTimer) { clearInterval(needTimer); needTimer = null; }'));
   agent.stop('시험'); if (release) release({ ok: true }); await hold; await new Promise(r2 => setTimeout(r2, 200)); agent.stop('시험');
   try { agent.dispose(); } catch { } try { sc.dispose(); } catch { } try { im.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

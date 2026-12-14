@@ -1,0 +1,29 @@
+{
+  "id": "20261213141951_SELF",
+  "at": "2026-12-13T14:19:51+09:00",
+  "ms": 1797139191860,
+  "source": "self",
+  "status": "pending",
+  "sig": "mes pack.json selftest 값을 팩 전용 selftest.js 로 변경",
+  "title": "mes pack.json selftest 값을 팩 전용 selftest.js 로 변경",
+  "evidence": "tools/packs/domain/mes/pack.json selftest = ../_lib/domain_check.js. 인자 없는 실행 출력 RESULT {\"packs\":0,\"pass\":0,\"fail\":0}, 종료 코드 0. 열린 안 20261208234800_SELF 의 대상은 selftest.js 뿐이고 pack.json 은 없음",
+  "targets": [
+    "tools/packs/domain/mes/pack.json"
+  ],
+  "before_after": "selftest '../_lib/domain_check.js' → 'selftest.js', selftest_note 삭제. 20261208234800_SELF 반영 뒤에 적용",
+  "verify": "node tools/packs/selftest_all.js --only domain-mes 의 PACK run.pass. 지금 0(2026-12-13 14:18 측정). 기대 = selftest 'selftest.js', run.code 0, run.pass 1 이상",
+  "rollback": "selftest 값을 ../_lib/domain_check.js 로 되돌리고 selftest_note 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209004406_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

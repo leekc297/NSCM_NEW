@@ -1,13 +1,15 @@
 {
-  "written_at": "2026-12-05 17:34:29",
+  "written_at": "2026-12-13 15:06:41",
   "proposal": "20261205162009_SELF",
   "generator": "%TEMP%/vm_p11_tools/p11_confirm.js (vm-project-create.js plan/apply, spec_build.py, vm-tobe-propose.js needsFromSpec/propose/commit)",
   "project": {
     "root": "%TEMP%\\vm_p11_project",
     "id": "P11TEST",
     "kind": "greenfield",
-    "create": "새로 씀 6, 건너뜀 0(내용 다름 0), 새 폴더 8",
-    "created": [
+    "create": "새로 씀 0, 건너뜀 6(내용 다름 0), 새 폴더 0",
+    "created": [],
+    "dirsMade": [],
+    "skipped": [
       "vibe/project.json",
       "vibe/harness.json",
       "vibe/rules/00_PROJECT.md",
@@ -15,17 +17,6 @@
       ".claude/settings.json",
       ".env.example"
     ],
-    "dirsMade": [
-      "vibe/rules",
-      ".claude/rules",
-      ".claude/hooks",
-      "Doc/gen",
-      "Doc/verify",
-      "Doc/tobefacts",
-      "Doc/UI_CHECKLIST",
-      "Doc/spec"
-    ],
-    "skipped": [],
     "raced": []
   },
   "spec": {
@@ -45,10 +36,10 @@
         "  grid_columns.csv   0행 (-)",
         "  actions.csv        13행 (초안 13)",
         "  validations.csv    10행 (미해결 10)",
-        "  data.csv           34행 (미해결 34)",
+        "  data.csv           34행 (초안 34)",
         "  rules.csv          8행 (초안 8)",
         "  sources.csv        68행",
-        "  미해결 44건, 열로 표현 못 한 문장 146건, 원천 없는 행 유지 0건",
+        "  미해결 10건, 열로 표현 못 한 문장 109건, 원천 없는 행 유지 0건",
         "  확정 유지 0, 초안으로 되돌림 0, 원천에서 사라짐 0"
       ],
       "stderr": [
@@ -120,38 +111,6 @@
     {
       "rank": 1,
       "recommended": true,
-      "id": "NSCM+ag-grid-enterprise",
-      "name": "NSCM 형 (그리드 ag-grid-enterprise)",
-      "source": "variant",
-      "items": {
-        "fe": "react18-nscm",
-        "grid": "ag-grid-enterprise",
-        "be": "springboot35-mybatis",
-        "db": "oracle19c",
-        "logic": "sp",
-        "dataAccess": "mybatis",
-        "feTemplate": "meta"
-      },
-      "components": [
-        "i18next",
-        "ag-grid-enterprise"
-      ],
-      "coverage": "8개 중 8개",
-      "unmet": [],
-      "pack": false,
-      "packMissing": [
-        "ag-grid-enterprise"
-      ],
-      "paid": [
-        "ag-grid-enterprise"
-      ],
-      "warnings": [
-        "메타 구동 FE 템플릿과 그리드 ag-grid-enterprise"
-      ]
-    },
-    {
-      "rank": 2,
-      "recommended": false,
       "id": "NSCM+react-pivottable",
       "name": "NSCM 형 + react-pivottable",
       "source": "variant",
@@ -181,7 +140,7 @@
       "warnings": []
     },
     {
-      "rank": 3,
+      "rank": 2,
       "recommended": false,
       "id": "NSCM+wijmo-olap",
       "name": "NSCM 형 + wijmo-olap",
@@ -209,6 +168,35 @@
       "paid": [
         "wijmo-flexgrid",
         "wijmo-olap"
+      ],
+      "warnings": []
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "id": "SAMWON+ag-grid-enterprise",
+      "name": "SAMWON 형 (그리드 ag-grid-enterprise)",
+      "source": "variant",
+      "items": {
+        "fe": "react19-vite-tailwind",
+        "grid": "ag-grid-enterprise",
+        "be": "express-mssql",
+        "db": "mssql",
+        "logic": "app",
+        "dataAccess": "sql",
+        "feTemplate": "plain"
+      },
+      "components": [
+        "ag-grid-enterprise"
+      ],
+      "coverage": "8개 중 8개",
+      "unmet": [],
+      "pack": false,
+      "packMissing": [
+        "ag-grid-enterprise"
+      ],
+      "paid": [
+        "ag-grid-enterprise"
       ],
       "warnings": []
     }
@@ -274,8 +262,8 @@
   "devOnly": [],
   "short": null,
   "confirm": {
-    "plan": "NSCM+ag-grid-enterprise",
-    "at": "2026-12-05 17:34:29",
+    "plan": "NSCM+react-pivottable",
+    "at": "2026-12-13 15:06:41",
     "by": "VMO 권장안 자동 확정(사용자 상시 지시 2026-12-03)",
     "rules": 17,
     "layout": {
@@ -292,9 +280,8 @@
         "db.hardSql"
       ]
     },
-    "written": [
-      "vibe/tobe_stack.json",
-      "vibe/rules/tobe_rule_registry.csv",
+    "written": [],
+    "same": [
       "fe/src/foundation/.gitkeep",
       "fe/src/shared/.gitkeep",
       "fe/src/features/.gitkeep",
@@ -308,102 +295,39 @@
       "fe/README.md",
       "be/README.md"
     ],
-    "same": [],
     "diffs": [
       {
-        "path": "vibe/project.json",
-        "what": "tobe 항목 없음"
+        "path": "vibe/tobe_stack.json",
+        "what": "있는 파일과 내용 다름(덮지 않음)"
+      },
+      {
+        "path": "vibe/rules/tobe_rule_registry.csv",
+        "what": "있는 파일과 내용 다름(덮지 않음)"
       }
     ]
   },
-  "files": [
-    {
-      "path": "vibe/tobe_stack.json",
-      "sha256": "92d0dc96149a1fe5205103446f144c84f8d020aa4a553dd1cd061f4d83ac5fcf",
-      "exists": true
-    },
-    {
-      "path": "vibe/rules/tobe_rule_registry.csv",
-      "sha256": "61e533f024b159015c716dd1617da1c2ae8fca19f16f338fd0b971fc554dd0e7",
-      "exists": true
-    },
-    {
-      "path": "fe/src/foundation/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "fe/src/shared/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "fe/src/features/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "fe/src/web/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "be/src/main/java/app/controller/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "be/src/main/java/app/service/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "be/src/main/java/app/service/impl/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "be/src/main/java/app/base/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "be/src/main/java/app/mapper/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "be/src/main/resources/mapper/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "exists": true
-    },
-    {
-      "path": "fe/README.md",
-      "sha256": "372f308effecd2115f6b340dcf5aef7578c8e013eb30b4f79cf5c493191366cf",
-      "exists": true
-    },
-    {
-      "path": "be/README.md",
-      "sha256": "c330d07baa80616dc33cd36d43169b368abb4b17142482cfb3c1db55273539b2",
-      "exists": true
-    }
-  ],
+  "files": [],
   "overwrite": {
-    "count": 0,
+    "count": 3,
     "run": {
-      "count": 0,
-      "paths": [],
-      "before": 0
+      "count": 2,
+      "paths": [
+        "Doc/spec/_summary.json",
+        "vibe/project.json"
+      ],
+      "before": 41
     },
     "commitStep": {
-      "count": 0,
-      "paths": [],
-      "before": 15
+      "count": 1,
+      "paths": [
+        "vibe/project.json"
+      ],
+      "before": 41
     },
     "method": "시험 프로젝트 폴더 전 파일 sha256 비교. run = 실행 전 → 실행 뒤, commitStep = 생성·요구 원장 뒤 확정 직전 → 확정 뒤(있던 파일 중 바뀌거나 사라진 수)",
-    "after": 29
+    "after": 41
   },
   "rollback": "%TEMP%\\vm_p11_project 폴더와 이 파일 삭제",
-  "started": "2026-12-05 17:34:29",
-  "ms": 165
+  "started": "2026-12-13 15:06:40",
+  "ms": 176
 }

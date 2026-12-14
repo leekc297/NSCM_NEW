@@ -130,7 +130,12 @@ function renderMd(d, meta) {
   L.push(`# 규모 등급 변경 차이 원장 ${d.from} → ${d.to}`, '');
   L.push(`- 프로젝트 ${m.id || '미지정'} · 업무 분야 ${m.domain || '미지정'} · 방언 ${m.dialect || 'oracle19c'} · 작성 ${m.at || ''}`);
   L.push(`- 생성기 tools/Harness/generative/scale_diff.js · 근거 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4 267줄, 3.11.5 385줄`);
-  L.push(`- 상태 확정 대기. 재생성 요청 초안 vibe/gen/regen_batch_${d.from}_${d.to}.json 은 승인 뒤 BATCH JOB 으로 요청함`, '');
+  L.push(`- 상태 확정 대기. 재생성 요청 초안 vibe/gen/regen_batch_${d.from}_${d.to}.json 은 승인 뒤 BATCH JOB 으로 요청함`);
+  // G3 게이트가 실패한 등급은 g4_db.js 가 멈춰 표를 만들지 않음. 아래 건수는 그 등급을 계산으로만 만든 값임
+  for (const [g, gt] of d.from === d.to ? [[d.from, d.gates.from]] : [[d.from, d.gates.from], [d.to, d.gates.to]]) {
+    if (gt.model === false) L.push(`- 주의 ${g} 모델 게이트 실패, 실제 흐름에서 생성되지 않음. 아래 차이는 ${g} 등급 계산값 기준임`);
+  }
+  L.push('');
   L.push('## 건수', '', '| 구분 | 추가 | 삭제 |', '|---|---|---|');
   L.push(`| 테이블 | ${d.counts.tablesAdded} | ${d.counts.tablesRemoved} |`);
   L.push(`| 칸 | ${d.counts.colsAdded} | ${d.counts.colsRemoved} |`);
@@ -243,6 +248,11 @@ function selftest() {
     const rr = run(tmp, { to: 'L', db: 'oracle19c', at: '2026-12-09T00:00:00Z' });
     ok(rr.files.every(f => fs.existsSync(path.join(tmp, f))), 'S5 파일 3개 생성');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  const withGate = (f, t) => Object.assign({}, up, { gates: { from: Object.assign({}, up.gates.from, { model: f }), to: Object.assign({}, up.gates.to, { model: t }) } });
+  const head = x => renderMd(x, {}).split('## 건수')[0];
+  const mark = g => `${g} 모델 게이트 실패, 실제 흐름에서 생성되지 않음`;
+  const hF = head(withGate(false, true)); const hT = head(withGate(true, false)); const hOk = head(withGate(true, true));
+  ok(hF.includes(mark('S')) && !hF.includes(mark('L')) && hT.includes(mark('L')) && !hT.includes(mark('S')) && !hOk.includes('모델 게이트 실패'), 'S6 모델 게이트 실패 등급만 원장 머리에 표시');
   console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS ${pass}`);
   return fail ? 1 : 0;
 }

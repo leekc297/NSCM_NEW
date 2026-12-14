@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:25:54+09:00",
   "ms": 1796768754262,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "n_n_rn_all 사건도 afterresultkill 종료인지 확인",
   "title": "20261209_072444_R7_ALL 사건도 afterResultKill 종료인지 확인",
   "evidence": "같은 서명 R7|응답 중 종료, 조치 기록 0건",
@@ -18,14 +18,86 @@
   "levelWhy": "",
   "incident": "20261209_065333_R7_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:38:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:40:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0338"
+    },
+    {
+      "at": "2026-12-10T03:40:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:42:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:42:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 03:41:08 events.jsonl:30575 claude.end 조회 · hasResult true, resultError false, afterResultKill true, exit 1. 반영 전 미측정 → 반영 뒤 hasResult true, afterResultKill true(조회만 하는 안이라 파일 변경 없음, 값 같음) · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-40-54_20261209072554INC_claude_orch.log",
+      "sec": 96,
+      "costUsd": 0.4368734,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:26:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796841441704,
+  "autoFp": "f7fbaabbd8",
+  "testsChecked": true,
+  "applyStartMs": 1796841653068,
+  "aiEndMs": 1796841751154,
+  "verifyJudge": {
+    "at": "2026-12-10T03:42:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801952798086,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0338",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841755527,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 .vibe/orch/events.jsonl 에서 claude.end 와 로그명 roleRT20261209072157security54x 를 함께 담은 줄 검색(2026-12-10 03:41:08). 1건, 30575줄: t 2026-12-09T07:24:44+09:00, exit 1, hasResult true, resultError false, afterResultKill true, lastType keep_alive, stderrTail 빈 값. 20261205142606_INC 근거(26158줄)와 같은 조합"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 03:41:08 events.jsonl:30575 claude.end 조회 · hasResult true, resultError false, afterResultKill true, exit 1. 반영 전 미측정 → 반영 뒤 hasResult true, afterResultKill true(조회만 하는 안이라 파일 변경 없음, 값 같음)",
+    "note": "사건 20261209_072444_R7_ALL 은 결과를 정상으로 받은 뒤 VMO 가 끊은 실행(afterResultKill)이 R7 '응답 중 종료'로 오른 것임. 원인과 대상이 20261205142606_INC(pending, orch-watch.js 가 afterResultKill 을 보지 않음)와 같으므로 dupOf 20261205142606_INC 로 해결 처리. targets 인 events.jsonl 은 이벤트 기록이라 고치지 않음. 사건 actions 의 '허용 범위 밖 파일 변경 4개(role-4gl-asis-measure-fail 관련)'는 이 안의 대상 밖이라 확인하지 않음"
+  },
+  "snap": "prop_20261209072554_INC",
+  "earlyClosed": "2026-12-10T03:42:35+09:00"
 }

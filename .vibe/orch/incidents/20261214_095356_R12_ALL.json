@@ -1,0 +1,98 @@
+{
+  "id": "20261214_095356_R12_ALL",
+  "at": "2026-12-14T09:53:56+09:00",
+  "ms": 1797209636841,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261210164852_INC 를 6개 세션이 반영(5.3M 토큰)",
+  "screen": "",
+  "sig": "R12|S17|T1|20261210164852_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T23:25, 마지막 2026-12-13T22:04. 세션 0b4857bf, 1d85d8b5, 259fb7f6, 882c1787, b24e9588, e37e93d1. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+  "evidence": {
+    "check": "S17",
+    "key": "S17|T1|20261210164852_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T09:56:16+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T09:59:16+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213023714_INC 에 붙임"
+    },
+    {
+      "at": "2026-12-14T09:59:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 토큰 낭비 점검의 오판. tools/VibeManager/orch-tokwatch.js:46 propOf 가 '이번 일은' 뒤 첫 안 id 를 쓰는데, 반영 요청 글의 [개선안] 본문 앞에 '- 앞선 반영 20261210164852_INC: 바뀐 파일' 줄이 있어 그 id 를 집음. 6개 세션의 본문 id 는 서로 다른 6종이고 20261210164852_INC 의 반영은 2026-12-14 03:09~03:19 1회임 · 같은 개선안이 이미 있음 20261213023714_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T09-56-21_claude_orch.log",
+      "sec": 168,
+      "turns": 24,
+      "costUsd": 0.882888,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213023714_INC",
+    "at": "2026-12-14T09:59:17+09:00"
+  },
+  "progressAt": "2026-12-14T09:59:17+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "토큰 낭비 점검의 오판. tools/VibeManager/orch-tokwatch.js:46 propOf 가 '이번 일은' 뒤 첫 안 id 를 쓰는데, 반영 요청 글의 [개선안] 본문 앞에 '- 앞선 반영 20261210164852_INC: 바뀐 파일' 줄이 있어 그 id 를 집음. 6개 세션의 본문 id 는 서로 다른 6종이고 20261210164852_INC 의 반영은 2026-12-14 03:09~03:19 1회임",
+    "level": "L3",
+    "levelWhy": "같은 원인의 S17 T1 오판 사건 7건(20261212_120209_R12_ALL, 20261212_144214_R12_ALL_3, 20261212_212918_R12_ALL, 20261213_021828_R12_ALL, 20261213_210344_R12_ALL_2, 20261214_002612_R12_ALL_2, 20261214_095356_R12_ALL). 같은 규칙 오판 2건 이상 조건에 해당",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "세션 6개에 orch-tokwatch.js summarize 를 돌리고 [개선안] 본문 id 와 대조",
+        "result": "점검이 읽은 id 는 6개 모두 20261210164852_INC, 본문 id 는 6종"
+      },
+      {
+        "grade": "A",
+        "what": "개선안 20261210164852_INC 이력과 대기 안 20261212120851_INC, 20261213023714_INC 확인",
+        "result": "반영 1회, 되돌림과 재승인 없음. 같은 원인의 대기 안 2건이 BATCH JOB B20261212_102540 마무리를 기다림"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-14 09:56~09:58 세션 6개 대조 실행. 코드 수정이 없어 t_tokwatch.js 는 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(사건 20261214_095356_R12_ALL 근거 추가)",
+      "dupOf": "20261213023714_INC",
+      "evidence": "20261213023714_INC, 20261212120851_INC 와 원인, 대상이 같음. 사건 20261214_095356_R12_ALL: 세션 0b4857bf, 1d85d8b5, 259fb7f6, 882c1787, b24e9588, e37e93d1 의 본문 id 는 20261211092841_SELF, 20261210045513_SELF, 20261210180620_SELF, 20261209074721_SELF, 20261211092839_SELF, 20261212041416_SELF 인데 orch-tokwatch.js:46 propOf 는 모두 20261210164852_INC. 같은 원인 사건 7건째",
+      "targets": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ],
+      "before_after": "전: propOf = '이번 일은' 뒤 첫 안 id. 후: '이번 일은' 뒤 글에서 마지막 줄머리 '[개선안]' 을 찾고 그 뒤 JSON 의 id 값을 씀. 없으면 종전 방식. 기준 tokRepeatMax 4 는 그대로 둠. 시험 표본에 '- 앞선 반영 <id>: 바뀐 파일' 줄이 같고 본문 id 가 다른 세션 6개는 T1 0건, 본문 id 가 같은 세션 5개는 T1 1건을 넣음",
+      "verify": "1) node tools/VibeManager/test/t_tokwatch.js : 반영 전 미측정, 반영 뒤 새 표본 포함 ALL PASS. 2) 위 세션 6개에 summarize 를 돌려 prop 확인 : 지금 6개 모두 20261210164852_INC, 반영 뒤 evidence 에 적은 6종",
+      "rollback": "orch-tokwatch.js, t_tokwatch.js 를 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 원인의 S17 T1 오판 사건 7건. 같은 규칙 오판 2건 이상 조건에 해당",
+      "recurSig": {
+        "rules": [
+          "R12|S17|T1"
+        ],
+        "funcs": [
+          "orch-tokwatch.js:propOf"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261213023714_INC"
+}

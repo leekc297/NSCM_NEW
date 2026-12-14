@@ -19,6 +19,7 @@ QC,품질 검사,QC_LIST,검사 이력 조회,query_grid,INSPECT_RESULT,4,제외
 QC,품질 검사,QC_REPORT,성적서 출력,print,INSPECT_RESULT,4,제외,제외,선택,필수,초안,
 INV,재고,INV_RECEIPT,생산 입고,result_input,INV_TRANS;PROD_RESULT,5,선택,필수,필수,필수,초안,S 선택(D16 3.9.4 S 단일 그리드 · screensAdd 로 추가)
 INV,재고,INV_STOCK,재고 현황,query_grid,INVENTORY;ITEM,5,필수,필수,필수,필수,초안,
+INV,재고,INV_TRANS_LIST,입출고 관리,query_grid,INV_TRANS;ITEM,5,필수,필수,필수,필수,초안,S 입고 출고 조정 수불 조회와 행 입력(단일 그리드). M 부터 입고 출고 입력 화면은 INV_RECEIPT INV_ISSUE
 INV,재고,INV_ISSUE,자재 출고,result_input,INV_TRANS;ITEM,5,선택,필수,필수,필수,초안,
 INV,재고,INV_COUNT,재고 실사,master_detail,INVENTORY,5,제외,선택,필수,필수,초안,
 EQP,설비,EQP_MASTER,설비 관리,query_grid,EQUIPMENT;WORK_CENTER,,제외,필수,필수,필수,초안,

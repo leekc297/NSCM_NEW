@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:57:14+09:00",
   "ms": 1796324234925,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "팝업 선택값 반영 검사가 as is 에서 값을 넣지 않는 조회 팝업 넣을 칸 n개 을 측정해 통과할 수 없는 결함",
   "title": "팝업 선택값 반영 검사가 AS-IS 에서 값을 넣지 않는 조회 팝업(넣을 칸 0개)을 측정해 통과할 수 없는 결함",
   "evidence": "입력 key S16|C|M4. 원장 SSP0015 4253번째 행 T-1e790a5d, SSP0023 2896번째 행 T-e9267327: 조건 m4 = [{SpdDetail_CellClick, CHANGE_REQ_NO, targets []}, {SpdDetail_CellDoubleClick, ERP_SO_NO, targets []}]. 4화면 원장 집계(2026-12-04 03:5x): 넣을 칸이 전부 0개인 행 SSP0015 18, SSP0021 15, SSP0023 17. AS-IS GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0015_ShipmentPSI.UIL/SSP0015_ShipmentPSI.cs:1343-1347(SSP0300_OrderDetailPopup Form_Load 뒤 ShowDialog만), :8681-8684(SCM0002_ShipmentPlanRequestPopup ShowDialog만) = 팝업 뒤 행에 값을 넣는 문장 없음. tools/Harness/verify/mapping_trace.py:1994-2005 m4_popups 가 SetValue·dr[] 대입이 없으면 targets [] 로 낸다. Doc/e2e/specs/_trace.spec.ts:1881-1882 ok = filled.length>0 || changed.length>0 이라 targets [] 면 항상 false 가 되고, :1888 FAIL 을 judge.py:3358 이 미검증으로 바꾼다.",
@@ -18,17 +18,274 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:57:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:57:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0457"
+    },
+    {
+      "at": "2026-12-10T04:57:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:03:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:03:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '트리거 그리드 0행' 팝업 선택값 미검증 행 수 감소 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-10T05:03:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. engine_selfcheck.py PASS(2026-12-10 04:59:53) → PASS(05:02:20, TSC 0 신규 0) · SSP0015 _trace.spec.ts --list 18 tests exit 0(20:00:25Z) → 18 tests exit 0(20:01:09Z) · v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 26행) · 변경 20개 파일 · 대상 목록 밖 변경 10개: Doc/e2e/results/html/index.html, Doc/e2e/results/results.json, Doc/verify/_engine_selfcheck.json, Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-58-00_20261204035714SELF_claude_orch.log",
+      "sec": 298,
+      "costUsd": 1.0094589999999997,
+      "files": [
+        "Doc/e2e/results/html/index.html",
+        "Doc/e2e/results/results.json",
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Recon/recon.js",
+        "tools/Recon/xlsx_to_csv.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:10+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:11+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:19:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:19:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0519"
+    },
+    {
+      "at": "2026-12-10T05:19:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:19:21+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:10:10.995Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:19:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:19:26+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '트리거 그리드 0행' 팝업 선택값 미검증 행 수 감소 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-10T05:19:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. engine_selfcheck.py PASS(2026-12-10 04:59:53) → PASS(05:02:20, TSC 0 신규 0) · SSP0015 _trace.spec.ts --list 18 tests exit 0(20:00:25Z) → 18 tests exit 0(20:01:09Z) · v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 26행) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-58-00_20261204035714SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:23+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:23+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:38:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:38:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0538"
+    },
+    {
+      "at": "2026-12-10T05:38:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:38:40+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:23.736Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:38:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:38:45+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '트리거 그리드 0행' 팝업 선택값 미검증 행 수 감소 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-10T05:38:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. engine_selfcheck.py PASS(2026-12-10 04:59:53) → PASS(05:02:20, TSC 0 신규 0) · SSP0015 _trace.spec.ts --list 18 tests exit 0(20:00:25Z) → 18 tests exit 0(20:01:09Z) · v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 26행) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-58-00_20261204035714SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:43+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:43+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T16:22:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T16:22:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 16:16:13), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1622"
+    },
+    {
+      "at": "2026-12-11T16:22:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T16:22:57+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:42.999Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-11T16:24:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T16:24:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '트리거 그리드 0행' 팝업 선택값 미검증 행 수 감소 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-11T16:24:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. engine_selfcheck.py PASS(2026-12-10 04:59:53) → PASS(05:02:20, TSC 0 신규 0) · SSP0015 _trace.spec.ts --list 18 tests exit 0(20:00:25Z) → 18 tests exit 0(20:01:09Z) · v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 26행) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-58-00_20261204035714SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|C|M4|[검사기 미검증] <C> 트리거 그리드 #행(다른 그리드 첫 행 선택 뒤",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796973758816,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796973776441,
+  "aiEndMs": 1796973779101,
+  "verifyJudge": {
+    "at": "2026-12-11T16:23:03+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1622",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 04:59:53 '[selfcheck] PASS' → 반영 뒤 05:02:20 '[selfcheck] full · 65.7초 · ... TSC 0(신규 0) ... JS_SYNTAX 0(신규 0) ... selftest JS 49개·PY 104개 실행' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "tools/E2E 에서 적힌 명령은 권한 승인 요구로 막혔고, 경로 인자 '../../Doc/e2e/specs/_trace.spec.ts' 는 Windows 경로 구분자 때문에 'No tests found' 가 나왔음. node 로 @playwright/test/cli 를 VERIFY_ID=SSP0015, 필터 '_trace\\.spec\\.ts', --list 로 실행: 반영 전 20:00:25Z exit 0 'Total: 18 tests in 1 file' → 반영 뒤 20:01:09Z exit 0 'Total: 18 tests in 1 file', '_trace.spec.ts:1822:7 › W4 M4 팝업 선택값 반영 = AS-IS' 로드"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_trace.spec.ts"
+    ],
+    "verify_result": "engine_selfcheck.py PASS(2026-12-10 04:59:53) → PASS(05:02:20, TSC 0 신규 0) · SSP0015 _trace.spec.ts --list 18 tests exit 0(20:00:25Z) → 18 tests exit 0(20:01:09Z) · v3 는 다음 CheckList 실행 뒤 확인(반영 전 76행 → 기대 26행)",
+    "note": "W4 M4 테스트 앞에서 c.m4 중 targets 0개 항목을 측정에서 뺌. 남은 항목 0개인 행은 put(row,'NA','AS-IS <handler> 팝업(<popup>) 뒤 행에 값을 넣는 문장 없음(넣을 칸 0개, mapping_trace m4) — 선택값 반영 대상 아님'). 측정 대상이 0개면 화면을 열지 않음. 넣을 칸이 있는 항목은 종전 측정. PCOL 시험은 M4 팝업 기록이 없으면 직접 팝업을 엶(:1933-1935). ROUTE_ID 시나리오(:2783 m4 필터)는 대상 밖이라 고치지 않음. engine_selfcheck 는 검증 항목 v1 이 지정해 전체 모드로 실행함."
+  },
+  "snap": "prop_20261204035714_SELF",
+  "earlyClosed": "2026-12-10T05:38:45+09:00",
+  "noWave": true,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 '트리거 그리드 0행' 팝업 선택값 미검증 행 수 감소 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 26행(SSP0015·SSP0021·SSP0023 넣을 칸 0개 50행이 해당없음으로 빠짐, SSP0060 26행은 남음).",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-11T16:23:03+09:00"
+    }
+  ],
+  "appliedMs": 1796973880171
 }

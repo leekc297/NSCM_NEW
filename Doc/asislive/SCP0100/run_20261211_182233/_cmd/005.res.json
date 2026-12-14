@@ -1,0 +1,1 @@
+{"cmd":"open","at":"2026-12-11 18:22:47.627","in_menu":true,"open_timed_out":false,"ok":false,"error":"TimeoutException: UI thread busy (modal dialog?)","done":"2026-12-11 18:24:08.004"}

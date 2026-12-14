@@ -68,11 +68,19 @@ function killAll(o) {
 }
 const live = () => [...LIVE.values()].map(r => Object.assign({}, r));
 
+/** 개선안 20261210040501_SELF: 원장 1개의 읽을 파일 목록(전체 경로). 순서 = <이름>.1.jsonl(크기 회전), <이름>.jsonl(원 파일), <이름>_<yyyymmdd>.jsonl(날짜순).
+ *   날짜 파일은 그 날이 sinceMs 뒤에 끝나는 것만. sinceMs 없음 = 전부. 부르는 곳 = history, orch-improve.js activationText, orch-history.js recordsText */
+function ledgerFiles(d, name, sinceMs) {
+  let names = []; try { names = fs.readdirSync(d); } catch { return []; }
+  const since = Number(sinceMs) || 0; const dayEnd = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8) + 1).getTime();
+  const daily = names.filter(n => n.startsWith(name + '_') && /^\d{8}\.jsonl$/.test(n.slice(name.length + 1)) && dayEnd(n.slice(name.length + 1)) > since).sort();
+  return [name + '.1.jsonl', name + '.jsonl'].filter(n => names.includes(n)).concat(daily).map(n => path.join(d, n));
+}
 /** 원장에서 pid 별 [시작 ms, 끝 ms|0] 목록. 부모가 끝난 프로세스가 VM 프로세스의 자손인지 가릴 때 씀(orch-mem.js) */
 function history(sinceMs) {
   const m = new Map(); if (!dir) return m;
-  for (const n of ['procs.1.jsonl', 'procs.jsonl']) {
-    let t = ''; try { t = fs.readFileSync(path.join(dir, n), 'utf8'); } catch { continue; }
+  for (const f of ledgerFiles(dir, 'procs', sinceMs)) {
+    let t = ''; try { t = fs.readFileSync(f, 'utf8'); } catch { continue; }
     for (const ln of t.split('\n')) {
       if (!ln) continue; let j; try { j = JSON.parse(ln); } catch { continue; }
       if (j.ev === 'start' && !(sinceMs && j.ms < sinceMs)) m.set(j.pid, { start: j.ms, end: 0, mod: j.mod, cmd: j.cmd, keep: !!j.keep });
@@ -82,4 +90,4 @@ function history(sinceMs) {
   return m;
 }
 
-module.exports = { init, cp, killAll, killTree, live, history, ledgerFile, raw };
+module.exports = { init, cp, killAll, killTree, live, history, ledgerFile, ledgerFiles, raw };

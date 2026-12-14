@@ -1,0 +1,113 @@
+{
+  "id": "20261211204545_SELF",
+  "at": "2026-12-11T20:45:45+09:00",
+  "ms": 1796989545483,
+  "source": "self",
+  "status": "applied",
+  "sig": "facts_auth.py 에 selftest 추가 division 그룹 조건 정규화 norm_expr norm_guard 고정 표본",
+  "title": "facts_auth.py 에 --selftest 추가(Division·그룹 조건 정규화 norm_expr, norm_guard 고정 표본)",
+  "evidence": "입력 key S1|tools/Harness/verify/facts_auth.py prio 1(349줄). 순수 함수 bal tools/Harness/verify/facts_auth.py:43-50, split :53-65, norm_expr :68-88(DIVX :39, GRPX :40), norm_guard :91-115, collect_cases :118-124. main :328-331 이 '-' 인자를 사용법 rc 2로 돌려 지금 --selftest 를 주면 rc 2. DB 접속 connect('tobe') 는 main :335, connect('asis') 는 asis_titleset_rows :257 에만 있음.",
+  "targets": [
+    "tools/Harness/verify/facts_auth.py"
+  ],
+  "before_after": "반영 전: --selftest 를 주면 rc 2. 반영 뒤: __main__ 에 `if '--selftest' in sys.argv: sys.exit(selftest())` 를 sys.exit(main()) 보다 앞에 둠. selftest() 안에는 connect 호출 없음. 표본과 기대값: bal('(a)(b)')=True, bal(')(')=False, split('a || (b || c)','||')=['a','(b || c)'], norm_expr('strDIVISION_ID == \"40\"')='DIV==\"40\"', norm_expr('sDivision.Substring(0, 2) == \"81\"')='DIV[0:2]==\"81\"', norm_expr('UserInfoContext.Current[\"NowGroupID\"].ToString() != \"ADMIN\"')='GROUP!=\"ADMIN\"', norm_expr('cboX.SelectedValue == \"Y\"')='CTL(cboX)==\"Y\"', norm_expr('(a && b)')='(RAW(a)) && (RAW(b))', norm_expr('!flag')='!(RAW(flag))', norm_expr('true')='TRUE', norm_guard('if (strDIVISION_ID == \"40\") ▸ try',{})='(DIV==\"40\")', norm_guard('switch (strDIVISION_ID) case \"40\":',{})='((DIV==\"40\"))', norm_guard('switch (strDIVISION_ID) case \"40\": default:',{'strDIVISION_ID':{'40','81'}})='((DIV!=\"81\"))', norm_guard('catch (Exception)',{})='(FALSE)', norm_guard('',{})='', collect_cases([{'class':'C','method':'M','guard':'switch (sDivision) case \"40\": case \"81\":'}])[('C','M')]['sDivision']={'40','81'}. 사실 추출, 출력 json, 종료 코드는 바꾸지 않음.",
+  "verify": "1) python tools/Harness/verify/facts_auth.py --selftest → 반영 전 rc 2(사용법 출력, :328-331 기준 소스 확인) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/facts_auth.py rc 0. 변이 확인: norm_expr('strDIVISION_ID == \"40\"') 기대를 'DIV!=\"40\"' 로 뒤집으면 SOME FAIL, rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS, 스캔 결과에서 S1|tools/Harness/verify/facts_auth.py 묶음이 빠짐(반영 전 S1 62 → 반영 뒤 기대 이 안만으로 1건 감소). 3) python tools/Harness/verify/engine_selfcheck.py 에서 facts_auth.py 가 SELFTEST_PY 실행 대상에 들어가고(selftest 본문에 connect( 없음, engine_selfcheck.py:259-261) 실패 0. 표본 결과는 반영 전 미측정(이번 세션 python 실행 권한 없음, 소스를 손으로 따라가 계산함). 기록: Doc/verify/_ENGINE_MASTER.md 에 '- 12-11 HH:MM 추가: facts_auth.py --selftest 16표본' 한 줄.",
+  "rollback": "facts_auth.py 에 더한 selftest 함수와 __main__ 의 --selftest 분기를 지움(.bak 복원).",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11T20:48:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T20:50:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 19:16:04), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self2048"
+    },
+    {
+      "at": "2026-12-11T20:50:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T20:56:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T20:56:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-11 20:45~20:53. facts_auth --selftest 종료 2 → ALL PASS 16/16 종료 0, py_compile 종료 0, 변이 SOME FAIL 1/16 종료 1. selftest_scan --selftest ALL PASS, 묶음 62 → 61(facts_auth.py 빠짐). engine_selfcheck PASS, SELFTEST_PY 신규 실패 0, PY 실행 104 → 105 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-11T20-50-49_claude_orch.log",
+      "sec": 175,
+      "costUsd": 1.2027742,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/facts_auth.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/facts_auth.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796989724440,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796989848267,
+  "aiEndMs": 1796990025111,
+  "verifyJudge": {
+    "at": "2026-12-11T20:53:49+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261211_self2048",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796990181746,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_auth.py --selftest 반영 전 종료 2(사용법 출력) → 반영 뒤 PASS 16줄, ALL PASS, 종료 0. python -m py_compile 종료 0(PYCOMPILE_OK). 변이: 메모리에서 norm_expr DIV== 기대를 'DIV!=\"40\"' 로 바꿔 실행하면 'FAIL norm_expr DIV== got=DIV==\"40\" exp=DIV!=\"40\"', 'SOME FAIL 1/16', 종료 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest ALL PASS(8개 PASS). 스캔(--out %TEMP%) 반영 전 '묶음 62개 · 1단계 6' 에 facts_auth.py 349줄 포함 → 반영 뒤 '묶음 61개 · 1단계 5', facts_auth.py 줄 없음(facts_auth_db.py, facts_auth_combo.py 만 남음)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 반영 전 'PASS · SELFTEST_PY 0(신규 0) · PY 104개 실행' → 반영 뒤 'PASS · SELFTEST_PY 0(신규 0) · PY 105개 실행(DB 필요 4개 미실행)'. Doc/verify/_ENGINE_MASTER.md 에 '- 12-11 20:53 추가: facts_auth.py --selftest 16표본' 줄 추가"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_auth.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-11 20:45~20:53. facts_auth --selftest 종료 2 → ALL PASS 16/16 종료 0, py_compile 종료 0, 변이 SOME FAIL 1/16 종료 1. selftest_scan --selftest ALL PASS, 묶음 62 → 61(facts_auth.py 빠짐). engine_selfcheck PASS, SELFTEST_PY 신규 실패 0, PY 실행 104 → 105",
+    "note": "selftest() 는 DB 에 접속하지 않음(본문에 connect( 없음). 사실 추출, 출력 json, 종료 코드는 그대로 둠. 변이 확인은 메모리에서 바꾼 사본을 exec 로 실행해 저장소 파일을 고치지 않음. selftest_scan 결과는 %TEMP% 에 받아 기본 결과 파일을 덮지 않음. followups 없음"
+  },
+  "snap": "prop_20261211204545_SELF"
+}

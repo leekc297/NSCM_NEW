@@ -101,6 +101,8 @@ def main():
     if not os.path.exists(reg): print(f"② META: {os.path.relpath(reg, ROOT)} 없음 — 건너뜀"); sys.exit(rc)
     print(f"② META {'커밋' if commit else '미리보기(ROLLBACK)'}: {os.path.relpath(reg, ROOT)}", flush=True)
     r = subprocess.run(run_sql + [reg] + (['--commit'] if commit else [])); rc = rc or r.returncode
+    # 2026-12-09 사용자 지시: 문구(MSG) 생성은 사용자 확인 뒤. run_sql 4 = 확인 대기(① PKG 는 이미 반영, ② META 는 커밋 안 함)
+    if r.returncode == 4: print('② META 커밋 보류: 등록 SQL 에 문구 생성이 있어 사용자 확인 대기(VM 팝업에서 승인하면 VM 이 등록 SQL 커밋을 다시 실행)')
     sys.exit(rc)
 
 if __name__ == '__main__':

@@ -681,7 +681,7 @@ async function runCall(nscm: Nscm, net: PopNet, state: { popup: boolean }, i: nu
   // 2026-11-20 T510(SCP0028 H6 EG-6cc339e1 · M3 EG-273588ca '자동 조회 6건 · Search 0건 · 행 0 · 알림 From Site value is required'): 0행 + 필수 알림이면
   //   알림을 닫고 popk3run.fillPopRows(다시 Search → 알림이 가리킨 팝업 콤보 후보를 차례로 골라 Search, 최대 6개)로 행을 만든 뒤 잰다. AS-IS 도 'I' 진입 자동 조회 없음 · From Site 필수(사용자 입력 전제)
   let filled = false;  // D4: 필수 칸을 채워 나온 목록은 TEXT 시험이 쓰지 않음
-  if (n <= 0) { const al0 = await takePopAlert(p, TAG); if (al0) { filled = true; const m1 = net.mark(); const f = await withLimit(fillPopRows(p, o.dlg, TAG, net), 240_000, { rows: 0, fill: '필수 칸 채우기 시간 초과(240초)' }); n = f.rows > 0 ? f.rows : await waitPopRows(p, TAG, 3_000); bad.push(...net.since(m1).filter(r => r.status >= 400)); sNote += ` · 필수 알림 '${al0.slice(0, 60)}' → ${f.fill || '채움 없음'}`; } }
+  if (n <= 0) { const al0 = await takePopAlert(p, TAG); if (al0) { filled = true; const m1 = net.mark(); const f = await withLimit(fillPopRows(p, o.dlg, TAG, net, nscm.curUser), 240_000, { rows: 0, fill: '필수 칸 채우기 시간 초과(240초)' }); n = f.rows > 0 ? f.rows : await waitPopRows(p, TAG, 3_000); bad.push(...net.since(m1).filter(r => r.status >= 400)); sNote += ` · 필수 알림 '${al0.slice(0, 60)}' → ${f.fill || '채움 없음'}`; } }
   await applyPopDomMutations(p, TAG);
   const al = await dlg_alert(nscm);
   const noPerm = /no permission|권한이 없|권한없/i.test(al) || au.recs.some(r => /no permission/i.test(JSON.stringify(r.rows || '')));

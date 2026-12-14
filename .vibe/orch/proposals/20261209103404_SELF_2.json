@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:04+09:00",
   "ms": 1796780044947,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "되돌리기 절차서와 되돌리기 도구",
   "title": "되돌리기 절차서와 되돌리기 도구",
   "evidence": "플랜 :505 완료 조건 '되돌리기 절차 시험'",
@@ -19,10 +19,109 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T13:05:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:07:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1305"
+    },
+    {
+      "at": "2026-12-09T13:07:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T13:13:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T13:13:46+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 항목 21 리허설에서 되돌린 트리 해시 = 이동 전 해시 (실제 리허설(%TEMP%/p9_rehearsal)은 앞 단계인 18번 리허설 이동과 19~24번 게이트가 p)"
+    },
+    {
+      "at": "2026-12-09T13:13:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전: 두 파일 없음 → 반영 뒤: py_compile 통과(compile-ok). 자기 시험 1차 'selftest PASS 14 FAIL 1'(되돌린 트리 해시 다름 hash_diff 1, 원인 = 전역 core.autocrlf=true 로 git apply 가 CRLF 로 씀) → git -c core.autocrlf=false 로 고친 뒤 'selftest PASS 15 FAIL 0'(2026-12-09 13:10). 실제 파일 소규모 리허설 'RESULT 같음'(13:12). 문장 검사 python tools/Docs/ · 변경 5개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/ROLLBACK.md.style.csv, Doc/vm_multi_project/p9/rehearsal_move.json",
+      "log": ".vibe\\logs\\2026-12-09T13-07-40_20261209103404SELF2_claude_orch.log",
+      "sec": 358,
+      "costUsd": 2.0621268,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/ROLLBACK.md.style.csv",
+        "Doc/vm_multi_project/p9/ROLLBACK.md",
+        "Doc/vm_multi_project/p9/rehearsal_move.json",
+        "Doc/vm_multi_project/p9/tools/p9_rollback.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T13:19:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103404_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796789141677,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796789256643,
+  "aiEndMs": 1796789618591,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "항목 21 리허설에서 되돌린 트리 해시 = 이동 전 해시",
+      "why": "실제 리허설(%TEMP%/p9_rehearsal)은 앞 단계인 18번 리허설 이동과 19~24번 게이트가 pending 이고, 사본을 18번 안이 쓰는 중이라 실행하지 않음. 25번 되돌리기 리허설에서 ROLLBACK.md 2절 순서로 실행. 대신 같은 흐름을 따로 시험함: python -u Doc/vm_multi_project/p9/tools/p9_rol",
+      "status": "open",
+      "at": "2026-12-09T13:13:46+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-09T13:13:46+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1305",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796789626281,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실제 리허설(%TEMP%/p9_rehearsal)은 앞 단계인 18번 리허설 이동과 19~24번 게이트가 pending 이고, 사본을 18번 안이 쓰는 중이라 실행하지 않음. 25번 되돌리기 리허설에서 ROLLBACK.md 2절 순서로 실행. 대신 같은 흐름을 따로 시험함: python -u Doc/vm_multi_project/p9/tools/p9_rollback.py --selftest → 'compare 같음 a 076bfadb… b 076bfadb… hash_diff 0', 'selftest PASS 15 FAIL 0'(13:10). 저장소 tools/Docs 27파일 사본 + 실제 docs.diff + p9_move copy/delete + restore/unpatch → before 45f3a53a…ad623 27파일, after 45f3a53a…ad623 27파일, 'RESULT 같음 only_a 0 only_b 0 hash_diff []', VibeCore 남은 파일 0(13:12)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/ROLLBACK.md",
+      "Doc/vm_multi_project/p9/tools/p9_rollback.py"
+    ],
+    "verify_result": "반영 전: 두 파일 없음 → 반영 뒤: py_compile 통과(compile-ok). 자기 시험 1차 'selftest PASS 14 FAIL 1'(되돌린 트리 해시 다름 hash_diff 1, 원인 = 전역 core.autocrlf=true 로 git apply 가 CRLF 로 씀) → git -c core.autocrlf=false 로 고친 뒤 'selftest PASS 15 FAIL 0'(2026-12-09 13:10). 실제 파일 소규모 리허설 'RESULT 같음'(13:12). 문장 검사 python tools/Docs/doc_style.py ROLLBACK.md → '문장 35 | 위반 0'",
+    "note": "followups: (1) 18번 리허설 이동과 패치 적용이 git apply 를 core.autocrlf=false 없이 쓰면 되돌린 뒤 해시가 달라짐. ROLLBACK.md 0절에 적음. 18번 산출물은 읽지 않는 대상이라 미확인. (2) p9_move.py copy 는 대상에 이미 있던 파일을 덮어쓰면서 원래 내용을 남기지 않음. 지금은 VibeCore 가 빈 폴더라 해당 없고, 되돌리기 도구는 그 행을 건너뜀으로 적음."
+  },
+  "snap": "prop_20261209103404_SELF_2",
+  "earlyClosed": "2026-12-09T13:13:46+09:00"
 }

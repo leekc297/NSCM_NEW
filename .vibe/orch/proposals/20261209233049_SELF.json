@@ -1,0 +1,108 @@
+{
+  "id": "20261209233049_SELF",
+  "at": "2026-12-09T23:30:49+09:00",
+  "ms": 1796826649603,
+  "source": "self",
+  "status": "applied",
+  "sig": "coverage.py 에 selftest 추가 feature_present 숫자 칸 잠금 잠금 해제 기능 유무 표본",
+  "title": "coverage.py 에 --selftest 추가(feature_present 숫자 칸 잠금, 잠금 해제, 기능 유무 표본)",
+  "evidence": "입력 key S1|tools/Harness/verify/coverage.py(161줄, 우선순위 2). 시험할 순수 함수 coverage.py:54~95 feature_present(rule, sd)는 sd 폴더의 CSV 만 읽고 판정함. 정규식 coverage.py:19 RX_MEASURED, :20 RX_INHERITED. main 은 coverage.py:99 argparse 가 menu_id 필수 인자를 받으므로 --selftest 는 main 앞 __main__(160~161줄)에서 받아야 함. T56(62~64줄), T62(71~78줄)",
+  "targets": [
+    "tools/Harness/verify/coverage.py"
+  ],
+  "before_after": "전: --selftest 없음. python coverage.py --selftest 는 menu_id='--selftest' 로 받거나 argparse 오류로 끝남. 후: selftest() 함수 추가, __main__ 을 sys.exit(selftest() if '--selftest' in sys.argv else main()) 로 바꿈. 표본은 tempfile.mkdtemp() 폴더에 CSV 를 써서 만들고 끝나면 지움. ① 빈 폴더 A6 → False ② 없는 규칙 'ZZ' → None ③ actions.csv(kind GRID_CLEAR, method cboX_SelectedIndexChanged) C4 → True, method 를 btnX_Click 로 바꾸면 False ④ endpoints.csv candidate SP_X_SAVE_LIST F1 → True ⑤ cell_rules.csv QTY NUMBER와 lock_rules.csv(method Find_Data, locked Y, scope ALL_ROWS, columns QTY) E1 → False(T56), H8 → True ⑥ ⑤에 lock_rules 행(method EditButton, locked TOGGLE) 추가 E1 → True(T62) ⑦ ⑥에 lock_rules 행(method EditButton, locked Y, scope ROW_COND, columns QTY) 추가 E1 → False ⑧ lock_rules variant=Y 행만 있으면 D1 → False ⑨ RX_MEASURED.match('E2E x') 참, ('LLM x') 거짓 ⑩ RX_INHERITED.match('행 집계 — x') 참. 끝에 ALL PASS(0) 또는 SOME FAIL(1). DB 접속, 저장소 파일 쓰기 없음. 판정, coverage.csv 와 coverage.json 출력, 종료 코드 0/2 는 그대로임. 반영 뒤 Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 한 줄(시각은 date 실행값).",
+  "verify": "1) python tools/Harness/verify/coverage.py --selftest → 반영 전 미측정(분기 없음), 반영 뒤 기대 ALL PASS 종료 0. 표본 ⑤의 기대값을 True 로 뒤집으면 SOME FAIL 종료 1. python -m py_compile tools/Harness/verify/coverage.py 오류 0. 2) python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS. python tools/Harness/verify/selftest_scan.py 실행 결과 S1 묶음 반영 전 65(22:09:19 탐지 결과) → 반영 뒤 기대 S1|tools/Harness/verify/coverage.py 없음(1건 줄어듦). 3) python tools/Harness/verify/engine_selfcheck.py → SELFTEST_PY 실행 목록에 coverage.py 가 늘어나고 신규 실패 0",
+  "rollback": "coverage.py 의 selftest() 함수와 __main__ 분기를 지우고 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T23:37:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T23:41:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 109개 파일 실패 1, 시험 271/273개 파일 통과(PASS 7226, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2337"
+    },
+    {
+      "at": "2026-12-09T23:41:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T23:47:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 109개 파일 실패 1, 시험 271/273개 파일 통과(PASS 7226, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T23:47:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 23:37~23:43. coverage.py --selftest 반영 전 종료 2(menu_id 인자 필요) → 반영 뒤 PASS 13 FAIL 0 ALL PASS 종료 0. 기대값 뒤집은 사본 SOME FAIL 종료 1. py_compile 오류 0. selftest_scan --selftest ALL PASS, 묶음 65 → 64(coverage.py 빠짐). engine_selfcheck 43.9초 PASS, 신규 실패 0, PY selftest 102(HEAD 10:21) → 104 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-09T23-41-12_claude_orch.log",
+      "sec": 156,
+      "costUsd": 1.1271521999999998,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/coverage.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/coverage.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796827058164,
+  "autoFp": "0e684259ed",
+  "applyStartMs": 1796827270860,
+  "aiEndMs": 1796827428374,
+  "verifyJudge": {
+    "at": "2026-12-09T23:43:52+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 109개 파일 실패 1, 시험 271/273개 파일 통과(PASS 7226, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261209_self2337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796827633870,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/coverage.py --selftest: 반영 전 'error: the following arguments are required: menu_id' 종료 2 → 반영 뒤 '[coverage selftest] PASS 13 FAIL 0 · ALL PASS' 종료 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "⑤ E1 기대값을 True 로 바꾼 임시 사본(%TEMP%/cov_flip.py --selftest) 'FAIL ⑤ 숫자 칸 전 행 잠금 E1(T56) → False (기대 True)', 'PASS 12 FAIL 1 · SOME FAIL' 종료 1. python -m py_compile coverage.py 오류 0. selftest_scan.py --selftest 8건 ALL PASS. selftest_scan.py 묶음 65개(2단계 14) → 64개(2단계 13), S1|coverage.py 빠짐. engine_selfcheck.py '[selfcheck] full · 43.9초 · ... SELFTEST_PY 0(신규 0) ... selftest JS 49개·PY 104개 실행(DB 필요 4개 미실행)' PASS. HEAD 10:21 실행 때 PY 102개. 실행 목록 선택 정규식('--selftest' in sys.argv, def selftest() 안 connect( 없음)이 coverage.py 에 맞는 것 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/coverage.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-09 23:37~23:43. coverage.py --selftest 반영 전 종료 2(menu_id 인자 필요) → 반영 뒤 PASS 13 FAIL 0 ALL PASS 종료 0. 기대값 뒤집은 사본 SOME FAIL 종료 1. py_compile 오류 0. selftest_scan --selftest ALL PASS, 묶음 65 → 64(coverage.py 빠짐). engine_selfcheck 43.9초 PASS, 신규 실패 0, PY selftest 102(HEAD 10:21) → 104",
+    "note": "판정 로직, coverage.csv, coverage.json 출력, 종료 코드 0/2 는 바꾸지 않음. before_after 에 따라 _ENGINE_MASTER.md 2034줄에 추가 기록 1줄을 적음. 저장소 밖 임시 사본 %TEMP%/cov_flip.py 남음"
+  },
+  "snap": "prop_20261209233049_SELF"
+}

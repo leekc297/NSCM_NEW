@@ -1,0 +1,6 @@
+[lockfacts_regen] 1화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 3 {'SSP0015': 3} · UNKNOWN 0 → 0 · RAW 규칙 1 → 0 · RAW 원자 1 → 0 · 근사 범위 0 → 0 · 칸 미해석 0 → 0 → .vibe\orch\selfcheck\_tmp_1506_rc15.json
+   2 NONE/COND → NONE/COND
+   1 Y/COND → Y/COND
+   예 SSP0015 Shipment PSI(Mobility & IT).<DYNAMIC:LOOP>: RULES:[{"g": "RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) && COL(MEASURE)==\"WH_IN\"", " → RULES:[{"g": "COL(MEASURE)==\"WH_IN\"", "lock": "N", "ref": "EditButton:1826"}]
+   예 SSP0015 Shipment Confirm Detail.<DYNAMIC:LOOP>: RULES:[{"g": "RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) && COL(MEASURE)==\"WH_IN\"", " → RULES:[{"g": "COL(MEASURE)==\"WH_IN\"", "lock": "N", "ref": "EditButton:1826"}]
+   예 SSP0015 Shipment PSI(Packer).<DYNAMIC:LOOP>: RULES:[{"g": "RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) && COL(MEASURE)==\"WH_IN\"", " → RULES:[{"g": "COL(MEASURE)==\"WH_IN\"", "lock": "N", "ref": "EditButton:1826"}]

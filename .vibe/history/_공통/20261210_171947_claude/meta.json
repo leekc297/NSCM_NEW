@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T17:19:47+09:00",
+  "end": "2026-12-10T17:26:50+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "내일 SSP BATCH JOB 으로 PLAN_DATE 생성부터 CUTOFF PLAN 생성 예정입니다. \n전체 QUERY 는 다운로드 폴더내 SSP_재고생성_Valid 확인_계획수립 쿼리.sql 파일 입니다. 이 작업은 CUTOFF 시 재고가 없을 때 재고까지 생성하는 SP 가 추가되어 있습니다. \nBATCH JOB 수행 시 SCP TABLE 의 데이터를 일시적으로 BACKUP 후 _TEST TABLE 에서 데이터 이관해서 CUTOFF 실행하고 이후 BACKUP TABLE 로 다시 복구해야 합니다. \n대상은 아래 2개 TABLE 입니다. \n-SCP_ANL_PRODUCTION_PLAN  > SCP_ANL_PRODUCTION_PLAN_TEST\n-SCP_ANL_SHIPMENT_PLAN_SEMI > SCP_ANL_SHIPMENT_PLAN_SEMI_TEST\n\n전체 쿼리 다시 생성해주세요. \n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T17-19-47_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

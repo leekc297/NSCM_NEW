@@ -1,0 +1,23 @@
+{
+ "proposal": {
+  "id": "20261211153347_INC",
+  "title": "Windows PowerShell 5.1 기동 33~36초 원인 확인",
+  "evidence": "2026-12-11 15:28 측정 powershell.exe -NoProfile 'Write-Output ok' 36004ms, pwsh.exe 412ms",
+  "targets": [
+   "미확인(PC 환경)"
+  ],
+  "before_after": "원인을 찾으면 5.1 을 띄우는 VM 기능 전체(workbench.js, orch-state.js, server-service.js 의 powershell.exe 호출)의 대기 시간이 줄어듦",
+  "verify": "node -e 로 powershell.exe 기동 ms 측정. 지금 33108~36004ms, 기대는 원인 확인 뒤 정함(반영 전 미측정)",
+  "sig": "windows powershell n 기동 n n초 원인 확인"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "10:44:47 VMO: 반영 실패(준비 확인): 대상 파일 없음: 미확인. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261211153347_INC",
+ "heldFollowups": [],
+ "followups": []
+}

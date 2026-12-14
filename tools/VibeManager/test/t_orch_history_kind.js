@@ -185,6 +185,152 @@ chk("'파일 없음.' = 빈 목록", JSON.stringify(h.parseChangelog('## a (2026
     h.init({ paths: () => ({ root: r0, vibeDir: vb }), sessionDirs: [], writeMd: false, timer: false });
     const src = fs.readFileSync(path.join(dir, 'orch-history.js'), 'utf8');
     chk('기록 ⑨ 기록 파일 읽기: 깨진 줄은 건너뜀, collect 는 applyProposalKind 뒤에 applyRecords', has && h.readRecords().length === 1 && /applyRecords\(applyProposalKind\(parseChangelog\(/.test(src));
+    // 개선안 20261210040501_SELF: 원 파일 뒤에 1년 안 날짜 파일을 이어 읽음. 2년 전 날짜 파일은 뺌
+    { const d = new Date(); const y = (n => n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate())(d); W('.vibe/orch/history/cl_records_' + y + '.jsonl', J({ head: '오늘', id: 'a', kind: 'style' }) + '\n'); W('.vibe/orch/history/cl_records_' + (y - 20000) + '.jsonl', J({ head: '2년 전', id: 'b', kind: 'style' }) + '\n');
+      const hs = h.readRecords().map(r => r.head); chk('기록 ⑩ 원 파일 + 최근 날짜 파일, 2년 전 파일 뺌', hs.length === 2 && hs[0] === headOf(SEC.A0709) && hs[1] === '오늘', hs.join('|')); }
     try { fs.rmSync(r0, { recursive: true, force: true }); } catch { } }
+}
+// 개선안 20261205141504_SELF: 새 파일만 만드는 자가 보완 절('- 변경: <무엇> 없음 →', '- 원인' 줄 없음) = request. CHANGELOG.md 2026-12-05 10:15 'tobe-db mssql 팩' 절 원문
+{
+  const NEW = ['## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 10:15)',
+    '- 사용자(2026-12-05 10:15): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음).',
+    '- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).',
+    '- 확인(10:15 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과',
+    '- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).', ''];
+  const s0 = h.parseChangelog(NEW.join('\n'))[0];
+  chk('새 파일 ① 팩 없음 → 만든 절 = request(종전 defect)', s0.fix === 'request', s0.fix);
+  const s1 = h.parseChangelog(NEW.slice(0, 3).concat(['- 원인: 팩 이름 비교 누락'], NEW.slice(3)).join('\n'))[0];
+  chk("새 파일 ② 같은 절에 '- 원인:' 줄이 있으면 defect 유지", s1.fix === 'defect', s1.fix);
+  const s2 = h.parseChangelog(NEW.join('\n').replace('검증 기대값 수정 (', '검증 기대값 오류 수정 ('))[0];
+  chk('새 파일 ③ 제목에 오류가 있으면 defect 유지', s2.fix === 'defect', s2.fix);
+  const s3 = h.parseChangelog(NEW.join('\n').replace('- 변경: tobeDb mssql 팩 없음 →', '- 변경: 전: 팩 표시 없음. 후:'))[0];
+  chk("새 파일 ④ '없음 →' 으로 시작하지 않는 변경 줄 = defect(종전)", s3.fix === 'defect', s3.fix);
+  // 기록 파일(cl_records.jsonl)의 옛 kind defect 도 절 글이 새로 만든 것이면 request
+  const r0 = h.applyRecords(h.parseChangelog(NEW.join('\n')), [{ head: NEW[0].slice(3), id: '20261204233833_SELF', kind: 'defect', files: ['tools/packs/tobe-db/mssql/contract.js'], open: [] }])[0];
+  chk('새 파일 ⑤ 옛 기록 kind defect + 새로 만든 절 = request', r0.fix === 'request', r0.fix);
+  // 개선안 기록(newFiles, before_after)으로 정하는 종류
+  const pr = { id: '20261204233833_SELF', title: 'tobe-db mssql 팩', before_after: 'tobeDb mssql 팩 없음 → pack.json', targets: ['a/x.js'], newFiles: [] };
+  chk("새 파일 ⑥ 개선안 before_after '없음 →' = request", h.fixKindOfProposal(pr) === 'request');
+  chk('새 파일 ⑦ 개선안 newFiles 가 targets 전부 = request', h.fixKindOfProposal(Object.assign({}, pr, { before_after: '전: a. 후: b', newFiles: ['a/x.js'] })) === 'request');
+  chk('새 파일 ⑧ 개선안 newFiles 가 targets 일부 = defect(종전)', h.fixKindOfProposal(Object.assign({}, pr, { before_after: '전: a. 후: b', targets: ['a/x.js', 'a/y.js'], newFiles: ['a/x.js'] })) === 'defect');
+  chk('새 파일 ⑨ 개선안 제목에 결함 = defect', h.fixKindOfProposal(Object.assign({}, pr, { title: '팩 판정 결함' })) === 'defect');
+  // 기존 파일을 함께 고친 절 = 절은 defect, 새 파일은 request 로 셈
+  const MIX = ['## (판 번호 없음, VM 저장소) VMO 자가 보완: 섞인 절 (2026-12-05 11:00)', '- 사용자(2026-12-05 11:00): 개선안 20261205000001_SELF 승인(VM 자가진단 BQ BQ|x). 근거 = a',
+    '- 변경: 전: a. 후: b. 파일 tools/VibeManager/orch-old.js, tools/VibeManager/new-one.js.', ''];
+  const mx = h.applyProposalKind(h.parseChangelog(MIX.join('\n')), () => ({ id: '20261205000001_SELF', newFiles: ['tools/VibeManager/new-one.js'] }));
+  const bs = h._buildStats(mx, [], [], { refMs: Date.parse('2026-12-06T00:00:00') });
+  chk('새 파일 ⑩ 섞인 절 = defect, 기존 파일만 defect 로 셈', mx[0].fix === 'defect' && bs.byFile['orch-old.js'].kinds.defect === 1 && bs.byFile['new-one.js'].kinds.defect === 0 && bs.byFile['new-one.js'].kinds.request === 1, JSON.stringify([mx[0].fix, bs.byFile['orch-old.js'] && bs.byFile['orch-old.js'].kinds, bs.byFile['new-one.js'] && bs.byFile['new-one.js'].kinds]));
+  const mx2 = h.applyProposalKind(h.parseChangelog(MIX.join('\n')), () => ({ id: '20261205000001_SELF', newFiles: ['tools/VibeManager/orch-old.js', 'tools/VibeManager/new-one.js'] }));
+  chk('새 파일 ⑪ newFiles 가 절 파일 전부 = request', mx2[0].fix === 'request', mx2[0].fix);
+}
+// 개선안 20261201055141_SELF_2: 승인, 되돌리기 줄에 시각이 붙어도 규칙 인용(ruleAsk)으로 보고 승인 번호를 읽음
+{
+  const sec = (u) => h.parseChangelog(['## (판 번호 없음, VM 저장소) VMO 자가 보완: 시각 승인 줄 (2026-12-01 05:47)', u, '- 변경: 전: a. 후: b. 파일 tools/VibeManager/x.js.', ''].join('\n'))[0];
+  const a1 = sec('- 사용자(2026-12-01 05:47): 개선안 20261201011251_SELF 승인(VM 자가진단 S13). 근거 = 사용자 지시 R282 "계속 개선항목 찾아서 진행"');
+  chk('시각 승인 ① 시각 있는 승인 줄 = ask 0, ruleAsk 있음, approveId 있음', a1.ask.length === 0 && a1.ruleAsk.length === 1 && a1.approveId === '20261201011251_SELF', JSON.stringify([a1.ask, a1.ruleAsk, a1.approveId]));
+  const a2 = sec('- 사용자(2026-12-01 05:50): 개선안 20261201011251_SELF 되돌리기 실행. 근거 = 사용자 지시 R286 "작업 종료 시 개선항목 찾아서 진행"');
+  chk('시각 승인 ② 시각 있는 되돌리기 줄 = ask 0, ruleAsk 있음', a2.ask.length === 0 && a2.ruleAsk.length === 1, JSON.stringify([a2.ask, a2.ruleAsk]));
+  const a3 = sec('- 사용자(2026-12-01 06:00): "VMW 진도가 보이지 않습니다"');
+  const a3b = sec('- 사용자(2026-12-01 06:00): VMW 진도가 보이지 않습니다');
+  chk('시각 승인 ③ 시각 있는 사람 지시 줄 = ask 그대로(머리 뗀 글)', a3.ask[0] === 'VMW 진도가 보이지 않습니다' && a3.ruleAsk.length === 0 && a3b.ask[0] === 'VMW 진도가 보이지 않습니다', JSON.stringify([a3.ask, a3b.ask]));
+  const a4 = sec('- 사용자(11-19): 개선안 20261119000001_SELF 승인. 근거 = "옛 형식 인용"');
+  const a4b = sec('- 사용자(11-19): "사람이 쓴 지시"');
+  chk('시각 승인 ④ 시각 없는 승인 줄, 사람 줄 = 종전과 같음', a4.ask.length === 0 && a4.ruleAsk[0] === '옛 형식 인용' && a4.approveId === '20261119000001_SELF' && a4b.ask[0] === '사람이 쓴 지시', JSON.stringify([a4.ask, a4.ruleAsk, a4.approveId, a4b.ask]));
+}
+// 개선안 20261210002410_SELF: 같은 안 반영 2절 + 되돌림 1절(cl_records reverted:true) = 결함 1, 되돌림 절은 결함 0. 표본 = cl_records.jsonl 1177, 1181, 1185 줄(g8_test.js)
+{
+  const T = "G8 시험 생성기 등급 분기 없음"; const ID = '20261209033124_SELF'; const F = ['tools/Harness/generative/g8_test.js'];
+  const ap = t => `## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ${T} (2026-12-09 ${t})\n- 사용자(2026-12-09 ${t}): 개선안 ${ID} 승인(VM 자가진단 S9 S9|x). 근거 = x\n- 변경: 전: a. 후: b. 파일 ${F[0]}.\n`;
+  const rv = t => `## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: ${T} (2026-12-09 ${t})\n- 변경: 되돌림. 파일 ${F[0]}.\n`;
+  const secs = h.parseChangelog([ap('05:09'), rv('05:11'), ap('05:15')].join('\n'));
+  const recs = [['05:09', false], ['05:11', true], ['05:15', false]].map(([t, r]) => ({ head: `(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완${r ? ' 되돌림' : ''}: ${T} (2026-12-09 ${t})`, id: ID, kind: 'defect', files: F, open: [], reverted: r }));
+  const cs = h.applyRecords(secs, recs); const v = h._buildStats(cs, [], [], { refMs: Date.parse('2026-12-10T12:00:00') }).byFile['g8_test.js'] || {};
+  chk('재반영 ① 같은 안 반영 2절 + 되돌림 1절 = 결함 1, 되돌림 절 결함 0(reverted 1, reapplied 1)', cs[1].reverted === true && v.kinds.defect === 1 && (v.kindDays.defect['2026-12-09'] || 0) === 1 && v.reverted === 1 && v.reapplied === 1, JSON.stringify({ rev: cs.map(c => !!c.reverted), kinds: v.kinds, kd: v.kindDays && v.kindDays.defect, reverted: v.reverted, reapplied: v.reapplied }));
+  const mk = t => { const c = { kind: 'change', fix: 'defect', date: '2026-12-09', time: t, title: T, approveId: '', files: F, ask: [], baks: [], unverified: [], screens: [], sources: [] }; Object.defineProperty(c, '_src', { value: { pid: ID } }); return c; };
+  const w = h._buildStats([mk('05:09'), mk('05:15')], [], [], { refMs: Date.parse('2026-12-10T12:00:00') }).byFile['g8_test.js'] || {};
+  chk('재반영 ② approveId 가 비고 _src.pid 만 같은 2절 = 결함 1, reapplied 1', w.kinds.defect === 1 && w.reapplied === 1, JSON.stringify({ kinds: w.kinds, reapplied: w.reapplied }));
+}
+// 개선안 20261205141503_SELF: 같은 날 결함 절 5개, 경로 tools/packs/a/contract.js 와 tools/packs/b/contract.js 가 번갈아 나옴 = 경로 키 2개(3, 2), 이름 키 없음
+//   경로 없는 이름만 적힌 절과 세션 수정은 byNameAmbig 에 따로 둠(결함 수에 넣지 않음). 경로가 1개인 이름(workbench.js)은 종전 이름 키
+{
+  const mk = (f, t) => ({ kind: 'change', fix: 'defect', date: '2026-12-05', time: t, title: '결함 ' + t, approveId: '', files: [f, 'tools/VibeManager/workbench.js'], ask: [], baks: [], unverified: [], screens: [], sources: [] });
+  const ent = ['a', 'b', 'a', 'b', 'a'].map((x, i) => mk(`tools/packs/${x}/contract.js`, `10:0${i}`)).concat([mk('contract.js', '11:00'), { kind: 'session', date: '2026-12-05', fileEdits: { 'contract.js': 4, 'workbench.js': 2 } }]);
+  const s = h._buildStats(ent, [], [], { refMs: Date.parse('2026-12-06T00:00:00') }); const d = k => ((s.byFile[k] || {}).kindDays || {}).defect || {};
+  const r = { a: d('tools/packs/a/contract.js')['2026-12-05'], b: d('tools/packs/b/contract.js')['2026-12-05'], name: 'contract.js' in s.byFile, amb: s.byNameAmbig['contract.js'], wb: s.byFile['workbench.js'] && s.byFile['workbench.js'].kindDays.defect['2026-12-05'], wbE: s.byFile['workbench.js'] && s.byFile['workbench.js'].edits };
+  chk('같은 이름 다른 경로 = 경로 키 2개(3, 2), 이름 키 없음, 이름만 절 1건과 세션 4건은 따로, workbench.js 이름 키 6', r.a === 3 && r.b === 2 && !r.name && r.amb && r.amb.withSrc === 1 && r.amb.edits === 4 && r.wb === 6 && r.wbE === 2, JSON.stringify(r));
+}
+// 개선안 20261210075354_SELF: .vibe/quick.json 이 1절이면 이름 키 quick.json 하나로 셈(경로 1, 이름만 2, .vibe 1 = 4건). 2절이면 종전대로 경로 키로 나눔
+{
+  const mk = (f, i) => ({ kind: 'change', fix: 'defect', date: '2026-12-05', time: `10:0${i}`, title: '결함 ' + i, approveId: '', files: [f], ask: [], baks: [], unverified: [], screens: [], sources: [] });
+  const run = fl => h._buildStats(fl.map(mk).concat([{ kind: 'session', date: '2026-12-05', fileEdits: { 'quick.json': 3 } }]), [], [], { refMs: Date.parse('2026-12-06T00:00:00') });
+  const V = '.vibe/quick.json'; const P = 'tools/VibeManager/quick.json';
+  const s1 = run([P, 'quick.json', 'quick.json', V]); const q = s1.byFile['quick.json'] || {};
+  chk('.vibe 사본 ① 1절 = 이름 키 4건, 세션 수정 3, 경로 키와 byNameAmbig 없음', q.changes === 4 && q.edits === 3 && !s1.byFile[P] && !s1.byFile[V] && !s1.byNameAmbig['quick.json'], JSON.stringify({ keys: Object.keys(s1.byFile), amb: s1.byNameAmbig }));
+  const s2 = run([P, 'quick.json', V, V]);
+  chk('.vibe 사본 ② 2절 = 경로 키(1, 2), 이름만 절 1건은 byNameAmbig', (s2.byFile[P] || {}).changes === 1 && (s2.byFile[V] || {}).changes === 2 && !s2.byFile['quick.json'] && (s2.byNameAmbig['quick.json'] || {}).withSrc === 1, JSON.stringify({ keys: Object.keys(s2.byFile), amb: s2.byNameAmbig }));
+}
+// 개선안 20261210002153_SELF: BATCH JOB 요청 항목(BQ)과 거기서 이어진 후속 항목(FU) = request. 표본 = cl_records.jsonl 571줄(20261202190358_SELF, FU|20261202171749_SELF → BQ), 617줄(20261204194552_SELF, BQ)
+{
+  const PR = {
+    '20261202171749_SELF': { id: '20261202171749_SELF', selfKey: 'BQ|BQ20261202_110738x', title: '6. 전환 모듈 vm-project-switch.js 신규' },
+    '20261202190358_SELF': { id: '20261202190358_SELF', selfKey: 'FU|20261202171749_SELF', title: 'extension.js 에 전환 모듈 연결' },
+    '20261204194552_SELF': { id: '20261204194552_SELF', selfKey: 'BQ|BQ20261202_110738xxxxx', title: "extension.js, package.json 연결(새 프로젝트 명령)" },
+    '20261210000001_SELF': { id: '20261210000001_SELF', selfKey: 'FU|20261202190358_SELF', title: '후속의 후속' },
+    '20261210000002_SELF': { id: '20261210000002_SELF', selfKey: 'S9|x', title: '다시 세운 안', repairOf: '20261204194552_SELF' },
+    '20261210000003_SELF': { id: '20261210000003_SELF', selfKey: 'FU|20261210009999_SELF', title: '부모 없음' },
+    '20261210000004_SELF': { id: '20261210000004_SELF', selfKey: 'FU|20261210000005_SELF', title: '부모가 S9' },
+    '20261210000005_SELF': { id: '20261210000005_SELF', selfKey: 'S9|x', title: 'S9 안' } };
+  const rd = id => PR[id] || null; const k = id => h.fixKindOfProposal(PR[id], rd);
+  chk('BQ ① BQ 안 = request(종전 defect)', k('20261204194552_SELF') === 'request', k('20261204194552_SELF'));
+  chk('BQ ② 부모가 BQ 인 FU 안, FU 의 FU 안 = request', k('20261202190358_SELF') === 'request' && k('20261210000001_SELF') === 'request', [k('20261202190358_SELF'), k('20261210000001_SELF')].join(','));
+  chk('BQ ③ BQ 안이라도 제목에 결함 = defect', h.fixKindOfProposal(Object.assign({}, PR['20261204194552_SELF'], { title: '전환 판정 결함 수정' }), rd) === 'defect' && h.fixKindOfProposal(Object.assign({}, PR['20261202190358_SELF'], { title: '연결 오류 수정' }), rd) === 'defect');
+  chk('BQ ④ selfKey 없는 SELF, BQ 와 무관한 SELF, 부모를 못 읽은 FU, 부모가 S9 인 FU, repairOf 만 BQ 인 S9 안 = defect(종전)', h.fixKindOfProposal({ id: '20261210000009_SELF', title: '연결' }, rd) === 'defect' && k('20261210000005_SELF') === 'defect' && k('20261210000003_SELF') === 'defect' && k('20261210000004_SELF') === 'defect' && k('20261210000002_SELF') === 'defect',
+    [k('20261210000005_SELF'), k('20261210000003_SELF'), k('20261210000004_SELF'), k('20261210000002_SELF')].join(','));
+  chk('BQ ⑤ repairOf 사슬: FU 부모가 다시 세운 안이고 그 원래 안이 BQ = request, 원래 안이 없으면 defect', h.fixKindOfProposal({ id: '20261210000006_SELF', selfKey: 'FU|20261210000007_SELF', title: 'x' }, id => (id === '20261210000007_SELF' ? { id, selfKey: 'S9|z', repairOf: '20261210009999_SELF' } : rd(id))) === 'defect'
+    && h.fixKindOfProposal({ id: '20261210000006_SELF', selfKey: 'FU|20261210000008_SELF', title: 'x' }, id => (id === '20261210000008_SELF' ? { id, selfKey: 'S9|y', repairOf: '20261204194552_SELF' } : rd(id))) === 'request');
+  // 옛 기록(kind defect)도 기록 id 의 개선안이 BQ 줄기면 request. '- 원인' 줄이 있는 절, 절 제목에 결함이 있는 절, BQ 와 무관한 안은 defect 그대로
+  const sec = (title, id, extra) => ['## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ' + title + ' (2026-12-04 15:15)', `- 사용자(2026-12-04 15:15): 개선안 ${id} 승인(VM 자가진단 FU x). 근거 = a`, ...(extra || []), '- 변경: 전: a. 후: b. 파일 tools/VibeManager/extension.js.', ''].join('\n');
+  const ap = (title, id, extra) => { const t = sec(title, id, extra); const head = t.split('\n')[0].slice(3); return h.applyRecords(h.parseChangelog(t), [{ head, id, kind: 'defect', files: ['tools/VibeManager/extension.js'], open: [] }], rd)[0].fix; };
+  const f1 = ap('extension.js 에 전환 모듈 연결', '20261202190358_SELF'); const f2 = ap("extension.js, package.json 연결(새 프로젝트 명령)", '20261204194552_SELF');
+  chk('BQ ⑥ 옛 기록 kind defect + BQ 줄기 안(571줄, 617줄 표본) = request', f1 === 'request' && f2 === 'request', [f1, f2].join(','));
+  const f3 = ap('extension.js 에 전환 모듈 연결', '20261202190358_SELF', ['- 원인: 전환 모듈 이름 비교 누락']); const f4 = ap('전환 모듈 연결 오류 수정', '20261202190358_SELF'); const f5 = ap('S9 안', '20261210000005_SELF');
+  chk("BQ ⑦ BQ 줄기 절에 '- 원인' 줄, 절 제목에 오류, BQ 와 무관한 안 = defect", f3 === 'defect' && f4 === 'defect' && f5 === 'defect', [f3, f4, f5].join(','));
+}
+// 개선안 20261204193557_SELF: 등록 때 정한 변경 종류(changeKind). 번호 규칙보다 먼저 쓰고, 칸이 없는 옛 안은 종전 값
+{
+  const has = typeof h.changeKindOf === 'function'; const PR = { '20261213000001_SELF': { id: '20261213000001_SELF', changeKind: 'defect' }, '20261213000002_SELF': { id: '20261213000002_SELF', changeKind: 'propagate' }, '20261213000003_SELF': { id: '20261213000003_SELF' } };
+  const rd = id => PR[id] || null; const ck = p => (has ? h.changeKindOf(Object.assign({ source: 'self', title: '연결', evidence: 'a.js:1' }, p), rd) : '');
+  chk('변경 종류 ① BQ 접수 안 = request, 제목에 결함 = defect', ck({ selfKey: 'BQ|BQ1' }) === 'request' && ck({ selfKey: 'BQ|BQ1', title: '판정 결함' }) === 'defect');
+  const f = ['20261213000001_SELF', '20261213000002_SELF', '20261213000003_SELF', '20261213009999_SELF'].map(i => ck({ selfKey: 'FU|' + i }));
+  chk('변경 종류 ② FU 안 = 부모 종류 이어받음(defect, propagate), 부모 칸이나 부모 파일이 없으면 request', f.join() === 'defect,propagate,request,request', f.join());
+  const o = [{ selfKey: 'S13|R218|x.js' }, { selfKey: 'S11|x.js' }, { selfKey: 'S13|newdet', sig: 'sn|newdet|x' }, { source: 'incident' }, { selfKey: 'S9|x.js' }, { selfKey: 'L3|x', evidence: '사건 20261204_101010_R7_ALL 확인' }, { selfKey: 'L3|x', evidence: 'events.jsonl 12줄' }, { source: 'vision' }, { selfKey: 'S9|x.js', before_after: '팩 없음 → 만듦' }, { source: 'vision', evidence: 'a (반영 실패한 20261213000001_SELF 를 고친 안 · 원인 구문 오류)' }].map(ck);
+  chk('변경 종류 ③ 출처별 값', o.join() === 'propagate,style,request,defect,defect,defect,defect,request,request,request', o.join());
+  const S = { id: '20261213000004_SELF', selfKey: 'S9|x', title: '연결' };
+  chk('변경 종류 ④ changeKind 있는 안 = 번호 규칙보다 먼저, 없거나 모르는 값 = 종전 값', h.fixKindOfProposal(Object.assign({ changeKind: 'request' }, S)) === 'request' && h.fixKindOfProposal({ id: '20261213000005_VISION', changeKind: 'defect' }) === 'defect' && h.fixKindOfProposal(S) === 'defect' && h.fixKindOfProposal(Object.assign({ changeKind: 'x' }, S)) === 'defect');
+  const sec = extra => ['## (판 번호 없음, VM 저장소) VMO 자가 보완: 연결 (2026-12-13 10:00)', '- 사용자(2026-12-13 10:00): 개선안 20261213000004_SELF 승인(VM 자가진단 S9 S9|x). 근거 = a', ...(extra || []), '- 변경: 전: a. 후: b. 파일 tools/VibeManager/x.js.', ''].join('\n');
+  const run = (t, p) => { const r = () => p; const a = h.applyProposalKind(h.parseChangelog(t), r)[0].fix; const b = h.applyRecords(h.parseChangelog(t), [{ head: t.split('\n')[0].slice(3), id: S.id, kind: 'defect', files: ['tools/VibeManager/x.js'], open: [] }], r)[0].fix; return a + ',' + b; };
+  const Q = Object.assign({ changeKind: 'request' }, S); const g = [run(sec(), Q), run(sec(), S), run(sec(['- 원인: 비교 누락']), Q)];
+  chk("변경 종류 ⑤ 절, 옛 기록(kind defect) = 안의 changeKind 로 다시 정함. 칸 없는 안, '- 원인' 줄이 있는 절 = 종전 값", g.join(' ') === 'request,request defect,defect defect,defect', g.join(' '));
+}
+// 개선안 20261211160454_SELF: 다른 안과 같은 변경을 담은 절 = dup. 표본 = CHANGELOG.md 2026-12-11, 12-10 절 원문(제목, 승인 줄, 변경 줄)
+{
+  const S = (title, dt, id, chg) => ['## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ' + title + ' (' + dt + ')', '- 사용자(' + dt + '): 개선안 ' + id + ' 승인(VM 자가진단  ). 근거 = a', '- 변경: ' + chg, ''].join('\n');
+  const s60 = S('AI 를 쓰지 않는 사건 처리(R6, R7, R8, R9)를 AI 자리 대기 밖 즉시 처리로 분리(20261204030244_SELF 와 같음)', '2026-12-11 13:01', '20261205141940_INC', '20261204030244_SELF 와 같음. 파일 tools/VibeManager/test/t_orch_batch_yield.js. 대상 밖 변경 1개(다른 작업).');
+  const s67 = S('AI 를 쓰지 않는 사건 처리(R6, R7, R8, R9 코드 조치와 agentRules 밖 사건 담당 기록)를 AI 자리 대기 밖의 즉시 처리로 분리', '2026-12-11 12:21', '20261204030244_SELF', '전: 모든 사건이 busy 검사를 지남. 후: 바로 부름. 파일 tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_orch_batch_yield.js.');
+  const s462 = S('자가진단 status 에 점검 시작 시각과 반영 중인 안 id 를 더하고 상황판 카드가 그 값을 씀', '2026-12-10 16:57', '20261202053230_SELF', 'status() 에 runStart 를 더함. 파일 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_bjrun.js.');
+  const s499 = S('자가진단, 컨설팅, 큰 그림 점검의 끝 알림이 running 을 끄기 전에 나가 다른 표시에 실행 중이 남음', '2026-12-10 15:49', '20261202035715_SELF', 'running 을 끈 뒤 끝 알림을 보냄. 파일 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-vision.js.');
+  const s507 = S('자가진단 status 에 점검 시작 시각(runSince)과 반영 중인 안 id 추가', '2026-12-10 15:40', '20261202035714_SELF', 'run() 시작 때 시작 시각을 기록함. 파일 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orchestra.js.');
+  const headOf = t => t.split('\n')[0].slice(3); const idOf = t => /개선안 (\S+) 승인/.exec(t)[1]; const none = () => null;
+  const fix = (L, rd) => { const t = L.join('\n'); return h.applyRecords(h.applyProposalKind(h.parseChangelog(t), rd), L.map(x => ({ head: headOf(x), id: idOf(x), kind: 'defect', files: ['tools/VibeManager/orch-selfcheck.js'], open: [] })), rd); };
+  const a = fix([s60, s67], none).map(c => c.fix).join();
+  chk("중복 ① 제목 '<id> 와 같음' 절 = dup(글, 옛 기록 kind defect 둘 다), 원래 안 절 = defect", a === 'dup,defect' && h.parseChangelog(s60)[0].fix === 'dup', a);
+  // 20261202053230_SELF 의 결과 JSON resolved_by 값(.vibe/orch/proposals 실측, 글 안에 id 2개)
+  const PR = { '20261202053230_SELF': { id: '20261202053230_SELF', title: 'x', result: { resolved_by: '20261202035714_SELF(status runSince/applyIds, etcRunCards), 20261202035715_SELF' } }, '20261202035715_SELF': { id: '20261202035715_SELF', title: 'y', result: {} }, '20261202035714_SELF': { id: '20261202035714_SELF', title: 'z', changeKind: 'defect' } };
+  const three = fix([s462, s499, s507], id => PR[id] || null); const b = three.map(c => c.fix).join(); const b0 = fix([s462, s499, s507], none).map(c => c.fix).join();
+  chk('중복 ② 세 절: 결과에 resolved_by 가 있는 안의 절만 dup(defect 3 → 2)', b === 'dup,defect,defect' && b0 === 'defect,defect,defect', b + ' / 안 기록 없음 ' + b0);
+  const v = h._buildStats(three, [], [], { refMs: Date.parse('2026-12-11T12:00:00') }).byFile['orch-selfcheck.js'] || { kinds: {}, kindDays: {} };
+  chk('중복 ③ 파일 집계: 결함 2, 중복 1(결함 일자 수에 안 들어감)', v.kinds.defect === 2 && v.kinds.dup === 1 && v.kindDays.defect['2026-12-10'] === 2, JSON.stringify(v.kinds));
+  chk('중복 ④ 안 종류: resolved_by 목록 형식도 dup, changeKind 보다 먼저. 빈 값은 종전', h.fixKindOfProposal({ id: '20261204191531_INC', changeKind: 'defect', result: { resolved_by: ['20261205141940_INC'] } }) === 'dup' && h.fixKindOfProposal({ id: '20261204191531_INC', result: { resolved_by: '' } }) === 'defect');
+  chk("중복 ⑤ '- 원인' 줄이 있는 절, 'id 와 같은 안인데' 제목 = defect", h.parseChangelog(s60 + '- 원인: 비교 누락\n')[0].fix === 'defect' && h.parseChangelog(S('개선안 20261204075340_INC 가 20261204071809_SELF 와 같은 안인데 dupOf 없이 따로 pending', '2026-12-10 10:00', '20261204085859_INC', 'a. 파일 x.js.'))[0].fix === 'defect');
 }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

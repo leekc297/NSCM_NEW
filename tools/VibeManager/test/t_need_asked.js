@@ -25,7 +25,7 @@ const top = () => watch.needUserTop(10).map(x => x.id);
   chk('자동 대기 중 사건에 조치 지시 = 사람 실행으로 바꾸고 줄에서 뺌', a3 === true && !top().includes(i2.id), { a3, top: top() });
   chk('같은 지시 두 번 = 두 번째는 false', agent.enqueue(i2.id, true) === false);
   watch.update(i1.id, { status: 'acting' }, { by: 'VMO', what: '조치 중' }); watch.update(i1.id, { status: 'need-user' }, { by: 'VMO', what: 'Claude 조치 실패. 사용자 확인 필요' });
-  chk('조치 뒤 다시 need-user = 줄에 다시 보임', top().includes(i1.id) && !watch.get(i1.id).userAsked, top());
+  chk('조치 뒤 다시 need-user = 24시간 줄에 안 보임(2026-12-10 사용자 지시가 12-02 다시 보임을 바꿈), 24시간 뒤 다시 보임', !top().includes(i1.id) && !watch.get(i1.id).userAsked && !watch.handledOf(watch.get(i1.id), watch.handledList(Date.now() + 25 * 3600000)), top());
   agent.stop('시험'); if (release) release({ ok: true }); await hold; await new Promise(r2 => setTimeout(r2, 200)); agent.stop('시험');
   try { agent.dispose && agent.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

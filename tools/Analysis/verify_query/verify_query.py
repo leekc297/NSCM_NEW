@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """검증 쿼리 요청 빠른 회신(2026-11-30 사용자 지시). VM 프롬프트, 메뉴 '검증 쿼리', Claude 세션이 같이 씀
   python -u verify_query.py ask   --id <화면ID> (--text "<요청>" | --text-file f) [--out md] [--user ID]   요청 분류 → 기존 작업분 찾기 → 쿼리 생성 → ZIOUI1 실행 확인 → 회신 글
-  python -u verify_query.py make  --id <화면ID> --kind sqlerror|perf|user|data [--user ID] [--days N]        분류 없이 바로 생성
+  python -u verify_query.py make  --id <화면ID> --kind sqlerror|perf|user|data [--user ID] [--days N] [--no-run | --run Y|N]  분류 없이 바로 생성. --no-run(또는 --run N) = 사내 실행 없이 쿼리만, 결과 파일에 '미실행'
   python -u verify_query.py reply --id <화면ID> --file <회신 파일>                                            회신 결과 해석
   python -u verify_query.py find  --id <화면ID> [--text "<낱말>"]                                             기존 작업분 찾기
   python -u verify_query.py index                                                                             색인 다시 만들기
@@ -967,7 +967,7 @@ def baseline(rows):
     return by
 
 
-def make_sqlerror(db, sid, text='', days=30):
+def make_sqlerror(db, sid, text='', days=30, run=True):
     t0 = time.time(); r = dict(kind='sqlerror', files=[], notes=[], rows=[])
     f = facts(db, sid); r['facts_sec'] = round(time.time() - t0, 1)
     d = os.path.join(ROOT, 'Doc', 'verify', sid); day = now('%Y%m%d')
@@ -995,6 +995,9 @@ def make_sqlerror(db, sid, text='', days=30):
         lint = lint_f5(bd)
         rec = os.path.join(VQ_DIR, 'verify', '%s_%s.json' % (sid, h))
         v = None
+        if not run:  # 사용자 지시 R332(2026-12-01 '실행하지 말고 쿼리만 제공') = --no-run 이면 사내 실행 생략
+            r['files'].append(dict(type=typ, path=p, desc=desc, reused=False, at='미실행', sec=0, err=[], lint=lint, rows=[], norun=True))
+            continue
         if not fresh and os.path.exists(rec):
             v = json.load(io.open(rec, encoding='utf-8'))
             if v.get('err'):
@@ -1030,7 +1033,7 @@ def make_sqlerror(db, sid, text='', days=30):
     return r
 
 
-def make_user(db, user, days=30):
+def make_user(db, user, days=30, run=True):
     t0 = time.time(); r = dict(kind='user', files=[], notes=[], rows=[])
     if not re.match(r'^[A-Za-z][A-Za-z0-9_.]{2,29}$', user or ''):
         raise InputError('사용자 ID 를 요청 글에서 찾지 못함. --user 로 지정')
@@ -1041,6 +1044,9 @@ def make_user(db, user, days=30):
         same = os.path.exists(p) and read_text(p) == tx
         if not same:
             io.open(p, 'w', encoding='utf-8', newline='\n').write(tx)
+        if not run:
+            r['files'].append(dict(type='USER', path=p, desc='사용자 %s 의 %s (최근 %d일)' % (user, desc, days), reused=same, at='미실행', sec=0, err=[], lint=[], rows=[], norun=True))
+            continue
         out, err, sec = run_blocks(db, tx)
         r['files'].append(dict(type='USER', path=p, desc='사용자 %s 의 %s (최근 %d일)' % (user, desc, days), reused=same, at=now(), sec=round(sec, 1), err=err, lint=[], rows=[]))
     r['sec'] = round(time.time() - t0, 1)
@@ -1407,7 +1413,7 @@ END;
 def md_files(r):
     L = []
     for f in r['files']:
-        st = '일괄 실행 자체는 사내 미실행. 부르는 파일의 결과는 아래 줄' if f['type'] == 'RUN' else '사내 실행 오류 %d건' % len(f['err']) if f['err'] else ('사내 실행 오류 0건(%s, %.1f초%s)' % (f['at'], f['sec'], ', 앞 확인 결과 사용' if f['reused'] else '')) if f['type'] != 'FACTS' else f['at']
+        st = '미실행(실행하지 않고 쿼리만 만듦)' if f.get('norun') else '일괄 실행 자체는 사내 미실행. 부르는 파일의 결과는 아래 줄' if f['type'] == 'RUN' else '사내 실행 오류 %d건' % len(f['err']) if f['err'] else ('사내 실행 오류 0건(%s, %.1f초%s)' % (f['at'], f['sec'], ', 앞 확인 결과 사용' if f['reused'] else '')) if f['type'] != 'FACTS' else f['at']
         L.append('- %s: %s. %s' % (link(f['path']), f['desc'], st))
         for e in f['err'][:3]:
             L.append('  - 오류 %s' % e)
@@ -1476,11 +1482,18 @@ def answer(sid, kind, why, r, same, other, sec):
             L += ['', '## 보낸 파일과 비교'] + md_check(a['check']) + ['', '## 회신 줄']
         if a['head']:
             L.append('실행 위치 %s' % a['head'])
-        L += ['- 이상 [%s] %s' % (c, ' / '.join(v)[:400]) for c, v in a['bad'][:15]]
+        by = {}
+        for c, v in a['bad']:
+            by.setdefault(c, []).append(v)
+        for c, vs in by.items():
+            cap = 5 if c == '1' else 10
+            L += ['- 이상 [%s] %s' % (c, ' / '.join(v)[:400]) for v in vs[:cap]]
+            if len(vs) > cap:
+                L.append('- 이상 [%s] 나머지 %d건은 회신 파일에 있음' % (c, len(vs) - cap))
         L += ['- 확인 [%s] %s' % (c, ' / '.join(v)[:300]) for c, v in a['chk'][:10]]
         L += ['- 실행 못함 [%s] %s' % (c, ' / '.join(v)[:300]) for c, v in a['err'][:5]]
-        if len(a['bad']) > 15 or len(a['chk']) > 10:
-            L.append('- 나머지 이상 %d건, 확인 %d건은 회신 파일에 있음' % (max(0, len(a['bad']) - 15), max(0, len(a['chk']) - 10)))
+        if len(a['chk']) > 10:
+            L.append('- 나머지 확인 %d건은 회신 파일에 있음' % (len(a['chk']) - 10))
         if a['codes']:
             L += ['', '| 오류 번호 | 건수 | 뜻 | 볼 곳 | 조치 |', '|---|---|---|---|---|'] + ['| %s | %d | %s | %s | %s |' % c for c in a['codes']]
         if a['fix']:
@@ -1549,7 +1562,7 @@ def save_reply_md(sid, md, out='', xlsx=''):
     return md
 
 
-def handle(sid, kind, why, text, user='', days=30, reply_file='', out=''):
+def handle(sid, kind, why, text, user='', days=30, reply_file='', out='', run=True):
     t0 = time.time(); r, db, fail = None, None, ''
     rows, isec = build_index()
     same, other = find_prior(rows, sid, kind, text)
@@ -1567,7 +1580,7 @@ def handle(sid, kind, why, text, user='', days=30, reply_file='', out=''):
         elif kind == 'resend':
             other = []
         elif kind == 'user':
-            db = Db(); r = make_user(db, user or find_user(text) or last_user(rows, sid), days)
+            db = Db(); r = make_user(db, user or find_user(text) or last_user(rows, sid), days, run)
         elif kind in ('sqlerror', 'nodata', 'perf', 'perfbatch', 'data', 'general', 'deploy'):
             if not sid:
                 raise InputError('화면 ID 없음')
@@ -1576,7 +1589,7 @@ def handle(sid, kind, why, text, user='', days=30, reply_file='', out=''):
                 r = dict(reply=a, src='붙여 넣은 글', files=[], notes=[], rows=[], pkg=[x for x in (sorted(glob.glob(os.path.join(pk[0], 'A_DB', '*.sql'))) if pk else [])])
             else:
                 db = Db()
-                r = make_sqlerror(db, sid, text, days) if kind in ('sqlerror', 'nodata') else make_perf(db, sid) if kind == 'perf' else make_data(db, sid) if kind in ('data', 'general') else None
+                r = make_sqlerror(db, sid, text, days, run) if kind in ('sqlerror', 'nodata') else make_perf(db, sid) if kind == 'perf' else make_data(db, sid) if kind in ('data', 'general') else None
                 if kind == 'perfbatch':
                     m = re.search(r'(DM|SCP|SSP|SCM)', sid); r = make_perf(db, m.group(1) if m else sid, 'batch')
     except InputError as e:
@@ -1718,6 +1731,9 @@ def selftest():
             ck('원인 줄이 해석 앞, 이상 0건은 원인 미확인', s0.index('## 원인') < s0.index('## 회신 결과 해석') and '- 원인: 원인 미확인' in s0 and '- 다음 확인:' in s0)
             s1 = say(cmp_(full.replace('VQ|5-1|OK|0건', 'VQ|5-1|이상|SCMD_APP|PKG_A|EXECUTE N')))
             ck('이상 행 원인, 근거, 조치', '- 원인: 실행 권한, 시노님 없음 ([5-1])' in s1 and '- 근거 값: [5-1] SCMD_APP / PKG_A' in s1 and '- 조치: GRANT, 시노님 조치' in s1)
+            s5 = say(cmp_(full.replace('VQ|1|OK|0건\n', ''.join('VQ|1|이상|E%02d|화면 오류\n' % i for i in range(20))) + 'VQ|5|이상|SCMD_APP|PKG_B|EXECUTE N\n'))
+            ck('[1] 이상 20줄 + [5] 이상 1줄 = [5] 줄 남음, [1] 은 앞 5줄과 나머지 건수',
+               '- 이상 [5] SCMD_APP / PKG_B / EXECUTE N' in s5 and s5.count('- 이상 [1] E') == 5 and '- 이상 [1] 나머지 15건은 회신 파일에 있음' in s5)
             s2 = say(cmp_(full + "ORA-00942: table or view does not exist\n"))
             ck('오류 번호 원인', '- 원인: ' in s2 and '(ORA-00942)' in s2 and 'ORA-00942 1건' in s2)
             m1 = save_reply_md('SSP0001', 'x\n', '', '')
@@ -1732,6 +1748,39 @@ def selftest():
             wb.close()
         finally:
             globals().update(ROOT=sv[0], VQ_DIR=sv[1], RUNS=sv[2])
+    # --no-run, --run N(R332) = main 옵션 해석부터 파일 기록까지. DB 접속, 원문 조회, 쿼리 실행만 대역
+    import contextlib
+    names = ('ROOT', 'VQ_DIR', 'RUNS', 'COMMON', 'Db', 'build_index', 'facts', 'check_body', 'repro_targets', 'run_blocks', 'answer')
+    sv, av0, real, got, ran = {n: globals()[n] for n in names}, sys.argv, answer, [], []
+
+    class NoDb:
+        slow = []
+
+        def close(self):
+            pass
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            cm = os.path.join(td, 'Doc', 'verify', '_common'); os.makedirs(cm)
+            for t, _ in USER_TPL:
+                io.open(os.path.join(cm, t), 'w', encoding='utf-8').write(read_text(os.path.join(COMMON, t)))
+            globals().update(ROOT=td, VQ_DIR=os.path.join(td, 'vq'), RUNS=os.path.join(td, 'vq', 'runs.jsonl'), COMMON=cm, Db=NoDb, build_index=lambda: ([], 0),
+                             facts=lambda db, sid: dict(id=sid, at='t', missing_here=[], text={}, own=[], roots=[], deps=[], cols={}, wired=[], calls=[]),
+                             check_body=lambda f, days: 'BEGIN NULL; END;\n/\n', repro_targets=lambda f, load: (tg, []),
+                             run_blocks=lambda *a, **k: (ran.append(1), (['VQ|END|x'], [], 0))[1],
+                             answer=lambda *a: (got.append(a[3]), real(*a))[1])
+
+            def make_(*a):
+                got.clear(); ran.clear(); sys.argv = ['verify_query.py', 'make', '--id', 'SSP0001'] + list(a); o = io.StringIO()
+                with contextlib.redirect_stdout(o):
+                    rc = main()
+                fs = [x for x in (got[0] or {}).get('files', []) if x['type'] != 'RUN']
+                return rc, len(ran), [(x['type'], x.get('norun'), x['at'] == '미실행') for x in fs], o.getvalue().count('미실행(실행하지 않고 쿼리만 만듦)')
+            off = [make_('--kind', k, '--user', 'abc', *o) for k in ('sqlerror', 'user') for o in (('--no-run',), ('--run', 'N'))]
+            on = make_('--kind', 'sqlerror')
+            ck('--no-run, --run N = 사내 실행 0번, 미실행 표시', off == [(0, 0, [(t, True, True) for t in ts], 2) for ts in (('CHECK', 'REPRO'), ('USER', 'USER')) for _ in '12']
+               and on == (0, 2, [('CHECK', None, False), ('REPRO', None, False)], 0))
+        finally:
+            globals().update(sv); sys.argv = av0
     for r in load_csv('kinds.csv'):
         re.compile(r['pattern'])
     ck('kinds.csv 열 5개', all(len(x) == 5 and None not in x for x in load_csv('kinds.csv')))
@@ -1754,6 +1803,7 @@ def main():
         print('[입력] 화면 ID 형식 아님: %s' % sid); return 2
     text = read_text(opt('text-file')) if opt('text-file') else opt('text')
     days = int(opt('days', '30'))
+    run = not ('--no-run' in av or opt('run', 'Y').strip().upper() in ('N', 'NO', '0'))
     if cmd == 'selftest':
         return selftest()
     if cmd == 'classify':
@@ -1776,12 +1826,12 @@ def main():
         m = SID_RX.search(text.upper())
         if m and not sid:
             sid = m.group(1)
-        md, rc = handle(sid, kind, why, text, opt('user'), days, out=opt('out'))
+        md, rc = handle(sid, kind, why, text, opt('user'), days, out=opt('out'), run=run)
     elif cmd == 'make':
         kind = opt('kind', 'sqlerror')
         if kind not in {r['kind'] for r in load_csv('kinds.csv')} or kind in ('reply',):
             print('[입력] 종류 아님: %s' % kind); return 2
-        md, rc = handle(sid, kind, '메뉴', text, opt('user'), days)
+        md, rc = handle(sid, kind, '메뉴', text, opt('user'), days, run=run)
     elif cmd == 'reply':
         if not os.path.isfile(opt('file')):
             print('[입력] 회신 파일 없음: %s' % opt('file')); return 2

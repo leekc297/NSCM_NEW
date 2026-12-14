@@ -112,6 +112,10 @@ def main(mid):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == '--selftest': selftest(); sys.exit(0)
-    if len(sys.argv) < 2: sys.exit(__doc__)
-    sys.exit(main(sys.argv[1]))
+    a = sys.argv[1:]
+    # 2026-12-12 VMO 20261212102805_SELF: 모르는 옵션이나 화면 ID 없음이면 사용법만 찍고 끝냄. 종전엔 '--help' 가 화면 ID 로 들어가 Doc/verify/--help 를 만듦
+    bad = [x for x in a if x.startswith('-') and x != '--selftest']
+    if bad or not a:
+        print(__doc__); sys.exit(0 if bad and set(bad) <= {'-h', '--help'} else 2)
+    if '--selftest' in a: selftest(); sys.exit(0)
+    sys.exit(main(a[0]))

@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:54:23+09:00",
   "ms": 1796345663834,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "be 금지 패턴 검사기 gengate.check 없음",
   "title": "BE 금지 패턴 검사기(genGate.check) 없음",
   "evidence": "CLAUDE.md §4 BE 금지 항목(System.out.println, @Autowired 필드 주입, ResponseEntity 직접)을 검사하는 코드가 tools/**/*.js, *.py 에 0건(2026-12-04 Grep)",
@@ -18,10 +18,123 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:00:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:00:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0900"
+    },
+    {
+      "at": "2026-12-13T09:00:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 09:04:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T09:04:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 09:04:42",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213090439_SELF"
+    },
+    {
+      "at": "2026-12-13T09:04:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤(2026-12-13 09:03:11). node selftest.js: 'PASS genGate 미검증 : scaffold, check = null', 합계 9/9 통과 → 'PASS genGate.check 위반 검출 : 3건', 합계 11/11 통과. node --check contract.js, selftest.js 오류 없음. nscm-be/src/main 에 check 실행 24건(R03 1, R07 6, R08 16, R09 1), python forbidden_scan.py nscm-be/src/m · 변경 10개 파일 · 대상 목록 밖 변경 7개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/WORKLOG.md, tools/VibeManager/test/t_vm_settings_env.js, tools/VibeManager/vm-settings-env.js, tools/packs/tobe-be/springboot35-mybatis/contract.js",
+      "log": ".vibe\\logs\\2026-12-13T09-00-59_20261204095423SELF_claude_orch.log",
+      "sec": 207,
+      "costUsd": 1.0721512,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+        "tools/packs/tobe-be/springboot35-mybatis/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:36:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204080745_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797120006037,
+  "autoFp": "17791476b1",
+  "applyStartMs": 1797120055747,
+  "aiEndMs": 1797120266605,
+  "verifyJudge": {
+    "at": "2026-12-13T09:04:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0900",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797120276776,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node selftest.js: 'genGate 미검증' 항목을 위반 검출 시험으로 바꿈. 'PASS genGate.check 위반 검출 : 3건 BadController.java:2 R07_AUTOWIRED_FIELD, BadController.java:5 R03_CONSOLE_PRINTLN, BadController.java:7 R09_RESPONSE_ENTITY', 위반 없는 파일 = [], 미검증 4가지 = null, '합계 11/11 통과'"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+      "tools/packs/tobe-be/springboot35-mybatis/selftest.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-13 09:03:11). node selftest.js: 'PASS genGate 미검증 : scaffold, check = null', 합계 9/9 통과 → 'PASS genGate.check 위반 검출 : 3건', 합계 11/11 통과. node --check contract.js, selftest.js 오류 없음. nscm-be/src/main 에 check 실행 24건(R03 1, R07 6, R08 16, R09 1), python forbidden_scan.py nscm-be/src/main --no-csv 도 24건으로 규칙별 건수 같음. node tools/packs/selftest_all.js --only springboot35-mybatis = ALL PASS 팩 1/1. run_all.js 전체 시험은 묶음 게이트 몫이라 미실행.",
+    "note": "규칙과 허용 예외는 tools/Role/solution/forbidden_scan.py, forbidden_scan_allow.json 을 그대로 씀. python 이 PATH 에 없으면 null(미검증)을 돌려줌. selftest.js 는 targets 에 없고 verify 가 변경을 지시해 고침.",
+    "followups": [
+      {
+        "title": "springboot35-mybatis pack.json 의 genGate.check '검사기 없음' 기록 갱신",
+        "evidence": "tools/packs/tobe-be/springboot35-mybatis/pack.json 11줄 contracts.genGate.check = null, reason '검사기가 tools 에 없음'. 개선안 20261204095423_SELF 로 check 가 구현됐으나 selftest_all.js 출력은 unverified ['genGate.scaffold,check'] 그대로임(2026-12-13 09:03)",
+        "targets": [
+          "tools/packs/tobe-be/springboot35-mybatis/pack.json"
+        ],
+        "before_after": "전: check null, reason 에 생성기와 검사기 둘 다 없음. 후: check 에 contract.js genGate.check 를 적고 reason 은 BE 생성기 없음만 남김. 값 형식은 selftest_all.js 가 읽는 형식에 맞춤",
+        "verify": "node tools/packs/selftest_all.js --only springboot35-mybatis 의 unverified. 지금 값 'genGate.scaffold,check', 기대값 'genGate.scaffold'",
+        "rollback": "pack.json contracts.genGate 를 이전 값으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204095423_SELF",
+  "earlyClosed": "2026-12-13T09:04:36+09:00"
 }

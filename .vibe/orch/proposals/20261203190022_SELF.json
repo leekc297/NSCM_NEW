@@ -44,17 +44,11 @@
     "by": "사용자",
     "ms": 1796336744364,
     "why": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx)",
-    "nextMs": 1796781104287,
+    "nextMs": 1797231770283,
     "tries": 1
   },
   "lastBlock": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx)",
   "userHold": true,
   "needsApproval": "DB MODE 에서 FE·BE 수정 금지 nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx(작업 모드를 따름 · 가이드만)",
-  "waitNote": "반영 대기(작업 모드)",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 13:58:58",
-    "by": "사용자 지시 2026-12-04 BATCH JOB 점검 반영",
-    "from": "묶음 밖"
-  }
+  "waitNote": "반영 대기(작업 모드)"
 }

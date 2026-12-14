@@ -1,51 +1,147 @@
 {
- "id": "20261201055142_SELF",
- "at": "2026-12-01T05:51:42+09:00",
- "ms": 1796071902328,
- "source": "self",
- "status": "pending",
- "sig": "verify classify gate only composite",
- "title": "게이트 명령만 적힌 검증 항목(구문 검사, run_all, 웹뷰 시험)을 반영할 때 실행으로 나눠 막힘과 확인 목록이 쌓이는 결함",
- "evidence": "diag_in unverifiedOpen 의 '반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js'. 문구 원천 orch-userrule.js:112 가 모든 사용자 지시 규칙 개선안에 같은 verify 를 넣음. orch-verify.js classify(gated)는 GATE_ONLY 또는 (GATE 일치, 60자 이하, t_*.js 이름 없음)일 때만 gate 로 봄. 이 문구는 t_webview_syntax.js 이름이 있어 apply 가 됨. 반영 AI 가 run_all 을 권한 차단 또는 '동시 반영 중 실행 금지' 로 blocked 내면 judge 가 post 에 넣음. 05:49 측정: 이 verify 를 가진 개선안 308건(대기 47건), postChecks 에 들어간 것 18건, 18건 전부 사유가 실행 못 함이고 뒤에 게이트 결과로 closed. run_all.js:11 은 test/t_*.js 를 실행하고 t_webview_syntax.js 는 SKIP 에 없음",
- "targets": [
-  "tools/VibeManager/orch-verify.js",
-  "tools/VibeManager/test/t_orch_verify.js",
-  "tools/VibeManager/test/t_orch_plans.js"
- ],
- "before_after": "변경 전: 'node --check …js · node …/run_all.js · 웹뷰 파일이면 node …/t_webview_syntax.js' 항목이 apply. 변경 후: opt.gated 이고 항목을 ' · ' 로 나눈 조각이 전부 'node --check tools/VibeManager/<이름>.js', 'node tools/VibeManager/test/run_all.js'(뒤에 통과, PASS 허용), '웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js' 중 하나이고 run_all 이 1개 이상이면 gate(why 'VMO 게이트가 반영 전후로 판정'). 다른 시험 파일 이름, 건수, 문장이 섞이면 종전대로 apply. gated 가 아니면 종전대로 apply. 쉼표로 이은 글(V819)은 바꾸지 않음. 대기 47건은 글을 고치지 않고 이 판정으로 처리됨. 시험 추가: 두 문구가 gated true 에서 gate, gated false 에서 apply, 't_orch_history.js 시험 추가 · node …/run_all.js' 는 apply, V819 는 종전 결과",
- "verify": "1) t_orch_verify.js 추가 시험: 반영 전 미측정 → 반영 뒤 추가 4건 PASS, 기존 V183, V819 시험 그대로 PASS. 2) 개선안 파일 308건의 verify 를 items(gated true)로 나눠 항목이 gate 1개뿐인 안의 수: 반영 전 미측정 → 반영 뒤 반영 전보다 늘어남",
- "rollback": "orch-verify.js, t_orch_verify.js 를 반영 전 사본으로 되돌림",
- "impact": "fix",
- "level": "L2",
- "levelWhy": "orch-verify.js classify 판정 조건 1건(60자 제한과 t_*.js 이름 제외)의 오분류. 같은 원인으로 남은 확인 목록 18건",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
-  }
- ],
- "plain": {
-  "what": "",
-  "risk": "",
-  "undo": ""
- },
- "self": true,
- "check": "S6",
- "selfKey": "S6|groups",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_orch_plans.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "묶음 밖"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201055142_SELF",
+  "at": "2026-12-01T05:51:42+09:00",
+  "ms": 1796071902328,
+  "source": "self",
+  "status": "applied",
+  "sig": "verify classify gate only composite",
+  "title": "게이트 명령만 적힌 검증 항목(구문 검사, run_all, 웹뷰 시험)을 반영할 때 실행으로 나눠 막힘과 확인 목록이 쌓이는 결함",
+  "evidence": "diag_in unverifiedOpen 의 '반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js'. 문구 원천 orch-userrule.js:112 가 모든 사용자 지시 규칙 개선안에 같은 verify 를 넣음. orch-verify.js classify(gated)는 GATE_ONLY 또는 (GATE 일치, 60자 이하, t_*.js 이름 없음)일 때만 gate 로 봄. 이 문구는 t_webview_syntax.js 이름이 있어 apply 가 됨. 반영 AI 가 run_all 을 권한 차단 또는 '동시 반영 중 실행 금지' 로 blocked 내면 judge 가 post 에 넣음. 05:49 측정: 이 verify 를 가진 개선안 308건(대기 47건), postChecks 에 들어간 것 18건, 18건 전부 사유가 실행 못 함이고 뒤에 게이트 결과로 closed. run_all.js:11 은 test/t_*.js 를 실행하고 t_webview_syntax.js 는 SKIP 에 없음",
+  "targets": [
+    "tools/VibeManager/orch-verify.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_plans.js"
+  ],
+  "before_after": "변경 전: 'node --check …js · node …/run_all.js · 웹뷰 파일이면 node …/t_webview_syntax.js' 항목이 apply. 변경 후: opt.gated 이고 항목을 ' · ' 로 나눈 조각이 전부 'node --check tools/VibeManager/<이름>.js', 'node tools/VibeManager/test/run_all.js'(뒤에 통과, PASS 허용), '웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js' 중 하나이고 run_all 이 1개 이상이면 gate(why 'VMO 게이트가 반영 전후로 판정'). 다른 시험 파일 이름, 건수, 문장이 섞이면 종전대로 apply. gated 가 아니면 종전대로 apply. 쉼표로 이은 글(V819)은 바꾸지 않음. 대기 47건은 글을 고치지 않고 이 판정으로 처리됨. 시험 추가: 두 문구가 gated true 에서 gate, gated false 에서 apply, 't_orch_history.js 시험 추가 · node …/run_all.js' 는 apply, V819 는 종전 결과",
+  "verify": "1) t_orch_verify.js 추가 시험: 반영 전 미측정 → 반영 뒤 추가 4건 PASS, 기존 V183, V819 시험 그대로 PASS. 2) 개선안 파일 308건의 verify 를 items(gated true)로 나눠 항목이 gate 1개뿐인 안의 수: 반영 전 미측정 → 반영 뒤 반영 전보다 늘어남",
+  "rollback": "orch-verify.js, t_orch_verify.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "orch-verify.js classify 판정 조건 1건(60자 제한과 t_*.js 이름 제외)의 오분류. 같은 원인으로 남은 확인 목록 18건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+    },
+    {
+      "at": "2026-12-10T03:59:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:59:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0359"
+    },
+    {
+      "at": "2026-12-10T03:59:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:03:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(9.4초), 문장 규칙 위반 0 · 26.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-verify.js"
+    },
+    {
+      "at": "2026-12-10T04:03:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:00:57 반영 전: oneGate 8, webviewPhraseOneGate 0/417. 04:02:13 반영 뒤: node --check orch-verify.js 오류 없음, t_orch_verify.js PASS 50, FAIL 0, ALL PASS, t_orch_plans.js ALL PASS, oneGate 8 → 424, webviewPhraseOneGate 0 → 414/417, python tools/Docs/doc_style.py tools/VibeManager/orch-verify.js  · 변경 16개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/orch-dict.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T03-59-51_20261201055142SELF_claude_orch.log",
+      "sec": 189,
+      "costUsd": 1.0151108,
+      "files": [
+        "tools/Harness/verify/align_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_consult.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "tools/VibeManager/test/t_orch_verify.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "Doc/_doc_style/orch-dict.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S6",
+  "selfKey": "S6|groups",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_plans.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796842776118,
+  "autoFp": "e0a9203dce",
+  "applyStartMs": 1796842789979,
+  "aiEndMs": 1796842980645,
+  "verifyJudge": {
+    "at": "2026-12-10T04:03:07+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(9.4초), 문장 규칙 위반 0 · 26.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0359",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-verify.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796843013532,
+  "synced": [
+    "orch-verify.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_verify.js tools/VibeManager → PASS 50줄, FAIL 0, ALL PASS. 추가 4건 PASS('게이트 명령 조각만 = gated true 에서 gate' gate / gate, 'gated false 면 apply' apply / apply, '다른 시험 파일이 섞이면 apply', '쉼표로 이은 글(005819_INC)은 종전 결과' apply,later / apply,later). 기존 183740_VISION gated apply,apply,gate,later, 게이트 없음 apply,apply,apply,later PASS, 005819_INC PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_v_m.js(.vibe/orch/proposals verify 2243건을 items(gated true)로 나눔) → gate 1개뿐인 안 8 → 424건. 웹뷰 문구 포함 안 417건 중 gate 0 → 414건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-verify.js",
+      "tools/VibeManager/test/t_orch_verify.js"
+    ],
+    "verify_result": "2026-12-10 04:00:57 반영 전: oneGate 8, webviewPhraseOneGate 0/417. 04:02:13 반영 뒤: node --check orch-verify.js 오류 없음, t_orch_verify.js PASS 50, FAIL 0, ALL PASS, t_orch_plans.js ALL PASS, oneGate 8 → 424, webviewPhraseOneGate 0 → 414/417, python tools/Docs/doc_style.py tools/VibeManager/orch-verify.js --quiet → 'orch-verify.js | 문장 27 | 위반 0'(반영 전 0)",
+    "note": "t_orch_plans.js 는 gated false 만 다뤄 이번 변경 영향이 없어 고치지 않았고 ALL PASS. 웹뷰 문구 안 3건은 종전대로 apply 로 남았고 글 내용은 미확인. 기존 V819 는 반영 전에도 gated true 에서 apply,later 였으므로 시험 기대값을 그 값으로 둠. run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261201055142_SELF",
+  "earlyClosed": "2026-12-10T04:03:33+09:00"
 }

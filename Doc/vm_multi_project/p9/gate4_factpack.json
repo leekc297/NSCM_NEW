@@ -1,0 +1,123 @@
+{
+ "tool": "Doc/vm_multi_project/p9/tools/p9_gates.py",
+ "gate": "4 Fact Pack 재생성 해시",
+ "command": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\AsisFacts\\_bin\\AsisFacts.exe pack SCP0005 DMF0042 SSP0014 --out <임시 폴더>",
+ "project_root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\NSCM",
+ "core_root": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore",
+ "ref": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p12",
+ "precheck": {
+  "at": "2026-12-09 13:12:47",
+  "method": "Win32_Process 명령줄에 checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve, engine_selfcheck, ledger.py 포함 여부",
+  "processes": 450,
+  "busy": [
+   {
+    "pid": 14728,
+    "name": "python.exe",
+    "cmd": "C:\\Python3.11.5\\python.exe -u C:\\Projects\\NSCM\\tools\\Harness\\verify\\engine_selfcheck.py"
+   }
+  ],
+  "ok": false
+ },
+ "change_set": {
+  "count": 0,
+  "source": "(없음)"
+ },
+ "started": "2026-12-09 13:12:47",
+ "finished": "2026-12-09 13:13:57",
+ "exe": {
+  "path": "C:\\Users\\LG\\AppData\\Local\\Temp\\p9_rehearsal\\VibeCore\\tools\\AsisFacts\\_bin\\AsisFacts.exe",
+  "sha256": "c682a101229d9ecc30f33960e378d3363374f6eef6238a83377170c06a8c8a79",
+  "modified": "2026-11-30 10:14:18"
+ },
+ "pack": {
+  "rc": 0,
+  "seconds": 17.5,
+  "stdout": [
+   "프로그램ID 별칭 13건 (TB_FX_ProgramInfo)",
+   "db: objects 5271, modules with refs 3465",
+   "actions: rows 10079 · statements 9267 · OTHER 0 · CALL_EXT 114",
+   "screens: 3 → C:\\Users\\LG\\AppData\\Local\\Temp\\p9_g4_n1nkp3y2\\out\\screens"
+  ]
+ },
+ "totals": {
+  "baseline": 125,
+  "current_same_as_baseline": 123,
+  "generated_same_as_baseline": 77,
+  "generated_diff": 0,
+  "not_generated_by_pack": 48,
+  "generated_not_in_baseline": 0,
+  "current_diff": 2
+ },
+ "screens": {
+  "SCP0005": {
+   "baseline_files": 41,
+   "generated_files": 25,
+   "generated_same_as_baseline": 25,
+   "generated_diff": [],
+   "generated_not_in_baseline": [],
+   "current_diff": []
+  },
+  "DMF0042": {
+   "baseline_files": 44,
+   "generated_files": 28,
+   "generated_same_as_baseline": 28,
+   "generated_diff": [],
+   "generated_not_in_baseline": [],
+   "current_diff": [
+    "edit_expect.csv",
+    "lock_rules.csv"
+   ]
+  },
+  "SSP0014": {
+   "baseline_files": 40,
+   "generated_files": 24,
+   "generated_same_as_baseline": 24,
+   "generated_diff": [],
+   "generated_not_in_baseline": [],
+   "current_diff": []
+  }
+ },
+ "generated_diff_cls": [],
+ "current_diff_cls": [
+  {
+   "file": "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+   "modified": "2026-12-04 00:24:44",
+   "changed": false,
+   "cause": "변경 파일 밖"
+  },
+  {
+   "file": "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+   "modified": "2026-12-04 00:24:44",
+   "changed": false,
+   "cause": "변경 파일 밖"
+  }
+ ],
+ "temp_dir_deleted": true,
+ "changed_cause_diff": 0,
+ "ref_compare": {
+  "ref_totals": {
+   "baseline": 125,
+   "current_same_as_baseline": 123,
+   "generated_same_as_baseline": 77,
+   "generated_diff": 0,
+   "not_generated_by_pack": 48,
+   "generated_not_in_baseline": 0,
+   "current_diff": 2
+  },
+  "ref_exe_sha256": "c682a101229d9ecc30f33960e378d3363374f6eef6238a83377170c06a8c8a79"
+ },
+ "exit_code": 0,
+ "pass": true,
+ "pass_rule": "재생성 종료 코드 0, 생성 파일 기준 대비 다름 0, 기준에 없는 생성 0. 지금 폴더 다름은 변경 파일 원인만 셈",
+ "proposal": "20261209103419_SELF",
+ "rehearsal": {
+  "project_copy": "%TEMP%/p9_rehearsal/NSCM",
+  "core_copy": "%TEMP%/p9_rehearsal/VibeCore",
+  "baseline": "사본 Doc/vm_multi_project/p0/baseline.json(이동 전 해시)",
+  "out": "%TEMP%/p9_g4_run2",
+  "log": "%TEMP%/p9_g4_run2.log",
+  "force": "13:12:37 1차 실행이 실행 전 확인에서 멈춤(engine_selfcheck.py pid 14728, 같은 묶음 게이트 2 안). 게이트 4 는 임시 폴더에서 AsisFacts pack 만 돌려 겹치지 않아 --force 로 13:12:47 다시 실행함",
+  "current_diff_note": "DMF0042 edit_expect.csv, lock_rules.csv 2건은 지금 폴더 파일이 기준과 다름(12-04 00:24 수정, pack 생성 대상 아님). P12 기준값 current_diff 2 와 같음",
+  "ref_totals_same": true
+ }
+}

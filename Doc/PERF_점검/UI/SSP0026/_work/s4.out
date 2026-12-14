@@ -1,0 +1,426 @@
+total 4.71 rows 268
+SQL_ID  dvszzw0p13xsu, child number 0
+-------------------------------------
+SELECT DISTINCT TTT.* FROM (     SELECT T0.DIVISION_ID          , 
+T0.ITEM_ID AS MODEL_ID          , NVL(IT.NICK_NAME, '-') AS NICK_NAME   
+       , TO_CHAR(SYSDATE + CASE WHEN (NVL(T4.SHIP_FROZEN, 
+IA.SHIP_FROZEN) - 1) > 0 THEN (NVL(T4.SHIP_FROZEN, IA.SHIP_FROZEN) - 1) 
+ELSE 0 END, 'YYYYMMDD') AS CONFIRM_DAY          , CASE WHEN 
+(T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR T2.SORT_ORDER_NO = 3) 
+THEN NVL(T0.DEPT_NAME_KO, '-') ELSE '-' END AS TEAM_NAME_KO          , 
+CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) THEN NVL(T0.DEPT_ID, '-') ELSE '-' END AS DEPT_ID 
+         , CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) THEN NVL(T0.FROM_SITE, '-') ELSE '-' END AS 
+FROM_SITE          , CASE WHEN (T2.SORT_ORDER_NO = 1 OR 
+T2.SORT_ORDER_NO = 2 OR T2.SORT_ORDER_NO = 3) THEN 
+NVL(T4.SITE_DESCRIPTION, '-') ELSE '-' END AS SITE_DESCRIPTION          
+, CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) T
+ 
+Plan hash value: 431204749
+ 
+-------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                        | Name                     | E-Rows |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                                 |                          |        |       |       |          |
+|   1 |  SORT ORDER BY                                   |                          |      2 |   160K|   160K|  142K (0)|
+|   2 |   HASH UNIQUE                                    |                          |      2 |   712K|   712K| 1411K (0)|
+|   3 |    HASH GROUP BY                                 |                          |      2 |  1083K|   913K| 1490K (0)|
+|   4 |     VIEW                                         | VW_ORE_02825679          |      2 |       |       |          |
+|   5 |      UNION-ALL                                   |                          |      2 |       |       |          |
+|   6 |       NESTED LOOPS OUTER                         |                          |      1 |       |       |          |
+|*  7 |        HASH JOIN OUTER                           |                          |      1 |  1790K|  1146K| 2237K (0)|
+|*  8 |         HASH JOIN OUTER                          |                          |      1 |  1807K|  1157K| 1908K (0)|
+|*  9 |          HASH JOIN OUTER                         |                          |      1 |  1752K|  1168K| 1980K (0)|
+|  10 |           NESTED LOOPS                           |                          |      1 |       |       |          |
+|  11 |            NESTED LOOPS                          |                          |     19 |       |       |          |
+|* 12 |             TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_MST_SHEET_MEASURE    |      1 |       |       |          |
+|* 13 |              INDEX RANGE SCAN                    | PK_SCM_MST_SHEET_MEASURE |      1 |       |       |          |
+|  14 |             TABLE ACCESS BY INDEX ROWID BATCHED  | GT_0026_PIVOT            |    915 |       |       |          |
+|* 15 |              INDEX RANGE SCAN                    | IX01_GT_0026_PIVOT       |     73 |       |       |          |
+|  16 |            VIEW PUSHED PREDICATE                 |                          |      1 |       |       |          |
+|  17 |             SORT UNIQUE                          |                          |      1 |  2048 |  2048 | 2048  (0)|
+|* 18 |              FILTER                              |                          |        |       |       |          |
+|* 19 |               TABLE ACCESS BY INDEX ROWID BATCHED| SCM_ITEM_M               |      1 |       |       |          |
+|* 20 |                INDEX RANGE SCAN                  | IX_SCM_ITEM_M_FBI01      |      1 |       |       |          |
+|  21 |           TABLE ACCESS FULL                      | GT_0026_REQUESTOR        |      1 |       |       |          |
+|  22 |          TABLE ACCESS FULL                       | SCM_ADM_USER_M           |      1 |       |       |          |
+|* 23 |         TABLE ACCESS FULL                        | SCM_MST_SITE             |      1 |       |       |          |
+|  24 |        VIEW PUSHED PREDICATE                     |                          |      1 |       |       |          |
+|  25 |         SORT GROUP BY                            |                          |      1 |  2048 |  2048 | 2048  (0)|
+|  26 |          NESTED LOOPS                            |                          |      1 |       |       |          |
+|  27 |           NESTED LOOPS                           |                          |      2 |       |       |          |
+|  28 |            VIEW                                  |                          |      2 |       |       |          |
+|  29 |             UNION-ALL                            |                          |      2 |       |       |          |
+|* 30 |              TABLE ACCESS FULL                   | GT_0026_PIVOT            |      1 |       |       |          |
+|* 31 |              INDEX RANGE SCAN                    | IX01_GT_0026_ROWDATA     |      1 |       |       |          |
+|* 32 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      1 |       |       |          |
+|* 33 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      1 |       |       |          |
+|  34 |       NESTED LOOPS OUTER                         |                          |      1 |       |       |          |
+|  35 |        NESTED LOOPS                              |                          |      1 |       |       |          |
+|  36 |         NESTED LOOPS OUTER                       |                          |      1 |       |       |          |
+|  37 |          NESTED LOOPS OUTER                      |                          |      1 |       |       |          |
+|  38 |           NESTED LOOPS OUTER                     |                          |      1 |       |       |          |
+|  39 |            NESTED LOOPS                          |                          |      1 |       |       |          |
+|  40 |             NESTED LOOPS                         |                          |      1 |       |       |          |
+|  41 |              SORT UNIQUE                         |                          |      1 |  1024 |  1024 |          |
+|* 42 |               INDEX RANGE SCAN                   | PK_SCM_MST_TITLESET_USER |      1 |       |       |          |
+|* 43 |              TABLE ACCESS BY INDEX ROWID         | SCM_MST_SHEET_MEASURE    |      1 |       |       |          |
+|* 44 |               INDEX UNIQUE SCAN                  | PK_SCM_MST_SHEET_MEASURE |      1 |       |       |          |
+|  45 |             TABLE ACCESS BY INDEX ROWID BATCHED  | GT_0026_PIVOT            |    915 |       |       |          |
+|* 46 |              INDEX RANGE SCAN                    | IX01_GT_0026_PIVOT       |     73 |       |       |          |
+|  47 |            TABLE ACCESS BY INDEX ROWID BATCHED   | GT_0026_REQUESTOR        |      1 |       |       |          |
+|* 48 |             INDEX RANGE SCAN                     | IX01_GT_0026_REQUESTOR   |      1 |       |       |          |
+|* 49 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      1 |       |       |          |
+|* 50 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      1 |       |       |          |
+|  51 |          TABLE ACCESS BY INDEX ROWID             | SCM_ADM_USER_M           |      1 |       |       |          |
+|* 52 |           INDEX UNIQUE SCAN                      | PK_SCM_ADM_USER_M        |      1 |       |       |          |
+|  53 |         VIEW PUSHED PREDICATE                    |                          |      1 |       |       |          |
+|  54 |          SORT UNIQUE                             |                          |      1 | 73728 | 73728 |          |
+|* 55 |           FILTER                                 |                          |        |       |       |          |
+|* 56 |            TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_ITEM_M               |      1 |       |       |          |
+|* 57 |             INDEX RANGE SCAN                     | IX_SCM_ITEM_M_FBI01      |      1 |       |       |          |
+|  58 |        VIEW PUSHED PREDICATE                     |                          |      1 |       |       |          |
+|  59 |         SORT GROUP BY                            |                          |      1 | 73728 | 73728 |          |
+|  60 |          NESTED LOOPS                            |                          |      1 |       |       |          |
+|  61 |           NESTED LOOPS                           |                          |      2 |       |       |          |
+|  62 |            VIEW                                  |                          |      2 |       |       |          |
+|  63 |             UNION-ALL                            |                          |      2 |       |       |          |
+|* 64 |              TABLE ACCESS FULL                   | GT_0026_PIVOT            |      1 |       |       |          |
+|* 65 |              INDEX RANGE SCAN                    | IX01_GT_0026_ROWDATA     |      1 |       |       |          |
+|* 66 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      1 |       |       |          |
+|* 67 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      1 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   7 - access("T0"."DIVISION_ID"="T4"."DIVISION_ID" AND "T0"."FROM_SITE"="T4"."SCM_SITE_ID")
+   8 - access("R"."LAST_UPDATED_BY"="C"."USER_ID")
+   9 - access("R"."DIVISION_ID"="T0"."DIVISION_ID" AND "R"."ITEM_ID"="T0"."ITEM_ID" AND 
+              "R"."FROM_SITE"="T0"."FROM_SITE" AND "R"."TO_SITE"="T0"."TO_SITE" AND "R"."BOD_ID"="T0"."BOD_ID" AND 
+              "R"."MEASURE"="T0"."MEASURE")
+  12 - filter(((:B_CNT3<>0 OR (:B_CNT2=0 AND "T2"."DEFAULT_FLAG"='Y')) AND "T2"."VALID_YN"='Y'))
+  13 - access("T2"."PROGRAM_ID"=:B_PGM AND "T2"."SHEET_NAME"=:B_SHT)
+  15 - access("T0"."MEASURE"="T2"."COLUMN_NAME" AND "T0"."ROW_NUM"=1)
+  18 - filter((:B_CNT1=0 AND "T0"."DIVISION_ID"=:B_DIV))
+  19 - filter(("ITEM_ID"=RTRIM("T0"."ITEM_ID") AND "SCP_OPERATION_GROUP"='P' AND "ACTIVE_FLAG"='Y'))
+  20 - access("DIVISION_ID"=:B_DIV AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR(RTRIM("T0"."ITEM_ID"),1,12))
+  23 - filter("T4"."VALID_YN"='Y')
+  30 - filter(("ITEM_ID"="T0"."ITEM_ID" AND "DIVISION_ID"="T0"."DIVISION_ID" AND "FROM_SITE"<>'-'))
+  31 - access("DIVISION_ID"="T0"."DIVISION_ID" AND "ITEM_ID"="T0"."ITEM_ID" AND "MEASURE"='PACK_FP')
+       filter("MEASURE"='PACK_FP')
+  32 - access("B"."DIVISION_ID"="T0"."DIVISION_ID" AND "XA"."FROM_SITE"="B"."SCM_SITE_ID")
+       filter("XA"."DIVISION_ID"="B"."DIVISION_ID")
+  33 - filter("B"."VALID_YN"='Y')
+  42 - access("USER_ID"=:B_USR AND "PROGRAM_ID"=:B_PGM2 AND "SHEET_NAME"=:B_SHT2)
+  43 - filter(((:B_CNT3<>0 OR (:B_CNT2=0 AND "T2"."DEFAULT_FLAG"='Y')) AND "T2"."VALID_YN"='Y'))
+  44 - access("T2"."PROGRAM_ID"=:B_PGM AND "T2"."SHEET_NAME"=:B_SHT AND "COLUMN_NAME"="T2"."COLUMN_NAME")
+  46 - access("T0"."MEASURE"="T2"."COLUMN_NAME" AND "T0"."ROW_NUM"=1)
+  48 - access("R"."DIVISION_ID"="T0"."DIVISION_ID" AND "R"."ITEM_ID"="T0"."ITEM_ID" AND 
+              "R"."FROM_SITE"="T0"."FROM_SITE" AND "R"."TO_SITE"="T0"."TO_SITE" AND "R"."BOD_ID"="T0"."BOD_ID" AND 
+              "R"."MEASURE"="T0"."MEASURE")
+  49 - filter("T4"."VALID_YN"='Y')
+  50 - access("T0"."DIVISION_ID"="T4"."DIVISION_ID" AND "T0"."FROM_SITE"="T4"."SCM_SITE_ID")
+  52 - access("R"."LAST_UPDATED_BY"="C"."USER_ID")
+  55 - filter((LNNVL(:B_CNT1=0) AND "T0"."DIVISION_ID"=:B_DIV))
+  56 - filter(("ITEM_ID"=RTRIM("T0"."ITEM_ID") AND "SCP_OPERATION_GROUP"='P' AND "ACTIVE_FLAG"='Y'))
+  57 - access("DIVISION_ID"=:B_DIV AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR(RTRIM("T0"."ITEM_ID"),1,12))
+  64 - filter(("ITEM_ID"="T0"."ITEM_ID" AND "DIVISION_ID"="T0"."DIVISION_ID" AND "FROM_SITE"<>'-'))
+  65 - access("DIVISION_ID"="T0"."DIVISION_ID" AND "ITEM_ID"="T0"."ITEM_ID" AND "MEASURE"='PACK_FP')
+       filter("MEASURE"='PACK_FP')
+  66 - access("B"."DIVISION_ID"="T0"."DIVISION_ID" AND "XA"."FROM_SITE"="B"."SCM_SITE_ID")
+       filter("XA"."DIVISION_ID"="B"."DIVISION_ID")
+  67 - filter("B"."VALID_YN"='Y')
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+   - this is an adaptive plan
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+ 
+SQL_ID  dvszzw0p13xsu, child number 1
+-------------------------------------
+SELECT DISTINCT TTT.* FROM (     SELECT T0.DIVISION_ID          , 
+T0.ITEM_ID AS MODEL_ID          , NVL(IT.NICK_NAME, '-') AS NICK_NAME   
+       , TO_CHAR(SYSDATE + CASE WHEN (NVL(T4.SHIP_FROZEN, 
+IA.SHIP_FROZEN) - 1) > 0 THEN (NVL(T4.SHIP_FROZEN, IA.SHIP_FROZEN) - 1) 
+ELSE 0 END, 'YYYYMMDD') AS CONFIRM_DAY          , CASE WHEN 
+(T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR T2.SORT_ORDER_NO = 3) 
+THEN NVL(T0.DEPT_NAME_KO, '-') ELSE '-' END AS TEAM_NAME_KO          , 
+CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) THEN NVL(T0.DEPT_ID, '-') ELSE '-' END AS DEPT_ID 
+         , CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) THEN NVL(T0.FROM_SITE, '-') ELSE '-' END AS 
+FROM_SITE          , CASE WHEN (T2.SORT_ORDER_NO = 1 OR 
+T2.SORT_ORDER_NO = 2 OR T2.SORT_ORDER_NO = 3) THEN 
+NVL(T4.SITE_DESCRIPTION, '-') ELSE '-' END AS SITE_DESCRIPTION          
+, CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) T
+ 
+Plan hash value: 431204749
+ 
+-------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                        | Name                     | E-Rows |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                                 |                          |        |       |       |          |
+|   1 |  SORT ORDER BY                                   |                          |      2 |   160K|   160K|  142K (0)|
+|   2 |   HASH UNIQUE                                    |                          |      2 |   712K|   712K| 1426K (0)|
+|   3 |    HASH GROUP BY                                 |                          |      2 |  1083K|   913K| 1497K (0)|
+|   4 |     VIEW                                         | VW_ORE_02825679          |      2 |       |       |          |
+|   5 |      UNION-ALL                                   |                          |      2 |       |       |          |
+|   6 |       NESTED LOOPS OUTER                         |                          |      1 |       |       |          |
+|*  7 |        HASH JOIN OUTER                           |                          |      1 |  1790K|  1146K| 2198K (0)|
+|*  8 |         HASH JOIN OUTER                          |                          |      1 |  1807K|  1157K| 2003K (0)|
+|*  9 |          HASH JOIN OUTER                         |                          |      1 |  1752K|  1168K| 2128K (0)|
+|  10 |           NESTED LOOPS                           |                          |      1 |       |       |          |
+|  11 |            NESTED LOOPS                          |                          |     20 |       |       |          |
+|* 12 |             TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_MST_SHEET_MEASURE    |      1 |       |       |          |
+|* 13 |              INDEX RANGE SCAN                    | PK_SCM_MST_SHEET_MEASURE |      1 |       |       |          |
+|  14 |             TABLE ACCESS BY INDEX ROWID BATCHED  | GT_0026_PIVOT            |    943 |       |       |          |
+|* 15 |              INDEX RANGE SCAN                    | IX01_GT_0026_PIVOT       |     75 |       |       |          |
+|  16 |            VIEW PUSHED PREDICATE                 |                          |      1 |       |       |          |
+|  17 |             SORT UNIQUE                          |                          |      1 |  2048 |  2048 | 2048  (0)|
+|* 18 |              FILTER                              |                          |        |       |       |          |
+|* 19 |               TABLE ACCESS BY INDEX ROWID BATCHED| SCM_ITEM_M               |      1 |       |       |          |
+|* 20 |                INDEX RANGE SCAN                  | IX_SCM_ITEM_M_FBI01      |      1 |       |       |          |
+|  21 |           TABLE ACCESS FULL                      | GT_0026_REQUESTOR        |      1 |       |       |          |
+|  22 |          TABLE ACCESS FULL                       | SCM_ADM_USER_M           |      1 |       |       |          |
+|* 23 |         TABLE ACCESS FULL                        | SCM_MST_SITE             |      1 |       |       |          |
+|  24 |        VIEW PUSHED PREDICATE                     |                          |      1 |       |       |          |
+|  25 |         SORT GROUP BY                            |                          |      1 |  2048 |  2048 | 2048  (0)|
+|  26 |          NESTED LOOPS                            |                          |      1 |       |       |          |
+|  27 |           NESTED LOOPS                           |                          |      2 |       |       |          |
+|  28 |            VIEW                                  |                          |      2 |       |       |          |
+|  29 |             UNION-ALL                            |                          |      2 |       |       |          |
+|* 30 |              TABLE ACCESS FULL                   | GT_0026_PIVOT            |      1 |       |       |          |
+|* 31 |              INDEX RANGE SCAN                    | IX01_GT_0026_ROWDATA     |      1 |       |       |          |
+|* 32 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      1 |       |       |          |
+|* 33 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      1 |       |       |          |
+|  34 |       NESTED LOOPS OUTER                         |                          |      1 |       |       |          |
+|  35 |        NESTED LOOPS                              |                          |      1 |       |       |          |
+|  36 |         NESTED LOOPS OUTER                       |                          |      1 |       |       |          |
+|  37 |          NESTED LOOPS OUTER                      |                          |      1 |       |       |          |
+|  38 |           NESTED LOOPS OUTER                     |                          |      1 |       |       |          |
+|  39 |            NESTED LOOPS                          |                          |      1 |       |       |          |
+|  40 |             NESTED LOOPS                         |                          |      1 |       |       |          |
+|  41 |              SORT UNIQUE                         |                          |      1 |  1024 |  1024 |          |
+|* 42 |               INDEX RANGE SCAN                   | PK_SCM_MST_TITLESET_USER |      1 |       |       |          |
+|* 43 |              TABLE ACCESS BY INDEX ROWID         | SCM_MST_SHEET_MEASURE    |      1 |       |       |          |
+|* 44 |               INDEX UNIQUE SCAN                  | PK_SCM_MST_SHEET_MEASURE |      1 |       |       |          |
+|  45 |             TABLE ACCESS BY INDEX ROWID BATCHED  | GT_0026_PIVOT            |    943 |       |       |          |
+|* 46 |              INDEX RANGE SCAN                    | IX01_GT_0026_PIVOT       |     75 |       |       |          |
+|  47 |            TABLE ACCESS BY INDEX ROWID BATCHED   | GT_0026_REQUESTOR        |      1 |       |       |          |
+|* 48 |             INDEX RANGE SCAN                     | IX01_GT_0026_REQUESTOR   |      1 |       |       |          |
+|* 49 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      1 |       |       |          |
+|* 50 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      1 |       |       |          |
+|  51 |          TABLE ACCESS BY INDEX ROWID             | SCM_ADM_USER_M           |      1 |       |       |          |
+|* 52 |           INDEX UNIQUE SCAN                      | PK_SCM_ADM_USER_M        |      1 |       |       |          |
+|  53 |         VIEW PUSHED PREDICATE                    |                          |      1 |       |       |          |
+|  54 |          SORT UNIQUE                             |                          |      1 | 73728 | 73728 |          |
+|* 55 |           FILTER                                 |                          |        |       |       |          |
+|* 56 |            TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_ITEM_M               |      1 |       |       |          |
+|* 57 |             INDEX RANGE SCAN                     | IX_SCM_ITEM_M_FBI01      |      1 |       |       |          |
+|  58 |        VIEW PUSHED PREDICATE                     |                          |      1 |       |       |          |
+|  59 |         SORT GROUP BY                            |                          |      1 | 73728 | 73728 |          |
+|  60 |          NESTED LOOPS                            |                          |      1 |       |       |          |
+|  61 |           NESTED LOOPS                           |                          |      2 |       |       |          |
+|  62 |            VIEW                                  |                          |      2 |       |       |          |
+|  63 |             UNION-ALL                            |                          |      2 |       |       |          |
+|* 64 |              TABLE ACCESS FULL                   | GT_0026_PIVOT            |      1 |       |       |          |
+|* 65 |              INDEX RANGE SCAN                    | IX01_GT_0026_ROWDATA     |      1 |       |       |          |
+|* 66 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      1 |       |       |          |
+|* 67 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      1 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   7 - access("T0"."DIVISION_ID"="T4"."DIVISION_ID" AND "T0"."FROM_SITE"="T4"."SCM_SITE_ID")
+   8 - access("R"."LAST_UPDATED_BY"="C"."USER_ID")
+   9 - access("R"."DIVISION_ID"="T0"."DIVISION_ID" AND "R"."ITEM_ID"="T0"."ITEM_ID" AND 
+              "R"."FROM_SITE"="T0"."FROM_SITE" AND "R"."TO_SITE"="T0"."TO_SITE" AND "R"."BOD_ID"="T0"."BOD_ID" AND 
+              "R"."MEASURE"="T0"."MEASURE")
+  12 - filter(((:B_CNT3<>0 OR (:B_CNT2=0 AND "T2"."DEFAULT_FLAG"='Y')) AND "T2"."VALID_YN"='Y'))
+  13 - access("T2"."PROGRAM_ID"=:B_PGM AND "T2"."SHEET_NAME"=:B_SHT)
+  15 - access("T0"."MEASURE"="T2"."COLUMN_NAME" AND "T0"."ROW_NUM"=1)
+  18 - filter((:B_CNT1=0 AND "T0"."DIVISION_ID"=:B_DIV))
+  19 - filter(("ITEM_ID"=RTRIM("T0"."ITEM_ID") AND "SCP_OPERATION_GROUP"='P' AND "ACTIVE_FLAG"='Y'))
+  20 - access("DIVISION_ID"=:B_DIV AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR(RTRIM("T0"."ITEM_ID"),1,12))
+  23 - filter("T4"."VALID_YN"='Y')
+  30 - filter(("ITEM_ID"="T0"."ITEM_ID" AND "DIVISION_ID"="T0"."DIVISION_ID" AND "FROM_SITE"<>'-'))
+  31 - access("DIVISION_ID"="T0"."DIVISION_ID" AND "ITEM_ID"="T0"."ITEM_ID" AND "MEASURE"='PACK_FP')
+       filter("MEASURE"='PACK_FP')
+  32 - access("B"."DIVISION_ID"="T0"."DIVISION_ID" AND "XA"."FROM_SITE"="B"."SCM_SITE_ID")
+       filter("XA"."DIVISION_ID"="B"."DIVISION_ID")
+  33 - filter("B"."VALID_YN"='Y')
+  42 - access("USER_ID"=:B_USR AND "PROGRAM_ID"=:B_PGM2 AND "SHEET_NAME"=:B_SHT2)
+  43 - filter(((:B_CNT3<>0 OR (:B_CNT2=0 AND "T2"."DEFAULT_FLAG"='Y')) AND "T2"."VALID_YN"='Y'))
+  44 - access("T2"."PROGRAM_ID"=:B_PGM AND "T2"."SHEET_NAME"=:B_SHT AND "COLUMN_NAME"="T2"."COLUMN_NAME")
+  46 - access("T0"."MEASURE"="T2"."COLUMN_NAME" AND "T0"."ROW_NUM"=1)
+  48 - access("R"."DIVISION_ID"="T0"."DIVISION_ID" AND "R"."ITEM_ID"="T0"."ITEM_ID" AND 
+              "R"."FROM_SITE"="T0"."FROM_SITE" AND "R"."TO_SITE"="T0"."TO_SITE" AND "R"."BOD_ID"="T0"."BOD_ID" AND 
+              "R"."MEASURE"="T0"."MEASURE")
+  49 - filter("T4"."VALID_YN"='Y')
+  50 - access("T0"."DIVISION_ID"="T4"."DIVISION_ID" AND "T0"."FROM_SITE"="T4"."SCM_SITE_ID")
+  52 - access("R"."LAST_UPDATED_BY"="C"."USER_ID")
+  55 - filter((LNNVL(:B_CNT1=0) AND "T0"."DIVISION_ID"=:B_DIV))
+  56 - filter(("ITEM_ID"=RTRIM("T0"."ITEM_ID") AND "SCP_OPERATION_GROUP"='P' AND "ACTIVE_FLAG"='Y'))
+  57 - access("DIVISION_ID"=:B_DIV AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR(RTRIM("T0"."ITEM_ID"),1,12))
+  64 - filter(("ITEM_ID"="T0"."ITEM_ID" AND "DIVISION_ID"="T0"."DIVISION_ID" AND "FROM_SITE"<>'-'))
+  65 - access("DIVISION_ID"="T0"."DIVISION_ID" AND "ITEM_ID"="T0"."ITEM_ID" AND "MEASURE"='PACK_FP')
+       filter("MEASURE"='PACK_FP')
+  66 - access("B"."DIVISION_ID"="T0"."DIVISION_ID" AND "XA"."FROM_SITE"="B"."SCM_SITE_ID")
+       filter("XA"."DIVISION_ID"="B"."DIVISION_ID")
+  67 - filter("B"."VALID_YN"='Y')
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+   - statistics feedback used for this statement
+   - this is an adaptive plan
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+ 
+SQL_ID  dvszzw0p13xsu, child number 2
+-------------------------------------
+SELECT DISTINCT TTT.* FROM (     SELECT T0.DIVISION_ID          , 
+T0.ITEM_ID AS MODEL_ID          , NVL(IT.NICK_NAME, '-') AS NICK_NAME   
+       , TO_CHAR(SYSDATE + CASE WHEN (NVL(T4.SHIP_FROZEN, 
+IA.SHIP_FROZEN) - 1) > 0 THEN (NVL(T4.SHIP_FROZEN, IA.SHIP_FROZEN) - 1) 
+ELSE 0 END, 'YYYYMMDD') AS CONFIRM_DAY          , CASE WHEN 
+(T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR T2.SORT_ORDER_NO = 3) 
+THEN NVL(T0.DEPT_NAME_KO, '-') ELSE '-' END AS TEAM_NAME_KO          , 
+CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) THEN NVL(T0.DEPT_ID, '-') ELSE '-' END AS DEPT_ID 
+         , CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) THEN NVL(T0.FROM_SITE, '-') ELSE '-' END AS 
+FROM_SITE          , CASE WHEN (T2.SORT_ORDER_NO = 1 OR 
+T2.SORT_ORDER_NO = 2 OR T2.SORT_ORDER_NO = 3) THEN 
+NVL(T4.SITE_DESCRIPTION, '-') ELSE '-' END AS SITE_DESCRIPTION          
+, CASE WHEN (T2.SORT_ORDER_NO = 1 OR T2.SORT_ORDER_NO = 2 OR 
+T2.SORT_ORDER_NO = 3) T
+ 
+Plan hash value: 431204749
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                        | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                                 |                          |      1 |        |    268 |00:00:02.39 |     737K|       |       |          |
+|   1 |  SORT ORDER BY                                   |                          |      1 |      2 |    268 |00:00:02.39 |     737K|   160K|   160K|  142K (0)|
+|   2 |   HASH UNIQUE                                    |                          |      1 |      2 |    268 |00:00:02.38 |     737K|   712K|   712K| 1414K (0)|
+|   3 |    HASH GROUP BY                                 |                          |      1 |      2 |    268 |00:00:02.38 |     737K|  1083K|   913K| 1494K (0)|
+|   4 |     VIEW                                         | VW_ORE_02825679          |      1 |      2 |   7246 |00:00:02.35 |     737K|       |       |          |
+|   5 |      UNION-ALL                                   |                          |      1 |      2 |   7246 |00:00:02.34 |     737K|       |       |          |
+|   6 |       NESTED LOOPS OUTER                         |                          |      1 |      1 |   7246 |00:00:02.34 |     737K|       |       |          |
+|*  7 |        HASH JOIN OUTER                           |                          |      1 |      1 |   7246 |00:00:00.05 |    1820 |  1790K|  1146K| 2252K (0)|
+|*  8 |         HASH JOIN OUTER                          |                          |      1 |      1 |   7246 |00:00:00.04 |    1748 |  1807K|  1157K| 2040K (0)|
+|*  9 |          HASH JOIN OUTER                         |                          |      1 |      1 |   7246 |00:00:00.04 |    1505 |  1752K|  1168K| 2171K (0)|
+|  10 |           NESTED LOOPS                           |                          |      1 |      1 |   7246 |00:00:00.03 |    1502 |       |       |          |
+|  11 |            NESTED LOOPS                          |                          |      1 |     20 |   7246 |00:00:00.01 |     660 |       |       |          |
+|* 12 |             TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_MST_SHEET_MEASURE    |      1 |      1 |      8 |00:00:00.01 |       3 |       |       |          |
+|* 13 |              INDEX RANGE SCAN                    | PK_SCM_MST_SHEET_MEASURE |      1 |      1 |      8 |00:00:00.01 |       2 |       |       |          |
+|  14 |             TABLE ACCESS BY INDEX ROWID BATCHED  | GT_0026_PIVOT            |      8 |    962 |   7246 |00:00:00.01 |     657 |       |       |          |
+|* 15 |              INDEX RANGE SCAN                    | IX01_GT_0026_PIVOT       |      8 |     77 |   7246 |00:00:00.01 |      79 |       |       |          |
+|  16 |            VIEW PUSHED PREDICATE                 |                          |   7246 |      1 |   7246 |00:00:00.02 |     842 |       |       |          |
+|  17 |             SORT UNIQUE                          |                          |   7246 |      1 |   7246 |00:00:00.02 |     842 |  2048 |  2048 | 2048  (0)|
+|* 18 |              FILTER                              |                          |   7246 |        |   7537 |00:00:00.01 |     842 |       |       |          |
+|* 19 |               TABLE ACCESS BY INDEX ROWID BATCHED| SCM_ITEM_M               |   7246 |      1 |   7537 |00:00:00.01 |     842 |       |       |          |
+|* 20 |                INDEX RANGE SCAN                  | IX_SCM_ITEM_M_FBI01      |   7246 |      1 |   7537 |00:00:00.01 |     669 |       |       |          |
+|  21 |           TABLE ACCESS FULL                      | GT_0026_REQUESTOR        |      1 |      1 |     36 |00:00:00.01 |       3 |       |       |          |
+|  22 |          TABLE ACCESS FULL                       | SCM_ADM_USER_M           |      1 |      1 |   8614 |00:00:00.01 |     243 |       |       |          |
+|* 23 |         TABLE ACCESS FULL                        | SCM_MST_SITE             |      1 |      1 |   2723 |00:00:00.01 |      72 |       |       |          |
+|  24 |        VIEW PUSHED PREDICATE                     |                          |   7246 |      1 |   7246 |00:00:02.28 |     735K|       |       |          |
+|  25 |         SORT GROUP BY                            |                          |   7246 |      1 |   7246 |00:00:02.28 |     735K|  2048 |  2048 | 2048  (0)|
+|  26 |          NESTED LOOPS                            |                          |   7246 |      1 |  87643 |00:00:02.23 |     735K|       |       |          |
+|  27 |           NESTED LOOPS                           |                          |   7246 |      2 |  87643 |00:00:02.17 |     648K|       |       |          |
+|  28 |            VIEW                                  |                          |   7246 |      2 |  87643 |00:00:02.11 |     647K|       |       |          |
+|  29 |             UNION-ALL                            |                          |   7246 |      2 |  87643 |00:00:02.10 |     647K|       |       |          |
+|* 30 |              TABLE ACCESS FULL                   | GT_0026_PIVOT            |   7246 |      1 |  64494 |00:00:02.01 |     630K|       |       |          |
+|* 31 |              INDEX RANGE SCAN                    | IX01_GT_0026_ROWDATA     |   7246 |      1 |  23149 |00:00:00.06 |   16976 |       |       |          |
+|* 32 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |  87643 |      1 |  87643 |00:00:00.04 |     658 |       |       |          |
+|* 33 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |  87643 |      1 |  87643 |00:00:00.04 |   87643 |       |       |          |
+|  34 |       NESTED LOOPS OUTER                         |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  35 |        NESTED LOOPS                              |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  36 |         NESTED LOOPS OUTER                       |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  37 |          NESTED LOOPS OUTER                      |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  38 |           NESTED LOOPS OUTER                     |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  39 |            NESTED LOOPS                          |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  40 |             NESTED LOOPS                         |                          |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  41 |              SORT UNIQUE                         |                          |      1 |      1 |      0 |00:00:00.01 |       3 |  1024 |  1024 |          |
+|* 42 |               INDEX RANGE SCAN                   | PK_SCM_MST_TITLESET_USER |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|* 43 |              TABLE ACCESS BY INDEX ROWID         | SCM_MST_SHEET_MEASURE    |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 44 |               INDEX UNIQUE SCAN                  | PK_SCM_MST_SHEET_MEASURE |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  45 |             TABLE ACCESS BY INDEX ROWID BATCHED  | GT_0026_PIVOT            |      0 |    962 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 46 |              INDEX RANGE SCAN                    | IX01_GT_0026_PIVOT       |      0 |     77 |      0 |00:00:00.01 |       0 |       |       |          |
+|  47 |            TABLE ACCESS BY INDEX ROWID BATCHED   | GT_0026_REQUESTOR        |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 48 |             INDEX RANGE SCAN                     | IX01_GT_0026_REQUESTOR   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 49 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 50 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  51 |          TABLE ACCESS BY INDEX ROWID             | SCM_ADM_USER_M           |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 52 |           INDEX UNIQUE SCAN                      | PK_SCM_ADM_USER_M        |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  53 |         VIEW PUSHED PREDICATE                    |                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  54 |          SORT UNIQUE                             |                          |      0 |      1 |      0 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|* 55 |           FILTER                                 |                          |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|* 56 |            TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_ITEM_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 57 |             INDEX RANGE SCAN                     | IX_SCM_ITEM_M_FBI01      |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  58 |        VIEW PUSHED PREDICATE                     |                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  59 |         SORT GROUP BY                            |                          |      0 |      1 |      0 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|  60 |          NESTED LOOPS                            |                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  61 |           NESTED LOOPS                           |                          |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+|  62 |            VIEW                                  |                          |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+|  63 |             UNION-ALL                            |                          |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 64 |              TABLE ACCESS FULL                   | GT_0026_PIVOT            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 65 |              INDEX RANGE SCAN                    | IX01_GT_0026_ROWDATA     |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 66 |            INDEX UNIQUE SCAN                     | PK_SCM_MST_SITE          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 67 |           TABLE ACCESS BY INDEX ROWID            | SCM_MST_SITE             |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   7 - access("T0"."DIVISION_ID"="T4"."DIVISION_ID" AND "T0"."FROM_SITE"="T4"."SCM_SITE_ID")
+   8 - access("R"."LAST_UPDATED_BY"="C"."USER_ID")
+   9 - access("R"."DIVISION_ID"="T0"."DIVISION_ID" AND "R"."ITEM_ID"="T0"."ITEM_ID" AND "R"."FROM_SITE"="T0"."FROM_SITE" AND "R"."TO_SITE"="T0"."TO_SITE" 
+              AND "R"."BOD_ID"="T0"."BOD_ID" AND "R"."MEASURE"="T0"."MEASURE")
+  12 - filter(((:B_CNT3<>0 OR (:B_CNT2=0 AND "T2"."DEFAULT_FLAG"='Y')) AND "T2"."VALID_YN"='Y'))
+  13 - access("T2"."PROGRAM_ID"=:B_PGM AND "T2"."SHEET_NAME"=:B_SHT)
+  15 - access("T0"."MEASURE"="T2"."COLUMN_NAME" AND "T0"."ROW_NUM"=1)
+  18 - filter((:B_CNT1=0 AND "T0"."DIVISION_ID"=:B_DIV))
+  19 - filter(("ITEM_ID"=RTRIM("T0"."ITEM_ID") AND "SCP_OPERATION_GROUP"='P' AND "ACTIVE_FLAG"='Y'))
+  20 - access("DIVISION_ID"=:B_DIV AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR(RTRIM("T0"."ITEM_ID"),1,12))
+  23 - filter("T4"."VALID_YN"='Y')
+  30 - filter(("ITEM_ID"="T0"."ITEM_ID" AND "DIVISION_ID"="T0"."DIVISION_ID" AND "FROM_SITE"<>'-'))
+  31 - access("DIVISION_ID"="T0"."DIVISION_ID" AND "ITEM_ID"="T0"."ITEM_ID" AND "MEASURE"='PACK_FP')
+       filter("MEASURE"='PACK_FP')
+  32 - access("B"."DIVISION_ID"="T0"."DIVISION_ID" AND "XA"."FROM_SITE"="B"."SCM_SITE_ID")
+       filter("XA"."DIVISION_ID"="B"."DIVISION_ID")
+  33 - filter("B"."VALID_YN"='Y')
+  42 - access("USER_ID"=:B_USR AND "PROGRAM_ID"=:B_PGM2 AND "SHEET_NAME"=:B_SHT2)
+  43 - filter(((:B_CNT3<>0 OR (:B_CNT2=0 AND "T2"."DEFAULT_FLAG"='Y')) AND "T2"."VALID_YN"='Y'))
+  44 - access("T2"."PROGRAM_ID"=:B_PGM AND "T2"."SHEET_NAME"=:B_SHT AND "COLUMN_NAME"="T2"."COLUMN_NAME")
+  46 - access("T0"."MEASURE"="T2"."COLUMN_NAME" AND "T0"."ROW_NUM"=1)
+  48 - access("R"."DIVISION_ID"="T0"."DIVISION_ID" AND "R"."ITEM_ID"="T0"."ITEM_ID" AND "R"."FROM_SITE"="T0"."FROM_SITE" AND "R"."TO_SITE"="T0"."TO_SITE" 
+              AND "R"."BOD_ID"="T0"."BOD_ID" AND "R"."MEASURE"="T0"."MEASURE")
+  49 - filter("T4"."VALID_YN"='Y')
+  50 - access("T0"."DIVISION_ID"="T4"."DIVISION_ID" AND "T0"."FROM_SITE"="T4"."SCM_SITE_ID")
+  52 - access("R"."LAST_UPDATED_BY"="C"."USER_ID")
+  55 - filter((LNNVL(:B_CNT1=0) AND "T0"."DIVISION_ID"=:B_DIV))
+  56 - filter(("ITEM_ID"=RTRIM("T0"."ITEM_ID") AND "SCP_OPERATION_GROUP"='P' AND "ACTIVE_FLAG"='Y'))
+  57 - access("DIVISION_ID"=:B_DIV AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR(RTRIM("T0"."ITEM_ID"),1,12))
+  64 - filter(("ITEM_ID"="T0"."ITEM_ID" AND "DIVISION_ID"="T0"."DIVISION_ID" AND "FROM_SITE"<>'-'))
+  65 - access("DIVISION_ID"="T0"."DIVISION_ID" AND "ITEM_ID"="T0"."ITEM_ID" AND "MEASURE"='PACK_FP')
+       filter("MEASURE"='PACK_FP')
+  66 - access("B"."DIVISION_ID"="T0"."DIVISION_ID" AND "XA"."FROM_SITE"="B"."SCM_SITE_ID")
+       filter("XA"."DIVISION_ID"="B"."DIVISION_ID")
+  67 - filter("B"."VALID_YN"='Y')
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+   - this is an adaptive plan
+ 

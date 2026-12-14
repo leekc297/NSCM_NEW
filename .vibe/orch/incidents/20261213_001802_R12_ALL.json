@@ -1,0 +1,145 @@
+{
+  "id": "20261213_001802_R12_ALL",
+  "at": "2026-12-13T00:18:02+09:00",
+  "ms": 1797088682402,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: AI 주간 한도 조회가 네트워크 오류로 실패하면 1분 뒤 다시 시도(최대 3번), HTTP 429와 토큰 만",
+  "screen": "",
+  "sig": "R12|S8|20261211155419_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261211155419_INC 반영 2026-12-12 14:27 · 재발 20261213_000230_R12_ALL · 서명 R12|S13|U27|aiUsage|stale, incident",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261211155419_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T00:47:01+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:34+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T02:37:35+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T02:47:15+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 사용량 조회(claude-usage.js fetchOnce)가 확장 메인 스레드에서 돌아, 메인 스레드가 10초 넘게 이어서 멈추면 연결 처리가 밀려 ECONNRESET, ECONNABORTED 로 끝남. 실패 20건(12-12 22:59 ~ 12-13 02:36)이 전부 host_block.jsonl 멈춤 구간과 겹침. 개선안 20261211155419_INC 는 원인을 네트워크 일시 오류로 보고 재시도만 늘려 멈춤이 이어지는 동안 재발을 막지 못함. 멈춤의 큰 몫은 orch-agent.js:96 gitDirty(프로파일 4개)이 · 수정 3개 파일 · 허용 범위 밖 파일 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md · 개선안 등록 20261213024703_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213024710_INC",
+      "grade": "B",
+      "log": ".vibe\\logs\\2026-12-13T02-37-46_inc20261213001802R12ALL_claude_orch.log",
+      "sec": 546,
+      "turns": 29,
+      "costUsd": 1.649477,
+      "files": [
+        "tools/Harness/verify/engine_selfcheck.py",
+        "tools/Harness/verify/make_ui_test_sheet.py",
+        "tools/Harness/verify/make_verify_docs.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T02:47:30+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213024703_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213024703_INC",
+    "at": "2026-12-13T02:47:30+09:00"
+  },
+  "progressAt": "2026-12-13T02:47:30+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "사용량 조회(claude-usage.js fetchOnce)가 확장 메인 스레드에서 돌아, 메인 스레드가 10초 넘게 이어서 멈추면 연결 처리가 밀려 ECONNRESET, ECONNABORTED 로 끝남. 실패 20건(12-12 22:59 ~ 12-13 02:36)이 전부 host_block.jsonl 멈춤 구간과 겹침. 개선안 20261211155419_INC 는 원인을 네트워크 일시 오류로 보고 재시도만 늘려 멈춤이 이어지는 동안 재발을 막지 못함. 멈춤의 큰 몫은 orch-agent.js:96 gitDirty(프로파일 4개)이며 대기 안 20261212192216_VISION 대상임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "조회 실패 시각과 확장 멈춤 구간 대조",
+        "result": "실패 20건 중 20건 겹침. 설치본과 원본 claude-usage.js md5 같음(9e65f371...)"
+      },
+      {
+        "grade": "A",
+        "what": "별도 프로세스에서 같은 주소 조회(인증 없음)",
+        "result": "5번 중 5번 응답. 401 3번 204~215ms, 429 2번 20~21ms. 네트워크 장애 아님"
+      },
+      {
+        "grade": "A",
+        "what": "메인 스레드를 12초씩 막는 재현 시험",
+        "result": "메인 조회 36.0초에 ECONNRESET, 별도 스레드 조회 38ms 에 HTTP 429 응답"
+      },
+      {
+        "grade": "A",
+        "what": "확장 멈춤 CPU 프로파일 4개 분석(02:34~02:38)",
+        "result": "gitDirty 가 각 5.3~5.5초 중 3.55~4.59초. git status -uall 68,885줄"
+      },
+      {
+        "grade": "A",
+        "what": "원 사건 20261213_000230_R12_ALL 해결 처리 확인",
+        "result": "02:17 S13 결과에 U27 항목 0건이나 마지막 정상 조회는 22:20:47. 잘못 닫힌 사건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 수정 없음. 2026-12-13 02:42 기존 시험 실행: t_claude_usage.js ALL PASS, t_usercheck_u17_u28.js ALL PASS, t_offthread.js ALL PASS. 개선안 반영 뒤 시험은 미실행(반영 전)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "AI 주간 한도 조회를 별도 스레드(offthread.js)에서 실행해 확장 멈춤 중에도 연결이 끊기지 않게 함",
+      "evidence": "ai_usage_state.json: lastOk 2026-12-12 22:20:47, 실패 20건(ECONNRESET 12, ECONNABORTED 8). host_block.jsonl: 실패 20건 전부 멈춤 구간과 겹침, 12-13 00시대 멈춤 합계 3,484초. 재현 시험: 메인 12초씩 막음 = ECONNRESET 36.0초, 같은 때 worker = 38ms 응답. claude-usage.js fetchOnce, tick0 이 메인 스레드에서 실행됨. 멈춤 자체를 줄이는 안은 20261212192216_VISION(gitDirty)으로 따로 대기 중이며 이 안과 대상 파일이 겹치지 않음",
+      "targets": [
+        "tools/VibeManager/claude-usage.js",
+        "tools/VibeManager/test/t_claude_usage.js"
+      ],
+      "before_after": "전: tick0 이 메인 스레드에서 fetchOnce 를 부름. 후: 1) fetchJob(vibeDir) 추가. worker 안에서 apiVibe 를 정하고 fetchOnce 를 돌려 { ok, why, retryAfter, value } 를 Promise 로 반환. 토큰은 반환하지 않음. 2) tick0 의 기본 조회를 fetchAny 로 바꿈. offthread.enabled() 이면 offthread.call('usage', { module: 'claude-usage.js', fn: 'fetchJob', args: [apiVibe] }, { timeoutMs: 600000 }) 을 부르고, 결과로 메인의 apiLast, apiErr 를 채운 뒤 종전 재시도 계산을 함. timeoutMs 600000 은 측정한 최대 멈춤 354초보다 긴 값(메인이 멈춘 동안 호출 타이머가 먼저 끝나는 것을 막음). 3) 호출이 끝나면 offthread.stop('usage') 로 worker 를 끝냄. 4) offthread 가 꺼졌거나 worker 호출이 실패하면 오류를 기록하고 종전 fetchOnce 로 조회. 10분 주기, 60초 재시도 3번, HTTP 429 처리, 토큰 만료 처리, U27 기준 20분은 그대로 둠",
+      "verify": "반영할 때: 1) node tools/VibeManager/test/t_claude_usage.js 에 시험 추가. offthread 켜짐 = worker 경로 1번 호출, 메인 fetchOnce 0번 / 꺼짐 = fetchOnce 1번 / worker 실패 = fetchOnce 1번 / worker 결과에 토큰 없음 / worker 결과 ok = apiState().last 채워짐 / worker 결과 ECONNRESET = 60초 뒤 재시도. 지금 값: 추가 시험 없음, 기존 시험 ALL PASS. 기대값: 추가 시험 포함 ALL PASS. 2) 재현 시험: 자식 프로세스에 둔 로컬 서버로 메인을 막은 상태에서 worker 조회가 막힘 시간 안에 서버 응답을 받음. 지금 잰 값(실제 주소) = 메인 ECONNRESET 36.0초, worker 38ms. 3) node tools/VibeManager/test/t_offthread.js, node tools/VibeManager/test/run_all.js 통과. 반영 뒤 확인: 창 다시 로드 뒤 24시간 동안 ai_usage_state.json fails 중 host_block.jsonl 멈춤 구간과 겹치는 ECONNRESET, ECONNABORTED 건수. 지금 값 20건, 기대값 0건",
+      "rollback": "claude-usage.js, t_claude_usage.js 를 반영 전 백업으로 되돌림. 급하면 설정 orch.offthread 를 false 로 두면 종전 메인 스레드 조회로 돌아감(다른 worker 작업도 함께 메인 스레드로 돌아감)",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 서명 R12|S13|U27|aiUsage|stale 이 앞서 7건, 개선안 20261211155419_INC 반영과 창 다시 로드 뒤 1건(20261213_000230_R12_ALL) 다시 남. 공통 원인 = 조회가 멈추는 메인 스레드에서 실행됨. L3 반영 뒤 재발이라 L4 문구 조건에도 걸리나, 앞 안의 원인 판단이 틀렸고 목적과 감지 기준은 맞아 L3 로 판정",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U27|aiUsage|stale"
+        ],
+        "funcs": [
+          "claude-usage.js:tick0",
+          "claude-usage.js:fetchOnce"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "U27 감지기가 점검 간격이 길어 판정을 건너뛴 회차를 '항목 사라짐'(해결)으로 처리하지 않게 함",
+        "evidence": "orch-usercheck.js:1044~1045 는 앞 점검과 간격이 selfLightMin 의 2배(기본 20분)를 넘으면 빈 배열을 반환함. 2026-12-13 02:17:02 S13 결과에 U27 항목 0건이고 02:18:29 사건 20261213_000230_R12_ALL 이 '다시 점검한 결과 S13 항목에서 사라짐'으로 resolved 됨. 그때 ai_usage_state.json 마지막 정상 조회는 22:20:47(약 236분 전), 기록 pid 11332 는 살아 있음. 이 조건에서 빈 결과를 내는 경로는 이 건너뛰기뿐임(코드 대조, 그 회차의 u27Seen 값은 미확인)",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_usercheck_u17_u28.js"
+        ],
+        "before_after": "전: 점검 간격이 20분을 넘으면 상태와 상관없이 판정 결과 없음. 후: 간격이 넘어도 같은 확장 pid 가 그 사이 조회를 시도한 기록(lastTry 가 앞 점검 시각보다 새로움)이 있으면 절전이 아니므로 종전 기준대로 판정함. 시도 기록이 없으면(PC 절전, 창 닫힘) 종전대로 건너뜀",
+        "verify": "node tools/VibeManager/test/t_usercheck_u17_u28.js 에 시험 추가. 앞 점검 30분 전 + lastTry 2분 전 + lastOk 236분 전 + ECONNRESET = stale 실패 1건, 앞 점검 37분 전 + lastTry 37분 전(절전) = 0건 유지. 지금 값: 실제 02:17 회차 0건, 시험 표본으로는 반영 전 미측정. 기대값: 1건과 0건",
+        "rollback": "orch-usercheck.js aiUsageStale 의 건너뛰기 조건과 시험을 반영 전 백업으로 되돌림",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "감지기 오판 1건(사건 20261213_000230_R12_ALL 이 잘못 닫힘). 같은 원인의 다른 사례는 미확인"
+      }
+    ]
+  },
+  "proposal": "20261213024703_INC",
+  "snap": "20261213_001802_R12_ALL",
+  "autoRec": "2026-12-13T02:47:30+09:00"
+}

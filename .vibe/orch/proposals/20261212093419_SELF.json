@@ -1,0 +1,133 @@
+{
+  "id": "20261212093419_SELF",
+  "at": "2026-12-12T09:34:19+09:00",
+  "ms": 1797035659360,
+  "source": "self",
+  "status": "applied",
+  "sig": "make_verify_docs.py 에 selftest 추가 보완 계층 근거 등급 미검증 사유 판정 고정 표본",
+  "title": "make_verify_docs.py 에 --selftest 추가(보완 계층, 근거 등급, 미검증 사유 판정 고정 표본)",
+  "evidence": "입력 key S1|tools/Harness/verify/make_verify_docs.py(우선순위 2, 1328줄). main 은 argparse 위치 인자 menu_id 필수(make_verify_docs.py:807~811)라 --selftest 분기를 argparse 앞에 둬야 함. 순수 함수: decide_layer 139~157, apply_status 160~167, xl_safe 173~179, evidence_grade 257~277, unverified_reason 280~289, effective_result 292~296. 계층 표 LAYER_BY_RULE 66~72(I1=DB_META, A1=DB_OBJECT, K1=COMMON, I2 는 표에 없음). 39줄 _ROOT0 주석에 자기 시험 자리가 있으나 selftest 함수는 없음(파일 전체 grep 'selftest' 0건).",
+  "targets": [
+    "tools/Harness/verify/make_verify_docs.py"
+  ],
+  "before_after": "반영 전 = --selftest 를 주면 argparse 가 menu_id 로 읽어 Doc/verify/--SELFTEST/verify_ledger.csv 를 찾고 '[ERROR] 원장 없음' rc 2. 반영 뒤 = main() 첫 줄 `if '--selftest' in sys.argv: return selftest()` 다음 argparse. selftest() 표본과 기대값: decide_layer {fix_layer:FE} → FE '원장 지정' / {result:판정필요} → HUMAN / D1 asis_ref INPUT_TP_CD=R expected '편집 가능' → DB_META / D1 INPUT_TP_CD=O expected '편집 가능' → FE / I1 → DB_META / A1 → DB_OBJECT / K1 → COMMON / I2 evidence \"'_'\" → DB_META / ZZ → FE. apply_status (DB_META,DB_ONLY) '적용 예정', (FE,DB_FE) '적용 예정', (FE,DB_ONLY) '범위 밖(가이드만)', (COMMON,DB_FE) '범위 밖(가이드만 · 공통 컴포넌트)', (HUMAN,DB_FE) '사람판정 대기'. xl_safe('\\x1b[2mabc\\x1b[0m\\x01d') → 'abcd', xl_safe(5) → 5. evidence_grade NOT_RUN → '없음(미검증)', WARN → '없음(판정 대기)', tobe_ref '수동 사용자판정 …' → '사람', 'AI 검토(근거 확인) …' → 'AI 작성·인용 확인', '수동 결정 …' → 'AI 판단만', '상속 …' → '기계(상속·집계)', 'E2E …' → '기계', PASS tobe_ref 없음 → '출처 미기록'. unverified_reason applicable N → '적용 불가(제외)', evidence '[재실측 스냅샷 … 골든 없음' → '승인대기(스냅샷)', ERROR → '측정못함', 판정필요 + '[시험 검사' → '시험검사', NA tobe_ref 'W4 …' applicable UNKNOWN → '대상불명', 같은 행 applicable 없음 → '상속생략', PASS → ''. effective_result _grade 'AI 판단만' PASS → '판정필요', FAIL → 'FAIL'. 표본마다 PASS/FAIL 줄을 찍고 끝에 ALL PASS rc 0 또는 SOME FAIL rc 1. 파일 쓰기, harness.json 읽기, DB 없음(_doc_ctx 와 scope_setting 은 부르지 않음). 판정 함수, 출력 xlsx, 종료 코드는 바꾸지 않음.",
+  "verify": "1) python tools/Harness/verify/make_verify_docs.py --selftest → 반영 전 미측정(코드상 '[ERROR] 원장 없음' rc 2) → 반영 뒤 기대 ALL PASS rc 0. 2) python -m py_compile tools/Harness/verify/make_verify_docs.py → 오류 0. 3) 뒤집기 확인: selftest 안 apply_status (FE,DB_ONLY) 기대를 '적용 예정' 으로 바꿔 실행하면 SOME FAIL rc 1, 되돌리면 ALL PASS. 4) python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS. 이어서 python tools/Harness/verify/selftest_scan.py 실행 결과(.vibe/orch/selfcheck/work_SELFTEST.json) clusters 에서 S1|tools/Harness/verify/make_verify_docs.py 가 빠짐. S1 합계 반영 전 56(scanAt 2026-12-12 04:12:24) → 반영 뒤 기대 1 감소. 5) python tools/Harness/verify/engine_selfcheck.py → SELFTEST_PY 에 make_verify_docs.py 추가, 신규 실패 0. 6) Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가: make_verify_docs.py --selftest(보완 계층, 근거 등급, 미검증 사유 고정 표본)' 한 줄(시각은 반영 때 date 실행값)",
+  "rollback": "tools/Harness/verify/make_verify_docs.py 를 반영 전 백업(.bak_<yyyymmdd>_self…)으로 되돌림. selftest 함수와 main 첫 분기만 더해 다른 동작 영향 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T09:35:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T09:38:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261212_self0935"
+    },
+    {
+      "at": "2026-12-12T09:38:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T09:43:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T09:43:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 2026-12-12 09:3x~09:40. make_verify_docs.py --selftest 반영 전 rc 2(argparse menu_id 필수) → 반영 뒤 33/33 ALL PASS rc 0. 뒤집기 32/33 SOME FAIL rc 1 → 되돌림 33/33 ALL PASS. py_compile 오류 0. selftest_scan --selftest ALL PASS, 묶음 56 → 55. engine_selfcheck 신규 실패 0(SELFTEST_PY 0, PY 110개 실행), 결과 시각 09:40:03 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-12T09-38-14_claude_orch.log",
+      "sec": 147,
+      "costUsd": 1.0979970000000003,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/make_verify_docs.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/make_verify_docs.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797035713187,
+  "autoFp": "04c72a3e5c",
+  "applyStartMs": 1797035892802,
+  "aiEndMs": 1797036041614,
+  "verifyJudge": {
+    "at": "2026-12-12T09:40:46+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261212_self0935",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797036199270,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/make_verify_docs.py --selftest 반영 전 = argparse 'the following arguments are required: menu_id' rc 2(개선안에 적힌 '[ERROR] 원장 없음' 문구는 나오지 않음, rc 2 는 같음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 같은 명령 '33/33 ALL PASS', 오류 없이 rc 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -m py_compile tools/Harness/verify/make_verify_docs.py 출력 없음, 오류 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "apply_status (FE,DB_ONLY) 기대를 '적용 예정' 으로 바꿔 실행하니 'FAIL apply_status FE DB_ONLY: '범위 밖(가이드만)' (기대 '적용 예정')', '32/33 SOME FAIL' Exit code 1. 되돌린 뒤 '33/33 ALL PASS'"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "selftest_scan.py --selftest ALL PASS(8항목). selftest_scan.py 실행 '[selftest_scan] 묶음 55개 · 3단계 55 · 예외 1 · 오류 0', 목록에 make_verify_docs.py 없음. 56 → 55"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "engine_selfcheck.py '[selfcheck] full · 46.9초 · … SELFTEST_PY 0(신규 0) … PY 110개 실행(DB 필요 4개 미실행)', 결과 시각 2026-12-12 09:40:03. engine_selfcheck.py 는 '--selftest' in sys.argv 문구로 대상을 자동으로 골라 고치지 않음. 같은 정규식으로 make_verify_docs.py 확인 결과 'pick True body True connect False'"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "Doc/verify/_ENGINE_MASTER.md 끝(2055줄)에 '- 12-12 09:40 추가: make_verify_docs.py --selftest(보완 계층, 근거 등급, 미검증 사유 고정 표본). VMO 20261212093419_SELF. …' 추가. 시각은 date 실행값 12-12 09:40. 줄바꿈은 기존과 같은 LF"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/make_verify_docs.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-12 09:3x~09:40. make_verify_docs.py --selftest 반영 전 rc 2(argparse menu_id 필수) → 반영 뒤 33/33 ALL PASS rc 0. 뒤집기 32/33 SOME FAIL rc 1 → 되돌림 33/33 ALL PASS. py_compile 오류 0. selftest_scan --selftest ALL PASS, 묶음 56 → 55. engine_selfcheck 신규 실패 0(SELFTEST_PY 0, PY 110개 실행), 결과 시각 09:40:03",
+    "note": "selftest() 33표본 = decide_layer 9, apply_status 5, xl_safe 2, evidence_grade 8, unverified_reason 7, effective_result 2. 파일 쓰기, harness.json 읽기, DB 접속 없음(_doc_ctx, scope_setting 은 부르지 않음). 판정 함수, 출력 xlsx, 종료 코드 변경 없음. 개선안 v1 이 적은 반영 전 출력 문구 '[ERROR] 원장 없음' 과 실측 출력(argparse 오류)이 다름. rc 2 는 같음. engine_selfcheck.py 는 선택 정규식이 자동으로 잡아 수정하지 않음. followups 없음."
+  },
+  "snap": "prop_20261212093419_SELF"
+}

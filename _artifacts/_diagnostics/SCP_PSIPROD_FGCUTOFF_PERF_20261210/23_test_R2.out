@@ -1,0 +1,31 @@
+=== 10_PATCH.sql 10:50:41 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+=== PR_SCP_ANL_PSI_PRODUCTION
+[건너뜀] PR_SCP_ANL_PSI_PRODUCTION 이미 적용됨
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+=== PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF
+[건너뜀] PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 이미 적용됨
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+=== 99_ROLLBACK.sql 10:50:41 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+[원복] PR_SCP_ANL_PSI_PRODUCTION
+[원복] PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+
+OBJECT_NAME															 STATUS       LINES
+-------------------------------------------------------------------------------------------------------------------------------- ------- ----------
+PR_SCP_ANL_PSI_PRODUCTION													 VALID		835
+PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF												 VALID		255
+  PR_SCP_ANL_PSI_PRODUCTION ('VALID', '2026-12-10 10:50:42') 오류 0 원문 = ASIS
+  PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF ('VALID', '2026-12-10 10:50:42') 오류 0 원문 = ASIS
+== 전체 OK

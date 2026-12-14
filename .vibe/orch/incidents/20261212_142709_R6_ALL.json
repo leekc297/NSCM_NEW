@@ -1,0 +1,43 @@
+{
+  "id": "20261212_142709_R6_ALL",
+  "at": "2026-12-12T14:27:09+09:00",
+  "ms": 1797053229453,
+  "rule": "R6",
+  "ruleName": "서버 이상",
+  "title": "서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 64초",
+  "screen": "",
+  "sig": "R6|listen|8080",
+  "count": 1,
+  "repeat": null,
+  "detail": "VM 밖에서 띄운 서버",
+  "evidence": {
+    "port": 8080,
+    "owner": "external"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T14:28:04+09:00",
+      "by": "VMO",
+      "what": "서버 재기동 시작. NSCM BE (현재 listen)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T14:30:39+09:00",
+      "by": "VMO",
+      "what": "서버 재기동 완료. NSCM BE 145s",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T14:40:06+09:00",
+      "by": "VMO 사후 검증",
+      "what": "서버 재기동 판정: 맞음. 포트 8080 응답"
+    }
+  ],
+  "vmoCheck": {
+    "entry": "I20261212_143039_31",
+    "verdict": "ok",
+    "at": "2026-12-12T14:40:06+09:00"
+  }
+}

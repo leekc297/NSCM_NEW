@@ -447,12 +447,52 @@
   "S16|A|LOCKFACTS|L2|drpDateTime.ValueN < System.DateTime.Now.AddDays(-N)": {
    "rows": 1,
    "at": "2026-12-09 07:17:44"
+  },
+  "S16|A|LOCKFACTS|L2|e.ColumnHeader": {
+   "rows": 1,
+   "at": "2026-12-09 23:25:23"
+  },
+  "S16|A|LOCKFACTS|L2|fps.ActiveSheet.Columns.Get(xColN).Visible == true": {
+   "rows": 1,
+   "at": "2026-12-09 23:25:23"
+  },
+  "S16|A|LOCKFACTS|L2|list_EDIT_Month_MN.Contains(idx)": {
+   "rows": 1,
+   "at": "2026-12-09 23:25:23"
+  },
+  "S16|A|LOCKFACTS|L2|operation == \"E\"": {
+   "rows": 1,
+   "at": "2026-12-09 23:25:23"
+  },
+  "S16|A|LOCKFACTS|L2|sColName.IndexOf(\"M_\") == N": {
+   "rows": 1,
+   "at": "2026-12-09 23:25:23"
+  },
+  "S16|A|LOCKFACTS|L2|sColName.IndexOf(\"W_\") != -N": {
+   "rows": 1,
+   "at": "2026-12-09 23:25:23"
+  },
+  "S16|A|LOCKFACTS|L2|iCurCol - N > iStartCol": {
+   "rows": 1,
+   "at": "2026-12-11 20:34:18"
+  },
+  "S16|A|LOCKFACTS|L2|int.Parse(sPeriod[N].Substring(N, N)) <= Convert.ToUIntN(Date": {
+   "rows": 1,
+   "at": "2026-12-11 20:34:18"
+  },
+  "S16|A|LOCKFACTS|L2|strSel_Division.Length==N": {
+   "rows": 1,
+   "at": "2026-12-11 20:34:18"
+  },
+  "S16|A|LOCKFACTS|L3|SSP0046 InsertRow 근사 칸 범위": {
+   "rows": 1,
+   "at": "2026-12-11 20:34:18"
   }
  },
- "lastMs": 1796768264046,
- "lastAt": "2026-12-09 07:17:44",
+ "lastMs": 1796988858430,
+ "lastAt": "2026-12-11 20:34:18",
  "lastResult": "개선안 3건",
- "summary": "항목 8개 = 원인 4개. (1) 문장은 이미 예외 행으로 빠졌는데 같은 문장의 다른 조건 하나가 예외 행 패턴에 빠짐(DMF0006, SCP0007, SSP0023, DMF0003, DMF0020) (2) DMF0044 이번 달 칸 위치 iCurCol 은 제목 SP 결과 칸 순서로 정해짐 (3) DMF0068 행 홀짝 (i+1)%2 는 조회 결과 행 순서이고 평가기 문맥(condeval.ts:9 CondCtx)에 행 번호가 없음 (4) SCP0104 _division_type == 0 은 미확인. 원문은 조회조건 라디오 rgrpDivisionType.SelectedIndex(SCP0104_CAPA_Line_Assign.cs:265~287)이고 0 = 전극(5418 주석). 이 값은 조회 SP 이름(SCP.SCP0104_GET_CAPA_LINE_{구분명}, SCP0104_CAPA_Line.cs:826)을 고르는 데 쓰이고 조회 파라미터에 실리는지는 확인하지 못함. 그래서 SRCH 원자로 풀 수 있는지 미확인이라 개선안을 올리지 않음. DMF0044 는 칸 이름 날짜 비교 원자(DATE(SELF), T738)로 풀 수 있는지 따로 살펴볼 후보임. 이번에는 같은",
+ "summary": "항목 4개 = 원인 3개(칸 순서로 정한 칸 번호: DMF0044 EditButton:337, SSP0046 InsertRow:1059 / 같은 규칙 바깥 조건이 이미 평가 불가인 기간 비교: DMF0021 EditButton:1075 / Division 조회조건 값 길이: SCP0007 InsertButton:411).\n남은 원인: 없음. 미확인: TO-BE 조회 요청 divisionId 가 여러 Division 을 고를 때 AS-IS 와 같이 쉼표로 이은 코드인지 미확인(평가기는 쉼표 목록을 가정함, condeval.ts:157). PowerShell 실행 승인이 없어 lockfacts_scan.py, --selftest, --regen-compare 를 이번에 돌리지 못했고, 반영 전 값은 입력 파일 기록(2026-12-10 11:17:57 탐지 L2 27, L3 17)을 씀. open_proposals.md 에 같은 원인 안 없음.",
  "left": {},
  "remaining": []
 }

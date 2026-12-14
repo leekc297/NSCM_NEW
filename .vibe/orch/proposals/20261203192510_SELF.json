@@ -3,7 +3,7 @@
   "at": "2026-12-03T19:25:10+09:00",
   "ms": 1796293510896,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "rules_hooks.csv hrn method 칸의 ai 읽기 검토 문장 복원 여부",
   "title": "rules_hooks.csv HR045 method 칸의 AI 읽기 검토 문장 복원 여부",
   "evidence": "이번 안이 method 칸을 합본 560행과 같은 문장으로 바꾸면서 'AI 읽기 검토 2026-12-03(파일을 읽고 근거 줄 인용, 개선안 20261202124030_SELF). 1차 자동 분류 PROJECT → PROJECT. 판단: NSCM TO-BE 룰 원장(CR 번호)' 문장이 46행에서 지워짐. 합본 560행에도 이 문장이 없음",
@@ -19,10 +19,99 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T21:31:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T21:34:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2131"
+    },
+    {
+      "at": "2026-12-13T21:34:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T21:36:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T21:36:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. python -X utf8 -c (HR045 method 칸 비교), 2026-12-13 21:35:52. 반영 전 'equal True 포함 0/2' → 반영 뒤 'equal True 포함 2/2'. 바뀐 칸: rules_hooks.csv [(46, 'method')], asset_class.csv [(560, 'method')]. 행 수 511 → 511, 1483 → 1483. BOM, CRLF 유지 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T21-34-48_20261203192510SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.5567858,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md"
+      ]
+    },
+    {
+      "at": "2026-12-13T21:59:29+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8635, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203110747_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/asset_class.csv",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797165065978,
+  "autoFp": "01c3254a86",
+  "applyStartMs": 1797165286606,
+  "aiEndMs": 1797165361914,
+  "verifyJudge": {
+    "at": "2026-12-13T21:36:08+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2131",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797165368407,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv 로 두 파일의 item_id=HR045 행(각 1건) method 칸 비교와 'AI 읽기 검토' 포함 여부 확인. 출력: 뒤 21:35:52 equal True 포함 2/2"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 equal True 포함 0/2 → 반영 뒤 equal True 포함 2/2. 기대값과 같음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+      "Doc/vm_multi_project/p0/asset_class.csv"
+    ],
+    "verify_result": "python -X utf8 -c (HR045 method 칸 비교), 2026-12-13 21:35:52. 반영 전 'equal True 포함 0/2' → 반영 뒤 'equal True 포함 2/2'. 바뀐 칸: rules_hooks.csv [(46, 'method')], asset_class.csv [(560, 'method')]. 행 수 511 → 511, 1483 → 1483. BOM, CRLF 유지",
+    "note": "붙인 문장은 rules_hooks.csv.bak_20261203_self1504 46행 원문과 같음. 유지 근거 문장과는 ' · ' 로 이음. 합본 HR045 행의 pack, evidence, confirm 차이는 대기 안 20261203194149_SELF 대상이라 고치지 않음. 앞선 반영 20261203201715_SELF 뒤에도 이 문장은 두 파일에 없었음(반영 전 0/2). 전체 시험(run_all.js)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261203192510_SELF",
+  "earlyClosed": "2026-12-13T21:36:08+09:00"
 }

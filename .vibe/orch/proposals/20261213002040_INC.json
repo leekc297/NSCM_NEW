@@ -1,0 +1,27 @@
+{
+  "id": "20261213002040_INC",
+  "at": "2026-12-13T00:20:40+09:00",
+  "ms": 1797088840310,
+  "source": "incident",
+  "status": "pending",
+  "sig": "같은 점검 회차에서 난 설치본 차이 사건은 먼저 조치한 사건의 대기 개선안에 묶고 claude 를 다시 부르지 않음",
+  "title": "같은 점검 회차에서 난 설치본 차이 사건은 먼저 조치한 사건의 대기 개선안에 묶고 Claude 를 다시 부르지 않음",
+  "evidence": "events.jsonl 23:52:11~23:52:14 에 R12|S3 사건 4건(orch-batch.js, orch-propstate.js, orch-selfcheck.js, orch-usercheck.js). 저장소 파일 4개의 수정 시각이 22:27:07 로 같음. 20261212_235211 이 1.57 USD, 549초로 20261213001630_INC 를 올린 뒤 20261212_235212 가 Claude 를 다시 불러 같은 결론을 냄. orch-agent.js:554 bindPending 은 서명(sig)이 같을 때만 묶고 S3 서명은 파일명이 달라 묶이지 않음. 20261210034321_SELF 는 수정 직후 차이를 경고로 바꾸는 안이라 이 중복 호출을 막지 않음",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_agent_bind_pending.js"
+  ],
+  "before_after": "전: bindPending 이 x.sig === inc.sig 인 사건만 봄. 후: 두 사건의 서명이 R12|S3| 로 시작하고, 사건 시각 차이가 60초 안이고, detail 의 저장소 파일 수정 시각(분)이 같으면 같은 문제로 보고 먼저 조치한 사건의 끝나지 않은 개선안에 묶음. 조건이 하나라도 다르면 종전대로 따로 조치함",
+  "verify": "node tools/VibeManager/test/t_agent_bind_pending.js 에 확인 2개를 더함: 이번 4개 사건 입력에서 첫 사건에 대기 개선안이 있으면 나머지 3건이 묶임 / 저장소 수정 시각이 다른 S3 사건은 묶이지 않음. 지금 값 = 반영 전 미측정. 기대값 = 새 확인 포함 FAIL 0",
+  "rollback": "orch-agent.js, t_agent_bind_pending.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "사례 1건(2026-12-12 23:52 회차 4개 사건). R12|S3 사건 중 같은 회차 여러 건이 Claude 조치를 부른 다른 회차는 찾지 못함",
+  "incident": "20261212_235212_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

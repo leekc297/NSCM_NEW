@@ -1,0 +1,29 @@
+{
+  "id": "20261210_034303_R6_ALL",
+  "at": "2026-12-10T03:43:03+09:00",
+  "ms": 1796841783809,
+  "rule": "R6",
+  "ruleName": "서버 이상",
+  "title": "서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 73초",
+  "screen": "",
+  "sig": "R6|listen|8080",
+  "count": 5,
+  "repeat": null,
+  "detail": "VM 이 띄운 서버",
+  "evidence": {
+    "port": 8080,
+    "owner": "vm"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T11:48:03+09:00",
+      "by": "VMO",
+      "what": "포트 8080 응답 회복 확인. 조치 없음"
+    }
+  ],
+  "file": "C:\\Projects\\NSCM\\.vibe\\orch\\incidents\\20261210_034303_R6_ALL.json",
+  "lastAt": "2026-12-10T04:11:24+09:00",
+  "lastMs": 1796843484800
+}

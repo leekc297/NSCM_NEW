@@ -1,0 +1,45 @@
+{
+  "id": "20261211203418_SELF",
+  "at": "2026-12-11T20:34:18+09:00",
+  "ms": 1796988858979,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn 이번 달 칸 비교 sspn 끝 칸 근사 범위를 칸 순서 근거로 예외 처리",
+  "title": "DMF0044 이번 달 칸 비교, SSP0046 끝 칸 근사 범위를 칸 순서 근거로 예외 처리",
+  "evidence": "입력 key 'L2|iCurCol - N > iStartCol'(DMF0044 EditButton:337), 'L3|SSP0046 InsertRow 근사 칸 범위'(SSP0046 InsertRow:1059). DMF0044_Sales_Reports.cs:295~315: iCurCol = 제목 SP 결과 M_ 칸 중 오늘 yyyyMM 칸, 사업계획(REPORT_BP_M)이면 iStartCol. :335 if (iCurCol - 1 > iStartCol) 안 :337 LockRange(iRow, iStartCol, iRow, iCurCol - 1, true). 예외 42행은 LOOP~ 잠금 문장만 잡고 이 바깥 조건 원자는 잡지 않음. SSP0046_ShipmentRequest.cs:1039~1059: iResultCol = 제목 SP 결과 칸 중 오늘+10일보다 앞선 마지막 D_ 칸, iStartCol = Requestor 칸 다음(:1041), :1057 if (iResultCol > iStartCol) 안 :1059 LockRange. DMF0045 예외 26행(T 기록 2026-11-30 05:41)과 같은 구조. 두 곳 모두 칸 순서와 오늘 날짜로 정해지는 칸 번호라 화면 값으로 평가할 재료 없음",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 두 원자가 새 묶음으로 탐지됨. 후: lockfacts_scan_ignore.csv 끝에 2행 추가. (1) DMF0044,EditButton:337,\"^iCurCol\\s*-\\s*\\d+\\s*>\\s*iStartCol$\",\"이번 달 칸 iCurCol = 제목 SP DM.DMF0044_GET_SPREAD_TITLE 결과 M_ 칸 순서에서 오늘 yyyyMM 칸, 사업계획(REPORT_BP_M)이면 시작 칸(DMF0044_Sales_Reports.cs:295~315). 잠금 337 의 바깥 조건 335 는 칸 번호 비교. 예외 42행과 같은 근거. 칸 순서로 평가할 재료 없음\",<date 실행값>,VMO 원문 확인 (2) SSP0046,InsertRow:1059,LOOP~|iResultCol > iStartCol,\"끝 칸 iResultCol = 제목 SP 결과 칸 목록에서 오늘+10일(sResultYYYYMMDD)보다 앞선 마지막 D_ 칸, 시작 칸 = Requestor 칸 다음(SSP0046_ShipmentRequest.cs:1039~1059). DMF0045 예외 26행과 같은 구조. 칸 순서로 평가할 재료 없음\",<date 실행값>,VMO 원문 확인. _checker_defects.md 새 T번호 행, _ENGINE_MASTER.md '- HH:MM 추가:' 1줄",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py: 반영 전 미측정(입력 기록 2026-12-10 11:17:57 L2 27, L3 17). 반영 뒤 기대: 'L2|iCurCol - N > iStartCol' 묶음 0건(1 → 0), 'L3|SSP0046 InsertRow 근사 칸 범위' 0건(1 → 0), ignored 에 새 사유 2개 생김. 예외 목록만 바꾸므로 python tools/Harness/verify/lockfacts_scan.py --regen-compare 의 행 수 차이와 칸 값 변화 없음",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 2행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12 23:23:16",
+      "by": "VMO",
+      "what": "앞 차례 20261211203420_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|iCurCol - N > iStartCol",
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261211203420_SELF 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 23:23:16",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261211203420_SELF"
+  },
+  "autoWaitMs": 1802269396990,
+  "autoTried": false
+}

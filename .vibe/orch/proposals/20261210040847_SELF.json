@@ -1,0 +1,121 @@
+{
+  "id": "20261210040847_SELF",
+  "at": "2026-12-10T04:08:47+09:00",
+  "ms": 1796843327145,
+  "source": "self",
+  "status": "applied",
+  "sig": "t_job_par.js 에 업무 작업 단위 상한 n n 시험 추가",
+  "title": "t_job_par.js 에 업무 작업 단위 상한 1 → 2 시험 추가",
+  "evidence": "개선안 before_after 'EOF t_job_par.js 에 대기 중 상한 1 → 2 시험을 더함' · targets 에 t_job_par.js 없음",
+  "targets": [
+    "tools/VibeManager/test/t_job_par.js"
+  ],
+  "before_after": "업무 작업 2화면, harness.json orch.jobMaxClaude 1 로 시작 → 대기 중 2 로 바꾸면 5초 안에 두 번째 화면 Claude 시작, 카드 대기 글 '상한 2개'로 바뀜을 확인하는 시험 추가",
+  "verify": "node tools/VibeManager/test/t_job_par.js tools/VibeManager · 지금 ALL PASS(새 시험 없음) · 기대 = 새 시험 PASS 포함 ALL PASS",
+  "rollback": "추가한 시험 블록 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:23:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:24:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:12:35), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1823"
+    },
+    {
+      "at": "2026-12-12T18:25:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:30:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(68.3초) · 79.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T18:30:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-12 18:25:08 시작): ALL PASS, 상한 1 → 2 시험 없음. 반영 뒤(18:27:13 ~ 18:28:45): node --check 통과, 'PASS 상한 1 = 1개 실행, 2개 카드 대기 글 상한 1개 시작 1 · 대기 TST0055 TST0056', 'PASS 대기 중 상한 1 → 2 = 5초 안에 두 번째 화면 자리 확보 · 앞 화면 끝나기 전 Claude 시작 자리 [{\"id\":\"TST0055\",\"ms\":4871}] · Claude 시작 4947ms · 끝 0', 'PASS 계속 기다 · 변경 14개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T18-25-02_20261210040847SELF_claude_orch.log",
+      "sec": 251,
+      "costUsd": 0.8602216,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_job_par.js",
+        "tools/VibeManager/test/t_orbit_board_cover.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_project_roundtrip.js",
+        "tools/VibeManager/test/t_next_prompt_echo.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:34:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8222, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201104237_SELF",
+  "kind": "detector",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797067385864,
+  "autoFp": "f85b8accc3",
+  "applyStartMs": 1797067500716,
+  "aiEndMs": 1797067752970,
+  "verifyJudge": {
+    "at": "2026-12-12T18:29:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(68.3초) · 79.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1823",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797067837708,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_job_par.js tools/VibeManager. 반영 전 ALL PASS(새 시험 없음) → 반영 뒤 새 시험 4건 PASS 포함 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_job_par.js"
+    ],
+    "verify_result": "반영 전(2026-12-12 18:25:08 시작): ALL PASS, 상한 1 → 2 시험 없음. 반영 뒤(18:27:13 ~ 18:28:45): node --check 통과, 'PASS 상한 1 = 1개 실행, 2개 카드 대기 글 상한 1개 시작 1 · 대기 TST0055 TST0056', 'PASS 대기 중 상한 1 → 2 = 5초 안에 두 번째 화면 자리 확보 · 앞 화면 끝나기 전 Claude 시작 자리 [{\"id\":\"TST0055\",\"ms\":4871}] · Claude 시작 4947ms · 끝 0', 'PASS 계속 기다리는 화면 카드 대기 글 = 상한 2개 상한 2개 TST0056 · 상한 1개 0건', 'PASS 상한 1 → 2 뒤 전부 완료 · Claude 겹침 2', 'ALL PASS'",
+    "note": "개선안의 2화면 대신 3화면으로 시험함. 상한을 올리면 두 번째 화면은 자리를 얻어 대기 글이 없어지므로(chain-runner.js:25-29) '상한 2개' 글은 세 번째 화면에서 확인함. 자리 확보 합격선은 5500ms(다시 읽기 주기 5초 + 이벤트 지연 0.5초). 가짜 Claude 에 실행 시간 파일(.vibe/cms.txt, 시험 임시 폴더)을 더함. 되돌릴 때는 5-1) 블록과 가짜 Claude 의 ms 읽기 부분을 지움. run_all.js 는 지시에 따라 미실행. 상한 다시 읽기를 뺀 코드에서 실패하는지는 미확인.",
+    "followups": []
+  },
+  "snap": "prop_20261210040847_SELF",
+  "earlyClosed": "2026-12-12T18:30:37+09:00"
+}

@@ -1,0 +1,26 @@
+// 2026-11-20 사용자 지시 'VMO 에도 미검증 건수 표기' — chain.unv 사건 → orch-state 체인 스냅샷 unv → VMO 실행 카드 칩
+const path = require('path'); const Module = require('module');
+const stub = new Proxy(function () { }, { get: (t, k) => (k === 'then' ? undefined : stub), apply: () => stub, construct: () => stub });
+const orig = Module._load; Module._load = function (req, ...rest) { return req === 'vscode' ? stub : orig.call(this, req, ...rest); };
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+const s = require(path.join(dir, 'orch-state')); const m = Date.now(); const b = { runId: 'RUNV1', screen: 'SCP0028', wb: 1, pid: process.pid, chainLabel: 'CheckList' };
+s.apply(Object.assign({ type: 'chain.start', ms: m, steps: 6 }, b));
+let c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('측정 전 = 건수 없음', c && c.unv === null, JSON.stringify(c && c.unv));
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 1, round: 1, go: true, total: 30, actionable: 13, human: 0, at: '2026-11-20 22:15:05' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('chain.unv → 스냅샷 unv', c && c.unv && c.unv.total === 30 && c.unv.actionable === 13 && c.unv.round === 1 && c.unv.go === true, JSON.stringify(c && c.unv));
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 2, round: 2, go: false, total: 22, actionable: 0, human: 1, at: '2026-11-20 23:00:00' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('다음 회차 = 최신 값으로 바뀜', c.unv.total === 22 && c.unv.round === 2 && c.unv.go === false);
+const html = require(path.join(dir, 'orchestra')).html({ root: 'C:/x', vibeDir: 'C:/x/.vibe', extDir: dir, language: 'ko' }, { tab: '' });
+chk('VMO 실행 카드에 건수 칩 함수', /function aUnv\(u\)/.test(html) && /aUnv\(c\.unv\)/.test(html) && html.includes("'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건'"));
+const wb = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+chk('workbench 가 이번 측정 분류 결과(fresh)만 사건으로', /if \(fresh && jo && jo\.after[^\n]*evt\(p, 'chain\.unv'/.test(wb));
+// 개선안 20261201065648_REVIEW_3: 사건 at 은 기록 시각, 측정 시각은 unvAt
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 3, round: 3, go: false, total: 20, actionable: 0, human: 0, at: '2026-12-04T10:00:00+09:00', unvAt: '2026-12-04 09:58:01' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('unvAt 있는 사건 = unv.at 은 unvAt', c.unv.at === '2026-12-04 09:58:01', c.unv.at);
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 4, round: 4, go: false, total: 19, actionable: 0, human: 0, at: '2026-11-25 02:47:03' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('unvAt 없는 옛 사건 = unv.at 은 at', c.unv.at === '2026-11-25 02:47:03', c.unv.at);
+const oe = require(path.join(dir, 'orch-events')).emit('x', { at: '옛값', ms: 1, src: 'py', pid: 7 });
+chk('emit 의 at, ms 는 data 가 덮어쓰지 못함', /T/.test(oe.at) && oe.at.includes('+09:00') && oe.ms !== 1 && oe.src === 'py' && oe.pid === 7, JSON.stringify(oe));
+chk('workbench 가 측정 시각을 unvAt 로 넘김', /evt\(p, 'chain\.unv'[^\n]*unvAt: jo\.at/.test(wb) && !/evt\(p, 'chain\.unv'[^\n]*[{ ,]at: jo\.at/.test(wb));
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

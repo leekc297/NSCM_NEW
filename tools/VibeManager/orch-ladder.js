@@ -53,6 +53,24 @@ function rediagBaseOf(last, imp, acts) {
   let ms = Number(last.ms) || 0; for (const p of applied) { const e = effMsOfP(imp, p, acts); if (e == null) return { pending: true, ms, id: p.id }; if (e > ms) ms = e; }
   return { pending: false, ms };
 }
+/** 개선안 20261205140427_SELF: 반영 안 selfKey 와 S13 항목 key 가 같은 항목인지. 같거나 한쪽이 다른 쪽의 앞부분('|' 경계)이면 같음(S13|U23 ↔ S13|U23|wb|…) */
+function sameItemKey(selfKey, itemKey) { const a = String(selfKey || ''); const b = String(itemKey || ''); if (!a || !b) return false; return a === b || b.startsWith(`${a}|`) || a.startsWith(`${b}|`); }
+/** 묶음 종류별 L3 기준 수(scan 의 minOf 와 같은 표) */
+const minOfKind = (c, k) => ({ recur: c.l3RepeatMin, applyfail: c.l3ApplyFailMin, nodata: c.l3ApplyFailMin, false: c.l3FalseMin, edits: c.l3FileEditsMin }[k] || 1);
+/** 개선안 20261209043907_SELF: 앞 진단(runs 마지막 줄) 개선안 중 반영 전 안 id. 반영 완료, 반려(rejected, cancel), 대체(superseded) 안과 못 찾은 안은 뺌. pending, approved, apply-failed, park, batchWait 붙은 안은 셈 */
+function pendingRunIdsOf(last, imp) {
+  if (!last || !imp) return [];
+  const ids = (Array.isArray(last.proposals) && last.proposals.length ? last.proposals : [last.proposal]).filter(Boolean);
+  let props = null; const find = id => { if (imp.get) return imp.get(id); if (!props) props = imp.list ? imp.list() : []; return props.find(p => p && p.id === id) || null; };
+  return ids.filter(id => { const p = find(id); return !!p && !/^(applied|rejected|cancel|superseded)$/.test(String(p.status || '')); });
+}
+/** 앞 진단 개선안이 1건 이상이고 모두 반려(rejected, cancel)되거나 반영 안 된 채 대체(superseded)됨 = 앞 진단 결과를 버린 것으로 보고 다시 진단 */
+function runDroppedOf(last, imp) {
+  if (!last || !imp) return false;
+  const ids = (Array.isArray(last.proposals) && last.proposals.length ? last.proposals : [last.proposal]).filter(Boolean); if (!ids.length) return false;
+  const byId = id => (imp.get ? imp.get(id) : (imp.list ? imp.list() : []).find(p => p && p.id === id)) || null;
+  return ids.every(id => { const p = byId(id); if (!p) return false; if (/^(rejected|cancel)$/.test(String(p.status || ''))) return true; if (p.status !== 'superseded') return false; const q = propState.lastOf(p, byId); return !(q && q !== p && q.status === 'applied'); });
+}
 
 /** 묶음 후보. 반환 [{ key, level, kind, title, evidence: [...], why }] */
 function scan() {
@@ -65,7 +83,10 @@ function scan() {
   // 개선안 20261122140537_VISION: 근거마다 시각(ms)을 붙여 L3 → L4 올림에서 구조 개선안 효력 뒤 근거만 센다
   //   S8 항목 시각 = it.ms → 없으면 재발한 개선안의 반영 시각(재발은 그 반영 뒤에만 잡힘)
   const s8At = it => Number(it.ms) || 0;
-  for (const it of s8) { const pr = byId(it.proposal || String(it.key || '').split('|')[1]); const f = pr && (pr.targets || [])[0] ? fileOf(pr.targets[0]) : 'unknown'; (area[f] || (area[f] = [])).push({ src: 'S8', what: it.what, detail: it.detail, proposal: pr && pr.id, ms: s8At(it), floorMs: pr ? (Number(pr.appliedMs) || Date.parse(String(((pr.history || []).filter(h => /반영 완료/.test(h.what || '')).pop() || {}).at || '').replace(' ', 'T')) || 0) : 0 }); }
+  // 개선안 20261204090329_SELF: 재발 사건 id 목록(detail 의 '재발 ' 뒤, ' · ' 앞)이 같은 S8 항목은 근거 1건(같은 원 사건의 안 2개가 같은 재발 3건을 각각 셈, 묶음 L3|recur|orch-improve.js)
+  const recurIdsOf = it => { const m = /(?:^|· )재발 ([^·]+)/.exec(String(it.detail || '')); const ids = m ? m[1].split(',').map(s => s.trim()).filter(s => /^\d{8}_\d{6}_\w+$/.test(s)).sort() : []; return ids.length ? ids.join(',') : ''; };
+  const seenRecur = new Set();
+  for (const it of s8) { const rk = recurIdsOf(it); if (rk) { if (seenRecur.has(rk)) continue; seenRecur.add(rk); } const pr = byId(it.proposal || String(it.key || '').split('|')[1]); const f = pr && (pr.targets || [])[0] ? fileOf(pr.targets[0]) : 'unknown'; (area[f] || (area[f] = [])).push({ src: 'S8', what: it.what, detail: it.detail, proposal: pr && pr.id, ms: s8At(it), floorMs: pr ? (Number(pr.appliedMs) || Date.parse(String(((pr.history || []).filter(h => /반영 완료/.test(h.what || '')).pop() || {}).at || '').replace(' ', 'T')) || 0) : 0 }); }
   for (const [f, ev] of Object.entries(area)) if (ev.length >= c.l3RepeatMin) out.push({ key: `L3|recur|${f}`, level: 'L3', kind: 'recur', title: `${f} 영역 개선안 반영 뒤 재발 ${ev.length}건`, evidence: ev, why: `재발 ${ev.length}건 ≥ ${c.l3RepeatMin}` });
   // L3-2 반복 수정(S9): 상위 l3FileTop 개 파일만
   //   개선안 20261122000646_SELF_2: 올림 건수 = 결함 수정 절(defect) 7일 건수. 이력 집계(.vibe/orch/history/stats.json repeatFiles)의 defect 를 쓰고, 없으면 S9 항목 건수
@@ -98,7 +119,9 @@ function scan() {
   // 개선안 20261122000421_SELF_2: 고친 안으로 대체(superseded)된 안은 supersededBy 를 따라간 마지막 안이 반영 완료면 건너뜀
   const lastOf = p => propState.lastOf(p, byId);
   const doneByChain = p => { if (p.status !== 'superseded') return false; const q = lastOf(p); return !!q && q !== p && q.status === 'applied'; };
-  const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = fileOf((p.targets || [])[0] || 'unknown'); (fails[f] || (fails[f] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
+  // 개선안 20261205140907_SELF: 원인 진단(p.repair)이 다시 시도(retry)로 정한 안은 그 진단 시각 앞의 실패를 세지 않음(원인을 고쳤다고 본 실패). revise, stop 은 종전대로 셈
+  const repairCut = p => { const r = p && p.repair; if (!r || r.decision !== 'retry' || !r.at) return 0; const t = Date.parse(r.at); return Number.isFinite(t) ? t : 0; };
+  const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; const cut = repairCut(p); for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || t < cut || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = fileOf((p.targets || [])[0] || 'unknown'); (fails[f] || (fails[f] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
   for (const [f, ev] of Object.entries(fails)) if (ev.length >= c.l3ApplyFailMin) out.push({ key: `L3|applyfail|${f}`, level: 'L3', kind: 'applyfail', title: `${f} 대상 개선안 반영 실패 ${ev.length}건(7일)`, evidence: ev, why: `반영 실패 ${ev.length}건 ≥ ${c.l3ApplyFailMin}` });
   // L3-5 사용자 지적 재발: S13 에 지금 걸린 지적 중, 같은 지적 감지기를 대상으로 반영 완료된 개선안이 있음
   //   개선안 20261120184003_SELF: 개선안마다 효력 시각(effMs)을 정하고, 항목이 생긴 시각(ms)이 effMs 뒤인 것만 재발로 셈
@@ -124,8 +147,12 @@ function scan() {
     //   개선안 20261123112024_SELF: 감지기 추가·수정 개선안(sig sn|newdet · targets 가 감지기 파일뿐)은 동작을 고치지 않았으므로 fixed 에서 뺌
     //   감지기 개선안만 효력이 난 뒤 걸린 항목 = L2|usercheck-first '첫 감지(동작 수정 없음)'(원장 기록만, AI 진단 안 함)
     const effective = applied.filter(p => { const e = effMsOf(p); return e != null && ims > e; });
-    const fixed = effective.filter(p => !isDet(p)); const dets = effective.filter(isDet);
+    //   개선안 20261205140427_SELF: 재발(fixed)은 반영 안 selfKey 가 걸린 항목 key 와 같거나 앞부분이 같을 때만 셈(S13|U3|idleInc 항목에 S13|U3|propQueue 안은 세지 않음). 맞는 안이 없으면 L2 '같은 항목 반영 안 없음'
+    //   U21 은 항목 key 가 원인 부류라 key 대조 대신 아래 L3 → L4 의 고친 부류 거름(20261210025907_SELF, orch.u21ByCause)을 씀. u21ByCause false 면 key 대조
+    const sameItem = p => (uid === 'U21' && c.u21ByCause !== false) || sameItemKey(p.selfKey, it.key);
+    const fixedAll = effective.filter(p => !isDet(p)); const fixed = fixedAll.filter(sameItem); const dets = effective.filter(isDet);
     const ev0 = { src: 'S13', what: it.what, detail: it.detail, ms: ims, key: it.key };
+    if (!fixed.length && fixedAll.length) { out.push({ key: `L2|usercheck|${uid}`, level: 'L2', kind: 'usercheck', title: `사용자 지적 ${uid} 다른 항목이 고친 뒤 걸림`, evidence: [ev0].concat(fixedAll.slice(0, 3).map(p => ({ src: 'applied', what: `${p.id} ${String(p.title).slice(0, 60)} selfKey ${p.selfKey || ''} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `같은 항목 반영 안 없음(항목 ${it.key}, 반영 안 ${fixedAll.length}건 selfKey ${fixedAll.slice(0, 3).map(p => p.selfKey).join(', ')}) · 재발로 세지 않음` }); continue; }
     if (fixed.length) out.push({ key: `L3|usercheck|${uid}`, level: 'L3', kind: 'usercheck', title: `사용자 지적 ${uid} 이 고친 뒤 다시 걸림`, evidence: [ev0].concat(fixed.slice(0, 3).map(p => ({ src: 'applied', what: `${p.id} ${String(p.title).slice(0, 60)} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `반영 완료 ${fixed.length}건 효력(${hmL(effMsOf(fixed[0]))}) 뒤 ${hmL(ims)} 재발${dets.length ? ` · 감지기 개선안 ${dets.length}건 제외` : ''}` });
     else if (dets.length) out.push({ key: `L2|usercheck-first|${uid}`, level: 'L2', kind: 'usercheck-first', title: `사용자 지적 ${uid} 첫 감지(동작 수정 없음)`, evidence: [ev0].concat(dets.slice(0, 3).map(p => ({ src: 'detector', what: `${p.id} ${String(p.title).slice(0, 60)} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `감지기 개선안 ${dets.length}건 효력(${hmL(effMsOf(dets[0]))}) 뒤 ${hmL(ims)} 첫 감지 · 동작 수정 개선안 반영 없음` }); }
   for (const [uid, n] of Object.entries(nodata)) { const up = n.after >= c.l3ApplyFailMin; const lv = up ? 'L3' : 'L2';
@@ -207,7 +234,8 @@ function scan() {
   //   recur · applyfail · false · usercheck = 근거 항목 시각(ms) · edits = 효력일 다음 날부터의 변경 기록 수(orch-history byFile.days, 일 단위)
   //   효력 뒤 근거가 L3 기준 수 미만이면 L3 로 두고 why 에 '효력 전' 또는 '효력 뒤 재발 없음'을 남긴다
   const minOf = k => ({ recur: c.l3RepeatMin, applyfail: c.l3ApplyFailMin, nodata: c.l3ApplyFailMin, false: c.l3FalseMin, edits: c.l3FileEditsMin }[k] || 1);
-  const evAfter = (e, eff) => (Number(e.ms) > eff) || (!Number(e.ms) && Number(e.floorMs) > eff);
+  const SIG_SHOW_ONLY = { usercheck: 1, recur: 1, false: 1, applyfail: 1 }; // 개선안 20261209165117_SELF: 감지 조건 재참으로 판정하는 묶음 종류
+  const evAfter = (e, eff) =>(Number(e.ms) > eff) || (!Number(e.ms) && Number(e.floorMs) > eff);
   const byFileDays = byFileOf(); const editsAfter = (f, eff) => editsAfterOf(byFileDays[f], eff);
   // 개선안 L4 원장 20261126001528_VISION 단계 3: 구조 개선안에 재발 서명(recurSig)이 있으면 효력 뒤 재발 = 그 서명 건수(orch-recursig.js hits). 묶음 종류 무관
   //   서명 없는 옛 구조 개선안의 edits 묶음 = 파일 결함 절 수로 L4 올리지 않고 L3 재진단 대상으로 둠(why 에 표시). 종전 동작 = harness.json orch.l4ByFileEdits true
@@ -215,27 +243,38 @@ function scan() {
     try { for (const n of fs.readdirSync(dI)) { if (!n.endsWith('.json')) continue; try { incs.push(JSON.parse(fs.readFileSync(path.join(dI, n), 'utf8'))); } catch { /* 깨진 파일 건너뜀 */ } } } catch { /* 폴더 없음 */ }
     const first = evs.length ? Number(evs[0].ms) || 0 : 0; sigSrc = { evs, incs, first }; return sigSrc; };
   //   개선안 20261202065759_SELF: 서명에 사건 규칙, 이벤트 조건이 없으면(funcs 만) '재발 미측정'. 효력 뒤 올라온 INC, SELF 안(그 묶음 runs 의 안 제외) 중 funcs 가 같은 파일:함수인 안 수 = '함수 겹침 N건(표시만)'. L4 올리지 않음
+  //   개선안 20261210015831_SELF: hits 의 unmeasured(셀 조건이 넓은 조건뿐) = 재발 미측정, recur false(효력 뒤 건수 ≤ 효력 전 같은 길이 구간 건수) = 재발 아님. 둘 다 L4 올리지 않음. baseCut = 기준선 미확인 표시
   const recurOf = (ap, eff, own) => { const rs = require('./orch-recursig'); const sg = rs.norm(ap.recurSig); if (!sg) return null;
     if (!sg.rules.length && !sg.events.length) { const fk = new Set(sg.funcs.map(f => `${f.file}:${f.fn}`)); const ownS = new Set(own || []);
       const k = props.filter(p => p && p.id !== ap.id && !ownS.has(p.id) && /_(INC|SELF)(_\d+)?$/.test(String(p.id)) && (Number(p.ms) || Date.parse(String(p.at || '')) || 0) > eff).filter(p => { const q = rs.norm(p.recurSig); return q && q.funcs.some(f => fk.has(`${f.file}:${f.fn}`)); }).length;
       return { n: 0, unmeasured: true, what: `재발 미측정(서명에 사건 규칙, 이벤트 조건 없음)${k ? ` · 함수 겹침 ${k}건(표시만)` : ''}` }; }
     const s = sigInputs(); const h = rs.hits(ap.recurSig, { incidents: s.incs, events: s.evs, sinceMs: eff });
+    if (h.unmeasured) return { n: 0, unmeasured: true, h, what: `재발 미측정(넓은 조건 ${(h.broad || []).map(x => String(x).replace(/^(rule|event):/, '')).join(', ')})` };
     const cut = s.first && s.first > eff ? ` · events.jsonl 앞부분 잘림(첫 줄 ${hmL(s.first)}), 그 전 이벤트 조건 미확인` : '';
-    return { n: h.n, h, cut, what: `서명 재발 ${h.n}건(${Object.entries(h.rules).map(([r, k]) => `${r} ${k}`).concat(h.events ? [`이벤트 ${h.events}`] : []).join(', ') || '없음'})${cut}` }; };
+    return { n: h.n, base: h.base, recur: h.recur, h, cut, what: `서명 재발 ${h.n}건(${Object.entries(h.rules).map(([r, k]) => `${r} ${k}`).concat(h.events ? [`이벤트 ${h.events}`] : []).join(', ') || '없음'}) · 효력 전 같은 길이 구간 ${h.base}건${h.baseCut ? '(기준선 미확인, 이벤트 기록이 그 구간 시작보다 늦음)' : ''}${cut}` }; };
   for (const b of out.filter(x => x.level === 'L3' && !x.wait)) { const prev = lad.bundles[b.key]; const linked = prev && (prev.runs || []).map(r => r.proposal).filter(Boolean).map(byId).filter(p => p && p.status === 'applied'); const withSig = linked ? linked.filter(x => x.recurSig) : []; const ap = withSig.length ? withSig[withSig.length - 1] : linked && linked.length ? linked[linked.length - 1] : null; /* 단계 3: 서명 있는 구조 개선안 먼저(묶음 runs 의 마지막이 서명 없는 L3 안일 수 있음, ladder.json L3|edits|workbench.js runs 000646_SELF, 164030_SELF) */ const apMs = ap ? appliedMsOf(ap) : 0;
     if (!(ap && apMs)) continue;
     const eff = effMsOf(ap); const min = minOf(b.kind);
     if (eff == null) { b.why = `${b.why} · 구조 개선안 ${ap.id} 반영(${hmL(apMs)}) 효력 전(반영 뒤 창 로드 없음), L4 올림 보류`; continue; }
     if (now - eff > c.structWatchDays * DAY) continue; // 개선안 20261123000946_VISION: 관찰 기간 structWatchDays 는 효력 시각부터 셈(종전 = 반영 시각부터)
     let rc = null; if (!c.l4ByFileEdits) { try { rc = recurOf(ap, eff, (prev.runs || []).map(r => r.proposal).filter(Boolean)); } catch (e) { errlog.note('orch-ladder', 'recurSig', e); } } // l4ByFileEdits true = 종전 동작 전체(서명 안 봄)
-    if (rc) { // 서명 기준
-      if (rc.n < 1) { b.why = `${b.why} · 구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${rc.what}, L4 올림 보류(같은 파일의 다른 결함은 L3 로 남김)`; continue; }
+    //   개선안 20261209165117_SELF(L4 원장 20261204025953_VISION 단계 1, 문서 .vibe/orch/vision/concept_20261204_L4_struct_usercheck_U8.md): 감지 조건이 있는 묶음(usercheck, recur, false, applyfail)은
+    //   효력 뒤 그 묶음 근거 수(evAfter)로 판정하고 서명 결과는 why 에 표시만 함. 서명 R12 단독, type incident 가 효력 뒤 사건 전부를 세어 U8 이 L4 로 잘못 오름(서명 재발 409건, 효력 뒤 S13|U8 fail 0건)
+    const sigShow = rc && SIG_SHOW_ONLY[b.kind] ? ` · ${rc.what}(표시만)` : ''; if (sigShow) rc = null;
+    if (rc) { // 서명 기준(반복 수정 edits, 판정 자료 없음 nodata)
+      if (rc.unmeasured || !rc.recur) { const low = !rc.unmeasured && rc.n > 0 ? ` · 효력 뒤 ${rc.n}건 ≤ 효력 전 ${rc.base}건 = 재발 아님` : '';
+        b.why = `${b.why} · 구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${rc.what}${low}, L4 올림 보류(같은 파일의 다른 결함은 L3 로 남김)`; continue; }
       b.level = 'L4'; b.key = b.key.replace(/^L3\|/, 'L4|struct|'); b.why = `구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${rc.what} · ${b.why}`;
       b.evidence = rc.h.items.slice(0, 15).map(it => ({ src: 'recur', what: it.kind === 'incident' ? `사건 ${it.id} ${it.rule}` : `${it.type} ${it.screen || ''} wb ${it.wb} runId 없음 실행 중`, ms: it.ms })).concat([{ src: 'struct', what: `${ap.id} ${String(ap.title).slice(0, 60)} 효력 ${hmL(eff)}`, proposal: ap.id }]); continue; }
     if (b.kind === 'edits' && !c.l4ByFileEdits) { b.why = `${b.why} · 구조 개선안 ${ap.id} 에 재발 서명 없음 = 파일 결함 절 수로 L4 올리지 않음, L3 재진단 대상`; continue; }
-    const evNew = b.kind === 'edits' ? null : b.evidence.filter(e => evAfter(e, eff)); const nAfter = b.kind === 'edits' ? editsAfter(b.file || String(b.key).split('|')[2], eff) : evNew.length;
-    if (nAfter < min) { b.why = `${b.why} · 구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 재발 없음(효력 뒤 근거 ${nAfter}건 < ${min}), L4 올림 보류`; continue; }
-    b.level = 'L4'; b.key = b.key.replace(/^L3\|/, 'L4|struct|'); b.why = `구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${c.structWatchDays}일 안에 같은 묶음 다시 참 · 효력 뒤 근거 ${nAfter}건 ≥ ${min} · ${b.why}`; b.evidence = (evNew || b.evidence).concat([{ src: 'struct', what: `${ap.id} ${String(ap.title).slice(0, 60)} 효력 ${hmL(eff)}`, proposal: ap.id }]); }
+    //   개선안 20261210025907_SELF(L4 원장 20261209043116_VISION 단계 6, 흡수 20261204035043_VISION): U21 묶음은 L3 안이 고친 원인 부류(orch-usercheck.js u21CausesOf)의 근거만 재발로 셈.
+    //   근거 key S13|U21|<부류>|… 의 부류가 원인 부류 목록에 있고 고친 부류가 아니면 뺌(title, recur, count key 는 그대로 셈). 고친 부류를 못 정하면 종전대로 전부 셈. 끄기 = orch.u21ByCause false
+    let causeOk = () => true; let causeNote = '';
+    if (b.kind === 'usercheck' && /\|U21$/.test(String(b.key)) && c.u21ByCause !== false) { const ucm2 = mod('orch-usercheck'); const fixedC = ucm2 && typeof ucm2.u21CausesOf === 'function' ? ucm2.u21CausesOf(ap) : []; const allC = (ucm2 && ucm2.U21_CAUSES) || [];
+      if (fixedC.length) { causeOk = e => { if (e.src !== 'S13') return true; const seg = String(e.key || '').split('|')[2] || ''; return !allC.includes(seg) || fixedC.includes(seg); }; const cut = b.evidence.filter(e => evAfter(e, eff) && !causeOk(e)).length; causeNote = ` · 고친 부류 ${fixedC.join(', ')}${cut ? ` 밖 근거 ${cut}건 제외` : ''}`; } }
+    const evNew = b.kind === 'edits' ? null : b.evidence.filter(e => evAfter(e, eff) && causeOk(e)); const nAfter = b.kind === 'edits' ? editsAfter(b.file || String(b.key).split('|')[2], eff) : evNew.length;
+    if (nAfter < min) { b.why = `${b.why} · 구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 재발 없음(효력 뒤 근거 ${nAfter}건 < ${min})${causeNote}${sigShow}, L4 올림 보류`; continue; }
+    b.level = 'L4'; b.key = b.key.replace(/^L3\|/, 'L4|struct|'); b.why = `구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${c.structWatchDays}일 안에 같은 묶음 다시 참 · 효력 뒤 근거 ${nAfter}건 ≥ ${min}${sigShow} · ${b.why}`; b.evidence = (evNew || b.evidence).concat([{ src: 'struct', what: `${ap.id} ${String(ap.title).slice(0, 60)} 효력 ${hmL(eff)}`, proposal: ap.id }]); }
   // 같은 key 합치기(같은 지적이 S13 항목 여러 개로 걸린 경우 등)
   //   개선안 20261126175507_SELF: 목적 문구 묶음(L4-1)과 같은 축 묶음(L4-2)이 원장 목적 키로 같은 key 가 되면 1묶음. 대기 아닌 쪽이 있으면 그쪽 제목·사유로, 사유는 이어 붙임
   const merged = {}; for (const b of out) { const m = merged[b.key]; if (!m) { merged[b.key] = b; continue; }
@@ -258,12 +297,28 @@ function update(cands) {
     // 개선안 20261124000457_VISION: 효력 뒤 근거 미달 묶음 = status wait · '실측 대기'/'효력 대기' 표시 · 진단 대상(fresh) 아님
     if (cd.wait) { b.status = 'wait'; b.statusLabel = cd.waitLabel || '실측 대기'; b.waitAt = nowLocal(now); continue; }
     const last = (b.runs || []).slice(-1)[0];
+    //   개선안 20261209043907_SELF: 묶음 종류와 상관없이 앞 진단(runs 마지막 줄) 개선안 중 반영 전 안이 있으면 대기. 앞 진단 뒤 새 근거가 그 종류 기준 수 이상이면 종전대로 진행
+    //   개선안 20261205140427_SELF: 사용자 지적 재발 묶음(usercheck)은 앞 진단 안 중 반영 전 안(apply-failed 제외)이 있으면 새 근거 수와 상관없이 대기(항목 시각이 점검 시각으로 채워져 늘 새 근거로 셈).
+    //   반영 완료 안이 효력 전이면 '구조 개선안 효력 전'(rediagBaseOf, 반복 수정 묶음과 같은 판정)
+    if (last && last.ms && cd.level === 'L3' && cd.kind === 'usercheck') { const imp0 = D.improve || mod('orch-improve');
+      const pendU = pendingRunIdsOf(last, imp0).filter(id => { const p = imp0 && imp0.get ? imp0.get(id) : null; return !(p && p.status === 'apply-failed'); });
+      if (pendU.length) { b.status = 'wait'; b.statusLabel = `구조 개선안 반영 대기(${pendU.join(', ')})`; b.waitAt = nowLocal(now); continue; }
+      if (!acts) acts = readActs(); if (imp0 && rediagBaseOf(last, imp0, acts).pending) { b.status = 'wait'; b.statusLabel = '구조 개선안 효력 전'; b.waitAt = nowLocal(now); continue; } }
+    if (last && last.ms && (cd.level === 'L3' || cd.level === 'L4')) { const pend = pendingRunIdsOf(last, D.improve || mod('orch-improve'));
+      if (pend.length) { const min = minOfKind(c, cd.kind); let n;
+        if (cd.kind === 'edits') { if (!bf) bf = byFileOf(); const v = bf[cd.file || String(cd.key).split('|')[2]]; n = v && v.days ? editsAfterOf(v, Number(last.ms)) : (cd.evidence || []).filter(e => Number(e.ms) > Number(last.ms)).length; }
+        else n = (cd.evidence || []).filter(e => Number(e.ms) > Number(last.ms)).length;
+        if (n < min) { b.status = 'wait'; b.statusLabel = `구조 개선안 반영 대기(${pend.join(', ')})`; b.waitAt = nowLocal(now); continue; } } }
     // 개선안 20261130090553_SELF: L3 반복 수정 묶음은 앞선 진단 일자 다음 날부터의 결함 절이 l3FileEditsMin 이상일 때만 다시 진단. 미만 = 대기 표시. 파일의 결함 절 일자 집계(kindDays.defect)가 없으면 종전대로 진단
     if (last && last.ms && cd.level === 'L3' && cd.kind === 'edits') { if (!bf) bf = byFileOf(); const v = bf[cd.file || String(cd.key).split('|')[2]];
       //   개선안 20261202065758_SELF: 기준 시각 = 진단 시각과 진단 개선안 중 반영 완료 안의 효력 시각 중 늦은 쪽(rediagBaseOf). 반영 완료 안이 효력 전 = 대기
       if (v && v.days && v.kindDays && v.kindDays.defect) { if (!acts) acts = readActs(); const base = rediagBaseOf(last, D.improve || mod('orch-improve'), acts);
         if (base.pending) { b.status = 'wait'; b.statusLabel = '구조 개선안 효력 전'; b.waitAt = nowLocal(now); continue; }
         const n = editsAfterOf(v, base.ms); if (n < c.l3FileEditsMin) { b.status = 'wait'; b.statusLabel = `새 결함 ${n}건(기준 ${c.l3FileEditsMin})`; b.waitAt = nowLocal(now); continue; } } }
+    //   개선안 20261205140907_SELF: L3 반영 실패 묶음은 앞선 진단(runs 마지막 ms) 뒤에 생긴 실패가 l3ApplyFailMin 이상일 때만 다시 진단. 미만 = 대기(반복 수정 묶음과 같은 방식)
+    //   개선안 20261209043907_SELF: 앞 진단 안이 모두 반려 또는 반영 안 된 대체면 이 대기를 쓰지 않음(앞 진단 결과를 버림 = 다시 진단)
+    if (last && last.ms && cd.level === 'L3' && cd.kind === 'applyfail' && !runDroppedOf(last, D.improve || mod('orch-improve'))) { const n = (cd.evidence || []).filter(e => Number(e.ms) > Number(last.ms)).length;
+      if (n < c.l3ApplyFailMin) { b.status = 'wait'; b.statusLabel = `앞 진단 뒤 새 실패 ${n}건(기준 ${c.l3ApplyFailMin})`; b.waitAt = nowLocal(now); continue; } }
     if (!last || now - (last.ms || 0) >= c.ladderDayGapHours * 3600000) fresh.push(b);
   }
   //   개선안 20261123112024_SELF: 사라진 묶음의 S13 근거 파일(.vibe/jobs/<job>/<화면>.log)이 없으면 resolved 대신 '근거 삭제'(status gone)
@@ -273,21 +328,46 @@ function update(cands) {
   writeJson(ledgerFile(), lad); return { ladder: lad, fresh };
 }
 
-const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": ["user.stop runId 없음 실행 중"] }, "plain": { "what": "", "risk": "", "undo": "" } } ] }';
+const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": ["user.stop runId 없음 실행 중"] }, "plain": { "what": "", "risk": "", "undo": "" }, "dupOf": "" } ] }';
+// 개선안 20261210130032_SELF: 진단 입력에 넣는 끝나지 않은 같은 대상 안. 같은 원인이 문구만 달라 다시 등록되던 것(20261205141154_SELF, 20261205141707_SELF, 20261210002410_SELF)을 dupOf 로 잇게 함
+const OPEN_ST = /^(pending|approved|applying|planned|apply-failed)$/;
+const SAME_MAX = 30;
+const isTestT = t => /(^|\/)test\//i.test(String(t || '').replace(/\\/g, '/'));
+const funcsOf = p => ((p && p.recurSig && p.recurSig.funcs) || []).map(f => (f && typeof f === 'object' ? `${f.file}:${f.fn}` : String(f || ''))).filter(Boolean);
+/** 묶음의 파일(묶음 key, 근거와 앞 진단에 적힌 안의 시험 밖 대상) 또는 함수(그 안의 recurSig.funcs)를 고치는 끝나지 않은 안. 함수 겹침 → 묶음 key 파일 겹침 → 그 밖 순서. 반환 { n, rows(최대 30건) } */
+function sameOpen(b) {
+  const imp = D.improve || mod('orch-improve'); if (!imp || typeof imp.list !== 'function') return { n: 0, rows: [] };
+  const all = imp.list() || []; const ids = new Set();
+  for (const e of (b.evidence || [])) { if (e && e.proposal) ids.add(String(e.proposal)); for (const m of String((e && e.what) || '').match(/\d{14}_[A-Z]+(?:_\d+)?/g) || []) ids.add(m); }
+  for (const r of (b.runs || [])) for (const id of [r.proposal, ...(r.proposals || [])]) if (id) ids.add(String(id));
+  const keyF = [b.file, ...String(b.key || '').split('|')].map(fileOf).filter(x => /\.\w+$/.test(x)); const files = new Set(keyF); const funcs = new Set();
+  for (const p of all) if (p && ids.has(p.id)) { for (const t of p.targets || []) if (!isTestT(t)) files.add(fileOf(t)); for (const f of funcsOf(p)) funcs.add(f); }
+  const rows = [];
+  for (const p of all) { if (!p || !OPEN_ST.test(String(p.status || ''))) continue; const t = (p.targets || []).map(String).filter(x => !isTestT(x)); const fn = funcsOf(p);
+    const rk = fn.some(x => funcs.has(x)) ? 0 : t.some(x => keyF.includes(fileOf(x))) ? 1 : t.some(x => files.has(fileOf(x))) ? 2 : 9;
+    if (rk < 9) rows.push({ rk, id: p.id, title: String(p.title || '').replace(/\s+/g, ' ').slice(0, 200), sig: String(p.sig || ''), funcs: fn, targets: t }); }
+  rows.sort((x, y) => x.rk - y.rk); return { n: rows.length, rows: rows.slice(0, SAME_MAX) };
+}
+function sameOpenLines(b) {
+  let s = { n: 0, rows: [] }; try { s = sameOpen(b); } catch (e) { errlog.note('orch-ladder', 'sameOpen', e); } if (!s.n) return [];
+  return ['', `[같은 함수 또는 같은 대상을 고치는 끝나지 않은 안 ${s.n}건${s.n > s.rows.length ? `, 앞 ${s.rows.length}건만 적음` : ''}]`, ...s.rows.map(r => `- ${r.id} | ${r.title} | sig: ${r.sig} | funcs: ${r.funcs.join(', ') || '없음'} | 대상: ${r.targets.join(', ')}`)];
+}
 function structPrompt(b) {
   return ['.claude/agents/vm-orchestra.md 의 지킬 것과 "진단 사다리" 절을 따른다. 이번 일은 L3 구조 진단이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 L3 구조 진단 방법을 따른다. 원인 찾기는 systematic-debugging 을 불러 근본 원인 단계를 따른다.',
     '아래 묶음은 같은 종류 결함이 되풀이된 것이다. 사례들이 공유하는 공통 원인(설계)을 찾아 없애는 구조 개선안을 1~2건 낸다. 사례 하나만 막는 안은 내지 않는다. 공통 원인 후보마다 반증 시도를 적는다.',
     '개선안마다 recurSig(재발 서명)를 적는다. rules = 이 원인이 다시 나면 올라올 사건 규칙, funcs = 고치는 함수 "파일:함수", events = 다시 나면 남을 이벤트 조건. 효력 뒤 재발은 이 서명으로만 센다. rules 또는 events 를 1개 이상 적는다(funcs 만 있으면 재발 미측정). S 점검 결함이면 rules 에 "R12|<점검 항목 키 앞부분>"(예 R12|S1|undef)을 쓸 수 있다. R12 는 사건 sig 앞부분(예 R12|S13|U3|stuckProp)까지 적는다. "R12" 만 적으면 효력 뒤 R12 사건 전부를 재발로 센다. 적을 수 없으면 recurSig.note 에 이유를 적는다.',
     '근거는 소스 파일:줄, .vibe/orch/events.jsonl, .vibe/orch/incidents, .vibe/orch/interventions.jsonl, tools/VibeManager/CHANGELOG.md 에서 이번에 읽은 것만 쓴다. 못 확인했으면 미확인.',
-    require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', OUT_FMT, '```', '', '[묶음]', JSON.stringify(b, null, 1)].join('\n');
+    require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, require('./orch-proptarget').FIELDS_RULE,
+    '아래 끝나지 않은 안 목록에 원인과 대상이 같은 안이 있으면 새 안 대신 그 항목의 "dupOf" 에 그 id 를 적는다(title, evidence, targets 는 그대로 채움). 일부만 같으면 dupOf 를 쓰지 않는다.',
+    '마지막 출력은 JSON 코드 블록 1개다.', '```json', OUT_FMT, '```', '', '[묶음]', JSON.stringify(b, null, 1), ...sameOpenLines(b)].join('\n');
 }
 function conceptPrompt(b) {
   const docs = (() => { try { const v = mod('orch-vision'); return v && v.purposeDocs ? v.purposeDocs().map(d => `--- ${d.src}\n${String(d.text).slice(0, 12000)}`).join('\n') : ''; } catch { return ''; } })();
   return ['.claude/agents/vm-orchestra.md 의 지킬 것과 "진단 사다리" 절을 따른다. 이번 일은 L4 개념 재정립이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-concept-review 를 불러 그 순서(목적 다시 읽기 → 지금 개념 → 어긋난 근거 → 대안 개념 2개 이상 → 권장안 → 전환 → 반증)를 따른다. 단계 판정 근거는 vmo-diagnosis-ladder 를 따른다.',
     '결과는 두 가지다. ① 개념 재정립 문서(마크다운, vmo-concept-review 의 결과 문서 형식)를 JSON 의 "doc" 에 문자열로. ② 개선안 1건(impact core, level L4, 제목 "개념 재정립: …").',
-    require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
+    require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(', "dupOf": ""', '').replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
 }
 
 /** 묶음 1건 진단(AI 1회 · 읽기 전용). 반환 { ok, proposals:[id], doc } */
@@ -296,20 +376,23 @@ async function diagnose(b) {
   const l4 = b.level === 'L4'; const prompt = l4 ? conceptPrompt(b) : structPrompt(b);
   const r = await agent.withLock(`ladder_${b.key}`, async () => { agent.say('start', { id: 'ladder', text: `진단 사다리 ${b.level}: ${b.title}` }); return agent.runClaude(prompt, { label: `진단 사다리 ${b.level} ${b.title}`.slice(0, 120), permissionMode: 'default', allowedTools: READ_TOOLS }); });
   if (r && r.busy) return { ok: false, busy: true };
-  const out = agent.lastJsonBlock(r.text); const ids = []; let docRel = '';
+  const out = agent.lastJsonBlock(r.text); const ids = []; const dups = []; let docRel = '';
   if (!r.ok || !out) { agent.say('end', { id: 'ladder', ok: false, text: `진단 사다리 ${b.level} 실패: ${!r.ok ? `exit ${r.code}` : '결과 JSON 없음'}` }); return { ok: false, why: !r.ok ? `exit ${r.code}` : '결과 JSON 없음', log: r.log }; }
   if (l4 && out.doc) { const d = new Date(); const t = x => String(x).padStart(2, '0'); const f = path.join(orchDir(), 'vision', `concept_${d.getFullYear()}${t(d.getMonth() + 1)}${t(d.getDate())}_${b.key.replace(/[^\w.-]+/g, '_').slice(0, 60)}.md`); try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, String(out.doc), 'utf8'); docRel = path.relative(P().root, f).replace(/\\/g, '/'); } catch (e) { errlog.note('orch-ladder', 'doc', e); } }
   const list = l4 ? (out.proposal ? [out.proposal] : []) : (Array.isArray(out.proposals) ? out.proposals.slice(0, 2) : []);
   for (const o of list) {
     if (!o || !o.title) continue; const o2 = Object.assign({}, o, { level: l4 ? 'L4' : 'L3', levelWhy: o.levelWhy || b.why, evidence: `${o.evidence || ''} · 진단 사다리 묶음 ${b.key}${docRel ? ` · 문서 ${docRel}` : ''}`.slice(0, 2000) });
     if (l4) o2.impact = 'core'; // 개념 재정립 = 항상 사용자 승인
+    // 개선안 20261210130032_SELF: L3 결과의 dupOf 가 끝나지 않은 안이고 시험 밖 대상이 겹치면(orch-batch.js dupTarget) 새로 등록하지 않고 그 안 history 에 근거만 더함
+    if (!l4 && o.dupOf) { let dp = null; try { dp = require('./orch-batch').dupTarget(o, imp); } catch (e) { errlog.note('orch-ladder', 'dupTarget', e); }
+      if (dp) { (dp.history = dp.history || []).push({ at: nowLocal(), by: 'VMO', what: `진단 사다리 묶음 ${b.key} 같은 원인: ${String(o.title).replace(/\s+/g, ' ').slice(0, 200)}`, evidence: String(o.evidence || '').slice(0, 2000) }); imp.save(dp); if (!ids.includes(dp.id)) ids.push(dp.id); if (!dups.includes(dp.id)) dups.push(dp.id); continue; } }
     const a = imp.add(o2, l4 ? 'vision' : 'self'); if (a && a.id) ids.push(a.id);
     // 개선안 20261124000718_VISION: 같은 축(대상 파일 겹침) 원장이 열려 있으면 새 L4 안은 원장 단계로 흡수
     if (l4 && a && a.id && planOn()) { try { const all = readPlans(); const pl = openPlanFor({ key: b.key, proposals: [a.id], targets: o2.targets }, all); if (pl && absorbInto(pl, imp.get(a.id), imp)) writeJson(plansFile(), all); } catch (e) { errlog.note('orch-ladder', 'planAbsorb', e); } }
   }
-  const lad = readLadder(); const bb = lad.bundles[b.key]; if (bb) { (bb.runs || (bb.runs = [])).push({ at: nowLocal(), ms: Date.now(), level: b.level, proposal: ids[0] || '', proposals: ids, doc: docRel, summary: String(out.summary || '').slice(0, 400), log: r.log }); writeJson(ledgerFile(), lad); }
+  const lad = readLadder(); const bb = lad.bundles[b.key]; if (bb) { (bb.runs || (bb.runs = [])).push(Object.assign({ at: nowLocal(), ms: Date.now(), level: b.level, proposal: ids[0] || '', proposals: ids, doc: docRel, summary: String(out.summary || '').slice(0, 400), log: r.log }, dups.length ? { dupOf: dups } : {})); writeJson(ledgerFile(), lad); }
   if (orchEv) { try { orchEv.emit('ladder.diag', { key: b.key, level: b.level, proposals: ids, doc: docRel }); } catch { /* 기록만 */ } }
-  agent.say('end', { id: 'ladder', ok: true, text: `진단 사다리 ${b.level}: ${b.title} · 개선안 ${ids.length}건${docRel ? ` · 문서 ${docRel}` : ''}` });
+  agent.say('end', { id: 'ladder', ok: true, text: `진단 사다리 ${b.level}: ${b.title} · 개선안 ${ids.length}건${dups.length ? `(기존 안에 근거를 더함 ${dups.length}건)` : ''}${docRel ? ` · 문서 ${docRel}` : ''}` });
   return { ok: true, proposals: ids, doc: docRel };
 }
 
@@ -429,7 +512,9 @@ function absorbInto(pl, p, imp) {
   st.absorbed = p.id; if (!st.check && p.verify) st.check = String(p.verify).slice(0, 800);
   st.targets = Array.from(new Set((st.targets || []).concat((p.targets || []).map(normT))));
   (pl.absorbed || (pl.absorbed = [])).push(p.id); const k = keyOfProposal(p); if (k && !(pl.keys || []).includes(k)) (pl.keys || (pl.keys = [])).push(k);
-  const cur = imp.get(p.id); if (cur && /^(pending|apply-failed|approved)$/.test(cur.status)) { cur.status = 'superseded'; cur.supersededBy = pl.proposal; cur.absorbedInto = pl.id; delete cur.approvedWait; (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what: `L4 단계 원장 ${pl.id} 단계 ${st.n} 으로 흡수(같은 축 원장 열림). 이 안은 따로 반영하지 않음` }); imp.save(cur); }
+  const cur = imp.get(p.id); if (cur && /^(pending|apply-failed|approved)$/.test(cur.status)) {
+    try { require('./orch-batch').releaseHeld(cur, imp); } catch (e) { errlog.note('orch-ladder', 'releaseHeld', e); } // 개선안 20261203062703_SELF: 흡수되면 반영 성공, 실패 진단, 반려 경로를 타지 않으므로 보관한 추가 항목을 여기서 등록
+    cur.status = 'superseded'; cur.supersededBy = pl.proposal; cur.absorbedInto = pl.id; delete cur.approvedWait; (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what: `L4 단계 원장 ${pl.id} 단계 ${st.n} 으로 흡수(같은 축 원장 열림). 이 안은 따로 반영하지 않음` }); imp.save(cur); }
   planLog(pl, `${p.id} 흡수 → 단계 ${st.n}`, st.n); return true;
 }
 /** 승인된 L4 안 → 원장. 반환 plan | null(단계를 못 읽음 = 종전 방식). opt = { doneSteps:[n], keepStatus, by } */
@@ -470,6 +555,10 @@ function planAction(planId, n, by, mem) {
   const o = { title: `${String(pl.title).replace(/^개념 재정립:\s*/, '').slice(0, 90)} · 단계 ${n}`, impact: 'fix', level: 'L3', levelWhy: `L4 단계 원장 ${pl.id} 단계 ${n}`, check: 'L4plan', selfKey: `L4plan|${pl.id}|${n}`,
     evidence: `L4 단계 원장 ${pl.id} 단계 ${n}/${pl.steps.length} · 문서 ${pl.doc}${st.absorbed ? ` · 흡수한 안 ${st.absorbed}` : ''}`, targets: stepTargets(pl, st),
     before_after: `${st.change}${abs ? ` · 흡수한 안 ${abs.id} 변경: ${String(abs.before_after || '').slice(0, 900)}` : ''} · 상세 = ${pl.doc} 전환 절 단계 ${n}`.slice(0, 2000), verify: st.check, rollback: pl.rollback || `.bak 백업 태그로 단계 ${n} 대상 파일 복원`, sig: sigOf(pl, n) };
+  // 2026-12-10 사용자 지시 '반영 전 확인이 새로 만들 파일을 없음으로 실패 처리': 부모 안, 흡수한 안의 새 파일 표시(newFiles)를 단계 하위 안에 넘김(단계 대상 중 아직 없는 파일만).
+  //   실례 = 20261209221206_SELF(20261209043116_VISION 단계 1) 12-10 00:34:50 '대상 파일 없음: tools/VibeManager/cpu-sampler.js'. 부모 안 newFiles 에는 있었음
+  { const nf = new Set([...(pl.newFiles || []), ...[pl.proposal, ...(pl.absorbed || []), st.absorbed].filter(Boolean).flatMap(i => { const q = imp.get(i); return q && Array.isArray(q.newFiles) ? q.newFiles : []; })].map(normT));
+    const add = o.targets.map(normT).filter(t => nf.has(t) && !fs.existsSync(path.join(P().root, t))); if (add.length) o.newFiles = add; }
   const a = imp.add(o, 'self'); const id = a && (a.id || a.dup); if (!id) return { ok: false, why: '하위 안 등록 실패' };
   const cur = imp.get(id); if (a.dup && cur && cur.status === 'rejected') { st.proposal = id; st.status = 'blocked'; planLog(pl, `단계 ${n} 하위 안 ${id} 반려 상태. 사용자 판단`, n); if (!mem) writeJson(plansFile(), all); return { ok: false, why: `하위 안 ${id} 반려됨` }; }
   if (cur && !cur.plan) { cur.plan = pl.id; cur.planStep = n; imp.save(cur); }
@@ -540,5 +629,5 @@ function planDue(planId, n) {
 }
 function planSummary() { if (!ready()) return []; return Object.values(readPlans().plans).sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 6).map(p => ({ id: p.id, title: p.title, status: p.status, steps: (p.steps || []).length, done: (p.steps || []).filter(s => /^(applied|done)$/.test(s.status)).length, cur: ((p.steps || []).find(s => !/^(applied|done)$/.test(s.status)) || {}).n || null, curStatus: ((p.steps || []).find(s => !/^(applied|done)$/.test(s.status)) || {}).status || '', absorbed: p.absorbed || [] })); }
 
-module.exports = { purposeLedger, improveRef: () => D.improve || null, init, ready, scan, update, tick, diagnose, summary, readLadder, structPrompt, conceptPrompt, DEF, normPurpose, purposeKey, proposalKind,
+module.exports = { purposeLedger, improveRef: () => D.improve || null, init, ready, scan, update, tick, pendingRunIdsOf, diagnose, summary, readLadder, structPrompt, conceptPrompt, DEF, normPurpose, purposeKey, proposalKind,
   PLAN_DEF, readPlans, planFromProposal, planProgress, planSteps, planAction, planDue, planSummary, parseSteps, openPlanFor, overlap };

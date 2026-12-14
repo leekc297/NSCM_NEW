@@ -1,0 +1,34 @@
+{
+  "id": "20261212130902_SELF",
+  "at": "2026-12-12T13:09:02+09:00",
+  "ms": 1797048542598,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/test/t_orch_openfail.js|사건이http확인뒤비동기로올라오는데n초고정대기뒤단언함n줄도같음",
+  "title": "사용자 지시 R560 같은 문제: tools/VibeManager/test/t_orch_openfail.js:40 사건이 HTTP 확인 뒤 비동기로 올라오는데 1.2초 고정 대기 뒤 단언함. 23 줄도 같음",
+  "evidence": "규칙 R560 \"시간, 다른 시험 상태에 기대는 시험은 대기와 재시도를 두어 단독 실행과 전체 실행에서 같은 결과를 냄\" (원래 지시 2026-12-08 23:36 \"t_orch_batch_yield 전체 실행 실패 원인 확인해주세요\") · tools/VibeManager/test/t_orch_openfail.js:40 await new Promise(x => setTimeout(x, 1200));",
+  "targets": [
+    "tools/VibeManager/test/t_orch_openfail.js"
+  ],
+  "before_after": "23 줄은 R13 2건, 40 줄은 VVP0004, UUP0005, TTP0006 사건이 모일 때까지 최대 15초 확인한 뒤 단언함. 28, 45 줄의 '다시 올리지 않음' 확인은 고정 대기를 유지함.",
+  "verify": "node --check tools/VibeManager/test/t_orch_openfail.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/test/t_orch_openfail.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "시간, 다른 시험 상태에 기대는 시험은 대기와 재시도를 두어 단독 실행과 전체 실행에서 같은 결과를 냄 규칙을 tools/VibeManager/test/t_orch_openfail.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R560|tools/VibeManager/test/t_orch_openfail.js",
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

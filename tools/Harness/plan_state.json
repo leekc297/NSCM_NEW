@@ -1,21 +1,26 @@
 {
- "plan": "RT20261209_070333_dbeng_45 batch_chain",
- "at": "2026-12-09 07:10:08",
+ "plan": "20261203080606_SELF",
+ "at": "2026-12-10 08:15:54",
  "items": [
   {
-   "name": "batch_chain.py",
+   "name": "uncalled-fn-loose-run",
    "status": "done",
-   "at": "2026-12-09 07:22:00"
+   "at": "2026-12-10 08:18:09"
   },
   {
-   "name": "픽스처2개+test_batch_chain.py",
+   "name": "step-limit-unres",
    "status": "done",
-   "at": "2026-12-09 07:22:00"
+   "at": "2026-12-10 08:18:09"
   },
   {
-   "name": "SKILL.md",
+   "name": "REC_V-8",
    "status": "done",
-   "at": "2026-12-09 07:22:00"
+   "at": "2026-12-10 08:18:09"
+  },
+  {
+   "name": "selftest-22",
+   "status": "done",
+   "at": "2026-12-10 08:18:09"
   }
  ]
 }

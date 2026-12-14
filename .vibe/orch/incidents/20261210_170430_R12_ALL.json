@@ -1,0 +1,68 @@
+{
+  "id": "20261210_170430_R12_ALL",
+  "at": "2026-12-10T17:04:30+09:00",
+  "ms": 1796889870506,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_gate_background.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_gate_background.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 9 · FAIL 1 · FAIL 5 보통 점검 프로세스 = 보통 우선순위 PRI 10 / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_gate_background.js",
+    "file": "t_gate_background.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T17:05:06+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T17:06:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: VM 자가진단(17:04:30 결과)이 고치기 전 t_gate_background.js 를 낮은 우선순위(PRI 10)로 돌려 5번 '보통 우선순위' 항목이 실패함(.vibe/orch/selfcheck/result.json:980, 당시 10항목). 시험 파일은 17:05:05, orch-selfcheck.js 는 17:04:59 에 고쳐져 지금은 5번이 부모 우선순위와 비교함(t_gate_background.js:18, :20, 11항목). 수정 세션은 worklog 기록 0건으로 미확인. · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-consult.js, tools/VibeManager/test/t_orch_consult.js",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T17-05-10_inc20261210170430R12ALL_claude_orch.log",
+      "sec": 67,
+      "turns": 18,
+      "costUsd": 0.6401827999999999,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VM 자가진단(17:04:30 결과)이 고치기 전 t_gate_background.js 를 낮은 우선순위(PRI 10)로 돌려 5번 '보통 우선순위' 항목이 실패함(.vibe/orch/selfcheck/result.json:980, 당시 10항목). 시험 파일은 17:05:05, orch-selfcheck.js 는 17:04:59 에 고쳐져 지금은 5번이 부모 우선순위와 비교함(t_gate_background.js:18, :20, 11항목). 수정 세션은 worklog 기록 0건으로 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_gate_background.js 보통 우선순위 단독 실행",
+        "result": "11항목 ALL PASS"
+      },
+      {
+        "grade": "A",
+        "what": "os.setPriority(10) 부모에서 같은 시험을 자식으로 실행(자가진단 조건 재현)",
+        "result": "ALL PASS, exit 0"
+      },
+      {
+        "grade": "A",
+        "what": "시험 파일, orch-selfcheck.js, result.json 수정 시각 비교",
+        "result": "결과 17:04:30, 소스 17:04:59, 시험 17:05:05"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-10 17:0x KST node tools/VibeManager/test/t_gate_background.js: 보통 우선순위 ALL PASS, 우선순위 10 부모 아래 ALL PASS exit 0",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": null,
+    "level": "L2",
+    "levelWhy": "같은 서명 과거 사건 0건, 실행 실패 1건. 결과 기록 뒤 시험이 고쳐져 지금 버전은 두 우선순위 조건에서 통과함",
+    "followups": []
+  }
+}

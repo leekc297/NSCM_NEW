@@ -1,8 +1,8 @@
 {
- "at": "2026-12-09 10:21:09",
+ "at": "2026-12-14 15:37:45",
  "mode": "full",
- "seconds": 35.0,
- "fingerprint": "54b63990cc39f765a362a390daa31b234c9b35c2",
+ "seconds": 48.3,
+ "fingerprint": "846bfa75b7b68baf5f1a05135c36ffc57665d0d0",
  "result": "PASS",
  "counts": {
   "PY_COMPILE": {
@@ -44,6 +44,10 @@
   "GEN_SMOKE": {
    "found": 0,
    "new": 0
+  },
+  "ENV_SPAWN": {
+   "found": 0,
+   "new": 0
   }
  },
  "new": {
@@ -56,11 +60,12 @@
   "SELFTEST_JS": [],
   "SELFTEST_PY": [],
   "RULE_REGISTRY": [],
-  "GEN_SMOKE": []
+  "GEN_SMOKE": [],
+  "ENV_SPAWN": []
  },
  "meta": {
   "selftest_js_ran": 49,
-  "selftest_py_ran": 102,
+  "selftest_py_ran": 112,
   "selftest_py_skipped_db": [
    "gen_param_map.py",
    "orch_event.py",
@@ -68,21 +73,21 @@
    "toolhealth_scan.py"
   ],
   "gen_smoke": {
-   "at": "2026-12-09 10:21:09",
+   "at": "2026-12-14 15:37:45",
    "result": "PASS",
-   "seconds": 1.7
+   "seconds": 2.4
   }
  },
  "sizes": {
   "Doc/e2e/specs/_verify.spec.ts": 861164,
-  "Doc/e2e/specs/_trace.spec.ts": 561278,
+  "Doc/e2e/specs/_trace.spec.ts": 562978,
   "Doc/e2e/specs/_snap.spec.ts": 21163,
-  "Doc/e2e/specs/eg_popup.spec.ts": 141797,
-  "tools/Harness/verify/judge.py": 392023,
-  "tools/Harness/verify/run_verify.py": 226725,
+  "Doc/e2e/specs/eg_popup.spec.ts": 141811,
+  "tools/Harness/verify/judge.py": 397074,
+  "tools/Harness/verify/run_verify.py": 236338,
   "tools/Harness/verify/mapping_trace.py": 246012,
   "tools/E2E/lib/nscm.ts": 114353,
   "tools/E2E/lib/probe.ts": 56707
  },
- "full_pass_fingerprint": "54b63990cc39f765a362a390daa31b234c9b35c2"
+ "full_pass_fingerprint": "846bfa75b7b68baf5f1a05135c36ffc57665d0d0"
 }

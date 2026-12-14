@@ -1,0 +1,27 @@
+{
+  "id": "20261209134434_SELF",
+  "at": "2026-12-09T13:44:34+09:00",
+  "ms": 1796791474281,
+  "source": "self",
+  "status": "pending",
+  "sig": "사본 tools/harness/vibe_ctx.py 순환 import 원인 확인",
+  "title": "사본 tools/Harness/vibe_ctx.py 순환 import 원인 확인",
+  "evidence": "t_unv_gate.js 실패: VibeCore\\tools\\Harness\\vibe_ctx.py:44 'partially initialized module vibe_ctx has no attribute project_root (circular import)'. t_ops_struct.js, t_vm_intro.js 'RuntimeError: vibe_ctx project_root() 실패'",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/"
+  ],
+  "before_after": "vibe_ctx.py 44줄 자기 import → 원인 확인 뒤 결정",
+  "verify": "반영 전 미측정. 사본 run_all 에서 t_unv_gate, t_ops_struct, t_vm_intro 3건 통과 기대",
+  "rollback": "패치 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131953_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209131514_SELF"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:36:53+09:00",
   "ms": 1796326613259,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/job runner.js|실패화면다시실행retryfailedn줄vmo조치뒤이어서resumeor",
   "title": "사용자 지시 R389 같은 문제: tools/VibeManager/job-runner.js:362 실패 화면 다시 실행(retryFailed 425줄), VMO 조치 뒤 이어서(resumeOrch 441줄), 멈춘 작업 다시 시작(start 364줄)이 모두 ",
   "evidence": "규칙 R389 \"다시 시작한 작업 항목은 시작 시각을 다시 시작한 시각으로 보이고 걸린 시간을 그 시각부터 종료 시각까지로 셈\" (원래 지시 2026-12-03 12:02 \"BATCH JOB 에서 오류나 개선등으로 다시 작업을 시작한 경우 시작 시간을 새롭게 시작한 시간으로 적용해주세요. 그리고 걸린시간을 새롭게 시작한 시간부터 종료시간까지를 적용해주세요.\") · tools/VibeManager/job-runner.js:362 function begin(h) { const job = h.job; if (h.loop) return false; h.rulesMt = rulesMtime(); applyScreenRules(job); job.status = 'running'; job.note = ''; delete job.interruptedAt; if (!job.startedAt) j",
@@ -48,7 +48,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T07:11:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:15:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0712"
+    },
+    {
+      "at": "2026-12-10T07:15:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:21:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 33개 파일 통과, 시험 30개 통과(53.9초), 문장 규칙 위반 0 · 106.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T07:21:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 07:17 전후 실행. node --check tools/VibeManager/job-runner.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK(t_job_resume.js 도 CHECK_OK). node tools/VibeManager/test/t_job_resume.js tools/VibeManager → 'PASS R389 다시 시작: startedAt = 다시 시작한 시각 · 첫 시작 = firstStartedAt {\"st0\":\"2026-12-10T07:17:17+09:00\",\"now\":\"20 · 변경 50개 파일 · 대상 목록 밖 변경 36개: Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+      "log": ".vibe\\logs\\2026-12-10T07-15-32_20261204043653SELF_claude_orch.log",
+      "sec": 224,
+      "costUsd": 0.8753675999999999,
+      "files": [
+        "Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/004_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/005_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/006_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/007_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/004_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/005_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/006_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/007_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/008_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/009_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/010_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/011_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/012_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/013_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/004_open_ShipmentLotSize_Input_Delete_Popup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/005_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/006_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/007_open_Model_by_DivisionPopup.jpg",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_REPORT_asislive_open_20261201.md",
+        "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_job_resume.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "Doc/asislive/SCP0037/winlist_watch.py",
+        "Doc/asislive/_cmd_scenrun_071754/001.req",
+        "Doc/asislive/_cmd_scenrun_071754/_ready.txt",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/002_open.jpg",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_out.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:26:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:31:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
   "plain": {
     "what": "다시 시작한 작업 항목은 시작 시각을 다시 시작한 시각으로 보이고 걸린 시간을 그 시각부터 종료 시각까지로 셈 규칙을 tools/VibeManager/job-runner.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -90,12 +181,55 @@
     "tools/VibeManager/test/t_vi_job.js",
     "tools/VibeManager/test/t_wb_jobstop.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:37:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796854303330,
+  "autoFp": "a69faa19cd",
+  "applyStartMs": 1796854531063,
+  "aiEndMs": 1796854756096,
+  "verifyJudge": {
+    "at": "2026-12-10T07:19:21+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801510642248,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 33개 파일 통과, 시험 30개 통과(53.9초), 문장 규칙 위반 0 · 106.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0712",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1796854868344,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_job_resume.js"
+    ],
+    "verify_result": "2026-12-10 07:17 전후 실행. node --check tools/VibeManager/job-runner.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK(t_job_resume.js 도 CHECK_OK). node tools/VibeManager/test/t_job_resume.js tools/VibeManager → 'PASS R389 다시 시작: startedAt = 다시 시작한 시각 · 첫 시작 = firstStartedAt {\"st0\":\"2026-12-10T07:17:17+09:00\",\"now\":\"2026-12-10T07:17:25+09:00\",\"first\":\"2026-12-10T07:17:17+09:00\"}', 'ALL PASS'. t_job_runner.js ALL PASS, t_jobs_prog_scroll.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/job-runner.js --quiet 반영 전 '위반 0' → 반영 뒤 '위반 0'. run_all.js 전체는 묶음 끝 VMO 게이트가 실행해 이번에는 실행하지 않음",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 은 VMO 게이트가 반영 전후로 판정하는 항목임. 묶음 안내에 따라 run_all.js 전체는 실행하지 않음. 대신 node --check job-runner.js 통과, 고친 동작의 시험 t_job_resume.js, t_job_runner.js, t_jobs_prog_scroll.js ALL PASS. 웹뷰 파일은 고치지 않아 t_webview_syntax 해당 없음"
+      }
+    ],
+    "note": "begin(job-runner.js:404): 다시 시작한 작업(startedAt 있음, endedAt 이나 interruptedAt 있음, 상태가 idle 아님)은 startedAt 을 다시 시작한 시각으로 바꾸고 첫 시작 시각은 firstStartedAt 에 한 번만 남김. retryFailed, resumeOrch, start, requeue 가 모두 begin 을 거쳐 같이 적용됨. 보고서 '시작' 줄(394줄)과 jobs.js 경과는 startedAt 을 그대로 읽어 고치지 않음. 실제 VMW 에서 멈춘 작업을 다시 시작한 뒤 .vibe/jobs/<id>.json startedAt 확인은 창 다시 로드가 필요해 하지 않음"
+  },
+  "snap": "prop_20261204043653_SELF",
+  "earlyClosed": "2026-12-10T07:21:08+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

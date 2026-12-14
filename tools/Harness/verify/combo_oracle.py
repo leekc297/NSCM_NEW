@@ -856,6 +856,15 @@ def match_rep(asis_rows, texts):
 
 
 def main():
+    # 2026-12-10 VMO 20261204041644_SELF: 모르는 '-' 인자는 쓰기 전에 막음(허용 = --asis <ID>, --selftest)
+    av = sys.argv[1:]
+    if '--help' in av or '-h' in av:
+        print(__doc__); return 0
+    bad = [x for x in av if x.startswith('-') and x not in ('--asis', '--selftest')]
+    if bad:
+        print(f'[ERROR] 모르는 옵션 {" ".join(bad)}'); print(__doc__); return 2
+    if av[-1:] == ['--asis']:
+        print('[ERROR] --asis 뒤 AS-IS ID 없음'); print(__doc__); return 2
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__)

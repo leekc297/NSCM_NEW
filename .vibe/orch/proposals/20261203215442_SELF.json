@@ -76,7 +76,109 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T08:09:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T08:13:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8351, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0809"
+    },
+    {
+      "at": "2026-12-13T08:13:01+09:00",
+      "by": "VMO",
+      "what": "대상 시험 t_orch_agent.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 5건), 원인 미확인"
+    },
+    {
+      "at": "2026-12-13T08:13:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T08:34:05+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213083342_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612130. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-13T08:37:37+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 27.2초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T08:37:38+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 59개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T08:37:38+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213083628_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항 · AI 편집만 되돌림(대상 파일 59개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T08-13-16_20261203215442SELF_claude_orch.log",
+      "sec": 310,
+      "costUsd": 1.0510222,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/AsisLive/asis_live_winwatch.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_hotreload.js",
+        "tools/VibeManager/test/t_webview_syntax.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T08:44:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T08:47:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0844"
+    },
+    {
+      "at": "2026-12-13T08:47:59+09:00",
+      "by": "VMO",
+      "what": "대상 시험 t_orch_agent.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 5건), 원인 미확인"
+    },
+    {
+      "at": "2026-12-13T08:48:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T08:48:14+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-12T23:37:38.545Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 59개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-13T08:52:15+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 27.5초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T08:52:21+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213085042_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612130 · 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8360, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 27.5초(다시 실패 1) · 대상 파일 59개 복원(orch-selfcheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_20261213_085221 / t_orch_hotreload.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_hotreload.js.bak_prerestore_20261213_085221)",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-13T08-13-16_20261203215442SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_hotreload.js"
+      ]
+    },
+    {
+      "at": "2026-12-13 08:52:29",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 37분 21초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203065708_INC",
@@ -140,5 +242,54 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "시간 초과 보류(반영 시도 37분 21초, 따로 보완)",
+  "autoTried": false,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797119050978,
+  "autoFp": "17791476b1",
+  "applyStartMs": 1797119290758,
+  "aiEndMs": 1797119297605,
+  "verifyJudge": {
+    "at": "2026-12-13T08:48:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_hotreload.js C:/Projects/NSCM/tools/VibeManager. A=orch-ladder.js, B=orch-verify.js, dep.js 묶음: 반영 전 hot [\"orch-ladder.js\"] → 반영 뒤 hot [], reload 3개, 종전 함수 유지"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_hotreload.js"
+    ],
+    "verify_result": "t_orch_hotreload.js: 시험 추가 전 'ALL PASS 40'. 시험 추가 뒤 종전 소스 'SOME FAIL PASS 42 FAIL 5' → 소스 수정 뒤 'ALL PASS 47'(2026-12-13 08:15:33). node --check 2개 파일 통과(SYNTAX_OK). t_orch_selfcheck.js, t_orch_selfcheck_stale.js, t_s1_undef.js, t_orch_selfapply.js 는 반영 뒤 각각 'ALL PASS'(08:15 이후 실행, 반영 전 값 미측정). 문장 규칙: orch-selfcheck.js 위반 1 → 1(출력 'orch-selfcheck.js | 문장 457 | 위반 1 | 수식어 1'). 전체 시험(run_all.js)과 targets 의 나머지 시험 파일 52개는 미실행.",
+    "note": "coldDeps 를 localDeps 와 HOT 목록 거르기로 나누고 spreadHeld 를 추가함. hotReload 는 HOT 목록 밖, 파일 없음, 문법 오류, 작업 중(busy)인 파일을 먼저 미룸으로 정한 뒤 그 파일을 부르는 HOT 모듈까지 넓힘. 같은 판정을 쓰는 staleHot 에도 적용함(제목의 'HOT 모듈 사이로 이어 적용' 범위로 봄). 남은 한계: 문법은 맞고 다시 읽는 순간 예외가 나는 모듈은 미리 판정하지 못해, 먼저 다시 읽힌 호출 모듈은 미뤄지지 않음."
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8360, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 27.5초(다시 실패 1)",
+    "newBad": [
+      "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213085042_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612130"
+    ]
+  },
+  "park": {
+    "group": "slow",
+    "at": "2026-12-13 08:52:29",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 2241
+  },
+  "autoWaitMs": 1802303549195
 }

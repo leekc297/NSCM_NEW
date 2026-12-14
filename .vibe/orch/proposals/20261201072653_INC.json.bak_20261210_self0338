@@ -1,0 +1,178 @@
+{
+  "id": "20261201072653_INC",
+  "at": "2026-12-01T07:26:53+09:00",
+  "ms": 1796077613202,
+  "source": "incident",
+  "status": "applied",
+  "sig": "checklist 부하 입장 먼저 기다린 화면부터 입장 입장 대기 중인 화면은 실행 중으로 세지 않음",
+  "title": "CheckList 부하 입장: 먼저 기다린 화면부터 입장, 입장 대기 중인 화면은 실행 중으로 세지 않음",
+  "evidence": "events.jsonl 11959행 SCP0028 wait.start 07:06:49, 11997행 SSP0014 wait.start 07:17:13, 12002행 SSP0014 wait.end 07:18:19 sec_wait 60, 12029행 SCP0028 wait.gone sec_wait 855. 실행 로그 2026-12-01T07-01-14_SCP0028 356행 '실행 중 2개(SSP0005,SSP0014)' 시점의 SSP0014 는 11958행 wait.start 07:06:21 이후 대기 중. 2026-12-01T06-59-01_SSP0005 345~368행 작업자 1 → 6개, 여유 메모리 5948 → 2591MB. 소스 run_verify.py:2114 running_e2e, 2189 admit_by_load. 대기 화면끼리 막히는 상태는 소스로만 확인, 로그 사례 없음",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: 30초마다 잰 순간 기준을 넘긴 화면이 순서와 무관하게 입장, 입장 대기 화면도 running_e2e 에 포함. 후: 1) 첫 대기 때 표식 Doc/e2e/_run.admitwait.<ID>.lock(pid, since, at)을 만들고 30초마다 at 갱신, 입장, 포기, 오류 때 지움 2) admit_by_load 에서만 at 90초 이내이고 주인이 살아 있는 표식의 화면을 others 에서 뺌. lang_retry 의 running_e2e 동작은 그대로 둠 3) 자신보다 since 가 이른 유효 표식이 있으면 부하 기준을 넘겨도 양보하고 사유에 화면 ID 를 적음. at 이 90초 넘게 멈춘 표식과 죽은 주인의 표식은 무시. CPU 80%, 메모리 3072MB, 입장 간격 120초, 최대 대기 240분은 그대로 둠. 판정과 시험 항목은 바꾸지 않음",
+  "verify": "run_verify.py --selftest 에 임시 폴더 시험 추가: ① 이번 사건 순서(SCP0028 since 07:06:49, SSP0014 since 07:17:13, 여유 메모리 3317MB)에서 SSP0014 양보, SCP0028 입장 ② 대기 표식만 있는 화면 2개, 실행 중 0개면 먼저 기다린 화면 입장 ③ 죽은 PID, 90초 넘은 표식 무시 ④ 입장, 포기, 오류 뒤 표식 없음 ⑤ 측정 실패 때 종전 규칙(1개 이하 입장) 유지 ⑥ lang_retry 의 busy 결과 종전과 같음. python tools/Harness/verify/run_verify.py --selftest 와 engine_selfcheck 실행",
+  "rollback": "run_verify.py 백업본 복원, Doc/e2e/_run.admitwait.*.lock 삭제",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "같은 서명 과거 사건 0건, 추월 사례 1건(SSP0014 가 SCP0028 보다 먼저 입장). L3 올림 조건 미해당",
+  "incident": "20261201_071657_R4_SCP0028",
+  "screen": "SCP0028",
+  "history": [
+    {
+      "at": "2026-12-02T08:14:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T08:15:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:06:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0814"
+    },
+    {
+      "at": "2026-12-02T08:16:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 08:18:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202081840_SELF"
+    },
+    {
+      "at": "2026-12-02T08:27:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T08:27:19+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 ⑥ lang_retry 의 busy 결과 종전과 같음. python tools/Harness/verify/run_verify.py --selftest 와 engine_selfcheck 실행 (engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행). 실행한 부분:)"
+    },
+    {
+      "at": "2026-12-02T08:27:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 실행 못 함 1건. python -u tools/Harness/verify/run_verify.py --selftest: 반영 전(08:16:16 이후 실행) PASS 31줄, 입장 시험 0줄, selftest OK → 반영 뒤 PASS 44줄(입장 시험 13줄 추가), FAIL 0줄, selftest OK. python -m py_compile 출력 없음. git ls-files --eol 은 w/lf 유지. Doc/e2e/_run.admit* 파일 0건. 확인 시각 2026-12-02 08:18:16 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-02T08-16-03_20261201072653INC_claude_orch.log",
+      "sec": 152,
+      "costUsd": 1.2282336999999999,
+      "files": [
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/verify/run_verify.py"
+      ]
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R4"
+    ],
+    "funcs": [
+      {
+        "file": "run_verify.py",
+        "fn": "admit_by_load"
+      },
+      {
+        "file": "run_verify.py",
+        "fn": "running_e2e"
+      }
+    ],
+    "events": [
+      {
+        "type": "wait.start",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/Harness/verify/run_verify.py(VMO 반영 20261202065118_SELF)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796166885380,
+  "autoFp": "b84070459d",
+  "testsChecked": true,
+  "applyStartMs": 1796166963483,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "⑥ lang_retry 의 busy 결과 종전과 같음. python tools/Harness/verify/run_verify.py --selftest 와 engine_selfcheck 실행",
+      "why": "engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행). 실행한 부분: 'PASS 입장 6' 2줄(입장 대기 표식 유무와 무관하게 busy 같음, langwait 표식이 있으면 I2 재실행), --selftest 'selftest OK'",
+      "status": "open",
+      "at": "2026-12-02T08:18:41+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-02T08:18:41+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0814",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796167639337,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "run_verify.py --selftest: 'PASS 입장 1: 여유 메모리 3317MB 에서 SSP0014 양보, 사유에 SCP0028', 'PASS 입장 1: SCP0028 입장, 실행 중 = SSP0005 만', since 유지와 at 30초 갱신 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'PASS 입장 2: 대기 화면 2개, 실행 중 0개 = 먼저 기다린 SCP0028 입장, SSP0014 양보'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'PASS 입장 3: 죽은 PID, 91초 멈춘 표식 무시(양보 없음, 실행 중 2개로 셈)', 'PASS 입장 3: 90초 표식은 유효'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "'PASS 입장 4' 3줄(오류, 입장, 포기 뒤 표식 없음)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "'PASS 입장 5: 부하 측정 실패 = 실행 중 1개 입장, 2개 대기'"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행). 실행한 부분: 'PASS 입장 6' 2줄(입장 대기 표식 유무와 무관하게 busy 같음, langwait 표식이 있으면 I2 재실행), --selftest 'selftest OK'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "python -u tools/Harness/verify/run_verify.py --selftest: 반영 전(08:16:16 이후 실행) PASS 31줄, 입장 시험 0줄, selftest OK → 반영 뒤 PASS 44줄(입장 시험 13줄 추가), FAIL 0줄, selftest OK. python -m py_compile 출력 없음. git ls-files --eol 은 w/lf 유지. Doc/e2e/_run.admit* 파일 0건. 확인 시각 2026-12-02 08:18:16",
+    "note": "시험은 임시 폴더, 가짜 시계, 가짜 프로세스 생존 판정 사용. 실제 CheckList 동시 실행은 미실행. 종전 admit_by_load 로 새 시험이 실패하는지 보는 대조는 실행 권한이 거부되어 미실행. 강제 종료로 남은 표식은 90초 경과 또는 주인 없음으로 무시됨",
+    "followups": [
+      {
+        "title": "입장 잠금을 잡은 채 중단되면 내용 없는 _run.admit.lock 이 남는 경로 확인",
+        "evidence": "run_verify.py _admit_loop: 잠금 파일을 빈 내용으로 만든 뒤 내용을 쓰거나 지우기 전에 프로세스가 중단되면 빈 파일이 남고, 읽는 쪽은 JSONDecodeError 를 '다른 화면이 입장 중'으로 처리해 지우지 않음. 소스로만 확인, 로그 사례 미확인. 이번 변경 전부터 있던 코드",
+        "targets": [
+          "tools/Harness/verify/run_verify.py"
+        ],
+        "before_after": "전: 빈 잠금 파일이 남으면 다른 화면이 최대 대기 240분까지 기다림. 후: 만든 지 120초 넘은 빈 잠금 파일은 지우고 다시 시도",
+        "verify": "run_verify.py --selftest 에 121초 지난 빈 _run.admit.lock 삭제, 10초 지난 빈 파일 유지 시험 추가",
+        "rollback": "run_verify.py 백업본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201072653_INC"
+}

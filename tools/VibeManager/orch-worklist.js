@@ -12,6 +12,7 @@
 //   끄기: harness.json orch.worklistEnabled false = 종전 반응 경로(새 사건 + 반영 1건 뒤 tick 종료)
 //   목적 원장 남은 구현(개선안 20261129140134_VISION): tick 마다 purposeTick 이 .vibe/orch/purpose_ledger.json 의 open 항목마다 개선안 1건을 한 번만 등록하고,
 //     반영 뒤 같은 화면 전후 원장 대조(ledger_diff.json 차이 0건)가 있으면 그 항목을 done 으로 바꾼다. 끄기 = orch.purposeItems false 또는 orch.purposeLedger false
+//     개선안 20261204044431_VISION: 대조 = 같은 검사기 지문, 같은 데이터 시점의 종전·새 방식 측정(contrastOf). 차이 행 원인 분류로 되돌림 안 등록, 미확인 근거 붙임
 //   기록: .vibe/orch/worklist.json(최근 장부 · 화면 표시) · handoff 횟수는 같은 파일 handoffs
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
@@ -62,6 +63,15 @@ function needUserContract(inc, getProp) {
   return { owner: 'vmo', why: '사용자 행동 기록 없음', next: '원인 확인 이어 감', wait: '' };
 }
 
+/** 자가진단 담당 사건의 처리 중 개선안 대기(개선안 20261201120856_SELF). handler.ref 개선안을 읽고 superseded 면 이어진 마지막 안을 따라감.
+ *   상태 pending, approved, applying, apply-failed = '개선안 <id> 진행'(시한 뒤 다시 넘기지 않고 막힘으로 세지 않음). 반영 완료, 반려, 개선안 없음, 조회 실패, ref 빈 값 = ''(종전대로 시한 뒤 넘김)
+ *   종전: selfdiag 분기는 handler 를 보지 않아 20261201_090105_R12_ALL(ref 20261201090516_SELF pending)을 60분마다 다시 진단에 넘김(handed 3). orch-usercheck.js 는 ref 가 있으면 진행으로 봄 */
+function refWait(inc, imp) {
+  const ref = String((inc && inc.handler && inc.handler.ref) || '').trim(); if (!ref || !imp || typeof imp.get !== 'function') return '';
+  let q = null; try { const byId = id => imp.get(id) || null; q = require('./orch-propstate').lastOf(byId(ref), byId); } catch (e) { errlog.note('orch-worklist', `refWait ${ref}`, e); return ''; }
+  return q && /^(pending|approved|applying|apply-failed)$/.test(String(q.status || '')) ? `개선안 ${q.id || ref} 진행` : '';
+}
+
 /** 반영 실패 안의 사람 판단 대기(개선안 20261130104056_SELF). 판정 = orch-propstate.stateOf(U11, U21 과 같음). 재진단 stop 뒤 새 반영 실패가 있으면 대기 아님 */
 //   needsUser 는 stop 과 함께 켜져 새 실패 뒤에도 남으므로 stop 이 아닌 안(재추출 실패로 사람 확인, orch-longrun)만 봄. stateOf 에는 넣지 않음
 function userWait(p, props) { return require('./orch-propstate').stateOf(p, id => props.find(q => q && q.id === id)) === 'hold' || !!(p.needsUser && !(p.repair && p.repair.decision === 'stop')); }
@@ -96,11 +106,15 @@ function build(x) {
       else if (owner === 'agent' && ag.maxPerHour && ag.perHour >= ag.maxPerHour) wait = `시간당 상한 ${ag.perHour}/${ag.maxPerHour}건`;
       else { let ob = false; try { ob = !!(lg && lg.observing && lg.observing(inc.rule)); } catch { ob = false; } if (ob) wait = `${inc.rule} 관찰 모드`; }
     } else if (owner === 'selfdiag') {
-      if (x.diagRunning) wait = '진단 중';
+      const rw = refWait(inc, imp);
+      if (rw) wait = rw;
+      else if (x.diagRunning) wait = '진단 중';
       else if (ag.unavailable) wait = '에이전트 준비 전';
       else if (ag.busy) wait = '에이전트가 다른 일 처리 중';
       else if (now < diagNext) wait = `진단 간격 ${c.selfDiagGapMin}분(다음 ${nowLocal(diagNext).slice(11, 16)})`;
     }
+    // 개선안 20261210222930_SELF: 중지한 화면의 사람 확인 사건(cancelHold, orch-watch holdOnCancel 이 씀) = 시한이 지나도 다시 열지 않음. 종전: 담당 VMO 로 다시 열려 에이전트가 다시 돎. 사건 탭 직접 실행은 그대로
+    if (inc.status === 'need-user' && inc.cancelHold && !wait) wait = `사용자 중지(${dfmt.fmtDT(tms(inc.cancelHold))})`;
     // 자가진단 사건이 아직 진단에 넘어간 적이 없으면 바로 시한(종전 새 사건 반응과 같은 시점). 나머지는 마지막 조치 기록 + 시한
     const handed = acts.some(a => String(a.what || '').startsWith(TAG));
     const due = owner === 'selfdiag' && !handed ? (inc.ms || 0) : last + dueMs;
@@ -117,7 +131,7 @@ function build(x) {
     else if (p.approvedWait) { owner = 'autoapply'; wait = approvedWaitText(p); } // pending, apply-failed 둘 다(반영 대기열 pumpApprovals 가 고르는 상태)
     else if (p.status === 'pending') {
       if (!(e.ok && e.kind === 'code')) { owner = e.ok && e.kind === 'delete' ? 'autoapply' : 'user'; if (owner === 'user') wait = '사용자 승인 대기'; }
-      else { owner = 'autoapply'; if (x.applying) wait = '반영 중'; else if (p.autoWaitMs && p.autoWaitMs > now) wait = `반영 대기(${nowLocal(p.autoWaitMs).slice(11, 16)})`; else if (x.chainBusy && x.touchesRunTools && x.touchesRunTools(p)) wait = p.waitNote || '실행 중인 작업이 읽는 검증 도구 대상'; else if (!p.autoTried) wait = '자동 반영 대기열'; }
+      else { owner = 'autoapply'; if (x.applying) wait = '반영 중'; else if (p.batchWait) wait = p.waitNote || 'BATCH JOB 마무리 뒤 일괄 진행'; else if (p.autoWaitMs && p.autoWaitMs > now) wait = `반영 대기(${nowLocal(p.autoWaitMs).slice(11, 16)})`; else if (x.chainBusy && x.touchesRunTools && x.touchesRunTools(p)) wait = p.waitNote || '실행 중인 작업이 읽는 검증 도구 대상'; else if (!p.autoTried) wait = '자동 반영 대기열'; }
     } else { // apply-failed
       if (!(e.ok && e.kind === 'code') || p.reason) { owner = 'user'; wait = '사용자 판단(승인 대상 또는 반려 사유 있음)'; }
       else { owner = 'repair'; if (userWait(p, props)) wait = '사용자 확인(자동 해결 중단)'; else if (!p.repair) wait = '반영 실패 진단 대기열'; }
@@ -172,14 +186,30 @@ function purposeProposal(key, v, it) {
   return { title: `CheckList 속도 구현 ${it.id}: ${String(it.text || '').slice(0, 120)}`, impact: 'fix', level: 'L2', levelWhy: `목적 원장 ${key} 남은 구현 ${it.id}`, sig: purposeSig(key, it.id), gated: true,
     evidence: `.vibe/orch/purpose_ledger.json ${key} items ${it.id} status open(${String(it.why || '').slice(0, 200)}). 목적 '${v.title || key}', 대상 단계 E2E. 개선안 20261129140134_VISION 에서 등록`,
     targets: sp.targets.slice(),
-    before_after: `${it.id} 미착수 → ${sp.how}. 할 일(시험, 원장 행, 판정)은 빼지 않음. 편집 전에 ${scr} 원장을 기준선으로 보관(python tools/Harness/verify/ledger_diff.py 화면ID --save ${base}). 반영 조건 = 같은 화면 전후 ledger_diff.py 차이 0건. 차이가 난 시험은 종전 방식으로 되돌림. 측정하지 않으면 목적 원장 ${it.id} 를 done 으로 바꾸지 않음(done 은 orch-worklist.js purposeTick 이 대조 결과를 읽고 바꿈)`,
-    verify: `① python tools/Harness/verify/engine_selfcheck.py FAIL 수가 반영 전보다 늘지 않음(반영 전 미측정) ② CheckList 실행 뒤 ${scr} 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base ${base} 차이 0건, run_timing.json e2e 분 전후 기록`,
+    before_after: `${it.id} 미착수 → ${sp.how}. 할 일(시험, 원장 행, 판정)은 빼지 않음. 새 방식은 종전 방식으로 돌릴 수 있게 둠. 반영 뒤 ${scr} 에서 종전 방식 측정 → 기준선 보관(python tools/Harness/verify/ledger_diff.py 화면ID --save ${base} --mode old) → 이어서 새 방식 측정 → 지문 기록(--stamp --mode new) → 대조(--base ${base}). 반영 조건 = ledger_diff.py 원인 분류에서 속도 방식 0행, 미확인 0행. 속도 방식 행이 있으면 그 시험만 종전 방식으로 되돌리는 안을 orch-worklist.js purposeTick 이 등록함. 측정하지 않으면 목적 원장 ${it.id} 를 done 으로 바꾸지 않음`,
+    verify: `① python tools/Harness/verify/engine_selfcheck.py FAIL 수가 반영 전보다 늘지 않음(반영 전 미측정) ② CheckList 실행 뒤(종전 방식, 새 방식 이어서) ${scr} 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base ${base} 원인 분류 속도 방식 0행, 미확인 0행, run_timing.json e2e 분 전후 기록`,
     rollback: '대상 파일을 반영 백업으로 복원. 목적 원장 항목은 open 그대로 둠',
     plain: { what: `CheckList 에서 같은 확인을 다시 하는 시간을 줄임(${String(it.text || '').slice(0, 80)})`, risk: '앞 시험의 화면 상태나 앞 측정값이 남아 판정이 달라짐. 같은 화면 전후 판정 대조로 잡음', undo: '개선안 탭에서 되돌리기' } };
 }
-/** 반영 뒤 같은 화면 전후 원장 대조 증거. 기준선은 반영 전, E2E 측정은 반영 뒤, 대조는 그 측정이 끝난 뒤여야 함. 반환 { screen, base, at } 또는 null */
+// 개선안 20261204044431_VISION(개념 .vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md): 판정 동일성 = 같은 검사기 지문, 같은 데이터 시점에서
+//   종전 방식(old)과 새 방식(new)을 이어 돌린 두 원장의 대조(ledger_diff.py --stamp --mode). 차이 행은 ledger_diff.py 가 속도 방식, 검사기 변경, 데이터 변경, 미확인으로 나눔.
+//   종전: 차이가 나면 '전후 원장 대조 없음'으로 기다리기만 함(SCP0005 12-01 08:29 changed 47, only_before 28, only_after 36 · 원인 가를 수 없음)
+//   지금: 속도 방식 원인 행 = 그 시험만 종전 방식으로 되돌리는 안 1건 등록 · 미확인 행 = 항목 open 유지, 대조 근거(contrast)를 목적 원장 항목에 붙임 · 속도 방식과 미확인 0행 = done
+const CONTRAST_GAP_MIN = 180; // ledger_diff.py DATA_GAP_MIN 과 같은 값
+/** ledger_diff.json 1건이 이어 돌린 대조인지. 반환 { screen, base, at, same, count, speedRows, unknownRows, diffRows } 또는 null */
+function contrastOf(scr, d, appliedMs) {
+  const sa = d.stamp_before || {}, sb = d.stamp_after || {}; if (!sa.checker || sa.checker !== sb.checker || sa.mode !== 'old' || sb.mode !== 'new') return null;
+  const ta = localMs(sa.data_at), tb = localMs(sb.data_at); if (!ta || !tb || !(ta > appliedMs) || !(tb > appliedMs) || Math.abs(tb - ta) > CONTRAST_GAP_MIN * 60000) return null;
+  if (!(localMs(d.at) > appliedMs) || !(d.rows_before > 0) || !(d.rows_after > 0)) return null;
+  const m = /^기준선\s+([^\s\\/]+)$/.exec(String(d.before || '')); const rows = Array.isArray(d.rows) ? d.rows : []; const cnt = d.cause_count || {};
+  if (d.same !== true && (!d.cause_count || rows.length !== Number(d.diff_rows))) return null; // 분류 칸 없는 옛 결과 파일은 대조로 보지 않음
+  return { screen: scr, base: m ? m[1] : '', at: d.at, same: d.same === true, count: cnt, diffRows: rows.length,
+    speedRows: rows.filter(r => r && r.cause === '속도 방식').map(r => ({ row_id: r.row_id, rule: r.rule })), unknownRows: rows.filter(r => r && r.cause === '미확인').map(r => r.row_id) };
+}
+/** 반영 뒤 같은 화면 전후 원장 대조 증거. 이어 돌린 대조(contrastOf) 먼저, 없으면 종전 조건(기준선 반영 전, E2E 측정 반영 뒤, 차이 0건). 반환 { screen, base, at, same, ... } 또는 null */
 function purposeContrast(appliedMs) {
   if (!appliedMs) return null; const vd = path.join(P().root, 'Doc', 'verify'); let dirs = []; try { dirs = fs.readdirSync(vd); } catch { return null; }
+  for (const scr of dirs) { const d = readJson(path.join(vd, scr, 'ledger_diff.json'), null); const c = d && contrastOf(scr, d, appliedMs); if (c) return c; }
   for (const scr of dirs) {
     const d = readJson(path.join(vd, scr, 'ledger_diff.json'), null); if (!d || d.same !== true || !(d.rows_before > 0) || !(d.rows_after > 0)) continue;
     const at = localMs(d.at); if (!(at > appliedMs)) continue;
@@ -187,16 +217,28 @@ function purposeContrast(appliedMs) {
     const bAt = localMs((readJson(path.join(vd, scr, 'baseline', m[1], 'baseline.json'), {}) || {}).at); if (!bAt || !(bAt < appliedMs)) continue;
     const tm = readJson(path.join(vd, scr, 'run_timing.json'), []);
     const run = (Array.isArray(tm) ? tm : []).some(r => { const s = localMs(r && r.run_at); return s > appliedMs && r.stage_min && Number(r.stage_min.e2e) > 0 && s + (Number(r.wall_min) || 0) * 60000 <= at; });
-    if (run) return { screen: scr, base: m[1], at: d.at };
+    if (run) return { screen: scr, base: m[1], at: d.at, same: true, count: {}, diffRows: 0, speedRows: [], unknownRows: [] };
   }
   return null;
 }
+/** 속도 방식 원인 행이 있는 대조 → 그 시험만 종전 방식으로 되돌리는 개선안 입력 */
+function revertProposal(key, it, p, ct) {
+  const sp = PURPOSE_SPEC[`${key}|${it.id}`] || { targets: (p && p.targets) || [] }; const rules = [...new Set(ct.speedRows.map(r => r.rule).filter(Boolean))];
+  const ids = ct.speedRows.slice(0, 30).map(r => `${r.row_id}[${r.rule}]`).join(', ');
+  return { title: `CheckList 속도 구현 ${it.id} 되돌림: 속도 방식 원인 차이 ${ct.speedRows.length}행(규칙 ${rules.join(', ')})`, impact: 'fix', level: 'L2', levelWhy: `목적 원장 ${key} ${it.id} 대조에서 속도 방식 원인 ${ct.speedRows.length}행`, sig: purposeSig(`revert|${key}`, it.id), gated: true,
+    evidence: `Doc/verify/${ct.screen}/ledger_diff.json ${ct.at} 원인 분류 ${JSON.stringify(ct.count)}. 속도 방식 행 ${ids}${ct.speedRows.length > 30 ? ` 그 밖 ${ct.speedRows.length - 30}행` : ''}. 반영 안 ${p ? p.id : ''}`,
+    targets: sp.targets.slice(),
+    before_after: `규칙 ${rules.join(', ')} 시험이 새 방식(${it.id})으로 돌아 종전 방식과 판정이 다름 → 그 규칙 시험만 종전 방식으로 돌림. 나머지 시험은 새 방식 유지`,
+    verify: `종전 방식 측정 뒤 python tools/Harness/verify/ledger_diff.py ${ct.screen} --save ${it.id}_old --mode old, 새 방식 측정 뒤 --stamp --mode new, --base ${it.id}_old 의 속도 방식 행 ${ct.speedRows.length} → 0`,
+    rollback: '대상 파일을 반영 백업으로 복원',
+    plain: { what: `CheckList 빠른 방식이 판정을 바꾼 시험(${rules.length}개 규칙)만 예전 방식으로 돌림`, risk: '되돌린 시험만큼 CheckList 시간이 늘어남', undo: '개선안 탭에서 되돌리기' } };
+}
 /** 목적 원장 open 항목마다 개선안 1건을 한 번만 등록하고, 반영과 대조가 끝난 항목을 done 으로 바꾼다. 반환 { added, waiting, done, noTarget } */
 function purposeTick() {
-  const c = cfg(); const out = { added: [], waiting: [], done: [], noTarget: [] }; if (c.purposeItems === false || c.purposeLedger === false) return out;
+  const c = cfg(); const out = { added: [], waiting: [], done: [], noTarget: [], reverts: [], unknown: [] }; if (c.purposeItems === false || c.purposeLedger === false) return out;
   const led = readJson(purposeFile(), null); if (!led || !led.purposes) return out;
   const imp = mod('orch-improve'); if (!imp || typeof imp.list !== 'function' || typeof imp.add !== 'function') return out;
-  const props = imp.list() || []; const doneNow = [];
+  const props = imp.list() || []; const doneNow = []; const noteNow = [];
   for (const [key, v] of Object.entries(led.purposes)) for (const it of (v && v.items) || []) {
     if (!it || !it.id || String(it.status || 'open') !== 'open') continue; const tag = `${key}|${it.id}`; const sig = purposeSig(key, it.id);
     const mine = props.filter(p => p && p.sig === sig); // 상태와 상관없이 등록된 적이 있으면 다시 등록하지 않음(반려, 반영 실패 포함)
@@ -204,14 +246,28 @@ function purposeTick() {
     // 고쳐서 새로 올린 안(supersededBy)까지 따라가 반영 완료 안을 찾음
     const p = require('./orch-propstate').lastOf(mine.find(x => x.status === 'applied') || mine[0], id => props.find(x => x && x.id === id));
     const ms = p && p.status === 'applied' ? (imp.effectiveMsOf ? imp.effectiveMsOf(p) : Number(p.appliedMs) || 0) : 0; const ct = purposeContrast(ms);
-    if (ct) doneNow.push({ key, id: it.id, p, ct }); else out.waiting.push({ item: tag, id: p ? p.id : mine[0].id, why: ms ? '전후 원장 대조 없음' : `개선안 ${p ? p.status : '없음'}` });
+    if (!ct) { out.waiting.push({ item: tag, id: p ? p.id : mine[0].id, why: ms ? '전후 원장 대조 없음' : `개선안 ${p ? p.status : '없음'}` }); continue; }
+    if (ct.speedRows.length) { // 속도 방식 원인 행 = 그 시험만 종전 방식으로 되돌리는 안 1건(한 번만)
+      const rs = purposeSig(`revert|${key}`, it.id); let rp = props.find(x => x && x.sig === rs);
+      if (!rp) { const a = imp.add(revertProposal(key, it, p, ct), 'vision') || {}; if (a.id) { out.reverts.push({ item: tag, id: a.id }); rp = a; } }
+      out.waiting.push({ item: tag, id: p.id, why: `속도 방식 원인 차이 ${ct.speedRows.length}행, 되돌림 안 ${rp ? rp.id : '등록 실패'}` });
+      noteNow.push({ key, id: it.id, ct }); continue;
+    }
+    if (ct.unknownRows.length) { out.unknown.push({ item: tag, rows: ct.unknownRows.length }); out.waiting.push({ item: tag, id: p.id, why: `대조 차이 미확인 ${ct.unknownRows.length}행` }); noteNow.push({ key, id: it.id, ct }); continue; }
+    doneNow.push({ key, id: it.id, p, ct });
   }
-  if (doneNow.length) { // 쓰기 직전에 다시 읽어 그 항목만 바꿈
-    const cur = readJson(purposeFile(), null); const at = nowLocal();
-    for (const d of doneNow) { const it = cur && cur.purposes && cur.purposes[d.key] && (cur.purposes[d.key].items || []).find(i => i.id === d.id && String(i.status || 'open') === 'open'); if (!it) continue; it.status = 'done'; it.doneAt = at; it.doneWhy = `개선안 ${d.p.id} 반영 뒤 ${d.ct.screen} 기준선 ${d.ct.base} 대조 차이 0건(Doc/verify/${d.ct.screen}/ledger_diff.json ${d.ct.at})`; out.done.push(`${d.key}|${d.id}`); }
-    if (out.done.length && !writeJson(purposeFile(), cur)) out.done = [];
+  if (doneNow.length || noteNow.length) { // 쓰기 직전에 다시 읽어 그 항목만 바꿈
+    const cur = readJson(purposeFile(), null); const at = nowLocal(); let dirty = false;
+    const find = (k, id) => cur && cur.purposes && cur.purposes[k] && (cur.purposes[k].items || []).find(i => i.id === id && String(i.status || 'open') === 'open');
+    const why = ct => (ct.same ? '차이 0건' : `차이 ${ct.diffRows}행 원인 ${Object.entries(ct.count || {}).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+    for (const d of doneNow) { const it = find(d.key, d.id); if (!it) continue; it.status = 'done'; it.doneAt = at; it.doneWhy = `개선안 ${d.p.id} 반영 뒤 ${d.ct.screen} 기준선 ${d.ct.base} 대조 ${why(d.ct)}(Doc/verify/${d.ct.screen}/ledger_diff.json ${d.ct.at})`; out.done.push(`${d.key}|${d.id}`); dirty = true; }
+    for (const d of noteNow) { // 목적 판정 근거에 대조 결과를 붙임(같은 대조면 다시 쓰지 않음)
+      const it = find(d.key, d.id); if (!it || (it.contrast && it.contrast.at === d.ct.at && it.contrast.screen === d.ct.screen)) continue;
+      it.contrast = { at: d.ct.at, screen: d.ct.screen, base: d.ct.base, file: `Doc/verify/${d.ct.screen}/ledger_diff.json`, diffRows: d.ct.diffRows, count: d.ct.count, unknownRows: d.ct.unknownRows.slice(0, 50), speedRows: d.ct.speedRows.length, noteAt: at }; dirty = true;
+    }
+    if (dirty && !writeJson(purposeFile(), cur)) out.done = [];
   }
-  if (orchEv && (out.added.length || out.done.length)) { try { orchEv.emit('worklist.purpose', { added: out.added.length, done: out.done.length }); } catch { /* 기록만 */ } }
+  if (orchEv && (out.added.length || out.done.length || out.reverts.length)) { try { orchEv.emit('worklist.purpose', { added: out.added.length, done: out.done.length, reverts: out.reverts.length }); } catch { /* 기록만 */ } }
   return out;
 }
 
@@ -258,10 +314,12 @@ function tick(x) {
   return { items: w.items, diagIds, handed, stuck, counts, purpose };
 }
 
-/** 자가진단 진단을 부른 뒤 넘긴 사건마다 조치 기록 1건을 남긴다. text = 진단 결과 요약 */
+/** 자가진단 진단을 부른 뒤 넘긴 사건마다 조치 기록 1건을 남긴다. text = 진단 결과 요약
+ *  개선안 20261202030056_SELF: x.ok(진단 성공)이고 사건에 handler 가 있으면 progressAt 도 지금 시각으로 씀.
+ *  종전: 조치 기록만 남겨 orch-usercheck.js U3(handler 가 있으면 progressAt 만 봄)가 진단한 사건을 다시 올림(20261202_000107_R12_ALL) */
 function noteDiag(ids, text, x) {
-  const watch = mod('orch-watch'); if (!watch || !ids || !ids.length) return 0; const c = cfg(); const now = (x && x.now) || Date.now(); let n = 0;
-  for (const id of ids) { const inc = watch.get(id); if (!inc) continue; const mins = Math.round((now - Math.max(inc.ms || 0, lastAt(inc.actions))) / 60000); if (watch.update(id, inc.status === 'acting' ? { status: 'open' } : null, { by: 'VMO', grade: 'A', what: `${TAG}: 마지막 기록 뒤 ${mins}분(시한 ${c.worklistDueMin}분). 담당(${OWNER_KO.selfdiag})에게 넘김. 진단 결과 ${String(text || '').slice(0, 300)}` })) n++; }
+  const watch = mod('orch-watch'); if (!watch || !ids || !ids.length) return 0; const c = cfg(); const now = (x && x.now) || Date.now(); const ok = !!(x && x.ok === true); let n = 0;
+  for (const id of ids) { const inc = watch.get(id); if (!inc) continue; const mins = Math.round((now - Math.max(inc.ms || 0, lastAt(inc.actions))) / 60000); const patch = Object.assign({}, inc.status === 'acting' ? { status: 'open' } : null, ok && inc.handler ? { progressAt: nowLocal(now) } : null); if (watch.update(id, Object.keys(patch).length ? patch : null, { by: 'VMO', grade: 'A', what:`${TAG}: 마지막 기록 뒤 ${mins}분(시한 ${c.worklistDueMin}분). 담당(${OWNER_KO.selfdiag})에게 넘김. 진단 결과 ${String(text || '').slice(0, 300)}` })) n++; }
   return n;
 }
 

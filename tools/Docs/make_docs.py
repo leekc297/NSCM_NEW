@@ -40,6 +40,24 @@ except ImportError:
 
 # ── 인자 ──────────────────────────────────────────────────────────────────────
 argv = sys.argv[1:]
+# 2026-12-10 VMO 20261202071254_SELF_2: 사용법에 없는 옵션, 값 없는 옵션이면 문서를 만들지 않고 사용법만 출력(--help, -h 만이면 0, 그 밖 2)
+VALUE_OPTS, HELP_OPTS = ('--out-design', '--out-analysis', '--out-test'), ('--help', '-h')
+def arg_error(a):
+    i = 0
+    while i < len(a):
+        x = a[i]
+        if x in VALUE_OPTS:
+            if i + 1 >= len(a) or a[i + 1].startswith('--'):
+                return f'{x} 값 없음'
+            i += 2; continue
+        if x.startswith('-') and x not in HELP_OPTS:
+            return f'모르는 옵션 {x}'
+        i += 1
+    return ''
+if arg_error(argv):
+    print(f'인자 오류: {arg_error(argv)}'); print(__doc__); sys.exit(2)
+if any(x in HELP_OPTS for x in argv):
+    print(__doc__); sys.exit(0)
 def opt(name, default):
     global argv
     if name in argv:
@@ -51,6 +69,21 @@ OUT_TEST = opt('--out-test', os.path.join(ROOT, 'Doc', '단위테스트'))
 IDS = [a.upper() for a in argv if not a.startswith('--')]
 if not IDS: sys.exit(__doc__)
 TODAY = datetime.date.today().strftime('%Y-%m-%d')
+# 2026-12-11 VMO 20261201195718_SELF: 문서 생성 업무 입력값(Doc/gen/<ID>/_doc_inputs.json 의 author, date)을 화면마다 개정이력 새 판 행과 작성 표시에 씀.
+#   파일이 없는 단독 실행은 종전처럼 TODAY, 작성자 빈칸. 값은 아래 실행 반복에서 화면마다 다시 읽음
+DOC_DATE, DOC_AUTHOR = TODAY, ''
+def doc_inputs(ID):
+    """(작성일, 작성자). 파일이 없거나 값이 비면 (TODAY, ''). make_testcases.doc_inputs 와 같은 규칙"""
+    f = os.path.join(ROOT, 'Doc', 'gen', ID, '_doc_inputs.json')
+    if not os.path.isfile(f): return TODAY, ''
+    try:
+        d = json.load(open(f, encoding='utf-8-sig'))
+    except Exception as e:
+        print(f'[{ID}] [WARN] 문서 입력값 파일 읽기 실패, 작성일 {TODAY}, 작성자 빈칸으로 씀: {e}'); return TODAY, ''
+    return (str(d.get('date') or '').strip() or TODAY), str(d.get('author') or '').strip()
+def stamp():
+    """작성 표시. 작성자가 있으면 '작성 <날짜>, 작성자 <이름>'"""
+    return f'작성 {DOC_DATE}' + (f', 작성자 {DOC_AUTHOR}' if DOC_AUTHOR else '')
 
 # ── 서식 (팀 설계서 생성기 _gen_design_*.py 와 동일 계열) ────────────────────
 FONT_NAME = '맑은 고딕'
@@ -125,7 +158,7 @@ EVENT_KO = {'Click': '클릭', 'CellDoubleClick': '셀 더블클릭', 'CellClick
             'TopChange': '스크롤', 'Change': '값 변경', 'ValueChanged': '값 변경', 'TextChanged': '입력 변경', 'KeyDown': '키 입력', 'ButtonClicked': '버튼 클릭',
             'ActiveSheetChanging': '시트 전환', 'EditModeOff': '편집 종료', 'ComboSelChange': '콤보 선택', 'Leave': '포커스 이동', 'FormClosing': '화면 닫기'}
 CTRL_KO = [('DateRangePicker', '기간 선택'), ('DatePicker', '날짜 선택'), ('CheckedListBox', '다중 선택 목록'), ('CheckedList', '다중 선택 목록'), ('CheckedComboBox', '다중 선택 콤보'),
-           ('MultiLineEditor', '여러 줄 입력'), ('MultiLineInput', '여러 줄 입력'), ('ComboBox', '콤보'), ('CheckBox', '체크박스'), ('RadioButton', '선택 버튼'),
+           ('MultiLineEditor', '여러 줄 입력'), ('MultiLineInput', '여러 줄 입력'), ('ComboBox', '콤보'), ('UsrCombo', '콤보'), ('CheckBox', '체크박스'), ('RadioButton', '선택 버튼'),
            ('Button', '버튼'), ('TextBox', '입력칸'), ('TextEdit', '입력칸'), ('SheetView', '그리드 시트'), ('Spread', '그리드'), ('Grid', '그리드'), ('Label', '라벨'),
            ('ConditionPanel', '조회조건 영역'), ('LayoutControlGroup', '배치 그룹'), ('LayoutControlItem', '배치 항목'), ('LayoutControl', '배치 영역'), ('GroupBox', '그룹 영역'),
            ('Panel', '영역'), ('TabControl', '탭'), ('SplitContainer', '분할 영역'), ('Calendar', '달력'), ('NumericUpDown', '숫자 입력')]
@@ -157,6 +190,26 @@ def read_csv(p):
     if not rows: return []
     h = rows[0]; return [dict(zip(h, r + [''] * (len(h) - len(r)))) for r in rows[1:] if any(x.strip() for x in r)]
 def read_text(p): return open(p, encoding='utf-8-sig').read() if os.path.exists(p) else ''
+_MSG_ID = re.compile(r'"(MSG\w+)"')
+def pack_rules(pack):
+    """Fact Pack 계약 파일 → (입력 확인, 계산·잠금, 팝업) 목록.
+    입력 확인 = actions.csv kind MESSAGE + cell_prereq.csv · 계산·잠금 = lock_rules.csv · 팝업 = actions.csv kind POPUP 의 new 대상"""
+    acts = read_csv(os.path.join(pack, 'actions.csv'))
+    vals = [{'kind': '메시지', 'msg_id': (_MSG_ID.search(a.get('value') or a.get('raw') or '') or [None, ''])[1] or a.get('target', ''),
+             'condition': a.get('guard') or '-', 'action': f"{a.get('method', '')}:{a.get('line', '')}"} for a in acts if a.get('kind') == 'MESSAGE']
+    vals += [{'kind': '셀 선행 조건', 'msg_id': (_MSG_ID.search(c.get('msg') or '') or [None, ''])[1],
+              'condition': ' · '.join(x for x in [c.get('target', '') + (f" ← {c['prereq']}" if c.get('prereq') else ''), c.get('cond', '')] if x),
+              'action': c.get('ref', '')} for c in read_csv(os.path.join(pack, 'cell_prereq.csv'))]
+    exprs = [{'detail': f"{l.get('method', '')}:{l.get('line', '')} {l.get('api', '')} 잠금 {l.get('columns', '') or l.get('lock_expr', '')}"
+                        + (f" 조건 {l.get('cond') or l.get('lock_expr')}" if (l.get('cond') or l.get('lock_expr')) else '')}
+             for l in read_csv(os.path.join(pack, 'lock_rules.csv'))]
+    pops, seen = [], set()
+    for a in acts:
+        t = a.get('target') or ''
+        if a.get('kind') == 'POPUP' and t.startswith('new '):
+            nm = t[4:].strip()
+            if nm and nm not in seen and not nm.endswith('ProgressForm'): seen.add(nm); pops.append({'name': nm})  # 진행 표시 창은 업무 팝업 아님
+    return vals, exprs, pops
 
 def md_sections(text):
     """MD → {'1. 제목': [lines...]} (## 단위) + 하위 ### 는 본문에 포함"""
@@ -224,9 +277,10 @@ class Src:
         self.md = {k: read_text(os.path.join(self.agent, k + '.md')) for k in ['analysis', 'screen_design', 'tobe_design', 'business_analysis', 'oracle_migration', 'unit_test', 'web_components', 'source_links']}
         self.sec = {k: md_sections(v) for k, v in self.md.items()}
         self.controls = read_csv(os.path.join(self.pack, 'controls.csv')); self.events = read_csv(os.path.join(self.pack, 'events.csv'))
-        self.endpoints = read_csv(os.path.join(self.pack, 'endpoints.csv')); self.validations = read_csv(os.path.join(self.pack, 'validations.csv'))
-        self.expressions = read_csv(os.path.join(self.pack, 'expressions.csv')); self.grid = read_csv(os.path.join(self.pack, 'grid_effective.csv'))
-        self.popups = read_csv(os.path.join(self.pack, 'popups.csv')); self.files = read_csv(os.path.join(self.pack, 'files.csv')); self.flow = read_csv(os.path.join(self.pack, 'flow.csv'))
+        self.endpoints = read_csv(os.path.join(self.pack, 'endpoints.csv')); self.grid = read_csv(os.path.join(self.pack, 'grid_effective.csv'))
+        # 입력 확인, 계산·잠금, 팝업 = Fact Pack 계약 파일에서 만듦. 예전 validations/expressions/popups.csv 는 Fact Pack 에 없음(2026-12-11 VMO 20261203110751_SELF)
+        self.validations, self.expressions, self.popups = pack_rules(self.pack)
+        self.files = read_csv(os.path.join(self.pack, 'files.csv')); self.flow = read_csv(os.path.join(self.pack, 'flow.csv'))
         self.gap = []  # 2026-10-30 GAP 분석 폐지 — Doc/gap 을 읽지 않음
         self.menu = read_csv(os.path.join(self.db, 'menu.csv')); self.proc_meta = [r for r in read_csv(os.path.join(self.db, 'proc_meta.csv')) if r.get('menu_id', '').upper() == mid]
         self.sheet_cols = [r for r in read_csv(os.path.join(self.db, 'sheet_columns.csv')) if r.get('program_id', '').upper() == mid]
@@ -278,7 +332,11 @@ class Src:
     def label_of(self, ctrl):
         for r, ix in self.ctrl_specs():
             i, j = ix['name'], ix['label']
-            if r and i is not None and j is not None and i < len(r) and r[i] == ctrl and j < len(r): return r[j]
+            if r and i is not None and j is not None and i < len(r) and r[i] == ctrl and j < len(r):
+                lab = (r[j] or '').strip()
+                # 라벨이 '확인 필요...' 면 컨트롤명이 사라지므로 컨트롤명을 앞에 둠(20261203124922_SELF)
+                if lab.startswith('확인 필요') and ctrl: return f'{ctrl}(라벨 확인 필요)'
+                return r[j]
         return ''
     def endpoints_unique(self):
         seen, out = set(), []
@@ -304,7 +362,7 @@ def next_version(folder, prefix):
     return doc_archive.next_version(folder, prefix)
 
 def block_overview(sb, S, doc_kind):
-    sb.title(f'{S.ID} ({S.name}) {doc_kind}', f'작성 {TODAY} · 출처: 현행 소스 분석 자료 + 운영 메타(메뉴·SP 배선·그리드 컬럼) · 열람용 사본, 변경 시 분석 자료를 먼저 갱신')
+    sb.title(f'{S.ID} ({S.name}) {doc_kind}', f'{stamp()} · 출처: 현행 소스 분석 자료 + 운영 메타(메뉴·SP 배선·그리드 컬럼) · 열람용 사본, 변경 시 분석 자료를 먼저 갱신')
     sb.sec('1. 개요')
     sb.kv('화면 ID / 명', f'{S.ID} / {S.name}')
     sb.kv('메뉴 경로', S.menu_path or '(운영 메뉴에 미등록)')
@@ -331,8 +389,8 @@ def prev_revisions(folder, prefix):
     rows = [[str(v or '').strip() for v in (tuple(r) + ('',) * 5)[:5]] for r in wb[REV_SHEET].iter_rows(min_row=2, values_only=True)]
     return [r for r in rows if r[0] and r != REV_COLS]
 def fill_revisions(wb, folder, prefix, v):
-    """앞 판 행 + 새 판 행. 작성자, 승인자는 사람이 적는 칸이라 빈칸으로 두고, 앞 판에 적힌 값은 이어 적음"""
-    ws = wb[REV_SHEET]; n = len(REV_COLS); rows = prev_revisions(folder, prefix) + [[f'{v}.0', TODAY, '화면 소스, 메타 변경 반영' if v > 1 else '최초 작성', '', '']]
+    """앞 판 행 + 새 판 행. 새 판 작성일, 작성자 = 문서 입력값(없으면 TODAY, 빈칸). 승인자는 빈칸. 앞 판에 적힌 값은 이어 적음"""
+    ws = wb[REV_SHEET]; n = len(REV_COLS); rows = prev_revisions(folder, prefix) + [[f'{v}.0', DOC_DATE, '화면 소스, 메타 변경 반영' if v > 1 else '최초 작성', DOC_AUTHOR, '']]
     c = ws.cell(1, 1, REV_SHEET); c.font = TITLE_F
     for i, h in enumerate(REV_COLS, 1):
         c = ws.cell(3, i, h); c.fill = HDR_FILL; c.font = HDR_F; c.border = THIN; c.alignment = Alignment(vertical='center', horizontal='center', wrap_text=True)
@@ -440,6 +498,34 @@ def action_specs(S):
             d = {k: (r[i] if i is not None and i < len(r) else '') for k, i in ix.items()}
             if any(d.values()): d['ids'] = set(idents(d['fn'])); d['tids'] = set(idents(d['trigger'])); out.append(d)
     return out
+def sp_tail(sp):
+    """액션 명세 호출 SP 칸 → ' → SP'. '-', 빈칸, '없음', 괄호 설명뿐인 칸('(팝업 여부 확인 필요)', '없음(클라이언트)')은 붙이지 않음. '(팝업 경유) SSP.X' 는 붙임(2026-12-13 VMO 20261211112634_SELF, SCP0020, SCP0028 Model)"""
+    return '' if re.match(r'^\s*(?:-|(?:없음)?\s*(?:\([^()]*\))?)\s*$', sp) else ' → ' + sp
+def cond_action(ev, specs, acts):
+    """조회조건 컨트롤의 연결 이벤트 칸 → '동작 · 연동' 칸 문구.
+    'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 표기는 화살표 뒤 처리 함수 이름을 액션 명세 ids 와 비교(2026-12-03 VMO 20261201154713_SELF).
+    '(btnProject_Click이 값 대입)' 같은 괄호 설명형은 원문 그대로 둠. 종전 ev.split('_')[-1] 이 'Click이 값 대입) 시 연동' 으로 잘랐음(2026-12-11 VMO 20261203124923_SELF, DMF0045 txtProject, txtItemId)"""
+    if not ev: return ''
+    act = acts.get(ev)
+    if act is None and re.search(r'→|->', ev):
+        fid = set(idents(re.split(r'\s*(?:→|->)\s*', ev)[-1])); act = next((a for a in specs if fid & a['ids']), None)
+    if act: return act['do'] + sp_tail(act['sp'])
+    # 2026-12-11 VMO 20261203125919_SELF: '–'로 시작하는 칸은 이벤트 없음으로 보고 뒤 설명만 남김(괄호는 벗김). SCP0028 Operation Group '–', From Site '– (...)'
+    m = re.match(r'^\s*[–—]\s*(.*)$', ev)
+    if m:
+        ev = m.group(1).strip()
+        if not ev: return ''
+        if re.match(r'^\(.*\)$', ev): ev = ev[1:-1].strip()
+    # handler 꼴 식별자(btnItemId_Click 등)는 액션 명세 처리 함수와 비교해 처리 내용을 채움. 못 찾으면 원문(' 시 연동' 붙이지 않음). SCP0020, SCP0028 Model
+    hs = {x.lower() for x in re.findall(r'[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9]*', ev)}
+    if hs:
+        act = next((a for a in specs if hs & a['ids']), None)
+        if act: return act['do'] + sp_tail(act['sp'])
+        if not re.search(r'→|->', ev): return ev.strip()
+    if m: return ev
+    if re.match(r'^\s*\(.*\)\s*$', ev) or re.search(r'[^\x00-\x7f]', ev): return ev.strip()  # 괄호 설명형, 한글 설명이 든 칸 = 원문
+    head = re.split(r'\s*(?:→|->)\s*', ev)[0]  # 화살표 앞 이벤트 이름(화살표 없으면 칸 전체)
+    return ev_ko(head.split('_')[-1]) + ' 시 연동'
 def flow_rows(S):
     """기능 흐름 표 → [{entry, path, sp, status, sql}], 진입점과 경로 열이 둘 다 없는 표의 행은 따로 돌려줌. 줄 번호 열은 뺌"""
     out, raw = [], []
@@ -561,9 +647,31 @@ def rule_items(secs, *keys):
 _LN_JUL = re.compile(r'\s*(?:\d{2,}(?:\s*[~,·\-–]\s*\d+)*\s*줄\s*(?:과|와|및|,|·)\s*)*\d{2,}(?:\s*[~,·\-–]\s*\d+)*\s*줄(?:의|에서|에)?')
 _LN_COLON = re.compile(r'([A-Za-z_][\w.]*):\d{2,}(?:\s*[~\-–]\s*\d+)*(?!\d)')  # 'Bucket: 10' 처럼 쌍점 뒤 띄운 값은 남김
 _LN_SLASH = re.compile(r'([A-Za-z_]\w{2,})\s*/\s*\d{2,}(?:\s*/\s*\d+)*(?!\d)')
+# 2026-12-11 VMO 20261203141038_SELF: '파일명 N/M', '(N 해제 / M 재등록)', '함수(N)', 'N에서' 형태 줄 번호도 뺌. 줄 번호는 3자리 이상만 보고, 한글 뒤 괄호 숫자 1개(조회(310) 등)와 Width=120, 폭 100 은 남김
+# 2026-12-12 VMO 20261211114456_SELF: 구분자에 '·' 를 더함('props.csv 453·598·584')
+_LN_FILE_PAIR = re.compile(r'(\b[A-Za-z_][\w.]*)\s+\d{3,}(?:\s*[/·]\s*\d{3,})+(?:\s*,\s*\d{3,}(?:\s*[/·]\s*\d{3,})+)*(?!\s*·\s*\d|[\d/])')
+_LN_REREG = re.compile(r'\s*\(\s*\d{2,}\s*해제\s*/\s*\d{2,}\s*재등록\s*\)')
+_LN_PAREN_ONE = re.compile(r'(?<=[A-Za-z0-9_\]])\(\s*\d{3,}(?:\s*,\s*\d{3,})*\s*\)')
+_LN_PAREN_LIST = re.compile(r'(?<=\w)\(\s*\d{3,}(?:\s*/\s*\d{3,})+\s*\)')
+_LN_ESEO = re.compile(r'(?<![\w.])\d{3,}에서\s*')
+# 2026-12-13 VMO 20261211114454_SELF: '근거:' 바로 뒤 숫자만 / 로 이은 목록('근거: 2921 / 2925')과 '표 N/M' 을 빼고, 비게 된 '근거:' 도 뺌
+_LN_EVID = re.compile(r'(근거\s*:)\s*\d{3,}(?:\s*/\s*\d{3,})+(?=\s*(?:$|[,;)\n]))(?:\s*,(?=\s*\S))?')
+_LN_TABLE = re.compile(r'(?<![가-힣])(표)\s+\d{3,}(?:\s*/\s*\d{3,})+(?![\d/])')
+_LN_EVID_EMPTY = re.compile(r'[\s,;]*근거\s*:\s*(?=$|[;)\n])')
+def _ln_keep(t, keep):
+    """같은 칸 뒤 문장이 번호를 다시 가리키면('718의 대상', '793과 795 중') 그 줄 번호는 남김"""
+    def f(m):
+        for n in re.findall(r'\d{3,}', m.group(0)):
+            if re.search(r'(?<!\d)' + n + r'(?:[가-힣]|\s+중)', t[:m.start()] + ' ' + t[m.end():]): return m.group(0)
+        return keep(m)
+    return f
 def drop_line_no(t):
     t = _LN_JUL.sub('', t); t = _LN_COLON.sub(r'\1', t); t = _LN_SLASH.sub(r'\1', t)
     t = re.sub(r'\(\s*[-+]?=?\s*\)', '', t); t = re.sub(r'\(\s*[,;]\s*', '(', t); t = re.sub(r'[,\s]*\)', ')', t)
+    for p, k in ((_LN_REREG, lambda m: ''), (_LN_PAREN_LIST, lambda m: ''), (_LN_PAREN_ONE, lambda m: ''), (_LN_FILE_PAIR, lambda m: m.group(1)), (_LN_ESEO, lambda m: '')):  # 'events 725(-=)/821(+=)' 은 위 괄호 정리 뒤에야 'events 725/821' 이 됨
+        t = p.sub(_ln_keep(t, k), t)
+    for p in (_LN_EVID, _LN_TABLE): t = p.sub(_ln_keep(t, lambda m: m.group(1)), t)
+    t = _LN_EVID_EMPTY.sub('', t)
     t = re.sub(r'\s+([,.])', r'\1', t); t = re.sub(r'\s{2,}', ' ', t)
     return t.strip(' ,;')
 def val_text(v): return drop_line_no(clean(v.get('condition') or v.get('detail') or v.get('text') or ''))
@@ -633,20 +741,30 @@ def build_design(S):
     sb = SB(wb.create_sheet('4.조회조건·버튼'), [20, 16, 30, 44, 30]); sb.title('4. 조회조건 · 버튼'); sb.sec('조회조건'); sb.hdr(['항목', '유형', '값 출처', '동작 · 연동', '비고'])
     n = 0
     specs = action_specs(S); acts = {a['fn']: a for a in specs if a['fn']}  # 열 위치는 머리글로 찾음(번호, 화면 열이 앞에 있는 표)
+    # 2026-12-11 VMO 20261203124920_SELF: controls.csv parent 를 따라 조회조건 영역(UsrConditionPanel) 아래 컨트롤만 조회조건으로 씀.
+    #   SSP0202 상세 폼(panel1 > usrLayoutControl3 의 txtRequestNo~txtRejectReason 9칸)이 조회조건에 들어가던 문제. 조회조건 영역이 없는 화면, controls.csv 에 없는 이름은 종전대로 둠
+    par = {c.get('name'): (c.get('parent') or '') for c in S.controls}
+    cond_panels = {c.get('name') for c in S.controls if ctrl_kind(c.get('type')) == '조회조건 영역'}
+    def out_of_cond(nm):
+        nm = re.sub(r'[`*"]', '', str(nm or '')).split('.')[0].strip()
+        if not cond_panels or nm not in par: return False
+        seen = set()
+        while nm in par and nm not in seen:
+            seen.add(nm); nm = par[nm]
+            if nm in cond_panels: return False
+        return True
     for r, ix in S.ctrl_specs():  # 컨트롤 명세 열 위치도 머리글로 찾음(# 열이 앞에 있는 DMF0045·SSP0202 표)
         if len(r) < 3: continue
         g = lambda k: (r[ix[k]] if ix[k] is not None and ix[k] < len(r) else '')
         kind = ctrl_kind(g('type'))
         if kind in ('버튼', '그리드', '그리드 시트', '조회조건 영역', '배치 영역', '배치 그룹', '배치 항목', '영역', '그룹 영역', '라벨', '분할 영역', '탭'): continue
+        if out_of_cond(g('name')): continue
         ev = g('ev') if g('ev') not in ('-', '') else ''
-        act = acts.get(ev)
-        if act is None and re.search(r'→|->', ev):  # 'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 표기: 화살표 뒤 처리 함수 이름을 액션 명세 ids 와 비교(2026-12-03 VMO 20261201154713_SELF)
-            fid = set(idents(re.split(r'\s*(?:→|->)\s*', ev)[-1])); act = next((a for a in specs if fid & a['ids']), None)
-        do = (act['do'] + (' → ' + act['sp'] if act['sp'] not in ('-', '') else '')) if act else (f'{ev_ko(ev.split("_")[-1])} 시 연동' if ev else '')
+        do = cond_action(ev, specs, acts)
         sb.row([g('label') or g('name'), kind, g('tobe'), do, ('필수' if g('req') == '필수' else '') + (f' · 초기값 {g("init")}' if g('init') not in ('-', '') else '')]); n += 1
     if not n:
         for c in S.controls:
-            if is_main(c, S.pack) and ctrl_kind(c.get('type')) in ('기간 선택', '날짜 선택', '다중 선택 목록', '콤보', '체크박스', '입력칸', '선택 버튼'):
+            if is_main(c, S.pack) and ctrl_kind(c.get('type')) in ('기간 선택', '날짜 선택', '다중 선택 목록', '콤보', '체크박스', '입력칸', '선택 버튼') and not out_of_cond(c.get('name')):
                 sb.row([S.label_of(c.get('name')) or c.get('name'), ctrl_kind(c.get('type')), '', '', '']); n += 1
     if not n: sb.note('조회조건 자료 없음')
     sb.gap(); sb.sec('버튼'); sb.hdr(['버튼', '처리', '호출 SP', '결과 반영', '비고'])
@@ -768,7 +886,7 @@ def build_analysis(S):
 # ── GAP분석서 ───────────────────────────────────────────────────────────────────
 def build_gap(S):
     wb = openpyxl.Workbook(); wb.remove(wb.active)
-    sb = SB(wb.create_sheet('1.요약'), [26, 16, 16, 16, 16, 30]); sb.title(f'{S.ID} ({S.name}) GAP 분석서', f'작성 {TODAY} · 현행 화면의 요소·동작·호출 SP·그리드 컬럼이 TO-BE 화면에 반영됐는지 대조한 결과')
+    sb = SB(wb.create_sheet('1.요약'), [26, 16, 16, 16, 16, 30]); sb.title(f'{S.ID} ({S.name}) GAP 분석서', f'{stamp()} · 현행 화면의 요소·동작·호출 SP·그리드 컬럼이 TO-BE 화면에 반영됐는지 대조한 결과')
     sb.sec('판정 기준'); sb.hdr(['판정', '뜻'])
     for k, v in STATUS_KO.items(): sb.row([v, {'COVERED': 'TO-BE 화면에 같은 기능이 있음.', 'INTENDED': 'TO-BE 설계상 다르게 만들기로 한 항목임(공통 컴포넌트로 대체 등).', 'MISSING': 'TO-BE 화면에서 아직 찾지 못했음 — 확인 후 반영이 필요함.', 'UNMAPPED': '대응 여부 자동 판정 불가, 사람 확인 필요.', 'PARTIAL': '일부만 반영됐음.'}[k]])
     sb.gap(); sb.sec('구분별 현황');
@@ -862,7 +980,7 @@ def build_recon(S):
     mapping = read_text(mp) if mp and os.path.exists(mp) else ''
     if not (scr or sht or sps or mapping): return None
     # 1. 화면 — key/value
-    sb = SB(wb.create_sheet('1.화면 대조'), [26, 90]); sb.title(f'{S.ID} ({S.name}) GAP',f'작성 {TODAY} · AS-IS 화면 ↔ TO-BE 화면의 대조 현황. 출처: Doc/recon (전체 현황) + 페이지 __asis-mapping__.md (항목별 매핑)')
+    sb = SB(wb.create_sheet('1.화면 대조'), [26, 90]); sb.title(f'{S.ID} ({S.name}) GAP',f'{stamp()} · AS-IS 화면 ↔ TO-BE 화면의 대조 현황. 출처: Doc/recon (전체 현황) + 페이지 __asis-mapping__.md (항목별 매핑)')
     sb.sec('화면 단위 대조')
     if scr:
         for k, v in scr[0].items(): sb.kv(RECON_KO.get(k, k), clean(v))
@@ -944,6 +1062,7 @@ def save(wb, folder, prefix):
     return out
 for ID in IDS:
     S = Src(ID); nm = S.safe_name(); made = []
+    DOC_DATE, DOC_AUTHOR = doc_inputs(ID)  # 화면마다 그 화면 입력값(여러 화면을 한 번에 실행해도 앞 화면 값이 남지 않음)
     if not S.has_agent: print(f'[{ID}] 문서 생성(S3.agent) 산출 MD 없음 — 분석 자료(Fact Pack)·운영 메타·GAP 만으로 작성합니다 (설계서·분석서 일부 시트는 "자료 없음" 표기)')
     # 2026-11-12 AS-IS Live P3: AS-IS 실측(런처 실제 실행 — 캡처·호출 SP·조회조건·그리드)이 있으면 '부록' 시트로 붙인다.
     #   번호 붙은 표준 시트(설계서 8 · 분석서 10)는 그대로 — 실측이 없으면 아무것도 붙이지 않는다(내용을 지어내지 않음)

@@ -39,6 +39,7 @@ with open(os.path.join(contract.PACK_DIR, "pack.json"), encoding="utf-8") as fh:
 expect("pack.json provides", pack.get("provides") == ["tobeDb", "dbConvert"])
 expect("pack.json skills", pack.get("skills") == ["db"])
 expect("pack.json requires", pack.get("requires") == ["oracledb", "sqlplus"])
+expect("pack.json tobeDb.compile 파일 존재", os.path.exists(os.path.join(contract.PACK_DIR, "..", "..", "..", "..", pack["tobeDb"]["compile"])))
 
-print("RESULT %s %d/%d" % ("FAIL" if fails else "PASS", 11 - len(fails), 11))
+print("RESULT %s %d/%d" % ("FAIL" if fails else "PASS", 12 - len(fails), 12))
 sys.exit(1 if fails else 0)

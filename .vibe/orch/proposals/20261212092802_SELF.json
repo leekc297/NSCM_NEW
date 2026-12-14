@@ -1,0 +1,114 @@
+{
+  "id": "20261212092802_SELF",
+  "at": "2026-12-12T09:28:02+09:00",
+  "ms": 1797035282354,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/package.json|명령팔레트의vmu새창명령에풀네임이없음같은파일n줄은vmuv",
+  "title": "사용자 지시 R547 같은 문제: tools/VibeManager/package.json:80 명령 팔레트의 VMU 새 창 명령에 풀네임이 없음. 같은 파일 71, 86, 104, 113줄은 'VMU - VibeMateUI' 형식이고 줄표(—)도 문장 규칙",
+  "evidence": "규칙 R547 \"VM 창 메뉴 항목은 약어 뒤에 BRAND.md 풀네임을 붙여 'VMO - VibeMate Orchestra' 형식으로 쓰고 메뉴를 보이는 모든 곳에 같게 씀\" (원래 지시 2026-12-08 13:38 \"VM menu 에 VM 모듈을 Module 영문으로 하위 메뉴는 VMO - VibeMateOrchestra 와 같이 풀네임을 붙여주세요.\") · tools/VibeManager/package.json:80 \"title\": \"VMU — 새 창 (멀티 인스턴스)\",",
+  "targets": [
+    "tools/VibeManager/package.json"
+  ],
+  "before_after": "제목을 'VMU - VibeMateUI 새 창 (멀티 인스턴스)' 로 바꿈. 사이드바 트리에서 이 명령을 빼는 기존 시험 t_wb_free.js:128 은 그대로 통과함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/package.json.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T17:52:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:52:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1752"
+    },
+    {
+      "at": "2026-12-12T17:52:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:54:24+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-12T18:09:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T18:09:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-12 17:53 측정. 제목(openWorkbenchNew): 반영 전 'VMU — 새 창 (멀티 인스턴스)'(백업본 package.json.bak_20261212_self1752 에서 읽음) → 반영 뒤 'VMU - VibeMateUI 새 창 (멀티 인스턴스)'. 줄표가 든 명령 제목 1건 → 0건. 반영 뒤 package.json JSON 해석 정상. node tools/VibeManager/test/t_wb_free.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 'ALL PASS'('PASS · 변경 7개 파일",
+      "log": ".vibe\\logs\\2026-12-12T17-52-44_20261212092802SELF_claude_orch.log",
+      "sec": 94,
+      "costUsd": 0.5722922,
+      "files": [
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "VM 창 메뉴 항목은 약어 뒤에 BRAND.md 풀네임을 붙여 'VMO - VibeMate Orchestra' 형식으로 쓰고 메뉴를 보이는 모든 곳에 같게 씀 규칙을 tools/VibeManager/package.json 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R547|tools/VibeManager/package.json",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065538437,
+  "autoFp": "6a9e8deb4d",
+  "applyStartMs": 1797065563565,
+  "aiEndMs": 1797065659088,
+  "verifyJudge": {
+    "at": "2026-12-12T17:54:24+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261212_self1752",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797066553373,
+  "synced": [
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/package.json"
+    ],
+    "verify_result": "2026-12-12 17:53 측정. 제목(openWorkbenchNew): 반영 전 'VMU — 새 창 (멀티 인스턴스)'(백업본 package.json.bak_20261212_self1752 에서 읽음) → 반영 뒤 'VMU - VibeMateUI 새 창 (멀티 인스턴스)'. 줄표가 든 명령 제목 1건 → 0건. 반영 뒤 package.json JSON 해석 정상. node tools/VibeManager/test/t_wb_free.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 'ALL PASS'('PASS 사이드바 트리 Overview & Reports = VMO, VMW, VMU, VMA(새 창 없음)' 포함). node tools/VibeManager/test/t_vm_settings_env.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 'ALL PASS'. run_all.js 는 미실행(VMO 게이트 판정).",
+    "verify_items": [],
+    "note": "반영 전 시험 명령이 셸 변수 사용으로 실행 전 검사에 막혔고 같은 응답의 편집이 먼저 들어가 시험의 반영 전 값은 미측정임. 제목의 반영 전 값은 백업본으로 확인함. v1 은 VMO 게이트가 판정하는 항목이라 실행하지 않음. 웹뷰 파일은 고치지 않아 t_webview_syntax.js 는 해당 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261212092802_SELF"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261212192216_VISION",
+  "at": "2026-12-12T19:22:16+09:00",
+  "ms": 1797070936687,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 반영 전후 변경 파일 비교 gitdirty 를 비동기로 바꾸고 파일마다 경로를 다시 계산하지 않음",
+  "title": "컨설팅: 반영 전후 변경 파일 비교(gitDirty)를 비동기로 바꾸고 파일마다 경로를 다시 계산하지 않음",
+  "evidence": "orch-agent.js:96~102 gitDirty 가 execFileSync 로 git status -uall 을 돌고 변경 파일 줄마다 P().root 와 statSync 를 부름. snap/prop_20261210203209_INC/before.json 의 변경 파일 61,196개. 호출 = orch-improve.js:437 backupTargets, 473 changedSince(1084, 1142줄에서 부름). Temp/exthost-e874b9.cpuprofile(2026-12-12 17:41) 표본: gitDirty 133, 그 아래 paths 644, stat 1,370, rankOf 323. exthost-797015, exthost-ab15ac 도 gitDirty 156, 131 과 stat 1,508, 1,363. 대기 안 20261211172335_INC 가 미확인으로 남긴 멈춤 원인 작업 중 하나임",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_git_dirty.js"
+  ],
+  "before_after": "전: 변경 파일 61,196개마다 경로 계산과 파일 조회를 메인 스레드에서 이어서 함. 후: 경로는 함수 시작 때 1번만 계산. gitDirtyAsync 를 더해 git status 는 비동기 실행, 파일 조회는 500개씩 나눠 사이에 다른 일을 처리함. orch-improve.js 는 backupTargets 를 부르기 전과 changedSince 에서 gitDirtyAsync 결과를 씀. 반환 값(경로 → 수정 시각, 실패하면 null)과 대상 밖 변경 판정은 그대로",
+  "verify": "반영할 때: node tools/VibeManager/test/t_git_dirty.js(임시 git 저장소에서 gitDirty 와 gitDirtyAsync 의 키와 값이 같음, 경로 계산 1번, 이름 바꿈과 따옴표 경로 처리, git 실패 때 null), node tools/VibeManager/test/t_orch_improve.js, node tools/VibeManager/test/run_all.js. 반영 뒤 확인: 창 다시 로드 뒤 exthost-*.cpuprofile 에서 gitDirty 아래 표본 수(지금 2,573개), events.jsonl host.block 의 blockMs 60000 이상 건수(지금 17:05~19:16 에 10건). 이 안만으로 줄어드는 시간은 반영 전 미측정",
+  "rollback": "orch-agent.js, orch-improve.js 를 반영 전 사본으로 되돌리고 t_git_dirty.js 를 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_git_dirty.js"
+  ],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

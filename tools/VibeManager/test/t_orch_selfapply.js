@@ -261,6 +261,12 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     await im.approve(s2.id, 'VMO 자동(게이트 통과 조건)'); const a1 = im.get(s2.id); chk('세션 전용 안 자동 승인 = approvedWait 없음 · 세션 반영 필요 표시', !a1.approvedWait && okN(a1) === 0 && a1.waitNote === '세션 반영 필요(사용자 승인)' && a1.userHold === true);
     const rs2 = await im.approve(s2.id, '사용자'); const a2 = im.get(s2.id); chk('자동으로 막힌 뒤(lastBlock 같음) 사람 승인 = 승인 저장 · 막힘 이력 1건', rs2.session === true && rs2.ok === false && !!a2.approvedWait && okN(a2) === 1 && soN(a2) === 1 && a2.waitNote === NOTE && a2.status === 'pending', JSON.stringify({ rs2, h: a2.history }));
     const pidS = await im.pumpApprovals(); const callsS = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0; chk('세션 전용 승인은 승인 대기열이 고르지 않음 · Claude 호출 없음', pidS !== s1.id && pidS !== s2.id && callsS === calls0, JSON.stringify({ pidS }));
+    // 개선안 20261201045802_SELF: 자동 반영 차례(준비 확인 session)가 사람 승인 안의 승인됨 표시와 이력을 덮지 않음. 승인 없는 안, 작업 모드 막힘은 종전대로 표시
+    { const pfS = { kind: 'session', why: '세션 반영 필요(사용자 승인): .claude/hooks/zz_sess.js 는 Claude 반영 세션이 쓸 수 없음' };
+      const ap = JSON.parse(JSON.stringify(a2)); const hn = ap.history.length; const chg = sc._holdMark(ap, pfS);
+      chk('세션 전용 안 사람 승인 뒤 자동 반영 차례 = 승인됨 표시, 이력 그대로', chg === false && ap.waitNote === NOTE && ap.history.length === hn, JSON.stringify({ chg, n: ap.waitNote }));
+      const na = { id: 'x', history: [] }; chk('승인 없는 세션 전용 안 = 세션 반영 필요 표시 · 이력 1건 · 다시 불러도 1건', sc._holdMark(na, pfS) === true && na.waitNote === '세션 반영 필요(사용자 승인)' && na.userHold === true && na.history.length === 1 && sc._holdMark(na, pfS) === false && na.history.length === 1);
+      const md = { id: 'y', history: [], approvedWait: { by: '사용자' } }; chk('작업 모드 막힘 = 승인 있어도 반영 대기(작업 모드) 표시', sc._holdMark(md, { kind: 'mode', why: 'm' }) === true && md.waitNote === '반영 대기(작업 모드)'); }
     a2.reason = '시험 정리'; a2.status = 'rejected'; delete a2.approvedWait; im.save(a2);
     y3.reason = '시험 정리'; y3.status = 'rejected'; delete y3.approvedWait; im.save(y3);
     // S-Z 20차: DB MODE 에서 nscm-be 대상 승인 = Claude 호출 없음 · 반영 전 사본(snap) 없음 · userHold · UI/DB MODE 면 막지 않음

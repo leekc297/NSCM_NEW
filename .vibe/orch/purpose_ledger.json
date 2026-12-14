@@ -4,6 +4,13 @@
   "checklistTime": {
    "title": "CheckList 화면 1개 10분, 길어야 30분(정합성 같음)",
    "concept": "행 단위 해소 + D0~D5 중복 제거(측정 1회, 해소 원장 고정, row_run 으로 그 행만 다시 잼, 같은 확인 묶음)",
+   "contrastRule": {
+    "ref": ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md",
+    "proposal": "20261204044431_VISION",
+    "at": "2026-12-09T18:00:00+09:00",
+    "rule": "속도 구현 항목 완료 판정 = 같은 검사기 지문, 같은 데이터 시점(측정 시작 차 180분 이내)에서 종전 방식(old)과 새 방식(new)을 이어 돌린 두 원장 대조(ledger_diff.py --save 이름 --mode old, --stamp --mode new, --base 이름). 차이 행 원인 = 속도 방식, 검사기 변경, 데이터 변경, 미확인. 속도 방식 행 = 그 시험만 종전 방식으로 되돌리는 안 등록. 미확인 행 = open 유지, 항목 contrast 에 근거. 속도 방식 0행, 미확인 0행 = done(orch-worklist.js purposeTick)",
+    "why": "11-29 기준선과 12-01 대조 사이에 검사기 수정과 데이터 변경이 섞여 SCP0005 차이 111행(changed 47, only_before 28, only_after 36)의 원인을 가를 수 없었음"
+   },
    "sources": [
     {
      "kind": "plan",

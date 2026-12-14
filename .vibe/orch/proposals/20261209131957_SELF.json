@@ -1,0 +1,27 @@
+{
+  "id": "20261209131957_SELF",
+  "at": "2026-12-09T13:19:57+09:00",
+  "ms": 1796789997639,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 이동 목록에서 tools/vibemanager/quick.json user_rules.json 이 vibecore 로 가지 않음",
+  "title": "P9 이동 목록에서 tools/VibeManager/quick.json, user_rules.json 이 VibeCore 로 가지 않음",
+  "evidence": "사본 VibeCore/tools/VibeManager/quick.json, user_rules.json 없음(13:17 ls), 저장소에는 있음. gate1_run_all.txt 새 실패 quick.json 11건, user_rules.json 1건",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "before_after": "두 파일 분류 제외 → 복사(VibeCore) 또는 도구가 프로젝트 쪽 파일을 읽도록 경로 패치",
+  "verify": "p9_gates.py --gates 1 사본 실행. 지금 quick.json·user_rules.json 원인 12건, 기대 0건",
+  "rollback": "move_list.csv 행 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103410_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209134430_SELF"
+}

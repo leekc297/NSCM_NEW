@@ -81,5 +81,44 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   const r = pid ? await im.approve(pid, '사용자') : { ok: true, why: '추가 실패' };
   const after = pid ? im.get(pid) : null;
   chk('③ 사람이 승인해도 AI 를 부르지 않고 이유를 남김', r.ok === false && /acceptEdits/.test(r.why) && after && after.status === 'pending' && (after.history || []).some(h => /고칠 수 없어 반영하지 않음/.test(h.what)), JSON.stringify(r));
+  // ⑤ 개선안 20261210120348_INC: 반영 전부터 실패한 시험이 이 안의 대상이면 이력에 원인 안 id(12-10 06:29 20261209070758_INC 의 t_tokwatch.js 사례)
+  const tw = 'tools/VibeManager/test/t_tw.js', src = 'tools/VibeManager/tw.js'; W(src, 'module.exports = { n: 1 };\n'); W(tw, "const t = require('../tw.js');\nchk('T5', t.n === 2);\n");
+  const edLog = (name, file, old, neu) => { const l = `.vibe/logs/${name}_claude_orch.log`; W(l, JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'e1', name: 'Edit', input: { file_path: ab(file), old_string: old, new_string: neu } }] } }) + '\n'); return l; };
+  const Q = (id, status, log, targets) => im.save({ id, status, title: id, targets: targets || [tw], history: [{ at: '', by: 'VMO', what: '병렬 반영에서 합격하지 못함', log }] });
+  Q('20261210000001_INC', 'pending', edLog('q1', tw, "chk('T5', t.n === 1);", "chk('T5', t.n === 2);"), [src, tw]);
+  Q('20261210000002_INC', 'pending', edLog('q2', tw, 'x', '지금 파일에 없는 편집')); Q('20261210000003_INC', 'applied', '.vibe/logs/q1_claude_orch.log');
+  const sFail = f => `S2 ${f} 실패: exit 1 · PASS 0 · FAIL 1 · FAIL T5`; const preG = fs0 => ({ ok: false, text: '시험 실패', detail: fs0.map(sFail), detailKeys: fs0.map(f => `S2|${f}`), keyText: fs0.map(sFail) });
+  const me = { id: 'P_ME', targets: [src], testsAdded: [tw] };
+  let pf = im._preFailCause(me, preG(['t_tw.js']));
+  chk('⑤ 편집이 남은 진행 중 안만 원인(편집 없는 안, 반영 완료 안은 뺌)', pf.length === 1 && pf[0].causes.map(c => c.id).join() === '20261210000001_INC' && pf[0].checked === 2, JSON.stringify(pf));
+  chk('⑤ 실패한 시험이 대상 밖이면 표시 없음', im._preFailCause(me, preG(['t_other.js'])).length === 0 && im._preFailCause(me, { ok: true, detail: [], detailKeys: [] }).length === 0);
+  Q('20261210000004_INC', 'pending', edLog('q4', src, '{ n: 2 }', '{ n: 1 }'), [src]);
+  pf = im._preFailCause(me, preG(['t_tw.js'])); chk('⑤ 시험이 부르는 소스에 남은 편집도 원인(시험 파일을 고친 안이 앞)', pf[0].causes.map(c => c.id).join() === '20261210000001_INC,20261210000004_INC', im._preFailText(pf));
+  W(tw, "chk('T5', t.n === 3);\n"); pf = im._preFailCause(me, preG(['t_tw.js'])); chk('⑤ 남은 편집 없음 = 원인 미확인으로 적음', pf[0].causes.length === 0 && /원인 미확인/.test(im._preFailText(pf)), im._preFailText(pf));
+  W(tw, "const t = require('../tw.js');\nchk('T5', t.n === 2);\n");
+  { const g0 = sc.gate, r0 = agent.runClaude, s0 = sc.syncInstalled; let asked = '';
+    sc.gate = async () => preG(['t_tw.js']); sc.syncInstalled = () => ({ copied: [], fail: [] });
+    agent.runClaude = async t => { asked = t; return { ok: true, code: 0, ms: 10, log: '', text: '```json\n{ "applied": true, "verified": true, "changed_files": [], "verify_result": "x", "note": "" }\n```' }; };
+    const a5 = im.add({ title: 'tw 값 고침', evidence: 'e', targets: [src, tw], verify: '', impact: 'fix' }, 'self'); const r5 = await im.approve(a5.id, '사용자'); const p5 = im.get(a5.id); const H = p5.history.map(h => h.what);
+    const iC = H.findIndex(x => /^대상 시험 t_tw\.js 이 반영 전부터 실패: 원인 안 20261210000001_INC/.test(x)), iP = H.findIndex(x => /^게이트 통과/.test(x));
+    chk('⑤ 반영 이력: 합격 판정 앞에 원인 안 id, 판정은 종전대로 합격', r5.ok === true && p5.status === 'applied' && iC >= 0 && iP > iC, JSON.stringify(H));
+    chk('⑤ 게이트 기록과 반영 지시문에도 원인 안 id', !!(p5.gate && p5.gate.preFail && p5.gate.preFail[0].causes[0].id === '20261210000001_INC') && /원인 안 20261210000001_INC/.test(asked));
+    sc.gate = g0; agent.runClaude = r0; sc.syncInstalled = s0; }
+  // ⑥ 개선안 20261211183839_INC: 로컬 서버 미기동으로 끝난 실행형 안 = 반영할 수 없는 안(환경 대기). 글 = 20261203090809_SELF 12-11 17:46:24, 20261203090811_SELF 12-11 17:58:48 기록
+  { const uc = require(path.join(dir, 'orch-usercheck'));
+    const e1 = "반영 실패. 반영 안 됨: 원인 분류 env. 로컬 AS-IS 서버(IIS Express 8086) 미기동. 실측을 돌려도 exit 5 빈 run 폴더만 생기고 Doc/asislive/<ID>/latest.json 이 FAIL run 에서 서버 미기동 run 으로 바뀌므로 실행하지 않음. 사용자 할 일: VM '🖥 AS-IS IIS Start' 로 서버 기동 → python too · 대상 파일 0개 복원";
+    const e2 = '반영 실패. 반영 안 됨: 환경 문제: AS-IS 로컬 서버(IIS Express 8086) 미기동으로 런처가 로그인 전에 종료됨. 이 개선안은 실행 기록 1건을 만드는 안이라 서버가 없으면 반영할 수 없어 applied false. 8086 기동 뒤 같은 명령을 1회 실행하면 반영됨. 이 실행 중 SSP0023 의 다른 run 폴더와 파일은 수정하지 않음 · 대상 파일 0개 복원';
+    const env = k => k.kind === 'notApplicable' && k.na === '환경 대기';
+    for (const [id, w] of [['20261203090809_SELF', e1], ['20261203090811_SELF', e2]]) {
+      const k = uc.applyFailKind(w); chk(`⑥ ${id} 글 = notApplicable 환경 대기`, env(k), JSON.stringify(k));
+      const kr = uc.applyFailKind({ what: w, kind: 'fail', cause: '대상 어긋남' }); chk(`⑥ ${id} kind fail 로 기록된 줄 = notApplicable 환경 대기`, env(kr), JSON.stringify(kr)); }
+    const n1 = uc.applyFailKind('반영 실패. 반영 안 됨: 근거 값이 다름 · 대상 밖 변경 환경 문제.md 는 그대로 남음'); chk('⑥ 대조: 꼬리 글의 환경 문제는 보지 않음', n1.kind === 'fail' && n1.na === '', JSON.stringify(n1));
+    const n2 = uc.applyFailKind({ what: '반영 실패. 검증 실패: 서버(8086) 미기동 문구가 화면에 안 나옴', kind: 'fail', cause: '검증' }); chk('⑥ 대조: 반영 안 됨이 아닌 검증 실패는 fail 유지', n2.kind === 'fail' && n2.cause === '검증', JSON.stringify(n2));
+    // U21 detail 건수
+    const now = Date.parse('2026-12-11T18:38:39+09:00'); const mk = (id, at, what) => ({ id, title: id, status: 'pending', targets: ['tools/VibeManager/orch-x.js'], history: [{ at, by: 'VMO', what, kind: 'fail', cause: '대상 어긋남' }] });
+    const det = uc.DETECTORS && uc.DETECTORS.applyFailRepeat; const x = { now, cfg: {}, state: {}, events: [], proposals: [mk('T_E1', '2026-12-11T17:46:24+09:00', e1), mk('T_E2', '2026-12-11T17:58:48+09:00', e2), mk('T_F1', '2026-12-11T18:00:00+09:00', '반영 실패. 반영 안 됨: 근거 값이 다름'), mk('T_F2', '2026-12-11T18:10:00+09:00', '반영 실패. 반영 안 됨: 근거 줄이 다름')] };
+    const items = det ? det({ id: 'U21', params: { countMin: 2 } }, x) : []; const f = items.filter(i => i.level === 'fail');
+    chk('⑥ U21: 환경 대기 2건은 빼고 나머지 2건만 셈, detail 에 제외 건수', f.length === 1 && /반영 안 됨 2건/.test(f[0].what) && /반영할 수 없는 안 환경 대기 2건 제외/.test(f[0].detail), JSON.stringify(items.map(i => [i.level, i.what, i.detail])));
+    const only = det ? det({ id: 'U21', params: { countMin: 2 } }, Object.assign({}, x, { state: {}, proposals: x.proposals.slice(0, 2) })) : null; chk('⑥ U21: 환경 대기 2건뿐이면 올리지 않음', !!only && !only.some(i => i.level === 'fail'), JSON.stringify(only)); }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e && e.stack); process.exit(1); });

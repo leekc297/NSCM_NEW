@@ -1,0 +1,112 @@
+{
+  "id": "20261209_132014_R12_ALL_2",
+  "at": "2026-12-09T13:20:14+09:00",
+  "ms": 1796790014369,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 사용자 행동 기록 없이 사용자 확인으로 멈춘 사건 2건(담당 VMO)",
+  "screen": "",
+  "sig": "R12|S13|U3|needUserVmo",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261209_034517_R7_ALL R7 사용자 행동 기록 없음 · 다음 행동 원인 확인 이어 감 (마지막 기록 뒤 172분) / 20261209_030920_R7_ALL R7 사용자 행동 기록 없음 · 다음 행동 원인 확인 이어 감 (마지막 기록 뒤 172분)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|needUserVmo",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T14:32:36+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-09T14:36:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: need-user 계약에서 담당 VMO 로 정한 R7 사건 2건을 열린 일 장부가 에이전트에 다시 넘기는데(orch-worklist.js:241), 에이전트는 서명 'R7|응답 중 종료' 시도 11회가 상한 2회 이상이라 바로 need-user 로 되돌림(orch-agent.js:408). 이때 권장안 'L3 로 올림'을 받는 묶음 출처가 orch-ladder.js scan 에 없어(ladder.json 묶음 64개 중 R7 0개) 다시 넘김 3회가 조치 없이 끝나고 U3 needUserVmo 로 올라옴. · 개선안 등록 20261209143625_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209143628_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-09T14-32-40_claude_orch.log",
+      "sec": 221,
+      "turns": 23,
+      "costUsd": 1.1429376,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T00:12:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "need-user 계약에서 담당 VMO 로 정한 R7 사건 2건을 열린 일 장부가 에이전트에 다시 넘기는데(orch-worklist.js:241), 에이전트는 서명 'R7|응답 중 종료' 시도 11회가 상한 2회 이상이라 바로 need-user 로 되돌림(orch-agent.js:408). 이때 권장안 'L3 로 올림'을 받는 묶음 출처가 orch-ladder.js scan 에 없어(ladder.json 묶음 64개 중 R7 0개) 다시 넘김 3회가 조치 없이 끝나고 U3 needUserVmo 로 올라옴.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건 파일 2건, orch-worklist.js 20~260행, orch-agent.js 385~420행, orch-ladder.js scan, ladder.json, agent_attempts.json, 원래 R7 로그 2건 조회",
+        "result": "순환 경로 확인: 08:35 다시 넘김 → 09:15 상한 중단, 10:25 다시 넘김 → 10:27 상한 중단. 04:49 이후 'Claude 조치 시작' 기록 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단만 하고 파일을 고치지 않음(C 등급 대상 tools/VibeManager)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "열린 일 장부가 조치 상한에 걸린 서명 사건을 에이전트에 다시 넘기지 않고 진단 사다리 L3 묶음으로 넘김",
+      "evidence": "orch-worklist.js:238-241 담당 VMO 사건을 agent.enqueue 로 넘김. orch-agent.js:408 attempts(sig) >= agentMaxAttempts(2) 이면 needUser 로 되돌리고 조치하지 않음. agent_attempts.json 'R7|응답 중 종료' 11회. orch-ladder.js scan(58행~) 묶음 출처 recur, edits, false, applyfail, usercheck, purpose, useraxis 이고 조치 상한 출처 없음. 사건 20261209_030920_R7_ALL, 20261209_034517_R7_ALL 의 actions 08:35, 09:15, 10:25, 10:27 기록",
+      "targets": [
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "tools/VibeManager/test/t_orch_ladder.js"
+      ],
+      "before_after": "변경 전: 상한에 걸린 서명의 need-user 사건을 60분마다 에이전트에 넘기고, 에이전트가 바로 되돌려 다시 넘김 3회 뒤 U3 실패가 남. 변경 후: (1) orch-agent.js 가 attempts 를 module.exports 에 내보냄. (2) orch-ladder.js scan 에 출처 'L3|attempts|<서명>'을 추가함. 조건은 agent_attempts.json 14일 시도 수가 agentMaxAttempts 이상이고 같은 서명의 열린 사건 또는 need-user 사건이 1건 이상인 것. 근거는 사건 id 와 시도 수. (3) orch-worklist.js build 는 담당 VMO 이고 R12 가 아닌 사건의 서명이 상한 이상이면 wait '구조 진단 대기(L3|attempts|<서명>)'를 적고, tick 은 에이전트에 넘기지 않음. L3 묶음이 개선안을 내면 기존 계약(orch-worklist.js:55-58)대로 '개선안 진행' 대기로 넘어감",
+      "verify": "node tools/VibeManager/test/t_orch_worklist.js 에 시험 추가: 사건 20261209_030920_R7_ALL 의 actions 와 attempts 11, 상한 2 를 넣고 tick 을 돌리면 agent.enqueue 0회, wait 에 'L3|attempts|R7|응답 중 종료'. node tools/VibeManager/test/t_orch_ladder.js 에 시험 추가: 같은 입력으로 scan 결과에 key 'L3|attempts|R7|응답 중 종료' 1건. 이어서 node tools/VibeManager/test/run_all.js 실행. 지금 값: .vibe/orch/selfcheck/result.json S13|U3|needUserVmo fail 2건(13:20). 기대값: 반영 뒤 같은 사건은 needUserVmo 대상에서 빠지고 L3 묶음 1건이 생김",
+      "rollback": "targets 5개 파일을 반영 전 백업(.bak)으로 되돌림",
+      "level": "L2",
+      "levelWhy": "결함 1건: 장부의 다시 넘김 대상(에이전트)이 상한 때문에 조치하지 못하는 경로. 같은 감지기 U3 needUserVmo 재발 기록은 과거 사건 0건이라 L3 조건 재발 2건 미충족",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U3|needUserVmo"
+        ],
+        "funcs": [
+          "orch-worklist.js:tick",
+          "orch-worklist.js:build",
+          "orch-ladder.js:scan"
+        ],
+        "events": [
+          "need-user 사건 actions 에 '열린 일 장부 ... 다시 넘김' 뒤 '같은 서명으로 N회 조치한 뒤 다시 발생' 이 이어짐"
+        ]
+      },
+      "plain": ""
+    },
+    "followups": [
+      {
+        "title": "결과 줄을 받은 뒤 exit 1 로 끝난 Claude 실행을 R7 '응답 중 종료'로 올리는 분류 확인",
+        "evidence": "orch-watch.js:350-355 hasResult true 이고 stderr 가 없으면 cls '응답 중 종료'. 사건 2건 evidence hasResult true. 로그 .vibe/logs/2026-12-09T03-58-45_20261208230538SELF_claude_orch.log 끝 = result 줄 → keep_alive → '--- exit 1 ---'. 서명 'R7|응답 중 종료' 시도 11회",
+        "targets": [
+          "tools/VibeManager/orch-watch.js",
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "변경 전: 결과 줄 뒤 exit 1 도 R7 사건이 됨. 변경 후: 미정. 결과 줄의 is_error 와 맡은 작업 결과를 보고 사건으로 올릴지 정함. 원인 미확인",
+        "verify": "events.jsonl 에서 claude.end exit 1, hasResult true 건수를 셈. 반영 전 미측정",
+        "rollback": "대상 파일 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261209143625_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261209143625_INC",
+    "at": "2026-12-09T14:36:30+09:00"
+  },
+  "progressAt": "2026-12-09T14:36:30+09:00"
+}

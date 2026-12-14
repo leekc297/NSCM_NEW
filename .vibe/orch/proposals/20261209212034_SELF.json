@@ -1,0 +1,111 @@
+{
+  "id": "20261209212034_SELF",
+  "at": "2026-12-09T21:20:34+09:00",
+  "ms": 1796818834684,
+  "source": "self",
+  "status": "applied",
+  "sig": "un un cpumetricmismatch 원장 항목을 un 로 묶거나 dupof 처리",
+  "title": "U53~U58 cpuMetricMismatch 원장 항목을 U51 로 묶거나 dupOf 처리",
+  "evidence": "tools/VibeManager/user_checks.json U53~U58 6건 detector cpuMetricMismatch status pending-detector, why '12번과 같은 현상'",
+  "targets": [
+    "tools/VibeManager/user_checks.json"
+  ],
+  "before_after": "6건 pending-detector → U51 중복 표시(또는 closed)로 정리, 같은 감지기 판정 중복 없음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS · 반영 전 미측정",
+  "rollback": "user_checks.json 6건 status 를 pending-detector 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:24:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:24:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1424"
+    },
+    {
+      "at": "2026-12-12T14:24:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:26:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T14:26:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: 반영 전 ALL PASS(2026-12-12 14:24) → 반영 뒤 ALL PASS(14:25). 원장 집계(14:25:45): 103건 유지, pending-detector 36 → 30, closed 0 → 6, active 62 → 62, no-detector 5 → 5. cpuMetricMismatch 항목: U51 active, U53~U58 closed dupOf U51. JSON 파싱 정상, 다음 번호 U104 유지. 추가 실행 t_orch_ladder.js 반영 뒤 ALL PAS · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/test/t_usercheck_u17_u28.js",
+      "log": ".vibe\\logs\\2026-12-12T14-24-13_20261209212034SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 0.9492972,
+      "files": [
+        "tools/VibeManager/claude-usage.js",
+        "tools/VibeManager/test/t_claude_usage.js",
+        "tools/VibeManager/test/t_usercheck_u17_u28.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:48+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204042623_SELF",
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797053042131,
+  "autoFp": "3bea6472b0",
+  "applyStartMs": 1797053052183,
+  "aiEndMs": 1797053171350,
+  "verifyJudge": {
+    "at": "2026-12-12T14:26:15+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1424",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797053175623,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 ALL PASS(출력 785행) → 반영 뒤 ALL PASS(출력 785행), FAIL 줄 0건, 'PASS 원장 U51 cpuMetricMismatch active + 감지기 함수 있음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/user_checks.json"
+    ],
+    "verify_result": "t_orch_usercheck.js: 반영 전 ALL PASS(2026-12-12 14:24) → 반영 뒤 ALL PASS(14:25). 원장 집계(14:25:45): 103건 유지, pending-detector 36 → 30, closed 0 → 6, active 62 → 62, no-detector 5 → 5. cpuMetricMismatch 항목: U51 active, U53~U58 closed dupOf U51. JSON 파싱 정상, 다음 번호 U104 유지. 추가 실행 t_orch_ladder.js 반영 뒤 ALL PASS(14:25, 반영 전 미측정)",
+    "note": "항목을 지우지 않고 status closed, dupOf U51 로 표시함. 원문, 증상, why 는 그대로 둠. closed 와 dupOf 는 이 원장에 처음 쓰는 값임. orch-usercheck.js, orch-selfcheck.js, orch-ladder.js 는 같은 묶음에서 반영 중이라 소스를 읽지 않았고 closed 처리 방식은 시험 결과로만 확인함. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 되돌릴 때는 6건의 status 를 pending-detector 로 바꾸고 dupOf 줄을 지움.",
+    "followups": []
+  },
+  "snap": "prop_20261209212034_SELF",
+  "earlyClosed": "2026-12-12T14:26:15+09:00"
+}

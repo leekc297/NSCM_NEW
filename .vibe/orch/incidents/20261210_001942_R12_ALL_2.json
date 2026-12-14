@@ -1,0 +1,88 @@
+{
+  "id": "20261210_001942_R12_ALL_2",
+  "at": "2026-12-10T00:19:42+09:00",
+  "ms": 1796829582423,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 12분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796828850957",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-10 00:07(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 대기 미확인(orch-consult.js firstDelayMs) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796828850957",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T00:25:29+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T00:26:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 창 로드(2026-12-10 00:07:30) 뒤 첫 컨설팅은 지난 실행 기록이 있으면 25분 뒤로 잡힘(orch-consult.js:217). 로드 때 이미 주기를 넘겼으면 감지기는 로드 10분 뒤부터 미기동 실패로 셈(orch-usercheck.js:1057-1058). 00:19:42 판정은 첫 실행 00:32:30 전이라 이 조건에서는 매번 실패로 나옴. 12-02 14:14 뒤 실행이 없는 것은 BATCH JOB 진행 중 정기 실행을 건너뛰기 때문임(orch-consult.js:158, 12-03 사용자 지시). 미룸 기록 · 개선안 등록 20261210002641_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T00-25-33_claude_orch.log",
+      "sec": 64,
+      "turns": 14,
+      "costUsd": 0.7073918000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T01:00:45+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "창 로드(2026-12-10 00:07:30) 뒤 첫 컨설팅은 지난 실행 기록이 있으면 25분 뒤로 잡힘(orch-consult.js:217). 로드 때 이미 주기를 넘겼으면 감지기는 로드 10분 뒤부터 미기동 실패로 셈(orch-usercheck.js:1057-1058). 00:19:42 판정은 첫 실행 00:32:30 전이라 이 조건에서는 매번 실패로 나옴. 12-02 14:14 뒤 실행이 없는 것은 BATCH JOB 진행 중 정기 실행을 건너뛰기 때문임(orch-consult.js:158, 12-03 사용자 지시). 미룸 기록은 134건이고 마지막은 12-09 23:12 B20261203_REGROUP_F임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-consult.js 150~221줄, orch-usercheck.js 1039~1067줄, consult/meta.json, events.jsonl 컨설팅 기록, activations.jsonl, harness.json orch 값 조회",
+        "result": "첫 실행 25분과 감지기 판정 10분이 어긋남을 확인함. 로드 뒤 컨설팅 기록 0건, 전체 기록은 미룸 134건, 대기 100건, 요청 12건, 시작 9건, 끝 10건"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 와 관련 개선안 6건 상태 조회",
+        "result": "20261204075515_INC, 20261204191632_INC, 20261209091437_INC, 20261209191635_SELF, 20261210001143_SELF, 20261205160706_INC 모두 pending. 반영 지연은 20261209071132_INC 가 다룸"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않음. 2026-12-10 00:2x 조회 기준 로드 뒤 컨설팅 기록 0건(events.jsonl 마지막 컨설팅 기록 2026-12-09 23:12 미룸). 00:32 첫 실행 때 미룸이 기록되면 감지기가 실패 대신 경고로 바뀌는지는 미확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "summary": "같은 원인의 대기 개선안이 있어 새 안을 올리지 않음. 컨설팅 쪽 첫 실행 60초는 20261204075515_INC, 감지기 시작 시각 조정은 20261209191635_SELF, 대기·보류 사유 공용 기록은 20261210001143_SELF 가 맡음. 반영 지연은 20261209071132_INC 가 다룸",
+    "proposal": {
+      "dupOf": "20261209091437_INC",
+      "level": "L3",
+      "levelWhy": "같은 U32 사건이 12-04부터 되풀이됨. 원인이 같은 대기 개선안 6건이 12-04 07:55부터 반영되지 않음",
+      "title": "U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 미룸을 미기동 실패로 올림(대기 안과 같음)",
+      "evidence": "orch-consult.js:217 첫 실행 25분, orch-usercheck.js:1057-1058 판정 시작 로드 뒤 10분, 사건 판정 00:19:42, 첫 실행 예정 00:32:30, events.jsonl 컨설팅 미룸 134건",
+      "targets": [
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261209091437_INC 와 같음",
+      "verify": "20261209091437_INC 와 같음",
+      "rollback": "20261209091437_INC 와 같음"
+    },
+    "followups": []
+  },
+  "proposal": "20261210002641_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210002641_INC",
+    "at": "2026-12-10T00:26:42+09:00"
+  },
+  "progressAt": "2026-12-10T00:26:42+09:00"
+}

@@ -16,7 +16,10 @@ const rd = (fp: string): Record<string, string>[] => { try { return parseCsv(fs.
 
 /** 팝업을 여는 AS-IS 기능 버튼과 그 버튼에서 닿는 메서드·엔드포인트. 팝업 인자 사실(popup_args.csv)에 클릭 메서드가 있는 버튼만 */
 export function popupButtonPaths(root: string, id: string): BtnPath[] {
-  const sd = path.join(root, 'Doc', 'asisfacts', 'screens', id);
+  // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir. AS-IS 단계 대상 아님(신규 프로젝트) = AS-IS 팝업 버튼 경로 없음. 자기 시험이 이 파일만 변환해 읽어 condeval 은 여기서 읽음
+  const { factsCtx, screenFact } = require('./condeval') as typeof import('./condeval');
+  if (factsCtx().na) return [];
+  const sd = screenFact(id);
   const ents = rd(path.join(sd, 'actions_entries.csv'));
   const acts = rd(path.join(sd, 'actions.csv')).filter(a => a.kind === 'ENDPOINT' && a.endpoint);
   const props = rd(path.join(sd, 'props.csv'));

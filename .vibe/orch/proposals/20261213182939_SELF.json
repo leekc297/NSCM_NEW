@@ -1,0 +1,30 @@
+{
+  "id": "20261213182939_SELF",
+  "at": "2026-12-13T18:29:39+09:00",
+  "ms": 1797154179938,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn/asset_class.csv 의 fn_check.py gapn_setprice_run.py 분류 재검토",
+  "title": "p0/asset_class.csv 의 f10_check.py, gap267_setprice_run.py 분류 재검토",
+  "evidence": "Doc/vm_multi_project/p0/asset_class.csv:1096 f10_check.py 는 BASE-TPL, 확인 필요 Y 로 남음. 저장 PROC 본문을 사내 Oracle 에서 읽는 검사라 PACK oracle19c 후보임. 1121줄 gap267_setprice_run.py 는 PACK playwright 이나 DMF0042 Div 40 의 1회 실측 전용이라 PROJECT 후보임. 2026-12-13 18:29 확인",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "2행의 1차 자동 분류 → 파일을 읽고 분류를 확정, method 열에 근거 줄과 판단 기재",
+  "verify": "grep -nE \"f10_check\\.py|gap267_setprice_run\\.py\" Doc/vm_multi_project/p0/asset_class.csv 지금 2행 모두 'AI 읽기 검토' 글 없음(0/2) → 기대 2/2, 끝 열 N",
+  "rollback": "반영 전 VMO 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209105209_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

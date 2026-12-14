@@ -54,7 +54,7 @@ const w = o => process.stdout.write(JSON.stringify(o) + '\n');
 
 async function main() {
   const o = parse(process.argv.slice(2));
-  if (o.version) { process.stdout.write('2.1.999 (Claude Code 대신 VS Code Copilot 중계, VIBEMATE)\n'); return 0; }
+  if (o.version) { process.stdout.write('2.1.999 (Claude Code 대신 VS Code Copilot 중계, VIMAESTRO)\n'); return 0; }
   if (o.pos[0] === 'auth' && o.pos[1] === 'status') { w({ loggedIn: true, authMethod: 'vscode-copilot-bridge' }); return 0; }
   if (!o.print) { process.stderr.write('Copilot 중계는 대화형 터미널을 지원하지 않습니다. VMA, VMU 창에서 프롬프트를 보내세요(VM 설정 AI 접속 = Copilot).\n'); return 1; }
   let prompt = o.inp === 'stream-json' ? await readFirstUser() : await readStdinAll();
@@ -68,7 +68,7 @@ async function main() {
     else process.stderr.write(msg + '\n');
     return 1;
   };
-  if (!c || !c.port || !c.token) return fail('Copilot 중계 서버 접속 정보 없음(~/.vibe-manager/copilot_bridge.json). VS Code 에서 VIBEMATE 확장이 켜져 있고 VM 설정 AI 접속 = Copilot 인지 확인');
+  if (!c || !c.port || !c.token) return fail('Copilot 중계 서버 접속 정보 없음(~/.vibe-manager/copilot_bridge.json). VS Code 에서 VIMAESTRO 확장이 켜져 있고 VM 설정 AI 접속 = Copilot 인지 확인');
   const env = {}; for (const k of Object.keys(process.env)) if (/^(VIBE_|NSCM_|AUTO_IMPROVE|CLAUDE_CODE_ENTRYPOINT$)/.test(k)) env[k] = process.env[k];
   const body = JSON.stringify({ prompt, rawPrompt: prompt, cwd: process.cwd(), model: o.model || '', env, sessionId: sid, tools, bare: !!o.bare });
   return await new Promise(resolve => {
@@ -96,7 +96,7 @@ async function main() {
       });
       res.on('error', e => resolve(fail(`Copilot 중계 응답 오류: ${e.message}`)));
     });
-    req.on('error', e => resolve(fail(`Copilot 중계 서버 접속 실패(${e.code || e.message}). VS Code 에서 VIBEMATE 확장이 켜져 있는지 확인`)));
+    req.on('error', e => resolve(fail(`Copilot 중계 서버 접속 실패(${e.code || e.message}). VS Code 에서 VIMAESTRO 확장이 켜져 있는지 확인`)));
     req.end(body);
   });
 }

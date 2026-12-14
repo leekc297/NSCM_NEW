@@ -7,7 +7,8 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'byield-')); const vibeDir = 
 const HJ = path.join(root, 'tools', 'Harness', 'harness.json'); fs.mkdirSync(path.dirname(HJ), { recursive: true }); fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false } })); // 2026-12-04 사람 확인 권장안 자동 진행(t_need_rec.js)은 끔. 이 시험은 대기열 양보만 봄
 const p = { root, vibeDir, extDir: path.join(root, 'ext'), claude: 'none', claudeModel: '' };
 const ev = require(path.join(dir, 'orch-events')); const agent = require(path.join(dir, 'orch-agent')); const im = require(path.join(dir, 'orch-improve')); const sc = require(path.join(dir, 'orch-selfcheck'));
-ev.init(vibeDir); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] }); im.init({ notify: () => { } });
+const QPORT = 18997; const svcMock = { pollOnce: async () => { }, stateList: () => [{ port: QPORT, state: 'up' }] }; // 개선안 20261204030244_SELF 시험용: 포트 QPORT = 응답(up)
+ev.init(vibeDir); agent.init({ paths: () => p, serverSvc: svcMock, loadQuick: () => [] }); im.init({ notify: () => { } });
 sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false, incidents: false });
 const BF = path.join(vibeDir, 'orch', 'batch.json');
 const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B1', topic: '요청', phase: 'run', ms: Date.now(), ids: [], deferred: [], order: [], lastEndMs: Date.now() }, o)));
@@ -32,6 +33,15 @@ const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B
   chk('반영 중인 항목 = 양보', sc.batchYield('selfdiag') !== '');
   setBatch({ order: [a.id, b.id], lastEndMs: Date.now() - 31 * 60000 });
   chk('끝난 항목 없이 30분 넘음 = 양보 안 함(막힘)', sc.batchYield('selfdiag') === '');
+  // 개선안 20261204090822_INC: 30분 넘게 반영하다 실패한 뒤 다시 시도(pending)로 돌아온 항목 = 그 마지막 기록 시각부터 30분 양보
+  { const x = im.get(a.id); x.status = 'applied'; im.save(x); const y = im.get(b.id); y.status = 'pending'; y.autoTried = false; y.retryN = 1; delete y.userHold;
+    const t1 = new Date(Date.now() - 60000); const loc = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace('T', ' ');
+    y.history = (y.history || []).concat([{ at: loc(t1), what: '반영 실패 진단: 환경 문제로 판단해 다시 시도' }]); y.repair = { decision: 'retry', at: loc(t1) }; im.save(y);
+    setBatch({ order: [a.id, b.id], lastEndMs: Date.now() - 32 * 60000 });
+    chk('다시 시도로 돌아온 항목(1분 전 기록) = 양보(반영 대기 1건)', /BATCH JOB 반영 대기 1건 먼저/.test(sc.batchYield('inc_R12')), sc.batchYield('inc_R12'));
+    y.history = y.history.slice(0, -1); y.repair = { decision: 'retry', at: loc(t1) }; im.save(y);
+    chk('history 없이 repair.at 만 1분 전 = 양보', /BATCH JOB 반영 대기 1건 먼저/.test(sc.batchYield('inc_R12')), sc.batchYield('inc_R12'));
+    y.status = 'applying'; delete y.repair; delete y.retryN; im.save(y); }
   setBatch({ order: [a.id, b.id], paused: true }); chk('일시 중지 = 양보 안 함', sc.batchYield('selfdiag') === '');
   setBatch({ order: [], phase: 'plan' }); chk('플랜 단계 = 양보', /플랜/.test(sc.batchYield('selfdiag')));
   setBatch({ order: [], phase: 'confirm' }); chk('사용자 확인 단계 = 양보 안 함', sc.batchYield('selfdiag') === '');
@@ -60,9 +70,72 @@ const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B
     { const x = im.get(a.id); x.status = 'pending'; x.autoTried = false; im.save(x); } setBatch({ order: [a.id, b.id] });
     agent.enqueue(i12.id, false); // raise 가 이미 넣었으면 false await new Promise(r => setTimeout(r, 300));
     chk('BATCH JOB 반영 대기 중 = R12 자동 조치는 대기열에 남음', agent.status().queued === 1 && !agent.status().busy, agent.status());
+    // 양보 경로(yieldInc)는 orch.incImmediate false 일 때만 탐(기본 true = 미루지 않음). 그 값으로 drain 을 한 번 돌리고 사건 파일을 봄. 뒤 시험을 위해 설정을 되돌림
+    fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false, incImmediate: false } })); agent.loadCfg(); agent.kick(); await new Promise(r => setTimeout(r, 300));
+    { const w = watch.get(i12.id) || {}; chk('개선안 20261204030245_SELF: 양보한 사건 waitWhy 에 BATCH JOB 문구, waitAt 있음, actions 늘지 않음', /BATCH JOB/.test(String(w.waitWhy || '')) && !!w.waitAt && !(w.actions || []).length, { waitWhy: w.waitWhy, waitAt: w.waitAt, actions: (w.actions || []).length, queued: agent.status().queued }); }
+    // 개선안 20261211133933_SELF: BATCH JOB 자신의 막힘 사건(R4 BATCH orphan, S13 U41)은 양보하지 않음. 대기열에 넣지 않으려고 watch.get 만 바꿔 yieldInc 를 직접 부름
+    { const og = watch.get; const fake = { zR4b: { id: 'zR4b', rule: 'R4', screen: '', sig: 'R4|BATCH|orphan|BQ20261202_110738xxxxxxx' }, zU41: { id: 'zU41', rule: 'R12', screen: '', sig: 'R12|S13|U41|byield' }, zR4: { id: 'zR4', rule: 'R4', screen: '', sig: 'R4|SCP0001|stall' } };
+      watch.get = id => fake[id] || og(id);
+      try {
+        const prev = sc.batchYield('inc_R4') !== '';
+        chk('R4 BATCH orphan = yieldInc false', agent.yieldInc({ id: 'zR4b' }) === false);
+        chk('U41 = yieldInc false', agent.yieldInc({ id: 'zU41' }) === false);
+        chk('BATCH 아닌 R4 = 종전대로', prev === true && agent.yieldInc({ id: 'zR4' }) === prev, { prev });
+      } finally { watch.get = og; } }
+    // 개선안 20261204191531_INC: 기다린 쪽별 대기 상한(orch.batchYieldMaxWaitMin 기본 60분). 사건은 첫 양보 시각 = waitAt. 반영 대기 1건, lastEndMs = 5분 전
+    { const og = watch.get; const loc = ms => { const d = new Date(ms); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace('T', ' '); }; const now = Date.now();
+      { const x = im.get(a.id); x.status = 'pending'; x.autoTried = false; delete x.userHold; im.save(x); const y = im.get(b.id); y.status = 'applied'; im.save(y); } setBatch({ order: [a.id, b.id], lastEndMs: now - 5 * 60000 });
+      const fake = { zR7: { id: 'zR7', rule: 'R7', screen: '', sig: 'R7|byield|cap', ms: now - 61 * 60000, waitWhy: 'BATCH JOB 반영 대기 1건 먼저', waitAt: loc(now - 61 * 60000) },
+        z61: { id: 'z61', rule: 'R12', screen: '', sig: 'R12|byield|cap61', status: 'open', ms: now - 61 * 60000, waitWhy: 'BATCH JOB 반영 대기 1건 먼저', waitAt: loc(now - 61 * 60000) },
+        z10: { id: 'z10', rule: 'R12', screen: '', sig: 'R12|byield|cap10', status: 'open', ms: now - 10 * 60000, waitWhy: 'BATCH JOB 반영 대기 1건 먼저', waitAt: loc(now - 10 * 60000) } };
+      watch.get = id => fake[id] || og(id);
+      try {
+        chk('상한: 반영 대기 1건 사유 있음', /반영 대기 1건/.test(sc.batchYield('inc_R12')), sc.batchYield('inc_R12'));
+        chk('상한: 사건 150234_R7 형태(R7, 61분 대기) = yieldInc false', agent.yieldInc({ id: 'zR7' }) === false);
+        chk('상한: R12 첫 양보 61분 전 = yieldInc false(빈 자리 1번)', agent.yieldInc({ id: 'z61' }) === false);
+        chk('상한: R12 첫 양보 10분 전 = yieldInc true 유지', agent.yieldInc({ id: 'z10' }) === true);
+        chk('상한: 사건 밖 일(selfdiag) 첫 양보 = 양보', sc.batchYield('selfdiag_cap') !== '');
+        setBatch({ order: [a.id, b.id], lastEndMs: now + 56 * 60000 }); // 61분 뒤 시점에서 끝난 항목 5분 전(30분 막힘 판정과 떼어 봄)
+        const R = Date.now; Date.now = () => R() + 61 * 60000; let late, late0; try { late0 = sc.batchYield('selfdiag_cap0'); late = sc.batchYield('selfdiag_cap'); } finally { Date.now = R; }
+        chk('상한: 61분 뒤 처음 기다린 일 = 양보(막힘 판정 아님)', late0 !== '', late0);
+        setBatch({ order: [a.id, b.id], lastEndMs: now - 5 * 60000 });
+        chk('상한: 사건 밖 일 61분 기다림 = 양보 안 함', late === '', late);
+        chk('상한: 자리를 준 뒤 다시 첫 양보부터 셈', sc.batchYield('selfdiag_cap') !== '');
+      } finally { watch.get = og; } }
+    // 개선안 20261204191531_INC v2: 양보 기록은 사건에 1번(첫 양보 waitAt 유지, 두 번째 양보 때 바뀌지 않음, actions 늘지 않음 = 20261204030245_SELF 방식)
+    { const i2 = watch.raise('R12', { screen: '', sig: 'R12|S8|byield2', title: 'VM 자가진단 양보 기록 시험', evidence: {} });
+      { const x = im.get(a.id); x.status = 'pending'; x.autoTried = false; im.save(x); } setBatch({ order: [a.id, b.id], lastEndMs: Date.now() });
+      agent.yieldInc({ id: i2.id }); const w1 = watch.get(i2.id) || {}; await new Promise(r => setTimeout(r, 1100)); agent.yieldInc({ id: i2.id }); const w2 = watch.get(i2.id) || {};
+      chk('양보 기록: 첫 양보 waitWhy, waitAt 1건, 두 번째 양보 추가 0건', /BATCH JOB/.test(String(w1.waitWhy || '')) && !!w1.waitAt && w2.waitAt === w1.waitAt && (w2.actions || []).length === (w1.actions || []).length, { w1: [w1.waitWhy, w1.waitAt, (w1.actions || []).length], w2: [w2.waitAt, (w2.actions || []).length] });
+      watch.update(i2.id, { status: 'closed' }, { by: 'VMO', what: '시험 정리' }); }
+    fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false } })); agent.loadCfg();
     fs.unlinkSync(BF); agent.kick(); await new Promise(r => setTimeout(r, 300));
     chk('BATCH JOB 없음 + kick = R12 대기열에서 꺼냄', agent.status().queued === 0, agent.status());
     agent.stop('시험'); }
+  // 개선안 20261204030244_SELF: AI 를 쓰지 않는 사건 처리(R6~R9 코드 조치, agentRules 밖 담당 기록)는 BATCH JOB 반영이 자리를 잡은 동안에도 바로. agentRules 안(R5)은 종전처럼 대기열
+  { const watch = require(path.join(dir, 'orch-watch'));
+    fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false, agentAllIncidents: false, incImmediate: false } }));
+    { const x = im.get(a.id); x.status = 'pending'; x.autoTried = false; delete x.userHold; im.save(x); } setBatch({ order: [a.id, b.id] });
+    const tok = agent.reserve(`prop_${a.id}`); chk('반영이 AI 자리를 잡음', !!tok && agent.status().busy, agent.status());
+    const q0 = agent.status().queued;
+    const i9 = watch.raise('R9', { screen: 'ZZQ0001', sig: 'R9|quick|byield', title: '잠금 시험', evidence: { file: 'Doc/e2e/_zz_quick_none.lock' } });
+    const t6 = Date.now(); const i6 = watch.raise('R6', { screen: '', sig: 'R6|quick|byield', title: '포트 시험', evidence: { port: QPORT } });
+    const i12q = watch.raise('R12', { screen: '', sig: 'R12|quick|byield', title: 'VM 자가진단 시험', evidence: {} });
+    const i5 = watch.raise('R5', { screen: 'ZZQ0002', sig: 'R5|quick|byield', title: '지연 시험', evidence: {} });
+    await new Promise(r => setTimeout(r, 300));
+    const g9 = watch.get(i9.id), g6 = watch.get(i6.id), g12 = watch.get(i12q.id);
+    chk('반영 중 R9(잠금 파일 없음) = 바로 resolved', g9 && g9.status === 'resolved', g9 && { s: g9.status, a: (g9.actions || []).map(x => x.what) });
+    chk('반영 중 R6(포트 up) = 바로 resolved', g6 && g6.status === 'resolved', g6 && { s: g6.status, a: (g6.actions || []).map(x => x.what) });
+    // 사례 개선안 20261205141940_INC: 사건 20261205_034841_R6_ALL(BATCH JOB 반영 중 R6, 8080 은 03:48:59 응답 회복)이 첫 VMO 기록 14:17:09 까지 628분 대기. 같은 조건에서 첫 기록까지 1분 안
+    { const a6 = (g6 && g6.actions || [])[0]; const ms6 = a6 && a6.at ? Date.parse(a6.at) - t6 : NaN; chk('사례 20261205_034841_R6_ALL: 반영 중 R6(포트 up) 첫 VMO 기록까지 60초 안', g6 && g6.status === 'resolved' && ms6 < 60000, { ms6, at: a6 && a6.at }); }
+    chk('반영 중 R12(agentRules 밖) = handler.by selfdiag, progressAt 기록', g12 && g12.handler && g12.handler.by === 'selfdiag' && !!g12.progressAt && g12.status === 'open', g12 && { h: g12.handler, p: g12.progressAt, s: g12.status });
+    const ql = agent.status().queued;
+    chk('R6, R9, R12 는 대기열에 안 들어감, R5 만 대기열 1건', ql === q0 + 1, { q0, ql });
+    chk('agentRules 안 R5 = 대기열에 남음(조치 안 함)', watch.get(i5.id).status === 'open' && !(watch.get(i5.id).actions || []).length, watch.get(i5.id));
+    watch.update(i5.id, { status: 'closed' }, { by: 'VMO', what: '시험 정리' }); // release 뒤 drain 이 열림 아님으로 넘김
+    fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false } })); try { fs.unlinkSync(BF); } catch { } // BATCH JOB 을 먼저 끝내야 drain 이 R5 를 양보하지 않고 꺼냄
+    agent.release(tok); await new Promise(r => setTimeout(r, 300));
+    chk('자리 놓은 뒤 대기열 0건', agent.status().queued === 0, agent.status()); }
   // tick 순서: BATCH JOB 에 지금 반영할 항목이 있으면 정기 점검(run '정기', 'VM 파일 변경')보다 자동 반영 먼저
   fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, enabled: true, selfEnabled: true, selfAutoApply: true, selfRepairEnabled: false, worklistEnabled: false, checkerScanEnabled: false, historyEnabled: false, batchMode: true } }));
   { const zf = path.join(root, 'tools', 'VibeManager', 'zz_c.js'); fs.mkdirSync(path.dirname(zf), { recursive: true }); fs.writeFileSync(zf, '// 시험 대상\n'); } // 없으면 준비 확인에서 바로 반영 실패

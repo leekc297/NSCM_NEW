@@ -1,0 +1,132 @@
+{
+  "id": "20261212_235212_R12_ALL",
+  "at": "2026-12-12T23:52:12+09:00",
+  "ms": 1797087132742,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S3 설치본 차이: orch-propstate.js 내용 다름",
+  "screen": "",
+  "sig": "R12|S3|orch-propstate.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "저장소 3119바이트 2026-12-12 22:27 / 설치본 2775바이트 2026-12-12 20:48",
+  "evidence": {
+    "check": "S3",
+    "key": "S3|orch-propstate.js",
+    "file": "orch-propstate.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T00:16:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T00:20:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 창 다시 로드로 주인 VM(54468)이 끝난 뒤에도 개선안 20261209073902_INC 반영 Claude(PID 6604) 세션이 22:29:19 까지 이어져, 22:24:54 사본 복원 뒤인 22:27:07 에 orch-propstate.js 가 다시 쓰임(orch-improve.js:723 recoverInterrupted 에 남은 프로세스 확인 없음). 설치 폴더 자동 복사는 시험 통과가 조건인데(orch-selfcheck.js:1006) t_orch_agent.js FAIL 3 으로 막혀 차이가 남음. 사건 20261 · 같은 개선안이 이미 있음 20261213001630_INC(pending, 자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261212220032_SELF · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213002040_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T00-16-47_claude_orch.log",
+      "sec": 220,
+      "turns": 28,
+      "costUsd": 1.3227541999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T14:42:20+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S3 항목에서 사라졌지만 개선안 20261213001630_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213001630_INC",
+    "at": "2026-12-13T00:20:44+09:00"
+  },
+  "progressAt": "2026-12-13T00:20:44+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "level": "L2",
+    "levelWhy": "결함 1건(20261209073902_INC, 2026-12-12 22:24 끊김). 복원 뒤 다시 쓴 사례는 이 1건만 확인했고 같은 서명 과거 사건 0건이라 L3 조건에 들지 않음",
+    "cause": "창 다시 로드로 주인 VM(54468)이 끝난 뒤에도 개선안 20261209073902_INC 반영 Claude(PID 6604) 세션이 22:29:19 까지 이어져, 22:24:54 사본 복원 뒤인 22:27:07 에 orch-propstate.js 가 다시 쓰임(orch-improve.js:723 recoverInterrupted 에 남은 프로세스 확인 없음). 설치 폴더 자동 복사는 시험 통과가 조건인데(orch-selfcheck.js:1006) t_orch_agent.js FAIL 3 으로 막혀 차이가 남음. 사건 20261212_235211_R12_ALL 과 같은 원인임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-propstate.js 를 반영 전 사본 .bak_20261212_self2222(2775바이트, 설치본과 크기 같음)와 대조",
+        "result": "차이는 20261209073902_INC 편집(isParked, stateOf park)뿐임"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl, procs.jsonl, 개선안 이력, Claude 세션 82af51c6 파일 시각 대조",
+        "result": "apply.start 22:24:33 childPid 6604, 사본 복원 22:24:54, 파일 수정 22:27:07, 세션 마지막 기록 22:29:19. procs.jsonl:8919 는 start 만 있고 end 없음"
+      },
+      {
+        "grade": "A",
+        "what": "t_orch_agent.js 단독 재실행",
+        "result": "FAIL 3, SOME FAIL(2026-12-13 00:17~00:18)"
+      },
+      {
+        "grade": "A",
+        "what": "끝나지 않은 개선안 대조",
+        "result": "재발 방지 20261213001630_INC, 시험 실패 해소 20261212220032_SELF 가 대기 중임"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_orch_agent.js → FAIL 3(2026-12-13 00:17~00:18). 설치본 차이는 해소되지 않음. 설치 폴더 파일 직접 대조는 명령이 차단되어 미실행이고, 설치본 크기와 시각은 사건 원문과 2026-12-13 00:00:22 자가진단 결과 값임",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "끊긴 반영을 되돌리기 전에 남아 있는 반영 Claude 프로세스를 먼저 끝냄",
+      "dupOf": "20261213001630_INC",
+      "level": "L2",
+      "levelWhy": "결함 1건(20261209073902_INC, 2026-12-12 22:24). 복원 뒤 다시 쓴 사례는 이 1건만 확인함",
+      "impact": "fix",
+      "evidence": "사건 20261212_235212_R12_ALL(orch-propstate.js). events.jsonl:48716 apply.start childPid 6604, 개선안 이력 22:24:54 사본 복원, 파일 수정 22:27:07, Claude 세션 82af51c6 마지막 기록 22:29:19, orch-improve.js:723 recoverInterrupted 에 프로세스 확인 없음",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_apply_recover.js"
+      ],
+      "before_after": "기존 안 20261213001630_INC 와 같음. 전: recoverInterrupted 가 바로 restoreTargets 를 부름. 후: 주인 VM 이 끝났고 반영 Claude 가 살아 있으면 프로세스 이름과 시작 시각을 확인해 트리를 끝낸 뒤 복원함. 끝내지 못하면 복원과 재반영을 미룸. 주인이 살아 있으면 손대지 않음",
+      "verify": "node tools/VibeManager/test/t_orch_apply_recover.js 에 기존 안의 확인 3개를 더함. 새 확인은 반영 전 미측정. 기대값 = 새 확인 포함 ALL PASS",
+      "rollback": "orch-improve.js, t_orch_apply_recover.js 를 반영 전 사본으로 되돌림"
+    },
+    "followups": [
+      {
+        "title": "linkIncidents 가 조치 중 사건에는 selfKey 가 같을 때만 담당을 붙이게 해 t_orch_agent.js FAIL 3 을 없앰",
+        "dupOf": "20261212220032_SELF",
+        "level": "L2",
+        "levelWhy": "시험 1개의 실패 원인 1곳. 같은 고침이 대기 중",
+        "impact": "fix",
+        "evidence": "사건 20261212_235212_R12_ALL 의 설치 폴더 복사가 orch-selfcheck.js:1006 시험 통과 조건에 막힘. t_orch_agent.js FAIL 3 재확인(2026-12-13 00:17~00:18)",
+        "targets": [
+          "tools/VibeManager/orch-improve.js"
+        ],
+        "before_after": "전: 조치 중(acting) 사건도 pr.incident 일치만으로 담당을 붙임. 후: same 계산 뒤 if (i.status === 'acting' && !same) continue; 를 더함",
+        "verify": "node tools/VibeManager/test/t_orch_agent.js. 지금 FAIL 3(2026-12-13 00:17~00:18), 기대값 FAIL 0",
+        "rollback": "orch-improve.js 를 반영 전 사본으로 되돌림"
+      },
+      {
+        "title": "같은 점검 회차에서 난 설치본 차이 사건은 먼저 조치한 사건의 대기 개선안에 묶고 Claude 를 다시 부르지 않음",
+        "level": "L2",
+        "levelWhy": "사례 1건(2026-12-12 23:52 회차 4개 사건). R12|S3 사건 중 같은 회차 여러 건이 Claude 조치를 부른 다른 회차는 찾지 못함",
+        "impact": "fix",
+        "evidence": "events.jsonl 23:52:11~23:52:14 에 R12|S3 사건 4건(orch-batch.js, orch-propstate.js, orch-selfcheck.js, orch-usercheck.js). 저장소 파일 4개의 수정 시각이 22:27:07 로 같음. 20261212_235211 이 1.57 USD, 549초로 20261213001630_INC 를 올린 뒤 20261212_235212 가 Claude 를 다시 불러 같은 결론을 냄. orch-agent.js:554 bindPending 은 서명(sig)이 같을 때만 묶고 S3 서명은 파일명이 달라 묶이지 않음. 20261210034321_SELF 는 수정 직후 차이를 경고로 바꾸는 안이라 이 중복 호출을 막지 않음",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_agent_bind_pending.js"
+        ],
+        "before_after": "전: bindPending 이 x.sig === inc.sig 인 사건만 봄. 후: 두 사건의 서명이 R12|S3| 로 시작하고, 사건 시각 차이가 60초 안이고, detail 의 저장소 파일 수정 시각(분)이 같으면 같은 문제로 보고 먼저 조치한 사건의 끝나지 않은 개선안에 묶음. 조건이 하나라도 다르면 종전대로 따로 조치함",
+        "verify": "node tools/VibeManager/test/t_agent_bind_pending.js 에 확인 2개를 더함: 이번 4개 사건 입력에서 첫 사건에 대기 개선안이 있으면 나머지 3건이 묶임 / 저장소 수정 시각이 다른 S3 사건은 묶이지 않음. 지금 값 = 반영 전 미측정. 기대값 = 새 확인 포함 FAIL 0",
+        "rollback": "orch-agent.js, t_agent_bind_pending.js 를 반영 전 사본으로 되돌림"
+      }
+    ]
+  },
+  "proposal": "20261213001630_INC",
+  "gone": true
+}

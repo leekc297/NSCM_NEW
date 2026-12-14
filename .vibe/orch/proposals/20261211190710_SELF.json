@@ -1,0 +1,135 @@
+{
+  "id": "20261211190710_SELF",
+  "at": "2026-12-11T19:07:10+09:00",
+  "ms": 1796983630083,
+  "source": "self",
+  "status": "applied",
+  "sig": "asislive host 화면 열기 시간 초과 열린 창 alertinfo 리플렉션 dialogs 기록 rn",
+  "title": "AS-IS 실측 화면 열기 시간 초과 때 열린 창(AlertForm 등)의 타입 이름, 제목, 문구를 .NET 필드에서 읽어 막힌 창 기록에 남김",
+  "evidence": "Doc/asislive/SCP0095/run_20261211_185102/run.json steps[0] open_timed_out true, open_diag.dialogs 1건 caption '' text ''(반영 뒤 되돌려진 InternalGetWindowText 방식 결과). _cmd/006.res.json forms [GSCM_MainForm, AlertForm]. AlertForm 은 GSCM_MainForm.cs:515~575 ShowAlert 가 new AlertForm(Location, aControl, new AlertInfo(sCaption, text, null, image)) 로 만들고 ShowForm 으로 띄움(AllowHtmlText true, caption 은 '<b><color=255,0,0>제목</b></color>'). tools/AsisLive/host/AsisLiveHost.cs:121 OpenFormsSnapshot, :122 FormNames(ping 은 타입 이름만 냄), :141 Get(속성, 필드 리플렉션), :201~211 Open(open_timed_out 기록, 화면 못 찾으면 TimeoutException), :1098 DialogLoop 는 #32770 만 모음. 선행 20261211183535_SELF 반영 실패를 고친 안 (반영 실패한 20261211183535_SELF 를 고친 안 · 원인 반영본(18:50 빌드)은 SCP0095 run_20261211_185102 open_diag.dialogs 에 kind form 1건(class WindowsForms10.Window.8.app.0.265601d_r6_ad1)을 넣었으나 caption, text 가 빈 값이라 기대값을 채우지 못함(_cmd/006.res.json 18:53:20 forms [GSCM_MainForm, AlertForm] dialog_count 1). 이 창은 DevExpress AlertForm 이고 GSCM_MainForm.ShowAlert 가 AlertInfo(sCaption, text)로 만들어 직접 그림(GSCM/01.Framework/GSCM.Windows.Forms/GSCM_MainForm.cs:545, :564, :567). 자식 창이나 Win32 창 글자가 없으므로 InternalGetWindowText 로는 문구를 얻을 수 없음. 안의 방법이 대상 창 구조와 맞지 않았음. 반영 편집은 되돌려졌고 지금 AsisLiveHost.cs 에 CaptureBlockingForms 없음(Grep 0건))",
+  "targets": [
+    "tools/AsisLive/host/AsisLiveHost.cs"
+  ],
+  "before_after": "화면 열기가 UI 스레드 시간 초과나 화면 못 찾음으로 끝나면 dialogs 에 막은 창 정보가 없음(되돌린 뒤 지금 소스 기준) → Open(:201~211)에서 open_timed_out 이 true 이거나 대기 루프가 예외로 끝날 때, OpenFormsSnapshot() 에서 주 화면(MainForm)과 ProgressForm 을 뺀 창마다 { at, kind:'form', form_type:타입 이름, caption, text, buttons:[], action:'held' } 를 dialogs 에 넣음. caption, text 는 UI 스레드 호출 없이 리플렉션으로 읽음: 창 필드 중 타입 이름이 'AlertInfo' 인 값이 있으면 그 Caption, Text, 없으면 Control 의 private 'text' 필드. '<...>' 태그는 지움. Handle, Text 속성은 메시지를 보낼 수 있으므로 부르지 않음. 같은 창 객체는 한 Open 에서 한 번만 넣음. 읽기 실패는 빈 값으로 두고 예외를 밖으로 내지 않음. DialogLoop #32770 처리와 명령 응답 형식은 바꾸지 않음",
+  "verify": "1) 빌드: python -c \"import sys;sys.path.insert(0,'tools/AsisLive');import asis_live_run as r;r.build_host()\" 반영 전 RET True(직전 반영 기록 18:50) → 반영 뒤 기대 RET True, 호스트 exe 수정 시각이 소스보다 늦음. 2) 실측: python -u tools/Harness/verify/asis_live_auto.py SCP0095 --mode always (시간 제한 1800초). 지금 소스(되돌린 상태) 기준 run_20261211_181503 open_diag.dialogs 0건, 되돌린 방식 run_20261211_185102 은 1건 caption '' text '' → 반영 뒤 기대: 화면 열기가 다시 시간 초과로 끝나면 새 run.json open_diag.dialogs 에 kind 'form' 이고 form_type 'AlertForm' 이며 caption 또는 text 가 비어 있지 않은 항목 1건 이상. 화면 열기가 성공하거나 AlertForm 이 뜨지 않으면 해당 없음으로 적음. 종료코드는 이 변경으로 바뀌지 않으므로 기대값에 넣지 않음",
+  "rollback": "AsisLiveHost.cs 를 반영 전 백업으로 되돌리면 asis_live_run.py:44 가 소스 수정 시각으로 호스트를 다시 빌드함",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11 19:07:11",
+      "by": "VMO",
+      "what": "반영 실패한 20261211183535_SELF 의 추가 항목 1건 포함됨: AS-IS 실측 막힌 WinForms 창의 타입 이름, 제목, 문구를 .NET 필드 리플렉션으로 읽어 막힌 창 기록에 더함"
+    },
+    {
+      "at": "2026-12-11T19:07:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T19:07:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 18:59:06), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1907"
+    },
+    {
+      "at": "2026-12-11T19:07:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T19:16:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T19:16:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤. v1 빌드 RET True(18:50 기록) → RET True(19:08:16), exe 수정 시각이 소스보다 늦음. v2 open_diag.dialogs 0건(run_20261211_181503), 1건 caption '' text ''(run_20261211_185102) → 1건 kind form, form_type AlertForm, caption 'New SCM DM System Go-Live'(run_20261211_190840, 19:09:54 기록) · 변경 23개 파일 · 대상 목록 밖 변경 22개: Doc/asislive/SCP0095/latest.json, tools/AsisLive/host/bin/AsisLive.Host.exe, tools/VibeManager/WORKLOG.md, Doc/asislive/SCP0095/run_20261211_190840/_cmd/001.res.json, Doc/asislive/SCP0095/run_20261211_190840/_cmd/002.res.json, Doc/asislive/SCP0095/run_20261211_190840/_cmd/003.res.json",
+      "log": ".vibe\\logs\\2026-12-11T19-07-36_20261211190710SELF_claude_orch.log",
+      "sec": 403,
+      "costUsd": 0.8227631999999999,
+      "files": [
+        "Doc/asislive/SCP0095/latest.json",
+        "tools/AsisLive/host/AsisLiveHost.cs",
+        "tools/AsisLive/host/bin/AsisLive.Host.exe",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/001.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/002.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/003.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/004.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/005.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/006.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/007.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/008.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/009.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/010.res.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/_cmd/_ready.txt",
+        "Doc/asislive/SCP0095/run_20261211_190840/calls.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/captures/001_open_LogIn.jpg",
+        "Doc/asislive/SCP0095/run_20261211_190840/captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/SCP0095/run_20261211_190840/captures/003_end.jpg",
+        "Doc/asislive/SCP0095/run_20261211_190840/controls.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/grids.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/run.json",
+        "Doc/asislive/SCP0095/run_20261211_190840/summary.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201183137_SELF",
+  "kind": "fix",
+  "repairOf": "20261211183535_SELF",
+  "repairRoot": "20261203090809_SELF",
+  "repairDepth": 3,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796983641459,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796983655693,
+  "aiEndMs": 1796984060004,
+  "verifyJudge": {
+    "at": "2026-12-11T19:14:24+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1907",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796984165114,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c \"...asis_live_run.build_host()\" 19:08:16 출력 RET True, BIN 수정 시각 > 소스 True, EXE >= BIN True"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/asis_live_auto.py SCP0095 --mode always (timeout 1800, 19:08:33~19:13:55, 로그 .vibe/logs/asislive_scp0095_190710.log, 종료코드 2). run_20261211_190840 steps[0] open_timed_out true, open_diag.dialogs 1건 {kind:form, form_type:AlertForm, caption:'New SCM DM System Go-Live', text:'', action:held}"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/host/AsisLiveHost.cs"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1 빌드 RET True(18:50 기록) → RET True(19:08:16), exe 수정 시각이 소스보다 늦음. v2 open_diag.dialogs 0건(run_20261211_181503), 1건 caption '' text ''(run_20261211_185102) → 1건 kind form, form_type AlertForm, caption 'New SCM DM System Go-Live'(run_20261211_190840, 19:09:54 기록)",
+    "note": "Open 에서 open_timed_out true, 대기 루프 예외, 화면 못 찾음 3곳에서 CaptureBlockingForms 를 부름. 문구는 AlertInfo 필드나 Control.text 필드를 리플렉션으로 읽고 Handle, Text 속성은 부르지 않음. AlertForm text 는 빈 값이고 원인은 미확인. followups: [{\"title\":\"AS-IS 실측 화면 열기 전 Go-Live 공지 AlertForm 닫기\",\"evidence\":\"Doc/asislive/SCP0095/run_20261211_190840/run.json open_diag forms [GSCM_MainForm, AlertForm], dialogs AlertForm caption 'New SCM DM System Go-Live', steps[0] open_timed_out true\",\"targets\":[\"tools/AsisLive/host/AsisLiveHost.cs\",\"tools/AsisLive/asis_live_run.py\"],\"before_after\":\"공지 AlertForm 이 떠 있는 채 OpenUserMenu 가 UI 스레드 시간 초과로 끝남 → 로그인 뒤나 open 전에 AlertForm 을 닫고 열기\",\"verify\":\"python -u tools/Harness/verify/asis_live_auto.py SCP0095 --mode always · 지금 open_timed_out true → 기대 화면 열기 성공 또는 막은 창이 AlertForm 이 아님\",\"rollback\":\"두 파일을 반영 전 백업으로 되돌림\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261211190710_SELF"
+}

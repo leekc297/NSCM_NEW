@@ -1,0 +1,52 @@
+{
+  "id": "20261211153347_INC",
+  "at": "2026-12-11T15:33:47+09:00",
+  "ms": 1796970827875,
+  "source": "incident",
+  "status": "superseded",
+  "sig": "windows powershell n 기동 n n초 원인 확인",
+  "title": "Windows PowerShell 5.1 기동 33~36초 원인 확인",
+  "evidence": "2026-12-11 15:28 측정 powershell.exe -NoProfile 'Write-Output ok' 36004ms, pwsh.exe 412ms",
+  "targets": [
+    "미확인(PC 환경)"
+  ],
+  "before_after": "원인을 찾으면 5.1 을 띄우는 VM 기능 전체(workbench.js, orch-state.js, server-service.js 의 powershell.exe 호출)의 대기 시간이 줄어듦",
+  "verify": "node -e 로 powershell.exe 기동 ms 측정. 지금 33108~36004ms, 기대는 원인 확인 뒤 정함(반영 전 미측정)",
+  "rollback": "해당 없음(조사)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261211_152133_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T10:44:47+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: 미확인. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-12T11:04:07+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261212110406_SELF 로 다시 올림(자동 반영). 원인 proposals/20261211153347_INC.json targets 가 '미확인(PC 환경)' 이라 2026-12-12 10:44:47 준비 확인에서 '대상 파일 없음: 미확인' 으로 실패함(Claude 호출 없음, result 와 gate 는 null). 안의 전제인 5.1 기동 33~36초는 계속되는 증상이 아님: 12-10 16:47:59 조회 0.77초, 12-11 15:28 기동 33108~36004ms, 15:38 조회 20016ms ETIMEDOUT, 15:42 조회 746ms. 느렸던 때의 원인은 남은 기록이 없어 미확인. 2026-12-12 기동 시간은 실행 권한에 막혀 미측정. 느릴 때 잘못 동작하는 코드 중 대기 안이 없는 곳은 tools/VibeManager/workbench.js:274~280 gitWriters 임(시간 초과를 '쓰기 작업 없음' 으로 처리)."
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "d7684ea990",
+  "preflight": {
+    "at": "2026-12-12T10:44:47+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: 미확인"
+  },
+  "repair": {
+    "at": "2026-12-12T11:04:05+09:00",
+    "decision": "revise",
+    "cause": "proposals/20261211153347_INC.json targets 가 '미확인(PC 환경)' 이라 2026-12-12 10:44:47 준비 확인에서 '대상 파일 없음: 미확인' 으로 실패함(Claude 호출 없음, result 와 gate 는 null). 안의 전제인 5.1 기동 33~36초는 계속되는 증상이 아님: 12-10 16:47:59 조회 0.77초, 12-11 15:28 기동 33108~36004ms, 15:38 조회 20016ms ETIMEDOUT, 15:42 조회 746ms. 느렸던 때의 원인은 남은 기록이 없어 미확인. 2026-12-12 기동 시간은 실행 권한에 막혀 미측정. 느릴 때 잘못 동작하는 코드 중 대기 안이 없는 곳은 tools/VibeManager/workbench.js:274~280 gitWriters 임(시간 초과를 '쓰기 작업 없음' 으로 처리).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-12T11-01-55_claude_orch.log",
+    "costUsd": 1.1728661999999999,
+    "sec": 130
+  },
+  "supersededBy": "20261212110406_SELF"
+}

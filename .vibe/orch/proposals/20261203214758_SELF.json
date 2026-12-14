@@ -3,7 +3,7 @@
   "at": "2026-12-03T21:47:58+09:00",
   "ms": 1796302078388,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "batch job 카드 같이 칸 title 에 적게 묶인 사유 r.lesswhy 표시",
   "title": "BATCH JOB 카드 '같이' 칸 title 에 적게 묶인 사유(r.lessWhy) 표시",
   "evidence": "tools/VibeManager/orchestra.js:939 '<td title=\"'+esc(r.noPar||'')+'\">' 가 noPar 만 표시함. 이번 반영으로 view 행에 lessWhy 가 생겼으나 화면에 나오지 않음",
@@ -41,7 +41,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:55:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:58:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1456"
+    },
+    {
+      "at": "2026-12-13T14:58:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T15:03:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(8.2초), 문장 규칙 위반 0 · 207.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T15:03:42+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 화면 확인은 창 다시 로드 뒤 BATCH JOB 카드 '같이' 칸에 마우스를 올려 '되돌려져 N건 이하 묶음' 표시 확인(반영 전 미측정) (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-13T15:03:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 반영 전 → 반영 뒤(2026-12-13 14:59:47). node --check orchestra.js: 오류 0 → 오류 0. t_webview_syntax.js: ALL PASS → exit 0, PASS 130, FAIL 0, ALL PASS(추가한 시험 1건 포함, 'PASS orchestra: BATCH JOB '같이' 칸 title = noPar, 없으면 lessWhy, 둘 다 없으면 빈 값 가|되돌려져 5건 이하 묶음|'). doc_style.py orchestra.js: 위반 0 → 위반 0. t_orch_hist · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T14-58-52_20261203214758SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 0.705818,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_webview_syntax.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T15:22:28+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8521, FAIL 3), 정의 정합 통과, 문장 규칙 위반 4 → 4, 시험 다시 실행 1개 파일 21.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T15:52:46+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T15:50:40+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201081420_SELF",
@@ -71,5 +120,64 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797141347379,
+  "autoFp": "16c3a8025d",
+  "applyStartMs": 1797141531182,
+  "aiEndMs": 1797141605894,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "화면 확인은 창 다시 로드 뒤 BATCH JOB 카드 '같이' 칸에 마우스를 올려 '되돌려져 N건 이하 묶음' 표시 확인(반영 전 미측정)",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-13T15:00:11+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T15:00:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(8.2초), 문장 규칙 위반 0 · 207.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1456",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797141822519,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js 출력 없음(오류 0). node tools/VibeManager/test/t_webview_syntax.js exit 0, PASS 130, FAIL 0, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-13 14:59:47). node --check orchestra.js: 오류 0 → 오류 0. t_webview_syntax.js: ALL PASS → exit 0, PASS 130, FAIL 0, ALL PASS(추가한 시험 1건 포함, 'PASS orchestra: BATCH JOB '같이' 칸 title = noPar, 없으면 lessWhy, 둘 다 없으면 빈 값 가|되돌려져 5건 이하 묶음|'). doc_style.py orchestra.js: 위반 0 → 위반 0. t_orch_history_kind.js: 반영 전 미실행 → ALL PASS. 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "orchestra.js:1001 의 title 식을 esc(r.noPar||'') 에서 esc(r.noPar||r.lessWhy||'') 로 바꿈. 앞선 반영 8건이 같은 파일을 고쳤으나 반영 전 orchestra.js 에 lessWhy 가 0건이라 해결되지 않은 상태였음. 개선안의 줄 번호 939 는 지금 1001. lessWhy 값은 orch-batch.js:417 이 행에 넣음(읽기만 함). v2 화면 확인은 창 다시 로드 뒤 항목이라 실행하지 않음"
+  },
+  "snap": "prop_20261203214758_SELF",
+  "earlyClosed": "2026-12-13T15:03:42+09:00",
+  "effectiveMs": 1797144640817,
+  "effectiveAt": "2026-12-13T15:50:40+09:00"
 }

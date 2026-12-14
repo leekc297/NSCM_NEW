@@ -27,6 +27,11 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: 메뉴 단추 누름은 끌기 회전으로 안 받음`, js.includes("e.target.closest('.jv-n, .jv-m')"));
   chk(`${lang}: 두 번째 은하 회전 = 첫 은하와 반대, 마우스 올림·고름·끌기·칸 열림이면 멈춤`, /if \(MN && !ringHold && armed < 0 && !drag && !sels\.length && t > idleAt\) \{ ringA -= /.test(fnBody(js, 'tick')));
   // 2026-12-03 사용자 지시(13:41): 처음 방식 = 같은 핵 둘레 기울어진 궤도, 같은 카메라, 구와 반대 방향. 두 번째 은하 없음
+  // 2026-12-10 개선안 20261202181543_SELF(R357): 일반 모드 부하 = 상단 칩 #cload 1개, aLoad 가 채움, ORBIT 모드에서는 숨김
+  { const top = (html.match(/<div class="top">[\s\S]*?\n<\/div>/) || [''])[0]; const al = fnBody(js, 'aLoad');
+    chk(`${lang}: 상단 부하 칩 #cload 1개(.top 안)`, (html.match(/id="cload"/g) || []).length === 1 && top.includes('id="cload"'));
+    chk(`${lang}: aLoad 가 #cload 를 채우고 누르면 Overview`, /\$\('cload'\)/.test(al) && /show\('board'\)/.test(al) && /'CPU '/.test(al) && /'TCP '/.test(al) && /'AI '/.test(al));
+    chk(`${lang}: ORBIT 모드에서 #cload 숨김`, html.includes('body.jv .top #cload{display:none!important}')); }
   chk(`${lang}: 핵 1개(#jvCore), 두 번째 핵 없음`, (html.match(/id="jvCore"/g) || []).length === 1 && !html.includes('jvCore2'));
   const lay = fnBody(js, 'layout');
   chk(`${lang}: 궤도 = 같은 핵(cx, cy), 같은 카메라(rotY, rotX), 기울기 RING_TILT 1.12, 반지름 RING_R 1.32`, /RING_TILT = 1\.12, RING_R = 1\.32/.test(js) && /function ringPt\(a\)/.test(js) && /X: cx \+ x1 \* R2 \* f, Y: cy \+ y2 \* R2 \* f/.test(lay) && /pj\(ringPt\(ringA \+ j \* Math\.PI \* 2 \/ MN\)\)/.test(lay) && !/rotY2|cx2|cyB/.test(js));
@@ -85,7 +90,8 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: 닫기 단추 2개(run, bj), 닫으면 숨김`, (html.match(/class="ib jvdx" data-k="(run|bj)"/g) || []).length === 2 && html.includes('body.jv .jvdock:has(>section):not(.off){display:block'));
   chk(`${lang}: 닫은 상태 저장·복원(jvDockOff), 오른쪽 칸 '왼쪽 고정'`, js.includes('jvDockOff: dockOff.slice()') && /s0\.jvDockOff/.test(js) && /dockOn\(o\.k\); drop\(i\)/.test(js));
   // 2026-12-08 사용자 지시 'pulse 모드에서 부하를 왼쪽 가운데 투명하게 세로로'
-  chk(`${lang}: 부하 띠 = PULSE 모드 왼쪽 고정(jvl), 투명, 상단으로 옮기지 않음`, /function bandTop\(v\)/.test(js) && /bandTop\(on\)/.test(fnBody(js, 'setMode')) && /classList\.toggle\('jvl', !!v\)/.test(fnBody(js, 'bandTop')) && !/h1\.parentNode\.insertBefore\(band/.test(js) && /body\.jv #jvBand\.jvl\{position:fixed;left:12px;top:var\(--jvTop,48px\);transform:scale\(var\(--jvBs,1\)\);transform-origin:0 0;flex-direction:column/.test(html));
+  // 2026-12-10 사용자 지시 '좌측 가운데 → 예전과 같이 상단 바, 전체 펼쳐 한꺼번에, 글자와 선 투명하게 은은하게'(12-08 왼쪽 고정 jvl 기대값을 바꿈)
+  chk(`${lang}: 부하 띠 = PULSE 모드 상단 바 제목 뒤 가로 펼침(jvt), 왼쪽 보드(jvl) 안 씀, 글자 .45 선 옅게`, /function bandTop\(v\)/.test(js) && /bandTop\(on\)/.test(fnBody(js, 'setMode')) && /h1\.parentNode\.insertBefore\(band, h1\.nextSibling\)/.test(fnBody(js, 'bandTop')) && /classList\.remove\('jvl'\)/.test(fnBody(js, 'bandTop')) && /classList\.toggle\('jvt'/.test(fnBody(js, 'bandTop')) && /body\.jv \.top #jvBand\.jvt\{position:static;flex:1 1 auto/.test(html) && /#jvBand\.jvt \.jvb\{opacity:\.45/.test(html) && /#jvBand\.jvt \.jvb i\{width:36px;height:2px;background:rgba\(128,128,128,\.08\)\}/.test(html) && /border:none;background:transparent;box-shadow:none/.test(html));
   { const bp = fnBody(js, 'bandPlace'), ds = fnBody(js, 'dockScale'); chk(`${lang}: 부하 보드 위치 = 실행 중 칸 아래(+간격), 없으면 왼쪽 맨 위(--jvTop)`, bp.includes('run ? Math.round(run.getBoundingClientRect().bottom + DOCK_GAP) : Math.round(T)') && ds.includes('bandPlace(T, rOn ? run : null)') && ds.includes('bandPlace(T, null); return;')); }
   // 2026-12-08 '부하내역의 전체 사이즈와 폰트는 스크롤 시 확대/축소 시 동기화': 휠 확대(dockScale)가 보드 배율 --jvBs 를 고정 칸 배율/0.8 로 맞춤
   chk(`${lang}: 부하 보드 크기, 글자 = 휠 확대, 축소와 같이 바뀜(dockScale → --jvBs)`, /band\.style\.setProperty\('--jvBs', \(sc \/ 0\.8\)/.test(fnBody(js, 'dockScale')) && /addEventListener\('wheel'[^\n]*dockScale\(\)/.test(js));
@@ -152,12 +158,13 @@ try {
   chk('점프 로봇: 무대 안 #jvHop, #jvHopBub(누름 통과, 객체 위 z 215)', J.markup((k) => k).includes('<div id="jvHop" aria-hidden="true"></div><div id="jvHopBub" aria-hidden="true"></div>') && /body\.jv #jvHop\{display:block;position:absolute;[^}]*z-index:215/.test(J.css()) && /#jvHop,#jvHopBub\{display:none;pointer-events:none\}/.test(J.css()));
   chk('점프 로봇: script 가 hopClient 를 client 앞에 실행, setMode 가 start/stop', J.script().indexOf('function hopClient(') > 0 && J.script().indexOf('function hopClient(') < J.script().indexOf('function client(') && /if \(window\.jvHop\) \{ if \(on && HOP_ON\) window\.jvHop\.start\(\); else window\.jvHop\.stop\(\); \}/.test(jsrc));
   chk('점프 로봇: 대상 = 은하 모드별(.jv-n / .jv-m), 앞쪽 z 150 이상, 가까운 4개 중 하나', /jvgm-menu'\)\) out\.push\.apply\(out, stage\.querySelectorAll\('#jvSky \.jv-n'\)\)/.test(hb) && /jvgm-obj'\)\) out\.push\.apply\(out, stage\.querySelectorAll\('#jvRing \.jv-m'\)\)/.test(hb) && /zIndex \|\| 0\) >= 150/.test(hb) && /Math\.min\(4, d\.length\)/.test(hb));
-  chk('점프 로봇: 움직임 줄이기, 창 숨김, 확대 때 멈춤', /if \(reduce\) \{ el\.style\.display = 'none'/.test(hb) && /visibilityState !== 'hidden' && !document\.body\.classList\.contains\('jvzoom'\)/.test(hb) && /body\.jv\.jvzoom #jvHop,body\.jv\.jvzoom #jvHopBub\{display:none\}/.test(J.css()));
+  // 2026-12-09 사용자 'PULSE MODE 에서 외계인을 살렸는데, 보이지 않습니다': 움직임 줄이기여도 설정에서 켜면 보임(먼지만 끔). 창 숨김, 확대 때는 멈춤 그대로
+  chk('점프 로봇: 움직임 줄이기여도 보임(먼지만 끔), 창 숨김, 확대 때 멈춤', !/if \(reduce\) \{ el\.style\.display = 'none'/.test(hb) && /function hopStart\(\) \{ el\.style\.display = ''; bub\.style\.display = '';/.test(hb) && /function dust\(x, y\) \{ if \(reduce\) return;/.test(hb) && /visibilityState !== 'hidden' && !document\.body\.classList\.contains\('jvzoom'\)/.test(hb) && /body\.jv\.jvzoom #jvHop,body\.jv\.jvzoom #jvHopBub\{display:none\}/.test(J.css()));
   chk('점프 로봇: 그림 = VM 색(--vm) 로봇, 앉음/공중 2자세', /const SIT = '<line[^']*var\(--vm,#7c9cff\)/.test(hb) && /const AIR = '/.test(hb) && /paint\('air'\)/.test(hb));
   chk('점프 로봇 천천히(사용자 \'조금 천천히\'): 점프 0.7~1.4초, 머묾 1.4~2.6초, 함수 이름 hopTick(client tick 과 안 겹침)', /dur = 700 \+ Math\.min\(700, D \* 1\.5\)/.test(hb) && /wait = 1400 \+ Math\.random\(\) \* 1200/.test(hb) && /function hopTick\(t\)/.test(hb) && !/function tick\(/.test(hb));
   chk('점프 로봇 Enter = 앉은 객체 누름(입력칸, 무대 밖 초점 제외, capture, 3.2초 머묾), 말풍선에 Enter 글자 없음(사용자 12-07)', /if \(e\.key !== 'Enter' \|\| e\.repeat[^\n]*st !== 'sit'/.test(hb) && /if \(a && a !== document\.body && !stage\.contains\(a\)\) return;/.test(hb) && /wait = Math\.max\(wait, 3200\); n\.click\(\);\r?\n  \}, true\);/.test(hb) && !/' · Enter'/.test(hb) && /const t = label\(n\);/.test(hb) && /enter: hopEnter/.test(hb));
-  chk('점프 로봇 크기 = 기본 16px(8px 의 2배, 사용자 12-07) × 휠 확대/축소 배율(window.jvFz), 말풍선 글자도 같은 배율', /#jvHop\{[^}]*width:16px;height:16px;/.test(J.css()) && /core\.style\.scale = fz\.toFixed\(3\); window\.jvFz = fz;/.test(jsrc) && /const z = zf\(\), w = 16 \* z;/.test(hb) && !/32 \* zf\(\)/.test(hb) && /bub\.style\.fontSize = \(11 \* z\)/.test(hb) && /\(x - w \/ 2\)/.test(hb));
-  chk('점프 로봇 수명: 5분 점프 → 블랙홀로 16초 유영(가까이에서 회전, 무대 안 자름) → 60초 쉼 → 핵에서 빛 고리와 함께 태어남 → 첫 점프는 핵에서', /const LIFE = 300000, DRIFT = 16000, GONE = 60000, BORN = 1400;/.test(hb) && /if \(life >= LIFE && u > 400\) \{ startDrift\(t\); return; \}/.test(hb) && /Math\.pow\(e, 4\) \* Math\.PI \* 1\.6/.test(hb) && /Math\.min\(sr\.width - w \/ 2,/.test(hb) && /st = 'gone'; gone = 0; life = 0;/.test(hb) && /if \(st === 'gone'\) \{ if \(!hold\) gone \+= dt; if \(gone >= GONE\) \{ st = 'born'; t0 = -1; \} \}/.test(hb) && /glow\(c0\.x, c0\.y\)/.test(hb) && /cur && cur\.isConnected \? spot\(cur\) : coreAt\(\)/.test(hb) && /st = 'born'; t0 = -1; life = 0;/.test(hb) && /\.jvHopGlow\{/.test(J.css()));
+  chk('점프 로봇 크기 = 기본 16px(8px 의 2배, 사용자 12-07) × 휠 확대/축소 배율(window.jvFz), 말풍선 글자도 같은 배율', /#jvHop\{[^}]*width:16px;height:16px;/.test(J.css()) && /core\.style\.scale = fz\.toFixed\(3\); window\.jvFz = fz;/.test(jsrc) && /const z = zf\(\), w = 16 \* z \* \(d == null \? 1 : 0\.62 \+ 0\.38 \* d\);/.test(hb) /* R445 깊이 1(맨 앞)이면 16px × 배율 */ && !/32 \* zf\(\)/.test(hb) && /bub\.style\.fontSize = \(11 \* z\)/.test(hb) && /\(x - w \/ 2\)/.test(hb));
+  chk('점프 로봇 수명: 5분 점프 → 블랙홀로 16초 유영(가까이에서 회전, 무대 안 자름) → 60초 쉼 → 핵에서 빛 고리와 함께 태어남 → 첫 점프는 핵에서', /const LIFE = 300000, DRIFT = 16000, GONE = 60000, BORN = 1400;/.test(hb) && /if \(life >= LIFE && u > 400\) \{ startDrift\(t\); return; \}/.test(hb) && /Math\.pow\(e, 4\) \* Math\.PI \* 1\.6/.test(hb) && /Math\.min\(sr\.width - w \/ 2,/.test(hb) && /st = 'gone'; gone = 0; life = 0;/.test(hb) && /if \(st === 'gone'\) \{ if \(!hold\) gone \+= dt; if \(gone >= GONE\) \{ st = 'born'; t0 = -1; \} \}/.test(hb) && /glow\(c0\.x, c0\.y\)/.test(hb) && /c0 = coreAt\(\), a = cur && cur\.isConnected \? spot\(cur\) : \{ x: c0\.x, y: c0\.y \+ 8 \* zf\(\) \}/.test(hb) && /st = 'born'; t0 = -1; life = 0;/.test(hb) && /\.jvHopGlow\{/.test(J.css()));
   chk('점프 로봇 시간은 창이 보이고 확대가 아닐 때만 셈(숨김이면 lastT 0)', /\} else lastT = 0;/.test(hb) && /if \(!hold\) life \+= dt; hop\(vt\);/.test(hb));
   // 2026-12-07 사용자 '마우스를 클릭하거나 회전을 멈추는 상황이 되면 캐릭터가 돌아다니는 것도 멈추도록'
   // 2026-12-07 사용자 '전체 화면에 좌우 여백이 없을 때 왼쪽에 보이는 지금 실행 중, BATCH JOB 현황은 초기값으로 안 보이게'
@@ -167,6 +174,68 @@ try {
   chk('점프 로봇 = VM 설정 orbitAlien(기본 끔, 12-07): 켜짐일 때만 ORBIT 켜면 start, 끌 때 stop', jsrc.includes('const HOP_ON = !!(window.JV_CFG && window.JV_CFG.alien);') &&jsrc.includes('if (on && HOP_ON) window.jvHop.start(); else window.jvHop.stop();'));
   chk('구 회전이 멈추는 조건을 window.jvHold 로 알림', jsrc.includes('window.jvHold = !!(drag || sels.length || skyHold || ringHold || armed >= 0 || tgY != null || t <= idleAt);'));
   chk('점프 로봇 시계 vt 는 회전이 멈추면 멈춤(점프, 유영, 태어남, 5분, 1분 셈)', /hold = !!window\.jvHold/.test(hb) && /if \(!hold\) vt \+= dt;/.test(hb) && /born\(vt\)/.test(hb) && /drift\(vt\)/.test(hb) && !/t0 = performance\.now\(\)/.test(hb)); }
+// R446: 앉은 자리 → 유영, 태어남 → 첫 점프 전환에서 위치가 튀지 않음
+{ const jsrc = require('fs').readFileSync(path.join(dir, 'orch-orbit.js'), 'utf8'); const hb = fnBody(jsrc, 'hopClient') || jsrc;
+  const m = hb.match(/function drift\(t\) \{[\s\S]*?\n  \}/);
+  chk('유영 drift 함수를 찾음', !!m);
+  if (m) {
+    let got = null; const p = { x: 300, y: 200 }, h = { x: 100, y: 50 };
+    const run = new Function('holeAt', 'zf', 'place', 'el', 'sr', 'dr', 'DRIFT', 't0', 'let face, st, gone, life; return (' + m[0] + ')');
+    const drift = run(() => h, () => 1, (x, y) => { got = { x, y }; }, { style: {} }, { width: 1000, height: 1000 }, { a: Math.atan2(p.y - h.y, p.x - h.x), r: Math.hypot(p.x - h.x, p.y - h.y) }, 9000, 0);
+    try { drift(0); } catch (e) { got = null; }
+    chk('유영 시작 위치 = 앉은 자리(튀지 않음)', !!got && Math.abs(got.x - p.x) < 0.01 && Math.abs(got.y - p.y) < 0.01);
+  }
+  chk('첫 점프 출발점 = 태어난 자리(coreAt + 8*zf)', /a = cur && cur\.isConnected \? spot\(cur\) : \{ x: c0\.x, y: c0\.y \+ 8 \* zf\(\) \}/.test(hb) && /place\(c\.x, c\.y \+ 8 \* zf\(\)/.test(hb)); }
+// R445: 점프 로봇이 앉은 객체 깊이(zIndex)를 따라 뒤쪽이면 작고 흐리게
+{ const jsrc = require('fs').readFileSync(path.join(dir, 'orch-orbit.js'), 'utf8'); const hb = fnBody(jsrc, 'hopClient') || jsrc;
+  const dm = hb.match(/function depth\(n\) \{[^\n]*\}/), pm = hb.match(/function place\(x, y, sx, sy, rot, d\) \{[^\n]*\}/);
+  chk('R445 depth, place(d) 함수를 찾음', !!dm && !!pm);
+  if (dm && pm) {
+    const depth = new Function('return (' + dm[0] + ')')();
+    chk('R445 깊이: zIndex 210 = 1, 110 = 0.5, 10 = 0, 없음 = 1', depth({ style: { zIndex: '210' } }) === 1 && depth({ style: { zIndex: '110' } }) === 0.5 && depth({ style: { zIndex: '10' } }) === 0 && depth({ style: { zIndex: '' } }) === 1);
+    const el = { dataset: {}, style: {}, firstChild: null }, bub = { style: {} };
+    const place = new Function('el', 'bub', 'zf', 'face', 'return (' + pm[0] + ')')(el, bub, () => 1, 1);
+    place(100, 100, 1, 1, 0, 1); const wF = parseFloat(el.style.width), oF = parseFloat(el.style.opacity);
+    place(100, 100, 1, 1, 0, 0); const wB = parseFloat(el.style.width), oB = parseFloat(el.style.opacity);
+    el.style.opacity = '0.5'; place(100, 100, 1, 1, 0); const wN = parseFloat(el.style.width), oN = el.style.opacity;
+    chk('R445 크기, 불투명도: 앞 16px/1, 뒤 9.9px/0.32, 깊이 없음(태어남) 16px 불투명도 그대로', wF === 16 && oF === 1 && Math.abs(wB - 9.9) < 0.05 && Math.abs(oB - 0.32) < 0.001 && wN === 16 && oN === '0.5', `${wF}/${oF} ${wB}/${oB} ${wN}/${oN}`);
+  }
+  chk('R445 앉음, 점프(출발 → 도착 깊이 e 보간), 유영(출발 깊이 유지)이 깊이를 넘김', /place\(p\.x, p\.y, sx, sy, 0, p\.k\)/.test(hb) && /ka \+ \(b\.k - ka\) \* e\)/.test(hb) && /k: p\.k == null \? 1 : p\.k/.test(hb) && /\(0\.32 \+ 0\.68 \* dk\) \*/.test(hb)); }
+// R446: 별똥별 ph 1 → ph 2(흡수 나선) 전환 첫 그림에서 세로 위치가 튀지 않고, 끝에서는 세로 눌림 0.5
+{ const jsrc = require('fs').readFileSync(path.join(dir, 'orch-orbit.js'), 'utf8'); const sb = fnBody(jsrc, 'stepMet');
+  chk('별똥별 stepMet 함수를 찾음', !!sb);
+  chk('ph 2 로 넘어갈 때 m.sq0 = 1', /m\.k0 = m\.k; m\.sq0 = 1; \}/.test(sb));
+  if (sb) {
+    const mk = new Function('TAU', 'R', 'CR', 'orbit', 'window', 'rings', 'let absorbed = 0, flare = 0; return (' + sb + ')');
+    const stepMet = mk(Math.PI * 2, 10, 20, () => [0, 0], { innerWidth: 1000, innerHeight: 1000 }, []);
+    const T = { x: 500, y: 300 }, P = { x: 420, y: 380 };
+    const m = { ph: 2, t: 0, ang: Math.atan2(P.y - T.y, P.x - T.x), rad: Math.hypot(P.y - T.y, P.x - T.x), k0: 1, sq0: 1, tr: [], sp: [] };
+    let err = ''; try { stepMet(m, 0.001, T); } catch (e) { err = e.message; }
+    chk('ph 2 첫 그림 위치 = ph 1 끝 위치(세로 차이 0.1px 미만)', !err && Math.abs(m.x - P.x) < 0.1 && Math.abs(m.y - P.y) < 0.1, err || `dx ${(m.x - P.x).toFixed(3)} dy ${(m.y - P.y).toFixed(3)}`);
+    const m2 = { ph: 2, t: 2999.999, ang: Math.PI / 2, rad: 100, k0: 1, sq0: 1, tr: [], sp: [] };
+    try { stepMet(m2, 0.001, T); } catch (e) { err = e.message; }
+    const rr = 20 * 0.2; chk('ph 2 끝 세로 눌림 0.5', !err && Math.abs((m2.y - T.y) - Math.sin(m2.ang) * rr * 0.5) < 0.01, err || (m2.y - T.y).toFixed(3));
+  } }
+// R488: 은하 회전이 멈추면(window.jvHold) 블랙홀, 유성 루프(bhTick)와 BATCH JOB 자동 스크롤(bjAuto)도 멈추고 풀리면 이어감
+{ const jsrc = require('fs').readFileSync(path.join(dir, 'orch-orbit.js'), 'utf8'); const tb = fnBody(jsrc, 'bhTick'), ab = fnBody(jsrc, 'bjAuto'), sb = fnBody(jsrc, 'stepMet');
+  chk('R488 bhTick, bjAuto 함수를 찾음', !!tb && !!ab);
+  if (tb && ab) {
+    const win = { jvHold: false }, doc = { visibilityState: 'visible', hasFocus: () => false }, raf = () => 1;
+    const log = { step: [], met: [], hole: [], draw: 0 }; const mets = [{ sp: [{ x: 0, y: 0, vx: 1, vy: 1, al: 0.8 }] }];
+    const bhTick = new Function('window', 'document', 'requestAnimationFrame', 'log', 'mets', 'let raf = 0, run = true, last = 0, snapAt = 0, prev = null, ht = 0; const fit = () => {}, cards = () => null, hole = () => ({ x: 0, y: 0 }), step = d => log.step.push(d), drawHole = t => log.hole.push(t), stepMet = (m, d) => log.met.push(d), drawMets = () => { log.draw++; }; return (' + tb + ')')(win, doc, raf, log, mets);
+    bhTick(1000); bhTick(1020); win.jvHold = true; const sx = mets[0].sp[0].x; bhTick(1040); bhTick(1060); const held = mets[0].sp[0].x === sx; win.jvHold = false; bhTick(1080);
+    chk('R488 bhTick: 멈춤 동안 step, stepMet 의 dt = 0, 그리기는 계속, 풀리면 dt 20', log.step.join() === '16,20,0,0,20' && log.met.join() === '16,20,0,0,20' && held && log.draw === 5, log.step.join());
+    chk('R488 drawHole 시각도 멈춤 동안 그대로(안으로 줄어드는 고리)', log.hole[1] === log.hole[2] && log.hole[2] === log.hole[3] && log.hole[4] - log.hole[3] === 20, log.hole.join());
+    const bj = { scrollHeight: 1000, clientHeight: 100, scrollTop: 0, dataset: {}, matches: () => false }; win.jvHold = false;
+    const bjAuto = new Function('window', 'document', 'requestAnimationFrame', '$', 'getComputedStyle', 'const on = true, reduce = false, BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0, bjWait = 0, bjHover = false, bjT0 = 0, bjRaf = 0; return (' + ab + ')')(win, doc, raf, () => bj, () => ({ display: 'block' }));
+    bjAuto(1000); bjAuto(1100); const p1 = bj.scrollTop; win.jvHold = true; bjAuto(1200); bjAuto(1300); const p2 = bj.scrollTop; win.jvHold = false; bjAuto(1400); const p3 = bj.scrollTop;
+    chk('R488 bjAuto: 멈춤 동안 스크롤 그대로, 풀리면 그 자리에서 이어감', p1 > 0 && p2 === p1 && Math.abs(p3 - p1 * 2) < 0.001, `${p1} ${p2} ${p3}`);
+  }
+  if (sb) {
+    const stepMet = new Function('TAU', 'R', 'CR', 'orbit', 'window', 'rings', 'let absorbed = 0, flare = 0; return (' + sb + ')')(Math.PI * 2, 10, 20, () => [0, 0], { innerWidth: 1000, innerHeight: 1000 }, []);
+    const m = { ph: 2, t: 500, ang: 1, rad: 100, k0: 1, sq0: 1, x: 1, y: 2, tr: [{ x: 0, y: 0, k: 1 }], sp: [] }; for (let i = 0; i < 200; i++) stepMet(m, 0, { x: 500, y: 300 });
+    chk('R488 stepMet dt 0: 꼬리 점과 불꽃이 쌓이지 않음(오래 멈춰도 꼬리 모양 유지)', m.tr.length === 1 && m.sp.length === 0 && m.t === 500, `${m.tr.length} ${m.sp.length}`);
+  } }
 
 console.log(ok ? 'ALL PASS' : 'SOME FAIL');
 process.exit(ok ? 0 : 1);

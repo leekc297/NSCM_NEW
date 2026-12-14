@@ -4,6 +4,7 @@
 //   판 = SKILL.md 머리(--- ~ ---) 의 version 줄(metadata 아래 들여쓴 version 도 읽음). 없으면 ''
 //   단계별 연결 = project.json skills.steps, pack.json skills.steps 의 { "<단계>": ["스킬", ...] }
 //   필수 스킬이 하나라도 없는 팩 축 = '프로젝트 스킬 만들기 BATCH JOB 초안'(재료 = 프로젝트 분석 산출물, 팩 룰)
+//   2026-12-13 개선안 20261204215826_SELF: 팩 없는 축 1건씩, project.json 필수 스킬 없음 1건도 초안(재료 = 프로젝트 분석 산출물)
 //   설치, 내려받기는 하지 않음(읽기만). candidates, install 은 아래 설명(승인 기록 없는 install 거부)
 'use strict';
 const fs = require('fs');
@@ -63,7 +64,7 @@ function addSteps(map, steps) {
  * @returns { dirs, rows, installed, drafts, counts }
  *   rows = [{ name, need: 'required'|'recommended', from: [{ kind: 'pack', axis, pack } | { kind: 'project' }], status: '설치됨'|'없음', places: [{ where, dir }], version, steps }]
  *   installed = 설치됐지만 선언에 없는 스킬 포함 전체 [{ name, where, dir, version }]
- *   drafts = [{ axis, pack, missing, title, materials }]
+ *   drafts = [{ kind: 'pack'|'nopack'|'project', axis, pack, missing, title, materials }] project 는 axis, pack 이 ''
  */
 function table(ctx, opt) {
   opt = opt || {};
@@ -103,16 +104,27 @@ function table(ctx, opt) {
   for (const f of found) for (const n of Object.keys(f.list).sort()) installed.push({ name: n, where: f.where, dir: f.list[n].dir, version: f.list[n].version });
 
   const drafts = [];
+  const isMissing = s => !!need.get(s) && need.get(s).status === '없음';
+  const inPackDraft = new Set();
   for (const p of packs) {
-    if (!p || p.missing || p.error) continue;
-    const missing = strList(p.skills && p.skills.required).filter(s => need.get(s) && need.get(s).status === '없음');
+    if (!p || p.error) continue;
+    if (p.missing) { // 팩 없는 축: 팩 선언을 읽을 수 없어 없는 스킬 이름은 비워 둠
+      drafts.push({ kind: 'nopack', axis: p.axis, pack: p.name, missing: [], title: `프로젝트 스킬 만들기 BATCH JOB 초안: ${p.axis}/${p.name} (팩 없음)`, materials: ['프로젝트 분석 산출물'] });
+      continue;
+    }
+    const missing = strList(p.skills && p.skills.required).filter(isMissing);
     if (!missing.length) continue;
+    missing.forEach(s => inPackDraft.add(s));
     drafts.push({
+      kind: 'pack',
       axis: p.axis, pack: p.name, missing,
       title: `프로젝트 스킬 만들기 BATCH JOB 초안: ${p.axis}/${p.name} (없는 스킬 ${missing.join(', ')})`,
       materials: ['프로젝트 분석 산출물', `팩 룰 ${p.file ? path.dirname(p.file) : p.dir}`]
     });
   }
+  // 프로젝트 필수 스킬: 팩 초안에 이미 든 이름은 뺌
+  const pjMissing = [...new Set(strList(pjSkills.required))].filter(s => isMissing(s) && !inPackDraft.has(s));
+  if (pjMissing.length) drafts.push({ kind: 'project', axis: '', pack: '', missing: pjMissing, title: `프로젝트 스킬 만들기 BATCH JOB 초안: project.json (없는 스킬 ${pjMissing.join(', ')})`, materials: ['프로젝트 분석 산출물'] });
 
   const counts = { need: rows.length, installed: rows.filter(r => r.status === '설치됨').length, missing: rows.filter(r => r.status === '없음').length };
   return { dirs, rows, installed, drafts, counts };

@@ -3,7 +3,7 @@
   "at": "2026-12-04T02:59:53+09:00",
   "ms": 1796320793823,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "ladder ln recursig broad usercheck bundle condition first baseline",
   "title": "개념 재정립: 진단 사다리 L4 올림 재발 판정을 묶음 감지 조건 재참 우선으로 바꾸고 넓은 재발 서명은 세지 않음",
   "evidence": "ladder.json L4|struct|usercheck|U8 why '서명 재발 156건(R12 23, 이벤트 133)' · 20261202091416_SELF.json recurSig rules [\"R12\"], events [{type incident}] · incidents 20261203_190051_R12_ALL 'S5 실행 오류: orch-batch.writeOpen', 20261203_193526_R12_ALL_4 'S13 U21 VMO 반영 실패' · ui.json 효력 뒤 miss 2행(inc, gapMs 332456, 106916 < 600000), last.prop received 301 total 1441 gapMs 0 · orch-ladder.js:212-234(서명 있으면 묶음 근거 안 봄), :281(R12 단독 경고는 지시문 글뿐) · orch-recursig.js:13-35(넓은 조건 검사 없음) · proposals 폴더 rules [\"R12\"] 단독 11개, events type incident 6개 · 진단 사다리 묶음 L4|struct|usercheck|U8 · 문서 .vibe/orch/vision/concept_20261204_L4_struct_usercheck_U8.md",
@@ -21,7 +21,18 @@
   "levelWhy": "L3 구조 개선안 20261202091416_SELF 효력(2026-12-03 18:57:39) 뒤 사다리가 '서명 재발 156건'으로 L4 를 올림(ladder.json L4|struct|usercheck|U8). 같은 판정 개념이 U8 목적(화면 표시 누락 감시)과 어긋나 개념 단계로 다룸. 효력 뒤 U8 감지기 fail 0건이라 U8 화면 문제는 재발하지 않았음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T16:50:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "L4 단계 원장으로 진행(단계 3개, 단계마다 하위 안 반영). 원장 .vibe/orch/vision/plans.json"
+    },
+    {
+      "at": "2026-12-10T02:15:52+09:00",
+      "by": "VMO",
+      "what": "L4 단계 원장 전 단계 끝(3개). 반영 완료"
+    }
+  ],
   "plain": {
     "what": "VMO 가 '고쳐도 다시 나는 문제'라고 판단할 때, 사용자가 지적한 화면 문제가 실제로 다시 보이는지를 먼저 봄. 관계없는 다른 오류 건수로 큰 재검토를 시작하지 않음.",
     "risk": "다시 나는 기록에 시각이 없는 묶음은 재검토로 오르지 않을 수 있음. 반복 수정 묶음에서 넓게 적은 재발 기준은 '측정 못 함'으로 남아 사람이 볼 때까지 재검토가 늦어짐.",
@@ -47,12 +58,13 @@
     "note": "재발 = 효력 뒤 ladder.json 에 L4|struct| 묶음이 생겼는데 그 묶음 감지 조건 근거가 효력 뒤 0건인 경우. 사건 규칙과 이벤트 줄로 남지 않아 rules, events 를 적지 못함. 확인은 ladder.json 대조"
   },
   "kind": "fix",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 03:10:12",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
-  },
-  "autoWaitMs": 1801505412479,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796802647385,
+  "autoFp": "4907d169c5",
+  "plan": "20261204025953_VISION",
+  "appliedMs": 1796836552370
 }

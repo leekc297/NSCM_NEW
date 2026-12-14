@@ -3,7 +3,7 @@
   "at": "2026-12-09T04:49:02+09:00",
   "ms": 1796759342749,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_wb_donemark 이력 기록 검사식을 history.begin 호출로 좁힘",
   "title": "t_wb_donemark ⑨ 이력 기록 검사식을 history.begin 호출로 좁힘",
   "evidence": "test/t_wb_donemark.js:64 전체 문구 개수 = 3 비교 · workbench.js:1414 evt(p, 'claude.autocompact', { ..., win: this.free ? 'vma' : 'vmu', ... }) 는 이력 기록 아님 · 이력 기록 = workbench.js:1438, 1733, 2332 · 2026-12-09 시험 결과 FAIL ⑨ 이력 기록 3곳 win · 같은 시험 파일 대기 안 20261209044519_INC 는 원인 미확인 상태라 dupOf 아님",
@@ -18,14 +18,88 @@
   "levelWhy": "시험 검사식 1곳의 오판 1건. 같은 서명 과거 사건 0건이고 같은 원인 재발 없음",
   "incident": "20261208_230544_R12_ALL_7",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T15:49:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T15:53:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1549"
+    },
+    {
+      "at": "2026-12-09T15:53:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T15:54:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초) · 0.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T15:54:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 15:53:44 반영 전 node tools/VibeManager/test/t_wb_donemark.js tools/VibeManager → 'FAIL ⑨ 이력 기록 3곳 win', 'SOME FAIL'(PASS 13, FAIL 1). node -e 개수: old 4, new 3. 2026-12-09 15:54 반영 뒤 node --check 통과, 같은 시험 → 'PASS ⑨ 이력 기록 3곳 win', 'ALL PASS'(PASS 14). 반영 전 → 반영 뒤 = PASS 13, FAIL 1 → PASS 14, · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T15-53-35_20261209044902INC_claude_orch.log",
+      "sec": 31,
+      "costUsd": 0.45808659999999995,
+      "files": [
+        "tools/VibeManager/test/t_wb_donemark.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:02:36+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 265/270개 파일 통과(PASS 6949, FAIL 10), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 5개 파일 7초(다시 실패 5) · 시험 실패 2건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_timeout_burst.js → 20261203112618_REVIEW, t_orch_watch_fecpu.js → 20261203112618_REVIEW)"
+    }
+  ],
   "kind": "detector",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 04:52:28",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796798983717,
+  "autoFp": "f6a5000921",
+  "testsChecked": true,
+  "applyStartMs": 1796799214666,
+  "aiEndMs": 1796799247036,
+  "verifyJudge": {
+    "at": "2026-12-09T15:54:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801943548733,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초) · 0.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1549",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796799251617,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wb_donemark.js tools/VibeManager · 반영 전 PASS 13, FAIL 1(⑨ 이력 기록 3곳 win), SOME FAIL · 반영 뒤 PASS 14, FAIL 0, ALL PASS · 새 식 개수 미리 실행 3(종전 식 4)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_wb_donemark.js"
+    ],
+    "verify_result": "2026-12-09 15:53:44 반영 전 node tools/VibeManager/test/t_wb_donemark.js tools/VibeManager → 'FAIL ⑨ 이력 기록 3곳 win', 'SOME FAIL'(PASS 13, FAIL 1). node -e 개수: old 4, new 3. 2026-12-09 15:54 반영 뒤 node --check 통과, 같은 시험 → 'PASS ⑨ 이력 기록 3곳 win', 'ALL PASS'(PASS 14). 반영 전 → 반영 뒤 = PASS 13, FAIL 1 → PASS 14, FAIL 0",
+    "note": "64행 검사식만 history.begin 호출 줄로 좁힘. workbench.js 는 고치지 않음. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261209044902_INC",
+  "earlyClosed": "2026-12-09T15:54:11+09:00"
 }

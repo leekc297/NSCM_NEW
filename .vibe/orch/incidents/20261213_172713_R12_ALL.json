@@ -1,0 +1,91 @@
+{
+  "id": "20261213_172713_R12_ALL",
+  "at": "2026-12-13T17:27:13+09:00",
+  "ms": 1797150433183,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_packs.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_packs.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 28 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 종료 코드 0 0.1s 오류 도메인 검사 entities.csv:6 attr_id 'ITEM_GRP_CD' 약어 'GRP' 가 glossary.csv abbr 에 없음 / 도메인 검사 entities.csv:7 attr_id 'UNIT_CD' 약어 'UNIT' 가 glossary. / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_packs.js",
+    "file": "t_packs.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T17:27:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T17:30:02+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 17:16 에 반영된 20261209005116_SELF 가 칸 이름 약어를 glossary.csv abbr 와 대조하는 검사를 추가함(tools/packs/domain/_lib/domain_check.js:294-301). tools/packs/domain/scm/glossary.csv 에 약어 34종이 없어 39칸(entities.csv 31, industry 8)이 오류가 되고 t_packs.js R1 이 domain-scm 1건, 팩 합계 15/16 1건으로 실패함. 반영 기록에도 같은 실패가 있음(tools/VibeMana · 수정 2개 파일 · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_gen_db.js · 허용 범위 밖 파일 변경 5개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/vm_multi_project/p12/scale_compare.json, tools/VibeManager/CHANGELOG.md · 같은 개선안이 이미 있음 20261213164846_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "B",
+      "log": ".vibe\\logs\\2026-12-13T17-27-18_inc20261213172713R12ALL_claude_orch.log",
+      "sec": 160,
+      "turns": 28,
+      "costUsd": 1.1300316000000001,
+      "files": [
+        "tools/Harness/generative/g4_auth.js",
+        "tools/Harness/generative/g4_db.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:30:07+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213164846_SELF 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "17:16 에 반영된 20261209005116_SELF 가 칸 이름 약어를 glossary.csv abbr 와 대조하는 검사를 추가함(tools/packs/domain/_lib/domain_check.js:294-301). tools/packs/domain/scm/glossary.csv 에 약어 34종이 없어 39칸(entities.csv 31, industry 8)이 오류가 되고 t_packs.js R1 이 domain-scm 1건, 팩 합계 15/16 1건으로 실패함. 반영 기록에도 같은 실패가 있음(tools/VibeManager/CHANGELOG.md:23).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "t_packs.js 단독 재실행",
+        "result": "PASS 28 FAIL 2 재현(2026-12-13 17:28)"
+      },
+      {
+        "grade": "A",
+        "what": "임시 사본의 SCM glossary.csv 에 대기 안 20261213164846_SELF 의 약어 34종을 시험용 라벨로 넣고 domain_check.js 실행. 사본은 삭제함",
+        "result": "unregistered 39 → 0, ok false → true, 기존 abbr 중복 없음(17:29)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_packs.js → PASS 28 FAIL 2(2026-12-13 17:28, 수정 전). 임시 사본 domain_check.js domain/scm → pass 1 fail 0(17:29). 실제 파일 수정 뒤 t_packs.js 는 미실행(대기 안 반영 전)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "SCM 팩 glossary.csv 에 칸 이름 약어 34종 등록",
+      "sig": "SCM 팩 glossary.csv 에 칸 이름 약어 34종 등록",
+      "dupOf": "20261213164846_SELF",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "시험 실패 1건, 같은 서명 과거 사건 0건. 원인 1개(약어 미등록)로 FAIL 2건이 설명됨",
+      "evidence": "tools/packs/domain/_lib/domain_check.js:294-301 약어 검사. domain_check.js tools/packs/domain/scm 실행 결과 unregistered 39. 임시 사본에 34종을 넣으면 unregistered 0, ok true(2026-12-13 17:29). 사건 20261213_172713_R12_ALL",
+      "targets": [
+        "tools/packs/domain/scm/glossary.csv"
+      ],
+      "before_after": "약어 34종 없음 → GRP, UNIT, USE, REGION, MIN, LOT, SIZE, VALID, FROM, TO, PARENT, CHILD, PER, LOSS, WORK, START, WEEKS, BASE, CONFIRM, PRIORITY, ID, NET, REQ, HOUR, END, METHOD, MATERIAL, GRADE, WEIGHT, SHELF, EXPIRE, QC, EOL, ALT 행 추가. 열 = term_id, label_ko, label_en, abbr, kind, row_status(초안), note. MES 팩 glossary.csv 에 같은 약어가 있으면 그 라벨을 씀",
+      "verify": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm(지금 unregistered 39, ok false, 기대 unregistered 0, ok true). node tools/VibeManager/test/t_packs.js(지금 PASS 28 FAIL 2, 기대 FAIL 0)",
+      "rollback": "tools/packs/domain/scm/glossary.csv 를 반영 전 .bak 으로 되돌림"
+    }
+  },
+  "proposal": "20261213164846_SELF",
+  "snap": "20261213_172713_R12_ALL",
+  "autoRec": "2026-12-13T17:30:07+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213164846_SELF",
+    "at": "2026-12-13T17:30:07+09:00"
+  },
+  "progressAt": "2026-12-13T17:30:07+09:00"
+}

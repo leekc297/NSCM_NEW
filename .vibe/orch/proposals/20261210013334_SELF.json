@@ -1,0 +1,149 @@
+{
+  "id": "20261210013334_SELF",
+  "at": "2026-12-10T01:33:34+09:00",
+  "ms": 1796834014044,
+  "source": "self",
+  "status": "applied",
+  "sig": "lnplan cacgbcaeacfjfd_vision step c",
+  "title": "진단 사다리 L4 올림 재발 판정을 묶음 감지 조건 재참 우선으로 바꾸고 넓은 재발 서명은 세지 않음 · 단계 2",
+  "evidence": "L4 단계 원장 20261204025953_VISION 단계 2/3 · 문서 .vibe/orch/vision/concept_20261204_L4_struct_usercheck_U8.md",
+  "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/test/t_orch_recursig.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "orch-recursig.js norm 이 R12 단독, 'R12|S숫자' 뒤 칸 없음, events type incident 를 broad 로 표시하고 hits 가 미측정 처리. hits 에 효력 전 같은 길이 구간 건수 base 를 같이 돌려 n ≤ base 면 재발 아님 · 상세 = .vibe/orch/vision/concept_20261204_L4_struct_usercheck_U8.md 전환 절 단계 2",
+  "verify": "20261202091416_SELF 서명으로 hits 결과 unmeasured, 20261122000646_SELF(endRun) 서명 결과 종전과 같음",
+  "rollback": "VMO 개선안 탭 되돌리기로 orch-ladder.js, orch-recursig.js, SKILL.md, t_orch_ladder_recur_time.js 를 반영 때 만든 .bak 으로 복원. 종전 판정만 급히 되돌릴 때는 harness.json orch.l4ByFileEdits true(서명 미사용 종전 동작)",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "L4 단계 원장 20261204025953_VISION 단계 2",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T01:49:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T01:51:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 275/276개 파일 통과(PASS 7263, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0149"
+    },
+    {
+      "at": "2026-12-10T01:51:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 01:57:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T01:58:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 275/276개 파일 통과(PASS 7273, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-recursig.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 01:58:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210015831_SELF"
+    },
+    {
+      "at": "2026-12-10T01:58:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10. 반영 전 → 반영 뒤: 091416_SELF n 1219 → unmeasured(n 0), 000646_SELF n 25 → 25, n 4 → 4(rules, events 같음). node --check orch-recursig.js 통과. t_orch_recursig.js PASS 26 ALL PASS. t_run_end.js PASS 65 ALL PASS. t_orch_ladder_recur_time.js PASS 25 ALL PASS. run_all.js: 'SOME FAIL 파일 275/276 PASS  · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/test/t_orch_ladder_recur_time.js",
+      "log": ".vibe\\logs\\2026-12-10T01-51-06_20261210013334SELF_claude_orch.log",
+      "sec": 351,
+      "costUsd": 1.5012878000000005,
+      "files": [
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_run_end.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T09:30:42+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "self": true,
+  "check": "L4plan",
+  "selfKey": "L4plan|20261204025953_VISION|2",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_recursig.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "plan": "20261204025953_VISION",
+  "planStep": 2,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796834966816,
+  "autoFp": "b137edd9ff",
+  "applyStartMs": 1796835065091,
+  "aiEndMs": 1796835417777,
+  "verifyJudge": {
+    "at": "2026-12-10T01:57:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 275/276개 파일 통과(PASS 7273, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261210_self0149",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-recursig.js"
+  ],
+  "appliedMs": 1796835511494,
+  "synced": [
+    "orch-recursig.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/rsv/v.js (incidents 폴더 전체, events.jsonl 끝 6MB, untilMs 2026-12-10 00:00). 20261202091416_SELF(since 12-03 18:57:39): 반영 전 n 1219(R12 177, events 1042) → 반영 뒤 n 0, unmeasured true, broad [rule:R12, event:incident]. 20261122000646_SELF since 0: 반영 전 n 25(R11 11, R5|gone 12, R14 1, events 1) → 반영 뒤 같음(+base 0, recur true). since 12-01 00:00: 반영 전 n 4(R5|gone 4) → 반영 뒤 같음(+base 6, recur false)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-recursig.js",
+      "tools/VibeManager/test/t_orch_recursig.js",
+      "tools/VibeManager/test/t_run_end.js",
+      "tools/VibeManager/test/t_orch_ladder_recur_time.js"
+    ],
+    "verify_result": "2026-12-10. 반영 전 → 반영 뒤: 091416_SELF n 1219 → unmeasured(n 0), 000646_SELF n 25 → 25, n 4 → 4(rules, events 같음). node --check orch-recursig.js 통과. t_orch_recursig.js PASS 26 ALL PASS. t_run_end.js PASS 65 ALL PASS. t_orch_ladder_recur_time.js PASS 25 ALL PASS. run_all.js: 'SOME FAIL 파일 275/276 PASS 7273 FAIL 1', FAIL = t_spec_ctx.js N1(반영 전부터 어긋난 항목). doc_style.py orch-recursig.js --quiet: '문장 0 | 위반 0'(반영 전 0)",
+    "note": "norm 이 R12 단독, R12|S숫자 뒤 칸 없음, events type incident 를 broad 로 표시하고 rules, events 원문은 그대로 저장함. hits 는 broad 를 세지 않고 남은 조건이 없으면 unmeasured true. base(효력 전 같은 길이 구간 건수), baseFrom, baseTo, recur(n > base), baseCut(events 첫 줄이 기준 구간보다 늦음)을 함께 돌려줌. n, rules, events, items 의미는 종전과 같음. 1차 run_all 에서 t_orch_ladder_recur_time.js ⑪-1 이 종전 넓은 서명 건수 '서명 재발 1건' 문구를 기대해 FAIL. L4 미생성, L3 유지 판정은 같고 표시 건수만 1 → 0 으로 바뀌었음. 개선안 rollback 목록과 개념 문서 전환 절 '바뀌는 것'에 이 시험 파일이 있어 기대 문구 1줄만 고침(targets 밖 수정 1건). orch-ladder.js 는 targets 밖이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "orch-ladder.js recurOf 가 hits 의 unmeasured, base, recur 를 판정과 why 에 쓰도록 바꿈",
+        "evidence": "tools/VibeManager/orch-ladder.js:223-225 recurOf 는 h.n 만 보고 문구 '서명 재발 N건'을 만들며, 236행은 rc.n < 1 로만 보류함. 이번 반영으로 hits 가 unmeasured, base, recur 를 돌려주지만 사다리가 읽지 않아, 기준선 이하 재발도 n ≥ 1 이면 L4 로 오르고 넓은 서명은 '서명 재발 0건(없음)'으로 보임",
+        "targets": [
+          "tools/VibeManager/orch-ladder.js",
+          "tools/VibeManager/test/t_orch_ladder_recur_time.js"
+        ],
+        "before_after": "전: rc.n < 1 일 때만 보류, 문구에 기준선 없음 → 후: h.unmeasured 면 '재발 미측정(넓은 조건 R12 등)'으로 보류, !h.recur 면 '효력 뒤 n건 ≤ 효력 전 base건'으로 보류, why 에 효력 전, 효력 뒤 건수와 baseCut 미확인 표시",
+        "verify": "node tools/VibeManager/test/t_orch_ladder_recur_time.js 에 base ≥ n 사례 추가 후 L4 미생성 확인. 지금 값: 미측정(반영 전)",
+        "rollback": "orch-ladder.js .bak 복원 또는 harness.json orch.l4ByFileEdits true",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261210013334_SELF",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
+}

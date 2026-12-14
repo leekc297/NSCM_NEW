@@ -1,67 +1,325 @@
 {
- "id": "20261201022120_SELF",
- "at": "2026-12-01T02:21:20+09:00",
- "ms": 1796059280557,
- "source": "self",
- "status": "pending",
- "sig": "sn before value unmeasured in confirm line",
- "title": "자가진단 미확인 추적(S6)이 반영 뒤 값이 있는 확인 줄을 '반영 전 미측정' 때문에 남은 일로 세는 결함",
- "evidence": "orch-history.js:84~93 isUnverifiedSentence 는 낱말 '미측정' 앞이 '반영 전' 인지 보지 않음. orch-history.js:179~181 이 '- 확인' 줄 조각에 이 함수를 씀. 고치기 전 값은 반영 뒤에 다시 잴 수 없어 이 항목은 닫을 수 없음. unverifiedOpen 4건: CL:2026-12-01:1bcquk2 '오류 출력 없음(반영 전 구문 검사는 미측정)', CL:2026-11-30:1pzlku0 '반영 전 미측정 → 반영 뒤 14건 PASS', CL:2026-11-30:1o85c7g '반영 전 미측정(명령이 권한에 막힘), 반영 뒤 SYNTAX_OK', CL:2026-11-30:vxxy76 '반영 뒤 ALL PASS(반영 전 값 미측정)'. worklog.jsonl 을 '반영 전…미측정' 으로 찾은 결과 중 같은 형태 13건: 줄 3, 125, 195, 448, 644, 1529, 2146, 2216, 2387, 2403, 2546(2건), 2876. CHANGELOG.md:765 에 '반영 전 미측정 → 값 형태는 개선안 범위가 아니라 종전대로 셈' 으로 남은 것임. 반증: 반영 뒤 값도 없는 조각이면 남은 일이 맞음. 줄 195 'run_all.js: 반영 전 미측정, 반영 뒤 미측정', 줄 2432 '반영 전 값 미측정 → 반영 뒤 값 미측정' 2건이 여기에 해당하며 계속 세야 함",
- "targets": [
-  "tools/VibeManager/orch-history.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_histauto.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_improve.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_s6_group.js"
- ],
- "before_after": "변경 전: '- 확인' 줄 조각에 '미측정' 이 있으면 반영 전 값 이야기여도 남은 일 1건 → 변경 후: isUnverifiedSentence 의 낱말 판정 앞에서 반영 전 값 표기만 지움. (가) 괄호 '(반영 전 … 미측정)' 은 괄호 앞에 다른 글이 있고 괄호 안에 '반영 뒤' 가 없을 때 지움. (나) 괄호 밖 '반영 전[ 값][:] 미측정' 은 같은 조각 뒤쪽에 '반영 뒤' 가 있을 때만 지움. '반영 뒤 미측정', '반영 뒤 값 미측정', '반영 전 미실행', '편집 전 측정 미실행' 은 종전대로 셈. '- 미확인:' 줄은 이 함수를 거치지 않으므로 바뀌지 않음. 순서 16 안 20261130115502_SELF 와 순서 17 안 20261130150444_SELF 가 같은 파일을 고치므로 고치기 직전에 다시 읽음. 시험 추가: 세지 않을 원문 6종(1bcquk2, 1pzlku0, 1o85c7g, vxxy76, vu7hg2 '반영 뒤 0건(반영 전 CR 0건, 0x08 미측정)', '반영 전: 미측정(편집 전 run_all.js 실행 2회가 권한 확인에서 차단) → 반영 뒤: node …')과 그대로 셀 원문 5종('run_all.js: 반영 전 미측정, 반영 뒤 미측정(지시에 따라 실행하지 않음).', '반영 전 값 미측정 → 반영 뒤 값 미측정.', '반영 전 미측정, 실화면 미확인.', '편집 전 측정 미실행.', '- 미확인: 반영 뒤 확인 1건: 구간 줄 수(반영 전 미측정).')",
- "verify": "1) node tools/VibeManager/test/t_orch_history.js: 반영 전 미측정(node 실행이 권한에 막힘) → 반영 뒤 더한 11종이 PASS. 같은 시험을 코드 수정 전에 돌리면 세지 않을 6종이 FAIL 인지 함께 적음. 2) CHANGELOG.md 읽기 전용 비교(parseChangelog 의 unverified, 파일 쓰기 없음): 위 worklog 13건의 문장이 반영 전 13건(2026-12-01 worklog.jsonl 검색) → 반영 뒤 0건. 남아야 할 줄 195 의 run_all.js 문장, 줄 2432 문장은 반영 전 2건 → 반영 뒤 2건. 빠진 문장을 원문으로 모두 적고 새로 생긴 문장이 없는지 적음",
- "rollback": "VMO 창 개선안 탭의 되돌리기 또는 orch-history.js, t_orch_history.js 의 .bak_ 사본 복원",
- "impact": "fix",
- "level": "L2",
- "levelWhy": "한 판별 함수(isUnverifiedSentence)의 오판 1종. 기록 13건이 같은 문구 형태임. 글 해석 자체를 줄이는 구조 개선은 대기 안 20261130115502_SELF 가 맡고, 그 안은 '- 확인' 줄 해석을 종전대로 남긴다고 적어 이 오판은 그 안 뒤에도 남음",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
-  }
- ],
- "plain": {
-  "what": "",
-  "risk": "",
-  "undo": ""
- },
- "self": true,
- "check": "S6",
- "selfKey": "S6|groups",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_histauto.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_improve.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_s6_group.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "autoWaitMs": 1801473984264,
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "묶음 밖"
- },
- "autoTried": false
+  "id": "20261201022120_SELF",
+  "at": "2026-12-01T02:21:20+09:00",
+  "ms": 1796059280557,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn before value unmeasured in confirm line",
+  "title": "자가진단 미확인 추적(S6)이 반영 뒤 값이 있는 확인 줄을 '반영 전 미측정' 때문에 남은 일로 세는 결함",
+  "evidence": "orch-history.js:84~93 isUnverifiedSentence 는 낱말 '미측정' 앞이 '반영 전' 인지 보지 않음. orch-history.js:179~181 이 '- 확인' 줄 조각에 이 함수를 씀. 고치기 전 값은 반영 뒤에 다시 잴 수 없어 이 항목은 닫을 수 없음. unverifiedOpen 4건: CL:2026-12-01:1bcquk2 '오류 출력 없음(반영 전 구문 검사는 미측정)', CL:2026-11-30:1pzlku0 '반영 전 미측정 → 반영 뒤 14건 PASS', CL:2026-11-30:1o85c7g '반영 전 미측정(명령이 권한에 막힘), 반영 뒤 SYNTAX_OK', CL:2026-11-30:vxxy76 '반영 뒤 ALL PASS(반영 전 값 미측정)'. worklog.jsonl 을 '반영 전…미측정' 으로 찾은 결과 중 같은 형태 13건: 줄 3, 125, 195, 448, 644, 1529, 2146, 2216, 2387, 2403, 2546(2건), 2876. CHANGELOG.md:765 에 '반영 전 미측정 → 값 형태는 개선안 범위가 아니라 종전대로 셈' 으로 남은 것임. 반증: 반영 뒤 값도 없는 조각이면 남은 일이 맞음. 줄 195 'run_all.js: 반영 전 미측정, 반영 뒤 미측정', 줄 2432 '반영 전 값 미측정 → 반영 뒤 값 미측정' 2건이 여기에 해당하며 계속 세야 함",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: '- 확인' 줄 조각에 '미측정' 이 있으면 반영 전 값 이야기여도 남은 일 1건 → 변경 후: isUnverifiedSentence 의 낱말 판정 앞에서 반영 전 값 표기만 지움. (가) 괄호 '(반영 전 … 미측정)' 은 괄호 앞에 다른 글이 있고 괄호 안에 '반영 뒤' 가 없을 때 지움. (나) 괄호 밖 '반영 전[ 값][:] 미측정' 은 같은 조각 뒤쪽에 '반영 뒤' 가 있을 때만 지움. '반영 뒤 미측정', '반영 뒤 값 미측정', '반영 전 미실행', '편집 전 측정 미실행' 은 종전대로 셈. '- 미확인:' 줄은 이 함수를 거치지 않으므로 바뀌지 않음. 순서 16 안 20261130115502_SELF 와 순서 17 안 20261130150444_SELF 가 같은 파일을 고치므로 고치기 직전에 다시 읽음. 시험 추가: 세지 않을 원문 6종(1bcquk2, 1pzlku0, 1o85c7g, vxxy76, vu7hg2 '반영 뒤 0건(반영 전 CR 0건, 0x08 미측정)', '반영 전: 미측정(편집 전 run_all.js 실행 2회가 권한 확인에서 차단) → 반영 뒤: node …')과 그대로 셀 원문 5종('run_all.js: 반영 전 미측정, 반영 뒤 미측정(지시에 따라 실행하지 않음).', '반영 전 값 미측정 → 반영 뒤 값 미측정.', '반영 전 미측정, 실화면 미확인.', '편집 전 측정 미실행.', '- 미확인: 반영 뒤 확인 1건: 구간 줄 수(반영 전 미측정).')",
+  "verify": "1) node tools/VibeManager/test/t_orch_history.js: 반영 전 미측정(node 실행이 권한에 막힘) → 반영 뒤 더한 11종이 PASS. 같은 시험을 코드 수정 전에 돌리면 세지 않을 6종이 FAIL 인지 함께 적음. 2) CHANGELOG.md 읽기 전용 비교(parseChangelog 의 unverified, 파일 쓰기 없음): 위 worklog 13건의 문장이 반영 전 13건(2026-12-01 worklog.jsonl 검색) → 반영 뒤 0건. 남아야 할 줄 195 의 run_all.js 문장, 줄 2432 문장은 반영 전 2건 → 반영 뒤 2건. 빠진 문장을 원문으로 모두 적고 새로 생긴 문장이 없는지 적음",
+  "rollback": "VMO 창 개선안 탭의 되돌리기 또는 orch-history.js, t_orch_history.js 의 .bak_ 사본 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "한 판별 함수(isUnverifiedSentence)의 오판 1종. 기록 13건이 같은 문구 형태임. 글 해석 자체를 줄이는 구조 개선은 대기 안 20261130115502_SELF 가 맡고, 그 안은 '- 확인' 줄 해석을 종전대로 남긴다고 적어 이 오판은 그 안 뒤에도 남음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+    },
+    {
+      "at": "2026-12-10T04:49:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:51:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449"
+    },
+    {
+      "at": "2026-12-10T04:51:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:00:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(68.1초), 문장 규칙 위반 0 · 255.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:00:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교: 반영 전 미측정 남은 일 105 → 75, 전체 1492 → 1462, 새 문장 0, 남아야 할 2건 2 → 2. 대상 시험 9개(t_fs_retry, t_orch_histauto, t_orch_history_kind, t_orch_ · 변경 21개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T04-51-46_20261201022120SELF_claude_orch.log",
+      "sec": 276,
+      "costUsd": 1.6072304000000002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vq-route.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:05+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:05+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:13:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:16:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513"
+    },
+    {
+      "at": "2026-12-10T05:16:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:16:10+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:10:05.542Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:22:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(25.7초), 문장 규칙 위반 0 · 344.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:22:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교: 반영 전 미측정 남은 일 105 → 75, 전체 1492 → 1462, 새 문장 0, 남아야 할 2건 2 → 2. 대상 시험 9개(t_fs_retry, t_orch_histauto, t_orch_history_kind, t_orch_ · 변경 10개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-46_20261201022120SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:32+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:32+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:32:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:35:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0532"
+    },
+    {
+      "at": "2026-12-10T05:35:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:35:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:32.309Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:41:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(78.4초), 문장 규칙 위반 0 · 340.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:41:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교: 반영 전 미측정 남은 일 105 → 75, 전체 1492 → 1462, 새 문장 0, 남아야 할 2건 2 → 2. 대상 시험 9개(t_fs_retry, t_orch_histauto, t_orch_history_kind, t_orch_ · 변경 10개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-46_20261201022120SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:51+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:51+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T07:07:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:09:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0707"
+    },
+    {
+      "at": "2026-12-10T07:09:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:09:39+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:51.086Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T07:11:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T07:11:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교: 반영 전 미측정 남은 일 105 → 75, 전체 1492 → 1462, 새 문장 0, 남아야 할 2건 2 → 2. 대상 시험 9개(t_fs_retry, t_orch_histauto, t_orch_history_kind, t_orch_ · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-46_20261201022120SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T09:31:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S6",
+  "selfKey": "S6|groups",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796854069120,
+  "autoFp": "aa6774dac7",
+  "applyStartMs": 1796854177420,
+  "aiEndMs": 1796854180843,
+  "verifyJudge": {
+    "at": "2026-12-10T07:09:44+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261210_self0707",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history.js tools/VibeManager. 코드 수정 전(04:5x): 세지 않을 6종 FAIL(1bcquk2, 1pzlku0, 1o85c7g, vxxy76, vu7hg2, '반영 전: 미측정(편집 전 run_all.js…) → 반영 뒤: node …'), 그대로 셀 5종 PASS, 그 밖의 FAIL 0. 수정 뒤(04:54:04): 11종 PASS, PASS 줄 98, 'ALL PASS'."
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "실제 CHANGELOG.md 를 parseChangelog 로 읽기 전용 비교(파일 쓰기 없음). 반영 전 값과 미측정이 함께 있는 남은 일 105 → 75, 전체 남은 일 1492 → 1462. 빠진 문장 30건, 새로 생긴 문장 0건. 남아야 할 'run_all.js: 반영 전 미측정, 반영 뒤 미측정(지시에 따라 실행하지 않음).', '반영 전 값 미측정 → 반영 뒤 값 미측정.' 2 → 2건. 개선안이 적은 원문 6건 빠짐: 'node --check 3파일 오류 출력 없음(반영 전 구문 검사는 미측정).', 't_orch_sessionwork.js: 반영 전 미측정 → 반영 뒤 14건 PASS, (2026-11-30 17:23:01).', 'node --check 반영 전 미측정(명령이 권한에 막힘), 반영 뒤 SYNTAX_OK.', 't_orch_ladder_recur_time.js 반영 뒤 ALL PASS(반영 전 값 미측정).', 'CR 과 0x08 검색: 반영 뒤 0건(반영 전 CR 0건, 0x08 미측정).', '개선안 확인: 반영 전: 미측정(편집 전 run_all.js 실행 2회가 권한 확인에서 차단) → 반영 뒤: node tools/VibeManager/test/run_all.js …'. 나머지 24건도 모두 '반영 전 미측정' 과 반영 뒤 값이 함께 있는 형태임(t_orch_usercheck, t_perf_job, run_all 174/174, 152/152, 87/87, 85/85, 84/84, t_webview_syntax, engine_selfcheck v1, refs_config 36행, move_list 16624, ddl_compile node --check, na_tools 16/16, run_verify selftest OK, orch-batch exit 0, t_orch_selfapply, t_orch_improve, 14종 반영 뒤만 실행, asis_id_of, hasResult, _2/_3, 파일이 이미 있음 행 있음, RESULT 2026-11-25T04:30, 85/85 권한 차단). worklog.jsonl 13건 줄 번호는 12-01 뒤 원장을 다시 만들어 지금 줄(줄 3 = CLG 로그 기록)과 맞지 않아 CHANGELOG 원문 비교로 대신함. 비교 중 다른 작업이 CHANGELOG.md 에 7줄을 더해 줄 번호 대신 문장 원문으로 비교함."
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history.js"
+    ],
+    "verify_result": "2026-12-10 04:5x~04:55. node --check orch-history.js CHECK_OK, t_orch_history.js CHECK_T_OK. t_orch_history.js: 반영 전 신규 6종 FAIL → 반영 뒤 ALL PASS(PASS 줄 98). CHANGELOG 비교: 반영 전 미측정 남은 일 105 → 75, 전체 1492 → 1462, 새 문장 0, 남아야 할 2건 2 → 2. 대상 시험 9개(t_fs_retry, t_orch_histauto, t_orch_history_kind, t_orch_improve, t_orch_ladder_recur_time, t_orch_selfcheck, t_orch_usercheck, t_orch_userrule, t_s6_group) 모두 exit 0, FAIL 줄 0. python tools/Docs/doc_style.py tools/VibeManager/orch-history.js --quiet → 'orch-history.js | 문장 47 | 위반 0' (반영 전 0 → 반영 뒤 0). run_all.js 전체 시험은 지시대로 실행하지 않음(VMO 게이트가 실행).",
+    "note": "isUnverifiedSentence 앞에 stripBeforeVal 을 더함. 괄호 규칙에는 개선안 문구에 없던 조건(괄호 안 미확인, 미실행이 있으면 지우지 않음)을 더해 다른 할 일을 숨기지 않게 함. '- 미확인:' 줄은 이 함수를 거치지 않아 바뀌지 않음(시험 KEEP 5번째로 확인). 대상 목록의 다른 시험 파일 8개는 고칠 필요가 없어 고치지 않고 실행만 함. 임시 비교 스크립트는 %TEMP%/s6pre 에 둠."
+  },
+  "snap": "prop_20261201022120_SELF",
+  "earlyClosed": "2026-12-10T05:41:48+09:00",
+  "noWave": true,
+  "appliedMs": 1796854282166,
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

@@ -21,7 +21,9 @@ const SHELL_WRITE = /(\bsed\b[^|;&]*\s-i\b|\bperl\b[^|;&]*\s-p?i\b|(^|[^>&0-9])>
 //   SHELL_WRITE 는 orch-usercheck.js 가 쓰므로 그대로 둔다.
 const PS_VALUE_PARAMS = new Set(['path', 'literalpath', 'lp', 'pspath', 'filepath', 'destination', 'dest', 'value', 'encoding', 'filter', 'include', 'exclude', 'inputobject', 'width', 'delimiter', 'stream', 'credential', 'itemtype', 'name', 'newname', 'target', 'erroraction', 'ea']);
 const PATH_PARAM = /^(path|literalpath|lp|pspath|filepath)$/;
-const INLINE_WRITE = /writeFile|appendFile|copyFile|\brename(Sync)?\s*\(|\bunlink(Sync)?\s*\(|\brmSync\s*\(|\.write\(|open\([^)]*['"][wax+]|WriteAll(Text|Lines|Bytes)|AppendAll(Text|Lines)|shutil\.(copy|move)|os\.(remove|replace|rename)|\bSet-Content\b|\bAdd-Content\b|\bOut-File\b/i;
+// 2026-12-10 개선안 20261201094107_SELF: open( 은 쉼표 뒤 모드 글자열(또는 mode=)만 봄. 종전 open\([^)]*['"][wax+] 는 open('…/'+f,'rb')(맞은 자리 '+),
+//   open('a/b.txt') 를 쓰기로 보고 open(p,'r+') 를 놓침(사고 12-01 08:59 python 읽기 명령으로 사본 복원). 역참조는 이름 붙은 묶음(q)이라 번호와 무관. write_text, write_bytes 추가
+const INLINE_WRITE = /writeFile|appendFile|copyFile|\brename(Sync)?\s*\(|\bunlink(Sync)?\s*\(|\brmSync\s*\(|\.write\(|\.write_(text|bytes)\s*\(|open\((?:[^()]|\([^()]*\))*?,\s*(?:mode\s*=\s*)?(?<q>['"])[rbtU]*[wax+][rwaxbt+]*\k<q>|WriteAll(Text|Lines|Bytes)|AppendAll(Text|Lines)|shutil\.(copy|move)|os\.(remove|replace|rename)|\bSet-Content\b|\bAdd-Content\b|\bOut-File\b/i;
 
 /** 셸 명령을 조각으로 나눈다. 조각 = { words:[문자열], redirs:[경로] }. 따옴표 안 글자는 낱말 값으로만 남고 연산자·명령으로 보지 않음 */
 function shellSegments(cmd) {
@@ -75,12 +77,19 @@ function shellSegments(cmd) {
   endSeg(); return segs;
 }
 
-/** 경로 낱말이 파일 이름(base)을 가리키는지. 와일드카드(*, ?)는 이름 부분만 맞춰 봄 */
-function pathHits(tok, base) {
-  const t = String(tok || '').replace(/\\/g, '/').toLowerCase(); const b = t.split('/').filter(Boolean).pop() || '';
-  if (!b) return false; if (b === base) return true;
-  if (/[*?]/.test(b)) { try { return new RegExp('^' + b.replace(/[.+^${}()|[\]]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$').test(base); } catch { return false; } }
-  return false;
+/** 경로 낱말이 rel(저장소 기준 경로) 파일을 가리키는지. 와일드카드(*, ?)는 낱말 단위로 맞춰 봄
+ *  2026-12-10 개선안 20261201094107_SELF: 폴더가 있는 경로는 끝에서부터 폴더까지 비교(rel 의 끝과 같거나 경로가 /rel 로 끝남).
+ *  사고: 이름만 비교해 git show … > .vibe/tmp/ladder_old/orch-ladder.js(11-25), cp … vmold/orch-selfcheck.js(12-01)를 대상 파일 쓰기로 봄.
+ *  폴더 없는 이름, rel 없음, $ % 백틱이 든 경로(값을 모름)는 종전대로 이름만 비교 */
+function pathHits(tok, base, rel) {
+  const t = String(tok || '').replace(/\\/g, '/').toLowerCase().replace(/^(\.\.?\/)+/, ''); const b = t.split('/').filter(Boolean).pop() || '';
+  if (!b) return false;
+  const glob = x => { if (!/[*?]/.test(x)) return null; try { return new RegExp('^' + x.replace(/[.+^${}()|[\]]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$'); } catch { return undefined; } };
+  const segHit = (x, y) => { if (x === y) return true; const g = glob(x); return !!g && g.test(y); };
+  if (!rel || !t.includes('/') || /[$%`]/.test(t)) return segHit(b, base);
+  const p = t.split('/').filter(Boolean); const r = String(rel).replace(/\\/g, '/').toLowerCase().split('/').filter(Boolean);
+  for (let k = 1; k <= Math.min(p.length, r.length); k++) if (!segHit(p[p.length - k], r[r.length - k])) return false;
+  return true;
 }
 /** 디렉터리 대상(rm -r, git checkout .)이 그 파일을 품는지. 실행 위치를 모르므로 '.'·'*'·경로 끝 일부가 맞으면 품는 것으로 봄 */
 function dirHits(tok, rel) {
@@ -113,7 +122,7 @@ function shellWritesFile(cmd, rel, depth = 0) {
   const whole = String(cmd || ''); const base = path.basename(String(rel || '')).toLowerCase(); if (!base) return false;
   const named = whole.toLowerCase().includes(base);
   for (const seg of shellSegments(whole)) {
-    if (seg.redirs.some(t => pathHits(t, base))) return true;
+    if (seg.redirs.some(t => pathHits(t, base, rel))) return true;
     let w = seg.words.slice();
     for (;;) { // 앞붙이 명령·환경 변수 건너뜀
       if (!w.length) break; const h = w[0].toLowerCase();
@@ -141,28 +150,28 @@ function shellWritesFile(cmd, rel, depth = 0) {
     const ps = /-/.test(c) || ['sc', 'ac', 'ri', 'del', 'erase', 'rd', 'cpi', 'mi', 'copy', 'move', 'ren', 'rni'].includes(c);
     const { named: nm, pos } = splitArgs(args, ps);
     const paths = PATH_PARAM_VALS(nm);
-    if (c === 'sed') { if (args.some(a => /^-[a-zA-Z]*i/.test(a) || /^--in-place/.test(a))) { if (pos.some(t => pathHits(t, base))) return true; } continue; }
-    if (c === 'perl') { if (pos.some(t => pathHits(t, base))) return true; continue; } // 여기 오면 -i 있음
+    if (c === 'sed') { if (args.some(a => /^-[a-zA-Z]*i/.test(a) || /^--in-place/.test(a))) { if (pos.some(t => pathHits(t, base, rel))) return true; } continue; }
+    if (c === 'perl') { if (pos.some(t => pathHits(t, base, rel))) return true; continue; } // 여기 오면 -i 있음
     if (['cp', 'mv', 'copy', 'move', 'copy-item', 'move-item', 'cpi', 'mi', 'xcopy', 'robocopy', 'install'].includes(c)) {
       const dest = listVals(nm.destination || nm.dest); const td = listVals(nm.t || nm['target-directory']);
-      if (dest.length) { if (dest.some(t => pathHits(t, base) || dirHits(t, rel) && [...pos, ...paths].some(x => pathHits(x, base)))) return true; continue; }
-      if (td.length) { if ([...pos, ...paths].some(t => pathHits(t, base))) return true; continue; }
-      if (c === 'robocopy') { if (pos.length >= 2 && pos.slice(2).some(t => pathHits(t, base))) return true; continue; }
+      if (dest.length) { if (dest.some(t => pathHits(t, base, rel) || dirHits(t, rel) && [...pos, ...paths].some(x => pathHits(x, base, rel)))) return true; continue; }
+      if (td.length) { if ([...pos, ...paths].some(t => pathHits(t, base, rel))) return true; continue; }
+      if (c === 'robocopy') { if (pos.length >= 2 && pos.slice(2).some(t => pathHits(t, base, rel))) return true; continue; }
       const all = [...paths, ...pos]; const last = all[all.length - 1];
-      if (['mv', 'move', 'move-item', 'mi'].includes(c) && all.slice(0, -1).some(x => pathHits(x, base))) return true; // 옮기면 원래 파일이 없어짐
-      if (last != null && (pathHits(last, base) || (all.length > 1 && all.slice(0, -1).some(x => pathHits(x, base)) && dirHits(last, rel)))) return true;
+      if (['mv', 'move', 'move-item', 'mi'].includes(c) && all.slice(0, -1).some(x => pathHits(x, base, rel))) return true; // 옮기면 원래 파일이 없어짐
+      if (last != null && (pathHits(last, base, rel) || (all.length > 1 && all.slice(0, -1).some(x => pathHits(x, base, rel)) && dirHits(last, rel)))) return true;
       continue;
     }
-    if (['set-content', 'add-content', 'out-file', 'sc', 'ac', 'new-item', 'ni', 'clear-content', 'clc'].includes(c)) { const t = paths.length ? paths : pos.slice(0, 1); if (t.some(x => pathHits(x, base))) return true; continue; }
-    if (['tee', 'tee-object'].includes(c)) { const t = [...paths, ...pos]; if (t.some(x => pathHits(x, base))) return true; continue; }
+    if (['set-content', 'add-content', 'out-file', 'sc', 'ac', 'new-item', 'ni', 'clear-content', 'clc'].includes(c)) { const t = paths.length ? paths : pos.slice(0, 1); if (t.some(x => pathHits(x, base, rel))) return true; continue; }
+    if (['tee', 'tee-object'].includes(c)) { const t = [...paths, ...pos]; if (t.some(x => pathHits(x, base, rel))) return true; continue; }
     if (['rm', 'del', 'erase', 'unlink', 'remove-item', 'ri', 'rmdir', 'rd', 'shred', 'truncate', 'rename-item', 'ren', 'rni'].includes(c)) {
       const t = [...paths, ...(['rename-item', 'ren', 'rni'].includes(c) ? pos.slice(0, 1) : pos)]; const rec = Object.keys(nm).some(n => /^(recurse|recursive)$/.test(n) || (/^[a-z]{1,3}$/.test(n) && n.includes('r'))) || ['rmdir', 'rd'].includes(c);
-      if (t.some(x => pathHits(x, base) || (rec && dirHits(x, rel)))) return true; continue;
+      if (t.some(x => pathHits(x, base, rel) || (rec && dirHits(x, rel)))) return true; continue;
     }
     if (c === 'git') {
       let k = 0; while (k < args.length && /^-/.test(args[k])) k += /^-(C|c)$/.test(args[k]) ? 2 : 1;
       const sub = (args[k] || '').toLowerCase(); const rest = splitArgs(args.slice(k + 1), false);
-      if (sub === 'checkout' || sub === 'restore') { if (rest.pos.some(x => pathHits(x, base) || dirHits(x, rel))) return true; continue; }
+      if (sub === 'checkout' || sub === 'restore') { if (rest.pos.some(x => pathHits(x, base, rel) || dirHits(x, rel))) return true; continue; }
       if (['apply', 'stash', 'am'].includes(sub) && named) return true;
       continue;
     }

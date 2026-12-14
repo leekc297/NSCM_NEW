@@ -100,9 +100,9 @@ function legacyRoot(get, ws, platform, home) {
 }
 
 // workbench.js 320~324줄 docPaths 사본(인자로 docPaths 를 받지 못했을 때만 씀)
-// 경로 = harnessFileOf(root), 읽기 = readJson. loadHarness 는 env, cwd 로 루트를 고르고 프로세스 안에서 기억해 resolve 가 harness.json 변경을 못 봄(개선안 20261203011055_SELF)
+// 읽기 = readHarnessOf(root)(개선안 20261204204814_SELF). loadHarness 는 env, cwd 로 루트를 고르고 프로세스 안에서 기억해 resolve 가 harness.json 변경을 못 봄(개선안 20261203011055_SELF)
 function docPathsLocal(root) {
-  let h = {}; try { h = readJson(harnessFileOf(root)) || {}; } catch { }
+  const h = readHarnessOf(root);
   const rel = (h.paths && h.paths.checklistDir) || h.checklistDir || 'Doc/UI_CHECKLIST';
   return { checklist: path.isAbsolute(rel) ? rel : path.join(root, rel) };
 }
@@ -174,11 +174,48 @@ function stagesOf(kind) {
   for (let n = 1; n <= STAGE_COUNT; n++) { const why = isNewKind(kind) ? (STAGE_NOT_NEW[n] || '') : ''; o[String(n)] = { applies: !why, reason: why }; }
   return o;
 }
-/** 단계 적용 여부. ctx = resolve() 결과 또는 { project: project.json 내용 }. 모르는 단계 = 적용 */
-function stageApplies(ctx, stage) {
+// 화면 단위 신규 방식(개선안 20261205164437_SELF, 플랜 3.8.4). 전환 프로젝트 안 신규 화면 = project.json screens.greenfield 목록, 또는 요구 원장 screens.csv 의 확정 행 중 kind greenfield
+//   확정 전 행(초안, 미해결)은 판정 기준으로 쓰지 않음(플랜 3.8.1, spec_build.py judge_use). ctx 에 root 가 없으면 screens.greenfield 목록만 봄
+const STAGE_NOT_NEW_SCREEN = { 2: '전환 프로젝트의 신규 화면, 플랜 3.8.4' };
+/** 요구 원장 폴더 = paths.specLedger, 없으면 <doc>/spec. pj = project.json 내용 또는 resolve().project */
+function specLedgerDirOf(root, pj) {
+  const ps = pjPathsOf(pj); const rel = ps.specLedger || path.join(isLegacy(pj) ? 'Doc' : (ps.doc || 'Doc'), 'spec');
+  return path.isAbsolute(rel) ? rel : path.join(root, rel);
+}
+/** CSV 글 → 행 객체 배열(첫 행 = 열 이름). 따옴표 칸 안의 쉼표, 줄바꿈, "" 처리 */
+function csvRows(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  const t = String(text).replace(/^﻿/, '');
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch !== '"') cell += ch; else if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; continue; }
+    if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (ch !== '\r') cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.map(r => head.reduce((o, h, i) => { o[h] = r[i] || ''; return o; }, {}));
+}
+const screenKey = v => String(v == null ? '' : v).trim().toUpperCase();
+/** 화면 단위 신규 여부. 대소문자 구분 없음. 원장 파일 없음, 읽기 실패 = 목록만으로 판정 */
+function isGreenfieldScreen(ctx, screenId) {
+  const id = screenKey(screenId); const pj = ctx && isObj(ctx.project) ? ctx.project : {};
+  if (!id) return false;
+  if (isObj(pj.screens) && strList(pj.screens.greenfield).some(s => screenKey(s) === id)) return true;
+  if (!ctx || !ctx.root) return false;
+  let rows; try { rows = csvRows(fs.readFileSync(path.join(specLedgerDirOf(ctx.root, pj), 'screens.csv'), 'utf8')); } catch { return false; }
+  return rows.some(r => screenKey(r.screen_id) === id && String(r.kind || '').trim() === 'greenfield' && String(r.row_status || '').trim() === '확정');
+}
+/** 단계 적용 여부. ctx = resolve() 결과 또는 { root, project: project.json 내용 }. 모르는 단계 = 적용
+ *  screenId 를 주면 전환 프로젝트 안 신규 화면은 단계 2 대상 아님. 주지 않으면 프로젝트 kind 만 봄 */
+function stageApplies(ctx, stage, screenId) {
   const pj = ctx && isObj(ctx.project) ? ctx.project : {};
   const st = isObj(pj.stages) ? pj.stages : stagesOf(pj.kind || 'conversion');
-  return st[String(stage)] || { applies: true, reason: '' };
+  const r = st[String(stage)] || { applies: true, reason: '' };
+  const why = STAGE_NOT_NEW_SCREEN[stage];
+  return r.applies && why && isGreenfieldScreen(ctx, screenId) ? { applies: false, reason: why } : r;
 }
 const isFile = f => { try { return fs.statSync(f).isFile(); } catch { return false; } };
 
@@ -221,7 +258,7 @@ function resolve(o) {
     checklistDir: (() => { try { return docPaths(root).checklist; } catch { return abs(d('UI_CHECKLIST')); } })(),
     python: get('pythonCommand') || 'python', powershell: get('powershell') || 'powershell', node: get('nodeCommand') || 'node', claude: claudeOf(), claudeModelSet: get('claudeModel') || '', planModel: get('planModel') || '', modelList: Array.isArray(get('modelList')) ? get('modelList') : [], get claudeModel() { try { return require('./model-list').defaultModel(this); } catch { return this.claudeModelSet || ''; } }, /* 2026-12-08 사용자 지시: 비어 있으면 최상위 Opus(목록 modelList 기준) */ permissionMode: get('defaultPermissionMode') || 'bypassPermissions',
     language: (get('language') === 'ko' ? 'ko' : 'en'),
-    claudeDelay: Number(get('claudeStartupDelayMs') || 6000), agentDriver: get('agentDriver') || 'claude-cli', agentModel: get('agentModel') || 'claude-opus-5-5',
+    claudeDelay: Number(get('claudeStartupDelayMs') || 6000), agentDriver: get('agentDriver') || 'claude-cli', agentModel: (() => { const v = String(get('agentModel') || '').trim(); try { return require('./model-list').defaultModel({ claudeModelSet: v, modelList: get('modelList') }); } catch { return v || 'opus'; } })(), /* 비어 있으면 목록 modelList 의 최상위 Opus, 목록도 비면 opus 별칭(R492) */
     excludeScreens: (get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: get('envFiles') || []
   };
   // 프로젝트 값 중 경로가 아닌 2개(excludeScreenPatterns, envFiles). legacy-in-repo 가 아니고 project.json 에 문자열 배열이 있으면 그 값
@@ -236,15 +273,15 @@ function resolve(o) {
   let screenIdRe = null; if (pj.screenId) { try { screenIdRe = new RegExp(pj.screenId); } catch (e) { pick.warnings.push(`project.json screenId 정규식 오류: ${e.message}`); } }
   out.project = {
     id: pj.id || 'NSCM', name: pj.name || '', kind: pj.kind || 'conversion', layout, packs: pj.packs || {}, paths: pjPaths,
-    screenId: pj.screenId || '', screenIdRe, git: pj.git || {}, inherit: pj.inherit || {}, skills: pj.skills || {},
+    screenId: pj.screenId || '', screenIdRe, git: pj.git || {}, inherit: pj.inherit || {}, skills: pj.skills || {}, screens: isObj(pj.screens) ? pj.screens : {},
     source: pick.source, file: pick.projectFile, warnings: pick.warnings
   };
-  // 기대값 원천과 TO-BE 원장(개선안 20261205161947_SELF). specDir = paths.spec(없으면 <doc>/spec), expectDir = 전환 outDir(Doc/asisfacts), 신규 specDir
+  // 기대값 원천과 TO-BE 원장(개선안 20261205161947_SELF). specDir = 원천 문서 폴더 paths.spec(없으면 <doc>/spec), expectDir = 전환 outDir(Doc/asisfacts), 신규 요구 원장 폴더 <doc>/spec(개선안 20261205180027_SELF, 결정 K1)
   //   tobeStack = vibe/tobe_stack.json(플랜 3.9절 TO-BE 구성 원장), tobeRules = vibe/rules/tobe_rule_registry.csv, 없으면 종전 <rulesDir>/tobe_rule_registry.csv
-  const specDir = abs(pjPaths.spec || d('spec'));
+  const specDir = abs(pjPaths.spec || d('spec')); const ledgerDir = specLedgerDirOf(root, pj); // paths.specLedger 가 있으면 요구 원장 폴더 = 그 값(개선안 20261205180023_SELF)
   const tobeRulesNew = path.join(root, 'vibe', 'rules', 'tobe_rule_registry.csv');
   Object.assign(out.project, {
-    specDir, expectDir: isNewKind(out.project.kind) ? specDir : out.outDir, stages: stagesOf(out.project.kind),
+    specDir, expectDir: isNewKind(out.project.kind) ? ledgerDir : out.outDir, stages: stagesOf(out.project.kind),
     tobeStack: path.join(root, 'vibe', 'tobe_stack.json'), tobeRules: isFile(tobeRulesNew) ? tobeRulesNew : path.join(out.rulesDir, 'tobe_rule_registry.csv')
   });
   return out;
@@ -441,13 +478,18 @@ function harnessFile(env, cwd, registryHome) {
   return projHarnessFile(p.root, p.project);
 }
 /** harness.json 경로(기억 안 함, 개선안 20261202234730_SELF). x = paths() 결과(harnessDir 우선) 또는 루트 폴더 문자열.
- *  harnessDir 없으면 루트의 project.json 기준: legacy-in-repo = <root>/tools/Harness, 그 밖 = paths.harness → <root>/vibe. 루트 없으면 harnessFile() */
-function harnessFileOf(x) {
-  if (x && typeof x === 'object' && x.harnessDir) return path.join(x.harnessDir, 'harness.json');
+ *  harnessDir 없으면 루트의 project.json 기준: legacy-in-repo = <root>/tools/Harness, 그 밖 = paths.harness → <root>/vibe. 루트 없으면 harnessFile()
+ *  resolve() 결과(project 있음)가 legacy-in-repo 가 아니면 harnessFile() 과 같은 식. harnessDir 기본값은 도구 폴더(verify, hooks, prompts)라 값 파일 위치로 쓰지 않음(개선안 20261204204813_SELF) */
+function harnessFileOf(x) { return harnessAt(x).file; }
+// { file, legacy, root }. legacy 면 기본값 파일을 합치지 않음. root = 상대 경로 값을 푸는 기준
+function harnessAt(x) {
+  const at = (root, data) => ({ file: projHarnessFile(root, data), legacy: isLegacy(data), root });
+  if (x && typeof x === 'object' && x.root && isObj(x.project) && !isLegacy(x.project)) return at(x.root, x.project);
+  if (x && typeof x === 'object' && x.harnessDir) return { file: path.join(x.harnessDir, 'harness.json'), legacy: true, root: x.root || litePick().root };
   const root = typeof x === 'string' ? x : ((x && x.root) || '');
-  if (!root) return harnessFile();
+  if (!root) { const p = litePick(); return at(p.root, p.project); }
   const pj = loadProject(root); const data = pj && !pj.error && isObj(pj.data) ? pj.data : {};
-  return projHarnessFile(root, data);
+  return at(root, data);
 }
 // CORE 기본값 파일. legacy-in-repo(NSCM)는 읽지 않음
 const HARNESS_DEFAULT_FILE = path.join(__dirname, 'templates', 'project', 'harness.default.json');
@@ -458,6 +500,18 @@ function mergeHarness(base, over) {
   return out;
 }
 const readObj = f => { try { const h = readJson(f); return isObj(h) ? h : {}; } catch { return {}; } };
+// harness.json 최상위 경로 키. 값이 상대 경로면 프로젝트 루트 기준 절대 경로로 풀어 돌려줌. 절대 경로, 빈 값, 없는 키는 그대로(개선안 20261213154423_SELF)
+//   파일을 이 모듈 없이 직접 읽는 도구(check.js, gen.js, judge.py 등)는 풀지 못하므로 그 도구를 바꾸기 전에는 harness.json 값을 절대 경로로 둠
+const HARNESS_PATH_KEYS = ['feRoot', 'beRoot', 'asisOutDir', 'asisSrcRoot', 'tobeOutDir', 'genOutDir', 'analysisRoot', 'gapDir', 'rulesDir', 'tobePkgDir', 'dbconnDir', 'vibeRulesDir', 'verifyDir'];
+function absHarnessPaths(h, root) {
+  const out = Object.assign({}, h);
+  for (const k of HARNESS_PATH_KEYS) if (typeof out[k] === 'string' && out[k] && !path.isAbsolute(out[k])) out[k] = path.join(root, out[k]);
+  return out;
+}
+const readMerged = (f, legacy, root) => absHarnessPaths(legacy ? readObj(f) : mergeHarness(readObj(HARNESS_DEFAULT_FILE), readObj(f)), root);
+/** harness.json 내용(기억 안 함, 부를 때마다 읽음, 개선안 20261204204814_SELF). x = harnessFileOf 와 같음. 합치는 방법 = loadHarness 와 같음.
+ *  값을 읽는 곳은 readJson(harnessFileOf(x)) 대신 이 함수를 씀. 파일에 쓰는 곳은 harnessFileOf 로 프로젝트 파일만 고침 */
+function readHarnessOf(x) { const a = harnessAt(x); return readMerged(a.file, a.legacy, a.root); }
 /** harness.json 내용. 없거나 구문 오류 = {}. 파일 경로 기준으로 기억.
  *  legacy-in-repo = 프로젝트 파일 1개(종전 그대로). 그 밖 = 기본값 파일 위에 프로젝트 파일을 키 단위로 덮음 */
 function loadHarness(env, cwd, registryHome) {
@@ -465,7 +519,7 @@ function loadHarness(env, cwd, registryHome) {
   const f = projHarnessFile(p.root, p.project); const legacy = isLegacy(p.project);
   const k = 'harness\0' + (legacy ? '' : 'merge\0') + f;
   if (LITE.has(k)) return LITE.get(k);
-  const h = legacy ? readObj(f) : mergeHarness(readObj(HARNESS_DEFAULT_FILE), readObj(f));
+  const h = readMerged(f, legacy, p.root);
   LITE.set(k, h);
   return h;
 }
@@ -479,5 +533,5 @@ function screenIdRule(env, cwd, registryHome) {
 }
 
 module.exports = { resolve, pickRoot, assetLists, loadProject, findUp, legacyRoot, normDrive, docPathsLocal, registryFile, PROJECT_FILE, LEGACY_LAYOUT, ASSET_DIRS,
-  projectRoot, toolsRoot, harnessFile, harnessFileOf, loadHarness, mergeHarness, HARNESS_DEFAULT_FILE, screenIdRule, liteReset, packList, packsDirOf, skillsFor, STAGE_SKILLS, STAGE_AXES, PROJECT_SETTINGS, settingClass,
-  NEW_KINDS, stagesOf, stageApplies };
+  projectRoot, toolsRoot, harnessFile, harnessFileOf, readHarnessOf, loadHarness, mergeHarness, HARNESS_DEFAULT_FILE, HARNESS_PATH_KEYS, absHarnessPaths, screenIdRule, liteReset, packList, packsDirOf, skillsFor, STAGE_SKILLS, STAGE_AXES, PROJECT_SETTINGS, settingClass,
+  NEW_KINDS, stagesOf, stageApplies, isGreenfieldScreen, specLedgerDirOf };

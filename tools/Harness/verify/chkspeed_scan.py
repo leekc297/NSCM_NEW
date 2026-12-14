@@ -392,6 +392,10 @@ def screen(mid, d, facts_dir, ign, lock_csv='', waits=None):
     if isinstance(pr, list) and pr:
         got = {x.get('call') for x in pr}; want = [i for i, c in enumerate(ft.get('calls') or []) if c]
         miss = [i for i in want if i not in got]; noRep = not os.path.exists(os.path.join(pd, 'results.json'))
+        if miss and noRep:   # 2026-12-04 VMO 20261204040730_SELF: 실행 뒤 다른 실행이 다시 쓴 상위 파일은 call<N> 폴더로 다시 셈
+            miss, rew = popup_recount(pd, run_at, rows, pr, want, miss)
+            if rew and miss:
+                ign['팝업 결과가 실행 뒤 다른 실행으로 다시 쓰임'] += len(miss); miss = []
         if miss and noRep:
             es = next((round(num(r['sec'])) for r in rows if r.get('tool') == 'eg_chain.py'), 0)
             add('P2', 'popup', f"팝업 호출 {len(want)}개 중 {len(miss)}개 결과 0행({', '.join('#' + str(i) for i in miss[:8])}), 보고서 없음, eg_chain {es}초", len(miss), [f'Doc/verify/{mid}/eg/popup/popup_results.json', ref],
@@ -455,6 +459,38 @@ def screen(mid, d, facts_dir, ign, lock_csv='', waits=None):
         add('P8', 'cond', f'조회조건 순회 대기 {round(wsec)}초, 조회 {sn}회' + (f'(앞 중앙값 {mn:g}회)' if prev_n else '') + (f', 빠짐 {drop}건' if drop else ''), round(wsec), [f'Doc/verify/{mid}/_test_timing.jsonl'] + ([f'Doc/verify/{mid}/cond_plan.json'] if cp != '없음' else []),
             [head] + [f"{mid} {t[:50]} " + ', '.join(f'{k} {round(v)}초' for k, v in sorted(w.items())) + f' 합 {round(sum(w.values()))}초' for _, t, w, _, _, _ in top], cond_plan=cp == '있음', cond_plan_src=cps, wait_drop=drop)
     return out
+
+
+def tool_end(run_at, rows, tool):
+    """그 실행 tool 행의 시작 + sec(자정을 넘으면 하루를 더함). 행이 없으면 None"""
+    t0 = dt(run_at)
+    for r in rows:
+        if r.get('tool') != tool:
+            continue
+        s = dt(run_at[:10] + ' ' + str(r.get('start')))
+        if not s:
+            return None
+        while s < t0 - datetime.timedelta(hours=12):
+            s += datetime.timedelta(days=1)
+        return s + datetime.timedelta(seconds=num(r.get('sec')))
+    return None
+
+
+def popup_recount(pd, run_at, rows, pr, want, miss):
+    """(누락 호출, 다시 쓰임 여부). 상위 popup_results.json 행 at 최댓값(UTC → 로컬)이 eg_chain 끝 + 120초보다 뒤이면
+    다른 실행이 다시 쓴 파일로 보고, eg/popup/call<N>/popup_results.json 수정 시각이 실행 시간대 안인 호출 번호로 누락을 다시 센다(2026-12-04 VMO 20261204040730_SELF)"""
+    end = tool_end(run_at, rows, 'eg_chain.py'); ats = [t for t in (local(x.get('at')) for x in pr if isinstance(x, dict) and x.get('at')) if t]
+    if not end or not ats or max(ats) <= end + datetime.timedelta(seconds=120):
+        return miss, False
+    t0, t1 = dt(run_at), end + datetime.timedelta(seconds=120); got = set()
+    for q in glob.glob(os.path.join(pd, 'call*', 'popup_results.json')):
+        m = re.fullmatch(r'call(\d+)', os.path.basename(os.path.dirname(q)))
+        try:
+            if m and t0 <= datetime.datetime.fromtimestamp(os.path.getmtime(q)) <= t1:
+                got.add(int(m.group(1)))
+        except OSError:
+            pass
+    return [i for i in want if i not in got], True
 
 
 def has_e2e(rows):
@@ -702,7 +738,25 @@ def selftest():
             c8 and c8['samples'][0] == '조회 20회(앞 2회 중앙값 10회), cond_plan.json 있음' and c8['cond_plan'] is True and c8['cond_plan_src'] == 'run' and 'Doc/verify/KKK0001/cond_plan.json' in c8['refs']
             and c8b and c8b['samples'][0] == '조회 20회(앞 2회 중앙값 10회), cond_plan.json 없음' and c8b['cond_plan'] is False and c8b['cond_plan_src'] == 'run' and 'Doc/verify/KKK0001/cond_plan.json' not in c8b['refs']
             and c8c and 'cond_plan.json 시험 2개 중 1개 있음' in c8c['samples'][0] and c8c['cond_plan'] is False and c8c['cond_plan_src'] == 'run')
-        for x in ('DDD0001', 'EEE0001', 'FFF0001', 'GGG0001', 'HHH0001', 'III0001', 'KKK0001'):
+        # 2026-12-04 VMO 20261204040730_SELF: 실행 뒤 다른 실행이 다시 쓴 상위 popup_results.json
+        md = timing('MMM0001', [(at2, live(50, 0))]); mpd = os.path.join(md, 'eg', 'popup'); os.makedirs(mpd)
+        json.dump({'calls': [{'cls': 'A'}, {'cls': 'B'}, {'cls': 'C'}]}, open(os.path.join(fd, 'MMM0001.json'), 'w'))
+        RW = '팝업 결과가 실행 뒤 다른 실행으로 다시 쓰임'
+
+        def p2m(top_at, calls):
+            json.dump([{'call': 0, 'at': iso(top_at)}], open(os.path.join(mpd, 'popup_results.json'), 'w'))
+            for q in glob.glob(os.path.join(mpd, 'call*')):
+                shutil.rmtree(q)
+            for n, t_ in calls:
+                cd = os.path.join(mpd, f'call{n}'); os.makedirs(cd); q = os.path.join(cd, 'popup_results.json'); json.dump([{'call': n}], open(q, 'w')); os.utime(q, (t_.timestamp(), t_.timestamp()))
+            rr = scan(tmp); return next((c for c in rr['clusters'] if c['kind'] == 'P2' and c['screens'] == ['MMM0001']), None), rr['ignored'].get(RW, 0)
+        inrun = at2 + datetime.timedelta(seconds=300); later = at2 + datetime.timedelta(days=1)
+        c2, w2 = p2m(later, [(n, inrun) for n in (0, 1, 2)]); chk('P2 실행 뒤 다시 쓴 파일 + call 폴더 전부 있음 = P2 아님', c2 is None and w2 == 0)
+        c2, w2 = p2m(later, []); chk('P2 실행 뒤 다시 쓴 파일 + call 폴더 없음 = ignored 3', c2 is None and w2 == 3)
+        c2, w2 = p2m(later, [(0, inrun), (1, later), (2, at2 - datetime.timedelta(days=1))]); chk('P2 실행 시간대 밖 call 폴더는 세지 않음 = ignored 2', c2 is None and w2 == 2)
+        c2, w2 = p2m(inrun, [(n, inrun) for n in (0, 1, 2)]); chk('P2 실행 안에서 쓴 파일의 누락 = 종전대로 P2(#1, #2)', c2 and c2['count'] == 2 and '#1, #2' in c2['what'] and w2 == 0)
+        os.remove(os.path.join(fd, 'MMM0001.json'))
+        for x in ('DDD0001', 'EEE0001', 'FFF0001', 'GGG0001', 'HHH0001', 'III0001', 'KKK0001', 'MMM0001'):
             shutil.rmtree(os.path.join(tmp, x))
         chk('결과 누락(P2)이 맨 앞', r['clusters'][0]['kind'] == 'P2')
         json.dump({'suites': []}, open(os.path.join(pd, 'results.json'), 'w'))

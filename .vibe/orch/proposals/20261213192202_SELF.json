@@ -1,0 +1,31 @@
+{
+  "id": "20261213192202_SELF",
+  "at": "2026-12-13T19:22:02+09:00",
+  "ms": 1797157322482,
+  "source": "self",
+  "status": "pending",
+  "sig": "tools_other.diff 에서 nscm 에 남는 파일 n개 패치 빼기",
+  "title": "tools_other.diff 에서 NSCM 에 남는 파일 9개 패치 빼기",
+  "evidence": "tools_other.diff 가 남김으로 바뀐 9파일을 고침: ssp_batch_vt/fetch_facts.py, fix6_gen.py, vt.py, ssp_flow.py, ssp_it_precheck/sqlplus_dryrun.py, ssp_master.py, ssp_ref.py, ssp_ref_extract.py, ssp_shipplan.py. VibeCore 로 복사되지 않으므로 그 사본에는 패치 대상 파일이 없음. harness.diff 는 다른 안이 반영 중이라 읽지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/tools_other.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "남김 9파일 절 포함 → 제외. NSCM 에 남는 파일이 CORE 도구를 찾는 데 필요한 수정은 NSCM 쪽 패치로 따로 둠",
+  "verify": "tools_other.diff 의 '+++ b/' 경로 중 move_list.csv 구분 남김인 파일 수: 지금 9, 기대 0",
+  "rollback": "두 파일을 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209121350_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

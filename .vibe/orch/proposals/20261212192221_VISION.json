@@ -1,0 +1,30 @@
+{
+  "id": "20261212192221_VISION",
+  "at": "2026-12-12T19:22:21+09:00",
+  "ms": 1797070941577,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 batch job 묶음 계산 한 번에 harness.json 을 n번만 읽고 안별 대상 목록을 다시 쓰게 함",
+  "title": "컨설팅: BATCH JOB 묶음 계산 한 번에 harness.json 을 1번만 읽고 안별 대상 목록을 다시 쓰게 함",
+  "evidence": "orch-batch.js:29 cfg() 는 부를 때마다 harness.json 을 읽어 해석함. noPar(608), isCore(615)가 cfg() 를 부르고 group(626~635)이 남은 안마다, waves(656)가 묶음마다 이를 되풀이함. view(406~418)는 waves 를 2번, noPar 와 lessWhy 를 행마다 부름. 지금 BATCH JOB B20261212_102540 항목 455개. Temp/exthost-e874b9.cpuprofile 에서 noPar → cfg 아래 표본 1,354개(파일 읽기 1,042), isCore → cfg 아래 958개(파일 읽기 761). exthost-ab15ac 도 파일 읽기 865, 736",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_batch_cfg_once.js"
+  ],
+  "before_after": "전: 묶음 계산 중 안 1건을 볼 때마다 harness.json 을 읽음. 후: view, wave, joinable, waves 가 시작할 때 설정을 1번 읽어 그 동기 계산이 끝날 때까지 쓰고, tgt 와 filesOf 결과도 안 객체별로 그 계산 안에서만 기억함. 계산이 끝나면 지우므로 설정을 바꾸면 다음 계산부터 적용됨. 묶음 구성 규칙은 그대로",
+  "verify": "반영할 때: node tools/VibeManager/test/t_batch_cfg_once.js(안 455건 표본에서 view 1번의 harness.json 읽기 1번, 반영 전 함수와 묶음 구성, noPar, lessWhy 결과가 같음, 계산 사이에 waveCoreOne 을 바꾸면 다음 계산에 적용), node tools/VibeManager/test/t_orch_batch.js, node tools/VibeManager/test/t_orch_wave.js, node tools/VibeManager/test/run_all.js. 반영 뒤 확인: 창 다시 로드 뒤 새 cpuprofile 에서 orch-batch.js cfg 아래 표본 수(지금 2,312개). 455건 view 1번의 시간은 반영 전 미측정이라 시험에서 전후를 같이 잼",
+  "rollback": "orch-batch.js 를 반영 전 사본으로 되돌리고 t_batch_cfg_once.js 를 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_batch_cfg_once.js"
+  ],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

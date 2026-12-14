@@ -1,0 +1,7 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L1,기호,unner — 화면 1개,줄표 삭제 — 문장을 나누거나 쉼표로,// 2026-11-19 VMO P7: ChainRunner — 화면 1개의 메뉴 항목(체인·작업)을 창 없이 실행한다.,문장
+,L2,기호,unChain · 작업 runTaskStreaming · Claude,가운뎃점 나열 → 쉼표,//   실행기 본체는 workbench.js 의 WB(체인 _runChain · 작업 runTaskStreaming · Claude askClaude)를 그대로 쓴다(createRunner).,문장
+,L13,기호,세션 상한 — 업무 작업,줄표 삭제 — 문장을 나누거나 쉼표로,// P9: 동시 Claude 세션 상한 — 업무 작업의 실행기 전부가 함께 쓰는 대기열. 상한은 tools/Harness/harness.json orch.jobMaxClaude(기본 2)를 그때그때 읽는다,문장
+,L76,기호,수 있는가 — 체인 ·,줄표 삭제 — 문장을 나누거나 쉼표로,/** 이 항목을 창 없이 돌릴 수 있는가 — 체인 · 작업(task) · flow 가 있는 Claude 메뉴 */,문장
+,L76,기호,는가 — 체인 · 작업(task) · flow 가,가운뎃점 나열 → 쉼표,/** 이 항목을 창 없이 돌릴 수 있는가 — 체인 · 작업(task) · flow 가 있는 Claude 메뉴 */,문장
+,L92,기호,w ? ` — ${Str,줄표 삭제 — 문장을 나누거나 쉼표로,"return { ok, status: ok ? (code === 0 ? 'OK' : 'WARN') : (this.stopped ? 'CANCEL' : 'FAIL'), code, sec, summary: ok ? `완료 (exit ${code})` : `실패 (exit ${code})${fw ? ` — ${String(fw.why).split('\n')[0]}` : ''}`, fail: ok ? null : { no: 1, name: item.label, status: 'FAIL', why: fw ? fw.why : '' }, log: fw ? fw.log : '' };",문장

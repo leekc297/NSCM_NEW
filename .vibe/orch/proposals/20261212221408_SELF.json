@@ -1,0 +1,29 @@
+{
+  "id": "20261212221408_SELF",
+  "at": "2026-12-12T22:14:08+09:00",
+  "ms": 1797081248432,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_orch_usercheck.js un 표본이 console.jsonl 캐시 때문에 가끔 실패함",
+  "title": "t_orch_usercheck.js U62 표본이 console.jsonl 캐시 때문에 가끔 실패함",
+  "evidence": "2026-12-12 22:06 이전 실행에서 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패' 1건, 뒤이은 6회는 FAIL 0. orch-usercheck.js:1748 캐시는 파일 크기와 수정 시각이 같으면 다시 읽지 않음. t_orch_usercheck.js:1573, 1575 는 크기가 같은 내용을 같은 파일에 잇달아 씀. 수정 시각이 같아 앞 내용을 쓴 것이 원인인지는 재현하지 못해 미확인",
+  "targets": [
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: con() 이 같은 크기의 console.jsonl 을 잇달아 쓰고 수정 시각을 정하지 않음. 후: con() 이 쓸 때마다 fs.utimesSync 로 수정 시각을 1초씩 다르게 정함",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 를 20회 실행해 U62 FAIL 수를 셈. 지금 값: 8회 실행 중 이번 변경 코드와 이전 코드를 합쳐 기록된 7회에서 FAIL 1건. 기대값: 20회 FAIL 0건. con() 의 수정 시각을 같은 값으로 고정하면 실패가 재현되는지 먼저 확인",
+  "rollback": "t_orch_usercheck.js 를 반영 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261211080113_INC",
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

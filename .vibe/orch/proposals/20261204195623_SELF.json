@@ -3,7 +3,7 @@
   "at": "2026-12-04T19:56:23+09:00",
   "ms": 1796381783414,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "mssql pack.json 에 name 키 없음 pack 키만 있음",
   "title": "mssql pack.json 에 name 키 없음(pack 키만 있음)",
   "evidence": "tools/packs/asis-db/mssql/pack.json 의 name=undefined, pack=mssql(2026-12-04 19:56 node -e 확인). 나머지 6팩은 name 키 있음",
@@ -18,10 +18,96 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:08:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:08:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0908"
+    },
+    {
+      "at": "2026-12-13T09:08:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T09:09:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T09:09:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(2026-12-13 09:08:55) 'asis-db/mssql/pack.json name=undefined pack=mssql', '13/14' → 반영 뒤(09:09:06) 'asis-db/mssql/pack.json name=mssql pack=mssql', '14/14'. git diff 는 '+  \"name\": \"mssql\",' 1줄. python tools/packs/asis-db/mssql/selftest.py 출력 'ALL PASS' · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-13T09-08-48_20261204195623SELF_claude_orch.log",
+      "sec": 51,
+      "costUsd": 0.4509904,
+      "files": [
+        "tools/Harness/vibe_ctx.py",
+        "tools/packs/asis-db/mssql/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:37:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194529_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797120502087,
+  "autoFp": "edbe425f6e",
+  "applyStartMs": 1797120525181,
+  "aiEndMs": 1797120579240,
+  "verifyJudge": {
+    "at": "2026-12-13T09:09:49+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0908",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797120589340,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 tools/packs/*/*/pack.json 의 name 키 확인. 14/14, name 없는 파일 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "팩 수가 7개에서 14개로 늘어 분모가 개선안과 다름. 반영 전 13/14(없던 것 asis-db/mssql 1개) → 반영 뒤 14/14. 기대한 '전부 있음'과 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-db/mssql/pack.json"
+    ],
+    "verify_result": "반영 전(2026-12-13 09:08:55) 'asis-db/mssql/pack.json name=undefined pack=mssql', '13/14' → 반영 뒤(09:09:06) 'asis-db/mssql/pack.json name=mssql pack=mssql', '14/14'. git diff 는 '+  \"name\": \"mssql\",' 1줄. python tools/packs/asis-db/mssql/selftest.py 출력 'ALL PASS'",
+    "note": "개선안의 6/7 은 2026-12-04 값이고 지금 팩은 14개임. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 되돌리기는 name 줄 삭제"
+  },
+  "snap": "prop_20261204195623_SELF",
+  "earlyClosed": "2026-12-13T09:09:49+09:00"
 }

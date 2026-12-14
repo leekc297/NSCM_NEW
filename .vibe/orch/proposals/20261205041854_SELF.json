@@ -3,7 +3,7 @@
   "at": "2026-12-05T04:18:54+09:00",
   "ms": 1796411934566,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "selftest_all.js 팩 이름 대조가 축마다 nscm 팩 n개만 받음",
   "title": "selftest_all.js 팩 이름 대조가 축마다 NSCM 팩 1개만 받음",
   "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류. contract_v1.json:21 asisLang nscm = csharp-winforms. powerbuilder 팩 결과 errors '축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)'",
@@ -18,12 +18,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T12:02:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:02:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1202"
+    },
+    {
+      "at": "2026-12-12T12:02:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T12:03:31+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 목록으로 팩 이름을 대조하고, contract_v1.json:15~21 packs 목록에 해당 팩 4개가 있음. 개선안의 '축 폴더 아래 팩이면 통과'와 방식이 다름. 새 팩은 contract_v1.json packs 에 ). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230917_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797044536850,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797044575750,
+  "aiEndMs": 1797044605762,
+  "verifyJudge": {
+    "at": "2026-12-12T12:03:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only powerbuilder --no-run → 'ALL PASS 팩 1/1', errors [] (2026-12-12 12:03:06). 기대 1/1 과 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전: 개선안 기록값 04:18:20 팩 0/1. 이번 실행(파일 수정 없음, 2026-12-12 12:03:06): --only powerbuilder --no-run → 'ALL PASS 팩 1/1'. 추가로 --no-run 전체 실행 → 'ALL PASS 팩 14/14', tobe-db/mssql, express-mssql, react19-vite-tailwind 도 errors []. 파일을 고치지 않아 반영 뒤 값은 따로 없음",
+    "note": "해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 목록으로 팩 이름을 대조하고, contract_v1.json:15~21 packs 목록에 해당 팩 4개가 있음. 개선안의 '축 폴더 아래 팩이면 통과'와 방식이 다름. 새 팩은 contract_v1.json packs 에 이름을 적어야 통과함. --no-run 이라 팩별 selftest 는 미실행",
+    "followups": []
+  }
 }

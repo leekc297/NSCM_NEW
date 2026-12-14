@@ -3,7 +3,7 @@
   "at": "2026-12-03T19:25:45+09:00",
   "ms": 1796293545731,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "asset_class_summary.md 분류별 건수가 바뀐 rules_hooks class n건 반영 여부 확인",
   "title": "asset_class_summary.md 분류별 건수가 바뀐 rules_hooks class 27건 반영 여부 확인",
   "evidence": "asset_class.csv 의 rules_hooks.csv 행 class 27건이 2026-12-03 19:25 에 바뀜. asset_class_summary.md 는 asset_class.csv 를 참조하는 요약 문서이고 이번 범위 밖이라 열지 않음",
@@ -18,10 +18,139 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T20:43:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:43:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2043"
+    },
+    {
+      "at": "2026-12-13T20:43:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 20:45:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T20:45:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 20:45:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261213204521_SELF, 20261213204523_SELF, 20261213204526_SELF"
+    },
+    {
+      "at": "2026-12-13T20:45:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 20:44:18): 요약 합계 1,441 = BASE 479, BASE-TPL 263, PACK 300, PROJECT 399. asset_class.csv 1,480 = 487, 253, 300, 440. 어긋난 행 7건. 반영 뒤(2026-12-13 20:44:53): 출력 'part None [1480, 487, 253, 300, 440, 783, 429, 357]', 'blank class 0 dup 0', 'COMPARE rows 10 / 10 mismatch 0 []'. asset_class. · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-43-46_20261203192545SELF_claude_orch.log",
+      "sec": 87,
+      "costUsd": 0.7822988,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p6/install_sha.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/p9_copy_resume.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203110756_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162205356,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797162224147,
+  "aiEndMs": 1797162314154,
+  "verifyJudge": {
+    "at": "2026-12-13T20:45:20+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2043",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162320089,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 %TEMP%/ac_count.py 로 asset_class.csv 의 부분표별, class별, confirm별 행 수를 세어 요약 표 2개(10행)와 대조. 반영 전 'COMPARE rows 10 / 10 mismatch 7' → 반영 뒤 'COMPARE rows 10 / 10 mismatch 0 []'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "verify_result": "반영 전(2026-12-13 20:44:18): 요약 합계 1,441 = BASE 479, BASE-TPL 263, PACK 300, PROJECT 399. asset_class.csv 1,480 = 487, 253, 300, 440. 어긋난 행 7건. 반영 뒤(2026-12-13 20:44:53): 출력 'part None [1480, 487, 253, 300, 440, 783, 429, 357]', 'blank class 0 dup 0', 'COMPARE rows 10 / 10 mismatch 0 []'. asset_class.csv 수정 시각은 두 번 다 2026-12-03 19:59:39",
+    "note": "asset_class.csv 는 20261203201715_SELF 대상이라 읽지 않는 목록에 있으나 v1 이 행 수를 요구해 읽기만 함. 그 안이 2행을 더하면 재집계 필요. 대기 안 20261203194147_SELF(rules_hooks 재분류 90행 반영 여부)는 대상 문서가 같고 이번 갱신에 부분표 3 건수가 들어감. 임시 스크립트 %TEMP%/ac_count.py, ac_edit.py 는 삭제 명령이 든 묶음 명령이 승인 대상으로 막혀 남아 있음. 문장 검사 doc_style.py 는 미실행",
+    "followups": [
+      {
+        "title": "asset_class.csv 2행 추가 뒤 asset_class_summary.md 건수 재집계",
+        "evidence": "20261203201715_SELF 가 asset_class.csv 에 새 자산 파일 2개를 등록함. 요약은 2026-12-03 19:59 판 1,480행 기준임",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_summary.md"
+        ],
+        "before_after": "요약 건수 1,480행 기준 → 2행 등록 뒤 asset_class.csv 행 수 기준",
+        "verify": "asset_class.csv 부분표별, class별, confirm별 행 수를 세어 요약 표 10행과 대조. 지금 어긋남 0건(2026-12-13 20:44:53), 2행 등록 뒤 값은 반영 전 미측정. 기대값 어긋남 0건",
+        "rollback": "이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "P0_REPORT.md 자산 분류표 행 건수를 asset_class.csv 와 맞춤",
+        "evidence": "P0_REPORT.md:16 에 1,441행 = BASE 479, BASE-TPL 263, PACK 300, PROJECT 399 로 적혀 있음. asset_class.csv 는 1,480행 = 487, 253, 300, 440",
+        "targets": [
+          "Doc/vm_multi_project/p0/P0_REPORT.md"
+        ],
+        "before_after": "1,441행 = 479, 263, 300, 399 → asset_class.csv 현재 건수와 갱신 일자",
+        "verify": "P0_REPORT.md:16 의 5개 수치를 asset_class.csv 행 수와 대조. 지금 4개 어긋남(PACK 만 같음), 기대값 0개",
+        "rollback": "이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "부분표 vm_items.csv 의 class 12건을 합본 asset_class.csv 와 맞춤",
+        "evidence": "부분표 5 건수가 vm_items.csv 는 BASE 63, BASE-TPL 34 이고 합본은 BASE 75, BASE-TPL 22 임. 2026-12-02 판과 비교하면 합본의 부분표 5 에서 BASE-TPL → BASE 12건",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+          "Doc/vm_multi_project/p0/asset_class_summary.md"
+        ],
+        "before_after": "vm_items.csv BASE 63, BASE-TPL 34 → BASE 75, BASE-TPL 22. 요약 문서 검증 절의 차이 설명 줄 삭제",
+        "verify": "vm_items.csv 와 asset_class.csv part 5 의 class별 행 수 대조. 지금 BASE 63/75, BASE-TPL 34/22, 기대값 75/75, 22/22",
+        "rollback": "이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203192545_SELF",
+  "earlyClosed": "2026-12-13T20:45:20+09:00"
 }

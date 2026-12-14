@@ -1,0 +1,17 @@
+PASS ① 같은 스레드 프롬프트 4건(사람 3 + 워크벤치 1, 사본 1건 거름) ["VMA 입력창에 넣은 ","[object Obje","워크벤치에서 보낸 지시","두 번째 세션 지시 글"]
+PASS ① worker 프롬프트 = 같은 스레드(건수, 순서, 고친 파일, 워크벤치 키) ["1796940142948|aaaa1111||VMA 입력창에 넣은 글이 안 보입니다. 고쳐주세요.|tools/VibeManager/workbench.js","1796940262948|aaaa1111||[object Object],[object Object]|","1796940442948|aaaa1111|1796940442000|워크벤치에서 보낸 지시입니다 확인|워크벤치에서 보낸 지시입니다 확인|","1796940682948|bbbb2222||두 번째 세션 지시 글입니다|"]
+PASS ① 동기 호출 SNAP 없음 = 빈 목록(멈추지 않음) 
+PASS ① SNAP 동기 호출 = 같은 스레드(같은 시작 시각) snap 5 · 4/4
+PASS ② promptSerialize worker = 같은 스레드(1건) 1/1
+PASS ① wbStat SNAP 기준 판정(대기 아님) {"n":1,"matched":1,"miss":[]}
+PASS ③ worker 취합 원천별 건수 = 같은 스레드 {"changelog":0,"sessions":2,"runs":0,"claudeLogs":0,"vmo":0,"baks":16612,"memories":0,"docs":0} / {"changelog":0,"sessions":2,"runs":0,"claudeLogs":0,"vmo":0,"baks":16612,"memories":0,"docs":0}
+PASS ③ worker 진행 event 가 메인 구독자에 옴(progress, done) progress,progress,progress,progress,done
+PASS ③ worker 가 결과 파일을 씀(worklog.jsonl) 
+PASS ④ S1 같은 스레드 = 구문 오류 1 + JSON 오류 1 ["S1|bad.js","S1|quick.json"]
+PASS ④ S1 worker = 같은 스레드 
+PASS ⑤ 없는 함수 = 거절 Error: 함수 없음 selfcheck-s1.js nope
+    at handle (C:\Projects\NSCM\tools\VibeMana
+PASS ⑤ 거절 뒤 다음 호출 정상 
+PASS ⑥ 3.5초 멈춤 = 기록 1건(타이머 지연 2초 이상) [2607]
+PASS ⑥ 기록에 멈춘 동안 돈 작업 이름 [{"name":"시험 동기 작업","ms":3500,"start":"08:02:24","end":"08:02:27","running":false}]
+ALL PASS

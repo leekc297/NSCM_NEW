@@ -1,0 +1,137 @@
+{
+  "id": "20261209131443_SELF",
+  "at": "2026-12-09T13:14:43+09:00",
+  "ms": 1796789683364,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn_gates.py 실행 전 확인이 같은 묶음 게이트 실행을 checklist 실행으로 봄",
+  "title": "p9_gates.py 실행 전 확인이 같은 묶음 게이트 실행을 CheckList 실행으로 봄",
+  "evidence": "Doc/vm_multi_project/p9/tools/p9_gates.py:46-47 BUSY_PAT 에 engine_selfcheck, ledger.py 포함. :157 은 p9_gates 명령줄만 뺌. 13:12:37 게이트 4 실행이 게이트 2 안의 engine_selfcheck.py(pid 14728) 때문에 종료 코드 3",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py"
+  ],
+  "before_after": "게이트마다 겹침 패턴 구분 없음 → 게이트 4(Fact Pack 재생성)는 CheckList 계열(checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve)만 막음",
+  "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest 와 engine_selfcheck.py 실행 중 --gates 4 실행. 지금 잰 값 = 종료 코드 3(13:12:37), 기대값 = 측정 진행",
+  "rollback": "p9_gates.py 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T20:40:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:40:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2040"
+    },
+    {
+      "at": "2026-12-13T20:40:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 20:44:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T20:44:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 20:44:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213204410_SELF"
+    },
+    {
+      "at": "2026-12-13T20:44:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 자기 시험: SELFTEST PASS 16건(20:41:10) → SELFTEST PASS 19건(20:42:40). engine_selfcheck.py 이름의 대기 프로세스 실행 중 --gates 4: 종료 코드 3 '[20:41:19] CheckList, 검증 실행 중이라 측정 안 함' → '[20:42:43] 실행 전 확인 프로세스 391개 실행 중 0건', '[20:43:37] 작성 gate4_factpack.json pass=True'(종료 코드 1, match 판정 대상 없음). 같은 대기 프로세스 실행 중 --gates · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-batch.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-40-34_20261209131443SELF_claude_orch.log",
+      "sec": 206,
+      "costUsd": 0.9481904000000001,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103419_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162006724,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797162032793,
+  "aiEndMs": 1797162241196,
+  "verifyJudge": {
+    "at": "2026-12-13T20:44:08+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2040",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162248849,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "p9_gates.py --selftest: 반영 전 SELFTEST PASS(16건, 20:41:10) → 반영 뒤 SELFTEST PASS(19건, 20:42:40, 새 시험 ⑰⑱⑲ 포함). 겹침 실행은 명령줄에 engine_selfcheck.py 가 들어간 60초 대기 프로세스로 재현하고 --gates 4 실행. 실제 engine_selfcheck.py 전체 실행은 금지 지시라 하지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 종료 코드 3, '실행 중 1건 ... 측정 안 함'(20:41:19) → 반영 뒤 '실행 중 0건', '시작 4', 'gate4_factpack.json pass=True'(20:42:43~20:43:37). 종료 코드 1 은 compare 가 게이트 1, 5 만 판정해서 나온 종전 동작이고 겹침 차단(3)과 다름"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/tools/p9_gates.py"
+    ],
+    "verify_result": "자기 시험: SELFTEST PASS 16건(20:41:10) → SELFTEST PASS 19건(20:42:40). engine_selfcheck.py 이름의 대기 프로세스 실행 중 --gates 4: 종료 코드 3 '[20:41:19] CheckList, 검증 실행 중이라 측정 안 함' → '[20:42:43] 실행 전 확인 프로세스 391개 실행 중 0건', '[20:43:37] 작성 gate4_factpack.json pass=True'(종료 코드 1, match 판정 대상 없음). 같은 대기 프로세스 실행 중 --gates 2,4: 반영 뒤 종료 코드 3(20:43:39)으로 종전 차단 유지. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 미실행",
+    "note": "BUSY_CHECKLIST(8종)와 BUSY_BY_GATE 를 두고 실행할 게이트들의 패턴 합집합으로 확인함. 앞선 반영 20261209151829_SELF, 20261209133535_SELF 의 변경은 그대로 둠. 확인용 임시 폴더 4개는 삭제함",
+    "followups": [
+      {
+        "title": "p9_gates.py 를 게이트 2, 3, 4, 6 만으로 실행하면 pass 여도 종료 코드 1",
+        "evidence": "compare() 의 match 가 bool(judged) and all(...) 이고 judged 는 게이트 1, 5 행만 들어감. 2026-12-13 20:43:37 --gates 4 실행에서 gate4_factpack.json pass=True, compare.json match=False, 종료 코드 1",
+        "targets": [
+          "Doc/vm_multi_project/p9/tools/p9_gates.py"
+        ],
+        "before_after": "판정 대상(게이트 1, 5)이 없으면 match False, 종료 코드 1 → 판정 대상이 없으면 실행한 게이트의 pass 로 종료 코드를 정함(pass 면 0, 아니면 1). compare.json 에 기준 대조 대상 없음을 적음",
+        "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project C:/Projects/NSCM --core C:/Projects/NSCM --out <임시 폴더> --gates 4. 지금 잰 값 = pass=True 에 종료 코드 1(20:43:37), 기대값 = pass=True 에 종료 코드 0. --selftest PASS",
+        "rollback": "p9_gates.py 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209131443_SELF",
+  "earlyClosed": "2026-12-13T20:44:08+09:00"
+}

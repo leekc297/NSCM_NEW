@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:51:15+09:00",
   "ms": 1796345475995,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "mssql 팩 조회문 인자 자리 표기 pymssql 대응",
   "title": "mssql 팩 조회문 인자 자리 표기 pymssql 대응",
   "evidence": "tools/DbConn/dbconn.py:111-114 pyodbc 가 없으면 pymssql 로 접속함. contract.py listObjects, spSource 는 '?' 인자 자리를 씀(pymssql 은 %s)",
@@ -18,10 +18,125 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:05:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:05:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0905"
+    },
+    {
+      "at": "2026-12-13T09:05:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 09:07:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T09:07:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 09:07:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261213090746_SELF, 20261213090752_SELF"
+    },
+    {
+      "at": "2026-12-13T09:07:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 AS-IS DB 조회(SELECT 만). pymssql 접속: 반영 전 09:05:52 'ERR TypeError execute() takes at most 2 positional arguments (3 given)' → 반영 뒤 09:06:21 'listObjects SP UP_% 85', 'spSource UP_FX_DeleteBaseCode 575', 'TABLE 1433 FUNCTION 194'. pyodbc 접속: 반영 전 09:05:53 85건, 575자, 1433, 194 → 반영 뒤 09:06:26 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T09-05-24_20261204095115SELF_claude_orch.log",
+      "sec": 129,
+      "costUsd": 0.7065816,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-db/mssql/contract.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:37:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204080742_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797120297370,
+  "autoFp": "edbe425f6e",
+  "applyStartMs": 1797120321526,
+  "aiEndMs": 1797120454100,
+  "verifyJudge": {
+    "at": "2026-12-13T09:07:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0905",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797120464268,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "sys.modules['pyodbc']=None 으로 pyodbc 를 빼고 contract.connect('asis') 실행. 출력 'driver pymssql._pymssql 09:06:21', 'listObjects SP UP_% 85'"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-db/mssql/contract.py"
+    ],
+    "verify_result": "2026-12-13 AS-IS DB 조회(SELECT 만). pymssql 접속: 반영 전 09:05:52 'ERR TypeError execute() takes at most 2 positional arguments (3 given)' → 반영 뒤 09:06:21 'listObjects SP UP_% 85', 'spSource UP_FX_DeleteBaseCode 575', 'TABLE 1433 FUNCTION 194'. pyodbc 접속: 반영 전 09:05:53 85건, 575자, 1433, 194 → 반영 뒤 09:06:26 같은 값. python -u tools/packs/asis-db/mssql/selftest.py: 반영 전 ALL PASS → 반영 뒤 ALL PASS(쓰기 0건)",
+    "note": "pymssql 은 이 PC 에 없어 2.4.7 을 %TEMP% 폴더에만 설치해 측정하고 폴더를 지움. 인자 자리 표기 외에 인자 전달 방식(튜플 1개)도 달라 _select 에서 같이 처리함. 문장 안 % 는 %% 로 바꿔 보냄. 전체 시험(run_all.js)은 실행하지 않음",
+    "followups": [
+      {
+        "title": "pymssql 접속에 조회 1번 상한(300초)이 걸리지 않음",
+        "evidence": "tools/DbConn/dbconn.py:134-140 pyodbc 는 cx.timeout = lim 을 넣음. 141-144 pymssql 은 login_timeout=15 만 넘기고 lim 을 쓰지 않음",
+        "targets": [
+          "tools/DbConn/dbconn.py"
+        ],
+        "before_after": "전: pymssql.connect(..., login_timeout=15). 후: pymssql.connect(..., login_timeout=15, timeout=lim)",
+        "verify": "pyodbc 를 빼고 connect('asis', limit=2) 로 WAITFOR DELAY '00:00:05' 실행. 기대값 = 5초 전에 시간 초과 오류. 반영 전 미측정",
+        "rollback": "dbconn.py pymssql.connect 의 timeout 인자 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "mssql 팩 자체 시험에 pymssql 인자 전달 사례 없음",
+        "evidence": "tools/packs/asis-db/mssql/selftest.py:31-49 FakeCursor, FakeConn 은 execute(sql, *args) 만 받고 모듈 이름이 pymssql 이 아니라 contract.py _select 의 pymssql 갈래를 지나지 않음",
+        "targets": [
+          "tools/packs/asis-db/mssql/selftest.py"
+        ],
+        "before_after": "전: pymssql 갈래 시험 0건. 후: __module__ 이 pymssql 인 가짜 연결로 '%s' 문장과 튜플 1개를 받는지 보는 시험 1건 추가",
+        "verify": "python -u tools/packs/asis-db/mssql/selftest.py. 지금 값 PASS 16건, 기대값 PASS 17건과 ALL PASS",
+        "rollback": "selftest.py 추가 시험 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204095115_SELF",
+  "earlyClosed": "2026-12-13T09:07:44+09:00"
 }

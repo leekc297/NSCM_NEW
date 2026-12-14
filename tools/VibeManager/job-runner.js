@@ -301,13 +301,23 @@ function loadCfg() {
 function isSelfAdmit(item) { return !!item && stepsOf(item).some(st => /^S8\.(checklistRun|checklistRecheck|checklistDelta|verify)\b/.test(st.task || '') || (st.repair && /^S8\.verify\b/.test(st.repair.rerunTask || ''))); }
 /** 동시 화면 상한: quick.json 항목의 maxPar(단순 문서 업무) → 없으면 harness.json orch.jobMaxPar */
 function parCap(item, cfg) { const n = Math.floor(Number(item && item.maxPar) || 0); return n > 0 ? n : cfg.jobMaxPar; }
-/** 두 번째 화면부터의 입장 판단. 들어가도 되면 '' · 아니면 사유 */
+// 2026-12-10 개선안 20261210014704_SELF 단계 3: 입장 판단 CPU 값. orch.cpuSource 'counter' = 수집 프로세스 평균(cpu-sampler.read 의 avg, 파일 CPU_FILE),
+//   기록이 30초 넘게 멈췄으면 null(부하 미측정, 입장 대기). 수집 꺼짐(ctr null)과 'oscpus' = 종전 os.cpus 2초 값. orch-selfcheck.js admitCpu, run_verify.py load_now 와 같은 파일
+const CPU_FILE = '.vibe/orch/cpu/samples.jsonl';
+function admitCpu(l) {
+  if (!l) return { cpu: null, src: '미측정' };
+  if (l.cpuSource === 'counter' && l.ctr) return l.ctr.stale || l.ctr.avg == null ? { cpu: null, src: `카운터 기록 멈춤(${CPU_FILE})` } : { cpu: l.ctr.avg, src: `카운터 평균 1초 값 ${l.ctr.n}개(${CPU_FILE})` };
+  return { cpu: l.cpu == null ? null : l.cpu, src: 'os.cpus 2초 값' };
+}
+/** 두 번째 화면부터의 입장 판단. 들어가도 되면 '' · 아니면 사유. 판단에 쓴 CPU 값과 출처 = admitWhy.last */
 function admitWhy(cfg, selfAdmit, lastStart) {
+  admitWhy.last = null;
   if (selfAdmit) return '';
   const left = Math.ceil(cfg.rampSec - (Date.now() - lastStart) / 1000); if (lastStart && left > 0) return `방금 시작한 화면의 부하 반영 대기 ${left}초(입장 간격 ${cfg.rampSec}초)`;
-  const l = state.load(); if (l.cpu == null) return '부하 미측정. 측정되면 판단';
+  const l = state.load(); const c = admitCpu(l); admitWhy.last = { cpu: c.cpu, src: c.src, memFreeMB: l.memFreeMB, at: Date.now() };
+  if (c.cpu == null) return `부하 미측정(${c.src}). 측정되면 판단`;
   const memNeed = Math.max(Number(cfg.memMin) || 0, Number(cfg.memReserve) || 0) + (Number(cfg.workerMem) || 0); // R346: 입장 기준과 사용자 몫 중 큰 값 + 화면 1개 몫
-  if (l.cpu >= cfg.cpuMax || l.memFreeMB < memNeed) return `부하 기준 초과: CPU ${l.cpu}%(기준 < ${cfg.cpuMax}) · 여유 메모리 ${l.memFreeMB}MB(기준 ≥ ${memNeed} = max(입장 ${cfg.memMin}, 사용자 몫 ${cfg.memReserve || 0}) + 화면 1개 몫 ${cfg.workerMem || 0}) → 순차로 진행`;
+  if (c.cpu >= cfg.cpuMax || l.memFreeMB < memNeed) return `부하 기준 초과: CPU ${c.cpu}%(${c.src}, 기준 < ${cfg.cpuMax}) · 여유 메모리 ${l.memFreeMB}MB(기준 ≥ ${memNeed} = max(입장 ${cfg.memMin}, 사용자 몫 ${cfg.memReserve || 0}) + 화면 1개 몫 ${cfg.workerMem || 0}) → 순차로 진행`;
   return '';
 }
 
@@ -331,7 +341,8 @@ async function loop(h) {
         const pend = pending(); if (!pend.length) break;
         for (const s of pend) { const b = busyElsewhere(job, s.id); if (b && s.status !== 'busy') { setWait(s, 'busy', '같은 화면이 다른 곳에서 실행 중. 끝나면 실행'); dirty = true; } else if (!b && s.status === 'busy') { s.status = 'wait'; s.summary = ''; clearWait(s); dirty = true; } }
         const next = pend.find(s => s.status !== 'busy'); if (!next) { idleWait = cfg.jobBusyPollMs; break; }
-        if (active.size > 0) { const why = admitWhy(cfg, selfAdmit, lastStart); if (why) { if (next.status !== 'admit' || next.summary !== why) { setWait(next, 'admit', why); dirty = true; } break; } }
+        if (active.size > 0) { const why = admitWhy(cfg, selfAdmit, lastStart); if (why) { if (next.status !== 'admit' || next.summary !== why) { setWait(next, 'admit', why); dirty = true; } break; } if (admitWhy.last) next.admitCpu = admitWhy.last; } // 단계 3: 입장 기록에 CPU 값, 출처
+
         if (next.status === 'admit') { next.status = 'wait'; next.summary = ''; clearWait(next); }
         lastStart = Date.now(); h.lastStart = lastStart;
         const pr = runOne(h, next).then(() => {
@@ -390,13 +401,15 @@ function writeSummary(job) {
   } catch (ex) { errlog.note('job-runner', 'loop', ex); }
 }
 
-function begin(h) { const job = h.job; if (h.loop) return false; h.rulesMt = rulesMtime(); applyScreenRules(job); job.status = 'running'; job.note = ''; delete job.interruptedAt; if (!job.startedAt) job.startedAt = nowLocal(); job.endedAt = ''; save(job); state.init(P()); evt('job.start', { job: job.id, label: job.itemLabel, total: summaryOf(job).total, pending: job.screens.filter(s => !DONE.has(s.status)).length }); h.loop = loop(h); emit(job.id, 'start', summaryOf(job)); return true; } // 2026-11-20 'start' = VMW 창이 목록을 갱신하고 그 작업을 보이게(VMU 재개 단추로 다시 시작한 작업이 VMW 에 안 보이던 결함)
+/** 작업 시작. by, why = 시작 주체와 이유. job.start 사건과 job.json startedBy 에 남김(개선안 20261209195750_SELF). 주체를 받지 못하면 빈 값으로 두어 U48 이 잡음 */
+function begin(h, by, why) { const job = h.job; if (h.loop) return false; job.startedBy = { by: String(by || '').trim().slice(0, 60), why: String(why || '').slice(0, 200), at: nowLocal() }; h.rulesMt = rulesMtime(); applyScreenRules(job); const again = !!(job.startedAt && (job.endedAt || job.interruptedAt || (job.status && job.status !== 'idle'))); if (again && !job.firstStartedAt) job.firstStartedAt = job.startedAt; if (!job.startedAt || again) job.startedAt = nowLocal(); /* 2026-12-10 R389(개선안 20261204043653_SELF): 다시 시작한 작업은 시작 시각, 걸린 시간을 다시 시작한 시각부터 · 첫 시작 = firstStartedAt */ job.status = 'running'; job.note = ''; delete job.interruptedAt; job.endedAt = ''; save(job); state.init(P()); evt('job.start', { job: job.id, label: job.itemLabel, total: summaryOf(job).total, pending: job.screens.filter(s => !DONE.has(s.status)).length, by: job.startedBy.by, why: job.startedBy.why }); h.loop = loop(h); emit(job.id, 'start', summaryOf(job)); return true; } // 2026-11-20 'start' = VMW 창이 목록을 갱신하고 그 작업을 보이게(VMU 재개 단추로 다시 시작한 작업이 VMW 에 안 보이던 결함)
 /** 시작 · 이어서 실행(끝나지 않은 화면만) */
-function start(id) { const j = get(id); const h = jobs.get(id); if (!j || !h) return false; if (!j.screens.some(s => !DONE.has(s.status))) return false; return begin(h); }
+function start(id, by, why) { const j = get(id); const h = jobs.get(id); if (!j || !h) return false; if (!j.screens.some(s => !DONE.has(s.status))) return false; return begin(h, by, why); }
 /** 2026-11-20 사용자 지시 'VMO 가 화면이 열리지 않은 것을 캐치해서 원인을 찾고 해결한 뒤 정상 기동되게': VMO 가 원인을 고친 뒤 그 화면 실행을 다시 시작한다.
  *  실행 중이면 그 화면 실행만 멈추고(감시기에는 user.stop 으로 알려 실패 사건을 만들지 않음) 끝나면 대기로 돌려 같은 작업에서 다시 실행.
  *  실행 중이 아니고 실패로 끝났으면 대기로 돌려 작업을 다시 시작. 같은 화면은 작업마다 maxHeal(2)번까지. 반환 { job, how } 또는 { none: 사유 } */
-function requeueScreen(screen, why, maxHeal) {
+function requeueScreen(screen, why, maxHeal, by) {
+  const who = by || 'VMO 재수행'; // 개선안 20261209195750_SELF: 작업을 다시 시작할 때 job.start 에 남길 주체
   { let pend = []; try { pend = require('./workbench').planPending(P().root); } catch (e) { errlog.note('job-runner', 'planPending', e); } if (pend.length) return { none: `계획 구현 항목 ${pend.length}건 남음(${pend.slice(0, 6).join(', ')}). 구현을 끝낸 뒤 재수행` }; } // 2026-11-26 R230(개선안 20261125211759_SELF_2): 재수행 횟수(healed)를 올리지 않음
   if (screenRules().has(screen)) return { none: `대상에서 뺀 화면(${outText(screenRules().get(screen))}). 다시 실행하지 않음` }; // R307
   if (maxHeal == null) { try { maxHeal = require('./orch-ledger').rerunMax(); } catch { maxHeal = 2; } } // 2026-11-20 재수행 한도(orch.rerunMax · 기본 2): 3번째 오류면 그 작업 화면은 재수행 안 함
@@ -405,7 +418,7 @@ function requeueScreen(screen, why, maxHeal) {
     if ((s.healed || 0) >= maxHeal) { if (!s.healStop) { s.healStop = true; s.summary = `재수행 한도 ${maxHeal}회 도달. 이 작업은 재수행하지 않음(${String(why || '').slice(0, 120)})`; save(h.job); evt('job.item.rerunLimit', { job: h.job.id, screen, healed: s.healed, max: maxHeal, why: String(why || '').slice(0, 200) }); } return { none: `재수행 한도 ${maxHeal}회 도달(같은 작업에서 이미 ${s.healed}번 다시 실행함). 이 작업은 재수행하지 않음`, job: h.job.id }; }
     const r = h.runners.get(screen);
     if (r) { if (!h.requeue) h.requeue = new Map(); h.requeue.set(screen, why); try { r.stop({ by: 'VMO', why: `다시 실행: ${String(why || '').slice(0, 160)}` }); /* 개선안 20261122000646_SELF: user.stop 은 workbench.endRun 이 1줄 */ } catch (e) { errlog.note('job-runner', 'requeueScreen', e); } return { job: h.job.id, how: 'stop-requeue' }; }
-    if (s.status === 'fail' || s.status === 'cancel') { const dup = dupOf(h.job, h.job.unit === 'module' ? screen.split('_') : [screen]); if (dup) { evt('job.item.dup', { job: h.job.id, screen, unit: dup.unit, running: dup.job, how: 'requeue' }); return { none: '같은 업무로 실행 중', job: dup.job, unit: dup.unit }; } /* 2026-12-03 R319(개선안 20261201090238_SELF): 같은 업무의 다른 작업에서 실행 중, 대기 중이면 다시 실행 안 함 · healed 안 올림 */ s.status = 'wait'; s.healed = (s.healed || 0) + 1; s.summary = `VMO 자가 보완 뒤 다시 실행: ${why}`; s.why = ''; save(h.job); evt('job.item.requeue', { job: h.job.id, screen, why, healed: s.healed }); let how = 'requeue'; if (!h.loop) { begin(h); how = 'restart'; } else if (h.job.status !== 'running') { how = 'restart'; h.loop.then(() => { if (!h.loop && s.status === 'wait') begin(h); }); } /* 끝나는 중인 루프는 끝난 뒤 다시 시작 */ return { job: h.job.id, how }; }
+    if (s.status === 'fail' || s.status === 'cancel') { const dup = dupOf(h.job, h.job.unit === 'module' ? screen.split('_') : [screen]); if (dup) { evt('job.item.dup', { job: h.job.id, screen, unit: dup.unit, running: dup.job, how: 'requeue' }); return { none: '같은 업무로 실행 중', job: dup.job, unit: dup.unit }; } /* 2026-12-03 R319(개선안 20261201090238_SELF): 같은 업무의 다른 작업에서 실행 중, 대기 중이면 다시 실행 안 함 · healed 안 올림 */ s.status = 'wait'; s.healed = (s.healed || 0) + 1; s.summary = `VMO 자가 보완 뒤 다시 실행: ${why}`; s.why = ''; save(h.job); evt('job.item.requeue', { job: h.job.id, screen, why, healed: s.healed }); let how = 'requeue'; if (!h.loop) { begin(h, who, why); how = 'restart'; } else if (h.job.status !== 'running') { how = 'restart'; h.loop.then(() => { if (!h.loop && s.status === 'wait') begin(h, who, why); }); } /* 끝나는 중인 루프는 끝난 뒤 다시 시작 */ return { job: h.job.id, how }; }
   }
   return { none: '이 화면을 실행 중이거나 실패로 끝난 작업 없음' };
 }
@@ -425,18 +438,19 @@ function resumeFailed(screen, o) {
     if (!h.resumeFail) h.resumeFail = new Map(); h.resumeFail.set(scr, fr.runId);
     s.status = 'wait'; s.healed = (s.healed || 0) + 1; s.summary = `실패 단계부터 이어서 실행: ${fr.failPos || fr.resumeFrom}단계 '${String(fr.curName || '').slice(0, 60)}'`; s.why = ''; s.endedAt = ''; delete s.failResume; save(h.job);
     evt('job.item.resumeFailed', { job: h.job.id, screen: scr, runId: fr.runId, from: fr.resumeFrom, healed: s.healed, by: o.by || '사용자', why: String(o.why || '').slice(0, 200) });
-    let how = 'resume'; if (!h.loop) { begin(h); how = 'restart'; } else if (h.job.status !== 'running') { how = 'restart'; h.loop.then(() => { if (!h.loop && s.status === 'wait') begin(h); }); }
+    const who = o.by || '사용자'; const wy = o.why || `${scr} 실패 단계부터 이어서 실행`;
+    let how = 'resume'; if (!h.loop) { begin(h, who, wy); how = 'restart'; } else if (h.job.status !== 'running') { how = 'restart'; h.loop.then(() => { if (!h.loop && s.status === 'wait') begin(h, who, wy); }); }
     return { job: h.job.id, how, from: fr.resumeFrom };
   }
   return { none: `${scr} 실패로 끝난 작업 없음` };
 }
 /** 개선안 20261202043220_VISION: [처음부터 다시] = 실패 단계 기록을 지우고 그 화면만 처음부터 실행. 반환 { job } 또는 { none } */
-function restartFailed(jobId, screen) {
+function restartFailed(jobId, screen, by, why) {
   const scr = String(screen || '').toUpperCase(); const j = get(jobId); const h = jobs.get(jobId); if (!j || !h) return { none: '작업 없음' };
   const s = h.job.screens.find(x => x.id === scr); if (!s || s.out || h.runners.has(scr) || !/^(fail|cancel)$/.test(s.status)) return { none: '실패, 중지한 화면이 아니거나 실행 중' };
   try { const wb = require('./workbench'); for (const r of wb.ledgerView(P(), 'failed', jobId)) if (String(r.screen || '').toUpperCase() === scr) wb._progDel(P(), r.runId, 'userDrop'); } catch (e) { errlog.note('job-runner', 'restartFailed', e); }
   if (h.resumeFail) h.resumeFail.delete(scr); s.status = 'wait'; s.summary = '처음부터 다시 실행'; s.why = ''; s.endedAt = ''; delete s.failResume; save(h.job);
-  if (!h.loop) begin(h); else if (h.job.status !== 'running') h.loop.then(() => { if (!h.loop && s.status === 'wait') begin(h); });
+  if (!h.loop) begin(h, by, why); else if (h.job.status !== 'running') h.loop.then(() => { if (!h.loop && s.status === 'wait') begin(h, by, why); });
   return { job: jobId };
 }
 /** 2026-11-20 화면 하나만 중지(사용자 지적: 에이전트가 taskkill 로 끊어 실패 사건 4건 · Claude 3번 더 호출). 감시기에 user.stop 을 남기고 그 화면 실행만 멈춘다. 작업의 다른 화면은 계속.
@@ -465,7 +479,7 @@ function pollRequests() {
     const f = path.join(dir, nm); let q = null; try { q = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { errlog.note('job-runner', 'pollRequests.read', e); }
     const scr = q && String(q.screen || '').toUpperCase(); let res; const stopMs = Date.now(); // 개선안 20261130212732_SELF: 요청 중지를 부르기 직전 시각
     if (!scr) res = { none: '요청 형식 오류(screen 없음)' };
-    else if (q.action === 'rerun') res = LG().rerunAllowed && LG().rerunAllowed() ? requeueScreen(scr, `${q.by || '요청'}: ${q.why || '다시 실행 요청'}`) : { none: `${LG().RERUN_NOTE || '재수행 설정 = 수행 없음'}. 다시 실행은 사용자` }; // 2026-11-20 재수행 설정
+    else if (q.action === 'rerun') res = LG().rerunAllowed && LG().rerunAllowed() ? requeueScreen(scr, `${q.by || '요청'}: ${q.why || '다시 실행 요청'}`, null, q.by || '요청') : { none: `${LG().RERUN_NOTE || '재수행 설정 = 수행 없음'}. 다시 실행은 사용자` }; // 2026-11-20 재수행 설정
     else if (q.action === 'resume') res = LG().rerunAllowed && LG().rerunAllowed() ? resumeFailed(scr, { job: q.job || '', by: q.by || '요청', why: q.why || '' }) : { none: `${LG().RERUN_NOTE || '재수행 설정 = 수행 없음'}. 이어서 실행은 사용자` }; // 개선안 20261202043220_VISION: 실패 단계부터 이어서 실행
     else res = stopScreen(scr, q.by || '요청', q.why || '');
     if (scr && res && !res.none && q.action !== 'resume') LG().note({ kind: q.action === 'rerun' ? 'requeue' : 'stop', rule: String(q.rule || 'agent'), inc: q.inc || '', screen: scr, job: res.job || '', by: q.by || '요청', premise: Object.assign({ key: q.action === 'rerun' ? 'screenOpensAfterFix' : 'agentRequest', why: String(q.why || '').slice(0, 200) }, q.action === 'rerun' ? {} : { stopMs }) });
@@ -486,7 +500,7 @@ function restoreInterrupted(jobId, screen, why) {
 function healCount(jobId, screen) { const j = get(jobId); const s = j && j.screens.find(x => x.id === String(screen || '').toUpperCase()); return s ? (s.healed || 0) : 0; }
 function noteHeal(jobId, screen) { const h = jobs.get(jobId); const s = h && h.job.screens.find(x => x.id === String(screen || '').toUpperCase()); if (!s) return false; s.healed = (s.healed || 0) + 1; save(h.job); return true; }
 /** 실패·중지 화면만 다시 */
-function retryFailed(id) { const j = get(id); const h = jobs.get(id); if (!j || !h || h.loop) return false; let n = 0; for (const s of j.screens) if (s.status === 'fail' || s.status === 'cancel') { s.status = 'wait'; s.summary = '다시 실행 대상'; s.why = ''; n++; } if (!n) return false; return begin(h); }
+function retryFailed(id, by, why) { const j = get(id); const h = jobs.get(id); if (!j || !h || h.loop) return false; let n = 0; for (const s of j.screens) if (s.status === 'fail' || s.status === 'cancel') { s.status = 'wait'; s.summary = '다시 실행 대상'; s.why = ''; n++; } if (!n) return false; return begin(h, by, why); }
 /** 일시 중지: 실행 중 화면은 끝까지, 새 화면은 시작 안 함 */
 function pause(id) { const h = jobs.get(id); if (!h || !h.loop || h.job.status !== 'running') return false; h.job.status = 'pausing'; h.job.note = '일시 중지. 실행 중 화면이 끝나면 멈춤'; save(h.job); return true; }
 /** 개선안 20261201104233_SELF(R320): 순차·동시와 최대 화면 수를 실행 중에 바꿈. opts = { mode: 'seq'|'par', maxPar }. 값은 1 ~ 업무 상한(parCap)으로 자르고 저장한 뒤 loop 를 깨워 바로 다시 계산함.
@@ -534,7 +548,7 @@ function resumeOrch(incId) {
     else if (!h.loop && j.status === 'paused') {
       const rr = !!(LG().rerunAllowed && LG().rerunAllowed()); const dup = rr ? dupOf(j, openUnits(j)) : null;
       if (dup) { const note = `VMO 조치 완료. 같은 업무로 실행 중이라 이어서 실행 안 함: ${dup.all.join(', ')}`; if (j.note !== note) { j.note = note; save(j); evt('job.item.dup', { job: j.id, units: dup.all, running: dup.job, how: 'resume' }); emit(j.id, 'end', summaryOf(j)); } continue; } // 2026-12-03 R319: pausedBy 유지(겹친 작업이 끝난 뒤 사건 해결 때 다시 이어서 실행) · 알림 1번
-      j.pausedBy = ''; if (rr) { j.note = 'VMO 조치 완료. 이어서 진행'; if (begin(h)) n++; } else { j.note = `VMO 조치 완료. 이어서 실행은 사용자(${LG().RERUN_NOTE || '재수행 설정 = 수행 없음'})`; save(j); emit(j.id, 'end', summaryOf(j)); } } // 2026-11-20 재수행 설정
+      j.pausedBy = ''; if (rr) { j.note = 'VMO 조치 완료. 이어서 진행'; if (begin(h, 'VMO 재개', `일시 중지 원인 사건 해결 ${incId || j.pausedInc || ''}`.trim())) n++; } else { j.note = `VMO 조치 완료. 이어서 실행은 사용자(${LG().RERUN_NOTE || '재수행 설정 = 수행 없음'})`; save(j); emit(j.id, 'end', summaryOf(j)); } } // 2026-11-20 재수행 설정
   }
   return n;
 }
@@ -590,5 +604,9 @@ function unvOf(text) { const m = /↻ 반복 (\d+)회차 (진행|없음)[^\n]*?�
   // 개선안 20261202043221_VISION_2: 해소 원장 회차 줄(workbench wlTxt) = 열린 행을 미검증, 처리 대상 자리에, 닫힘과 전체는 따로
   const w = m ? null : /↻ 반복 (\d+)회차 (진행|없음)[^\n]*?해소 원장 열린 행 (\d+)건, 닫힘 (\d+)건, 전체 (\d+)건/.exec(String(text || ''));
   if (w) return { round: Number(w[1]), go: w[2] === '진행', total: Number(w[3]), actionable: Number(w[3]), open: Number(w[3]), closed: Number(w[4]), all: Number(w[5]), wl: true, at: nowLocal() };
-  if (!m) return null; const u = { round: Number(m[1]), go: m[2] === '진행', total: Number(m[3]), actionable: Number(m[4]), at: nowLocal() }; if (m[5] != null) { u.decide = Number(m[5]); u.aggregate = Number(m[6]); } return u; }
-module.exports = { setWait, clearWait, activeUnits,openUnits, screenRules, applyScreenRules, runningScreen, waitingScreen, unvOf, outputsOf, verdictLines, healCount, noteHeal, restoreInterrupted, sweepInterrupted, keepHours, remove, decorate, resumeMap, tidyRecent, stopScreen, pollRequests, requeueScreen, resumeFailed, restartFailed, parseProg, progText, init, dispose, on, create, get, list, start, retryFailed, pause, setPar, stop, pauseAll, resumeOrch, attachWatch, loadCfg, isSelfAdmit, admitWhy, logOf, running, batchItems, findItem, parseIds, summaryOf, STATUS_KO, JOB_KO, DONE };
+  if (!m) return null; const u = { round: Number(m[1]), go: m[2] === '진행', total: Number(m[3]), actionable: Number(m[4]), at: nowLocal() }; if (m[5] != null) { u.decide = Number(m[5]); u.aggregate = Number(m[6]); }
+  // 개선안 20261204161208_SELF: 같은 줄 뒤쪽의 증가 사유 → added. workbench 줄은 사유 뒤에 ', 유형 …' 이 붙어 유형 앞에서 끊음
+  const a = /앞 회차 (\d+)건보다 (\d+)건 늘어남\(새 행 (\d+)건, 사유 ([^)]*?)(?:, 유형 |\))/.exec(String(text).slice(m.index + m[0].length).split('\n')[0]);
+  if (a) { const byReason = {}; for (const x of a[4].split(', ')) { const r = /^(.+) (\d+)$/.exec(x); if (r) byReason[r[1]] = Number(r[2]); } u.added = { prev: Number(a[1]), delta: Number(a[2]), rows: Number(a[3]), byReason }; }
+  return u; }
+module.exports = { setWait, clearWait, activeUnits,openUnits, screenRules, applyScreenRules, runningScreen, waitingScreen, unvOf, outputsOf, verdictLines, healCount, noteHeal, restoreInterrupted, sweepInterrupted, keepHours, remove, decorate, resumeMap, tidyRecent, stopScreen, pollRequests, requeueScreen, resumeFailed, restartFailed, parseProg, progText, init, dispose, on, create, get, list, start, retryFailed, pause, setPar, stop, pauseAll, resumeOrch, attachWatch, loadCfg, isSelfAdmit, admitWhy, admitCpu, CPU_FILE, logOf, running, batchItems, findItem, parseIds, summaryOf, STATUS_KO, JOB_KO, DONE };

@@ -3,7 +3,7 @@
   "at": "2026-12-09T04:39:07+09:00",
   "ms": 1796758747739,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ln|ladder|rediag pending",
   "title": "진단 사다리: 앞 진단 개선안이 하나라도 반영 전이면 모든 L3, L4 묶음을 '구조 개선안 반영 대기'로 두고 다시 진단하지 않음",
   "evidence": "orch-ladder.js:252~267, orch-ladder.js:49~55, events.jsonl:20536, 26321, proposals/20261204090534_SELF.json status pending, proposals/20261205140907_SELF.json status pending, park 보완 · 진단 사다리 묶음 L3|applyfail|p1_scratch",
@@ -33,7 +33,49 @@
   "levelWhy": "같은 묶음 L3|applyfail|p1_scratch 가 새 근거 0건인 채 3번 진단됨(12-04 09:05, 12-05 14:09, 12-09). 진단을 다시 띄우는 판정 한 곳(update)의 설계 문제이며 묶음 종류와 상관없이 같은 경로로 되풀이됨",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T08:34:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:37:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/279개 파일 통과(PASS 7445, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0834"
+    },
+    {
+      "at": "2026-12-10T08:37:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:42:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 15개 통과(37.8초), 문장 규칙 위반 0 · 42초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-10T08:42:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-10 08:41:23 · node --check orch-ladder.js → SYNTAX_OK · t_orch_ladder_rediag_wait.js → ALL PASS(5) · t_orch_ladder.js ALL PASS · t_orch_ladder_recur_time.js ALL PASS · t_orch_plans.js 반영 전 FAIL '대조(l4PlanEnabled false): L4 재진단 2건(종전 동작) calls 1'(새 규칙으로 목적 묶음 대기) → 시험 보정 뒤 PASS 35, ALL PASS · · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-10T08-37-14_20261209043907SELF_claude_orch.log",
+      "sec": 273,
+      "costUsd": 1.9890447999999994,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_plans.js",
+        "tools/VibeManager/test/t_orch_ladder_rediag_wait.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T08:45:35+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7451, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_ladder_rediag_wait.js"
   ],
@@ -83,12 +125,79 @@
     "tools/VibeManager/test/t_orch_usercheck.js",
     "tools/VibeManager/test/t_orch_worklist.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 04:52:28",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796859268073,
+  "autoFp": "be79c9f561",
+  "applyStartMs": 1796859432678,
+  "aiEndMs": 1796859707642,
+  "verifyJudge": {
+    "at": "2026-12-10T08:41:52+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
   },
-  "autoWaitMs": 1801943548733,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 15개 통과(37.8초), 문장 규칙 위반 0 · 42초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0834",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796859755101,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ladder_rediag_wait.js . → PASS 5건, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "runs 2줄(12-04 09:05 ms 1796342738975, 12-05 14:09 ms 1796447347988), 근거 3건(마지막 1796345061000), 20261205140907_SELF pending → fresh 0, status wait, statusLabel '구조 개선안 반영 대기(20261205140907_SELF)'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "새 실패 2건 추가 → fresh 1, open · 앞 진단 안 모두 rejected → fresh 1, open · 반영 안 된 superseded → fresh 1"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 전 ls test/t_orch_ladder_rediag_wait.js → No such file. 지금 실제 ladder.json 묶음 L3|applyfail|p1_scratch 는 runs 3줄(12-09 04:39 진단 포함), status resolved, 20261205140907_SELF 는 applied 라 실데이터로는 open 재현 불가, 같은 조건을 시험에 넣어 확인"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "반영 뒤 시험 5건 통과(기대 3건 포함), 같은 조건 묶음 wait"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "반영 전 fresh 건수 미측정으로 기록(개선안 문구대로). 반영 뒤 시험 값 fresh 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_ladder_rediag_wait.js",
+      "tools/VibeManager/test/t_orch_plans.js"
+    ],
+    "verify_result": "2026-12-10 08:41:23 · node --check orch-ladder.js → SYNTAX_OK · t_orch_ladder_rediag_wait.js → ALL PASS(5) · t_orch_ladder.js ALL PASS · t_orch_ladder_recur_time.js ALL PASS · t_orch_plans.js 반영 전 FAIL '대조(l4PlanEnabled false): L4 재진단 2건(종전 동작) calls 1'(새 규칙으로 목적 묶음 대기) → 시험 보정 뒤 PASS 35, ALL PASS · t_orch_propstate, improve, selfapply, worklist, history, history_kind, hotreload, proptarget, selfcheck_eligible, usercheck, t_fs_retry exit 0, FAIL 0건 · doc_style orch-ladder.js 위반 0 → 0",
+    "note": "update() 에 pendingRunIdsOf(반영 전 안: applied, rejected, cancel, superseded 제외)와 minOfKind 를 더해 L3, L4 묶음 전 종류에 반영 대기를 넣음. 앞 진단 뒤 새 근거가 기준 수 이상이면 종전대로 진단(edits 는 byFile 결함 집계). 앞 진단 안이 모두 반려되었거나 반영 안 된 채 대체되었으면(runDroppedOf) applyfail '앞 진단 뒤 새 실패' 대기를 쓰지 않음. 검증 v3(모두 rejected = fresh 1)을 맞추려면 필요한 조건임. t_orch_plans.js 대조 시험은 앞 진단 안 20261124000237_VISION pending 때문에 대기하므로 대기 확인 1건을 더하고 종전 동작 대조는 그 안을 rejected 로 두고 셈(targets 안). 새 시험은 반영 전 파일이 없어 기존 코드에서 실패하는지 확인 안 함. run_all.js 전체는 지시대로 미실행. 설치 폴더, CHANGELOG 미수정."
+  },
+  "snap": "prop_20261209043907_SELF",
+  "earlyClosed": "2026-12-10T08:42:35+09:00"
 }

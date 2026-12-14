@@ -1,41 +1,201 @@
 {
- "id": "20261203095653_SELF",
- "at": "2026-12-03T09:56:53+09:00",
- "ms": 1796259413030,
- "source": "self",
- "status": "pending",
- "sig": "같은 날 유지 보수 창 안과 밖 처음 읽기 비교",
- "title": "같은 날 유지 보수 창 안과 밖 처음 읽기 비교",
- "evidence": "창 안 값은 2026-11-26, 창 밖 값은 2026-12-03이라 날짜가 달라 디스크 부하 차이를 뺄 수 없음. 창 밖 7150000 구간은 다른 세션 읽기 506MB로 22.9초",
- "targets": [
-  "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md"
- ],
- "before_after": "2026-12-03(목) 15:00~19:00 창 안에서 이번에 쓰지 않은 LOG_SEQ 구간 2개를 01_cold_read_outside.py로 재고, 창 밖 같은 날 값과 함께 4절에 추가함",
- "verify": "python -u _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py <구간> 창안 출력에 열린 창 THURSDAY_WINDOW와 경과가 있음. 반영 전 미측정",
- "rollback": "추가한 4절 행 삭제",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201183136_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203095653_SELF",
+  "at": "2026-12-03T09:56:53+09:00",
+  "ms": 1796259413030,
+  "source": "self",
+  "status": "applied",
+  "sig": "같은 날 유지 보수 창 안과 밖 처음 읽기 비교",
+  "title": "같은 날 유지 보수 창 안과 밖 처음 읽기 비교",
+  "evidence": "창 안 값은 2026-11-26, 창 밖 값은 2026-12-03이라 날짜가 달라 디스크 부하 차이를 뺄 수 없음. 창 밖 7150000 구간은 다른 세션 읽기 506MB로 22.9초",
+  "targets": [
+    "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md"
+  ],
+  "before_after": "2026-12-03(목) 15:00~19:00 창 안에서 이번에 쓰지 않은 LOG_SEQ 구간 2개를 01_cold_read_outside.py로 재고, 창 밖 같은 날 값과 함께 4절에 추가함",
+  "verify": "python -u _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py <구간> 창안 출력에 열린 창 THURSDAY_WINDOW와 경과가 있음. 반영 전 미측정",
+  "rollback": "추가한 4절 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T07:12:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:16:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0712"
+    },
+    {
+      "at": "2026-12-10T07:16:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 07:19:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T07:19:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 07:19:49",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210071947_SELF"
+    },
+    {
+      "at": "2026-12-10T07:19:49+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 python -u _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py <구간> 창안 출력에 열린 창 THURSDAY_WINDOW와 경과가  (유지 보수 창이 열려 있지 않아 창 안 측정 불가(07:17 DB 조회 CURRENT_OPEN_WINDOW=)"
+    },
+    {
+      "at": "2026-12-10T07:19:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 미측정 → 반영 뒤 창 밖만 측정. 2026-12-10 07:17:52 [out1210] LOG_SEQ 7170000~7172999 큰 PARAMS 144건 경과 14.7초 열린 창 None→None. 07:18:17 LOG_SEQ 7175000~7177999 217건 경과 22.2초 열린 창 None→None. 창 안 측정은 blocked(시간 경과 필요). python -u tools/Docs/doc_style.py Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md → '문장  · 변경 51개 파일 · 대상 목록 밖 변경 39개: Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+      "log": ".vibe\\logs\\2026-12-10T07-16-29_20261203095653SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 0.9641704000000001,
+      "files": [
+        "Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/004_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/005_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/006_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/007_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/004_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/005_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/006_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/007_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/008_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/009_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/010_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/011_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/012_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/013_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/004_open_ShipmentLotSize_Input_Delete_Popup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/005_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/006_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/007_open_Model_by_DivisionPopup.jpg",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_REPORT_asislive_open_20261201.md",
+        "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_job_resume.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "Doc/asislive/SCP0037/winlist_watch.py",
+        "Doc/asislive/_cmd_scenrun_071754/001.req",
+        "Doc/asislive/_cmd_scenrun_071754/_ready.txt",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/002_open.jpg",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_out.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:26:20+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201183136_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796854309952,
+  "autoFp": "a69faa19cd",
+  "applyStartMs": 1796854587785,
+  "aiEndMs": 1796854783141,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "python -u _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py <구간> 창안 출력에 열린 창 THURSDAY_WINDOW와 경과가 있음.",
+      "why": "유지 보수 창이 열려 있지 않아 창 안 측정 불가(07:17 DB 조회 CURRENT_OPEN_WINDOW=None, 다음 창 2026-12-10 15:00 KST). 같은 스크립트로 창 밖 2구간만 실행: 7170000~7172999 경과 14.7초 177MB/s 0.32ms, 7175000~7177999 경과 22.2초 177MB/s 0.34ms, 열린",
+      "status": "open",
+      "at": "2026-12-10T07:19:47+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T07:19:47+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0712",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796854787403,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "유지 보수 창이 열려 있지 않아 창 안 측정 불가(07:17 DB 조회 CURRENT_OPEN_WINDOW=None, 다음 창 2026-12-10 15:00 KST). 같은 스크립트로 창 밖 2구간만 실행: 7170000~7172999 경과 14.7초 177MB/s 0.32ms, 7175000~7177999 경과 22.2초 177MB/s 0.34ms, 열린 창 None→None, 자동 작업 0→0. 15:05 혼자 도는 실행(Start-Process)은 권한이 막음. 기대값 'THURSDAY_WINDOW'는 KST 목요일 기준 틀림: 목요일 15:00 KST 에 여는 창은 WEDNESDAY_WINDOW(dba_scheduler_window_log 12-03 15:00 WEDNESDAY_WINDOW OPEN, 12-04 15:00 THURSDAY_WINDOW OPEN)"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_out.txt",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1"
+    ],
+    "verify_result": "반영 전 미측정 → 반영 뒤 창 밖만 측정. 2026-12-10 07:17:52 [out1210] LOG_SEQ 7170000~7172999 큰 PARAMS 144건 경과 14.7초 열린 창 None→None. 07:18:17 LOG_SEQ 7175000~7177999 217건 경과 22.2초 열린 창 None→None. 창 안 측정은 blocked(시간 경과 필요). python -u tools/Docs/doc_style.py Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md → '문장 34 | 위반 0'",
+    "note": "before_after 의 2026-12-03 창이 지나 2026-12-10 기준으로 진행함. 창 밖 2구간 값과 미측정 창 안 2행을 4절에 추가함. 창 안 측정은 15:00~19:00 사이 03_in_window_run.ps1 실행이 필요함(Start-Process 권한 차단). 검증 기대값의 창 이름 THURSDAY_WINDOW 는 KST 목요일이면 WEDNESDAY_WINDOW 임",
+    "followups": [
+      {
+        "title": "2026-12-10 창 안 처음 읽기 2구간, 다시 읽기 2구간 측정 뒤 보고서 4절 미측정 행 채움",
+        "evidence": "4절 7180000, 7185000 행 미측정. 07:17 창 밖 2구간 177MB/s, 0.32~0.34ms 측정 완료",
+        "targets": [
+          "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md"
+        ],
+        "before_after": "15:00~19:00 사이 pwsh -File _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1 실행 → 03_out_in_a~d.txt 값으로 4절 미측정 행을 채우고 다시 읽기 2행 추가",
+        "verify": "03_out_in_a.txt 첫 줄 '열린 창 WEDNESDAY_WINDOW'(KST 목요일)와 경과가 있음. 반영 전 미측정",
+        "rollback": "추가한 4절 행 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203095653_SELF",
+  "earlyClosed": "2026-12-10T07:19:47+09:00"
 }

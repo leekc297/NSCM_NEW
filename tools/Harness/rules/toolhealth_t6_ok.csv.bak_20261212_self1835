@@ -1,0 +1,7 @@
+tool,argv_line,write_line,reason
+tools/Harness/verify/facts_cellclear.py,104: main(sys.argv[1].upper() if len(sys.argv) > 1 or not ASIS_NA else ''),"96: with open(p, 'w', encoding='utf-8-sig', newline='') as f:","AS-IS 화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_cellrules.py,99: if '--selftest' in sys.argv[1:]:,"351: with open(out, 'w', encoding='utf-8-sig', newline='') as f:","AS-IS 화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_combosrc.py,471: if len(sys.argv) < 2:,"746: with open(out, 'w', encoding='utf-8-sig', newline='') as f:","화면 파일 없음 rc 1로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_combovalues.py,"38: print(f""{(sys.argv[1] if len(sys.argv) > 1 else '-').upper()}: AS-IS 콤보 원천 값 {ASIS_NA}""); return 0","97: json.dump(res, open(os.path.join(sd, 'combo_values.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)","combo_src.csv 없음 rc 0으로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_dyncols.py,93: sid = (sys.argv[1] if len(sys.argv) > 1 else '').upper(),"146: with open(p, 'w', encoding='utf-8-sig', newline='') as f:","화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_gridcols.py,122: asis = (sys.argv[1] if len(sys.argv) > 1 else '').upper(),"58: with open(p, 'w', encoding='utf-8-sig', newline='') as f:","화면 폴더 아님(isdir) rc 1로 끝남, 쓰기 전 막힘"

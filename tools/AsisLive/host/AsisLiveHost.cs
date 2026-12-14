@@ -198,20 +198,69 @@ static class AsisLiveHost
         res["in_menu"] = known;
         if (!known) throw new InvalidOperationException("ProgramID not in this user's menu: " + id);
         int before = OnUi(m, () => m.MdiChildren.Length);
-        bool to; OnUi<object>(m, () => { Call(m, "OpenUserMenu", id); return null; }, timeout * 1000, out to);
-        res["open_timed_out"] = to;
-        var until = DateTime.Now.AddSeconds(timeout); Form child = null;
-        while (DateTime.Now < until)
+        var tCall = DateTime.Now; bool to; OnUi<object>(m, () => { Call(m, "OpenUserMenu", id); return null; }, timeout * 1000, out to);
+        res["open_timed_out"] = to; double busySec = (DateTime.Now - tCall).TotalSeconds; // 메뉴 열기 호출이 60초 넘게 붙잡힌 시간도 ui_busy_sec 에 넣음
+        if (busySec >= 60) res["ui_busy_sec"] = Math.Round(busySec, 1); else busySec = 0;
+        var held = new HashSet<Form>(); // 2026-12-11 VMO 20261211190710_SELF: 한 Open 에서 같은 창은 한 번만 기록
+        if (to) CaptureBlockingForms(m, held);
+        // 2026-12-13 VMO 20261211204055_SELF: 화면 Load 가 조회하는 동안 UI 스레드가 60초 넘게 답하지 않아도 until 까지 기다리고 기다린 초를 ui_busy_sec 에 남김.
+        //   근거 SCP0095 run_20261211_190840(조회 285,884ms, 115초에 UI thread busy 로 끝난 뒤 화면이 열림), SCP0100 run_20261211_182233(조회 207,384ms)
+        var until = DateTime.Now.AddSeconds(timeout); Form child = null; TimeoutException busy = null;
+        try
         {
-            child = OnUi(m, () => m.ActiveMdiChild);
-            if (child != null && OnUi(m, () => m.MdiChildren.Length) > before) break;
-            if (child != null && before > 0 && OnUi(m, () => child.GetType().Name).StartsWith(id, StringComparison.OrdinalIgnoreCase)) break;
-            child = null; Thread.Sleep(300);
+            while (DateTime.Now < until)
+            {
+                var t0 = DateTime.Now;
+                try
+                {
+                    var c = OnUi(m, () => m.ActiveMdiChild); busy = null;
+                    if (c != null && OnUi(m, () => m.MdiChildren.Length) > before) { child = c; break; }
+                    if (c != null && before > 0 && OnUi(m, () => c.GetType().Name).StartsWith(id, StringComparison.OrdinalIgnoreCase)) { child = c; break; }
+                }
+                catch (TimeoutException ex) { busy = ex; busySec += (DateTime.Now - t0).TotalSeconds; res["ui_busy_sec"] = Math.Round(busySec, 1); }
+                Thread.Sleep(300);
+            }
         }
-        if (child == null) throw new TimeoutException("screen not opened: " + id);
+        catch { CaptureBlockingForms(m, held); throw; }
+        if (child == null) { CaptureBlockingForms(m, held); if (busy != null) throw busy; throw new TimeoutException("screen not opened: " + id); }
         Thread.Sleep(Int(a, "settle", 3) * 1000);
         var ch = child;
         res["form_type"] = ch.GetType().FullName; res["form_text"] = OnUi(m, () => ch.Text); res["assembly"] = ch.GetType().Assembly.Location;
+    }
+
+    // 2026-12-11 VMO 20261211190710_SELF: 화면 열기를 막은 창(AlertForm 등)을 dialogs 에 kind=form 으로 남김.
+    //   UI 스레드가 막혀 있으므로 메시지를 보내는 Handle, Text 속성은 부르지 않고 필드만 리플렉션으로 읽음.
+    //   AlertForm 은 AlertInfo(Caption, Text)로 직접 그려 Win32 창 글자가 없음(GSCM_MainForm.cs:545, :564, :567).
+    static void CaptureBlockingForms(Form main, HashSet<Form> held)
+    {
+        try
+        {
+            foreach (var f in OpenFormsSnapshot())
+            {
+                try
+                {
+                    if (f == null || f == main || held.Contains(f)) continue;
+                    var tn = f.GetType().Name;
+                    if (tn == "GSCM_MainForm" || tn == "ProgressForm") continue;
+                    held.Add(f);
+                    string cap = "", txt = "";
+                    object info = null;
+                    for (var t = f.GetType(); t != null && info == null; t = t.BaseType)
+                        foreach (var fd in t.GetFields(BF | BindingFlags.DeclaredOnly))
+                        {
+                            object v = null; try { v = fd.GetValue(f); } catch { }
+                            if (v != null && v.GetType().Name == "AlertInfo") { info = v; break; }
+                        }
+                    if (info != null) { cap = S(Get(info, "Caption")) ?? ""; txt = S(Get(info, "Text")) ?? ""; }
+                    else { var fd = typeof(Control).GetField("text", BindingFlags.Instance | BindingFlags.NonPublic); try { txt = fd == null ? "" : (S(fd.GetValue(f)) ?? ""); } catch { } }
+                    cap = System.Text.RegularExpressions.Regex.Replace(cap, "<[^>]*>", "");
+                    txt = System.Text.RegularExpressions.Regex.Replace(txt, "<[^>]*>", "");
+                    lock (dlgLock) dialogs.Add(new Dictionary<string, object> { { "at", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") }, { "kind", "form" }, { "form_type", tn }, { "caption", cap }, { "text", txt }, { "buttons", new List<string>() }, { "action", "held" } });
+                }
+                catch { }
+            }
+        }
+        catch { }
     }
 
     static void Find(Dictionary<string, string> a, Dictionary<string, object> res)

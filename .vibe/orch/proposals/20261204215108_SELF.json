@@ -3,7 +3,7 @@
   "at": "2026-12-04T21:51:08+09:00",
   "ms": 1796388668556,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "마법사 모듈의 packs catalog 저장소 위치가 설치 폴더 기준 상대 위치",
   "title": "마법사 모듈의 packs, catalog, 저장소 위치가 설치 폴더 기준 상대 위치",
   "evidence": "vm-wizard-panel.js:29-31 REPO_ROOT=__dirname/../.., PACKS_DIR=__dirname/../packs, SCALE_FILE=__dirname/../catalog/scale_profiles.json · vm-project-create.js:143,212 · vm-wizard-model.js:153,229. 설치 폴더에서 실행하면 C:/Users/LG/.vscode/extensions/packs, C:/Users/LG/.vscode 를 가리킴",
@@ -23,7 +23,74 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T11:59:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T11:59:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1159"
+    },
+    {
+      "at": "2026-12-13T11:59:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 12:06:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T12:11:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 12개 파일 통과, 시험 3개 통과(12.6초), 문장 규칙 위반 0 · 301.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-create.js, vm-wizard-model.js, vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 12:12:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213121159_SELF"
+    },
+    {
+      "at": "2026-12-13T12:12:03+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 창 다시 로드 뒤 마법사 3번 팩 추천에서 팩 목록 건수 확인. (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-13T12:12:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-12-13 12:00:49(반영 전) → 12:05:38~12:06:07(반영 뒤). 기본 경로의 팩 수 0 → 14('repo packs 14', 'after(copy outside repo) C:\\Projects\\NSCM\\tools\\packs packs 14 scale true'). node --check 대상 3개 'check ok'. t_wizard_panel.js ALL PASS → ALL PASS(PASS 88, FAIL 0). t_wizard_model.js ALL PASS → ALL PASS(저장소 밖 사본  · 변경 11개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-13T11-59-58_20261204215108SELF_claude_orch.log",
+      "sec": 406,
+      "costUsd": 1.71078,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-project-create.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:36+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:30:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194553_SELF",
@@ -33,5 +100,85 @@
     "tools/VibeManager/test/t_wizard_model.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797130756934,
+  "autoFp": "abb14a5e9e",
+  "applyStartMs": 1797130795331,
+  "aiEndMs": 1797131204706,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "창 다시 로드 뒤 마법사 3번 팩 추천에서 팩 목록 건수 확인.",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-13T12:06:54+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T12:06:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 12개 파일 통과, 시험 3개 통과(12.6초), 문장 규칙 위반 0 · 301.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1159",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-create.js",
+    "vm-wizard-model.js",
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1797131516725,
+  "synced": [
+    "vm-project-create.js",
+    "vm-wizard-model.js",
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "경로 인자 없이 pathsOf() 가 가리키는 폴더의 pack.json 수를 node 로 셈. 반영 전(설치 폴더 2.0.1) C:\\Users\\LG\\.vscode\\extensions\\packs 0개, 기능표 없음 → 반영 뒤(저장소 밖 임시 사본) C:\\Projects\\NSCM\\tools\\packs 14개, 기능표 있음. 기대값 tools/packs 14개와 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-model.js",
+      "tools/VibeManager/vm-project-create.js",
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js",
+      "tools/VibeManager/test/t_wizard_model.js",
+      "tools/VibeManager/test/t_project_create.js"
+    ],
+    "verify_result": "2026-12-13 12:00:49(반영 전) → 12:05:38~12:06:07(반영 뒤). 기본 경로의 팩 수 0 → 14('repo packs 14', 'after(copy outside repo) C:\\Projects\\NSCM\\tools\\packs packs 14 scale true'). node --check 대상 3개 'check ok'. t_wizard_panel.js ALL PASS → ALL PASS(PASS 88, FAIL 0). t_wizard_model.js ALL PASS → ALL PASS(저장소 밖 사본 시험 3건 추가). t_project_create.js ALL PASS 54 → ALL PASS 55. t_gen_flow.js 반영 전 미측정 → ALL PASS 73. doc_style.py --quiet 대상 3개 위반 0 → 0. 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "20261204224305_SELF 가 새 프로젝트 마법사의 opts 경로를 먼저 고쳐 남은 기본값만 고침. t_wizard_panel.js 의 'opts 없음 = 종전 경로' 시험은 기대값을 맥락 해석기 루트 기준으로 바꿈. 기본값 계산은 VS Code 설정을 받지 않고 VIBE_PROJECT, 현재 폴더에서 위로 찾기, 종전 계산 순서로 루트를 고름. 프로젝트 루트를 못 찾을 때만 파일 기준 ../.. 를 씀. 스킬 표 승인 기록의 기본 위치도 프로젝트 루트 .vibe 로 바뀌어 대기 안 20261204225233_SELF 와 겹침. v1(창 다시 로드 뒤 확인)은 실행하지 않음",
+    "followups": [
+      {
+        "title": "제안 엔진 vm-tobe-propose.js 의 도메인 팩 기본 폴더가 설치 폴더 기준 상대 위치",
+        "evidence": "tools/VibeManager/vm-tobe-propose.js:94 PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain'). readPackNeeds 가 packsDir 인자가 없으면 이 값을 씀. 설치 폴더에서는 C:/Users/LG/.vscode/extensions/packs/domain 을 가리킴",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js"
+        ],
+        "before_after": "__dirname 기준 ../packs/domain → vm-wizard-model basePaths().packsDir 아래 domain",
+        "verify": "저장소 밖 사본에서 needsFor('MES', {}) 결과가 저장소에서 부른 결과와 같은지 node 로 비교. 반영 전 미측정. 기대값 = 두 결과 같음",
+        "rollback": "vm-tobe-propose.js .bak 사본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204215108_SELF",
+  "earlyClosed": "2026-12-13T12:11:56+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
 }

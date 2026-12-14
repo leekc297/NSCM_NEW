@@ -1,0 +1,32 @@
+{
+  "id": "20261213192206_SELF",
+  "at": "2026-12-13T19:22:06+09:00",
+  "ms": 1797157326377,
+  "source": "self",
+  "status": "pending",
+  "sig": "이동하는 도구가 nscm 에 남는 파일을 읽는 자리 보완 패치",
+  "title": "이동하는 도구가 NSCM 에 남는 파일을 읽는 자리 보완 패치",
+  "evidence": "common_sync.py:45 STATE = HERE/state.json, common_sync.py:60 HERE/be_local_keep.txt 는 도구 폴더에서 읽는데 두 파일은 남김임. tools_other.diff 에 이 두 자리를 고치는 줄 없음. tools/Docs/ops_tobe.py:232 는 남김인 ssp_batch_flow 를 import 하고 실패하면 SB = None 으로 넘어가 배치 사실이 빠짐. pack.json 구성원 행 중 남김 파일을 가리키는 것 77행",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/tools_other.diff",
+    "Doc/vm_multi_project/p9/patches/docs.diff",
+    "Doc/vm_multi_project/p9/patches/packs.diff"
+  ],
+  "before_after": "도구 폴더 기준 읽기 → 프로젝트 루트의 tools/CommonSync, tools/Analysis 기준 읽기. 팩 구성원 목록에서 남김 파일 77행 제외",
+  "verify": "tools_other.diff 의 추가, 삭제 줄 중 state.json 또는 be_local_keep 을 포함한 줄: 지금 0, 기대 2 이상. 패치를 적용한 사본의 pack.json 에서 move_list 구분 남김인 file 행: 저장소 원문 기준 지금 77, 기대 0",
+  "rollback": "패치 파일을 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209121350_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

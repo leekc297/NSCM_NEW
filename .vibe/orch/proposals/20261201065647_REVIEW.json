@@ -1,44 +1,278 @@
 {
- "id": "20261201065647_REVIEW",
- "at": "2026-12-01T06:56:47+09:00",
- "ms": 1796075807705,
- "source": "review",
- "status": "pending",
- "sig": "게이트 running 공유 sn 재실행",
- "title": "반영 전 게이트가 실행 중인 정기 점검을 기다린 뒤 같은 파일 상태의 시험을 다시 도는 결함과, 정기 점검이 게이트가 막 통과시킨 시험을 다시 도는 결함",
- "evidence": "selfcheck/history.jsonl 2137~2140줄: 04:29:35 게이트 S2 ok 지문 669103752a → 04:38:30 정기 S1,S2,S4 포함 382.4초 → 04:44:35 게이트 S1,S2,S4 365.5초 지문 669103752a. 2149~2152줄: 05:47:09 게이트 S2 ok 301c582fd8 → 05:55:54 정기 372.4초 → 06:01:55 게이트 361초 301c582fd8. 두 게이트의 시작(끝 시각 - 소요)은 04:38:29.5, 05:55:54 로 정기 점검이 끝난 시각과 1초 안. 다시 돈 게이트 합 726.5초, 정기 합 754.8초. 원인 (가) orch-selfcheck.js:672 는 s2Reusable() 가 맞으면 run(['S1','S4']) 을 부르는데 595줄 'if (running) return running' 이 정기 점검 결과를 돌려주고 여기에 reused 가 없어 673줄이 S1,S2,S4 를 새로 돎. (나) 1192줄은 fp 와 fpChecked 만 비교하고 게이트 run 은 fpChecked 를 바꾸지 않아, 게이트가 같은 지문으로 통과시킨 시험을 정기 점검이 다시 돎. (다) 같은 595줄 때문에 가벼운 점검이 도는 중 게이트를 부르면 S2 를 재지 않은 결과를 받는 경로가 있음(소스로 확인, 실제 발생 미측정)",
- "targets": [
-  "tools/VibeManager/orch-selfcheck.js",
-  "tools/VibeManager/test/t_gate_reuse.js"
- ],
- "before_after": "변경 전: 게이트가 실행 중인 점검의 결과를 그대로 받고 reused 가 없으면 S2 를 다시 돎. 정기 점검은 지문이 fpChecked 와 다르면 S2 를 돎 → 변경 후: gate() 시작 때 running 이 있으면 끝을 기다리고 s2Reusable() 를 다시 봄. 맞으면 S1, S4 만 실행. 기다린 점검이 S1,S2,S4 를 쟀고 stale 이 아니며 fp 가 지금 지문과 같고 S2.extFp 가 지금 extFp() 와 같으면 baseline 게이트는 그 결과를 씀(실패 결과 포함, 종전 01:18 동작 유지). baseline 이 아닌 반영 뒤 게이트는 기다린 뒤 S1,S2,S4 를 새로 실행. tick 의 무거운 점검은 s2Reusable() 가 맞고 selfHeavyHours 가 지나지 않았으면 S2 를 빼고 실행하고 history.jsonl 에 reused ['S2'] 를 남김. S2 실패 저장, 120분 지남, extFp 변경, gateReuse false 는 종전대로 실행",
- "verify": "1) node tools/VibeManager/test/t_gate_reuse.js <VibeManager 폴더> 에 사례 4건 추가: 무거운 점검 실행 중 baseline 게이트 = 시험 실행 합 1회, 가벼운 점검 실행 중 반영 뒤 게이트 = 시험 1회 실행, 게이트 통과 뒤 같은 지문의 tick = 시험 0회, S2 실패 저장 뒤 tick = 시험 1회. 반영 전 미측정 → 반영 뒤 추가 4건 PASS. 2) 창 로드 뒤 history.jsonl 에서 같은 fp, S2 ok 로 이어진 게이트 → 정기 → 게이트 세 줄 중 S2 를 잰 줄: 반영 전 3줄(04:29~04:44, 05:47~06:01 두 구간) → 반영 뒤 1줄(extFp 변경과 120분 초과 구간 제외)",
- "rollback": "대상 2개 파일을 반영 전 백업으로 복원. 급하면 harness.json orch.gateReuse false 로 재사용을 끔",
- "impact": "fix",
- "level": "L2",
- "levelWhy": "orch-selfcheck.js 의 재사용 조건 결함. 게이트 쪽 2건, 정기 점검 쪽 2건 실측. 이 원인의 구조 개선을 반영한 이력은 이번에 조사하지 않아 L3 로 올리지 않음",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "",
-  "risk": "",
-  "undo": ""
- },
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "기능 추가",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201065647_REVIEW",
+  "at": "2026-12-01T06:56:47+09:00",
+  "ms": 1796075807705,
+  "source": "review",
+  "status": "applied",
+  "sig": "게이트 running 공유 sn 재실행",
+  "title": "반영 전 게이트가 실행 중인 정기 점검을 기다린 뒤 같은 파일 상태의 시험을 다시 도는 결함과, 정기 점검이 게이트가 막 통과시킨 시험을 다시 도는 결함",
+  "evidence": "selfcheck/history.jsonl 2137~2140줄: 04:29:35 게이트 S2 ok 지문 669103752a → 04:38:30 정기 S1,S2,S4 포함 382.4초 → 04:44:35 게이트 S1,S2,S4 365.5초 지문 669103752a. 2149~2152줄: 05:47:09 게이트 S2 ok 301c582fd8 → 05:55:54 정기 372.4초 → 06:01:55 게이트 361초 301c582fd8. 두 게이트의 시작(끝 시각 - 소요)은 04:38:29.5, 05:55:54 로 정기 점검이 끝난 시각과 1초 안. 다시 돈 게이트 합 726.5초, 정기 합 754.8초. 원인 (가) orch-selfcheck.js:672 는 s2Reusable() 가 맞으면 run(['S1','S4']) 을 부르는데 595줄 'if (running) return running' 이 정기 점검 결과를 돌려주고 여기에 reused 가 없어 673줄이 S1,S2,S4 를 새로 돎. (나) 1192줄은 fp 와 fpChecked 만 비교하고 게이트 run 은 fpChecked 를 바꾸지 않아, 게이트가 같은 지문으로 통과시킨 시험을 정기 점검이 다시 돎. (다) 같은 595줄 때문에 가벼운 점검이 도는 중 게이트를 부르면 S2 를 재지 않은 결과를 받는 경로가 있음(소스로 확인, 실제 발생 미측정)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "변경 전: 게이트가 실행 중인 점검의 결과를 그대로 받고 reused 가 없으면 S2 를 다시 돎. 정기 점검은 지문이 fpChecked 와 다르면 S2 를 돎 → 변경 후: gate() 시작 때 running 이 있으면 끝을 기다리고 s2Reusable() 를 다시 봄. 맞으면 S1, S4 만 실행. 기다린 점검이 S1,S2,S4 를 쟀고 stale 이 아니며 fp 가 지금 지문과 같고 S2.extFp 가 지금 extFp() 와 같으면 baseline 게이트는 그 결과를 씀(실패 결과 포함, 종전 01:18 동작 유지). baseline 이 아닌 반영 뒤 게이트는 기다린 뒤 S1,S2,S4 를 새로 실행. tick 의 무거운 점검은 s2Reusable() 가 맞고 selfHeavyHours 가 지나지 않았으면 S2 를 빼고 실행하고 history.jsonl 에 reused ['S2'] 를 남김. S2 실패 저장, 120분 지남, extFp 변경, gateReuse false 는 종전대로 실행",
+  "verify": "1) node tools/VibeManager/test/t_gate_reuse.js <VibeManager 폴더> 에 사례 4건 추가: 무거운 점검 실행 중 baseline 게이트 = 시험 실행 합 1회, 가벼운 점검 실행 중 반영 뒤 게이트 = 시험 1회 실행, 게이트 통과 뒤 같은 지문의 tick = 시험 0회, S2 실패 저장 뒤 tick = 시험 1회. 반영 전 미측정 → 반영 뒤 추가 4건 PASS. 2) 창 로드 뒤 history.jsonl 에서 같은 fp, S2 ok 로 이어진 게이트 → 정기 → 게이트 세 줄 중 S2 를 잰 줄: 반영 전 3줄(04:29~04:44, 05:47~06:01 두 구간) → 반영 뒤 1줄(extFp 변경과 120분 초과 구간 제외)",
+  "rollback": "대상 2개 파일을 반영 전 백업으로 복원. 급하면 harness.json orch.gateReuse false 로 재사용을 끔",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "orch-selfcheck.js 의 재사용 조건 결함. 게이트 쪽 2건, 정기 점검 쪽 2건 실측. 이 원인의 구조 개선을 반영한 이력은 이번에 조사하지 않아 L3 로 올리지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-09T16:06:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T16:06:19+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 64개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js"
+    },
+    {
+      "at": "2026-12-09T16:07:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 267/270개 파일 통과(PASS 6950, FAIL 3)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261209_self1606"
+    },
+    {
+      "at": "2026-12-09T16:07:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T16:12:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 267/270개 파일 통과(PASS 6954, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-09T16:12:19+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 2) 창 로드 뒤 history.jsonl 에서 같은 fp, S2 ok 로 이어진 게이트 → 정기 → 게이트 세 줄 중 S2 를 잰 줄: 반영 전 3줄(04:29~04:44, 05:47~06:01 두 구간) → 반영 (창 다시 로드 뒤 정기 점검과 게이트가 돌아야 history.jsonl 에서 셀 수 있음(창 다시 로드, 시)"
+    },
+    {
+      "at": "2026-12-09T16:12:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 16:10:16 node --check orch-selfcheck.js = SYNTAX_OK. 16:10:21 t_gate_reuse.js: 반영 전 '무거운 점검 실행 중 반영 전 게이트 = 시험 실행 합 1회' FAIL 2, '가벼운 점검 실행 중 반영 뒤 게이트' FAIL 0/0 [\"S1\",\"S4\"] → 반영 뒤 PASS 1 '(실행 중이던 점검 결과 사용)', PASS 1/1 [\"S1\",\"S2\",\"S4\"], PASS 'S2 실패 저장 뒤 정기 무거운 점검 = 시험 1회' 1, PASS '게이트 통과 뒤 같은 지문 정기 무거운 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/PERF_점검/UI/SSP0015/UI_속도점검_SSP0015_20261209_1601_검증.txt",
+      "log": ".vibe\\logs\\2026-12-09T16-08-01_claude_orch.log",
+      "sec": 165,
+      "costUsd": 1.3626239999999998,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_gate_reuse.js",
+        "Doc/PERF_점검/UI/SSP0015/UI_속도점검_SSP0015_20261209_1601_검증.txt"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:10:37+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-09T17:09:28+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796799977129,
+  "autoFp": "67681edee8",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796800078807,
+  "aiEndMs": 1796800245626,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "2) 창 로드 뒤 history.jsonl 에서 같은 fp, S2 ok 로 이어진 게이트 → 정기 → 게이트 세 줄 중 S2 를 잰 줄: 반영 전 3줄(04:29~04:44, 05:47~06:01 두 구간) → 반영 뒤 1줄(extFp 변경과 120분 초과 구간 제외)",
+      "why": "창 다시 로드 뒤 정기 점검과 게이트가 돌아야 history.jsonl 에서 셀 수 있음(창 다시 로드, 시간 경과 필요)",
+      "status": "open",
+      "at": "2026-12-09T16:10:49+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-09T16:10:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 267/270개 파일 통과(PASS 6954, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261209_self1606",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796800339679,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gate_reuse.js tools/VibeManager. 반영 전 16:09:23 FAIL(합 2회, 0/0회, sc._heavyRun 없음) → 반영 뒤 16:10:21 추가 4건 PASS(1, 1/1, 1, 0회, 이력 reused [\"S2\"], ran [\"S1\",\"S4\"]), 전체 18건 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "창 다시 로드 뒤 정기 점검과 게이트가 돌아야 history.jsonl 에서 셀 수 있음(창 다시 로드, 시간 경과 필요)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_gate_reuse.js"
+    ],
+    "verify_result": "16:10:16 node --check orch-selfcheck.js = SYNTAX_OK. 16:10:21 t_gate_reuse.js: 반영 전 '무거운 점검 실행 중 반영 전 게이트 = 시험 실행 합 1회' FAIL 2, '가벼운 점검 실행 중 반영 뒤 게이트' FAIL 0/0 [\"S1\",\"S4\"] → 반영 뒤 PASS 1 '(실행 중이던 점검 결과 사용)', PASS 1/1 [\"S1\",\"S2\",\"S4\"], PASS 'S2 실패 저장 뒤 정기 무거운 점검 = 시험 1회' 1, PASS '게이트 통과 뒤 같은 지문 정기 무거운 점검 = 시험 0회' 0, ALL PASS. 16:10:25 python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet = 'orch-selfcheck.js | 문장 415 | 위반 1 | 수식어 1'(반영 전 1 → 1)",
+    "note": "gate() 앞에 waitIdle(실행 중 점검 대기), runIdle(빈 것 확인과 run 호출을 같은 동기 구간에서), sameStateRun(기다린 결과가 S1,S2,S4 포함, stale 아님, fp, S2.extFp 같음, gateReuse false 면 안 씀)을 둠. tick 무거운 점검은 heavyRun(시험용 _heavyRun 내보냄)으로 옮김: selfHeavyHours 안이고 s2Reusable() 이면 S2 를 빼고 run(reuseS2) 로 이력 reused ['S2'], 이때 lastHeavy 는 갱신하지 않아 24시간 주기의 S2 실측은 유지. 창 다시 로드 뒤 첫 무거운 점검은 init 의 lastHeavy 기준(ran 에 S2 없으면 0)이라 S2 를 1회 잼. 설치 폴더, CHANGELOG 는 건드리지 않음"
+  },
+  "snap": "prop_20261201065647_REVIEW",
+  "effectiveMs": 1796803768190,
+  "effectiveAt": "2026-12-09T17:09:28+09:00"
 }

@@ -1,41 +1,114 @@
 {
- "id": "20261202083153_SELF",
- "at": "2026-12-02T08:31:53+09:00",
- "ms": 1796167913317,
- "source": "self",
- "status": "pending",
- "sig": "잠금 슬롯 시험 데이터 구간 대기 초도 경과 시간으로 기록",
- "title": "잠금, 슬롯, 시험 데이터 구간 대기 초도 경과 시간으로 기록",
- "evidence": "run_verify.py 의 dbwin(반영 전 872행), lock(반영 전 1656행), slot(반영 전 1683행) 대기가 time.sleep(30); waited += 30 으로 세어 sec_wait 를 적음. 실제 차이 초는 미측정",
- "targets": [
-  "tools/Harness/verify/run_verify.py"
- ],
- "before_after": "전: waited += 30. 후: 첫 대기 시각부터의 경과 초. 최대 대기 값은 그대로",
- "verify": "run_verify.py --selftest 에 루프 처리 시간이 지연되는 시험을 넣어 sec_wait 가 wait.start 부터 wait.end 까지의 초와 같은지 확인",
- "rollback": "run_verify.py 백업본 복원",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201204534_INC",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202083153_SELF",
+  "at": "2026-12-02T08:31:53+09:00",
+  "ms": 1796167913317,
+  "source": "self",
+  "status": "applied",
+  "sig": "잠금 슬롯 시험 데이터 구간 대기 초도 경과 시간으로 기록",
+  "title": "잠금, 슬롯, 시험 데이터 구간 대기 초도 경과 시간으로 기록",
+  "evidence": "run_verify.py 의 dbwin(반영 전 872행), lock(반영 전 1656행), slot(반영 전 1683행) 대기가 time.sleep(30); waited += 30 으로 세어 sec_wait 를 적음. 실제 차이 초는 미측정",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: waited += 30. 후: 첫 대기 시각부터의 경과 초. 최대 대기 값은 그대로",
+  "verify": "run_verify.py --selftest 에 루프 처리 시간이 지연되는 시험을 넣어 sec_wait 가 wait.start 부터 wait.end 까지의 초와 같은지 확인",
+  "rollback": "run_verify.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T10:10:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T10:13:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7485, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1010"
+    },
+    {
+      "at": "2026-12-10T10:13:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T10:16:12+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/run_verify.py, tools/harness/verify/run_verify.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T10:18:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7487, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T10:18:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-10 10:14:16: run_verify.py --selftest = selftest OK, 시험 데이터 구간, 화면 잠금, 슬롯 대기 sec_wait 시험 없음(waited += 30 방식). 반영 뒤 2026-12-10 10:15:47: python -m py_compile = COMPILE_OK, --selftest = 새 시험 8건 PASS, FAIL 0, 'selftest OK'. 종전 코드로 되돌린 실패 확인은 실행하지 않음 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/t_orch_watch.js.style.csv, Doc/_doc_style/t_orch_watch_pre.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T10-13-33_20261202083153SELF_claude_orch.log",
+      "sec": 154,
+      "costUsd": 1.2223088,
+      "files": [
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/_doc_style/t_orch_watch_pre.js.style.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201204534_INC",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796865045399,
+  "autoFp": "1ac037f857",
+  "applyStartMs": 1796865212796,
+  "aiEndMs": 1796865368124,
+  "verifyJudge": {
+    "at": "2026-12-10T10:16:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7487, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self1010",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796865528576,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/run_verify.py --selftest (2026-12-10 10:15:47). 확인 1번에 7초 지연을 넣은 시험 8건 PASS. 시험 데이터 구간 획득 sec_wait 141초(종전 방식 계산 120초), 포기 74초. 화면 잠금 획득 111초, 포기 74초. 슬롯 획득 88초, 포기 88초(verify 잠금 풀기 1번). 즉시 획득 2건 = 대기 이벤트 없음. 각 건에서 wait.end 시각 - wait.start 시각 = sec_wait. 마지막 줄 'selftest OK'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "반영 전 2026-12-10 10:14:16: run_verify.py --selftest = selftest OK, 시험 데이터 구간, 화면 잠금, 슬롯 대기 sec_wait 시험 없음(waited += 30 방식). 반영 뒤 2026-12-10 10:15:47: python -m py_compile = COMPILE_OK, --selftest = 새 시험 8건 PASS, FAIL 0, 'selftest OK'. 종전 코드로 되돌린 실패 확인은 실행하지 않음",
+    "note": "dbwin_acquire 는 첫 대기 시각 t0 부터 경과 초를 계산함. main 의 화면 잠금, 슬롯 대기 반복은 verify_lock_acquire, verify_slot_acquire 함수로 옮김(가짜 시계 시험 목적). 문구, 최대 대기 120분, 종료 코드 4, 포기 시 verify 잠금 풀기는 종전과 같음. 대기 끝 이벤트는 wait.start 를 낸 경우에만 냄. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261202083153_SELF"
 }

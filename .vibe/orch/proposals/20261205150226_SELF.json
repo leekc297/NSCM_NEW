@@ -3,7 +3,7 @@
   "at": "2026-12-05T15:02:26+09:00",
   "ms": 1796450546531,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|loadadmitstall",
   "title": "사용자 지적 감지기 추가 U65 loadAdmitStall: VMU CheckList 가 부하(CPU 89.6%, claude 14개 2522MB)로 진행되지 않음",
   "evidence": "사용자 지적(2026-12-03T23:16:14+09:00) \"VMU 에서 실행중인 CHECKLIST 가 진행이 안되고 있는 이유가 부하때문인가요? 이것이 원인이라면 부하를 해소할 수 있도록 보완 요청 합니다. 상세 내역을 보면 아래와 같이 부하내역이 보입니다. [부하 기록] 23:14:46 diff 작업자 1 · CPU 89.6% · 여유 메모리 5647MB · claude 14개 2522MB · node 31개 · 브라우저 33개 1620MB · java 3316MB [부하 기록] 23:15:16 diff 작업자 1 · CPU 54.2% · 여유 메모리 5534MB · claude 15개 \"",
@@ -40,7 +40,42 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T21:07:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T21:09:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7113, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2107"
+    },
+    {
+      "at": "2026-12-09T21:09:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T21:14:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7124, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09T21:14:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 21:1x 실행. node --check orch-usercheck.js 통과. t_orch_usercheck.js 반영 전 'ALL PASS' → 반영 뒤 'ALL PASS'(U65 11건 PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet = '문장 391 | 위반 0 | 제외 1'(반영 전 0 → 반영 뒤 0). 실제 .vibe 기록 대상 loadAdmitStall 1회 369ms, 실패 0건 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T21-09-14_20261205150226SELF_claude_orch.log",
+      "sec": 232,
+      "costUsd": 1.6847789999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U65",
@@ -67,12 +102,53 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-05 15:09:05",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796818046128,
+  "autoFp": "3686f12415",
+  "applyStartMs": 1796818152148,
+  "aiEndMs": 1796818385790,
+  "verifyJudge": {
+    "at": "2026-12-09T21:13:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801634945995,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7124, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self2107",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796818485177,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 ALL PASS(U65 없음) → 반영 뒤 ALL PASS. U65 11건 PASS: 원장 active 1건, 통과 표본 5건(진행 줄 있음, 5분, 작업자 2개, 마지막 표본 뒤 진행 줄, 하루 지난 로그), 실패 표본 2건(12분 진행 없음 실패 1, 근거 claude 원장 2개 원장 밖 12개, node 원장 1개 원장 밖 30개, mem.jsonl), stallMin 15 판정 안 함, check() 실패 포함, 기록 지운 뒤 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 21:1x 실행. node --check orch-usercheck.js 통과. t_orch_usercheck.js 반영 전 'ALL PASS' → 반영 뒤 'ALL PASS'(U65 11건 PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet = '문장 391 | 위반 0 | 제외 1'(반영 전 0 → 반영 뒤 0). 실제 .vibe 기록 대상 loadAdmitStall 1회 369ms, 실패 0건",
+    "note": "loadAdmitStall 판정: .vibe/jobs/*/*.log, .vibe/logs/*.log(이름 날짜 2일 안) 중 24시간 안에 바뀐 파일 끝 1MB의 '[부하 기록] HH:MM:SS <단계> 작업자 N' 줄. 끝에서 이어진 작업자 1개 이하 표본 사이와 마지막 표본 뒤에 다른 로그 줄이 없고 구간 10분 이상이면 fail. 근거는 procs.jsonl 원장 안팎 claude, node 수, mem.jsonl, cpu_check.jsonl. params workers, stallMin, tailKB 조정 가능. targets의 나머지 test 파일 20개는 이번 변경에 필요 없어 고치지 않음. run_all.js, 정의 정합은 VMO 반영 뒤 게이트에 맡김"
+  },
+  "snap": "prop_20261205150226_SELF"
 }

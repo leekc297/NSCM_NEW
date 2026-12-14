@@ -3,7 +3,7 @@
   "at": "2026-12-09T00:51:16+09:00",
   "ms": 1796745076446,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "domain_check.js 에 glossary 미등록 칸 이름 seed 키 참조 검사 추가",
   "title": "domain_check.js 에 glossary 미등록 칸 이름, seed 키 참조 검사 추가",
   "evidence": "tools/packs/domain/_lib/domain_check.js:138 glossary.csv 는 계약 열만 검사함. seed/, industry/ 내용 검사 없음(107~223줄)",
@@ -18,12 +18,174 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T16:42:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T16:45:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1642"
+    },
+    {
+      "at": "2026-12-13T16:45:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 16:48:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T16:48:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 16:48:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213164846_SELF"
+    },
+    {
+      "at": "2026-12-13T16:48:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 16:45:57 반영 전 --selftest PASS 36 FAIL 0 → 16:47:01 반영 뒤 PASS 39 FAIL 0. node --check 통과. domain_check --all: 반영 전 packs 2 pass 2 fail 0 → 반영 뒤 pass 1 fail 1(domain-scm unregistered 39, seedBadRefs 0). t_packs.js: 반영 전 미측정 → 반영 뒤 PASS 28 FAIL 2(domain-scm 1건, 팩 합계 15/16 1건) · 변경 11개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T16-45-30_20261209005116SELF_claude_orch.log",
+      "sec": 190,
+      "costUsd": 1.179986,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/mes/selftest.js",
+        "tools/packs/domain/scm/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:00:46+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-13T17:00:46+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 28 · FAIL 2 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 종료 코드 0 0.1s 오류 도메인 검사 entities.csv:6 attr_id 'ITEM_GRP_CD' 약어 'GRP' 가 glossary.csv abbr 에 없음 / 도메인 검사 entities.csv:7 attr_id 'UNIT_CD' 약어 'UNIT' 가 glossary. / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-13T17:13:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T17:16:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1713"
+    },
+    {
+      "at": "2026-12-13T17:16:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T17:16:38+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-13T08:00:46.732Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-13 17:16:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T17:16:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T17:16:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 16:45:57 반영 전 --selftest PASS 36 FAIL 0 → 16:47:01 반영 뒤 PASS 39 FAIL 0. node --check 통과. domain_check --all: 반영 전 packs 2 pass 2 fail 0 → 반영 뒤 pass 1 fail 1(domain-scm unregistered 39, seedBadRefs 0). t_packs.js: 반영 전 미측정 → 반영 뒤 PASS 28 FAIL 2(domain-scm 1건, 팩 합계 15/16 1건) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-13T16-45-30_20261209005116SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/packs/domain/_lib/domain_check.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230506_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/packs/domain/_lib/domain_check.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797149612609,
+  "autoFp": "2d6477480e",
+  "applyStartMs": 1797149797842,
+  "aiEndMs": 1797149808681,
+  "verifyJudge": {
+    "at": "2026-12-13T17:16:52+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1713",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js --selftest: 반영 전 'ALL PASS PASS 36 FAIL 0' → 반영 뒤 'ALL PASS PASS 39 FAIL 0'. 안에 적힌 20 → 23 은 앞선 반영 2건(20261208230510_SELF, 20261209010107_SELF) 전 값이고 증가분 3 은 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/vmo_mes_check.js: unregistered 0, seedBadRefs 0(반영 전, 뒤 같음). domain_check.js --all 의 domain-mes: ok true, unregistered 0, seedBadRefs 0, industry 4, seedFiles 7, seedRows 39"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/_lib/domain_check.js"
+    ],
+    "verify_result": "2026-12-13 16:45:57 반영 전 --selftest PASS 36 FAIL 0 → 16:47:01 반영 뒤 PASS 39 FAIL 0. node --check 통과. domain_check --all: 반영 전 packs 2 pass 2 fail 0 → 반영 뒤 pass 1 fail 1(domain-scm unregistered 39, seedBadRefs 0). t_packs.js: 반영 전 미측정 → 반영 뒤 PASS 28 FAIL 2(domain-scm 1건, 팩 합계 15/16 1건)",
+    "note": "게이트 S2 의 t_packs.js 가 domain-scm 때문에 새로 실패함. 원인은 tools/packs/domain/scm/glossary.csv 에 약어 34종이 없는 자료 누락임(domainpack_v1.json:70 attr_id = glossary.csv abbr 조합). 검사를 약하게 바꾸지 않음. followups 1번을 먼저 반영하거나 이 안과 함께 판정해야 되돌림이 없음. tools/packs/domain/scm/selftest.js 도 같은 39건으로 종료 코드 1. 실패 표본 3개 = 약어 미등록(entities, industry), seed 키 참조(entity_id, attr_id, group_id), industry key 와 파일 이름 다름. 통과 표본 glossary 에 NO, WO_STATUS 행을 더함",
+    "followups": [
+      {
+        "title": "SCM 팩 glossary.csv 에 칸 이름 약어 34종 등록",
+        "evidence": "domain_check.js --all 의 domain-scm unregistered 39(entities.csv 31칸, industry 8칸). 계약 tools/packs/domainpack_v1.json:70 attr_id = glossary.csv abbr 조합",
+        "targets": [
+          "tools/packs/domain/scm/glossary.csv"
+        ],
+        "before_after": "약어 34종 없음 → GRP, UNIT, USE, REGION, MIN, LOT, SIZE, VALID, FROM, TO, PARENT, CHILD, PER, LOSS, WORK, START, WEEKS, BASE, CONFIRM, PRIORITY, ID, NET, REQ, HOUR, END, METHOD, MATERIAL, GRADE, WEIGHT, SHELF, EXPIRE, QC, EOL, ALT 행 추가(term_id, label_ko, label_en, abbr, kind, row_status 초안). MES 팩 glossary.csv 에 같은 약어가 있으면 그 라벨을 씀",
+        "verify": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm(지금 unregistered 39, ok false, 기대 unregistered 0, ok true). node tools/VibeManager/test/t_packs.js tools/VibeManager(지금 PASS 28 FAIL 2, 기대 FAIL 0)",
+        "rollback": "glossary.csv 를 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209005116_SELF",
+  "earlyClosed": "2026-12-13T17:16:52+09:00",
+  "waveMax": 3,
+  "appliedMs": 1797149812494
 }

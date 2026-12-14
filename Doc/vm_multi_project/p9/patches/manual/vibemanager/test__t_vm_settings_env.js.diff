@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/test/t_vm_settings_env.js b/tools/VibeManager/test/t_vm_settings_env.js
+--- a/tools/VibeManager/test/t_vm_settings_env.js
++++ b/tools/VibeManager/test/t_vm_settings_env.js
+@@ -34,7 +34,7 @@
+ chk('VM 모듈에 실행 기록, Revision, Task History, 산출물 폴더 없음', ov && !ov.items.some(x => ['vibeManager.openTaskLog', 'vibeManager.openHistory', 'vibeManager.openTaskHistory', 'vibeManager.openOutputFolder'].includes(x.command)));
+ const labels = q.groups.flatMap(g => g.items.map(x => x.label)); const dup = labels.filter((l, i) => labels.indexOf(l) !== i);
+ chk('메뉴 항목 이름 중복 없음', dup.length === 0, dup.join(', '));
+-chk('뺀 항목(환경 요약 env.json, 환경 노트)은 룰 > 이관 룰셋(VibeManager/rules)에 있음', !labels.some(l => /env\.json|환경 노트|VS Code 설정 \(vibeManager\)/.test(l)) && (!fs.existsSync(path.join(dir, 'rules')) || (fs.existsSync(path.join(dir, 'rules', 'env.json')) && fs.existsSync(path.join(dir, 'rules', '00_ENV.md')))));
++chk('뺀 항목(환경 요약 env.json, 환경 노트)은 룰 > 이관 룰셋(VibeManager/rules)에 있음', !labels.some(l => /env\.json|환경 노트|VS Code 설정 \(vibeManager\)/.test(l)) && (!fs.existsSync(path.join(dir, 'rules')) || (fs.existsSync(path.join(require(path.join(dir, 'vibe-ctx.js')).projectRoot(), 'tools', 'VibeManager', 'rules', 'env.json')) && fs.existsSync(path.join(require(path.join(dir, 'vibe-ctx.js')).projectRoot(), 'tools', 'VibeManager', 'rules', '00_ENV.md')))));
+ 
+ // 2. 사이드바·VMO 메뉴 코드
+ const ext = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'), wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'), pn = fs.readFileSync(path.join(dir, 'vm-settings-panel.js'), 'utf8');

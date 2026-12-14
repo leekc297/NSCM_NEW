@@ -1,0 +1,75 @@
+{
+  "id": "20261209134430_SELF",
+  "at": "2026-12-09T13:44:30+09:00",
+  "ms": 1796791470632,
+  "source": "self",
+  "status": "pending",
+  "sig": "사본 vibecore 이동 목록에 quick.json user_rules.json tools/packs 넣기",
+  "title": "사본 VibeCore 이동 목록에 quick.json, user_rules.json, tools/packs 넣기",
+  "evidence": "Doc/vm_multi_project/p9/gate1_run_all.txt 원인 quick.json 없음 12건, user_rules.json 없음 1건, tools\\packs 없음 7건. %TEMP%\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\quick.json, user_rules.json, VibeCore\\tools\\packs 없음(ls 13:4x), 사본 NSCM 쪽에는 있음",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "before_after": "VibeCore 에 세 대상 없음 → 이동 목록에 넣어 사본 VibeCore 에 있음",
+  "verify": "p9_gates.py --gates 1 사본 실행. 지금 238/270, 이 변경만으로 기대 = 사본에만 있는 실패 28건 중 20건 사라짐(258/270 이상)",
+  "rollback": "move_list.csv 해당 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T19:58:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:58:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8584, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 19:49:50), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1958"
+    },
+    {
+      "at": "2026-12-13T19:58:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T20:01:54+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: move_list.csv:5588(quick.json 이동), :15443(user_rules.json 이동), tools/packs 이동 127행과 제외 37행(.bak). 팩의 이동 위치는 VibeCore/packs 이며 vibemanager.diff 가 VM 코드와 시험을 같은 위치로 맞춤. 남은 실패는 대기 안이 맡음: t_gen_db, t_gen_flow, t_gen_scale_diff = 20261213193630_SELF(g2_scope.js 팩 경로), t_vm_settings_env = 2 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T19-58-38_20261209134430SELF_claude_orch.log",
+      "sec": 190,
+      "costUsd": 0.9603478,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131953_SELF",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/move_list.csv",
+  "autoTried": false,
+  "auto": true,
+  "gated": true,
+  "autoTries": 0,
+  "autoMs": 1797159465373,
+  "autoFp": "e3133282c4",
+  "applyStartMs": 1797159517075,
+  "aiEndMs": 1797159708429,
+  "verifyJudge": {
+    "at": "2026-12-13T20:01:53+09:00",
+    "verified": true,
+    "text": "실행 못 함 2건",
+    "why": ""
+  },
+  "noWave": true
+}

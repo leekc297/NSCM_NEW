@@ -1,78 +1,204 @@
 {
- "id": "20261201195838_SELF",
- "at": "2026-12-01T19:58:38+09:00",
- "ms": 1796122718355,
- "source": "self",
- "status": "pending",
- "sig": "대기 목록 경과 n초 갱신 batch job 전체 목록에서 실행 중 행으로 스크롤",
- "title": "대기 목록 경과 1초 갱신, BATCH JOB 전체 목록에서 실행 중 행으로 스크롤",
- "evidence": "R311 원문 '대기 중에도', '실행 중 항목이 보이게 목록을 스크롤함'. tools/VibeManager/orchestra.js aWait 는 aDur(x.sec) 고정값, paintBatch 는 .bj-tw 의 종전 scrollTop 을 되돌림",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "aWait 경과를 elT(elAt(...)) 로, elTick 선택자에 '#bWait .el' 추가. 실행 중 항목이 바뀌면 .bj-tw 를 tr.run 위치로 스크롤",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager",
- "rollback": "orchestra.js.bak_<날짜>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261130173528_SELF",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201195838_SELF",
+  "at": "2026-12-01T19:58:38+09:00",
+  "ms": 1796122718355,
+  "source": "self",
+  "status": "superseded",
+  "sig": "대기 목록 경과 n초 갱신 batch job 전체 목록에서 실행 중 행으로 스크롤",
+  "title": "대기 목록 경과 1초 갱신, BATCH JOB 전체 목록에서 실행 중 행으로 스크롤",
+  "evidence": "R311 원문 '대기 중에도', '실행 중 항목이 보이게 목록을 스크롤함'. tools/VibeManager/orchestra.js aWait 는 aDur(x.sec) 고정값, paintBatch 는 .bj-tw 의 종전 scrollTop 을 되돌림",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "aWait 경과를 elT(elAt(...)) 로, elTick 선택자에 '#bWait .el' 추가. 실행 중 항목이 바뀌면 .bj-tw 를 tr.run 위치로 스크롤",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager",
+  "rollback": "orchestra.js.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T20:47:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T20:49:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7761, FAIL 6)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261210_self2047"
+    },
+    {
+      "at": "2026-12-10T20:49:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T20:50:54+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_bjrun.js 실패: exit 1 · PASS 77 · FAIL 1 · FAIL R311 1초 갱신 79초 / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T20:52:43+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_bjrun.js, t_spec_ctx.js, t_tokwatch.js 1.6초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T20:52:45+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 19개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T20:52:45+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_bjrun.js 실패: exit 1 · PASS 77 · FAIL 1 · FAIL R311 1초 갱신 79초 / SOME FAIL · AI 편집만 되돌림(대상 파일 19개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T20-49-22_20261201195838SELF_claude_orch.log",
+      "sec": 79,
+      "costUsd": 0.7584057999999998,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T22:44:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T22:47:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7769, FAIL 6)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261210_self2245"
+    },
+    {
+      "at": "2026-12-10T22:47:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T22:47:08+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-10T11:52:45.116Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 19개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T22:48:56+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_bjrun.js 0.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T22:49:00+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_bjrun.js 실패: exit 1 · PASS 77 · FAIL 1 · FAIL R311 1초 갱신 79초 / SOME FAIL · 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7769, FAIL 6), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 0.3초(다시 실패 1) · 대상 파일 19개 복원(orchestra.js AI 편집 3건만 되돌림(반영 전과 같음))",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-10T20-49-22_20261201195838SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T22:50:08+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261210225006_SELF 로 다시 올림(자동 반영). 원인 tools/VibeManager/test/t_orch_bjrun.js:29 의 가짜 document.querySelectorAll 이 선택자가 '#bRun .el,#bjBody .el' 과 같을 때만 경과 칸을 돌려줌. 반영 때 orchestra.js:1198 elTick 선택자에 '#bWait .el' 을 붙여 가짜 함수가 [] 를 돌려줬고 칸이 '79초'로 남아 'R311 1초 갱신'이 실패함(게이트 2026-12-10 22:49:00, 실패 시험만 다시 돌린 22:48:56 에도 같은 실패라 환경 문제 아님). 시험 파일이 targets 에 있었으나 반영 결과 note 는 '이번 변경과 닿지 않아 고치지 않음'. 스크롤 부분은 orchestra.js:942 bjKeep, :990 에 이미 반영돼 있음"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130173528_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796910294582,
+  "autoFp": "89282dbde6",
+  "applyStartMs": 1796910426518,
+  "aiEndMs": 1796910429765,
+  "verifyJudge": {
+    "at": "2026-12-10T22:47:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js: 반영 전 통과(2026-12-10 20:49:54) → 반영 뒤 통과(20:50:17). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 126줄, FAIL 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js"
+    ],
+    "verify_result": "2026-12-10 20:49:54 반영 전: node --check 통과, t_webview_syntax.js 'ALL PASS', doc_style 'orchestra.js | 문장 86 | 위반 0'. 20:50:17 반영 뒤: node --check 'check ok', t_webview_syntax.js 'ALL PASS'(PASS 126, FAIL 0), doc_style 'orchestra.js | 문장 86 | 위반 0'(0 → 0)",
+    "note": "aWait 경과 칸 aDur(x.sec) → elT(elAt('w'+screen+'|'+kind,x,d.at),x.sec), elTick 선택자에 '#bWait .el' 추가, aWait 앞 주석 1줄. 스크롤 부분은 이미 반영돼 있어 고치지 않음: orchestra.js:940-943 bjKeep(2026-12-01 R311)이 항목 상태가 바뀔 때 .bj-tw 를 tr.run 위치로 스크롤하고, 같으면 종전 scrollTop 을 유지함. targets 의 test/t_*.js 18개는 이번 변경과 닿지 않아 고치지 않음. 전체 시험 run_all.js 는 지시대로 미실행이고 VMO 게이트가 실행함. 창을 다시 로드한 뒤 실제 1초 갱신 확인은 미확인."
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7769, FAIL 6), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 0.3초(다시 실패 1)",
+    "newBad": [
+      "S2 t_orch_bjrun.js 실패: exit 1 · PASS 77 · FAIL 1 · FAIL R311 1초 갱신 79초 / SOME FAIL"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-10T22:50:05+09:00",
+    "decision": "revise",
+    "cause": "tools/VibeManager/test/t_orch_bjrun.js:29 의 가짜 document.querySelectorAll 이 선택자가 '#bRun .el,#bjBody .el' 과 같을 때만 경과 칸을 돌려줌. 반영 때 orchestra.js:1198 elTick 선택자에 '#bWait .el' 을 붙여 가짜 함수가 [] 를 돌려줬고 칸이 '79초'로 남아 'R311 1초 갱신'이 실패함(게이트 2026-12-10 22:49:00, 실패 시험만 다시 돌린 22:48:56 에도 같은 실패라 환경 문제 아님). 시험 파일이 targets 에 있었으나 반영 결과 note 는 '이번 변경과 닿지 않아 고치지 않음'. 스크롤 부분은 orchestra.js:942 bjKeep, :990 에 이미 반영돼 있음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-10T22-49-12_claude_orch.log",
+    "costUsd": 0.6394738000000001,
+    "sec": 54
+  },
+  "supersededBy": "20261210225006_SELF"
 }

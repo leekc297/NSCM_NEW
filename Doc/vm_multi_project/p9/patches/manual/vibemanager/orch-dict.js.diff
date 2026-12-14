@@ -1,0 +1,21 @@
+diff --git a/tools/VibeManager/orch-dict.js b/tools/VibeManager/orch-dict.js
+--- a/tools/VibeManager/orch-dict.js
++++ b/tools/VibeManager/orch-dict.js
+@@ -13,7 +13,7 @@ const mod = n => { try { return require(`./${n}`); } catch (e) { errlog.note('or
+ //   팩이 없거나 함수가 null 이면 NSCM 값(nscm-be/logs, 8080, 5173, tools/CommonSync/screen_sync.py, tools/Harness/verify/checker_defect_scan.py)
+ const PACK_DEF = { tobeBe: 'springboot35-mybatis', tobeFe: 'react18-nscm' };
+ const NSCM_VAL = { beLogDir: 'nscm-be/logs', bePort: 8080, fePort: 5173, screenSync: 'tools/CommonSync/screen_sync.py', checkerScan: 'tools/Harness/verify/checker_defect_scan.py' };
+-const REPO_ROOT = path.resolve(__dirname, '..', '..');
++const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
+ const packCache = new Map();
+ function packOf(axis, root) {
+   const r = root || REPO_ROOT; const key = `${r}|${axis}`; if (packCache.has(key)) return packCache.get(key);
+@@ -21,7 +21,7 @@ function packOf(axis, root) {
+   const name = (typeof pv === 'string' && pv) || (pv && typeof pv.name === 'string' && pv.name) || PACK_DEF[axis];
+   const dir = String(axis).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+   let c = null;
+-  for (const base of [path.join(r, 'tools', 'packs'), path.join(__dirname, '..', 'packs')]) {
++  for (const base of [path.join(r, 'tools', 'packs'), path.join(__dirname, '..', '..', 'packs')]) {
+     const f = path.join(base, dir, name, 'contract.js'); if (!fs.existsSync(f)) continue;
+     try { c = require(f); break; } catch (e) { errlog.note('orch-dict', `pack ${axis}`, e); }
+   }

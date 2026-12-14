@@ -9,7 +9,7 @@
 //     R11 Claude 없이 끝난 체인에 FAIL·미검증 남음
 //     R14 중지 뒤 계속 실행(2026-11-20 사용자 지적: 업무 작업 중지 09:57 뒤에도 4화면이 다음 단계를 띄움) · 업무 작업 기록은 중지인데 화면 체인이 stopLeakSec 넘게 살아 있음
 //     R17 시험 시간 초과 연쇄(실행 중 로그에서 시간 초과 시험 5개 이상, 같은 소스 위치 3개 이상) 알림만, 실행당 1건
-//     R16 FE 개발 서버 CPU 높음(실행 중 체인이 없는데 5173 이 코어 90% 이상 두 번) 알림만
+//     R16 FE 개발 서버 CPU 높음(실행 중 체인이 없는데 FE 개발 서버가 코어 90% 이상 두 번) 알림만
 //   기준값: tools/Harness/harness.json 의 orch 절(없으면 아래 DEF). 같은 사건(규칙+서명+화면)은 dedupeMin 분 안에는 새로 만들지 않고 횟수만 올린다.
 'use strict';
 const fs = require('fs');
@@ -20,12 +20,23 @@ let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = n
 
 const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, burstTests: 5, burstSameLoc: 3, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60, feCpuWatch: true, feCpuMin: 30 };
 const LG = () => { try { const l = require('./orch-ledger'); if (!l.ready() && root) l.init({ paths: () => ({ root, vibeDir: path.dirname(orchDir) }) }); return l; } catch (e) { return { note() { return ''; }, observing() { return false; } }; } }; // 2026-11-20 개입 장부
-const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음', R18: 'PC 메모리 부족' }; // R18 = orch-mem.js 가 올린다(2026-12-02) // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
+const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음', R17: '시험 시간 초과 연쇄', R18: 'PC 메모리 부족' }; // R18 = orch-mem.js 가 올린다(2026-12-02) // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
 
 let root = '', orchDir = '', incDir = '', started = false, timer = null, serverSvc = null;
 let cfg = Object.assign({}, DEF);
 const listeners = new Set();        // fn(incident, isNew)
 const seenOnce = new Set();         // 한 번만 알리는 키(R4·R5·R9)
+const runLogs = new Map();          // runId → 마지막 proc 실행 로그(개선안 20261202140849_INC)
+// 개선안 20261201204533_INC: 대기 사유 변경 기록. 키 kind|screen → { first, last, n(바뀐 횟수) }. R4 사건 detail = 마지막 사유, evidence = 첫 사유와 마지막 사유
+//   종전 = orch-state 대기 목록의 why(wait.start 첫 사유)만 써서 20:25 SCP0028 사건이 '부하 상승 대기'로 남음(그때 사유는 여유 메모리 1012MB)
+const waitWhy = new Map();
+function noteWaitWhy(ev) {
+  const t = ev && ev.type; if (t !== 'wait.start' && t !== 'wait.update' && t !== 'wait.end' && t !== 'wait.gone') return;
+  const k = `${ev.kind}|${ev.screen || ''}`;
+  if (t === 'wait.start') waitWhy.set(k, { first: ev.why || '', last: ev.why || '', n: 0 });
+  else if (t === 'wait.update') { const w = waitWhy.get(k); if (w) { if (ev.why && ev.why !== w.last) { w.last = ev.why; w.n++; } } else waitWhy.set(k, { first: '', last: ev.why || '', n: 1 }); }
+  else waitWhy.delete(k);
+}
 const stops = new Map();            // wb → 사용자 중지 시각(ms)
 const stoppedRuns = new Map();      // 개선안 20261122000646_SELF: runId → { ms, by } user.stop 에 runId 가 있는 중지. 읽는 쪽은 runId 로 먼저 맞추고 runId 없는 옛 기록만 시각 차이로 추정
 const runStopped = ev => !!(ev && ev.runId && stoppedRuns.has(ev.runId));
@@ -57,12 +68,23 @@ function list(limit) {
 function listAll() { return list(Number.MAX_SAFE_INTEGER); }
 function get(id) { return readJson(path.join(incDir, `${id}.json`), null); }
 function save(inc) { return writeJson(path.join(incDir, `${inc.id}.json`), inc); }
+/* 2026-12-10 사용자 지시 '확인 필요에 동일건이나 유사건을 방금 조치했는데 다시 alert 이 발생. 유사 사례는 alert 이 발생하지 않도록'.
+   사용자가 확인(조치 지시), 제거(닫음), 보류한 사건의 유사 키(규칙 + 제목에서 감지기 번호 U00, 날짜, 숫자를 뺀 글)를 need_handled.json 에 남김.
+   같은 유사 키의 사건은 확인, 제거 뒤 needSimilarHours(기본 24)시간, 보류 뒤 보류 시각까지 확인 필요 줄과 ORBIT 팝업에 올리지 않음. 사건 탭과 VMO 자동 조치는 그대로 */
+function simKey(x) { return `${String((x && x.rule) || '')}|${String((x && x.title) || '').replace(/\bU\d+\b/g, '').replace(/\d{4}-\d{2}-\d{2}(?:[ T][\d:]+)?/g, '').replace(/\d+/g, '#').replace(/\s+/g, ' ').trim()}`; }
+function handledF() { return orchDir ? path.join(orchDir, 'need_handled.json') : ''; }
+function handledList(now) { const f = handledF(); if (!f) return []; const a = readJson(f, []); const t = now || Date.now(); return Array.isArray(a) ? a.filter(h => h && Number(h.until) > t) : []; }
+function noteHandled(inc, kind, untilMs) { const f = handledF(); if (!f || !inc) return null; const now = Date.now(); const k = simKey(inc); const hrs = cfg && cfg.needSimilarHours != null ? Number(cfg.needSimilarHours) || 0 : 24; /* 0 = 확인, 제거 뒤 유사 건 막지 않음 */
+  const h = { key: k, kind, id: inc.id, at: now, until: Math.max(Number(untilMs) || 0, kind === 'snooze' ? 0 : now + hrs * 3600000), title: String(inc.title || '').slice(0, 160) };
+  writeJson(f, handledList(now).filter(x => !(x.key === k && x.until <= h.until)).concat([h]).slice(-300)); return h; }
+function handledOf(x, list) { const k = simKey(x); return (list || handledList()).find(h => h.key === k) || null; }
 /** 사건에 조치 기록 추가 · 상태 변경(open | acting | resolved | need-user | closed) */
 function update(id, patch, action) {
   const inc = get(id); if (!inc) return null;
   if (inc.reload && patch && patch.status === 'need-user') patch = Object.assign({}, patch, { status: inc.status }); // 창 다시 로드로 생긴 사건 = 사용자 확인 대상 아님(2026-11-20 사용자 지시)
-  const st0 = inc.status; Object.assign(inc, patch || {}); if (patch && patch.status === 'need-user' && st0 !== 'need-user') delete inc.userAsked; // 2026-12-02 조치 지시 뒤 다시 사람 확인이 필요해지면 상단 줄에 다시 보임 if (orchEv && patch && patch.status && patch.status !== st0) { try { orchEv.emit('incident.update', { id: inc.id, rule: inc.rule, screen: inc.screen, from: st0, status: inc.status, by: (action && action.by) || '' }); } catch { /* 기록만 */ } } // 2026-11-20 상태 변경 사건(개입 장부 대조 원천)
+  const st0 = inc.status; Object.assign(inc, patch || {}); if (patch && patch.status === 'need-user' && st0 !== 'need-user') { delete inc.userAsked; delete inc.snoozeUntil; } /* 2026-12-02 조치 지시 뒤 다시 사람 확인이 필요해지면 상단 줄에 다시 보임. 2026-12-10 보류(snoozeUntil)도 풀림. 같은 날 // 주석이 뒤 기록 코드를 삼켜 12-02 17:09 이후 incident.update 가 끊긴 것 바로잡음 */ if (orchEv && patch && patch.status && patch.status !== st0) { try { orchEv.emit('incident.update', { id: inc.id, rule: inc.rule, screen: inc.screen, from: st0, status: inc.status, by: (action && action.by) || '' }); } catch { /* 기록만 */ } } // 2026-11-20 상태 변경 사건(개입 장부 대조 원천)
   if (action) { inc.actions = inc.actions || []; inc.actions.push(Object.assign({ at: orchEv ? orchEv.nowLocal() : new Date().toISOString() }, action)); }
+  if (action && action.by === '사용자' && patch) { try { if (patch.status === 'closed') noteHandled(inc, 'remove'); else if (patch.userAsked) noteHandled(inc, 'confirm'); else if (Number(patch.snoozeUntil) > Date.now()) noteHandled(inc, 'snooze', Number(patch.snoozeUntil)); } catch (ex) { errlog.note('orch-watch', 'noteHandled', ex); } } // 2026-12-10 유사 건 알림 막기
   save(inc); for (const fn of listeners) { try { fn(inc, false); } catch (ex) { errlog.note('orch-watch', 'listener', ex); } }
   return inc;
 }
@@ -71,7 +93,12 @@ function raise(rule, o) {
   if (!incDir) return null; // 2026-11-26: init 전(시험 등)에는 쓰지 않음. 종전 = incDir '' 이라 현재 폴더(tools/VibeManager)에 사건 파일 7개가 생김(18:17~18:43, test/t_gate_fe_page.js)
   const now = Date.now(); const screen = String(o.screen || '').toUpperCase(); const sig = o.sig || `${rule}|${o.key || o.title || ''}`;
   // 같은 사건이 열려 있으면 횟수만 올린다
-  const open = list(60).find(x => x.rule === rule && x.sig === sig && (x.screen || '') === screen && x.status !== 'closed' && x.status !== 'resolved' && now - (x.ms || 0) < cfg.dedupeMin * 60000);
+  const recent = list(60); const same = x => x.rule === rule && x.sig === sig && (x.screen || '') === screen && now - (x.ms || 0) < cfg.dedupeMin * 60000;
+  // 개선안 20261209171142_SELF: 호출 쪽이 dedupeNotice 를 준 알림(R18)만 상태와 상관없이 dedupeMin 안 같은 알림에 횟수를 더함. R16, R17 등 자체 반복 판정이 있는 알림은 종전 그대로
+  // 개선안 20261204193036_REVIEW: 알림 쪽 evidence.pids 묶음이 다르면 새 사건(묶음이 바뀔 때만 새 파일). pids 가 없는 알림은 종전대로 sig 로만 묶음
+  const pidKey = e => (e && Array.isArray(e.pids)) ? e.pids.map(Number).sort((a, b) => a - b).join(',') : null;
+  const samePids = x => { const a = pidKey(o.evidence), b = pidKey(x.evidence); return a === null || b === null || a === b; };
+  const open = (o.notice && o.dedupeNotice ? recent.find(x => same(x) && x.notice === true && samePids(x)) : null) || recent.find(x => same(x) && x.status !== 'closed' && x.status !== 'resolved');
   if (open) { if (o.evidence) open.evidence = o.evidence; if (o.title && /반복 \d+회/.test(o.title)) open.title = o.title; open.count = (open.count || 1) + 1; open.lastAt = orchEv ? orchEv.nowLocal(now) : ''; open.lastMs = now; if (o.detail) open.detail = o.detail; save(open); for (const fn of listeners) { try { fn(open, false); } catch (ex) { errlog.note('orch-watch', 'listener', ex); } } return open; }
   const inc = { id: `${stamp(now)}_${rule}_${screen || 'ALL'}`, at: orchEv ? orchEv.nowLocal(now) : new Date(now).toISOString(), ms: now, rule, ruleName: TITLE[rule] || o.ruleName || rule, title: o.title || TITLE[rule] || rule, screen, sig, count: 1, repeat: o.repeat || null, detail: o.detail || '', evidence: o.evidence || {}, status: o.notice ? 'resolved' : 'open', notice: !!o.notice, ...(o.reload ? { reload: o.reload } : {}), actions: o.notice ? [{ at: orchEv ? orchEv.nowLocal(now) : '', by: 'VMO', what: '알림(사건 아님). Claude 조치 없음' }] : [] };
   let n = 1; while (fs.existsSync(path.join(incDir, `${inc.id}.json`))) inc.id = `${stamp(now)}_${rule}_${screen || 'ALL'}_${++n}`;
@@ -312,8 +339,20 @@ function runEndOf(ev, beforeInit) {
   return ev.src === 'vm' && !!ev.pid && ev.pid !== process.pid && !state.pidAlive(ev.pid) ? 'cut' : ''; // 실측: jobs/J20261120_003352 'VS Code 종료로 중단됨'. 반복 집계에서 뺌
 }
 
+/* 개선안 20261210222929_SELF: 12-02 15:21:17 SSP0046 job.item.end cancel 뒤 같은 화면 need-user 사건이 1분 주기 autoNeedUser 로 acting 이 되고 Claude 가 다시 돎(events.jsonl 14852 → 14856 → 14857).
+   중지한 화면의 need-user 사건에 cancelHold 를 남겨 orch-agent autoNeedUser 가 빼게 함. 사건 탭 직접 실행은 그대로 */
+function holdOnCancel(ev) {
+  const scr = String((ev && ev.screen) || '').toUpperCase(); if (!scr) return 0; let n = 0;
+  const at = orchEv ? orchEv.nowLocal() : new Date().toISOString();
+  for (const inc of list(200)) {
+    if (inc.status !== 'need-user' || inc.cancelHold || String(inc.screen || '').toUpperCase() !== scr) continue;
+    update(inc.id, { cancelHold: at, cancelJob: ev.job || '' }, { by: 'VMO', what: `업무 작업 ${ev.job || ''} 에서 ${scr} 중지(cancel). 사람 확인 사건 자동 재조치 안 함` }); n++;
+  }
+  return n;
+}
 function onEvent(ev) {
   try {
+    noteWaitWhy(ev); // 대기 사유는 2분 넘게 지난 기록도 반영(사건을 만들지 않으므로 아래 2분 제한 앞). VM 시작 재생(orch-state quiet)은 알림이 없어 첫 사유로 남음
     if (cfg.enabled === false) return; // VMO 꺼짐(harness.json orch.enabled false) = 사건을 만들지 않는다
     const t = ev.type;
     // 2026-11-20: 2분 넘게 지난 사건 기록은 판정하지 않는다. 사건 기록 파일이 줄면 state 가 처음부터 다시 읽는데(orch-state.js tailTick), 그때 지난 실패가 새 사건으로 올라갔다
@@ -321,21 +360,25 @@ function onEvent(ev) {
     if (t !== 'user.stop' && ev.ms && Date.now() - ev.ms > STALE_EVENT_MS) return;
     // user.stop: 작업 목록 중지(stop), 화면 중지(stopScreen), VMO 다시 실행(requeueScreen), VS Code 종료(dispose · why 'vscode.dispose', 개선안 20261120005403_INC) 모두 같은 처리.
     //   뒤따르는 proc.end, step.end FAIL 은 failure() 를 부르지 않으므로 R1 사건과 R2 반복 이력(sig_history)에 들어가지 않고, chain.end 는 R11 을 만들지 않는다
+    if (t === 'job.item.end') { if (ev.status === 'cancel') holdOnCancel(ev); return; } // 개선안 20261210222929_SELF: 업무 작업에서 중지한 화면의 사람 확인 사건 = VMO 자동 재조치 안 함
     if (t === 'user.stop') { stops.set(ev.wb, ev.ms || Date.now()); if (ev.runId) { stoppedRuns.set(ev.runId, { ms: ev.ms || Date.now(), by: ev.by || '' }); if (stoppedRuns.size > 500) stoppedRuns.delete(stoppedRuns.keys().next().value); } watchStop(ev); return; }
     if (t === 'chain.resume' && ev.runId && ev.resumedFrom) { resumedRuns.set(ev.runId, ev.resumedFrom); if (resumedRuns.size > 500) resumedRuns.delete(resumedRuns.keys().next().value); } // 재개 원장 계보
     if (t === 'chain.start' || t === 'chain.end') { const s = stopWatch.get(ev.wb); if (s && (t === 'chain.start' ? ev.runId !== s.runId : ev.runId === s.runId)) stopWatch.delete(ev.wb); } // 다시 실행(새 체인) 또는 멈춘 체인이 끝남 = 지켜보기 끝
     if (t === 'step.start' || t === 'proc.start' || t === 'claude.start' || t === 'claude.wait') stopLeak(ev);
     // 2026-11-20 개선안 20261120005059_INC: 감시기 init 전 사건 = 상태 반영만(orch-state.apply 가 이미 함). R1, R2, R7, R11 판정 안 함
     const beforeInit = !!(ev.ms && initMs && ev.ms < initMs);
+    if ((t === 'proc.start' || t === 'proc.end') && ev.runId && ev.log) { runLogs.set(ev.runId, ev.log); if (runLogs.size > 500) runLogs.delete(runLogs.keys().next().value); } // step.end 에는 log 가 없어 runId 로 찾음(개선안 20261202140849_INC)
     if (t === 'proc.end' && ev.exit !== 0 && ev.exit != null && !ev.server) {
       const end = runEndOf(ev, beforeInit); if (end === 'skip') return;
       const inChain = state.snapshot().chains.some(c => c.wb === ev.wb && c.screen === ev.screen);
       if (inChain) return;                               // 체인 안 실패는 step.end 가 판정(okCodes · verify 반영)
+      if (end !== 'cut' && openFailOnEnd(ev.screen, ev.log || runLogs.get(ev.runId), { pid: ev.pid, exit: ev.exit, from: 'proc.end' })) return; // 진입 실패 로그 = R13
       failure({ screen: ev.screen, sig: ev.sig || `proc|${ev.label}`, key: `${ev.ms || ''}|${ev.pid || ''}`, cut: end === 'cut', title: `${ev.label} 실패 (exit ${ev.exit})`, detail: ev.why || '', evidence: { log: ev.log, exit: ev.exit, whySrc: ev.whySrc, pid: ev.pid } });
     }
     else if (t === 'step.end') {
       noteStep(ev);
       const end = ev.status === 'FAIL' ? runEndOf(ev, beforeInit) : 'skip';
+      if (end === '' && openFailOnEnd(ev.screen, runLogs.get(ev.runId), { runId: ev.runId, task: ev.task, exit: ev.exit, from: 'step.end' })) { noteStepFail(ev, null); return; } // 진입 실패 로그 = R13. chain.end 는 이 단계를 처리한 것으로 봄(R11 없음)
       if (end !== 'skip') { const inc = failure({ screen: ev.screen, sig: ev.sig || `step|${ev.task || ev.name}`, key: ev.runId ? `${ev.runId}|${ev.no != null ? ev.no : ''}` : `${ev.ms || ''}|${ev.pid || ''}`, cut: end === 'cut', title: `${ev.name} 실패${ev.exit != null ? ` (exit ${ev.exit})` : ''} — ${ev.chainLabel || ''}`, detail: ev.why || ev.note || '', evidence: { runId: ev.runId, task: ev.task, actor: ev.actor, failFrom: ev.failFrom, repairs: ev.repairs } }); noteStepFail(ev, inc); }
     }
     else if (t === 'chain.end') {
@@ -346,19 +389,36 @@ function onEvent(ev) {
     else if (t === 'claude.end' && ev.exit !== 0 && ev.exit != null) {
       // 개선안 20261120094530_REVIEW_3: 중지 주체(stoppedBy: 시간 초과, 중지 요청, VS Code 종료)가 있는 끝 기록은 R7 대상 아님
       const end = runEndOf(ev, beforeInit); if (end === 'skip') return;
+      // 2026-12-10 사용자 지시 'Claude 비정상 종료가 사람 확인 항목으로 보임, 자가 보완 대상': 정상 결과 줄(성공)을 받은 뒤 VMO 가 끊은 실행(orch-agent afterResultKill) = 오류 아님. 12-09~12-10 exit 1 orch 17건 전부 이 경우였고 R7 사건 12건이 need-user, open 으로 남음
+      if (ev.afterResultKill === true && ev.hasResult === true && !ev.resultError) return;
       if (end === 'cut') { raise('R7', { screen: ev.screen, sig: 'R7|cut', notice: true, reload: 'cut', title: `Claude 종료 (exit ${ev.exit}). 창 다시 로드로 끊긴 실행 알림`, detail: ev.stderrTail || '(stderr 없음)', evidence: { log: ev.log, label: ev.label, source: ev.source, runId: ev.runId || '', pid: ev.pid } }); return; }
-      const w = ev.stderrTail || ''; let cls = /No conversation found|session.*not found|resume/i.test(w) ? '세션 이어받기 실패' : /not logged in|authentication|401|login/i.test(w) ? '로그인 만료' : /is not recognized|ENOENT|cannot find/i.test(w) ? 'CLI 경로' : /ETIMEDOUT|ECONNRESET|fetch failed|network|EAI_AGAIN/i.test(w) ? '네트워크' : '';
+      // 개선안 20261209143628_INC: 결과 줄이 오류(is_error)면 결과 글(resultText)도 분류에 씀. 12-04 05:34 등 4건 = 결과 글 'Failed to authenticate ... claude auth login', stderr 없음 → '응답 중 종료'로 잘못 분류됨
+      const w = [ev.stderrTail, ev.resultText].filter(Boolean).join(' | '); let cls = /No conversation found|session.*not found|resume/i.test(w) ? '세션 이어받기 실패' : /not logged in|authentication|401|login/i.test(w) ? '로그인 만료' : /is not recognized|ENOENT|cannot find/i.test(w) ? 'CLI 경로' : /ETIMEDOUT|ECONNRESET|fetch failed|network|EAI_AGAIN/i.test(w) ? '네트워크' : '';
       // 결과 줄(type result)을 받지 못하고 끝남 = 마지막 stream 줄 종류를 분류에 붙인다. hasResult 가 없는 종전 기록은 종전 분류
       let clsKey = cls;
       if (!cls && ev.hasResult === false) { clsKey = '결과 줄 없이 끊김'; cls = `${clsKey}(마지막 ${ev.lastType || '없음'})`; }
+      if (!cls && ev.hasResult === true && ev.resultError === true) cls = clsKey = '결과 오류';
       if (!cls) cls = clsKey = ev.anyOutput ? '응답 중 종료' : '미분류';
       raise('R7', { screen: ev.screen, sig: `R7|${clsKey}`, title: `Claude 비정상 종료 (exit ${ev.exit}). ${cls}`, detail: w || '(stderr 없음)', evidence: { log: ev.log, label: ev.label, source: ev.source, cls, hasResult: ev.hasResult, lastType: ev.lastType || '' } });
     }
     else if (t === 'server.state' && ev.source === 'poll' && ev.state === 'down' && ev.prev && ev.prev !== 'down') {
       const cs = state.snapshot().chains;
+      downAt.set(String(ev.port), ev.ms || Date.now());
       if (cs.length) raise('R6', { screen: '', sig: `R6|down|${ev.port}`, title: `체인 실행 중 서버 꺼짐. 포트 ${ev.port}`, detail: `실행 중 체인 ${cs.map(c => `${c.screen} ${c.label}`).join(' · ')}`, evidence: { port: ev.port, chains: cs.map(c => c.runId) } });
     }
+    // 개선안 20261202100407_REVIEW_2: 같은 포트가 다시 켜지면 열린(open) 꺼짐 사건을 그 자리에서 닫음. 종전 = VMO 대기열 차례(620~1396초)까지 열려 VMW 작업이 멈춰 있었음.
+    //   acting(VMO 조치 중) 사건과 R6|listen 사건은 건드리지 않음. update 가 listener 를 부르므로 job-runner 가 멈춘 작업을 바로 다시 진행
+    else if (t === 'server.state' && ev.source === 'poll' && ev.state === 'up' && ev.prev === 'down') serverUp(ev);
   } catch (ex) { errlog.note('orch-watch', 'onEvent', ex); }
+}
+const downAt = new Map(); // 포트 → 마지막 꺼짐 시각(ms)
+function serverUp(ev) {
+  const sig = `R6|down|${ev.port}`; const upMs = ev.ms || Date.now(); const d0 = downAt.get(String(ev.port)); downAt.delete(String(ev.port));
+  for (const x of list(200)) {
+    if (x.rule !== 'R6' || x.sig !== sig || x.status !== 'open') continue;
+    const from = d0 && d0 <= upMs ? d0 : (x.ms || upMs); const sec = Math.round(Math.max(0, upMs - from) / 100) / 10;
+    update(x.id, { status: 'resolved', upMs, downSec: sec }, { by: 'VMO', what: `포트 ${ev.port} 응답 회복(꺼짐 ${sec}초). 켜짐 감지 때 사건 닫음, 조치 없음` });
+  }
 }
 
 // Doc/verify/<ID>/e2e/artifacts/.playwright-artifacts-<n>/traces 안 파일의 최신 수정 시각(ms). 화면 ID, 폴더, 파일이 없으면 0
@@ -373,6 +433,18 @@ function e2eTraceMs(screen) {
 /** 실행 로그 끝 256KB 에서 화면 진입 실패 줄 수(tools/E2E/lib/nscm.ts openScreen 이 찍는 문구) */
 function openFailCount(file) {
   try { const st = fs.statSync(file); const len = Math.min(st.size, 262144); const fd = fs.openSync(file, 'r'); const buf = Buffer.alloc(len); try { fs.readSync(fd, buf, 0, len, st.size - len); } finally { fs.closeSync(fd); } const t = buf.toString('utf8'); if (/\[진입 실패\]/.test(t)) return 999; /* 2026-11-20 A1: run_verify 진입 확인이 측정을 멈춘 경우 = 바로 사건 */ return (t.match(/화면 진입 실패로 처리/g) || []).length; } catch { return 0; /* 로그 없음 = 0회 */ }
+}
+/** R13 사건 1건. FE 변환 오류를 확인한 뒤 올림(orch-heal.js 가 evidence.fe 로 처리). extra = evidence 에 더할 값 */
+function raiseOpenFail(scr, log, n, extra) {
+  return feCompileError(scr).then(fe => raise('R13', { screen: scr, sig: `R13|${scr}`, title: `화면 진입 실패 반복. ${scr} ${n >= 999 ? '진입 확인에서 열리지 않음' : n + '회'}${fe ? ' (FE 변환 오류)' : ''}`, detail: fe ? `FE 개발 서버 변환 오류: ${fe.file}
+${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으로 확인', evidence: Object.assign({ log, count: n, fe: fe || null, fix: fe && /Failed to resolve import/.test(fe.msg) ? `python ${packVal('screenSync', 'tools/CommonSync/screen_sync.py')} ${scr}` : '' }, extra || {}) })).catch(e => errlog.note('orch-watch', 'R13', e));
+}
+/** 개선안 20261202140849_INC: 실행 실패(proc.end, step.end) 로그에 진입 실패가 있으면 R1 대신 R13 으로 올림. true = R13 으로 처리(같은 로그로 이미 올린 경우 포함)
+ *   종전 = R13 은 tick 의 실행 중 프로세스 목록만 봐서, 30초 안에 끝난 실행(12-02 SSP0046 run_verify exit 7, 로그 47줄 '[진입 실패]')은 R1 사건으로만 올라가 자가 복구를 타지 않음 */
+function openFailOnEnd(scr, log, extra) {
+  if (!scr || !log) return false; const k13 = `R13|${log}`; if (seenOnce.has(k13)) return true;
+  const n = openFailCount(path.join(root, log)); if (n < cfg.openFailRepeat) return false;
+  seenOnce.add(k13); raiseOpenFail(String(scr).toUpperCase(), log, n, extra); return true;
 }
 // ── R17 시험 시간 초과 연쇄(개선안 20261202043220_VISION_2) ──
 //   근거: SSP0005.log 읽기 단계 시간 초과 15줄, 차례 단계 14건(시험 상한 합 7,020초)인데 단계가 끝날 때까지 사건 없음
@@ -450,7 +522,7 @@ function pageDirOf(root, screen) {
   pageDirMemo.set(screen, found); return found;
 }
 // ── R16 FE 개발 서버 CPU(개선안 20261130092537_SELF) ──
-//   실행 중 체인, 프로세스, Claude 가 없고 5173 이 up 일 때 feCpuMin(30)분마다 server_guard.py --storm(6초 측정)을 자식 프로세스로 1회 실행.
+//   실행 중 체인, 프로세스, Claude 가 없고 FE 포트(팩 계약 tobeFe.port, 개선안 20261204105009_SELF)가 up 일 때 feCpuMin(30)분마다 server_guard.py --storm(6초 측정)을 자식 프로세스로 1회 실행.
 //   종료 코드 2(코어 90% 이상)가 5분 간격 두 번 이어지면 알림 1건, 같은 상태는 24시간에 1건. 서버는 건드리지 않음(R6 을 쓰면 VMW 작업이 멈춤)
 const fe = { busy: false, nextAt: 0, hits: 0, run: null };
 const FE_GAP_MS = 5 * 60000, FE_DAY_MS = 24 * 3600000;
@@ -463,7 +535,8 @@ function feStormRun() {
     });
   });
 }
-const feIdle = snap => !(snap.chains || []).length && !(snap.procs || []).length && !(snap.claudes || []).length && !!serverSvc && serverSvc.stateList().some(s => s.port === 5173 && s.state === 'up');
+const fePort = () => packVal('fePort', 5173);
+const feIdle = snap => !(snap.chains || []).length && !(snap.procs || []).length && !(snap.claudes || []).length && !!serverSvc && serverSvc.stateList().some(s => s.port === fePort() && s.state === 'up');
 /** 개선안 20261130181918_SELF: 측정 1회 = .vibe/orch/fe_cpu.json 1건(최근 20건). 건너뛴 회차는 적지 않음. 쓰기 실패는 errlog 만 남기고 판정에 영향 없음 */
 function feCpuNote(r, used, now) {
   try {
@@ -488,11 +561,27 @@ async function feCpuCheck(snap, nowMs) {
     fe.hits = 0;
     const sig = 'R16|fecpu'; if (list(1000).some(x => x.sig === sig && now - (x.ms || 0) < FE_DAY_MS)) return;
     const m = /코어 ([\d.]+)% \(pid (\d+)\)/.exec(r.out) || [];
-    raise('R16', { notice: true, screen: '', sig, title: `FE 개발 서버 CPU 높음. 5173 코어 ${m[1] || '90 이상'}%`, detail: '실행 중 체인이 없는데 5분 간격 두 번 코어 90% 이상. 파일 감시 알림 반복 가능(감시 중인 폴더가 지워짐). 환경설정에서 FE 재기동 또는 감시 폴더 확인', evidence: { port: 5173, pid: m[2] ? Number(m[2]) : null, core_pct: m[1] ? Number(m[1]) : null } });
+    raise('R16', { notice: true, screen: '', sig, title: `FE 개발 서버 CPU 높음. ${fePort()} 코어 ${m[1] || '90 이상'}%`, detail: '실행 중 체인이 없는데 5분 간격 두 번 코어 90% 이상. 파일 감시 알림 반복 가능(감시 중인 폴더가 지워짐). 환경설정에서 FE 재기동 또는 감시 폴더 확인', evidence: { port: fePort(), pid: m[2] ? Number(m[2]) : null, core_pct: m[1] ? Number(m[1]) : null } });
   } catch (ex) { errlog.note('orch-watch', 'feCpuCheck', ex); } finally { fe.busy = false; }
 }
 let hostLag = null; try { hostLag = require('./host-lag'); } catch { hostLag = null; } // 2026-12-03 멈춤 기록(host-lag.js): 이 작업 이름을 멈춘 구간 기록에 남김
 const lag = (n, fn) => (hostLag ? hostLag.wrap(n, fn) : fn());
+// 개선안 20261201220608_INC: 검사기 보완 순서 대기(kind enginefix)는 잠금 주인 화면이 진행 중이고 잠금이 60분 이내면 대기 지연이 아님.
+//   주인은 wait.start 의 blocker 대신 Doc/verify/_engine_fix.lock 에서 읽음(기다리는 동안 주인이 바뀌어도 맞음). 60분 = engine_gate.py:10 설명의 Claude 단계 상한(측정 최대 57.2분)
+const ENGINEFIX_OWNER_MIN = 60;
+function engineFixHold(w, snap) {
+  const f = path.join(root, 'Doc', 'verify', '_engine_fix.lock'); const info = { lock: 'Doc/verify/_engine_fix.lock', owner: '', lock_at: '', lock_min: null, owner_chain: false, why: '' };
+  if (!fs.existsSync(f)) { info.why = '잠금 파일 없음'; return { hold: false, info }; }
+  const lk = readJson(f, null); if (!lk || typeof lk !== 'object') { info.why = '잠금 파일 읽기 실패'; return { hold: false, info }; }
+  info.owner = String(lk.screen || '').toUpperCase(); info.lock_at = lk.at || ''; const ts = Number(lk.ts) || 0;
+  info.lock_min = ts ? Math.round((Date.now() / 1000 - ts) / 6) / 10 : null;
+  info.owner_chain = !!info.owner && (snap.chains || []).some(c => String(c.screen || '').toUpperCase() === info.owner);
+  if (!info.owner || info.owner === String(w.screen || '').toUpperCase()) info.why = '잠금 주인 없음 또는 기다리는 화면과 같음';
+  else if (!info.owner_chain) info.why = `잠금 주인 ${info.owner} 체인 없음`;
+  else if (info.lock_min == null || info.lock_min > ENGINEFIX_OWNER_MIN) info.why = `잠금 ${info.lock_min == null ? '시각 없음' : `${info.lock_min}분`}(기준 ${ENGINEFIX_OWNER_MIN}분)`;
+  else return { hold: true, info };
+  return { hold: false, info };
+}
 function tick() {
   try {
     { const now = Date.now(); const ts = Math.max(5, cfg.tickSec || 30) * 1000; if (lastTickMs && now - lastTickMs > Math.max(120000, ts * 4)) noteSuspend(lastTickMs + ts, now); lastTickMs = now; }
@@ -507,19 +596,17 @@ function tick() {
     const snap = state.snapshot();
     stopRecordCheck(snap);
     feCpuCheck(snap);
-    for (const w of snap.waits) { const k = `R4|${w.kind}|${w.screen}`; const wSec = awakeSec(Date.now() - w.sec * 1000, Date.now()); if (wSec > cfg.waitMaxSec) { if (!seenOnce.has(k)) { seenOnce.add(k); raise('R4', { screen: w.screen, sig: k, title: `대기 지연. ${w.screen} ${w.kind} ${Math.round(wSec / 60)}분째${wSec < w.sec ? `(멈춘 구간 ${Math.round((w.sec - wSec) / 60)}분 뺌)` : ''}`, detail: w.why || '', evidence: { kind: w.kind, sec: w.sec, max_sec: w.max_sec, blocker_pid: w.blocker_pid, locks: snap.locks.filter(l => !w.screen || l.file.includes(w.screen)) } }); } } else seenOnce.delete(k); }
+    for (const w of snap.waits) { const k = `R4|${w.kind}|${w.screen}`; const wSec = awakeSec(Date.now() - w.sec * 1000, Date.now()); if (wSec > cfg.waitMaxSec) { if (!seenOnce.has(k)) { const ef = w.kind === 'enginefix' ? engineFixHold(w, snap) : null; if (ef && ef.hold) continue; seenOnce.add(k); raise('R4', { screen: w.screen, sig: k, title: `대기 지연. ${w.screen} ${w.kind} ${Math.round(wSec / 60)}분째${wSec < w.sec ? `(멈춘 구간 ${Math.round((w.sec - wSec) / 60)}분 뺌)` : ''}`, detail: (waitWhy.get(k.slice(3)) || {}).last || w.why || '', evidence: Object.assign({ kind: w.kind, sec: w.sec, why_first: w.why || '', why_last: (waitWhy.get(k.slice(3)) || {}).last || w.why || '', why_changes: (waitWhy.get(k.slice(3)) || {}).n || 0, max_sec: w.max_sec, blocker_pid: w.blocker_pid, locks: snap.locks.filter(l => !w.screen || l.file.includes(w.screen)) }, ef ? { enginefix: ef.info } : {}) }); } } else seenOnce.delete(k); }
     // R13(2026-11-20 사용자 지적 'VMO 가 이를 확인해서 오류를 조치했어야'): SCP0028, SSP0014 CheckList 가 화면을 열지 못한 채 시험 80개와 AI 판정 검토까지 2시간 반 돌았는데 사건이 없었다.
     //   실행 중 로그 끝에서 화면 진입 실패 줄을 세어 openFailRepeat(5)회 이상이면 사건으로 올린다. FE 개발 서버가 내는 변환 오류(없는 import 등)를 같이 확인해 원인을 사건에 담는다
     for (const pr of snap.procs) {
       if (!pr.log || !pr.screen) continue; const k13 = `R13|${pr.log}`; if (seenOnce.has(k13)) continue;
       const n = openFailCount(path.join(root, pr.log)); if (n < cfg.openFailRepeat) continue;
-      seenOnce.add(k13); const scr = pr.screen;
-      feCompileError(scr).then(fe => { raise('R13', { screen: scr, sig: `R13|${scr}`, title: `화면 진입 실패 반복. ${scr} ${n >= 999 ? '진입 확인에서 열리지 않음' : n + '회'}${fe ? ' (FE 변환 오류)' : ''}`, detail: fe ? `FE 개발 서버 변환 오류: ${fe.file}
-${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으로 확인', evidence: { log: pr.log, pid: pr.pid, count: n, fe: fe || null, fix: fe && /Failed to resolve import/.test(fe.msg) ? `python ${packVal('screenSync', 'tools/CommonSync/screen_sync.py')} ${scr}` : '' } }); }).catch(e => errlog.note('orch-watch', 'R13', e));
+      seenOnce.add(k13); raiseOpenFail(pr.screen, pr.log, n, { pid: pr.pid });
     }
     try { timeoutBurstCheck(snap); } catch (ex) { errlog.note('orch-watch', 'R17', ex); }
     for (const pr of snap.procs) {
-      if (pr.sec < cfg.stallSec || !pr.log) continue;
+      if (pr.sec < cfg.stallSec || !pr.log || pr.dead) continue; // 개선안 20261203082747_INC: 하위 PID 없는 실행은 진행 없음 대상 아님(sweep 의 gone 경로가 정리)
       let quiet = null; try { quiet = awakeSec(fs.statSync(path.join(root, pr.log)).mtimeMs, Date.now()); } catch { quiet = null; }
       const k = `R5|${pr.log}`;
       if (quiet == null || quiet <= cfg.stallSec || seenOnce.has(k)) continue;
@@ -540,8 +627,9 @@ ${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으�
         const later = state.laterStart ? state.laterStart(g.screen, g.label, g.t0) : 0;
         if (later) { try { if (orchEv) orchEv.emit('proc.gone', { screen: String(g.screen).toUpperCase(), label: g.label || '', owner: g.owner || null, childPid: g.pid || null, start_ms: g.t0, later_ms: later, log: g.log || '' }); } catch (ex) { errlog.note('orch-watch', 'proc.gone', ex); } continue; }
       }
-      if (g.owner && g.owner !== process.pid && !state.pidAlive(g.owner)) { cut.push(g); continue; }
-      raise('R5', { screen: g.screen, sig: `R5|gone|${g.what}|${g.label || ''}`, title: `종료 기록 없이 사라진 실행. ${g.what === 'chain' ? '체인' : g.what === 'claude' ? 'Claude' : '프로세스'} ${g.label || ''}`, detail: `시작 ${orchEv ? orchEv.nowLocal(g.t0) : g.t0} · 주인 PID ${g.owner} · 끝 사건 없음(중지, 창 다시 로드, 강제 종료)`, evidence: { log: g.log || '', pid: g.pid || null } });
+      // 개선안 20261203100141_INC: 주인 PID 가 다른 프로그램에 다시 배정된 항목(ownerReused)도 끊긴 실행으로 묶음(실측 11-20 SCP0028 주인 23528 → 12-03 RuntimeBroker.exe)
+      if (g.owner && g.owner !== process.pid && (g.ownerReused || !state.pidAlive(g.owner))) { cut.push(g); continue; }
+      raise('R5', { screen: g.screen, sig: `R5|gone|${g.what}|${g.label || ''}`, title: `종료 기록 없이 사라진 실행. ${g.what === 'chain' ? '체인' : g.what === 'claude' ? 'Claude' : '프로세스'} ${g.label || ''}`, detail: `시작 ${orchEv ? orchEv.nowLocal(g.t0) : g.t0} · 주인 PID ${g.owner} · 끝 사건 없음(중지, 창 다시 로드, 강제 종료)`, evidence: { log: g.log || '', pid: g.pid || null, owner: g.owner || null, t0: g.t0 || null } });
     }
     // 개선안 20261126214604_REVIEW: 알림과 함께 events 에 run.cut(owner, 항목별 what, screen, label, t0)을 남긴다. 다음 VM 이 기록을 다시 읽어도 orch-state 가 같은 항목을 지워 알림이 다시 나지 않음
     if (cut.length && orchEv) { try { orchEv.emit('run.cut', { owner: cut[0].owner, runs: cut.map(g => ({ what: g.what, owner: g.owner, screen: g.screen || '', label: g.label || '', t0: g.t0 || null, runId: g.runId || '', chain: g.chain || '' })) }); } catch (ex) { errlog.note('orch-watch', 'run.cut', ex); } }
@@ -584,7 +672,8 @@ function reloadCause(inc, ctx) {
   if (inc.rule === 'R5') {
     if (sig.indexOf('R5|gone|') !== 0) return '';
     const owner = Number((inc.evidence && inc.evidence.owner) || (/주인 PID (\d+)/.exec(inc.detail || '') || [])[1] || 0);
-    if (!owner || owner === self || alive(owner)) return '';
+    const t0 = Number((inc.evidence && inc.evidence.t0) || 0);
+    if (!owner || owner === self || (alive(owner) && !(ctx.reused && t0 && ctx.reused(owner, t0)))) return ''; // 개선안 20261203100141_INC: 살아 있어도 t0 뒤에 생긴 프로세스(재사용)면 cut
     let last = 0; for (const e of evs) if (e.src === 'vm' && e.pid === owner && e.ms > last) last = e.ms;
     return last && last < inc.ms ? 'cut' : '';
   }
@@ -609,7 +698,7 @@ function reloadSweep() {
     const lastAct = x => { const a = (x.actions || []).slice(-1)[0]; const t = a ? Date.parse(a.at) : NaN; return Number.isFinite(t) ? t : (x.lastMs || x.ms || 0); };
     const cand = list(400).filter(x => !x.reload && !x.notice && (x.status === 'open' || x.status === 'need-user' || (x.status === 'acting' && Date.now() - lastAct(x) > 30 * 60000)));
     if (!cand.length) return marked;
-    const ctx = { selfPid: process.pid, alive: state.pidAlive, events: orchEv ? orchEv.tail(8 * 1024 * 1024) : [], activations: readLines(path.join(orchDir, 'activations.jsonl')) };
+    const ctx = { selfPid: process.pid, alive: state.pidAlive, reused: state.ownerReused, events: orchEv ? orchEv.tail(8 * 1024 * 1024) : [], activations: readLines(path.join(orchDir, 'activations.jsonl')) };
     for (const inc of cand) { const c = reloadCause(inc, ctx); if (!c) continue; update(inc.id, { status: 'resolved', notice: true, reload: c, prevStatus: inc.status }, { by: 'VMO', what: `창 다시 로드로 생긴 사건(${RELOAD_KO[c]}). 사용자 확인 대상에서 뺌` }); LG().note({ kind: 'resolve', rule: 'reload', inc: inc.id, screen: inc.screen, premise: { key: 'causedByReload', sig: inc.sig, why: `창 다시 로드(${RELOAD_KO[c]})` }, undo: { how: 'reopen', status: inc.status === 'acting' ? 'open' : inc.status } }); marked.push(inc.id); }
   } catch (ex) { errlog.note('orch-watch', 'reloadSweep', ex); }
   return marked;
@@ -655,12 +744,12 @@ function pushInfoOf(inc, o) {
 }
 /** VMO 창 요약 맨 위 '사람 확인 필요' 줄 = need-user 사건마다 1줄 + 다음 행동 1줄(push 사건은 원인 분류 포함) */
 function needUserTop(limit) {
-  return list(200).filter(x => x.status === 'need-user' && !x.notice && !x.reload && !x.userAsked).slice(0, limit || 5).map(x => { // 2026-12-02 userAsked = 사용자가 조치를 지시함(대기 중이어도 줄에서 뺌)
+  const nowMs = Date.now(); const hl = handledList(nowMs); return list(200).filter(x => x.status === 'need-user' && !x.notice && !x.reload && !x.userAsked && !(Number(x.snoozeUntil) > nowMs) && !handledOf(x, hl)) /* 2026-12-10 사용자가 처리한 같은 건, 유사 건은 줄에 올리지 않음 */ /* 2026-12-10 사용자 지시: 보류한 건은 1시간 동안 줄에서 뺌 */.slice(0, limit || 5).map(x => { // 2026-12-02 userAsked = 사용자가 조치를 지시함(대기 중이어도 줄에서 뺌)
     const pi = pushInfoOf(x);
     const line = pi ? `${x.title} · ${pi.cause}${pi.http ? ` HTTP ${pi.http}` : ''}${pi.reason ? ` · ${pi.reason}` : ''}${pi.unpushed != null ? ` · 미push 커밋 ${pi.unpushed}건` : ''}` : String(x.title || '');
     const lastAct = (x.actions || []).slice().reverse().find(a => /다음 행동|사용자 확인 필요/.test(String(a.what || '')));
     const nx = pi ? pi.next : (/다음 행동 '([^']+)'/.exec(String(lastAct && lastAct.what || '')) || [])[1] || (x.rec ? `권장안: ${x.rec}` : '') || '사건 탭에서 원인 확인 뒤 닫기 또는 다시 실행'; // 2026-12-04 사용자 지시 '사람 확인 경로에 권장안을 남기도록': 코드 조치 권장안(rec)
-    return { id: x.id, rule: x.rule, at: x.at, line: line.slice(0, 300), next: nx, shownAt: x.shownAt || '' };
+    return { id: x.id, rule: x.rule, at: x.at, line: line.slice(0, 300), next: nx, shownAt: x.shownAt || '', snoozeN: Number(x.snoozeN) || 0 };
   });
 }
 /** 사람 확인 줄이 VMO 창에 보인 시각을 사건에 기록(처음 1번만, 리스너 안 부름 = 화면 다시 그리기 반복 없음). U3 가 '알림' 여부를 나눔 */
@@ -683,4 +772,6 @@ function dispose() { if (timer) { clearInterval(timer); timer = null; } started 
 
 function health() { return { started, lastTickMs, initMs, tickSec: Math.max(5, cfg.tickSec) }; }
 
-module.exports = { _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };
+/** 2026-12-10 사용자 지시 '보류 시 1시간 이후에 다시 알림': 보류 시각이 지난 사람 확인 건의 snoozeUntil 을 지우고 기록을 남김 = 목록 갱신(listeners)으로 상단 줄에 다시 보임. 반환 = 깨운 건수 */
+function wakeSnoozed(nowMs) { const t = nowMs || Date.now(); let n = 0; for (const x of list(200)) { if (x.status !== 'need-user' || !x.snoozeUntil || Number(x.snoozeUntil) > t) continue; try { const f = handledF(); if (f) writeJson(f, handledList(t).filter(h => !(h.kind === 'snooze' && h.id === x.id))); } catch (ex) { errlog.note('orch-watch', 'wakeSnoozed handled', ex); } /* 보류 처리 기록도 같이 지움 = 유사 건도 다시 보임 */ update(x.id, { snoozeUntil: 0, shownAt: '' }, { by: 'VMO', what: '보류 1시간 지남. 확인 필요 줄에 다시 알림' }); n++; } return n; }
+module.exports = { simKey, noteHandled, handledList, handledOf, wakeSnoozed, _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };

@@ -1,0 +1,147 @@
+{
+  "id": "20261209150717_SELF",
+  "at": "2026-12-09T15:07:17+09:00",
+  "ms": 1796796437471,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn move_list tools/vibemanager/rules 의 env.json n_env.md n_rules_skip.md n_hook_disposition.csv n_search_cond.md 분류",
+  "title": "P9 move_list: tools/VibeManager/rules 의 env.json, 00_ENV.md, 20_RULES_SKIP.md, 30_HOOK_DISPOSITION.csv, 40_SEARCH_COND.md 분류",
+  "evidence": "move_list.csv 에 위 5파일 행 0건(10_RULES_KEEP.md 5711줄, 50_DOC_STYLE.md 5729줄만 이동). t_vm_settings_env.js:37 'rules 폴더 있으면 env.json, 00_ENV.md 있음' 이 사본 15:04:21 실패",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "before_after": "5파일을 이동 또는 프로젝트에 남김으로 분류해 행 추가. 남김이면 시험과 읽는 코드가 프로젝트 쪽 rules 를 보게 vibemanager.diff 패치",
+  "verify": "p9_gates.py --gates 1 사본 실행. 지금 사본에만 있는 실패 8(15:04:21) → 기대 7 이하",
+  "rollback": "move_list.csv 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T20:06:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:07:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8588, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:04:38), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2006"
+    },
+    {
+      "at": "2026-12-13T20:07:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 20:25:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T20:25:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 20:25:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213202508_SELF"
+    },
+    {
+      "at": "2026-12-13T20:25:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13. 지금 판 도구, LF: 반영 전 20:17:57~20:19:56 255/270 PASS 6551 FAIL 44, 사본에만 있는 실패 11 → 반영 뒤 20:19:58~20:21:57 256/270 PASS 6552 FAIL 43, 10. t_vm_settings_env.js 가 실패 목록에서 빠짐. 12-09 판 도구: 반영 전 20:14:36 CRLF 257/270, 9(LF 반영 전은 미측정, 12-09 15:04:21 기록 8) → 반영 뒤 20:24:16 LF 259/270 PASS 6566 FAIL 2 · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vm_settings_env.js.diff, Doc/vm_multi_project/p9/patches/vibemanager.diff",
+      "log": ".vibe\\logs\\2026-12-13T20-07-09_20261209150717SELF_claude_orch.log",
+      "sec": 1073,
+      "costUsd": 2.7872336,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vm_settings_env.js.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "Doc/vm_multi_project/p9/refs.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:29:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 83.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209143140_SELF",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/move_list.csv",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797159983910,
+  "autoFp": "53504ed20c",
+  "applyStartMs": 1797160027849,
+  "aiEndMs": 1797161101950,
+  "verifyJudge": {
+    "at": "2026-12-13T20:25:07+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2006",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797161107444,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9_150717/<before|after|before_lf|after_lf> --gates 1 --force 실행. 12-09 판 도구(p9_gates.py.bak_20261209_self1518)로 before_old, after_lf_old 도 잼. 6회 모두 실행 전 CheckList, 검증 실행 0건, 종료 코드 1(p12 기준 265/269 와 다름). 사본은 12-09 15:14 이동 적용 상태를 그대로 쓰고 새 시험 절만 git apply(rc 0)함. move_list 새 행으로 이동을 다시 하지는 않음. 남김 행은 복사 대상이 아니고 사본에서도 5파일은 프로젝트 쪽에만 있음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "개선안이 8을 잰 조건(12-09 판 도구, 사본 LF)에서 사본에만 있는 실패 8(12-09 15:04:21 기록) → 7(20:24:16, 259/270, 실패 11건 중 공통 4건 t_ai_gate, t_copilot_lm, t_spec_ctx, t_wb_donemark 제외). 기대 7 이하 충족. 지금 판 도구로는 LF 맞춤 11 → 10, 사본 그대로(CRLF) 12 → 12 라 7 이하가 아님. 더 나오는 3건 t_longsess, t_packs, t_vm_intro 는 반영 전에도 실패했고 원인 확인은 대기 안 20261209153724_SELF 범위"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv",
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+      "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vm_settings_env.js.diff"
+    ],
+    "verify_result": "2026-12-13. 지금 판 도구, LF: 반영 전 20:17:57~20:19:56 255/270 PASS 6551 FAIL 44, 사본에만 있는 실패 11 → 반영 뒤 20:19:58~20:21:57 256/270 PASS 6552 FAIL 43, 10. t_vm_settings_env.js 가 실패 목록에서 빠짐. 12-09 판 도구: 반영 전 20:14:36 CRLF 257/270, 9(LF 반영 전은 미측정, 12-09 15:04:21 기록 8) → 반영 뒤 20:24:16 LF 259/270 PASS 6566 FAIL 29, 7. 사본 그대로(CRLF), 지금 판 도구: 20:12:55 254/270 FAIL 46, 12 → 20:17:34 254/270 FAIL 45, 12. move_list 행 15995 → 16000, 경로 중복 0, 종전 바이트 그대로. vibemanager.diff 절 21 → 22, 종전 바이트 그대로. 패치한 시험을 저장소 VM 폴더로 실행 rc 0 PASS 61 FAIL 0(20:24:30). p9_move.py --selftest PASS 19 FAIL 0(20:15:23). 저장소 git apply --check 는 권한 승인 필요로 미실행. 원문 %TEMP%/p9_150717/<폴더>/gate1_run_all.txt",
+    "note": "5파일 = 남김, 분류 PROJECT. 근거 asset_class.csv 639, 641, 642, 643, 645줄과 stay_list.csv 88~92줄. extension.js:472, quick.json, steps.json 은 프로젝트 루트 기준이라 패치 없음. build_search_cond.py 의 40_SEARCH_COND.md 기본 경로는 vibe_ctx tools_root() 기준임(사본 실행은 안 함). targets 밖 vibemanager.diff 는 before_after 의 '남김이면 vibemanager.diff 패치'에 따라 고침. 수동 절 파일은 gen_patches.py 재실행 때 이 절이 지워지지 않게 추가함. 되돌릴 때는 move_list.csv 백업 외에 vibemanager.diff 끝 절(반영 전 사본 %TEMP%/p9_150717/vibemanager.diff.before)과 수동 절 파일도 같이 되돌려야 함. 사본은 측정하려고 저장소에서 LF 인 19파일을 잠시 LF 로 바꿨다가 원래대로 돌렸고(다른 파일 0), 시험 파일도 원래대로 돌림. 앞선 반영 20261209131027_SELF, 20261209121350_SELF 에는 이 5행이 없었음.",
+    "followups": [
+      {
+        "title": "리허설 사본을 저장소와 같은 줄바꿈(LF)으로 다시 준비하는 순서를 rehearsal_env.md 에 적기",
+        "evidence": "%TEMP%/p9_rehearsal/VibeCore 의 tools/VibeManager 와 test 에서 저장소 원문은 LF 인데 사본은 CRLF 인 파일 19개(extension.js, t_longsess.js, t_packs.js 등). 시험이 extension.js 에서 줄바꿈 \\n 을 찾아 t_vm_settings.js 와 t_vm_settings_env.js 의 '진행 현황' 항목이 실패함. LF 로 바꾸면 두 항목이 통과함(2026-12-13 20:17 → 20:21 측정). 12-09 15:04 측정 진행기는 git -c core.autocrlf=false apply 를 썼고 그때 t_vm_settings.js 는 통과함",
+        "targets": [
+          "Doc/vm_multi_project/p9/rehearsal_env.md"
+        ],
+        "before_after": "패치 적용 명령에 줄바꿈 조건 없음 → 'git -c core.autocrlf=false apply' 를 쓰고 적용 뒤 저장소와 줄바꿈이 다른 파일 수 0 을 확인하는 단계를 적음",
+        "verify": "적은 순서로 다시 만든 사본에서 저장소는 LF 인데 사본은 CRLF 인 tools/VibeManager, test 파일 수: 지금 19, 기대 0",
+        "rollback": "rehearsal_env.md 를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209150717_SELF",
+  "earlyClosed": "2026-12-13T20:25:07+09:00"
+}

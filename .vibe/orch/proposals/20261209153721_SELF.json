@@ -1,0 +1,146 @@
+{
+  "id": "20261209153721_SELF",
+  "at": "2026-12-09T15:37:21+09:00",
+  "ms": 1796798241882,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 패치에 gn_scope.js 도메인 팩 경로를 core 루트 packs로 바꾸는 변경 추가",
+  "title": "P9 패치에 g2_scope.js 도메인 팩 경로를 CORE 루트 packs로 바꾸는 변경 추가",
+  "evidence": "%TEMP%\\p9_gates_1527\\gate1_run_all.txt 268~291줄 '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)'. 사본 g2_scope.js:15 PACKS_DEFAULT = __dirname/../../packs/domain. VibeCore\\packs\\domain\\mes 있음, VibeCore\\tools\\packs 없음(15:34 ls)",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools 패치 묶음(packs 또는 harness diff)"
+  ],
+  "before_after": "PACKS_DEFAULT = VibeCore\\tools\\packs\\domain → CORE 루트 packs\\domain",
+  "verify": "리허설 다시 한 뒤 p9_gates.py --gates 1 실행. 지금 사본에서 실패 3파일(t_gen_db.js, t_gen_flow.js, t_gen_scale_diff.js) → 0",
+  "rollback": "패치 묶음을 이전 diff로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T22:50:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:50:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/rules/improve_discover_ignore.csv), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2250"
+    },
+    {
+      "at": "2026-12-13T22:50:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:53:53+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: g2_scope.js 변경은 20261213193630_SELF(applied, 2026-12-13 22:50:10)가 harness.diff 와 patches/manual/harness/g2_scope.js.diff 에 넣음. 그 안의 note 에도 20261209153721_SELF 변경이 포함됐다고 적혀 있음. 두 파일은 동시 반영 목록의 읽기 금지 ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-13T22:53:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T22:53:53+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 리허설 다시 한 뒤 p9_gates.py --gates 1 실행. (p9_gates.py --gates 1 은 run_all.js 전체 시험을 실행함. 이번 요청이 전체 시험 )"
+    },
+    {
+      "at": "2026-12-13T22:53:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-13 22:53 실행. 반영 전: 시험 3개 종료 코드 1, 1, 1, '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)'. g2_scope.js 만 치환: 1, 1, 0(t_gen_db.js 'SOME FAIL  PASS 99  FAIL 1'). g2_scope, ddl_check, g6_spec, g7_build 4개 치환: 0, 0, 0, node --check 4개 모두 0. harness.diff 자체의 적용 결과는 20261213193630_S · 변경 17개 파일 · 대상 목록 밖 변경 12개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/vm_multi_project/p1/paths_after.json, Doc/vm_multi_project/p1/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+      "log": ".vibe\\logs\\2026-12-13T22-50-33_20261209153721SELF_claude_orch.log",
+      "sec": 195,
+      "costUsd": 0.9935608000000001,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p1/paths_after.json",
+        "Doc/vm_multi_project/p1/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/vm_multi_project/p9/p9_refs_count.py",
+        "Doc/vm_multi_project/p9/p9_refs_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T23:00:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.3초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209144631_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797169818583,
+  "autoFp": "be195415ae",
+  "applyStartMs": 1797169832208,
+  "aiEndMs": 1797170028521,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "리허설 다시 한 뒤 p9_gates.py --gates 1 실행.",
+      "why": "p9_gates.py --gates 1 은 run_all.js 전체 시험을 실행함. 이번 요청이 전체 시험 실행을 금지하고 묶음 끝 VMO 게이트에 맡겨 실행하지 않음. 리허설 다시 하기도 하지 않음",
+      "status": "open",
+      "at": "2026-12-13T22:53:53+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T22:53:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2250",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797170033393,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "p9_gates.py --gates 1 은 run_all.js 전체 시험을 실행함. 이번 요청이 전체 시험 실행을 금지하고 묶음 끝 VMO 게이트에 맡겨 실행하지 않음. 리허설 다시 하기도 하지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u %TEMP%/p9_g2v_2251/chk.py. p9_rehearsal/VibeCore 를 새 임시 폴더로 복사하고 팩 경로를 치환해 시험 3개 실행. 실패 파일 3(22:53:19~22:53:20) → 0(22:53:26~22:53:32). t_gen_db.js 'ALL PASS  PASS 100', t_gen_flow.js 'ALL PASS 73', t_gen_scale_diff.js 'ALL PASS  PASS 25'. harness.diff 를 git apply 한 결과가 아니고 같은 치환을 직접 넣은 결과임"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-13 22:53 실행. 반영 전: 시험 3개 종료 코드 1, 1, 1, '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)'. g2_scope.js 만 치환: 1, 1, 0(t_gen_db.js 'SOME FAIL  PASS 99  FAIL 1'). g2_scope, ddl_check, g6_spec, g7_build 4개 치환: 0, 0, 0, node --check 4개 모두 0. harness.diff 자체의 적용 결과는 20261213193630_SELF 반영 기록 인용: 4개 파일 절 0 → 4, git apply rc 0, 시험 3개 종료 코드 1,1,1 → 0,0,0(22:48:41 → 22:49:17)",
+    "note": "g2_scope.js 변경은 20261213193630_SELF(applied, 2026-12-13 22:50:10)가 harness.diff 와 patches/manual/harness/g2_scope.js.diff 에 넣음. 그 안의 note 에도 20261209153721_SELF 변경이 포함됐다고 적혀 있음. 두 파일은 동시 반영 목록의 읽기 금지 대상이라 열지 않고 반영 기록으로 확인함. 임시 사본은 삭제했고 확인 스크립트는 %TEMP%/p9_g2v_2251/chk.py 에 남김",
+    "followups": []
+  },
+  "snap": "prop_20261209153721_SELF",
+  "earlyClosed": "2026-12-13T22:53:53+09:00"
+}

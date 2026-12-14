@@ -1,0 +1,166 @@
+{
+  "id": "20261212_192044_R12_ALL_2",
+  "at": "2026-12-12T19:20:44+09:00",
+  "ms": 1797070844585,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 134분",
+  "screen": "",
+  "sig": "R12|S13|U32|1797062712388",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-12 17:05(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 대기 미확인(orch-consult.js firstDelayMs) · 마지막 미룸 2026-12-12 18:05(BATCH JOB B20261212_102540(보완) 진행 중) 뒤 74분 새 기록 없음 · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1797062712388",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T19:26:46+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T19:30:26+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U32 감지기 오판. tools/VibeManager/orch-usercheck.js consultCadence 가 consult.hold 만 읽고 consult.request, wait, start, end 를 읽지 않아, 18:05 미룸 뒤 기록 17건이 있는데 '75분 새 기록 없음'으로 fail 을 냄. 실행 중 확인은 orch-consult 모듈 메모리(meta().running)에 기대며, 모듈이 초기화되지 않은 프로세스(S13 은 orch-selfcheck.js:799 에서 엔진으로 보냄)에서는 건너뜀. 컨설팅은 19: · 개선안 등록 20261212193025_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T19-26-51_claude_orch.log",
+      "sec": 209,
+      "turns": 28,
+      "costUsd": 1.2367578000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T21:29:18+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212193025_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T23:52:23+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 131분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:46:48+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:35+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:49:47+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:04+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 152분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T05:52:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T05:54:38+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U32 감지기 오판. tools/VibeManager/orch-usercheck.js:1174-1201 consultCadence 가 consult.hold 만 읽고 consult.request, wait, start, end 를 읽지 않음. 컨설팅은 2026-12-12 19:15:58 시작, 19:22:27 정상 끝. 다시 넘어온 원인은 orch-worklist.js build 가 담당 칸이 다른 안(20261212214136_INC)으로 바뀐 사건에서 자기 개선안 20261212193025_INC(pending)를 보지 않는 것 · 같은 개선안이 이미 있음 20261212193025_INC(pending, 자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261213004643_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T05-52-29_claude_orch.log",
+      "sec": 118,
+      "turns": 15,
+      "costUsd": 0.8919801999999999,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U32 감지기 오판. tools/VibeManager/orch-usercheck.js:1174-1201 consultCadence 가 consult.hold 만 읽고 consult.request, wait, start, end 를 읽지 않음. 컨설팅은 2026-12-12 19:15:58 시작, 19:22:27 정상 끝. 다시 넘어온 원인은 orch-worklist.js build 가 담당 칸이 다른 안(20261212214136_INC)으로 바뀐 사건에서 자기 개선안 20261212193025_INC(pending)를 보지 않는 것",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261212193025_INC 상태와 consultCadence 현재 코드 확인",
+        "result": "pending, BATCH JOB B20261212_102540 마무리 뒤 일괄 진행. 코드는 아직 consult.hold 만 읽음"
+      },
+      {
+        "grade": "A",
+        "what": "자가진단 결과 확인(2026-12-13 05:49:58 result.json)",
+        "result": "U32 0건"
+      },
+      {
+        "grade": "A",
+        "what": "열린 일 장부가 다시 넘긴 사건 집계(사건 파일 2026-12-10~12-13)",
+        "result": "36건 중 28건은 연결된 개선안이 pending. 대기 안 20261213004643_INC 가 다룸"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_orch_usercheck.js (2026-12-13 05:5x): 종료코드 0, ALL PASS. 개선안 반영 전 기준값이며 수정 검증은 미실행(코드 변경 없음)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U32 감지기가 컨설팅 자리 대기와 실행 중 기록(consult.request, wait, start, end)을 읽어 미기동으로 올리지 않음",
+      "level": "L3",
+      "levelWhy": "같은 사용자 지적 감지기 U32 가 고친 뒤 다시 걸림. 공통 원인 사례 3건: 20261204_085148_R12_ALL_2, 20261208_235254_R12_ALL, 20261212_192044_R12_ALL_2",
+      "impact": "fix",
+      "dupOf": "20261212193025_INC",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U32"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:consultCadence"
+        ],
+        "events": []
+      },
+      "evidence": "기존 안 20261212193025_INC 와 원인, 대상이 같음. 2026-12-13 05:52 확인: consultCadence 는 아직 consult.hold 만 고름. events.jsonl 2026-12-12 19:12:51 request 와 wait, 19:15:58 start, 19:20:44 사건, 19:22:27 end ok true",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "20261212193025_INC 와 같음. 전: 창 로드 뒤 consult.hold 중 마지막 1건만 보고 판정. 후: consult.hold, request, wait, start, end 중 마지막 기록으로 판정하고, 첫 wait 뒤 orch.consultHoldMaxHours(기본 24)시간을 넘으면 fail",
+      "verify": "20261212193025_INC 와 같음. node tools/VibeManager/test/t_orch_usercheck.js 에 사례 3건과 경계 시험을 추가. 이번 사건 표본(now 19:20:44, 마지막 기록 start 19:15:58) = U32 0건(반영 전 fail 1건), 기존 시험 FAIL 0 유지",
+      "rollback": "두 파일을 반영 전 백업으로 되돌림. 데이터와 설정 변경 없음",
+      "plain": ""
+    },
+    "followups": [
+      {
+        "title": "열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음",
+        "dupOf": "20261213004643_INC",
+        "level": "L3",
+        "levelWhy": "같은 원인 사례가 2건 이상. 다시 넘긴 사건 36건 중 28건의 연결 개선안이 pending(2026-12-13 05:5x 집계, 사건 파일 2026-12-10~12-13)",
+        "impact": "fix",
+        "evidence": "사례 추가 20261212_192044_R12_ALL_2: 자기 안 20261212193025_INC pending, 2026-12-12 21:41:37 handler 가 { by agent, ref 20261212214136_INC } 로 바뀜, 23:52, 12-13 02:18, 05:30 에 3번 다시 넘김",
+        "targets": [
+          "tools/VibeManager/orch-worklist.js",
+          "tools/VibeManager/test/t_orch_worklist.js"
+        ],
+        "before_after": "20261213004643_INC 와 같음. 전: owner agent, code 분기가 inc.proposal 을 보지 않음. 후: 자기 안이 pending, approved, applying, apply-failed 이면 wait 를 '개선안 <id> 진행' 으로 둠",
+        "verify": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager. 이번에는 실행하지 않아 반영 전 미측정. 기대값: 자기 안 pending 이고 handler.by agent, handler.ref 가 다른 안인 표본은 시한이 지나도 다시 넘김 0건",
+        "rollback": "두 파일을 반영 전 백업으로 되돌림"
+      }
+    ]
+  },
+  "proposal": "20261212193025_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212193025_INC",
+    "at": "2026-12-13T05:54:38+09:00"
+  },
+  "progressAt": "2026-12-13T05:54:38+09:00",
+  "gone": true
+}

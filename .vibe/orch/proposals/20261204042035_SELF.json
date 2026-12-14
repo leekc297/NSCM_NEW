@@ -86,7 +86,13 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11 15:13:02",
+      "by": "VMO",
+      "what": "앞 차례 20261204100526_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|W|G|VM",
@@ -158,12 +164,15 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
+  "waitNote": "시간 초과 보류(앞 차례 20261204100526_INC 보류, 따로 보완)",
   "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:02",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261204100526_INC"
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "autoWaitMs": 1802153582973,
+  "autoTried": false
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-04T21:56:21+09:00",
   "ms": 1796388981246,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scm 계획 안 n개가 그리드 값만 달라 항목 조정 선택지가 n개 항목뿐",
   "title": "SCM 계획 안 3개가 그리드 값만 달라 항목 조정 선택지가 1개 항목뿐",
   "evidence": "tobe_test.json input.radioKeys.SCM = [grid], 안 NSCM+ag-grid-enterprise, NSCM+react-pivottable, NSCM+wijmo-olap. 모두 NSCM 변형",
@@ -18,10 +18,109 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T12:10:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T12:10:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1210"
+    },
+    {
+      "at": "2026-12-13T12:10:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T12:14:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(12.7초), 문장 규칙 위반 0 · 71.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T12:14:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 12:13 실행. 측정 스크립트(%TEMP%/tp_measure.js): 반영 전 'SCM M single | base 2', 'SCM S | base 1', MES·WMS·ERP·HR·QMS·BI S 도 base 1 → 반영 뒤 7종 × S, M, L 21건 'base 2'. node test/t_tobe_propose.js = ALL PASS(추가 22건: 기본 조합 2종 이상 21건, 다른 기본 조합 후보 없으면 변형 3안 그대로 1건. 반영 전 실행값은 미측정). node test/t_tobe_propos · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T12-10-41_20261204215621SELF_claude_orch.log",
+      "sec": 172,
+      "costUsd": 1.0097096,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:40+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:30:05+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194556_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797131414757,
+  "autoFp": "47378254b1",
+  "applyStartMs": 1797131438527,
+  "aiEndMs": 1797131613620,
+  "verifyJudge": {
+    "at": "2026-12-13T12:13:43+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(12.7초), 문장 규칙 위반 0 · 71.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1210",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797131695023,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "propose({needs: needsFor('SCM'), scale:'M', tenancy:'single'}) 기본 조합 종류 수: 개선안 작성 때 1 → 편집 직전 2(20261205173513_SELF 경고 수 정렬이 먼저 들어감) → 편집 뒤 2. 안 = NSCM+react-pivottable, NSCM+wijmo-olap, SAMWON+ag-grid-enterprise. 이번 편집만으로 달라진 값 = 규모 S 업무 유형 7종 1 → 2"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "SCM 필수 기능 6개를 채우는 SAMWON 계열 후보 있음: SAMWON+ag-grid-enterprise 6개 중 6개, 경고 0. SAMWON 기본형은 다단 머리글, 대량 편집·붙여넣기, 피벗, Excel 입출력을 못 채워 제외됨"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-13 12:13 실행. 측정 스크립트(%TEMP%/tp_measure.js): 반영 전 'SCM M single | base 2', 'SCM S | base 1', MES·WMS·ERP·HR·QMS·BI S 도 base 1 → 반영 뒤 7종 × S, M, L 21건 'base 2'. node test/t_tobe_propose.js = ALL PASS(추가 22건: 기본 조합 2종 이상 21건, 다른 기본 조합 후보 없으면 변형 3안 그대로 1건. 반영 전 실행값은 미측정). node test/t_tobe_propose_spec.js = 반영 전 ALL PASS → 반영 뒤 ALL PASS. node test/t_wizard_panel.js = 반영 전 ALL PASS → 반영 뒤 ALL PASS. node vm-tobe-propose.js --selftest = SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS. node --check vm-tobe-propose.js 오류 없음. run_all.js 는 묶음 지시로 미실행",
+    "note": "3안의 기본 조합이 같고 다른 기본 조합 후보가 있을 때만 3번째 안을 바꿈. 1번 권장안, 2번 안, 경고 적은 순 정렬은 그대로임. 규모 S 에서 들어가는 NSCM 안은 맞는 규모가 M, L 이라 이유 칸에 '규모 S 기준 밖'이 표시됨. 시험 파일 t_tobe_propose.js 는 targets 밖이지만 동작 변경 시험 추가 규칙에 따라 블록 1개를 더함. 되돌림 = vm-tobe-propose.js 의 20261204215621_SELF 주석 블록과 시험 7-0-1 블록 삭제"
+  },
+  "snap": "prop_20261204215621_SELF",
+  "earlyClosed": "2026-12-13T12:14:55+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
 }

@@ -1,0 +1,154 @@
+[(0, 595567141, 4, 45.343913, 187640, 10112, 44.338653, 0, 1.216779)]
+SQL_ID  3y49tgxgy8j2b, child number 0
+-------------------------------------
+INSERT INTO GT_SSP0046_MKT ( DIVISION_ID, PROJECT_CODE, SCM_SITE_ID, 
+ITEM_ID, FCST_TYPE, INCOTERMS , BOD_ID, PLANT_SITE_ID, DM_YYYYMMDD, 
+QTY, END_CUSTOMER, DEPT ) SELECT A.DIVISION_ID , A.PROJECT_CODE , 
+A.SCM_SITE_ID , A.ITEM_ID , A.FCST_TYPE , A.INCOTERMS , (SELECT BOD_ID 
+FROM (SELECT BOD_ID FROM SCP_MST_BOD_V WHERE DIVISION_ID = 
+A.DIVISION_ID AND FROM_SITE = A.ATTRIBUTE10 AND TO_SITE = A.SCM_SITE_ID 
+AND INCOTERMS = A.INCOTERMS AND BOD_VALID_YN = 'Y' ORDER BY PRIORITY ) 
+WHERE ROWNUM = 1) AS BOD_ID , A.ATTRIBUTE10 AS PLANT_SITE_ID , 
+A.YYYYMMDD AS DM_YYYYMMDD , A.QTY , C.END_CUSTOMER , CASE :B6 WHEN 'EN' 
+THEN D.DEPT_NAME_EN WHEN 'CN' THEN D.DEPT_NAME_CN ELSE D.DEPT_NAME_KO 
+END AS DEPT FROM DM_PLN_MKT_FCST A , SCM_MST_SITE B , SCM_MST_SITE C , 
+SCM_MST_SITE_ITEM_DEPT_V IB , SCM_MST_SSO_DEPT_INFO D WHERE 
+A.DIVISION_ID = B.DIVISION_ID AND A.ATTRIBUTE10 = B.SCM_SITE_ID AND 
+B.SITE_TYPE = 'PLANT' AND B.OPERATION_GROUP = CASE WHEN :B5 = 'P' THEN 
+'W' ELSE 'Z' END AND B.VALID_YN = 'Y' AND A.DIVIS
+ 
+Plan hash value: 595567141
+ 
+---------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                      | Name                               | E-Rows |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT                               |                                    |        |       |       |          |
+|   1 |  LOAD TABLE CONVENTIONAL                       | GT_SSP0046_MKT                     |        |       |       |          |
+|*  2 |   COUNT STOPKEY                                |                                    |        |       |       |          |
+|   3 |    VIEW                                        |                                    |      2 |       |       |          |
+|*  4 |     SORT ORDER BY STOPKEY                      |                                    |      2 |  2048 |  2048 | 2048  (0)|
+|   5 |      VIEW                                      | SCP_MST_BOD_N_V                    |      2 |       |       |          |
+|   6 |       SORT UNIQUE                              |                                    |      2 |  2048 |  2048 | 2048  (0)|
+|   7 |        UNION-ALL                               |                                    |      2 |       |       |          |
+|   8 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|   9 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  10 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  11 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  12 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  13 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  14 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  15 |         NESTED LOOPS OUTER                     |                                    |      1 |       |       |          |
+|  16 |          NESTED LOOPS OUTER                    |                                    |      1 |       |       |          |
+|  17 |           NESTED LOOPS                         |                                    |      1 |       |       |          |
+|  18 |            NESTED LOOPS                        |                                    |      1 |       |       |          |
+|  19 |             NESTED LOOPS                       |                                    |      1 |       |       |          |
+|* 20 |              TABLE ACCESS BY INDEX ROWID       | SCM_MST_SITE                       |      1 |       |       |          |
+|* 21 |               INDEX UNIQUE SCAN                | PK_SCM_MST_SITE                    |      1 |       |       |          |
+|* 22 |              INDEX UNIQUE SCAN                 | PK_SCM_MST_SITE                    |      1 |       |       |          |
+|* 23 |             TABLE ACCESS FULL                  | SCP_MST_BOD                        |      1 |       |       |          |
+|  24 |            TABLE ACCESS BY INDEX ROWID         | SCP_MST_DISTRIBUTION_ROUTE         |      1 |       |       |          |
+|* 25 |             INDEX UNIQUE SCAN                  | PK_SCP_MST_DISTRIBUTION_ROUTE      |      1 |       |       |          |
+|  26 |           TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_ADM_LOOKUP_MASTER_DETAIL       |      1 |       |       |          |
+|* 27 |            INDEX RANGE SCAN                    | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |       |       |          |
+|  28 |          TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_ADM_LOOKUP_MASTER_DETAIL       |      1 |       |       |          |
+|* 29 |           INDEX RANGE SCAN                     | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |       |       |          |
+|  30 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  31 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  32 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  33 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  34 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  35 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  36 |         FAST DUAL                              |                                    |      1 |       |       |          |
+|  37 |         NESTED LOOPS                           |                                    |      1 |       |       |          |
+|  38 |          NESTED LOOPS                          |                                    |    112 |       |       |          |
+|  39 |           NESTED LOOPS OUTER                   |                                    |      1 |       |       |          |
+|  40 |            NESTED LOOPS OUTER                  |                                    |      1 |       |       |          |
+|  41 |             NESTED LOOPS                       |                                    |      1 |       |       |          |
+|  42 |              NESTED LOOPS                      |                                    |      1 |       |       |          |
+|* 43 |               INDEX UNIQUE SCAN                | PK_SCM_MST_SITE                    |      1 |       |       |          |
+|* 44 |               TABLE ACCESS FULL                | SCP_MST_BOD                        |      1 |       |       |          |
+|  45 |              TABLE ACCESS BY INDEX ROWID       | SCP_MST_DISTRIBUTION_ROUTE         |      1 |       |       |          |
+|* 46 |               INDEX UNIQUE SCAN                | PK_SCP_MST_DISTRIBUTION_ROUTE      |      1 |       |       |          |
+|  47 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCM_ADM_LOOKUP_MASTER_DETAIL       |      1 |       |       |          |
+|* 48 |              INDEX RANGE SCAN                  | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |       |       |          |
+|  49 |            TABLE ACCESS BY INDEX ROWID BATCHED | SCM_ADM_LOOKUP_MASTER_DETAIL       |      1 |       |       |          |
+|* 50 |             INDEX RANGE SCAN                   | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |       |       |          |
+|* 51 |           INDEX RANGE SCAN                     | IDX02_SCM_MST_SITE                 |    112 |       |       |          |
+|* 52 |          TABLE ACCESS BY INDEX ROWID           | SCM_MST_SITE                       |      1 |       |       |          |
+|* 53 |   FILTER                                       |                                    |        |       |       |          |
+|  54 |    NESTED LOOPS OUTER                          |                                    |      1 |       |       |          |
+|* 55 |     HASH JOIN OUTER                            |                                    |      1 |   794K|   794K| 1229K (0)|
+|  56 |      JOIN FILTER CREATE                        | :BF0000                            |      1 |       |       |          |
+|  57 |       NESTED LOOPS                             |                                    |      1 |       |       |          |
+|  58 |        NESTED LOOPS                            |                                    |   1530 |       |       |          |
+|  59 |         MERGE JOIN CARTESIAN                   |                                    |     34 |       |       |          |
+|* 60 |          TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_MST_SITE                       |      1 |       |       |          |
+|* 61 |           INDEX RANGE SCAN                     | IDX04_SCM_MST_SITE                 |     18 |       |       |          |
+|  62 |          BUFFER SORT                           |                                    |    352 | 73728 | 73728 |          |
+|* 63 |           TABLE ACCESS FULL                    | SCM_MST_SITE                       |    352 |       |       |          |
+|* 64 |         INDEX RANGE SCAN                       | IDX_DM_PLN_MKT_FCST_N2             |     45 |       |       |          |
+|* 65 |        TABLE ACCESS BY INDEX ROWID             | DM_PLN_MKT_FCST                    |      1 |       |       |          |
+|  66 |      VIEW                                      | SCM_MST_SITE_ITEM_DEPT_V           |   2564 |       |       |          |
+|  67 |       SORT GROUP BY                            |                                    |   2564 |    11M|  1898K|   10M (0)|
+|  68 |        JOIN FILTER USE                         | :BF0000                            |   2766 |       |       |          |
+|* 69 |         TABLE ACCESS FULL                      | SCM_MST_SITE_ITEM                  |   2766 |       |       |          |
+|  70 |     TABLE ACCESS BY INDEX ROWID                | SCM_MST_SSO_DEPT_INFO              |      1 |       |       |          |
+|* 71 |      INDEX UNIQUE SCAN                         | PK_SCM_MST_SSO_DEPT_INFO           |      1 |       |       |          |
+|* 72 |    COLLECTION ITERATOR PICKLER FETCH           |                                    |      1 |       |       |          |
+|* 73 |    COLLECTION ITERATOR PICKLER FETCH           | FN_STRING_SPLIT                    |      1 |       |       |          |
+|* 74 |    COLLECTION ITERATOR PICKLER FETCH           | FN_STRING_SPLIT                    |      1 |       |       |          |
+---------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(ROWNUM=1)
+   4 - filter(ROWNUM=1)
+  20 - filter("S"."SITE_TYPE"='SALES')
+  21 - access("S"."DIVISION_ID"=:B1 AND "S"."SCM_SITE_ID"=:B2)
+  22 - access("FS"."DIVISION_ID"=:B1 AND "FS"."SCM_SITE_ID"=:B2)
+  23 - filter(("B"."TO_SITE"=:B1 AND "B"."FROM_SITE"=:B2 AND "B"."INCOTERMS"=:B3 AND "B"."DIVISION_ID"=:B4 AND 
+              "B"."DIVISION_ID"="S"."DIVISION_ID" AND "B"."DIVISION_ID"="FS"."DIVISION_ID" AND "B"."VALID_YN"='Y' AND 
+              "B"."ATTRIBUTE3">=TO_CHAR(SYSDATE@!,'YYYYMMDD') AND "B"."ATTRIBUTE2"<=TO_CHAR(SYSDATE@!,'YYYYMMDD') AND 
+              "B"."TO_SITE"="S"."SCM_SITE_ID" AND "B"."FROM_SITE"="FS"."SCM_SITE_ID"))
+  25 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+  27 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND 
+              "VALID_YN"='Y')
+  29 - access("SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1"=:B1 AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+       filter("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1")
+  43 - access("FS"."DIVISION_ID"=:B1 AND "FS"."SCM_SITE_ID"=:B2)
+  44 - filter(("B"."TO_SITE"=:B1 AND "B"."FROM_SITE"=:B2 AND "B"."INCOTERMS"=:B3 AND "B"."DIVISION_ID"=:B4 AND 
+              "B"."DIVISION_ID"="FS"."DIVISION_ID" AND "B"."VALID_YN"='Y' AND "B"."ATTRIBUTE3">=TO_CHAR(SYSDATE@!,'YYYYMMDD') AND 
+              "B"."ATTRIBUTE2"<=TO_CHAR(SYSDATE@!,'YYYYMMDD') AND "B"."FROM_SITE"="FS"."SCM_SITE_ID"))
+  46 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+  48 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND 
+              "VALID_YN"='Y')
+  50 - access("SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1"=:B1 AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+       filter("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1")
+  51 - access("S"."SITE_TYPE"='PLANT')
+  52 - filter(("S"."SCM_SITE_ID"=:B1 AND "B"."TO_SITE"="S"."SCM_SITE_ID"))
+  53 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR  IS NOT NULL) AND (TRIM(:B3) IS NULL OR  IS 
+              NOT NULL)))
+  55 - access("A"."DIVISION_ID"="IB"."DIVISION_ID" AND "A"."SCM_SITE_ID"="IB"."SCM_SITE_ID" AND 
+              "A"."ITEM_ID"="IB"."ITEM_ID")
+  60 - filter("B"."OPERATION_GROUP"=CASE :B5 WHEN 'P' THEN 'W' ELSE 'Z' END )
+  61 - access("B"."DIVISION_ID"=:B4 AND "B"."SITE_TYPE"='PLANT' AND "B"."VALID_YN"='Y')
+  63 - filter(("C"."DIVISION_ID"=:B4 AND "C"."VALID_YN"='Y' AND NVL("C"."ATTRIBUTE2",'N')='Y' AND 
+              "C"."SITE_TYPE"='SALES'))
+  64 - access("A"."DIVISION_ID"=:B4 AND "A"."SCM_SITE_ID"="C"."SCM_SITE_ID" AND "A"."MEASURE"='MKT_FCST')
+  65 - filter(("A"."ATTRIBUTE10" IS NOT NULL AND "A"."ATTRIBUTE10"="B"."SCM_SITE_ID" AND "A"."QTY">0))
+  69 - filter(("DIVISION_ID"=:B4 AND TRIM("DEPT_ID") IS NOT NULL AND 
+              SYS_OP_BLOOM_FILTER(:BF0000,"DIVISION_ID","SCM_SITE_ID","ITEM_ID")))
+  71 - access("IB"."DEPT_ID"="D"."DEPT_ID")
+  72 - filter(VALUE(KOKBF$)=:B1)
+  73 - filter("KOKBF$"."TOKEN"=:B1)
+  74 - filter("KOKBF$"."TOKEN"=:B1)
+ 
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+ 
+[('db file sequential read', 26), ('db file parallel read', 18)]
+[(65, 'TABLE ACCESS BY INDEX ROWID', 42), (64, 'INDEX RANGE SCAN', 2)]

@@ -1,0 +1,31 @@
+{
+  "id": "20261213194610_SELF",
+  "at": "2026-12-13T19:46:10+09:00",
+  "ms": 1797158770728,
+  "source": "self",
+  "status": "pending",
+  "sig": "move_list.csv 에 tools/ene/lib/rowlink.ts 이동 행 추가",
+  "title": "move_list.csv 에 tools/E2E/lib/rowlink.ts 이동 행 추가",
+  "evidence": "이동 행인 rowlink.selftest.js:5, rowlink.u4.selftest.js:5, rowlink.u5.selftest.js:5 가 같은 폴더의 rowlink.ts 를 읽음. rowlink.ts 는 move_list.csv 에 행이 없고 stay_list.csv:162 에 PROJECT 로 있음. 이동 뒤 시험 3개가 읽을 파일이 VibeCore 에 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv",
+    "Doc/vm_multi_project/p9/stay_list.csv"
+  ],
+  "before_after": "rowlink.ts 행 없음 → move_list 끝에 이동 행 1건 추가, stay_list 에서 1건 제거",
+  "verify": "move_list.csv 에서 현재 경로가 tools/E2E/lib/rowlink.ts 이고 구분이 이동인 행 수. 지금 0, 기대 1",
+  "rollback": "두 파일을 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

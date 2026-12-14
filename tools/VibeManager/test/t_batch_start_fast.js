@@ -24,7 +24,7 @@ chk('① 넘겨 받은 겹침 자료로 준비 확인 = 겹친 안은 next, 안 
 const src = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8');
 chk('① autoApplyNext 준비 확인은 겹침 자료를 넘김(안마다 다시 읽지 않음)', /pf = preflight\(p, \{ busyFiles: bfOf\(p\) \}\)/.test(src) && !/pf = preflight\(p\); \} catch/.test(src));
 const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
-chk('① 사건 조치 양보 = R1 과 지금 도는 화면 사건만 바로, 나머지(R5 등)는 BATCH JOB 먼저', /inc\.rule === 'R1' \|\| \(inc\.rule !== 'R12' && liveScreen\(inc\.screen\)\)\) return false;/.test(ag) && /batchYield\(k\)/.test(ag));
+chk('① 사건 조치 양보 = R1 과 지금 도는 화면 사건만 바로, 나머지(R5 등)는 BATCH JOB 먼저', /inc\.rule === 'R1' \|\| (?:QUICK_RULES\.test\(inc\.rule\) \|\| !agentRuleOk\(inc\.rule\) \|\| )?\(inc\.rule !== 'R12' && liveScreen\(inc\.screen\)\)\) return false;/.test(ag) && /batchYield\(k[,)]/.test(ag) /* 개선안 20261204191531_INC: 첫 양보 시각을 둘째 인자로 넘김 */ && /OWN_BATCH_SIG\.test\(/.test(ag)); // 개선안 20261211133933_SELF: BATCH JOB 자신의 막힘 사건은 별도 문장으로 양보에서 뺌 // 개선안 20261204030244_SELF: 코드 조치 규칙(R6~R9)과 agentRules 밖은 양보하지 않음(enqueue 의 quickPass 가 바로 처리)
 const B = require(path.join(dir, 'orch-batch'));
 const p = { id: 'P', status: 'superseded', supersededBy: 'Q', autoMs: 1000000, history: [] };
 const q = { id: 'Q', status: 'applied', autoMs: 5000000, appliedMs: 5300000, history: [] };
@@ -37,11 +37,15 @@ const t3 = B.timesOf(p, q3, '', 5600000);
 chk('② 다시 세운 안 진행 중 = 다시 시작한 시각부터 셈', t3.start === 5000000 && t3.sec === 600, JSON.stringify(t3));
 const same = { id: 'S', status: 'applied', autoMs: 7000000, appliedMs: 7120000, history: [] };
 chk('② 같은 안 다시 시도 = 시도마다 적은 autoMs 부터', B.timesOf(same, same, '반영', 8000000).sec === 120);
-chk('① 16:00 멈춤: 개선안 목록이 최신 500개만 읽어도 진행 중 BATCH JOB 의 ids, order, deferred 는 더함', /function propList\(\) \{\s*const L = dirJson\('proposals', 500\);/.test(src) && /st\.ids \|\| \[\]\), \.\.\.\(st\.order \|\| \[\]\), \.\.\.\(st\.deferred \|\| \[\]\)/.test(src));
+chk('① 16:00 멈춤: 개선안 목록이 최신 500개만 읽어도 진행 중 BATCH JOB 의 ids, order, deferred 는 더함', /function propList\(\) \{\s*const \{ d, names \} = propNames\(\); const L = names\.slice\(0, 500\)/.test(src) /* 개선안 20261201120857_SELF: 앞 500개 + 끝나지 않은 안 */ && /st\.ids \|\| \[\]\), \.\.\.\(st\.order \|\| \[\]\), \.\.\.\(st\.deferred \|\| \[\]\)/.test(src));
 chk('② autoApplyNext 가 시도마다 autoMs 를 새로 적음', /cur\.autoMs = Date\.now\(\); cur\.autoFp = fpNow; imp\.save\(cur\);/.test(src));
 const st = fs.readFileSync(path.join(dir, 'orch-state.js'), 'utf8');
-chk('③ VMO CPU 80% 이상 = Windows 값과 같이 cpu_check.jsonl 에 기록(5분에 1번)', /function cpuCheck\(pct, winMs, cores\)/.test(st) && /pct < 80/.test(st) && /cpu_check\.jsonl/.test(st) && /300000/.test(st));
-chk('③ 화면 CPU = 측정 시각과 구간 같이 보임(load cpuAt, cpuWin · orchestra cpuWhen)', /function load\(\) \{ return \{ cpu: cpuPct, cpuAt, cpuWin, /.test(st) && /function cpuWhen\(L\)/.test(fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8')) && (fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8').match(/\+cpuWhen\(L\)\)/g) || []).length === 2);
+// 2026-12-10 개선안 20261210025217_SELF: 80% 조건 없이 5분에 1번 기록 · 칸 src(counter, oscpus)
+{ const fn = (st.match(/function cpuCheck\(pct, winMs, cores\) \{[\s\S]*?\n\}/) || [''])[0];
+  chk('③ VMO CPU 값과 관계없이 Windows 값과 같이 cpu_check.jsonl 에 기록(5분에 1번, 80 조건 없음, src 칸)', !!fn && !/pct < 80/.test(st) && !/\b80\b/.test(fn) && /cpu_check\.jsonl/.test(fn) && /300000/.test(fn) && /src: useCtr \? 'counter' : 'oscpus'/.test(fn)); }
+// 2026-12-10 개선안 20261210012218_SELF 단계 2: 두 화면은 cpuMain(L).sub 를 쓰고, cpuShow 없으면(cpuSource 'oscpus') cpuMain 이 cpuWhen(L) 을 돌려줌
+const orc = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
+chk('③ 화면 CPU = 측정 시각과 구간 같이 보임(load cpuAt, cpuWin · orchestra cpuWhen)', /function load\(\) \{ const L = \{ cpu: cpuPct, cpuAt, cpuWin, /.test(st) && /function cpuWhen\(L\)/.test(orc) && /sub:cpuWhen\(L\)/.test(orc) && (orc.match(/\+cm\.sub\)/g) || []).length === 2);
 try { sc.dispose && sc.dispose(); } catch { }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

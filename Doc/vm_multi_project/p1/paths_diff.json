@@ -1,24 +1,43 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-02 14:39:00",
+  "made": "2026-12-13 22:53:19",
   "summary": {
-    "keys": 33,
+    "keys": 35,
     "compare1_vs_p0_same_time": {
       "label": "(1) 같은 시각 p0_paths.js 종전 계산 대비",
-      "same": 33,
-      "diff": 0,
-      "diff_keys": []
+      "same": 32,
+      "diff": 3,
+      "diff_keys": [
+        "claudeModel",
+        "claudeModelSet",
+        "planModel"
+      ]
     },
     "compare2_vs_baseline": {
       "label": "(2) baseline.json values(12:15) 대비",
       "baseline": "Doc/vm_multi_project/p0/baseline.json",
-      "same": 33,
-      "diff": 0,
-      "diff_keys": [],
-      "diff_env_keys": [],
-      "diff_non_env_keys": []
+      "same": 29,
+      "diff": 6,
+      "diff_keys": [
+        "extDir",
+        "claude",
+        "claudeModel",
+        "modelList",
+        "claudeModelSet",
+        "planModel"
+      ],
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "diff_non_env_keys": [
+        "claudeModel",
+        "modelList",
+        "claudeModelSet",
+        "planModel"
+      ]
     },
-    "root_source": "walkup",
+    "root_source": "env:VIBE_PROJECT",
     "project_file": "C:\\Projects\\NSCM\\vibe\\project.json",
     "warnings": []
   },
@@ -67,8 +86,8 @@
     },
     {
       "key": "rulesDir",
-      "before": "C:\\Projects\\NSCM\\rules",
-      "after": "C:\\Projects\\NSCM\\rules",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
       "same": true,
       "cause": ""
     },
@@ -95,8 +114,8 @@
     },
     {
       "key": "extDir",
-      "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
-      "after": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+      "before": "C:\\Projects\\NSCM\\tools\\VibeManager",
+      "after": "C:\\Projects\\NSCM\\tools\\VibeManager",
       "same": true,
       "cause": ""
     },
@@ -186,28 +205,28 @@
     },
     {
       "key": "claude",
-      "before": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
-      "after": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
+      "before": "claude",
+      "after": "claude",
       "same": true,
       "cause": ""
     },
     {
       "key": "claudeModel",
       "before": "",
-      "after": "",
-      "same": true,
-      "cause": ""
+      "after": "claude-opus-5-5",
+      "same": false,
+      "cause": "계산식 차이"
     },
     {
       "key": "modelList",
       "before": [
         {
-          "id": "claude-opus-5-5",
-          "label": "Opus 5.5"
+          "id": "claude-fable-5-2",
+          "label": "Fable 5.2"
         },
         {
-          "id": "claude-fable-5-1",
-          "label": "Fable 5.1"
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -232,12 +251,12 @@
       ],
       "after": [
         {
-          "id": "claude-opus-5-5",
-          "label": "Opus 5.5"
+          "id": "claude-fable-5-2",
+          "label": "Fable 5.2"
         },
         {
-          "id": "claude-fable-5-1",
-          "label": "Fable 5.1"
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -329,6 +348,18 @@
       ],
       "same": true,
       "cause": ""
+    },
+    {
+      "key": "claudeModelSet",
+      "after": "",
+      "same": false,
+      "cause": "종전 계산에 키 없음"
+    },
+    {
+      "key": "planModel",
+      "after": "",
+      "same": false,
+      "cause": "종전 계산에 키 없음"
     }
   ],
   "compare2": [
@@ -382,8 +413,8 @@
     },
     {
       "key": "rulesDir",
-      "before": "C:\\Projects\\NSCM\\rules",
-      "after": "C:\\Projects\\NSCM\\rules",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
       "same": true,
       "env_key": false,
       "cause": ""
@@ -415,10 +446,10 @@
     {
       "key": "extDir",
       "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
-      "after": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
-      "same": true,
+      "after": "C:\\Projects\\NSCM\\tools\\VibeManager",
+      "same": false,
       "env_key": true,
-      "cause": ""
+      "cause": "설치된 VM 확장 폴더가 바뀜(package.json version 3.0.0). 계산식 차이 아님"
     },
     {
       "key": "promptsDir",
@@ -519,18 +550,18 @@
     {
       "key": "claude",
       "before": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
-      "after": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
-      "same": true,
+      "after": "claude",
+      "same": false,
       "env_key": true,
-      "cause": ""
+      "cause": "Claude CLI 자동 선택 결과가 바뀜(설치된 Claude Code 확장 2.1.333 → claude). 계산식 차이 아님. 후보 = C:\\Users\\LG\\.local\\bin\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe = ?"
     },
     {
       "key": "claudeModel",
       "before": "",
-      "after": "",
-      "same": true,
+      "after": "claude-opus-5-5",
+      "same": false,
       "env_key": false,
-      "cause": ""
+      "cause": "계산식 차이"
     },
     {
       "key": "modelList",
@@ -566,12 +597,12 @@
       ],
       "after": [
         {
-          "id": "claude-opus-5-5",
-          "label": "Opus 5.5"
+          "id": "claude-fable-5-2",
+          "label": "Fable 5.2"
         },
         {
-          "id": "claude-fable-5-1",
-          "label": "Fable 5.1"
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -594,9 +625,9 @@
           "label": "haiku (최신 Haiku 별칭)"
         }
       ],
-      "same": true,
+      "same": false,
       "env_key": false,
-      "cause": ""
+      "cause": "12:15 이후 설정 또는 파일 변경(종전 계산도 같은 값)"
     },
     {
       "key": "permissionMode",
@@ -671,6 +702,20 @@
       "same": true,
       "env_key": false,
       "cause": ""
+    },
+    {
+      "key": "claudeModelSet",
+      "after": "",
+      "same": false,
+      "env_key": false,
+      "cause": "baseline 에 키 없음"
+    },
+    {
+      "key": "planModel",
+      "after": "",
+      "same": false,
+      "env_key": false,
+      "cause": "baseline 에 키 없음"
     }
   ]
 }

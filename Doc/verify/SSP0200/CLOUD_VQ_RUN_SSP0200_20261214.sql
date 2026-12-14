@@ -1,0 +1,8 @@
+-- SSP0200 SQL ERROR 일괄 실행(CHECK, REPRO 순서)
+-- 실행 계정 SCM_MGR. 아래 파일을 같은 폴더에 두고 이 파일을 실행. 결과 = 파일별 .log 를 회신
+-- 본문 지문 67fea49d7f4b
+SET DEFINE OFF
+SET SERVEROUTPUT ON SIZE UNLIMITED
+
+@@CLOUD_VQ_CHECK_SSP0200_20261214.sql
+@@CLOUD_VQ_REPRO_SSP0200_20261214.sql

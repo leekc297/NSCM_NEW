@@ -3,7 +3,7 @@
   "at": "2026-12-04T23:38:34+09:00",
   "ms": 1796395114300,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "selftest_all.js 팩 이름 검사를 nscm 팩에만 적용 다른 프로젝트 팩 허용",
   "title": "selftest_all.js 팩 이름 검사를 NSCM 팩에만 적용(다른 프로젝트 팩 허용)",
   "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes[].nscm 은 NSCM 팩 이름 1개라 플랜 94줄 SAMWON 용 tobeDb mssql 팩이 오류가 남. 같은 묶음 tobe-fe/react19-vite-tailwind, tobe-be/express-mssql 도 같은 검사 대상",
@@ -38,13 +38,78 @@
       "at": "2026-12-05 12:35:21",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230930_SELF): 팩 일괄 검사가 tanstack-table-v8 을 축 팩 이름 다름으로 FAIL 처리 / tools/packs/selftest_all.js 75줄 axis.nscm !== n.name · 12:32:41 selftest_all --only tanstack-table-v8 errors '축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)'"
+    },
+    {
+      "at": "2026-12-12T11:51:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:51:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1151"
+    },
+    {
+      "at": "2026-12-12T11:51:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:53:17+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 없는 이름만 오류로 냄. contract_v1.json:20 tobeDb packs 에 mssql, 17줄 tobeFe 에 react19-vite-tailwind, 19줄 tobeBe 에 express-mssql 이 있음. project 값으로 이름 비). 고치지 않고 대체 처리"
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230933_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797043887527,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797043917027,
+  "aiEndMs": 1797043992869,
+  "verifyJudge": {
+    "at": "2026-12-12T11:53:16+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only mssql 실행. 'ALL PASS 팩 2/2', RESULT ok true"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "안 작성 때 값(23:18:24 'SOME FAIL 팩 1/2')은 과거 기준값임. 2026-12-12 11:52 다시 재니 2/2 로 이름 오류가 없음. 선행 반영으로 해소됨"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "asisDb mssql ok true(selftest PASS 16, FAIL 0), tobeDb mssql ok true(6/6 통과), errors 0건. 이 안의 변경 없이 기대값과 같음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js 전체 실행. 'ALL PASS 팩 14/14', missingPacks [] (0건), 36.6초"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 11:52 KST(RESULT at 02:52:06Z, 02:52:44Z). 안 작성 때 'SOME FAIL 팩 1/2' → 지금 'ALL PASS 팩 2/2 · 키 빈칸 1팩 · 미검증 계약 0팩'. 전체 실행 'ALL PASS 팩 14/14', missingPacks 0건. 파일을 고치지 않아 이번 실행의 반영 전 값과 반영 뒤 값이 같음",
+    "note": "selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 없는 이름만 오류로 냄. contract_v1.json:20 tobeDb packs 에 mssql, 17줄 tobeFe 에 react19-vite-tailwind, 19줄 tobeBe 에 express-mssql 이 있음. project 값으로 이름 비교를 건너뛰는 방식은 넣지 않음. 등록 목록 방식과 겹치고, 넣으면 project 가 있는 팩의 이름 오타를 잡지 못함. 새 프로젝트 팩은 contract_v1.json axes[].packs 에 이름을 등록해야 통과함",
+    "followups": []
+  }
 }

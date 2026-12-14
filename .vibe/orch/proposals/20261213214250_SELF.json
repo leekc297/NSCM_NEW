@@ -1,0 +1,30 @@
+{
+  "id": "20261213214250_SELF",
+  "at": "2026-12-13T21:42:50+09:00",
+  "ms": 1797165770448,
+  "source": "self",
+  "status": "pending",
+  "sig": "fail_cause.js 가 분리 배치에서 프로젝트 harness.json 을 읽게 하는 pn 패치 추가",
+  "title": "fail_cause.js 가 분리 배치에서 프로젝트 harness.json 을 읽게 하는 P9 패치 추가",
+  "evidence": "tools/Role/pm/fail_cause.js:34 가 root/tools/Harness/harness.json 을 읽음. 분리 배치의 harness.json 위치는 project.json paths.harness 또는 vibe/harness.json(tools/VibeManager/vibe-ctx.js projHarnessFile). 파일이 없으면 readJson 이 {} 를 돌려주어 orch.roles 쓰기 범위 덮어쓰기가 빠짐. refs.csv 에는 이 파일의 30행만 있고 34행은 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/tools_other.diff"
+  ],
+  "before_after": "34행 path.join(root, 'tools', 'Harness', 'harness.json') → vibe-ctx.js harnessFileOf(root) 결과. tools_other.diff 에 fail_cause.js 절 1개 추가",
+  "verify": "grep -c 'diff --git a/tools/Role/pm/fail_cause.js' Doc/vm_multi_project/p9/patches/tools_other.diff 지금 0(추가 절 10개와 종전 40개에 없음) → 기대 1. verify_patches.py apply_check.tools_other.rc 지금 0 → 기대 0 유지",
+  "rollback": "tools_other.diff 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261212105655_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

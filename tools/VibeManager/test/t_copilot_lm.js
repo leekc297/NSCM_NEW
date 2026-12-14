@@ -46,7 +46,7 @@ const cl = require(path.join(dir, 'copilot-lm')); const vset = require(path.join
   const w = cl.withFiles('질문', [{ path: f1 }, { path: f2 }, { path: path.join(tmp, '없음.txt') }]);
   chk('① 첨부 = 내용 붙임, 100KB 자름, 없는 파일 표시', w.n === 2 && w.text.includes('SELECT 1 FROM DUAL;') && w.text.includes('앞 100KB') && w.text.includes('[첨부 읽기 실패]') && w.text.endsWith('질문'));
   const pieces = []; const r = await cl.ask(vs, { prompt: 'Q', hist: [{ role: 'user', text: 'q0' }, { role: 'assistant', text: 'a0' }], onText: c => pieces.push(c) });
-  chk('① 질의 = 조각 받아 합침, 앞 대화 + 이번 글', r.text === '안녕하세요' && pieces.join('|') === '안녕|하세요' && sent[0].msgs.map(m => m.role + ':' + m.t).join(',') === 'user:q0,assistant:a0,user:Q' && /VIBEMATE/.test(sent[0].opt.justification));
+  chk('① 질의 = 조각 받아 합침, 앞 대화 + 이번 글', r.text === '안녕하세요' && pieces.join('|') === '안녕|하세요' && sent[0].msgs.map(m => m.role + ':' + m.t).join(',') === 'user:q0,assistant:a0,user:Q' && /VIMAESTRO/.test(sent[0].opt.justification));
   chk('① 오류 글 우리말', /사용 동의/.test(cl.errText({ code: 'NoPermissions', message: 'x' })) && /차단/.test(cl.errText({ code: 'Blocked', message: 'x' })));
 
   // ③ VMU, VMA 채팅 경로
@@ -110,7 +110,9 @@ const cl = require(path.join(dir, 'copilot-lm')); const vset = require(path.join
   }
   // 소스 검사
   const wbs =fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
-  chk('④ askClaudeCore 첫 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore', /askClaudeCore\(p, prompt, harness, hmeta = \{\}\) \{\n    \/\/ [^\n]*\n    \/\/ [^\n]*\n    const humanIn = !this\.headless && !this\.orch;[^\n]*\n    if \(humanIn\) \{ let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    else \{ let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    if \(this\.copilotEligible\(hmeta\) && require\('\.\/copilot-lm'\)\.provider\(\) === 'copilot'\) return this\.askCopilotCore/.test(wbs));
+  // 2026-12-09 개선안 20261209160405_SELF: 선언 다음 줄 고정 대신 선언부터 Copilot 갈림(+200자) 범위에서 주석 2줄, humanIn, 상한 검사 2줄, Copilot 갈림 순서 검사
+  const acr = require('./_src_range').fnBody(wbs, '  askClaudeCore(p, prompt, harness, hmeta = {}) {', 'this.copilotEligible(hmeta)', 200);
+  chk('④ askClaudeCore 상한 검사 다음 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore', acr !== '' && /\n    \/\/ [^\n]*\n    \/\/ [^\n]*\n    const humanIn = !this\.headless && !this\.orch;[^\n]*\n    if \(humanIn\) \{ let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    else \{ let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    if \(this\.copilotEligible\(hmeta\) && require\('\.\/copilot-lm'\)\.provider\(\) === 'copilot'\) return this\.askCopilotCore/.test(acr));
   chk('④ 새 세션 = Copilot 앞 대화도 비움', /case 'newSession': wb\.claudeSession = null; wb\._cpHist = \[\];/.test(wbs));
   const pn = fs.readFileSync(path.join(dir, 'vm-settings-panel.js'), 'utf8');
   chk('④ 설정 화면 = AI 접속 묶음, Copilot 모델 목록 단추', /'입력', 'AI 접속'/.test(pn) && /id="cpList">Copilot 모델 목록/.test(pn) && /m\.type === 'cpModels'/.test(pn));

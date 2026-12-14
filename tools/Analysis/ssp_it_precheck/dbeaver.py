@@ -10,10 +10,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vq_new import VQ
 from vq_asis import ASIS
 
-DESC = {'TEST_DATE': '시험일', 'PLAN_START': '계획 시작일', 'ITEM_ID': '품목', 'FROM_YYYYMMDD': '출하일 시작', 'TO_YYYYMMDD': '출하일 종료', 'KEYWORD': '문구 일부'}
+DESC = {'TEST_DATE': '시험일', 'PLAN_START': '계획 시작일', 'ITEM_ID': '품목', 'FROM_YYYYMMDD': '출하일 시작', 'TO_YYYYMMDD': '출하일 종료', 'KEYWORD': '문구 일부',
+        'PROGRAM_NAME': '프로그램'}
 # 계획 시작일 : 40 · 전극 = 시험일(0), 81·82 · Packer · 통합 스냅샷 = 시험일 - 1(1)
-PLAN_OFFSET = {'VQ-45': 0, 'VQ-46': 0, 'VQ-52': 0, 'VQ-53': 0, 'VQ-31': 0, 'VQ-48': 1, 'VQ-49': 1, 'VQ-50': 1, 'VQ-51': 1, 'VQ-55': 1}
-BASE_FIXED = {'ITEM_ID': 'MCCM349215A1-111', 'TO_YYYYMMDD': '20261231', 'KEYWORD': 'CUTOFF'}
+# 2026-12-11 VMO 20261203124926_SELF: 검증쿼리 시트 VQ-18, 19, 23 ~ 26 추가(종전 gen_sql_files.py setdefault). 81·82 · Packer 산출 결과 = 시험일 - 1, 81·82 · 전극 진행 행 · 40 · 전극 결과 = 시험일
+PLAN_OFFSET = {'VQ-45': 0, 'VQ-46': 0, 'VQ-52': 0, 'VQ-53': 0, 'VQ-31': 0, 'VQ-48': 1, 'VQ-49': 1, 'VQ-50': 1, 'VQ-51': 1, 'VQ-55': 1,
+               'VQ-18': 0, 'VQ-19': 0, 'VQ-23': 0, 'VQ-24': 1, 'VQ-25': 1, 'VQ-26': 0}
+BASE_FIXED = {'ITEM_ID': 'MCCM349215A1-111', 'TO_YYYYMMDD': '20261231', 'KEYWORD': 'CUTOFF', 'PROGRAM_NAME': 'PR_SSP_ANL_SHIP_PLAN_40'}
 # 시험일 기준값 : set_test_date() 가 채움(고정 일자 없음 · 2026-11-26 R221)
 T = T1 = None; PLAN_DEFAULT = {}; PLAN_NOTE = {}; BASE = {}
 
@@ -101,16 +104,21 @@ def note(vid, names):
     return ' · '.join(parts) + '. 이 줄의 값만 바꿔 실행'
 
 
+def _lit_mask(sql, back=False):
+    """문자열 안 : (형식 'HH24:MI' 등)을 바인드로 읽지 않게 잠시 바꿈(2026-12-11 VMO 20261203124926_SELF, 종전 gen_sql_files.py)"""
+    return sql.replace('\x01', ':') if back else re.sub(r"'[^'\n]*'", lambda m: m.group(0).replace(':', '\x01'), sql)
+
+
 def oracle(vid, sql, vals=None):
-    sql = OVERRIDE_ORA.get(vid, sql)
+    sql = _lit_mask(OVERRIDE_ORA.get(vid, sql))
     rx = r':([A-Z][A-Z0-9_]*)'
     names = list(dict.fromkeys(re.findall(rx, sql)))
-    if not names: return sql
+    if not names: return _lit_mask(sql, True)
     vals = {**defaults(vid, names), **(vals or {})}
     head = 'WITH PRM AS (SELECT ' + ', '.join(f"'{vals[n]}' AS P_{n}" for n in names) + f' FROM DUAL)   /* {note(vid, names)} */'
     body = _join_blocks('\n' + sql, rx, False)[1:]
     body = re.sub(rx, lambda m: f'(SELECT P_{m.group(1)} FROM PRM)', body)
-    return head + '\n' + body
+    return _lit_mask(head + '\n' + body, True)
 
 
 def mssql(vid, sql, vals=None):
@@ -149,7 +157,8 @@ def build(v9_tobe=None, test=False, test_date=None):
     rows = []
     for i, cat, what, tabs, point, sql, binds in VQ:
         rows.append([i, cat, what, tabs, point, oracle(i, sql, binds if test else None), mssql(i, ASIS[i][0]) if i in ASIS else '-'])
-    for i, cat, what, tabs, point, tv in (v9_tobe or []):   # 기존 VQ-27 · VQ-31 (AS-IS 대조용으로 다시 적음)
+    for i, cat, what, tabs, point, tv in (v9_tobe or []):   # 검증쿼리 시트 번호. AS-IS 대조 쿼리가 있는 번호(VQ-27 · 31)만 MSSQL, 없으면 '-'(2026-12-11 VMO 20261203124926_SELF)
         tv_vals = ({'PLAN_START': '20261009'} if i == 'VQ-31' else {'FROM_YYYYMMDD': '20261001'}) if test else None
-        rows.append([i, cat, what + f' (검증쿼리 시트 {i} 와 같은 쿼리 · AS-IS 대조용)', tabs, point, oracle(i, tv, tv_vals), mssql(i, ASIS[i][0])])
+        rows.append([i, cat, what + (f' (검증쿼리 시트 {i} 와 같은 쿼리 · AS-IS 대조용)' if i in ASIS else f' (검증쿼리 시트 {i} 와 같은 쿼리)'), tabs, point,
+                     oracle(i, tv, tv_vals), mssql(i, ASIS[i][0]) if i in ASIS else '-'])
     return rows

@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:12:57+09:00",
   "ms": 1796778777424,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "토큰 낭비 점검 tn 가 스크립트로 파일을 쓴 측정 반영 세션을 편집 없음으로 셈 편집하지 않은 이유를 나누지 않음",
   "title": "토큰 낭비 점검 T3 가 스크립트로 파일을 쓴 측정 반영 세션을 편집 없음으로 셈, 편집하지 않은 이유를 나누지 않음",
   "evidence": "orch-tokwatch.js:65 Edit|Write|MultiEdit|NotebookEdit 만 edits++. :107 kind vmo-apply && !edits && resp>10. 세션 0fb82c2d changed_files 3개, 225d325a 1개, 62a73403 3개, af589da8 2개(Doc/vm_multi_project/p12/*.json). result.json S17|T3 8개 10.9M",
@@ -19,9 +19,132 @@
   "levelWhy": "오판 1종(T3 8개 중 4개, 5.89M 토큰). 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 아님",
   "incident": "20261209_094556_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T16:30:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T16:30:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8063, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:09:57), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261212_self1630"
+    },
+    {
+      "at": "2026-12-12T16:30:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 16:33:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T16:33:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.6초), 문장 규칙 위반 0 · 26초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 16:33:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212163356_SELF"
+    },
+    {
+      "at": "2026-12-12T16:33:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-12 16:31~16:33 실행. 같은 범위 T3: 반영 전 '편집 도구 0, 응답 10 초과 8 10.9M' → 반영 뒤 '4 5.0M'. t_tokwatch.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(T3 시험 6개 추가). 지금 24시간 범위 scan: 반영 전 T3 경고 4개 4.8M → 반영 뒤 2개라 항목 없음(2df3cf2c changed 5, 4effb45c changed 2 제외). node --check 2개 파일 오류 없음. doc_style: orch-tokwatch.js 위반  · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/WORKLOG.md, Doc/_doc_style/t_tokwatch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T16-30-56_20261209101257INC_claude_orch.log",
+      "sec": 148,
+      "costUsd": 1.179628,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "Doc/_doc_style/t_tokwatch.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T16:41:27+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-12T17:06:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797060638494,
+  "autoFp": "f5f510c9e7",
+  "testsChecked": true,
+  "applyStartMs": 1797060655350,
+  "aiEndMs": 1797060805241,
+  "verifyJudge": {
+    "at": "2026-12-12T16:33:29+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.6초), 문장 규칙 위반 0 · 26초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1630",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-tokwatch.js"
+  ],
+  "appliedMs": 1797060835705,
+  "synced": [
+    "orch-tokwatch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tokwatch.js → ALL PASS(16:32:54). T3 시험 6개 추가: changed_files 1개 세션 = result, changed 1 로 T3 제외 / Monitor, run_in_background 뒤 결과 JSON 없음 = waitEnd / already_applied = 이미 반영 / noResult / Monitor 뒤 결과 JSON 있음 = result / 이유별 건수 문구"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "orch-tokwatch.js 에는 명령행 입구가 없어 sessions() 를 부르는 임시 스크립트로 안 생성 시각(12-09 10:12:57) 앞 24시간을 재계산. 세션 324개, 반영 92개 중 T3 조건 8개 10.9M → 4개 5.0M(05810b43 이미 반영, 0446f00e, 532a307c waitEnd, 70b984d3 noResult)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-tokwatch.js",
+      "tools/VibeManager/test/t_tokwatch.js"
+    ],
+    "verify_result": "2026-12-12 16:31~16:33 실행. 같은 범위 T3: 반영 전 '편집 도구 0, 응답 10 초과 8 10.9M' → 반영 뒤 '4 5.0M'. t_tokwatch.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(T3 시험 6개 추가). 지금 24시간 범위 scan: 반영 전 T3 경고 4개 4.8M → 반영 뒤 2개라 항목 없음(2df3cf2c changed 5, 4effb45c changed 2 제외). node --check 2개 파일 오류 없음. doc_style: orch-tokwatch.js 위반 0 → 0, t_tokwatch.js 위반 1 → 1. run_all.js 는 지시대로 미실행",
+    "note": "먼저 반영된 20261210001840_INC(T5), 20261209044302_INC(T4)는 T3 를 다루지 않아 이 안의 문제가 남아 있었음. 결과 JSON 이 있고 바뀐 파일이 0인 세션은 '결과 있고 바뀐 파일 0'으로 나눔.",
+    "followups": [
+      {
+        "title": "토큰 낭비 점검 T1 상세의 '편집 없음 n개'가 changed_files 를 보지 않음",
+        "evidence": "tools/VibeManager/orch-tokwatch.js scan 의 T1 부분 noEd = a.filter(s => !s.edits). T3 는 이번 안에서 !s.edits && !s.changed 로 바뀌어 두 항목의 편집 기준이 다름. T1 의 실패 판정은 세션 수만 써서 영향 없음",
+        "targets": [
+          "tools/VibeManager/orch-tokwatch.js",
+          "tools/VibeManager/test/t_tokwatch.js"
+        ],
+        "before_after": "noEd = a.filter(s => !s.edits).length → a.filter(s => !s.edits && !s.changed).length",
+        "verify": "node tools/VibeManager/test/t_tokwatch.js 에 changed_files 만 있는 같은 안 세션 5개 표본 추가, T1 상세 '편집 없음 0개' 기대. 반영 전 미측정",
+        "rollback": "orch-tokwatch.js, t_tokwatch.js 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209101257_INC",
+  "earlyClosed": "2026-12-12T16:33:55+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

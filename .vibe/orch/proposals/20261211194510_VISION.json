@@ -1,0 +1,77 @@
+{
+  "id": "20261211194510_VISION",
+  "at": "2026-12-11T19:45:10+09:00",
+  "ms": 1796985910610,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|struct|usercheck|un|waitset",
+  "title": "개념 재정립: '지금 할 수 있는 일'을 반영 루프와 같은 함수 1개로 정하고, U3 는 AI 자리가 비었는데 그 일을 시작하지 않은 시간만 fail 로 봄(20261210125021_VISION 이어받음)",
+  "evidence": "orch-usercheck.js:186 pendAll 과 orch-propstate.js:16-20 stateOf 는 park 를 보지 않음. orch-selfcheck.js:1566 pend0 와 orch-batch.js:38 waiting 은 !p.park 로 뺌. applyQueue(orch-selfcheck.js:1518-1530)는 넘겨받은 목록을 그대로 씀. 20261204090536_SELF.json:290,321-327 park group slow 2026-12-11 15:12:59, waitNote '시간 초과 보류(반영 시도 34분 37초, 따로 보완)'. 묶음 근거 S13|U3|stuckProp '같은 안이 줄 맨 앞에서 158분'. orch-usercheck.js:177-222 예외 주석 6건. 12-10 L4 안 20261210125021_VISION pending(BATCH JOB 마무리 뒤 진행) · 진단 사다리 묶음 L4|struct|usercheck|U3 · 문서 .vibe/orch/vision/concept_20261211_L4_struct_usercheck_U3.md",
+  "targets": [
+    "tools/VibeManager/orch-propstate.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/orch-dict.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "지금: 대기 판정이 반영 루프, BATCH JOB, U3, applyQueue 4곳에 따로 있고, U3 는 자기 대기 집합의 건수와 줄 맨 앞 체류 시간으로 fail 을 낸다. 새 개념: 대기 판정은 stateOf 1곳이 ready, hold, park, wait, claimed, tried 로 정하고, U3 는 AI 자리가 비어 있고 ready 안이 있는데 시작하지 않은 시간만 fail 로 본다. 대기 건수와 보류 건수는 표시만 한다.",
+  "verify": "단계 1: 지금 개선안 전체로 pend0 집합과 stateOf ready 집합 대조. 지금 차이는 미측정이고 기대값은 0건. 12-11 19:26 재현에서 20261204090536_SELF, 20261204100526_INC, 20261209235057_SELF 가 ready 아님. 지금 U3 는 이 3건을 줄 앞쪽 1~3번으로 셈. 12-10 11:06~12:47 이벤트 재현에서 slotIdle 0건. 지금 stuckProp 은 fail. U3 원 사례(11-20 00:59 이후), U7(06:54 이후) 재현에서 slotIdle fail 1건. node tools/VibeManager/test/run_all.js 통과. 반영 전 측정은 하지 않음.",
+  "rollback": "단계별 커밋과 대상 파일 .bak 복원. 단계 4 전까지 종전 stuckProp 판정이 그대로 돈다. 단계 5 뒤에는 orch-usercheck.js U3 블록과 orch-propstate.js 를 .bak 으로 되돌린다.",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "L3 구조 개선안 20261205140427_SELF 효력(12-10 08:57) 뒤 3일 안 같은 묶음 재참 2번(12-10 11:36, 12-11 19:26). U3 예외 덧붙이기 6건 뒤에도 새 보류 방식(12-11 orch-slow park)에서 다시 어긋남",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12 23:22:41",
+      "by": "VMO",
+      "what": "앞 차례 20261209073902_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "plain": {
+    "what": "VMO 가 '지금 반영할 수 있는 개선안'을 고르는 기준을 한 곳으로 모아, 반영 순서와 멈춤 감시가 같은 목록을 본다. 멈춤 경고는 AI 가 놀고 있는데 할 일을 시작하지 않은 때만 뜬다.",
+    "risk": "기준을 합치는 동안 BATCH JOB 의 반영 순서가 달라질 수 있어, 지금 BATCH JOB 이 끝난 뒤 바꾼다. AI 사용 기록이 빠진 곳이 있으면 실제로 일하는 중인데 멈춤 경고가 뜬다.",
+    "undo": "단계마다 백업한 파일로 되돌리면 지금 멈춤 경고 방식으로 돌아간다."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "U3"
+      },
+      {
+        "file": "orch-propstate.js",
+        "fn": "stateOf"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "applyQueue"
+      },
+      {
+        "file": "orch-batch.js",
+        "fn": "waiting"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S13|U3 fail 줄 맨 앞 안이 park 또는 autoWaitMs 미래"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261209073902_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 23:22:41",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261209073902_INC"
+  },
+  "autoWaitMs": 1802269361875,
+  "autoTried": false
+}

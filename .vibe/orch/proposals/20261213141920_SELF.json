@@ -1,0 +1,29 @@
+{
+  "id": "20261213141920_SELF",
+  "at": "2026-12-13T14:19:20+09:00",
+  "ms": 1797139160259,
+  "source": "self",
+  "status": "pending",
+  "sig": "gn_api.js 확정 대기 문구의 지점 번호를 확정 n 로 맞춤",
+  "title": "g5_api.js 확정 대기 문구의 지점 번호를 확정 5 로 맞춤",
+  "evidence": "2026-12-13 MES S 표본 state.json steps.G5.tail '확정 대기: 3.9.6 G5 (G6 와 같이 확정 4)'. flow.js APPROVALS 는 화면 설계 확정 = no 5, no 4 = DB 설계 확정",
+  "targets": [
+    "tools/Harness/generative/g5_api.js"
+  ],
+  "before_after": "'G6 와 같이 확정 4' → 'G6 와 같이 확정 5'",
+  "verify": "MES S 표본을 flow.js --test-confirm --until G5 로 실행한 뒤 state.json steps.G5.tail 확인. 지금 '확정 4', 기대값 '확정 5'",
+  "rollback": "g5_api.js 문구를 '확정 4'로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209020522_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

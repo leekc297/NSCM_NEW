@@ -1,5 +1,5 @@
 {
-  "$schema": "VIBEMATE steps — 변수: ${root} ${toolsDir} ${harnessDir} ${tobeDir} ${outDir} ${tobeOutDir} ${gapDir} ${genDir} ${agentDriver} ${agentModel} ${input:이름}",
+  "$schema": "VIMAESTRO steps — 변수: ${root} ${toolsDir} ${harnessDir} ${tobeDir} ${outDir} ${tobeOutDir} ${gapDir} ${genDir} ${agentDriver} ${agentModel} ${input:이름}",
   "steps": [
     {
       "id": "S1",
@@ -922,6 +922,7 @@
           "title_en": "Open rule dictionaries (rules/)"
         },
         {
+          "requiresAsis": true,
           "id": "S2.mine",
           "title": "사전 채굴 (짝 화면 → *.mined.csv)",
           "kind": "node",
@@ -1442,6 +1443,7 @@
           ]
         },
         {
+          "requiresAsis": true,
           "id": "LK.verify",
           "title": "LOOKUP 이관 로컬 검증: AS-IS 개발 MSSQL → ZIOUI1 MERGE, 대조, 복원 확인, ROLLBACK",
           "title_en": "LOOKUP 이관 로컬 검증: AS-IS 개발 MSSQL → ZIOUI1 MERGE, 대조, 복원 확인, ROLLBACK",
@@ -1449,6 +1451,25 @@
           "script": "${root}/tools/Analysis/lookup_migrate/lookup_migrate.py",
           "args": [
             "verify",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "LOOKUP_GROUP 묶음 (SSP, SCP, DM, COMMON, ALL · 여러 개는 _ 로 이음)",
+              "default": "SSP"
+            }
+          ]
+        },
+        {
+          "id": "LK.reply",
+          "title": "LOOKUP 이관 회신 비교: Doc/LOOKUP_이관/<묶음>/회신 의 [M1] [M3] [O1] [O2] [O3] 결과 → _회신비교.xlsx(DB 접속 없음)",
+          "title_en": "LOOKUP migration reply compare: Doc/LOOKUP_이관/<group>/회신 → _회신비교.xlsx (no DB)",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/lookup_migrate/lookup_migrate.py",
+          "args": [
+            "reply",
             "--module",
             "${input:ids}"
           ],
@@ -1542,8 +1563,8 @@
         },
         {
           "id": "PF.batchReply",
-          "title": "BATCHJOB 속도 점검 회신 정리(Doc/PERF_점검/BATCH/<모듈> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
-          "title_en": "BATCHJOB 속도 점검 회신 정리(Doc/PERF_점검/BATCH/<모듈> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
+          "title": "BATCHJOB 속도 점검 회신 정리(Doc/PERF_점검/BATCH/<모듈> 의 회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx, _일괄_이어서.sql)",
+          "title_en": "BATCHJOB 속도 점검 회신 정리(Doc/PERF_점검/BATCH/<모듈> 의 회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx, _일괄_이어서.sql)",
           "kind": "python",
           "script": "${root}/tools/Analysis/perf_check/perf_check.py",
           "args": [
@@ -1563,8 +1584,8 @@
         },
         {
           "id": "PF.uiReply",
-          "title": "UI 속도 점검 회신 정리(Doc/PERF_점검/UI/<화면ID> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
-          "title_en": "UI 속도 점검 회신 정리(Doc/PERF_점검/UI/<화면ID> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
+          "title": "UI 속도 점검 회신 정리(Doc/PERF_점검/UI/<화면ID> 의 회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx, _일괄_이어서.sql)",
+          "title_en": "UI 속도 점검 회신 정리(Doc/PERF_점검/UI/<화면ID> 의 회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx, _일괄_이어서.sql)",
           "kind": "python",
           "script": "${root}/tools/Analysis/perf_check/perf_check.py",
           "args": [
@@ -2014,13 +2035,20 @@
             "--kind",
             "sqlerror",
             "--id",
-            "${input:id}"
+            "${input:id}",
+            "--run",
+            "${input:run}"
           ],
           "inputs": [
             {
               "name": "id",
               "prompt": "화면ID",
               "default": "DMF0082"
+            },
+            {
+              "name": "run",
+              "prompt": "사내 DB 실행 여부(Y/N, N = 쿼리만 만들고 결과 파일에 미실행 표시)",
+              "default": "Y"
             }
           ]
         },
@@ -2035,13 +2063,20 @@
             "--kind",
             "user",
             "--user",
-            "${input:user}"
+            "${input:user}",
+            "--run",
+            "${input:run}"
           ],
           "inputs": [
             {
               "name": "user",
               "prompt": "사용자 ID",
               "default": ""
+            },
+            {
+              "name": "run",
+              "prompt": "사내 DB 실행 여부(Y/N, N = 쿼리만 만들고 결과 파일에 미실행 표시)",
+              "default": "Y"
             }
           ]
         },
@@ -2533,6 +2568,31 @@
             }
           ],
           "title_en": "FE gate — open the screen in a real browser, 0 fatal console errors, one base search"
+        },
+        {
+          "id": "S8.uiGate",
+          "title": "화면 완료 게이트 — ui_gate_runner.py(G1~G11 · screen-completion-gate.md) · 보고 _artifacts/_gate_reports · 실패면 종료 코드 1",
+          "kind": "python",
+          "script": "${root}/_artifacts/_diagnostics/ui_gate_runner.py",
+          "args": [
+            "--menu",
+            "${input:id}",
+            "--page",
+            "${input:dir}"
+          ],
+          "inputs": [
+            {
+              "name": "id",
+              "prompt": "화면ID",
+              "default": "SCP0007"
+            },
+            {
+              "name": "dir",
+              "prompt": "nscm-fe 페이지 폴더 절대경로",
+              "default": ""
+            }
+          ],
+          "title_en": "Screen completion gate — ui_gate_runner.py (G1~G11), report _artifacts/_gate_reports, exit 1 on fail"
         },
         {
           "id": "S8.defects",
@@ -3039,6 +3099,26 @@
           ]
         },
         {
+          "id": "S8.flagRoleEnabled",
+          "title": "VMO Role 적용 켜고 끄기 (harness.json orch.roleEnabled, orch.roleBatchPark)",
+          "title_en": "VMO roles on/off",
+          "kind": "python",
+          "script": "${harnessDir}/verify/set_harness_flag.py",
+          "splitArgs": true,
+          "args": ["orch.roleEnabled", "${input:flag}"],
+          "inputs": [
+            {
+              "name": "flag",
+              "prompt": "VMO Role 적용 — Role 이 역할 작업, 스스로 점검, Role BATCH JOB 을 실행할지",
+              "options": [
+                { "value": "ON", "description": "켜기(기본) — Role 작업 실행, 보관한 Role BATCH JOB 요청을 줄 끝으로 되돌림" },
+                { "value": "OFF", "description": "끄기 — Role 작업 멈춤, 줄의 Role BATCH JOB 요청을 보관 파일로 옮김" },
+                { "value": "STATUS", "description": "현재 값만 표시" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "S8.flagR14Enabled",
           "title": "VMO 중지 뒤 계속 실행 감시 켜고 끄기 (harness.json orch.r14Enabled)",
           "title_en": "VMO run-after-stop watch on/off",
@@ -3416,6 +3496,7 @@
           "title_en": "UI test Excel — latest CheckList action rows → Doc/UI_TEST(SCP&SSP) (append new rows only · SCP·SSP screens)"
         },
         {
+          "requiresAsis": true,
           "id": "S4.goldgen",
           "title": "골든 케이스 생성 (As-is SP ↔ To-Be PROC 짝) — gen_golden_cases.py",
           "kind": "python",

@@ -1,0 +1,106 @@
+{
+  "id": "20261214_043253_R12_ALL_2",
+  "at": "2026-12-14T04:32:53+09:00",
+  "ms": 1797190373708,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-14 03:45",
+  "screen": "",
+  "sig": "R12|S13|U51|1797187513587",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-14 03:45~2026-12-14 03:55 표본 3개 · 차이 최대 30.4%p · 2026-12-14 03:45 VMO 0% · taskMgr 19% / 2026-12-14 03:50 VMO 45.6% · taskMgr 76% / 2026-12-14 03:55 VMO 16.9% · taskMgr 37%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1797187513587",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T04:37:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T04:38:43+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213180801_SELF 에 붙임"
+    },
+    {
+      "at": "2026-12-14T04:38:43+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: tools/VibeManager/orch-state.js:203~211 cpuCheck 가 typeperf 호출 전에 읽은 수집값(ctr.now)을 vmoCpu 로, 그 뒤 typeperf 가 잰 값을 taskMgr 로 적어 다른 시각의 값을 한 행에 기록함. orch-usercheck.js cpuMetricMismatch(2076줄 부근)가 시각 차이를 거르지 않아 U51 실패로 올림. 03:45 표본의 0% 는 확장 호스트 312초 멈춤(host_block.jsonl 03:40:01~03:45:13)으로 수집 프로세스가 끝난 뒤 · 같이 도는 반영이 바꾼 파일 4개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_vm_settings_env.js, tools/VibeManager/user_checks.json · 허용 범위 밖 파일 변경 2개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv · 같은 개선안이 이미 있음 20261213180801_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T04-37-26_inc20261214043253R12ALL2_claude_orch.log",
+      "sec": 71,
+      "turns": 12,
+      "costUsd": 0.9378398,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T04:38:53+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213180801_SELF 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213180801_SELF",
+    "at": "2026-12-14T04:38:53+09:00"
+  },
+  "progressAt": "2026-12-14T04:38:53+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-state.js:203~211 cpuCheck 가 typeperf 호출 전에 읽은 수집값(ctr.now)을 vmoCpu 로, 그 뒤 typeperf 가 잰 값을 taskMgr 로 적어 다른 시각의 값을 한 행에 기록함. orch-usercheck.js cpuMetricMismatch(2076줄 부근)가 시각 차이를 거르지 않아 U51 실패로 올림. 03:45 표본의 0% 는 확장 호스트 312초 멈춤(host_block.jsonl 03:40:01~03:45:13)으로 수집 프로세스가 끝난 뒤 남은 03:42:00 값이며 cpuCheck 가 stale 을 보지 않음.",
+    "level": "L3",
+    "levelWhy": "U51 사건이 events.jsonl 에 17건이고 같은 원인의 개선안이 이미 여러 건임(20261210123618_INC, 20261210123832_INC, 20261210174330_INC, 20261211184038_INC, 20261213180801_SELF). 공통 원인 = 측정 시각이 다른 두 값을 한 행에 기록함. 앞 반영은 2026-12-13 18:03 게이트에서 되돌려져 고친 코드가 소스에 없으므로 L4 조건(구조 개선 반영 뒤 재발)은 해당 없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "cpu_check.jsonl 181행과 cpu/samples.1.jsonl, samples.jsonl 을 시각으로 대조",
+        "result": "15%p 이상 37행 → +2.5초 값 기준 6행, 3회 이상 연속 구간 4곳 → 0곳. 사건 표본은 18.2/19, 76.3/76, 31/37 로 차이 최대 6%p"
+      },
+      {
+        "grade": "A",
+        "what": "대기 개선안과 같은 감지기 사건 대조",
+        "result": "20261213180801_SELF 와 원인, 대상이 같음. 새 안을 만들지 않고 붙임"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 수정 없음이라 시험 미실행. 원인 대조는 2026-12-14 04:38:13 node 스크립트로 실행함(181행, 15%p 이상 37 → 6, 연속 구간 4 → 0)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정(20261213180801_SELF 와 같음)",
+      "dupOf": "20261213180801_SELF",
+      "level": "L3",
+      "levelWhy": "U51 사건 17건, 같은 원인 개선안 5건. 공통 원인 = cpuCheck 가 측정 시각이 다른 두 값을 한 행에 기록함",
+      "evidence": "사건 20261214_043253_R12_ALL_2 표본 3개. 03:45 VMO 0(vmoAt 192.9초 전)/작업관리자 19 → +2.5초 수집값 18.2, 03:50 45.6/76 → 76.3, 03:55 16.9/37 → 31. 181행 중 15%p 이상 37행 → 6행, 3회 이상 연속 구간 4곳 → 0곳(2026-12-14 04:38 대조). 사건 20261214_043253_R12_ALL_3 도 +3초 값 23.8/25, 19.2/25, 61.9/57 로 같은 원인. orch-state.js:203~211, orch-usercheck.js cpuMetricMismatch",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261213180801_SELF 와 같음",
+      "verify": "20261213180801_SELF 와 같음. 추가 기대값: 반영 뒤 실제 cpu_check.jsonl 로 cpuMetricMismatch 를 실행하면 pair, winAt 칸이 없는 옛 방식 행을 건너뛰어 key S13|U51|1797187513587 과 S13|U51|1797188724358 이 0건. 지금은 2건 사건으로 올라와 있음",
+      "rollback": "20261213180801_SELF 와 같음",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U51"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-state.js:cpuCheck",
+          "tools/VibeManager/orch-usercheck.js:cpuMetricMismatch"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261213180801_SELF",
+  "autoRec": "2026-12-14T04:38:53+09:00"
+}

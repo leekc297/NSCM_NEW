@@ -1,41 +1,242 @@
 {
- "id": "20261203153537_SELF",
- "at": "2026-12-03T15:35:37+09:00",
- "ms": 1796279737388,
- "source": "self",
- "status": "pending",
- "sig": "prereq.py 사유 문구도 pass na 기준과 맞는지 확인",
- "title": "prereq.py 사유 문구도 PASS·NA 기준과 맞는지 확인",
- "evidence": "tools/Harness/verify/prereq.py:277 return f\"지난 판정 PASS 아님 {len(lb)}행(...)\"",
- "targets": [
-  "tools/Harness/verify/prereq.py"
- ],
- "before_after": "lb 가 OK_RES(PASS, NA) 밖 행만 세면 문구를 'PASS·NA 아님'으로 맞춤. PASS 만 기준이면 R355 와 같은 문제라 조건도 not in ('PASS','NA') 로 바꿈",
- "verify": "python -u tools/Harness/verify/prereq.py --selftest(있으면). 반영 전 미측정",
- "rollback": "tools/Harness/verify/prereq.py.bak_<날짜>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202181541_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203153537_SELF",
+  "at": "2026-12-03T15:35:37+09:00",
+  "ms": 1796279737388,
+  "source": "self",
+  "status": "applied",
+  "sig": "prereq.py 사유 문구도 pass na 기준과 맞는지 확인",
+  "title": "prereq.py 사유 문구도 PASS·NA 기준과 맞는지 확인",
+  "evidence": "tools/Harness/verify/prereq.py:277 return f\"지난 판정 PASS 아님 {len(lb)}행(...)\"",
+  "targets": [
+    "tools/Harness/verify/prereq.py"
+  ],
+  "before_after": "lb 가 OK_RES(PASS, NA) 밖 행만 세면 문구를 'PASS·NA 아님'으로 맞춤. PASS 만 기준이면 R355 와 같은 문제라 조건도 not in ('PASS','NA') 로 바꿈",
+  "verify": "python -u tools/Harness/verify/prereq.py --selftest(있으면). 반영 전 미측정",
+  "rollback": "tools/Harness/verify/prereq.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:03:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:03:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0503"
+    },
+    {
+      "at": "2026-12-10T05:03:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:04:30+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/prereq.py, tools/harness/verify/prereq.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:09:45+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:45+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-03-22_20261203153537SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.6796825999999998,
+      "files": [
+        "scripts/rules/inventory_check.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Harness/README.md",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:23:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:23:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0523"
+    },
+    {
+      "at": "2026-12-10T05:23:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:23:11+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:45.266Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:23:16+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/prereq.py, tools/harness/verify/prereq.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:29:13+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:13+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 1개) · 15건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-03-22_20261203153537SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/prereq.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:06:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:11:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0606"
+    },
+    {
+      "at": "2026-12-10T06:11:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:11:04+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:13.010Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:11:43+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/prereq.py, tools/harness/verify/prereq.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:16:01+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:16:01+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:16:01+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-03-22_20261203153537SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/prereq.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:36:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:36:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0636"
+    },
+    {
+      "at": "2026-12-10T06:36:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:36:34+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:16:01.719Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:36:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/prereq.py, tools/harness/verify/prereq.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:39:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T06:39:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 python -u tools/Harness/verify/prereq.py --selftest: 반영 전 ALL PASS(20건) → 반영 뒤 ALL PASS(20건). 출력 마지막 줄 'ALL PASS'. Grep 확인 267줄 '지난 요약 PASS·NA 아님', 277줄 '지난 판정 PASS·NA 아님', 275줄 조건 not in SUITE_OK, 257줄 SUITE_OK = ('PASS', 'NA') · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-03-22_20261203153537SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/prereq.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202181541_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796852180942,
+  "autoFp": "2e75132fa7",
+  "applyStartMs": 1796852193613,
+  "aiEndMs": 1796852196022,
+  "verifyJudge": {
+    "at": "2026-12-10T06:36:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0636",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796852386273,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/prereq.py --selftest 반영 전 ALL PASS(20건) → 반영 뒤 ALL PASS(20건). '[PASS] 요약 PASS·NA, 판정 PASS = 재사용: False', '[PASS] 판정 원장 NA = 재사용: False' 반영 전후 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/prereq.py"
+    ],
+    "verify_result": "2026-12-10 python -u tools/Harness/verify/prereq.py --selftest: 반영 전 ALL PASS(20건) → 반영 뒤 ALL PASS(20건). 출력 마지막 줄 'ALL PASS'. Grep 확인 267줄 '지난 요약 PASS·NA 아님', 277줄 '지난 판정 PASS·NA 아님', 275줄 조건 not in SUITE_OK, 257줄 SUITE_OK = ('PASS', 'NA')",
+    "note": "275줄 조건은 이미 SUITE_OK(PASS, NA) 기준이라 조건은 고치지 않고 문구만 맞춤. 같은 함수 not_pass_why 267줄 요약 문구도 265줄에서 같은 SUITE_OK 기준이라 'PASS·NA 아님'으로 같이 맞춤. selftest 는 이 문구를 검사하지 않음(prereq.py 안에서 문구를 찾은 곳은 267, 277줄뿐). 반영 전 측정 때 실행 권한이 합친 명령, 파이프 명령을 막아 단일 명령으로 돌림. .bak, 설치 폴더, CHANGELOG 는 건드리지 않음."
+  },
+  "snap": "prop_20261203153537_SELF"
 }

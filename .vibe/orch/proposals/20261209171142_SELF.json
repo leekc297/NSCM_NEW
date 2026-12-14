@@ -1,0 +1,350 @@
+{
+  "id": "20261209171142_SELF",
+  "at": "2026-12-09T17:11:42+09:00",
+  "ms": 1796803902259,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch watch|notice dedupe opt in rn",
+  "title": "메모리 감시 알림(R18)만 같은 서명이면 30분 안에서 새 파일 대신 횟수만 올림(호출 쪽 dedupeNotice 표시)",
+  "evidence": "R18|orphan 알림 파일 1123개(100시간, 시간당 11.23개, count 2 이상 0개, 2026-12-09 반영 세션 측정). 2026-12-08 10시 11건, 2026-12-09 15시 2건(이번 진단 집계). 원인: orch-watch.js:74 묶기 조건이 status resolved 를 빼는데 orch-watch.js:76 이 알림을 처음부터 resolved 로 만듦. 앞 안(20261203112618_REVIEW)은 묶기를 모든 알림에 걸어 R16(t_orch_watch_fecpu.js FAIL 6), R17(t_orch_timeout_burst.js:47 FAIL 1)을 깨뜨려 게이트에서 되돌려짐(2026-12-09 17:08:48) (반영 실패한 20261203112618_REVIEW 를 고친 안 · 원인 반영안이 orch-watch.js:74 묶기 조건을 모든 알림에 적용함. 자체 반복 판정이 있는 R16(orch-watch.js:491, 24시간 1건)과 R17(orch-watch.js:423, 실행당 1건)도 30분 안 같은 서명이면 묶임. 묶기 판정은 실제 시각(orch-watch.js:72 Date.now)을 쓰고 시험은 가짜 시각을 넘기므로 t_orch_watch_fecpu.js 27~53줄 FAIL 6건, t_orch_timeout_burst.js:47 FAIL 1건. 게이트 2026-12-09 17:08:44 다시 실행해도 실패 2건, 17:08:48 반영 실패. 반영 세션은 t_orch_watch.js 만 돌림. 문제는 남아 있음: R18|orphan 2026-12-08 10시 1시간 11건, orch-mem.js:107 fresh() 가 새 pid 1개만 생겨도 새 알림을 올림)",
+  "targets": [
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/orch-mem.js",
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_asked.js",
+    "tools/VibeManager/test/t_need_rec.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_prediag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_timeout_burst.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "변경 전: raise() 74줄이 열린 사건만 찾아서 알림은 매번 새 파일. 변경 후: orch-watch.js raise() 에서 o.notice && o.dedupeNotice 이면 같은 rule, sig, screen 이고 notice true 인 사건을 status 와 상관없이 ms 가 dedupeMin 안인지 찾아 count+1, lastAt, lastMs, detail, evidence 를 갱신함(새 파일 없음, incident 이벤트 없음, listener isNew false). orch-mem.js:104, 110, 111 의 R18 호출 3곳에 dedupeNotice: true 를 더함. dedupeNotice 가 없는 알림(R16, R17, R1 cut, R7 cut)과 알림이 아닌 사건은 종전 조건 그대로",
+  "verify": "node tools/VibeManager/test/t_orch_watch.js tools/VibeManager: 반영 전 PASS 56 ALL PASS(2026-12-09 반영 세션 측정) → 반영 뒤 기대 PASS 59. 추가 시험 3건: dedupeNotice 알림 2회 = 파일 1개, count 2 / dedupeMin 지난 뒤 dedupeNotice 알림 = 새 파일 / dedupeNotice 없는 같은 sig 알림 2회 = 파일 2개. node tools/VibeManager/test/t_orch_watch_fecpu.js tools/VibeManager 와 node tools/VibeManager/test/t_orch_timeout_burst.js tools/VibeManager: 반영 전 미측정(앞 반영 되돌림 뒤) → 반영 뒤 기대 PASS, FAIL 수가 반영 전과 같음. R18|orphan 파일 시간당 개수: 반영 전 11.23개(1123개/100시간) → 반영 뒤 기대 2개 이하, count 2 이상 파일 생김(창 다시 로드 뒤 1시간 지나야 잴 수 있음)",
+  "rollback": "orch-watch.js raise() 의 dedupeNotice 분기, orch-mem.js 3곳의 dedupeNotice: true, t_orch_watch.js 추가 시험 3건을 지움(백업 태그 복원)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T17:31:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:31:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1731"
+    },
+    {
+      "at": "2026-12-09T17:31:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:34:44+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_proc_registry.js 실패: exit 1 · PASS 21 · FAIL 1 · FAIL VM js 에 child_process 직접 require 없음 [\"msg-guard.js\"] / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T17:37:17+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_proc_registry.js, t_quick_tpl.js, t_spec_ctx.js 5.4초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-09T17:37:19+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 63개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T17:37:19+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · AI 편집만 되돌림(대상 파일 63개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T17-31-44_20261209171142SELF_claude_orch.log",
+      "sec": 103,
+      "costUsd": 0.9199638000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-mem.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/01_fetch.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/03_measure.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/PKG_SSP0060.BODY.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/PKG_SSP0060.SPEC.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/out_BASE_ALLNOW_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/out_BASE_ALLNOW_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/out_BASE_GM2W_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261209/out_BASE_GM2W_RC2.tsv"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:16:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T18:16:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6978, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1816"
+    },
+    {
+      "at": "2026-12-09T18:16:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:16:49+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_orch_usercheck.js)"
+    },
+    {
+      "at": "2026-12-09T18:20:44+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_proc_registry.js 실패: exit 1 · PASS 21 · FAIL 1 · FAIL VM js 에 child_process 직접 require 없음 [\"msg-guard.js\"] / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T18:23:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6988, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-mem.js, orch-watch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-09T18:23:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v4 count 2 이상 파일 생김(창 다시 로드 뒤 1시간 지나야 잴 수 있음) (창 다시 로드 뒤 확인) / v3 R18|orphan 파일 시간당 개수: 반영 전 11.23개(1123개/100시간) → 반영 뒤 기대 2개 이하 (R18|orphan 파일 시간당 개수는 VS Code 창 다시 로드 뒤 새 코드로 1시간 이상 돌아야 잴 수)"
+    },
+    {
+      "at": "2026-12-09T18:23:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-09 반영 세션. node --check orch-watch.js, orch-mem.js, test/t_orch_watch.js = SYNTAX_OK. t_orch_watch.js PASS 56 → 59 ALL PASS. t_orch_watch_fecpu.js ALL PASS(25) → ALL PASS(25). t_orch_timeout_burst.js ALL PASS(14) → ALL PASS(14). python tools/Docs/doc_style.py orch-watch.js orch-mem.js --quiet · 변경 15개 파일 · 대상 목록 밖 변경 12개: tools/VibeManager/CHANGELOG.md, Doc/PERF_점검/UI/SSP0026/_work/s3.out, Doc/PERF_점검/UI/SSP0026/_work/s3_run.py, Doc/PERF_점검/UI/SSP0026/_work/s4.out, Doc/PERF_점검/UI/SSP0026/_work/s4_plan.py, Doc/PERF_점검/UI/SSP0026/_work/s5_hist.py",
+      "log": ".vibe\\logs\\2026-12-09T18-16-54_20261209171142SELF_claude_orch.log",
+      "sec": 144,
+      "costUsd": 1.001174,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-mem.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/PERF_점검/UI/SSP0026/_work/s3.out",
+        "Doc/PERF_점검/UI/SSP0026/_work/s3_run.py",
+        "Doc/PERF_점검/UI/SSP0026/_work/s4.out",
+        "Doc/PERF_점검/UI/SSP0026/_work/s4_plan.py",
+        "Doc/PERF_점검/UI/SSP0026/_work/s5_hist.py",
+        "Doc/PERF_점검/UI/SSP0026/_work/s6.out",
+        "Doc/PERF_점검/UI/SSP0026/_work/s6.py",
+        "Doc/PERF_점검/UI/SSP0026/_work/s7.py",
+        "Doc/PERF_점검/UI/SSP0026/_work/s8_var.py",
+        "_tmp_cl_before.txt",
+        "_tmp_tpl_before.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T00:08:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T00:07:30+09:00"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_asked.js",
+    "tools/VibeManager/test/t_need_rec.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_prediag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_timeout_burst.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "repairOf": "20261203112618_REVIEW",
+  "repairRoot": "20261203112618_REVIEW",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796807777522,
+  "autoFp": "39a53ebcf2",
+  "applyStartMs": 1796807804858,
+  "aiEndMs": 1796807958679,
+  "verifyJudge": {
+    "at": "2026-12-09T18:19:29+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "count 2 이상 파일 생김(창 다시 로드 뒤 1시간 지나야 잴 수 있음)",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-09T18:19:29+09:00"
+    },
+    {
+      "n": 3,
+      "text": "R18|orphan 파일 시간당 개수: 반영 전 11.23개(1123개/100시간) → 반영 뒤 기대 2개 이하",
+      "why": "R18|orphan 파일 시간당 개수는 VS Code 창 다시 로드 뒤 새 코드로 1시간 이상 돌아야 잴 수 있음. 반영 전 11.23개/시간(개선안 근거값)",
+      "status": "open",
+      "at": "2026-12-09T18:19:29+09:00"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6988, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self1816",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-mem.js",
+    "orch-watch.js"
+  ],
+  "appliedMs": 1796808186932,
+  "synced": [
+    "orch-mem.js",
+    "orch-watch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_watch.js tools/VibeManager: 반영 전 PASS 56 ALL PASS → 반영 뒤 PASS 59 ALL PASS. 추가 3건 'PASS dedupeNotice 알림 2회 = 파일 1개, count 2 1 count 2', 'PASS dedupeMin 지난 뒤 dedupeNotice 알림 = 새 파일 2', 'PASS dedupeNotice 없는 같은 sig 알림 2회 = 파일 2개 2'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_orch_watch_fecpu.js 반영 전 PASS 25 ALL PASS → 반영 뒤 PASS 25 ALL PASS. t_orch_timeout_burst.js 반영 전 PASS 14 ALL PASS → 반영 뒤 PASS 14 ALL PASS. FAIL 0 → 0"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "R18|orphan 파일 시간당 개수는 VS Code 창 다시 로드 뒤 새 코드로 1시간 이상 돌아야 잴 수 있음. 반영 전 11.23개/시간(개선안 근거값)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-watch.js",
+      "tools/VibeManager/orch-mem.js",
+      "tools/VibeManager/test/t_orch_watch.js"
+    ],
+    "verify_result": "2026-12-09 반영 세션. node --check orch-watch.js, orch-mem.js, test/t_orch_watch.js = SYNTAX_OK. t_orch_watch.js PASS 56 → 59 ALL PASS. t_orch_watch_fecpu.js ALL PASS(25) → ALL PASS(25). t_orch_timeout_burst.js ALL PASS(14) → ALL PASS(14). python tools/Docs/doc_style.py orch-watch.js orch-mem.js --quiet: 'orch-watch.js | 문장 105 | 위반 0', 'orch-mem.js | 문장 11 | 위반 0'(반영 전 0, 0). 전체 시험 run_all.js 는 묶음 안 다른 안 편집이 섞여 실행하지 않음(VMO 게이트 몫)",
+    "note": "orch-watch.js raise(): o.notice && o.dedupeNotice 이면 같은 rule, sig, screen, notice true 이고 ms 가 dedupeMin 안인 사건을 status 와 상관없이 찾아 count+1, lastAt, lastMs, detail, evidence 갱신(새 파일, incident 이벤트 없음, listener isNew false). 그 밖의 알림과 사건은 종전 조건(status closed, resolved 제외). orch-mem.js R18 hold, orphan, dup 호출 3곳에 dedupeNotice: true 추가. 묶기 판정 시각은 실제 시각이라 가짜 시각 시험(R16, R17)에 걸리지 않음. 시험에서 dedupeMin 경과는 사건 파일 ms 를 31분 앞으로 고쳐 재현함. 코드를 되돌려 새 시험이 실패하는지 보는 확인은 하지 않음."
+  },
+  "snap": "prop_20261209171142_SELF",
+  "effectiveMs": 1796828850957,
+  "effectiveAt": "2026-12-10T00:07:30+09:00"
+}

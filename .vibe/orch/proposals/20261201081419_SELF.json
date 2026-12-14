@@ -1,82 +1,177 @@
 {
- "id": "20261201081419_SELF",
- "at": "2026-12-01T08:14:19+09:00",
- "ms": 1796080459167,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/orchestra.js|batchjob동시건수선택단추bjparsel가n을글자로적음orchba",
- "title": "사용자 지시 R318 같은 문제: tools/VibeManager/orchestra.js:515 BATCH JOB 동시 건수 선택 단추(bjParSel)가 2~10 을 글자로 적음. orch-batch.js:156 의 parMax 는 orchestra.js ",
- "evidence": "규칙 R318 \"병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함\" (원래 지시 2026-12-01 07:13 \"vmo batch job 의 경우에도 동시작업 10개 까지 할 수 있도록 수정해주세요.\") · tools/VibeManager/orchestra.js:515 ${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option value=\"${n}\">",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "require('./orch-batch').PAR_MAX 로 2~PAR_MAX 선택지를 만든다(Array.from({ length: PAR_MAX - 1 }, (_, i) => i + 2)). 또는 paintBatch(d) 에서 d.parMax 로 option 을 다시 만든다. 저장된 선택값과 라디오 동작(910줄)은 그대로 둔다",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함 규칙을 tools/VibeManager/orchestra.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R318|tools/VibeManager/orchestra.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201081419_SELF",
+  "at": "2026-12-01T08:14:19+09:00",
+  "ms": 1796080459167,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|batchjob동시건수선택단추bjparsel가n을글자로적음orchba",
+  "title": "사용자 지시 R318 같은 문제: tools/VibeManager/orchestra.js:515 BATCH JOB 동시 건수 선택 단추(bjParSel)가 2~10 을 글자로 적음. orch-batch.js:156 의 parMax 는 orchestra.js ",
+  "evidence": "규칙 R318 \"병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함\" (원래 지시 2026-12-01 07:13 \"vmo batch job 의 경우에도 동시작업 10개 까지 할 수 있도록 수정해주세요.\") · tools/VibeManager/orchestra.js:515 ${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option value=\"${n}\">",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "require('./orch-batch').PAR_MAX 로 2~PAR_MAX 선택지를 만든다(Array.from({ length: PAR_MAX - 1 }, (_, i) => i + 2)). 또는 paintBatch(d) 에서 d.parMax 로 option 을 다시 만든다. 저장된 선택값과 라디오 동작(910줄)은 그대로 둔다",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T17:08:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T17:09:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-10T17:10:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T17:12:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 291/293개 파일 통과(PASS 7677, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1710"
+    },
+    {
+      "at": "2026-12-10T17:12:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T17:14:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 17개 통과(5.9초), 문장 규칙 위반 0 · 9.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T17:14:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. node --check tools/VibeManager/orchestra.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: 반영 전 '문장 86 | 위반 0' → 반영 뒤 '문장 86 | 위반 0'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager(반영 뒤): 'PASS orchestra(ko): 스 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T17-12-50_20261201081419SELF_claude_orch.log",
+      "sec": 79,
+      "costUsd": 0.7941739999999999,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T17:16:03+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 291/293개 파일 통과(PASS 7682, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-10T18:33:19+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T18:32:20+09:00"
+    }
+  ],
+  "plain": {
+    "what": "병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R318|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 2,
+  "autoMs": 1796890204349,
+  "autoFp": "a15a0b8332",
+  "applyStartMs": 1796890369386,
+  "aiEndMs": 1796890449568,
+  "verifyJudge": {
+    "at": "2026-12-10T17:14:13+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 17개 통과(5.9초), 문장 규칙 위반 0 · 9.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self1710",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796890463549,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js"
+    ],
+    "verify_result": "2026-12-10 실행. node --check tools/VibeManager/orchestra.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: 반영 전 '문장 86 | 위반 0' → 반영 뒤 '문장 86 | 위반 0'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager(반영 뒤): 'PASS orchestra(ko): 스크립트 1개 구문', 'PASS orchestra(en): 스크립트 1개 구문', 'PASS orchestra: 스크립트가 찾는 id 가 HTML 에 있음', 마지막 줄 'ALL PASS'. node -e 로 선택지 만드는 식 확인: 'PAR_MAX 10 options [2,3,4,5,6,7,8,9,10]', 종전 글자 목록과 같음. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음, VMO 게이트가 묶음 끝에 1회 실행함.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 은 VMO 게이트 판정 항목임. run_all.js 전체 시험은 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함. 지금 실행한 부분: node --check orchestra.js CHECK_OK, t_webview_syntax.js ALL PASS"
+      }
+    ],
+    "note": "orchestra.js:502 의 bjParSel 선택지를 require('./orch-batch').PAR_MAX 로 만듦(Array.from({ length: PAR_MAX - 1 }, (_, i) => i + 2)). 읽지 못하면 10을 씀. orch-batch.js 는 orchestra.js 를 require 하지 않아 순환 참조 없음. 저장값과 라디오 동작(995줄)은 그대로 둠. targets 의 test/t_*.js 는 bjParSel, PAR_MAX 를 쓰는 곳이 없어 고치지 않음. 앞선 안 8건 중 이 문제를 고친 안 없음. 편집 전 502줄에 2~10 글자 목록이 그대로 있었음.",
+    "followups": []
+  },
+  "snap": "prop_20261201081419_SELF",
+  "earlyClosed": "2026-12-10T17:14:23+09:00",
+  "effectiveMs": 1796895140592,
+  "effectiveAt": "2026-12-10T18:32:20+09:00"
 }

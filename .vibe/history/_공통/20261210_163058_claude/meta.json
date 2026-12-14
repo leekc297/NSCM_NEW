@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T16:30:58+09:00",
+  "end": "2026-12-10T16:43:31+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "각각의 점검 및 보완등은 유기적으로 연결될 수 있도록 해주세요. 오류 발생이나 보완 필요 항목에 대해서 한군데에서 보완하면 다른 곳에서는 보완할 필요가 없는데 오류발생 목록만 보고 각각 오류보완을 실시하면 오히려 잘못된 결과로 이어질 수 있습니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T16-30-58_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

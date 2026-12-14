@@ -15,6 +15,12 @@ const ctx = { selfPid: 1, alive: pid => pid === LIVE, activations: [{ pid: 99997
   { ms: T + 700000, type: 'step.end', src: 'vm', pid: DEAD + 5, status: 'FAIL' }] };
 chk('끊긴 실행 = cut', w.reloadCause({ rule: 'R5', sig: 'R5|gone|chain|x', ms: T + 60000, detail: `시작 x · 주인 PID ${DEAD} · 끝 사건 없음` }, ctx) === 'cut');
 chk('주인이 살아 있는 실행 = 대상 아님', w.reloadCause({ rule: 'R5', sig: 'R5|gone|chain|x', ms: T + 60000, detail: `주인 PID ${LIVE}` }, ctx) === '');
+// 개선안 20261203100141_INC: 주인 PID 가 살아 있지만 t0 뒤에 시작한 다른 프로그램(재사용) = cut
+const REUSE = 999973; // 살아 있는 번호(다른 프로그램이 다시 받음)
+const ctxR = Object.assign({}, ctx, { alive: pid => pid === LIVE || pid === REUSE, reused: (pid, t0) => pid === REUSE && t0 === T - 900000, events: ctx.events.concat([{ ms: T - 800000, type: 'chain.start', src: 'vm', pid: REUSE }]) });
+chk('주인 PID 재사용(살아 있음, 시작 시각 t0 뒤) = cut', w.reloadCause({ rule: 'R5', sig: 'R5|gone|chain|x', ms: T - 700000, detail: `주인 PID ${REUSE}`, evidence: { owner: REUSE, t0: T - 900000 } }, ctxR) === 'cut');
+chk('주인 PID 살아 있고 재사용 아님 = 대상 아님', w.reloadCause({ rule: 'R5', sig: 'R5|gone|chain|x', ms: T - 700000, detail: `주인 PID ${REUSE}`, evidence: { owner: REUSE, t0: T } }, ctxR) === '');
+chk('재사용 확인 함수 없음(종전 ctx) = 대상 아님', w.reloadCause({ rule: 'R5', sig: 'R5|gone|chain|x', ms: T - 700000, detail: `주인 PID ${LIVE}`, evidence: { owner: LIVE, t0: T - 900000 } }, ctx) === '');
 chk('진행 없음(R5 무출력) = 대상 아님', w.reloadCause({ rule: 'R5', sig: 'R5|CheckList', ms: T + 60000, detail: 'PID 1 · 실행 34분째' }, ctx) === '');
 chk('창이 닫히며 끝난 실패 = shutdown', w.reloadCause({ rule: 'R1', sig: 'S8.x | y', ms: T }, ctx) === 'shutdown' && w.reloadCause({ rule: 'R7', sig: 'R7|미분류', ms: T }, ctx) === 'shutdown');
 chk('살아 있는 창의 실패 = 대상 아님', w.reloadCause({ rule: 'R1', sig: 'S8.x | y', ms: T + 600000 }, ctx) === '');

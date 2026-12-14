@@ -1,0 +1,30 @@
+{
+  "id": "20261213191153_SELF",
+  "at": "2026-12-13T19:11:53+09:00",
+  "ms": 1797156713751,
+  "source": "self",
+  "status": "pending",
+  "sig": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 n건 빼기",
+  "title": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 101건 빼기",
+  "evidence": "2026-12-13 18:51:36 move_list 와 stay_list 경로 겹침 103건(반영 전 2건). 늘어난 101건은 tools/Analysis 등 프로젝트 전용 폴더의 __pycache__, .log. stay_list 생성 규칙(%TEMP%/p9_stay_split.py 1번 주석)은 move_list 제외 행을 넣지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p9/stay_list.csv"
+  ],
+  "before_after": "stay_list 290행 중 move_list 제외 행과 같은 경로 101행 → 삭제하고 순번 다시 매김. 종전 겹침 2건은 구분을 확인한 뒤 처리",
+  "verify": "python %TEMP%/p9mv/check_excl.py 의 'stay_list 와 겹침'. 지금 103 → 기대 2(종전 2건을 그대로 둘 때)",
+  "rollback": "stay_list.csv 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209120612_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:33:57+09:00",
   "ms": 1796780037000,
   "source": "self",
-  "status": "approved",
+  "status": "applied",
   "sig": "pn 뒤 생긴 자산 분류 role erd catalog packs/domain 등",
   "title": "P0 뒤 생긴 자산 분류(Role, Erd, catalog, packs/domain 등)",
   "evidence": "p0/asset_class.csv 에서 tools/(Role|Erd|catalog|packs)/ grep 0건. 폴더 수정 시각 Role 12-08 23:28, Erd 12-08 10:52, catalog 12-09 05:51, packs/domain(mes, scm, _lib) P12. 결정 목록 _TWO_SCREENS_DECISIONS.md 'tools/catalog 는 P9 에서 VibeCore/catalog 로'(CHANGELOG.md:3990)",
@@ -23,6 +23,47 @@
       "at": "2026-12-09T10:43:22+09:00",
       "by": "VMO 자동(게이트 통과 조건)",
       "what": "승인"
+    },
+    {
+      "at": "2026-12-09T10:48:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1043"
+    },
+    {
+      "at": "2026-12-09T10:48:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 10:52:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T10:52:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 10:52:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209105209_SELF"
+    },
+    {
+      "at": "2026-12-09T10:52:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 분류 안 된 tools 파일 1565 → 반영 뒤 0 (2026-12-09 10:51:41, measure.py 출력 'unclassified 0'). CSV 자체 검사 'rows 1565 dup 0 empty class 0 empty evidence 0'. 분류 BASE 364, BASE-TPL 231, PACK 933, PROJECT 37, 확인 필요 Y 583 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T10-48-37_20261209103357SELF_claude_orch.log",
+      "sec": 208,
+      "costUsd": 1.4659304,
+      "files": [
+        "Doc/vm_multi_project/p9/new_assets_class.csv"
+      ]
+    },
+    {
+      "at": "2026-12-09T10:53:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
     }
   ],
   "self": true,
@@ -35,5 +76,55 @@
   "autoTried": true,
   "autoTries": 1,
   "autoMs": 1796780595579,
-  "autoFp": "893ae6c481"
+  "autoFp": "893ae6c481",
+  "applyStartMs": 1796780914416,
+  "aiEndMs": 1796781125183,
+  "verifyJudge": {
+    "at": "2026-12-09T10:52:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1043",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796781128807,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python C:/Users/LG/AppData/Local/Temp/p9m/measure.py(git ls-files -co --exclude-standard tools/, .bak 제외 파일 중 asset_class.csv file 열, p5/pack_members.csv 파일 열, p9/new_assets_class.csv file 열 어디에도 없는 파일 수). 반영 전 'tools files 2343 known 958 unclassified 1565' → 반영 뒤 2026-12-09 10:51:41 'tools files 2343 known 2523 unclassified 0'. 기대 0 과 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/new_assets_class.csv"
+    ],
+    "verify_result": "반영 전 분류 안 된 tools 파일 1565 → 반영 뒤 0 (2026-12-09 10:51:41, measure.py 출력 'unclassified 0'). CSV 자체 검사 'rows 1565 dup 0 empty class 0 empty evidence 0'. 분류 BASE 364, BASE-TPL 231, PACK 933, PROJECT 37, 확인 필요 Y 583",
+    "note": "열 = folder, file, class, pack, asis_dep, evidence(기술 낱말별 줄 수, NSCM 값 줄 수, AS-IS 언급 줄 수, 근거 파일:줄 인용), method, confirm. 생성 스크립트는 저장소 밖 C:/Users/LG/AppData/Local/Temp/p9m/classify.py 에 둠(targets 밖이라 저장소에 넣지 않음). 동시 반영 중인 rehearsal_env.md 는 읽거나 고치지 않음. 전체 시험은 실행하지 않음(묶음 끝 VMO 게이트).",
+    "followups": [
+      {
+        "title": "new_assets_class.csv 확인 필요 583행 AI 읽기 검토",
+        "evidence": "Doc/vm_multi_project/p9/new_assets_class.csv confirm=Y 583행(기술 낱말과 NSCM 값 섞임, BASE-TPL, playwright 단독, 이진 3개). P0 는 같은 경우를 'AI 읽기 검토(근거 줄 인용)'로 확정함(asset_class.csv method 열, 개선안 20261202124030_SELF)",
+        "targets": [
+          "Doc/vm_multi_project/p9/new_assets_class.csv"
+        ],
+        "before_after": "1차 자동 분류 → 파일을 읽고 근거 줄 인용과 판단을 method 열에 붙여 확정, confirm Y 를 N 으로 바꿈",
+        "verify": "python -c \"import csv;print(sum(r['confirm']=='Y' for r in csv.DictReader(open('Doc/vm_multi_project/p9/new_assets_class.csv',encoding='utf-8-sig'))))\" 지금 583 → 기대 0",
+        "rollback": "git checkout 으로 이번 판 CSV 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103357_SELF",
+  "earlyClosed": "2026-12-09T10:52:08+09:00"
 }

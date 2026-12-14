@@ -3,7 +3,7 @@
   "at": "2026-12-05T16:40:21+09:00",
   "ms": 1796456421668,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "contract_vn.json excluded specledger 를 계약 vn 로 옮김",
   "title": "contract_v1.json excluded specLedger 를 계약 v2 로 옮김",
   "evidence": "tools/packs/contract_v1.json 15~17줄 excluded specLedger '신규 프로젝트 팩을 만들 때 v2 에 추가함'. 이번에 specpack_v1.json 이 생김",
@@ -18,12 +18,90 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:14:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:15:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0915"
+    },
+    {
+      "at": "2026-12-13T09:15:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T09:18:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T09:18:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 09:15~09:18. node -e: ref undefined → tools/packs/specpack_v1.json(파일 있음). node tools/packs/selftest_all.js: 반영 전 'ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 4팩' 68.1초 → 반영 뒤 같은 값 63.4초. node tools/packs/spec/doc-spec/selftest.js: '결과 4/4 통과' → '결과 4/4 통과'. node tools/VibeManager/test/t_project_ · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-13T09-15-18_20261205164021SELF_claude_orch.log",
+      "sec": 209,
+      "costUsd": 0.6485606,
+      "files": [
+        "tools/packs/contract_v1.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:37:12+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161938_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797120892204,
+  "autoFp": "1edca8e0e5",
+  "applyStartMs": 1797120915185,
+  "aiEndMs": 1797121127912,
+  "verifyJudge": {
+    "at": "2026-12-13T09:18:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0915",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797121137789,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 contracts 조회. 반영 전(09:15:47) 'specLedger true ref undefined excluded []' → 반영 뒤(09:18:21) 'specLedger true ref tools/packs/specpack_v1.json true excluded [] contracts 10'. 안에 적힌 반영 전 값(contracts 에 없음)은 20261205161939_SELF 반영으로 이미 바뀌어 있었음"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/contract_v1.json"
+    ],
+    "verify_result": "2026-12-13 09:15~09:18. node -e: ref undefined → tools/packs/specpack_v1.json(파일 있음). node tools/packs/selftest_all.js: 반영 전 'ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 4팩' 68.1초 → 반영 뒤 같은 값 63.4초. node tools/packs/spec/doc-spec/selftest.js: '결과 4/4 통과' → '결과 4/4 통과'. node tools/VibeManager/test/t_project_create.js: 반영 뒤 'ALL PASS 54'(반영 전 미측정)",
+    "note": "일부는 20261205161939_SELF 로 해결돼 있었음(contract_v1.json 13줄 excluded [], 120줄 specLedger). 남은 spec 파일 참조만 specLedger 항목에 \"specpack_ref\" 1줄로 추가함. 키 이름은 domainPack 의 domainpack_ref 와 같은 방식. specpack_ref 를 읽는 코드는 tools 의 js, py 에 없음(Grep). run_all.js 전체는 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261205164021_SELF",
+  "earlyClosed": "2026-12-13T09:18:57+09:00"
 }

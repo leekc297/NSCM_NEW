@@ -1,0 +1,179 @@
+{
+  "id": "20261212061650_SELF",
+  "at": "2026-12-12T06:16:50+09:00",
+  "ms": 1797023810453,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|n행은한번실행p의plan만플랜모델로바꿈n행대화형실행termsend",
+  "title": "사용자 지시 R524 같은 문제: tools/VibeManager/extension.js:309 314행은 한 번 실행(-p)의 Plan 만 플랜 모델로 바꿈. 316행 대화형 실행(term.sendText(`${cl}${model}`))은 Plan 모드여도",
+  "evidence": "규칙 R524 \"새 창, 새 세션의 기본 모델은 Opus 최상위 모델로 두고, 플랜 수립 때만 Fable 로 바꾼 뒤 플랜이 끝나면 Opus 로 자동으로 되돌림\" (원래 지시 2026-12-08 08:04 \"vm 사용시 새창을 열거나 할 때, 기본적으로 모델은 Opus의 최상위 모델을 사용하도록 해주세요. 하지만 플랜을 수립할 때는 일시적으로 플랜 수립시만 Fable 을 사용하도록 해주세요. 플랜 종료 시 Opus 로 자동 전환되도록 해주세요. 이때 모델의 사용은 자동전환 되도록 해주세요.\") · tools/VibeManager/extension.js:309 const model = (p.claudeModel ? ` --model ${p.claudeModel}` : '') + ` --permission-mode ${p.permissionMode}`;",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "309행 모델을 model-list.pick(p, p.permissionMode, p.claudeModelSet) 결과로 바꿔 314행 분기와 합침. 대화형 Plan 종료 뒤 Opus 로 되돌리는 처리는 prompt-panel.js 와 같은 방법을 씀",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T04:15:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T04:19:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8822, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0415"
+    },
+    {
+      "at": "2026-12-14T04:19:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T04:23:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(9.8초), 문장 규칙 위반 0 · 24.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T04:23:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14 04:22 확인. node --check extension.js: 반영 전 ok → 반영 뒤 SYNTAX_OK. t_model_list.js(R524 시험 8건 포함): 반영 전 코드(extension.js.bak_20261214_self0415) exit 1, R524 FAIL 4건('대화형 Plan ... claude --model claude-opus-5-5 --permission-mode plan') → 반영 뒤 ALL PASS('claude --model claude-fable-5-2 --permissi · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-14T04-19-06_20261212061650SELF_claude_orch.log",
+      "sec": 228,
+      "costUsd": 1.4320334,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_model_list.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:27:54+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8853, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 90.3초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-14T05:13:29+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T05:11:56+09:00"
+    }
+  ],
+  "plain": {
+    "what": "새 창, 새 세션의 기본 모델은 Opus 최상위 모델로 두고, 플랜 수립 때만 Fable 로 바꾼 뒤 플랜이 끝나면 Opus 로 자동으로 되돌림 규칙을 tools/VibeManager/extension.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R524|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797189340814,
+  "autoFp": "f5afa3e050",
+  "applyStartMs": 1797189545314,
+  "aiEndMs": 1797189774989,
+  "verifyJudge": {
+    "at": "2026-12-14T04:22:59+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(9.8초), 문장 규칙 위반 0 · 24.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0415",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797189804683,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_model_list.js"
+    ],
+    "verify_result": "2026-12-14 04:22 확인. node --check extension.js: 반영 전 ok → 반영 뒤 SYNTAX_OK. t_model_list.js(R524 시험 8건 포함): 반영 전 코드(extension.js.bak_20261214_self0415) exit 1, R524 FAIL 4건('대화형 Plan ... claude --model claude-opus-5-5 --permission-mode plan') → 반영 뒤 ALL PASS('claude --model claude-fable-5-2 --permission-mode plan --session-id ...', '/model claude-opus-5-5'). targets 의 시험 23개와 t_vibe_ctx.js, t_state_key.js: 25개 exit 0, FAIL 0. 문장 규칙: 위반 0 → 'extension.js | 문장 307 | 위반 0'. 전체 시험 run_all.js 는 묶음 지시에 따라 실행하지 않음.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트가 판정하는 항목. run_all.js 는 실행하지 않음. node --check 와 개별 시험 25개는 실행해 exit 0"
+      }
+    ],
+    "note": "앞선 반영 20261212020226_SELF, 20261212061657_SELF 에는 이 안의 변경이 들어 있지 않았음. 되돌림은 ExitPlanMode 승인 결과 또는 권한 모드 변경 기록을 세션 jsonl 에서 읽어 /model 을 1번 보내는 방식임. 기록 모양은 ~/.claude/projects 의 기존 세션 3개에서 확인함. 실제 claude 터미널에서 /model 전송 동작은 미확인(창 다시 로드와 AI 실행 필요). Copilot 접속이면 Claude 세션 기록 파일 위치가 달라 자동 되돌림이 동작하는지 미확인. 시험용 임시 파일은 %TEMP%/vm_epm 에 남아 있음."
+  },
+  "snap": "prop_20261212061650_SELF",
+  "earlyClosed": "2026-12-14T04:23:25+09:00",
+  "effectiveMs": 1797192716788,
+  "effectiveAt": "2026-12-14T05:11:56+09:00"
+}

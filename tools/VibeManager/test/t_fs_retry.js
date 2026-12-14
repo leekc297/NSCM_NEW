@@ -45,6 +45,15 @@ for (const [m, key, old] of [['orch-history.js', 'WORKLOG.md', "writeFileSyncRet
   const inplace = lines.filter(l => l.includes(old)).length;
   chk(`${m} ${key} 쓰기 = writeFileAtomic(제자리 쓰기 0줄)`, atomic === 1 && inplace === 0, `writeFileAtomic ${atomic}줄 · 제자리 쓰기 ${inplace}줄`);
 }
+{ // 2026-12-10 개선안 20261202015656_SELF_2: orch-ledger.js writeAll 정의 줄 = writeFileAtomic, 성공 여부 반환 · setMode, 재개 기록도 writeFileAtomic(제자리 쓰기 0줄)
+  const lines = fs.readFileSync(path.join(dir, 'orch-ledger.js'), 'utf8').split(/\r?\n/);
+  const wa = lines.filter(l => /^function writeAll\(/.test(l));
+  const waOk = wa.length === 1 && /writeFileAtomic/.test(wa[0]) && /return true;/.test(wa[0]) && /return false;/.test(wa[0]);
+  const sm = lines.filter(l => /^function setMode\(/.test(l)); const smOk = sm.length === 1 && /fr\.writeFileAtomic \|\| fr\.writeFileSyncRetry\)\(modeFile\(\)/.test(sm[0]);
+  const rsOk = lines.filter(l => /fr\.writeFileAtomic \|\| fr\.writeFileSyncRetry\)\(pf,/.test(l)).length === 1;
+  const inplace = lines.filter(l => /require\('\.\/fs-retry'\)\.writeFileSyncRetry\(/.test(l)).length;
+  chk('orch-ledger.js writeAll 정의 줄 writeFileAtomic + 성공 여부 반환 · 관찰 모드, 재개 기록 writeFileAtomic', waOk && smOk && rsOk && inplace === 0, `writeAll ${waOk} · setMode ${smOk} · 재개 기록 ${rsOk} · 제자리 쓰기 ${inplace}줄`);
+}
 { // 2026-11-27 개선안 20261127212408_SELF: orch-*.js 'const writeJson =' 정의 본문이 대상 파일을 fs.writeFileSync 로 바로 쓰면 FAIL(임시 '.t' 파일 쓰기 뒤 바꾸기는 허용)
   const bad = []; let seen = 0;
   for (const m of fs.readdirSync(dir).filter(x => /^orch-.*\.js$/.test(x)).sort()) {

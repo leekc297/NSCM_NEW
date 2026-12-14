@@ -1,0 +1,195 @@
+{
+  "id": "20261212032012_SELF",
+  "at": "2026-12-12T03:20:12+09:00",
+  "ms": 1797013212898,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|handoveroldsessionleft",
+  "title": "사용자 지적 감지기 추가 U87 handoverOldSessionLeft: VMO 에서 새 대화로 옮긴 뒤에도 원래 VMO 대화가 남음",
+  "evidence": "사용자 지적(2026-12-07T20:06:36+09:00) \"vmo에서 새대화로 옮기기 이후 옮겨 졌는데 vmo 는 그대로 남아 있습니다.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 handoverOldSessionLeft 없음 → 추가. 판정: 옮김 기록에 있는 원래 세션이 옮김 시각 60초 뒤에도 실행 중 목록이나 열린 창으로 남으면 실패 · 읽을 기록: .vibe/orch/handover/moved.json(필드 이름 미확인), .vibe/orch/events.jsonl. user_checks.json U87 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T01:22:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T01:25:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8686, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0122"
+    },
+    {
+      "at": "2026-12-14T01:25:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 01:30:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T01:33:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 23개 통과(15.2초), 문장 규칙 위반 0 · 138.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-14 01:33:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214013314_SELF"
+    },
+    {
+      "at": "2026-12-14T01:33:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. t_orch_usercheck.js: ALL PASS PASS 870건 → ALL PASS PASS 891건(2026-12-14 01:30:05). 감지기 handoverOldSessionLeft 없음 → 있음, user_checks.json U87 pending-detector → active. node --check orch-usercheck.js 통과. doc_style.py orch-usercheck.js --quiet: 위반 0 → 위반 0(출력 '문장 503 | 위반 0'). 관련 시험 t_orch · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/WORKLOG.md, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_orch_selfcheck_stale.js",
+      "log": ".vibe\\logs\\2026-12-14T01-25-51_20261212032012SELF_claude_orch.log",
+      "sec": 293,
+      "costUsd": 2.0537896,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-14T01:40:50+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8710, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 2개 파일 88초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U87",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797178949806,
+  "autoFp": "a8f9668ccd",
+  "applyStartMs": 1797179149813,
+  "aiEndMs": 1797179444723,
+  "verifyJudge": {
+    "at": "2026-12-14T01:30:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 23개 통과(15.2초), 문장 규칙 위반 0 · 138.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0122",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797179592482,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, PASS 891건, FAIL 0건. U87 시험 21건(통과, 실패, 경고 표본 포함) PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. t_orch_usercheck.js: ALL PASS PASS 870건 → ALL PASS PASS 891건(2026-12-14 01:30:05). 감지기 handoverOldSessionLeft 없음 → 있음, user_checks.json U87 pending-detector → active. node --check orch-usercheck.js 통과. doc_style.py orch-usercheck.js --quiet: 위반 0 → 위반 0(출력 '문장 503 | 위반 0'). 관련 시험 t_orch_userrule.js, t_usercheck_u17_u28.js, t_orch_usercheck_u21_cause.js, t_offthread.js 는 반영 뒤 ALL PASS(반영 전 미측정). 전체 시험 run_all.js 는 지시에 따라 실행하지 않음",
+    "note": "moved.json 필드는 { 기록 파일: { size, at } } 로 확인함. 지우기, 새 세션 단추도 moved.json 을 쓰므로 30분 안 넘겨주기 문서가 있는 줄만 옮김으로 봄. VMA, VMU 창은 moved.json 에 남지 않아 넘겨주기 문서와 창 기록(.vibe/orch/vma)으로 판정함. 닫은 창의 기록 파일도 남으므로 옮긴 뒤 저장된 창 기록만 셈. 실제 moved.json 3건에 돌린 결과 0건(옮긴 지 1시간 뒤 시각을 넣어 실행, events 는 빈 목록). targets 의 나머지 시험 파일은 고칠 내용이 없어 바꾸지 않음",
+    "followups": [
+      {
+        "title": "옮긴 대화에 부가 기록만 늘어도 긴 대화 알림에 다시 오름(orch-longsess.js scan 이 기록 크기만 비교)",
+        "evidence": "tools/VibeManager/orch-longsess.js scan 의 'if (mv[f] && Number(mv[f].size) === st.size) continue;' 는 크기가 같을 때만 알림에서 뺌. 세션 0af975be-1a48-4038-8fc6-fd8238bd28a7 은 옮김 기록 318051444 바이트 뒤 318055570 바이트로 늘었고 늘어난 8줄은 last-prompt, data-flow-records, bridge-session, cost-state, tools-used, derived-from, api-request-route, denial-counts 로 user, assistant 줄이 없음",
+        "targets": [
+          "tools/VibeManager/orch-longsess.js",
+          "tools/VibeManager/test/t_longsess.js"
+        ],
+        "before_after": "크기가 다르면 알림 대상으로 봄 → 크기가 다르면 옮김 크기 뒤 줄을 읽어 user, assistant 대화 줄이 있을 때만 알림 대상으로 봄. 대화 줄이 없으면 계속 뺌",
+        "verify": "node tools/VibeManager/test/t_longsess.js tools/VibeManager → ALL PASS. 옮긴 뒤 last-prompt 줄만 더한 맥락 450,000 표본의 scan 결과가 0건, 사람 글과 응답을 더한 표본은 1건. 반영 전 미측정",
+        "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212032012_SELF",
+  "earlyClosed": "2026-12-14T01:33:13+09:00"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-09T03:04:16+09:00",
   "ms": 1796753056325,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "vmo_work_areas.csv gencand 행 kinds 열 빠짐",
   "title": "vmo_work_areas.csv GENCAND 행 kinds 열 빠짐",
   "evidence": "csv.DictReader 결과 GENCAND kinds = None(11줄 열 9개)",
@@ -18,12 +18,118 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T18:56:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:56:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1856"
+    },
+    {
+      "at": "2026-12-12T18:56:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 18:59:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T18:59:05+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-12 18:57:38 반영 전 → 18:57:55 반영 뒤. python csv: 'rows 35 None 25', \"GENCAND ['']\", 'conversion 30' (반영 전 None 26행, GENCAND None). node areas(): 'conversion 30 greenfield 29' → 'areas conversion 30 greenfield 29'. 백업 .bak_20261212_self1856 과 바이트 비교: 10724 → 10725, 'diff  · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-57-00_20261209030416SELF_claude_orch.log",
+      "sec": 120,
+      "costUsd": 0.7782676000000001,
+      "files": [
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:15:48+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261212191547_SELF 로 다시 올림(자동 반영). 원인 안의 변경 범위와 검증 기대값이 어긋남. before_after 는 GENCAND 1행만 고치는데 verify v1 은 전 행의 kinds 가 None 이 아니기를 요구함. tools/Harness/rules/vmo_work_areas.csv 는 35행 중 26행이 열 8개 또는 9개라(2026-12-12 19:15 측정) GENCAND 를 고쳐도 25행이 남음(반영 세션 18:57:55 측정 None 26 → 25). 기대값 34행, conversion 29 도 SELFTEST 행(12행)이 추가되기 전 값임. 게이트 실패나 환경 문제 기록은 없음(gate null, history 18:59:05 검증 실패 v1)."
+    },
+    {
+      "at": "2026-12-12 19:15:48",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261212191547_SELF 에 포함됨(등록 안 함): vmo_work_areas.csv 나머지 25행의 빠진 끝 칸(since, kinds) 채우기"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230532_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797069361343,
+  "autoFp": "b6d45fd2cb",
+  "applyStartMs": 1797069418401,
+  "aiEndMs": 1797069539969,
+  "verifyJudge": {
+    "at": "2026-12-12T18:59:05+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python csv.DictReader 로 35행 확인(안 작성 뒤 SELFTEST 행이 추가되어 34 → 35). kinds None 행 26 → 25, 기대 0. GENCAND 는 None → '' 로 바뀜. 남은 25행은 before_after 범위 밖이라 고치지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "orch-sessionwork.js areas('conversion') 30 → 30, python 계산(반영 뒤)도 30. 안에 적힌 29 는 SELFTEST 행 추가 전 값이며 이번 변경으로 늘거나 준 행 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-12-12 18:57:38 반영 전 → 18:57:55 반영 뒤. python csv: 'rows 35 None 25', \"GENCAND ['']\", 'conversion 30' (반영 전 None 26행, GENCAND None). node areas(): 'conversion 30 greenfield 29' → 'areas conversion 30 greenfield 29'. 백업 .bak_20261212_self1856 과 바이트 비교: 10724 → 10725, 'diff lines [11]', CRLF 36 → 36. node tools/VibeManager/test/t_orch_sessionwork.js: 'ALL PASS'. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행",
+    "note": "안의 근거가 GENCAND 1행만 적었으나 안 작성 직전 백업본(.bak_20261209_self1550, 12-09 02:59)에도 kinds 열 없는 행이 25개 있어 v1 은 GENCAND 행만 고쳐서는 통과할 수 없는 조건임. 동작 영향 없음: orch-sessionwork.js:45 가 빠진 칸을 빈 문자열로 읽고 :49 kindOk 가 빈칸을 모든 종류로 처리함. 먼저 반영된 20261204040426_SELF 는 SELFTEST 행을 더했고 그 행도 열 9개라 이 문제를 해결하지 않음.",
+    "followups": [
+      {
+        "title": "vmo_work_areas.csv 나머지 25행의 빠진 끝 칸(since, kinds) 채우기",
+        "evidence": "2026-12-12 18:57:55 csv.DictReader 결과 35행 중 25행 kinds = None: DISCOVER, CHECKER, VM, VERIFY_PERF, CHKSPEED, SELFTEST, VERIFY, RULES, HOOKS, DB, FE, BE, ARTIFACT, ANALYSIS, DOCS_TOOL, HARNESS_NEXT, HARNESS_DOC, HARNESS, TOOLS, ORCHSTATE, VIBE, CLOUDPKG, ASIS, DOC, CLAUDE. 열 9개 행은 kinds, 열 8개 행은 since 와 kinds 가 없음. 안 20261209030416_SELF 의 검증 v1 이 이 25행 때문에 불합격",
+        "targets": [
+          "tools/Harness/rules/vmo_work_areas.csv"
+        ],
+        "before_after": "열 9개인 행 끝에 쉼표 1개, 열 8개인 행 끝에 쉼표 2개를 더해 35행 열 10개로 맞춤. 다른 칸 값과 CRLF 줄바꿈 유지(동작 같음, 빈칸 = 모든 종류)",
+        "verify": "python csv.DictReader 로 kinds 가 None 인 행 수: 지금 25 → 기대 0. orch-sessionwork.js areas('conversion') 수: 지금 30 → 기대 30, areas('greenfield') 수: 지금 29 → 기대 29",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-12T19:15:46+09:00",
+    "decision": "revise",
+    "cause": "안의 변경 범위와 검증 기대값이 어긋남. before_after 는 GENCAND 1행만 고치는데 verify v1 은 전 행의 kinds 가 None 이 아니기를 요구함. tools/Harness/rules/vmo_work_areas.csv 는 35행 중 26행이 열 8개 또는 9개라(2026-12-12 19:15 측정) GENCAND 를 고쳐도 25행이 남음(반영 세션 18:57:55 측정 None 26 → 25). 기대값 34행, conversion 29 도 SELFTEST 행(12행)이 추가되기 전 값임. 게이트 실패나 환경 문제 기록은 없음(gate null, history 18:59:05 검증 실패 v1).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-12T19-14-45_claude_orch.log",
+    "costUsd": 0.6435881999999999,
+    "sec": 60
+  },
+  "supersededBy": "20261212191547_SELF"
 }

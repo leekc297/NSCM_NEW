@@ -1,0 +1,41 @@
+OK  1 SELECT SUSER_SNAME()                                        
+ERR 2 /* => ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Missing end comment mark '*/'. (113) (SQLExecDirectW)")
+ERR 3 */ => ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Incorrect syntax near '*'. (102) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Missing end comment mark '*/'. (113)")
+ERR 4 */ => ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Incorrect syntax near '*'. (102) (SQLExecDirectW)")
+OK  5 SET NOCOUNT ON;
+OK  6 SET NOCOUNT ON;
+OK  7 SELECT *
+ERR 8 /* 1-9 되돌리기 (재고 생성 전 상태로 돌릴 때만 주석을 풀고 실행) => ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Missing end comment mark '*/'. (113) (SQLExecDirectW)")
+ERR 9 */ => ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Incorrect syntax near '*'. (102) (SQLExecDirectW)")
+OK  10 WITH WT_SSP_PLAN_MST AS (
+OK  11 WITH WT_SSP_PLAN_MST AS (
+OK  12 WITH WT_SSP_PLAN_MST AS (
+OK  13 SELECT MAX(ATTRIBUTE1) AS MES_RECEIVE_DATE
+OK  14 SELECT CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END AS VALID
+OK  15 SELECT ATTRIBUTE1 AS PLANNED_DATE
+OK  16 EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40_BALANCE;
+OK  17 EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 N'40', N'HQ00';
+OK  18 EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40 N'40', N'HQ00';
+OK  19 DECLARE @RESULT NVARCHAR(4000);
+OK  20 EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 N'40', N'AZ00';
+OK  21 EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40 N'40', N'AZ00';
+OK  22 DECLARE @RESULT NVARCHAR(4000);
+OK  23 EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 N'40', N'NJ00';
+OK  24 EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40 N'40', N'NJ00';
+OK  25 EXEC dbo.PR_SSP_ANL_INVENTORY_RAW N'40';
+OK  26 DECLARE @RESULT NVARCHAR(4000);
+OK  27 SELECT *
+OK  28 SELECT *
+OK  29 EXEC dbo.PR_SSP_PLN_SHIP_PLAN_CUTOFF;
+OK  30 SELECT *
+OK  31 SELECT *
+OK  32 SELECT COMPANY_ID
+OK  33 SELECT COMPANY_ID
+OK  34 EXEC dbo.PR_SSP_ANL_SHIP_PLAN_EE;
+OK  35 SELECT *
+OK  36 SELECT *
+OK  37 EXEC dbo.PR_SSP_ANL_SHIP_PLAN_P;
+OK  38 EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_P;
+OK  39 SELECT *
+OK  40 SELECT PLAN_START_YYYYMMDD, MIN(YYYYMMDD) AS MIN_YYYYMMDD
+batches ok 35 err 5

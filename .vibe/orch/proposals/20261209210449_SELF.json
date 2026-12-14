@@ -1,0 +1,137 @@
+{
+  "id": "20261209210449_SELF",
+  "at": "2026-12-09T21:04:49+09:00",
+  "ms": 1796817889837,
+  "source": "self",
+  "status": "applied",
+  "sig": "un un 감지기 exthostblock 원장 status active 전환",
+  "title": "U63, U64 감지기 extHostBlock 원장 status active 전환",
+  "evidence": "tools/VibeManager/user_checks.json U63, U64 detector extHostBlock, status pending-detector",
+  "targets": [
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "U63, U64 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. 반영 전 미측정",
+  "rollback": "U63, U64 status 를 pending-detector 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T19:36:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T19:38:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8239, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 19:18:35), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self1936"
+    },
+    {
+      "at": "2026-12-12T19:38:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 19:40:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T19:40:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(13.3초) · 18.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12 19:40:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212194053_SELF"
+    },
+    {
+      "at": "2026-12-12T19:40:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 777, FAIL 0, ALL PASS → 반영 뒤 PASS 779, FAIL 0, ALL PASS(2026-12-12 19:40:07). 원장 extHostBlock 항목 상태: 반영 전 U62 active, U63, U64 pending-detector → 반영 뒤 U62, U63, U64 active. node --check t_orch_usercheck.js 오류 없음 · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-12T19-38-21_20261209210449SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 0.8072556,
+      "files": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:56:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8249, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 27.2초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261211184855_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205150224_SELF",
+  "kind": "detector",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797071792141,
+  "autoFp": "7524c63dd8",
+  "applyStartMs": 1797071900028,
+  "aiEndMs": 1797072028094,
+  "verifyJudge": {
+    "at": "2026-12-12T19:40:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(13.3초) · 18.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1936",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797072051969,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → exit 0, PASS 779, FAIL 0, ALL PASS (2026-12-12 19:40:07)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 777, FAIL 0, ALL PASS → 반영 뒤 PASS 779, FAIL 0, ALL PASS(2026-12-12 19:40:07). 원장 extHostBlock 항목 상태: 반영 전 U62 active, U63, U64 pending-detector → 반영 뒤 U62, U63, U64 active. node --check t_orch_usercheck.js 오류 없음",
+    "note": "U63, U64 status 2곳을 active 로 바꾸고 원장 상태 시험 2건을 더함. 전체 시험(run_all.js)은 묶음 끝 게이트 몫이라 미실행. 멈춤 1건에 U62, U63, U64 가 각각 1건씩 올라가는 중복을 확인해 followups 에 적음.",
+    "followups": [
+      {
+        "title": "확장 멈춤 1건이 U62, U63, U64 로 3건 올라가는 중복 제거",
+        "evidence": "t_orch_usercheck.js 임시 사본으로 멈춤 20초 표본 1건에 check() 를 실행한 결과 3건: S13|U62|1797071382525, S13|U63|1797071382525, S13|U64|1797071382525 (2026-12-12 19:39:42). 같은 감지기 중복은 U53 이 status closed, dupOf U51 로 처리한 선례가 있음(tools/VibeManager/user_checks.json:657-658)",
+        "targets": [
+          "tools/VibeManager/user_checks.json",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "U63, U64 status active → closed, dupOf U62 추가. t_orch_usercheck.js 의 '원장 U63, U64 extHostBlock active' 시험 2건은 closed + dupOf U62 확인으로 바꾸고, 멈춤 표본 1건에 check() 결과 1건 시험을 더함",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. 멈춤 표본 1건의 check() 항목 수 지금 3건 → 기대 1건",
+        "rollback": "U63, U64 를 status active 로 되돌리고 dupOf 삭제, 시험 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209210449_SELF",
+  "earlyClosed": "2026-12-12T19:40:52+09:00"
+}

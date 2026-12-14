@@ -3,7 +3,7 @@
   "at": "2026-12-05T09:29:20+09:00",
   "ms": 1796430560235,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "selftest_all.js 축 팩 이름 검사가 tobebe 축에 springbootn mybatis 만 허용",
   "title": "selftest_all.js 축 팩 이름 검사가 tobeBe 축에 springboot35-mybatis 만 허용",
   "evidence": "tools/packs/selftest_all.js checkPack: axis.nscm !== n.name 이면 FAIL. contract_v1.json axes tobeBe nscm = springboot35-mybatis, 이 팩 name = express-mssql",
@@ -19,12 +19,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T12:32:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:32:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7962, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:31:24), 정의 정합 통과 · 백업 태그 20261212_self1232"
+    },
+    {
+      "at": "2026-12-12T12:32:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T12:33:14+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 팩 이름이 있으면 통과시킴(머리 주석 13행에 20261204233547_SELF 표기). tools/packs/contract_v1.json:19 tobeBe packs 에 express-mssql 있음. 개선안의 p). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204233642_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797046331843,
+  "autoFp": "962a2e8b9c",
+  "applyStartMs": 1797046360841,
+  "aiEndMs": 1797046388996,
+  "verifyJudge": {
+    "at": "2026-12-12T12:33:13+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only express-mssql 실행. errors [], run code 0, 합계 9/9 통과, ALL PASS 팩 1/1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 출력의 PACK 줄 errors 가 빈 배열이고 fail 0. 이름 불일치 FAIL 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12T03:32:50Z(KST 12:32:50) node tools/packs/selftest_all.js --only express-mssql → 'ALL PASS 팩 1/1 · 키 빈칸 0팩 · 미검증 계약 1팩', RESULT fail 0, ok true. 이번 작업 전 값 = 이름 불일치 0건. 파일을 고치지 않아 반영 뒤 값은 따로 재지 않음",
+    "note": "해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 팩 이름이 있으면 통과시킴(머리 주석 13행에 20261204233547_SELF 표기). tools/packs/contract_v1.json:19 tobeBe packs 에 express-mssql 있음. 개선안의 project.json packs 비교 방식은 아니고 계약 파일의 축별 허용 목록 비교임. 미검증 계약 genGate.scaffold 1건은 이름 검사와 다른 항목임"
+  }
 }

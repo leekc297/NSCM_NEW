@@ -1,0 +1,112 @@
+{
+  "id": "20261213_052958_R12_ALL",
+  "at": "2026-12-13T05:29:58+09:00",
+  "ms": 1797107398638,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S17 토큰 낭비: 큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js(경고 3번 연속)",
+  "screen": "",
+  "sig": "R12|S17|T2|e7102d28c8",
+  "count": 1,
+  "repeat": null,
+  "detail": "5번, 결과 128K 자, 뒤 응답이 다시 읽은 추정 0.7M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply, vmo-check. 세션 02cfdbbb, 4ab07358, ccd8986b, d6d876a8, d89b53c8. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+  "evidence": {
+    "check": "S17",
+    "key": "S17|T2|e7102d28c8",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T05:48:36+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T05:52:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S17 T2 오판. tools/VibeManager/orch-tokwatch.js:36 producerKey 와 :137 이 줄 범위를 지정한 Read 를 세션 구분 없이 파일 단위로 합쳐, 세션 5개가 1번씩 읽은 2만 자 넘는 범위 읽기 5번을 반복 낭비로 셈(통째 읽기 0번). :176 escalate 는 새 근거 없이 스캔 횟수만 세어 05:30 스캔에서 3번째로 올림. 사건 20261212_181420_R12_ALL_2 와 원인이 같고 그 개선안 20261212182225_INC 가 아직 반영 전임. · 같은 개선안이 이미 있음 20261212182225_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T05-48-46_claude_orch.log",
+      "sec": 205,
+      "turns": 21,
+      "costUsd": 1.0064761999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T15:49:40+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S17 항목에서 사라졌지만 개선안 20261212182225_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S17 T2 오판. tools/VibeManager/orch-tokwatch.js:36 producerKey 와 :137 이 줄 범위를 지정한 Read 를 세션 구분 없이 파일 단위로 합쳐, 세션 5개가 1번씩 읽은 2만 자 넘는 범위 읽기 5번을 반복 낭비로 셈(통째 읽기 0번). :176 escalate 는 새 근거 없이 스캔 횟수만 세어 05:30 스캔에서 3번째로 올림. 사건 20261212_181420_R12_ALL_2 와 원인이 같고 그 개선안 20261212182225_INC 가 아직 반영 전임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "세션 02cfdbbb, 4ab07358, ccd8986b, d6d876a8, d89b53c8 의 orch-improve.js 읽기 범위와 크기 대조",
+        "result": "2만 자 넘는 Read 5번(25359, 27145, 20435, 24420, 30517자) 모두 범위 지정, 세션마다 1번. 24시간 창 전체 Read 188번 중 통째 읽기 0번"
+      },
+      {
+        "grade": "A",
+        "what": "orch-tokwatch.js scan 으로 24시간 창 재집계, warn_streak.json 과 스캔 시각 대조",
+        "result": "세션 262개, 해당 항목 5번 0.7M 토큰(실패 기준 10M 미만), 연속 횟수 3. 5번째 읽기 세션의 마지막 기록은 12-12 23:55:40"
+      },
+      {
+        "grade": "A",
+        "what": "끝나지 않은 개선안 목록과 등록 코드(orch-improve.js:135-139) 확인",
+        "result": "같은 원인, 같은 대상의 대기 안 20261212182225_INC 있음. 같은 제목으로 내면 새 안 없이 그 안에 이어짐"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_tokwatch.js tools/VibeManager = ALL PASS(2026-12-13 05:5x, 수정 전 상태). 코드 수정은 하지 않아 수정 뒤 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "토큰 낭비 점검 T2 경고에서 줄 범위를 지정한 Read 를 빼고, 경고 연속 횟수는 새 근거가 생긴 스캔만 셈",
+      "dupOf": "20261212182225_INC",
+      "level": "L3",
+      "levelWhy": "같은 규칙(S17 T2)의 같은 원인 오판 2건: 20261212_181420_R12_ALL_2(orch-selfcheck.js), 20261213_052958_R12_ALL(orch-improve.js). 공유 원인은 producerKey 범위 합산과 escalate 스캔 횟수 셈. 첫 안이 반영 전이라 고친 뒤 재발은 아님",
+      "impact": "fix",
+      "evidence": "사건 20261213_052958_R12_ALL(S17|T2|e7102d28c8). 2026-12-13 05:50 재집계: 24시간 창 세션 262개, orch-improve.js Read 188번 모두 범위 지정, 통째 읽기 0번. 2만 자 넘는 Read 5번은 세션 5개가 1번씩, 추정 0.7M 토큰. orch-tokwatch.js:36, :137 이 범위를 지우고 합침. :176 은 새 근거 없이 스캔마다 +1(warn_streak.json 에서 06f8386c1c 8번, e7102d28c8 3번)",
+      "targets": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ],
+      "before_after": "20261212182225_INC 와 같음. 전 = 범위 읽기도 tokBigRepeat 횟수에 넣고 경고가 나온 스캔마다 +1. 후 = 경고 횟수는 범위 없는 Read 와 나머지 도구 결과만 세고, 실패 기준(5번 이상 + tokBigTokens 이상)은 범위 읽기를 포함해 종전 유지. 연속 횟수는 lastAt(해당 세션 end 중 가장 늦은 시각)이 지난 기록보다 늦을 때만 +1",
+      "verify": "node tools/VibeManager/test/t_tokwatch.js tools/VibeManager: 지금 ALL PASS(새 표본 없음) → 반영 뒤 새 표본 포함 ALL PASS. 이 사건 표본 추가 = 세션 5개가 같은 파일의 서로 다른 범위를 2만 자 넘게 1번씩 읽음 → T2 0건. 실제 세션 기록 scan: 지금 T2 경고 2건(06f8386c1c, e7102d28c8) → 반영 뒤 e7102d28c8 0건. 06f8386c1c 의 통째 읽기 수는 이번에 미측정. 해당 세션이 24시간 창을 벗어났으면 표본 시험으로 확인",
+      "rollback": "orch-tokwatch.js, test/t_tokwatch.js 를 반영 전 백업으로 되돌림. warn_streak.json 의 lastAt 칸은 종전 코드가 읽지 않음",
+      "recurSig": {
+        "rules": [
+          "R12|S17|T2|06f8386c1c",
+          "R12|S17|T2|e7102d28c8"
+        ],
+        "funcs": [
+          {
+            "file": "orch-tokwatch.js",
+            "fn": "scan"
+          },
+          {
+            "file": "orch-tokwatch.js",
+            "fn": "escalate"
+          }
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261212182225_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212182225_INC",
+    "at": "2026-12-13T05:52:19+09:00"
+  },
+  "progressAt": "2026-12-13T05:52:19+09:00",
+  "gone": true
+}

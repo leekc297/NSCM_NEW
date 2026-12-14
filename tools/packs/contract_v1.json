@@ -12,13 +12,13 @@
   },
   "excluded": [],
   "axes": [
-    { "key": "asisLang", "label": "AS-IS 언어·UI", "nscm": "csharp-winforms", "required": ["asisParser"], "optional": ["asisLive"], "skipWhenKind": ["greenfield", "generative"] },
-    { "key": "asisDb", "label": "AS-IS DB", "nscm": "mssql", "required": ["asisDb"], "optional": [], "skipWhenKind": ["greenfield", "generative"] },
-    { "key": "tobeFe", "label": "TO-BE FE", "nscm": "react18-nscm", "required": ["tobeFacts", "genGate"], "optional": [], "skipWhenKind": [] },
-    { "key": "tobeGrid", "label": "TO-BE 그리드", "nscm": "wijmo-flexgrid", "required": ["tobeProbe"], "optional": [], "skipWhenKind": [] },
-    { "key": "tobeBe", "label": "TO-BE BE", "nscm": "springboot35-mybatis", "required": ["genGate"], "optional": [], "skipWhenKind": [] },
-    { "key": "tobeDb", "label": "TO-BE DB", "nscm": "oracle19c", "required": ["dbConvert"], "optional": [], "skipWhenKind": [] },
-    { "key": "devMode", "label": "개발 방식", "nscm": "db-first", "required": ["devMode"], "optional": [], "skipWhenKind": [] }
+    { "key": "asisLang", "label": "AS-IS 언어·UI", "nscm": "csharp-winforms", "packs": ["csharp-winforms", "powerbuilder"], "required": ["asisParser"], "optional": ["asisLive"], "skipWhenKind": ["greenfield", "generative"] },
+    { "key": "asisDb", "label": "AS-IS DB", "nscm": "mssql", "packs": ["mssql"], "required": ["asisDb"], "optional": [], "skipWhenKind": ["greenfield", "generative"] },
+    { "key": "tobeFe", "label": "TO-BE FE", "nscm": "react18-nscm", "packs": ["react18-nscm", "react19-vite-tailwind"], "required": ["tobeFacts", "genGate"], "optional": [], "skipWhenKind": [] },
+    { "key": "tobeGrid", "label": "TO-BE 그리드", "nscm": "wijmo-flexgrid", "packs": ["wijmo-flexgrid", "tanstack-table-v8"], "required": ["tobeProbe"], "optional": [], "skipWhenKind": [] },
+    { "key": "tobeBe", "label": "TO-BE BE", "nscm": "springboot35-mybatis", "packs": ["springboot35-mybatis", "express-mssql"], "required": ["genGate"], "optional": [], "skipWhenKind": [] },
+    { "key": "tobeDb", "label": "TO-BE DB", "nscm": "oracle19c", "packs": ["oracle19c", "mssql"], "required": ["dbConvert"], "optional": [], "skipWhenKind": [] },
+    { "key": "devMode", "label": "개발 방식", "nscm": "db-first", "packs": ["db-first", "sp-first"], "required": ["devMode"], "optional": [], "skipWhenKind": [] }
   ],
   "contracts": [
     {
@@ -123,6 +123,7 @@
       "skipWhenKind": ["conversion", "maintenance"],
       "nscm_impl": "없음(NSCM = conversion 이라 대상 아님). 2026-12-05 개선안 20261205161939_SELF 로 excluded 에서 옮김",
       "note": "spec 축은 axes 7축에 넣지 않음(NSCM 팩 이름 없음). 프로젝트 종류가 skipWhenKind 에 있으면 selftest_all.js 가 대상 아님으로 셈. 근거 플랜 3.3절 112줄, 3.8.1절 182~196줄",
+      "specpack_ref": "tools/packs/specpack_v1.json",
       "functions": [
         { "name": "build", "args": { "specSrc": "요구 원천 문서 폴더(project.json paths.spec)", "screen": "화면ID, 비우면 전체" }, "returns": "Spec Pack 폴더. 파일 = screens.csv, controls.csv, grid_columns.csv, actions.csv, validations.csv, data.csv, rules.csv, sources.csv. 표현 못 한 문장은 미해결 행", "when_missing": "미검증" },
         { "name": "project", "args": { "specPack": "Spec Pack 폴더", "screen": "화면ID" }, "returns": "Fact Pack 과 같은 요소 키의 기대값(factpack_v1.json kinds). 확정 전 행은 넣지 않음", "factpack_ref": "Doc/vm_multi_project/p0/factpack_v1.json", "when_missing": "미검증" },

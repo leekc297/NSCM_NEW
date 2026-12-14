@@ -1,0 +1,54 @@
+{
+ "proposal": {
+  "id": "20261205144955_VISION",
+  "title": "UI 개발 체인 3개에 화면 완료 게이트(ui_gate_runner.py) 단계를 넣고 FE 게이트를 필수로 바꿈",
+  "evidence": "Doc/_rules_v2/hooks/screen-completion-gate.md:104-106 ui_gate_runner.py 실행 의무. tools/ 아래 js, py, json 에서 ui_gate_runner 참조 0건. tools/VibeManager/quick.json:1708, 1967, 2206 S8.feGate optional true. quick.json, steps.json, chain-runner.js, job-runner.js 에서 G11 참조 0건. 7일 새 화면 체인 실행 0건(실행 상태 digest7d chains)",
+  "targets": [
+   "tools/VibeManager/quick.json",
+   "tools/VibeManager/steps.json"
+  ],
+  "before_after": "새 화면 체인 3개가 FE 게이트(선택 단계) 뒤 바로 CheckList 로 감. 화면 완료 게이트 G1~G11 은 체인 밖 → steps.json 에 S8.uiGate(python _artifacts/_diagnostics/ui_gate_runner.py --menu ${id} --page <페이지 폴더>, 보고 _artifacts/_gate_reports/<ID>_*.md, 실패면 종료 코드 1)를 추가하고, 3개 체인의 S8.feGate 다음에 넣음. S8.feGate optional 은 false 로 바꿈. 서버가 꺼져 있으면 미측정 ERROR 로 멈춤",
+  "verify": "Grep 'S8.uiGate' tools/VibeManager/quick.json: 반영 전 0 → 반영 뒤 3. Grep '\"optional\": true' 를 S8.feGate 3곳에서: 반영 전 3 → 반영 뒤 0. node tools/VibeManager/test/t_chain_loop.js 통과 유지",
+  "sig": "uimode|chain|uigate"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "grep -c 'S8.uiGate' quick.json 0 → 3 · node -e 로 S8.feGate optional [true,true,true] → [false,false,false], 각 체인 다음 단계 S8.uiGate>S8.verify · node tools/VibeManager/test/t_chain_loop.js 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/steps.json",
+   "tools/VibeManager/quick.json"
+  ],
+  "verify_result": "2026-12-09 17:30:58 반영 전: S8.uiGate 0, feGate optional [true,true,true], t_chain_loop ALL PASS. 2026-12-09 17:31:41 반영 뒤: S8.uiGate 3, feGate optional [false,false,false], steps.json S8.uiGate 정의 있음, 체인 3개 순서 S8.feGate>S8.uiGate>S8.verify, t_chain_loop ALL PASS. python ui_gate_runner.py --help = usage --menu MENU --page PAGE",
+  "note": "S8.uiGate 인자 = --menu ${input:id} --page ${input:dir}. 체인 실행 때 workbench.js:2146 이 dir 에 api.pageDirOf(id)(Doc/gen/<ID>/register.json 기준) 값을 넣음. register.json 이 없으면 dir 가 빈 값이고 buildArgs(extension.js:248)가 그 값을 빼서 argparse 오류 exit 2 로 멈춤. requireServers 는 넣지 않음. ui_gate_runner 의 DB 연결 오류는 ERROR 섹션 → exit 1 로 멈춤. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음(VMO 게이트가 1회 실행). 실제 체인에서 S8.uiGate 실행은 창 다시 로드 뒤 새 화면 체인을 돌려야 확인할 수 있어 미확인."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 108개 파일 실패 1, 시험 267/272개 파일 통과(PASS 6961, FAIL 5), 정의 정합 통과, 시험 다시 실행 1개 파일 0.5초(다시 실패 1)",
+  "newBad": [
+   "S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL"
+  ]
+ },
+ "history": [
+  "17:44:41 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "17:44:41 VMO: 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+  "17:44:59 VMO 자동(게이트 통과 조건): 승인",
+  "17:46:41 VMO: 반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1745",
+  "17:46:45 VMO: 반영 시작",
+  "17:46:48 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T08:44:41.860Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "17:48:30 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_quick_tpl.js 0.5초 · 다시 실패 1건",
+  "17:48:34 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · 구문 검사 108개 파일 실패 1, 시험 267/272개 파일 통과(PASS 6961, FAIL 5), 정의 정합 통과, 시험 다시 실행 1개 파일 0.5초(다시 실패 1) · 대상 파일 2개 복원(quick.json AI 편집 1건만 되돌림(반영 전과 같음) / steps.json AI 편집 1건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261205144955_VISION",
+ "heldFollowups": [],
+ "followups": []
+}

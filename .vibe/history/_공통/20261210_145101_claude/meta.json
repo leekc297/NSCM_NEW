@@ -1,0 +1,20 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T14:51:01+09:00",
+  "end": null,
+  "exit": null,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "AI 끝, 게이트 대기 상태 입니다. 게이트 대기 상태는 어떤 상태인가요? ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T14-51-01_claude_wb1.log"
+  ]
+}

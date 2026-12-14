@@ -1,0 +1,34 @@
+{
+  "id": "SSP0046",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0046] · Doc/gen/SSP0046/CHECK.md · Doc/gen/SSP0046/DOD.md · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0046/__asis-actions__.md · Doc/asi",
+  "start": "2026-12-09T18:28:28+09:00",
+  "end": "2026-12-09T18:53:05+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "fe",
+      "dir": "C:\\Projects\\NSCM\\nscm-fe\\features\\demand\\src\\pages\\shipment-request-ssp0046",
+      "files": 22
+    },
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0046",
+      "files": 0
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "SSP0046 조회 속도를 사내 ZIOUI1에서 메인 조회 기본 조건으로 측정하고 PKG_SSP0046 수정을 적용해 주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vmu",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-09T18-28-28_claude_wb3.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-12-09T18:53:05+09:00",
+  "changed": []
+}

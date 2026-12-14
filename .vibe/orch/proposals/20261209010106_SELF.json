@@ -3,7 +3,7 @@
   "at": "2026-12-09T01:01:06+09:00",
   "ms": 1796745666494,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scm 도메인 팩 pack.json 추가",
   "title": "SCM 도메인 팩 pack.json 추가",
   "evidence": "checkDomainPack(tools/packs/domain/scm) errors 'pack.json 없음'. open_proposals.md 에 tools/packs/domain/scm/pack.json 대상 안 없음(Grep 결과 0건)",
@@ -18,12 +18,124 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:16:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:16:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1416"
+    },
+    {
+      "at": "2026-12-13T14:16:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:20:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:20:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 14:20:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213142003_SELF"
+    },
+    {
+      "at": "2026-12-13T14:20:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 14:16~14:19 실행. domain_check.js scm: 'pack.json 없음' 1건 → 0건(ok false → true, 경고 1건 = 업무 분야 키 'scm' 가 business_needs.json businesses 에 없음). selftest_all.js --only domain-scm: 반영 뒤 'ALL PASS 팩 1/1', 미검증 계약 1팩(domainPack 함수 10개), 반영 전 이 팩은 목록에 없음. t_packs.js: 'PASS 28 FAIL 0'(팩 14/14) → 'PAS · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_gen_profile.js",
+      "log": ".vibe\\logs\\2026-12-13T14-16-21_20261209010106SELF_claude_orch.log",
+      "sec": 218,
+      "costUsd": 0.9161315999999999,
+      "files": [
+        "tools/Harness/generative/g4_db.js",
+        "tools/Harness/generative/profile.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_profile.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domain/mes/modules.csv",
+        "tools/packs/domain/mes/processes.md",
+        "tools/packs/domainpack_v1.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230508_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797138961142,
+  "autoFp": "7378c1ebec",
+  "applyStartMs": 1797138980375,
+  "aiEndMs": 1797139199144,
+  "verifyJudge": {
+    "at": "2026-12-13T14:20:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1416",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797139202875,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm: 반영 전 errors [\"pack.json 없음\"], RESULT packs 1 pass 0 fail 1 → 반영 뒤 errors [], RESULT packs 1 pass 1 fail 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/scm/pack.json"
+    ],
+    "verify_result": "2026-12-13 14:16~14:19 실행. domain_check.js scm: 'pack.json 없음' 1건 → 0건(ok false → true, 경고 1건 = 업무 분야 키 'scm' 가 business_needs.json businesses 에 없음). selftest_all.js --only domain-scm: 반영 뒤 'ALL PASS 팩 1/1', 미검증 계약 1팩(domainPack 함수 10개), 반영 전 이 팩은 목록에 없음. t_packs.js: 'PASS 28 FAIL 0'(팩 14/14) → 'PASS 30 FAIL 0'(팩 16/16, 동시에 추가된 domain-mes 포함). run_all.js 전체는 지시대로 실행하지 않음",
+    "note": "selftest 키는 ../_lib/domain_check.js 를 가리킴. 팩 폴더에 selftest.js 가 없고 없는 파일을 적으면 t_packs.js R1 이 실패함. 이 검사기는 인자 없이 실행하면 packs 0, 종료 코드 0 이라 selftest 통과는 scm 내용 검사가 아님. 내용 검사는 selftest_all.js applyDomainCheck 가 함. 계약 함수 10개는 구현 파일이 없어 null(미검증)로 적음. 대기 안 20261209011626_SELF 의 대상 중 scm/pack.json 은 이번에 생김. domain_check.js, domainpack_v1.json 은 Grep 결과로 일부 줄이 읽혔고 고치지 않음.",
+    "followups": [
+      {
+        "title": "SCM 팩 pack.json selftest 키를 selftest.js 로 바꿈",
+        "evidence": "tools/packs/domain/scm/pack.json selftest = ../_lib/domain_check.js. selftest_all.js runSelftest 는 인자 없이 실행해 run.last 가 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}'(2026-12-13 14:18). selftest.js 를 만드는 20261208235232_SELF 대상에 pack.json 이 없음",
+        "targets": [
+          "tools/packs/domain/scm/pack.json"
+        ],
+        "before_after": "20261208235232_SELF 로 selftest.js 가 생긴 뒤 selftest '../_lib/domain_check.js' → 'selftest.js', selftest_note 삭제",
+        "verify": "node tools/packs/selftest_all.js --only domain-scm 의 PACK 줄 selftest 값: 지금 '../_lib/domain_check.js' → 기대 'selftest.js', errors 0건 유지",
+        "rollback": "selftest 키를 '../_lib/domain_check.js' 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209010106_SELF",
+  "earlyClosed": "2026-12-13T14:20:02+09:00"
 }

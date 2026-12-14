@@ -63,6 +63,8 @@ chk('기능마다 근거(패턴, 화면 수)', s.needs.every(n => n.why && n.pat
   chk('안 3개 coverage 계산(total = 필요 기능 수, met <= total)', r.plans.every(p => p.coverage.total === s.needs.length && p.coverage.met <= p.coverage.total && p.coverage.text === `${p.coverage.total}개 중 ${p.coverage.met}개`),
     r.plans.map(p => `${p.id} ${p.coverage.text}`).join(' | '));
   chk('필수 못 채운 후보 안에 0건', r.plans.every(p => !p.coverage.unmet.some(u => u.required && u.fix.type === 'component')));
+  // 2026-12-13 20261205173513_SELF: 종전 권장 NSCM+ag-grid-enterprise(경고 1) → 경고 0 안
+  chk('3화면 권장안 경고 0', r.plans[0].recommended && r.plans[0].warnings.length === 0, r.plans.map(p => `${p.id} 경고 ${p.warnings.length}`).join(' | '));
   chk('결과에 spec 요약', r.spec && r.spec.total === 3 && r.spec.patterns.length === 3);
   // inp.needs 와 같은 id 는 inp.needs 의 필수·선택을 씀
   const r2 = tp.propose({ needs: [{ id: 'pivot', required: false }], spec: CSV3, scale: 'M' });

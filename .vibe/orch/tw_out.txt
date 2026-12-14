@@ -1,0 +1,40 @@
+PASS kindOf: VMO 반영, 실패 진단, 점검, BATCH, VM 작업 
+PASS propOf: 글머리 다른 안 id 가 아니라 이번 일 뒤 첫 id 
+PASS callKey: Read 범위, Bash 숫자 # 
+PASS 창 안 VM 세션 8개(사람, 48시간 전 제외) 8
+PASS T1 같은 안 5개 세션 = 실패, 세션 이름과 보완 방향 문구 [{"level":"fail","what":"같은 개선안 20261205000542_SELF 를 5개 세션이 반영(0.3M 토큰)","detail":"24시간 안 세션 5개(편집 없음 0개), 처음 2026-12-10T02:46, 마지막 2026-12-10T02:47. 세션 ap0, ap1, ap2, ap3, ap4. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)","key":"S17|T1|20261205000542_SELF"}]
+PASS T2 pack.json 10번 큰 결과 = 경고(다시 읽은 양 기준 미만) [{"level":"warn","what":"큰 도구 결과 반복: Read C:/p/pack.json","detail":"10번, 결과 300K 자, 뒤 응답이 다시 읽은 추정 0.6M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 ap0, ap1, ap2, ap3, ap4. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)","key":"S17|T2|cbe19abb9d"}]
+PASS T2 다시 읽은 양이 기준 이상이면 실패 
+PASS T3 편집 없는 긴 반영 세션 3개 = 경고, 8개 기준 낮추면 실패 
+PASS T4 같은 Read 반복 5번(기준 20 미만이면 없음, 5 로 낮추면 경고) 
+PASS T5 중간 캐시 끊김 5번(기준 낮추면 경고) 
+PASS 종류별 합계 
+PASS 같은 파일 크기, 시각이면 다시 읽지 않음(memo) 
+PASS T4: 앞 80자 같고 뒤가 다른 Bash 2개 = same 0(callKey 는 같음) 
+PASS T4: 같은 Bash, Grep 사이에 Edit 가 있으면 same 0 
+PASS T4: 편집 없이 같은 Read 2번 = same 1 1
+PASS T4: 다른 파일 편집 뒤 같은 Read = same 1(고친 파일의 Read 만 지움) 1
+FAIL T5: 간격 18,998초(캐시 만료) = 끊김 0, 만료 1 {"b":1}
+FAIL T5: 압축 직후(간격 72초) = 끊김 0, 압축 1 {"b":1}
+FAIL T5: cache_read 유지 + cc 6만 = 끊김 0(큰 새 입력은 T2) {"b":1}
+PASS T5: 간격 60초 + 압축 없음 + cache_read 340K→17K = 끊김 1 {"b":1}
+FAIL T5: 모델 바뀜 = 끊김 0, 모델 1 
+PASS T5: 1시간 캐시면 간격 1,200초도 수명 안 = 끊김 1 {"b":1}
+PASS daily.jsonl 같은 날 1줄, latest.json 
+PASS selfcheck: S17 이름, 가벼운 점검, RUN 등록 
+PASS selfcheck: 스캔 간격 tokWatchMin, 끄기 tokWatchEnabled, harness tok* 키 전달 
+PASS dict: S17 설명 
+PASS run-rule 4-2 큰 원장, 큰 출력, 같은 호출 
+PASS T6 첫 응답 맥락: 반영 세션 첫 응답 1105 < 기준 62000 = 없음, 기준 1000 이면 실패(중앙값, 세션 수) 
+PASS T6 세션 수가 tokFirstMin 미만이면 판정 안 함 
+PASS DEF: tokFirstCtx 62000(12-08 실측 p90 61,101), tokWarnEscalate 3 
+PASS 경고 연속 1, 2번 = 경고, 3번 = 실패(경고 3번 연속), 실패 항목은 그대로 
+PASS 경고가 한 번 빠지면 연속 횟수 처음부터 
+PASS check: 스캔 뒤 escalate 를 거쳐 기록 
+PASS selfcheck: AI 한도 멈춤 중 S17 차례면 run([S17]), 끄기 tokWatchOnAiStop 
+PASS orch-agent runClaude: --strict-mcp-config(opts.mcp, harness agentMcp, mcp__ 허용 도구면 뺌) 
+PASS sync_install: dry = 다름만, 복사 = 같음 확인, 구문 오류 .js 안 복사, .. 와 없는 파일 거부 
+PASS 10_RULES_KEEP A-13 4-2 
+PASS run S17: 결과 ok, 세션 0개, 스캔 시각, 하루 기록 파일 {"st":"ok","info":{"hours":24,"sessions":0,"ctx":0,"byKind":{},"bigResults":0,"firstMed":0,"firstN":0,"sameCalls":0,"cacheBreaks":0,"skipped":[],"ms":0},"note":""}
+PASS run S17 다시: 간격(60분) 안이면 지난 스캔 결과 
+SOME FAIL

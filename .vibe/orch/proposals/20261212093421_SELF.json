@@ -1,0 +1,112 @@
+{
+  "id": "20261212093421_SELF",
+  "at": "2026-12-12T09:34:21+09:00",
+  "ms": 1797035661233,
+  "source": "self",
+  "status": "applied",
+  "sig": "_tmp_new_sort.py 를 자가 시험 예외에 등록 facts_sortrules.py 옛 임시 사본 진입점 없음",
+  "title": "_tmp_new_sort.py 를 자가 시험 예외에 등록(facts_sortrules.py 옛 임시 사본, 진입점 없음)",
+  "evidence": "tools/Harness/verify/_tmp_new_sort.py:4 사용법이 facts_sortrules.py 를 가리킴. git diff --no-index facts_sortrules.py _tmp_new_sort.py = 3줄 추가, 125줄 삭제(원본의 옛 사본). tools/Harness/README.md:293 '손 실행(진입점 연결 없음)'. 원본 tools/Harness/verify/facts_sortrules.py:276 에 --selftest 있음. tools 아래 이 파일을 import 하거나 부르는 소스 0건(README 표, CHANGELOG, packs/asis-lang/csharp-winforms/pack.json 파일 목록만). 2026-12-03 개선안 20261203034434_SELF(CHANGELOG.md:9517)도 '임시 파일이면 제외 사유 기록' 으로 적음.",
+  "targets": [
+    "tools/Harness/rules/selftest_scan_ignore.csv"
+  ],
+  "before_after": "반영 전 = 예외 1행(facts_auth_db.py). 반영 뒤 = 행 추가 `/_tmp_new_sort\\.py$,facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음),tools/Harness/verify/_tmp_new_sort.py:4`. 다른 행은 바꾸지 않음",
+  "verify": "1) python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS. 2) python tools/Harness/verify/selftest_scan.py 결과 work_SELFTEST.json: ignored 에 tools/Harness/verify/_tmp_new_sort.py 추가(반영 전 1건 → 반영 뒤 기대 2건), ignore_bad 에 이 행 없음, clusters 에서 S1|tools/Harness/verify/_tmp_new_sort.py 빠짐. 반영 전 미측정(세션 실행 승인 대기). 3) Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가: selftest 예외 _tmp_new_sort.py(옛 임시 사본)' 한 줄(시각은 반영 때 date 실행값)",
+  "rollback": "selftest_scan_ignore.csv 에서 추가한 1행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T09:51:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T09:52:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:42:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261212_self0951"
+    },
+    {
+      "at": "2026-12-12T09:52:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T09:56:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T09:56:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-12 09:50~09:53. selftest_scan.py --selftest ALL PASS → ALL PASS. selftest_scan.py: ignored 1 → 2, ignore_bad 0 → 0, 묶음 55 → 54(S1|tools/Harness/verify/_tmp_new_sort.py 빠짐). _ENGINE_MASTER.md 기록 1줄 추가(12-12 09:53) · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_ENGINE_MASTER.md",
+      "log": ".vibe\\logs\\2026-12-12T09-52-53_claude_orch.log",
+      "sec": 51,
+      "costUsd": 0.6206514000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/selftest_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/_tmp_new_sort.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797036706892,
+  "autoFp": "04c72a3e5c",
+  "applyStartMs": 1797036772579,
+  "aiEndMs": 1797036825177,
+  "verifyJudge": {
+    "at": "2026-12-12T09:53:49+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7956, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261212_self0951",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797036984329,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest: 반영 전 ALL PASS, 반영 뒤 ALL PASS(PASS 8줄)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py 뒤 .vibe/orch/selfcheck/work_SELFTEST.json(at 2026-12-12 09:53:27): ignored 1 → 2(tools/Harness/verify/_tmp_new_sort.py 추가), ignore_bad [] → [], clusters 55 → 54, S1|tools/Harness/verify/_tmp_new_sort.py 반영 전 있음 → 반영 뒤 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "date 출력 12-12 09:53. Doc/verify/_ENGINE_MASTER.md 끝 줄 '- 12-12 09:53 추가: selftest 예외 _tmp_new_sort.py(옛 임시 사본). VMO 20261212093421_SELF. ...' tail -1 로 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/selftest_scan_ignore.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-12 09:50~09:53. selftest_scan.py --selftest ALL PASS → ALL PASS. selftest_scan.py: ignored 1 → 2, ignore_bad 0 → 0, 묶음 55 → 54(S1|tools/Harness/verify/_tmp_new_sort.py 빠짐). _ENGINE_MASTER.md 기록 1줄 추가(12-12 09:53)",
+    "note": "selftest_scan_ignore.csv 는 고치기 직전 다시 읽었음(예외 1행 facts_auth_db.py). 추가한 행 = '/_tmp_new_sort\\.py$,facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음),tools/Harness/verify/_tmp_new_sort.py:4'. _tmp_new_sort.py:4 사용법 줄이 facts_sortrules.py 를 가리키는 것 확인. 반영 전부터 어긋난 S1 workbench.js cwd, S2 t_orch_usercheck.js, t_spec_ctx.js 는 대상 밖이라 손대지 않음. 게이트 S1, S2, S4, G-ENG 는 VMO 가 실행"
+  },
+  "snap": "prop_20261212093421_SELF"
+}

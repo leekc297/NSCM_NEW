@@ -441,14 +441,27 @@ def selftest():
 
 
 def main(argv):
-    if '--selftest' in argv:
-        return selftest()
+    # 2026-12-12 개선안 20261212033654_SELF: 옵션은 --selftest, --root <경로>, --help, -h 만. 모르는 '-' 인자면 결과 파일을 쓰지 않고 사용법만 찍고 끝냄
     root = ROOT
     if '--root' in argv:
         i = argv.index('--root')
+        if i + 1 >= len(argv) or argv[i + 1].startswith('-'):
+            print('[incident_ctx] --root 뒤에 경로 없음')
+            print(__doc__)
+            return 2
         root = os.path.abspath(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
-    ids = [a for a in argv if not a.startswith('--')]
+    bad = [a for a in argv if a.startswith('-') and a not in ('--selftest', '--help', '-h')]
+    if bad:
+        print(f"[incident_ctx] 모르는 옵션 {' '.join(bad)}")
+        print(__doc__)
+        return 2
+    if '--help' in argv or '-h' in argv:
+        print(__doc__)
+        return 0
+    if '--selftest' in argv:
+        return selftest()
+    ids = argv
     if not ids:
         print(__doc__)
         return 2

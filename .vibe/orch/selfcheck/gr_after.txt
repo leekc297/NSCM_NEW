@@ -1,0 +1,19 @@
+PASS 같은 지문 = 시험 실행 0회, 문구와 이력에 재사용 1/0 구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:10:16), 정의 정합 통과
+PASS VM .js 변경 = 실행 1
+PASS VM 밖 파일 변경 = 실행(.bak_, __pycache__ 는 재사용) 1/1/0
+PASS user_checks.json 생김, 변경 = 실행 10,10
+PASS user_rules.json, fixtures, 룰 문서 2개, dbconn.json, .env.asis, 패키지 A_DB = 실행 10,10,10,10,10,10,10
+PASS CHANGELOG.md = 표본 절(11-26 이전, 일자 없음) 변경만 실행, 새 절은 재사용 10,00,10,10
+PASS S2 실패 저장 = 실행 1
+PASS 120분 지남 = 실행(119분은 재사용) 1/0
+PASS 저장 stale = 실행(시험 도중 변경이면 stale 저장) true/true/true/1
+PASS 반영 뒤 게이트(baseline 없음) = 같은 지문에도 실행 1
+PASS orch.gateReuse false = 실행(되돌리면 재사용) 1/0
+PASS VM 밖 파일 같은 내용 다시 쓰기 = 재사용 0 구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:10:20), 정의 정합 통과
+PASS VM 밖 파일 내용 변경 = 실행, 이유에 파일 이름 1 VM 밖 파일 변경: tools/Docs/a.py 구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/a.py), 정의 정합 통과
+PASS VM 파일 변경 = 이유 VM 파일 변경 VM 파일 변경
+PASS 무거운 점검 실행 중 반영 전 게이트 = 시험 실행 합 1회 1 구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0)(실행 중이던 점검 결과 사용, 잰 시각 16:10:20), 정의 정합 통과
+PASS 가벼운 점검 실행 중 반영 뒤 게이트 = 시험 1회 실행 1/1 ["S1","S2","S4"]
+PASS S2 실패 저장 뒤 정기 무거운 점검 = 시험 1회 1
+PASS 게이트 통과 뒤 같은 지문 정기 무거운 점검 = 시험 0회, 이력 reused S2 0 {"at":"2026-12-09T16:10:21+09:00","why":"정기","ran":["S1","S4"],"sec":0,"status":{"S1":"ok:0","S4":"ok:0"},"reused":["S2"]}
+ALL PASS

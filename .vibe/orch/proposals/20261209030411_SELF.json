@@ -3,7 +3,7 @@
   "at": "2026-12-09T03:04:11+09:00",
   "ms": 1796753051208,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "quick.json 항목에 kinds 거르기 추가",
   "title": "quick.json 항목에 kinds 거르기 추가",
   "evidence": "extension.js:131 applyStepKind 는 steps.json 작업만 거름. quick.json 은 kinds 를 읽는 코드가 없음(grep kinds quick.json 0건)",
@@ -112,7 +112,60 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T13:49:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T13:49:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 13:49:07), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1349"
+    },
+    {
+      "at": "2026-12-14T13:49:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 14:00:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T14:03:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8970, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 14:03:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214140323_SELF"
+    },
+    {
+      "at": "2026-12-14T14:03:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-14 14:00 까지 실행. 1) 종류별 항목 수: conversion 92 → 92(반영 전 → 반영 뒤). 2) node test/t_quick_common.js . = 'ALL PASS'(15건, 새 7건 포함). 3) node --check extension.js, workbench.js 오류 출력 없음, t_s1_undef.js ALL PASS. 4) node test/run_all.js . 1회차 'SOME FAIL 파일 304/306'(t_packs.js, t_vm_settings_env.js) → t_v · 변경 12개 파일 · 대상 목록 밖 변경 7개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/workbench.js.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/WORKLOG.md, tools/DbConn/_scratch/cs_cloud.png, tools/DbConn/_scratch/cs_dlg.png",
+      "log": ".vibe\\logs\\2026-12-14T13-49-39_20261209030411SELF_claude_orch.log",
+      "sec": 656,
+      "costUsd": 1.5221378,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/test/t_quick_common.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/workbench.js",
+        "tools/DbConn/_scratch/cs_cloud.png",
+        "tools/DbConn/_scratch/cs_dlg.png",
+        "tools/DbConn/_scratch/cs_today.png"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230531_SELF",
@@ -211,7 +264,78 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/extension.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797223764630,
+  "autoFp": "eafdccd310",
+  "applyStartMs": 1797223778999,
+  "aiEndMs": 1797224435204,
+  "verifyJudge": {
+    "at": "2026-12-14T14:00:41+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8970, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261214_self1349",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797224601002,
+  "synced": [
+    "extension.js",
+    "workbench.js",
+    "quick.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node 임시 스크립트로 loadQuick 결과를 종류별로 셈. 반영 전 conversion, maintenance, greenfield, generative 각각 9그룹 92항목(거르기 없음) → 반영 뒤 각각 9그룹 92항목(거르기 있음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "kinds 있는 항목 0건, conversion 92 → 92 로 같음. t_quick_common.js 'PASS quick.json conversion 항목 수 = 전체 - 다른 종류 전용'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/quick.json",
+      "tools/VibeManager/test/t_quick_common.js",
+      "tools/VibeManager/test/t_vm_settings_env.js"
+    ],
+    "verify_result": "2026-12-14 14:00 까지 실행. 1) 종류별 항목 수: conversion 92 → 92(반영 전 → 반영 뒤). 2) node test/t_quick_common.js . = 'ALL PASS'(15건, 새 7건 포함). 3) node --check extension.js, workbench.js 오류 출력 없음, t_s1_undef.js ALL PASS. 4) node test/run_all.js . 1회차 'SOME FAIL 파일 304/306'(t_packs.js, t_vm_settings_env.js) → t_vm_settings_env.js 조건 2곳을 맞춘 뒤 2회차 'SOME FAIL 파일 305/306 PASS 8970 FAIL 2'. 남은 실패는 반영 전부터 어긋난 t_packs.js(domain-scm 약어 GRP, UNIT). 5) doc_style.py --quiet: extension.js 위반 0 → 0, workbench.js 위반 2 → 2",
+    "note": "거르기는 메뉴를 그리는 3곳(사이드바 menuSections, 설정 파일 묶음 cfg, VMO 공통 메뉴)에 적용함. 이름으로 항목을 찾는 곳은 steps.json findTask 와 같은 기준으로 전체를 봄. quick.json 은 $comment 에 kinds 설명만 더했고 항목은 바꾸지 않음. t_vm_settings_env.js 는 고친 줄의 소스 글자를 비교하던 조건 2곳을 새 호출 모양으로 바꿈. 사이드바 실제 화면은 확인하지 않음.",
+    "followups": [
+      {
+        "title": "VM 설정 화면과 프롬프트 패널도 quick.json kinds 거르기 적용",
+        "evidence": "vm-settings-env.js:39 loadQuick, :46 rows 가 area settings 항목을 kinds 확인 없이 그림. prompt-panel.js:146 html 이 그룹 전체를 그림. 두 곳은 workbench.quickByKind 를 부르지 않음",
+        "targets": [
+          "tools/VibeManager/vm-settings-env.js",
+          "tools/VibeManager/prompt-panel.js",
+          "tools/VibeManager/test/t_vm_settings_env.js"
+        ],
+        "before_after": "kinds 가 있는 설정 항목이 전 종류의 설정 화면과 프롬프트 패널에 보임 → workbench.js quickByKind 와 같은 기준으로 그 종류에서만 보임",
+        "verify": "t_vm_settings_env.js 에 kinds ['greenfield'] 표본 항목을 넣고 conversion 프로젝트의 rows() 결과에 그 항목이 몇 건인지 셈. 반영 전 미측정, 기대값 0건. 지금 quick.json 은 kinds 항목 0건이라 실제 항목 수는 반영 전과 같음",
+        "rollback": "추가한 거르기 호출 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209030411_SELF"
 }

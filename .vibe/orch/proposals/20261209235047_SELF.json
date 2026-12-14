@@ -1,0 +1,142 @@
+{
+  "id": "20261209235047_SELF",
+  "at": "2026-12-09T23:50:47+09:00",
+  "ms": 1796827847765,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch orbit.js|점프로봇이휠배율만따르고앉은객체의깊이를무시함뒤쪽객체불투명도n에앉아도크기n",
+  "title": "사용자 지시 R445 같은 문제: tools/VibeManager/orch-orbit.js:1081 점프 로봇이 휠 배율만 따르고 앉은 객체의 깊이를 무시함. 뒤쪽 객체(불투명도 0.3)에 앉아도 크기 16px×배율, 불투명도 1로 그림",
+  "evidence": "규칙 R445 \"JARVIS 장식 효과는 3D 깊이 좌표를 써서 멀어질수록 작고 흐리게 그림\" (원래 지시 2026-12-04 09:11 \"블랙홀의 위치가 내가 볼때는 평면에서 보이지만 3d 입장에서는 저 뒷쪽에 있는 것으로 설정을 하고, 별똥별의 유형이 곡선을 크게 그리며 왼쪽에서 오른쪽으로 오다가 오른쪽에 어느정도 오면 계속 진행하면서 뒤쪽으로 가면서 작아지는 느낌이 들도록 해주세요.\") · tools/VibeManager/orch-orbit.js:1081 function place(x, y, sx, sy, rot) { const z = zf(), w = 16 * z;",
+  "targets": [
+    "tools/VibeManager/orch-orbit.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "before_after": "spot(n) 에서 객체의 깊이 값(style.zIndex 110~210 또는 객체 scale)을 함께 돌려주고 place() 의 w 와 el.style.opacity 에 곱함. 점프 중에는 출발 객체와 도착 객체의 깊이 값을 e 로 보간함",
+  "verify": "node --check tools/VibeManager/orch-orbit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-orbit.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11T06:00:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T06:02:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7823, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self0600"
+    },
+    {
+      "at": "2026-12-11T06:02:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T06:11:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7827, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11T06:11:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 2026-12-11 06:03:50 → 반영 뒤 06:06:52~06:08:40. node --check tools/VibeManager/orch-orbit.js: CHECK_OK → CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7823 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7827 FAIL 5'(실패는 반영 전부터 있던 t_spec_ctx.js N1, t_tokwatch · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-11T06-02-45_20261209235047SELF_claude_orch.log",
+      "sec": 379,
+      "costUsd": 1.1709206,
+      "files": [
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_orch_orbit.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:35+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "plain": {
+    "what": "JARVIS 장식 효과는 3D 깊이 좌표를 써서 멀어질수록 작고 흐리게 그림 규칙을 tools/VibeManager/orch-orbit.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R445|tools/VibeManager/orch-orbit.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796936395892,
+  "autoFp": "69ae13058e",
+  "applyStartMs": 1796936562343,
+  "aiEndMs": 1796936944516,
+  "verifyJudge": {
+    "at": "2026-12-11T06:09:14+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7827, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self0600",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-orbit.js"
+  ],
+  "appliedMs": 1796937076597,
+  "synced": [
+    "orch-orbit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-orbit.js",
+      "tools/VibeManager/test/t_orch_orbit.js"
+    ],
+    "verify_result": "반영 전 2026-12-11 06:03:50 → 반영 뒤 06:06:52~06:08:40. node --check tools/VibeManager/orch-orbit.js: CHECK_OK → CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7823 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7827 FAIL 5'(실패는 반영 전부터 있던 t_spec_ctx.js N1, t_tokwatch.js T5 4건뿐). 새 시험 'PASS R445 depth, place(d) 함수를 찾음', 'PASS R445 깊이: zIndex 210 = 1, 110 = 0.5, 10 = 0, 없음 = 1', 'PASS R445 크기, 불투명도: 앞 16px/1, 뒤 9.9px/0.32, 깊이 없음(태어남) 16px 불투명도 그대로 16/1 9.9/0.32 16/0.5', 'PASS R445 앉음, 점프(출발 → 도착 깊이 e 보간), 유영(출발 깊이 유지)이 깊이를 넘김'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-orbit.js --quiet: 'orch-orbit.js | 문장 71 | 위반 0'(반영 전 0 → 0)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "VMO 게이트 항목이지만 반영 전후로 실행함. node --check 통과, run_all PASS 7823 FAIL 5 → PASS 7827 FAIL 5(반영 전부터 있던 실패만), t_webview_syntax ALL PASS"
+      }
+    ],
+    "note": "depth(n) = (zIndex - 10) / 200, 0~1로 자르고 값이 없으면 1. 개선안은 zIndex 110~210이라 적었지만 소스 orch-orbit.js 379, 388줄은 zIndex = 110 + z*100(z -1~1)이라 실제 범위는 10~210임. spot 이 k 를 돌려주고 place(x, y, sx, sy, rot, d)가 크기 16 × 배율 × (0.62 + 0.38d), 불투명도 0.32 + 0.68d 로 그림. 점프는 출발 → 도착 깊이를 e 로 보간하고, 첫 점프(태어난 자리)는 깊이 1로 시작함. 유영 startDrift/drift 는 출발 깊이 dr.k 를 유지해 앉음 → 유영 전환에서 크기와 불투명도가 튀지 않음(범위 밖이지만 이번 변경이 만드는 튐을 막으려고 넣음). showBub 높이는 실제 로봇 크기 el.dataset.w 기준. 태어남(born)은 d 를 주지 않아 종전과 같음. t_orch_orbit.js 166줄의 옛 크기 식 정규식을 새 식으로 바꾸고 R445 시험 4건을 더함. 먼저 반영된 R446 안 20261209235049_SELF, 20261209235050_SELF 는 위치 튐만 고쳤고 깊이는 다루지 않아 이번 안이 해결되지 않은 채 남아 있었음.",
+    "followups": []
+  },
+  "snap": "prop_20261209235047_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
+}

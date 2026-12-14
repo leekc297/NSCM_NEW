@@ -3,13 +3,78 @@
   "at": "2026-12-05T14:49:58+09:00",
   "ms": 1796449798014,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|bak|keepnd",
   "title": "VM 도구 폴더 백업 파일(.bak_) 보관 규칙: 7일 지난 것을 .vibe/orch/bak 로 옮김",
   "evidence": "2026-12-05 14:4x find 실측: tools/VibeManager 1층 항목 1918개 중 .bak_ 파일 1807개, workbench.js.bak_* 246개. 같은 폴더 ls 가 120초 제한을 넘어 멈춤. tools/Harness 1층 100개 중 .bak_ 62개. orch-selfcheck.js:912 AUTO_DENY 에 .bak_ 가 있어 백업 삭제 안이 자동 반영 대상에서 빠지고, 정기 정리 코드가 없음(orch-*.js Grep). 사용자 결정(memory feedback_vmo_self_repair_auto_20261119): 로그, 백업, 스냅샷은 마지막 수정 뒤 7일 지난 것만 자동 정리",
   "targets": [
     "tools/VibeManager/orch-selfcheck.js",
-    "tools/VibeManager/test/t_orch_bakkeep.js"
+    "tools/VibeManager/test/t_orch_bakkeep.js",
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "백업 파일이 저장소 도구 폴더에 쌓이기만 함 → S10 점검 tick 이 tools/VibeManager, tools/Harness 1층의 .bak_ 중 마지막 수정 뒤 7일 지난 것을 .vibe/orch/bak/<yyyymm>/<폴더>/ 로 옮김(삭제 안 함). 원본 파일마다 최근 3개는 날짜와 상관없이 남김. 반영 중 개선안이 쓰는 백업 태그는 건너뜀. 옮긴 목록을 .vibe/orch/bak/moved.jsonl 에 남김",
   "verify": "node tools/VibeManager/test/t_orch_bakkeep.js: 7일 지난 표본 이동, 최근 3개 유지, 반영 중 태그 건너뜀 시험 반영 전 0건 → 반영 뒤 3건 통과. find tools/VibeManager -maxdepth 1 -name '*.bak_*' 수 반영 전 1807 → 반영 뒤 첫 S10 실행 뒤 7일 안 파일과 원본별 최근 3개 수로 줄어듦(줄어든 수 반영 전 미측정)",
@@ -19,7 +84,59 @@
   "levelWhy": "결함 1건(백업 파일 정리 경로 없음). 재발 대조 없음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T16:12:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T16:12:31+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 65개 더함: tools/VibeManager/test/t_agent_after_result.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js"
+    },
+    {
+      "at": "2026-12-09T16:14:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 267/270개 파일 통과(PASS 6954, FAIL 3)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261209_self1612"
+    },
+    {
+      "at": "2026-12-09T16:14:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T16:18:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 268/271개 파일 통과(PASS 6960, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-09T16:18:30+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 find tools/VibeManager -maxdepth 1 -name '*.bak_*' 수 반영 전 1807 → 반영 뒤 첫 S10 실행 뒤 7일 안 파일과 원본별 최근 3개 수로 줄어듦(줄어든 수 반영 전 미측 (find tools/VibeManager -maxdepth 1 -name '*.bak_*' | wc -l =)"
+    },
+    {
+      "at": "2026-12-09T16:18:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-09 16:16 node --check orch-selfcheck.js → SYNTAX_OK · t_orch_bakkeep.js 반영 전 0건(파일 없음) → 반영 뒤 PASS 6, ALL PASS · t_orch_s10_belog.js ALL PASS · t_s10_grow.js ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → '문장 415 | 위반 1 | 수식어 1'(반영 전 1 → 반영 뒤 1) · 실제  · 변경 6개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Harness/gate_baseline.tsv, Doc/_doc_style/n5960.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T16-14-13_claude_orch.log",
+      "sec": 147,
+      "costUsd": 1.2594897999999999,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/_doc_style/n5960.md.style.csv",
+        "tools/VibeManager/test/t_orch_bakkeep.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:10:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-09T17:09:28+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_bakkeep.js"
   ],
@@ -29,12 +146,136 @@
     "undo": "moved.jsonl 대로 되옮기거나 개선안 탭에서 되돌리기"
   },
   "kind": "fix",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-05 14:54:36",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796800348976,
+  "autoFp": "91d7d7d753",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_after_result.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796800451350,
+  "aiEndMs": 1796800601079,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "find tools/VibeManager -maxdepth 1 -name '*.bak_*' 수 반영 전 1807 → 반영 뒤 첫 S10 실행 뒤 7일 안 파일과 원본별 최근 3개 수로 줄어듦(줄어든 수 반영 전 미측정)",
+      "why": "find tools/VibeManager -maxdepth 1 -name '*.bak_*' | wc -l = 1868(2026-12-09 16:16, 개선안 작성 때 1807). 실제 감소는 VMO 가 S10 을 처음 돌린 뒤 확인할 수 있음(시간 경과 필요). 이동 없이 같은 기준으로 계산한 값: VibeManager 1428개 이동, 440개 남음. H",
+      "status": "open",
+      "at": "2026-12-09T16:16:50+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-09T16:16:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801634076411,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 268/271개 파일 통과(PASS 6960, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261209_self1612",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796800709392,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_bakkeep.js tools/VibeManager · 반영 전 파일 없음(0건) → 반영 뒤 PASS 6건, ALL PASS(7일 지난 표본 5개 이동, 원본별 최근 3개와 7일 안 파일 유지, 반영 중 태그 건너뜀 1, moved.jsonl 5행, 다시 돌리면 이동 0, S10 info.bakKeep 기록)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "find tools/VibeManager -maxdepth 1 -name '*.bak_*' | wc -l = 1868(2026-12-09 16:16, 개선안 작성 때 1807). 실제 감소는 VMO 가 S10 을 처음 돌린 뒤 확인할 수 있음(시간 경과 필요). 이동 없이 같은 기준으로 계산한 값: VibeManager 1428개 이동, 440개 남음. Harness 71개 중 40개 이동, 31개 남음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_bakkeep.js"
+    ],
+    "verify_result": "2026-12-09 16:16 node --check orch-selfcheck.js → SYNTAX_OK · t_orch_bakkeep.js 반영 전 0건(파일 없음) → 반영 뒤 PASS 6, ALL PASS · t_orch_s10_belog.js ALL PASS · t_s10_grow.js ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → '문장 415 | 위반 1 | 수식어 1'(반영 전 1 → 반영 뒤 1) · 실제 .bak_ 수 1868 → 첫 S10 실행 뒤 감소(이동 없이 계산한 예상 남은 수 440)",
+    "note": "S10 시작 때 bakKeep() 호출. tools/VibeManager, tools/Harness 1층 .bak_ 중 원본별 최근 3개를 빼고 마지막 수정과 이름 날짜가 둘 다 selfDeleteMinDays(7)일 지난 것을 .vibe/orch/bak/<yyyymm>/<폴더>/ 로 rename(삭제 없음). 반영 중(applying) 개선안의 selfTag, 반영 시작 날짜 _self 태그, id 가 든 이름은 건너뜀. 기록 .vibe/orch/bak/moved.jsonl. 끄기 orch.bakKeepEnabled false, 유지 개수 orch.bakKeepRecent(기본 3, DEF 에 넣지 않고 코드 기본값). 폴더 기준이 P().root 라 시험(임시 루트)은 실제 tools 폴더를 건드리지 않으므로 targets 의 다른 시험 66개는 수정 불필요. 7일 지나 옮겨진 백업은 개선안 탭 되돌리기 버튼이 찾지 못함(moved.jsonl 경로로 되옮김)."
+  },
+  "snap": "prop_20261205144958_VISION",
+  "effectiveMs": 1796803768190,
+  "effectiveAt": "2026-12-09T17:09:28+09:00"
 }

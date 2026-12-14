@@ -1,0 +1,29 @@
+{
+  "id": "20261213090752_SELF",
+  "at": "2026-12-13T09:07:52+09:00",
+  "ms": 1797120472087,
+  "source": "self",
+  "status": "pending",
+  "sig": "mssql 팩 자체 시험에 pymssql 인자 전달 사례 없음",
+  "title": "mssql 팩 자체 시험에 pymssql 인자 전달 사례 없음",
+  "evidence": "tools/packs/asis-db/mssql/selftest.py:31-49 FakeCursor, FakeConn 은 execute(sql, *args) 만 받고 모듈 이름이 pymssql 이 아니라 contract.py _select 의 pymssql 갈래를 지나지 않음",
+  "targets": [
+    "tools/packs/asis-db/mssql/selftest.py"
+  ],
+  "before_after": "전: pymssql 갈래 시험 0건. 후: __module__ 이 pymssql 인 가짜 연결로 '%s' 문장과 튜플 1개를 받는지 보는 시험 1건 추가",
+  "verify": "python -u tools/packs/asis-db/mssql/selftest.py. 지금 값 PASS 16건, 기대값 PASS 17건과 ALL PASS",
+  "rollback": "selftest.py 추가 시험 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204095115_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

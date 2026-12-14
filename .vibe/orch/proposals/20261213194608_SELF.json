@@ -1,0 +1,30 @@
+{
+  "id": "20261213194608_SELF",
+  "at": "2026-12-13T19:46:08+09:00",
+  "ms": 1797158768235,
+  "source": "self",
+  "status": "pending",
+  "sig": "stay_list.csv 에서 move_list 이동 행이 된 n건 빼기",
+  "title": "stay_list.csv 에서 move_list 이동 행이 된 59건 빼기",
+  "evidence": "2026-12-13 측정: stay_list.csv 경로 중 move_list.csv 구분 이동인 것 59건. 이번 안이 추가한 57건(asset_class 분류 PROJECT)과 종전 2건. 대기 안 20261213191153_SELF 는 제외 행 101건, 20261213192200_SELF 는 남김 269건만 다룸",
+  "targets": [
+    "Doc/vm_multi_project/p9/stay_list.csv"
+  ],
+  "before_after": "이동 행과 겹치는 59건 있음 → 삭제하고 순번을 다시 매김",
+  "verify": "python -X utf8 %TEMP%/p9_131027/fu.py 의 'stay_list 중 이동'. 지금 59, 기대 0",
+  "rollback": "stay_list.csv 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

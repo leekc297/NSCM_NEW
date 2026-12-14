@@ -17,6 +17,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+# 개선안 20261205192502_SELF: 신규 프로젝트(AS-IS 단계 2 대상 아님)는 3개 문서(defects_classified.csv)가 없음 → main 에서 대상 아님
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _ST2 = _vc_stage(_vc_resolve(), 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: ASIS_NA = ''
 V = os.path.join(ROOT, 'Doc', 'verify')
 TARGET = {'DEFECT', '', 'REQ', 'OPEN'}
 RX = re.compile(r'^(E2E|STATIC|META|SYN|DB|W1 |sort)')
@@ -124,7 +130,12 @@ def main():
     bad = set(sys.argv[1:])
     if bad:
         print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
-    D = rd(os.path.join(V, 'defects_classified.csv')); T = [r for r in D if r['status'] in TARGET]
+    src = os.path.join(V, 'defects_classified.csv')
+    if not os.path.exists(src):
+        if ASIS_NA:
+            print(f'doc_proof: {ASIS_NA}, 원천 파일 없음 Doc/verify/defects_classified.csv'); return 0
+        print(f'[ERROR] doc_proof: 원천 파일 없음 {src}'); return 2
+    D = rd(src); T =[r for r in D if r['status'] in TARGET]
     defs = {d['check']: d for d in rd(os.path.join(HERE, 'mapping_checkdefs.csv'))}
     leds = sorted(glob.glob(os.path.join(V, '*', 'verify_ledger.csv')))
     st = collections.defaultdict(collections.Counter); scr = collections.defaultdict(set); run = {}
@@ -223,5 +234,49 @@ def main():
     print('  ※ 등급은 규칙 단위 입증이다. 문서의 개별 결함을 그 화면에서 재현했다는 뜻이 아니다.')
 
 
+# 개선안 20261209233051_SELF: 자가 시험 표본 ④ 기대값(C4 원인별 행 수). 검증 때 값을 바꿔 SOME FAIL 확인용
+_SELFTEST_C4 = {'미실행': '1', '대상없음': '1', '경로오류': '1', '적용불가': '1', '집계행': '1'}
+
+
+def selftest():
+    """순수 함수, 정규식, c_reasons 표본 시험. 임시 폴더만 쓰고 저장소 Doc/verify 는 쓰지 않음"""
+    import tempfile, contextlib, io
+    ok = fail = 0
+
+    def chk(name, cond):
+        nonlocal ok, fail
+        ok += bool(cond); fail += not cond
+        print(f"  {'PASS' if cond else 'FAIL'} {name}")
+    chk("split_rules('A1; C4,E1  K-SA')", split_rules('A1; C4,E1  K-SA') == ['A1', 'C4', 'E1', 'K-SA'])
+    chk("split_rules('') = []", split_rules('') == [] and split_rules(None) == [])
+    chk('project_na tobe_ref 프로젝트 종류', project_na({'tobe_ref': PROJECT_NA_REF}) is True)
+    chk('project_na 신규 프로젝트 표시', project_na({'evidence': PROJECT_NA_TAG + ' x'}) is True)
+    chk('project_na 플랜 3.8.2', project_na({'evidence': '대상 아님 플랜 3.8.2'}) is True)
+    chk('project_na 대상 아님만 = False', project_na({'evidence': '대상 아님'}) is False)
+    chk("RX 'E2E 조회' 측정", bool(RX.match('E2E 조회')))
+    chk("RX 'LLM' 측정 아님", not RX.match('LLM'))
+    chk("INH '행 집계 3행'", bool(INH.search('행 집계 3행')))
+    chk("INH '규칙 C4 판정 12행'", bool(INH.search('규칙 C4 판정 12행')))
+    cols = ['rule_id', 'result', 'source', 'applicable', 'tobe_ref', 'evidence']
+    rows = [['C4', 'NOT_RUN', '', '', 'E2E', ''], ['C4', 'NA', '', '', 'E2E', '대상 요소 없음'],
+            ['C4', 'ERROR', '', '', 'E2E', '경로 누락'], ['C4', 'PASS', '', 'N', 'E2E', ''],
+            ['C4', 'PASS', 'GENERAL', '', 'E2E', ''], ['C4', 'ERROR', '', '', PROJECT_NA_REF, '']]
+    with tempfile.TemporaryDirectory() as tv:
+        os.makedirs(os.path.join(tv, 'S1'))
+        with open(os.path.join(tv, 'S1', 'verify_ledger.csv'), 'w', encoding='utf-8-sig', newline='') as fo:
+            w = csv.writer(fo); w.writerow(cols); w.writerows(rows)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                c_reasons(tv, ['C4'], {'C4': 1})
+            got = {r['rule_id']: r for r in rd(os.path.join(tv, '_doc_proof_c.csv'))}.get('C4') or {}
+        except Exception as e:  # relpath 드라이브 차이 등 실행 오류 = FAIL
+            got = {'오류': repr(e)}
+        for k, v in _SELFTEST_C4.items():
+            chk(f'c_reasons C4 {k} = {v} (실제 {got.get(k)})', got.get(k) == v)
+        chk('c_reasons 프로젝트 종류 행 제외(판정필요 0, 검사기없음 0)', got.get('판정필요') == '0' and got.get('검사기없음') == '0')
+    print(f"{'ALL PASS' if not fail else 'SOME FAIL'}  PASS {ok}  FAIL {fail}")
+    return 0 if not fail else 1
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(selftest() if '--selftest' in sys.argv else main())

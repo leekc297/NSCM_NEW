@@ -19,14 +19,14 @@
   "applies_note": "프로젝트 종류가 신규일 때 쓰는 축. 전환, 유지보수 프로젝트는 selftest_all 이 건너뜀",
   "members": [
     { "path": "tools/packs/specpack_v1.json", "role": "요구 원장 파일 8종 열 정의", "edit": false },
-    { "path": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md", "role": "3.2절 팩 구성, 3.8절 요구 원장", "edit": false }
+    { "path": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md", "role": "3.2절 팩 구성, 3.8절 요구 원장", "edit": false },
+    { "path": "tools/packs/spec/doc-spec/gen/spec_project.py", "role": "요구 원장 → Fact Pack 모양 투영(Doc/spec/screens/<화면ID>)", "edit": false, "proposal": "20261205161946_SELF" }
   ],
   "planned": [
     { "path": "gen/spec_xlsx.py", "proposal": "20261205161943_SELF" },
     { "path": "gen/spec_md.py", "proposal": "20261205161943_SELF" },
     { "path": "gen/spec_build.py", "proposal": "20261205161944_SELF" },
-    { "path": "gen/spec_crosscheck.py", "proposal": "20261205161945_SELF" },
-    { "path": "gen/spec_project.py", "proposal": "20261205161946_SELF" }
+    { "path": "gen/spec_crosscheck.py", "proposal": "20261205161945_SELF" }
   ],
   "planned_note": "생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증",
   "written_at": "2026-12-05",

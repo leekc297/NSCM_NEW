@@ -1,0 +1,143 @@
+{
+  "id": "20261209132118_SELF",
+  "at": "2026-12-09T13:21:18+09:00",
+  "ms": 1796790078788,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 패치 생성기 경로 해석기 자기 호출 치환 제외 vibe_ctx.py vibe ctx.js rn",
+  "title": "P9 패치 생성기에서 경로 해석기 자신(vibe_ctx.py, vibe-ctx.js)의 자기 호출 치환 빼기(게이트 2 리허설 순환 import 해소 1조각)",
+  "evidence": "gen_patches.py:254-259 py_root_expr, 261-264 js_root_expr, main() 455줄~ 파일 제외 조건 없음. harness.diff vibe_ctx.py 묶음 +줄 자기 호출 3건(@@ -41 44줄 REPO, @@ -301 304줄 default, @@ -813 816줄 old_root). vibemanager.diff vibe-ctx.js 묶음 +줄 자기 require 2건(const def, const REPO). index.csv 번호 1364, 1365, 1366, 1525, 1527. 리허설 %TEMP%\\p9_rehearsal\\VibeCore\\tools\\Harness\\vibe_ctx.py:44 순환 import, 반영 결과 2026-12-09 13:15:06 engine_selfcheck rc 1 (반영 실패한 20261209103411_SELF 를 고친 안 · 원인 패치 생성기 Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:254-259 py_root_expr, 261-264 js_root_expr 가 루트 계산 줄을 vibe_ctx.project_root() 또는 vibe-ctx.js projectRoot() 호출로 바꾸는데, main()(455줄~)에서 경로 해석기 자신(tools/Harness/vibe_ctx.py, tools/VibeManager/vibe-ctx.js)을 빼지 않음. 그래서 harness.diff 의 vibe_ctx.py 묶음 44줄(REPO), 304줄(project_root 안 default), 816줄(자기 시험 old_root)이 자기 import 로 바뀜(index.csv 번호 1364, 1365, 1366). 리허설 %TEMP%\\p9_rehearsal\\VibeCore\\tools\\Harness\\vibe_ctx.py:44 에 그 줄이 있어 순환 import AttributeError 가 나고, 그 뒤 engine_selfcheck.py:34 에서 RuntimeError 로 끝남(반영 결과 13:15:06 engine_selfcheck rc 1,)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "gen_patches.py main() 파일 반복에서 rel 이 tools/Harness/vibe_ctx.py 또는 tools/VibeManager/vibe-ctx.js 이면 루트 식 치환(변경)을 하지 않고 '그대로'로 남기고, 사유를 '경로 해석기 자신. 자기 호출은 순환 import, 재귀가 남. __file__ 기준 계산 유지'로 적음. 대체값 줄을 RuntimeError 로 바꾸는 독스트링 28줄 예시는 실행 경로가 아니라서 그대로 둠. 그 뒤 생성기를 다시 돌려 harness.diff, vibemanager.diff, index.csv 를 새로 만듦. 다른 파일의 diff 는 바뀌지 않아야 함",
+  "verify": "1) awk '/^diff --git/{f=($0 ~ /tools\\/Harness\\/vibe_ctx.py/)} f&&/^\\+/&&/__import__\\(.vibe_ctx.\\)/{c++} END{print c+0}' Doc/vm_multi_project/p9/patches/harness.diff: 반영 전 3 → 반영 뒤 기대 0. 2) vibemanager.diff 의 vibe-ctx.js 묶음에서 +++ 머리를 뺀 + 줄 중 require(path.join(__dirname, 'vibe-ctx.js')) 건수: 반영 전 2 → 반영 뒤 기대 0. 3) index.csv 의 ',변경,' 행: 반영 전 620 → 반영 뒤 기대 615(번호 1364, 1365, 1366, 1525, 1527 이 '그대로'로 바뀜). 4) 다른 파일의 diff 묶음은 git diff --stat 으로 harness.diff, vibemanager.diff 에서 위 두 파일 묶음만 줄어든 것을 확인. 5) python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 반영 전 미측정, 반영 뒤 종료 코드 0. 리허설 재적용 뒤 engine_selfcheck rc 0 확인은 다음 조각(게이트 2 기록 파일 작성)에서 함",
+  "rollback": "gen_patches.py, harness.diff, vibemanager.diff, index.csv 를 git checkout 으로 반영 전 판으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09 13:21:20",
+      "by": "VMO",
+      "what": "반영 실패한 20261209103411_SELF 의 추가 항목 1건 포함됨: P9 패치가 vibe_ctx.py 자신의 REPO 줄을 vibe_ctx.project_root() 호출로 바꿔 순환 import 발생"
+    },
+    {
+      "at": "2026-12-09T13:50:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:53:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1350"
+    },
+    {
+      "at": "2026-12-09T13:53:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T13:57:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T13:57:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-09 13:55:22 실행. v1 3→0, v2 0→0, v3 618→615, v4 다른 diff 5개는 같고 harness.diff 에서 vibe_ctx.py 덩어리 3개만 빠짐, v5 verify_patches.py 종료 코드 0, pass true. 생성기 출력: virtual_miss 0, 변경 615, 그대로 783, 보류 50, 수동 121 · 변경 9개 파일 · 대상 목록 밖 변경 5개: Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/e2e.diff, Doc/vm_multi_project/p9/patches/packs.diff, Doc/vm_multi_project/p9/patches/tools_other.diff",
+      "log": ".vibe\\logs\\2026-12-09T13-53-37_20261209132118SELF_claude_orch.log",
+      "sec": 145,
+      "costUsd": 1.0741488000000001,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261209103411_SELF",
+  "repairRoot": "20261209103411_SELF",
+  "repairDepth": 1,
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/patches/vibemanager.diff, Doc/vm_multi_project/p9/patches/index.csv",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796791825300,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796792013358,
+  "aiEndMs": 1796792163043,
+  "verifyJudge": {
+    "at": "2026-12-09T13:56:11+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1350",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796792269228,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "awk 로 harness.diff 의 vibe_ctx.py 묶음에서 __import__('vibe_ctx') 가 든 + 줄을 셈. 반영 전 3 → 반영 뒤 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "awk 로 vibemanager.diff 의 vibe-ctx.js 묶음에서 +++ 머리를 뺀 + 줄 중 require(path.join(__dirname, 'vibe-ctx.js')) 를 셈. 반영 전 0(13:38 에 손으로 이미 제거됨, 개선안 기준값 2와 다름) → 반영 뒤 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "awk 로 index.csv 의 ',변경,' 행을 셈. 반영 전 618(13:38 에 1525, 1527 을 손으로 고침) → 반영 뒤 615. 1364, 1365, 1366, 1525, 1527 은 '그대로', 1363(28줄 독스트링)은 변경 유지, 1362, 1526 은 사유만 바뀜"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "patches 폴더가 git 에 추적되지 않아 git diff --stat 을 쓸 수 없음. %TEMP%/p9_before_1350 에 둔 반영 전 사본과 diff 로 비교. docs, e2e, packs, tools_other, vibemanager.diff 는 같음. harness.diff 는 4662 → 4635줄이고 빠진 것은 vibe_ctx.py 의 @@ -41, -301, -813 덩어리 3개뿐"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 종료 코드 0. pass true, 변경 615, apply_check 6개 묶음 rc 0, syntax_new_errors 없음, 13.9초"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/harness.diff",
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+      "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "verify_result": "2026-12-09 13:55:22 실행. v1 3→0, v2 0→0, v3 618→615, v4 다른 diff 5개는 같고 harness.diff 에서 vibe_ctx.py 덩어리 3개만 빠짐, v5 verify_patches.py 종료 코드 0, pass true. 생성기 출력: virtual_miss 0, 변경 615, 그대로 783, 보류 50, 수동 121",
+    "note": "gen_patches.py main() 줄 반복에서 대체값 처리 다음, rewrite_line 바로 앞에 RESOLVER_SELF(vibe_ctx.py, vibe-ctx.js) 조건을 넣어 '그대로'와 개선안 사유를 적게 함. 28줄 독스트링 대체값 줄의 RuntimeError 변경은 개선안대로 유지했고, harness.diff 에 vibe_ctx.py 묶음 1개(28줄)가 남음. 반영 전 vibemanager.diff, index.csv 는 13:38 에 JS 쪽만 손으로 고쳐져 있어 v2, v3 반영 전 값이 개선안 기준(2, 620)과 달랐음. 생성기에 규칙이 없어 다시 생성하면 자기 require 가 되살아나는 상태였고, 이번에 생성기에 넣음. vibemanager.diff 는 다시 생성했고 내용은 반영 전과 같음. 리허설 재적용 뒤 engine_selfcheck rc 0 확인은 다음 조각에서 함"
+  },
+  "snap": "prop_20261209132118_SELF"
+}

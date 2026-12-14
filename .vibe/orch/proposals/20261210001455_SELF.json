@@ -1,0 +1,200 @@
+{
+  "id": "20261210001455_SELF",
+  "at": "2026-12-10T00:14:55+09:00",
+  "ms": 1796829295587,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|개선안검색칸의id여러값입력을쉼표로만나눔idab나줄바꿈으로넣으면한값으로읽혀",
+  "title": "사용자 지시 R474 같은 문제: tools/VibeManager/orchestra.js:851 개선안 검색칸의 'id:' 여러 값 입력을 쉼표로만 나눔. 'id:a b' 나 줄바꿈으로 넣으면 한 값으로 읽혀 0건이 됨",
+  "evidence": "규칙 R474 \"여러 값을 받는 입력칸은 쉼표, 공백, 줄바꿈을 모두 구분자로 받음\" (원래 지시 2026-12-04 15:15 \"BATCH JOB 속도개선에서 멀티 선택에 대해서 ',' 분리자를 사용하는데, 공백도 분리자로 같이 인식될 수 있도록 해주세요.\") · tools/VibeManager/orchestra.js:851 const qIds=/^id:/.test(ql)?ql.slice(3).split(',').map(s=>s.trim()).filter(Boolean):null;",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "split(/[\\s,]+/) 로 바꿈. 웹뷰 템플릿 문자열 안이라 역슬래시를 두 번 씀(split(/[\\\\s,]+/)). 고친 뒤 t_webview_syntax.js 로 확인함",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T10:49:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T10:53:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8359, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/verify/backlog_types.py, tools/Harness/verify/doc_proof.py, tools/Harness/verify/run_docs_batch.py), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1049"
+    },
+    {
+      "at": "2026-12-13T10:53:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T11:06:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 38개 파일 통과, 시험 35개 통과(23.5초), 문장 규칙 위반 0 · 645.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T11:06:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-13 10:55 실행. 반영 전 → 반영 뒤. 나눔 결과: 'id:a b' [\"a b\"] → [\"a\",\"b\"], 'id:a\\nb' [\"a\\nb\"] → [\"a\",\"b\"], 'id:a,b' [\"a\",\"b\"] → 같음(반영 전 값은 종전 식을 node -e 로 실행, 반영 뒤 값은 t_vision_history.js 가 웹뷰 HTML 에서 꺼낸 코드로 실행: PASS ③ 'id:' 여러 값 구분자 = 쉼표, 공백, 줄바꿈). node --check orchestra.js: 오류 없음 → 오류 없음. t_webview_syn · 변경 9개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T10-53-47_20261210001455SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 0.6877444,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_spec_ctx.js",
+        "tools/VibeManager/test/t_vision_history.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/test/t_vmo_engine.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T11:28:04+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 39.9초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:29:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
+  "plain": {
+    "what": "여러 값을 받는 입력칸은 쉼표, 공백, 줄바꿈을 모두 구분자로 받음 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R474|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797126549292,
+  "autoFp": "1c5a6dc2d6",
+  "applyStartMs": 1797126824016,
+  "aiEndMs": 1797126955322,
+  "verifyJudge": {
+    "at": "2026-12-13T10:56:06+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 38개 파일 통과, 시험 35개 통과(23.5초), 문장 규칙 위반 0 · 645.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1049",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797127612060,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_vision_history.js"
+    ],
+    "verify_result": "2026-12-13 10:55 실행. 반영 전 → 반영 뒤. 나눔 결과: 'id:a b' [\"a b\"] → [\"a\",\"b\"], 'id:a\\nb' [\"a\\nb\"] → [\"a\",\"b\"], 'id:a,b' [\"a\",\"b\"] → 같음(반영 전 값은 종전 식을 node -e 로 실행, 반영 뒤 값은 t_vision_history.js 가 웹뷰 HTML 에서 꺼낸 코드로 실행: PASS ③ 'id:' 여러 값 구분자 = 쉼표, 공백, 줄바꿈). node --check orchestra.js: 오류 없음 → 오류 없음. t_webview_syntax.js: ALL PASS → ALL PASS. t_vision_history.js: ALL PASS → ALL PASS(시험 1건 추가). 반영 뒤에만 실행: t_orch_viewlist.js ALL PASS, t_webview_kit.js ALL PASS. doc_style.py orchestra.js: 위반 0 → 위반 0. run_all.js 는 미실행(VMO 게이트가 판정).",
+    "verify_items": [],
+    "resolved_by": "",
+    "note": "대상 줄은 851 에서 873 으로 옮겨져 있었고 앞선 반영에는 이 변경이 없었음. 반영할 때 실행 항목은 0건이며 v1 은 VMO 게이트가 판정함. targets 의 다른 시험 파일은 고칠 것이 없어 그대로 둠. VS Code 창 실제 입력은 미확인.",
+    "followups": []
+  },
+  "snap": "prop_20261210001455_SELF",
+  "earlyClosed": "2026-12-13T11:06:52+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
+}

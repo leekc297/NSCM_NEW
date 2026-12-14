@@ -1,0 +1,29 @@
+{
+  "id": "20261210_032903_R12_ALL",
+  "at": "2026-12-10T03:29:03+09:00",
+  "ms": 1796840943206,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 넘게 다름 4회 연속 2026-12-09 03:51",
+  "screen": "",
+  "sig": "R12|S13|U51|1796755862604",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-09 03:51~2026-12-09 06:10 표본 4개 · 차이 최대 76%p · 2026-12-09 03:51 VMO 87% · taskMgr 11% / 2026-12-09 05:11 VMO 90% · taskMgr 70% / 2026-12-09 05:41 VMO 88% · taskMgr 41% / 2026-12-09 06:10 VMO 80% · taskMgr 19%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1796755862604",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T05:53:50+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

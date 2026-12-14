@@ -1,0 +1,43 @@
+// 점검, 보완 연결 시험. 2026-12-10 사용자 지시 '한군데에서 보완하면 다른 곳에서는 보완할 필요가 없음'
+//   ① 같은 대상 파일 + 비슷한 제목 = 새 안 대신 열린 안에 붙임 ② 먼저 반영된 같은 파일 안 목록(laterOnSame) ③ resolved_by = 대체 처리 ④ 사건 해결 때 같은 문제 사건 함께 닫음
+//   사용: node test/t_improve_link.js <VibeManager 폴더>. 실제 Claude 호출 없음
+const path = require('path'); const fs = require('fs'); const os = require('os');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'imlink-')); const vibeDir = path.join(root, '.vibe');
+const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentEnabled: false } }));
+const p = { root, vibeDir, claude: 'none', claudeModel: '' };
+const ev = require(path.join(dir, 'orch-events')); const watch = require(path.join(dir, 'orch-watch'));
+const agent = require(path.join(dir, 'orch-agent')); const im = require(path.join(dir, 'orch-improve'));
+ev.init(vibeDir); watch.init(p, { noReloadSweep: true }); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] }); im.init({ notify: () => {} });
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+// 실제 열린 안 모양(같은 파일 orch-selfcheck.js 에 39건이 몰린 12-10 16:31 측정)
+const a = im.add({ title: '자가진단 S2 시험 실패 반복 원인 보완', evidence: 'e1', targets: ['tools/VibeManager/orch-selfcheck.js', 'tools/VibeManager/test/t_x.js'] }, 'selfcheck');
+chk('1 첫 안 등록', a && a.id && !a.dup, JSON.stringify(a).slice(0, 80));
+const b = im.add({ title: '자가진단 S2 시험 실패 반복 원인 보완 필요', evidence: 'e2', targets: ['tools/VibeManager/orch-selfcheck.js'] }, 'role:consultant');
+chk('2 같은 파일 + 비슷한 제목 = 새 안 없이 붙임', b && b.dup === a.id && b.similar >= 0.8, JSON.stringify(b));
+chk('3 붙인 안 이력에 출처', JSON.stringify(im.get(a.id)).includes('role:consultant'));
+const c = im.add({ title: '자가진단 S2 시험 실패 반복 보완', evidence: 'e3', targets: ['tools/VibeManager/orch-batch.js'] }, 'x');
+chk('4 다른 파일이면 새 안', c && c.id && !c.dup);
+const d = im.add({ title: '메모리 경고 기준 낮춤', evidence: 'e4', targets: ['tools/VibeManager/orch-selfcheck.js'] }, 'x');
+chk('5 같은 파일이라도 제목이 다르면 새 안', d && d.id && !d.dup);
+const e = im.add({ title: '자가진단 S2 실패 반복 보완 시험', evidence: 'e5', targets: ['tools/VibeManager/test/t_x.js'] }, 'x');
+chk('6 시험 파일만 겹치면 붙이지 않음', e && e.id && !e.dup);
+const f = im.add({ title: '자가진단 S2 시험 실패 반복 원인 보완 필요', evidence: 'e6', targets: ['tools/VibeManager/orch-selfcheck.js'] }, 'selfcheck');
+chk('6b 같은 출처가 따로 올린 안은 붙이지 않음', f && f.id && !f.dup);
+chk('6c 숫자 1자 차이 = 다른 제목', im.titleSim('a.js 차례 시험 1', 'a.js 차례 시험 2') < 0.8);
+// ② 먼저 반영된 같은 파일 안
+const pa = im.get(a.id); const ap = Object.assign({}, im.get(d.id), { status: 'applied', appliedMs: Date.now() + 1000 }); im.save ? im.save(ap) : fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', ap.id + '.json'), JSON.stringify(ap));
+const L = im.laterOnSame(pa); chk('7 laterOnSame = 뒤에 반영된 같은 파일 안', L.length === 1 && L[0].id === d.id, L.map(x => x.id).join(','));
+chk('8 다른 파일 안에는 안 나옴', im.laterOnSame(im.get(c.id)).length === 0);
+chk('9b 숫자만 다른 제목 = 다른 안', im.titleSim('목적 점검 D2 개선', '목적 점검 D3 개선') < 0.8);
+chk('9 titleSim 같은 제목 1', im.titleSim('가 나다 라마', '가 나다 라마') === 1);
+// ③ ④ 원문 확인
+const S = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const G = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
+chk('10 반영 지시문에 먼저 반영된 안 목록과 resolved_by', /laterOnSame\(pr\)/.test(S) && /resolved_by 에 그 안 id/.test(S));
+chk('11 resolved_by = 목록에 있는 id, 바뀐 파일 0 일 때만 대체', /rbOk = rb && laterOnSame\(pr\)\.some/.test(S) && /rbOk && !files\.length/.test(S) && /cur\.status = 'superseded'; cur\.supersededBy = rb/.test(S));
+chk('12 사건 해결 뒤 같은 문제 사건 닫음', /if \(status === 'resolved'\) \{ try \{ sameIssueDone\(inc\)/.test(G) && /key\(x\) !== k/.test(G) && /j\.manual/.test(G));
+chk('13 sameIssueDone 대기열 비면 0', agent.sameIssueDone({ id: 'x', rule: 'R1', title: 't' }) === 0);
+try { agent.dispose && agent.dispose(); watch.dispose && watch.dispose(); im.dispose && im.dispose(); } catch { }
+try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

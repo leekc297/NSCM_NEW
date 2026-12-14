@@ -1,81 +1,181 @@
 {
- "id": "20261203085826_SELF",
- "at": "2026-12-03T08:58:26+09:00",
- "ms": 1796255906774,
- "source": "self",
- "status": "pending",
- "sig": "batch job 카드 선행 대기 뒤에 선행 파일을 만들 요청 제목 표시",
- "title": "BATCH JOB 카드 '선행 대기:' 뒤에 선행 파일을 만들 요청 제목 표시",
- "evidence": "개선안 20261202133236_SELF before_after 의 카드 표시 부분. view().reqs[].producer({id,title} 또는 null)는 이번에 orch-batch.js 에 들어감. tools/VibeManager/orchestra.js 918행 근처 '선행 대기:' 표시는 아직 producer 를 쓰지 않음",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "'선행 대기: <after>' → producer 가 있으면 '선행 대기: <after> (만들 요청: <producer.title>)', producer 가 null 이고 orphan 이면 지금 막힘 표시 그대로 둠",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js · node tools/VibeManager/test/run_all.js tools/VibeManager. 반영 전 미측정",
- "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202133236_SELF",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203085826_SELF",
+  "at": "2026-12-03T08:58:26+09:00",
+  "ms": 1796255906774,
+  "source": "self",
+  "status": "applied",
+  "sig": "batch job 카드 선행 대기 뒤에 선행 파일을 만들 요청 제목 표시",
+  "title": "BATCH JOB 카드 '선행 대기:' 뒤에 선행 파일을 만들 요청 제목 표시",
+  "evidence": "개선안 20261202133236_SELF before_after 의 카드 표시 부분. view().reqs[].producer({id,title} 또는 null)는 이번에 orch-batch.js 에 들어감. tools/VibeManager/orchestra.js 918행 근처 '선행 대기:' 표시는 아직 producer 를 쓰지 않음",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "'선행 대기: <after>' → producer 가 있으면 '선행 대기: <after> (만들 요청: <producer.title>)', producer 가 null 이고 orphan 이면 지금 막힘 표시 그대로 둠",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js · node tools/VibeManager/test/run_all.js tools/VibeManager. 반영 전 미측정",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-11T01:46:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T01:48:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7801, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self0146"
+    },
+    {
+      "at": "2026-12-11T01:49:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11 01:54:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-11T01:56:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7801, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11 01:56:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261211015652_SELF"
+    },
+    {
+      "at": "2026-12-11T01:56:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-11 01:49:50) → 반영 뒤(01:52:14~01:54:05). node --check orchestra.js: check-ok → check-ok. t_webview_syntax.js: 'ALL PASS' → 'ALL PASS'(FAIL 0). run_all.js: 'SOME FAIL 파일 294/296 PASS 7801 FAIL 5 106.6s' → 'SOME FAIL 파일 294/296 PASS 7801 FAIL 5 106.1s', 실패 파일 t_spec_ctx.js, t_tokwatch.js 로 · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-11T01-49-11_20261203085826SELF_claude_orch.log",
+      "sec": 318,
+      "costUsd": 0.7990109999999998,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133236_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796921183439,
+  "autoFp": "4a12bebc18",
+  "applyStartMs": 1796921348051,
+  "aiEndMs": 1796921669775,
+  "verifyJudge": {
+    "at": "2026-12-11T01:54:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7801, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self0146",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796921811177,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js 전후 check-ok · node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager 전후 ALL PASS(FAIL 0) · node tools/VibeManager/test/run_all.js tools/VibeManager 전후 'SOME FAIL 파일 294/296 PASS 7801 FAIL 5'(t_spec_ctx.js N1, t_tokwatch.js T5 = 반영 전부터 어긋난 항목, 새 실패 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js"
+    ],
+    "verify_result": "반영 전(2026-12-11 01:49:50) → 반영 뒤(01:52:14~01:54:05). node --check orchestra.js: check-ok → check-ok. t_webview_syntax.js: 'ALL PASS' → 'ALL PASS'(FAIL 0). run_all.js: 'SOME FAIL 파일 294/296 PASS 7801 FAIL 5 106.6s' → 'SOME FAIL 파일 294/296 PASS 7801 FAIL 5 106.1s', 실패 파일 t_spec_ctx.js, t_tokwatch.js 로 같음. doc_style.py orchestra.js --quiet: '문장 87 | 위반 0' → '문장 87 | 위반 0'. 989행 map 식 직접 평가: producer 있음 '(선행 대기: Doc/p4/gate.md (만들 요청: P4 요청))', producer null '(선행 대기: Doc/p4/gate.md)', orphan '(선행 결과 없음, 확인 필요: Doc/p4/gate.md)' + GATE 다시 판정 링크.",
+    "note": "orchestra.js:989 대기 줄에 !r.orphan && r.producer.title 일 때 ' (만들 요청: <제목>)'(영문 ' (made by: ')를 붙임. producer 는 orch-batch.js:155 producerOf, :415 view().reqs 에 이미 있음. 먼저 반영된 안 8건은 989행 '선행 대기' 표시를 다루지 않아 resolved_by 없음. 동작 시험은 대상 밖 파일(t_orch_batch.js)이라 추가하지 않고 followups 로 올림.",
+    "followups": [
+      {
+        "title": "BATCH JOB 카드 '만들 요청' 표시 시험 추가",
+        "evidence": "tools/VibeManager/test/t_orch_batch.js:167 이 카드 대기 줄(data-bjg)만 검사하고 orchestra.js:989 의 r.producer 표시는 검사하지 않음. 이번 targets 에 t_orch_batch.js 가 없어 추가하지 못함",
+        "targets": [
+          "tools/VibeManager/test/t_orch_batch.js"
+        ],
+        "before_after": "producer 표시 검사 없음 → orchestra.js 원문에 \"!r.orphan&&r.producer&&r.producer.title\" 와 \"만들 요청: \" 이 있는지 chk 1줄 추가",
+        "verify": "node tools/VibeManager/test/t_orch_batch.js. 지금 값 = 해당 chk 없음(미측정). 기대값 = 새 chk PASS, 기존 FAIL 수 변화 없음",
+        "rollback": "t_orch_batch.js 에서 추가한 chk 1줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203085826_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

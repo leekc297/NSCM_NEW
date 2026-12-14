@@ -1,0 +1,66 @@
+{
+ "proposal": {
+  "id": "20261209120612_SELF",
+  "title": "생성물(.pyc, .vsix, .log) 제외 사유 추가 여부",
+  "evidence": "분류 원장에 없음 494건 중 .pyc 389, .vsix 70, .log 27(2026-12-09 11:15 재계산)",
+  "targets": [
+   "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "before_after": "남음 486건 → 제외 사유 __pycache__/.vsix/.log 로 제외 행",
+  "verify": "제외 행 수 지금 13787 → 기대 14273, 합계 16624 유지",
+  "sig": "생성물 .pyc .vsix .log 제외 사유 추가 여부",
+  "check": "FU",
+  "selfKey": "FU|20261209103357_SELF_2"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python %TEMP%/p9mv/check_excl.py. 반영 전 18:51:11 '이동 2150 제외 13787 남음 687 합계 16624' → 반영 뒤 18:51:36 '이동 2150 제외 14276 남음 198 합계 16624'. 합계 16624 유지는 맞음. 제외 행 수는 기대 14273 과 3건 다름. 원인 = 개선안 evidence 의 .pyc 389 가 오집계이고 실측 392(.vsix 70, .log 27 은 일치). 맞는 기대값 = 13787 + 489 = 14276"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "verify_result": "2026-12-13 18:51:11 반영 전 '이동 2150 제외 13787 남음 687 합계 16624' → 18:51:36 반영 뒤 '이동 2150 제외 14276 남음 198 합계 16624'. 사유별 추가 __pycache__ 392, .vsix 70, .log 27. '중복 경로 0', '백업 대비 없어진 줄 0 늘어난 줄 489', 'refs.csv 에 나오는 새 제외 경로 []'. 남음은 디스크를 다시 스캔하지 않고 2026-12-09 스캔 기록 %TEMP%/p9mv/stay_paths.json 689건 중 move_list 밖 경로로 셈",
+  "note": "변경 내용은 before_after 의 규칙대로 들어갔고 기대 건수만 다름. .pyc 392 근거: .vibe/logs/2026-12-09T11-02-11_20261209103357SELF2_claude_orch.log 135줄 'unledgered 494' 폴더별 .pyc 합계 392, 494 - 소스 5 = 489. 되돌리지 말고 verify 기대값을 14276 으로 고쳐 다시 판정하는 것을 권장. 앞선 반영 20261209143140_SELF 는 quick.json, user_rules.json 이동 행 2건이라 이 안과 겹치지 않음. 추가 스크립트 %TEMP%/p9mv/add_excl.py(저장소 밖), 크기 칸은 2026-12-13 디스크 값. 생성 스크립트 %TEMP%/p9mv/gen_move_list.py 의 excl() 은 고치지 않아 그것으로 재생성하면 489행이 빠짐. p9_move.py 복사 시험은 미실행",
+  "followups": [
+   {
+    "title": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 101건 빼기",
+    "evidence": "2026-12-13 18:51:36 move_list 와 stay_list 경로 겹침 103건(반영 전 2건). 늘어난 101건은 tools/Analysis 등 프로젝트 전용 폴더의 __pycache__, .log. stay_list 생성 규칙(%TEMP%/p9_stay_split.py 1번 주석)은 move_list 제외 행을 넣지 않음",
+    "targets": [
+     "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "before_after": "stay_list 290행 중 move_list 제외 행과 같은 경로 101행 → 삭제하고 순번 다시 매김. 종전 겹침 2건은 구분을 확인한 뒤 처리",
+    "verify": "python %TEMP%/p9mv/check_excl.py 의 'stay_list 와 겹침'. 지금 103 → 기대 2(종전 2건을 그대로 둘 때)",
+    "rollback": "stay_list.csv 백업으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "18:47:15 VMO 자동(게이트 통과 조건): 승인",
+  "18:48:07 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:32:32), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1847",
+  "18:48:12 VMO: 반영 시작",
+  "18:52:13 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "18:52:13 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-13 18:51:11 반영 전 '이동 2150 제외 13787 남음 687 합계 16624' → 18:51:36 반영 뒤 '이동 2150 제외 14276 남음 198 합계 16624'. 사유별 추가 __pycache__ 392, .vsix 70, .log 27. '중복 경로 0', '백업 대비 없어진 줄 0 늘어난 줄 489', 'refs.csv 에 나오는 새 제외 경로 []'. 남음은 디스크를 다시 스캔하지 않고 2026-12-09 스캔 기록 %TEMP%/p9mv/stay_ · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209120612_SELF",
+ "heldFollowups": [
+  {
+   "title": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 101건 빼기",
+   "evidence": "2026-12-13 18:51:36 move_list 와 stay_list 경로 겹침 103건(반영 전 2건). 늘어난 101건은 tools/Analysis 등 프로젝트 전용 폴더의 __pycache__, .log. stay_list 생성 규칙(%TEMP%/p9_stay_split.py 1번 주석)은 move_list 제외 행을 넣지 않음",
+   "targets": [
+    "Doc/vm_multi_project/p9/stay_list.csv"
+   ]
+  }
+ ],
+ "followups": []
+}

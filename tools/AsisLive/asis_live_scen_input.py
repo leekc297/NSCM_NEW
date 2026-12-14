@@ -2,6 +2,7 @@
 """셀 값 입력 분기 · 시트 전환 분기 실행 (2026-11-13, 플랜 P6-2)
 
   python tools/AsisLive/asis_live_scen_input.py <ID> [ID ...] [--tabs] [--input]     (둘 다 생략 = 둘 다)
+  python tools/AsisLive/asis_live_scen_input.py <ID> [--tabs|--input] --only=<목록 파일>   (한 줄에 시나리오 ID 1개 · 목록 분기와, 목록 밖이지만 정적 판정이 없는 분기만 실행 · 실행 분기 0건이면 런처를 띄우지 않음 · 규칙 = asis_live_scen_run.only_pick · 2026-12-10)
 대상  Doc/asislive/<ID>/scenarios_cov.csv 의 진입점
         시트 전환  event:<그리드>.ActiveSheetChanged | ActiveSheetChanging   (SheetTabClick 은 탭을 마우스로 눌러야 나는 이벤트라 대상에서 뺀다 — 실행 근거로 적지 않는다)
         셀 값 입력 event:<그리드·데이터 모델>.Change | Changed | EditChange | EditModeOff | LeaveCell | CellChanged
@@ -47,6 +48,15 @@ def targets(mid):
                 inp.append({"id": r["scenario_id"], "text": (r.get("guard") or "") + " " + (r.get("observe") or "")})
                 if any(SAVE.search(x.split(".")[-1]) for x in (r.get("endpoints") or "").split(";") if x.strip()): bad.append(r["scenario_id"])
     return {"tab": tab, "input": inp, "input_save_like": bad}
+
+
+def only_filter(mid, t):
+    """2026-12-10 VMO 20261203170718_SELF: --only 목록(SR.ONLY)이 있으면 시트 전환·셀 입력 분기를 실행 분기(SR.only_pick 규칙)로 줄인다. 없으면 t 그대로.
+       input_save_like 는 줄이지 않는다(값 입력은 열 단위라 목록 밖 저장 계열 분기도 탈 수 있음 · 종전 안전 판정 유지)"""
+    go = SR.only_go(mid, {x["id"] for x in t["input"]} | {i for l in t["tab"].values() for i in l})
+    if go is None: return t
+    tab = {k: [x for x in v if x in go] for k, v in t["tab"].items()}
+    return {"tab": {k: v for k, v in tab.items() if v}, "input": [x for x in t["input"] if x["id"] in go], "input_save_like": t["input_save_like"]}
 
 
 def open_find(host, mid, out):
@@ -169,14 +179,16 @@ def main():
     av = sys.argv[1:]; ids = [a.upper() for a in av if not a.startswith("-")]
     do_t = "--tabs" in av or "--input" not in av; do_i = "--input" in av or "--tabs" not in av
     if not ids: print(__doc__); return 2
-    plan = {m: targets(m) for m in ids}; work = []
+    SR.ONLY = SR.only_ids(av)                                # 2026-12-10 --only=<목록 파일> · 종전에는 허용만 하고 targets 전체(정적 분기 포함)를 실행함
+    plan = {m: only_filter(m, targets(m)) for m in ids}; work = []
     for m in ids:
         t = plan[m]
+        if SR.ONLY is not None: print("[%s] 실행 대상 시트 전환 %d · 셀 값 입력 %d" % (m, sum(len(v) for v in t["tab"].values()), len(t["input"])), flush=True)
         if do_t and t["tab"]: work.append((m, "tab"))
         if do_i and t["input"]:
             if t["input_save_like"]: print("[%s] 셀 입력 분기에 저장 계열 호출이 있는 분기 %d개 — 입력하지 않음" % (m, len(t["input_save_like"])))
             else: work.append((m, "input"))
-        if not (t["tab"] or t["input"]): print("[%s] 시트 전환·셀 값 입력 분기 없음 — 런처를 띄우지 않음" % m)
+        if not (t["tab"] or t["input"]): print("[%s] 시트 전환·셀 값 입력 %s 없음 — 런처를 띄우지 않음" % (m, "실행 분기(--only 적용)" if SR.ONLY is not None else "분기"))
     if not work: return 0
     if not R.acquire_lock("scen_input"): print("[ERROR] 다른 AS-IS 실측이 끝나지 않음"); return 3
     host, info, why = R.start_session(P("Doc", "asislive", "_cmd_input_" + time.strftime("%H%M%S")))

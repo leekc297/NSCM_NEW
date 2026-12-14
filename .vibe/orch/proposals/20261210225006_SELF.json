@@ -1,0 +1,208 @@
+{
+  "id": "20261210225006_SELF",
+  "at": "2026-12-10T22:50:06+09:00",
+  "ms": 1796910606729,
+  "source": "self",
+  "status": "applied",
+  "sig": "대기 목록 경과 n초 갱신 eltick 선택자 시험 가짜 선택자 보정 rn",
+  "title": "VMO 대기 목록 경과 1초 갱신(aWait 경과 칸을 elT 로, elTick 선택자 추가, 시험 가짜 선택자 보정)",
+  "evidence": "R311 원문 '대기 중에도'. orchestra.js:1297 aWait 경과 칸 = aDur(x.sec) 고정값. orchestra.js:1198 elTick 선택자 '#bRun .el,#bjBody .el' 에 #bWait 없음. test/t_orch_bjrun.js:29 가짜 querySelectorAll 이 선택자 문자열 전체 일치로 비교해 선택자를 늘리면 실패함(게이트 2026-12-10 22:49:00 'FAIL R311 1초 갱신 79초'). 스크롤 부분은 orchestra.js:942 bjKeep 으로 이미 반영돼 이번 안에서 뺌 (반영 실패한 20261201195838_SELF 를 고친 안 · 원인 tools/VibeManager/test/t_orch_bjrun.js:29 의 가짜 document.querySelectorAll 이 선택자가 '#bRun .el,#bjBody .el' 과 같을 때만 경과 칸을 돌려줌. 반영 때 orchestra.js:1198 elTick 선택자에 '#bWait .el' 을 붙여 가짜 함수가 [] 를 돌려줬고 칸이 '79초'로 남아 'R311 1초 갱신'이 실패함(게이트 2026-12-10 22:49:00, 실패 시험만 다시 돌린 22:48:56 에도 같은 실패라 환경 문제 아님). 시험 파일이 targets 에 있었으나 반영 결과 note 는 '이번 변경과 닿지 않아 고치지 않음'. 스크롤 부분은 orchestra.js:942 bjKeep, :990 에 이미 반영돼 있음)",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_load_rings.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_need_act.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "orchestra.js:1297 aWait 경과 칸 aDur(x.sec) → elT(elAt('w'+(x.screen||'')+'|'+(x.kind||''),x,d.at),x.sec). orchestra.js:1198 elTick 선택자 '#bRun .el,#bjBody .el' → '#bRun .el,#bjBody .el,#bWait .el'. t_orch_bjrun.js:29 가짜 querySelectorAll 을 쉼표로 나눈 선택자 목록에 '#bRun .el' 이 있으면 els 를 돌려주게 바꿈. 선택자에 '#bWait .el' 이 있는지와 aWait 가 \"elAt('w'\" 를 쓰는지 보는 검사 1건 추가",
+  "verify": "node tools/VibeManager/test/t_orch_bjrun.js: 반영 전 미측정(게이트 2026-12-10 22:47 기록은 시험 다시 잼 앞 S2 결과 fail, 이 안 반영 전 FAIL 행 중 'R311 1초 갱신' 없음) → 반영 뒤 'R311 1초 갱신' PASS, 'R311 대기 목록 1초 갱신' PASS 1건 늘어남, FAIL 행 중 R311 0건. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 FAIL 행이 늘지 않음",
+  "rollback": "백업 태그의 orchestra.js, t_orch_bjrun.js 두 파일 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T22:50:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T22:52:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7770, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self2250"
+    },
+    {
+      "at": "2026-12-10T22:52:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T22:54:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 42개 파일 통과, 시험 39개 통과(8초), 문장 규칙 위반 0 · 13.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T22:54:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 22:53:43 node --check orchestra.js, t_orch_bjrun.js = SYNTAX_OK. t_orch_bjrun.js 78 → 79 PASS, 'PASS R311 1초 갱신 83초', 'PASS R311 대기 목록 1초 갱신', ALL PASS. t_webview_syntax.js FAIL 0 → 0, PASS 126 → 126. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet = 'orchestra.js |  · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T22-52-37_20261210225006SELF_claude_orch.log",
+      "sec": 80,
+      "costUsd": 0.8222518,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orch-undo.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T22:57:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7794, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-11T14:36:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130173528_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_load_rings.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_need_act.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "repairOf": "20261201195838_SELF",
+  "repairRoot": "20261201195838_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796910623984,
+  "autoFp": "89282dbde6",
+  "applyStartMs": 1796910756614,
+  "aiEndMs": 1796910838028,
+  "verifyJudge": {
+    "at": "2026-12-10T22:54:02+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 42개 파일 통과, 시험 39개 통과(8초), 문장 규칙 위반 0 · 13.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self2250",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796910856463,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_bjrun.js: 반영 전 PASS 78, FAIL 0, ALL PASS(22:53:12) → 반영 뒤 PASS 79, FAIL 0, ALL PASS(22:53:43). 'PASS R311 1초 갱신 83초' 유지, 'PASS R311 대기 목록 1초 갱신' 1건 늘어남, R311 FAIL 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 FAIL 0, PASS 126 → 반영 뒤 FAIL 0, PASS 126, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_bjrun.js"
+    ],
+    "verify_result": "2026-12-10 22:53:43 node --check orchestra.js, t_orch_bjrun.js = SYNTAX_OK. t_orch_bjrun.js 78 → 79 PASS, 'PASS R311 1초 갱신 83초', 'PASS R311 대기 목록 1초 갱신', ALL PASS. t_webview_syntax.js FAIL 0 → 0, PASS 126 → 126. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet = 'orchestra.js | 문장 86 | 위반 0' (반영 전 0 → 0)",
+    "note": "orchestra.js:1198 elTick 선택자에 '#bWait .el' 추가. orchestra.js:1297 aWait 경과 칸 aDur(x.sec) → elT(elAt('w'+(x.screen||'')+'|'+(x.kind||''),x,d.at),x.sec). t_orch_bjrun.js:29 가짜 querySelectorAll 을 쉼표로 나눈 목록에 '#bRun .el' 이 있으면 els 를 돌려주게 바꿈. 'R311 대기 목록 1초 갱신' 검사 1건 추가. targets 의 나머지 test 파일 38개는 이번 변경과 닿지 않아 고치지 않음. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트가 돌리므로 실행하지 않음"
+  },
+  "snap": "prop_20261210225006_SELF",
+  "earlyClosed": "2026-12-10T22:54:17+09:00",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
+}

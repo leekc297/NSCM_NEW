@@ -8,7 +8,7 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'afterwork-')); const vibeDir = path.join(root, '.vibe');
 fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true });
-const setCfg = o => fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: Object.assign({ afterWorkDelaySec: 10 }, o || {}) }));
+const setCfg = o => fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: Object.assign({ afterWorkDelaySec: 10, improveByRole: false }, o || {}) /* 2026-12-10 improveByRole 기본 켬 = 작업 뒤 컨설팅 안 함. 아래 시험은 종전 동작(끔), 기본 동작은 t_improve_by_role.js */ }));
 setCfg();
 const calls = [];
 const cs = { ready: () => true, init: () => { }, check: async () => { calls.push('scan'); return { items: [{ key: 'S16|K1' }], info: { at: 'x' } }; }, maybeDiagnose: async o => { calls.push(`diag:${o.cfg.checkerDiagGapHours}`); return { added: 1 }; } };

@@ -1,7 +1,7 @@
 // condplan(2026-12-02 20261202070652_SELF 조회조건 계획 먼저 적용) 자체 시험. 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..', '..');
-const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
 const load = () => { const m = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', ts.transpileModule(fs.readFileSync(path.join(__dirname, 'condplan.ts'), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020', esModuleInterop: true } }).outputText)(m, m.exports, require, __dirname); return m.exports; };
 let fail = 0; const chk = (n, v) => { console.log(v ? 'PASS' : 'FAIL', n); if (!v) fail++; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cplan-')); const F = path.join(dir, 'cond_plan.json');
@@ -106,7 +106,10 @@ const run = async () => {
     // 2026-12-03 20261202093226_SELF: gen-e2e 단독 콤보 순회가 60초 상한 멈춤을 '후보 전부 0행'으로 적지 않음
     const ge = fs.readFileSync(path.join(__dirname, '..', 'gen-e2e.js'), 'utf8');
     chk('gen-e2e: 단독 콤보 순회에 tried 를 넘기고 상한 표시가 있으면 그 문구와 남은 후보 미측정으로 적음',
-      /import \{ SWEEP_CAP_TAG \} from '\$\{path\.relative\(specs, path\.join\(__dirname, 'lib', 'condplan'\)\)/.test(ge) && /const tr: string\[\] = \[\]; const sw = await sweepCondCombos\(nscm, 1, tr\)/.test(ge) && /const cap = tr\.find\(t => t\.startsWith\(SWEEP_CAP_TAG\)\);/.test(ge) && /: cap \? cap \+ ' · 남은 후보 미측정' : '후보 전부 0행'/.test(ge) && !/sweepCondCombos\(nscm, 1\)\./.test(ge)); }
+      /import \{ SWEEP_CAP_TAG \} from '\$\{path\.relative\(specs, path\.join\(__dirname, 'lib', 'condplan'\)\)/.test(ge) && /const tr: string\[\] = \[\]; (let swErr = ''; )?const sw = await sweepCondCombos\(nscm, 1, tr\)/.test(ge) && /const cap = tr\.find\(t => t\.startsWith\(SWEEP_CAP_TAG\)\);/.test(ge) && /: cap \? cap \+ ' · 남은 후보 미측정' : '후보 전부 0행'/.test(ge) && !/sweepCondCombos\(nscm, 1\)\./.test(ge));
+    // 2026-12-11 20261203125916_SELF: 순회 예외를 null 로 삼키고 '후보 전부 0행'으로 적지 않음
+    chk('gen-e2e: 단독 콤보 순회 예외는 문구를 받아 순회 오류와 남은 후보 미측정으로 적음(후보 전부 0행보다 먼저)',
+      !/sweepCondCombos\(nscm, 1, tr\)\.catch\(\(\) => null\)/.test(ge) && /sweepCondCombos\(nscm, 1, tr\)\.catch\(\(e: unknown\) => \{ swErr = /.test(ge) && /: swErr \? '순회 오류: ' \+ swErr \+ ' · 남은 후보 미측정' : cap \? cap/.test(ge)); }
   // 실제 계획 파일(읽기만): SSP0005 가 있으면 후보가 나오는지
   const real = path.join(ROOT, 'Doc', 'verify', 'SSP0005', 'cond_plan.json');
   if (fs.existsSync(real)) { process.env.COND_PLAN_FILE = real; c = load(); const rp = c.loadPlan(); const rs = c.planSheet(rp, ['Shipment Working Day']); const rc = c.planCands(rs, 2); const rz = c.planZero(rp, rs, rs && rs.user || '', Date.parse(String(rp.at).replace(' ', 'T')) + 60_000);

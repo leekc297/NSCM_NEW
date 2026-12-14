@@ -3,7 +3,7 @@
   "at": "2026-12-04T10:50:06+09:00",
   "ms": 1796349006319,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "reactn nscm 팩 계약에 tobefe.port 추가",
   "title": "react18-nscm 팩 계약에 tobeFe.port() 추가",
   "evidence": "tools/packs/tobe-fe/react18-nscm/contract.js 와 pack.json provides 에 port 가 없음. packVal('tobeFe.port') 가 종전 값 5173 을 씀",
@@ -19,10 +19,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:27:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:28:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/303개 파일 통과(PASS 8136, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:26:19), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1727"
+    },
+    {
+      "at": "2026-12-12T17:28:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:28:55+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204105008_SELF 으로 이미 해결됨(AI 확인: 20261204105008_SELF 반영으로 해결됨. 근거: tools/packs/tobe-fe/react18-nscm/pack.json:19 values.port 5173, contract.js:100-105 tobeFe.port() 정의와 exports, tools/VibeManager/orch-dict.js:34 fePort 가 callPack('to). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204080748_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797064048441,
+  "autoFp": "ba47edc646",
+  "applyStartMs": 1797064102228,
+  "aiEndMs": 1797064128933,
+  "verifyJudge": {
+    "at": "2026-12-12T17:28:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204105008_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204105008_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_dict_pack.js → 'PASS R6 (8080, 5173)', '4/4 ALL PASS'. node -p 로 contract.js 의 tobeFe.port() 호출 → 5173"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 17:28 실행. t_orch_dict_pack.js 출력 '4/4 ALL PASS', contract.js tobeFe.port() 출력 {\"port\":5173}. 이번에 파일을 고치지 않아 반영 전 → 반영 뒤 값이 같음(4/4 ALL PASS, 5173 → 4/4 ALL PASS, 5173)",
+    "note": "20261204105008_SELF 반영으로 해결됨. 근거: tools/packs/tobe-fe/react18-nscm/pack.json:19 values.port 5173, contract.js:100-105 tobeFe.port() 정의와 exports, tools/VibeManager/orch-dict.js:34 fePort 가 callPack('tobeFe','port') 를 읽음"
+  }
 }

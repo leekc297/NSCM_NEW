@@ -1,0 +1,155 @@
+{
+  "id": "20261212_120208_R12_ALL_2",
+  "at": "2026-12-12T12:02:08+09:00",
+  "ms": 1797044528805,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 2건",
+  "screen": "",
+  "sig": "R12|S13|U50|20261209021009_SELF",
+  "count": 1,
+  "repeat": null,
+  "detail": "24시간 안 · 작업 모드 DB_ONLY · 20261204040426_SELF_2 반려 2026-12-11 17:40 · 처리 가능 대상 tools/Harness/rules/improve_discover_ignore.csv / 20261209021009_SELF 반려 2026-12-12 10:55 · 처리 가능 대상 tools/DbConn/dbconn.json, .env.asis, <프로젝트>/vibe/gen/db/compile_env.json 외 1개",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U50|20261209021009_SELF",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T12:03:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T12:06:33+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U50 감지기 humanWaitOverReject(tools/VibeManager/orch-usercheck.js:1581-1583)가 VMO 반려를 사유와 상관없이 처리 가능한 안으로 셈. 지적된 20261204040426_SELF_2, 20261209021009_SELF 는 repair.decision reject 이고 할 일이 없어 반려한 안임. 고칠 안 20261210122129_INC 가 BATCH JOB 145번째로 대기 중이고, 사건 key 끝의 안 id 가 반려마다 바뀌어 orch-selfcheck.js:874, 88 · 같은 개선안이 이미 있음 20261210122129_INC(pending, 자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212120631_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T12-03-45_claude_orch.log",
+      "sec": 161,
+      "turns": 26,
+      "costUsd": 1.1958544000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T14:42:16+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210122129_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:09+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 569분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:06+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:36+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:50:57+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:07+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 151분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T06:08:09+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U50 감지기 humanWaitOverReject(tools/VibeManager/orch-usercheck.js:1581-1583)가 VMO 반려를 사유와 상관없이 처리 가능한 안으로 셈. 지적된 20261204040426_SELF_2, 20261209021009_SELF 는 repair.decision reject 이고 할 일이 없어 반려한 안임. 고칠 안 20261210122129_INC 가 BATCH JOB 145번째로 대기 중이고, 사건 key 끝의 안 id 가 반려마다 바뀌어 orch-selfcheck.js:874, 880 의 같은 key 중복 방지에 걸리지 않고 새 사건이 생김.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "반려 2건의 repair 기록과 지금 상태 대조",
+        "result": "2건 모두 decision reject. session_work.json 에 '작업 8개' 0건, C:\\Projects 아래 vibe/gen 폴더 0개"
+      },
+      {
+        "grade": "A",
+        "what": "U50 과거 사건과 대기 개선안 대조",
+        "result": "U50 사건 4건이 같은 원인. 앞 3건은 개선안 20261210122129_INC 로 연결됨. 이 안은 pending, B20261212_102540 의 145번째"
+      },
+      {
+        "grade": "A",
+        "what": "감지기 자체 시험 실행",
+        "result": "ALL PASS, FAIL 0건. U50 표본에 진단 reject 반려가 없어 이 오판을 잡지 못함"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_orch_usercheck.js → ALL PASS, FAIL 0건(2026-12-12 12:04:53). 수정 전 상태의 시험임. 수정 뒤 검증은 미실행(수정하지 않음, 대기 안 반영 때 실행)",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L3",
+    "levelWhy": "같은 규칙 U50 의 오판 사건 4건(20261210_055349_R12_ALL_2, 20261210_202328_R12_ALL, 20261211_183424_R12_ALL, 20261212_120208_R12_ALL_2). 2건 이상 조건에 듦. 수정안이 아직 반영되지 않아 반영 뒤 재발은 아니며 L4 조건에 들지 않음",
+    "proposal": {
+      "title": "U50 감지기가 할 일 없어 반려한 안(진단 decision reject)을 처리 가능한 안으로 세지 않게 함",
+      "dupOf": "20261210122129_INC",
+      "level": "L3",
+      "levelWhy": "같은 규칙 U50 의 오판 사건 4건. 공통 원인은 humanWaitOverReject 가 repair.decision 을 읽지 않는 것 1개",
+      "evidence": "사건 20261212_120208_R12_ALL_2. orch-usercheck.js:1581-1583 이 반려 줄의 by 만 봄. 20261204040426_SELF_2, 20261209021009_SELF 모두 repair.decision reject, cause 있음",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: VMO 반려를 전부 셈. 후: repair.decision 이 reject 이고 cause 가 있는 반려는 셈에서 뺌. 포기로 끝난 반려(같은 원래 안 반복 실패, 고친 안 내용 빔)는 계속 셈",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 이번 2건 모양의 표본을 넣어 0건, 포기 반려 표본 1건 확인. 지금 S13|U50 항목 1건(대상 2건), 이 변경만으로 같은 2건은 0건 기대",
+      "rollback": "VMO 가 반영 전에 만든 백업에서 대상 파일 2개 복원",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U50"
+        ],
+        "funcs": [
+          "orch-usercheck.js:humanWaitOverReject"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "감지기를 고치는 개선안이 대기 중이면 같은 지적 번호의 새 key 를 새 사건으로 올리지 않고 기존 사건 횟수만 올림",
+        "evidence": "orch-selfcheck.js:874, 880 은 key 가 같을 때만 기존 사건에 연결함. U50 key 는 S13|U50|<마지막 안 id>(orch-usercheck.js:1596)라 반려마다 바뀜. 개선안 20261210122129_INC 하나를 두고 사건 4건이 생겼고 앞 3건의 Claude 비용 합계 2.28 USD. open_proposals.md 에서 orch-selfcheck.js 대상 안의 제목을 보았고 같은 안을 찾지 못함",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_selfcheck.js"
+        ],
+        "before_after": "전: key 가 다르면 watch.raise 로 새 사건을 만듦. 후: syncIncidents 에서 S13|U<n> 항목이면 같은 U<n> 의 열린 R12 사건을 찾음. 그 사건의 waitProp 개선안 recurSig.funcs 에 user_checks.json 의 U<n> detector 함수가 있으면 새 사건 없이 count 와 새 key, detail 만 기록함. recurSig.funcs 가 없거나 함수가 다르면 종전대로 새 사건을 만듦. 닫기 루프(886행)는 이번 점검의 다른 key 가 같은 사건에 연결돼 있으면 gone 표시를 하지 않음",
+        "verify": "t_orch_selfcheck.js 에 표본 추가: U50 사건과 대기 안(funcs humanWaitOverReject)이 있을 때 key 가 다른 U50 항목 → 새 사건 0건, count 2. funcs 없는 안 → 새 사건 1건. 안이 applied → 새 사건 1건. node tools/VibeManager/test/t_orch_selfcheck.js 통과. 지금 잰 값: 개선안 1건에 열린 U50 사건 4건. 기대: 같은 조건에서 새 사건 0건. 시험 반영 전 미측정",
+        "rollback": "VMO 가 반영 전에 만든 백업에서 대상 파일 2개 복원",
+        "impact": "fix",
+        "level": "L3",
+        "levelWhy": "개선안 1건을 두고 같은 원인의 새 사건이 4건 생김. 공통 원인은 key 일치로만 중복을 막는 syncIncidents"
+      }
+    ]
+  },
+  "proposal": "20261210122129_INC",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213000637_SELF",
+    "at": "2026-12-13T00:06:41+09:00"
+  },
+  "progressAt": "2026-12-13T00:06:41+09:00",
+  "gone": true
+}

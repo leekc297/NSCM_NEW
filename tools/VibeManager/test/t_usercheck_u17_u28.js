@@ -63,5 +63,21 @@ chk('U28 ② workbench.js orch:uiStat 줄에 panel.visible 과 noteUi(m)', fs.re
 chk('U28 ② 정상 조회 뒤 60초 안 보고(다시 그리기 전) = 판정 안 함', D.aiUsageShown({ params: { toleranceMin: 2 } }, x()).length === 0);
 fs.writeFileSync(sf, JSON.stringify({ lastTry: now, lastOk: 0, err: 'x', pid: process.pid })); usage = null;
 chk('U28 정상 조회 없음 = U27 몫, U28 판정 없음', D.aiUsageShown({ params: {} }, x()).length === 0);
+// 2026-12-12 개선안 20261211155419_INC: 네트워크 실패 뒤 60초 재시도 중에는 U27 '값 오래됨'(기준 20분)이 나오지 않음. claude-usage.tick0 이 쓴 상태 기록을 U27 감지기가 읽음
+{
+  const CU = require(path.join(dir, 'claude-usage.js')); const U27 = L.find(u => u.id === 'U27'); const realNow = Date.now; let clock = realNow(); Date.now = () => clock;
+  try {
+    fs.rmSync(path.join(vibeDir, 'orch', 'ai_usage.json'), { force: true }); CU.start(vibeDir);
+    fs.writeFileSync(sf, JSON.stringify({ lastOk: clock - 10 * 60000 })); // 정상 조회 10분 뒤 첫 실패
+    const stale = () => D.aiUsageStale(U27, x()).filter(o => o.key === 'S13|U27|aiUsage|stale');
+    for (let i = 1; i <= 4; i++) {
+      clock = Math.max(clock, CU.apiState().nextMs) + 1000; const t = clock;
+      CU.tick0(done => done({ ok: false, why: '사용량 조회 실패: ECONNRESET' }));
+      const s = JSON.parse(fs.readFileSync(sf, 'utf8')); fs.writeFileSync(sf, JSON.stringify(Object.assign(s, { lastTry: t, err: '사용량 조회 실패: ECONNRESET' }))); // fetchOnce 가 남기는 칸
+      const o = stale(); chk(`U27 네트워크 실패 ${i}번(마지막 정상 조회 ${Math.round((clock - s.lastOk) / 60000)}분 전) = 오래됨 없음`, o.length === 0, JSON.stringify(o));
+    }
+    clock += 10 * 60000; const o = stale(); chk('U27 실패가 이어져 20분 넘음 = 오래됨 fail 유지', o.length === 1 && o[0].level === 'fail', JSON.stringify(o));
+  } finally { Date.now = realNow; }
+}
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

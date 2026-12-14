@@ -1,0 +1,29 @@
+{
+  "id": "20261209_160354_R12_ALL_3",
+  "at": "2026-12-09T16:03:54+09:00",
+  "ms": 1796799834634,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-improve.restore 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-improve.restore | N_REVIEW orch-watch.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261203112618_REVIEW orch-watch.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음 ·  · 마지막 2026-12-09T16:02:32+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-improve.restore | N_REVIEW orch-watch.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_watch.js AI 편집 N건만 되돌림(반영 전과 같음) / t_orch_history_kind.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-09T16:32:53+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

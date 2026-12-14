@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-11T12:59:48+09:00",
+  "end": "2026-12-11T13:13:04+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "MSSQL  재고생성 로직이 오라클에서는 컴퍼니 기준의 데이터를 생성하고 있는데, MSSAL에서는 DIVISION, COMPANY 기준으로 데이터를 생성하면서 기준이 달라 다른 결과과 나오고 있습니다. 오라클과 같은 기준으로 변경해주세요. \nSSP_DNM_OWMS_STOCK, SSP_DNM_GMES_STOCK_81_82 2개 데이터가 MSSQL 에서 생성되지 않았습니다. 위의 기준때문에 발생한 것이면 SKI나하고, 그게 아니면 원인 찾아서 보완해주세요. \n재고가 있으면 SKIP 하도록 되어 있는데, 재고를 지우고 생성되도록 쿼리 생성해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-11T12-59-48_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

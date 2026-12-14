@@ -1,5 +1,5 @@
 {
-  "$comment": "VIBEMATE 워크벤치·사이드바 전체 메뉴 항목. kind: terminal(명령 실행) | task(steps.json 작업 id) | claude(프롬프트를 Claude 세션에 전송) | open(파일). ${id} = 패널의 화면ID 입력값, ${root} = 프로젝트 루트",
+  "$comment": "VIMAESTRO 워크벤치·사이드바 전체 메뉴 항목. kind: terminal(명령 실행) | task(steps.json 작업 id) | claude(프롬프트를 Claude 세션에 전송) | open(파일). ${id} = 패널의 화면ID 입력값, ${root} = 프로젝트 루트. kinds = 항목이 메뉴에 보이는 프로젝트 종류 배열(vibe/project.json kind 값), 없으면 전 종류",
   "stepTemplates": {
     "unverifiedLoop": {
       "desc": "미검증 해소 묶음: 미검증 해소(분류, 자동 재측정, 검사엔진 보완, 최대 2회) → 해소 게이트(열린 행 0 확인) → CheckList 재검증 1회(게이트 통과 때만). 체인이 { \"use\": \"unverifiedLoop\" } 로 부름(2026-11-26 개선안 20261126164547_SELF)",
@@ -645,6 +645,7 @@
           "hint": "2026-11-25 규칙 R78(차례로 실행하는 단계 메뉴는 메뉴 1개로 묶음). 화면ID 를 한 번 받아 1) golden_cases.csv 에 이 화면 케이스가 없을 때만 케이스 생성(gen_golden_cases.py) 2) 골든 테스트 실행(golden.py) 3) Doc/golden/_summary.md 열기까지 진행함.",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S4.goldgen",
               "title": "골든 케이스 생성",
               "desc": "golden_cases.csv 에 이 화면 케이스가 없을 때만",
@@ -1179,7 +1180,7 @@
           "sub": "분석·문서",
           "sub_en": "Analysis & Docs",
           "sub_icon": "🔭",
-          "hint": "VM(VIBEMATE) 소개 자료. 문서 작성자 = MARISOFT(고정). 대상(경영진 보고, 개발자와 운영 교육, 사내 공유)을 고르면 대상마다 1개. 출력 형식을 여러 개 고름(PowerPoint, Google Slides 가져오기용 PPTX, PDF, HTML). 양식 없이 비즈니스 제안서 디자인. 수치 = 실행 때 측정값(facts.json)만. 미래 로드맵(4GL, X-Platform → 고른 TO-BE) 포함. 결과 = Doc/VMIntro/<대상>/VM_소개_<대상>_<일자>.*",
+          "hint": "VM(VIMAESTRO) 소개 자료. 문서 작성자 = MARISOFT(고정). 대상(경영진 보고, 개발자와 운영 교육, 사내 공유)을 고르면 대상마다 1개. 출력 형식을 여러 개 고름(PowerPoint, Google Slides 가져오기용 PPTX, PDF, HTML). 양식 없이 비즈니스 제안서 디자인. 수치 = 실행 때 측정값(facts.json)만. 미래 로드맵(4GL, X-Platform → 고른 TO-BE) 포함. 결과 = Doc/VMIntro/<대상>/VM_소개_<대상>_<일자>.*",
           "jobInputs": [
             {
               "name": "date",
@@ -1503,7 +1504,7 @@
             {
               "task": "PF.batchReply",
               "title": "회신 정리",
-              "desc": "*_RESULT* → _회신정리.xlsx"
+              "desc": "회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx"
             }
           ],
           "outputs": [
@@ -1548,7 +1549,7 @@
             {
               "task": "PF.uiReply",
               "title": "회신 정리",
-              "desc": "*_RESULT* → _회신정리.xlsx"
+              "desc": "회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx"
             }
           ],
           "outputs": [
@@ -1730,7 +1731,12 @@
               "task": "S8.feGate",
               "title": "FE 게이트",
               "desc": "실제 브라우저로 화면 열기·치명 콘솔 오류 0·기준 조회 1회",
-              "optional": true
+              "optional": false
+            },
+            {
+              "task": "S8.uiGate",
+              "title": "화면 완료 게이트",
+              "desc": "ui_gate_runner.py G1~G11 · 실패면 체인 멈춤"
             },
             {
               "task": "S8.verify",
@@ -1997,7 +2003,12 @@
               "task": "S8.feGate",
               "title": "FE 게이트",
               "desc": "실제 브라우저로 화면 열기·치명 콘솔 오류 0·기준 조회 1회",
-              "optional": true
+              "optional": false
+            },
+            {
+              "task": "S8.uiGate",
+              "title": "화면 완료 게이트",
+              "desc": "ui_gate_runner.py G1~G11 · 실패면 체인 멈춤"
             },
             {
               "task": "S8.verify",
@@ -2239,7 +2250,12 @@
               "task": "S8.feGate",
               "title": "FE 게이트",
               "desc": "실제 브라우저로 화면 열기·치명 콘솔 오류 0·기준 조회 1회",
-              "optional": true
+              "optional": false
+            },
+            {
+              "task": "S8.uiGate",
+              "title": "화면 완료 게이트",
+              "desc": "ui_gate_runner.py G1~G11 · 실패면 체인 멈춤"
             },
             {
               "task": "S8.verify",
@@ -2465,6 +2481,7 @@
               "desc": "1 백업, 2 MERGE 생성, 3 확인, 4 복원"
             },
             {
+              "requiresAsis": true,
               "task": "LK.verify",
               "title": "로컬 검증",
               "desc": "AS-IS 개발 → ZIOUI1 MERGE, 값 대조, 복원 확인, ROLLBACK"
@@ -2474,6 +2491,46 @@
           "combine": true,
           "outputs": [
             "Doc/LOOKUP_이관/${id}/LOOKUP_이관_${id}_*.*"
+          ]
+        },
+        {
+          "label": "🔀 LOOKUP 이관 회신 비교",
+          "desc": "클라우드 회신 결과 → 유형별 건수 비교 Excel",
+          "label_en": "🔀 LOOKUP migration reply",
+          "desc_en": "cloud reply → count compare Excel",
+          "batch": true,
+          "kind": "chain",
+          "chainId": "lookupmigreply",
+          "needsId": true,
+          "unit": "module",
+          "modules": [
+            "SSP",
+            "SCP",
+            "DM",
+            "COMMON",
+            "ALL"
+          ],
+          "moduleLabels": {
+            "SSP": "SSP",
+            "SCP": "SCP",
+            "DM": "DM",
+            "COMMON": "COMMON",
+            "ALL": "그룹 조건 없음"
+          },
+          "sub": "생성",
+          "sub_en": "Build",
+          "sub_icon": "🧱",
+          "hint": "🔀 LOOKUP 이관 으로 만든 쿼리를 클라우드에서 실행한 뒤 회신이 오면 따로 실행. 회신 파일을 Doc/LOOKUP_이관/<그룹 묶음>/회신 폴더에 넣고 같은 그룹을 고름. 보낸 쿼리 기록(_statements.json)과 맞춰 [M1] [M3] [O1] [O2] [O3] 결과를 유형별 건수로 비교. 결과 = Doc/LOOKUP_이관/<묶음>/<쿼리 묶음>_회신비교.xlsx. DB 접속 없음",
+          "steps": [
+            {
+              "task": "LK.reply",
+              "title": "회신 비교",
+              "desc": "회신 → _회신비교.xlsx"
+            }
+          ],
+          "combine": true,
+          "outputs": [
+            "Doc/LOOKUP_이관/${id}/LOOKUP_이관_${id}_*_회신비교.xlsx"
           ]
         },
         {
@@ -2696,31 +2753,31 @@
       "title": "Module",
       "items": [
         {
-          "label": "🎼 VMO - VibeMateOrchestra",
+          "label": "🎼 VMO - VimaestroOrchestra",
           "kind": "command",
           "command": "vibeManager.openOrchestra",
-          "label_en": "🎼 VMO - VibeMateOrchestra",
+          "label_en": "🎼 VMO - VimaestroOrchestra",
           "hint": "기능, 감시. 서버, Source Download, VM Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트"
         },
         {
-          "label": "🗂️ VMW - VibeMateWork",
+          "label": "🗂️ VMW - VimaestroWork",
           "kind": "command",
           "command": "vibeManager.openJobs",
-          "label_en": "🗂️ VMW - VibeMateWork",
+          "label_en": "🗂️ VMW - VimaestroWork",
           "hint": "업무 작업, 화면 여러 개 일괄. 업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시"
         },
         {
-          "label": "🧰 VMU - VibeMateUI",
+          "label": "🧰 VMU - VimaestroUI",
           "kind": "command",
           "command": "vibeManager.openWorkbench",
-          "label_en": "🧰 VMU - VibeMateUI",
+          "label_en": "🧰 VMU - VimaestroUI",
           "hint": "화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창"
         },
         {
-          "label": "🧭 VMA - VibeMateAgent",
+          "label": "🧭 VMA - VimaestroAgent",
           "kind": "command",
           "command": "vibeManager.openWorkbenchFree",
-          "label_en": "🧭 VMA - VibeMateAgent",
+          "label_en": "🧭 VMA - VimaestroAgent",
           "hint": "화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 AI Agent 로 진행. 창 이름 VMA - 간단명칭"
         }
       ],
@@ -3082,6 +3139,13 @@
           "task": "S8.flagAgentEnabled",
           "label_en": "🤖 VMO Agent Auto Diagnosis (On / Off)",
           "hint": "사건이 생기면 VMO 에이전트가 원인 확인과 조치를 스스로 시작할지 정한다. 끄면 사람이 직접 지시한 진단만 실행한다. 값은 tools/Harness/harness.json orch.agentEnabled · 기본 켬"
+        },
+        {
+          "label": "🎭 VMO Role 적용 (켜기 / 끄기)",
+          "kind": "task",
+          "task": "S8.flagRoleEnabled",
+          "label_en": "🎭 VMO Roles (On / Off)",
+          "hint": "Role 이 역할 작업, 스스로 점검, Role BATCH JOB 을 실행할지 정한다. 켜면 보관 파일(.vibe/orch/roles/batch_parked.json)의 Role 요청을 BATCH JOB 줄 끝으로 되돌리고, 끄면 줄의 Role 요청을 보관 파일로 옮긴다. 값은 tools/Harness/harness.json orch.roleEnabled, orch.roleBatchPark · 기본 켬"
         },
         {
           "label": "🛑 VMO 중지 뒤 계속 실행 감시 (켜기 / 끄기)",

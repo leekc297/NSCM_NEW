@@ -1,0 +1,67 @@
+{
+ "proposal": {
+  "id": "20261203090811_SELF",
+  "title": "사용 중 Excel 안에 런처 문서가 열릴 때 문서만 닫히는지 실행 확인",
+  "evidence": "acts.json Excel 기록 39건 중 그 경우 0건, tools/AsisLive/excel_guard.ps1:5~8",
+  "targets": [
+   "Doc/asislive/SSP0023"
+  ],
+  "before_after": "그 경우 실행 기록 0건 → 1건(런처 문서 closed true, 사용자 문서 left)",
+  "verify": "Excel 문서 1개를 연 상태로 SSP0023 formDown 1회 실행 후 acts.json excel, excel_left 확인. 반영 전 미측정",
+  "sig": "사용 중 excel 안에 런처 문서가 열릴 때 문서만 닫히는지 실행 확인",
+  "check": "FU",
+  "selfKey": "FU|20261201183137_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "blocked",
+    "note": "Excel(PID 8368)에 %TEMP%/xg_user_doc_20261211.xlsx 를 열고 python tools/AsisLive/asis_live_scen_run.py SSP0023 --only=<SSP0023-Sc80266 목록> 실행(2026-12-11 17:56~17:57). 출력 '[ERROR] 런처 세션 시작 실패: 로그인 창 처리 실패: host exited (code 4294967295)', 종료코드 3. 원인: ClientConfig.xml:5 baseUrl http://localhost:8086/ 응답 없음(curl 000), iisexpress.exe 프로세스 없음. Doc/asislive/_cmd_scenrun_175617/001.req(login) 미처리, _host_error.txt 없음. 서버 기동은 VM 서버 서비스 담당이라 실행 불가. run 폴더 55개로 실행 전후 같아 acts.json 미생성"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "반영 전 미측정 → 반영 뒤 미측정. 2026-12-11 17:56 --plan: 버튼 10, 실행 분기 72. 17:57 실행: host exited (code 4294967295), exit 3. curl localhost:8086 → 000, localhost:80 → 200, 165.244.95.186 → 000. 12-10 07:18 _cmd_scenrun_071754 도 001.req 미처리로 같은 실패, 마지막 정상 응답 12-02 00:05 _cmd_scenrun_000532. 시험용 Excel 문서는 17:58 COM 으로 저장 없이 닫고 Excel 종료",
+  "note": "환경 문제: AS-IS 로컬 서버(IIS Express 8086) 미기동으로 런처가 로그인 전에 종료됨. 이 개선안은 실행 기록 1건을 만드는 안이라 서버가 없으면 반영할 수 없어 applied false. 8086 기동 뒤 같은 명령을 1회 실행하면 반영됨. 이 실행 중 SSP0023 의 다른 run 폴더와 파일은 수정하지 않음",
+  "followups": [
+   {
+    "title": "AS-IS 실측 실행 전 로컬 서버 8086 응답 확인, 미기동이면 사유를 적고 런처를 띄우지 않음",
+    "evidence": "2026-12-11 17:57 와 2026-12-10 07:18 실행이 'host exited (code 4294967295)' 로만 끝남. 원인인 localhost:8086 무응답은 출력에 없음. tools/AsisLive/asis_live_run.py:123~125 는 호스트 종료코드만 적고, :319 는 '로그인 창 처리 실패'로 보고함",
+    "targets": [
+     "tools/AsisLive/asis_live_run.py"
+    ],
+    "before_after": "서버 미기동 때 출력 'host exited (code 4294967295)' 에 43초 메뉴 데우기와 런처 기동이 뒤따름 → 실행 전 ClientConfig.xml baseUrl 에 HTTP 요청, 무응답이면 '[ERROR] AS-IS 서버 미기동: http://localhost:8086/' 출력, 런처를 띄우지 않고 종료",
+    "verify": "IIS Express 를 띄우지 않은 상태로 python tools/AsisLive/asis_live_scen_run.py SSP0023 --only=<목록> 실행. 지금 값: 'host exited (code 4294967295)', 약 60초 소요. 기대값: 'AS-IS 서버 미기동' 문구, 런처 미기동",
+    "rollback": "asis_live_run.py 의 사전 확인 줄 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "07:15:55 VMO: 반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0712",
+  "07:16:00 VMO: 반영 시작",
+  "07:18:45 VMO: 병렬 반영에서 합격하지 못함: 결과 JSON 없음 · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+  "17:54:47 VMO 자동(게이트 통과 조건): 승인",
+  "17:54:54 VMO: 반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 17:44:08), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1754",
+  "17:54:58 VMO: 반영 시작",
+  "17:58:48 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "17:58:48 VMO: 반영 실패. 반영 안 됨: 환경 문제: AS-IS 로컬 서버(IIS Express 8086) 미기동으로 런처가 로그인 전에 종료됨. 이 개선안은 실행 기록 1건을 만드는 안이라 서버가 없으면 반영할 수 없어 applied false. 8086 기동 뒤 같은 명령을 1회 실행하면 반영됨. 이 실행 중 SSP0023 의 다른 run 폴더와 파일은 수정하지 않음 · 대상 파일 0개 복원 · 대상 밖 변경 Doc/asislive/_rec/_batch_cmd_20261202_000128_1_0_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_batch_cmd_20261202_000128_1_0_captures/002_open_SCM_DEV.jpg, Doc/asislive/_rec/_batch_cmd_20261202_000128_1_0_captures/003_open_Progress.jpg, Doc/asislive/_rec/_batch_cmd_20261202_000128_1_0_captures/004_open_Progress.jpg, Doc/asislive/_rec/_batch_cmd_20261202_000128_1_0_captures/005_open_Progress.jpg, Doc/asislive/_rec/_batch_cmd_20261202_000128_1_0_captures/006_open_Progress.jpg 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203090811_SELF",
+ "heldFollowups": [
+  {
+   "title": "AS-IS 실측 실행 전 로컬 서버 8086 응답 확인, 미기동이면 사유를 적고 런처를 띄우지 않음",
+   "evidence": "2026-12-11 17:57 와 2026-12-10 07:18 실행이 'host exited (code 4294967295)' 로만 끝남. 원인인 localhost:8086 무응답은 출력에 없음. tools/AsisLive/asis_live_run.py:123~125 는 호스트 종료코드만 적고, :319 는 '로그인 창 처리 실패'로 보고함",
+   "targets": [
+    "tools/AsisLive/asis_live_run.py"
+   ]
+  }
+ ],
+ "followups": []
+}

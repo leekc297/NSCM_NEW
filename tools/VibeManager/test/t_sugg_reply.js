@@ -15,4 +15,6 @@ chk('③ 회신 대기 없음, 회신 대기 0건 = 추천 안 함', !!rw && rw(
 chk('④ 남은 항목, AI 추천보다 먼저(suggFromRun 맨 앞)', src.includes("const L=remainLines(f);const rw=replyWait(L);if(rw){suggSet([rw],'','추천: ');return;}let it=remainItems(L);"));
 const np = require(path.join(dir, 'next-prompt'));
 chk('⑤ AI 추천 지시문 = 회신 대기면 점검 결과 회신합니다.', np.PROMPT.includes("회신을 기다리면 다음 단계 대신 '점검 결과 회신합니다.' 만 쓴다"));
+chk('⑥ AI 추천 지시문 = 제안해 주세요도 금지 예시(R450)', np.PROMPT.includes("'제안해 주세요'"));
+chk('⑦ AI 추천 정리 = 사용자 제외 주제 낱말 든 글 버림(R464)', np.clean('파워빌더 소스 분석을 이어서 해 주세요', ['파워빌더']) === null && np.clean('점검 결과 회신합니다.', ['파워빌더']) === '점검 결과 회신합니다.');
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

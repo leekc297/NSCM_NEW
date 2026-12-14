@@ -4,6 +4,7 @@
 //   방언: oracle19c 출력에 MSSQL 낱말 없음, mssql 출력에 NVARCHAR, IDENTITY. tobe_stack.json db 값으로 방언 선택
 //   게이트: 명명, NOT NULL, FK 검사 0건 = 통과. G3 게이트 미통과 = 막힘(종료 코드 1)
 //   ⑪ G4 DDL 정적 검사(ddl_check.js, 개선안 20261208230522_SELF): 위반 표본마다 위반 1건(명명, 기본 키 없음, FK 대상, 시드 NOT NULL, oracle 방언 MSSQL 금지어), 정상 표본 0건
+//   ⑬ 생성 뒤 자동 정적 검사(개선안 20261209020456_SELF): db_design.json, auth_design.json checks.ddlStatic 합계 0, 위반 주입 = gate false, 종료 코드 1
 //   ⑩ G4 권한·결재(g4_auth.js, 개선안 20261208230521_SELF): 등급별 권한·결재 표 목록 = scale_profiles.json gen 블록, 시드 규칙(역할, 메뉴, 버튼, 데이터 범위)
 'use strict';
 const fs = require('fs');
@@ -171,6 +172,27 @@ try {
 const sta = cp.spawnSync(process.execPath, [authPath, '--selftest'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
 ok(sta.status === 0, '⑩ g4_auth.js --selftest 통과', sta.stdout);
 
+// ⑫ 이력·감사 이름 대조(개선안 20261209015744_SELF): scale_profiles.json audit gen 블록 = g4_db.js 생성 이름
+//   성능 등급은 S 로 고정(보존 정책 표는 성능 L 이상에서도 생겨 audit 등급과 섞임)
+const auMiss = { tables: [], cols: [] };
+const auDiff = (g, kind, want, got) => { for (const n of want) if (!got.includes(n)) auMiss[kind].push(`${g} 프로필만 ${n}`); for (const n of got) if (!want.includes(n)) auMiss[kind].push(`${g} 생성만 ${n}`); };
+for (const g of ['S', 'M', 'L', 'E']) {
+  const d = G4.build(modelOf(g), P.effective(g, { perf: 'S' }), 'oracle19c');
+  const hist = d.tables.filter(t => t.kind === 'hist');
+  const gotT = d.tables.filter(t => t.kind === 'common' && t.item === 'audit').map(t => t.name);
+  if (hist.length === ents(d).length) gotT.push('<업무테이블>_HIST');
+  auDiff(g, 'tables', genTables('audit', g), gotT);
+  const log = d.tables.find(t => t.name === 'SYS_AUDIT_LOG');
+  const sign = log ? log.cols.map(c => c.id).filter(c => /^SIGN_/.test(c)) : [];
+  auDiff(g, 'cols', genCols('audit', g), G4.AUDIT_COLS.map(c => c.id).concat(sign));
+  if (hist.length) {
+    const src = ents(d).find(t => t.name === hist[0].entity);
+    auDiff(g, 'cols', catItems.find(x => x.key === 'audit').gen.M.histColumns, hist[0].cols.map(c => c.id).filter(c => !src.cols.some(x => x.id === c)));
+  }
+}
+ok(!auMiss.tables.length, `⑫ audit gen 표 목록 = g4_db 생성 표(S, M, L, E) 불일치 ${auMiss.tables.length}건`, auMiss.tables.join(' / '));
+ok(!auMiss.cols.length, `⑫ audit gen 칸 목록 = g4_db 등록·수정, 서명, 이력 칸 불일치 ${auMiss.cols.length}건`, auMiss.cols.join(' / '));
+
 // ⑪ G4 DDL 정적 검사(ddl_check.js, 개선안 20261208230522_SELF): 위반 표본마다 위반 1건, 정상 표본 0건
 const dcPath = path.join(gen, 'ddl_check.js');
 const DC = require(dcPath);
@@ -248,6 +270,36 @@ try {
 }
 const stc = cp.spawnSync(process.execPath, [dcPath, '--selftest'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
 ok(stc.status === 0, '⑪ ddl_check.js --selftest 통과', stc.stdout);
+
+// ⑬ 생성 뒤 자동 정적 검사(개선안 20261209020456_SELF): 생성기 실행 결과 checks.ddlStatic 5종 건수, 위반 주입 = gate false
+const dirs4 = [];
+try {
+  const readJ = (dir, ...p) => JSON.parse(fs.readFileSync(path.join(dir, 'vibe', 'gen', ...p), 'utf8'));
+  const mk4 = (scale, model, db) => { const dir = mkProject(scale, Object.assign({ gate: true }, model), db); dirs4.push(dir); return dir; };
+  const runF = (file, dir) => cp.spawnSync(process.execPath, [file, dir], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  const five = s => !!s && DC.KINDS.every(k => typeof s[k] === 'number') && s.total === DC.KINDS.reduce((n, k) => n + s[k], 0);
+  for (const db of ['oracle19c', 'mssql']) for (const g of ['S', 'M', 'L', 'E']) {
+    const dir = mk4(g, modelOf(g), db);
+    const a = runF(g4Path, dir); const ja = readJ(dir, 'db', 'db_design.json');
+    ok(a.status === 0 && ja.gate === true && five(ja.checks.ddlStatic) && ja.checks.ddlStatic.total === 0, `⑬ ${g} ${db} db_design.json ddlStatic 5종 합계 0, 게이트 통과`, `${a.status} ${a.stderr}${JSON.stringify(ja.checks).slice(0, 300)}`);
+    const b = runF(authPath, dir); const jb = readJ(dir, 'auth', 'auth_design.json');
+    ok(b.status === 0 && jb.gate === true && five(jb.checks.ddlStatic) && jb.checks.ddlStatic.total === 0, `⑬ ${g} ${db} auth_design.json ddlStatic 5종 합계 0, 게이트 통과`, `${b.status} ${b.stderr}${JSON.stringify(jb.checks || jb.statusText).slice(0, 300)}`);
+  }
+  // 위반 주입 1: 칸 이름 ISNULL = 모델 검사 3종은 0건, 정적 검사 금지어만 걸림
+  const badM = modelOf('S');
+  badM.entities = badM.entities.map((e, i) => i ? e : Object.assign({}, e, { attrs: e.attrs.concat([{ id: 'ISNULL', name: '주입', type: 'code', required: false }]) }));
+  const v1 = mk4('S', badM, 'oracle19c');
+  const x1 = runF(g4Path, v1); const j1 = readJ(v1, 'db', 'db_design.json');
+  ok(!j1.checks.naming.length && !j1.checks.notNull.length && !j1.checks.fk.length && j1.checks.ddlStatic && j1.checks.ddlStatic.dialect > 0, '⑬ 위반 주입(칸 ISNULL) = 모델 검사 0건, ddlStatic 금지어 1건 이상', JSON.stringify(j1.checks).slice(0, 300));
+  ok(x1.status === 1 && j1.gate === false && j1.status === 'blocked' && /DDL 정적 검사 [1-9]/.test(j1.statusText), '⑬ 위반 주입 = gate false, 막힘, 종료 코드 1', `${x1.status} ${j1.statusText}`);
+  // 위반 주입 2: 업무 표 DDL 이 빠진 채 헤더 결재 칸 추가 = 권한·결재 정적 검사 FK 대상 위반
+  const v2 = mk4('L', modelOf('L'), 'oracle19c'); runF(g4Path, v2);
+  fs.writeFileSync(path.join(v2, 'vibe', 'gen', 'db', '01_tables.sql'), '-- 비움\n', 'utf8');
+  const x2 = runF(authPath, v2); const j2 = readJ(v2, 'auth', 'auth_design.json');
+  ok(x2.status === 1 && j2.gate === false && j2.status === 'blocked' && j2.checks.ddlStatic && j2.checks.ddlStatic.fkTarget > 0, '⑬ 권한·결재 위반 주입(업무 표 DDL 없음) = gate false, 종료 코드 1', `${x2.status} ${j2.statusText}`);
+} finally {
+  for (const d of dirs4) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { } }
+}
 
 console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS  PASS ${pass}`);
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,162 @@
+{
+  "id": "20261209105209_SELF",
+  "at": "2026-12-09T10:52:09+09:00",
+  "ms": 1796781129955,
+  "source": "self",
+  "status": "applied",
+  "sig": "new_assets_class.csv 확인 필요 n행 ai 읽기 검토",
+  "title": "new_assets_class.csv 확인 필요 583행 AI 읽기 검토",
+  "evidence": "Doc/vm_multi_project/p9/new_assets_class.csv confirm=Y 583행(기술 낱말과 NSCM 값 섞임, BASE-TPL, playwright 단독, 이진 3개). P0 는 같은 경우를 'AI 읽기 검토(근거 줄 인용)'로 확정함(asset_class.csv method 열, 개선안 20261202124030_SELF)",
+  "targets": [
+    "Doc/vm_multi_project/p9/new_assets_class.csv"
+  ],
+  "before_after": "1차 자동 분류 → 파일을 읽고 근거 줄 인용과 판단을 method 열에 붙여 확정, confirm Y 를 N 으로 바꿈",
+  "verify": "python -c \"import csv;print(sum(r['confirm']=='Y' for r in csv.DictReader(open('Doc/vm_multi_project/p9/new_assets_class.csv',encoding='utf-8-sig'))))\" 지금 583 → 기대 0",
+  "rollback": "git checkout 으로 이번 판 CSV 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T18:18:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:19:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8546, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1818"
+    },
+    {
+      "at": "2026-12-13T18:19:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 18:29:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T18:29:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 18:29:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261213182937_SELF, 20261213182939_SELF"
+    },
+    {
+      "at": "2026-12-13T18:29:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. v1 명령: 반영 전 583 → 반영 뒤 0(2026-12-13 18:27:50). 사본(.bak_20261213_self1818) 비교 출력: '행 1565 1565 파일 순서 같음 True', '원래 N 행 변경 0', '대상 583 검토 글 있음 583 종전 method 보존 583 evidence 등 다른 열 변경 0', '분류나 팩 바뀐 행 322 분류 바뀐 행 291', 'PACK 인데 팩 빈칸 0 PACK 아닌데 팩 있음 0'. 근거 줄 인용 580행은 해당 파일의 그 줄 원문과 일치, 나머지 3행은 이진 파일(Asis · 변경 21개 파일 · 대상 목록 밖 변경 8개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p12/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js",
+      "log": ".vibe\\logs\\2026-12-13T18-19-18_20261209105209SELF_claude_orch.log",
+      "sec": 613,
+      "costUsd": 5.378071000000001,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/Harness/generative/g4_db.js",
+        "tools/Harness/templates.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wb_vma_bgonly.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/VibeManager/workbench.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-db/oracle19c/pack.json",
+        "tools/packs/tobe-db/oracle19c/selftest.py",
+        "Doc/vm_multi_project/p9/new_assets_class.csv",
+        "tools/packs/tobe-db/mssql/compile.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T18:34:13+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 88.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103357_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797153453395,
+  "autoFp": "dcdc73cb49",
+  "applyStartMs": 1797153557330,
+  "aiEndMs": 1797154171278,
+  "verifyJudge": {
+    "at": "2026-12-13T18:29:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1818",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797154176195,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "confirm Y 건수 583 → 0. 개선안의 v1 명령 출력 0(18:27:50), 별도 스크립트 재확인 0(18:28:52)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/new_assets_class.csv"
+    ],
+    "verify_result": "v1 명령: 반영 전 583 → 반영 뒤 0(2026-12-13 18:27:50). 사본(.bak_20261213_self1818) 비교 출력: '행 1565 1565 파일 순서 같음 True', '원래 N 행 변경 0', '대상 583 검토 글 있음 583 종전 method 보존 583 evidence 등 다른 열 변경 0', '분류나 팩 바뀐 행 322 분류 바뀐 행 291', 'PACK 인데 팩 빈칸 0 PACK 아닌데 팩 있음 0'. 근거 줄 인용 580행은 해당 파일의 그 줄 원문과 일치, 나머지 3행은 이진 파일(AsisLive.Host.exe, ui_test_template.xlsx, vibe-color.png)이라 줄 인용 없음",
+    "note": "파일 전체 정독이 아님. 머리 설명과 기술, NSCM 낱말 일치 줄을 읽고 판단했고 method 열에 범위를 적음. P0 원본의 사본 파일은 줄 일치율을 대조한 뒤 P0 확정 값을 따름. AsisLive.Host.exe 는 머리 2바이트와 경로만 확인. CSV 가 git 미추적이라 git checkout 으로 되돌릴 수 없음. 되돌릴 때는 new_assets_class.csv.bak_20261213_self1818 사용. 같은 묶음의 20261209050810_SELF 는 읽은 시점에 pending 이었음. 시작 18:19, 끝 18:29",
+    "followups": [
+      {
+        "title": "move_list.csv 분류 칸을 확정된 new_assets_class.csv 값에 맞추기",
+        "evidence": "Doc/vm_multi_project/p9/move_list.csv 이동 행 1368건 중 290건의 분류가 new_assets_class.csv 와 다름(PACK→PROJECT 108, PACK→BASE-TPL 113, BASE-TPL→PROJECT 39, BASE-TPL→PACK 28, BASE→BASE-TPL 2). PROJECT 로 확정된 147건이 이동으로 남아 있음. 2026-12-13 18:29 측정. 열린 안 20261209121350_SELF 는 harness.json 과 5개 폴더의 323행만 다루므로 범위가 다름",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv",
+          "Doc/vm_multi_project/p9/stay_list.csv"
+        ],
+        "before_after": "1차 자동 분류 값 → new_assets_class.csv 의 확정 값으로 분류, 팩 칸 갱신. PROJECT 147건은 이동, 남김, 나눔을 다시 판정하고 사유 기재",
+        "verify": "python -c \"import csv;f=lambda n:list(csv.DictReader(open('Doc/vm_multi_project/'+n,encoding='utf-8-sig')));c=dict((r['file'],r['class']) for r in f('p9/new_assets_class.csv'));m=[r for r in f('p9/move_list.csv') if r['구분']=='이동' and r['현재 경로'] in c];print(len(m),sum(r['분류']!=c[r['현재 경로']] for r in m),sum(c[r['현재 경로']]=='PROJECT' for r in m))\" 지금 1368 290 147 → 기대 둘째 값(분류 불일치) 0, 셋째 값은 사유가 적힌 행만 남음",
+        "rollback": "반영 전 VMO 사본으로 두 CSV 를 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "p0/asset_class.csv 의 f10_check.py, gap267_setprice_run.py 분류 재검토",
+        "evidence": "Doc/vm_multi_project/p0/asset_class.csv:1096 f10_check.py 는 BASE-TPL, 확인 필요 Y 로 남음. 저장 PROC 본문을 사내 Oracle 에서 읽는 검사라 PACK oracle19c 후보임. 1121줄 gap267_setprice_run.py 는 PACK playwright 이나 DMF0042 Div 40 의 1회 실측 전용이라 PROJECT 후보임. 2026-12-13 18:29 확인",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class.csv"
+        ],
+        "before_after": "2행의 1차 자동 분류 → 파일을 읽고 분류를 확정, method 열에 근거 줄과 판단 기재",
+        "verify": "grep -nE \"f10_check\\.py|gap267_setprice_run\\.py\" Doc/vm_multi_project/p0/asset_class.csv 지금 2행 모두 'AI 읽기 검토' 글 없음(0/2) → 기대 2/2, 끝 열 N",
+        "rollback": "반영 전 VMO 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209105209_SELF",
+  "earlyClosed": "2026-12-13T18:29:36+09:00"
+}

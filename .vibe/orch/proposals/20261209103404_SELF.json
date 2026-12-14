@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:04+09:00",
   "ms": 1796780044220,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "이동 도구 목록 기준 복사 해시 원장 건너뛰기",
   "title": "이동 도구(목록 기준 복사, 해시 원장, 건너뛰기)",
   "evidence": "요청 '이동 계획(파일 목록, 참조 바꿀 곳, 되돌리기 절차)'. 다른 세션·VMO 가 고치는 파일 건너뛰기 = orch-busy.js",
@@ -18,10 +18,89 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:59:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:01:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1259"
+    },
+    {
+      "at": "2026-12-09T13:01:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T13:05:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T13:05:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤. v1 파일 없음 → selftest PASS 19 FAIL 0 (13:03:14). v2 측정 불가(파일 없음) → dry 출력 plan 15935 = move_list 15935 (13:03:28). python ast.parse 구문 확인 통과 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T13-01-19_20261209103404SELF_claude_orch.log",
+      "sec": 151,
+      "costUsd": 1.1598284,
+      "files": [
+        "Doc/vm_multi_project/p9/tools/p9_move.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796788771020,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796788876012,
+  "aiEndMs": 1796789029951,
+  "verifyJudge": {
+    "at": "2026-12-09T13:03:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1259",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796789127932,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python p9_move.py --selftest → 'selftest PASS 19 FAIL 0' (2026-12-09 13:03:14). 반영 전 13:02:08 = 파일 없음(can't open file)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u p9_move.py copy --src %TEMP%/p9_rehearsal/NSCM --dst %TEMP%/p9_rehearsal/VibeCore --dry → 'rows 15935 plan 15935 busy 2 복사=2148 제외=13787' (13:03:28, 10.6초). move_list 15935행 = plan_copy.csv 15935행(same True). VibeCore 폴더 항목 0건(dry 는 쓰지 않음)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/tools/p9_move.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1 파일 없음 → selftest PASS 19 FAIL 0 (13:03:14). v2 측정 불가(파일 없음) → dry 출력 plan 15935 = move_list 15935 (13:03:28). python ast.parse 구문 확인 통과",
+    "note": "기능: 단계 copy, delete, ledger. --dry 기본. --run 이 있어야 쓰고, 원본이나 대상 루트가 C:\\Projects\\NSCM 또는 C:\\Projects\\VibeCore 이면 --real 도 필요(없으면 종료 코드 2). orch-busy.js collect 목록에 있는 파일은 건너뜀(--busy-file 로 목록 대체, --no-busy 로 끔). 건너뛴 행이 있으면 종료 코드 3. delete 는 대상 sha256 이 원본과 같을 때만 지움. actions_<단계>.jsonl 에 복사 전 대상 해시와 지운 원본 해시를 남겨 15번 되돌리기 도구의 입력으로 씀. 결과 폴더 기본값 %TEMP%/p9_move. 검증 산출물은 %TEMP%/p9_move_verify/plan_copy.csv 이고 저장소 밖에 있음."
+  },
+  "snap": "prop_20261209103404_SELF"
 }

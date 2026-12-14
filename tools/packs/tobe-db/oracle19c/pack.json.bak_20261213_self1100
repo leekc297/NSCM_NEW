@@ -1,0 +1,26 @@
+{
+  "name": "oracle19c",
+  "axis": "tobeDb",
+  "label": "TO-BE DB Oracle 19c",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "provides": ["tobeDb", "dbConvert"],
+  "skills": ["db"],
+  "requires": ["oracledb", "sqlplus"],
+  "entry": {
+    "contract": "contract.py",
+    "selftest": "selftest.py"
+  },
+  "dbConvert": {
+    "rules": [
+      "tools/Harness/rules/norm_rules.csv",
+      "tools/Harness/prompts/port_pkg.md"
+    ],
+    "check": "MSSQL 키워드 잔존 검사(DATEADD, CHARINDEX, STRING_SPLIT, GETDATE, ISNULL, IIF, N', NOLOCK). 근거 CLAUDE.md 절대 금지 10번"
+  },
+  "tobeDb": {
+    "runner": "tools/DbConn/run_sql.py",
+    "note": "selftest 는 표본 문자열 검사만 함. 사내 DB 접속과 쓰기 없음"
+  },
+  "written_at": "2026-12-04"
+}

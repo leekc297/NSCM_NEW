@@ -32,7 +32,7 @@ const badJs = W('tools/t/bad.js', "const fs=require('fs'),path=require('path');c
 const fake = W('.vibe/fake_claude.js', `
 const fs=require('fs'),path=require('path');let inp='';let done=false;process.stdin.on('data',d=>{inp+=d;if(inp.includes('\\n'))go();});
 function go(){if(done)return;done=true;let txt='';try{txt=JSON.parse(inp.split('\\n')[0]).message.content[0].text;}catch(e){}
- const args=process.argv.slice(2).join(' ');fs.appendFileSync(path.join('.vibe','calls.txt'),JSON.stringify({args,txt:txt.slice(0,2000)})+'\\n');
+ const args=process.argv.slice(2).join(' ');fs.appendFileSync(path.join('.vibe','calls.txt'),JSON.stringify({args,txt:txt.slice(0,8000)})+'\\n');
  const m=/--resume (\\S+)/.exec(args);const sid=m?m[1]:'sess-'+(/수선/.test(txt)?'rq':'ai');const out=o=>console.log(JSON.stringify(o));
  out({type:'system',subtype:'init',session_id:sid});
  const hang=(/HANG/.test(txt)||/수선 2 /.test(txt))&&!/창 다시 로드로/.test(txt);

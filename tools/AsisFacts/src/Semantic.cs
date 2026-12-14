@@ -545,6 +545,12 @@ public sealed class SemResolver
             var init = (n as VariableDeclaratorSyntax)?.Initializer?.Value ?? (n as PropertyDeclarationSyntax)?.Initializer?.Value;
             if (init != null && m.Compilation.ContainsSyntaxTree(init.SyntaxTree)) outs.AddRange(R(init, m.Compilation.GetSemanticModel(init.SyntaxTree), ctx, depth + 1));
         }
+        // 2026-12-11 개선안 20261203090806_SELF: 종전 합집합 경로(생성자 2개 이상, 대입 2건 이상, private 아님)의 인스턴스 필드는
+        //   다른 메서드(생성 지점, 대입 메서드)의 매개변수가 남은 값을 {?this.필드} 로 둠. 남겨 두면 읽는 메서드의 매개변수 번호로 잘못 이어짐
+        bool instUnion = !f.IsStatic && !(f is IFieldSymbol { IsConst: true }) && InstParam(f, m.Compilation) == null;   // T730 대상은 위 분기와 536줄 InstUnion 이 처리
+        var readMember = e.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault();
+        List<SemVal> NoForeignParam(IEnumerable<SemVal> vs, bool sameMember) =>
+            instUnion && !sameMember ? vs.Select(v => Val.HasParam(v.Value) ? new SemVal { Value = InstUnknown(f.Name) } : v).ToList() : vs.ToList();
         foreach (var (rhs, t) in Assigns(m.Compilation, f))
         {
             var am = m.Compilation.GetSemanticModel(t);
@@ -554,9 +560,10 @@ public sealed class SemResolver
                 var calls = CallSites(m.Compilation, pm);
                 if (calls.Count == 0) outs.Add(new SemVal { Value = Val.Unknown(rhs.ToString()) });
                 foreach (var (arg, cm) in calls.Select(c => (ArgFor(c.inv, ps), c.m)))
-                    outs.AddRange(arg == null ? One(Val.Unknown("default:" + ps.Name)) : R(arg, cm, new Ctx { Seen = ctx.Seen }, depth + 1));
+                    outs.AddRange(arg == null ? One(Val.Unknown("default:" + ps.Name))
+                        : NoForeignParam(R(arg, cm, new Ctx { Seen = ctx.Seen }, depth + 1), arg.SyntaxTree == e.SyntaxTree && arg.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault() == readMember));
             }
-            else outs.AddRange(R(rhs, am, new Ctx { Seen = ctx.Seen }, depth + 1));
+            else outs.AddRange(NoForeignParam(R(rhs, am, new Ctx { Seen = ctx.Seen }, depth + 1), rhs.SyntaxTree == e.SyntaxTree && rhs.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault() == readMember));
         }
         ctx.Seen.Remove(key);
         return outs.Count > 0 ? Dedup(outs) : Unk(e);

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T17:53:25+09:00",
+  "end": "2026-12-10T18:30:38+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "이전에 SSP CUTOFF 에 대해서 PLAN_DATE 부터 CUTOFF 까지를 MSSQL 로 실행할 수 있도록 생성 했었습니다. \nMSSQL 에서도 실행할 수 있도록 전체 QUERY 생성해주세요.  \n재고 생성은 오라클의 CALL PR_SSP_STOCK_CREATE_FORCED(NULL); 을 MSSQL 용으로 실행할 수 있도록 QUERY 을 생성해주세요. \nMSSQL 에서는 _TEST TABLE 은 사용하지 않습니다. \nORACLE 과 동일한 시점에 MSSQL 에서 실행할 수 있도록 전체 QUERY 생성해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T17-53-25_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

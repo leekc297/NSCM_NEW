@@ -62,11 +62,17 @@ def run(mid, account=''):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     a = sys.argv[1:]
+    if '-h' in a or '--help' in a:
+        print(__doc__)
+        sys.exit(0)
     acc = ''
     if '--account' in a:
         i = a.index('--account')
-        acc = a[i + 1]
+        acc = a[i + 1] if i + 1 < len(a) else '-'   # 값 없음 = 아래에서 거절
         del a[i:i + 2]
+    if any(x.startswith('-') for x in a + [acc]):   # 옵션은 '--account <값>' 1개. '-' 인자가 메뉴 ID 로 들어가 <인자>.meta.json 을 만들던 것 막음
+        print(__doc__)
+        sys.exit(2)
     for m in a:
         j = run(m, acc)
         print(m, 'columns', len(j['columns']), 'measures', len(j['measures']), 'titleset', len(j['titleset']), 'no_personal', j['no_personal_accounts'][:5])

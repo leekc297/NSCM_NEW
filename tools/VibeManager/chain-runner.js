@@ -11,19 +11,50 @@
 const path = require('path');
 
 // P9: 동시 Claude 세션 상한 — 업무 작업의 실행기 전부가 함께 쓰는 대기열. 상한은 tools/Harness/harness.json orch.jobMaxClaude(기본 2)를 그때그때 읽는다
-function makeGate(limitFn) {
-  let active = 0; const waiters = [];
-  const pump = () => { while (waiters.length && active < Math.max(1, Number(limitFn()) || 1)) { active++; const w = waiters.shift(); let done = false; w(() => { if (done) return; done = true; active--; pump(); }); } };
-  return { acquire: () => new Promise(res => { waiters.push(res); pump(); }), busy: () => active >= Math.max(1, Number(limitFn()) || 1), limit: () => Math.max(1, Number(limitFn()) || 1), active: () => active, waiting: () => waiters.length };
+// 2026-12-10 개선안 20261201104237_SELF(규칙 R320): 실행 중 상한을 바꾸면 기다리는 세션에 바로 적용.
+//   기다리는 세션이 있는 동안만 5초(tickMs)마다 상한을 다시 읽어 pump 함. 대기 0건이면 타이머를 끔. 줄이면 실행 중 세션은 두고 새 자리만 막음.
+//   acquire(onLimit) 의 onLimit(새 상한) = 기다리는 동안 상한이 바뀌면 1번 부름(대기 로그, 카드 대기 글 갱신용).
+function makeGate(limitFn, opt) {
+  const tickMs = Math.max(10, Number((opt || {}).tickMs) || 5000);
+  let active = 0; const waiters = []; let timer = null; let lastLim = null;
+  const lim = () => Math.max(1, Number(limitFn()) || 1);
+  const arm = () => {
+    if (waiters.length && !timer) { timer = setInterval(() => pump(), tickMs); if (timer.unref) timer.unref(); }
+    else if (!waiters.length && timer) { clearInterval(timer); timer = null; }
+  };
+  const pump = () => {
+    let n = lim();
+    while (waiters.length && active < n) { active++; const w = waiters.shift(); let done = false; w.res(() => { if (done) return; done = true; active--; pump(); }); n = lim(); }
+    if (lastLim !== null && n !== lastLim) for (const w of waiters) { if (w.onLimit) { try { w.onLimit(n); } catch { } } }
+    lastLim = n; arm();
+  };
+  return { acquire: (onLimit) => new Promise(res => { waiters.push({ res, onLimit: typeof onLimit === 'function' ? onLimit : null }); pump(); }), pump, busy: () => active >= lim(), limit: lim, active: () => active, waiting: () => waiters.length };
 }
 let gateRoot = '';
 const claudeGate = makeGate(() => { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(gateRoot), 'utf8').replace(/^﻿/, '')); return (h.orch && h.orch.jobMaxClaude) || 2; } catch { return 2; } });
 
 // 2026-11-30 사용자: UI 설계서처럼 시험 없이 문서만 만드는 업무는 동시 10개. quick.json 항목의 maxClaude 가 있으면 공용 상한 대신 그 업무만 쓰는 대기열(gateKey = 업무 이름)
+//   2026-12-10 R320: o.readMax() 가 있으면 quick.json 값을 다시 읽어(2초 보관) 진행 중 작업에도 적용. 읽지 못하거나 0 이면 마지막 값
 const pools = new Map();
 function gateFor(o) {
   if (o.noGate) return null; const n = Math.floor(Number(o.maxClaude) || 0); if (n < 1) return claudeGate;
-  const k = String(o.gateKey || ''); let g = pools.get(k); if (!g) { g = makeGate(() => pools.get(k).max); pools.set(k, g); } g.max = n; return g;
+  const k = String(o.gateKey || ''); let g = pools.get(k);
+  if (!g) {
+    g = makeGate(() => {
+      const p = pools.get(k);
+      if (p.readMax && Date.now() - (p.readAt || 0) > 2000) { p.readAt = Date.now(); let v = 0; try { v = Math.floor(Number(p.readMax()) || 0); } catch { } if (v >= 1) p.max = v; }
+      return p.max;
+    });
+    pools.set(k, g);
+  }
+  if (typeof o.readMax === 'function') g.readMax = o.readMax;
+  const was = g.max; g.max = n; g.readAt = Date.now(); if (was !== undefined && was !== n) g.pump();
+  return g;
+}
+/** 이 실행기만 쓰는 대기열 손잡이. 기다리는 동안 상한이 바뀌면 대기 글을 새 값으로 1번 다시 냄(job-runner.js 카드 대기 글이 같은 문구를 읽음) */
+function gateHandle(g, outFn) {
+  if (!g) return null;
+  return Object.assign({}, g, { acquire: () => g.acquire(n => { try { outFn(`⏳ AI Agent 자리 대기: 동시 AI Agent 세션 상한 ${n}개 사용 중. 상한이 바뀌어 새 값으로 기다립니다\n`); } catch { } }) });
 }
 
 // 2026-12-03 개선안 20261202111248_SELF_2(규칙 R336): AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 건너뜀.
@@ -40,10 +71,26 @@ function projectHasAsis(root) {
   return !!((d.paths && d.paths.asisSrc) || (d.packs && d.packs.asisLang) || d.kind === 'conversion');
 }
 function needsAsis(x) { return !!x && (x.requiresAsis === true || ASIS_CHAINS.has(String(x.chainId || x.flowId || ''))); }
-/** AS-IS 없는 프로젝트에서 뺄 단계를 나눔. 반환 { steps, dropped: [단계 제목] } */
-function dropAsisSteps(steps) {
-  const keep = []; const dropped = [];
-  for (const s of steps || []) { if (s && s.requiresAsis === true) dropped.push(String(s.title || s.task || s.claude || '').slice(0, 60)); else keep.push(s); }
+/** 작업 정의 찾기(extension.js findTask 와 같은 순서: .vibe/steps.json, 없으면 내장 steps.json). 창 체인(workbench.js)은 찾는 함수를 넘기지 않아 이 값을 씀 */
+function stepsFinder(root) {
+  const fs = require('fs'); let m = null;
+  return id => {
+    if (!m) {
+      m = new Map();
+      try {
+        const o = root ? path.join(root, '.vibe', 'steps.json') : ''; const f = o && fs.existsSync(o) ? o : path.join(__dirname, 'steps.json');
+        for (const s of JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')).steps || []) for (const t of s.tasks || []) if (!m.has(t.id)) m.set(t.id, t);
+      } catch (e) { try { require('./orch-errlog').note('chain-runner', 'stepsFinder', e); } catch { /* 기록 실패 */ } }
+    }
+    return m.get(id) || null;
+  };
+}
+/** AS-IS 없는 프로젝트에서 뺄 단계를 나눔. 반환 { steps, dropped: [단계 제목] }
+ *  개선안 20261205162923_SELF: 단계 표시 또는 같은 task id 의 작업 정의(steps.json) 표시가 requiresAsis true 면 뺌. findTask(id) = 작업 정의 찾는 함수 */
+function dropAsisSteps(steps, findTask) {
+  const keep = []; const dropped = []; const find = typeof findTask === 'function' ? findTask : stepsFinder(gateRoot);
+  const marked = s => s.requiresAsis === true || (!!s.task && (find(s.task) || {}).requiresAsis === true);
+  for (const s of steps || []) { if (s && marked(s)) dropped.push(String(s.title || s.task || s.claude || '').slice(0, 60)); else keep.push(s); }
   return { steps: keep, dropped };
 }
 
@@ -55,7 +102,9 @@ class ChainRunner {
     this.step = null;                      // 지금 단계 { no, name, actor, status }
     const workbench = require('./workbench');
     try { gateRoot = api.paths().root; } catch { }
-    this.wb = workbench.createRunner(api, { id: this.id, jobId: opts.jobId, autoAnswer: opts.autoAnswer, model: opts.model, permissionMode: opts.permissionMode, name: opts.name, claudeGate: gateFor(opts), sink: m => this._onMsg(m) });
+    const readMax = opts.gateKey ? () => { const pp = api.paths(); const it = require('./prompt-panel').loadQuick(pp.extDir, pp.root).groups.flatMap(g => g.items || []).find(x => x.label === opts.gateKey); return it ? it.maxClaude : 0; } : null;
+    const gate = gateHandle(gateFor(readMax ? Object.assign({}, opts, { readMax }) : opts), t => { if (this.wb && typeof this.wb.out === 'function') this.wb.out('task', t, 'warn'); });
+    this.wb = workbench.createRunner(api, { id: this.id, jobId: opts.jobId, autoAnswer: opts.autoAnswer, model: opts.model, permissionMode: opts.permissionMode, name: opts.name, claudeGate: gate, sink: m => this._onMsg(m) });
   }
   _onMsg(m) {
     const o = this.opts;
@@ -93,11 +142,11 @@ class ChainRunner {
       }
       let chain = item.kind === 'chain' ? item : { label: item.label, chainId: item.flowId || 'menuFlow', steps: item.flow };
       if (!hasAsis) {
-        const dr = dropAsisSteps(chain.steps);
+        const dr = dropAsisSteps(chain.steps, this.api.findTask);
         if (dr.dropped.length) {
           if (this.opts.onNote) this.opts.onNote(`${ASIS_NA}: ${dr.dropped.join(', ')} 단계 건너뜀`);
           if (!dr.steps.length) return { ok: true, status: 'BLOCKED', na: 'asis', sec: 0, summary: ASIS_NA, skipped: dr.dropped };
-          chain = Object.assign({}, chain, { steps: dr.steps });
+          chain = Object.assign({}, chain, { steps: dr.steps, asisDropped: true }); // 진행 기록에 남겨 재개 거부 문구를 가름(workbench.js _runChain)
         }
       }
       wb.lastRun = null; wb.lastBlock = '';
@@ -116,4 +165,4 @@ class ChainRunner {
   dispose() { if (this.running) this.stop({ by: '실행기 정리', why: 'runner.dispose' }); this.wb.sink = null; }
 }
 
-module.exports = { ChainRunner, claudeGate, makeGate, gateFor, projectHasAsis, needsAsis, dropAsisSteps, ASIS_NA };
+module.exports = { ChainRunner, claudeGate, makeGate, gateFor, gateHandle, projectHasAsis, needsAsis, dropAsisSteps, ASIS_NA };

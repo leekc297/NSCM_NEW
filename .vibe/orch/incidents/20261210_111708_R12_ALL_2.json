@@ -1,0 +1,124 @@
+{
+  "id": "20261210_111708_R12_ALL_2",
+  "at": "2026-12-10T11:17:08+09:00",
+  "ms": 1796869028588,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 44분 연속 2026-12-10 03:45",
+  "screen": "",
+  "sig": "R12|S13|U51|1796841913185",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-10 03:45~2026-12-10 04:29 표본 6개 · 차이 최대 58%p · 2026-12-10 03:56 VMO 98% · taskMgr 79% / 2026-12-10 04:08 VMO 85% · taskMgr 100% / 2026-12-10 04:14 VMO 87% · taskMgr 53% / 2026-12-10 04:20 VMO 85% · taskMgr 69% / 2026-12-10 04:29 VMO 82% · taskMgr 39%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1796841913185",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T12:34:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T12:36:18+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 사건 구간 2026-12-09 18:45~19:39Z 표본 7행은 src 칸이 없고 vmoWindowMs 1997~5583ms인 옛 방식 기록임(새 방식 첫 행 2026-12-10 00:27:16Z, 옛 581행, 새 38행). 감지기 orch-usercheck.js:1686-1687 이 24시간 행을 출처 구분 없이 비교해 사건을 올림. 새 방식도 orch-state.js:205-210 에서 vmoCpu = typeperf 전 마지막 1초 값(stale 검사 없음, 최대 228초 지연), taskMgr = typeperf -sc  · 개선안 등록 20261210123618_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T12-34-26_claude_orch.log",
+      "sec": 108,
+      "turns": 15,
+      "costUsd": 0.9360959000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T17:36:48+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210123618_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-13T00:18:16+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 3274분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:47:21+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:43+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 84분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:52:49+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:13+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 149분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T06:08:22+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "사건 구간 2026-12-09 18:45~19:39Z 표본 7행은 src 칸이 없고 vmoWindowMs 1997~5583ms인 옛 방식 기록임(새 방식 첫 행 2026-12-10 00:27:16Z, 옛 581행, 새 38행). 감지기 orch-usercheck.js:1686-1687 이 24시간 행을 출처 구분 없이 비교해 사건을 올림. 새 방식도 orch-state.js:205-210 에서 vmoCpu = typeperf 전 마지막 1초 값(stale 검사 없음, 최대 228초 지연), taskMgr = typeperf -sc 1 의 뒤 1초 값이라 서로 다른 초를 비교함. 같은 카운터 samples.jsonl 의 기록 시각 뒤 4초 안 값과 대조하면 15%p 이상 0/37행, 지금 방식은 12/37행.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "cpu_check.jsonl 사건 구간 행 추출, 출처(src) 별 건수와 측정 방식 전환 시각 확인",
+        "result": "사건 표본 7행 전부 옛 방식(src 없음), 전환 2026-12-10T00:27:16Z"
+      },
+      {
+        "grade": "A",
+        "what": "새 방식 38행을 .vibe/orch/cpu/samples.jsonl 1초 값과 대조",
+        "result": "지금 비교 15%p 이상 12/37행, 기록 시각 뒤 4초 안 가장 가까운 초 비교 0/37행(평균 차이 1.6%p, 맞는 초 +2초 16행, +3초 11행). vmoAt 지연 51~27848초 행 8건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-10 12:3x KST node -e 대조 2회 실행(위 수치). 코드 수정이 없어 t_orch_usercheck.js 는 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정",
+      "level": "L2",
+      "levelWhy": "U51 오판 1건. 원인 2개(옛 방식 행 판정 포함, 다른 초 비교)를 기록 대조로 확인함. 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 해당 없음",
+      "evidence": "orch-usercheck.js:1686-1687(src 거르기 없음), orch-state.js:205-210(ctr.now 를 stale 검사 없이 쓰고 typeperf -sc 1 과 다른 초), cpu-sampler.js:12(같은 카운터), cpu_check.jsonl 사건 표본 7행 src 없음, samples.jsonl 대조 15%p 이상 12/37 → 0/37",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "orch-state.js cpuCheck: 종전 vmoCpu = typeperf 전 ctr.now → typeperf 결과 시각(m[1])과 같은 초의 samples.jsonl 행(t 칸 일치, 없으면 ms 차 1초 이하)의 ctr 를 vmoCpu 로, 그 ms 를 vmoAt 로 기록. 칸 winAt(typeperf 시각)과 pair('same-second' 또는 'none') 추가. 짝이 없으면 vmoCpu null. orch-usercheck.js cpuMetricMismatch: 종전 24시간 전 행 비교 → src 'counter' 이고 pair 'same-second'(또는 |vmoAt-winAt| 1500ms 이하)인 행만 비교, 나머지 행은 건너뜀(연속 판정을 끊지 않음). 시험: 옛 방식 행만 있는 표본 = 0건, 지연 vmoAt 행 = 0건, 같은 초 차이 40 3행 = 실패 1건 표본 추가",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js ALL PASS(U51 표본 추가분 포함). 지금 값: 실제 cpu_check.jsonl 로 cpuMetricMismatch 실행 시 fail 1건(key S13|U51|1796841913185) → 반영 뒤 기대 0건. 새 기록 하루치 15%p 이상 행: 반영 전 12/37 → 반영 뒤 기대 0에 가까움(같은 초 대조 0/37 기준, 반영 후 측정)",
+      "rollback": "orch-state.js, orch-usercheck.js, t_orch_usercheck.js 를 반영 전 .bak 로 되돌림. 추가 칸(winAt, pair)은 읽는 쪽이 없으면 무시되어 기록 파일 정리 불필요",
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261210123618_INC",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213180801_SELF",
+    "at": "2026-12-13T18:08:02+09:00"
+  },
+  "progressAt": "2026-12-13T18:08:02+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": ""
+}

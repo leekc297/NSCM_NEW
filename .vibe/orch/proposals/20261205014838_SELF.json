@@ -3,7 +3,7 @@
   "at": "2026-12-05T01:48:38+09:00",
   "ms": 1796402918651,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "묶음 끝 게이트 실패 원인 안 가리기 t_packs.js t_wizard_model.js t_project_create.js",
   "title": "묶음 끝 게이트 실패 원인 안 가리기(t_packs.js, t_wizard_model.js, t_project_create.js)",
   "evidence": ".vibe/orch/proposals/20261204230921_SELF.json gate.newBad 3건. 같은 실패가 00:05, 00:24, 00:44, 01:02, 01:22, 01:41 6번 나와 factpack.js 가 매번 되돌려짐. 시험 폴더에서 factpack.js 를 부르는 곳 0건",
@@ -20,12 +20,132 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T12:11:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:11:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1211"
+    },
+    {
+      "at": "2026-12-12T12:11:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 12:14:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T12:14:04+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 대상 목록이 잘못 잡힌 안. 원인 안을 가려 그 안만 되돌리는 동작은 tools/VibeManager/orch-improve.js 796줄 waveFinal 에 있고 targets 밖이라 고치지 않음. targets 3개는 게이트가 실행하는 시험이라 고쳐도 되돌림 동작이 바뀌지 않음. 쓰기 차단은 없었음. 같은 대상으로 다시 시도하지 말고 orch-improve.js 를 대상으로 한 안으로 이어야 함. 20261205055958_SELF(pending)가 같은 내용이며 대상이 설명 문구로 적혀 있어 파일 경로로 바꿔야 · AI 편집만 되돌림(대상 파일 3개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T12-11-56_20261205014838SELF_claude_orch.log",
+      "sec": 123,
+      "costUsd": 0.9481082,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T13:37:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T13:38:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:37:05), 정의 정합 통과 · 백업 태그 20261212_self1337"
+    },
+    {
+      "at": "2026-12-12T13:38:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T13:41:04+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 대상 목록이 잘못 잡힌 안. 되돌릴 안을 정하는 코드는 tools/VibeManager/orch-improve.js:798 waveFinal 이고 targets 밖이라 고치지 않음. targets 3개는 게이트가 실행하는 시험이라 고쳐도 되돌림 동작이 바뀌지 않음. 쓰기 차단은 없었음. 12:14 시도와 같은 결론이라 같은 대상으로 다시 시도하지 않고 이  · 대상 파일 3개 복원",
+      "kind": "fail",
+      "cause": "대상 어긋남",
+      "log": ".vibe\\logs\\2026-12-12T13-38-08_claude_orch.log",
+      "sec": 171,
+      "costUsd": 0.9771788,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T13:43:32+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261212134331_SELF 로 다시 올림(자동 반영). 원인 대상 파일이 잘못 잡힌 안. 먼저 종료한 안을 되돌리는 판정은 tools/VibeManager/orch-improve.js:798~823 waveFinal 에 있고(805줄 bad 1개 값으로 806줄부터 ctx.early 전부 되돌림, 817줄 기록 '어느 안 때문인지 가리지 않음'), targets 는 게이트가 실행하는 시험 3개뿐이라 고칠 곳이 없었음. 2026-12-12 12:14:04, 13:41:04 두 번 같은 이유로 반영 안 됨. 13:38:02 반영 전 게이트는 시험 301/301 통과라 환경 문제 아님."
+    },
+    {
+      "at": "2026-12-12 13:43:32",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261212134331_SELF 에 포함됨(등록 안 함): 묶음 끝 게이트에서 실패 시험과 관련된 안만 되돌림(waveFinal)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230921_SELF",
   "kind": "detector",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797050259178,
+  "autoFp": "27975a48ae",
+  "applyStartMs": 1797050286856,
+  "aiEndMs": 1797050459694,
+  "verifyJudge": {
+    "at": "2026-12-12T13:41:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager 실행. 'ALL OK 파일 301/301 PASS 7968 FAIL 0 재실행 0 105s'. 파일을 고치지 않아 지금 상태의 값이며, 원인 안을 가리는 동작이 생겼다는 증거는 아님"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 node tools/VibeManager/test/run_all.js tools/VibeManager 1회 실행(시각은 따로 재지 않음). 반영 전: 파일 301/301, PASS 7968, FAIL 0(t_packs.js PASS 28, t_wizard_model.js PASS 136, t_project_create.js PASS 54). 반영 뒤: 편집이 없어 다시 재지 않음",
+    "note": "대상 목록이 잘못 잡힌 안. 되돌릴 안을 정하는 코드는 tools/VibeManager/orch-improve.js:798 waveFinal 이고 targets 밖이라 고치지 않음. targets 3개는 게이트가 실행하는 시험이라 고쳐도 되돌림 동작이 바뀌지 않음. 쓰기 차단은 없었음. 12:14 시도와 같은 결론이라 같은 대상으로 다시 시도하지 않고 이 안은 할 일 없음으로 닫는 것을 권장. 20261205055958_SELF 가 이 안을 기다리는 중(waitNote '앞 차례 대기: 20261205014838_SELF')이며, 그 안의 targets 설명 문구를 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_wave_early_close.js 경로로 바꿔야 함",
+    "followups": [
+      {
+        "title": "묶음 끝 게이트에서 실패 시험과 관련된 안만 되돌림(waveFinal)",
+        "evidence": "tools/VibeManager/orch-improve.js:806~821 은 newBad 가 1건이라도 있으면 ctx.early 의 applied 안을 전부 restoreTargets 로 되돌림. 817줄 기록 문구 '어느 안 때문인지 가리지 않음'. 785줄 laterFix 는 뒤 차례 안이 고칠 시험만 뺌. 기존 안 20261205055958_SELF 의 targets 는 파일 경로가 아닌 설명 문구임",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_wave_early_close.js"
+        ],
+        "before_after": "새로 어긋난 시험이 있으면 먼저 종료한 안을 전부 되돌림 → 실패 시험마다 관련 파일(시험 파일 자신, 시험이 읽는 VM 모듈과 팩 폴더, 실패 줄에 나온 팩 이름)을 구해 그 파일을 고친 안만 되돌리고 나머지는 반영 완료로 둠. 관련 안을 1건도 찾지 못한 실패가 있으면 종전처럼 전부 되돌림. 기록에 고른 안과 근거 파일을 적음",
+        "verify": "node tools/VibeManager/test/t_wave_early_close.js tools/VibeManager : 지금 PASS 18, FAIL 0(전체 시험 안에서 잰 값). 반영 뒤 기대값 = 새 사례 2건(팩 A 시험 실패 때 팩 A 를 고친 안만 되돌림, 관련 안을 못 찾으면 전부 되돌림)이 더해져 PASS 20 이상, FAIL 0",
+        "rollback": "orch-improve.js, t_wave_early_close.js 변경 되돌림",
+        "impact": "fix",
+        "dupOf": "20261205055958_SELF"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-12T13:43:30+09:00",
+    "decision": "revise",
+    "cause": "대상 파일이 잘못 잡힌 안. 먼저 종료한 안을 되돌리는 판정은 tools/VibeManager/orch-improve.js:798~823 waveFinal 에 있고(805줄 bad 1개 값으로 806줄부터 ctx.early 전부 되돌림, 817줄 기록 '어느 안 때문인지 가리지 않음'), targets 는 게이트가 실행하는 시험 3개뿐이라 고칠 곳이 없었음. 2026-12-12 12:14:04, 13:41:04 두 번 같은 이유로 반영 안 됨. 13:38:02 반영 전 게이트는 시험 301/301 통과라 환경 문제 아님.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-12T13-41-38_claude_orch.log",
+    "costUsd": 1.097189,
+    "sec": 112
+  },
+  "supersededBy": "20261212134331_SELF"
 }

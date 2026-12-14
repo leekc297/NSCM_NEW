@@ -1,0 +1,37 @@
+{
+  "id": "20261213185334_SELF",
+  "at": "2026-12-13T18:53:34+09:00",
+  "ms": 1797155614286,
+  "source": "self",
+  "status": "pending",
+  "sig": "업무 분야 선택지 erp hr 이름이 필요 기능 상수 키와 달라 필요 기능 n개",
+  "title": "업무 분야 선택지 ERP, HR 이름이 필요 기능 상수 키와 달라 필요 기능 0개",
+  "evidence": "2026-12-13 실행: domainChoices 값 'ERP(영업·구매·재고·회계)', 'HR·급여' 로 needsFor(값, { scale: 'L' }) 를 부르면 0개. DOMAIN_NEEDS 키는 SCM,MES,WMS,ERP,HR,QMS,BI. vm-tobe-propose.js constNeeds 가 domain 을 대문자로만 바꿔 키와 비교함. CRM 도 0개이나 상수 키 자체가 없어 이 안의 대상 아님",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "constNeeds, readPackNeeds 가 domain 전체 문자열로 찾음 → 괄호와 가운뎃점 앞 이름(ERP, HR)으로 찾음",
+  "verify": "node -e 로 needsFor('ERP(영업·구매·재고·회계)', { scale: 'L' }).length 와 needsFor('HR·급여', { scale: 'L' }).length 실행. 지금 값 0, 0. 반영 뒤 기대 = needsFor('ERP').length, needsFor('HR').length 와 같고 0 보다 큼. node tools/VibeManager/test/t_tobe_propose.js 통과(반영 전 미측정)",
+  "rollback": "vm-tobe-propose.js, t_tobe_propose.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209011614_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

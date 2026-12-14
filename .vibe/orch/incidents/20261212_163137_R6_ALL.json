@@ -1,0 +1,26 @@
+{
+  "id": "20261212_163137_R6_ALL",
+  "at": "2026-12-12T16:31:37+09:00",
+  "ms": 1797060697012,
+  "rule": "R6",
+  "ruleName": "서버 이상",
+  "title": "서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 78초",
+  "screen": "",
+  "sig": "R6|listen|8080",
+  "count": 1,
+  "repeat": null,
+  "detail": "VM 밖에서 띄운 서버",
+  "evidence": {
+    "port": 8080,
+    "owner": "external"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T16:32:45+09:00",
+      "by": "VMO",
+      "what": "포트 8080 응답 회복 확인. 조치 없음"
+    }
+  ]
+}

@@ -63,9 +63,7 @@
     }
   ],
   "recurSig": {
-    "rules": [
-      "R4"
-    ],
+    "rules": [],
     "funcs": [
       {
         "file": "run_verify.py",
@@ -78,9 +76,8 @@
     ],
     "events": [
       {
-        "type": "wait.start",
-        "noRunId": false,
-        "running": false
+        "type": "overtook",
+        "kind": "admit"
       }
     ]
   },

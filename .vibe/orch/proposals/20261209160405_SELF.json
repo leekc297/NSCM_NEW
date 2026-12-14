@@ -1,0 +1,173 @@
+{
+  "id": "20261209160405_SELF",
+  "at": "2026-12-09T16:04:05+09:00",
+  "ms": 1796799845810,
+  "source": "self",
+  "status": "applied",
+  "sig": "askclaudecore 소스 모양 검사 t_copilot_lm t_ai_gate 를 공용 함수 범위 추출 도우미로 묶음 src_range 새 파일 rn",
+  "title": "askClaudeCore 소스 모양 검사(t_copilot_lm, t_ai_gate)를 공용 함수 범위 추출 도우미로 묶음(_src_range.js 새 파일)",
+  "evidence": "repair_20261209044636_INC.json history 15:49:17 '대상 파일 없음: tools/VibeManager/test/_src_range.js'. workbench.js:1412 시작에서 1422 copilotEligible 까지 3144자(awk 문자 단위 측정)이고 t_ai_gate.js:53 은 slice(start, start+3000)임. t_copilot_lm.js:113 정규식은 선언 다음 줄을 '    // ' 로 기대하고 workbench.js:1413-1416 은 자동 압축 블록임. run_all.js:14 는 /^t_.*\\.js$/ 만 돌리므로 _src_range.js 는 시험으로 잡히지 않음. 대기 안 20261209044517_INC(t_ai_gate.js), 20261209044634_INC(t_copilot_lm.js)와 대상, 원인이 같음. 이 안 반영 뒤 두 안은 해당 없음으로 닫음 (반영 실패한 20261209044636_INC 를 고친 안 · 원인 반영 준비 확인(15:49:17)에서 '대상 파일 없음: tools/VibeManager/test/_src_range.js'로 멈춤. 새로 만들 파일인데 newFiles 가 비어 있었음. test 폴더에 _*.js 파일이 0개임(Glob 확인). 안 내용은 맞음. workbench.js:1412 askClaudeCore 시작에서 copilotEligible(workbench.js:1422)까지 3144자이고 t_ai_gate.js:53 은 3000자만 잘라 봄. t_copilot_lm.js:113 정규식은 선언 다음 줄을 주석으로 기대하는데 1413-1416 이 자동 압축 블록임)",
+  "targets": [
+    "tools/VibeManager/test/_src_range.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_copilot_lm.js"
+  ],
+  "before_after": "전: t_ai_gate.js:53 은 wb.slice(s0, s0 + 3000)을 씀. t_copilot_lm.js:113 은 선언 다음 줄부터 고정한 정규식을 씀. 후: _src_range.js 가 fnBody(src, startKey, endKey, tail = 0)를 내보냄. startKey 위치부터 endKey 끝(+tail)까지 자르고 둘 중 하나가 없으면 ''를 돌려줌. t_ai_gate.js 는 fnBody(wb, '  askClaudeCore(p, prompt, harness, hmeta = {}) {', 'this.copilotEligible(hmeta)')로 범위를 잡음. 조건(gate > 0, gate < copilot 위치, limited: true)은 그대로임. t_copilot_lm.js 는 같은 범위(tail 200)에서 주석 2줄, humanIn, 상한 검사 2줄, copilotEligible askCopilotCore 순서를 검사함. 정규식 앞 선언 고정 부분만 범위 시작으로 바꾸고 chk 이름의 '첫 줄'은 '상한 검사 다음 줄'로 고침",
+  "verify": "node tools/VibeManager/test/run_all.js --only t_ai_gate,t_copilot_lm. 반영 전 측정값: t_ai_gate ② 실패, t_copilot_lm ④ 실패(위치 계산으로 확인, 실행값 미측정). 반영 뒤 기대: 두 시험의 실패 항목 0건이고 그 밖 항목 결과는 변화 없음",
+  "rollback": "_src_range.js 를 지우고 t_ai_gate.js, t_copilot_lm.js 를 반영 전 백업으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T17:27:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:29:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1727"
+    },
+    {
+      "at": "2026-12-09T17:29:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:30:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.6초) · 1.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T17:30:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. node --check 3개 파일 SYNTAX_OK. run_all.js --only t_ai_gate,t_copilot_lm: 반영 전(17:29:46) PASS 70 FAIL 2 → 반영 뒤(17:30:15) 'ALL OK 파일 2/2 PASS 72 FAIL 0' · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-09T17-29-24_20261209160405SELF_claude_orch.log",
+      "sec": 65,
+      "costUsd": 0.6926585999999999,
+      "files": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_ai_gate.js",
+        "tools/VibeManager/test/t_copilot_lm.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/_src_range.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:37:20+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T17:37:22+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T18:13:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T18:15:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6978, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1813"
+    },
+    {
+      "at": "2026-12-09T18:15:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:15:33+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T08:37:20.994Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T18:15:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.3초) · 3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T18:15:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. node --check 3개 파일 SYNTAX_OK. run_all.js --only t_ai_gate,t_copilot_lm: 반영 전(17:29:46) PASS 70 FAIL 2 → 반영 뒤(17:30:15) 'ALL OK 파일 2/2 PASS 72 FAIL 0' · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T17-29-24_20261209160405SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_ai_gate.js",
+        "tools/VibeManager/test/t_copilot_lm.js",
+        "tools/VibeManager/test/_src_range.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:23:18+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6988, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/_src_range.js"
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "detector",
+  "repairOf": "20261209044636_INC",
+  "repairRoot": "20261209044636_INC",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796807608630,
+  "autoFp": "b3a487ed3e",
+  "applyStartMs": 1796807731807,
+  "aiEndMs": 1796807734197,
+  "verifyJudge": {
+    "at": "2026-12-09T18:15:38+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 2개 통과(0.3초) · 3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1813",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_ai_gate,t_copilot_lm. 반영 전 17:29:46 'SOME FAIL 파일 0/2 PASS 70 FAIL 2'(t_ai_gate PASS 32 FAIL ②, t_copilot_lm PASS 38 FAIL ④) → 반영 뒤 17:30:15 'OK t_copilot_lm.js PASS 39', 'OK t_ai_gate.js PASS 33', 'ALL OK 파일 2/2 PASS 72 FAIL 0'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "v1 과 같은 실행 결과. 두 시험 실패 0건, PASS 늘어난 수 = 실패였던 2항목(32→33, 38→39)이라 그 밖 항목 결과 변화 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/_src_range.js",
+      "tools/VibeManager/test/t_ai_gate.js",
+      "tools/VibeManager/test/t_copilot_lm.js"
+    ],
+    "verify_result": "node --check 3개 파일 SYNTAX_OK. run_all.js --only t_ai_gate,t_copilot_lm: 반영 전(17:29:46) PASS 70 FAIL 2 → 반영 뒤(17:30:15) 'ALL OK 파일 2/2 PASS 72 FAIL 0'",
+    "note": "_src_range.js 새로 만듦(fnBody: startKey 부터 endKey 끝+tail, 없으면 ''). t_ai_gate.js 는 slice 3000 대신 fnBody(선언, 'this.copilotEligible(hmeta)'). t_copilot_lm.js 는 같은 범위 tail 200 에서 주석 2줄, humanIn, 상한 검사 2줄, Copilot 갈림 순서 검사로 바꾸고 이름 '첫 줄' → '상한 검사 다음 줄'. 대기 안 20261209044517_INC, 20261209044634_INC 는 대상, 원인이 같아 해당 없음으로 닫을 대상. 전체 시험은 묶음 끝 VMO 게이트가 실행"
+  },
+  "snap": "prop_20261209160405_SELF",
+  "earlyClosed": "2026-12-09T18:15:41+09:00",
+  "waveMax": 2,
+  "appliedMs": 1796807741509
+}

@@ -130,6 +130,20 @@ const rowOf = id => L.readAll().find(r => r.id === id);
     chk('7일 지난 행, R14 미확인 행 = 다시 판정 안 함', V('AR_old') === 'unknown' && !rowOf('AR_old').check.recheck && V('R14_unk') === 'unknown' && !rowOf('R14_unk').check.recheck, JSON.stringify([rowOf('AR_old').check, rowOf('R14_unk').check]));
     L.tick(mN + 121 * 60000); chk('요청 중지: 끝 기록 없이 기한 지남 = 미확인', V('AR_wait') === 'unknown', V('AR_wait'));
     chk('요청 중지 판정은 오판, 개선안, 관찰 모드를 만들지 않음', nFalse() === f0 && added.length === p0 && !L.observing('agent'), `${nFalse()}/${f0} ${added.length}/${p0}`); }
+  // ⑩-5 개선안 20261202015656_SELF_2: 장부 저장이 계속 실패하면 오판 판정 이벤트, 사건 조치, onFalse 를 남기지 않고 다음 tick 에 다시 판정
+  { const FR = require(path.join(dir, 'fs-retry')); const EV = require(path.join(dir, 'orch-events')); const origA = FR.writeFileAtomic;
+    const vEv = []; EV.on(e => { if (e && e.type === 'vmo.verdict') vEv.push(e.id); });
+    const incW = watch.raise('R9', { screen: 'SSP0031', sig: 'R9|SSP0031|wfail', title: '잠금 삭제 시험 SSP0031' });
+    const idW = L.note({ kind: 'lockdel', rule: 'lockW', inc: incW.id, screen: 'SSP0031', target: 'x.lock', premise: { lockPid: process.pid } });
+    const p0 = added.length; const acts = () => (watch.list(500).find(i => i.id === incW.id).actions || []).filter(a => /판정: 오판/.test(a.what || '')).length;
+    let t1 = null; let t2 = null;
+    FR.writeFileAtomic = () => { const e = new Error('UNKNOWN: unknown error, open (시험)'); e.code = 'UNKNOWN'; throw e; };
+    try { t1 = L.tick(Date.now() + 1000); t2 = L.tick(Date.now() + 2000); } finally { FR.writeFileAtomic = origA; }
+    const n1 = { ev: vEv.filter(x => x === idW).length, onFalse: added.length - p0, act: acts(), v: rowOf(idW).check.verdict, checked: t1.checked + t2.checked };
+    chk('저장 계속 실패: 오판 판정 tick 2회 = vmo.verdict 0, onFalse 0, 사건 조치 0, checked 0, 판정 빈칸', n1.ev === 0 && n1.onFalse === 0 && n1.act === 0 && n1.checked === 0 && n1.v === '', JSON.stringify(n1));
+    const t3 = L.tick(Date.now() + 3000); const t4 = L.tick(Date.now() + 4000);
+    const n2 = { ev: vEv.filter(x => x === idW).length, onFalse: added.length - p0, act: acts(), v: rowOf(idW).check.verdict, checked: t3.checked + t4.checked, falses: t3.falses + t4.falses };
+    chk('저장 회복 뒤: vmo.verdict 1, onFalse 1, 사건 조치 1, 판정 오판', n2.ev === 1 && n2.onFalse === 1 && n2.act === 1 && n2.checked === 1 && n2.falses === 1 && n2.v === 'false', JSON.stringify(n2)); }
   // ⑪ 사용자 해제
   chk('사용자 해제', L.release('lock', '사용자') === true && !L.observing('lock') && L.release('lock', '사용자') === false);
   try { sc.dispose(); } catch { } try { heal.dispose(); } catch { } try { watch.dispose(); } catch { } try { st.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

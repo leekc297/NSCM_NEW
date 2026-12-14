@@ -1,0 +1,29 @@
+{
+  "id": "20261212180207_SELF",
+  "at": "2026-12-12T18:02:07+09:00",
+  "ms": 1797066127642,
+  "source": "self",
+  "status": "pending",
+  "sig": "단독 작업 메뉴 대조표 sn.recondash 에 requiresasis 표시 없음",
+  "title": "단독 작업 메뉴 '📋 대조표'(S1.recondash)에 requiresAsis 표시 없음",
+  "evidence": "steps.json 작업 정의 S1.recondash 는 requiresAsis true 인데 tools/VibeManager/quick.json:2789-2794 메뉴 항목에는 표시가 없음. chain-runner.js needsAsis 는 항목 표시와 chainId 만 보므로 AS-IS 없는 프로젝트에서 이 메뉴가 숨겨지지 않고 실행 대상이 됨. 정의와 항목을 대조한 결과 이런 항목은 1건",
+  "targets": [
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "S1.recondash 항목에 requiresAsis 없음 → \"requiresAsis\": true 추가",
+  "verify": "quick.json 의 task 항목과 steps.json requiresAsis 작업을 node 로 대조: 지금 표시 빠진 항목 1건 → 기대 0건",
+  "rollback": "quick.json .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162923_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,8 @@
+10:23:10 horizon=20280312 pet=20280313 args={'cyc': 'WEEKLY', 'st': '20260817', 'pid': '1457', 'mid': '2', 'seq': '1', 'pt': 'PR', 'mst': '81::WEEKLY', 'div': '81', 'eng': '1457::PR::1'}
+10:24:14 PRE elapsed=63.4 ret=1
+10:24:14 GT rows, distinct keys, null psi_value rows = (498345, 1262, 0)
+10:24:14   plan V1 Error: cannot fetch plan for statement_id 'R1V1'
+10:24:15 V1 rows,hash=(226043, 485148186914409) elapsed=1.0 gets=12062 tempwrites=0
+10:24:15   plan V0 Error: cannot fetch plan for statement_id 'R1V0'
+10:24:16 V0 rows,hash=(226043, 485148186914409) elapsed=1.0 gets=11928 tempwrites=0
+10:24:16 rollback done

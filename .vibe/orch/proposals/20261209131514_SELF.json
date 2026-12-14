@@ -1,0 +1,28 @@
+{
+  "id": "20261209131514_SELF",
+  "at": "2026-12-09T13:15:14+09:00",
+  "ms": 1796789714523,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 경로 패치가 vibe ctx.js repo 를 자기 자신 require 로 바꿔 불러오기 실패",
+  "title": "P9 경로 패치가 vibe-ctx.js REPO 를 자기 자신 require 로 바꿔 불러오기 실패",
+  "evidence": "Doc/vm_multi_project/p9/patches/index.csv:1528(번호 1527, vibe-ctx.js:394, vibemanager.diff) → 사본 VibeCore/tools/VibeManager/vibe-ctx.js:409 const REPO = require(path.join(__dirname,'vibe-ctx.js')).projectRoot(); node require 시 TypeError require(...).projectRoot is not a function (2026-12-09 13:1x)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "vibe-ctx.js:394 패치 = 자기 자신 projectRoot() → 종전 path.resolve(__dirname,'..','..') 유지(index.csv 1527행 처리 '그대로')",
+  "verify": "패치 적용 사본에서 node -e \"require('<VibeCore>/tools/VibeManager/vibe-ctx.js')\" 종료 코드. 지금 TypeError → 기대 0",
+  "rollback": "diff, index.csv 해당 행 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103422_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209131955_SELF"
+}

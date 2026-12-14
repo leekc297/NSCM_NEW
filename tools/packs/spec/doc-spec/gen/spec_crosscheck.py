@@ -21,8 +21,13 @@
 열로 표현 못 한 문장(target 빈 값)은 원천 형식마다 다른 줄(표지, 머리말, 주석)이 섞여 차이 수에 넣지 않고
 건수와 원문 차이를 unmapped 에 따로 적는다.
 --skip-page 로 뺀 시트는 excluded 에 행 수와 사유를 적는다.
+기대값 대조(--xlsx, --md 를 주지 않은 기본 실행만) = Doc/vm_multi_project/p11/sample_expect.csv
+  열 = 화면ID, 파일(Markdown 파일 이름), 위치('비고 3행' = 비고 절 안 중간 행 순번, 1부터), 문장, 기대 row_status
+  행마다 다섯 칸이 같은 Markdown 중간 행이 1개면 일치. '기대값 대조 n/m' 1줄을 출력하고 결과 JSON expect 에 적는다.
+  어긋난 행이 있거나 파일이 없거나 0행이면 종료 코드 1.
 """
 import collections
+import csv
 import glob
 import json
 import os
@@ -42,6 +47,8 @@ P11 = os.path.join(core.ROOT, 'Doc', 'vm_multi_project', 'p11')
 DEFAULT_SRC = os.path.join(P11, 'sample_src')
 DEFAULT_OUT = os.path.join(P11, 'spec_crosscheck.json')
 DEFAULT_SKIP = {'표지': '화면 목록 표지. Markdown 원천에 대응 문서 없음'}
+DEFAULT_EXPECT = os.path.join(P11, 'sample_expect.csv')
+EXPECT_COLS = ['화면ID', '파일', '위치', '문장', '기대 row_status']
 
 
 def rel(p):
@@ -130,8 +137,54 @@ def crosscheck(xlsx_paths, md_paths, skip_pages=None):
     }
 
 
+def md_positions(md_paths):
+    """Markdown 중간 행마다 (화면ID, 파일 이름, '절 n행', 문장, row_status). n = 같은 절 안 원천 줄 순번"""
+    out = []
+    for p in md_paths:
+        rows = spec_md.read_md(p, rel=rel(p))
+        lines = collections.defaultdict(set)
+        for x in rows:
+            lines[x['section']].add(x['row'])
+        for x in rows:
+            n = sorted(lines[x['section']]).index(x['row']) + 1
+            sec = x['section'].split(' > ')[-1]
+            out.append((screen_of(x, 'md'), os.path.basename(p), '%s %d행' % (sec, n), x['raw'], x['row_status']))
+    return out
+
+
+def check_expect(path, md_paths):
+    """기대값 파일의 행마다 다섯 칸이 같은 Markdown 중간 행이 1개인지 대조"""
+    res = {'file': rel(path), 'total': 0, 'matched': 0, 'mismatches': [], 'error': ''}
+    if not os.path.isfile(path):
+        res['error'] = '파일 없음'
+        return res
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        rd = csv.DictReader(f)
+        rows = list(rd)
+        lack = [c for c in EXPECT_COLS if c not in (rd.fieldnames or [])]
+    if lack or not rows:
+        res['error'] = '열 없음: %s' % ', '.join(lack) if lack else '0행'
+        return res
+    got = collections.Counter(md_positions(md_paths))
+    res['total'] = len(rows)
+    for r in rows:
+        want = tuple((r[c] or '').strip() for c in EXPECT_COLS)
+        n = got.get(want, 0)
+        if n == 1:
+            res['matched'] += 1
+            continue
+        near = [dict(zip(EXPECT_COLS, k)) for k in got if k[1] == want[1] and (k[2] == want[2] or k[3] == want[3])]
+        res['mismatches'].append({'expect': dict(zip(EXPECT_COLS, want)), 'same_rows': n, 'near': near})
+    return res
+
+
+def expect_ok(e):
+    return not e['error'] and e['total'] > 0 and e['matched'] == e['total']
+
+
 def selftest():
-    """표본(spec_xlsx.SAMPLE)을 두 형식으로 써서 대조 → 차이 0. md 에서 행 1개를 빼면 차이 3칸(파일·화면·값)"""
+    """표본(spec_xlsx.SAMPLE)을 두 형식으로 써서 대조 → 차이 0. md 에서 행 1개를 빼면 차이 3칸(파일·화면·값).
+    임시 기대값 파일의 위치가 같으면 일치, 1행 바꾸면 불일치"""
     tmp = tempfile.mkdtemp(prefix='spec_crosscheck_')
     xp = os.path.join(tmp, 'sample_spec.xlsx')
     mp = os.path.join(tmp, 'sample_spec.md')
@@ -163,6 +216,18 @@ def selftest():
     ex = r3['excluded']
     res.append(('--skip-page 행 수 기록', len(ex) == 1 and ex[0]['rows'] == 3 and r3['diff_count'] > 0,
                 json.dumps(ex, ensure_ascii=False)))
+    # 기대값 대조: 위치와 문장이 같으면 일치, 위치를 1행 바꾸면 불일치
+    mp3 = os.path.join(tmp, 'TST0009_시험.md')
+    with open(mp3, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# TST0009 시험 화면\n\n## 비고\n\n- 첫 문장은 시험용으로 적는다.\n- 둘째 문장은 보기 좋게 꾸민다.\n')
+    for name, pos, want in (('기대값 위치·문장 같음 → 일치', '비고 2행', 1), ('기대값 위치 1행 바꿈 → 불일치', '비고 1행', 0)):
+        ep = os.path.join(tmp, 'expect_%d.csv' % want)
+        with open(ep, 'w', encoding='utf-8-sig', newline='') as f:
+            csv.writer(f).writerows([EXPECT_COLS, ['TST0009', 'TST0009_시험.md', pos, '둘째 문장은 보기 좋게 꾸민다.', '미해결']])
+        e = check_expect(ep, [mp3])
+        ok = (not e['error'] and e['total'] == 1 and e['matched'] == want and len(e['mismatches']) == 1 - want
+              and expect_ok(e) == bool(want))
+        res.append((name, ok, '대조 %d/%d %s' % (e['matched'], e['total'], e['error'])))
     return res, tmp
 
 
@@ -198,14 +263,17 @@ def main(argv):
             print(__doc__)
             return 2
         i += 2
-    if not xl and not md:
-        xl = sorted(p for p in glob.glob(os.path.join(DEFAULT_SRC, '*.xlsx')) if not os.path.basename(p).startswith('~$'))
+    is_default = not xl and not md
+    if is_default:
+        xl =sorted(p for p in glob.glob(os.path.join(DEFAULT_SRC, '*.xlsx')) if not os.path.basename(p).startswith('~$'))
         md = sorted(glob.glob(os.path.join(DEFAULT_SRC, '*.md')))
         skip = dict(DEFAULT_SKIP)
     if not xl or not md:
         print('xlsx %d개, md %d개. 둘 다 1개 이상 필요' % (len(xl), len(md)))
         return 2
     r = crosscheck(xl, md, skip)
+    if is_default:
+        r['expect'] = check_expect(DEFAULT_EXPECT, md)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         json.dump(r, f, ensure_ascii=False, indent=2)
@@ -215,8 +283,15 @@ def main(argv):
     print('차이 %d (파일별 %d, 화면별 %d, 값 %d) · 열로 표현 못 한 문장 xlsx %d, md %d' % (
         r['diff_count'], len(r['diffs']['by_file']), len(r['diffs']['by_screen']), len(r['diffs']['by_value']),
         r['unmapped']['xlsx'], r['unmapped']['md']))
+    bad = r['diff_count'] > 0
+    if is_default:
+        e = r['expect']
+        print('기대값 대조 %d/%d%s' % (e['matched'], e['total'], ' · %s %s' % (e['file'], e['error']) if e['error'] else ''))
+        for m in e['mismatches']:
+            print('  어긋남 %s · 같은 행 %d개' % (' | '.join(m['expect'][c] for c in EXPECT_COLS), m['same_rows']))
+        bad = bad or not expect_ok(e)
     print('→ %s' % rel(out))
-    return 1 if r['diff_count'] else 0
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':

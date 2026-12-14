@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:27:49+09:00",
   "ms": 1796470069913,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/extension.js|창다시로드뒤복원처리가vibemanagervmavibemanagerwork",
   "title": "사용자 지시 R411 같은 문제: tools/VibeManager/extension.js:886 창 다시 로드 뒤 복원 처리가 vibeManager.vma, vibeManager.workbench 에만 있음. VMO 창(workbench.js:4293 'vi",
   "evidence": "규칙 R411 \"열려 있던 작업 창(VMA, VMU)은 창 다시 로드 뒤 로드 전 상태로 다시 엶\" (원래 지시 2026-12-03 21:07 \"오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈 되도록 해주세요.\") · tools/VibeManager/extension.js:886 vscode.window.registerWebviewPanelSerializer('vibeManager.workbench', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreVmu(wbApi(), panel, state || {}); }",
@@ -32,7 +32,49 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T22:29:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T22:31:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7764, FAIL 6)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261210_self2229"
+    },
+    {
+      "at": "2026-12-10T22:31:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T22:39:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7770, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js, jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T22:39:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 2026-12-10 22:32 → 반영 뒤 22:36. node --check tools/VibeManager/extension.js: CHECK_OK → CHECK_OK(jobs.js, t_vma_restore.js 도 CHECK_OK, package.json JSON 읽기 PKG_OK). node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7765 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7770 · 변경 6개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/jobs.js, tools/VibeManager/package.json",
+      "log": ".vibe\\logs\\2026-12-10T22-31-44_20261205202749SELF_claude_orch.log",
+      "sec": 331,
+      "costUsd": 1.0868311999999998,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_vma_restore.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:42+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
   "plain": {
     "what": "열려 있던 작업 창(VMA, VMU)은 창 다시 로드 뒤 로드 전 상태로 다시 엶 규칙을 tools/VibeManager/extension.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -58,12 +100,59 @@
     "tools/VibeManager/test/t_wb_vmu_twin.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 20:28:03",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796909386569,
+  "autoFp": "f45431f31e",
+  "applyStartMs": 1796909503503,
+  "aiEndMs": 1796909835425,
+  "verifyJudge": {
+    "at": "2026-12-10T22:37:20+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801654083593,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7770, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261210_self2229",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js",
+    "jobs.js"
+  ],
+  "appliedMs": 1796909946593,
+  "synced": [
+    "extension.js",
+    "jobs.js",
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/package.json",
+      "tools/VibeManager/test/t_vma_restore.js"
+    ],
+    "verify_result": "반영 전 2026-12-10 22:32 → 반영 뒤 22:36. node --check tools/VibeManager/extension.js: CHECK_OK → CHECK_OK(jobs.js, t_vma_restore.js 도 CHECK_OK, package.json JSON 읽기 PKG_OK). node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7765 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7770 FAIL 5'. 남은 FAIL 은 반영 전부터 있던 t_spec_ctx.js(N1 반환 키 35개)와 t_tokwatch.js(T5 4건)임. 늘어난 PASS 5건은 t_vma_restore.js 에 더한 시험임. node test/t_vma_restore.js: 'PASS VMO 창 직렬화 복원 …', 'PASS VMW 창 직렬화 복원 …', 'PASS package.json 활성화 조건 VMO, VMW', 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: '위반 0' → '위반 0'(기준 0). jobs.js '위반 0'. 웹뷰 템플릿 코드는 고치지 않아 t_webview_syntax.js 는 해당 없음.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check extension.js 통과, run_all.js 결과 PASS 7765 → 7770, FAIL 5 → 5(반영 전부터 있던 t_spec_ctx, t_tokwatch, 새 실패 0건). 웹뷰 템플릿은 고치지 않아 t_webview_syntax 해당 없음"
+      }
+    ],
+    "note": "VMO 창(vibeManager.orchestra), VMW 창(vibeManager.jobs) 복원 등록을 extension.js:943-945 에 더함. VMO 창은 workbench.openOrchestra 에 되살린 창을 넘기고, 이미 열린 VMO 창이 있으면 되살린 창을 닫아 VMO 창 1개를 유지함(workbench.js:4442 열린 창 먼저 확인은 그대로). VMW 창은 jobs.open(api, focusId, restored) 의 세 번째 인자로 되살린 창을 받음(jobs.js:102,107-108). package.json 활성화 조건 2개를 더함. jobs.js, package.json 은 targets 목록에 없으나 개선안 before_after 에 적힌 변경이라 승인 범위로 보고 고침. 먼저 반영된 20261201090237_SELF_2, 20261205150557_VISION, 20261209224903_SELF 는 extension.js:940-942 의 VMA, VMU 복원만 다루고 VMO, VMW 복원은 없어 이번 변경과 겹치지 않음. 남은 확인: VS Code 창 다시 로드 뒤 VMO, VMW 창이 다시 열리는지 실제 창으로 확인(미실행)."
+  },
+  "snap": "prop_20261205202749_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

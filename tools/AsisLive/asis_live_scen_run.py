@@ -97,20 +97,59 @@ def click_target(entry):
     return m.group(1) if m else None
 
 
+_MAIN_CODE = {}
+
+
+def main_form_code(mid):
+    """메뉴 클래스 폼의 원문(<클래스>.cs, <클래스>.Designer.cs)에서 주석과 문자열을 뺀 글자 → (메인 .cs 파일 이름, 글자). 원문을 못 찾으면 (None, "")"""
+    if mid in _MAIN_CODE: return _MAIN_CODE[mid]
+    f = screen_src_file(mid); t = ""
+    if f:
+        stem = os.path.splitext(os.path.basename(f))[0].lower() + "."
+        for fn in sorted(os.listdir(os.path.dirname(f))):
+            if fn.lower().startswith(stem) and fn.lower().endswith(".cs"): t += io.open(os.path.join(os.path.dirname(f), fn), encoding="utf-8-sig", errors="replace").read() + "\n"
+        t = re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', t); t = _code_only(t)
+    _MAIN_CODE[mid] = (os.path.basename(f) if f else None, t); return _MAIN_CODE[mid]
+
+
+def off_main(mid, control, files):
+    """메인 화면에 없는 컨트롤이면 그 원문 파일 이름들, 아니면 None (2026-12-13 · Doc/verify/_REPORT_asislive_btnfail_20261203.md 팝업 소속 22건, 다른 화면 소스 7건).
+    분기 원문(src)에 메뉴 클래스 파일이 아닌 것이 있고, 메뉴 클래스 폼 원문에 그 컨트롤 이름이 없을 때만 뺀다(다른 파일 분기라도 메인 폼에 같은 이름 컨트롤이 있으면 그대로 누른다)"""
+    main, code = main_form_code(mid)
+    other = sorted(x for x in files if x and main and x.lower() != main.lower())
+    if not other or re.search(r"\b%s\b" % re.escape(control), code, re.I): return None
+    return other
+
+
+def wired_other(mid, rows):
+    """처리기 이름(event:X_Click)에서만 나온 이름 X 중 실제로는 다른 컨트롤에 연결된 것 → {X: [Y…]} (2026-12-13 · 처리기 이름 다름 11건).
+    X 가 나온 분기 행마다 연결(event:this.Y.Click)이 있고, 모든 행에 공통인 Y 가 있고, 메인 폼 원문에 X 라는 컨트롤이 없을 때만 넣는다.
+    (한 행에는 같은 메서드를 부르는 처리기가 여럿 섞이므로 행 하나만 보고 빼지 않는다 · BtnItem_Id 는 btnItem_Id 와 같은 컨트롤이라 한 번만 누른다)"""
+    common = {}
+    for r in rows:
+        es = [x.strip() for x in (r.get("entry") or "").split("|") if x.strip()]
+        ys = {m.group(1) for m in (re.match(r"^event:this\.(\w+)\.Click$", e) for e in es) if m}
+        for c in {click_target(e) for e in es} - {None}: common[c] = (common[c] & ys if c in common else set(ys)) if c not in ys else set()
+    return {c: sorted(ys) for c, ys in common.items() if ys and not re.search(r"\b%s\b" % re.escape(c), main_form_code(mid)[1])}
+
+
 def plan(mid):
     sc = rd(P("Doc", "asislive", mid, "scenarios_cov.csv")) or rd(P("Doc", "asislive", mid, "scenarios_src.csv"))
-    by = {}
+    by = {}; alias = wired_other(mid, sc)
     for r in sc:
         for e in [x.strip() for x in (r.get("entry") or "").split("|") if x.strip()]:
             c = click_target(e)
             if not c: continue
-            d = by.setdefault(c, {"types": set(), "eps": set(), "todo": 0, "ids": []})
+            d = by.setdefault(c, {"types": set(), "eps": set(), "todo": 0, "ids": [], "files": set()}); d["files"].add((r.get("src") or "").split(":")[0].strip())
             d["types"].add(r["type"]); d["eps"] |= set(filter(None, (r.get("endpoints") or "").split(";")))
             if r.get("cov", "NOT_EXECUTED") in ("NOT_EXECUTED", "NO_CALL_EVIDENCE") and r["scenario_id"] not in d["ids"]: d["todo"] += 1; d["ids"].append(r["scenario_id"])
     todo, skipped = [], []
     for c, d in sorted(by.items()):
         if d["todo"] == 0: continue
-        if "저장" in d["types"] or any(SAVE.search(e) for e in d["eps"]) or SAVE.search(c): skipped.append({"control": c, "why": "저장 계열 분기로 이어짐", "scenarios": d["todo"]})
+        off = off_main(mid, c, d["files"])
+        if c in alias: skipped.append({"control": c, "why": "처리기 이름(컨트롤 아님) · 처리기가 연결된 컨트롤 %s" % ", ".join(alias[c]), "scenarios": d["todo"]})   # 분기는 연결된 컨트롤의 scenarios 에도 들어 있다
+        elif off: skipped.append({"control": c, "why": "팝업 분기 · 메인 화면에 없는 컨트롤(원문 %s)" % ", ".join(off), "scenarios": d["todo"]})
+        elif "저장" in d["types"] or any(SAVE.search(e) for e in d["eps"]) or SAVE.search(c): skipped.append({"control": c, "why": "저장 계열 분기로 이어짐", "scenarios": d["todo"]})
         elif SKIPNAME.search(c): skipped.append({"control": c, "why": "파일·Excel·인쇄 버튼(이름 규칙)", "scenarios": d["todo"]})
         elif RISKY.search(c): skipped.append({"control": c, "why": "상태 변경·실행 가능성(이름 규칙) — 확인 후 실행", "scenarios": d["todo"]})
         else: todo.append({"control": c, "scenarios": d["ids"]})

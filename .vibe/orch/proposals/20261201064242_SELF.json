@@ -1,49 +1,123 @@
 {
- "id": "20261201064242_SELF",
- "at": "2026-12-01T06:42:42+09:00",
- "ms": 1796074962076,
- "source": "self",
- "status": "pending",
- "sig": "검사기 판정 결함 진단 지시문에 kn kn 설명 없음",
- "title": "검사기 판정 결함 진단 지시문에 K6, K7 설명 없음",
- "evidence": "tools/VibeManager/orch-checkerscan.js:85 는 K1~K5 만 적고 3번째 줄 주석도 K1~K5. checker_defect_scan.py 는 K1~K7",
- "targets": [
-  "tools/VibeManager/orch-checkerscan.js",
-  "tools/VibeManager/test/t_checkerscan.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_afterwork.js"
- ],
- "before_after": "전: 진단 지시문 K1~K5. 후: K6 표시 칸 그리드 없음, K7 증거 색 코드 글자 추가",
- "verify": "node --check tools/VibeManager/orch-checkerscan.js, node tools/VibeManager/test/t_checkerscan.js",
- "rollback": ".bak 복원",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261130224536_SELF",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_checkerscan.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_orch_afterwork.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201064242_SELF",
+  "at": "2026-12-01T06:42:42+09:00",
+  "ms": 1796074962076,
+  "source": "self",
+  "status": "applied",
+  "sig": "검사기 판정 결함 진단 지시문에 kn kn 설명 없음",
+  "title": "검사기 판정 결함 진단 지시문에 K6, K7 설명 없음",
+  "evidence": "tools/VibeManager/orch-checkerscan.js:85 는 K1~K5 만 적고 3번째 줄 주석도 K1~K5. checker_defect_scan.py 는 K1~K7",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "before_after": "전: 진단 지시문 K1~K5. 후: K6 표시 칸 그리드 없음, K7 증거 색 코드 글자 추가",
+  "verify": "node --check tools/VibeManager/orch-checkerscan.js, node tools/VibeManager/test/t_checkerscan.js",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T03:41:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:41:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0341"
+    },
+    {
+      "at": "2026-12-10T03:41:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:43:17+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: orch-checkerscan.js:3 주석 'K1~K9', :104 지시문에 'K6 표시 칸인데 현재 그리드에 없음 해당없음, K7 증거에 터미널 색 코드 글자' 가 이미 있음. 앞선 개선안 20261201125314_SELF 가 넣었음(test/t_checkerscan.js:76 주석). 개선안 근거의 85줄 K1~K5 문구는 지금 파일에 없음. t_f). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T03:43:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 3개 통과(7.4초), 문장 규칙 위반 0 · 19.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:43:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 03:42 실행. 반영 전 → 반영 뒤 같은 값(편집 없음). node --check orch-checkerscan.js 오류 없음. t_checkerscan.js 'PASS ⑦ 지시문에 K6~K9 설명', 'PASS ⑦ K7~K9 행 없음 → 0, 탐지기 아닌 K10 유지', 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet → 'orch-checkerscan.js | 문장 22 | 위반 0 |' (반영 · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T03-41-58_20261201064242SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.5042134,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T03:45:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130224536_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796841701141,
+  "autoFp": "f7fbaabbd8",
+  "applyStartMs": 1796841717267,
+  "aiEndMs": 1796841792742,
+  "verifyJudge": {
+    "at": "2026-12-10T03:43:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 3개 통과(7.4초), 문장 규칙 위반 0 · 19.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0341",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796841817269,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-checkerscan.js 오류 없이 끝남. node tools/VibeManager/test/t_checkerscan.js 24건 PASS, 'PASS ⑦ 지시문에 K6~K9 설명', 'ALL PASS'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 03:42 실행. 반영 전 → 반영 뒤 같은 값(편집 없음). node --check orch-checkerscan.js 오류 없음. t_checkerscan.js 'PASS ⑦ 지시문에 K6~K9 설명', 'PASS ⑦ K7~K9 행 없음 → 0, 탐지기 아닌 K10 유지', 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet → 'orch-checkerscan.js | 문장 22 | 위반 0 |' (반영 전 0 → 0)",
+    "note": "orch-checkerscan.js:3 주석 'K1~K9', :104 지시문에 'K6 표시 칸인데 현재 그리드에 없음 해당없음, K7 증거에 터미널 색 코드 글자' 가 이미 있음. 앞선 개선안 20261201125314_SELF 가 넣었음(test/t_checkerscan.js:76 주석). 개선안 근거의 85줄 K1~K5 문구는 지금 파일에 없음. t_fs_retry.js, t_orch_afterwork.js 는 바꿀 내용 없음. 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261201064242_SELF",
+  "earlyClosed": "2026-12-10T03:43:37+09:00"
 }

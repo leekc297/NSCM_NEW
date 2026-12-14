@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-14T11:23:06+09:00",
+  "end": "2026-12-14T11:32:31+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO 조치 결과를 먼저 확인한 뒤 orch-improve.js 186줄 linkIncidents와 613줄 반영 전후 비교를 고쳐 주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-14T11-23-06_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

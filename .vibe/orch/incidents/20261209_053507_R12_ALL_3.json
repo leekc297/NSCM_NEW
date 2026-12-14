@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -39,6 +39,12 @@
       "at": "2026-12-09T07:08:09+09:00",
       "by": "VMO",
       "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261209070758_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-10T00:12:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S17 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "agent": {

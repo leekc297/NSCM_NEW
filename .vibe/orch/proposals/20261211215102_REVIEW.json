@@ -1,0 +1,194 @@
+{
+  "id": "20261211215102_REVIEW",
+  "at": "2026-12-11T21:51:02+09:00",
+  "ms": 1796993462021,
+  "source": "review",
+  "status": "applied",
+  "sig": "rn|listen|hostlag",
+  "title": "VM 확장이 멈춘 동안 시간 초과된 BE, FE 응답 확인은 '응답 없음'으로 보지 않음(서버 응답 없음 사건 오판 제거)",
+  "evidence": "events.jsonl server.state port 8080 (12-04 21:49~12-11 21:47): listen 구간 215건 합 18,983초, 60초 초과 30건 17,857초. 이 중 17,439초가 host_block.jsonl 멈춤 구간과 겹치고 30건 중 29건은 시작 때 멈춤 중이었음(예: 12-10 23:39:52 2,152초 중 2,147초, 12-11 04:03:10 2,110초 중 2,106초). incidents 20261205_034841~20261211_092808 R6 21건 모두 '포트 8080 응답 회복 확인. 조치 없음'. 원인 위치 server-service.js:143~151 httpAlive 3,000ms 시간 제한을 이벤트 루프 타이머로 판정. orch-dict.js:56 R6 조치에 VMW 작업 일시 중지 포함",
+  "targets": [
+    "tools/VibeManager/server-service.js",
+    "tools/VibeManager/test/t_server_probe_lag.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "before_after": "httpAlive 시간 초과면 바로 false, probe 가 'listen' → httpAlive 가 요청 시작 시각을 들고, 시간 초과 처리 시점이 시작+ms+2,000ms 를 넘으면(이벤트 루프 지연) 'lag' 를 돌려줌. probe 가 'lag' 면 pollOnce 가 그 포트 상태와 since 를 바꾸지 않고 다음 회차에 다시 잼. 지연 없이 난 시간 초과만 'listen'",
+  "verify": "node tools/VibeManager/test/t_server_probe_lag.js: 반영 전 파일 없음 → 반영 뒤 '지연 시간 초과 = lag, 상태 유지', '지연 없는 시간 초과 = listen' 2건 통과. 7일 겹침 집계(server.state 8080 listen 60초 초과 구간과 host_block.jsonl 겹친 초): 반영 전 30건 중 17,439초 겹침 → 반영 뒤 창 로드 이후 새로 생긴 구간에서 멈춤과 겹친 listen 구간 0건(반영 전 미측정 구간)",
+  "rollback": "server-service.js 를 .bak_<날짜>_self 사본으로 되돌리고 t_server_probe_lag.js 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "응답 확인 함수 1곳의 판정 결함. 7일 동안 같은 서명 R6|listen|8080 사건 29건, 21건이 조치 없이 회복으로 닫힘",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:32:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:32:04+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 7개 더함: tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_proc_registry.js, tools/VibeManager/test/t_project_roundtrip.js, tools/VibeManager/test/t_project_switch.js, tools/VibeManager/test/t_server_belog.js, tools/VibeManager/test/t_server_service.js"
+    },
+    {
+      "at": "2026-12-12T14:32:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1432"
+    },
+    {
+      "at": "2026-12-12T14:32:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 14:35:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T14:37:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(16.8초), 문장 규칙 위반 0 · 104.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 server-service.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 14:37:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212143721_SELF"
+    },
+    {
+      "at": "2026-12-12T14:37:22+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 7일 겹침 집계(server.state 8080 listen 60초 초과 구간과 host_block.jsonl 겹친 초): 반영 전 30건 중 17,439초 겹침 → 반영 뒤 창 로드 이후 새로 생긴 구간에서 멈춤과 (반영 뒤 값은 창 다시 로드와 시간 경과가 필요해 지금 잴 수 없음. 반영 전 값은 12-12 14:33:3)"
+    },
+    {
+      "at": "2026-12-12T14:37:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-12 14:33~14:34 실행. t_server_probe_lag.js: 반영 전 SOME FAIL(2건 FAIL) → 반영 뒤 ALL PASS(5건). node --check server-service.js 통과. 관련 시험 반영 뒤: t_server_service ALL PASS, t_server_belog ALL PASS, t_spawn_logcap ALL PASS, t_proc_registry ALL PASS, t_orch_hotreload ALL PASS 40, t_project_switch ALL PASS · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T14-32-21_20261211215102REVIEW_claude_orch.log",
+      "sec": 190,
+      "costUsd": 1.0449808,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/orch-awake.js",
+        "tools/VibeManager/test/t_orch_awake.js",
+        "tools/VibeManager/test/t_server_probe_lag.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-12T17:06:19+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_server_probe_lag.js"
+  ],
+  "plain": {
+    "what": "VM 이 잠깐 멈췄다 풀릴 때 서버가 응답하지 않는다고 잘못 알리던 것이 없어집니다.",
+    "risk": "서버가 실제로 멈췄는데 VM 도 같이 멈춰 있으면 알림이 한 회차 늦어집니다.",
+    "undo": "서버 상태 확인 파일을 반영 전 사본으로 되돌립니다."
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797053522917,
+  "autoFp": "0f7e94a791",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "applyStartMs": 1797053539758,
+  "aiEndMs": 1797053731445,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "7일 겹침 집계(server.state 8080 listen 60초 초과 구간과 host_block.jsonl 겹친 초): 반영 전 30건 중 17,439초 겹침 → 반영 뒤 창 로드 이후 새로 생긴 구간에서 멈춤과 겹친 listen 구간 0건(반영 전 미측정 구간)",
+      "why": "반영 뒤 값은 창 다시 로드와 시간 경과가 필요해 지금 잴 수 없음. 반영 전 값은 12-12 14:33:38 에 다시 잼: 최근 7일 8080 listen 203건 24,191초, 60초 초과 46건 22,571초, 멈춤과 겹친 시간 19,594초(46건 중 45건). 개선안의 30건 17,439초는 12-11 21:47 까지의 집계라 구간이 다름",
+      "status": "open",
+      "at": "2026-12-12T14:35:35+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T14:35:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(16.8초), 문장 규칙 위반 0 · 104.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1432",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "server-service.js"
+  ],
+  "appliedMs": 1797053840543,
+  "synced": [
+    "server-service.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_server_probe_lag.js. 반영 전: 개선안 기준 파일 없음, 시험을 먼저 만들어 종전 코드로 돌리니 'FAIL 지연 시간 초과 = lag, 상태 유지', 'FAIL 지연 없는 시간 초과 = listen', SOME FAIL. 반영 뒤(12-12 14:34:09): 'PASS 지연 시간 초과 = lag, 상태 유지', 'PASS 지연 없는 시간 초과 = listen' 포함 5건 PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "반영 뒤 값은 창 다시 로드와 시간 경과가 필요해 지금 잴 수 없음. 반영 전 값은 12-12 14:33:38 에 다시 잼: 최근 7일 8080 listen 203건 24,191초, 60초 초과 46건 22,571초, 멈춤과 겹친 시간 19,594초(46건 중 45건). 개선안의 30건 17,439초는 12-11 21:47 까지의 집계라 구간이 다름"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/server-service.js",
+      "tools/VibeManager/test/t_server_probe_lag.js"
+    ],
+    "verify_result": "2026-12-12 14:33~14:34 실행. t_server_probe_lag.js: 반영 전 SOME FAIL(2건 FAIL) → 반영 뒤 ALL PASS(5건). node --check server-service.js 통과. 관련 시험 반영 뒤: t_server_service ALL PASS, t_server_belog ALL PASS, t_spawn_logcap ALL PASS, t_proc_registry ALL PASS, t_orch_hotreload ALL PASS 40, t_project_switch ALL PASS 26/26, t_project_roundtrip ALL PASS 19/19. doc_style.py server-service.js: 위반 0 → 위반 0. 7일 겹침 집계: 반영 전 60초 초과 46건 중 19,594초 겹침 → 반영 뒤 미측정(창 다시 로드 필요). run_all.js 전체는 지시대로 실행하지 않음",
+    "note": "기존 시험 7개(targets)는 통과해 고치지 않음. 시험은 8080 연결을 시험 서버로 돌려 실제 포트를 건드리지 않음. 지연 기준은 개선안 값(3,000ms + 2,000ms)이라 시간 초과 처리 시점이 시작 뒤 5초 이내인 짧은 멈춤은 종전처럼 listen 으로 기록됨. 창 다시 로드 뒤에도 겹친 구간이 남으면 이 기준값을 먼저 확인.",
+    "followups": [
+      {
+        "title": "확장이 멈춘 동안 시간 초과된 포트 연결 확인(tcpOpen)을 '꺼짐'으로 보지 않음",
+        "evidence": "server-service.js:139~142 tcpOpen 이 1,500ms 소켓 시간 제한으로 false 를 돌려주고, 127.0.0.1 과 ::1 이 둘 다 false 면 probe 가 'down' 을 돌려줌. 시간 제한 처리 방식이 httpAlive 와 같음. 최근 7일 poll 기록(12-12 14:34 측정): 5173 down 41건 중 34건이 멈춤 중이거나 멈춤 뒤 2초 안, 그중 9건은 30초 안에 down 이 아닌 상태로 바뀜. 8080 down 4건 중 3건, 30초 안 회복 0건. 9건의 원인이 tcpOpen 시간 초과인지는 미확인",
+        "targets": [
+          "tools/VibeManager/server-service.js",
+          "tools/VibeManager/test/t_server_probe_lag.js"
+        ],
+        "before_after": "tcpOpen 시간 초과면 false → 시간 초과 처리 시점이 시작+ms+2,000ms 를 넘으면 'lag' 를 돌려주고 probe 도 'lag' 를 돌려줌. 연결 거절(error)과 지연 없는 시간 초과는 종전처럼 false",
+        "verify": "node tools/VibeManager/test/t_server_probe_lag.js 에 연결 단계 지연 시험 1건 추가: 반영 전 미측정(시험 없음) → 반영 뒤 '연결 단계 지연 시간 초과 = lag, 상태 유지' 통과, 기존 5건 통과 유지",
+        "rollback": "server-service.js 를 .bak_<날짜>_self 사본으로 되돌리고 추가한 시험 1건 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261211215102_REVIEW",
+  "earlyClosed": "2026-12-12T14:37:20+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
+}

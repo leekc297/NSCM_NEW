@@ -1,0 +1,58 @@
+속도 점검 쿼리 로컬 검증 2026-12-09 17:44:43
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-09 17:43:32', 'SCM_MGR')
+[U0-0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[U0-1] 1.5초 · 2행 · 첫 행 ('PKG_SSP0060', 'PACKAGE', 'VALID', '2026-11-17 19:30:45', 374, 374, 'Y')
+[U0] 1.9초 · 1행 · 첫 행 (7007551, 7507550, datetime.datetime(2026, 11, 17, 10, 11, 20, 963476), datetime.datetime(2026, 12, 9, 17, 40, 36, 220477))
+[U1] 0.8초 · 2행 · 첫 행 ('PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN', 1, 9361, 9361, 9361, 0, datetime.datetime(2026, 12, 4, 16, 4, 27, 780073))
+[U2] 0.8초 · 3행 · 첫 행 (7480211, datetime.datetime(2026, 12, 4, 16, 4, 27, 780073), 9361, 0, 'minyonglee1', "{call PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN( '81', 'WA00', '', '20261203', '20261203', '20261217', '', '', 'miny
+[U3] 15.9초 · 4행 · 첫 행 ('SEARCH', 'main', 1, 9, 9, 9, 9, 0, datetime.datetime(2026, 12, 4, 16, 4, 27))
+[SLOW] [U3] 15.9초 > 5초. 범위를 줄인 뒤 제공
+[U4-0] ALTER SESSION DISABLE COMMIT IN PROCEDURE
+[U4-1] 13.9초 · V_13 ROWS = 415 , COLS = 54 | V_14 ROWS = 186 , COLS = 11 | PROC_SEC  = 13.68 | FETCH_SEC = 0.14 | TOTAL_SEC = 13.82
+[SLOW] [U4-1] 13.9초 > 5초. 범위를 줄인 뒤 제공
+[U4-2] 7.6초 · V_20 ROWS = 2 , COLS = 68 | PROC_SEC  = 0.60 | FETCH_SEC = 6.91 | TOTAL_SEC = 7.51
+[SLOW] [U4-2] 7.6초 > 5초. 범위를 줄인 뒤 제공
+[U4-3] 7.6초 · V_13 ROWS = 38579 , COLS = 13 | PROC_SEC  = 0.02 | FETCH_SEC = 7.49 | TOTAL_SEC = 7.51
+[SLOW] [U4-3] 7.6초 > 5초. 범위를 줄인 뒤 제공
+[U4-4] 0.3초 · V_3 ROWS = 3 , COLS = 3 | V_4 ROWS = 4 , COLS = 3 | PROC_SEC  = 0.21 | FETCH_SEC = 0.01 | TOTAL_SEC = 0.22
+[U4-5] 1.8초 · V_17 ROWS = 227 , COLS = 17 | PROC_SEC  = 0.15 | FETCH_SEC = 1.62 | TOTAL_SEC = 1.77
+[U4-6] 9.0초 · V_3 ROWS = 1 , COLS = 1 | PROC_SEC  = 0.00 | FETCH_SEC = 8.93 | TOTAL_SEC = 8.93
+[SLOW] [U4-6] 9.0초 > 5초. 범위를 줄인 뒤 제공
+[U4-7] 0.1초 · V_3 ROWS = 0 , COLS = 1 | V_4 ROWS = 0 , COLS = 1 | V_5 ROWS = 0 , COLS = 1 | PROC_SEC  = 0.02 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.02
+[U4-8] 0.0초 · [U4-8] 오류 ORA-01841: (full) year must be between -4713 and +9999, and not be 0 | ORA-06512: at "SCM_MGR.PKG_SSP0060", line 387
+ORA-06512: at line 13
+
+[U4-9] 0.1초 · V_12 ROWS = 0 , COLS = 9 | PROC_SEC  = 0.02 | FETCH_SEC = 0.01 | TOTAL_SEC = 0.03
+[U4-10] 0.0초 · [U4-10] 오류 ORA-01841: (full) year must be between -4713 and +9999, and not be 0 | ORA-06512: at "SCM_MGR.PKG_SSP0060", line 803
+ORA-06512: at line 13
+
+[U4-M1] 0.7초 · 0행
+[U4-M2] 1.4초 · 58행 · 첫 행 ('PKG_SSP0060', 3833, 'dk7vhdad7qhp8', 2, 0, 0.03, 64, 0, '2026-12-09 17:33:09', 'SELECT A.DIVISION_ID , A.FROM_SITE , NVL(FN_GET_SCM_SITE_DES')
+[U4-M3] 0.9초 · 0행
+[U4-M4] 0.2초 · 0행
+[U5] 0.0초 · 9행 · 첫 행 ('GT_0060_BOH', 146)
+[U6] 1.0초 · 20행 · 첫 행 ('PKG_SSP0060', 2538, '2jr1p83t83u7r', 1, 1, 8, 8, 0.77, 41549, 29528, 760, 269830873, datetime.datetime(2026, 12, 9, 17, 44, 6), 'INSERT INTO GT_0060_ROWDATA ( DIVISION_ID , ITEM_ID , FROM_SITE , PRO
+[U7] 1.4초 · 1182행 · 첫 행 ('SQL_ID  2jr1p83t83u7r, child number 1',)
+[U8] 0.7초 · 43행 · 첫 행 ('SCP_ANL_PRODUCTION_PLAN', 122407445, 2431752, datetime.datetime(2026, 11, 24, 20, 55, 35), 'NO')
+[U8-1] 2.2초 · 50행 · 첫 행 ('DM_PLN_SHIPMENT_REQ', 'IX01_DM_PLN_SHIPMENT_REQ', 'DIVISION_ID, SCM_SITE_ID, ITEM_ID, INCOTERMS, TRANSPORT_MODE, BOD_ID, MEASURE, PLANT_SITE_ID, SITE_TYPE, YYYYMMDD', 'VALID')
+[U9] ROLLBACK
+[U9-1] ALTER SESSION ENABLE COMMIT IN PROCEDURE
+[FAIL] [U4-8] 블록 오류 [U4-8] 오류 ORA-01841: (full) year must be between -4713 and +9999, and not be 0 | ORA-06512: at "SCM_MGR.PKG_SSP0060", line 387
+ORA-06512: at line 13
+
+[FAIL] [U4-10] 블록 오류 [U4-10] 오류 ORA-01841: (full) year must be between -4713 and +9999, and not be 0 | ORA-06512: at "SCM_MGR.PKG_SSP0060", line 803
+ORA-06512: at line 13
+
+[SLOW] [U3] 15.9초 > 5초
+[SLOW] [U4-1] 13.9초 > 5초
+[SLOW] [U4-2] 7.6초 > 5초
+[SLOW] [U4-3] 7.6초 > 5초
+[SLOW] [U4-6] 9.0초 > 5초
+===== [U3] 15.9초 실행계획(EXPLAIN PLAN FOR + DBMS_XPLAN.DISPLAY)
+Error: cannot fetch plan for statement_id 'PERF_U3'
+===== [U4-1] 13.9초 PL/SQL 블록. 실행계획은 [U4-M3] 또는 [U7] 로 확인
+===== [U4-2] 7.6초 PL/SQL 블록. 실행계획은 [U4-M3] 또는 [U7] 로 확인
+===== [U4-3] 7.6초 PL/SQL 블록. 실행계획은 [U4-M3] 또는 [U7] 로 확인
+===== [U4-6] 9.0초 PL/SQL 블록. 실행계획은 [U4-M3] 또는 [U7] 로 확인
+결과 : FAIL · 실패 2건 · 느린 블록(5초 초과) 5건

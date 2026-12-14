@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:17:47+09:00",
   "ms": 1796768267749,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn 수정 버튼 짝수 번째 행 orderstart orderend 잠금의 행 홀짝 조건 예외 행 추가",
   "title": "DMF0068 수정 버튼 짝수 번째 행 OrderStart~OrderEnd 잠금의 행 홀짝 조건 예외 행 추가",
   "evidence": "입력 key L2|(i + N) % N == N(DMF0068 EditButton:484). DMF0068_DemandManager40.cs:479~485 에서 조회 결과 행 i 마다 (i + 1) % 2 == 0 이면 OrderStart~OrderEnd 를 잠금. 477~478 주석은 '짝수 라인 날짜입력 비활성화 … SP에서 추가처리'임. 홀짝은 조회 결과 행 순서라 칸 값으로 평가할 수 없음. 평가기 문맥 CondCtx(condeval.ts:9)에는 group, admin, div, col, self, auth, sheet, rows 만 있고 행 번호가 없음.",
@@ -20,17 +20,101 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T08:34:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:37:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/279개 파일 통과(PASS 7445, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0834"
+    },
+    {
+      "at": "2026-12-10T08:37:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:40:20+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/rules/lockfacts_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T08:45:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7451, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T08:45:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 08:3x python tools/Harness/verify/lockfacts_scan.py 반영 전 L2 35, 묶음 24, 예외 848, L5 0, key count 1 → 반영 뒤 L2 34, 묶음 23, 예외 849, L5 0, key 없음. python tools/Harness/verify/lockfacts_scan.py --selftest 마지막 줄 'ALL PASS'. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, 묶음 끝 VMO 게이트가 실행 · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-10T08-37-21_20261209071747SELF_claude_orch.log",
+      "sec": 174,
+      "costUsd": 0.8884628000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_plans.js",
+        "tools/VibeManager/test/t_orch_ladder_rediag_wait.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L2|(i + N) % N == N",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:26:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796859269179,
+  "autoFp": "be79c9f561",
+  "applyStartMs": 1796859440381,
+  "aiEndMs": 1796859615276,
+  "verifyJudge": {
+    "at": "2026-12-10T08:40:20+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
   },
-  "autoWaitMs": 1801952798086,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7451, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0834",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796859934615,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py 반영 전 실행 결과 clusters 에 key 'L2|(i + N) % N == N' count 1(DMF0068 EditButton:484). 반영 뒤 같은 명령 실행 결과 .vibe/orch/selfcheck/lockfacts_scan.json clusters 에서 key present: False. 새 예외 행 일치 1건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 출력 '[lockfacts_scan] 52화면 · L2 35 · L3 17 · L5 0 · L6 0 · 묶음 24개 · 예외 848 · L6 제외 603'. 반영 뒤 '[lockfacts_scan] 52화면 · L2 34 · L3 17 · L5 0 · L6 0 · 묶음 23개 · 예외 849 · L6 제외 603'. L2 1 줄어듦, L5 0 유지, 기대와 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-10 08:3x python tools/Harness/verify/lockfacts_scan.py 반영 전 L2 35, 묶음 24, 예외 848, L5 0, key count 1 → 반영 뒤 L2 34, 묶음 23, 예외 849, L5 0, key 없음. python tools/Harness/verify/lockfacts_scan.py --selftest 마지막 줄 'ALL PASS'. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, 묶음 끝 VMO 게이트가 실행",
+    "note": "원문 확인: DMF0068_DemandManager40.cs:477~478 주석 '짝수 라인 날짜입력 비활성화 … SP에서 추가처리', 481 if ((i + 1) % 2 == 0), 484~485 LockRange(i, OrderStart, i, OrderEnd, true). 평가기 문맥 CondCtx(tools/E2E/lib/condeval.ts:9)에 행 번호 없음. CSV 43행 추가, _checker_defects.md T846 행, _ENGINE_MASTER.md 12-10 08:39 기록 1줄. git diff 에는 같은 묶음 앞선 안(T841~T845)의 미커밋 편집이 함께 보임, 이번 안 변경은 위 3건뿐. 검사 중 만든 임시 출력 파일 3개는 삭제함"
+  },
+  "snap": "prop_20261209071747_SELF"
 }

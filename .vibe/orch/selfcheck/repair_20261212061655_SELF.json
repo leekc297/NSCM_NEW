@@ -1,0 +1,71 @@
+{
+ "proposal": {
+  "id": "20261212061655_SELF",
+  "title": "사용자 지시 R527 같은 문제: tools/VibeManager/package.json:650 큰 그림 점검을 하지 않기로 했는데 설정 visionEnabled, visionEveryDays(661행)가 남아 있음. 설명이 '적용(true) = vision",
+  "evidence": "규칙 R527 \"다른 VMO 기능이 포함하는 주기 기능은 따로 돌리지 않고 주기 실행, 메뉴, 설정에서 같이 뺌\" (원래 지시 2026-12-08 09:27 \"큰그림 점검의 경우에 컨설팅 업무에 포함되므로 큰그림 점검은 하지 않도록 할게요.\") · tools/VibeManager/package.json:650 \"vibeManager.orch.visionEnabled\": {",
+  "targets": [
+   "tools/VibeManager/package.json"
+  ],
+  "before_after": "두 설정 항목을 package.json contributes.configuration 에서 뺌. 읽는 곳(extension.js 1052행)은 기본값으로 동작하게 둠",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "sig": "userrule|rn|tools/vibemanager/package.json|큰그림점검을하지않기로했는데설정visionenabledvisionevery",
+  "check": "S13",
+  "selfKey": "S13|R527|tools/VibeManager/package.json"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": false,
+  "changed_files": [],
+  "verify_items": [],
+  "verify_result": "저장소 반영 전: node tools/VibeManager/test/t_vm_settings.js tools/VibeManager → ALL PASS(설정 38개). 임시 사본에서 설정 2개를 뺀 뒤(36개) 같은 시험 → exit 1, 'FAIL 바뀜 알림 = affectsConfiguration 같은 꼴', 'FAIL 기본값으로 = 사용자 설정에서 뺌'(2026-12-14 06:59:21). 사본의 시험 키를 orch.offthread 로 바꾼 뒤 → exit 0, PASS 29, FAIL 0(06:59:32). 저장소에는 반영하지 않아 반영 뒤 값 없음. run_all.js 는 VMO 게이트 항목이라 미실행",
+  "note": "targets 는 package.json 1개인데 이 파일만 고치면 test/t_vm_settings.js:45~47 이 새로 실패해 S2 게이트에서 되돌려짐. 시험 파일은 승인 범위 밖이라 고치지 않고 followups 에 두 파일을 묶은 안을 적음. 앞선 반영 20261212092802_SELF 는 명령 이름 변경이라 이 문제를 해결하지 않음(package.json:650, 661 에 설정이 남아 있음). 임시 확인 스크립트 2개는 %TEMP%/r527_check 에 남아 있고 사본 폴더는 지움",
+  "followups": [
+   {
+    "title": "큰 그림 점검 설정 visionEnabled, visionEveryDays 를 package.json 에서 빼고 t_vm_settings.js 의 시험 키를 같이 바꿈(20261212061655_SELF 대체)",
+    "evidence": "규칙 R527. tools/VibeManager/package.json:650, 661 에 설정이 남아 있음. tools/VibeManager/test/t_vm_settings.js:45, 47 이 orch.visionEveryDays 를 예시 키로 써서 package.json 만 고치면 FAIL 2건(임시 사본 실행, 2026-12-14 06:59:21)",
+    "targets": [
+     "tools/VibeManager/package.json",
+     "tools/VibeManager/test/t_vm_settings.js"
+    ],
+    "before_after": "package.json contributes.configuration.properties 에서 vibeManager.orch.visionEnabled, vibeManager.orch.visionEveryDays 를 뺌. 마지막 항목이 되는 jobs.interruptedKeepHours 뒤 쉼표도 뺌. t_vm_settings.js:45 vs.set('orch.visionEveryDays', 3) → vs.set('orch.offthread', false). 47줄 키 orch.visionEveryDays → orch.offthread, 기본값 비교 1 → true. extension.js:1158 은 그대로 둠(값이 없으면 적용, 1일로 읽음)",
+    "verify": "grep -c 'vibeManager.orch.vision' tools/VibeManager/package.json: 지금 2, 기대 0. node tools/VibeManager/test/t_vm_settings.js tools/VibeManager: 지금 ALL PASS(설정 38개), 기대 ALL PASS(설정 36개, 임시 사본에서 PASS 29, FAIL 0). node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 미측정, 기대 새 실패 0건",
+    "rollback": "두 파일의 .bak_<날짜>_self<시각> 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "01:54:24 VMO: 반영 시작",
+  "01:56:00 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "01:56:00 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 편집은 해 보았으나 되돌림. 두 설정을 빼면 targets 밖 파일 test/t_vm_settings.js 45~47행이 새로 실패해 S2 게이트가 되돌리는 상태가 됨. 승인 범위가 package.json 1개라 시험 파일은 고치지 않음. 실행 hook 이나 작업 모드 차단은 없었음. 시험 파일을 대상에 더한 안으로 다시 올려야 함(followups). · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+  "06:58:04 VMO 자동(게이트 통과 조건): 승인",
+  "06:58:35 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8887, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 06:57:08), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0658",
+  "06:58:41 VMO: 반영 시작",
+  "06:59:54 VMO: 반영 중 나온 추가 항목 1건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "06:59:55 VMO: 반영 실패. 반영 안 됨: targets 는 package.json 1개인데 이 파일만 고치면 test/t_vm_settings.js:45~47 이 새로 실패해 S2 게이트에서 되돌려짐. 시험 파일은 승인 범위 밖이라 고치지 않고 followups 에 두 파일을 묶은 안을 적음. 앞선 반영 20261212092802_SELF 는 명령 이름 변경이라 이 문제를 해결하지 않음(packa · 대상 파일 1개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261212061655_SELF",
+ "heldFollowups": [
+  {
+   "title": "큰 그림 점검 설정 visionEnabled, visionEveryDays 를 package.json 에서 빼고 t_vm_settings.js 표본 키를 바꿈(20261212061655_SELF 대체)",
+   "evidence": "tools/VibeManager/package.json:650, 661 에 두 설정이 남아 있음(R527). tools/VibeManager/test/t_vm_settings.js:45~47 이 orch.visionEveryDays 를 표본으로 써서 두 설정을 빼면 FAIL 2건(2026-12-14 01:55 실행). 점검은 orch-vision.js:213 visionRetired 조건이 막고 extension.js:1055~1056 이 타이머를 만들지 않아 설정이 없어도 다시 켜지지 않음.",
+   "targets": [
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/test/t_vm_settings.js"
+   ]
+  },
+  {
+   "title": "큰 그림 점검 설정 visionEnabled, visionEveryDays 를 package.json 에서 빼고 t_vm_settings.js 의 시험 키를 같이 바꿈(20261212061655_SELF 대체)",
+   "evidence": "규칙 R527. tools/VibeManager/package.json:650, 661 에 설정이 남아 있음. tools/VibeManager/test/t_vm_settings.js:45, 47 이 orch.visionEveryDays 를 예시 키로 써서 package.json 만 고치면 FAIL 2건(임시 사본 실행, 2026-12-14 06:59:21)",
+   "targets": [
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/test/t_vm_settings.js"
+   ]
+  }
+ ],
+ "followups": []
+}

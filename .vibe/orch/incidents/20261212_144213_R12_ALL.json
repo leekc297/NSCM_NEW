@@ -1,0 +1,158 @@
+{
+  "id": "20261212_144213_R12_ALL",
+  "at": "2026-12-12T14:42:13+09:00",
+  "ms": 1797054133873,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 대상 어긋남 4건",
+  "screen": "",
+  "sig": "R12|S13|U21|대상 어긋남|20261210203209_INC|1797050787000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 대상 어긋남 4건 · 고친 안 반영 완료 33건 제외 · 반영할 수 없는 안 변경 없음 2건 제외 · 개선안 4개 · 마지막 2026-12-12 13:46 20261210203209_INC '반영 실패. 반영 안 됨: 20261210164625_INC 로 해결됨. 근거 orch-selfcheck.js:927, 932(시험 중 변경 감' · 20261204040426_SELF_2 2026-12-11 17:39, 20261205124736_SELF 2026-12-12 13:19, 20261205014838_SELF 2026-12-12 13:41, 20261210203209_INC 2026-12-12 13:46",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|대상 어긋남|20261210203209_INC|1797050787000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T14:42:43+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T14:45:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: VMO 판정 코드 결함. (1) orch-improve.js:959 가 실패 글 끝에 붙인 '대상 파일 N개 복원'을 orch-usercheck.js:139 applyFailCause 가 대상 어긋남으로 읽음(대기 안 20261210202522_INC 가 다룸). (2) orch-improve.js:953 대체 처리 조건이 !files.length 라 AI 가 편집하지 않은 대상 밖 변경 1개만 있어도 먼저 반영된 안이 해결한 안(20261205124736_SELF, 20261210203209_INC)을 반영 실패로 기록함. (3) · 같이 도는 반영이 바꾼 파일 3개: tools/VibeManager/orch-history.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_history_kind.js · 허용 범위 밖 파일 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv · 개선안 등록 20261212144520_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T14-42-47_inc20261212144213R12ALL_claude_orch.log",
+      "sec": 148,
+      "turns": 25,
+      "costUsd": 1.3310802,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T14:45:29+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261212144520_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-12T21:29:18+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212144520_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T23:52:24+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 131분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-13T00:46:50+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T02:18:36+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 85분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-13T02:50:38+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-13T05:30:06+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 151분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-13T06:04:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T06:08:08+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 기다림 사유: 개선안 20261212144520_INC 가 pending 이고 BATCH JOB B20261212_102540 마무리 뒤 일괄 반영 차례임. VMO 판정 코드 결함 2개가 남아 있음: orch-improve.js:1126 대체 조건이 rbOk && !files.length, orch-usercheck.js:781 이 할 일 없음 반려 안의 실패를 빼지 않음. 다시 넘김 3번은 orch-improve.js:170 linkIncidents 가 담당 칸을 20261212215625_SELF 로 덮고 orch-worklis · 같은 개선안이 이미 있음 20261212144520_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T06-04-23_claude_orch.log",
+      "sec": 217,
+      "turns": 20,
+      "costUsd": 1.107703,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "기다림 사유: 개선안 20261212144520_INC 가 pending 이고 BATCH JOB B20261212_102540 마무리 뒤 일괄 반영 차례임. VMO 판정 코드 결함 2개가 남아 있음: orch-improve.js:1126 대체 조건이 rbOk && !files.length, orch-usercheck.js:781 이 할 일 없음 반려 안의 실패를 빼지 않음. 다시 넘김 3번은 orch-improve.js:170 linkIncidents 가 담당 칸을 20261212215625_SELF 로 덮고 orch-worklist.js build 의 에이전트 분기가 사건의 개선안을 보지 않아 생김(대기 안 20261213004643_INC 가 다룸).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "반영 실패 4건을 지금 applyFailKind 로 다시 판정하고 안 상태를 확인",
+        "result": "4건 모두 부류 '반영 안 됨'. 3건은 rejected(재진단 reject), 1건(20261205014838_SELF)은 고친 안 20261212134331_SELF pending. 선행 안 20261210202522_INC 는 2026-12-12 19:52:07 반영 완료"
+      },
+      {
+        "grade": "A",
+        "what": "열린 일 장부가 다시 넘긴 원인 확인과 전체 사건 집계",
+        "result": "개선안이 열려 있는데 다시 넘긴 사건 26건, 65번(2026-12-13 06:05). 같은 원인과 대상의 대기 안 20261213004643_INC 가 있어 새 안을 올리지 않음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 변경 없음. 2026-12-13 06:05 실행: t_improve_link.js, t_orch_usercheck_u21_cause.js, t_orch_worklist.js 각각 exit 0, ALL PASS(개선안 반영 전 상태). 개선안 반영 뒤 시험은 미실행(반영 전)",
+    "status": "proposal",
+    "next_for_user": "",
+    "followups": [],
+    "proposal": {
+      "dupOf": "20261212144520_INC",
+      "title": "먼저 반영된 안이 해결한 안은 대상 밖 다른 변경이 있어도 대체로 끝내고, 재진단이 할 일 없음으로 반려한 안은 U21 반영 실패에서 뺌",
+      "level": "L3",
+      "levelWhy": "같은 원인 부류 반영 실패 24시간 4건(기준 2건 이상). 할 일 없음 반려를 실패로 센 사례 3건(20261204040426_SELF_2, 20261205124736_SELF, 20261210203209_INC)",
+      "evidence": "대기 안 20261212144520_INC 와 같은 안. 2026-12-13 06:05 확인: orch-improve.js:1126 'rbOk && !files.length' 남음, orch-usercheck.js:781 에 repair.decision reject 제외 없음, 실패 4건의 부류 '반영 안 됨'. 선행 안 20261210202522_INC 반영 완료(2026-12-12 19:52:07)",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_improve_link.js",
+        "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+      ],
+      "before_after": "20261212144520_INC 의 변경 전/후와 같음. (1) orch-improve.js:1126 전: 바뀐 파일이 0건일 때만 대체. 후: 바뀐 파일 중 이 안의 대상이 0건이고, 바뀐 파일이 0건이거나 실행 기록을 읽어 대상 밖 AI 편집이 0건이면 대체하고 남은 파일 이름을 이력에 적음. (2) orch-usercheck.js:781 전: 할 일 없음 반려 안의 실패도 셈. 후: status rejected, repair.decision reject, repairAfterFail 이 0 이 아닌 안은 빼고 건수를 detail 에 적음",
+      "verify": "1) node tools/VibeManager/test/t_improve_link.js tools/VibeManager: 지금 ALL PASS(2026-12-13 06:05). 대체 조건 사례 4건을 더한 뒤 기대 ALL PASS. 2) node tools/VibeManager/test/t_orch_usercheck_u21_cause.js tools/VibeManager: 지금 ALL PASS(2026-12-13 06:05). 이번 4건을 표본으로 더한 뒤 기대값 = 세는 실패 4건에서 1건(20261205014838_SELF), 할 일 없음 반려 3건 제외, U21 fail 0건",
+      "rollback": "orch-improve.js, orch-usercheck.js, 시험 2개를 반영 전 사본으로 되돌림",
+      "impact": "fix",
+      "u21Causes": [
+        "대상 어긋남",
+        "반영 안 됨"
+      ],
+      "recurSig": {
+        "rules": [
+          "R12|S13|U21|대상 어긋남",
+          "R12|S13|U21|반영 안 됨"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:approve",
+          "tools/VibeManager/orch-usercheck.js:applyFailRepeat"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261212144520_INC",
+  "autoRec": "2026-12-12T14:45:29+09:00",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261213071018_SELF",
+    "at": "2026-12-13T07:10:24+09:00"
+  },
+  "progressAt": "2026-12-13T07:10:24+09:00",
+  "gone": true,
+  "waitWhy": "",
+  "waitAt": ""
+}

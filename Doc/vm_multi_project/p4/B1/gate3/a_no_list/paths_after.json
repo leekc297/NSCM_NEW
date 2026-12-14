@@ -1,12 +1,12 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-04 07:24:30",
+  "made": "2026-12-13 22:51:34",
   "command": "node Doc/vm_multi_project/p1/p1_paths_diff.js --no-claude-version",
   "cwd": "C:\\Projects\\NSCM",
   "workspaceFolders": [
     "C:\\Projects\\NSCM"
   ],
-  "key_count": 33,
+  "key_count": 35,
   "values": {
     "root": "C:\\Projects\\NSCM",
     "toolsDir": "C:\\Projects\\NSCM\\tools\\AsisFacts",
@@ -32,15 +32,16 @@
     "powershell": "powershell",
     "node": "node",
     "claude": "claude",
-    "claudeModel": "",
+    "claudeModelSet": "",
+    "planModel": "",
     "modelList": [
+      {
+        "id": "claude-fable-5-2",
+        "label": "Fable 5.2"
+      },
       {
         "id": "claude-opus-5-5",
         "label": "Opus 5.5"
-      },
-      {
-        "id": "claude-fable-5-1",
-        "label": "Fable 5.1"
       },
       {
         "id": "claude-sonnet-5-5",
@@ -63,6 +64,7 @@
         "label": "haiku (최신 Haiku 별칭)"
       }
     ],
+    "claudeModel": "claude-opus-5-5",
     "permissionMode": "bypassPermissions",
     "language": "ko",
     "claudeDelay": 6000,
@@ -144,9 +146,56 @@
       "required": [],
       "recommended": []
     },
+    "screens": {},
     "source": "walkup",
     "file": "C:\\Projects\\NSCM\\vibe\\project.json",
-    "warnings": []
+    "warnings": [],
+    "specDir": "C:\\Projects\\NSCM\\Doc\\spec",
+    "expectDir": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+    "stages": {
+      "1": {
+        "applies": true,
+        "reason": ""
+      },
+      "2": {
+        "applies": true,
+        "reason": ""
+      },
+      "3": {
+        "applies": true,
+        "reason": ""
+      },
+      "4": {
+        "applies": true,
+        "reason": ""
+      },
+      "5": {
+        "applies": true,
+        "reason": ""
+      },
+      "6": {
+        "applies": true,
+        "reason": ""
+      },
+      "7": {
+        "applies": true,
+        "reason": ""
+      },
+      "8": {
+        "applies": true,
+        "reason": ""
+      },
+      "9": {
+        "applies": true,
+        "reason": ""
+      },
+      "10": {
+        "applies": true,
+        "reason": ""
+      }
+    },
+    "tobeStack": "C:\\Projects\\NSCM\\vibe\\tobe_stack.json",
+    "tobeRules": "C:\\Projects\\NSCM\\tools\\Harness\\rules\\tobe_rule_registry.csv"
   },
   "sources": {
     "extDir": "repo tools/VibeManager",
@@ -168,6 +217,7 @@
     "nodeCommand": "package.json default",
     "claudeCommand": "package.json default",
     "claudeModel": "package.json default",
+    "planModel": "package.json default",
     "modelList": "package.json default",
     "defaultPermissionMode": "package.json default",
     "language": "user:C:\\Users\\LG\\AppData\\Roaming\\Code\\User\\settings.json",

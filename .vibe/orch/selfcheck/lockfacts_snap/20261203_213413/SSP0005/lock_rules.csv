@@ -1,4 +1,0 @@
-﻿method,line,api,scope,locked,lock_expr,columns,expand,cond,guard,control,raw,file,variant
-EditButton,353,SwitchLock,MODE,TOGGLE,,,,,"if (fps != null) ▸ if (fps.Name == ""spdMain"")",siMain,siMain.SwitchLock(),SSP0005_ShipmentWorkingDay,
-EditButton,355,LockColumn,ALL_ROWS,Y,,COMPANY_ID;DIVISION_ID,RANGE,TRUE,"if (fps != null) ▸ if (fps.Name == ""spdMain"")",siMain,"siMain.LockColumn(siMain.GetColumnIndex(DefColumns.COMPANY), siMain.GetColumnIndex(DefColumns.DIVISION), true)",SSP0005_ShipmentWorkingDay,
-FindData_Main,420,LockColumn,ALL_ROWS,Y,,COMPANY_ID;DIVISION_ID,ALL,TRUE,try,siMain,"siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",SSP0005_ShipmentWorkingDay,

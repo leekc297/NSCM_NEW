@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L4,소개·맺음,JOB 줄 끝으로 되돌림.,맺음말 삭제,"- 선택: 켜기 = orch.roleEnabled true, orch.roleBatchPark false, 보관 요청을 BATCH JOB 줄 끝으로 되돌림. 끄기 = orch.roleEnabled false, orch.roleBatchPark true, 줄의 Role 요청을 보관 파일로 옮김. 지금 값(끔)은 바꾸지 않음",문장

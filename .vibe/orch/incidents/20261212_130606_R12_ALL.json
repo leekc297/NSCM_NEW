@@ -1,0 +1,111 @@
+{
+  "id": "20261212_130606_R12_ALL",
+  "at": "2026-12-12T13:06:06+09:00",
+  "ms": 1797048366608,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U45 BATCH JOB 병렬 0/10건 실행 64분 B20261212_102540",
+  "screen": "",
+  "sig": "R12|S13|U45|B20261212_102540",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261212_102540 단계 run, 동시 수 10, 반영 중 0건, 시작할 수 있는 항목 20261205124736_SELF, 20261210203209_INC, 20261211224115_SELF, 20261210015831_SELF, 20261209155907_SELF, 20261210222930_SELF, 20261211083341_INC, 20261211080121_INC, 20261211155419_INC, 20261209212034_ · 64분째(기준 2분) · 자가진단 2026-12-12 12:35~2026-12-12 12:35 개선안 반영 게이트, 2026-12-12 12:58~2026-12-12 13:00 개선안 반영 게이트, 2026-12-12 13:01~2026-12-12 13:01 개선안 반영 게이트 · 부하 CPU null%, 여유 메모리 6548MB · 대기 사유 기록 없음 · 대기 요청 4건 · 기록 .vibe/orch/batches/B20261212_102540.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U45|B20261212_102540",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T13:09:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T13:13:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 1) 동시 건수 상한이 여유 메모리로 1건이 됨. orch-selfcheck.js:1734 waveCap = 1 + (여유 메모리 - 6144) / 600 이라 2건은 6744MB 이상 필요. 12:05~13:07 mem.jsonl 13회 중 6744MB 이상 1회. U45 감지기(orch-usercheck.js:1420~1455)는 이 상한을 보지 않아 0/10 으로 판정함. 2) 사건 조치, 규칙 점검이 AI 자리를 쓰는 동안 orch-selfcheck.js:1744 applyIdle 은 반영 시작을 허용하지만 orch-agen · 개선안 등록 20261212131316_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261210203111_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T13-09-22_claude_orch.log",
+      "sec": 230,
+      "turns": 32,
+      "costUsd": 1.615385,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T23:52:16+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212131316_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "1) 동시 건수 상한이 여유 메모리로 1건이 됨. orch-selfcheck.js:1734 waveCap = 1 + (여유 메모리 - 6144) / 600 이라 2건은 6744MB 이상 필요. 12:05~13:07 mem.jsonl 13회 중 6744MB 이상 1회. U45 감지기(orch-usercheck.js:1420~1455)는 이 상한을 보지 않아 0/10 으로 판정함. 2) 사건 조치, 규칙 점검이 AI 자리를 쓰는 동안 orch-selfcheck.js:1744 applyIdle 은 반영 시작을 허용하지만 orch-agent.js:816 reserve 가 busy 면 null 을 돌려주어 orch-improve.js:701 에서 busy 로 돌아옴. 12-12 에 반영 아닌 일이 자리를 쓰는 중 난 selfcheck.solo 13회.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl, mem.jsonl, batch.json, 개선안, 소스 대조",
+        "result": "사건 구간 64분 중 자리 점유는 반영 3181초, 사건 조치 315초(끝난 자리 기준). 상한 1건과 자리 거절 2개 원인 확인"
+      },
+      {
+        "grade": "A",
+        "what": "관련 시험의 반영 전 값 측정",
+        "result": "t_apply_with_agent, t_orch_agent_parinc, t_orch_agent_prediag, t_orch_wave 4개 ALL PASS. 지금 시험에는 자리를 다른 일이 쓰는 중 reserve 를 부르는 표본이 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "수정 없음. 2026-12-12 13:10~13:12 node tools/VibeManager/test/t_apply_with_agent.js(7건), t_orch_agent_parinc.js(8건), t_orch_agent_prediag.js, t_orch_wave.js 각각 ALL PASS. 개선안의 새 표본은 반영 전 미측정",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "사건 조치나 점검이 AI 자리를 쓰는 동안에도 부하 기준 안이면 BATCH JOB 반영이 자리를 따로 잡고 시작",
+      "evidence": "orch-selfcheck.js:1744 applyIdle 은 busy 여도 loadOk 면 true. orch-agent.js:816 reserve 첫 문장 if (busy) return null. orch-improve.js:701 why busy, :838 approveWave 도 같은 reserve. events.jsonl 2026-12-12 반영 아닌 자리 점유 중 selfcheck.solo 13회: 11:00:08~11:03:34 20261210184011_INC 4회(repair_*), 12:03:58~12:08:29 20261205052131_SELF 4회(R12 사건 조치 2건), 13:06:12~13:10:38 20261205124736_SELF 5회(userrule, 이 사건). 자리가 빈 뒤 12:09:41 prop_20261205052131_SELF 시작. CHANGELOG.md:931 의 12-10 변경 의도와 다름. t_apply_with_agent.js 는 applyIdle 반환값만 시험함",
+      "targets": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_agent_parinc.js",
+        "tools/VibeManager/test/t_apply_with_agent.js"
+      ],
+      "before_after": "전: 자리 1개를 다른 일이 쓰면 reserve 가 null. 자동 반영은 매 주기 골랐다가 busy 로 돌아오고 selfcheck.solo 에 '같이 할 수 있는 안 없음'이 남음. 후: 1) reserve 는 자동 반영(prop_*)이고 held 가 없고 현재 점유가 대화가 아니며 orch.applyWithAgent 가 false 가 아니고 loadOk 일 때 held 만 따로 잡음(side 표시). current 와 busy 는 앞 일의 값을 그대로 둠. 한도 멈춤(aiLimit) 판정은 종전대로 먼저 봄. 2) withLock 은 held.id 가 같으면 side 자리에서도 바로 실행. 다른 id 는 busy 또는 held 면 거절. 3) 앞 일이 끝나 busy 가 풀려도 held 가 있으면 drain, ask, reserve, status().busy 는 자리 사용 중으로 봄. 사건은 종전 parIncTry 길로 감. 4) release 는 side 면 held 만 비우고 앞 일의 busy, current 를 지우지 않음. 5) side 자리의 단독 반영(orch-improve.js:925 wave 빈 값)은 wave 에 안 id 를 넘겨 앞 일의 current.child 를 덮지 않게 함. 6) selfcheck.solo 는 자리 거절이면 사유를 'AI 자리 사용 중(점유 id)'로 남김. 동시에 도는 AI 는 종전 parIncTry 와 같은 조합(반영 1묶음 + 다른 일 1건)까지. 같은 파일을 다루는 20261211160727_SELF, 20261211160456_SELF 가 먼저 반영됐으면 고치기 직전에 다시 읽음",
+      "verify": "node tools/VibeManager/test/t_orch_agent_parinc.js 에 표본 추가: 사건 조치 중 + 부하 기준 안 = reserve 가 표를 줌, 부하 초과 = null, 대화 중 = null, applyWithAgent false = null, 앞 일이 먼저 끝나도 held 유지이고 새 사건이 주 자리를 잡지 않음, 반영이 먼저 끝나도 앞 일의 current 유지, 단독 반영 실행이 current.child 를 바꾸지 않음. 새 표본은 반영 전 미측정, 기대 PASS. 기존 값 2026-12-12 13:11 t_orch_agent_parinc 8건, t_apply_with_agent 7건, t_orch_agent_prediag, t_orch_wave ALL PASS 유지. 반영 뒤 events.jsonl 에서 ai.slot 점유 kind 가 incident 또는 other 인 동안 난 selfcheck.solo 뒤 prop_* 자리 잡기 없이 같은 id 가 되풀이된 횟수: 지금 12-12 13회 → 부하 기준 안, 대화 아님 구간 기대 0회",
+      "rollback": "대상 파일을 .bak_20261212_orch 로 되돌림. 코드는 두고 끄려면 harness.json orch.applyWithAgent false",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "12-10 변경 1건에서 시작 판정과 자리 잡기가 어긋난 결함 1개. 같은 서명 과거 사건 0건이라 재발 2건 조건 미충족. 자리 거절 13회는 같은 결함의 반복 기록임"
+    },
+    "followups": [
+      {
+        "title": "U45 감지기가 여유 메모리로 정한 동시 건수 상한을 기준으로 쓰고, 단독 반영 사유에 상한을 남김",
+        "evidence": "이 사건 20261212_130606_R12_ALL: 여유 6548MB 이면 waveCap 1건인데 U45 는 0/10 으로 올림. 12:05~13:07 mem.jsonl 13회 중 6744MB 이상 1회. 사건 구간 64분 중 반영 자리 점유 3181초",
+        "targets": [
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "20261210203111_INC 와 같음. 상한 = min(병렬 설정, 같이 할 수 있는 수, waveCap)",
+        "verify": "20261210203111_INC 의 verify 와 같음. 반영 전 미측정",
+        "rollback": "20261210203111_INC 의 rollback 과 같음",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "20261210_202327_R12_ALL_3 과 같은 원인의 U45 오판 2번째. 이미 올린 안이 아직 반영 전이라 고친 뒤 재발이 아님",
+        "dupOf": "20261210203111_INC"
+      }
+    ]
+  },
+  "proposal": "20261212131316_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212131316_INC",
+    "at": "2026-12-12T13:13:19+09:00"
+  },
+  "progressAt": "2026-12-12T13:13:19+09:00",
+  "gone": true
+}

@@ -12,7 +12,7 @@
     ".vibe/orch/proposals/20261202133651_SELF.json"
   ],
   "before_after": "changed_files [] → 각각 Doc/vm_multi_project/p1/gate2_selfcheck.txt, Doc/vm_multi_project/p1/gate4_factpack.json",
-  "verify": "14개 개선안 changed_files 합 17건 = p1 폴더 결과 파일 12건 + 결과 폴더 밖 5건",
+  "verify": "16개 개선안 changed_files 중복 제외 19건 = p1 폴더 13건(결과 12 + 스크립트 p1_paths_diff.js) + 폴더 밖 6건(P1 변경 5 + Doc/verify/_TWO_SCREENS_DECISIONS.md)",
   "rollback": "changed_files 를 [] 로 되돌림",
   "impact": "fix",
   "level": "",

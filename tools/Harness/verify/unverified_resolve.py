@@ -344,6 +344,30 @@ def id_bridge(mid, rows):
     return f
 
 
+def id_bridge_read(mid, rows):
+    """2026-12-10 개선안 20261203175427_SELF: id_bridge 와 같은 규칙으로 옛 행 ID → 지금 행 ID 를 잇되 row_keys.json 을 읽기만 함(게이트 판정 함수용).
+       키가 지금 원장에서 한 행에만 맞을 때만 잇는다. 반환 = 함수(옛 ID → 지금 ID 또는 같은 ID)"""
+    try:
+        old = json.load(open(os.path.join(ROOT, 'Doc', 'verify', mid, ROWKEY_JSON), encoding='utf-8'))
+    except (OSError, ValueError):
+        old = {}
+    if not isinstance(old, dict):
+        old = {}
+    cur_ids = {r.get('row_id') for r in rows}
+    by_key = collections.defaultdict(list)
+    for r in rows:
+        k = row_key(r)
+        if k:
+            by_key[k].append(r.get('row_id'))
+
+    def f(rid):
+        if rid in cur_ids or rid not in old:
+            return rid
+        c = by_key.get(old[rid]) or []
+        return c[0] if len(c) == 1 else rid
+    return f
+
+
 def same_target_decisions(mid, tri, rows, dec):
     """2026-11-25 사용자(SCP0005 A6 행 3개 = 결정 R4-D2 와 같은 SP 인데 ID 가 달라 다시 엔진 담당): 결정 목록 행과 대상(target)이 같은
        '측정 불가' 유형 행(검사기공백·데이터전제·미분류·재실행)을 같은 결정으로 옮긴다. 권장안 적용 = 판정필요(판정을 낮추지 않음). 반환 = 옮긴 행 수"""
@@ -449,6 +473,9 @@ def wl_linked_closed(mid, op):
         return op
     led = {r.get('row_id'): r for r in _read(os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv'))}
     dec = read_decisions(mid) if any(r['kind'] == '사람' for r in op) else {}
+    if dec:   # 2026-12-10 개선안 20261203175427_SELF: 결정 목록에 옛 행 ID 로 적은 행을 지금 ID 로 이음(row_keys.json 읽기만)
+        br = id_bridge_read(mid, list(led.values()))
+        dec = {br(k): v for k, v in dec.items()}
 
     def closable(r):
         if r['kind'] == '화면선행':

@@ -8,9 +8,19 @@
 //     ctx.kind 로 단계 2 종류별 필수 입력과 건너뜀을 정함. 유지보수 빌드 도구 위치가 비면 소스 관리 방식 = 가이드만(derived.srcMode, 3.10.2 317줄)
 //   generative 입력 8종 키는 GENERATIVE_INPUTS. 값 목록(규모 등급 등)은 ctx.scaleProfiles(tools/catalog/scale_profiles.json 내용)를 넘기면 그 값으로 검사
 //   domainModules(domain, opt), domainChoices(profiles, packsDir) = 업무 분야, 모듈 선택지를 도메인 팩에서 읽음(개선안 20261208230530_SELF)
+//   basePaths(o) = 경로 인자가 없을 때 쓰는 저장소 위치(개선안 20261204215108_SELF). 맥락 해석기 vibe-ctx resolve 의 root 기준이라 설치 폴더에서 불러도 프로젝트의 tools/packs 를 봄
 'use strict';
 
-const KINDS = ['conversion', 'greenfield', 'generative', 'maintenance'];
+// { root, packsDir, scaleFile, vibeDir }. o = vibe-ctx resolve 인자(env, cwd, cfg). 프로젝트 루트를 못 찾으면 이 파일 기준 ../..
+function basePaths(o) {
+  const path = require('path'); const vc = require('./vibe-ctx');
+  let p = null; try { p = vc.resolve(o || {}); } catch { p = null; }
+  if (!p || !p.root) p = { root: path.resolve(__dirname, '..', '..') };
+  const packsDir = vc.packsDirOf(p);
+  return { root: p.root, packsDir, scaleFile: path.join(path.dirname(packsDir), 'catalog', 'scale_profiles.json'), vibeDir: p.vibeDir || path.join(p.root, '.vibe') };
+}
+
+const KINDS =['conversion', 'greenfield', 'generative', 'maintenance'];
 const KIND_LABEL = { conversion: '전환', greenfield: '신규(설계 문서 받음)', generative: '신규(AI 생성)', maintenance: '유지보수(같은 기술 그대로 보완)' };
 
 // 3.9.3 생성 입력 8종(표 순서)
@@ -151,7 +161,7 @@ function scanAsis(dir, opt) {
   const fs = require('fs'); const path = require('path');
   const o = opt || {};
   const limitMs = Number.isFinite(o.limitMs) ? o.limitMs : SCAN_LIMIT_MS;
-  const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
+  const packsDir = o.packsDir || basePaths().packsDir;
   const t0 = Date.now(); const deadline = t0 + limitMs;
   const counts = {}; const errors = []; let files = 0; let aborted = false;
   if (!isAbsPath(dir) || !fs.existsSync(dir)) {
@@ -227,7 +237,7 @@ function packNames(packs) {
 function inheritPreview(packs, kind, opt) {
   const fs = require('fs'); const path = require('path');
   const o = opt || {};
-  const root = o.root || path.join(__dirname, '..', '..');
+  const root = o.root || basePaths().root;
   const classFile = o.classFile || path.join(root, 'Doc', 'vm_multi_project', 'p0', 'asset_class.csv');
   const specFile = o.specIndexFile || path.join(root, 'Doc', 'vm_multi_project', 'p3', 'spec_draft_index.csv');
   if (kind !== undefined && !KINDS.includes(kind)) throw new Error(`프로젝트 종류 없음: ${kind}`);
@@ -313,7 +323,7 @@ function domainPackName(domain, packsDir) {
 }
 function domainModules(domain, opt) {
   const fs = require('fs'); const path = require('path');
-  const o = opt || {}; const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
+  const o = opt || {}; const packsDir = o.packsDir || basePaths().packsDir;
   const pack = domainPackName(domain, packsDir);
   if (!pack) return { ok: false, domain: String(domain || ''), pack: null, file: '', rows: 0, modules: [], errors: [`도메인 팩 없음: ${domain || '(업무 분야 입력 없음)'}`] };
   const file = path.join(packsDir, 'domain', pack, 'modules.csv');
@@ -332,7 +342,7 @@ function domainModules(domain, opt) {
 // 업무 분야 목록 = scale_profiles 의 domain 값 + 도메인 팩 폴더(목록에 없는 팩). 값마다 팩 유무
 function domainChoices(profiles, packsDir) {
   const fs = require('fs'); const path = require('path');
-  const pd = packsDir || path.join(__dirname, '..', 'packs');
+  const pd = packsDir || basePaths().packsDir;
   const inp = profiles && Array.isArray(profiles.inputs) ? profiles.inputs.find(i => i && i.key === 'domain') : null;
   const vals = inp && Array.isArray(inp.values) ? inp.values.filter(v => typeof v === 'string' && v) : [];
   let folders = [];
@@ -352,4 +362,4 @@ function writeInherit(projectFile, preview) {
   return pj;
 }
 
-module.exports = { KINDS, KIND_LABEL, STEPS, GENERATIVE_INPUTS, SRC_MODES, SRC_MODE_LABEL, DEV_MODES, WORK_MODES, ASIS_PACKS, PACK_TOKENS, steps, validate, hasAsis, scanAsis, parseCsv, inheritPreview, writeInherit, domainPackName, domainModules, domainChoices };
+module.exports = { KINDS, KIND_LABEL, STEPS, GENERATIVE_INPUTS, SRC_MODES, SRC_MODE_LABEL, DEV_MODES, WORK_MODES, ASIS_PACKS, PACK_TOKENS, steps, validate, hasAsis, scanAsis, parseCsv, inheritPreview, writeInherit, domainPackName, domainModules, domainChoices, basePaths };

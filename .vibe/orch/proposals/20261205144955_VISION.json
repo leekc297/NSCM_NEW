@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:49:55+09:00",
   "ms": 1796449795512,
   "source": "vision",
-  "status": "pending",
+  "status": "superseded",
   "sig": "uimode|chain|uigate",
   "title": "UI 개발 체인 3개에 화면 완료 게이트(ui_gate_runner.py) 단계를 넣고 FE 게이트를 필수로 바꿈",
   "evidence": "Doc/_rules_v2/hooks/screen-completion-gate.md:104-106 ui_gate_runner.py 실행 의무. tools/ 아래 js, py, json 에서 ui_gate_runner 참조 0건. tools/VibeManager/quick.json:1708, 1967, 2206 S8.feGate optional true. quick.json, steps.json, chain-runner.js, job-runner.js 에서 G11 참조 0건. 7일 새 화면 체인 실행 0건(실행 상태 digest7d chains)",
@@ -19,19 +19,204 @@
   "levelWhy": "재발 사례 없음. 새 화면 체인 3개가 같은 연결 누락 1건을 공유함. 체인 정의 변경이라 core",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T17:27:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:29:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1727"
+    },
+    {
+      "at": "2026-12-09T17:29:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:32:19+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T17:37:16+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_proc_registry.js, t_quick_tpl.js, t_spec_ctx.js 5.4초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-09T17:37:16+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T17:37:16+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T17-29-09_20261205144955VISION_claude_orch.log",
+      "sec": 185,
+      "costUsd": 1.4747790000000007,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_ai_gate.js",
+        "tools/VibeManager/test/t_copilot_lm.js",
+        "tools/VibeManager/test/t_impact_rule.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/_src_range.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:40:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:42:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1740"
+    },
+    {
+      "at": "2026-12-09T17:42:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:42:27+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T08:37:16.062Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T17:42:42+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T17:44:41+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_proc_registry.js, t_quick_tpl.js, t_spec_ctx.js 6.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-09T17:44:41+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T17:44:41+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T17-29-09_20261205144955VISION_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:44:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:46:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1745"
+    },
+    {
+      "at": "2026-12-09T17:46:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:46:48+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T08:44:41.860Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T17:48:30+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_quick_tpl.js 0.5초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-09T17:48:34+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · 구문 검사 108개 파일 실패 1, 시험 267/272개 파일 통과(PASS 6961, FAIL 5), 정의 정합 통과, 시험 다시 실행 1개 파일 0.5초(다시 실패 1) · 대상 파일 2개 복원(quick.json AI 편집 1건만 되돌림(반영 전과 같음) / steps.json AI 편집 1건만 되돌림(반영 전과 같음))",
+      "log": ".vibe\\logs\\2026-12-09T17-29-09_20261205144955VISION_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:49:33+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261209174932_SELF 로 다시 올림(자동 반영). 원인 S8.uiGate 를 S8.feGate(quick.json:1730, 1997, 2239) 바로 뒤에 넣으면 그 뒤 틀 자리(\"use\": \"unverifiedLoop\", quick.json:1745, 2012, 2254)가 한 칸 밀림. test/t_quick_tpl.js:70-75 는 틀 밖 단계 1개마다 지금 체인 번호(ai)와 변환 전 사본 번호(bi)를 같이 1 올림. 그래서 사본(test/fixtures/quick_chains_before_tpl_20261126.json)에 없는 단계를 끼우면 사본 쪽이 한 칸 어긋나 ⑥ 의 task, args, title 대조가 실패함(2026-12-09 17:44:41, 17:48:34 게이트 newBad). 안에 시험 파일이 대상으로 들어 있지 않았음"
+    }
+  ],
   "plain": {
     "what": "새 화면을 만드는 작업이 규칙에 정한 화면 완료 점검 11가지를 통과해야 CheckList 로 넘어감",
     "risk": "ui_gate_runner.py 가 지금 화면 폴더 구조와 맞지 않으면 새 화면 체인이 그 단계에서 멈춤. 실행 1회 실측 전이라 미확인",
     "undo": "개선안 탭에서 되돌리기"
   },
   "kind": "fix",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-05 14:54:36",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796805893379,
+  "autoFp": "5e3fca26c8",
+  "testsChecked": true,
+  "applyStartMs": 1796806005897,
+  "aiEndMs": 1796806010198,
+  "verifyJudge": {
+    "at": "2026-12-09T17:46:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801634076411,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "waveMax": 2,
+  "noWave": true,
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'S8.uiGate' quick.json 0 → 3 · node -e 로 S8.feGate optional [true,true,true] → [false,false,false], 각 체인 다음 단계 S8.uiGate>S8.verify · node tools/VibeManager/test/t_chain_loop.js 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/steps.json",
+      "tools/VibeManager/quick.json"
+    ],
+    "verify_result": "2026-12-09 17:30:58 반영 전: S8.uiGate 0, feGate optional [true,true,true], t_chain_loop ALL PASS. 2026-12-09 17:31:41 반영 뒤: S8.uiGate 3, feGate optional [false,false,false], steps.json S8.uiGate 정의 있음, 체인 3개 순서 S8.feGate>S8.uiGate>S8.verify, t_chain_loop ALL PASS. python ui_gate_runner.py --help = usage --menu MENU --page PAGE",
+    "note": "S8.uiGate 인자 = --menu ${input:id} --page ${input:dir}. 체인 실행 때 workbench.js:2146 이 dir 에 api.pageDirOf(id)(Doc/gen/<ID>/register.json 기준) 값을 넣음. register.json 이 없으면 dir 가 빈 값이고 buildArgs(extension.js:248)가 그 값을 빼서 argparse 오류 exit 2 로 멈춤. requireServers 는 넣지 않음. ui_gate_runner 의 DB 연결 오류는 ERROR 섹션 → exit 1 로 멈춤. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음(VMO 게이트가 1회 실행). 실제 체인에서 S8.uiGate 실행은 창 다시 로드 뒤 새 화면 체인을 돌려야 확인할 수 있어 미확인."
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 108개 파일 실패 1, 시험 267/272개 파일 통과(PASS 6961, FAIL 5), 정의 정합 통과, 시험 다시 실행 1개 파일 0.5초(다시 실패 1)",
+    "newBad": [
+      "S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-09T17:49:31+09:00",
+    "decision": "revise",
+    "cause": "S8.uiGate 를 S8.feGate(quick.json:1730, 1997, 2239) 바로 뒤에 넣으면 그 뒤 틀 자리(\"use\": \"unverifiedLoop\", quick.json:1745, 2012, 2254)가 한 칸 밀림. test/t_quick_tpl.js:70-75 는 틀 밖 단계 1개마다 지금 체인 번호(ai)와 변환 전 사본 번호(bi)를 같이 1 올림. 그래서 사본(test/fixtures/quick_chains_before_tpl_20261126.json)에 없는 단계를 끼우면 사본 쪽이 한 칸 어긋나 ⑥ 의 task, args, title 대조가 실패함(2026-12-09 17:44:41, 17:48:34 게이트 newBad). 안에 시험 파일이 대상으로 들어 있지 않았음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-09T17-48-46_claude_orch.log",
+    "costUsd": 0.5356550000000001,
+    "sec": 45
+  },
+  "supersededBy": "20261209174932_SELF"
 }

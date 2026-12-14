@@ -1,0 +1,50 @@
+{
+  "id": "20261214155306_SELF",
+  "at": "2026-12-14T15:53:06+09:00",
+  "ms": 1797231186341,
+  "source": "self",
+  "status": "pending",
+  "sig": "sqllog_calls 창 안 측정 날짜 고정 제거 열린 창에서 바로 실행 보고서 n절 미측정 행 채움 rn",
+  "title": "sqllog_calls 창 안 측정을 날짜 고정 없이 열린 창에서 바로 실행하고 보고서 4절 미측정 2행 채움",
+  "evidence": "03_in_window_run.ps1:4 시각 2026-12-10 15:05:00 고정, 대기 프로세스는 12-10 07:18:35 권한 거절로 뜨지 않음. 03_out_in_a~d.txt 없음. 보고서 49, 50행 미측정. 2026-12-14 15:52:04 SUNDAY_WINDOW 열림, 평일 창은 매일 KST 15:00~19:00(화~토) 열림. SCM_COM_SQL_LOG 최대 LOG_SEQ 7531694. 측정 4회는 조회만 실행함. 12-10 창 밖 2회 경과 14.7초, 22.2초 (반영 실패한 20261210071947_SELF 를 고친 안 · 원인 안이 측정일을 2026-12-10 15:00~19:00 로 고정했고 그날 측정이 실행되지 않음. .vibe/logs/2026-12-10T07-16-29_20261203095653SELF_claude_orch.log 133~135행: 15:05 까지 기다리는 Start-Process 가 'launches a nested PowerShell process which cannot be validated' 로 거절됨(2026-12-10 07:18:35 KST). 03_in_window_run.ps1:4 의 시각이 지나 지금 실행하면 바로 측정함. 검증 기대값도 WEDNESDAY_WINDOW 로 고정돼 2026-12-14 15:49 반영에서 SUNDAY_WINDOW 가 열려 있는데도 측정하지 않음. 2026-12-14 15:52:04 DB 조회: CURRENT_OPEN_WINDOW = SUNDAY_WINDOW(2026-12-13 06:00 PST8PDT 시작, 20시간, KST 12-14 19:00 까지), 자동 작업 ORA$AT_OS_OPT_SY_386 실행 중)",
+  "targets": [
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+    "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_a.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_b.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_c.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_d.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_done.txt"
+  ],
+  "before_after": "1) 01_cold_read_outside.py: 선택 인자 --need-window 추가. 이 인자가 있고 state() 의 열린 창이 없으면 큰 PARAMS 조회를 하지 않고 '열린 창 없음, 측정 안 함' 을 찍고 종료 코드 3 으로 끝냄. 인자가 없으면 종전과 같음. 2) 03_in_window_run.ps1: 2026-12-10 15:05:00 까지 기다리는 부분(4~6행)을 지우고 4회 호출에 --need-window 를 붙임. 표시 in1210 은 실행일 MMdd 로 바꿈. 종료 코드가 0 이 아니면 그 자리에서 멈추고 done 파일을 만들지 않으며 같은 종료 코드로 끝냄. 3) 반영할 때 전경 실행(timeout 600초)으로 pwsh -NoProfile -File _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1 을 1회 실행. 권한이 막으면 같은 4회를 python -u 01_cold_read_outside.py <시작> <끝> <표시> --need-window 로 직접 실행하고 출력을 03_out_in_a~d.txt 로 남김. Start-Process 와 대기 실행은 쓰지 않음. 4) 창이 열려 있으면 보고서 4절 49, 50행(7180000, 7185000)을 측정값으로 채우고 다시 읽기 2행(7170000, 7175000)을 추가함. 열린 창 이름과 자동 작업 건수는 출력값을 그대로 적음. 53행에는 12-10 측정이 권한 거절로 실행되지 않은 사실과 실제 측정일을 적고, 같은 날 창 밖 값이 없어 12-10 창 밖 값과 비교하므로 날짜 차이를 빼지 못한다고 적음. 5) 창이 닫혀 있으면 측정하지 않고 빈 출력 파일은 지움. 49, 50행의 측정 시각을 '창이 열린 시각(KST 화~토 15:00~19:00)' 으로, 53행을 12-10 미실행 원인으로 고침. 남은 측정은 followups 에 적음",
+  "verify": "① Grep '2026-12-10 15:05:00' 03_in_window_run.ps1: 반영 전 1건 → 반영 뒤 0건. ② Grep 'need-window' 01_cold_read_outside.py: 반영 전 0건 → 반영 뒤 1건 이상. ③ 창이 열려 있을 때 잼(닫혀 있으면 blocked): 03_out_in_a~d.txt 반영 전 0개 → 반영 뒤 4개, 파일마다 첫 줄 '열린 창' 뒤에 창 이름이 있고 둘째 줄에 경과가 있음. 창 이름은 요일에 따라 다르므로 고정하지 않음. ④ 창이 열려 있을 때 잼(닫혀 있으면 blocked): 보고서에서 ^\\| 718[05]000.*미측정 행 반영 전 2건 → 반영 뒤 0건, ^\\| 71(70|75)000.*창 안 행 반영 전 0건 → 반영 뒤 2건. ⑤ python -u tools/Docs/doc_style.py Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md: 반영 전 위반 0건 → 반영 뒤 위반 0건",
+  "rollback": "01_cold_read_outside.py 의 --need-window 와 03_in_window_run.ps1 변경을 되돌리고, 보고서 4절에 채운 값과 추가한 2행, 53행 문장을 되돌림. 03_out_in_a~d.txt, 03_in_window_done.txt 삭제. DB 변경 없음",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14 15:53:06",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261210071947_SELF 에서): sqllog_calls 창 안 측정을 2026-12-17(목) 15:05 로 다시 잡고 보고서 4절 미측정 행 채움"
+    }
+  ],
+  "newFiles": [
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_a.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_b.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_c.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_d.txt",
+    "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_done.txt"
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203095653_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261210071947_SELF",
+  "repairRoot": "20261210071947_SELF",
+  "repairDepth": 1
+}

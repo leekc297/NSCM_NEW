@@ -1,0 +1,165 @@
+{
+  "id": "20261211083341_INC",
+  "at": "2026-12-11T08:33:41+09:00",
+  "ms": 1796945621592,
+  "source": "incident",
+  "status": "applied",
+  "sig": "un 제목 묶음이 원인 부류 묶음과 같은 실패를 다시 올리지 않게 함",
+  "title": "U21 제목 묶음이 원인 부류 묶음과 같은 실패를 다시 올리지 않게 함",
+  "evidence": "orch-usercheck.js:718-723 제목 묶음은 byCauseOn 일 때도 돌아감. 이번 20261202152255_INC 2건은 key 'S13|U21|게이트 시험|20261210001840_INC|…' 사건 4건에 이미 들어 있었는데 key 'S13|U21|title|…|2' 로 사건 20261211_072818_R12_ALL 이 하나 더 생김",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: byCauseOn 일 때 같은 실패가 부류 사건과 제목 사건 2건으로 올라감. 후: 제목 묶음의 실패가 모두 이번에 올린 부류 묶음에 들어 있으면 warn 으로 내리고 detail 에 부류 key 를 적음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js 에 이번 표본(같은 안 2회 게이트 시험 실패, 부류 4건)을 넣으면 fail 은 부류 1건만 남음. 반영 전 미측정",
+  "rollback": ".bak 백업으로 orch-usercheck.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261211_072818_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:18:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:18:00+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 22개 더함: tools/VibeManager/test/t_end_after_running.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_offthread.js, tools/VibeManager/test/t_orch_batch_park.js"
+    },
+    {
+      "at": "2026-12-12T14:18:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1418"
+    },
+    {
+      "at": "2026-12-12T14:18:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:23:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(15.5초), 문장 규칙 위반 0 · 150.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-12T14:23:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 표본(같은 안 2회 + 다른 안 2건, 부류 4건) fail 2건 → 1건, title 묶음 fail → warn. 반영 뒤 출력 'PASS ⑤ fail = 부류 게이트 시험 4건 1건만', 'PASS ⑤ 제목 묶음 = warn, detail 에 부류 key', 'ALL PASS'(14:19:49). node --check orch-usercheck.js = SYNTAX_OK. doc_style.py orch-usercheck.js --quiet = 위반 0 → 0(문장 450 → 451). 관련 시험 t_o · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T14-18-13_20261211083341INC_claude_orch.log",
+      "sec": 187,
+      "costUsd": 1.0648206000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797052679524,
+  "autoFp": "4c93a09155",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797052693195,
+  "aiEndMs": 1797052881080,
+  "verifyJudge": {
+    "at": "2026-12-12T14:21:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(15.5초), 문장 규칙 위반 0 · 150.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1418",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797053035674,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js. 반영 전(2026-12-12 14:19:07) fail 2건(부류 게이트 시험, title), SOME FAIL → 반영 뒤(14:19:49) fail 1건(S13|U21|게이트 시험|20261210001840_INC|1796939400000), title 은 warn, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 표본(같은 안 2회 + 다른 안 2건, 부류 4건) fail 2건 → 1건, title 묶음 fail → warn. 반영 뒤 출력 'PASS ⑤ fail = 부류 게이트 시험 4건 1건만', 'PASS ⑤ 제목 묶음 = warn, detail 에 부류 key', 'ALL PASS'(14:19:49). node --check orch-usercheck.js = SYNTAX_OK. doc_style.py orch-usercheck.js --quiet = 위반 0 → 0(문장 450 → 451). 관련 시험 t_orch_usercheck, t_usercheck_u17_u28, t_orch_recursig, t_orch_ladder, t_u33_consult, t_orch_userrule, t_incident_handler 7개 ALL PASS(14:20:14 까지)",
+    "note": "선행 반영 20261210125021_VISION, 20261204030245_SELF 는 U3 변경이라 이 문제는 남아 있었음(편집 전 시험에서 fail 2건 재현). 표본은 사건 20261211_072818_R12_ALL 의 실패 시각과 글을 옮긴 사본이며, 다른 안 2건 중 T_G1 의 id 와 제목은 시험용으로 지은 값임. 부류 묶음이 이미 올린 실패라 warn 인 때도 제목 묶음을 warn 으로 내림(이 조건의 시험은 없음). targets 의 시험 23개 중 18개는 실행하지 않음: 다른 안이 동시에 고치는 t_fs_retry, t_offthread, t_orch_history_kind, t_orch_ladder_recur_time 4개와, 일괄 실행 명령이 권한 확인에 막힌 뒤 U21 관련 시험만 골라 돌려 남은 14개. run_all.js 도 지시대로 실행하지 않음. VMO 게이트에서 확인함"
+  },
+  "snap": "prop_20261211083341_INC",
+  "earlyClosed": "2026-12-12T14:23:56+09:00"
+}

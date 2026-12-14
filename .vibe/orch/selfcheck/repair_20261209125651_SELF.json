@@ -1,0 +1,26 @@
+{
+ "proposal": {
+  "id": "20261209125651_SELF",
+  "title": "식을 해석하지 못한 104행 손 판정",
+  "evidence": "index.csv 처리 수동, 사유 '경로 식 해석 안 됨', '변수 X 해석 안 됨'. vibemanager 50, harness 23, tools_other 19, e2e 8, docs 2, packs 2",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/index.csv",
+   "Doc/vm_multi_project/p9/patches/*.diff"
+  ],
+  "before_after": "수동 104행 → 행마다 변경 또는 그대로 판정, 변경이면 diff 에 넣음",
+  "verify": "verify_patches.py by_act 수동 지금 122 → 기대 18 이하(F2 18행 제외), pass true 유지",
+  "sig": "식을 해석하지 못한 n행 손 판정",
+  "check": "FU",
+  "selfKey": "FU|20261209103403_SELF"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "10:47:31 VMO: 반영 실패(준비 확인): 대상 파일 없음: Doc/vm_multi_project/p9/patches/*.diff. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209125651_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

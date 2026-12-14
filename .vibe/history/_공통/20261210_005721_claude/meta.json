@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T00:57:21+09:00",
+  "end": "2026-12-10T00:57:39+09:00",
+  "exit": 1,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO 반영이 끝나면 20261209221206_SELF 반영 결과를 감시 기록에서 확인하고 완료 여부를 정리해 주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T00-57-21_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

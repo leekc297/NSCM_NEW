@@ -1,0 +1,31 @@
+{
+  "id": "20261213110817_SELF",
+  "at": "2026-12-13T11:08:17+09:00",
+  "ms": 1797127697456,
+  "source": "self",
+  "status": "pending",
+  "sig": "새 팩 n개 pack.json 의 entry.selftest 를 selftest 로 옮기고 tanstack table vn requires 의 playwright 값을 경로로 바꿈",
+  "title": "새 팩 3개 pack.json 의 entry.selftest 를 selftest 로 옮기고 tanstack-table-v8 requires 의 playwright 값을 경로로 바꿈",
+  "evidence": "selftest_all.js --strict 2026-12-13 11:05 출력에서 express-mssql, react19-vite-tailwind, tanstack-table-v8 의 keys.selftest 가 'entry.selftest'. tools/VibeManager/vm-project-create.js:245 toolCheck 는 '/' 가 든 이름을 저장소 경로로 봐서 'playwright(tools/E2E/node_modules)' 를 '없음'으로 냄. tools/E2E/node_modules/playwright 폴더는 있음",
+  "targets": [
+    "tools/packs/tobe-be/express-mssql/pack.json",
+    "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+    "tools/packs/tobe-grid/tanstack-table-v8/pack.json"
+  ],
+  "before_after": "전: 3팩 entry.selftest, tanstack-table-v8 requires 'playwright(tools/E2E/node_modules)'. 후: 3팩 최상위 selftest, requires 'tools/E2E/node_modules/playwright'",
+  "verify": "node tools/packs/selftest_all.js --strict --no-run: PACK 줄 keys.selftest 가 'entry.selftest' 인 팩 지금 3개(11:05 --strict 실행에서 잼) → 기대 0개. vm-project-create.js toolCheck 로 tanstack-table-v8 requires 의 playwright 값 확인: 지금 '없음' → 기대 '있음'",
+  "rollback": "pack.json 3개 git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204101618_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

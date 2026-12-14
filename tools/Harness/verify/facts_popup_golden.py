@@ -132,5 +132,11 @@ def main(run, mid):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+        print(__doc__)
+        sys.exit(0)
+    if len(sys.argv) != 3 or any(x.startswith('-') for x in sys.argv[1:]):   # 받는 옵션 없음. '-' 인자가 메뉴 ID 로 들어가 popup_source.csv 를 0행으로 덮던 것 막음
+        print(__doc__)
+        sys.exit(2)
     for x in main(sys.argv[1], sys.argv[2]):
         print(x['call'], x['axis'], x['result'], '|', x['expected'], '|', x['actual'][:220])

@@ -6,7 +6,7 @@
 열 정의 = tools/packs/specpack_v1.json. 판독 = spec_xlsx.py, spec_md.py(공용 엔진 SpecEngine).
 
   python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <프로젝트 폴더> <원천 파일 또는 폴더> [...]
-  python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <프로젝트 폴더>      (원천 = project.json paths.spec)
+  python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <프로젝트 폴더>      (원천 = vibe/project.json paths.spec, 없으면 project.json)
   python -u tools/packs/spec/doc-spec/gen/spec_build.py --selftest
 
 출력(<프로젝트>/Doc/spec/)
@@ -59,16 +59,22 @@ def load_specpack():
     return out
 
 
-def collect_sources(args, project):
-    """인자(파일·폴더) → 원천 파일 목록. 인자가 없으면 project.json paths.spec"""
-    if not args:
-        pj = os.path.join(project, 'project.json')
-        spec_dir = None
+def spec_dir_of(project):
+    """project.json paths.spec. 프로젝트 생성(vm-project-create.js)은 vibe/project.json 에 쓰므로 먼저 보고, 없으면 폴더 바로 아래"""
+    tried = [os.path.join(project, 'vibe', 'project.json'), os.path.join(project, 'project.json')]
+    for pj in tried:
         if os.path.isfile(pj):
             with open(pj, encoding='utf-8-sig') as f:
                 spec_dir = (json.load(f).get('paths') or {}).get('spec')
-        if not spec_dir:
-            raise SystemExit('원천 인자 없음, project.json paths.spec 없음: ' + pj)
+            if spec_dir:
+                return spec_dir
+    raise SystemExit('원천 인자 없음, project.json paths.spec 없음: ' + ', '.join(tried))
+
+
+def collect_sources(args, project):
+    """인자(파일·폴더) → 원천 파일 목록. 인자가 없으면 project.json paths.spec"""
+    if not args:
+        spec_dir = spec_dir_of(project)
         args = [spec_dir if os.path.isabs(spec_dir) else os.path.join(project, spec_dir)]
     files, skipped = [], []
     for a in args:
@@ -350,6 +356,19 @@ def selftest():
     src2 = read_csv(os.path.join(out2, SOURCES))
     led2 = sum(1 for f in LEDGER_FILES for r in read_csv(os.path.join(out2, f)) if r['source_id'])
     res.append(('다시 만든 판 sources.csv = 원천 있는 행 합', len(src2) == led2, 'sources %d · 원천 있는 행 %d' % (len(src2), led2)))
+    # 4 vibe/project.json(프로젝트 생성이 쓰는 자리)의 paths.spec 를 폴더 바로 아래 project.json 보다 먼저 읽음
+    pv = os.path.join(tmp, 'pv')
+    os.makedirs(os.path.join(pv, 'vibe'))
+    os.makedirs(os.path.join(pv, 'Doc', 'spec_src'))
+    spec_md.write_sample_md(os.path.join(pv, 'Doc', 'spec_src', 'sample_spec.md'))
+    for rel, d in (('vibe/project.json', 'Doc/spec_src'), ('project.json', 'no_such_dir')):
+        with open(os.path.join(pv, rel), 'w', encoding='utf-8') as f:
+            json.dump({'kind': 'greenfield', 'paths': {'spec': d}}, f)
+    try:
+        src4 = [x['file'] for x in build(pv, [])[1]['source_files']]
+    except SystemExit as e:
+        src4 = [str(e)]
+    res.append(('vibe/project.json paths.spec 먼저 읽음', src4 == ['Doc/spec_src/sample_spec.md'], ','.join(src4)))
     return res, tmp
 
 

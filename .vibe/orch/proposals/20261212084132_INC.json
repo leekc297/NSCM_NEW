@@ -1,0 +1,40 @@
+{
+  "id": "20261212084132_INC",
+  "at": "2026-12-12T08:41:32+09:00",
+  "ms": 1797032492544,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 정체 감지기 un un un 도 pc 멈춤 구간 빼기 점검",
+  "title": "BATCH JOB 정체 감지기 U45, U46, U47 도 PC 멈춤 구간 빼기 점검",
+  "evidence": "watch.suspend 를 읽는 감지기는 orch-usercheck.js:215(U3) 1곳뿐(grep 결과). 12-10 20:23 U45 '병렬 0/3건 실행 167분' 사건 직전 15분 중 멈춤 578초",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "전: U45, U46 경과에 멈춤 시간 포함. 후: 공용 sleptBetween 으로 뺌",
+  "verify": "t_orch_usercheck.js U45, U46 표본에 멈춤 구간을 넣고 판정 없음 확인. 반영 전 미측정",
+  "rollback": "orch-usercheck.js 를 .bak 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261212_083736_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13 17:47:11",
+      "by": "VMO",
+      "what": "앞 차례 20261210203111_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "kind": "detector",
+  "waitNote": "시간 초과 보류(앞 차례 20261210203111_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-13 17:47:11",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261210203111_INC"
+  },
+  "autoWaitMs": 1802335631269,
+  "autoTried": false
+}

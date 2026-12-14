@@ -30,8 +30,10 @@ const kClaude = ev => `${ev.pid}:${ev.wb != null ? ev.wb : ''}:${ev.job || ''}:$
 const screenFromCmd = cmd => { const m = /(?:^|\s)["']?([A-Z]{2,4}\d{4}[A-Z]?)["']?\s*$/.exec(String(cmd || '').trim()); return m ? m[1] : ''; };
 const lastStart = new Map(); // `${screen}|${label}` → 가장 늦은 proc.start ms
 function laterStart(screen, label, ms) { const v = lastStart.get(`${String(screen || '').toUpperCase()}|${label || ''}`) || 0; return v > (ms || 0) ? v : 0; }
+let lastApplyMs = 0; // 개선안 20261203082747_INC: 이 VM 이 받은 사건 중 가장 늦은 ms(다시 읽기 때 이보다 이른 줄은 이미 받은 줄)
 function apply(ev, quiet) { // quiet = 시작 때 기록 재생(상태만 넣고 최근 사건, 구독자 알림 없음)
   if (!ev || !ev.type) return;
+  if (ev.ms > lastApplyMs) lastApplyMs = ev.ms;
   const t = ev.type;
   if (t === 'proc.start' && !ev.screen) { const s = screenFromCmd(ev.cmd); if (s) ev.screen = s; }
   if (t === 'proc.start' && ev.screen && ev.ms) { const k = `${String(ev.screen).toUpperCase()}|${ev.label || ''}`; if ((lastStart.get(k) || 0) < ev.ms) lastStart.set(k, ev.ms); }
@@ -100,6 +102,13 @@ function ownerGone(owner, t0, need) {
   const c = pStart.get(owner); if (!c || Date.now() - c.at > 30 * 60000) { need.add(owner); return false; }
   return c.s > 0 && c.s > t0;
 }
+/** 개선안 20261203100141_INC: 주인 PID 가 살아 있지만 항목 시작(t0) 뒤에 생긴 다른 프로세스면 true(재사용). 시작 시각을 모르면 false 를 내고 조회를 건다 */
+function ownerReused(owner, t0) {
+  if (!owner || !t0 || owner === process.pid || !pidAlive(owner)) return false;
+  const c = pStart.get(owner); if (!c || Date.now() - c.at > 30 * 60000) { askStarts([owner]); return false; }
+  return c.s > 0 && c.s > t0;
+}
+const goneOf = (base, v) => Object.assign(base, v, v.owner && v.owner !== process.pid && pidAlive(v.owner) ? { ownerReused: true } : {}); // ownerGone 참인데 PID 가 살아 있음 = 재사용
 
 // 주인 프로세스가 없어진 항목 정리(중지·창 다시 로드·스크립트 강제 종료로 끝 사건이 안 남은 경우). 반환 = 정리한 항목(감시기가 '종료 기록 없음' 사건으로 쓴다)
 function sweep() {
@@ -107,12 +116,12 @@ function sweep() {
   // 개선안 20261120095113_INC: 하위 PID 소멸은 처음 본 시각(deadAt)부터 10초 유예. 그 사이 proc.end 가 오면 procs 에서 지워져 사건 없음
   //   (실측: events.jsonl:681 R5 09:47:34.645 · 682 proc.end exit 0 09:47:34.689). 주인 PID 소멸은 종전대로 바로 gone
   for (const [k, v] of procs) {
-    let dead = ownerGone(v.owner, v.t0, need);
+    const og = ownerGone(v.owner, v.t0, need); let dead = og;
     if (!dead && v.pid && !pidAlive(v.pid)) { if (!v.deadAt) v.deadAt = Date.now(); dead = Date.now() - v.deadAt > 10000; }
-    if (dead) { procs.delete(k); gone.push(Object.assign({ what: 'proc' }, v)); }
+    if (dead) { procs.delete(k); gone.push(og ? goneOf({ what: 'proc' }, v) : Object.assign({ what: 'proc' }, v)); }
   }
-  for (const [k, v] of chains) if (ownerGone(v.owner, v.t0, need)) { chains.delete(k); gone.push(Object.assign({ what: 'chain', runId: k }, v)); }
-  for (const [k, v] of claudes) if (ownerGone(v.owner, v.t0, need)) { claudes.delete(k); gone.push(Object.assign({ what: 'claude' }, v)); }
+  for (const [k, v] of chains) if (ownerGone(v.owner, v.t0, need)) { chains.delete(k); gone.push(goneOf({ what: 'chain', runId: k }, v)); }
+  for (const [k, v] of claudes) if (ownerGone(v.owner, v.t0, need)) { claudes.delete(k); gone.push(goneOf({ what: 'claude' }, v)); }
   // 개선안 20261120103659_SELF: 살아 있는 대기는 seenMs(마지막 생존 확인 시각)를 갱신. 사라진 대기의 대기 시간 = seenMs - t0(이번 VM 에서 한 번도 못 봤으면 seenMs 없음)
   for (const [k, v] of waits) { if (pidAlive(v.pid)) v.seenMs = Date.now(); else { waits.delete(k); gone.push(Object.assign({ what: 'wait' }, v)); } }
   for (const [k, v] of jobs) if (ownerGone(v.owner, v.t0, need)) { jobs.delete(k); }
@@ -127,12 +136,15 @@ function touchWaits() { const now = Date.now(); for (const v of waits.values()) 
 // 2026-12-03 사용자 지시 'VMO 에 VMW 와 CheckList 2개가 다시 보임, 근본 해결': 이어 읽기가 11-20, 11-25 기록(끝 기록 없는 체인·작업)을 다시 넣음.
 //   ① 읽을 파일 = init 때 고정(tailFile). 종전 = 매번 orchEv.file()(다른 모듈 orchEv.init 이 폴더를 바꾸면 다른 파일 크기로 위치가 어긋나 처음부터 읽음)
 //   ② 파일이 바뀌면(크기 줄어듦, 생성 시각 다름 = 순환·복원) 처음부터 읽되 ③ 24시간(REPLAY_MS)보다 오래된 기록은 넣지 않음(replayRecent 와 같은 기준)
+// 개선안 20261203082747_INC: 처음부터 다시 읽을 때(rereadCut) 이 VM 이 마지막으로 받은 사건 ms 보다 이른 줄은 건너뜀. 파일 끝까지 읽으면 풂.
+//   사고: events.jsonl:4774 proc.start(11-25, 주인 12548, proc.end 없음) 가 다시 읽기로 들어가 :16857 R5 사건이 남(주인 PID 를 copilotapp.exe 가 다시 씀)
+let rereadCut = 0;
 function tailTick() {
   const f = tailFile || (orchEv ? orchEv.file() : ''); if (!f) return;
   fs.stat(f, (e, st) => {
     if (e) return;
-    const id = `${st.dev}|${st.ino}|${Math.round(st.birthtimeMs)}`; if (tailId && id !== tailId) { tailPos = 0; tailBuf = ''; } tailId = id;
-    if (st.size < tailPos) { tailPos = 0; tailBuf = ''; }
+    const id = `${st.dev}|${st.ino}|${Math.round(st.birthtimeMs)}`; if (tailId && id !== tailId) { tailPos = 0; tailBuf = ''; rereadCut = lastApplyMs; } tailId = id;
+    if (st.size < tailPos) { tailPos = 0; tailBuf = ''; rereadCut = lastApplyMs; }
     if (st.size === tailPos) return;
     const len = Math.min(st.size - tailPos, 1024 * 1024); const b = Buffer.alloc(len);
     fs.open(f, 'r', (e2, fd) => {
@@ -142,7 +154,8 @@ function tailTick() {
         if (e3 || n <= 0) return;
         tailPos += n; tailBuf += b.slice(0, n).toString('utf8');
         const lines = tailBuf.split(/\r?\n/); tailBuf = lines.pop();
-        const from = Date.now() - REPLAY_MS; for (const ln of lines) { if (!ln.trim()) continue; let ev; try { ev = JSON.parse(ln); } catch { continue; } if (ev.src === 'vm' && ev.pid === process.pid) continue; if (!ev || !(ev.ms >= from)) continue; apply(ev); }
+        const from = Math.max(Date.now() - REPLAY_MS, rereadCut); if (tailPos >= st.size) rereadCut = 0;
+        for (const ln of lines) { if (!ln.trim()) continue; let ev; try { ev = JSON.parse(ln); } catch { continue; } if (ev.src === 'vm' && ev.pid === process.pid) continue; if (!ev || !(ev.ms >= from)) continue; apply(ev); }
       });
     });
   });
@@ -177,7 +190,7 @@ function sampleCpu() {
   cpuCheck(cpuPct, winMs, cs.length);
 }
 // 2026-12-03 사용자 지적 '작업관리자 CPU 50% 미만인데 VMO 는 90% 이상, 100%': 12:13 실측 os.cpus 67~75%, Windows % Processor Time 65.8% 로 같았고 90% 이상 재현 안 됨(원인 미확인).
-//   VMO 값이 cpuCheckPct(기본 80) 이상이면 5분에 1번 같은 시각의 Windows 값(% Processor Time, 작업관리자 값인 % Processor Utility)을 재서 .vibe/orch/cpu_check.jsonl 에 남김. 끄기 = 환경변수 VM_CPU_CHECK=0
+//   (12-10 80% 조건 뺌, cpuCheck 주석) VMO 값이 cpuCheckPct(기본 80) 이상이면 5분에 1번 같은 시각의 Windows 값(% Processor Time, 작업관리자 값인 % Processor Utility)을 재서 .vibe/orch/cpu_check.jsonl 에 남김. 끄기 = 환경변수 VM_CPU_CHECK=0
 // 14:00 사용자 화면 VMO 71%, 작업관리자 42% 같은 때 실측: VMO 방식 20~45% = Windows % Processor Time 19~48%, 작업관리자 값(% Processor Utility) 37~105%.
 //   새로 잰 VMO 값은 작업관리자보다 낮음. 화면의 71% 는 VM 프로세스(확장 호스트)가 바빠 2초 측정, 3초 화면 갱신이 밀린 동안 남은 앞 값.
 //   cpu_check.jsonl 측정 구간 2,557~16,343ms(기준 2,000ms) 5/7건. cpuAt, cpuWin = 화면에 측정 시각과 구간을 같이 보임
@@ -185,12 +198,16 @@ function sampleCpu() {
 // 14:35~14:36 90초 같은 초 비교: os.cpus 1초 값 - Time 평균 0.0, 초마다 -22~+31(1초 경계 어긋남). 2초 값이 앞뒤 Time 1초 값 전부보다 높은 경우 3/89건
 let cpuAt = 0, cpuWin = 0;
 let cpuChkAt = 0, cpuChkBusy = false;
+// 2026-12-10 개선안 20261210025217_SELF(L4 원장 20261209043116_VISION 단계 4 첫 조각): 80% 조건을 빼고 값과 관계없이 5분에 1번 기록함.
+//   vmoCpu = 화면에 보이는 값. cpuSource 'counter' 이고 카운터 값이 있으면 cpu-sampler 1초 값(vmoAt = 그 측정 시각), 아니면 os.cpus 값. 칸 src 로 출처를 남김
 function cpuCheck(pct, winMs, cores) {
-  if (pct == null || pct < 80 || process.platform !== 'win32' || process.env.VM_CPU_CHECK === '0' || cpuChkBusy || Date.now() - cpuChkAt < 300000 || !vibeDir) return;
+  if (process.platform !== 'win32' || process.env.VM_CPU_CHECK === '0' || cpuChkBusy || Date.now() - cpuChkAt < 300000 || !vibeDir) return;
+  const ctr = samplerCfg().source === 'counter' ? cpuCtr() : null; const useCtr = !!ctr && ctr.now != null;
+  const vmo = useCtr ? ctr.now : pct; if (vmo == null) return;
   cpuChkBusy = true; cpuChkAt = Date.now(); const t0 = Date.now();
   cp.exec('typeperf "\\Processor(_Total)\\% Processor Time" "\\Processor Information(_Total)\\% Processor Utility" -sc 1', { windowsHide: true, timeout: 20000 }, (e, so) => {
     cpuChkBusy = false; const m = /"([^"]+)","([\d.]+)","([\d.]+)"/.exec(String(so || ''));
-    const row = { at: new Date(t0).toISOString(), vmoCpu: pct, vmoWindowMs: winMs, cores, winTime: m ? Math.round(Number(m[2])) : null, winUtility: m ? Math.round(Number(m[3])) : null, taskMgr: m ? Math.round(Number(m[2])) : null, note: 'win 값은 VMO 구간 다음 1초', err: e ? String(e.message).slice(0, 120) : '' };
+    const row = { at: new Date(t0).toISOString(), vmoCpu: vmo, src: useCtr ? 'counter' : 'oscpus', vmoAt: useCtr && ctr.at ? new Date(ctr.at).toISOString() : null, vmoWindowMs: useCtr ? 1000 : winMs, cores, winTime: m ? Math.round(Number(m[2])) : null, winUtility: m ? Math.round(Number(m[3])) : null, taskMgr: m ? Math.round(Number(m[2])) : null, note: useCtr ? 'vmo 값은 카운터 1초 값(vmoAt), win 값은 기록 시각 다음 1초' : 'win 값은 VMO 구간 다음 1초', err: e ? String(e.message).slice(0, 120) : '' };
     try { fs.appendFileSync(path.join(vibeDir, 'orch', 'cpu_check.jsonl'), JSON.stringify(row) + '\n'); } catch (ex) { errlog.note('orch-state', 'cpuCheck', ex); }
   });
 }
@@ -200,7 +217,25 @@ function sampleTcp() {
   cp.exec('netstat -ano -p tcp | find /c "TCP"', { windowsHide: true, timeout: 15000 }, (e, so) => { tcpBusy = false; tcpAt = Date.now(); const n = parseInt(String(so || '').trim(), 10); tcpN = Number.isFinite(n) ? n : null; });
 }
 function aiUsage() { try { return vibeDir ? require('./claude-usage').read(vibeDir) : null; } catch { return null; } } // 2026-11-20 AI 주간 한도(최근 AI 실행 기록의 rate_limit_event)
-function load() { return { cpu: cpuPct, cpuAt, cpuWin, memFreeMB: Math.round(os.freemem() / 1048576), memTotalMB: Math.round(os.totalmem() / 1048576), tcp: tcpN, tcpAt, ai: aiUsage(), at: Date.now() }; }
+// 2026-12-10 개선안 20261209221206_SELF 단계 1: 성능 카운터 수집 프로세스(cpu-sampler.js) 값을 같이 보임. cpu(입장 판단 값)는 os.cpus 그대로.
+//   harness.json orch.cpuSampler(기본 true, 저장소에 harness.json 이 없으면 띄우지 않음) · cpuAvgSec(기본 30) · cpuSource('oscpus' = 종전 표시, 단계 2 'counter' = 화면 값만 카운터)
+let smpCfg = null, smpAt = 0;
+function samplerCfg() {
+  if (smpCfg) return smpCfg;
+  let o = null; try { o = root ? JSON.parse(fs.readFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), 'utf8')).orch || {} : null; } catch { o = null; }
+  // 시험이 %TEMP% 에 만든 저장소 사본(harness.json 복사본 있음)은 띄우지 않음. 2026-12-10 run_all 1회에 수집 프로세스 14개가 뜬 것을 확인함. 끄기 = 환경변수 VM_CPU_SAMPLER=0
+  const tmp = path.resolve(os.tmpdir()).toLowerCase(); const inTmp = !!root && path.resolve(root).toLowerCase().startsWith(tmp + path.sep);
+  smpCfg = { on: !!o && o.cpuSampler !== false && !inTmp && process.env.VM_CPU_SAMPLER !== '0', avgSec: (o && Number(o.cpuAvgSec)) || 30, source: (o && o.cpuSource) || 'oscpus' };
+  return smpCfg;
+}
+function samplerTick() {
+  const c = samplerCfg(); if (!c.on || !vibeDir || Date.now() - smpAt < 30000) return; smpAt = Date.now();
+  try { require('./cpu-sampler').ensure(vibeDir, cp); } catch (ex) { errlog.note('orch-state', 'cpuSampler', ex); }
+}
+function cpuCtr() { const c = samplerCfg(); if (!c.on || !vibeDir) return null; try { return require('./cpu-sampler').read(vibeDir, { avgSec: c.avgSec }); } catch { return null; } }
+// 2026-12-10 개선안 20261210012218_SELF 단계 2: cpuSource 'counter' 이면 cpuShow(화면 값 = 카운터 지금(1초), 30초 평균, 측정 시각). cpu(입장 판단 값)는 단계 3 전까지 os.cpus 그대로
+function cpuShow(L) { try { return require('./cpu-sampler').display(L, { avgSec: samplerCfg().avgSec }); } catch { return null; } }
+function load() { const L = { cpu: cpuPct, cpuAt, cpuWin, cpuSource: samplerCfg().source, ctr: cpuCtr() }; L.cpuShow = cpuShow(L); return Object.assign(L, { memFreeMB: Math.round(os.freemem() / 1048576), memTotalMB: Math.round(os.totalmem() / 1048576), tcp: tcpN, tcpAt, ai: aiUsage(), at: Date.now() }); }
 
 /** 상황판용 현재 상태 */
 function snapshot() {
@@ -208,7 +243,7 @@ function snapshot() {
   return {
     at: now,
     chains: [...chains.entries()].map(([id, c]) => ({ runId: id, screen: c.screen, label: c.label, wb: c.wb, job: c.job, sec: age(c.t0), t0: c.t0 || null, shown: c.shown, doneN: c.done.length, total: c.total || 0, plan: c.plan || [], done: c.done.map(x => ({ no: x.no, status: x.status, carried: !!x.carried })), doneNew: c.done.filter(x => !x.carried).length, resumeFrom: c.resumeFrom || 0, unv: c.unv || null, step: c.step ? { no: c.step.no, name: c.step.name, actor: c.step.actor, sec: age(c.step.t0), t0: c.step.t0 || null } : null })), // t0 = 시작 시각(ms) · 화면이 at - sec 로 계산하면 반올림 0.5초 오차(개선안 20261201195837_SELF)
-    procs: [...procs.values()].filter(v => !v.server).map(v => ({ label: v.label, screen: v.screen, wb: v.wb, win: v.win || '', title: v.title || '', pid: v.pid, sec: age(v.t0), t0: v.t0 || null, log: v.log })),
+    procs: [...procs.values()].filter(v => !v.server).map(v => ({ label: v.label, screen: v.screen, wb: v.wb, win: v.win || '', title: v.title || '', pid: v.pid, sec: age(v.t0), t0: v.t0 || null, log: v.log, dead: !!v.deadAt || (!!v.pid && !pidAlive(v.pid)) })), // dead = 하위 PID 없음(개선안 20261203082747_INC · 감시기 진행 없음 검사 제외, 정리는 sweep)
     claudes: [...claudes.values()].map(v => ({ screen: v.screen, wb: v.wb, win: v.win || '', title: v.title || '', label: v.label, source: v.source, pid: v.pid, sec: age(v.t0), t0: v.t0 || null })),
     waits: [...waits.values()].filter(v => pidAlive(v.pid)).map(v => ({ kind: v.kind, screen: v.screen, why: v.why, sec: age(v.t0), max_sec: v.max_sec, blocker_pid: v.blocker_pid })),
     jobs: [...jobs.entries()].map(([id, j]) => ({ job: id, label: j.label, total: j.total, done: j.done, running: j.running, sec: age(j.t0), t0: j.t0 || null })),
@@ -242,7 +277,8 @@ function init(p) {
   started = true; root = p.root; vibeDir = p.vibeDir || path.join(p.root, '.vibe');
   if (orchEv) { orchEv.init(vibeDir); tailFile = orchEv.file(); try { const st0 = fs.statSync(tailFile); tailPos = st0.size; tailId = `${st0.dev}|${st0.ino}|${Math.round(st0.birthtimeMs)}`; } catch { tailPos = 0; tailId = ''; } replayRecent(orchEv.file(), tailPos); orchEv.on(apply); }
   sampleCpu();
-  tailTimer = setInterval(() => { tailTick(); sampleCpu(); sampleTcp(); touchWaits(); }, 2000);
+  samplerTick();
+  tailTimer = setInterval(() => { tailTick(); sampleCpu(); sampleTcp(); touchWaits(); samplerTick(); if (smpCfg && smpCfg.on) require('./cpu-sampler').touchLease(vibeDir); }, 2000);
   try { if (!p.noUsageApi) require('./claude-usage').start(vibeDir); } catch { } // 2026-11-24 사용자(B): AI 주간 한도 = 사용량 조회(1분 주기는 429 → 10분 주기)
 }
 function dispose() { if (tailTimer) { clearInterval(tailTimer); tailTimer = null; } try { require('./claude-usage').stop(); } catch { } started = false; }
@@ -288,4 +324,4 @@ function timeline(minutes) {
   tlCache = { at: now, min, data }; return data;
 }
 
-module.exports = { init, dispose, snapshot, timeline, on, sweep, recentEvents, locks, load, apply, pidAlive, laterStart, screenFromCmd };
+module.exports = { init, dispose, snapshot, timeline, on, sweep, recentEvents, locks, load, apply, pidAlive, ownerReused, laterStart, screenFromCmd };

@@ -3,7 +3,7 @@
   "at": "2026-12-05T11:26:10+09:00",
   "ms": 1796437570791,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "대상 경로 끝 신규 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
   "title": "대상 경로 끝 ' (신규)' 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
   "evidence": ".vibe/orch/proposals/20261204230926_SELF.json history 11:11:26: targets 가 'Doc/vm_multi_project/p7/factpack/ (신규)' 인데 그 폴더 안의 _check_result.json, w_cm_master_115/*.csv 를 '대상 밖 변경'으로 적고 _check.py, _gen.js 를 '대상 밖 새 파일'로 치움",
@@ -18,12 +18,96 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T15:50:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T15:50:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8060, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:48:58), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1550"
+    },
+    {
+      "at": "2026-12-12T15:50:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T15:53:34+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 저장소 orch-improve.js 는 같은 묶음의 다른 안이 편집 중이라 읽지 않았고 편집 중인 판은 미측정. 설치본 orch-improve.js(12-12 15:35, 173,008바이트)는 15:50 백업본과 시각, 크기가 같음. 설치본 orch-proptarget.js 는 저장소 파일과 내용이 같음(cmp). 임시 파일 %TEMP%/vmo_110_c). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-12T15:53:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T15:53:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-12 15:53 이후 실행. chk.js: 반영 전(15:29 백업본) _gen.js inTarget false → 지금(설치본) true. 끝 / 없는 'factpack (신규)' 표기도 false → true. node tools/VibeManager/test/t_orch_proptarget.js: ALL PASS(15:53). 전체 시험은 실행하지 않음(묶음 끝 게이트 담당) · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-12T15-50-52_20261205112610SELF_claude_orch.log",
+      "sec": 157,
+      "costUsd": 0.9946194,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T16:10:12+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8063, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230926_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797058209558,
+  "autoFp": "4844829e13",
+  "applyStartMs": 1797058250871,
+  "aiEndMs": 1797058409533,
+  "verifyJudge": {
+    "at": "2026-12-12T15:53:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1550",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797058414176,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_110_chk/chk.js 로 _backupTargets, _applySet 호출. 이 안의 targets 는 설명 문구라 경로가 없어 근거 사례 20261204230926_SELF 의 targets 'Doc/vm_multi_project/p7/factpack/ (신규)' 를 넣음. 설치본 출력 'inTarget true Doc/vm_multi_project/p7/factpack/_gen.js'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "15:29 백업본(orch-improve.js, orch-proptarget.js 의 .bak_20261212_self1529) false → 설치본 true. _check_result.json, w_cm_master_115/controls.csv 도 false → true. 대상 밖인 factpack2/x.js, Doc/other.md 는 false 유지. 변경은 이번 작업이 아닌 20261205140647_SELF 가 넣음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 15:53 이후 실행. chk.js: 반영 전(15:29 백업본) _gen.js inTarget false → 지금(설치본) true. 끝 / 없는 'factpack (신규)' 표기도 false → true. node tools/VibeManager/test/t_orch_proptarget.js: ALL PASS(15:53). 전체 시험은 실행하지 않음(묶음 끝 게이트 담당)",
+    "note": "저장소 orch-improve.js 는 같은 묶음의 다른 안이 편집 중이라 읽지 않았고 편집 중인 판은 미측정. 설치본 orch-improve.js(12-12 15:35, 173,008바이트)는 15:50 백업본과 시각, 크기가 같음. 설치본 orch-proptarget.js 는 저장소 파일과 내용이 같음(cmp). 임시 파일 %TEMP%/vmo_110_chk 남음"
+  },
+  "snap": "prop_20261205112610_SELF",
+  "earlyClosed": "2026-12-12T15:53:34+09:00"
 }

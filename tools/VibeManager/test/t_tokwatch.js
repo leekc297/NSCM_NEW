@@ -12,7 +12,7 @@ let seq = 0;
 const HEAD = '[실행 룰 A-13] .claude/agents/vm-orchestra.md 의 지킬 것을 따른다. [지금 다른 작업이 고치는 파일(20261201113001_SELF)]\n';
 const applyPrompt = id => `${HEAD}이번 일은 사용자가 승인한 개선안 반영이다.\n승인 범위 = 아래 개선안\n.vibe/orch/proposals/${id}.json`;
 const u = (t, o) => JSON.stringify(Object.assign({ type: 'user', entrypoint: 'sdk-cli', sessionId: 'S', timestamp: iso(5), message: { content: t } }, o || {}));
-const a = (content, cc, o) => { seq++; return JSON.stringify(Object.assign({ type: 'assistant', entrypoint: 'sdk-cli', sessionId: 'S', timestamp: iso(4), message: { id: 'm' + seq, usage: { input_tokens: 5, cache_read_input_tokens: 1000, cache_creation_input_tokens: cc || 100, output_tokens: 10 }, content } }, o || {})); };
+const a = (content, cc, o, cr) => { seq++; return JSON.stringify(Object.assign({ type: 'assistant', entrypoint: 'sdk-cli', sessionId: 'S', timestamp: iso(4), message: { id: 'm' + seq, usage: { input_tokens: 5, cache_read_input_tokens: cr == null ? 1000 : cr, cache_creation_input_tokens: cc || 100, output_tokens: 10 }, content } }, o || {})); };
 const tu = (id, name, input) => ({ type: 'tool_use', id, name, input });
 const tr = (id, len) => u([{ type: 'tool_result', tool_use_id: id, content: 'x'.repeat(len) }]);
 const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.split('"sessionId":"S"').join(`"sessionId":"${id}"`)).join('\n') + '\n');
@@ -21,7 +21,7 @@ try {
   chk('propOf: 글머리 다른 안 id 가 아니라 이번 일 뒤 첫 id', T.propOf(applyPrompt('20261204230921_SELF')) === '20261204230921_SELF');
   chk('callKey: Read 범위, Bash 숫자 #', T.callKey('Read', { file_path: 'C:\\a\\b.js', offset: 10, limit: 5 }) === 'Read C:/a/b.js:10+5' && T.callKey('Bash', { command: 'date +%H 12' }) === 'Bash date +%H #');
   // 같은 안 5개 세션(기준 4 넘음) + 그중 1개는 큰 결과, 같은 호출 반복, 중간 캐시 끊김
-  for (let k = 0; k < 5; k++) sess(`ap${k}`, [u(applyPrompt('20261205000542_SELF')), a([tu('t1', 'Read', { file_path: 'C:/p/pack.json' })]), tr('t1', 30000), a([tu('t2', 'Read', { file_path: 'C:/p/pack.json' })]), tr('t2', 30000), a([]), a([], 60000), a([tu('e1', 'Edit', { file_path: 'C:/p/x.js' })])]);
+  for (let k = 0; k < 5; k++) sess(`ap${k}`, [u(applyPrompt('20261205000542_SELF')), a([tu('t1', 'Read', { file_path: 'C:/p/pack.json' })]), tr('t1', 30000), a([tu('t2', 'Read', { file_path: 'C:/p/pack.json' })]), tr('t2', 30000), a([]), a([], 60000, null, 100), a([tu('e1', 'Edit', { file_path: 'C:/p/x.js' })])]);
   // 편집 없는 긴 반영 세션 3개(경고 기준 3)
   for (let k = 0; k < 3; k++) sess(`ne${k}`, [u(applyPrompt(`2026120610000${k}_SELF`))].concat(Array.from({ length: 12 }, () => a([{ type: 'text', text: '확인' }]))));
   // 사람 세션, 오래된 VM 세션, 하위 에이전트 줄은 제외
@@ -38,6 +38,49 @@ try {
   chk('T5 중간 캐시 끊김 5번(기준 낮추면 경고)', r.info.cacheBreaks === 5 && T.scan({ root, home, now, tokCacheBreakWarn: 5 }).items.find(x => x.key === 'S17|T5').level === 'warn');
   chk('종류별 합계', r.info.byKind['vmo-apply'] && r.info.byKind['vmo-apply'].sessions === 8);
   chk('같은 파일 크기, 시각이면 다시 읽지 않음(memo)', T._memo.size >= 9);
+  // 2026-12-10 안 20261209044302_INC: T4 = 입력 전체 일치, 편집 뒤 명령 키 지움(세션 폴더 밖 파일로 summarize 만 부름)
+  { const one = (n, lines) => { const f = path.join(root, 'same_' + n + '.jsonl'); W(f, lines.join('\n') + '\n'); return T.summarize(f, T.DEF); };
+    const c1 = 'node tools/x.js ' + 'a'.repeat(80) + ' --one'; const c2 = 'node tools/x.js ' + 'a'.repeat(80) + ' --two';
+    const s1 = one('b80', [u(applyPrompt('X')), a([tu('b1', 'Bash', { command: c1 })]), a([tu('b2', 'Bash', { command: c2 })])]);
+    chk('T4: 앞 80자 같고 뒤가 다른 Bash 2개 = same 0(callKey 는 같음)', s1.same === 0 && T.callKey('Bash', { command: c1 }) === T.callKey('Bash', { command: c2 }), s1.same);
+    const s2 = one('edit', [u(applyPrompt('X')), a([tu('c1', 'Bash', { command: 'node t.js' })]), a([tu('e9', 'Edit', { file_path: 'C:/p/y.js' })]), a([tu('c2', 'Bash', { command: 'node t.js' })]), a([tu('g1', 'Grep', { pattern: 'q', path: 'C:/p' })]), a([tu('e8', 'Edit', { file_path: 'C:/p/y.js' })]), a([tu('g2', 'Grep', { pattern: 'q', path: 'C:/p' })])]);
+    chk('T4: 같은 Bash, Grep 사이에 Edit 가 있으면 same 0', s2.same === 0, s2.same);
+    const s3 = one('read', [u(applyPrompt('X')), a([tu('r1', 'Read', { file_path: 'C:/p/z.js' })]), a([tu('r2', 'Read', { file_path: 'C:/p/z.js' })])]);
+    chk('T4: 편집 없이 같은 Read 2번 = same 1', s3.same === 1, s3.same);
+    const s4 = one('readother', [u(applyPrompt('X')), a([tu('r3', 'Read', { file_path: 'C:/p/z.js' })]), a([tu('e7', 'Edit', { file_path: 'C:/p/other.js' })]), a([tu('r4', 'Read', { file_path: 'C:/p/z.js' })])]);
+    chk('T4: 다른 파일 편집 뒤 같은 Read = same 1(고친 파일의 Read 만 지움)', s4.same === 1, s4.same); }
+  // 2026-12-10 안 20261210001840_INC: T5 끊김 = cache_read 감소 + 캐시 수명 안 + 압축 없음 + 모델 같음(세션 3db17d4d #131, #267, 155dda61 #6 표본)
+  { const t0 = now - 30 * 3600000; let q = 0; const one = (n, lines) => { const f = path.join(root, 'cb_' + n + '.jsonl'); W(f, lines.join('\n') + '\n'); return T.summarize(f, T.DEF); };
+    const m = (sec, cr, cc, x) => { q++; return JSON.stringify(Object.assign({ type: 'assistant', entrypoint: 'sdk-cli', sessionId: 'C', timestamp: new Date(t0 + sec * 1000).toISOString(), message: { id: 'cb' + q, model: (x && x.model) || 'claude-opus-5-5', usage: { input_tokens: 5, cache_read_input_tokens: cr, cache_creation_input_tokens: cc, output_tokens: 10 }, content: [] } })); };
+    const head = [u(applyPrompt('X')), m(0, 20000, 300000), m(5, 330000, 10000), m(10, 340000, 16000)];
+    const e1 = one('expire', head.concat([m(10 + 18998, 17202, 339000)]));
+    chk('T5: 간격 18,998초(캐시 만료) = 끊김 0, 만료 1', e1.breaks === 0 && e1.cacheExpire === 1, JSON.stringify({ b: e1.breaks, e: e1.cacheExpire }));
+    const cmpLine = JSON.stringify({ type: 'system', subtype: 'compact_boundary', entrypoint: 'sdk-cli', sessionId: 'C', timestamp: new Date(t0 + 40 * 1000).toISOString() });
+    const e2 = one('compact', head.concat([cmpLine, u('요약', { isCompactSummary: true }), m(82, 17242, 120000)]));
+    chk('T5: 압축 직후(간격 72초) = 끊김 0, 압축 1', e2.breaks === 0 && e2.cacheCompact === 1, JSON.stringify({ b: e2.breaks, c: e2.cacheCompact }));
+    const e3 = one('kept', head.concat([m(27, 340500, 59945)]));
+    chk('T5: cache_read 유지 + cc 6만 = 끊김 0(큰 새 입력은 T2)', e3.breaks === 0 && e3.cacheKept === 1, JSON.stringify({ b: e3.breaks, k: e3.cacheKept }));
+    const e4 = one('break', head.concat([m(70, 17202, 339000)]));
+    chk('T5: 간격 60초 + 압축 없음 + cache_read 340K→17K = 끊김 1', e4.breaks === 1 && e4.breakTok === 339000 && !e4.cacheExpire && !e4.cacheCompact, JSON.stringify({ b: e4.breaks }));
+    const e5 = one('model', head.concat([m(70, 17202, 339000, { model: 'claude-sonnet-5-5' })]));
+    chk('T5: 모델 바뀜 = 끊김 0, 모델 1', e5.breaks === 0 && e5.cacheModel === 1);
+    const h1 = JSON.stringify({ type: 'assistant', entrypoint: 'sdk-cli', sessionId: 'C', timestamp: new Date(t0 + 12 * 1000).toISOString(), message: { id: 'cbh', model: 'claude-opus-5-5', usage: { input_tokens: 5, cache_read_input_tokens: 340000, cache_creation_input_tokens: 2000, cache_creation: { ephemeral_1h_input_tokens: 2000 }, output_tokens: 10 }, content: [] } });
+    const e6 = one('ttl1h', head.concat([h1, m(12 + 1200, 17202, 339000)]));
+    chk('T5: 1시간 캐시면 간격 1,200초도 수명 안 = 끊김 1', e6.breaks === 1 && !e6.cacheExpire, JSON.stringify({ b: e6.breaks, e: e6.cacheExpire })); }
+  // 2026-12-12 안 20261209101257_INC: T3 = changed_files 가 있으면 편집, 편집 없는 이유 나눔(세션 0fb82c2d, 0446f00e, 532a307c, 05810b43, 70b984d3 표본). 따로 둔 홈에서 scan
+  { const h3 = fs.mkdtempSync(path.join(os.tmpdir(), 'twh3-')); const d3 = path.join(h3, '.claude', 'projects', key); const F3 = '```';
+    const js = o => `측정을 마침\n${F3}json\n${JSON.stringify(o)}\n${F3}`; const txt = t => a([{ type: 'text', text: t }]);
+    const put = (id, tail) => { const f = path.join(d3, id + '.jsonl'); W(f, [u(applyPrompt('20261209092210_SELF'))].concat(Array.from({ length: 12 }, () => a([tu('p', 'Bash', { command: 'node m.js' })])), tail).join('\n') + '\n'); return T.summarize(f, T.DEF); };
+    const m1 = put('meas', [txt(js({ applied: true, already_applied: false, changed_files: ['Doc/p12/flow_test.json'], note: `글 안 ${F3} 표시` }))]);
+    chk('T3: 편집 도구 없이 changed_files 1개 = result, changed 1', m1.edits === 0 && m1.endState === 'result' && m1.applied && m1.changed === 1, JSON.stringify({ e: m1.endState, c: m1.changed }));
+    const m2 = put('mon', [a([tu('w', 'Monitor', { command: 'x' })]), txt('Monitor 결과를 기다립니다.')]); const m3 = put('bg', [a([tu('w', 'Bash', { command: 'x', run_in_background: true })]), txt('끝날 때까지 기다립니다.')]);
+    chk('T3: Monitor, run_in_background 뒤 결과 JSON 없이 끝남 = waitEnd', m2.endState === 'waitEnd' && m3.endState === 'waitEnd', `${m2.endState} ${m3.endState}`);
+    const m4 = put('already', [txt(js({ applied: false, already_applied: true, changed_files: [''] }))]); chk('T3: already_applied = 이미 반영, 빈 이름은 changed 0', m4.endState === 'result' && m4.alreadyApplied && m4.changed === 0);
+    const m5 = put('none', [txt('원인을 확인합니다.')]); chk('T3: 결과 JSON 없고 대기 아님 = noResult', m5.endState === 'noResult');
+    const m6 = put('zero', [a([tu('w', 'Monitor', { command: 'x' })]), txt(js({ applied: false, changed_files: [] }))]); chk('T3: Monitor 를 썼어도 결과 JSON 이 있으면 result', m6.endState === 'result' && !m6.alreadyApplied);
+    const x3 = T.scan({ root, home: h3, now }).items.find(x => x.key === 'S17|T3');
+    chk('T3: 6개 중 측정 세션을 뺀 5개, 이유별 건수와 토큰', x3 && /세션 5개/.test(x3.what) && /이미 반영 1개 [\d.]+M, 백그라운드 대기 종료 2개 [\d.]+M, 결과 없이 끝남 1개 [\d.]+M, 결과 있고 바뀐 파일 0 1개 [\d.]+M/.test(x3.detail), x3 && x3.detail.slice(0, 160));
+    fs.rmSync(h3, { recursive: true, force: true }); }
   // 하루 기록
   const vibe = path.join(root, '.vibe'); T.ledger(vibe, r, now); T.ledger(vibe, r, now);
   const daily = fs.readFileSync(path.join(vibe, 'orch', 'tokwatch', 'daily.jsonl'), 'utf8').trim().split('\n');

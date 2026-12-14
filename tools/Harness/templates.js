@@ -173,9 +173,9 @@ module.exports = { H, constants, store, index };
 // As-is SplitContainer 트리 → PanelGroup 중첩 JSX (들여쓰기 6칸부터)
 function renderLayout(c, G) {
   const byName = Object.fromEntries(G.map(g => [g.name, g]));
-  const ag = isAg(c); // ag-grid 틀 = gridFilterRef 없음, SubTitle 에 grid 를 넘기지 않음(공용 SubTitle 은 wijmo 기준)
+  const ag = isAg(c); // ag-grid 틀 = gridFilterRef 없음, SubTitle 은 @shared/ag-grid 어댑터(gridRef)
   const gridJsx = (g, ind) => `${ind}<${g.comp} gridRef={${g.ref}}${ag ? '' : ` gridFilterRef={${g.fref}}`} data={${g.dataVar}?.o_rc ?? []} staticColumns={${c.mainSheets.length > 1 ? `staticColumns[${g.sheetExpr}] ?? []` : 'staticColumns'}} />`;
-  const sub = (g, ind) => g.idx === 0 ? '' : `${ind}<SubTitle menuId={MENU_ID}${ag ? '' : ` grid={${g.ref}} gridFilter={${g.fref}}`} dataCount={${g.dataVar}?.o_rc?.length ?? 0} title='${g.sheets[0].name}' useHotkey={false} />\n`;
+  const sub = (g, ind) => g.idx === 0 ? '' : `${ind}<SubTitle menuId={MENU_ID}${ag ? ` gridRef={${g.ref}}` : ` grid={${g.ref}} gridFilter={${g.fref}}`} dataCount={${g.dataVar}?.o_rc?.length ?? 0} title='${g.sheets[0].name}' useHotkey={false} />\n`;
   const node = (n, ind) => {
     if (n.kind === 'grid') { const g = byName[n.plan.name]; return sub(g, ind) + gridJsx(g, ind); }
     if (n.kind === 'group') return `${ind}{/* As-is ${n.name} (${n.orientation === 'vertical' ? '상/하' : '좌/우'} 분할, SplitterDistance 기준 ${n.panels.map(p => p.size + '%').join('/')}) */}
@@ -213,7 +213,8 @@ import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';`}
 import { useEffect, useRef } from 'react';
 
 import type { HotkeyConfig, PageProps } from '@foundation/models';
-import { MainTitle, SubTitle } from '@shared/components';
+${ag ? `import { SubTitle } from '@shared/ag-grid';
+import { MainTitle } from '@shared/components';` : `import { MainTitle, SubTitle } from '@shared/components';`}
 import { ${hasSave ? 'useProcMutation, useSaveWithValidation, ' : ''}useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';${(cb.InsertButton || cb.DeleteButton) && !ag ? "\nimport { GridAction } from '@foundation/utils';" : ''}${multiGrid ? `\nimport { Panel, PanelGroup, PanelSeparator } from '@shared/panel';` : ''}
 
 import { ${c.Page}Form } from './components/${c.Page}Form';
@@ -317,10 +318,10 @@ ${custom.map(b => `    { label: t('${b.lbl || 'LBL?????'}', '_${b.label}'), acti
         openSearchArea={isOpenSearchArea}
         toggleOpenSearchArea={setOpenSearchArea}
       />
-      <${c.Page}Form />${ag ? `
-      {/* TODO(공용): SubTitle grid, gridFilter prop 은 wijmo FlexGrid 기준이라 ag-grid GridApi(${G[0].ref}) 를 넘기지 않음. 엑셀 내보내기는 ${G[0].ref}.current?.exportDataAsExcel() 로 연결 */}` : ''}
+      <${c.Page}Form />
       <SubTitle
-        menuId={MENU_ID}${ag ? '' : `
+        menuId={MENU_ID}${ag ? `
+        gridRef={${G[0].ref}}` : `
         grid={${G[0].ref}}
         gridFilter={${G[0].fref}}`}
         dataCount={${G[0].dataVar}?.o_rc?.length ?? 0}
@@ -468,9 +469,9 @@ module.exports.page = page; module.exports.form = form;
 
 // 2026-12-08 VMO 20261205194526_SELF: 생성 팩 그리드(gen.js genPack.grid ← tobe_stack.json grid) = ag-grid-enterprise 면 ag-grid 틀. 그 밖(NSCM wijmo-flexgrid) = 종전 틀 그대로
 const isAg = c => !!(c.genPack && c.genPack.grid === 'ag-grid-enterprise');
-// ag-grid 컬럼 정의 변환(메타 RawFlexGridColumnConfig → ColDef). 공용 그리드(@shared) 가 wijmo 기준이라 화면 파일 안에 둠. TODO(공용): ag-grid 공용 DataGrid 를 만들면 그쪽으로 옮김
-const agColDefsSrc = () => `const toColDefs = <T,>(cols: RawFlexGridColumnConfig[]): ColDef<T>[] =>
-  cols.filter(col => col.display !== false).map(col => ({ field: col.colNm as ColDef<T>['field'], headerName: col.colLblNm ?? col.colNm, hide: col.visible === false }));`;
+// 2026-12-13 VMO 20261209042905_SELF: 이 파일에 틀이 있는 그리드. G3B(generative/g3b_tobe.js)가 이 목록 밖 그리드를 제안하지 않음. gen.js GEN_GRIDS 와 같은 값(g3b_tobe.js --selftest S8 이 대조)
+module.exports.GRIDS = ['wijmo-flexgrid', 'ag-grid-enterprise'];
+// 2026-12-13 VMO 20261208231859_SELF: 컬럼 변환, 그리드, SubTitle 연결, Enterprise 모듈 등록은 공용 @shared/ag-grid(아래 agSharedFiles) 1벌. 화면 파일은 그 DataGrid, SubTitle 만 씀
 function gridTplAg(c, g) {
   const hard = g.sheets.filter(s => /하드코딩/.test(s.rule));
   const comp = `${c.Page}Grid${g.suffix}`;
@@ -479,24 +480,20 @@ function gridTplAg(c, g) {
   const Row = `ResponseData<MENU_ID, SHEETS.${g.sheets[0].key}>`;
   const clickEv = ev.filter(h => /dblClick|click/.test(h.r.tobe_pattern));
   return `${H(c, `// As-is 스프레드 ${g.name} ← 시트 ${g.sheets.map(s => `'${s.name}'`).join(' / ')}${multi ? ' (activeSheet' + g.suffix + ' 전환)' : ''}
-// 생성 팩 그리드 ag-grid-enterprise(${(c.genPack && c.genPack.src) || 'tobe_stack.json'}). Enterprise 모듈 등록(ModuleRegistry.registerModules([AllEnterpriseModule]))과 라이선스 키는 앱 진입점에서 1회 — TODO(공용)`)}
-import type { ColDef, GridApi${clickEv.length ? ', CellClickedEvent, CellDoubleClickedEvent' : ''} } from 'ag-grid-community';
-import { AgGridReact } from 'ag-grid-react';
-import { useMemo, type MutableRefObject } from 'react';
+// 생성 팩 그리드 ag-grid-enterprise(${(c.genPack && c.genPack.src) || 'tobe_stack.json'}). 공용 그리드 = @shared/ag-grid DataGrid(컬럼 변환, Enterprise 모듈 등록 포함)`)}
+import type { ${clickEv.some(h => !/dblClick/.test(h.r.tobe_pattern)) ? 'CellClickedEvent, ' : ''}${clickEv.some(h => /dblClick/.test(h.r.tobe_pattern)) ? 'CellDoubleClickedEvent, ' : ''}GridApi } from 'ag-grid-community';
+import type { MutableRefObject } from 'react';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
+import { DataGrid } from '@shared/ag-grid';
 
 import type { MENU_ID, SHEETS } from '../${c.kebab}.constants';${multi ? `\nimport { use${c.Page}Store } from '../use${c.Page}Store';` : ''}
-
-import styles from './${comp}.module.scss';
 ${hard.map(s => `
 // AS-IS 시트 '${s.name}' — ${s.rule}. grid_effective.csv 근거 (division 축: ${c.divisionCols.join(', ') || '없음'})
 //   메타(SCM_MST_SHEET_COLUMNS) 미등록 시트이므로 하드코딩 허용. 등록 후에는 staticColumns 로 전환하고 이 배열을 지울 것.
 const HARD_COLUMNS_${s.key}: RawFlexGridColumnConfig[] = [
 ${s.rows.map(r => `  { colNm: '${r.column}', colLblNm: '${(r.label || r.column).replace(/'/g, "\\'")}', visible: true, display: true, defaultFlag: true }, // ${r.source}${c.divisionCols.filter(d => r[d] && r[d] !== '코드추가' && r[d] !== '코드추가?').map(d => ` ${d}:${r[d]}`).join('')}`).join('\n')}
 ];`).join('\n')}
-
-${agColDefsSrc()}
 
 interface ${comp}Props {
   gridRef: MutableRefObject<GridApi<${Row}> | undefined>;
@@ -509,7 +506,6 @@ export const ${comp} = ({ gridRef, data, staticColumns }: ${comp}Props) => {${mu
   const setActiveSheet = use${c.Page}Store(state => state.setActiveSheet${g.suffix});
   // TODO(이식): 시트 ${g.sheets.map(s => s.name).join(' / ')} 전환 UI — TabWrapper 또는 SubTitle 탭 (DMF0045 activeSheet 선례)
   void activeSheet; void setActiveSheet;` : ''}
-  const columnDefs = useMemo(() => toColDefs<${Row}>(${hard.length && hard[0] === g.sheets[0] ? `staticColumns.length ? staticColumns : HARD_COLUMNS_${hard[0].key}` : 'staticColumns'}), [staticColumns]);${hard.length && hard[0] === g.sheets[0] ? ' // 메타 등록 전까지 하드코딩 컬럼(As-is DefColumns) 폴백' : ''}
 ${ev.filter(h => !/dblClick|click/.test(h.r.tobe_pattern)).length ? `
   // AS-IS 그리드 이벤트(이식 TODO — AgGridReact 이벤트 prop(onCellValueChanged, onSelectionChanged 등)으로 배선):
 ${ev.filter(h => !/dblClick|click/.test(h.r.tobe_pattern)).map(h => `  //   ${h.e.target.replace(/^this\./, '')}.${h.e.event} → ${h.e.handler} (${h.e.file.split('\\').pop()}:${h.e.line})${h.calls.length ? ' 호출: ' + h.calls.join(', ') : ''} — ${h.r.tobe_pattern}`).join('\n')}` : ''}
@@ -525,21 +521,247 @@ ${clickEv.map(h => `
   };`).join('\n')}
 
   return (
-    <div className={styles.grid}>
-      <AgGridReact<${Row}>
+    <DataGrid<${Row}>
+      gridRef={gridRef}
+      data={data}
+      staticColumns={${hard.length && hard[0] === g.sheets[0] ? `staticColumns.length ? staticColumns : HARD_COLUMNS_${hard[0].key}` : 'staticColumns'}}${hard.length && hard[0] === g.sheets[0] ? ' // 메타 등록 전까지 하드코딩 컬럼(As-is DefColumns) 폴백' : ''}${clickEv.filter(h => /dblClick/.test(h.r.tobe_pattern)).slice(0, 1).map(h => `\n      onCellDoubleClicked={${h.name}}`).join('')}${clickEv.filter(h => /^DataGrid click/.test(h.r.tobe_pattern)).slice(0, 1).map(h => `\n      onCellClicked={${h.name}}`).join('')}
+    />
+  );
+};
+`.replace('=> {\n\n  return (', '=> {\n  return (');
+}
+// 공용 ag-grid 틀 — 프로젝트에 1벌(packages/shared/src/ag-grid). 화면마다 Doc/gen/<ID>/packages/ 아래 같은 내용으로 나옴
+//   DataGrid, SubTitle 이름은 wijmo 공용(@shared/components)과 같게 둠 — 게이트(check.js S03, B18, B28)가 이 이름으로 판정
+const AG_SHARED_DIR = 'packages/shared/src/ag-grid';
+const AG_SHARED = {
+  'index.ts': `// 공용 ag-grid 부품 — TobeGen 생성(tools/Harness/templates.js agSharedFiles). ag-grid 33 이상
+export { DataGrid } from './DataGrid';
+export { registerAgGrid } from './registerAgGrid';
+export { SubTitle } from './SubTitle';
+export { toColDefs } from './toColDefs';
+`,
+  'registerAgGrid.ts': `// Enterprise 모듈 등록과 라이선스 키 — 앱에서 1회. DataGrid 모듈이 불러올 때 실행하고, 앱 진입점(main.tsx)에서 먼저 불러도 됨
+//   라이선스 키 = 환경 변수 VITE_AG_GRID_LICENSE_KEY. 소스에 적지 않음. 없으면 ag-grid 가 워터마크를 표시함
+import { ModuleRegistry } from 'ag-grid-community';
+import { AllEnterpriseModule, LicenseManager } from 'ag-grid-enterprise';
+
+let registered = false;
+
+export const registerAgGrid = () => {
+  if (registered) return;
+  registered = true;
+  const licenseKey = import.meta.env.VITE_AG_GRID_LICENSE_KEY as string | undefined;
+  if (licenseKey) LicenseManager.setLicenseKey(licenseKey);
+  ModuleRegistry.registerModules([AllEnterpriseModule]);
+};
+`,
+  'toColDefs.ts': `// 메타 컬럼(RawFlexGridColumnConfig) → ag-grid ColDef
+import type { ColDef } from 'ag-grid-community';
+
+import type { RawFlexGridColumnConfig } from '@foundation/models';
+
+export const toColDefs = <T,>(cols: RawFlexGridColumnConfig[]): ColDef<T>[] =>
+  cols
+    .filter(col => col.display !== false)
+    .map(col => ({
+      field: col.colNm as ColDef<T>['field'],
+      headerName: col.colLblNm ?? col.colNm,
+      hide: col.visible === false,
+    }));
+`,
+  'gridHost.ts': `// GridApi → 그리드를 감싼 요소. SubTitle 어댑터가 포커스와 화면 표시 여부를 판정할 때 씀
+const hosts = new WeakMap<object, HTMLElement>();
+
+export const setGridHost = (api: object, host: HTMLElement | null) => {
+  if (host) hosts.set(api, host);
+};
+
+export const getGridHost = (api: object | null | undefined): HTMLElement | undefined =>
+  api ? hosts.get(api) : undefined;
+`,
+  'DataGrid.module.scss': `// 공용 ag-grid DataGrid — ag-grid 는 부모 높이가 있어야 행을 그림
+.grid {
+  height: 100%;
+  min-height: 300px;
+  width: 100%;
+}
+`,
+  'DataGrid.tsx': `// 공용 ag-grid DataGrid — 메타 컬럼(staticColumns)으로 그림. 그 밖의 ag-grid 속성과 이벤트는 그대로 넘김
+import type { ColDef, GridApi } from 'ag-grid-community';
+import { AgGridReact, type AgGridReactProps } from 'ag-grid-react';
+import { type MutableRefObject, useMemo, useRef } from 'react';
+
+import type { RawFlexGridColumnConfig } from '@foundation/models';
+
+import styles from './DataGrid.module.scss';
+import { setGridHost } from './gridHost';
+import { registerAgGrid } from './registerAgGrid';
+import { toColDefs } from './toColDefs';
+
+registerAgGrid();
+
+// 렌더마다 새 객체를 넘기면 SubTitle 의 Sort, Filter 전환값이 되돌아가므로 상수로 둠
+const DEFAULT_COL_DEF: ColDef = { sortable: true, filter: true, resizable: true };
+
+interface DataGridProps<T> extends Omit<AgGridReactProps<T>, 'rowData' | 'columnDefs'> {
+  gridRef: MutableRefObject<GridApi<T> | undefined>;
+  data: T[];
+  staticColumns: RawFlexGridColumnConfig[];
+}
+
+export const DataGrid = <T,>({
+  gridRef,
+  data,
+  staticColumns,
+  onGridReady,
+  ...gridProps
+}: DataGridProps<T>) => {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const columnDefs = useMemo(() => toColDefs<T>(staticColumns), [staticColumns]);
+
+  return (
+    <div ref={hostRef} className={styles.grid}>
+      <AgGridReact<T>
+        defaultColDef={DEFAULT_COL_DEF}
+        rowSelection={{
+          mode: 'multiRow',
+          checkboxes: false,
+          headerCheckbox: false,
+          enableClickSelection: true,
+        }}
+        {...gridProps}
         rowData={data}
         columnDefs={columnDefs}
-        defaultColDef={{ sortable: true, filter: true, resizable: true }}
-        onGridReady={e => {
-          gridRef.current = e.api;
-        }}${clickEv.filter(h => /dblClick/.test(h.r.tobe_pattern)).slice(0, 1).map(h => `\n        onCellDoubleClicked={${h.name}}`).join('')}${clickEv.filter(h => /^DataGrid click/.test(h.r.tobe_pattern)).slice(0, 1).map(h => `\n        onCellClicked={${h.name}}`).join('')}
+        onGridReady={event => {
+          gridRef.current = event.api;
+          setGridHost(event.api, hostRef.current);
+          onGridReady?.(event);
+        }}
       />
     </div>
   );
 };
-`;
+`,
+  'SubTitle.tsx': `// 공용 SubTitle(@shared/components, wijmo FlexGrid 기준)을 ag-grid GridApi 로 쓰는 어댑터
+//   Excel(F2), Sort(F3), Filter(F4) = ag-grid API. 나머지 버튼, 단축키, 버튼 권한 판정 = 공용 SubTitle 그대로
+import type { GridApi } from 'ag-grid-community';
+import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
+
+import type { HotkeyConfig } from '@foundation/models';
+import { SubTitle as BaseSubTitle } from '@shared/components';
+
+import { getGridHost } from './gridHost';
+
+type BaseProps = ComponentProps<typeof BaseSubTitle>;
+type BaseGrid = NonNullable<BaseProps['grid']['current']>;
+
+interface SubTitleProps<T> extends Omit<BaseProps, 'grid' | 'gridFilter' | 'countGrid'> {
+  gridRef: RefObject<GridApi<T> | undefined>;
 }
-const agGridScss = comp => `// ${comp} — 인라인 style 금지(룰 03) → SCSS Module. ag-grid 는 부모 높이가 있어야 행을 그림\n.grid {\n  height: 100%;\n  min-height: 300px;\n  width: 100%;\n}\n`;
+
+const noop = () => undefined;
+
+// 공용 SubTitle 이 grid 에서 읽는 항목만 채운 객체: 화면 표시 여부, 포커스, 편집 종료, 건수 이벤트
+const createGridFacade = <T,>(gridRef: RefObject<GridApi<T> | undefined>) =>
+  ({
+    get hostElement() {
+      return getGridHost(gridRef.current);
+    },
+    containsFocus: () => !!getGridHost(gridRef.current)?.contains(document.activeElement),
+    get activeEditor() {
+      return gridRef.current?.getEditingCells().length ? getGridHost(gridRef.current) : null;
+    },
+    finishEditing: () => {
+      gridRef.current?.stopEditing();
+      return true;
+    },
+    collectionView: null,
+    itemsSourceChanged: { addHandler: noop, removeHandler: noop },
+  }) as Partial<Record<keyof BaseGrid, unknown>> as BaseGrid;
+
+// 열 기본값의 정렬 또는 필터 입력 줄을 켜고 끔
+const toggleColDef = <T,>(
+  api: GridApi<T> | null | undefined,
+  key: 'sortable' | 'floatingFilter'
+) => {
+  if (!api) return;
+  const colDef = api.getGridOption('defaultColDef') ?? {};
+  api.setGridOption('defaultColDef', { ...colDef, [key]: !colDef[key] });
+};
+
+// 열 필터로 가려진 행을 뺀 건수. 필터가 없으면 undefined(dataCount 사용)
+const useFilteredCount = <T,>(gridRef: RefObject<GridApi<T> | undefined>) => {
+  const [api, setApi] = useState<GridApi<T>>();
+  const [count, setCount] = useState<number>();
+
+  // gridRef 는 그리드가 준비된 뒤 채워지므로 렌더마다 확인함
+  useEffect(() => {
+    const current = gridRef.current ?? undefined;
+    if (current !== api) setApi(current);
+  });
+
+  useEffect(() => {
+    if (!api || api.isDestroyed()) return;
+    const recompute = () => {
+      if (!api.isAnyFilterPresent()) {
+        setCount(undefined);
+        return;
+      }
+      let rows = 0;
+      api.forEachNodeAfterFilter(node => {
+        if (!node.group) rows += 1;
+      });
+      setCount(rows);
+    };
+    api.addEventListener('modelUpdated', recompute);
+    recompute();
+    return () => {
+      if (!api.isDestroyed()) api.removeEventListener('modelUpdated', recompute);
+    };
+  }, [api]);
+
+  return count;
+};
+
+export const SubTitle = <T,>({
+  gridRef,
+  dataCount,
+  excelFileName,
+  hotkeyConfig,
+  ...props
+}: SubTitleProps<T>) => {
+  const filteredCount = useFilteredCount(gridRef);
+  const grid = useMemo(() => ({ current: createGridFacade(gridRef) }), [gridRef]);
+  const gridFilter = useRef<BaseProps['gridFilter']['current']>(undefined);
+
+  // 공용 SubTitle 의 기본 동작(GridAction)은 wijmo 전용이라 그리드를 다루는 키는 빠짐없이 덮음
+  const config: HotkeyConfig = {
+    sort: () => toggleColDef(gridRef.current, 'sortable'),
+    filter: () => toggleColDef(gridRef.current, 'floatingFilter'),
+    excel: () => {
+      const fileName = (excelFileName ?? 'Excel File') + '.xlsx';
+      gridRef.current?.exportDataAsExcel({ fileName });
+    },
+    insert: false,
+    delete: false,
+    ...hotkeyConfig,
+  };
+
+  return (
+    <BaseSubTitle
+      {...props}
+      grid={grid}
+      gridFilter={gridFilter}
+      dataCount={filteredCount ?? dataCount}
+      excelFileName={excelFileName}
+      hotkeyConfig={config}
+    />
+  );
+};
+`
+};
+// '@' 키 = gen.js 가 Doc/gen/<ID>/ 바로 아래에 씀
+const agSharedFiles = () => Object.fromEntries(Object.entries(AG_SHARED).map(([k, v]) => [`@${AG_SHARED_DIR}/${k}`, v]));
 
 function gridTpl(c, g) {
   if (isAg(c)) return gridTplAg(c, g);
@@ -621,21 +843,20 @@ function modalTpl(c, cls) {
   const file = ctl[0] ? ctl[0].file.split('\\').pop() : cls + '.cs';
   const ag = isAg(c);
   return `${H(c, `// As-is 팝업 ${cls} (${file}) → 화면 종속 모달. 공통 lookup(features/master/src/components *Modal)으로 대체 가능하면 매핑표 §POPUP 에 명시하고 이 파일을 삭제`)}
-${ag ? `import type { ColDef, GridApi } from 'ag-grid-community';
-import { AgGridReact } from 'ag-grid-react';
-import { useEffect, useMemo, useRef, useState } from 'react';` : `import type { FlexGrid } from '@mescius/wijmo.grid';
+${ag ? `import type { GridApi } from 'ag-grid-community';
+import { useEffect, useRef, useState } from 'react';` : `import type { FlexGrid } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { useEffect, useRef, useState } from 'react';`}
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
-import { CustomDialog${ag ? '' : ', DataGrid'}${inputs.length ? ', SearchArea' : ''} } from '@shared/components';
+${ag ? `import { DataGrid } from '@shared/ag-grid';\n` : ''}import { CustomDialog${ag ? '' : ', DataGrid'}${inputs.length ? ', SearchArea' : ''} } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 import { Button${inputs.length ? ', FormItem, InputField' : ''} } from '@shared/lges';${inputs.length ? `\nimport { Grid } from '@shared/mui';` : ''}
 
 import { MENU_ID, SHEETS } from '../../${c.kebab}.constants';
 
 import styles from './${name}.module.scss';
-${ag ? `\n${agColDefsSrc()}\n` : ''}
+
 interface ${name}Props {
   open: boolean;
   modalClose: () => void;
@@ -652,8 +873,7 @@ interface ${name}Props {
 // AS-IS SP ${eps.length}: ${[...new Set(eps)].join(', ') || '(없음)'} — 등록 3-키는 register.json / <ID>_registration.sql 참조
 export const ${name} = ({ open, modalClose, onSelect, preSearchParams, staticColumns = [] }: ${name}Props) => {
   const { t } = useTranslation();
-${ag ? `  const gridRef = useRef<GridApi<Record<string, unknown>> | undefined>(undefined);
-  const columnDefs = useMemo(() => toColDefs<Record<string, unknown>>(staticColumns), [staticColumns]);` : `  const gridRef = useRef<FlexGrid>(undefined);
+${ag ? `  const gridRef = useRef<GridApi<Record<string, unknown>> | undefined>(undefined);` : `  const gridRef = useRef<FlexGrid>(undefined);
   const gridFilterRef = useRef<FlexGridFilter | undefined>(undefined);`}
   const [filters, setFilters] = useState<Record<string, string> | undefined>(undefined);
 ${inputs.map(x => `  const [${x.name.replace(/^(txt|cbo|clb|chk|drp|usr)/, '').replace(/^./, ch => ch.toLowerCase())}, set${x.name.replace(/^(txt|cbo|clb|chk|drp|usr)/, '').replace(/^./, ch => ch.toUpperCase())}] = useState(''); // AS-IS ${x.name} (${x.type.split('.').pop()})`).join('\n')}
@@ -714,13 +934,10 @@ ${inputs.map(x => { const k = x.name.replace(/^(txt|cbo|clb|chk|drp|usr)/, ''); 
             }
           />` : ''}${ag ? `
           <div className={styles.grid}>
-            <AgGridReact<Record<string, unknown>>
-              rowData={(data?.o_rc ?? []) as Record<string, unknown>[]}
-              columnDefs={columnDefs}
-              rowSelection='multiple'
-              onGridReady={e => {
-                gridRef.current = e.api;
-              }}
+            <DataGrid<Record<string, unknown>>
+              gridRef={gridRef}
+              data={(data?.o_rc ?? []) as Record<string, unknown>[]}
+              staticColumns={staticColumns}
             />
           </div>` : `
           <DataGrid
@@ -839,7 +1056,12 @@ ${c.scRes.missing.map(r => `   - AS-IS 컨트롤 없음: '${r.tobe_name}' (${r.t
 ${(() => { const tg = c.fields.filter(f => !f.cat && /^(Checkbox|RadioGroup)$/.test(f.r.tobe_component)); return tg.length ? `13. 조회조건 Checkbox/Radio 디자인(hook #154 v2 — 2026-10-23): 조건명 = FormItem 좌측 라벨 · Checkbox 박스만(labelText 금지)·조건마다 Grid 칸 1개 · Radio 그룹명 라벨 + <Radio labelText> 선택지 가로. 정본 supply/global-psi-report GlobalPsiReportForm checkbox()/radio() · 게이트 H03
 ${tg.map(f => `   - ${f.c.name}(${f.r.tobe_component}) 라벨 '${f.label}'${f.sc && f.sc.row ? ' — 기준표 명칭' : f.labelSrc === 'designer' ? ' — AS-IS 레이아웃 라벨' : ' — **컨트롤 이름에서 만든 라벨: 조건명/그룹명 확인 필요**(기준표 → AS-IS 레이아웃 라벨 → AS-IS 글자, 없으면 사람 확인 · 임의 작명 금지)'}${f.r.tobe_component === 'RadioGroup' ? ' · 선택지 <Radio> 채우기(AS-IS 항목 순서·문구)' : ''}`).join('\n')}
 ` : ''; })()}
-## 사전에 없던 것 (룰 보완 후보 — rules/*.csv 에 추가)
+${isAg(c) ? `## 공용 ag-grid (프로젝트에 1회)
+- \`Doc/gen/${c.ID}/${AG_SHARED_DIR}/\` ${Object.keys(AG_SHARED).length}개 파일을 FE 루트 \`${AG_SHARED_DIR}/\` 로 복사. gen.js --apply 는 페이지 폴더만 복사함. 이미 있으면 복사하지 않음
+- 의존 패키지: ag-grid-community, ag-grid-enterprise, ag-grid-react 33 이상(같은 버전)
+- 라이선스 키: 환경 변수 VITE_AG_GRID_LICENSE_KEY. Enterprise 모듈 등록은 registerAgGrid() 가 DataGrid 를 불러올 때 1회 실행
+
+` : ''}## 사전에 없던 것 (룰 보완 후보 — rules/*.csv 에 추가)
 ${c.todos.filter(t => !/hook #155/.test(t.r.note || '')).map(t => `- ${t.c.name} / ${t.c.type.split('.').pop()} : ${t.r.note}`).join('\n') || '- 없음'}
 ${c.handlers.filter(h => /사전 없음/.test(h.r.tobe_pattern)).map(h => `- 이벤트 ${h.e.target}.${h.e.event} : map_event.csv 추가`).join('\n')}
 `;
@@ -895,7 +1117,8 @@ function render(c) {
   f[`${c.Page}.tsx`] = page(c);
   f['index.ts'] = index(c);
   f[`components/${c.Page}Form.tsx`] = form(c);
-  for (const g of c.gridPlan) { f[`components/${c.Page}Grid${g.suffix}.tsx`] = gridTpl(c, g); if (isAg(c)) f[`components/${c.Page}Grid${g.suffix}.module.scss`] = agGridScss(`${c.Page}Grid${g.suffix}`); }
+  for (const g of c.gridPlan) { f[`components/${c.Page}Grid${g.suffix}.tsx`] = gridTpl(c, g); }
+  if (isAg(c)) Object.assign(f, agSharedFiles());
   for (const cls of c.popupClasses || []) { f[`components/modals/${modalName(cls, c.ID)}.tsx`] = modalTpl(c, cls); f[`components/modals/${modalName(cls, c.ID)}.module.scss`] = `// ${modalName(cls, c.ID)} — 인라인 style 금지(룰 03) → SCSS Module\n.actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 8px;\n}\n${isAg(c) ? '.grid {\n  height: 400px;\n  width: 100%;\n}\n' : ''}`; }
   f['__asis-mapping__.md'] = mapping(c);
   const t = tests(c); if (t) f[`__tests__/${c.Page}.asis.spec.ts`] = t;

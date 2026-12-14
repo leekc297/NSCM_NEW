@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:32:05+09:00",
   "ms": 1796383925047,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "python vibe_ctx.py resolve 의 excludescreens envfiles 를 js 와 같이 project.json 먼저 읽기",
   "title": "Python vibe_ctx.py resolve 의 excludeScreens, envFiles 를 JS 와 같이 project.json 먼저 읽기",
   "evidence": "tools/Harness/vibe_ctx.py 439~445줄은 layout 과 상관없이 get('envFiles'), get('excludeScreenPatterns') 만 읽음. 이번에 고친 JS vibe-ctx.js resolve() 는 non-legacy 에서 project.json 값을 먼저 읽음",
@@ -24,11 +24,113 @@
       "at": "2026-12-05 16:44:36",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205161947_SELF): Python resolve 의 non-legacy excludeScreens, envFiles 를 project.json 먼저 읽기(JS 206~214줄과 차이) / vibe-ctx.js resolve 206~214줄에만 있음, vibe_ctx.py resolve 에 없음"
+    },
+    {
+      "at": "2026-12-13T14:31:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:31:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 14:23:48), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1431"
+    },
+    {
+      "at": "2026-12-13T14:32:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:33:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:33:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(4.8초) · 15.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 14:33:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213143344_SELF"
+    },
+    {
+      "at": "2026-12-13T14:33:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 14:32:33, 시험 사례만 추가한 상태): t_vibe_ctx.js 'SOME FAIL PASS 67 FAIL 1', 차이 4(c8_other excludeScreens JS=[\"^ZZ\\\\d+\"] Python=[\"^VSC\"], c8_other envFiles JS=[\"a.env\"] Python=[\"vsc.json\"], c8_other 정규식 경고 JS=1 Python=0, c8_other_empty excludeScreens JS=[] Python=[\"^VSC\"]). 반영 뒤(14:32:47): t_ · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-13T14-32-02_20261204203205SELF_claude_orch.log",
+      "sec": 80,
+      "costUsd": 0.9426703999999999,
+      "files": [
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_vibe_ctx.js"
+      ]
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194547_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/Harness/vibe_ctx.py",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797139907973,
+  "autoFp": "7439d8c392",
+  "applyStartMs": 1797139920521,
+  "aiEndMs": 1797140002627,
+  "verifyJudge": {
+    "at": "2026-12-13T14:33:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(4.8초) · 15.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1431",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797140023816,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js. 반영 전 'FAIL C8 JS·Python resolve excludeScreens, envFiles 4사례 차이 4' → 반영 뒤 'PASS C8 JS·Python resolve excludeScreens, envFiles 4사례 차이 0'. 사례 = project.json 배열 있음(정규식 오류 1개 포함), 키 없음, legacy-in-repo, 빈 배열과 배열 아닌 값"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "반영 전(2026-12-13 14:32:33, 시험 사례만 추가한 상태): t_vibe_ctx.js 'SOME FAIL PASS 67 FAIL 1', 차이 4(c8_other excludeScreens JS=[\"^ZZ\\\\d+\"] Python=[\"^VSC\"], c8_other envFiles JS=[\"a.env\"] Python=[\"vsc.json\"], c8_other 정규식 경고 JS=1 Python=0, c8_other_empty excludeScreens JS=[] Python=[\"^VSC\"]). 반영 뒤(14:32:47): t_vibe_ctx.js 'ALL PASS 68', 차이 0. python tools/Harness/vibe_ctx.py --selftest 'ALL PASS (46)', node tools/VibeManager/test/t_spec_ctx.js 'ALL PASS 21', node --check 와 py_compile 'SYNTAX_OK'",
+    "note": "앞선 반영 3건(20261204204813, 20261205180023, 20261205180027)에는 이 변경이 없었음. 정규식 오류 경고도 JS 와 같이 'project.json excludeScreenPatterns 정규식 오류' 로 남김. run_all.js 전체 시험은 묶음 끝 VMO 게이트 몫이라 미실행",
+    "followups": [
+      {
+        "title": "Python vibe_ctx.py resolve 의 agentModel 고정 기본값을 JS 와 같이 목록 최상위 Opus 로 바꿈(R492)",
+        "evidence": "tools/Harness/vibe_ctx.py:460 은 get('agentModel') or 'claude-opus-5-5'. vibe-ctx.js resolve 는 설정이 비면 model-list.js defaultModel 로 modelList 의 최상위 Opus 를 씀(t_vibe_ctx.js C9). 2026-12-13 실행: agentModel '' 와 modelList [claude-opus-9-1] 을 주면 Python = claude-opus-5-5. tools 아래 *.py 에서 agentModel 을 읽는 다른 줄은 Grep 0건. 관련 안 20261212020226_SELF 는 extension.js, 20261212174359_SELF 는 package.json 기본값만 대상임",
+        "targets": [
+          "tools/Harness/vibe_ctx.py",
+          "tools/VibeManager/test/t_vibe_ctx.js"
+        ],
+        "before_after": "설정 agentModel 이 빈 값일 때 Python: claude-opus-5-5 고정 → modelList 의 최상위 Opus, 목록도 비면 opus(JS 와 같음). 설정값이 있으면 그대로",
+        "verify": "t_vibe_ctx.js C9 의 3사례(빈 값 + 목록, 빈 값 + 빈 목록, sonnet)를 Python resolve 와 대조. 지금 잰 값: 첫 사례와 같은 입력에서 JS claude-opus-9-1, Python claude-opus-5-5 로 다름. 나머지 2사례의 Python 값은 반영 전 미측정. 기대값: 3사례 차이 0",
+        "rollback": "vibe_ctx.py, t_vibe_ctx.js 백업 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204203205_SELF",
+  "earlyClosed": "2026-12-13T14:33:43+09:00"
 }

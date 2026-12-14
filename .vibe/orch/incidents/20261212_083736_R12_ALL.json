@@ -1,0 +1,127 @@
+{
+  "id": "20261212_083736_R12_ALL",
+  "at": "2026-12-12T08:37:36+09:00",
+  "ms": 1797032256064,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 7분 B20261212_072257",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261212_072257",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261212_072257 단계 run, 끝 4/8, 마지막 끝 또는 시작 2026-12-12 08:30, 기준 5분 · 다음 항목 20261211204343_SELF 상태 pending · 대기 사유 앞 차례 대기: 20261209232854_SELF · 자가진단 기준 시각 뒤 기록 없음 · 기록 .vibe/orch/batches/B20261212_072257.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261212_072257",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-12T08:37:55+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-12T08:41:35+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U43 감지기 batchJobStall(tools/VibeManager/orch-usercheck.js:1295-1297)이 마지막 항목 끝 08:30:07 부터 지금까지를 그대로 재고 PC 멈춤 구간(watch.suspend 08:30:28~08:37:11, 403초)을 빼지 않아 오판함. 멈춘 시간을 빼면 46초이고 다음 항목 20261211204343_SELF, 20261211204341_SELF 는 깨어난 뒤 08:37:43~44 에 시작함. U3 감지기(orch-usercheck.js:213-217)는 같은 구간을 이미 뺌 · 개선안 등록 20261212084130_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261212084132_INC, 20261212084134_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-12T08-38-00_inc20261212083736R12ALL_claude_orch.log",
+      "sec": 206,
+      "turns": 35,
+      "costUsd": 1.8484665999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-12T09:25:37+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212084130_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T16:12:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U43 감지기 batchJobStall(tools/VibeManager/orch-usercheck.js:1295-1297)이 마지막 항목 끝 08:30:07 부터 지금까지를 그대로 재고 PC 멈춤 구간(watch.suspend 08:30:28~08:37:11, 403초)을 빼지 않아 오판함. 멈춘 시간을 빼면 46초이고 다음 항목 20261211204343_SELF, 20261211204341_SELF 는 깨어난 뒤 08:37:43~44 에 시작함. U3 감지기(orch-usercheck.js:213-217)는 같은 구간을 이미 뺌. 깨어 있기 도우미 PID 37932 가 07:23:21 부터 떠 있는데도 PC 멈춤 6회(369~431초)가 났음. orch-awake.js:4-7 대로 잠금 화면, 덮개, S0 대기는 막지 못함.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "batch.json, 개선안 4건 상태, events.jsonl 08:30~08:38, host_block.jsonl, procs.jsonl, Windows System 기록 08:25~08:40 조회",
+        "result": "232854 반영 08:30:02, PC 멈춤 08:30:28~08:37:11, 다음 항목 08:37:43 시작, 깨어 있기 도우미 PID 37932 생존, Windows 시스템 기록 08:28:22 뒤 0건"
+      },
+      {
+        "grade": "A",
+        "what": "U43, U45, U47 사건 직전 15분 PC 멈춤 대조(events.jsonl 41,759줄)",
+        "result": "멈춤을 빼면 기준 5분 밑인 사건: 12-12 08:37 확인, 12-10 02:48 후보(멈춤 구간이 기준 시각 뒤인지 미확인)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 고친 파일 없음. 근거 조회 2026-12-12 08:38~08:46: batch.json lastEndMs=1797031807640(08:30:07), endedN=4 / events watch.suspend from_ms=1797031828863 to_ms=1797032231791 sec=403 / 20261211204343_SELF autoMs=1797032263534(08:37:43) / Get-Process 37932 StartTime 07:23:21",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U43 BATCH JOB 다음 항목 정체 판정에서 PC 멈춤 구간(watch.suspend)을 빼기",
+      "level": "L2",
+      "levelWhy": "U43 오판 확인 1건(12-12 08:37, 7분 중 403초 멈춤, 실제 46초). 같은 원인 후보 12-10 02:48 1건은 미확인이라 L3 조건(같은 규칙 오판 2건 이상)에 못 미침",
+      "evidence": "orch-usercheck.js:1295-1297 since 뒤 x.now - since 를 그대로 stepMs 와 비교함. orch-usercheck.js:213-217 U3 는 slept() 로 멈춤 구간을 뺌. events.jsonl 2026-12-12T08:37:11 watch.suspend sec 403, 2026-12-12T08:37:36 incident 20261212_083736_R12_ALL",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: 경과 = now - since. 멈춤 403초가 들어가 7분으로 판정, 사건 발생. 후: U3 의 slept 계산을 공용 함수 sleptBetween(events, from, now)로 빼고 U43 경과 = now - since - sleptBetween(since). 상세에 '멈춤 N분 뺌'을 적음. 사건 제목 분은 뺀 값으로 적음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 2건 추가: lastEndMs now-7분 + watch.suspend now-6.7분~now-25초 = U43 0건, 같은 조건에 멈춤 없음 = U43 1건. node tools/VibeManager/test/run_all.js 통과. 지금 값: 12-12 08:37 사례 경과 7분 판정 fail. 기대값: 46초, 판정 없음",
+      "rollback": "orch-usercheck.js, t_orch_usercheck.js 를 반영 전 .bak 로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:batchJobStall"
+        ],
+        "events": [
+          "incident S13|U43 직전 기준 구간 watch.suspend 포함"
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "BATCH JOB 정체 감지기 U45, U46, U47 도 PC 멈춤 구간 빼기 점검",
+        "evidence": "watch.suspend 를 읽는 감지기는 orch-usercheck.js:215(U3) 1곳뿐(grep 결과). 12-10 20:23 U45 '병렬 0/3건 실행 167분' 사건 직전 15분 중 멈춤 578초",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js"
+        ],
+        "before_after": "전: U45, U46 경과에 멈춤 시간 포함. 후: 공용 sleptBetween 으로 뺌",
+        "verify": "t_orch_usercheck.js U45, U46 표본에 멈춤 구간을 넣고 판정 없음 확인. 반영 전 미측정",
+        "rollback": "orch-usercheck.js 를 .bak 로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "깨어 있기 도우미가 떠 있어도 PC 멈춤이 되풀이됨: 원인 확인과 대안",
+        "evidence": "orch-awake 도우미 PID 37932 가 07:23:21 부터 생존. 07:35, 07:51, 08:12, 08:30 PC 멈춤 각 369~431초(events watch.suspend). Windows System 기록 08:28:22~08:40 0건. orch-awake.js:4-7 잠금 화면, 덮개, S0 대기는 막지 못함",
+        "targets": [
+          "tools/VibeManager/orch-awake.js"
+        ],
+        "before_after": "전: SetThreadExecutionState 만 걸어 둠. 후: 도우미 상태와 멈춤 횟수를 VMO 상황판에 보이고, powercfg /requests 결과(관리자 권한 필요)와 잠금 화면 시간 설정을 사용자 할 일로 안내",
+        "verify": "BATCH JOB 진행 중 1시간 watch.suspend 건수. 지금 07:03~08:37 6건. 반영 전 미측정",
+        "rollback": "orch-awake.js 를 .bak 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261212084130_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261212084130_INC",
+    "at": "2026-12-12T08:41:35+09:00"
+  },
+  "progressAt": "2026-12-12T08:41:35+09:00",
+  "gone": true
+}

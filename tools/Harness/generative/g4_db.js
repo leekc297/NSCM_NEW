@@ -6,16 +6,19 @@
 //   실효 프로필(profile.js effective) 항목별 반영(기준값은 결정 D16 확정 전 권장안 초안)
 //     조직 키 orgKey   S 회사 · M, L 회사 + 사업장 · E 테넌트 + 그룹 + 회사 + 사업장. 표마다 앞 칸, 기본 키 앞부분
 //     이력·감사 audit  전 등급 등록·수정 칸 · M 이상 <표>_HIST 변경 이력 표 · L 이상 SYS_AUDIT_LOG, SYS_PRIV_ACCESS_LOG · E 서명 칸, SYS_RETENTION_POLICY
+//                      표·칸 이름 = tools/catalog/scale_profiles.json audit.gen 과 같음(대조 시험 t_gen_db.js ⑫). 이름을 바꾸면 두 곳을 같이 고침
 //     다국어 i18n      L 이상 SYS_LANG, 이름 칸(_NM) 있는 표의 <표>_LANG · E SYS_CURRENCY, SYS_EXCH_RATE
 //     번호 codeScheme  M 이상 SYS_CODE_GRP, SYS_CODE · L 이상 SYS_NUM_RULE(번호 규칙)
 //     인터페이스 interface M 이상 TB_IF_FILE_LOG(파일 연동) · L 이상 TB_IF_MASTER, TB_IF_LOG, TB_BATCH_JOB, TB_BATCH_LOG(API 연동, 배치)
 //     성능 perf        전 등급 FK 칸 인덱스 · M 이상 상태 칸, 필수 일자 칸 인덱스 · L 이상 이력 표 일시 인덱스, SYS_RETENTION_POLICY · E 필수 일자 칸 있는 표 REG_DT 월 파티션
 //     화면 screen      L 이상 TB_USER_GRID_LAYOUT(그리드 칸 순서, 너비 개인화 저장)
 //   출력 = <루트>/vibe/gen/db/00_common.sql, 01_tables.sql, 02_history_lang.sql, 03_constraints_indexes.sql, db_design.json, seed_rules.json
-//   게이트 = 명명 검사 0건 + NOT NULL 검사 0건 + FK 검사 0건. DB 팩 컴파일은 DB 접속이 필요해 실행하지 않고 db_design.json compile 에 미실행으로 남김
+//   게이트 = 명명 검사 0건 + NOT NULL 검사 0건 + FK 검사 0건 + 출력 DDL 정적 검사 0건(ddl_check.js 5종, checks.ddlStatic · 개선안 20261209020456_SELF). 생성할 때 DB 팩 컴파일은 실행하지 않고 db_design.json compile 에 미실행으로 남김
+//   컴파일 = --compile(개선안 20261209014509_SELF). DB 설계 확정(vibe/gen/state.json approvals 또는 db_design.json confirmed) 뒤에만 실행
+//            실행기 = tools/packs/tobe-db/<방언>/pack.json tobeDb.compile. 결과 = db_design.json compile(errors = 오류 건수, 미측정이면 null), compile_result.json
 //   확정 3 = 사람이 db_design.json 을 보고 확정. 생성 직후 status pending
-//   종료 코드 0 = 게이트 통과 · 1 = G3 게이트 미통과, model.json 없음, 게이트 실패 · 2 = 오류
-//   사용: node g4_db.js <프로젝트 루트> [--db oracle19c|mssql] [--json] · node g4_db.js --selftest
+//   종료 코드 0 = 게이트 통과 · 1 = G3 게이트 미통과, model.json 없음, 게이트 실패 · 2 = 오류 · --compile 은 0 = 컴파일 오류 0, 1 = 컴파일 오류 있음, 3 = 확정 전 또는 미측정
+//   사용: node g4_db.js <프로젝트 루트> [--db oracle19c|mssql] [--json] · node g4_db.js <프로젝트 루트> --compile [--json] · node g4_db.js --selftest
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -24,6 +27,7 @@ const P = require('./profile.js');
 
 const APPROVAL = { name: 'DB 설계 확정', plan: '3.9.6 확정 3' };
 const OUT_DIR = 'vibe/gen/db';
+const REPO = path.resolve(__dirname, '..', '..', '..');
 const rank = g => P.GRADES.indexOf(String(g || '').trim().toUpperCase());
 const atLeast = (g, min) => rank(g) >= rank(min);
 
@@ -382,6 +386,13 @@ function readProject(root) {
   return { project, g };
 }
 
+// 출력 DDL 정적 검사(ddl_check.js 5종 건수). 시드 행은 생성하지 않아 seedNotNull 은 검사 대상 없음(seedChecked false)
+//   ddl_check.js 가 이 파일을 불러 서로 참조하므로 여기서 부를 때 읽음
+function ddlStatic(texts, dialect) {
+  const r = require('./ddl_check.js').check(texts, { db: dialect });
+  return Object.assign({}, r.counts, { total: r.total, seedChecked: false, items: Object.entries(r.items).flatMap(([k, v]) => v.map(x => Object.assign({ check: k }, x))) });
+}
+
 function run(root, opts) {
   const o = opts || {};
   const r = path.resolve(root);
@@ -399,6 +410,8 @@ function run(root, opts) {
   const prof = P.effective(answers.scale, g.profileOverrides, { regulation: answers.regulation });
   const design = build(model, prof, dial.dialect);
   const files = render(design);
+  design.checks.ddlStatic = ddlStatic(files, dial.dialect);
+  if (design.checks.ddlStatic.total) design.gate = false;
   fs.mkdirSync(outAbs, { recursive: true });
   for (const [n, txt] of Object.entries(files)) fs.writeFileSync(path.join(outAbs, n), txt, 'utf8');
   const packDir = model.pack ? path.resolve(r, model.pack) : null;
@@ -408,14 +421,59 @@ function run(root, opts) {
     ok: design.gate, dialect: dial.dialect, dialectFrom: dial.from, grade: design.grade, profile: design.profile, orgCols: design.orgCols,
     tableCount: design.tables.length, fkCount: design.tables.reduce((s, t) => s + t.fks.length, 0), indexCount: design.tables.reduce((s, t) => s + t.indexes.length, 0),
     gate: design.gate, checks: design.checks, fkMissing: design.fkMissing,
-    compile: { run: false, why: 'DB 팩 컴파일은 DB 접속이 필요해 생성기에서 실행하지 않음. 확정 3 뒤 DB 팩 러너로 실행' },
+    compile: { run: false, errors: null, why: '생성할 때는 실행하지 않음. 확정 3 뒤 node g4_db.js <프로젝트 루트> --compile 로 DB 팩 러너 실행' },
     files: Object.keys(files).map(n => `${OUT_DIR}/${n}`).concat([`${OUT_DIR}/seed_rules.json`]),
     tables: design.tables.map(t => ({ name: t.name, label: t.label, kind: t.kind, pk: t.pk, cols: t.cols.map(c => c.id), fks: t.fks.map(f => `${f.name} → ${f.refTable}`), indexes: t.indexes.map(i => `${i.name}(${i.cols.join(',')})`), partition: t.partition || null })),
     status: design.gate ? 'pending' : 'blocked', confirmed: false,
-    statusText: design.gate ? `확정 대기: ${APPROVAL.plan} ${APPROVAL.name}` : `게이트 실패: 명명 ${design.checks.naming.length}건, NOT NULL ${design.checks.notNull.length}건, FK ${design.checks.fk.length}건`,
+    statusText: design.gate ? `확정 대기: ${APPROVAL.plan} ${APPROVAL.name}` : `게이트 실패: 명명 ${design.checks.naming.length}건, NOT NULL ${design.checks.notNull.length}건, FK ${design.checks.fk.length}건, DDL 정적 검사 ${design.checks.ddlStatic.total}건`,
   });
   writeJson('db_design.json', out);
   return out;
+}
+
+// DB 설계 확정 기록 찾기. 설계를 다시 만든 시각보다 앞선 확정은 쓰지 않음(확정 시각이 초 단위일 때를 위해 1초 허용)
+function approvalOf(root, design) {
+  if (design.confirmed === true) return { by: design.confirmedBy || '', at: design.confirmedAt || '', from: `${OUT_DIR}/db_design.json confirmed` };
+  const f = path.join(root, 'vibe', 'gen', 'state.json');
+  if (!fs.existsSync(f)) return null;
+  const st = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+  const a = Object.values(st.approvals || {}).find(x => x && x.name === APPROVAL.name);
+  if (!a || !(Date.parse(a.at) + 1000 >= Date.parse(design.at))) return null;
+  return { by: a.by || '', at: a.at, from: 'vibe/gen/state.json approvals' };
+}
+
+// 방언의 DB 팩 컴파일 실행기. 실행기 모양 = run(root, { at, runner }) → { run, measured, gate, status, statements, executed, errorCount, errors, why, statusText }
+function packCompiler(dialect) {
+  const rel = `tools/packs/tobe-db/${dialect}/pack.json`;
+  const f = path.join(REPO, rel);
+  if (!fs.existsSync(f)) return { why: `DB 팩 없음: ${rel}` };
+  const t = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')).tobeDb;
+  if (!t || !t.compile) return { why: `DB 팩 컴파일 실행기 없음: ${rel} tobeDb.compile` };
+  return { file: t.compile, mod: require(path.join(REPO, t.compile)) };
+}
+
+// 확정 3 뒤 DB 팩 러너로 vibe/gen/db/*.sql 컴파일. 결과를 db_design.json compile 에 기록
+function compile(root, opts) {
+  const o = opts || {};
+  const r = path.resolve(root);
+  const at = o.at || new Date().toISOString();
+  const f = path.join(r, OUT_DIR, 'db_design.json');
+  const read = () => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+  if (!fs.existsSync(f)) throw new Error(`${OUT_DIR}/db_design.json 없음. g4_db.js 먼저 실행`);
+  const design = read();
+  const save = c => { const d = read(); d.compile = c; fs.writeFileSync(f, JSON.stringify(d, null, 2) + '\n', 'utf8'); return c; };
+  const skip = (status, why) => save({ run: false, measured: false, gate: false, status, errors: null, why, at });
+  if (design.gate !== true) return skip('blocked', `G4 게이트 미통과: ${design.statusText || ''}`);
+  const ap = approvalOf(r, design);
+  if (!ap) return skip('unconfirmed', `${APPROVAL.plan} ${APPROVAL.name} 전이라 실행하지 않음`);
+  const pc = packCompiler(design.dialect);
+  if (!pc.mod) return skip('unmeasured', pc.why);
+  const res = pc.mod.run(r, { at, runner: o.runner });
+  return save({
+    run: res.run, measured: res.measured, gate: res.gate, status: res.status, errors: res.measured ? res.errorCount : null,
+    statements: res.statements || 0, executed: res.executed || 0, errorItems: (res.errors || []).slice(0, 20),
+    runner: pc.file, approval: ap, why: res.why || res.statusText, at, result: `${OUT_DIR}/compile_result.json`,
+  });
 }
 
 function selftest() {
@@ -438,9 +496,42 @@ function selftest() {
   const dLo = build(model, P.effective('L'), 'oracle19c'); const dE = build(model, P.effective('E'), 'oracle19c');
   ok(!IF_L.some(n => dS.tables.some(t => t.name === n)) && IF_L.every(n => dLo.tables.some(t => t.name === n)) && IF_L.every(n => dE.tables.some(t => t.name === n))
     && dLo.gate && dE.gate && dL.gate && dLo.tables.find(t => t.name === 'TB_IF_LOG').fks[0].refTable === 'TB_IF_MASTER', 'S6 인터페이스 L 이상 = API 연동, 배치 표 4개(S 없음), 게이트 통과');
+  // 컴파일 연결: 가짜 접속 실행기만 씀(DB 접속 없음)
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'g4_db_st_'));
+  try {
+    const put = (rel, x) => { const a = path.join(tmp, rel); fs.mkdirSync(path.dirname(a), { recursive: true }); fs.writeFileSync(a, typeof x === 'string' ? x : JSON.stringify(x)); };
+    const saved = () => JSON.parse(fs.readFileSync(path.join(tmp, OUT_DIR, 'db_design.json'), 'utf8')).compile;
+    const approve = t => put('vibe/gen/state.json', { approvals: { 4: { name: APPROVAL.name, by: '시험', at: t } } });
+    for (const db of Object.keys(DIALECTS)) {
+      const putDesign = gate => put(`${OUT_DIR}/db_design.json`, { dialect: db, gate, at: '2026-12-13T00:00:00.000Z', confirmed: false });
+      put(`${OUT_DIR}/01_tables.sql`, 'CREATE TABLE ITEM (ITEM_CD CHAR(1));\n');
+      put(`${OUT_DIR}/compile_env.json`, { mode: 'conn', conn: 'gen_local' });
+      let calls = 0;
+      // oracle 실행기는 (코드, 요청), mssql 실행기는 (요청)으로 부름
+      const fake = errors => (...a) => {
+        calls++;
+        const q = a[a.length - 1];
+        if (q.drops) return q.drops.map(s => ({ sql: s, ok: true }));
+        if (q.splitOnly) return { list: [{ sql: 'CREATE TABLE ITEM (ITEM_CD CHAR(1))' }] };
+        return { connected: true, statements: 1, executed: errors.length ? 0 : 1, errors, createdIdx: errors.length ? [] : [0] };
+      };
+      putDesign(true); approve('2026-12-12T00:00:00.000Z');
+      ok(compile(tmp, { runner: fake([]) }).status === 'unconfirmed' && calls === 0 && saved().errors === null, `S7 ${db} 설계보다 앞선 확정 = 실행 0, errors null`);
+      approve('2026-12-13T01:00:00.000Z');
+      ok(compile(tmp, { runner: fake([]) }).gate === true && calls > 0 && saved().errors === 0 && saved().status === 'pass', `S8 ${db} 확정 뒤 오류 0 = db_design.json compile.errors 0`);
+      ok(compile(tmp, { runner: fake([{ n: 1, error: 'x' }]) }).gate === false && saved().errors === 1 && saved().status === 'fail', `S9 ${db} 컴파일 오류 1건 = errors 1, gate false`);
+      put(`${OUT_DIR}/compile_env.json`, { mode: 'conn', conn: 'tobe' }); calls = 0;
+      ok(compile(tmp, { runner: fake([]) }).status === 'unmeasured' && calls === 0 && saved().errors === null, `S10 ${db} 사내 DB 접속 = 실행 0, 미측정, errors null`);
+      putDesign(false);
+      ok(compile(tmp, { runner: fake([]) }).status === 'blocked' && calls === 0, `S11 ${db} G4 게이트 미통과 = 실행 0`);
+    }
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS ${pass}`);
   return fail ? 1 : 0;
 }
+
+// ddl_check.js 가 run() 안에서 이 모듈을 다시 부르므로 명령행 실행보다 먼저 내보냄
+module.exports = { APPROVAL, ORG_COLS, AUDIT_COLS, DIALECTS, RESERVED, dialectOf, resolveDialect, entityTable, commonTables, build, check, render, ddlStatic, seedRules, run, approvalOf, packCompiler, compile, selftest };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -448,17 +539,22 @@ if (require.main === module) {
   const di = args.indexOf('--db');
   const db = di >= 0 ? args[di + 1] : undefined;
   const root = args.find((x, i) => !x.startsWith('--') && !(di >= 0 && i === di + 1));
-  if (!root) { console.error('사용: node g4_db.js <프로젝트 루트> [--db oracle19c|mssql] [--json] | --selftest'); process.exit(2); }
+  if (!root) { console.error('사용: node g4_db.js <프로젝트 루트> [--db oracle19c|mssql] [--json] | <프로젝트 루트> --compile [--json] | --selftest'); process.exit(2); }
   try {
+    if (args.includes('--compile')) {
+      const c = compile(root);
+      const label = { pass: '통과', fail: '실패', unconfirmed: '확정 전', blocked: '막힘' }[c.status] || '미측정';
+      console.log(args.includes('--json') ? JSON.stringify(c, null, 2) : `G4 DB 팩 컴파일 ${label} · 오류 ${c.errors === null ? '미측정' : c.errors + '건'} · ${c.why}`);
+      process.exit(c.status === 'pass' ? 0 : c.status === 'fail' ? 1 : 3);
+    }
     const res = run(root, { db });
     if (args.includes('--json')) console.log(JSON.stringify(res, null, 2));
     else {
       if (res.status === 'blocked' && !res.checks) console.log(`G4 막힘 · ${res.statusText}`);
-      else console.log(`G4 게이트 ${res.gate ? '통과' : '실패'} · 방언 ${res.dialect}(${res.dialectFrom}) · 조직 칸 ${res.orgCols.join(', ')} · 표 ${res.tableCount}개 · FK ${res.fkCount}건 · 인덱스 ${res.indexCount}개 · 명명 ${res.checks.naming.length}건, NOT NULL ${res.checks.notNull.length}건, FK 검사 ${res.checks.fk.length}건 · ${res.statusText}`);
+      else console.log(`G4 게이트 ${res.gate ? '통과' : '실패'} · 방언 ${res.dialect}(${res.dialectFrom}) · 조직 칸 ${res.orgCols.join(', ')} · 표 ${res.tableCount}개 · FK ${res.fkCount}건 · 인덱스 ${res.indexCount}개 · 명명 ${res.checks.naming.length}건, NOT NULL ${res.checks.notNull.length}건, FK 검사 ${res.checks.fk.length}건, DDL 정적 검사 ${res.checks.ddlStatic.total}건 · ${res.statusText}`);
       console.log(`출력 ${OUT_DIR}`);
     }
     process.exit(res.ok ? 0 : 1);
   } catch (e) { console.error(`오류 ${e.message}`); process.exit(2); }
 }
 
-module.exports = { APPROVAL, ORG_COLS, AUDIT_COLS, DIALECTS, RESERVED, dialectOf, resolveDialect, entityTable, commonTables, build, check, render, seedRules, run, selftest };

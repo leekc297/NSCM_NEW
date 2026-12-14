@@ -7,9 +7,9 @@
 //   ⑨ VMA 실행 이력 기록에 win 남김 · 목록 갱신 경로 전부가 창 종류를 넘김
 //   사용: node test/t_wb_donemark.js <VibeManager 폴더>
 const Module = require('module'); const path = require('path'); const fs = require('fs'); const os = require('os');
-const winState = { focused: true };
+const winState = { focused: true }; let focusCb = null;
 const vs = new Proxy({}, { get: (t, k) => {
-  if (k === 'window') return new Proxy({ state: winState, onDidChangeWindowState: () => ({ dispose() { } }) }, { get: (o, kk) => kk in o ? o[kk] : () => Promise.resolve(undefined) });
+  if (k === 'window') return new Proxy({ state: winState, onDidChangeWindowState: f => { focusCb = f; return { dispose() { } }; } }, { get: (o, kk) => kk in o ? o[kk] : () => Promise.resolve(undefined) });
   if (k === 'commands') return { executeCommand: () => Promise.resolve(), registerCommand: () => ({ dispose() { } }) };
   if (k === 'workspace') return { getConfiguration: () => ({ get: () => undefined }), workspaceFolders: [] };
   if (k === 'Uri') return { file: f => ({ fsPath: f }), parse: s => s };
@@ -39,6 +39,15 @@ const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('⑥ 실행 끝에 doneMark · 탭 활성에 doneClear · 창 포커스 감시 · 다음 프롬프트 시작에 doneClear', /this\.post\(\{ type: 'run', state: 'done', ok, text \}\); doneMark\(this\); \};/.test(src)
   && /if \(e\.webviewPanel\.active && vscode\.window\.state\.focused\) doneClear\(wb\);/.test(src) && /doneFocusWatch\(\);/.test(src)
   && /this\.claudeProc = child; this\.post\(\{ type: 'claude', state: 'start' \}\); this\.updateBusy\(\); doneClear\(this\);/.test(src));
+// ⑪ 개선안 20261205202756_SELF(R419): VMO 창 = 에이전트 입력창 작업 끝에 같은 완료 표시
+{ const { orchDoneMark, doneFocusWatch, setOrch } = wbm._done; const o = mk(false, 0, false); o.orch = true; o.panel.title = 'VMO'; setOrch(o);
+  chk('⑪ VMO 탭 활성 아님 + 입력창 작업 끝 = 표시, 이름 그대로', orchDoneMark(o, { kind: 'end', ok: true }) === true && on(o) && o.panel.title === 'VMO');
+  chk('⑪ 다시 보면 지움', doneClear(o) === true && off(o) && o.panel.title === 'VMO');
+  chk('⑪ 사건 조치 끝(id 있음), 끝 아닌 알림 = 표시 안 함', orchDoneMark(o, { kind: 'end', id: 'X' }) === false && orchDoneMark(o, { kind: 'note' }) === false && off(o));
+  o.panel.active = true; chk('⑪ VMO 탭 활성 = 표시 안 함', orchDoneMark(o, { kind: 'end', ok: true }) === false && off(o));
+  o.panel.active = false; orchDoneMark(o, { kind: 'end', ok: true }); o.panel.active = true; focusCb = null; doneFocusWatch();
+  if (focusCb) focusCb({ focused: true }); chk('⑪ VS Code 창 초점이 돌아오면 지움', !!focusCb && off(o)); setOrch(null);
+  chk('⑪ 연결 = 에이전트 알림 구독, VMO 창에도 완료 로고', src.includes('wb.post(m); orchDoneMark(wb, m);') && /\n  \{ const iconDone = /.test(src)); }
 // HISTORY
 const hist = require(path.join(dir, 'history'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vmahist-')); const vibeDir = path.join(root, '.vibe');
@@ -61,6 +70,6 @@ chk('⑧ VMU History 탭 줄 그대로', /<span class="ltl" role="tablist"><butt
 const calls = src.match(/history\.innerHtml\([^)]*\)/g) || [];
 const noWin = calls.filter(c => !/'vma'|\? 'vma' : ''/.test(c) && !/'all', '(rev|task)'\)$/.test(c));
 chk('⑨ 목록 갱신 경로 = 창 종류 넘김(미러 전체 목록 2곳 제외)', calls.length >= 9 && noWin.length === 0, `${calls.length}곳 · 빠짐 ${JSON.stringify(noWin)}`);
-chk('⑨ 이력 기록 3곳 win', (src.match(/win: this\.free \? 'vma' : 'vmu'/g) || []).length === 3);
+chk('⑨ 이력 기록 3곳 win', (src.match(/history\.begin\([^\n]*win: this\.free \? 'vma' : 'vmu'/g) || []).length === 3);
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-11T15:49:36+09:00",
+  "end": "2026-12-11T15:53:37+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "PR_SSP_ANL_SHIP_PLAN_EE 을 재수행 할려고 하는데, 시리행 하면 바로 종료합니다. \n재수행 할려면 어떤 작업을 해야 하는지 확인해서 알려주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-11T15-49-36_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

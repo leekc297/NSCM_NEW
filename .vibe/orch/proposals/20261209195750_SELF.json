@@ -1,0 +1,258 @@
+{
+  "id": "20261209195750_SELF",
+  "at": "2026-12-09T19:57:50+09:00",
+  "ms": 1796813870017,
+  "source": "self",
+  "status": "applied",
+  "sig": "vmw 작업 시작 기록 job.start 에 시작 주체 by why 남기기",
+  "title": "VMW 작업 시작 기록(job.start)에 시작 주체(by, why) 남기기",
+  "evidence": "tools/VibeManager/job-runner.js:393 begin() evt('job.start', { job, label, total, pending }) 에 by 칸 없음. events.jsonl job.start 40건 중 시작 주체 칸 있는 줄 0건(2026-12-09 19:4x 조회)",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_resume_failed.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_vm_popup.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "start(id), begin(h) 가 by(사용자 단추, VMO 재수행, 재개, BATCH JOB, 체인)와 why 를 받아 job.start 와 job.json startedBy 에 기록. 부르는 곳마다 주체를 넘김",
+  "verify": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager 에 job.start by 칸 확인 추가 · 반영 전 events.jsonl job.start by 있는 줄 0/40, 기대값 = 반영 뒤 새 job.start 전부 by 있음, U48 fail 이 주체 없는 시작만 남음",
+  "rollback": "job-runner.js, jobs.js 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T17:49:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:50:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1749"
+    },
+    {
+      "at": "2026-12-12T17:50:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 18:01:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T18:06:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 47개 파일 통과, 시험 42개 통과(55.9초), 문장 규칙 위반 0 · 337.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js, jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 18:06:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212180656_SELF"
+    },
+    {
+      "at": "2026-12-12T18:06:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤(2026-12-12 17:50~18:00). t_job_runner.js PASS 54 ALL PASS → PASS 63 ALL PASS. events.jsonl job.start by 있는 줄 0/40 → 새 실기록 없음, 미측정. 시험 폴더 기록은 주체를 넘긴 시작 6건 모두 by 있음. node --check 3개 파일 SYNTAX_OK. python tools/Docs/doc_style.py job-runner.js jobs.js --quiet = 위반 0, 0(반영 전 0, 0). 관련 시험 exit  · 변경 26개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/history.js",
+      "log": ".vibe\\logs\\2026-12-12T17-50-33_20261209195750SELF_claude_orch.log",
+      "sec": 640,
+      "costUsd": 1.6374214,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/VibeManager/vm-state-key.js",
+        "tools/VibeManager/vq-route.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:31+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203112018_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_resume_failed.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_vm_popup.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/job-runner.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065359148,
+  "autoFp": "8c6842191d",
+  "applyStartMs": 1797065431888,
+  "aiEndMs": 1797066072963,
+  "verifyJudge": {
+    "at": "2026-12-12T18:01:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 47개 파일 통과, 시험 42개 통과(55.9초), 문장 규칙 위반 0 · 337.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1749",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js",
+    "jobs.js"
+  ],
+  "appliedMs": 1797066415588,
+  "synced": [
+    "job-runner.js",
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager (2026-12-12 17:58) = PASS 63, FAIL 0, ALL PASS. 시작 주체 확인 9건 추가: 사용자 단추, 실패분 다시, 처음부터 다시, VMO 재수행, 요청 파일 rerun, VMO 재개는 job.start by 있음. 주체 없는 시작은 by 빈 값. jobs.js 호출 5곳이 '사용자'를 넘김. 주체 없는 begin(h) 호출 0건. U48 시험이 든 t_orch_usercheck.js PASS 766. 실제 events.jsonl 의 새 job.start 는 설치 복사와 창 다시 로드 뒤 생겨 미측정. VMU 재개 단추(workbench.js:4592)는 대상 밖이라 by 빈 값으로 남고 followups 에 적음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_job_runner.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-12 17:50~18:00). t_job_runner.js PASS 54 ALL PASS → PASS 63 ALL PASS. events.jsonl job.start by 있는 줄 0/40 → 새 실기록 없음, 미측정. 시험 폴더 기록은 주체를 넘긴 시작 6건 모두 by 있음. node --check 3개 파일 SYNTAX_OK. python tools/Docs/doc_style.py job-runner.js jobs.js --quiet = 위반 0, 0(반영 전 0, 0). 관련 시험 exit 0, FAIL 0: t_resume_failed 28, t_job_resume 21, t_job_dup 19, t_job_par 30, t_job_mirror 17, t_wb_jobstop 13, t_chain_skip_post 20, t_orch_usercheck 766, t_webview_syntax 127, t_jobs_focus 17, t_jobs_recent 10, t_orch_heal 10, t_orch_ledger 36. 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "start, retryFailed, restartFailed 에 by, why 인자를 더하고 requeueScreen 에 4번째 인자 by(기본 'VMO 재수행')를 더함. resumeFailed 는 받은 by, why 를 begin 에 넘김. BATCH JOB, 체인이 job-runner 시작 함수를 부르는 코드는 없어 넘길 곳이 없음. targets 의 나머지 시험 파일은 고칠 내용이 없어 바꾸지 않음.",
+    "followups": [
+      {
+        "title": "VMU 재개 단추가 VMW 작업을 다시 시작할 때 시작 주체(by, why)를 넘기기",
+        "evidence": "tools/VibeManager/workbench.js:4592 jrm.start(rec.job) 에 by, why 인자 없음. 20261209195750_SELF 반영 뒤 이 경로의 job.start 만 by 빈 값으로 남고, 시작 전 120초 안 재수행 요청 기록이 없으면 U48 fail 대상",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/test/t_job_runner.js"
+        ],
+        "before_after": "변경 전 jrm.start(rec.job) → 변경 뒤 jrm.start(rec.job, '사용자', 'VMU 작업재개 단추'). t_job_runner.js 에 workbench.js 의 jrm.start 호출이 '사용자'를 넘기는지 확인 1건 추가",
+        "verify": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager · 지금 값 PASS 63, workbench.js 에서 주체 없는 jrm.start 호출 1건 · 기대값 PASS 64, 주체 없는 호출 0건",
+        "rollback": "workbench.js:4592 호출을 jrm.start(rec.job) 로 되돌리고 추가한 확인 1건 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209195750_SELF",
+  "earlyClosed": "2026-12-12T18:06:55+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
+}

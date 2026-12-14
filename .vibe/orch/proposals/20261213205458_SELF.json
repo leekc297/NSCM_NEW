@@ -1,0 +1,31 @@
+{
+  "id": "20261213205458_SELF",
+  "at": "2026-12-13T20:54:58+09:00",
+  "ms": 1797162898700,
+  "source": "self",
+  "status": "pending",
+  "sig": "vm_intro.py 가 tobe_rule_registry.csv 를 프로젝트 루트에서 읽게 하는 pn 패치 추가",
+  "title": "vm_intro.py 가 tobe_rule_registry.csv 를 프로젝트 루트에서 읽게 하는 P9 패치 추가",
+  "evidence": "vm_intro.py:98 이 tools_root() 기준으로 읽음. stay_list.csv 2줄에서 이 파일은 NSCM 에 남음. 사본 tools_root() 아래 파일 없음(2026-12-13 20:51)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/docs.diff",
+    "Doc/vm_multi_project/p9/patches/manual"
+  ],
+  "before_after": "TOOLS/Harness/rules/tobe_rule_registry.csv → ROOT/tools/Harness/rules/tobe_rule_registry.csv",
+  "verify": "패치를 적용한 사본에서 node <사본 VibeCore>/tools/VibeManager/test/t_vm_intro.js <VM 폴더>. 지금 FAIL 줄 4, 기대 0",
+  "rollback": "patches 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209153724_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

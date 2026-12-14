@@ -1,0 +1,54 @@
+{
+ "proposal": {
+  "id": "20261203055801_SELF",
+  "title": "gen-e2e.js 105줄 map_screen.csv 경로를 HARNESS_RULES 로",
+  "evidence": "tools/E2E/gen-e2e.js:105 readCsv(path.join(path.dirname(cfg.genOutDir), '..', 'tools', 'Harness', 'rules', 'map_screen.csv'))",
+  "targets": [
+   "tools/E2E/gen-e2e.js"
+  ],
+  "before_after": "genOutDir/../tools/Harness/rules/map_screen.csv → HARNESS_RULES/map_screen.csv (HARNESS_RULES 선언을 105줄 앞으로 옮겨야 함). NSCM 값 같음",
+  "verify": "node --check gen-e2e.js, gen-e2e.js SCP0104 SSP0020 출력 전후 같음(임시 폴더로 출력)",
+  "sig": "gen ene.js n줄 map_screen.csv 경로를 harness_rules 로",
+  "check": "FU",
+  "selfKey": "FU|20261203020724_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node --check tools/E2E/gen-e2e.js 반영 전과 반영 뒤 CHECK_OK. node %TEMP%/ge2e_wrap/run.js gen-e2e.js <b4|af> SCP0104 SSP0020 = specsDir 만 임시 폴더로 바꿔 실행, 둘 다 '스펙 2화면 × 4 … 색인 전체 2화면/2행'. diff -r b4 af 출력 없음(SAME), 파일 12개 일치"
+   }
+  ],
+  "changed_files": [
+   "tools/E2E/gen-e2e.js"
+  ],
+  "verify_result": "2026-12-10 반영 전 → 반영 뒤: node --check CHECK_OK → CHECK_OK. map_screen 폴더 old=C:\\Projects\\NSCM\\tools\\Harness\\rules, new(HARNESS_RULES)=C:\\Projects\\NSCM\\tools\\Harness\\rules. SCP0104 SSP0020 생성 결과 b4 12파일 → af 12파일, diff -r 차이 0(SAME)",
+  "note": "개선안 근거의 105줄은 지금 파일에서 132줄이었음. HARNESS_RULES 는 81줄에 이미 선언돼 있어 선언 이동이 필요 없었음. 132줄 한 줄만 바꾸고 개선안 id 주석 1줄을 더함(바뀐 줄 133줄). 임시 출력은 %TEMP%/ge2e_wrap 에서 했고 Doc/e2e/specs, users.json 에는 쓰지 않음. run_all.js 전체 시험은 지시에 따라 실행하지 않음(VMO 게이트가 실행)."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 실패 1, 시험 297/299개 파일 통과(PASS 7905, FAIL 4), 정의 정합 통과, 시험 다시 실행 1개 파일 43초(다시 실패 1)",
+  "newBad": [
+   "S2 t_reap_orphans.js 실패: exit 1 · PASS 3 · FAIL 3 · FAIL 주인 VM 없음 = 남은 자식·손자 종료 [] / FAIL 정리 결과 2개 이상(node) [] / FAIL 예외 Error: ENOENT: no such file or directory, open 'C:\\Users\\LG\\AppData\\Local\\Temp\\reap-cOx1iK\\.vibe\\orch\\events.jsonl'"
+  ]
+ },
+ "history": [
+  "05:45:41 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "05:45:42 VMO: 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)",
+  "15:18:17 VMO 자동(게이트 통과 조건): 승인",
+  "15:21:33 VMO: 반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 296/299개 파일 통과(PASS 7904, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261211_self1518",
+  "15:21:38 VMO: 반영 시작",
+  "15:21:39 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:41.946Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "15:25:23 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_reap_orphans.js 43초 · 다시 실패 1건",
+  "15:25:26 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_reap_orphans.js 실패: exit 1 · PASS 3 · FAIL 3 · FAIL 주인 VM 없음 = 남은 자식·손자 종료 [] / FAIL 정리 결과 2개 이상(node) [] / FAIL 예외 Error: ENOENT: no such file or directory, open 'C:\\Users\\LG\\AppData\\Local\\Temp\\reap-cOx1iK\\.vibe\\orch\\events.jsonl' · 구문 검사 112개 파일 실패 1, 시험 297/299개 파일 통과(PASS 7905, FAIL 4), 정의 정합 통과, 시험 다시 실행 1개 파일 43초(다시 실패 1) · 대상 파일 1개 복원(gen-e2e.js AI 편집 1건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203055801_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

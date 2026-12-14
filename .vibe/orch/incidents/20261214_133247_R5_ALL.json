@@ -1,0 +1,39 @@
+{
+  "id": "20261214_133247_R5_ALL",
+  "at": "2026-12-14T13:32:47+09:00",
+  "ms": 1797222767687,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 2건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|37084",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 개선안 반영 사용자 지시 R378 같은 문제: tools/VibeManager/workbench.js:3080 대화창 Ctrl+휠 글자 확대, 축소가 맨 아래 붙음만 지키고 포인터 위치를 기준으로 하지 않아 맨 아래가 아니면 포인터 밑 글이 밀려남 · 시작 13:27\nClaude 결과저장 조회결과 회신합니다. 오류가 발생해서 제대로 데이터를 못담는 것 같아요. · 시작 13:27",
+  "evidence": {
+    "owner": 37084,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "개선안 반영 사용자 지시 R378 같은 문제: tools/VibeManager/workbench.js:3080 대화창 Ctrl+휠 글자 확대, 축소가 맨 아래 붙음만 지키고 포인터 위치를 기준으로 하지 않아 맨 아래가 아니면 포인터 밑 글이 밀려남",
+        "log": ""
+      },
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "결과저장 조회결과 회신합니다. 오류가 발생해서 제대로 데이터를 못담는 것 같아요.",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-14T13:32:47+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261213174225_SELF",
+  "at": "2026-12-13T17:42:25+09:00",
+  "ms": 1797151345648,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen.js apply 가 공용 ag grid 폴더 packages/shared/src/ag grid 를 fe 루트로 복사하지 않음",
+  "title": "gen.js --apply 가 공용 ag-grid 폴더(packages/shared/src/ag-grid)를 FE 루트로 복사하지 않음",
+  "evidence": "tools/Harness/gen.js 적용 구간의 fs.cpSync(path.join(outRoot, pageRel), target) 는 페이지 폴더만 복사함. ag-grid 조합 화면은 @shared/ag-grid 를 import 하므로 손으로 복사하기 전에는 모듈을 찾지 못함",
+  "targets": [
+    "tools/Harness/gen.js"
+  ],
+  "before_after": "--apply 때 페이지 폴더만 복사 → Doc/gen/<ID>/packages/ 가 있으면 FE 루트에 없는 파일만 복사하고 있는 파일은 그대로 둠",
+  "verify": "ag-grid 시험 프로젝트 사본에서 node tools/Harness/gen.js TST0001 --apply 뒤 <feRoot>/packages/shared/src/ag-grid 파일 수: 반영 전 미측정 → 기대 7",
+  "rollback": "gen.js 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208231859_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

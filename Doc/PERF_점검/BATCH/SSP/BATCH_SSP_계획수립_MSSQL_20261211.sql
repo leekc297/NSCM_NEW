@@ -1,0 +1,391 @@
+/* =====================================================================================================
+   SSP BATCH JOB 계획수립 MSSQL (2026-12-11 실행분, AS-IS)
+   Valid 확인 → 40, 81/82 CUTOFF, EE 계획수립 → Packer
+
+   짝 파일 : BATCH_SSP_재고생성_계획수립_ORACLE_20261211.sql (Oracle)
+             BATCH_SSP_재고생성_MSSQL_20261211.sql (MSSQL 1단계 재고 생성)
+   작성    : 2026-12-10. 기준 DB LGCE_SCMDEV, FP DB LGCE_FPDEV_TR (AS-IS 개발 DB 에서 문법 확인)
+             다른 DB 에서 실행하면 'LGCE_FPDEV_TR' 를 그 환경의 FP DB 이름으로 바꿈.
+   실행법  : GO 사이 블록을 1개씩 선택해 실행(SSMS F5, DBeaver Alt+X). 일자는 GETDATE() 기준.
+   Oracle 과 같은 시점 실행 : 단계 번호가 같음. Oracle 의 같은 번호 단계를 끝낸 직후 MSSQL 의 그 단계를 실행함.
+     1 재고 생성(재고생성 파일), 2 Valid 확인, 3 40 (8:00, 10:30, 11:00), 4 81, 82 CUTOFF, 5 EE, 6 Packer
+   ===================================================================================================== */
+
+
+/* =====================================================================================================
+   2. Plan Master, 재고 Valid 확인
+   ===================================================================================================== */
+-- 2-1 Plan Master 확인 (전일 이후)
+SELECT DISTINCT PLAN_CYCLE, PLAN_NAME
+  FROM dbo.SCM_MST_PLAN WITH (NOLOCK)
+ WHERE PLAN_NAME >= CONVERT(CHAR(8), DATEADD(DAY, -1, GETDATE()), 112)
+ ORDER BY PLAN_CYCLE, PLAN_NAME;
+GO
+
+-- 2-2 40 재고 확인 (날짜 있음 = 재고 있음, VALID = 계획 가능 여부)
+WITH WT_SSP_PLAN_MST AS (
+     SELECT PLAN_TYPE, DIVISION_ID, COMPANY_ID
+       FROM (VALUES (N'40-SSP', N'40', N'AZ00')
+                  , (N'40-SSP', N'40', N'HQ00')
+                  , (N'40-SSP', N'40', N'NJ00')) T (PLAN_TYPE, DIVISION_ID, COMPANY_ID)
+)
+SELECT STD.PLAN_TYPE, STD.DIVISION_ID, STD.COMPANY_ID
+     , A.GMES_CUTOFF_DATE
+     , B.VALID_1
+     , C.VALID_2
+     , D.MAX_CUTOFF_DATE AS OWMS_CUTOFF_DATE
+     , E.VALID_3
+     , N'AZ00 는 데이터 없이 그대로 수행됨' AS DESCRIPTION
+  FROM WT_SSP_PLAN_MST STD
+  LEFT JOIN (
+        SELECT DIVISION_ID, COMPANY_ID, MAX(YYYYMMDD) AS GMES_CUTOFF_DATE
+          FROM dbo.SSP_DNM_GMES_STOCK_40 WITH (NOLOCK)
+         WHERE YYYYMMDD >= CONVERT(CHAR(8), DATEADD(DAY, -7, GETDATE()), 112)
+         GROUP BY DIVISION_ID, COMPANY_ID
+       ) A ON A.DIVISION_ID = STD.DIVISION_ID AND A.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT3 AS DIVISION_ID, SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_1
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_40'
+           AND SEGMENT2    = N'MES_W'
+           AND SEGMENT3    = N'40'
+        UNION ALL
+        SELECT N'40', N'AZ00', 'Y'
+       ) B ON B.DIVISION_ID = STD.DIVISION_ID AND B.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT3 AS DIVISION_ID, SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_2
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_40'
+           AND SEGMENT2    = N'MES_F'
+           AND SEGMENT3    = N'40'
+        UNION ALL
+        SELECT N'40', N'AZ00', 'Y'
+       ) C ON C.DIVISION_ID = STD.DIVISION_ID AND C.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT DIVISION_ID, ATTRIBUTE5 AS COMPANY_ID, MAX(CUTOFF_DATE) AS MAX_CUTOFF_DATE  -- 하루 전 OK
+          FROM dbo.SSP_DNM_OWMS_STOCK WITH (NOLOCK)
+         WHERE CUTOFF_DATE >= CONVERT(CHAR(8), DATEADD(DAY, -7, GETDATE()), 112)
+         GROUP BY DIVISION_ID, ATTRIBUTE5
+       ) D ON D.DIVISION_ID = STD.DIVISION_ID AND D.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT3 AS DIVISION_ID, SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_3
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_40'
+           AND SEGMENT2    = N'OWMS'
+           AND SEGMENT3    = N'40'
+        UNION ALL
+        SELECT N'40', N'AZ00', 'Y'
+       ) E ON E.DIVISION_ID = STD.DIVISION_ID AND E.COMPANY_ID = STD.COMPANY_ID
+ ORDER BY STD.COMPANY_ID;
+GO
+
+-- 2-3 81, 82 재고 확인 (날짜 있음 = 재고 있음, VALID = 계획 가능 여부)
+WITH WT_SSP_PLAN_MST AS (
+     SELECT PLAN_TYPE, DIVISION_ID, COMPANY_ID
+       FROM (VALUES (N'812-SSP', N'81',    N'HQ00')
+                  , (N'812-SSP', N'81',    N'MI00')
+                  , (N'812-SSP', N'81',    N'NA00')
+                  , (N'812-SSP', N'81',    N'NB00')
+                  , (N'812-SSP', N'81',    N'WA00')
+                  , (N'812-SSP', N'81_HD', N'HD00')
+                  , (N'812-SSP', N'81_HG', N'HG00')
+                  , (N'812-SSP', N'81_HM', N'HM00')
+                  , (N'812-SSP', N'81_UC', N'GM00')
+                  , (N'812-SSP', N'82',    N'GM00')
+                  , (N'812-SSP', N'82',    N'HD00')
+                  , (N'812-SSP', N'82',    N'HQ00')
+                  , (N'812-SSP', N'82',    N'MI00')
+                  , (N'812-SSP', N'82',    N'NB00')
+                  , (N'812-SSP', N'82',    N'ST00')
+                  , (N'812-SSP', N'82',    N'WA00')) T (PLAN_TYPE, DIVISION_ID, COMPANY_ID)
+)
+SELECT STD.PLAN_TYPE, STD.DIVISION_ID, STD.COMPANY_ID
+     , A.ERP_CUTOFF_DATE
+     , CASE WHEN A.ERP_CUTOFF_DATE = CAST(GETDATE() AS DATE) THEN 'Y' ELSE 'N' END AS VALID_1
+     , B.VALID_2
+     , C.OWMS_CUTOFF_DATE
+     , D.OWMS_2_CUTOFF_DATE
+     , E.VALID_3
+     , N'모두 당일이어야 Pass' AS DESCRIPTION
+  FROM WT_SSP_PLAN_MST STD
+  LEFT JOIN (
+        SELECT COMPANY_ID, MAX(CUTOFF_DATE) AS ERP_CUTOFF_DATE
+          FROM LGCE_FPDEV_TR.dbo.SCM_STOCK_H WITH (NOLOCK)
+         WHERE CUTOFF_DATE = CAST(GETDATE() AS DATE)
+         GROUP BY COMPANY_ID
+       ) A ON A.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_2
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_AUTO'
+           AND SEGMENT2    = N'MES_W'
+           AND SEGMENT3    = N'81_82'
+       ) B ON B.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT DIVISION_ID, ATTRIBUTE5 AS COMPANY_ID, MAX(CUTOFF_DATE) AS OWMS_CUTOFF_DATE  -- 하루 전 OK
+          FROM dbo.SSP_DNM_OWMS_STOCK WITH (NOLOCK)
+         WHERE CUTOFF_DATE >= CONVERT(CHAR(8), DATEADD(DAY, -2, GETDATE()), 112)
+         GROUP BY DIVISION_ID, ATTRIBUTE5
+       ) C ON C.DIVISION_ID = STD.DIVISION_ID AND C.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT DIVISION_ID, COMPANY_ID, MAX(CUTOFF_DATE) AS OWMS_2_CUTOFF_DATE  -- 하루 전 OK
+          FROM dbo.SSP_ANL_OWMS_STOCK_C2 WITH (NOLOCK)
+         GROUP BY DIVISION_ID, COMPANY_ID
+       ) D ON D.DIVISION_ID = STD.DIVISION_ID AND D.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_3
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_AUTO'
+           AND SEGMENT2    = N'OWMS'
+           AND SEGMENT3    = N'81_82'
+       ) E ON E.COMPANY_ID = STD.COMPANY_ID
+ ORDER BY STD.DIVISION_ID, STD.COMPANY_ID;
+GO
+
+-- 2-4 EE 재고 확인 (날짜 있음 = 재고 있음, VALID = 계획 가능 여부)
+WITH WT_SSP_PLAN_MST AS (
+     SELECT PLAN_TYPE, DIVISION_ID, COMPANY_ID
+       FROM (VALUES (N'EE-SSP', N'81',    N'HQ00')
+                  , (N'EE-SSP', N'81',    N'MI00')
+                  , (N'EE-SSP', N'81',    N'NA00')
+                  , (N'EE-SSP', N'81',    N'NB00')
+                  , (N'EE-SSP', N'81',    N'WA00')
+                  , (N'EE-SSP', N'81_UC', N'GM00')
+                  , (N'EE-SSP', N'81_HD', N'HD00')
+                  , (N'EE-SSP', N'81_HG', N'HG00')
+                  , (N'EE-SSP', N'81_HM', N'HM00')
+                  , (N'EE-SSP', N'81_ST', N'ST00')
+                  , (N'EE-SSP', N'82',    N'HQ00')
+                  , (N'EE-SSP', N'82',    N'MI00')
+                  , (N'EE-SSP', N'82',    N'NB00')
+                  , (N'EE-SSP', N'82',    N'NJ00')
+                  , (N'EE-SSP', N'82',    N'WA00')
+                  , (N'EE-SSP', N'40',    N'NJ00')
+                  , (N'EE-SSP', N'40',    N'HQ00')) T (PLAN_TYPE, DIVISION_ID, COMPANY_ID)
+)
+SELECT STD.PLAN_TYPE, STD.DIVISION_ID, STD.COMPANY_ID
+     , A.MAX_CUTOFF_DATE AS GMES_CHK_DATE
+     , B.VALID_1
+     , C.MAX_CUTOFF_DATE AS OWMS_CHK_DATE
+     , D.VALID_2
+     , E.MAX_CUTOFF_DATE AS IWMS_CHK_DATE
+     , F.VALID_3
+  FROM WT_SSP_PLAN_MST STD
+  LEFT JOIN (
+        SELECT DIVISION_ID, COMPANY_ID, MAX(YYYYMMDD) AS MAX_CUTOFF_DATE
+          FROM dbo.SSP_DNM_GMES_STOCK_EE WITH (NOLOCK)
+         GROUP BY DIVISION_ID, COMPANY_ID
+       ) A ON A.DIVISION_ID = STD.DIVISION_ID AND A.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_1
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_EE'
+           AND SEGMENT2    = N'MES'
+           AND SEGMENT3    = N'EE'
+       ) B ON B.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT DIVISION_ID, COMPANY_ID, MAX(YYYYMMDD) AS MAX_CUTOFF_DATE
+          FROM dbo.SSP_DNM_OWMS_STOCK_EE WITH (NOLOCK)
+         GROUP BY DIVISION_ID, COMPANY_ID
+       ) C ON C.DIVISION_ID = STD.DIVISION_ID AND C.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_2
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_EE'
+           AND SEGMENT2    = N'OWMS'
+           AND SEGMENT3    = N'EE'
+       ) D ON D.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT DIVISION_ID, COMPANY_ID, MAX(YYYYMMDD) AS MAX_CUTOFF_DATE
+          FROM dbo.SSP_DNM_IWMS_STOCK_EE WITH (NOLOCK)
+         GROUP BY DIVISION_ID, COMPANY_ID
+       ) E ON E.DIVISION_ID = STD.DIVISION_ID AND E.COMPANY_ID = STD.COMPANY_ID
+  LEFT JOIN (
+        SELECT SEGMENT4 AS COMPANY_ID, CASE WHEN SEGMENT5 = CONVERT(CHAR(8), GETDATE(), 112) THEN 'Y' ELSE 'N' END AS VALID_3
+          FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+         WHERE LOOKUP_TYPE = N'IF_STOCK_CHECK'
+           AND SEGMENT1    = N'PLAN_EE'
+           AND SEGMENT2    = N'IWMS'
+           AND SEGMENT3    = N'EE'
+       ) F ON F.COMPANY_ID = STD.COMPANY_ID
+ ORDER BY STD.DIVISION_ID, STD.COMPANY_ID;
+GO
+
+-- 2-5 EE FP MES 실적 수신 완료 법인 (당일이어야 EE 가능)
+SELECT MAX(ATTRIBUTE1) AS MES_RECEIVE_DATE
+  FROM LGCE_FPDEV_TR.dbo.SCM_SYS_LOOKUP_VALUE WITH (NOLOCK)
+ WHERE LOOKUP_TYPE_CODE = N'AUTO_PLAN_CALL_FLAG';
+GO
+
+-- 2-6 Packer 재고 확인
+SELECT CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END AS VALID_FLAG
+  FROM dbo.SCM_DNM_SCS_STOCK WITH (NOLOCK)
+ WHERE CUTOFF_DATE = CONVERT(CHAR(8), DATEADD(DAY, -3, GETDATE()), 112);
+GO
+
+-- 2-7 Packer 계획수립 여부 (PLANNED_DATE = 당일 - 1 이면 오늘 이미 수립된 것으로 보고 수립 안 함)
+SELECT ATTRIBUTE1 AS PLANNED_DATE
+  FROM dbo.SCM_ADM_LOOKUP_MASTER_DETAIL WITH (NOLOCK)
+ WHERE LOOKUP_TYPE = N'SSP_ANL_SHIP_PLAN_P'
+   AND SEGMENT1    = N'40'
+   AND VALID_YN    = N'Y';
+GO
+
+
+/* =====================================================================================================
+   3. 40 계획수립 (Oracle 3단계와 같은 시각)
+   ===================================================================================================== */
+-- 8:00
+EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40_BALANCE;
+GO
+-- 에러 발생 시 메일
+EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 N'40', N'HQ00';
+GO
+EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40 N'40', N'HQ00';
+GO
+-- 메일 보내지 않을 때 이 블록 주석
+DECLARE @RESULT NVARCHAR(4000);
+EXEC dbo.PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40 N'HQ00', @RESULT OUTPUT;
+SELECT N'HQ00' AS COMPANY_ID, @RESULT AS RESULT;
+GO
+
+-- 10:30
+-- 에러 발생 시 메일
+EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 N'40', N'AZ00';
+GO
+EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40 N'40', N'AZ00';
+GO
+-- 메일 보내지 않을 때 이 블록 주석
+DECLARE @RESULT NVARCHAR(4000);
+EXEC dbo.PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40 N'AZ00', @RESULT OUTPUT;
+SELECT N'AZ00' AS COMPANY_ID, @RESULT AS RESULT;
+GO
+
+-- 11:00
+-- 에러 발생 시 메일
+EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 N'40', N'NJ00';
+GO
+EXEC dbo.PR_SSP_ANL_SHIP_PLAN_40 N'40', N'NJ00';
+GO
+EXEC dbo.PR_SSP_ANL_INVENTORY_RAW N'40';
+GO
+-- 메일 보내지 않을 때 이 블록 주석
+DECLARE @RESULT NVARCHAR(4000);
+EXEC dbo.PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40 N'NJ00', @RESULT OUTPUT;
+SELECT N'NJ00' AS COMPANY_ID, @RESULT AS RESULT;
+GO
+
+-- 로그 확인
+SELECT *
+  FROM dbo.SCM_SYS_LOG_BATCH WITH (NOLOCK)
+ WHERE PROGRAM_NAME IN ( N'PR_SSP_ANL_SHIP_PLAN_40_BALANCE'
+                       , N'PR_SSP_ANL_SHIP_CONFIRM_BATCH_40'
+                       , N'PR_SSP_ANL_SHIP_PLAN_40'
+                       , N'PR_SSP_ANL_INVENTORY_RAW'
+                       , N'PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40' )
+   AND EVENT_DATE >= CAST(GETDATE() AS DATE)
+ ORDER BY EVENT_DATE DESC;
+GO
+
+-- 계획수립 확인 (당일)
+SELECT *
+  FROM dbo.SSP_ANL_SHIP_PLAN_40 WITH (NOLOCK)
+ WHERE PLAN_START_YYYYMMDD = CONVERT(CHAR(8), GETDATE(), 112);
+GO
+
+
+/* =====================================================================================================
+   4. 81, 82 CUTOFF 계획수립
+   ===================================================================================================== */
+EXEC dbo.PR_SSP_PLN_SHIP_PLAN_CUTOFF;
+GO
+
+-- 로그 확인
+SELECT *
+  FROM dbo.SCM_SYS_LOG_BATCH WITH (NOLOCK)
+ WHERE PROGRAM_NAME = N'PR_SSP_PLN_SHIP_PLAN_CUTOFF'
+   AND EVENT_DATE  >= CAST(GETDATE() AS DATE)
+ ORDER BY EVENT_DATE DESC;
+GO
+
+-- 계획 확인 (전일)
+SELECT *
+  FROM dbo.SSP_ANL_SHIP_PLAN_C WITH (NOLOCK)
+ WHERE PLAN_START_YYYYMMDD = CONVERT(CHAR(8), DATEADD(DAY, -1, GETDATE()), 112);
+GO
+
+-- 계획수립 스케줄 확인 (당일)
+SELECT COMPANY_ID
+     , PLAN_START_YYYYMMDD
+     , CONVERT(CHAR(8), DATEADD(DAY, -1, CONVERT(DATE, PLAN_START_YYYYMMDD, 112)), 112) AS CUTOFF_DATE
+     , ERP_STOCK_CUTOFF_YN
+     , OWMS_STOCK_CUTOFF_YN
+     , CURRENT_PLAN_DATE_YN
+  FROM dbo.SSP_MST_SHIP_PLAN_SCHEDULE WITH (NOLOCK)
+ WHERE PLAN_START_YYYYMMDD = CONVERT(CHAR(8), GETDATE(), 112)
+   --AND CURRENT_PLAN_DATE_YN = 'N'
+ ORDER BY COMPANY_ID;
+GO
+
+-- CUTOFF 생성 여부 확인 (전일)
+SELECT COMPANY_ID
+     , PLAN_START_YYYYMMDD
+     , CONVERT(CHAR(8), DATEADD(DAY, -1, CONVERT(DATE, PLAN_START_YYYYMMDD, 112)), 112) AS CUTOFF_DATE
+     , PLAN_CUTOFF_CREATE_YN
+  FROM dbo.SSP_MST_SHIP_PLAN_SCHEDULE WITH (NOLOCK)
+ WHERE PLAN_START_YYYYMMDD = CONVERT(CHAR(8), DATEADD(DAY, -1, GETDATE()), 112)
+ ORDER BY COMPANY_ID;
+GO
+
+
+/* =====================================================================================================
+   5. EE 계획수립
+   ===================================================================================================== */
+EXEC dbo.PR_SSP_ANL_SHIP_PLAN_EE;
+GO
+
+-- 로그 확인
+SELECT *
+  FROM dbo.SCM_SYS_LOG_BATCH WITH (NOLOCK)
+ WHERE PROGRAM_NAME = N'PR_SSP_ANL_SHIP_PLAN_EE'
+   AND EVENT_DATE  >= CAST(GETDATE() AS DATE)
+ ORDER BY EVENT_DATE DESC;
+GO
+
+-- 계획 확인 (당일)
+SELECT *
+  FROM dbo.SSP_ANL_SHIP_PLAN_EE WITH (NOLOCK)
+ WHERE PLAN_START_YYYYMMDD = CONVERT(CHAR(8), GETDATE(), 112);
+GO
+
+
+/* =====================================================================================================
+   6. Packer 계획수립
+   ===================================================================================================== */
+EXEC dbo.PR_SSP_ANL_SHIP_PLAN_P;
+GO
+EXEC dbo.PR_SSP_ANL_SHIP_CONFIRM_P;
+GO
+
+-- 로그 확인
+SELECT *
+  FROM dbo.SCM_SYS_LOG_BATCH WITH (NOLOCK)
+ WHERE PROGRAM_NAME IN ( N'PR_SSP_ANL_SHIP_PLAN_P'
+                       , N'PR_SSP_ANL_SHIP_CONFIRM_P' )
+   AND EVENT_DATE >= CAST(GETDATE() AS DATE)
+ ORDER BY EVENT_DATE DESC;
+GO
+
+-- 계획 확인 (전일)
+SELECT PLAN_START_YYYYMMDD, MIN(YYYYMMDD) AS MIN_YYYYMMDD
+  FROM dbo.SSP_ANL_SHIP_PLAN_P WITH (NOLOCK)
+ WHERE PLAN_START_YYYYMMDD = CONVERT(CHAR(8), DATEADD(DAY, -1, GETDATE()), 112)
+ GROUP BY PLAN_START_YYYYMMDD;
+GO

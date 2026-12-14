@@ -19,12 +19,52 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T16:42:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T16:45:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1642"
+    },
+    {
+      "at": "2026-12-13T16:45:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T16:46:15+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 앞선 반영 2건이 나눠 해결함. scm = 20261209010106_SELF(tools/packs/domain/scm/pack.json:3 name domain-scm, :4 axis domain, :10 provides domainPack, :58 proposal). mes = 20261209004406_SELF(tools/packs/domain/mes/pack.json:2 name domain-mes, :3 axis domain, :12-13 provides domainPack, :9 proposal). orch · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T16-45-21_20261209011626SELF_claude_orch.log",
+      "sec": 46,
+      "costUsd": 0.48069880000000004,
+      "files": [
+        "tools/packs/domain/mes/selftest.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230510_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": false,
+  "auto": true,
+  "gated": true,
+  "autoTries": 0,
+  "autoMs": 1797147714262,
+  "autoFp": "6b2fd5637d",
+  "applyStartMs": 1797147920086,
+  "aiEndMs": 1797147967737,
+  "verifyJudge": {
+    "at": "2026-12-13T16:46:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true
 }

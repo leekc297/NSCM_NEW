@@ -1,0 +1,130 @@
+{
+  "id": "20261213224220_SELF",
+  "at": "2026-12-13T22:42:20+09:00",
+  "ms": 1797169340481,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 기준값 baseline.json paths rulesdir 갱신 검증은 rulesdir 차이만 확인 rn",
+  "title": "P0 기준값 baseline.json paths rulesDir 를 tools/Harness/rules 로 갱신(검증은 rulesDir 차이만 확인)",
+  "evidence": "Doc/vm_multi_project/p0/baseline.json 15줄 paths.values.rulesDir = C:\\Projects\\NSCM\\rules. 이 폴더는 없고 C:\\Projects\\NSCM\\tools\\Harness\\rules 는 있음(2026-12-13 확인). tools/VibeManager/package.json 414줄 vibeManager.rulesDir 기본값 = tools/Harness/rules(개선안 20261202120659_SELF 가 변경). p4/B1/gate3 3경우 paths_after.json 17줄의 지금 계산값 = C:\\Projects\\NSCM\\tools\\Harness\\rules. 앞선 안 20261204035314_SELF 는 같은 변경을 넣었으나 기대값 diff_total 0 이 12-04 측정 기준이라 실패함. 게이트 3 의 모델 설정 키 4개 차이는 이 안의 범위 밖이며 보관된 추가 항목이 다룸. 대기 안 20261204223435_SELF 의 rulesDir 갱신 부분은 이 안과 같음 (반영 실패한 20261204035314_SELF 를 고친 안 · 원인 검증 기대값이 낡음. 안의 verify 는 2026-12-04 03:19:40 측정(차이 rulesDir 1키, diff_total 3)을 기준으로 반영 뒤 diff_total 0 을 기대함. 2026-12-13 22:17:34 반영 전 값은 diff_total 24, 22:19:03 반영 뒤 값은 21 임(repair_20261204035314_SELF.json result, p4/B1/gate3.json). 남은 21 = 경우 3개 x (종전 계산 대비 claudeModel, claudeModelSet, planModel 3키 + 기준값 대비 claudeModel, modelList, claudeModelSet, planModel 4키). p0_paths.js 144줄은 claudeModel 을 빈 문자열로 두고 claudeModelSet, planModel 키가 없음. 출처 파일 vibe-ctx.js, model-list.js, package.json 은 2026-12-08 에 수정됨(20261209042908_SELF 기록). rulesDir 변경은 맞게 들어가 p4/B1/gate3 의 3경우 paths_diff.json 415~418줄에서 same )",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "전: paths.values.rulesDir = C:\\Projects\\NSCM\\rules, paths.updates 없음. 후: paths.values.rulesDir = C:\\Projects\\NSCM\\tools\\Harness\\rules, paths.updates 에 키, 변경 전후 값, 근거 개선안 20261202120659_SELF 를 1건 기록. paths 의 다른 키와 assets, screens 는 바꾸지 않음",
+  "verify": "1) python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check 를 실행한 뒤 Doc/vm_multi_project/p4/B1/gate3/{a_no_list,b_list_last,c_env}/paths_diff.json 의 summary.compare2_vs_baseline.diff_non_env_keys 에 rulesDir 가 든 경우 수를 셈: 반영 전 3(2026-12-13 22:17:34 반영 세션 측정) → 반영 뒤 기대 0. 이 명령은 모델 설정 키 차이 때문에 반영 전후 모두 종료 코드가 0 이 아니고 pass false 임. 종료 코드, pass, diff_total 은 이 안의 합격 조건에 넣지 않음. 2) baseline.json 을 JSON 으로 읽어 paths.values.rulesDir 확인: 반영 전 C:\\Projects\\NSCM\\rules → 반영 뒤 C:\\Projects\\NSCM\\tools\\Harness\\rules. 3) 반영 전 사본과 비교해 paths.values 에서 값이 바뀐 키: 기대 rulesDir 1개",
+  "rollback": "Doc/vm_multi_project/p0/baseline.json 을 반영 전 .bak 사본으로 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T22:50:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:50:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/rules/improve_discover_ignore.csv), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2250"
+    },
+    {
+      "at": "2026-12-13T22:51:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:52:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T22:52:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 게이트 3 --check: rulesDir 차이 경우 수 반영 전 3(2026-12-13 22:51:24) → 반영 뒤 0(22:51:35). rulesDir 값 C:\\Projects\\NSCM\\rules → C:\\Projects\\NSCM\\tools\\Harness\\rules. 사본 대비 바뀐 paths.values 키 출력 ['rulesDir'](22:51:44) · 변경 11개 파일 · 대상 목록 밖 변경 9개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+      "log": ".vibe\\logs\\2026-12-13T22-51-04_20261213224220SELF_claude_orch.log",
+      "sec": 55,
+      "costUsd": 0.6431398,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "Doc/vm_multi_project/p9/p9_refs_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T23:00:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.3초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204031256_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261204035314_SELF",
+  "repairRoot": "20261204035314_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797169850165,
+  "autoFp": "b39ffbd44b",
+  "applyStartMs": 1797169863345,
+  "aiEndMs": 1797169919584,
+  "verifyJudge": {
+    "at": "2026-12-13T22:52:06+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2250",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797169926562,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check 를 반영 전(22:51:24), 반영 뒤(22:51:35) 실행. compare2_vs_baseline.diff_non_env_keys 에 rulesDir 가 든 경우 수 3 → 0. 반영 뒤 3경우 모두 ['claudeModel','modelList','claudeModelSet','planModel']. 종료 코드는 전후 모두 1이며 합격 조건에서 제외된 항목임"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "baseline.json 을 python json 으로 읽음. paths.values.rulesDir C:\\Projects\\NSCM\\rules → C:\\Projects\\NSCM\\tools\\Harness\\rules"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "baseline.json.bak_20261213_self2250 과 비교. paths.values 에서 바뀐 키 ['rulesDir'] 1개. paths 에 새로 생긴 키는 updates 1개, paths 밖 최상위 키는 값 동일"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "게이트 3 --check: rulesDir 차이 경우 수 반영 전 3(2026-12-13 22:51:24) → 반영 뒤 0(22:51:35). rulesDir 값 C:\\Projects\\NSCM\\rules → C:\\Projects\\NSCM\\tools\\Harness\\rules. 사본 대비 바뀐 paths.values 키 출력 ['rulesDir'](22:51:44)",
+    "note": "게이트 3 은 모델 설정 키 4개 차이로 전후 모두 실패 표시이며 이 안의 범위 밖임. 검증 명령이 Doc/vm_multi_project/p4/B1 의 게이트 3 결과 파일을 다시 씀. 전체 시험(run_all.js)은 묶음 지시에 따라 미실행"
+  },
+  "snap": "prop_20261213224220_SELF",
+  "earlyClosed": "2026-12-13T22:52:06+09:00"
+}

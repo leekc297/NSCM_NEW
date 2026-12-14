@@ -87,8 +87,25 @@ function kitClTarget(o){ if(!o||!o.startMs) return null; const tgt=(Number(o.tgt
 // 첫 문서 단계 이름(1판 끝 판정)
 function kitClDocStep(name){ return /문서|Excel|docs|resume-docs/i.test(String(name||'')); }
 
+// Ctrl+휠 글자 확대, 축소(R408, 개선안 20261210055458_SELF). 휠 위 = 10% 확대, 아래 = 10% 축소, 0.6~2배. 대상 요소에 CSS 변수 --cz 를 씀
+//   st = 페이지가 넘기는 상태 객체({getState, setState}, 웹뷰에서는 페이지의 vscode). 공용 파일은 페이지 변수 이름을 쓰지 않음
+//   배율은 상태 kitZoom[key] 에 저장하고 다른 상태 키는 그대로 둠. opt.before() 반환값을 opt.after(값) 으로 넘김(스크롤 고정). opt.tip = false 면 배율 표시 안 함
+//   반환 { get, set(z, show) } · 대상 요소가 없으면 null
+function kitZoom(st,selector,key,opt){opt=opt||{};const c=document.querySelector(selector);if(!c)return null;if(c._kz)return c._kz;
+  const rd=function(){try{return (st&&st.getState&&st.getState())||{};}catch(x){return {};}};
+  let z=Number((rd().kitZoom||{})[key])||1;
+  const put=function(){c.style.setProperty('--cz',String(z));};
+  const set=function(v,show){z=Math.min(2,Math.max(0.6,Math.round(Number(v)*10)/10));put();
+    try{const s=rd();const m=Object.assign({},s.kitZoom||{});m[key]=z;st.setState(Object.assign({},s,{kitZoom:m}));}catch(x){/* 상태 저장 실패 = 이번 창에서만 유지 */}
+    if(show&&opt.tip!==false){let t=c._kzTip;if(!t){t=document.createElement('div');t.className='cztip';document.body.appendChild(t);c._kzTip=t;}t.textContent=Math.round(z*100)+'%';t.hidden=false;clearTimeout(c._kzH);c._kzH=setTimeout(function(){t.hidden=true;},900);}
+    return z;};
+  put();
+  c.addEventListener('wheel',function(e){if(!e.ctrlKey||!e.deltaY)return;e.preventDefault();const b=opt.before?opt.before():undefined;set(z+(e.deltaY<0?0.1:-0.1),true);if(opt.after)opt.after(b);},{passive:false});
+  c._kz={get:function(){return z;},set:set};return c._kz;}
+
 const PARTS = {
   cl: [kitClTarget, kitClDocStep],
+  zoom: [kitZoom],
   md: [mdEsc, mdInline, mdHtml],
   sel: [kitSelVisible, kitSelRange, kitSelScope, kitSelAll],
   drag: [kitDrag],
@@ -102,11 +119,11 @@ function script(only) {
   return out.join('\n');
 }
 
-const GLASS_VARS = `:root{--fg:var(--vscode-editor-foreground,#ccc);--g1:color-mix(in srgb,var(--fg) 5%,transparent);--g2:color-mix(in srgb,var(--fg) 9%,transparent);--gb:color-mix(in srgb,var(--fg) 14%,transparent);--acc:var(--vscode-charts-blue,#3794ff);--acc2:var(--vscode-charts-purple,#a371f7)}
+const GLASS_VARS = `:root{--fg:var(--vscode-editor-foreground,#ccc);--g1:color-mix(in srgb,var(--fg) 5%,transparent);--g2:color-mix(in srgb,var(--fg) 9%,transparent);--gb:color-mix(in srgb,var(--fg) 14%,transparent);--acc:var(--vscode-charts-blue,#3794ff);--acc2:var(--vscode-charts-purple,#a371f7);--ok:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 55%,#8b93a7)}
 body{background:radial-gradient(1100px 460px at 8% -12%,color-mix(in srgb,var(--acc) 15%,transparent),transparent 62%),radial-gradient(900px 440px at 104% -6%,color-mix(in srgb,var(--acc2) 12%,transparent),transparent 58%),var(--vscode-editor-background);background-attachment:fixed}
 .glass{background:var(--g1);border:1px solid var(--gb);border-radius:12px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 6px 22px rgba(0,0,0,.16)}`;
 const GLASS_REDUCE = '@media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vscode-editor-background)}}';
 /** 글래스 CSS. reduce = false 면 투명도 줄이기 규칙을 빼고 줌(호출한 쪽에 더 넓은 규칙이 있을 때) */
 function glassCss(reduce) { return reduce === false ? GLASS_VARS : `${GLASS_VARS}\n${GLASS_REDUCE}`; }
 
-module.exports = { script, glassCss, mdEsc, mdInline, mdHtml, MD_BT, kitClTarget, kitClDocStep };
+module.exports = { script, glassCss, mdEsc, mdInline, mdHtml, MD_BT, kitClTarget, kitClDocStep, kitZoom };

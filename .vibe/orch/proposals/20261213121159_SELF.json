@@ -1,0 +1,37 @@
+{
+  "id": "20261213121159_SELF",
+  "at": "2026-12-13T12:11:59+09:00",
+  "ms": 1797131519113,
+  "source": "self",
+  "status": "pending",
+  "sig": "제안 엔진 vm tobe propose.js 의 도메인 팩 기본 폴더가 설치 폴더 기준 상대 위치",
+  "title": "제안 엔진 vm-tobe-propose.js 의 도메인 팩 기본 폴더가 설치 폴더 기준 상대 위치",
+  "evidence": "tools/VibeManager/vm-tobe-propose.js:94 PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain'). readPackNeeds 가 packsDir 인자가 없으면 이 값을 씀. 설치 폴더에서는 C:/Users/LG/.vscode/extensions/packs/domain 을 가리킴",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "__dirname 기준 ../packs/domain → vm-wizard-model basePaths().packsDir 아래 domain",
+  "verify": "저장소 밖 사본에서 needsFor('MES', {}) 결과가 저장소에서 부른 결과와 같은지 node 로 비교. 반영 전 미측정. 기대값 = 두 결과 같음",
+  "rollback": "vm-tobe-propose.js .bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204215108_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261213225320_SELF",
+  "at": "2026-12-13T22:53:20+09:00",
+  "ms": 1797170000760,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_orch_usercheck.js 에서 사라진 un batchprematuredone 시험 표본 되살리기",
+  "title": "t_orch_usercheck.js 에서 사라진 U59 batchPrematureDone 시험 표본 되살리기",
+  "evidence": "지금 tools/VibeManager/test/t_orch_usercheck.js 에 U59 문구 0줄. 사본 t_orch_usercheck.js.bak_prerestore_20261213_215927 에는 17줄(1101~1120행). 감지기(orch-usercheck.js batchPrematureDone)와 원장 U59 active 는 남아 있음. 사라진 경위는 미확인",
+  "targets": [
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "U59 시험 블록 없음 → 사본 1101~1118행 블록과 원장 확인 목록의 U59 항목을 다시 넣음. 파일 전체를 사본으로 되돌리지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, 출력에 U59 PASS 줄 있음. 지금 값: ALL PASS, 시험 파일의 U59 문구 0줄",
+  "rollback": "t_orch_usercheck.js 를 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204042623_SELF_2",
+  "kind": "detector",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

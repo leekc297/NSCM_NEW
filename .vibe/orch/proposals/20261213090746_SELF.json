@@ -1,0 +1,29 @@
+{
+  "id": "20261213090746_SELF",
+  "at": "2026-12-13T09:07:46+09:00",
+  "ms": 1797120466546,
+  "source": "self",
+  "status": "pending",
+  "sig": "pymssql 접속에 조회 n번 상한 n초 이 걸리지 않음",
+  "title": "pymssql 접속에 조회 1번 상한(300초)이 걸리지 않음",
+  "evidence": "tools/DbConn/dbconn.py:134-140 pyodbc 는 cx.timeout = lim 을 넣음. 141-144 pymssql 은 login_timeout=15 만 넘기고 lim 을 쓰지 않음",
+  "targets": [
+    "tools/DbConn/dbconn.py"
+  ],
+  "before_after": "전: pymssql.connect(..., login_timeout=15). 후: pymssql.connect(..., login_timeout=15, timeout=lim)",
+  "verify": "pyodbc 를 빼고 connect('asis', limit=2) 로 WAITFOR DELAY '00:00:05' 실행. 기대값 = 5초 전에 시간 초과 오류. 반영 전 미측정",
+  "rollback": "dbconn.py pymssql.connect 의 timeout 인자 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204095115_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

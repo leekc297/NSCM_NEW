@@ -80,5 +80,13 @@ def main(mid):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2: sys.exit(__doc__)
-    sys.exit(selftest() if sys.argv[1] == '--selftest' else main(sys.argv[1].upper()))
+    # 2026-12-10 개선안 20261204041645_SELF: '-' 옵션은 허용 목록만. 모르는 옵션, 인자 없음 = 파일 쓰기 전에 사용법 출력 뒤 2
+    _a = sys.argv[1:]
+    if '--help' in _a or '-h' in _a:
+        print(__doc__); sys.exit(0)
+    _bad = [x for x in _a if x.startswith('-') and x not in ('--selftest',)]
+    if _bad:
+        print(__doc__); print(f'[display_sort_check] 모르는 옵션 {_bad}. 결과 파일을 쓰지 않음'); sys.exit(2)
+    if not _a:
+        print(__doc__); print('[display_sort_check] 화면ID 없음'); sys.exit(2)
+    sys.exit(selftest() if _a[0] == '--selftest' else main(_a[0].upper()))

@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:47:21+09:00",
   "ms": 1796770041006,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|n줄과n줄의응답중경고가vma창thisfree에서도vmun으로보",
   "title": "사용자 지시 R431 같은 문제: tools/VibeManager/workbench.js:1357 1357줄과 1423줄의 응답 중 경고가 VMA 창(this.free)에서도 'VMU#n' 으로 보임",
   "evidence": "규칙 R431 \"화면 ID 없는 작업 창 실행은 VMO 상황판, JARVIS, 알림 등 모든 현황 표시에서 VMA 로 표시하고 VMU 번호를 붙이지 않음\" (원래 지시 2026-12-04 01:23 \"VMA 에서의 작업이 VMO 의 모니터링에 VMU #1 으로 보이는 것 같습니다. 이게 맞으면 VMA 로 정정되도록 해주세요.\") · tools/VibeManager/workbench.js:1357 if (this.claudeProc) { vscode.window.showWarningMessage(`VMU#${this.inst}: AI Agent 가 아직 응답 중입니다. 중지 후 다시 보내세요.`); return Promise.resolve(null); }",
@@ -107,7 +107,48 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T09:04:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T09:07:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8887, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0904"
+    },
+    {
+      "at": "2026-12-14T09:07:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T09:13:34+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js, t_packs.js 98초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-14T09:13:38+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261214091042_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612140 · 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8888, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 98초(다시 실패 2) · 대상 파일 90개 복원(workbench.js AI 편집 1건만 되돌림(반영 전과 같음) / t_vma_win_label.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/workbench.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-14T09-07-47_20261209074721SELF_claude_orch.log",
+      "sec": 46,
+      "costUsd": 0.5940076000000001,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T09:20:48+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261214092047_SELF 로 다시 올림(자동 반영). 원인 이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-14 09:07:40)와 반영 뒤 게이트(09:13:38)가 둘 다 시험 304/306, FAIL 5 임. PASS 는 8887 → 8888 로 1건 늘었고, 이 안이 t_vma_win_label.js 에 더한 시험 1건과 같음. (2) t_orch_agent.js FAIL 3 의 원인은 tools/VibeManager/orch-improve.js:186~197 linkIncidents 임. :190 이 조치 중(acting) 사건도 대상으로 하고 :193 이 pr.incident 일치만으로 통과시켜 :194 가 handler 를 붙임. t_orch_agent.js:79 와 :99 는 handler 가 없어야 통과함. (3) 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214091042_INC)가 들어 있음. orch-improve.js:613 gateKey 는 PASS, FAIL 건수, 줄 번호, 초만 빼고 번호는 빼지 않아 :628 gateNewBad 가 새 항목으로 셈. 반영 전 게이트의 실패 문장 원문은 이력에 없어 직접 대조는 미확인. "
+    }
+  ],
   "plain": {
     "what": "화면 ID 없는 작업 창 실행은 VMO 상황판, JARVIS, 알림 등 모든 현황 표시에서 VMA 로 표시하고 VMU 번호를 붙이지 않음 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -208,12 +249,49 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:53:10",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797206663860,
+  "autoFp": "805ebb6e26",
+  "applyStartMs": 1797206865644,
+  "aiEndMs": 1797206913480,
+  "verifyJudge": {
+    "at": "2026-12-14T09:08:39+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801954390048,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_vma_win_label.js"
+    ],
+    "verify_result": "2026-12-14 09:08 실행(반영 전 → 반영 뒤). node --check tools/VibeManager/workbench.js: 오류 출력 없음 → 오류 출력 없음. 응답 중 경고의 VMU#${this.inst} 고정 표기: 2곳(1408, 1474줄) → 0곳. node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager: 반영 전 미실행 → 'PASS ⑥ 응답 중 경고 2곳 = VMA, VMU#n [\"VMA,VMU#2\",\"VMA,VMU#2\"]', 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: 위반 2 → 위반 2. run_all.js 는 VMO 게이트 판정 항목이라 미실행.",
+    "verify_items": [],
+    "note": "앞선 반영 8건 뒤에도 두 줄에 결함이 남아 있어 고침. 개선안의 1357, 1423줄은 현재 1408, 1474줄임. winNm(1470줄)은 현재 VMA#n 형식이라 before_after 에 적힌 식과 다름. 승인된 식을 그대로 적용해 경고는 번호 없이 VMA 로 표시함. 동작 변경 시험 1건을 targets 안 t_vma_win_label.js 에 추가함. 실제 창의 경고 표시는 미확인."
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8888, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 98초(다시 실패 2)",
+    "newBad": [
+      "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261214091042_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612140"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-14T09:20:46+09:00",
+    "decision": "revise",
+    "cause": "이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-14 09:07:40)와 반영 뒤 게이트(09:13:38)가 둘 다 시험 304/306, FAIL 5 임. PASS 는 8887 → 8888 로 1건 늘었고, 이 안이 t_vma_win_label.js 에 더한 시험 1건과 같음. (2) t_orch_agent.js FAIL 3 의 원인은 tools/VibeManager/orch-improve.js:186~197 linkIncidents 임. :190 이 조치 중(acting) 사건도 대상으로 하고 :193 이 pr.incident 일치만으로 통과시켜 :194 가 handler 를 붙임. t_orch_agent.js:79 와 :99 는 handler 가 없어야 통과함. (3) 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214091042_INC)가 들어 있음. orch-improve.js:613 gateKey 는 PASS, FAIL 건수, 줄 번호, 초만 빼고 번호는 빼지 않아 :628 gateNewBad 가 새 항목으로 셈. 반영 전 게이트의 실패 문장 원문은 이력에 없어 직접 대조는 미확인. ",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-14T09-19-16_claude_orch.log",
+    "costUsd": 1.0634218,
+    "sec": 90
+  },
+  "supersededBy": "20261214092047_SELF"
 }

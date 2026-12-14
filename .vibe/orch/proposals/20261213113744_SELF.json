@@ -1,0 +1,29 @@
+{
+  "id": "20261213113744_SELF",
+  "at": "2026-12-13T11:37:44+09:00",
+  "ms": 1797129464157,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 표본 머리글 검사 종류 를 cond_kind 로 읽지 못하고 컨트롤 그리드 열 표가 n행",
+  "title": "p11 표본 머리글 '검사 종류'를 cond_kind 로 읽지 못하고 컨트롤, 그리드 열 표가 0행",
+  "evidence": "2026-12-13 표본 Markdown 3개만 실행: validations.csv 10행 전부 미해결(필수 열 없음: cond_kind), controls.csv 0행, grid_columns.csv 0행. 표본 TST0001 md 50줄 머리글은 '검사 종류', spec_xlsx.py:107 cond_kind 별칭은 '검증 종류', '종류'. 컨트롤 표(20줄)와 그리드 열 표(29줄)는 원본에 있음. 0행 원인은 미확인",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+  ],
+  "before_after": "cond_kind 별칭에 '검사 종류' 없음 → 추가. 컨트롤, 그리드 열 표 0행 → 원인 확인 뒤 표의 행을 원장 행으로 읽음",
+  "verify": "python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <임시 폴더> <sample_src 의 md 3개>: validations.csv 미해결 10 → 0, controls.csv 0행 → 1행 이상, grid_columns.csv 0행 → 1행 이상. spec_xlsx.py --selftest 와 spec_md.py --selftest 통과(반영 전 미측정)",
+  "rollback": "spec_xlsx.py 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205170850_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

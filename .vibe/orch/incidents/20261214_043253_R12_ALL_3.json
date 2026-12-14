@@ -1,0 +1,103 @@
+{
+  "id": "20261214_043253_R12_ALL_3",
+  "at": "2026-12-14T04:32:53+09:00",
+  "ms": 1797190373967,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 11분 연속 2026-12-14 04:05",
+  "screen": "",
+  "sig": "R12|S13|U51|1797188724358",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-14 04:05~2026-12-14 04:15 표본 3개 · 차이 최대 49.8%p · 2026-12-14 04:05 VMO 6.8% · taskMgr 25% / 2026-12-14 04:10 VMO 68.4% · taskMgr 25% / 2026-12-14 04:15 VMO 7.2% · taskMgr 57%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1797188724358",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T04:38:47+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T04:40:40+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213180801_SELF 에 붙임"
+    },
+    {
+      "at": "2026-12-14T04:40:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U51 감지기 오판. orch-state.js:205~210 cpuCheck 가 typeperf 실행 전에 읽은 카운터 값(ctr.now)을 오래됨 확인 없이 vmoCpu 로 적어 작업관리자 값과 다른 초를 비교함. orch-usercheck.js:2091~2107 cpuMetricMismatch 는 두 값의 측정 시각 차이를 거르지 않음. 04:05 표본은 확장 프로세스 272초 멈춤(host_block.jsonl:19404)으로 수집이 04:02:54 에 끝나 150초 전 값이 적힘. · 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md · 같은 개선안이 이미 있음 20261213180801_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T04-38-52_inc20261214043253R12ALL3_claude_orch.log",
+      "sec": 101,
+      "turns": 28,
+      "costUsd": 1.1377432,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T04:40:46+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213180801_SELF 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213180801_SELF",
+    "at": "2026-12-14T04:40:46+09:00"
+  },
+  "progressAt": "2026-12-14T04:40:46+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U51 감지기 오판. orch-state.js:205~210 cpuCheck 가 typeperf 실행 전에 읽은 카운터 값(ctr.now)을 오래됨 확인 없이 vmoCpu 로 적어 작업관리자 값과 다른 초를 비교함. orch-usercheck.js:2091~2107 cpuMetricMismatch 는 두 값의 측정 시각 차이를 거르지 않음. 04:05 표본은 확장 프로세스 272초 멈춤(host_block.jsonl:19404)으로 수집이 04:02:54 에 끝나 150초 전 값이 적힘.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "cpu_check.jsonl 사건 표본 3개와 24시간 181행을 samples.jsonl 1초 값과 대조",
+        "result": "15%p 이상 차이 37행 → 기록 뒤 5초 안 가장 가까운 값 기준 1행. 비교 구간을 60초, 120초 옮기면 44행, 48행"
+      },
+      {
+        "grade": "A",
+        "what": "열린 개선안 대조",
+        "result": "원인과 대상이 같은 20261213180801_SELF 가 pending. 대기 사유는 다른 세션이 orch-usercheck.js 를 고치는 중"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 수정이 없어 시험은 미실행. 원인 대조는 2026-12-14 04:39 에 임시 읽기 스크립트로 실행했고 스크립트는 삭제함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정(20261213180801_SELF 와 같음)",
+      "dupOf": "20261213180801_SELF",
+      "level": "L3",
+      "levelWhy": "같은 규칙의 오판 2건 이상. U51 사건 20261210_111708_R12_ALL_2, 20261210_112426_R12_ALL, 20261210_173647_R12_ALL_4, 20261211_183424_R12_ALL_2, 20261214_043253_R12_ALL_3 의 원인이 같음. 공통 원인은 cpuCheck 가 다른 초의 두 값을 한 행에 적는 것임. 고친 안이 효력을 낸 적이 없어 L4 조건에는 해당하지 않음",
+      "impact": "fix",
+      "evidence": "orch-state.js:205~210, orch-usercheck.js:2091~2107. 04:05:24 VMO 6.8(vmoAt 04:02:54)/작업관리자 25 → 04:05:26 수집 값 23.8. 04:10:28 68.4/25 → 04:10:34 24.2. 04:15:58 7.2/57 → 04:16:03 58.4. 24시간 181행 중 15%p 이상 37행 → 1행, vmoAt 이 10초 넘게 늦은 행 30행(2026-12-14 04:39 대조). 수집 중단은 host_block.jsonl:19404 확장 멈춤 272초와 겹침",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261213180801_SELF 의 before_after (3), (4) 와 같음. 전 = typeperf 전 ctr.now 를 vmoCpu 로 적고 24시간 안 행 전부 비교. 후 = typeperf 종료 2초 뒤 같은 초 수집 행과 짝지어 적고, 짝이 맞는 행만 비교",
+      "verify": "20261213180801_SELF 의 verify 와 같음. 지금 값 = key S13|U51|1797188724358 실패 1건(표본 3개). 기대값 = 이 3행에는 pair, winAt 칸이 없어 판정에서 빠지므로 이 key 0건. node tools/VibeManager/test/t_orch_usercheck.js 는 이번에 반영 전 미측정",
+      "rollback": "20261213180801_SELF 의 rollback 과 같음. 반영 전 스냅샷으로 대상 파일 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U51"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-state.js:cpuCheck",
+          "tools/VibeManager/orch-usercheck.js:cpuMetricMismatch"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261213180801_SELF",
+  "autoRec": "2026-12-14T04:40:46+09:00"
+}

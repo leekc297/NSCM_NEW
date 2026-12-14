@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:33:57+09:00",
   "ms": 1796780037885,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "이동 파일 목록 core pack vibecore",
   "title": "이동 파일 목록(CORE, PACK → VibeCore)",
   "evidence": "플랜 :78-79 CORE = C:\\Projects\\VibeCore, PACK = VibeCore/packs/<종류>/<이름>. :505 '약 900파일 이동'. tools 전체 3,500파일(.bak 제외, 12-09 측정), VibeManager 538, Harness 1,001, packs 135",
@@ -18,10 +18,153 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T10:57:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T11:02:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 265/270개 파일 통과(PASS 6926, FAIL 7)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self1057"
+    },
+    {
+      "at": "2026-12-09T11:02:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 11:19:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T11:23:39+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_harness_ps1_parse.js, t_reap_orphans.js, t_spec_ctx.js, t_wb_donemark.js 82.7초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-09T11:23:42+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T11:23:42+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/WORKLOG.md · 새로 어긋난 항목 2건은 개선안 실패로 세지 않음 · 대상 파일 1개 되돌림 · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-09T12:02:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:04:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1202"
+    },
+    {
+      "at": "2026-12-09T12:04:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T12:04:30+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T02:23:42.396Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T12:06:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 12:06:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261209120611_SELF, 20261209120612_SELF"
+    },
+    {
+      "at": "2026-12-09T12:06:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 미측정(move_list.csv 없음) → 반영 뒤 이동 2148 + 남음 689 + 제외 13787 = 16624, 대상 전체 16624 일치(tools+Doc 만 16601 = 16601). 중복 0, sha256 64자 아닌 이동 행 0, 표본 20건 sha/크기 일치, 이동 행 중 제외 경로 0. 시각 2026-12-09 11:14:54 생성, 11:15:41 검증 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T11-02-11_20261209103357SELF2_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p9/move_list.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103357_SELF"
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/WORKLOG.md)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796785345248,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796785467937,
+  "aiEndMs": 1796785472202,
+  "verifyJudge": {
+    "at": "2026-12-09T12:04:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1796783622537,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1202",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796785571195,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 독립 재계산 2026-12-09 11:15:41: move 2148 + stay 689 + exclude 13787 = 16624 = tools 16444 + Doc 157 + .claude 23. tools+Doc 만: 2148 + 666 + 13787 = 16601 = 16444 + 157. dup 0, sha/size 표본 20건 불일치 0. stay 는 생성 규칙의 남음 목록(stay_list.csv 는 다음 안 20261209103358_SELF 대상이라 아직 없음)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv"
+    ],
+    "verify_result": "반영 전 미측정(move_list.csv 없음) → 반영 뒤 이동 2148 + 남음 689 + 제외 13787 = 16624, 대상 전체 16624 일치(tools+Doc 만 16601 = 16601). 중복 0, sha256 64자 아닌 이동 행 0, 표본 20건 sha/크기 일치, 이동 행 중 제외 경로 0. 시각 2026-12-09 11:14:54 생성, 11:15:41 검증",
+    "note": "생성 스크립트 %TEMP%/p9mv/gen_move_list.py(저장소 밖). 분류 판정 = 세 원장 합집합에서 PROJECT 포함이면 남음, 아니면 BASE-TPL > PACK > BASE. .claude 23건은 Claude Code 가 프로젝트 폴더에서 읽어 남음. 이동 뒤 경로 = tools/packs/* → packs/*, 나머지 같은 상대 경로. 제외 건수는 비고 '제외 사유' 칸으로 셈.",
+    "followups": [
+      {
+        "title": "분류 원장에 없는 소스 5건 분류",
+        "evidence": "tools/Role/security/secret_scan.py, test_secret_scan.py, skills/role-security-secret-scan/SKILL.md, skills/role-security-secret-tracked/SKILL.md, tools/VibeManager/templates/project/.env.example.tpl 이 asset_class, pack_members, new_assets_class 어디에도 없음(new_assets_class 10:51 작성 뒤 생김)",
+        "targets": [
+          "Doc/vm_multi_project/p9/new_assets_class.csv"
+        ],
+        "before_after": "5건 미분류(남음) → 분류 행 추가 뒤 move_list 재생성",
+        "verify": "move_list 재생성 뒤 '분류 원장에 없음' 중 .pyc/.vsix/.log 아닌 건수. 지금 5 → 기대 0",
+        "rollback": "추가 행 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "생성물(.pyc, .vsix, .log) 제외 사유 추가 여부",
+        "evidence": "분류 원장에 없음 494건 중 .pyc 389, .vsix 70, .log 27(2026-12-09 11:15 재계산)",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv"
+        ],
+        "before_after": "남음 486건 → 제외 사유 __pycache__/.vsix/.log 로 제외 행",
+        "verify": "제외 행 수 지금 13787 → 기대 14273, 합계 16624 유지",
+        "rollback": "move_list 이전 판으로 재생성",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103357_SELF_2"
 }

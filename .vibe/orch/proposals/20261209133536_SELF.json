@@ -1,0 +1,27 @@
+{
+  "id": "20261209133536_SELF",
+  "at": "2026-12-09T13:35:36+09:00",
+  "ms": 1796790936493,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 게이트 n 재실행 n_self 반영 뒤",
+  "title": "리허설 게이트 5 재실행(20261209132118_SELF 반영 뒤)",
+  "evidence": "%TEMP%/p9_rehearsal/NSCM/tools/Harness/vibe_ctx.py:44 자기 모듈 project_root() 호출로 순환 import, Doc/vm_multi_project/p9/patches/harness.diff:4612",
+  "targets": [
+    "Doc/vm_multi_project/p9/gate5_ledger.json"
+  ],
+  "before_after": "pass False, 화면 3개 exit 1 → 화면 3개 2회 실행 exit 0, 행 다중집합 차이 0",
+  "verify": "p9_gates.py --gates 5. 지금 값 = exit [1,1,1,1,1,1], rows None. 기대 = row_diff 0, 기준 행 수 SCP0005 1357, DMF0042 2685, SSP0014 1068 참고",
+  "rollback": "gate5_ledger.json 을 이번 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103420_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261209131514_SELF"
+}

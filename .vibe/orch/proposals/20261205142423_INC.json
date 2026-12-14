@@ -22,9 +22,23 @@
   "levelWhy": "결함 1건(삭제 크기를 보지 않는 창 로드 대기와 알림 누락). U43 과거 사건 18건은 대기 사유가 서로 다르고 이 원인과 같은 사례는 incidents 폴더에서 0건이라 L3 조건(같은 원인 재발 2건 이상)에 해당하지 않음",
   "incident": "20261205_134059_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12 23:22:58",
+      "by": "VMO",
+      "what": "앞 차례 20261204192319_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "시간 초과 보류(앞 차례 20261204192319_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 23:22:58",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261204192319_INC"
+  },
+  "autoWaitMs": 1802269378878,
+  "autoTried": false
 }

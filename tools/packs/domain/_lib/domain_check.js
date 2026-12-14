@@ -12,6 +12,10 @@
 //     E entities.csv rel_target → entity_id 있음, 고아 엔터티(어느 모듈 entities 에도 없음) 0(G3)
 //     P modules.csv pattern → ui_patterns/<패턴>.json 있음, ui_patterns bundle → bundles.json key 있음, bundles pattern → pattern_keys 안
 //     N needs.json, bundles.json 기능 ref → tools/catalog/components.json kinds.key 또는 grid.<grid_features.key>
+//     R rules/*.json, rules/*.csv entity_id → entities.csv entity_id 있음. CSV 는 계약 csv_columns, csv_files 열과 값 목록도 검사
+//     A entities.csv attr_id, industry/*.json entity_add attr_id 를 '_' 로 나눈 약어 → glossary.csv abbr 에 있음
+//     S seed/*.csv entity_id, attr_id → entities.csv(업종 추가 칸 포함)에 있음, group_id → glossary.csv kind 코드 그룹 term_id 에 있음
+//     I industry/<업종 키>.json key = 파일 이름
 //   업무 분야 키가 business_needs.json businesses 에 없으면 경고(domain-scm 처럼 짧은 이름을 쓰는 경우)
 const fs = require('fs');
 const path = require('path');
@@ -150,7 +154,7 @@ function checkDomainPack(dir, refs) {
   refs = refs || loadRefs();
   const C = refs.contract; const files = C.files || {};
   const errors = [], warnings = [];
-  const counts = { modules: 0, screens: 0, entities: 0, relations: 0, orphans: 0, patterns: 0, bundles: 0, needsRefs: 0, bundleRefs: 0 };
+  const counts = { modules: 0, screens: 0, entities: 0, relations: 0, orphans: 0, patterns: 0, bundles: 0, needsRefs: 0, bundleRefs: 0, ruleCsvFiles: 0, ruleCsvRows: 0, industry: 0, unregistered: 0, seedFiles: 0, seedRows: 0, seedBadRefs: 0 };
   const rel = path.relative(ROOT, dir).replace(/\\/g, '/');
 
   // F pack.json
@@ -177,7 +181,7 @@ function checkDomainPack(dir, refs) {
   const common = C.common_columns || [];
   const modules = files['modules.csv'] ? checkCsv(dir, 'modules.csv', files['modules.csv'], common, errors) : null;
   const entities = files['entities.csv'] ? checkCsv(dir, 'entities.csv', files['entities.csv'], common, errors) : null;
-  if (files['glossary.csv']) checkCsv(dir, 'glossary.csv', files['glossary.csv'], common, errors);
+  const glossary = files['glossary.csv'] ? checkCsv(dir, 'glossary.csv', files['glossary.csv'], common, errors) : null;
 
   // E 엔터티 키, 관계
   const entIds = new Set((entities || []).map(r => r.entity_id).filter(Boolean));
@@ -252,12 +256,66 @@ function checkDomainPack(dir, refs) {
     });
   }
 
-  // rules/ 엔터티 참조
+  // R rules/ 엔터티 참조(json 1개 = 규칙 1개, csv 1행 = 규칙 1행)
   const rDir = path.join(dir, 'rules');
   if (fs.existsSync(rDir) && fs.statSync(rDir).isDirectory()) {
     for (const f of fs.readdirSync(rDir).filter(x => x.endsWith('.json'))) {
       const r = readJsonSafe(path.join(rDir, f), errors, `rules/${f}`);
       if (r && r.entity_id && entities && !entIds.has(r.entity_id)) errors.push(`rules/${f} entity_id '${r.entity_id}' 엔터티 없음`);
+    }
+    const rs = files['rules/'] || {};
+    for (const f of fs.readdirSync(rDir).filter(x => x.toLowerCase().endsWith('.csv')).sort()) {
+      const own = (rs.csv_files || {})[f];
+      const rows = checkCsv(dir, `rules/${f}`, { columns: (rs.csv_columns || []).concat((own && own.columns) || []) }, common, errors);
+      if (!rows) continue;
+      counts.ruleCsvFiles++; counts.ruleCsvRows += rows.length;
+      if (entities) rows.forEach((r, i) => { if (r.entity_id && !entIds.has(r.entity_id)) errors.push(`rules/${f}:${i + 2} entity_id '${r.entity_id}' 엔터티 없음`); });
+    }
+  }
+
+  // I industry/ key = 파일 이름. 업종 추가 칸(entity_add)은 아래 A, S 검사에서 entities.csv 칸과 같이 봄
+  const attrs = (entities || []).map((r, i) => ({ entity: r.entity_id, attr: r.attr_id, at: `entities.csv:${i + 2}` })).filter(a => a.attr);
+  const iDir = path.join(dir, 'industry');
+  if (fs.existsSync(iDir) && fs.statSync(iDir).isDirectory()) {
+    for (const f of fs.readdirSync(iDir).filter(x => x.endsWith('.json')).sort()) {
+      const j = readJsonSafe(path.join(iDir, f), errors, `industry/${f}`);
+      if (!j) continue;
+      counts.industry++;
+      if (j.key !== f.replace(/\.json$/, '')) errors.push(`industry/${f} key '${j.key}' 가 파일 이름과 다름`);
+      if (j.entity_add === undefined) continue;
+      if (!Array.isArray(j.entity_add)) { errors.push(`industry/${f} entity_add 가 목록이 아님`); continue; }
+      j.entity_add.forEach((a, i) => {
+        if (!a || !a.attr_id) errors.push(`industry/${f} entity_add[${i}] attr_id 없음`);
+        else attrs.push({ entity: a.entity_id, attr: String(a.attr_id), at: `industry/${f} entity_add[${i}]` });
+      });
+    }
+  }
+
+  // A 칸 이름 약어 → glossary.csv abbr
+  if (glossary) {
+    const abbr = new Set(glossary.map(r => r.abbr).filter(Boolean));
+    for (const a of attrs) {
+      const miss = a.attr.split('_').filter(x => !abbr.has(x));
+      if (miss.length) { counts.unregistered++; errors.push(`${a.at} attr_id '${a.attr}' 약어 '${miss.join(', ')}' 가 glossary.csv abbr 에 없음`); }
+    }
+  }
+
+  // S seed/ 키 참조
+  const sDir = path.join(dir, 'seed');
+  if (fs.existsSync(sDir) && fs.statSync(sDir).isDirectory()) {
+    const attrKeys = new Set(attrs.map(a => `${a.entity}.${a.attr}`));
+    const groups = new Set((glossary || []).filter(r => r.kind === '코드 그룹').map(r => r.term_id));
+    const bad = m => { counts.seedBadRefs++; errors.push(m); };
+    for (const f of fs.readdirSync(sDir).filter(x => x.toLowerCase().endsWith('.csv')).sort()) {
+      const rows = checkCsv(dir, `seed/${f}`, {}, [], errors);
+      if (!rows) continue;
+      counts.seedFiles++; counts.seedRows += rows.length;
+      rows.forEach((r, i) => {
+        const at = `seed/${f}:${i + 2}`;
+        if (entities && r.entity_id && !entIds.has(r.entity_id)) bad(`${at} entity_id '${r.entity_id}' 엔터티 없음`);
+        else if (entities && r.attr_id && !attrKeys.has(`${r.entity_id || ''}.${r.attr_id}`)) bad(`${at} attr_id '${r.entity_id || ''}.${r.attr_id}' 칸 없음`);
+        if (glossary && r.group_id && !groups.has(r.group_id)) bad(`${at} group_id '${r.group_id}' 가 glossary.csv 코드 그룹에 없음`);
+      });
     }
   }
 
@@ -294,9 +352,12 @@ function writePack(dir, over = {}) {
     'processes.md': '## F1 생산\n\n| 단계 번호 | 단계 이름 | module_id | min_grade |\n|---|---|---|---|\n| 1 | 지시 | WO | S |\n',
     'ui_patterns/query_grid.json': JSON.stringify({ key: 'query_grid', label: '조회 그리드', areas: [{ id: 'cond', kind: 'cond' }], actions: [{ id: 'search', label: '조회', min_grade: 'S' }], bundle: 'B_QUERY' }),
     'industry/general.json': JSON.stringify({ key: 'general', label: '일반', trace_unit: 'lot', process_type: 'discrete' }),
-    'glossary.csv': '﻿term_id,label_ko,label_en,abbr,kind,row_status,note\nWO,작업지시,Work Order,WO,업무 용어,초안,\n',
+    'glossary.csv': '﻿term_id,label_ko,label_en,abbr,kind,row_status,note\nWO,작업지시,Work Order,WO,업무 용어,초안,\nNO,번호,Number,NO,칸 접미사,초안,\nWO_STATUS,작업지시 상태,Work Order Status,WO_STATUS,코드 그룹,초안,\n',
     'seed/WO_STATUS.csv': '﻿group_id,code,name,sort,min_grade,confirm,row_status,note\nWO_STATUS,10,지시,1,S,고정,초안,\n',
     'rules/wo_status.json': JSON.stringify({ key: 'wo_status', kind: '상태 전이', entity_id: 'WORK_ORDER', body: [], min_grade: 'S' }),
+    'rules/state_transitions.csv': '﻿rule_key,entity_id,status_field,from_status,to_status,action,role,min_grade,row_status,note\n' +
+      'WO_STATUS,WORK_ORDER,WO_STATUS,,대기,지시 등록,생산 관리자,S,초안,최초 상태\n' +
+      'WO_STATUS,WORK_ORDER,WO_STATUS,대기,확정,지시 확정,생산 관리자,S,초안,\n',
     'needs.json': JSON.stringify({ business: 'mes', required: [{ ref: 'grid.virtualRows', label: '대량 행', min_grade: 'S' }], optional: [{ ref: 'chart', label: '차트', min_grade: 'M' }], row_source: '플랜 초안(제품 문서, 팩 프로브 미확인)' }),
     'bundles.json': JSON.stringify([{ key: 'B_QUERY', pattern: 'query_grid', components: [{ ref: 'grid', role: '목록', required: 'Y' }, { ref: 'form', role: '조건', required: 'Y' }], grades: { S: '필수', M: '필수', L: '필수', E: '필수' } }])
   }, over);
@@ -314,6 +375,7 @@ function selftest() {
     const good = checkDomainPack(make('domain-mes'), refs);
     ok(good.ok, '통과 표본 domain-mes 오류 0', good.errors.join(' / '));
     ok(good.counts.modules === 2 && good.counts.entities === 3 && good.counts.relations === 2, `통과 표본 건수 모듈 ${good.counts.modules}, 엔터티 ${good.counts.entities}, 관계 ${good.counts.relations}`);
+    ok(good.counts.ruleCsvFiles === 1 && good.counts.ruleCsvRows === 2, `통과 표본 규칙 csv 파일 ${good.counts.ruleCsvFiles}, 행 ${good.counts.ruleCsvRows}`);
     const cases = [
       ['계약 형식 axis', { 'pack.json': JSON.stringify({ name: 'domain-mes', axis: 'tobeFe', provides: ['domainPack'] }) }, /axis/],
       ['계약 형식 domainPack 없음', { 'pack.json': JSON.stringify({ name: 'domain-mes', axis: 'domain', provides: [] }) }, /domainPack 없음/],
@@ -326,11 +388,18 @@ function selftest() {
       ['ui_patterns 참조 파일 없음', { 'modules.csv': 'module_id,module_name,screen_key,screen_name,pattern,entities,include_S,include_M,include_L,include_E,row_status\nWO,작업지시,WO_LIST,조회,master_detail,WORK_ORDER;ITEM;PROD_RESULT,필수,필수,필수,필수,초안\n' }, /ui_patterns\/master_detail\.json 없음/],
       ['ui_patterns bundle 참조 없음', { 'ui_patterns/query_grid.json': JSON.stringify({ key: 'query_grid', label: '조회', areas: [], actions: [], bundle: 'B_NONE' }) }, /bundle 'B_NONE'/],
       ['needs 기능 id 없음', { 'needs.json': JSON.stringify({ business: 'mes', required: [{ ref: 'grid.hologram' }], optional: [], row_source: 'x' }) }, /'grid\.hologram' 가 components\.json 에 없음/],
-      ['bundles 기능 id 없음', { 'bundles.json': JSON.stringify([{ key: 'B_QUERY', pattern: 'query_grid', components: [{ ref: 'teleport' }], grades: {} }]) }, /'teleport' 가 components\.json 에 없음/]
+      ['bundles 기능 id 없음', { 'bundles.json': JSON.stringify([{ key: 'B_QUERY', pattern: 'query_grid', components: [{ ref: 'teleport' }], grades: {} }]) }, /'teleport' 가 components\.json 에 없음/],
+      ['rules csv entity_id 엔터티 없음', { 'rules/validations.csv': 'rule_key,entity_id,field,check,message,min_grade,row_status,note\nWO_QTY_POS,WORK_ORDER,WO_QTY,WO_QTY > 0,0보다 커야 합니다.,S,초안,\nMC_USE,MACHINE,MC_CD,USE_YN = Y,사용하지 않는 설비입니다.,S,초안,\n' }, /^rules\/validations\.csv:3 entity_id 'MACHINE' 엔터티 없음/],
+      ['rules csv entity_id 열 없음', { 'rules/custom.csv': 'rule_key,min_grade,row_status\nX,S,초안\n' }, /^rules\/custom\.csv 필수 열 없음 entity_id/],
+      ['rules csv 계산식 빈칸', { 'rules/calculations.csv': 'rule_key,entity_id,target,expr,when,min_grade,row_status,note\nCALC_A,WORK_ORDER,WO_QTY,,저장,S,초안,\n' }, /^rules\/calculations\.csv:2 필수 값 빈칸 expr/],
+      ['칸 이름 약어 glossary 미등록(entities, industry entity_add)', { 'entities.csv': 'entity_id,entity_name,attr_id,min_grade,rel_target,rel_kind,row_status\nITEM,품목,,S,,,초안\nWORK_ORDER,작업지시,,S,,,초안\nWORK_ORDER,작업지시,WO_ZZZ,S,,,초안\nPROD_RESULT,생산실적,,M,,,초안\n', 'industry/general.json': JSON.stringify({ key: 'general', label: '일반', trace_unit: 'lot', process_type: 'discrete', entity_add: [{ entity_id: 'ITEM', attr_id: 'YYY_NO' }] }) }, [/^entities\.csv:4 attr_id 'WO_ZZZ' 약어 'ZZZ'/, /^industry\/general\.json entity_add\[0\] attr_id 'YYY_NO' 약어 'YYY'/]],
+      ['seed 키 참조 없음(entity_id, attr_id, group_id)', { 'seed/WO_STATUS.csv': 'group_id,code,name,sort,min_grade,confirm,entity_id,attr_id,row_status\nWO_STATUS,10,지시,1,S,고정,MACHINE,WO_NO,초안\nWO_STATUS,20,확정,2,S,고정,WORK_ORDER,WO_NONE,초안\nNO_GROUP,30,완료,3,S,고정,WORK_ORDER,WO_NO,초안\n' }, [/^seed\/WO_STATUS\.csv:2 entity_id 'MACHINE' 엔터티 없음/, /^seed\/WO_STATUS\.csv:3 attr_id 'WORK_ORDER\.WO_NONE' 칸 없음/, /^seed\/WO_STATUS\.csv:4 group_id 'NO_GROUP'/]],
+      ['industry key 파일 이름과 다름', { 'industry/general.json': JSON.stringify({ key: 'food', label: '일반', trace_unit: 'lot', process_type: 'discrete' }) }, /^industry\/general\.json key 'food' 가 파일 이름과 다름/],
+      ['rules csv min_grade 목록 밖', { 'rules/validations.csv': 'rule_key,entity_id,field,check,message,min_grade,row_status,note\nWO_QTY_POS,WORK_ORDER,WO_QTY,WO_QTY > 0,0보다 커야 합니다.,X,초안,\n' }, /^rules\/validations\.csv:2 min_grade 값 'X'/]
     ];
     cases.forEach(([label, over, re], i) => {
       const r = checkDomainPack(make(`domain-mes${i}`, over), refs);
-      ok(!r.ok && has(r, re), `실패 표본 ${label}`, r.errors.join(' / ') || '오류 0');
+      ok(!r.ok && [].concat(re).every(x => has(r, x)), `실패 표본 ${label}`, r.errors.join(' / ') || '오류 0');
     });
     // X 회사 고유 값 금지어: 표본 파일 1건 넣으면 실패
     const fcases = [

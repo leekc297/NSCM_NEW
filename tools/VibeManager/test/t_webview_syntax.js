@@ -66,7 +66,7 @@ try { const fs = require('fs'); const os = require('os'); const fp = require(pat
 try { const html = require(path.join(dir, 'orchestra')).html({ root: 'C:\\x', vibeDir: 'C:\\x\\.vibe', extDir: dir, language: 'ko' }, {}); const tabs = [...html.matchAll(/class="tab" data-t="(\w+)"/g)].map(m => m[1]); const miss = tabs.filter(t => !new RegExp(`class="pane" id="${t}"`).test(html));
   chk('orchestra: 탭 순서(Overview, Role, Issues, Agent, Dictionary, Log) · 기능 탭 없음(2026-12-08 Role 은 Overview 다음, History 는 Issues 아래)', tabs.join() === 'board,role,agent,dict,log' && /data-t="role"[^>]*>[^]*?class="tab tgrp" data-t="fix"[^>]*>[^]*?data-t="agent"/.test(html), tabs.join());
   { const lab = [...html.matchAll(/<button class="tab(?: tgrp| stab)?" data-t="(\w+)"[^>]*>([^<]*)/g)].map(m => m[2]);
-    chk('orchestra: Role 이름 영문(2026-12-08 사용자 지시, 언어와 관계없음)', /function roleName\(r\)\{ return r\.en\|\|r\.ko; \}/.test(html) && require(path.join(dir, 'orch-roles')).ROLES.map(r => r.en).join() === 'Consultant,PM,DBA,DB Engineer,Security Specialist,Solution Engineer,FE Engineer,4GL Engineer');
+    chk('orchestra: Role 이름 영문(2026-12-08 사용자 지시, 언어와 관계없음)', /function roleName\(r\)\{ return r\.en\|\|r\.ko; \}/.test(html) && require(path.join(dir, 'orch-roles')).ROLES.map(r => r.en).join() === 'PM,Consultant,DBA,DB Engineer,Security Specialist,Solution Engineer,FE Engineer,4GL Engineer');
     chk('orchestra: PM 이 나눈 작업 표시(PM 표지), 나눔, 보류 상태 색, 보류 다시 단추(2026-12-08)', /class=\\?"rpm\\?"/.test(html) && /\.rst\.s-split\{/.test(html) && /\.rst\.s-hold\{/.test(html) && /\^\(fail\|stop\|hold\)\$/.test(html));
     chk('orchestra: 탭 글자 영문(2026-12-08 사용자 지시 VMO Tabpage 영문)', lab.join() === 'Overview,Role,Issues,Agent,Dictionary,Log,Events,Fixes,Health,History', lab.join()); }
   { const sub = (html.match(/<div class="subtabs" id="fixSub">([^]*?)<\/div>/) || [])[1] || ''; const st = [...sub.matchAll(/class="tab stab" data-t="(\w+)"/g)].map(m => m[1]);
@@ -81,6 +81,11 @@ try { const html = require(path.join(dir, 'orchestra')).html({ root: 'C:\\x', vi
   const noTab = ['inc', 'go', 'kc', 'pk', 'sp', 'sv', 'hid'].flatMap(k => html.split(/\r?\n/).filter(l => /<(div|li) class="(nr|kpi|a-n|a-go|tle|hc-it)/.test(l) && l.includes(` data-${k}="`) && !l.includes(`tabindex="0" role="button" data-${k}="`)).map(() => k));
   const nTab = (html.match(/tabindex="0" role="button" data-(inc|go|kc|pk|sp|sv|hid)="/g) || []).length;
   chk('orchestra R282: 클릭 칸 10곳 tabindex, role', !noTab.length && nTab === 10, noTab.join() + ' ' + nTab);
+  // 2026-12-13 개선안 20261212020223_SELF(R508): 작업 모드 칩 = 지금 설정 위치 안내, 누르면 VM 설정 화면. 생성한 HTML 의 코드를 모의 요소로 실행해 봄
+  { const tag = (html.match(/<span class="chip" id="cmode"[^\n]*<\/span>/) || [''])[0]; const ln = scripts(html).join('\n').split(/\r?\n/).find(l => l.startsWith("(function(){ const c=$('cmode')")) || '';
+    const el = {}; const sent = []; try { new Function('$', 'vscode', ln)(() => el, { postMessage: m => sent.push(m.type + ':' + m.command) }); el.onclick(); for (const k of ['Enter', ' ', 'a']) el.onkeydown({ key: k, preventDefault() {} }); el.onkeydown({ key: 'Enter', repeat: true, preventDefault() {} }); } catch (e) { sent.push(e.message); }
+    chk('orchestra R508: 작업 모드 칩 안내 = 설정 > 환경설정 > 작업 모드, 옛 위치(기능 탭) 없음', /title="작업 모드\. 변경 = 설정 > 환경설정 > 작업 모드/.test(tag) && !html.includes('기능 탭 환경설정') && /role="button" tabindex="0"/.test(tag), tag);
+    chk('orchestra R508: 칩 누름, Enter, Space = vibeManager.openSettings', sent.join() === Array(3).fill('cmd:vibeManager.openSettings').join(), sent.join()); }
   const noFv = ['.needtop .nr', '.kpi[data-go]', '.a-go', '.tle', '.hc-it'].filter(s => !html.includes(s + ':focus-visible')); chk('orchestra R282: :focus-visible 테두리 5종', !noFv.length, noFv.join());
   const src = scripts(html).join('\n').split(/\r?\n/); const pick = s => src.find(l => l.startsWith(s)) || '';
   let key = null; let hasF = true; const box = { els: [], contains(x) { return this.els.includes(x); }, querySelectorAll() { return this.els; } };
@@ -104,6 +109,12 @@ try { const html = require(path.join(dir, 'orchestra')).html({ root: 'C:\\x', vi
   // tlBar 를 실행해 칩을 다시 그린 뒤 같은 값의 칩에 초점이 가는지 봄
   const cs = {}; Object.defineProperty(cs, 'innerHTML', { set(h) { doc.activeElement = null; box.els = [...h.matchAll(/data-ch="(\w+)"[^>]*>([^<]*)</g)].map(m => mk({ ch: m[1] }, m[2])); } });
   box.querySelector = q => q === '.tlchips' ? cs : {}; vm.runInContext('const esc=s=>String(s);' + pick('function tlBar('), ctx); const C = [['x', 'X'], ['y', 'Y 1']]; ctx.tlBar('b', C, 'x', '', '');
+  // 2026-12-11 개선안 20261202181546_SELF(R361): Health 상세 여러 개 선택(위아래 나눔, 칸마다 닫기, 칸 수 상한 = ORBIT maxSel 기준)
+  { const c2 = vm.createContext({ $: () => ({ getBoundingClientRect: () => ({ top: 100 }) }), window: { innerHeight: 400 } });
+    vm.runInContext('let scPick=[]; let scPickUser=false;\n' + pick('function scMax(') + '\n' + pick('function scToggle('), c2);
+    const m1 = vm.runInContext('scMax()', c2); vm.runInContext("scToggle('S1');scToggle('S2');scToggle('S3')", c2); const a1 = vm.runInContext('scPick.join()', c2);
+    vm.runInContext("scToggle('S2')", c2); const a2 = vm.runInContext("scPick.join()+'|'+scPickUser", c2); c2.window.innerHeight = 2000; const m2 = vm.runInContext('scMax()', c2);
+    chk('orchestra R361: Health 상세 여러 개(상한 높이 기준 2/4, 넘치면 먼저 고른 것 뺌, 다시 누르면 뺌, 칸마다 닫기, 위아래 나눔 CSS)', m1 === 2 && a1 === 'S2,S3' && a2 === 'S3|true' && m2 === 4 && html.includes('data-scx="') && /#scDetail\.multi\{display:flex;flex-direction:column/.test(html) && /#scDetail\.multi \.hc-slot\{[^}]*max-height:calc/.test(html), [m1, a1, a2, m2].join(' ')); }
   const first = doc.activeElement; doc.activeElement = box.els[1]; ctx.tlBar('b', [['x', 'X'], ['y', 'Y 2']], 'y', '', ''); chk('orchestra 칩: tlBar 다시 그린 뒤 초점 되돌림, 처음 그릴 때는 옮기지 않음', first === null && !!doc.activeElement && doc.activeElement.textContent === 'Y 2', String(doc.activeElement && doc.activeElement.textContent));
 } catch (e) { chk('orchestra 탭 확인', false, e.message); }
 // 2026-11-28 개선안 20261128200412_VISION: 상태색은 테마 변수(--ok, --warn, --bad)만 씀. var(--vscode-..., #색) 대체값과 :root 정의는 허용
@@ -302,4 +313,35 @@ try {
   chk('workbench R282: status 갱신 뒤 같은 단계에 초점, Enter 로 실행', !!t1 && t1 !== t0 && box.contains(t1) && t1.dataset.task === run.dataset.task && ev(t1, 'Enter') === 1 && sent.length === 1 && sent[0].type === 'task', JSON.stringify(sent));
   const no = ['status', 'flow', 'history'].filter(x => !ln(x).includes('kfDraw(')); chk('workbench R282: status, flow, history 갱신 = kfDraw', !no.length, no.join());
 } catch (e) { chk('workbench R282 검사', false, e.message); } finally { if (hm && list0) hm.list = list0; if (root) try { fs.rmSync(root, { recursive: true, force: true }); } catch { } } }
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+// 2026-12-14 개선안 20261210171306_SELF(R319): FLOW 독립 패널, VMU 창 FLOW 탭, 대시보드 탭의 실행 단추 잠금. 생성한 HTML 의 함수를 모의 요소로 실행해 봄
+async function lockTest() {
+  const p = { root: 'C:\\x', vibeDir: 'C:\\x\\.vibe', extDir: dir, language: 'ko' }; const flow = require(path.join(dir, 'flow-panel')); const wb = require(path.join(dir, 'workbench'));
+  const el = (tag, cls, ds) => ({ tagName: tag, cls, dataset: ds, disabled: false, aria: '', setAttribute(k, v) { if (k === 'aria-disabled') this.aria = v; }, click() { if (!this.disabled && this.onclick) this.onclick({ preventDefault() { } }); } });
+  const mkAll = () => [el('TD', 'fc', { task: 'S5.check', id: 'DMF0001' }), el('TD', 'fc', { task: 'S5.check', id: 'DMF0002' }), el('BUTTON', 'fbtn', { act: 'pipeline', id: 'DMF0001' }), el('BUTTON', '', { action: 'run', id: 'S3.agent' }), el('BUTTON', '', { action: 'refresh' })];
+  const pick = (els, q) => els.filter(e => q.split(',').some(s => /td\.fc/.test(s) ? e.cls === 'fc' : /data-act\]/.test(s) ? 'act' in e.dataset : /data-action="run"/.test(s) ? e.dataset.action === 'run' : /\[data-action\]/.test(s) ? 'action' in e.dataset : false));
+  const on = e => e.aria === 'true' && (e.tagName !== 'BUTTON' || e.disabled);
+  const body = (jl, n) => { const i = jl.findIndex(x => x.startsWith('function ' + n + '(')); const k = jl.findIndex((x, j) => j > i && x.startsWith('}')); return jl.slice(i, k + 1).join('\n'); };
+  // FLOW 독립 패널
+  { const js = scripts(flow.html(p, [], '')).join('\n'); const els = mkAll(); const sent = []; const L = {}; const other = { addEventListener() { } };
+    const doc = { querySelectorAll: q => pick(els, q), getElementById: () => other, addEventListener() { }, hasFocus: () => true, activeElement: null, body: null };
+    new Function('acquireVsCodeApi', 'document', 'window', js)(() => ({ postMessage: m => sent.push(m), getState: () => ({}), setState() { } }), doc, { addEventListener: (t, f) => { L[t] = f; } });
+    els[0].click(); els[0].click(); els[2].click(); els[2].click();
+    chk('R319 FLOW 패널: 연달아 눌러도 요청 1번, 누른 칸만 잠금', sent.map(m => m.type).join() === 'task,pipeline' && on(els[0]) && !on(els[1]) && on(els[2]), JSON.stringify(sent));
+    L.message({ data: { type: 'runDone', lock: sent[0].lock } }); chk('R319 FLOW 패널: runDone = 그 칸만 풂', !on(els[0]) && on(els[2])); els[0].click(); chk('R319 FLOW 패널: 푼 뒤 다시 누름 = 요청', sent.length === 3); }
+  // VMU 창 FLOW 탭, 대시보드 탭
+  { const jl = scripts(wb._html({ claudeSession: '' }, Object.assign({ modelList: [], claudeModel: '' }, p), { model: '', permissionMode: 'bypassPermissions' })).join('\n').split(/\r?\n/); let els = mkAll(); const sent = [];
+    const ln = (jl.find(x => x.trim().startsWith("else if(m.type==='runDone')")) || '').trim().replace(/^else /, ''); const c = { querySelector: () => null, querySelectorAll: q => pick(els, q) };
+    const w = new Function('document', 'vscode', `${flow.RUN_LOCK_JS}\n${body(jl, 'bindFlow')}\n${body(jl, 'bindTabContent')}\nfunction msg(m){${ln}}return {bindFlow,bindTabContent,msg};`)({ querySelectorAll: q => pick(els, q), getElementById: () => null }, { postMessage: m => sent.push(m) });
+    const T = { key: 'html:dashboard', pane: { querySelector: () => c } }; const bind = () => { w.bindFlow(); w.bindTabContent(T); }; bind();
+    for (const i of [0, 0, 2, 2, 3, 3, 4, 4]) els[i].click();
+    chk('R319 VMU 탭: 연달아 눌러도 요청 1번(대시보드 새로고침은 잠그지 않음)', sent.map(m => m.type + (m.action ? ':' + m.action : '')).join() === 'flow:task,flow:pipeline,tab:action:run,tab:action:refresh,tab:action:refresh', JSON.stringify(sent));
+    chk('R319 VMU 탭: 누른 단추만 잠금', [0, 1, 2, 3, 4].map(i => +on(els[i])).join('') === '10110'); els = mkAll(); bind();
+    chk('R319 VMU 탭: 잠근 채 다시 그려도 잠금 유지', [0, 1, 2, 3, 4].map(i => +on(els[i])).join('') === '10110');
+    for (const m of sent.slice(0, 3)) w.msg({ type: 'runDone', lock: m.lock }); chk('R319 VMU 탭: runDone = 풂', !els.some(on)); }
+  // 확장 쪽: 시작하면 끝나기 전에 1번, 중복과 오류는 끝날 때 1번, 다른 화면의 시작은 무시
+  { const key = wb.taskRunKey('S5.check', 'dmf0001'); let n = 0; let end; const q = wb.untilRunStart(k => k === key, () => new Promise(r => { end = r; }), () => { n++; });
+    wb.runStarted(wb.taskRunKey('S5.check', 'DMF0002')); const a = n; wb.runStarted(key); const b = n; end(7); const r = await q; chk('R319 untilRunStart: 작업 시작 때 1번 알림, 다른 화면 시작은 무시', a === 0 && b === 1 && n === 1 && r === 7, [a, b, n, r].join());
+    n = 0; await wb.untilRunStart(() => false, async () => { }, () => { n++; }); let er = ''; try { await wb.untilRunStart(() => false, async () => { throw new Error('x'); }, () => { n++; }); } catch (e) { er = e.message; } chk('R319 untilRunStart: 중복, 오류 = 끝날 때 1번 알림, 오류는 그대로 넘김', n === 2 && er === 'x', n + er);
+    const s = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('R319 작업, 체인 시작 자리에서 runStarted 부름', /runningTasks\.add\(key\);\r?\n  try \{ runStarted\(key\);/.test(s) && /\n    runStarted\(taskRunKey\('chain', id\)\);/.test(s)); }
+}
+lockTest().catch(e => chk('R319 잠금 검사', false, e.message)).then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });

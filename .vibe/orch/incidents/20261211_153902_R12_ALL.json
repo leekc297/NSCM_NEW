@@ -1,0 +1,131 @@
+{
+  "id": "20261211_153902_R12_ALL",
+  "at": "2026-12-11T15:39:02+09:00",
+  "ms": 1796971142623,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 20분",
+  "screen": "",
+  "sig": "R12|S13|U27|aiUsage|stale",
+  "count": 1,
+  "repeat": null,
+  "detail": "lastTry 2026-12-11 15:33 · lastOk 2026-12-11 15:18 · nextMs 2026-12-11 15:43 · 갱신 주기 10분 · 기준 20분(주기 2배, 최대 20분) 넘음 · 마지막 오류 사용량 조회 실패: ECONNRESET",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U27|aiUsage|stale",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T15:52:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T15:54:28+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 사용량 조회가 연결 끊김(ECONNRESET), 연결 중단, 시간 초과로 실패해도 다음 시도를 HTTP 429와 같은 10분 뒤로 미룬다(tools/VibeManager/claude-usage.js:10 BACKOFF_MS 600000, tick0 실패 처리 claude-usage.js:85). 감지 기준이 20분(orch-usercheck.js:951, 964)이라 일시적 실패 1번이면 기준에 닿는다. 이번 사건은 15:18:28 정상 조회 뒤 15:33:34, 15:49:15 두 번 연결 끊김으로 실패했다(.vibe/orch/a · 허용 범위 밖 파일 변경 4개: Doc/_doc_style/PR_SSP_ANL_SHIP_PLAN_EE_재수행_점검조치_MSSQL_20261211.sql.style.csv, Doc/_doc_style/PR_SSP_ANL_SHIP_PLAN_EE_재수행_점검조치_ORACLE_20261211.sql.style.csv, Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_EE_재수행_점검조치_MSSQL_20261211.sql, Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_EE_재수행_점검조치_ORACLE_20261211.sql · 개선안 등록 20261211155419_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261211155425_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-11T15-52-46_claude_orch.log",
+      "sec": 85,
+      "turns": 11,
+      "costUsd": 0.7533184,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T15:54:34+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261211155419_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-11T16:05:17+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261211155419_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T14:42:15+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "사용량 조회가 연결 끊김(ECONNRESET), 연결 중단, 시간 초과로 실패해도 다음 시도를 HTTP 429와 같은 10분 뒤로 미룬다(tools/VibeManager/claude-usage.js:10 BACKOFF_MS 600000, tick0 실패 처리 claude-usage.js:85). 감지 기준이 20분(orch-usercheck.js:951, 964)이라 일시적 실패 1번이면 기준에 닿는다. 이번 사건은 15:18:28 정상 조회 뒤 15:33:34, 15:49:15 두 번 연결 끊김으로 실패했다(.vibe/orch/ai_usage_state.json). 시도 간격이 10분보다 긴 이유는 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "ai_usage_state.json 실패 20건 시각과 사유 조회",
+        "result": "2026-12-10 05:13 ~ 12-11 15:49 동안 연결 끊김 16건, 연결 중단 2건, 시간 초과 2건, 토큰 만료 1건"
+      },
+      {
+        "grade": "A",
+        "what": "같은 서명 사건 7건(.vibe/orch/incidents, events.jsonl) 대조",
+        "result": "11-26 ~ 12-09 6건 모두 '다시 점검한 결과 사라짐'으로 닫힘. 원인 수정 없음. 11-28 진단은 토큰 만료만 경고로 낮춤(orch-usercheck.js:957~961)"
+      },
+      {
+        "grade": "A",
+        "what": "claude-usage.js 조회와 재시도, orch-usercheck.js aiUsageStale 판정 읽기",
+        "result": "실패 사유와 상관없이 BACKOFF_MS 10분 적용, 감지 기준 min(주기 x 2, 20분) 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드를 바꾸지 않았고 개선안만 올림. 확인 근거 = 2026-12-11 15:5x 조회한 ai_usage_state.json, incidents 7건",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "AI 주간 한도 조회가 네트워크 오류로 실패하면 1분 뒤 다시 시도(최대 3번), HTTP 429와 토큰 만료는 10분 유지",
+      "evidence": "claude-usage.js:10 BACKOFF_MS 600000, claude-usage.js:85 실패 시 apiNextMs = now + max(BACKOFF_MS, retryAfter), orch-usercheck.js:964 기준 20분, ai_usage_state.json 실패 20건 중 네트워크 계열 20건(연결 끊김 16, 연결 중단 2, 시간 초과 2), 같은 서명 사건 7건(20261126_214226 ~ 20261211_153902)",
+      "targets": [
+        "tools/VibeManager/claude-usage.js",
+        "tools/VibeManager/test/t_claude_usage.js"
+      ],
+      "before_after": "전: 실패하면 사유와 상관없이 10분 뒤 재시도. 1번 실패하면 정상 조회 간격 20분 이상. 후: 실패 사유가 ECONNRESET, ECONNABORTED, ETIMEDOUT, EAI_AGAIN, '시간 초과'이면 60초 뒤 재시도하고 연속 3번까지 허용(모듈 변수 netRetry, 성공하면 0으로 초기화). 그 뒤와 HTTP 429, 토큰 만료, 응답 해석 실패는 종전 10분(retry-after 가 더 길면 그 값). 감지기 aiUsageStale 기준 20분은 그대로 둠. module.exports 에 NET_RETRY_MS 60000, NET_RETRY_MAX 3 추가",
+      "verify": "node tools/VibeManager/test/t_claude_usage.js 에 시험 추가: fetchOnce 를 대신하는 가짜 결과로 tick0 을 돌려 'ECONNRESET 실패 → apiNextMs 차이 60000', '4번째 연속 실패 → 600000', 'HTTP 429 → 600000', '성공 뒤 netRetry 0' 확인. 기존 줄 57 주기 시험 유지. node tools/VibeManager/test/run_all.js 통과. 반영 뒤 ai_usage_state.json fails 에서 네트워크 실패 다음 시도 간격이 60초 근처인지 확인. 기대: 일시 실패 1~2번으로는 U27 오래됨 사건이 생기지 않음(지금 측정값 = 실패 1번에 21분, 이번 사건 15:18 → 15:39). 반영 전 재현 시험은 미측정",
+      "rollback": "claude-usage.js, t_claude_usage.js 를 .bak_20261211_orch 로 되돌림. 네트워크 재시도 분기만 빼면 종전 10분 동작",
+      "level": "L3",
+      "levelWhy": "같은 서명 S13|U27|aiUsage|stale 사건 7건(11-26, 11-27 2건, 11-28, 12-04, 12-09, 12-11)이 고친 뒤 다시 남. 앞 6건 모두 저절로 사라져 닫혔고 원인 수정 없음. 공통 원인 = 실패 뒤 대기 10분이 감지 기준 20분의 절반이라 실패 1번으로 기준에 닿음. 토큰 만료 계열은 11-28에 경고로 분리됨",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U27|aiUsage|stale"
+        ],
+        "funcs": [
+          "tools/VibeManager/claude-usage.js:tick0"
+        ],
+        "events": [
+          "incident title 'U27 AI 주간 한도 값 오래됨' detail 마지막 오류 ECONNRESET|ECONNABORTED|시간 초과"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": [
+      {
+        "title": "AI 주간 한도 조회 시도 간격이 정해진 10분보다 5~15분 늦는 원인 확인",
+        "evidence": "12-11 15:18:28 성공 뒤 첫 시도 15:33:34(15분), 15:33:34 실패 뒤 nextMs 15:43 인데 다음 시도 15:49:15(ai_usage_state.json). tick 10초 setInterval unref(claude-usage.js:94)",
+        "targets": [
+          "tools/VibeManager/claude-usage.js"
+        ],
+        "before_after": "미확인. 확장 호스트 멈춤(.vibe/orch/host_block.jsonl)이나 여러 창의 apiNextMs 차이를 대조한 뒤 정함",
+        "verify": "host_block.jsonl 의 12-11 15:28 ~ 15:50 기록과 시도 시각 대조. 반영 전 미측정",
+        "rollback": "해당 없음(조사 항목)",
+        "impact": "fix"
+      }
+    ],
+    "summary": "다른 작업이 고치는 파일(ac4149bf SQL 3개, 13e4a064 결정 목록)과 대상이 겹치지 않음. open_proposals.md 에서 claude-usage, U27, ECONNRESET 로 찾은 같은 원인 안 없음"
+  },
+  "proposal": "20261211155419_INC",
+  "autoRec": "2026-12-11T15:54:34+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261211155419_INC",
+    "at": "2026-12-11T15:54:34+09:00"
+  },
+  "progressAt": "2026-12-11T15:54:34+09:00",
+  "gone": true
+}

@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -34,6 +34,18 @@
       "turns": 20,
       "costUsd": 0.9188472000000001,
       "files": []
+    },
+    {
+      "at": "2026-12-10T05:53:56+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1510분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(1번째). need-user 계약(개선안 20261209044302_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-10T11:17:09+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S17 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "agent": {

@@ -1,50 +1,188 @@
 {
- "id": "20261202174944_SELF",
- "at": "2026-12-02T17:49:44+09:00",
- "ms": 1796201384376,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/log retention.js|보관정리대상이서버출력로그와nscmbe하루로그뿐임vibelogs의claud",
- "title": "사용자 지시 R350 같은 문제: tools/VibeManager/log-retention.js:13 보관 정리 대상이 서버 출력 로그와 nscm-be 하루 로그뿐임. .vibe/logs 의 Claude 실행 기록 1,562개(10-29부터)와 CheckList ",
- "evidence": "규칙 R350 \"VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움\" (원래 지시 2026-12-02 16:29 \"남은 로그도 날짜별로 나누고 오래된 건 지우도록 진행해주세요\") · tools/VibeManager/log-retention.js:13 const SERVER_LOG = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}_[A-Z][A-Z0-9]*(?:_[A-Z][A-Z0-9]*)*(?:_part\\d+(?:_\\d{8})?)?\\.log$/;",
- "targets": [
-  "tools/VibeManager/log-retention.js",
-  "tools/VibeManager/test/t_log_retention.js"
- ],
- "before_after": "candidates() 에 .vibe/logs 의 *_claude_*.log, CheckList 로그와 .vibe/orch 의 회전 파일을 수정 시각 기준으로 더함. 날짜 없는 jsonl 은 쓰는 쪽(orch-selfcheck.js 146/673/972, orch-batch.js 90/248, orch-improve.js 821/869, orch-afterwork.js 22, orch-ledger.js 49, orch-mem.js 81, proc-registry.js 28)을 <이름>_<yyyymmdd>.jsonl 로 나눠 쓰게 바꾸고 같은 대상에 넣음. 이력 화면이 읽는 원장은 읽는 쪽을 최근 N일 파일 묶음으로 바꾼 뒤 적용",
- "verify": "node --check tools/VibeManager/log-retention.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/log-retention.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움 규칙을 tools/VibeManager/log-retention.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R350|tools/VibeManager/log-retention.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_log_retention.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202174944_SELF",
+  "at": "2026-12-02T17:49:44+09:00",
+  "ms": 1796201384376,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/log retention.js|보관정리대상이서버출력로그와nscmbe하루로그뿐임vibelogs의claud",
+  "title": "사용자 지시 R350 같은 문제: tools/VibeManager/log-retention.js:13 보관 정리 대상이 서버 출력 로그와 nscm-be 하루 로그뿐임. .vibe/logs 의 Claude 실행 기록 1,562개(10-29부터)와 CheckList ",
+  "evidence": "규칙 R350 \"VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움\" (원래 지시 2026-12-02 16:29 \"남은 로그도 날짜별로 나누고 오래된 건 지우도록 진행해주세요\") · tools/VibeManager/log-retention.js:13 const SERVER_LOG = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}_[A-Z][A-Z0-9]*(?:_[A-Z][A-Z0-9]*)*(?:_part\\d+(?:_\\d{8})?)?\\.log$/;",
+  "targets": [
+    "tools/VibeManager/log-retention.js",
+    "tools/VibeManager/test/t_log_retention.js"
+  ],
+  "before_after": "candidates() 에 .vibe/logs 의 *_claude_*.log, CheckList 로그와 .vibe/orch 의 회전 파일을 수정 시각 기준으로 더함. 날짜 없는 jsonl 은 쓰는 쪽(orch-selfcheck.js 146/673/972, orch-batch.js 90/248, orch-improve.js 821/869, orch-afterwork.js 22, orch-ledger.js 49, orch-mem.js 81, proc-registry.js 28)을 <이름>_<yyyymmdd>.jsonl 로 나눠 쓰게 바꾸고 같은 대상에 넣음. 이력 화면이 읽는 원장은 읽는 쪽을 최근 N일 파일 묶음으로 바꾼 뒤 적용",
+  "verify": "node --check tools/VibeManager/log-retention.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/log-retention.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T04:01:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:01:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0401"
+    },
+    {
+      "at": "2026-12-10T04:01:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 04:04:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T04:04:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(3초), 문장 규칙 위반 0 · 10.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 log-retention.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 04:05:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261210040458_SELF, 20261210040501_SELF"
+    },
+    {
+      "at": "2026-12-10T04:05:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:03 기준. node --check log-retention.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_log_retention.js: 반영 전 ALL PASS(15건) → 반영 뒤 ALL PASS(16건). 첫 반영 뒤 실행에서 5건 FAIL. 원인은 시험 표본 이름 GAP_SCP0028 이 기존 SERVER_LOG(대문자 이름)에 맞은 것. 표본을 실제 로그처럼 GAP_분석_SCP0028 로 고친 뒤 통과. python tools/Docs/doc_style.py tools/Vibe · 변경 14개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/orch-dict.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-01-41_20261202174944SELF_claude_orch.log",
+      "sec": 181,
+      "costUsd": 1.078317,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_log_retention.js",
+        "tools/VibeManager/test/t_orch_dict.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "Doc/_doc_style/orch-dict.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:31:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움 규칙을 tools/VibeManager/log-retention.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R350|tools/VibeManager/log-retention.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_log_retention.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796842882926,
+  "autoFp": "6f7b911c69",
+  "applyStartMs": 1796842899828,
+  "aiEndMs": 1796843082917,
+  "verifyJudge": {
+    "at": "2026-12-10T04:04:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(3초), 문장 규칙 위반 0 · 10.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0401",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "log-retention.js"
+  ],
+  "appliedMs": 1796843098024,
+  "synced": [
+    "log-retention.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/log-retention.js, t_log_retention.js 출력 CHECK_OK. node tools/VibeManager/test/t_log_retention.js tools/VibeManager 출력 ALL PASS 16건(반영 전 ALL PASS 15건). 전체 시험 run_all.js 는 지시(묶음 마지막 뒤 VMO 게이트 1회)대로 실행하지 않음. 웹뷰 파일 아님"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/log-retention.js",
+      "tools/VibeManager/test/t_log_retention.js"
+    ],
+    "verify_result": "2026-12-10 04:03 기준. node --check log-retention.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_log_retention.js: 반영 전 ALL PASS(15건) → 반영 뒤 ALL PASS(16건). 첫 반영 뒤 실행에서 5건 FAIL. 원인은 시험 표본 이름 GAP_SCP0028 이 기존 SERVER_LOG(대문자 이름)에 맞은 것. 표본을 실제 로그처럼 GAP_분석_SCP0028 로 고친 뒤 통과. python tools/Docs/doc_style.py tools/VibeManager/log-retention.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 8 | 위반 0'. 실제 저장소 candidates() 집계(지우지 않음): 1829개 1293.8MB, Claude 실행 기록 1648, CheckList 로그 181, 회전 파일 0",
+    "note": "반영 범위: candidates() 에 .vibe/logs 의 Claude 실행 기록(CLAUDE_LOG)과 CheckList 로그(CHECKLIST_LOG)를 수정 시각 기준으로 넣음. .vibe/orch 회전 파일(ORCH_ROTATED: <이름>.1.jsonl 은 수정 시각, <이름>_<yyyymmdd>.jsonl 은 이름 날짜 기준이고 오늘 파일 제외)을 넣음. events_<yyyymmdd_hhmmss>.jsonl 은 orch-improve.js:138 이 비용 기준으로 읽어 제외함. 실행 중 서버 로그 제외는 종전대로임. before_after 중 jsonl 쓰는 쪽(orch-selfcheck.js, orch-batch.js, orch-improve.js, orch-afterwork.js, orch-ledger.js, orch-mem.js, proc-registry.js)을 날짜 파일로 나누는 일과 이력 화면 읽는 쪽 변경은 targets 밖이라 고치지 않고 followups 로 적음. orch-ledger.js, orch-mem.js 는 같은 묶음의 다른 안이 반영 중임.",
+    "followups": [
+      {
+        "title": "날짜 없는 jsonl 원장을 <이름>_<yyyymmdd>.jsonl 로 나눠 쓰기",
+        "evidence": "개선안 20261202174944_SELF before_after. 쓰는 쪽은 orch-selfcheck.js 146/673/972, orch-batch.js 90/248, orch-improve.js 821/869, orch-afterwork.js 22, orch-ledger.js 49, orch-mem.js 81, proc-registry.js 28. log-retention.js ORCH_ROTATED 가 _<yyyymmdd>.jsonl 을 이미 지울 대상으로 받음",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/orch-afterwork.js",
+          "tools/VibeManager/orch-ledger.js",
+          "tools/VibeManager/orch-mem.js",
+          "tools/VibeManager/proc-registry.js"
+        ],
+        "before_after": "한 파일에 계속 덧붙임 → 날짜별 파일에 씀. 읽는 쪽은 최근 N일 파일 묶음을 읽음",
+        "verify": "node -e \"require('./tools/VibeManager/log-retention').candidates({root:process.cwd()})\" 의 회전 파일 건수. 지금 잰 값 0건. 기대값은 쓰는 쪽을 바꾼 뒤 보관 일수가 지난 날짜 파일 수. 반영 전 미측정",
+        "rollback": "각 파일 .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "이력 화면이 읽는 원장을 최근 N일 파일 묶음 읽기로 바꾸기",
+        "evidence": "before_after 의 '이력 화면이 읽는 원장은 읽는 쪽을 최근 N일 파일 묶음으로 바꾼 뒤 적용'. orch-improve.js:138 은 events(_\\d+_\\d+)?.jsonl 을 읽고, proc-registry.js:74 는 procs.1.jsonl 을 읽음",
+        "targets": [
+          "tools/VibeManager/orch-history.js",
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/proc-registry.js"
+        ],
+        "before_after": "단일 원장 읽기 → 최근 N일 날짜 파일과 원 파일을 함께 읽기",
+        "verify": "각 모듈 t_*.js 시험. 반영 전 미측정",
+        "rollback": "각 파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202174944_SELF",
+  "earlyClosed": "2026-12-10T04:04:58+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

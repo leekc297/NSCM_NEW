@@ -113,8 +113,32 @@ def window(vd):
     return lo, hi + 'Z'
 
 
+HELP_OPTS = ('--help', '-h')
+VALUE_OPTS = ('--since', '--until')
+
+
 def main(argv):
-    mid = argv[0].upper(); vd = os.path.join(ROOT, 'Doc', 'verify', mid)
+    # 개선안 20261209072303_SELF: 허용 옵션 = --selftest, --since <값>, --until <값>. 그 밖의 '-' 인자, 값 없는 --since/--until 이면
+    #   파일을 쓰지 않고 사용법 출력. --help, -h 만 있으면 종료 코드 0, 나머지 2(종전 오타는 무시하고 dup_audit.json·md 를 씀, --since 값 없으면 IndexError)
+    bad, pos, i = [], [], 0
+    while i < len(argv):
+        x = argv[i]
+        if x in VALUE_OPTS:
+            if i + 1 >= len(argv) or argv[i + 1].startswith('-'):
+                bad.append(x + ' 값 없음')
+            i += 2; continue
+        if x.startswith('-') and x != '--selftest':
+            bad.append(x)
+        elif not x.startswith('-'):
+            pos.append(x)
+        i += 1
+    if bad or not pos:
+        print(__doc__)
+        wrong = [x for x in bad if x not in HELP_OPTS]
+        if wrong:
+            print('[ERROR] 사용법에 없는 인자: ' + ', '.join(wrong))
+        return 0 if bad and all(x in HELP_OPTS for x in bad) else 2
+    mid = pos[0].upper(); vd = os.path.join(ROOT, 'Doc', 'verify', mid)
     led = _read(os.path.join(vd, 'verify_ledger.csv'))
     if not led:
         print(f'[ERROR] 원장 없음: Doc/verify/{mid}/verify_ledger.csv'); return 3

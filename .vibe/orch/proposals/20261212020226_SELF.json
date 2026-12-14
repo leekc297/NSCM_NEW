@@ -1,0 +1,192 @@
+{
+  "id": "20261212020226_SELF",
+  "at": "2026-12-12T02:02:26+09:00",
+  "ms": 1797008546806,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|vibectxjsn와같은agentmodel고정기본값이extension",
+  "title": "사용자 지시 R492 같은 문제: tools/VibeManager/extension.js:110 vibe-ctx.js:224 와 같은 agentModel 고정 기본값이 extension.js paths 에도 따로 있음",
+  "evidence": "규칙 R492 \"고정 목록으로 두던 외부 선택지(AI 모델 목록)는 매일 첫 실행 때 최신 목록을 다시 모으고 모든 선택칸이 그 목록을 씀\" (원래 지시 2026-12-07 14:16 \"AI MODEL 의 경우 메일 최초 실행 시 최신 MODEL 목록을 재취합 할 수 있도록 해주세요. 현재 설정된 MODEL 목록의 경우최신 모델과는 다릅니다.\") · tools/VibeManager/extension.js:110 claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: c.get('agentModel') || 'claude-opus-5-5', // 1.8.5: 기본 Opus 5.5 (이전 sonnet-4-",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "vibe-ctx.js 와 같은 model-list.defaultModel 을 쓰거나 vibe-ctx resolve 결과를 받아 씀. test/t_vibe_ctx.js:72 의 같은 줄 대조도 함께 고침",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T03:48:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T03:51:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8798, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0348"
+    },
+    {
+      "at": "2026-12-14T03:51:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 03:53:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T03:53:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(10.8초), 문장 규칙 위반 0 · 26초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 03:53:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214035329_SELF"
+    },
+    {
+      "at": "2026-12-14T03:53:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14 03:52 실행. node --check tools/VibeManager/extension.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node --check test/t_model_list.js: 반영 뒤 CHECK_OK. node tools/VibeManager/test/t_model_list.js: 반영 전 ALL PASS(새 시험 2건 없음) → 반영 뒤 ALL PASS, 'PASS extension.js agentModel 식 찾음, 고정 모델 ID 없음', 'PASS extension · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T03-51-34_20261212020226SELF_claude_orch.log",
+      "sec": 81,
+      "costUsd": 0.8059240000000001,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/test/t_model_list.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:00:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8822, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 88.8초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-14T05:13:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T05:11:56+09:00"
+    }
+  ],
+  "plain": {
+    "what": "고정 목록으로 두던 외부 선택지(AI 모델 목록)는 매일 첫 실행 때 최신 목록을 다시 모으고 모든 선택칸이 그 목록을 씀 규칙을 tools/VibeManager/extension.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R492|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797187692859,
+  "autoFp": "ca863a5905",
+  "applyStartMs": 1797187893237,
+  "aiEndMs": 1797187975921,
+  "verifyJudge": {
+    "at": "2026-12-14T03:53:00+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(10.8초), 문장 규칙 위반 0 · 26초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0348",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797188008638,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_model_list.js"
+    ],
+    "verify_result": "2026-12-14 03:52 실행. node --check tools/VibeManager/extension.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node --check test/t_model_list.js: 반영 뒤 CHECK_OK. node tools/VibeManager/test/t_model_list.js: 반영 전 ALL PASS(새 시험 2건 없음) → 반영 뒤 ALL PASS, 'PASS extension.js agentModel 식 찾음, 고정 모델 ID 없음', 'PASS extension.js agentModel = 설정 비움 목록 최상위 Opus, 목록도 비움 opus, 설정 있으면 그 값 claude-opus-9-1,opus,sonnet'. node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 FAIL 줄 0건, C9 3건 PASS → 반영 뒤 'ALL PASS  70'. pathsLegacy 를 떼어 실행(목록 claude-opus-9-1, 설정 없음): 반영 뒤 agentModel claude-opus-9-1, 반영 전 실행은 미측정. extension.js 안 claude-opus-5-5: 반영 전 1곳(110행) → 반영 뒤 0곳. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: 위반 0 → 0.",
+    "verify_items": [],
+    "note": "v1 은 VMO 게이트 판정 항목이라 verify_items 는 비움. run_all.js 전체와 t_webview_syntax.js 는 실행하지 않음. vibe-ctx.js 와 t_vibe_ctx.js 의 같은 줄은 이미 바뀌어 있어 고치지 않음. 남은 고정 기본값 package.json:539 와 tools/Harness/vibe_ctx.py 는 대기 개선안 20261212174359_SELF, 20261213143344_SELF 에 있어 새로 올리지 않음.",
+    "followups": [
+      {
+        "title": "extension.js pathsLegacy 108행의 줄 중간 // 주석이 claudeModelSet, planModel, modelList, claudeModel, permissionMode 5개 키를 가림",
+        "evidence": "tools/VibeManager/extension.js:108 '// 2026-12-07 AI 접속 = Copilot ...' 주석 뒤에 같은 줄로 5개 키가 이어짐. 2026-12-14 pathsLegacy 를 떼어 실행한 결과 5개 키 모두 'in' 검사 false. 경로 해석기 오류로 종전 계산을 쓸 때 모델과 권한 모드 값이 undefined 가 됨. 커밋 HEAD(2a66b4c72)에도 같은 줄이 있음",
+        "targets": [
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/test/t_model_list.js"
+        ],
+        "before_after": "변경 전: 108행 '// 2026-12-07 AI 접속 = ...(copilot-claude.cmd) claudeModelSet: ...'. 변경 뒤: 그 주석을 /* ... */ 로 닫아 뒤 5개 키가 코드로 읽히게 함. pathsLegacy 반환값에 5개 키가 있는지 보는 시험 추가",
+        "verify": "pathsLegacy 를 떼어 실행해 5개 키의 'in' 검사 값을 봄. 지금 5개 false → 기대 5개 true. node --check tools/VibeManager/extension.js, node tools/VibeManager/test/t_model_list.js tools/VibeManager",
+        "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212020226_SELF",
+  "earlyClosed": "2026-12-14T03:53:29+09:00",
+  "effectiveMs": 1797192716788,
+  "effectiveAt": "2026-12-14T05:11:56+09:00"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "20261212214136_INC",
+  "at": "2026-12-12T21:41:36+09:00",
+  "ms": 1797079296346,
+  "source": "incident",
+  "status": "pending",
+  "sig": "자가진단 sn 이 재발 서명 hits 결과의 재발 판정 recur 을 써서 판정함 un 사례 추가 대기 안과 같음",
+  "title": "자가진단 S8 이 재발 서명 hits 결과의 재발 판정(recur)을 써서 판정함(U32 사례 추가, 대기 안과 같음)",
+  "evidence": "사건 20261212_212916_R12_ALL_2. orch-selfcheck.js s8() 'if (hs.n > 0)'. 20261210173840_INC 서명 R12|S13|U32, 효력 2026-12-12 17:05:12, selfRepeatWatchHours 24 에서 n 1, base 1, recur false(21:40 계산). 재발로 센 20261212_192044_R12_ALL_2 의 원인은 U32 감지기가 consult.request, wait, start, end 를 읽지 않은 것(20261212193025_INC 대기)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "변경 전: 서명 건수 n 이 1 이상이면 재발 항목을 올림. 변경 후: hs.recur 가 true(n > base)일 때만 올리고 detail 에 효력 뒤 건수와 기준 건수를 적음. 20261211154921_INC 와 같음",
+  "verify": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 에 표본 추가: 서명 R12|S13|U32, 효력 뒤 24시간 창 1건, 기준 구간 1건이면 S8 항목 0건. 기준 구간 0건이면 1건. 지금 잰 값 = result.json S8(2026-12-12 21:28:24)의 S8|20261210173840_INC 1건. 이 변경만으로 기대하는 값 = 같은 사건 자료에서 0건",
+  "rollback": "orch-selfcheck.js, t_orch_selfcheck.js 의 .bak 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "판정식 1곳의 오판. 20261211154921_INC 와 원인, 대상이 같음",
+  "incident": "20261212_212916_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S8|20261210173840_INC"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "s8"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

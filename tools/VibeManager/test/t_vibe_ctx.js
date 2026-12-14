@@ -15,6 +15,8 @@
 //     L1 경량 함수(projectRoot, toolsRoot, harnessFile, loadHarness, screenIdRule) NSCM 값 = 종전 경로
 //     L2 경량 함수 VIBE_PROJECT, 위로 찾기, 다른 layout, 정규식 오류
 //     H1 NSCM loadHarness = harness.json 1개 그대로 / H2 non-legacy = 기본값 파일 + vibe/harness.json 키 단위 덮어쓰기
+//     H4 readHarnessOf, docPathsLocal = H1, H2 와 같은 값(루트 지정, 기억 안 함)
+//     H5 harness.json 경로 키의 상대 값 = 프로젝트 루트 기준 절대 경로, 그 밖의 값은 그대로
 //     P1 경량 5함수 JS 값 = Python tools/Harness/vibe_ctx.py 값(7사례)
 //     T1 resolve 1,000회 소요와 종전 계산 1,000회 소요 출력(TIME 줄)
 'use strict';
@@ -69,7 +71,7 @@ function legacyPaths(c, wsList) {
     dbconnDir: abs(c.get('dbconnDir') || 'tools/DbConn'), reconDir: abs(c.get('reconDir') || 'tools/Recon'), e2eDir: abs(c.get('e2eDir') || 'tools/E2E'), dbOutDir: abs('Doc/db'), reconOutDir: abs('Doc/recon'), e2eOutDir: abs('Doc/e2e'), goldenDir: abs('Doc/golden'), checklistDir: (() => { try { return docPaths(root).checklist; } catch { return abs('Doc/UI_CHECKLIST'); } })(),
     python: c.get('pythonCommand') || 'python', powershell: c.get('powershell') || 'powershell', node: c.get('nodeCommand') || 'node', claude: (() => { const s = (c.get('claudeCommand') || '').trim(); return s && s !== 'claude' ? s : resolveClaude().file; })(), claudeModelSet: c.get('claudeModel') || '', planModel: c.get('planModel') || '', modelList: Array.isArray(c.get('modelList')) ? c.get('modelList') : [], get claudeModel() { return require(path.join(__dirname, '..', 'model-list')).defaultModel(this); }, /* 2026-12-08 */ permissionMode: c.get('defaultPermissionMode') || 'bypassPermissions',
     language: (c.get('language') === 'ko' ? 'ko' : 'en'),
-    claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: c.get('agentModel') || 'claude-opus-5-5',
+    claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: require(path.join(__dirname, '..', 'model-list')).defaultModel({ claudeModelSet: c.get('agentModel'), modelList: c.get('modelList') }),
     excludeScreens: (c.get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: c.get('envFiles') || []
   };
 }
@@ -194,6 +196,29 @@ try {
     const Lg = mk('c8_legacy'); writePj(Lg, Object.assign(PJ('L8'), { excludeScreenPatterns: ['^ZZ'], envFiles: ['x'] }));
     const r3 = run({ cfg: c, workspaceFolders: [Lg] });
     ok(ser(r3.excludeScreens) === '["re:^VSC"]' && ser(r3.envFiles) === '["vsc.json"]' && r3.genDir === path.join(normDrive(Lg), 'VSC/gen'), `C8 legacy-in-repo = 종전 계산(VS Code 설정) excludeScreens=${ser(r3.excludeScreens)}`);
+    // JS·Python resolve 대조(개선안 20261204203205_SELF). 같은 설정 값, 같은 폴더 4사례. O3 = project.json 빈 배열, 배열 아닌 값
+    const O3 = mk('c8_other_empty'); writePj(O3, { id: 'O10', layout: 'tools-outside', excludeScreenPatterns: [], envFiles: 'a.env' });
+    const dirs = [O, O2, Lg, O3]; const over = { genDir: 'VSC/gen', excludeScreenPatterns: ['^VSC'], envFiles: ['vsc.json'] };
+    const py = `import sys, json\nsys.path.insert(0, sys.argv[1])\nimport vibe_ctx as v\nout = []\nfor d in json.loads(sys.argv[2]):\n    r = v.resolve(cfg=json.loads(sys.argv[3]), workspace_folders=[d], env={}, registry_home=sys.argv[4])\n    out.append({'excludeScreens': [x.pattern for x in r['excludeScreens']], 'envFiles': r['envFiles'], 'reWarn': len([w for w in r['project']['warnings'] if 'excludeScreenPatterns 정규식 오류' in w])})\nsys.stdout.write(json.dumps(out, ensure_ascii=False))\n`;
+    const pyCmd = mkCfg().get('pythonCommand') || 'python';
+    const sp = require('child_process').spawnSync(pyCmd, ['-c', py, path.join(REPO, 'tools', 'Harness'), JSON.stringify(dirs), JSON.stringify(over), REG_EMPTY], { encoding: 'utf8', timeout: 30000, windowsHide: true, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+    let pyOut = null; try { pyOut = JSON.parse(sp.stdout); } catch { }
+    const diffs = [];
+    if (Array.isArray(pyOut)) dirs.forEach((dir, i) => {
+      const j = run({ cfg: mkCfg(over), workspaceFolders: [dir] }); const p = pyOut[i] || {};
+      const jv = { excludeScreens: j.excludeScreens.map(x => x.source), envFiles: j.envFiles, reWarn: j.project.warnings.filter(w => /excludeScreenPatterns 정규식 오류/.test(w)).length };
+      for (const k of Object.keys(jv)) if (JSON.stringify(jv[k]) !== JSON.stringify(p[k])) diffs.push(`${path.basename(dir)} ${k}: JS=${JSON.stringify(jv[k])} Python=${JSON.stringify(p[k])}`);
+    });
+    ok(Array.isArray(pyOut) && pyOut.length === dirs.length && diffs.length === 0, `C8 JS·Python resolve excludeScreens, envFiles ${dirs.length}사례 차이 ${Array.isArray(pyOut) ? diffs.length : '(Python 실행 실패 ' + String(sp.stderr || (sp.error && sp.error.message) || '').split('\n').slice(-2).join(' ') + ')'}${diffs.length ? ': ' + diffs.join(' | ') : ''}`);
+  }
+  // C9 agentModel 설정이 비면 목록 modelList 의 최상위 Opus, 목록도 비면 opus 별칭(R492)
+  {
+    const am = over => run({ cfg: mkCfg(over), workspaceFolders: [REPO] }).agentModel;
+    const list = [{ id: 'claude-opus-5-5' }, { id: 'claude-opus-9-1' }, { id: 'claude-sonnet-9-9' }, { id: 'opus' }];
+    const v = [am({ agentModel: '', modelList: list }), am({ agentModel: '', modelList: [] }), am({ agentModel: 'sonnet', modelList: list })];
+    ok(v[0] === 'claude-opus-9-1', `C9 설정 비움 = 목록 최상위 Opus ${v[0]}`);
+    ok(v[1] === 'opus', `C9 설정, 목록 비움 = opus 별칭 ${v[1]}`);
+    ok(v[2] === 'sonnet', `C9 설정 있으면 그 값 ${v[2]}`);
   }
   // L1 경량 함수 NSCM 값 = 종전 경로(저장소 루트, tools/Harness/harness.json)
   {
@@ -240,6 +265,38 @@ try {
     ok(!!dj && keysOk && v.repairScope === 'DB_FE' && v.x === 1 && JSON.stringify(v.llmReviewKinds) === '["facts"]' && v.orch.rerunMax === 9 && v.orch.hotReload === dj.orch.hotReload
       && vc.harnessFile({}, LV, REG_EMPTY) === vf && vc.harnessFileOf(LV) === path.join(LV, 'vibe', 'harness.json') && dj.repairScope !== 'DB_FE',
       `H2 non-legacy 기본값 키 ${dj ? Object.keys(dj).length : 0}개 + 프로젝트 덮은 키 repairScope=${v.repairScope} x=${v.x} orch.rerunMax=${v.orch && v.orch.rerunMax} orch 키 ${v.orch ? Object.keys(v.orch).length : 0}, harnessFile=${vc.harnessFile({}, LV, REG_EMPTY)}`);
+    // H3 harnessFileOf(resolve 결과) = harnessFile()(개선안 20261204204813_SELF). harnessDir, promptsDir 는 도구 폴더 그대로
+    const rv = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: LV } }] });
+    ok(vc.harnessFileOf(rv) === vc.harnessFile({}, LV, REG_EMPTY) && vc.harnessFileOf(JSON.parse(JSON.stringify(rv))) === vf, `H3 paths.harness 없음 harnessFileOf(resolve)=${vc.harnessFileOf(rv)}`);
+    ok(rv.harnessDir === path.join(normDrive(LV), 'tl', 'Harness') && rv.promptsDir === path.join(rv.harnessDir, 'prompts'), `H3 도구 폴더 harnessDir=${rv.harnessDir} promptsDir=${rv.promptsDir}`);
+    const LH = mk('h3_hz'); writePj(LH, { id: 'LH', layout: 'tools-outside', paths: { tools: 'tl', harness: 'hz' } });
+    const rh = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: LH } }] });
+    ok(vc.harnessFileOf(rh) === path.join(normDrive(LH), 'hz', 'harness.json') && vc.harnessFileOf(rh) === vc.harnessFile({}, LH, REG_EMPTY), `H3 paths.harness 있음 harnessFileOf(resolve)=${vc.harnessFileOf(rh)}`);
+    const rn = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: REPO } }] });
+    ok(sameRoot(vc.harnessFileOf(rn), path.join(REPO, 'tools', 'Harness', 'harness.json')), `H3 NSCM harnessFileOf(resolve) 종전 경로 ${vc.harnessFileOf(rn)}`);
+    // H4 readHarnessOf(루트 글자 또는 resolve 결과) = loadHarness 와 같은 값, 기억 안 함(개선안 20261204204814_SELF)
+    const rd = x => (typeof vc.readHarnessOf === 'function' ? vc.readHarnessOf(x) : null); const js = x => JSON.stringify(x);
+    ok(js(rd(LV)) === js(v) && js(rd(rv)) === js(v), `H4 non-legacy readHarnessOf = 기본값 + 프로젝트 값 키 ${Object.keys(rd(rv) || {}).length}`);
+    ok(js(rd(REPO)) === js(hj) && js(rd(rn)) === js(hj), `H4 NSCM readHarnessOf = harness.json 1개 내용(키 ${Object.keys(rd(rn) || {}).length})`);
+    ok(js(rd(LH)) === js(dj) && js(rd(LB)) === '{}', 'H4 프로젝트 파일 없음: non-legacy = 기본값, legacy = {}');
+    const hzf = path.join(LH, 'hz', 'harness.json'); fs.mkdirSync(path.dirname(hzf), { recursive: true });
+    const cl = o => { fs.writeFileSync(hzf, js(o)); return path.basename(vc.docPathsLocal(LH).checklist); };
+    const c1 = cl({ checklistDir: 'CL1' }), c2 = cl({ paths: { checklistDir: 'CL2' } });
+    ok(c1 === 'CL1' && c2 === 'CL2', `H4 docPathsLocal 프로젝트 값 우선, 파일 변경 바로 반영 ${c1} → ${c2}`);
+    // 기본값 파일에 checklistDir 이 있을 때 프로젝트 값이 없으면 기본값을 씀
+    const orig = fs.readFileSync; let c3 = '';
+    fs.readFileSync = function (f) { return f === vc.HARNESS_DEFAULT_FILE ? js({ paths: { checklistDir: 'CLD' } }) : orig.apply(this, arguments); };
+    try { c3 = cl({}); } finally { fs.readFileSync = orig; }
+    ok(c3 === 'CLD', `H4 docPathsLocal 프로젝트 값 없음 = 기본값 파일 값 ${c3}`);
+    // H5 경로 키의 상대 값 = 프로젝트 루트 기준 절대 경로. 절대 경로, 빈 값, 없는 키, 경로 키가 아닌 글자 = 그대로(개선안 20261213154423_SELF)
+    const rootH = normDrive(LH);
+    fs.writeFileSync(hzf, js({ feRoot: 'web', genOutDir: 'Doc/gen', beRoot: LB, gapDir: '', repairScope: 'DB_ONLY' }));
+    vc.liteReset();
+    const p1 = vc.loadHarness({}, LH, REG_EMPTY), p2 = rd(LH), p3 = rd(rh);
+    const relOk = p => p.feRoot === path.join(rootH, 'web') && p.genOutDir === path.join(rootH, 'Doc', 'gen');
+    const keepOk = p => p.beRoot === LB && p.gapDir === '' && !('verifyDir' in p) && p.repairScope === 'DB_ONLY';
+    ok([p1, p2, p3].every(p => relOk(Object.assign({}, p, { feRoot: normDrive(p.feRoot), genOutDir: normDrive(p.genOutDir) }))), `H5 상대 경로 = 프로젝트 루트 기준 feRoot=${p1.feRoot}`);
+    ok([p1, p2, p3].every(keepOk), `H5 절대 경로, 빈 값, 없는 키, 다른 키 그대로 beRoot=${p1.beRoot}`);
     vc.liteReset();
   }
   // P1 JS·Python 5함수 값 대조(tools/Harness/vibe_ctx.py)

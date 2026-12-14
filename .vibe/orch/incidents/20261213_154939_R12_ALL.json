@@ -1,0 +1,99 @@
+{
+  "id": "20261213_154939_R12_ALL",
+  "at": "2026-12-13T15:49:39+09:00",
+  "ms": 1797144579071,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 316초(기준 300초) 20261211040252_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261211040252_SELF|1797143149519",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-13 15:25~2026-12-13 15:31 회차 2개: 2026-12-13 15:28 S1,S2,S4 153초 · 2026-12-13 15:31 S1,S2,S4 143초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261211040252_SELF|1797143149519",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T15:55:50+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T15:59:06+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U49 감지기 gateDurationLong(tools/VibeManager/orch-usercheck.js:1570)이 같은 안 번호이고 간격 60초 이하인 회차를 게이트 1회로 묶음. 안 20261211040252_SELF 는 15:28:36 에 보관한 AI 편집을 다시 써서 반영 전 게이트(events.jsonl 53410줄 153초)와 반영 뒤 게이트(53429줄 143초)의 간격이 약 20초였고, 두 게이트가 316초 1회로 합쳐짐. 두 회차 모두 ran S1,S2,S4, restaleNo 0 이며 각각 기준 300초 안임 · 같은 개선안이 이미 있음 20261213100521_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T15-55-54_claude_orch.log",
+      "sec": 187,
+      "turns": 12,
+      "costUsd": 0.7492126,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T08:44:08+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261213100521_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U49 감지기 gateDurationLong(tools/VibeManager/orch-usercheck.js:1570)이 같은 안 번호이고 간격 60초 이하인 회차를 게이트 1회로 묶음. 안 20261211040252_SELF 는 15:28:36 에 보관한 AI 편집을 다시 써서 반영 전 게이트(events.jsonl 53410줄 153초)와 반영 뒤 게이트(53429줄 143초)의 간격이 약 20초였고, 두 게이트가 316초 1회로 합쳐짐. 두 회차 모두 ran S1,S2,S4, restaleNo 0 이며 각각 기준 300초 안임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl, 개선안 이력, 감지기 소스 대조",
+        "result": "반영 전 게이트와 반영 뒤 게이트를 합친 오판으로 확인"
+      },
+      {
+        "grade": "A",
+        "what": "최근 24시간 게이트 97회를 지금 묶음 조건과 대기 안의 조건으로 계산",
+        "result": "300초 초과 묶음 2건(425초, 316초) → 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-13 15:56 node -e 로 events.jsonl 최근 24시간 게이트 97회 계산: 지금 조건 94묶음 중 초과 2건, 대기 안 조건 97묶음 중 초과 0건. 코드 변경이 없어 t_orch_usercheck.js 는 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261213100521_INC",
+      "title": "U49 게이트 소요 감지기가 반영 전 게이트와 반영 뒤 게이트를 한 게이트로 합쳐 300초 넘김 오판(기존 안과 같음)",
+      "evidence": "events.jsonl 53410줄 153초, 53429줄 143초(propId 20261211040252_SELF, ran S1,S2,S4, restaleNo 0). 개선안 이력 15:28:28 반영 전 게이트, 15:28:36 AI 편집 결과 다시 씀, 15:31:42 반영 실패. 묶음 조건 = orch-usercheck.js:1570 같은 pid, 간격 gapSec 60초 이하",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "변경 전: 같은 안 번호, 간격 60초 이하면 묶음. 변경 후: 여기에 restaleNo > 0, why 에 '다시 잼' 있음, 묶음 마지막 회차 ran 에 S2 없음 가운데 하나를 더함(20261213100521_INC 와 같음). 시험 표본에 이번 사례(같은 propId, S1,S2,S4 153초와 143초, 간격 20초, restaleNo 0 = 실패 0)를 더함",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 의 U49 시험 통과(반영 전 미측정). 실제 events.jsonl 2026-12-13 15:56 기준 최근 24시간의 300초 초과 묶음: 지금 2건 → 이 변경만으로 기대값 0건",
+      "rollback": "orch-usercheck.js 반영 전 백업으로 묶음 조건을 되돌리고 더한 시험을 지움",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 묶음 조건의 오판이 2건 이상: 20261209231239_INC 근거의 12-09 사건 6건, 20261213100521_INC 의 425초 1건, 이번 316초 1건. 앞의 두 안은 아직 반영 전이라 L4 조건(구조 개선 반영 뒤 재발)에는 해당하지 않음",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:gateDurationLong"
+        ],
+        "events": []
+      }
+    }
+  },
+  "proposal": "20261213100521_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213100521_INC",
+    "at": "2026-12-13T15:59:06+09:00"
+  },
+  "progressAt": "2026-12-13T15:59:06+09:00",
+  "gone": true
+}

@@ -57,5 +57,27 @@ chk('화면 설명 = 마지막 정상 조회 값', /마지막 정상 조회 값/
 chk('주기: 성공 10분(1분 = HTTP 429), 실패 10분, stale 15분', U.OK_MS === 600000 && U.BACKOFF_MS === 600000 && U.FRESH_MS === 900000);
 U.start(vibe); chk('시험 폴더(임시)에서는 실제 조회 타이머 안 띄움', U.apiState().nextMs === 0);
 const ow = aiWk({ ai: Object.assign({}, api, { checkedAt: Date.now() }) }); chk('사용량 조회 원천 = title(아래 줄 = 재설정 · 기준)', /사용량 조회/.test(ow.title) && /10분 주기/.test(ow.title) && !/사용량 조회|Fable/.test(ow.sub), ow.sub);
+// 2026-12-12 개선안 20261211155419_INC: 네트워크 오류 = 60초 뒤 재시도(연속 3번까지), 그 뒤와 HTTP 429, 토큰 만료, 해석 실패 = 10분. 가짜 조회, 가짜 시각
+{
+  const realNow = Date.now; let clock = realNow(); Date.now = () => clock;
+  const sf = path.join(vibe, 'orch', 'ai_usage_state.json'); const state = () => JSON.parse(fs.readFileSync(sf, 'utf8'));
+  try {
+    fs.rmSync(path.join(vibe, 'orch', 'ai_usage.json'), { force: true });
+    // 다음 조회 시각으로 옮긴 뒤 1번 돌림. 반환 = 다음 조회까지 ms(조회하지 않았으면 -1)
+    const step = res => { clock = Math.max(clock, U.apiState().nextMs); let n = 0; U.tick0(done => { n++; done(res); }); return n === 1 ? U.apiState().nextMs - clock : -1; };
+    const reset = { ok: false, why: '사용량 조회 실패: ECONNRESET' };
+    chk('재시도 상수 60초, 3번', U.NET_RETRY_MS === 60000 && U.NET_RETRY_MAX === 3);
+    const t0 = clock; let d = step(reset); chk('ECONNRESET 실패 = 60초 뒤', d === 60000, String(d));
+    chk('상태 기록 nextMs = 정상 주기 10분(U27 기준 유지), retryMs = 60초 뒤', state().nextMs - t0 === 600000 && state().retryMs - t0 === 60000, JSON.stringify(state()));
+    let called = false; clock += 59000; U.tick0(() => { called = true; }); chk('59초에는 조회 안 함', !called);
+    d = [step(reset), step(reset)]; chk('연속 2, 3번째 = 60초', d.every(v => v === 60000), d.join());
+    d = step(reset); chk('4번째 연속 실패 = 10분', d === 600000 && state().retryMs === 0, String(d));
+    d = step({ ok: true }); chk('성공 = 10분, netRetry 0', d === 600000 && U.apiState().netRetry === 0, String(d));
+    for (const why of ['사용량 조회 실패: ECONNABORTED', '사용량 조회 실패: ETIMEDOUT', '사용량 조회 실패: EAI_AGAIN', '사용량 조회 시간 초과(15초)']) { d = step({ ok: false, why }); chk(`${why} = 60초`, d === 60000 && U.apiState().netRetry === 1, String(d)); step({ ok: true }); }
+    d = step({ ok: false, why: '사용량 조회 HTTP 429', retryAfter: 0 }); chk('HTTP 429 = 10분', d === 600000, String(d));
+    d = step({ ok: false, why: '사용량 조회 HTTP 429 (retry-after 1200초)', retryAfter: 1200 }); chk('HTTP 429 retry-after 1200초 = 20분', d === 1200000, String(d));
+    for (const why of ['로그인 토큰 만료(Claude Code 를 쓰면 갱신)', '사용량 조회 응답 해석 실패']) { d = step({ ok: false, why }); chk(`${why} = 10분`, d === 600000, String(d)); }
+  } finally { Date.now = realNow; }
+}
 try { fs.rmSync(vibe, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

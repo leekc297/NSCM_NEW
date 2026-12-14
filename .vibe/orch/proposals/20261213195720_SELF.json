@@ -1,0 +1,31 @@
+{
+  "id": "20261213195720_SELF",
+  "at": "2026-12-13T19:57:20+09:00",
+  "ms": 1797159440385,
+  "source": "self",
+  "status": "pending",
+  "sig": "ctx_core_root.diff 와 harness.diff 옛 절 n개를 지금 소스에 맞게 다시 만듦",
+  "title": "ctx_core_root.diff 와 harness.diff 옛 절 3개를 지금 소스에 맞게 다시 만듦",
+  "evidence": "2026-12-13 19:43:27 git apply --check: ctx_core_root.diff 3개 파일(vibe-ctx.js:235, vibe_ctx.py:477, t_vibe_ctx.js:16), harness.diff 3개 파일(align_check.py:16, ledger_diff.py:15, meta_live_check.py:25) 적용 실패. 6개 파일 수정 시각이 diff 생성 뒤임",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+    "Doc/vm_multi_project/p9/patches/harness.diff"
+  ],
+  "before_after": "6개 파일 절의 앞뒤 줄을 지금 원문 기준으로 다시 만듦. 바꾸는 내용(coreRootOf, packsDirOf 의 CORE 분기, 루트 식 치환)은 그대로 둠. vibe-ctx.js module.exports 에 새로 생긴 readHarnessOf 를 유지함",
+  "verify": "저장소 원문 임시 복사본에서 ctx_core_root.diff, harness.diff 순서로 git apply --check: 지금 rc 1, 1(실패 파일 3개, 3개) → 기대 rc 0, 0",
+  "rollback": "두 diff 를 반영 전 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209125653_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

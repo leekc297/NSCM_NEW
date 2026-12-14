@@ -1,0 +1,105 @@
+{
+  "id": "20261212093842_INC",
+  "at": "2026-12-12T09:38:42+09:00",
+  "ms": 1797035922964,
+  "source": "incident",
+  "status": "applied",
+  "sig": "t_orch_usercheck.js 원장 학습 시험이 실제 원장 최대 번호 un 미만 를 가정해 실패",
+  "title": "t_orch_usercheck.js 원장 학습 시험이 실제 원장 최대 번호(U99 미만)를 가정해 실패",
+  "evidence": "t_orch_usercheck.js:9 실제 원장 복사, :1174 U99 추가, :1334 U100 고정 기대. user_checks.json 최대 U103. 재현 출력 634행 FAIL. orch-usercheck.js:2430 nextUid 는 숫자 최대값 + 1 로 정상(1330행 PASS)",
+  "targets": [
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 1174행 L.items.push({ id: 'U99', ... }), 1175행 i.uid === 'U99' && i.key === 'S13|U99|nodet', 1334행 u.id === 'U100' && selfKey === 'S13|U100'. 후: 1174행 앞에 const NOD = 'U' + Math.max(99, Number(uc.nextUid(L).slice(1))); 를 두고 id: NOD 로 넣음. 1175행 uid === NOD && key === `S13|${NOD}|nodet`. 1334행 const NEWU = 'U' + (Number(NOD.slice(1)) + 1); u.id === NEWU && selfKey === 'S13|' + NEWU, 시험 이름 '원장 학습: 감지기 없는 항목 다음 새 항목 = 최대 번호 + 1, selfKey 같은 번호'. 원장 103건이면 NOD = U104, 새 항목 = U105 로 기대",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 지금 exit 1, PASS 750, FAIL 1. 기대 exit 0, FAIL 0, PASS 751. 원장에 U104 이상이 더 들어가도 통과",
+  "rollback": "t_orch_usercheck.js 1174, 1175, 1334행을 종전 U99, U100 고정값으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건, 같은 서명 과거 사건 0건, 재발 조건 없음",
+  "incident": "20261212_093708_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T10:47:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T10:48:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 299/301개 파일 통과(PASS 7957, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 10:27:43), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261212_self1047"
+    },
+    {
+      "at": "2026-12-12T10:48:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T10:52:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T10:52:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 exit 1, PASS 750, FAIL 1 → 반영 뒤 exit 0, PASS 751, FAIL 0, ALL PASS(2026-12-12 10:49:25). node --check t_orch_usercheck.js 통과 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-12T10-48-15_20261212093842INC_claude_orch.log",
+      "sec": 108,
+      "costUsd": 0.6784434000000001,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797040061909,
+  "autoFp": "d7684ea990",
+  "testsChecked": true,
+  "applyStartMs": 1797040094321,
+  "aiEndMs": 1797040204054,
+  "verifyJudge": {
+    "at": "2026-12-12T10:50:08+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261212_self1047",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797040327004,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 실행. 반영 뒤 exit 0, ALL PASS. 2026-12-12 10:49"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전: exit 1, PASS 750, FAIL 1(원장 학습: U99 다음 새 항목 = U100). 반영 뒤: exit 0, PASS 751, FAIL 0. 새 항목 번호 U105(원장 최대 U103, 감지기 없는 항목 U104)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 exit 1, PASS 750, FAIL 1 → 반영 뒤 exit 0, PASS 751, FAIL 0, ALL PASS(2026-12-12 10:49:25). node --check t_orch_usercheck.js 통과",
+    "note": "1174행 NOD = 'U' + Math.max(99, nextUid 번호). 1175행 uid와 key를 NOD 기준으로 바꿈. 1334행 NEWU = NOD 번호 + 1 기대, 시험 이름 변경. 원장이 늘어도 nextUid를 따라감. 반영 전부터 어긋난 S1 workbench.js cwd, S2 t_spec_ctx.js 는 대상 밖이라 손대지 않음"
+  },
+  "snap": "prop_20261212093842_INC"
+}

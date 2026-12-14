@@ -1,0 +1,104 @@
+{
+  "id": "20261213_210344_R12_ALL",
+  "at": "2026-12-13T21:03:44+09:00",
+  "ms": 1797163424476,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 23건: U67, U68 감지기 postReportNoInput 에서 보고 뒤 시간 중 같은 확장 pid 의 멈춤 구",
+  "screen": "",
+  "sig": "R12|S8|20261211172330_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261211172330_INC 반영 2026-12-13 19:45 · 재발 이벤트 23건 · 서명 R12, claude.end",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261211172330_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T21:04:10+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T21:06:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 자가진단 S8 오판. 20261211172330_INC 의 recurSig 이벤트 조건이 조건 없는 claude.end 라 정상 종료도 재발로 셈. orch-recursig.js isBroadEvent 는 incident 만 거르고, orch-selfcheck.js s8() 은 hits() 의 recur(n > base) 대신 hs.n > 0 으로 올림. · 허용 범위 밖 파일 변경 3개: Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p9/tools/p9_gates.py · 개선안 등록 20261213210557_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T21-04-15_inc20261213210344R12ALL_claude_orch.log",
+      "sec": 96,
+      "turns": 9,
+      "costUsd": 0.8273066,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T21:06:11+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213210557_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    }
+  ],
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213210557_INC",
+    "at": "2026-12-13T21:06:11+09:00"
+  },
+  "progressAt": "2026-12-13T21:06:11+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "자가진단 S8 오판. 20261211172330_INC 의 recurSig 이벤트 조건이 조건 없는 claude.end 라 정상 종료도 재발로 셈. orch-recursig.js isBroadEvent 는 incident 만 거르고, orch-selfcheck.js s8() 은 hits() 의 recur(n > base) 대신 hs.n > 0 으로 올림.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 로 재발 서명 hits() 다시 계산",
+        "result": "n 23, base 28, recur false. 23건 전부 source orch, wb 0, exit 0"
+      },
+      {
+        "grade": "A",
+        "what": "반영 뒤 U67, U68 사건과 S13 항목 조회",
+        "result": "사건 0건, 21:03:36 점검 항목 0건. 반영 뒤 끝난 VMA 실행도 0건"
+      },
+      {
+        "grade": "A",
+        "what": "끝나지 않은 개선안 대조",
+        "result": "20261211154921_INC 가 원인, 대상 같음(pending, 시간 초과 보류). 20261212213929_INC, 20261212214136_INC 도 recur 판정을 다룸"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node 로 orch-recursig.js hits() 실행, 2026-12-13 21:05:00: n 23, base 28, recur false. 코드 변경이 없어 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261211154921_INC",
+      "title": "자가진단 S8 이 재발 서명 hits 결과의 recur 로 판정하고, 조건 없는 claude.end 를 넓은 조건으로 거름(20261211172330_INC 사례 추가, 대기 안과 같음)",
+      "evidence": "사건 20261213_210344_R12_ALL. orch-selfcheck.js s8() if (hs.n > 0), orch-recursig.js isBroadEvent = incident 만. 20261211172330_INC 서명 events claude.end, 효력 2026-12-13 19:45:05 ~ 21:05:00 에 n 23, base 28, recur false. 23건 전부 source orch, wb 0, exit 0. 효력 뒤 U67, U68 사건 0건",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "before_after": "변경 전: 서명 건수 n 이 1 이상이면 재발 항목을 올리고 조건 없는 claude.end 도 셈. 변경 후: hs.recur 가 true 일 때만 올리고, noRunId, running 조건 없는 claude.end, chain.start, chain.end 는 넓은 조건으로 표시해 셈에서 뺌. 내용은 20261211154921_INC 와 같음",
+      "verify": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 에 표본 추가: rules R12 + events claude.end, 효력 뒤 23건, 기준 구간 28건이면 S8 항목 0건. rules R7, 효력 뒤 R7 사건 2건, 기준 0건이면 항목 1건. 지금 잰 값 = result.json 2026-12-13 21:03:32 의 S8|20261211172330_INC 항목 1건. 이 변경만으로 기대하는 값 = 같은 입력에서 0건",
+      "rollback": "s8() 판정을 hs.n > 0 으로, isBroadEvent 를 incident 만으로 되돌리고 추가한 시험 표본을 지움",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "S8 판정 조건의 결함. 같은 원인 사례가 20261205142606_INC, 20261210202522_INC 에도 있어 L3 조건(오판 2건 이상)에 닿지만, 원인을 없애는 안 20261211154921_INC 가 반영 전이라 새 구조 개선안 없이 사례만 더함",
+      "recurSig": {
+        "rules": [
+          "R12|S8|20261211172330_INC"
+        ],
+        "funcs": [
+          "orch-selfcheck.js:s8",
+          "orch-recursig.js:isBroadEvent"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261213210557_INC",
+  "autoRec": "2026-12-13T21:06:11+09:00"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-03T19:41:49+09:00",
   "ms": 1796294509963,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "합본 asset_class.csv hrn 행 pack evidence confirm 을 부분표와 맞춤",
   "title": "합본 asset_class.csv HR045 행 pack, evidence, confirm 을 부분표와 맞춤",
   "evidence": "19:41:04 대조에서 HR045 만 pack(부분표 farpoint 없음), evidence, confirm(부분표 N, 합본 Y) 3칸이 다름. 같은 묶음의 부분표 HR045 보완 안이 끝난 뒤 확인해야 함",
@@ -18,10 +18,127 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T22:13:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:17:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8618, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2213"
+    },
+    {
+      "at": "2026-12-13T22:17:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 22:18:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T22:18:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 22:18:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213221801_SELF"
+    },
+    {
+      "at": "2026-12-13T22:18:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 22:17:26 'diff 3' → 반영 뒤 22:17:36 'diff 0'. 편집 출력 'changed lines [560] bytes 663202 -> 663416'. 행 수 1,482, CRLF 1,483, BOM 유지 · 변경 10개 파일 · 대상 목록 밖 변경 8개: Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+      "log": ".vibe\\logs\\2026-12-13T22-17-10_20261203194149SELF_claude_orch.log",
+      "sec": 43,
+      "costUsd": 0.5820706,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T22:28:14+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203110756_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797167619251,
+  "autoFp": "83bdac1a3e",
+  "applyStartMs": 1797167829069,
+  "aiEndMs": 1797167873738,
+  "verifyJudge": {
+    "at": "2026-12-13T22:18:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2213",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797167880168,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 hr045_cmp.py (부분표, 합본 HR045 각 1행을 부분표 열 10개로 비교). 반영 뒤 10칸 OK, 출력 'diff 0' (2026-12-13 22:17:36)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령을 편집 전에 실행. 출력 'diff 3' (pack, evidence, confirm), 안에 적힌 3건과 같음 (22:17:26). 반영 뒤 0건"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class.csv"
+    ],
+    "verify_result": "반영 전 22:17:26 'diff 3' → 반영 뒤 22:17:36 'diff 0'. 편집 출력 'changed lines [560] bytes 663202 -> 663416'. 행 수 1,482, CRLF 1,483, BOM 유지",
+    "note": "앞선 반영 20261203192510_SELF, 20261203201715_SELF 뒤에도 3칸 차이가 남아 있어 이 안에서 고침. method 칸은 이미 같았음. VM 코드 변경은 없음",
+    "followups": [
+      {
+        "title": "asset_class_summary.md 확인 필요 건수를 HR045 confirm N 반영 뒤 값으로 갱신",
+        "evidence": "HR045(부분 3, PROJECT) confirm 이 Y → N 으로 바뀜. 반영 뒤 합본 집계는 부분 3 Y 106, 전체 Y 430, N 695. asset_class_summary.md 13행은 107, 16행은 431, 25행은 PROJECT Y 100, N 101 임",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_summary.md"
+        ],
+        "before_after": "13행 확인 필요 Y 107 → 106, 16행 431 → 430, 25행 PROJECT Y 100 → 99, N 101 → 102, 3행의 건수 갱신 시각과 기준 판 시각 갱신",
+        "verify": "python csv.DictReader 로 asset_class.csv 의 part, class 별 confirm 건수를 세어 요약 표와 비교. 지금 잰 값은 부분 3 Y 106, 전체 Y 430 이고 요약은 107, 431. 기대값은 차이 0. PROJECT 별 Y, N 건수는 반영 전 미측정(HR045 1행 변경분으로 계산한 값)",
+        "rollback": "asset_class_summary.md 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203194149_SELF",
+  "earlyClosed": "2026-12-13T22:18:00+09:00"
 }

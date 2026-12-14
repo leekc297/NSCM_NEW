@@ -1,0 +1,116 @@
+  [0.10s]
+FUNCTION FN_GET_SSP_ETD_DATE
+(
+    P_DIVISION_ID       IN  VARCHAR2,
+    P_BOD_ID            IN  VARCHAR2,
+    P_YYYYMMDD          IN  VARCHAR2                                            -- 도착일
+)
+RETURN VARCHAR2
+IS
+/*
+ * Program ID   : FN_GET_SSP_ETD_DATE
+ * Description  : 도착일 기준 항차고려한 ETD DATE 산출
+ *
+ *
+ * Program History
+ *===================================================================================================
+ *   Date       In Charge      Description
+ *===================================================================================================
+ * 2020.04.17   juhlee         Initial Release [PJ20199555] 공급 대응력 향상을 위한 자재재공 수급 점검 체계 개선
+                               전극 SITE 출발의 경우 INCORTERMS 조건 없이 순수 ROUTE 기준으로 계산
+ * 2021.09.01   SSP Pjt.       SCP_MST_BOD_N_V 적용
+ * 2026.09.24   ZIONEX         [PJ202650304] MSSQL -> Oracle 전환
+ */
+    V_ETD_DATE          VARCHAR2(8 CHAR);
+    V_CHECK             PLS_INTEGER;
+    V_LT_TOTAL          PLS_INTEGER;
+    V_ORIGIN_YN         VARCHAR2(1 CHAR);
+BEGIN
+
+    /* FROM SITE가 전극일 경우 INCORTERMS 조건 없이 순수 ROUTE 기준으로 계산 */
+    BEGIN
+        SELECT CASE WHEN B.OPERATION_GROUP = 'E' THEN A.LT_TOTAL_ORIGIN
+                    ELSE A.LT_TOTAL
+               END
+               -
+               CASE WHEN B.OPERATION_GROUP = 'E' THEN A.SHIP_LT_TOTAL_ORIGIN
+                    ELSE A.SHIP_LT_TOTAL
+               END
+             , CASE WHEN B.OPERATION_GROUP = 'E' THEN A.LT_TOTAL_ORIGIN
+                    ELSE A.LT_TOTAL
+               END
+             , CASE WHEN B.OPERATION_GROUP = 'E' THEN 'Y' ELSE 'Y' END
+          INTO V_CHECK
+             , V_LT_TOTAL
+             , V_ORIGIN_YN
+          FROM SCP_MST_BOD_N_V A
+             , SCM_MST_SITE    B
+         WHERE B.DIVISION_ID = A.DIVISION_ID
+           AND B.SCM_SITE_ID = A.FROM_SITE
+           AND A.DIVISION_ID = P_DIVISION_ID
+           AND A.BOD_ID      = P_BOD_ID;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            V_CHECK     := NULL;
+            V_LT_TOTAL  := NULL;
+            V_ORIGIN_YN := NULL;
+    END;
+
+    IF V_CHECK = 0 THEN
+
+        V_ETD_DATE := TO_CHAR(TO_DATE(P_YYYYMMDD, 'YYYYMMDD') - V_LT_TOTAL, 'YYYYMMDD');
+
+    ELSE
+
+        SELECT MAX(TO_CHAR(TO_DATE(C.BASIS_YYYYMMDD, 'YYYYMMDD') - IA.SHIP_LT_TOTAL, 'YYYYMMDD'))
+          INTO V_ETD_DATE
+          FROM (
+                SELECT DIVISION_ID
+                     , BOD_ID
+                     , FROM_SITE
+                     , TO_SITE
+                     , INCOTERMS
+                     , TRANSPORT_MODE
+                     , CASE WHEN V_ORIGIN_YN = 'Y' THEN LT_TOTAL_ORIGIN      ELSE LT_TOTAL      END   AS LT_TOTAL
+                     , CASE WHEN V_ORIGIN_YN = 'Y' THEN SHIP_LT_TOTAL_ORIGIN ELSE SHIP_LT_TOTAL END   AS SHIP_LT_TOTAL
+                     , CASE WHEN DAYOFWEEK = 'DAYS_MON' THEN 'MON'
+                            WHEN DAYOFWEEK = 'DAYS_TUE' THEN 'TUE'
+                            WHEN DAYOFWEEK = 'DAYS_WED' THEN 'WED'
+                            WHEN DAYOFWEEK = 'DAYS_THU' THEN 'THU'
+                            WHEN DAYOFWEEK = 'DAYS_FRI' THEN 'FRI'
+                            WHEN DAYOFWEEK = 'DAYS_SAT' THEN 'SAT'
+                            WHEN DAYOFWEEK = 'DAYS_SUN' THEN 'SUN'
+                       ELSE '' END                                                                    AS DAYOFWEEK
+                     , EXIST_YN
+                  FROM SCP_MST_BOD_N_V
+                UNPIVOT (EXIST_YN FOR DAYOFWEEK
+                            IN (DAYS_MON, DAYS_TUE, DAYS_WED, DAYS_THU, DAYS_FRI, DAYS_SAT, DAYS_SUN)
+                        )
+                 WHERE DIVISION_ID = P_DIVISION_ID
+                   AND BOD_ID       = P_BOD_ID
+               ) IA
+             , SCM_SYS_CALENDAR_M C
+         WHERE C.DAYOFWEEK       = IA.DAYOFWEEK
+           AND IA.EXIST_YN       = 'Y'
+           AND C.BASIS_YYYYMMDD >= TO_CHAR(TO_DATE(P_YYYYMMDD, 'YYYYMMDD') - (IA.LT_TOTAL - IA.SHIP_LT_TOTAL) - 6, 'YYYYMMDD')
+           AND C.BASIS_YYYYMMDD <= TO_CHAR(TO_DATE(P_YYYYMMDD, 'YYYYMMDD') - (IA.LT_TOTAL - IA.SHIP_LT_TOTAL), 'YYYYMMDD');
+
+    END IF;
+
+    IF V_ETD_DATE IS NULL THEN
+
+        V_ETD_DATE := P_YYYYMMDD;
+
+    END IF;
+
+    RETURN V_ETD_DATE;
+
+END FN_GET_SSP_ETD_DATE;
+  [0.10s]
+[('IDX_DM_PLN_MKT_FCST_N1', 'DIVISION_ID', 1), ('IDX_DM_PLN_MKT_FCST_N1', 'MEASURE', 2), ('IDX_DM_PLN_MKT_FCST_N1', 'YYYYMMDD', 3), ('IDX_DM_PLN_MKT_FCST_N2', 'DIVISION_ID', 1), ('IDX_DM_PLN_MKT_FCST_N2', 'SCM_SITE_ID', 2), ('IDX_DM_PLN_MKT_FCST_N2', 'MEASURE', 3), ('IDX_DM_PLN_MKT_FCST_N3', 'DIVISION_ID', 1), ('IDX_DM_PLN_MKT_FCST_N3', 'ITEM_ID', 2), ('IDX_DM_PLN_MKT_FCST_N3', 'SCM_SITE_ID', 3), ('IDX_DM_PLN_MKT_FCST_N3', 'INCOTERMS', 4), ('IDX_DM_PLN_MKT_FCST_N3', 'YYYYMMDD', 5), ('IDX_DM_PLN_MKT_FCST_N3', 'MEASURE', 6), ('PK_DM_PLN_MKT_FCST', 'DIVISION_ID', 1), ('PK_DM_PLN_MKT_FCST', 'PROJECT_CODE', 2), ('PK_DM_PLN_MKT_FCST', 'SCM_SITE_ID', 3), ('PK_DM_PLN_MKT_FCST', 'ITEM_ID', 4), ('PK_DM_PLN_MKT_FCST', 'DOM_EXP', 5), ('PK_DM_PLN_MKT_FCST', 'FCST_TYPE', 6), ('PK_DM_PLN_MKT_FCST', 'INCOTERMS', 7), ('PK_DM_PLN_MKT_FCST', 'MEASURE', 8), ('PK_DM_PLN_MKT_FCST', 'YYYYMMDD', 9), ('PK_DM_PLN_MKT_FCST', 'PLANT_SITE_ID', 10)]
+  [0.25s]
+[(2429823, 46220, datetime.datetime(2026, 11, 28, 15, 4, 31))]
+  [0.20s]
+[('2018', 7326), ('2019', 10836), ('2020', 14575), ('2021', 18069), ('2022', 17109), ('2023', 12089), ('2024', 12599), ('2025', 9279), ('2026', 11494), ('2027', 16045), ('2028', 3816), ('2029', 94), ('2030', 52)]
+  [0.07s]
+[('DIVISION_ID', 'VARCHAR2', 'N'), ('PROJECT_CODE', 'VARCHAR2', 'N'), ('SCM_SITE_ID', 'VARCHAR2', 'N'), ('ITEM_ID', 'VARCHAR2', 'N'), ('DOM_EXP', 'VARCHAR2', 'N'), ('FCST_TYPE', 'VARCHAR2', 'N'), ('INCOTERMS', 'VARCHAR2', 'N'), ('MEASURE', 'VARCHAR2', 'N'), ('PLANT_SITE_ID', 'VARCHAR2', 'N'), ('YYYYMMDD', 'VARCHAR2', 'N'), ('QTY', 'NUMBER', 'N'), ('CREATED_BY', 'VARCHAR2', 'Y'), ('CREATION_DATE', 'DATE', 'N'), ('LAST_UPDATED_BY', 'VARCHAR2', 'Y'), ('LAST_UPDATE_DATE', 'DATE', 'N'), ('ATTRIBUTE1', 'VARCHAR2', 'Y'), ('ATTRIBUTE2', 'VARCHAR2', 'Y'), ('ATTRIBUTE3', 'VARCHAR2', 'Y'), ('ATTRIBUTE4', 'VARCHAR2', 'Y'), ('ATTRIBUTE5', 'VARCHAR2', 'Y'), ('ATTRIBUTE6', 'VARCHAR2', 'Y'), ('ATTRIBUTE7', 'VARCHAR2', 'Y'), ('ATTRIBUTE8', 'VARCHAR2', 'Y'), ('ATTRIBUTE9', 'VARCHAR2', 'Y'), ('ATTRIBUTE10', 'VARCHAR2', 'Y'), ('ATTRIBUTE11', 'VARCHAR2', 'Y'), ('PRDN_CTRY', 'VARCHAR2', 'Y'), ('PRDN_CTRY_OPT', 'VARCHAR2', 'Y'), ('MDL_GR', 'VARCHAR2', 'Y'), ('GR_ID', 'VARCHAR2', 'Y'), ('PRC_RPSN', 'VARCHAR2', 'Y')]

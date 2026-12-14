@@ -6,7 +6,7 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fecpu-')); const p = { root,
 fs.mkdirSync(path.join(p.vibeDir, 'orch'), { recursive: true }); fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true });
 const hf = path.join(root, 'tools', 'Harness', 'harness.json'); fs.writeFileSync(hf, JSON.stringify({ orch: {} }));
 const st = require(path.join(dir, 'orch-state')); const w = require(path.join(dir, 'orch-watch'));
-let up = 'up'; const svc = { stateList: () => [{ port: 5173, state: up, label: 'FE' }, { port: 8080, state: 'up', label: 'BE' }] };
+let up = 'up'; let feP = 5173; const svc = { stateList: () => [{ port: feP, state: up, label: 'FE' }, { port: 8080, state: 'up', label: 'BE' }] };
 w.init(p, { noReloadSweep: true, serverSvc: svc }); w.dispose(); // 시계(setInterval)는 끄고 함수만 시험
 const got = []; w.on((inc, isNew) => { if (isNew) got.push(inc); });
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : JSON.stringify(x)); if (!c) ok = false; };
@@ -21,7 +21,7 @@ const r16 = () => got.filter(x => x.rule === 'R16');
   await go(null, 4); chk('5분 전 = 다시 재지 않음', runs === 1, runs);
   await go(null, 1); const a = r16();
   chk('5분 뒤 두 번째 종료 2 = 알림 1건', runs === 2 && a.length === 1 && a[0].notice === true && a[0].status === 'resolved', a.map(x => [x.status, x.notice]));
-  chk('제목, 증거에 코어와 pid', a.length === 1 && /180\.4%/.test(a[0].title) && a[0].evidence.pid === 25652 && a[0].evidence.core_pct === 180.4, a[0] && a[0].evidence);
+  chk('제목, 증거에 코어와 pid', a.length === 1 && /180\.4%/.test(a[0].title) && / 5173 코어 /.test(a[0].title) && a[0].evidence.port === 5173 && a[0].evidence.pid === 25652 && a[0].evidence.core_pct === 180.4, a[0] && a[0].evidence);
   await go(null, 29); chk('측정 간격 30분', runs === 2, runs);
   await go(null, 1); await go(null, 5); chk('24시간 안 반복 = 1건 그대로', runs === 4 && r16().length === 1, [runs, r16().length]);
   await go(null, 24 * 60); await go(null, 5); chk('24시간 뒤 반복 = 새 알림', r16().length === 2, r16().length);
@@ -59,6 +59,12 @@ const r16 = () => got.filter(x => x.rule === 'R16');
   const ve = path.join(p.vibeDir, 'orch', 'vm_errors.jsonl'); const en = fs.existsSync(ve) ? (fs.readFileSync(ve, 'utf8').match(/"fn":"writeJson"/g) || []).length : 0;
   chk('쓰기 실패 = 예외 없이 알림 1건, 오류 기록', !thrown && r16().length === n4 + 1 && en >= 1 && fs.statSync(rf).isDirectory(), [thrown, r16().length - n4, en]);
   const D = require(path.join(dir, 'orch-dict')); let txt = ''; try { txt = JSON.stringify(D.build(() => ({ root: path.resolve(dir, '..', '..'), vibeDir: p.vibeDir }))); } catch (e) { txt = e.message; } chk('사전에 R16 설명', /"code":"R16","name":"FE 개발 서버 CPU 높음","desc":"FE 개발 서버 CPU 높음\./.test(txt));
+  // 개선안 20261204105009_SELF: FE 포트 = 팩 계약 tobeFe.port()
+  const pd = path.join(root, 'tools', 'packs', 'tobe-fe', 'tpack'); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, 'contract.js'), 'module.exports={tobeFe:{port(){return 5199;}}};');
+  fs.writeFileSync(path.join(root, 'project.json'), JSON.stringify({ packs: { tobeFe: 'tpack' } })); D.pack._reset(); w._fe.run = async () => { runs++; return HOT; }; w._fe.hits = 0; w._fe.nextAt = 0;
+  const n5 = runs, n6 = r16().length; await go(null, 24 * 60 + 60); chk('팩 포트 5199, 5173 만 up = 재지 않음', runs === n5, runs - n5);
+  feP = 5199; await go(null, 60); await go(null, 5); const z = r16().slice(n6);
+  chk('팩 포트 5199 up = 알림 제목, 증거 5199', z.length === 1 && / 5199 코어 /.test(z[0].title) && z[0].evidence.port === 5199, z.map(x => [x.title, x.evidence.port]));
   st.dispose(); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });

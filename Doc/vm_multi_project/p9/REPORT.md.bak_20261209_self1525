@@ -1,0 +1,79 @@
+# VM 멀티 프로젝트 P9 REPORT
+
+- 개선안 20261209103425_SELF, BATCH JOB B20261202_110738xxxxxxxxxxxx 항목 26 · 작성 2026-12-09 14:30
+- 범위: P9 VibeCore 분리 중 이동 계획과 리허설까지(플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:549). 실제 이동은 사용자 승인 뒤(플랜 :532, :553)
+- 완료 조건: 플랜 :505 게이트 1~7, 되돌리기 절차 시험. 게이트 7 은 사용자 확인 대기로 적고 판정에서 뺌(플랜 :532)
+
+## GATE 판정
+
+불합격. GATE_PASS 를 만들지 않음. 판정 시각 2026-12-09 14:30.
+
+| 항목 | 값 | 측정 시각 | 출처 | 판정 |
+|---|---|---|---|---|
+| 게이트 1 VM 시험 run_all.js | 사본 238/270 파일 통과, PASS 6,197, FAIL 52. 저장소 266/270, FAIL 4. 사본에만 있는 실패 28파일 | 13:38:38~13:42:35 | gate1_run_all.txt | 불합격 |
+| 게이트 2 engine_selfcheck.py, inventory_check.py | 이동 뒤 inventory_check 종료 코드 0, engine_selfcheck 종료 코드 1(vibe_ctx.py:44 순환 import) | 13:15:06 | 개선안 20261209103411_SELF result, %TEMP%\p9_gate2_reh1209 | 불합격. 원인 패치는 20261209132118_SELF 가 고쳤고 고친 뒤 재측정 없음 |
+| 게이트 3 paths() 전후 | 3경우 35→35키, 불러오기 오류 0, 설계 밖 차이 0. (다) 경우 extDir 1키 = 설계값 | 13:39:04 | gate3_paths.json after_measure | 통과 |
+| 게이트 4 Fact Pack 3화면 | 재생성 종료 코드 0, 생성 차이 0, 기준에 없는 생성 0. 지금 폴더 다름 2(DMF0042, P9 밖 원인) | 13:12:47~13:13:57 | gate4_factpack.json | 통과 |
+| 게이트 5 원장 ledger.py 3화면 2회 | SCP0005, DMF0042, SSP0014 6회 실행 중 6회 종료 코드 1, 'vibe_ctx project_root() 실패'. 비교한 화면 0 | 13:33:11 | %TEMP%\p9_g5_out2.log 3~6줄 | 불합격 |
+| 게이트 6 합친 룰, hook 목록 | 이름 286 대 286, 빠진 이름 0, sha256 불일치 0, 해석기와 디스크 불일치 0 | 13:14:31 | gate6_assets.json verdict | 통과 |
+| 게이트 7 NSCM 화면 1개 CheckList | 사용자 확인 대기 | - | - | 판정에서 뺌 |
+| 되돌리기 절차 시험 | 359,787파일 대조, only_a 0, only_b 0, hash_diff 0, VibeCore 남은 파일 0 | 14:16:09~14:20:20 | rollback_test.json | 통과 |
+| 결과 폴더 밖 변경 | 저장소 안 결과 폴더 밖 BATCH 변경 0건, 리허설 사본 2건 | 14:24 | changed_outside.md | 통과 |
+| Git 동작 차이 | remote, credential, user 값 차이 0. P9 git 쓰기 0. 시작 뒤 커밋 1건은 사용자 VM Source Backup | 14:25:38 | git_same.md | 통과 |
+| 문서 문장 규칙 | 새 문서 4개 위반 0 | 14:29:16 | _doc_style | 통과 |
+
+## 실패 항목 원인
+
+### 게이트 1 사본에만 있는 실패 28파일
+
+- quick.json 없음 12파일, user_rules.json 없음 1파일: 사본 VibeCore\tools\VibeManager 에 두 파일이 없고 사본 NSCM 쪽에만 있음. move_list.csv 에 tools/VibeManager/quick.json, user_rules.json 행 0건(14:31 조회). 시험과 VM 코드는 VM 폴더 기준으로 읽음
+- tools\packs 없음 7파일: move_list.csv 는 tools/packs/ 164행 중 이동 127행을 VibeCore 기준 packs/<축>/<팩> 으로 옮김(core_root_design.md:19). 실패한 시험은 VibeCore\tools\packs 를 찾음
+- vibe_ctx 순환 import 1파일(t_unv_gate.js), vibe_ctx project_root() 대체값 실패 2파일(t_ops_struct.js, t_vm_intro.js)
+- 원인 확인 안 한 실패 5파일: t_task_pick_edge.js(VibeCore\tools\E2E\node_modules\playwright 없음), t_vibe_ctx.js, t_claim_proposal.js, t_orch_selfcheck.js, t_vm_settings.js
+- 근거: gate1_run_all.txt '사본에만 있는 실패 28건' 절
+
+### 게이트 2
+
+- 13:15:06 이동 뒤 engine_selfcheck 종료 코드 1. harness.diff 가 vibe_ctx.py 44, 304, 816줄을 자기 import 로 바꿔 순환 import 가 남
+- 20261209132118_SELF 가 패치 생성기에서 해석기 자신을 빼고 harness.diff 를 다시 만듦(verify_patches.py pass true, 변경 615). 리허설 사본에 다시 적용한 뒤 engine_selfcheck 재측정은 하지 않음(그 개선안 note '다음 조각에서 함')
+
+### 게이트 5
+
+- 13:33:11 ledger.py 가 VibeCore 사본에서 시작하자마자 'RuntimeError: vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)' 로 끝남. 패치 묶음이 넣은 대체값 검사가 실행 맥락에 프로젝트 루트를 넘기지 않는 호출에서 멈춤
+- 20261209133535_SELF 가 비교 못 한 화면이 있으면 행 차이를 미정으로 적게 판정을 고침(p9_gates.py selftest PASS 14). 고친 판정으로 다시 잰 기록은 없음
+
+## 통과 항목 근거
+
+- 이동 목록 2,148행, 패치 7묶음 리허설 적용 종료 코드 0(rehearsal_move.json 13:08:38~13:09:35)
+- 되돌리기 리허설: 패치 7개 적용, copy, delete 뒤 restore 되살림 2,148, 삭제 2,148, unpatch 역적용 7, 트리 sha256 990db406…3ca 전후 같음(rollback_test.json)
+- 한계: 해시 목록 밖 357,570파일은 경로와 크기만 대조함
+
+## BATCH 항목 결과
+
+- 33건 중 반영 26건, 대체 6건, 이 항목 1건
+- 대체 6건: 20261209103409_SELF, 103410, 103411, 103418, 103420, 103423. 각각 대체 개선안이 반영됨. 103411(게이트 2), 103420(게이트 5)이 남긴 gate2_selfcheck.txt, gate5_ledger.json 은 되돌려져 지금 없음
+- 사람 결정 3건(선행 단계 미완료, 이동 승인, VibeCore 원격과 settings 적용)은 BATCH 목록 머리의 권장안으로 진행함. 실제 이동은 하지 않음
+
+## 미해결
+
+| 번호 | 항목 | 맡을 곳 |
+|---|---|---|
+| H1 | 게이트 1 사본에만 있는 실패 28파일. quick.json, user_rules.json, tools\packs 위치를 이동 목록과 VM 코드 중 어느 쪽에 맞출지 정하고 리허설을 다시 함 | VMO 개선안 |
+| H2 | 게이트 2 패치 다시 만든 뒤 리허설 사본 재적용과 engine_selfcheck 재측정 | VMO 개선안 |
+| H3 | 게이트 5 ledger.py 의 vibe_ctx project_root() 실패. 대체값 검사가 프로젝트 루트를 받는 경로 확인 뒤 재측정 | VMO 개선안 |
+| H4 | 게이트 7 NSCM 화면 1개 CheckList 판정 건수 전후 대조 | 사용자 |
+| H5 | p8, p10, p13 GATE_PASS 없음. 생기면 move_list.csv 다시 뽑고 리허설 다시 함 | 사용자 결정 |
+| H6 | 실제 이동 승인, VibeCore 원격 저장소 생성, settings.json 3줄 적용 | 사용자 |
+
+## 다시 판정하는 방법
+
+1. H1~H3 개선안을 반영함
+2. 리허설 사본을 rehearsal_env.md 순서로 다시 만들고 rehearsal_move.json 순서로 패치와 이동을 다시 함
+3. `python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%\p9_rehearsal\NSCM --core %TEMP%\p9_rehearsal\VibeCore --out <폴더> --ref Doc/vm_multi_project/p12 --gates 1,2,3,4,5,6`
+4. 게이트 1~6 통과면 이 표를 고치고 GATE_PASS 1줄을 씀. 그 뒤 실제 이동은 CUTOVER.md 순서
+
+## 문장 규칙 검사
+
+- 명령 `python tools/Docs/doc_style.py Doc/vm_multi_project/p9/CUTOVER.md Doc/vm_multi_project/p9/REPORT.md Doc/vm_multi_project/p9/changed_outside.md Doc/vm_multi_project/p9/git_same.md --out Doc/vm_multi_project/p9/_doc_style`
+- 1차 14:27 위반 3건(CUTOVER.md 소개 문장 1, 번역투 1, REPORT.md 수식어 1), 2차 위반 1건(CUTOVER.md 틀 1). 문장을 고친 뒤 14:29:16 4개 파일 위반 0
+- 보고 csv: _doc_style 폴더

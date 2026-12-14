@@ -145,13 +145,41 @@ def chk_ctrl():
     return out
 
 
+# 개선안 20261204071807_SELF: 프로세스 시작 실패(0xC0000142 = 3221225794, Windows 에서 -1073741502 로도 옴)는 검사 대상 결함이 아니므로
+#   각 검사에서 빼고 ENV_SPAWN 묶음으로 따로 센다. ENV_SPAWN 도 신규 실패로 세어 result FAIL(시작 막힘 유지).
+#   2026-12-04 07:11 실행에서 JS_SYNTAX 278, SELFTEST_JS 49, SELFTEST_PY 100, RULE_REGISTRY 1, GEN_SMOKE 1 이 모두 문구 없이 이 종료 코드로 실패함
+SPAWN_CODES = {3221225794, -1073741502}
+SPAWN_TAG = 'ENV_SPAWN::'
+
+
+def spawn_fail(name, rc):
+    return f"{SPAWN_TAG}{name} 프로세스 시작 실패 exit {rc}"
+
+
+def split_spawn(res):
+    """res 의 각 검사 목록에서 SPAWN_TAG 항목을 빼서 res['ENV_SPAWN'] 에 '<검사> <파일> 프로세스 시작 실패 exit <코드>' 로 모은다."""
+    spawn = []
+    for k in list(res):
+        keep = []
+        for x in res[k]:
+            if isinstance(x, str) and x.startswith(SPAWN_TAG):
+                spawn.append(f"{k} {x[len(SPAWN_TAG):]}")
+            else:
+                keep.append(x)
+        res[k] = keep
+    res['ENV_SPAWN'] = spawn
+    return res
+
+
 def chk_js():
     def one(p):
         r = subprocess.run(['node', '--check', p], capture_output=True, text=True, encoding='utf-8', errors='replace')
         if not r.returncode:
             return ''
+        if r.returncode in SPAWN_CODES or not (r.stderr or '').strip():
+            return spawn_fail(rel(p), r.returncode)
         msg = next((l for l in (r.stderr or '').split('\n') if 'Error' in l), (r.stderr or '').strip().split('\n')[-1] if r.stderr else '')
-        return f"{rel(p)} {msg[:120]}"
+        return f"{rel(p)} exit {r.returncode} {msg[:120]}"
     return par_run(list(files(JS_GLOBS)), one)
 
 
@@ -187,6 +215,8 @@ def chk_selftest_js():
     def one(p):
         try:
             r = subprocess.run(['node', p], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300, cwd=E2E)
+            if r.returncode in SPAWN_CODES:
+                return spawn_fail(os.path.basename(p), r.returncode)
             if r.returncode:
                 tail = [l for l in ((r.stdout or '') + (r.stderr or '')).strip().split('\n') if l.strip()][-1:] or ['']
                 return f"{os.path.basename(p)} exit {r.returncode} · {tail[0][:100]}"
@@ -209,7 +239,9 @@ def chk_gen_smoke():
         r = subprocess.run(['node', GEN_SMOKE], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600, cwd=ROOT)
         lines = [l for l in ((r.stdout or '') + (r.stderr or '')).split('\n') if l.strip()]
         out = [l.strip()[5:160] for l in lines if l.startswith('FAIL ')]
-        if r.returncode and not out:
+        if r.returncode in SPAWN_CODES:
+            out = [spawn_fail('t_gen_check_smoke.js', r.returncode)]
+        elif r.returncode and not out:
             out = [f"exit {r.returncode} · {(lines[-1] if lines else '')[:120]}"]
     except subprocess.TimeoutExpired:
         out = ['600초 초과']
@@ -232,6 +264,8 @@ def chk_selftest_py():
     def one(p):
         try:
             r = subprocess.run([sys.executable, p, '--selftest'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300, cwd=ROOT)
+            if r.returncode in SPAWN_CODES:
+                return spawn_fail(os.path.basename(p), r.returncode)
             if r.returncode:
                 tail = [l for l in ((r.stdout or '') + (r.stderr or '')).strip().split('\n') if l.strip()][-1:] or ['']
                 return f"{os.path.basename(p)} exit {r.returncode} · {tail[0][:100]}"
@@ -249,6 +283,8 @@ def chk_rule_registry():
         r = subprocess.run([sys.executable, p, '--check'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300, cwd=ROOT)
     except subprocess.TimeoutExpired:
         return ['tobe_rule_registry.py --check 300초 초과']
+    if r.returncode in SPAWN_CODES:
+        return [spawn_fail('tobe_rule_registry.py', r.returncode)]
     if r.returncode:
         tail = [l for l in ((r.stdout or '') + (r.stderr or '')).strip().split('\n') if l.strip()][-1:] or ['']
         return [f"tobe_rule_registry.py --check exit {r.returncode} · {tail[0][:200]}"]
@@ -306,7 +342,13 @@ def selftest():
         return '' if x == 'a' or (x == 'b' and seen.count('b') == 2) else x
     c3 = par_run(['a', 'b', 'c'], one, 3) == ['c'] and seen.count('a') == 1 and seen.count('b') == 2 and seen.count('c') == 2
     print(f"{'OK ' if c3 else 'NG '} 동시 점검: 실패만 혼자 다시, 다시 통과하면 실패 아님, 계속 실패하면 실패"); bad += 0 if c3 else 1
-    print(f"{len(cases) + 4 - bad}/{len(cases) + 4}")
+    # 개선안 20261204071807_SELF: 시작 실패(exit 3221225794)는 각 검사에서 빠지고 ENV_SPAWN 에 '<검사> <파일> 프로세스 시작 실패 exit <코드>' 로 모임
+    r5 = split_spawn({'JS_SYNTAX': ['a.js exit 1 SyntaxError: x', spawn_fail('b.js', 3221225794)],
+                      'SELFTEST_PY': [spawn_fail('c.py', 3221225794)], 'GEN_SMOKE': []})
+    c5 = (r5['JS_SYNTAX'] == ['a.js exit 1 SyntaxError: x'] and r5['SELFTEST_PY'] == [] and r5['GEN_SMOKE'] == []
+          and r5['ENV_SPAWN'] == ['JS_SYNTAX b.js 프로세스 시작 실패 exit 3221225794', 'SELFTEST_PY c.py 프로세스 시작 실패 exit 3221225794'])
+    print(f"{'OK ' if c5 else 'NG '} 시작 실패 분리: 검사별 실패에서 빠지고 ENV_SPAWN 으로 모임 · 일반 실패는 그대로"); bad += 0 if c5 else 1
+    print(f"{len(cases) + 5 - bad}/{len(cases) + 5}")
     return 1 if bad else 0
 
 
@@ -353,9 +395,11 @@ def main():
         res['SELFTEST_PY'], meta['selftest_py_ran'], meta['selftest_py_skipped_db'] = chk_selftest_py()
         res['RULE_REGISTRY'] = chk_rule_registry()
         res['GEN_SMOKE'], meta['gen_smoke'] = chk_gen_smoke()
+    split_spawn(res)
     if '--update-baseline' in a:
-        json.dump({k: sorted(v) for k, v in res.items() if k != 'SPEC_SIZE'}, open(BASELINE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print(f"[selfcheck] 기준선 기록 → {rel(BASELINE)} · " + ' · '.join(f"{k} {len(v)}" for k, v in res.items() if k != 'SPEC_SIZE'))
+        # ENV_SPAWN 은 기준선에 넣지 않음(시작 실패는 늘 신규 실패로 세어 시작 막힘 유지 · 개선안 20261204071807_SELF)
+        json.dump({k: sorted(v) for k, v in res.items() if k not in ('SPEC_SIZE', 'ENV_SPAWN')}, open(BASELINE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f"[selfcheck] 기준선 기록 → {rel(BASELINE)} · " + ' · '.join(f"{k} {len(v)}" for k, v in res.items() if k not in ('SPEC_SIZE', 'ENV_SPAWN')))
         base = load(BASELINE, {})
     new = {k: [x for x in v if x not in set(base.get(k, []))] for k, v in res.items()}
     n_new = sum(len(v) for v in new.values())

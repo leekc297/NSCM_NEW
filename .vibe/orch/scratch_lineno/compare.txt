@@ -1,1 +1,206 @@
-
+DMF0045 design 업무숫자손실 1005 x1 | 니다. 어느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195 1 V32 화면 코드 분기 조건: F
+DMF0045 design 업무숫자손실 1195 x1 | 느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195 1 V32 화면 코드 분기 조건: FROM_S
+DMF0045 design 업무숫자손실 2152 x2 | Y입니다, 근거: endpoints.csv 2266, grid_code 2152~2184 1 V34 날짜·버킷 규칙: DAIL
+DMF0045 design 업무숫자손실 2157 x2 | 2), 이어서 M_·W_ 컬럼 Visible=chkSum.Checked(2157). W_가 두 조건에 모두 해당하므로 최종 상
+DMF0045 design 업무숫자손실 2173 x1 | 2164), W_ 표시(2168), M_ = chkSum.Checked(2173), 근거: grid_code 1 V36 날짜·
+DMF0045 design 업무숫자손실 1749 x1 | 다. 조회값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811 1 V40 날짜·버킷 규칙: 조회 S
+DMF0045 design 업무숫자손실 1811 x1 | 값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811 1 V40 날짜·버킷 규칙: 조회 SP는 FN
+DMF0045 analysis 업무숫자손실 1005 x1 | 니다. 어느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195 1 B-32 화면 코드 분기 조건: 
+DMF0045 analysis 업무숫자손실 1195 x1 | 느 분기를 타는지는 확인 필요입니다, 근거: grid_code 1005/1195 1 B-32 화면 코드 분기 조건: FROM_
+DMF0045 analysis 업무숫자손실 2152 x2 | Y입니다, 근거: endpoints.csv 2266, grid_code 2152~2184 1 B-34 날짜·버킷 규칙: DAI
+DMF0045 analysis 업무숫자손실 2157 x2 | 2), 이어서 M_·W_ 컬럼 Visible=chkSum.Checked(2157). W_가 두 조건에 모두 해당하므로 최종 상
+DMF0045 analysis 업무숫자손실 2173 x1 | 2164), W_ 표시(2168), M_ = chkSum.Checked(2173), 근거: grid_code 1 B-36 날짜
+DMF0045 analysis 업무숫자손실 1749 x1 | 다. 조회값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811 1 B-40 날짜·버킷 규칙: 조회 
+DMF0045 analysis 업무숫자손실 1811 x1 | 값을 어디에 쓰는지는 확인 필요입니다, 근거: flow.csv 1749/1811 1 B-40 날짜·버킷 규칙: 조회 SP는 F
+SCP0005 design 업무숫자손실 970 x1 | Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예
+SCP0005 design 업무숫자손실 1082 x1 | ged 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT
+SCP0005 design 업무숫자손실 1135 x1 |  함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM 합
+SCP0005 design 업무숫자손실 1164 x1 | 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM 합산 여부)
+SCP0005 analysis 업무숫자손실 970 x1 | Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예
+SCP0005 analysis 업무숫자손실 1082 x1 | ged 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT
+SCP0005 analysis 업무숫자손실 1135 x1 |  함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM 합
+SCP0005 analysis 업무숫자손실 1164 x1 | 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM 합산 여부)
+SCP0007 design 업무숫자손실 1284 x1 | 처리는 확인 필요 1 V30 SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMa
+SCP0007 design 업무숫자손실 1315 x1 | 1 V30 SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMain_CellDou
+SCP0007 design 업무숫자손실 1073 x1 | 5 재등록), 그리고 spdMain_CellDoubleClick 안에서(1073 해제 / 1104 재등록) 이벤트를 잠시 해제
+SCP0007 design 업무숫자손실 1104 x1 | 고 spdMain_CellDoubleClick 안에서(1073 해제 / 1104 재등록) 이벤트를 잠시 해제한다. 프로그램이 
+SCP0007 analysis 업무숫자손실 1284 x1 | 리는 확인 필요 1 B-30 SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMa
+SCP0007 analysis 업무숫자손실 1315 x1 |  B-30 SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMain_CellDou
+SCP0007 analysis 업무숫자손실 1073 x1 | 5 재등록), 그리고 spdMain_CellDoubleClick 안에서(1073 해제 / 1104 재등록) 이벤트를 잠시 해제
+SCP0007 analysis 업무숫자손실 1104 x1 | 고 spdMain_CellDoubleClick 안에서(1073 해제 / 1104 재등록) 이벤트를 잠시 해제한다. 프로그램이 
+SCP0020 design 업무숫자손실 1622 x1 | 인 필요 1 V50 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메
+SCP0020 design 업무숫자손실 1874 x1 | 1 V50 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID
+SCP0020 design 업무숫자손실 2094 x1 |  저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID는 확인 
+SCP0020 design 업무숫자손실 2297 x1 | 과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID는 확인 필요 1 
+SCP0020 design 업무숫자손실 438 x1 | et(0)/InitSheet(0)/SetSheetHeaderColumn(438). 아니면 ChangeSheet(1)/InitS
+SCP0020 design 업무숫자손실 449 x1 | et(1)/InitSheet(1)/SetSheetHeaderColumn(449). siMain.ActiveSheet.Visib
+SCP0020 analysis 업무숫자손실 1622 x1 |  필요 1 A-50 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메
+SCP0020 analysis 업무숫자손실 1874 x1 |  A-50 저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID
+SCP0020 analysis 업무숫자손실 2094 x1 |  저장 결과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID는 확인 
+SCP0020 analysis 업무숫자손실 2297 x1 | 과, 저장 SP 4종의 ERR_MESSAGE(1622/1874/2094/2297), 판정 조건과 메시지 ID는 확인 필요 1 
+SCP0020 analysis 업무숫자손실 438 x1 | et(0)/InitSheet(0)/SetSheetHeaderColumn(438). 아니면 ChangeSheet(1)/InitS
+SCP0020 analysis 업무숫자손실 449 x1 | et(1)/InitSheet(1)/SetSheetHeaderColumn(449). siMain.ActiveSheet.Visib
+SCP0028 design 업무숫자손실 511 x1 | : MERGE와 DELETE가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은 
+SCP0028 design 업무숫자손실 659 x1 | 가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은 확인 필요입니다 1 V14 
+SCP0028 design 업무숫자손실 265 x1 | 필요입니다. 1 V20 조회조건 구성 규칙: btnInput_Click(265), btnDelete_Click(293), Se
+SCP0028 design 업무숫자손실 293 x1 | 칙: btnInput_Click(265), btnDelete_Click(293), SetChangedControl(160)도 
+SCP0028 design 업무숫자손실 160 x1 | btnDelete_Click(293), SetChangedControl(160)도 GetCheckedListValue를 호출합
+SCP0028 analysis 업무숫자손실 511 x1 | : MERGE와 DELETE가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은 
+SCP0028 analysis 업무숫자손실 659 x1 | 가 갈리는 조건, 그리고 FindDelete(511)와 SaveData(659)가 넘기는 구분값은 확인 필요입니다 1 B-14
+SCP0028 analysis 업무숫자손실 265 x1 | 요입니다. 1 B-20 조회조건 구성 규칙: btnInput_Click(265), btnDelete_Click(293), Se
+SCP0028 analysis 업무숫자손실 293 x1 | 칙: btnInput_Click(265), btnDelete_Click(293), SetChangedControl(160)도 
+SCP0028 analysis 업무숫자손실 160 x1 | btnDelete_Click(293), SetChangedControl(160)도 GetCheckedListValue를 호출합
+SCP0096 design 업무숫자손실 350 x1 | 1 V19 표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=chk
+SCP0096 design 업무숫자손실 355 x1 | 0), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·35
+SCP0096 design 업무숫자손실 346 x1 | DefineProperty), Designer Visible=false(346), 근거: props.csv, 확정. 런타임에 
+SCP0096 analysis 업무숫자손실 350 x1 |  B-19 표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=chk
+SCP0096 analysis 업무숫자손실 355 x1 | 0), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·35
+SCP0096 analysis 업무숫자손실 346 x1 | DefineProperty), Designer Visible=false(346), 근거: props.csv, 확정. 런타임에 
+SCP0111 design 업무숫자손실 258 x1 |  Period를 계산할 때 dtPeriod.Rows[0]["CODE"](258)와 dtScpPlanPeriod.Rows[0][
+SCP0111 design 업무숫자손실 273 x1 | pPlanPeriod.Rows[0]["HORIZON_END_DATE"](273)를 읽습니다, 근거: meta_reads.csv
+SCP0111 design 업무숫자손실 1379 x1 |  SP는 SCP0111_SAVE_INTEGRATION_PSI_ADMIN(1379)과 SCP0111_SAVE_INTEGRATIO
+SCP0111 design 업무숫자손실 1637 x1 | MIN(1379)과 SCP0111_SAVE_INTEGRATION_PSI(1637) 두 가지입니다, 근거: flow.csv, 분
+SCP0111 design 업무숫자손실 1154 x1 | 습니다 1 V28 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(
+SCP0111 design 업무숫자손실 1242 x1 |  V28 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205)
+SCP0111 design 업무숫자손실 1511 x1 | 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205)을 조회하
+SCP0111 design 업무숫자손실 1205 x1 | ndarMonth(1154/1242/1511)와 LookupCommon(1205)을 조회하고, dtTemp.Rows[0].CO
+SCP0111 design 업무숫자손실 1213 x1 | Common(1205)을 조회하고, dtTemp.Rows[0].CODE(1213), dtToMonth.Rows[k].CODE(
+SCP0111 design 업무숫자손실 1247 x1 | s[0].CODE(1213), dtToMonth.Rows[k].CODE(1247/1516), dtMonth.Rows[k].CO
+SCP0111 design 업무숫자손실 1516 x1 | CODE(1213), dtToMonth.Rows[k].CODE(1247/1516), dtMonth.Rows[k].CODE(12
+SCP0111 design 업무숫자손실 1298 x1 | ].CODE(1247/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: end
+SCP0111 design 업무숫자손실 1332 x1 | E(1247/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: endpoint
+SCP0111 design 업무숫자손실 1587 x1 | 7/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: endpoints.csv
+SCP0111 analysis 업무숫자손실 258 x1 |  Period를 계산할 때 dtPeriod.Rows[0]["CODE"](258)와 dtScpPlanPeriod.Rows[0][
+SCP0111 analysis 업무숫자손실 273 x1 | pPlanPeriod.Rows[0]["HORIZON_END_DATE"](273)를 읽습니다, 근거: meta_reads.csv
+SCP0111 analysis 업무숫자손실 1379 x1 |  SP는 SCP0111_SAVE_INTEGRATION_PSI_ADMIN(1379)과 SCP0111_SAVE_INTEGRATIO
+SCP0111 analysis 업무숫자손실 1637 x1 | MIN(1379)과 SCP0111_SAVE_INTEGRATION_PSI(1637) 두 가지입니다, 근거: flow.csv, 분
+SCP0111 analysis 업무숫자손실 1154 x1 | 니다 1 B-28 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(
+SCP0111 analysis 업무숫자손실 1242 x1 | B-28 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205)
+SCP0111 analysis 업무숫자손실 1511 x1 | 저장 전에 SaveData가 CalendarMonth(1154/1242/1511)와 LookupCommon(1205)을 조회하
+SCP0111 analysis 업무숫자손실 1205 x1 | ndarMonth(1154/1242/1511)와 LookupCommon(1205)을 조회하고, dtTemp.Rows[0].CO
+SCP0111 analysis 업무숫자손실 1213 x1 | Common(1205)을 조회하고, dtTemp.Rows[0].CODE(1213), dtToMonth.Rows[k].CODE(
+SCP0111 analysis 업무숫자손실 1247 x1 | s[0].CODE(1213), dtToMonth.Rows[k].CODE(1247/1516), dtMonth.Rows[k].CO
+SCP0111 analysis 업무숫자손실 1516 x1 | CODE(1213), dtToMonth.Rows[k].CODE(1247/1516), dtMonth.Rows[k].CODE(12
+SCP0111 analysis 업무숫자손실 1298 x1 | ].CODE(1247/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: end
+SCP0111 analysis 업무숫자손실 1332 x1 | E(1247/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: endpoint
+SCP0111 analysis 업무숫자손실 1587 x1 | 7/1516), dtMonth.Rows[k].CODE(1298/1332/1587)를 읽습니다, 근거: endpoints.csv
+SSP0005 design 업무숫자손실 725 x1 | 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821 1 V16 SpdMain_Changed는
+SSP0005 design 업무숫자손실 821 x1 | SpdMain_Changed)를 해제합니다, 근거: events 725/821 1 V16 SpdMain_Changed는 처리 
+SSP0005 design 업무숫자손실 878 x1 | _Changed는 처리 중 자기 재호출을 막습니다, 근거: events 878/902 1 V17 날짜 컬럼은 SCP0009 결
+SSP0005 design 업무숫자손실 902 x1 | nged는 처리 중 자기 재호출을 막습니다, 근거: events 878/902 1 V17 날짜 컬럼은 SCP0009 결과 행마
+SSP0005 analysis 업무숫자손실 725 x1 | 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821 1 B-16 SpdMain_Changed
+SSP0005 analysis 업무숫자손실 821 x1 | SpdMain_Changed)를 해제합니다, 근거: events 725/821 1 B-16 SpdMain_Changed는 처리
+SSP0005 analysis 업무숫자손실 878 x1 | _Changed는 처리 중 자기 재호출을 막습니다, 근거: events 878/902 1 B-17 날짜 컬럼은 SCP0009 
+SSP0005 analysis 업무숫자손실 902 x1 | nged는 처리 중 자기 재호출을 막습니다, 근거: events 878/902 1 B-17 날짜 컬럼은 SCP0009 결과 행
+SSP0015 design 업무숫자손실 568 x1 | PLAN_VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 V74 Perio
+SSP0015 design 업무숫자손실 2202 x1 | _VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 V74 Period는 S
+SSP0015 design 업무숫자손실 2210 x1 | ION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 V74 Period는 SCM000
+SSP0015 design 업무숫자손실 2218 x1 | )에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 V74 Period는 SCM0001_GET
+SSP0015 design 업무숫자손실 2148 x1 |  있다, 근거: grid_code SetSpreadColumn 2116~2148 1 V76 날짜 컬럼 표시 규칙(SetSpre
+SSP0015 design 업무숫자손실 2128 x1 | le=chkSum(2121)<br>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → c
+SSP0015 design 업무숫자손실 2132 x1 | r>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → chkSum(2137)<br>· 
+SSP0015 design 업무숫자손실 2137 x1 | lse(2128). W_ → true(2132). M_ → chkSum(2137)<br>· MONTHLY: D_·W_ → fa
+SSP0015 design 업무숫자손실 2144 x1 | hkSum(2137)<br>· MONTHLY: D_·W_ → false(2144). M_ → true(2148)<br>· DA
+SSP0015 design 업무숫자손실 776 x1 | §5 1 V78 Shipment PSI(Mobility & IT) 시트(776/778)와 Shipment PSI(Packer)
+SSP0015 design 업무숫자손실 778 x1 |  V78 Shipment PSI(Mobility & IT) 시트(776/778)와 Shipment PSI(Packer) 시트(
+SSP0015 design 업무숫자손실 803 x1 | T) 시트(776/778)와 Shipment PSI(Packer) 시트(803/805)는 MergePolicy.Always를 
+SSP0015 design 업무숫자손실 805 x1 | 트(776/778)와 Shipment PSI(Packer) 시트(803/805)는 MergePolicy.Always를 쓴다, 
+SSP0015 design 업무숫자손실 4991 x1 | ch)에서는 SHIP_TO와 SHIPTO_DESCRIPTION을 숨긴다(4991/4992), 근거: grid_code.csv 
+SSP0015 design 업무숫자손실 4992 x1 | 는 SHIP_TO와 SHIPTO_DESCRIPTION을 숨긴다(4991/4992), 근거: grid_code.csv 1 V81
+SSP0015 design 업무숫자손실 8618 x1 | (IsLock=false) 행이 1개 이상이면 → Value=false(8618)<br>· 잠긴 시트이면 → 현재 값이 tru
+SSP0015 design 업무숫자손실 8653 x1 | 618)<br>· 잠긴 시트이면 → 현재 값이 true일 때 false(8653), false일 때 true(8657), 근거
+SSP0015 design 업무숫자손실 8657 x1 | 재 값이 true일 때 false(8653), false일 때 true(8657), 근거: grid_code.csv 1 V83
+SSP0015 analysis 업무숫자손실 568 x1 | PLAN_VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 B-74 Peri
+SSP0015 analysis 업무숫자손실 2202 x1 | _VERSION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 B-74 Period는 
+SSP0015 analysis 업무숫자손실 2210 x1 | ION_V)에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 B-74 Period는 SCM00
+SSP0015 analysis 업무숫자손실 2218 x1 | )에서 온다, 근거: endpoints.csv 568/2202/2210/2218 1 B-74 Period는 SCM0001_GE
+SSP0015 analysis 업무숫자손실 2148 x1 |  있다, 근거: grid_code SetSpreadColumn 2116~2148 1 B-76 날짜 컬럼 표시 규칙(SetSpr
+SSP0015 analysis 업무숫자손실 2128 x1 | le=chkSum(2121)<br>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → c
+SSP0015 analysis 업무숫자손실 2132 x1 | r>· WEEKLY: D_ → false(2128). W_ → true(2132). M_ → chkSum(2137)<br>· 
+SSP0015 analysis 업무숫자손실 2137 x1 | lse(2128). W_ → true(2132). M_ → chkSum(2137)<br>· MONTHLY: D_·W_ → fa
+SSP0015 analysis 업무숫자손실 2144 x1 | hkSum(2137)<br>· MONTHLY: D_·W_ → false(2144). M_ → true(2148)<br>· DA
+SSP0015 analysis 업무숫자손실 776 x1 | 5 1 B-78 Shipment PSI(Mobility & IT) 시트(776/778)와 Shipment PSI(Packer)
+SSP0015 analysis 업무숫자손실 778 x1 | B-78 Shipment PSI(Mobility & IT) 시트(776/778)와 Shipment PSI(Packer) 시트(
+SSP0015 analysis 업무숫자손실 803 x1 | T) 시트(776/778)와 Shipment PSI(Packer) 시트(803/805)는 MergePolicy.Always를 
+SSP0015 analysis 업무숫자손실 805 x1 | 트(776/778)와 Shipment PSI(Packer) 시트(803/805)는 MergePolicy.Always를 쓴다, 
+SSP0015 analysis 업무숫자손실 4991 x1 | ch)에서는 SHIP_TO와 SHIPTO_DESCRIPTION을 숨긴다(4991/4992), 근거: grid_code.csv 
+SSP0015 analysis 업무숫자손실 4992 x1 | 는 SHIP_TO와 SHIPTO_DESCRIPTION을 숨긴다(4991/4992), 근거: grid_code.csv 1 B-8
+SSP0015 analysis 업무숫자손실 8618 x1 | (IsLock=false) 행이 1개 이상이면 → Value=false(8618)<br>· 잠긴 시트이면 → 현재 값이 tru
+SSP0015 analysis 업무숫자손실 8653 x1 | 618)<br>· 잠긴 시트이면 → 현재 값이 true일 때 false(8653), false일 때 true(8657), 근거
+SSP0015 analysis 업무숫자손실 8657 x1 | 재 값이 true일 때 false(8653), false일 때 true(8657), 근거: grid_code.csv 1 B-8
+SSP0020 design 업무숫자손실 859 x1 | 시트 RowCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실 1 V33 날짜·버킷 규칙:
+SSP0020 design 업무숫자손실 863 x1 | owCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실 1 V33 날짜·버킷 규칙: drp
+SSP0020 analysis 업무숫자손실 859 x1 | 시트 RowCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실 1 B-33 날짜·버킷 규칙
+SSP0020 analysis 업무숫자손실 863 x1 | owCount ≥ 1일 때만 동작한다, 근거: grid_code 859/863 조건, 사실 1 B-33 날짜·버킷 규칙: dr
+SSP0022 design 업무숫자손실 1922 x1 | ket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSum.Checked로 다시 설정. 
+SSP0022 analysis 업무숫자손실 1922 x1 | ket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSum.Checked로 다시 설정. 
+SSP0023 design 업무숫자손실 738 x1 | 6 SaveData_Detail:2498 SaveData_Detail:2738 SoNo:4170 MSG00313 1 V30 i
+SSP0023 design 업무숫자손실 744 x1 | 시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP0023
+SSP0023 design 업무숫자손실 4491 x1 | _ (일): 표시, _W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어
+SSP0023 design 업무숫자손실 4496 x1 | W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어씀), _M_ (월):
+SSP0023 design 업무숫자손실 1727 x1 | 작을 합니다. 헤더 CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을
+SSP0023 design 업무숫자손실 1755 x1 | 다. 헤더 CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을 클릭하면
+SSP0023 design 업무숫자손실 1759 x1 |  CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을 클릭하면 Buil
+SSP0023 design 업무숫자손실 1691 x1 | 8, 1차 분석서). 콤보 데이터는 GetCheckedListValue(1691)와 CODE/NAME을 씁니다. 1 V87 상
+SSP0023 analysis 업무숫자손실 738 x1 | 버킷 표시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP
+SSP0023 analysis 업무숫자손실 744 x1 | 시 규칙: 날짜 컬럼 생성(InitSpreadDateColumn 738/744): dsSpdTitle(= SSP.SSP0023
+SSP0023 analysis 업무숫자손실 4491 x1 | _ (일): 표시, _W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어
+SSP0023 analysis 업무숫자손실 4496 x1 | W_ (주): chkSum.Checked를 따름 (4491에서 표시 후 4496에서 chkSum으로 덮어씀), _M_ (월):
+SSP0023 analysis 업무숫자손실 1727 x1 | 작을 합니다. 헤더 CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을
+SSP0023 analysis 업무숫자손실 1755 x1 | 다. 헤더 CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을 클릭하면
+SSP0023 analysis 업무숫자손실 1759 x1 |  CheckBox를 클릭하면 전체 행 값을 반전합니다(1727/1755/1759). FACTORY_ID 셀을 클릭하면 Buil
+SSP0023 analysis 업무숫자손실 1691 x1 | 8, 1차 분석서). 콤보 데이터는 GetCheckedListValue(1691)와 CODE/NAME을 씁니다. 1 B-87 
+SSP0026 design 업무숫자손실 1783 x1 | 장 SP는 SSP0026_SAVE_SHIP_REQ_DETAIL_PACK(1783)과 SSP0026_SAVE_SHIP_REQ_D
+SSP0026 design 업무숫자손실 1860 x1 | 783)과 SSP0026_SAVE_SHIP_REQ_DETAIL_CELL(1860)입니다. 분기 조건은 확인 필요입니다, 근거:
+SSP0026 design 업무숫자손실 3112 x1 | ULT_DETAIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120 1 V70 메인과 상세를 저장한 
+SSP0026 design 업무숫자손실 3120 x1 | AIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120 1 V70 메인과 상세를 저장한 뒤에는 각각 
+SSP0026 design 업무숫자손실 2909 x1 |  걸리며, 이는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914 1 V72 Bucket이 WEEK
+SSP0026 design 업무숫자손실 2914 x1 | 는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914 1 V72 Bucket이 WEEKLY이면 D_
+SSP0026 analysis 업무숫자손실 1783 x1 | 장 SP는 SSP0026_SAVE_SHIP_REQ_DETAIL_PACK(1783)과 SSP0026_SAVE_SHIP_REQ_D
+SSP0026 analysis 업무숫자손실 1860 x1 | 783)과 SSP0026_SAVE_SHIP_REQ_DETAIL_CELL(1860)입니다. 분기 조건은 확인 필요입니다, 근거:
+SSP0026 analysis 업무숫자손실 3112 x1 | ULT_DETAIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120 1 B-70 메인과 상세를 저장한
+SSP0026 analysis 업무숫자손실 3120 x1 | AIL)을 조회합니다, 근거: BtnSearch_Click 3112 / 3120 1 B-70 메인과 상세를 저장한 뒤에는 각각
+SSP0026 analysis 업무숫자손실 2909 x1 |  걸리며, 이는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914 1 B-72 Bucket이 WEE
+SSP0026 analysis 업무숫자손실 2914 x1 | 는 원문 그대로입니다, 근거: SetSpreadColumn 2909 / 2914 1 B-72 Bucket이 WEEKLY이면 D
+SSP0060 design 업무숫자손실 3568 x2 | : BLOCK_YN, PERIOD, 위치: chkERPIFBlockYn(3568/3577), 팝업 ChkERPIFBlockYn
+SSP0060 design 업무숫자손실 3577 x2 | CK_YN, PERIOD, 위치: chkERPIFBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756/
+SSP0060 design 업무숫자손실 756 x2 | FBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756/765), 메시지 원문: 확인 필요 1 V93 
+SSP0060 design 업무숫자손실 765 x2 | ckYn(3568/3577), 팝업 ChkERPIFBlockYn(756/765), 메시지 원문: 확인 필요 1 V93 계획 처
+SSP0060 design 업무숫자손실 4657 x1 | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회
+SSP0060 design 업무숫자손실 4683 x1 | NFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건은
+SSP0060 design 업무숫자손실 4713 x1 | HG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건은 확인 필요 
+SSP0060 design 업무숫자손실 1551 x1 | PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C(1551, 1582)와 PR_SSP_ANL_SHIP_C
+SSP0060 design 업무숫자손실 1582 x1 | _ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C(1551, 1582)와 PR_SSP_ANL_SHIP_CONFIRM
+SSP0060 design 업무숫자손실 1668 x1 | 582)와 PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH(1668, 1699)를 나누어 호출합니다, 근거: fl
+SSP0060 design 업무숫자손실 1699 x1 | PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH(1668, 1699)를 나누어 호출합니다, 근거: flow, 미확
+SSP0060 design 업무숫자손실 1408 x1 | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253 1 V102 저장 분기 조건: 출
+SSP0060 design 업무숫자손실 1253 x1 | NFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253 1 V102 저장 분기 조건: 출하 상태 확인
+SSP0060 analysis 업무숫자손실 3568 x2 | : BLOCK_YN, PERIOD, 위치: chkERPIFBlockYn(3568/3577), 팝업 ChkERPIFBlockYn
+SSP0060 analysis 업무숫자손실 3577 x2 | CK_YN, PERIOD, 위치: chkERPIFBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756/
+SSP0060 analysis 업무숫자손실 756 x2 | FBlockYn(3568/3577), 팝업 ChkERPIFBlockYn(756/765), 메시지 원문: 확인 필요 1 A-93
+SSP0060 analysis 업무숫자손실 765 x2 | ckYn(3568/3577), 팝업 ChkERPIFBlockYn(756/765), 메시지 원문: 확인 필요 1 A-93 계획 
+SSP0060 analysis 업무숫자손실 4657 x1 | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회
+SSP0060 analysis 업무숫자손실 4683 x1 | NFIRM_CHG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건은
+SSP0060 analysis 업무숫자손실 4713 x1 | HG_BATCH를 호출합니다, 근거: flow 4657 / 4683 / 4713, 미확정 부분: 2회 호출 조건은 확인 필요 
+SSP0060 analysis 업무숫자손실 1551 x1 | PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C(1551, 1582)와 PR_SSP_ANL_SHIP_C
+SSP0060 analysis 업무숫자손실 1582 x1 | _ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C(1551, 1582)와 PR_SSP_ANL_SHIP_CONFIRM
+SSP0060 analysis 업무숫자손실 1668 x1 | 582)와 PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH(1668, 1699)를 나누어 호출합니다, 근거: fl
+SSP0060 analysis 업무숫자손실 1699 x1 | PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH(1668, 1699)를 나누어 호출합니다, 근거: flow, 미확
+SSP0060 analysis 업무숫자손실 1408 x1 | SHIP_CONFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253 1 B-102 저장 분기 조건: 
+SSP0060 analysis 업무숫자손실 1253 x1 | NFIRM_CHG_BATCH를 호출합니다, 근거: flow 1408 / 1253 1 B-102 저장 분기 조건: 출하 상태 확
+SSP0201 design 업무숫자손실 619 x1 | ErpStatus == "C") GetShipmentStatusChk:3619 shtMain_Change:5629 MSG002
+SSP0201 design 업무숫자손실 2721 x1 |  규칙: 조회 기간(drpPeriod)의 기본값은 GetDayRange(2721) → SCP.SCM0001_GET_SCP_DA
+SSP0201 analysis 업무숫자손실 619 x1 | t의 REMARKS는 메타에서 '기본' 표시이지만 코드가 Width=0(619)을 지정합니다. 1 B-103 ERP 연계 규칙
+SSP0201 analysis 업무숫자손실 2721 x1 |  규칙: 조회 기간(drpPeriod)의 기본값은 GetDayRange(2721) → SCP.SCM0001_GET_SCP_DA
+SSP0202 design 업무숫자손실 1141 x1 | SaveYN, Approval만, 판정 근거: Tables[0].CNT(1141), Tables[1].CNT(1147, 116
+SSP0202 design 업무숫자손실 1147 x1 |  근거: Tables[0].CNT(1141), Tables[1].CNT(1147, 1161), 메시지 원문: 확인 필요 1 V
+SSP0202 design 업무숫자손실 1161 x1 | ables[0].CNT(1141), Tables[1].CNT(1147, 1161), 메시지 원문: 확인 필요 1 V15 ERP
+SSP0202 design 업무숫자손실 998 x1 | k, 3버튼 공통, 판정 근거: Tables[0].result_code(998), 메시지 원문: 확인 필요 1 V16 ERP 
+SSP0202 design 업무숫자손실 875 x1 |  데이터 출처·호출 위치는 확인 필요 1 V28 저장은 SaveData(875) 한 곳에서 SSP0202_SAVE_SHIPME
+SSP0202 design 업무숫자손실 611 x1 | 부 등)은 확인 필요 1 V29 저장한 뒤에는 FindData_Main(611)으로 목록을 다시 조회합니다, 근거: flow.
+SSP0202 analysis 업무숫자손실 1141 x1 | SaveYN, Approval만, 판정 근거: Tables[0].CNT(1141), Tables[1].CNT(1147, 116
+SSP0202 analysis 업무숫자손실 1147 x1 |  근거: Tables[0].CNT(1141), Tables[1].CNT(1147, 1161), 메시지 원문: 확인 필요 1 A
+SSP0202 analysis 업무숫자손실 1161 x1 | ables[0].CNT(1141), Tables[1].CNT(1147, 1161), 메시지 원문: 확인 필요 1 A-15 ER
+SSP0202 analysis 업무숫자손실 998 x1 | k, 3버튼 공통, 판정 근거: Tables[0].result_code(998), 메시지 원문: 확인 필요 1 A-16 ERP
+SSP0202 analysis 업무숫자손실 875 x1 | 데이터 출처·호출 위치는 확인 필요 1 B-28 저장은 SaveData(875) 한 곳에서 SSP0202_SAVE_SHIPME
+SSP0202 analysis 업무숫자손실 611 x1 |  등)은 확인 필요 1 B-29 저장한 뒤에는 FindData_Main(611)으로 목록을 다시 조회합니다, 근거: flow.

@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:16:45+09:00",
   "ms": 1796325405619,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "화면id 자리와 뒤에 오는 옵션을 쓰기 전에 막기 db_ref_check dedup_pre diagnose_layer display_sort_check",
   "title": "화면ID 자리와 뒤에 오는 '-' 옵션을 쓰기 전에 막기(db_ref_check, dedup_pre, diagnose_layer, display_sort_check)",
   "evidence": "T6 입력 key db_ref_check.py, dedup_pre.py(영역 CHECKER), diagnose_layer.py, display_sort_check.py(탐지 01:06:48). db_ref_check.py:462 argv[1] 을 그대로 화면ID 로 씀. '--help' 를 넣으면 :301 에서 TO-BE DB 에 접속한 뒤 :453 open(Doc/verify/--HELP/db_ref.csv) 에서 FileNotFoundError(rc 1)로 끝남. 'SCP0005 --bogus' 는 :453 db_ref.csv 를 씀. 인자가 없으면 :462 IndexError. dedup_pre.py:234 main(argv[1:]) → :165 a[0] 을 화면ID 로 씀. '--help' 는 :168 '원장 없음' rc 3, 'SCP0005 --bogus' 는 :170 dup_groups.csv, :175 dup_held.csv 를 씀, 인자가 없으면 :165 IndexError. diagnose_layer.py:117 a[0] 을 화면ID 로 씀. '--help' 는 :121 '조치 필요 행 없음' rc 0 으로 정상처럼 끝남, 'SCP0005 --bogus' 는 :125 DB 조회 뒤 :179 layer_diagnosis.csv 를 씀. display_sort_check.py:84 argv[1] 을 화면ID 로 씀. '--help' 는 :67 rc 0 으로 조용히 끝나고, 'SCP0005 --bogus' 는 :75 display_sort.csv 를 씀. 호출하는 쪽: run_verify.py:2317,2318,2369, row_run.py:418, steps.json:3029 S8.diagnose, quick.json:2403 은 <ID> 만 넘김.",
@@ -21,17 +21,145 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:11:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:11:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0411"
+    },
+    {
+      "at": "2026-12-10T04:11:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:16:09+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 8개(tools/Harness/verify/db_ref_check.py, tools/Harness/verify/dedup_pre.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T04:21:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T04:21:07+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) python tools/Harness/verify/engine_selfcheck.py PASS. (python tools/Harness/verify/engine_selfcheck.py 를 04:14:14~0)"
+    },
+    {
+      "at": "2026-12-10T04:21:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건. 반영 전 → 반영 뒤. v1 run.py(04:12:38 → 04:13:57 전후): 'ZZTEST --bogus' 새 파일 1~2개, 접속 있음(db_ref, diagnose) → 새 파일 0, 접속 0, rc 2(diagnose 3). --help/-h rc 1/3/0/0 → 0. 인자 없음 IndexError(db_ref, dedup), rc1(display) → rc2(diagnose 3 유지). 정상 ZZTEST 결과 같음. v2 py_compile 4개 rc0, selftest 65/65, OK, 9/9, 9/9 → 같음 · 변경 25개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-10T04-11-22_20261204041645SELF_claude_orch.log",
+      "sec": 281,
+      "costUsd": 1.3861038000000006,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Docs/doc_style.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Docs/md2xlsx.py",
+        "tools/Docs/screen_status.py",
+        "tools/Harness/verify/combo_oracle.py",
+        "tools/Harness/verify/db_ref_check.py",
+        "tools/Harness/verify/decisions.py",
+        "tools/Harness/verify/dedup_pre.py",
+        "tools/Harness/verify/diagnose_layer.py",
+        "tools/Harness/verify/diff_ingest.py",
+        "tools/Harness/verify/diff_verify.py",
+        "tools/Harness/verify/display_sort_check.py",
+        "tools/Harness/verify/dup_audit.py",
+        "tools/Harness/verify/e2e_suite_ingest.py",
+        "tools/Harness/verify/facts_append_tables.py",
+        "tools/Harness/verify/facts_auth.py",
+        "tools/Harness/verify/facts_auth_db.py",
+        "tools/Harness/verify/facts_defcols.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/test/t_orch_roles.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "T6|tools/Harness/verify/db_ref_check.py|argv",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 04:21:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843469930,
+  "autoFp": "f688ebedf9",
+  "applyStartMs": 1796843481619,
+  "aiEndMs": 1796843763925,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "python tools/Harness/verify/engine_selfcheck.py 를 04:14:14~04:15:31 에 실행함. 결과: '[selfcheck] FAIL', 새 실패 1건 'PY_UNDEF: tools/Docs/make_testcases.py:1017 미정의 이름 cli_arg_error'. 이 파일은 동시에 반영 중인 개선안 20261",
+      "status": "open",
+      "at": "2026-12-10T04:16:09+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T04:16:09+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801509682032,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0411",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796844067512,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/argguard/run.py tools/Harness/verify BEFORE|AFTER (임시 사본 ROOT, ZZTEST 원장, fixlist, 가짜 dbconn.connect). 반영 전: db_ref_check --help/-h rc1 접속 있음 FileNotFoundError, 'ZZTEST --bogus' rc0 db_ref.csv 씀 접속 있음, 인자 없음 IndexError. dedup_pre --help rc3, --bogus 때 dup_groups.csv, dup_held.csv 씀, 인자 없음 IndexError. diagnose_layer --help rc0 '조치 필요 행 없음', --bogus 때 접속 뒤 layer_diagnosis.csv 씀. display_sort_check --help rc0, --bogus 때 display_sort.csv 씀, 인자 없음 rc1. 반영 뒤: 4개 도구 --help/-h rc0, 'ZZTEST --bogus' rc2(diagnose_layer 3), 인자 없음 rc2(diagnose_layer 3), 4가지 모두 새 파일 0, 접속 0. 정상 ZZTEST 는 반영 전과 같음(db_ref 접속, db_ref.csv / dedup 2파일 / diagnose 접속, layer_diagnosis.csv / display_sort.csv, rc0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -m py_compile 4개 rc0. --selftest: db_ref_check 65/65, dedup_pre selftest OK, diagnose_layer 9/9, display_sort_check 9/9, 모두 rc0 NG 0(반영 전과 같음)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "toolhealth_scan.py --selftest 마지막 줄 'ALL PASS'(04:14:12). toolhealth_scan.py --out: 4개 도구 T6 묶음 반영 전 4건(04:13:02, 'T6|tools/Harness/verify/db_ref_check.py|argv' 외 3건) → 반영 뒤 []. T6 전체 82 → 77"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 를 04:14:14~04:15:31 에 실행함. 결과: '[selfcheck] FAIL', 새 실패 1건 'PY_UNDEF: tools/Docs/make_testcases.py:1017 미정의 이름 cli_arg_error'. 이 파일은 동시에 반영 중인 개선안 20261202071254_SELF 의 대상이고 이번 4개 파일에서 난 실패는 0건(출력에서 4개 파일 이름 0회). 그 밖 항목은 PY_COMPILE 0, SELFTEST_PY 0, SELFTEST_JS 0. 이 묶음 지시상 엔진 전체 시험은 다른 안의 편집이 섞이므로 blocked 로 적고, 묶음 끝 VMO 게이트가 다시 판정함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/db_ref_check.py",
+      "tools/Harness/verify/dedup_pre.py",
+      "tools/Harness/verify/diagnose_layer.py",
+      "tools/Harness/verify/display_sort_check.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1 run.py(04:12:38 → 04:13:57 전후): 'ZZTEST --bogus' 새 파일 1~2개, 접속 있음(db_ref, diagnose) → 새 파일 0, 접속 0, rc 2(diagnose 3). --help/-h rc 1/3/0/0 → 0. 인자 없음 IndexError(db_ref, dedup), rc1(display) → rc2(diagnose 3 유지). 정상 ZZTEST 결과 같음. v2 py_compile 4개 rc0, selftest 65/65, OK, 9/9, 9/9 → 같음. v3 T6 4개 도구 묶음 4 → 0(04:13:02 → 04:13:57), toolhealth_scan --selftest ALL PASS(04:14:12). v4 engine_selfcheck(04:15:31) FAIL, 새 실패 1건 tools/Docs/make_testcases.py:1017(다른 개선안 대상, 이번 4개 파일 0건)",
+    "note": "4개 파일의 __main__ 블록만 고침. 허용 목록 = --selftest, --help/-h 는 __doc__ 출력 뒤 0. 모르는 '-' 옵션과 인자 없음은 사용법 출력 뒤 2(diagnose_layer 는 3, 인자 없음은 종전 main 처리 그대로). 호출하는 쪽(run_verify.py, row_run.py, steps.json, quick.json)은 <ID> 만 넘기므로 영향 없음. 백업은 VMO 가 만들었다고 하여 만들지 않음. T6 전체가 5건 줄었고 그중 1건은 이번 4개 파일 밖(다른 안의 동시 편집). 시험 사본과 결과는 %TEMP%/argguard 에 남김"
+  },
+  "snap": "prop_20261204041645_SELF"
 }

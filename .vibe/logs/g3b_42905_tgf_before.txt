@@ -1,0 +1,74 @@
+PASS ① G1 질문 키 8개 = 마법사 생성 입력 8종
+PASS ① 질문마다 질문 문구, 값의 예, 영향 있음
+PASS ② 다 채움 = 게이트 통과(종료 코드 0)
+PASS ② g1_input.json gate true, 빈 입력 0, 값 오류 0
+PASS ② gen_decisions.md 확정 8행
+PASS ③ 빈 입력 1개(언어·통화) = 게이트 실패(종료 코드 1)
+PASS ③ g1_input.json 빈 입력 목록 = langCurrency
+PASS ③ gen_decisions.md 답이 필요한 입력에 언어·통화
+PASS ④ 모듈 빈 목록 = 빈 입력
+PASS ⑤ 규모 등급 X = 값 오류 실패
+PASS ⑥ 최상위 키 입력 + paths.doc = Docs/gen_decisions.md
+PASS ⑦ 종류 conversion = 오류
+PASS ⑧ g1_interview.js --selftest 종료 코드 0
+PASS ⑨ G2 MES S = 게이트 통과(종료 코드 0)
+PASS ⑨ scope.csv 머리글 6칸, 행 수 = g2_scope.json 화면 수
+PASS ⑩ MES L 화면 수 18 ≠ S 6
+PASS ⑩ 필수 수 = 팩 modules.csv include_S, include_L 필수 행 수
+PASS ⑪ 필수 화면 MD_ITEM 뺌 = 게이트 실패, 누락 목록 = MD_ITEM
+PASS ⑫ scope.csv 필수 행 MD_ITEM 지움 --check = 실패
+PASS ⑬ 선택 화면 MD_BOM = screensAdd 일 때만 범위
+PASS ⑭ 팩에 없는 모듈 = 실패
+PASS ⑭ SCM 팩 기준정보 S = 통과 4개
+PASS ⑮ g2_scope.js --selftest 종료 코드 0
+PASS ⑯ G3 고아 표본(C 관계 없음) = 게이트 실패(종료 코드 1), 고아 목록 = C
+PASS ⑯ 출력 줄에 고아 엔터티 C
+PASS ⑰ G3 순환 표본(X → Y → Z → X) = 순환 1건 표시, 게이트 통과
+PASS ⑰ 출력 줄에 순환 관계 1건
+PASS ⑱ S 등급 = M 속성 없음, 감사 칸 추가, 상태 전이 S 2건
+PASS ⑱ L 등급 = M 속성, 회사 코드 칸, 상태 전이 3건
+PASS ⑲ model.json 관계 추가 뒤 --check = 고아 0 통과
+PASS ⑳ MES M(기준정보, 작업지시, 생산실적, 재고) = 고아 0 통과
+PASS ⑳ g3_model.js --selftest 종료 코드 0
+PASS ㉑ G3B MES S 시험 모드 = 권장안 SAMWON+react-hook-form+sheetjs 자동 확정(승인 지점 3)
+PASS ㉑ MES S commit = vibe/tobe_stack.json(안 SAMWON+react-hook-form+sheetjs), TO-BE RULE 초안 13행
+PASS ㉑ G3B MES L 시험 모드 = 권장안 SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch 자동 확정(승인 지점 3)
+PASS ㉑ MES L commit = vibe/tobe_stack.json(안 SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch), TO-BE RULE 초안 13행
+PASS ㉒ MES S 와 L 권장안 또는 필요 기능 충족표 다름(S SAMWON+react-hook-form+sheetjs 기능 3개, L SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch 기능 15개)
+PASS ㉒ 실효 프로필 반영 = L 감사 이력 필수(profile:audit), S 프로필 기능 없음
+PASS ㉓ 시험 모드 아님 = 승인 대기, tobe_stack.json 만들지 않음
+PASS ㉓ --commit 대안 SAMWON+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch = 사람 확정
+PASS ㉔ G3 게이트 미통과 = 막힘(종료 코드 1), 확정 안 함
+PASS ㉔ MES S + 기준정보 시험 모드 = G3 통과, G3B 권장안 자동 확정
+PASS ㉔ G3 model.json 없음 = 막힘(종료 코드 1)
+PASS ㉔ g3b_tobe.js --selftest 종료 코드 0
+PASS ㉕ G5 MES S G3 → G4 → G5 = 게이트 통과, 화면 2개, API 5개, SP 5개
+PASS ㉕ MES S api.csv 머리글 6칸, 행 수 = API 수, 범위 화면마다 행 있음
+PASS ㉕ G5 MES M G3 → G4 → G5 = 게이트 통과, 화면 13개, API 47개, SP 47개
+PASS ㉕ MES M api.csv 머리글 6칸, 행 수 = API 수, 범위 화면마다 행 있음
+PASS ㉖ api.csv 에 DDL 에 없는 칸 WORK_ORDER.NO_SUCH_COL 1개 = --check 게이트 실패(종료 코드 1), 없는 칸 목록 1건
+PASS ㉖ 출력 줄에 없는 칸 WORK_ORDER.NO_SUCH_COL
+PASS ㉗ 원래 api.csv --check = 통과
+PASS ㉘ G4 db_design.json 없음 = 막힘(종료 코드 1), api.csv 만들지 않음
+PASS ㉘ g5_api.js --selftest 종료 코드 0
+PASS ㉙ G6 MES S G2 → G3 → G4 → G5 → G6 = 형식 검사 통과, 확정 대기(승인 지점 5)
+PASS ㉙ MES S 형식 검사 필수 열 누락 0, 필수 칸 빈 값 0, 허용 값 밖 0, 없는 원천 0, 키 중복 0, 원천 없는 행 0
+PASS ㉙ MES S 8종 머리글 = specpack_v1 열, 행마다 row_status 초안 + source_id, 8종 행 있음
+PASS ㉙ G6 MES L G2 → G3 → G4 → G5 → G6 = 형식 검사 통과, 확정 대기(승인 지점 5)
+PASS ㉙ MES L 형식 검사 필수 열 누락 0, 필수 칸 빈 값 0, 허용 값 밖 0, 없는 원천 0, 키 중복 0, 원천 없는 행 0
+PASS ㉙ MES L 8종 머리글 = specpack_v1 열, 행마다 row_status 초안 + source_id, 8종 행 있음
+PASS ㉚ MES S 와 L screens.csv 화면 수 차이 6 = 범위 원장 scope.csv 차이 6(S 2, L 8)
+PASS ㉛ controls.csv 필수 열 label 지움 --check = 실패(종료 코드 1), 열 누락 1건
+PASS ㉛ 원래 controls.csv --check = 통과
+PASS ㉜ G5 api_contract.json 없음 = 막힘(종료 코드 1), 요구 원장 만들지 않음
+PASS ㉜ g6_spec.js --selftest 종료 코드 0
+PASS ㉝ G9 FAIL 2행 표본 = 요청 항목 2건(E2E 미검증 1행 제외)
+PASS ㉝ 요청 = batch_requests.json 형식, 끝난 기준 = 같은 G8 게이트, 등록 안 함
+PASS ㉝ g9_fix.js --selftest 종료 코드 0
+PASS ㉞ flow 승인 없음 = 확정 1 범위 대기(종료 코드 3), G3, G4 진입 0
+PASS ㉞ 확정 1, 2 뒤 TO-BE 구성 확정 3 대기 = G4 진입 0, DB 설계 파일 없음
+PASS ㉞ approvals.jsonl 사람 확정 2건(지점, 확정한 사람, 시각)
+PASS ㉟ flow --test-confirm = 자동 확정 5곳 기록(auto true)
+PASS ㉟ G1 ~ G6 게이트 통과, --until G6 = G7 진입 0
+PASS ㉟ flow.js --selftest 종료 코드 0
+ALL PASS 73

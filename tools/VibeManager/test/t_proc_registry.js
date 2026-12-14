@@ -30,6 +30,16 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const so = await new Promise(r => c.execFile(process.execPath, ['-e', 'console.log(42)'], { windowsHide: true }, (e, o) => r(String(o).trim())));
   chk('execFile 콜백 결과 그대로', so === '42', so); await wait(200);
   chk('history 에 시작·끝', [...reg.history(0).values()].some(r => r.mod === 't_reg' && r.end > 0));
+  // 4-2) 개선안 20261210040501_SELF: 원 파일과 날짜 파일을 함께 읽음. sinceMs 앞에 끝난 날짜 파일은 뺌
+  { const v2 = fs.mkdtempSync(path.join(os.tmpdir(), 'procday-')); const od = path.join(v2, 'orch'); fs.mkdirSync(od); const D = 86400000; const n0 = Date.now(); const p2 = n => String(n).padStart(2, '0'); const y = ms => { const d = new Date(ms); return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()); };
+    const w = (n, pid, ms, end) => fs.writeFileSync(path.join(od, n), JSON.stringify({ ev: 'start', pid, mod: n, cmd: '', ms }) + '\n' + (end ? JSON.stringify({ ev: 'end', pid: end, at: reg.ledgerFile && new Date(ms).toISOString() }) + '\n' : ''));
+    w('procs.1.jsonl', 11, n0 - 5 * D); w('procs.jsonl', 12, n0 - 4 * D); w('procs_' + y(n0 - 20 * D) + '.jsonl', 13, n0 - 20 * D); w('procs_' + y(n0 - 2 * D) + '.jsonl', 14, n0 - 2 * D); w('procs_' + y(n0) + '.jsonl', 15, n0, 14); w('procs_x.jsonl', 16, n0); w('procsold_' + y(n0) + '.jsonl', 17, n0);
+    reg.init(v2); const a = reg.history(n0 - 14 * D); const b = reg.history(0); reg.init(vibe);
+    chk('history = 원 파일 2개 + 14일 안 날짜 파일, 20일 전 날짜 파일과 이름 다른 파일은 뺌', [...a.keys()].join() === '11,12,14,15', [...a.keys()]);
+    chk('날짜 파일이 갈려도 시작과 끝 짝 맞음', a.get(14) && a.get(14).end > 0 && a.get(15).end === 0, [...a]);
+    chk('sinceMs 0 = 날짜 파일 전부', [...b.keys()].sort().join() === '11,12,13,14,15', [...b.keys()]);
+    chk('ledgerFiles 20일 전 파일 빠짐, 없는 폴더 = 빈 목록', reg.ledgerFiles(od, 'procs', n0 - 14 * D).length === 4 && reg.ledgerFiles(path.join(od, 'none'), 'procs', 0).length === 0);
+    try { fs.rmSync(v2, { recursive: true, force: true }); } catch { } }
   // 5) 동기 함수는 그대로 넘김
   chk('spawnSync 그대로', c.spawnSync(process.execPath, ['-e', 'process.exit(3)']).status === 3);
 
@@ -68,6 +78,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const mp = path.join(dir, 'orch-mem.js'); const mOld = require.cache[require.resolve(mp)]; delete require.cache[require.resolve(mp)]; const memB = require(mp); memB.init(paths, { raise: (r, o) => raised.push(o.sig) }); memB.dispose();
     await memB.tick({ measure: mm([90002, 90001]) }); chk('창 다시 로드 뒤에도 같은 묶음 = 알리지 않음(mem_state alertPids)', nOr() === 2, raised);
     await memB.tick({ measure: mm([]) }); await memB.tick({ measure: mm([90001]) }); chk('없어졌다 다시 생기면 알림', nOr() === 3, raised); require.cache[require.resolve(mp)] = mOld;
+    // 2026-12-10 개선안 20261204122139_INC: mem_state.json = writeFileAtomic(임시 파일 남지 않음, 직접 writeFileSync 없음)
+    const left = fs.readdirSync(path.join(r2, '.vibe', 'orch')).filter(f => /^mem_state\.json\..+\.t$/.test(f));
+    const memSrc = fs.readFileSync(mp, 'utf8');
+    chk('mem_state.json 쓰기 = writeFileAtomic, 임시 파일 0개', /writeFileAtomic\(path\.join\(orch, 'mem_state\.json'\)/.test(memSrc) && !/fs\.writeFileSync\(path\.join\(orch, 'mem_state\.json'\)/.test(memSrc) && left.length === 0 && fs.existsSync(path.join(r2, '.vibe', 'orch', 'mem_state.json')), left);
     try { fs.rmSync(r2, { recursive: true, force: true }); } catch { } }
   // 7) hold 가 aiLimit 를 멈춤
   mem._setHold({ stop: true, why: 'PC 메모리 부족(시험)' });

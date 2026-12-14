@@ -85,10 +85,29 @@ def describe(name, cfg=None):
     return f"{r['title']} [{r['type']}] {r['user']}@{r['host']}:{r['port']}/{target}"
 
 
-def connect(name, cfg=None, write=False):
+def query_limit_s(write=False, limit=None):
+    """조회 1번 상한 초(2026-12-05 VMO 20261205202752_SELF · 사용자 지시 R418 '5분 넘으면 오류, 무한정 기다리지 않음').
+    write=True 또는 limit=0 = 0(상한 없음). limit 미지정 = tools/Harness/verify/query_limit.LIMIT_S(QUERY_LIMIT_S, 기본 300).
+    초과 판정, 기록은 query_limit.is_timeout, record 를 그대로 씀"""
+    if write or limit == 0:
+        return 0
+    if limit:
+        return int(limit)
+    try:
+        _vdir = os.path.join(TOOLS, 'Harness', 'verify')
+        if _vdir not in sys.path:
+            sys.path.append(_vdir)
+        import query_limit as _ql
+        return int(_ql.LIMIT_S)
+    except Exception:
+        return int(os.environ.get('QUERY_LIMIT_S') or os.environ.get('DIFF_QTIMEOUT') or 300)
+
+
+def connect(name, cfg=None, write=False, limit=None):
     r = resolve(name, cfg)
     if r['readOnly'] and write:
         raise PermissionError(f"'{name}' 은 readOnly 접속입니다")
+    lim = query_limit_s(write, limit)
     if r['type'] == 'oracle':
         import oracledb
         dsn = f"{r['host']}:{r['port']}/{r['service']}"
@@ -100,6 +119,11 @@ def connect(name, cfg=None, write=False):
                     cur.execute(f"ALTER SESSION SET CURRENT_SCHEMA={r['schema']}")
         except Exception:
             pass
+        if lim:
+            try:
+                cx.call_timeout = lim * 1000
+            except Exception:
+                pass
         return cx
     if r['type'] == 'mssql':
         try:
@@ -107,7 +131,13 @@ def connect(name, cfg=None, write=False):
             drv = r.get('driver') or 'ODBC Driver 17 for SQL Server'
             cs = (f"DRIVER={{{drv}}};SERVER={r['host']},{r['port']};DATABASE={r['database']};"
                   f"UID={r['user']};PWD={r['password']};TrustServerCertificate=yes;Encrypt=no")
-            return pyodbc.connect(cs, timeout=15)
+            cx = pyodbc.connect(cs, timeout=15)
+            if lim:
+                try:
+                    cx.timeout = lim
+                except Exception:
+                    pass
+            return cx
         except ImportError:
             import pymssql
             return pymssql.connect(server=r['host'], port=int(r['port']), database=r['database'],

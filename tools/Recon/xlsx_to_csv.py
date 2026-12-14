@@ -99,11 +99,25 @@ if os.path.exists(mp):
     with open(mp, encoding='utf-8-sig', newline='') as f:
         for r in csv.DictReader(f):
             if r.get('source') == 'manual': manual[r['asis_id']] = r
+# 2026-12-10 VMO 20261203141040_SELF: 지운 xlsx 행이 재생성 때 되살아나지 않게 함
+#  1) manual 행이 이미 쓰는 tobe_id 를 xlsx 행이 또 쓰면 그 xlsx 행은 쓰지 않음(예: GSCM_USERINFO→SYS0002 manual 과 SYS0002,SYS0002,Term xlsx)
+#  2) 제외 목록 map_screen_exclude.csv(asis_id 열, 있을 때만)의 asis_id 는 쓰지 않음
+manual_tobe = {(r.get('tobe_id') or '').upper() for r in manual.values() if r.get('tobe_id')}
+excluded = set()
+xp = os.path.join(rules, 'map_screen_exclude.csv')
+if os.path.exists(xp):
+    with open(xp, encoding='utf-8-sig', newline='') as f:
+        excluded = {(r.get('asis_id') or '').strip().upper() for r in csv.DictReader(f) if (r.get('asis_id') or '').strip()}
+skipped = []
 with open(mp, 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f); w.writerow(['asis_id', 'tobe_id', 'title', 'stage', 'module', 'source'])
     for sc in screens:
         if sc[5] in manual: r = manual[sc[5]]; w.writerow([r['asis_id'], r['tobe_id'], r['title'], r['stage'], r['module'], 'manual']); continue
-        w.writerow([sc[5], idv(sc[6]) or sc[5], sc[4], sc[0], sc[1], 'xlsx'])
+        tid = idv(sc[6]) or sc[5]
+        if sc[5].upper() in excluded: skipped.append(f'{sc[5]}(제외 목록)'); continue
+        if tid.upper() in manual_tobe: skipped.append(f'{sc[5]},{tid},{sc[4]}(manual 과 tobe_id 같음)'); continue
+        w.writerow([sc[5], tid, sc[4], sc[0], sc[1], 'xlsx'])
     for k, r in manual.items():
         if k not in seen: w.writerow([r['asis_id'], r['tobe_id'], r['title'], r['stage'], r['module'], 'manual'])
 print('  map_screen.csv →', mp)
+if skipped: print(f'  map_screen.csv 에서 뺀 xlsx 행 {len(skipped)}건: ' + ', '.join(skipped))

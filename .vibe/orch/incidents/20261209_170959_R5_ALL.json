@@ -1,0 +1,33 @@
+{
+  "id": "20261209_170959_R5_ALL",
+  "at": "2026-12-09T17:09:59+09:00",
+  "ms": 1796803799372,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|33428",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 반영 실패 진단 알림 사건(notice)도 같은 규칙, 서명, 화면이면 묶음 시간(dedupeMin) 안에서는 새 파일 대신 횟수만 올림 · 시작 17:08",
+  "evidence": {
+    "owner": 33428,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "반영 실패 진단 알림 사건(notice)도 같은 규칙, 서명, 화면이면 묶음 시간(dedupeMin) 안에서는 새 파일 대신 횟수만 올림",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-09T17:09:59+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

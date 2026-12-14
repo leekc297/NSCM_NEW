@@ -1,0 +1,58 @@
+{
+  "id": "20261213022554_INC",
+  "at": "2026-12-13T02:25:54+09:00",
+  "ms": 1797096354684,
+  "source": "incident",
+  "status": "pending",
+  "sig": "restoretargets ai 종료 때 지문 같은 파일 제외",
+  "title": "반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠",
+  "evidence": "vm_errors.jsonl 의 restore 기록 5건이 'AI 실행 기록에 이 파일 편집 없음'과 '반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음'을 함께 적음. 20261205141942_INC 는 after.json 지문과 반영 전 사본의 크기, 수정 시각이 대상 95개 중 95개 같음(t_gate_background.js 4123|1797047037298, t_orch_bjrun.js 24085|1796926569928). orch-improve.js:714 가 이 파일들을 pr.wrote 에 넣어 다음 시도의 changed_files 에 AI 가 쓰지 않은 파일이 섞임. 앞의 4건은 AI 종료 때 지문을 확인하지 못함(after.json 이 뒤 시도 것으로 바뀜)",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_restore_untouched.js"
+  ],
+  "before_after": "변경 전 = restoreTargets 의 b.kept 반복문이 반영 전 사본과 다른 파일을 전부 undo.restoreFile 로 넘김. 변경 후 = restoreFile 을 부르기 전에 after.sig[rel] 이 있고 사본 파일의 fileSig 와 같으며 지금 파일이 사본과 다르면, AI 종료 때까지 바뀌지 않은 파일로 보고 left 에 넣고 다음 파일로 넘어감. 이 파일은 skipped, pr.wrote, restoreSkipped 기록에 들어가지 않음. left 안내 글은 '폴더 대상 안에서'로 고정돼 있으므로 이 파일용 글 'AI 가 고치지 않은 대상 파일 N개는 다른 작업의 편집이라 그대로 둠'을 따로 적음. after.json 이 없거나 지문이 다르거나 opt.force 이면 종전 동작 그대로임",
+  "verify": "node tools/VibeManager/test/t_restore_untouched.js (새 시험, recoverInterrupted 로 호출). 1) AI 종료 때 지문 = 사본, 그 뒤 다른 쪽이 고침: 지금 잰 값 restoreSkipped 1줄, restore 오류 1줄, pr.wrote 1개. 기대값 restoreSkipped 0줄, info 아닌 restore 0줄, pr.wrote 없음, 다른 쪽 편집 유지. 2) AI 가 Edit 로 고치고 그 자리를 다른 쪽이 다시 고침: restoreSkipped 1줄 유지(반영 전 미측정). 3) after.json 없음: 종전처럼 사본 복원과 .bak_prerestore_ 보관(반영 전 미측정). 이어서 node tools/VibeManager/test/t_orch_undo.js ALL PASS 유지(지금 ALL PASS)",
+  "rollback": "orch-improve.js 를 반영 전 .bak 으로 되돌리고 t_restore_untouched.js 삭제",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인의 오판 5건(2026-12-09 16:02:30, 16:02:32, 12-10 05:09:55, 05:29:34, 12-13 01:24:58). 올림 조건 '같은 규칙의 오판 2건 이상'",
+  "incident": "20261213_021824_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T01:50:19+09:00",
+      "by": "VMO",
+      "what": "같은 파일, 비슷한 문제를 incident 이(가) 다시 올림(제목 겹침 0.93). 새 안 대신 이 안에 붙임: 반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠(20261213022554_INC 와 같음) · 근거 vm_errors.jsonl:759(2026-12-14 01:40:49). 20261204193039_REVIEW 의 after.json(01:29:14) 지문과 사본 지문이 316736|1797177478518 로 같음. 현재 파일 수정 시각 01:29:25, 크기 322357, 늘어난 줄에 '개선안 20261212032012_SELF: U87' 표기. 안의 wrote 칸에 AI 가 쓰지 않은 t_orch_usercheck.js 가 들어감(orch-improve.js:771)"
+    },
+    {
+      "at": "2026-12-14T01:52:25+09:00",
+      "by": "VMO",
+      "what": "같은 파일, 비슷한 문제를 incident 이(가) 다시 올림(제목 겹침 0.93). 새 안 대신 이 안에 붙임: 반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠(20261213022554_INC 와 같음) · 근거 vm_errors.jsonl 2026-12-14T01:40:49 restoreSkipped 1줄과 restore 오류 1줄이 같은 되돌리기에서 나옴. t_orch_usercheck.js 의 after.json 지문과 사본 지문 316736|1797177478518 로 같음. U87 글자 지금 파일 29곳, 사본 0곳. orch-improve.js:775 는 skipped 가 있으면 info 표시를 붙이지 않음"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_restore_untouched.js"
+  ],
+  "plain": {
+    "what": "자동 반영을 취소할 때 다른 작업이 고친 파일을 오류로 알리지 않습니다.",
+    "risk": "판정이 틀리면 취소한 변경이 파일에 남고 안내 글에만 표시됩니다.",
+    "undo": "VMO 창 개선안 탭의 되돌리기 버튼으로 이전 코드로 돌아갑니다."
+  },
+  "recurSig": {
+    "rules": [
+      "R12|S5|orch-improve.restoreSkipped"
+    ],
+    "funcs": [
+      {
+        "file": "orch-improve.js",
+        "fn": "restoreTargets"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

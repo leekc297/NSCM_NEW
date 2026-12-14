@@ -1,0 +1,30 @@
+{
+  "id": "20261213025307_SELF",
+  "at": "2026-12-13T02:53:07+09:00",
+  "ms": 1797097987317,
+  "source": "self",
+  "status": "pending",
+  "sig": "공용 spec _trace _verify 의 doc/asisfacts 고정 경로를 screenfact factsctx 로",
+  "title": "공용 spec _trace, _verify 의 Doc/asisfacts 고정 경로를 screenFact, factsCtx 로",
+  "evidence": "Doc/e2e/specs/_trace.spec.ts:89,175,180,421,470 등 40줄, Doc/e2e/specs/_verify.spec.ts 26줄이 path.join(ROOT, 'Doc', 'asisfacts', ...) 고정. 신규 프로젝트에서 lib 는 expectDir 를 읽고 spec 은 NSCM 사실을 읽음",
+  "targets": [
+    "Doc/e2e/specs/_trace.spec.ts",
+    "Doc/e2e/specs/_verify.spec.ts"
+  ],
+  "before_after": "spec 안 고정 경로 → tools/E2E/lib/condeval.ts 의 screenFact(ID, 파일), factsCtx().dir. factsCtx().na 가 있으면 AS-IS 원문에서만 나오는 검사 행을 NA(대상 아님 사유)로 기록",
+  "verify": "grep -c \"'Doc', 'asisfacts'\" Doc/e2e/specs/_trace.spec.ts Doc/e2e/specs/_verify.spec.ts: 지금 40줄, 26줄 → 반영 뒤 0줄, 0줄. tsc --noEmit -p tools/E2E/tsconfig.json 오류 0 유지",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205185345_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

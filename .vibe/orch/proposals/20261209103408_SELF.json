@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:08+09:00",
   "ms": 1796780048564,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "리허설 게이트 실행기",
   "title": "리허설 게이트 실행기",
   "evidence": "게이트 실행기가 저장소에 없음. P12 는 %TEMP%\\p12_gates_re1020\\run_p12.py, p12_gates.py, p12_gate6.py, prep.py 사용(p12/REPORT.md:13, :173)",
@@ -18,10 +18,97 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:28:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:28:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1228"
+    },
+    {
+      "at": "2026-12-09T12:28:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T12:37:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T12:37:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 실행기 없음(Doc/vm_multi_project/p9/tools 비어 있음) → 반영 뒤: python -m py_compile 통과, --selftest 'SELFTEST PASS'(12/12, 12:31:23). 게이트 실행 12:31:39~12:36:13: gate1 '파일 266/270 PASS 6931 FAIL 4', gate2 pass=True, gate3 pass=False(P12 도 False), gate4 pass=True, gate5 pass=True row_diff_total 0, gate6 pass · 변경 8개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/other_projects.md.style.csv, Doc/_doc_style/settings_draft.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T12-28-28_20261209103408SELF_claude_orch.log",
+      "sec": 532,
+      "costUsd": 1.9396118000000002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/other_projects.md.style.csv",
+        "Doc/_doc_style/settings_draft.md.style.csv",
+        "Doc/vm_multi_project/p9/other_projects.md",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:39:12+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103402_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796786875250,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796786907166,
+  "aiEndMs": 1796787440527,
+  "verifyJudge": {
+    "at": "2026-12-09T12:37:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1228",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796787445494,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project C:/Projects/NSCM --core C:/Projects/NSCM --out %TEMP%/p9_gates_v1_20261209 --changed %TEMP%/p12_gates_re1020/p12_changed.json (2026-12-09 12:31:39~12:36:13, 실행 전 확인 프로세스 374개 중 CheckList, 검증 실행 0건). 게이트 5 행 차이 0 = GATE_PASS 0 일치, 화면별 행 수 SCP0005 1357, DMF0042 2685, SSP0014 1068 = P12 와 같음. 게이트 1 파일 266/270 대 GATE_PASS 265/269: 늘어난 1개 = t_orch_batch_gateid.js(생성 10:44:59, P12 게이트 1 끝 10:20:34 뒤, OK). 공통 269개 파일만 보면 OK 265 대 265, 결과가 다른 파일 0, 실패 4개 같음(t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js). 실행기가 P12 판정 식과 같은 값을 냄. compare.json 원 판정은 match=false(파일 수 그대로 비교)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/tools/p9_gates.py"
+    ],
+    "verify_result": "반영 전: 실행기 없음(Doc/vm_multi_project/p9/tools 비어 있음) → 반영 뒤: python -m py_compile 통과, --selftest 'SELFTEST PASS'(12/12, 12:31:23). 게이트 실행 12:31:39~12:36:13: gate1 '파일 266/270 PASS 6931 FAIL 4', gate2 pass=True, gate3 pass=False(P12 도 False), gate4 pass=True, gate5 pass=True row_diff_total 0, gate6 pass=True. 저장소 Doc/vm_multi_project/p12/gate* 수정 시각 09:41~09:43 그대로(덮지 않음)",
+    "note": "도구 위치는 CORE 루트 먼저, 없으면 프로젝트 루트(compare.json tools_used 기록, 이번 실행은 6개 모두 core=저장소). 결과 폴더가 프로젝트·CORE 루트 안이면 종료 코드 2로 거절. 대조 기준 --ref 기본 <project>/Doc/vm_multi_project/p12(GATE_PASS 게이트 1 파일 수, 게이트 5 행 차이). 전체 시험(run_all.js 단독 게이트 판정)은 VMO 게이트가 실행. 게이트 1 측정에서 run_all.js 를 돌린 것은 v1 항목이 요구한 실행이며 이번 안은 VM .js 를 바꾸지 않음"
+  },
+  "snap": "prop_20261209103408_SELF",
+  "earlyClosed": "2026-12-09T12:37:25+09:00"
 }

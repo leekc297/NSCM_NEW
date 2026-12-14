@@ -17,7 +17,7 @@
     "file": ".vibe/orch/batch_requests.json",
     "log": ".vibe/orch/gate_blocked.jsonl"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -35,8 +35,16 @@
       "turns": 9,
       "costUsd": 0.7517258000000001,
       "files": []
+    },
+    {
+      "at": "2026-12-13T20:41:00+09:00",
+      "by": "VMO",
+      "what": "의도한 보류로 닫음. 2026-12-05 16:01:51 사용자 P7 보류, 재개 요청 BQ20261205_SAMWON_PB. 개선안 20261205201420_INC",
+      "grade": "A"
     }
   ],
+  "prevStatus": "acting",
+  "resolvedBy": "VMO",
   "agent": {
     "cause_class": "engine",
     "cause": "2026-12-05 16:01:51 사용자 보류로 생긴 재개 요청 BQ20261205_SAMWON_PB(after Doc/vm_multi_project/hold/RESUME_SAMWON_PB, gate 칸 없음)가 P7 GATE 판정 일을 맡는데, orch-batch.js:136-139 orphanOf 는 대기 요청의 gate 칸만 비교함. 그래서 Doc/vm_multi_project/p7/GATE_PASS 를 기다리는 P13 요청 BQ20261202_110738xxxxxxxx 를 막힘으로 올림(gate_blocked.jsonl 7행 16:11:24). 의도한 보류를 막힘으로 본 VM 코드 결함임",

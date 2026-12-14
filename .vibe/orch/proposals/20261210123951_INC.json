@@ -1,0 +1,59 @@
+{
+  "id": "20261210123951_INC",
+  "at": "2026-12-10T12:39:51+09:00",
+  "ms": 1796873991015,
+  "source": "incident",
+  "status": "pending",
+  "sig": "sn 재발 판정 같은 원 사건의 다른 안이 대기 중이면 재발로 세지 않음",
+  "title": "S8 재발 판정: 같은 원 사건의 다른 안이 대기 중이면 재발로 세지 않음",
+  "evidence": "orch-selfcheck.js:444 rule·sig 비교만 함. 사건 20261210_113606_R12_ALL 이 개선안 20261204192320_INC 재발로 잡힘. 같은 원 사건 20261204_150322_R12_ALL 의 20261204192319_INC pending. 보류 잔존 0/128건(2026-12-10 12:39)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: 원 사건과 rule, sig 가 같으면 재발로 셈. 후: 같은 incident 의 다른 안이 pending 또는 apply-failed 이면 재발로 세지 않고 info.siblingPending 에 남김",
+  "verify": "S8 다시 실행 뒤 S8|20261204192320_INC 항목 지금 1건, 기대 0건. info.siblingPending 에 20261204192319_INC 있음",
+  "rollback": "orch-selfcheck.js s8 의 sibling 조건 삭제",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "같은 규칙(S8 재발 판정)의 오판이 2건 이상임. 대기 중인 S8 판정 안 20261202165931_INC, 20261204090329_SELF, 20261204091010_INC, 20261210121419_INC 4건과 이번 1건",
+  "incident": "20261210_114045_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13 07:53:53",
+      "by": "VMO",
+      "what": "앞 차례 20261211154921_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S8"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "s8"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S8 재발 사건 id 의 incident 에 pending 형제 안 있음"
+    ],
+    "broad": [
+      "rule:R12|S8"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261211154921_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-13 07:53:53",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261211154921_INC"
+  },
+  "autoWaitMs": 1802300033939,
+  "autoTried": false
+}

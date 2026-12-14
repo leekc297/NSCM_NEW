@@ -1,0 +1,107 @@
+{
+  "id": "20261212_235213_R12_ALL",
+  "at": "2026-12-12T23:52:13+09:00",
+  "ms": 1797087133616,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S3 설치본 차이: orch-selfcheck.js 내용 다름",
+  "screen": "",
+  "sig": "R12|S3|orch-selfcheck.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "저장소 269753바이트 2026-12-12 22:27 / 설치본 269681바이트 2026-12-12 17:16",
+  "evidence": {
+    "check": "S3",
+    "key": "S3|orch-selfcheck.js",
+    "file": "orch-selfcheck.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T00:20:45+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T00:24:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 창 다시 로드로 끊긴 개선안 20261209073902_INC 의 편집이 22:24:54 사본 복원 뒤인 22:27:07 에 orch-selfcheck.js(1628, 1632줄)에 다시 쓰여 저장소에 남음. orch-improve.js:723 recoverInterrupted 에 남은 반영 Claude 를 확인하거나 끝내는 코드가 없음. 설치 폴더 자동 복사는 시험 통과가 조건인데(orch-selfcheck.js:1006) t_orch_agent.js FAIL 3 으로 막혀 차이가 남음. 사건 20261212_235211, 235 · 같은 개선안이 이미 있음 20261213001630_INC(pending, 자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261212220032_SELF",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T00-20-53_claude_orch.log",
+      "sec": 218,
+      "turns": 15,
+      "costUsd": 0.9468774,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T14:42:20+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S3 항목에서 사라졌지만 개선안 20261213001630_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "창 다시 로드로 끊긴 개선안 20261209073902_INC 의 편집이 22:24:54 사본 복원 뒤인 22:27:07 에 orch-selfcheck.js(1628, 1632줄)에 다시 쓰여 저장소에 남음. orch-improve.js:723 recoverInterrupted 에 남은 반영 Claude 를 확인하거나 끝내는 코드가 없음. 설치 폴더 자동 복사는 시험 통과가 조건인데(orch-selfcheck.js:1006) t_orch_agent.js FAIL 3 으로 막혀 차이가 남음. 사건 20261212_235211, 235212 와 같은 원인",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "저장소와 설치본 orch-selfcheck.js 비교, 자가진단 결과와 반영 이력, 실행 사건 대조",
+        "result": "차이 2줄이 20261209073902_INC 의 편집임. 구문 ok, 정의 정합 ok, 시험 fail 1건"
+      },
+      {
+        "grade": "A",
+        "what": "자동 복사를 막는 t_orch_agent.js 단독 재실행",
+        "result": "FAIL 3 재현, 종료 코드 1"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_orch_agent.js 2026-12-13 00:23 실행: FAIL 3, SOME FAIL. 설치본 차이는 00:21 비교에서 남아 있음. 개선안 반영 뒤 확인은 미실행(반영 전)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "끊긴 반영을 되돌리기 전에 남아 있는 반영 Claude 프로세스를 먼저 끝냄",
+      "dupOf": "20261213001630_INC",
+      "evidence": "events.jsonl 22:24:33 apply.start 20261209073902_INC childPid 6604, 22:24:54 apply.cut stage claude, 22:25:46 run.cut owner 54468. 개선안 이력 22:24:54 사본 복원. orch-selfcheck.js 저장소 수정 시각 22:27:07. orch-improve.js:723 recoverInterrupted 에 프로세스 확인 없음",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_apply_recover.js"
+      ],
+      "before_after": "전: recoverInterrupted 가 남은 반영 Claude 를 확인하지 않고 바로 복원함. 후: 주인 VM 이 끝났고 그 반영의 Claude 가 살아 있으면 먼저 끝낸 뒤 복원함. 상세는 20261213001630_INC 와 같음",
+      "verify": "node tools/VibeManager/test/t_orch_apply_recover.js 에 20261213001630_INC 의 확인 3개를 더함. 새 확인은 반영 전 미측정. 기대값 = 새 확인 포함 ALL PASS",
+      "rollback": "orch-improve.js, t_orch_apply_recover.js 를 반영 전 사본으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "끊긴 반영 1건(20261209073902_INC)에서 난 결함. 같은 원인의 다른 반영 사례는 확인하지 못해 L3 로 올리지 않음"
+    },
+    "followups": [
+      {
+        "title": "linkIncidents 가 조치 중 사건에는 selfKey 가 같을 때만 담당을 붙이게 해 t_orch_agent.js FAIL 3 을 없앰",
+        "dupOf": "20261212220032_SELF",
+        "evidence": "2026-12-13 00:23 t_orch_agent.js FAIL 3 재현. result.json 시험 항목 fail 1건(2026-12-12 23:48:12)이 orch-selfcheck.js:1006 자동 복사 조건을 막아 사건 20261212_235213_R12_ALL 의 차이가 남음",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_improve.js"
+        ],
+        "before_after": "전: 조치 중 사건도 pr.incident 일치만으로 담당이 붙음. 후: 조치 중 사건은 selfKey 일치만 이음",
+        "verify": "node tools/VibeManager/test/t_orch_agent.js: 지금 FAIL 3(2026-12-13 00:23) → 기대 FAIL 0",
+        "rollback": "orch-improve.js, t_orch_improve.js 를 반영 전 사본으로 되돌림",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "시험 1개의 FAIL 3 이 조건 1곳(조치 중 사건의 담당 연결)에서 나온 결함"
+      }
+    ]
+  },
+  "proposal": "20261213001630_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213001630_INC",
+    "at": "2026-12-13T00:24:42+09:00"
+  },
+  "progressAt": "2026-12-13T00:24:42+09:00",
+  "gone": true
+}

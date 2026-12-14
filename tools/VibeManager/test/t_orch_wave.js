@@ -27,7 +27,8 @@ const p = { root, vibeDir, extDir: inst, claude: fakeCmd, claudeModel: '' };
 const ev = require(path.join(dir, 'orch-events')); require(path.join(dir, 'orch-state')); const watch = require(path.join(dir, 'orch-watch'));
 const agent = require(path.join(dir, 'orch-agent')); const im = require(path.join(dir, 'orch-improve')); const sc = require(path.join(dir, 'orch-selfcheck')); const bt = require(path.join(dir, 'orch-batch'));
 ev.init(vibeDir); watch.init(p, {}); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] }); im.init({ notify: () => { } }); sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false, incidents: false }); bt.init({ paths: () => p });
-let gates = 0; const g0 = sc.gate; sc.gate = o => { gates++; return g0(o); };
+let gates = 0, gp = []; const g0 = sc.gate; sc.gate = o => { gates++; gp.push(String((o && o.propId) || '')); return g0(o); };
+const evProp = () => fs.readFileSync(path.join(vibeDir, 'orch', 'events.jsonl'), 'utf8').split(NL).filter(Boolean).map(l => JSON.parse(l)).filter(x => x.type === 'selfcheck' && /^개선안 반영 게이트/.test(x.why)).map(x => x.propId);
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : (x === undefined ? '' : JSON.stringify(x).slice(0, 400))); if (!c) ok = false; };
 const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.stringify(m)); const add = (n, s) => { const r = im.add({ title: `${n} 값 ${'zxyw'[s]}`, evidence: 'e', targets: [`tools/VibeManager/${n}.js`], before_after: 'x', sig: `wave ${n} ${'zxyw'[s]}`, check: 'S5' }, 'self'); const q = im.get(r.id); q.targets = [`tools/VibeManager/${n}.js`]; q.gated = true; im.save(q); return r.id; };
 (async () => {
@@ -36,6 +37,7 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   chk('2건 같이 반영 완료', r && r[a1].ok && r[b1].ok && im.get(a1).status === 'applied' && im.get(b1).status === 'applied', [r, im.get(a1).history.slice(-2)]);
   chk('AI 편집이 겹쳐 돎(늦은 시작 < 이른 끝)', runs.length === 2 && Math.max(runs[0][1], runs[1][1]) < Math.min(runs[0][2], runs[1][2]), runs);
   chk('게이트 = 반영 전 1회 + 반영 뒤 1회', gates === 2, gates);
+  chk('묶음 게이트 propId = 묶음 안 id 목록(개선안 20261209162457_SELF)', gp.length === 2 && gp.every(x => x === `${a1},${b1}`) && evProp().length > 0 && evProp().every(x => x === `${a1},${b1}`), [gp, evProp()]);
   chk('설치 폴더 복사, CHANGELOG 절 2개, 실행 기록 파일 따로', /value: 2/.test(fs.readFileSync(path.join(inst, 'b.js'), 'utf8')) && (R('tools/VibeManager/CHANGELOG.md').match(/VMO 자가 보완/g) || []).length === 2 && fs.readdirSync(path.join(vibeDir, 'logs')).filter(f => /_claude_orch\.log$/.test(f)).length === 2);
   chk('대상 밖 변경에 같이 돈 안의 파일이 섞이지 않음', !im.get(a1).history.some(h => /대상 목록 밖 변경/.test(h.what) && /b\.js/.test(h.what)));
   chk('요청 글에 같이 도는 안과 전체 시험 금지', /tools\/VibeManager\/b\.js/.test(R('.vibe/prompt_a.txt')) && /전체 시험\(run_all\.js/.test(R('.vibe/prompt_a.txt')));
@@ -43,7 +45,10 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   for (const f of ['a', 'b']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: 'good', b: 'bad' }); const a2 = add('a', 2), b2 = add('b', 2); gates = 0; r = await im.approveWave([a2, b2], 'VMO 자동');
   chk('게이트 어긋남 = 둘 다 대기로, 1건씩 표시, 실패로 세지 않음', [a2, b2].every(i => im.get(i).status === 'pending' && im.get(i).noWave && !im.get(i).autoTried), [im.get(a2).status, im.get(b2).status, im.get(a2).history.slice(-2)]);
   chk('편집 되돌림(저장소, 설치본은 앞 반영 값 그대로)', R('tools/VibeManager/a.js') === A0 && R('tools/VibeManager/b.js') === A0);
+  // 다른 안 1건이 반영 중 상태로 남아 있어도 단건 게이트 기록의 propId 는 그 안 id 1개
+  const c9 = im.add({ title: '반영 중으로 남은 표본', evidence: 'e', targets: ['tools/VibeManager/left.js'], before_after: 'x', sig: 'left applying', check: 'S5' }, 'self').id; { const q = im.get(c9); q.status = 'applying'; q.applyStartMs = Date.now(); im.save(q); } gp = []; const ev0 = evProp().length;
   modes({ a: 'good', b: 'good' }); r = await im.approve(a2, 'VMO 자동'); chk('되돌린 안을 1건씩 다시 = 반영', r.ok && im.get(a2).status === 'applied');
+  { const L = evProp().slice(ev0); chk('단건 게이트 propId = 그 안 id 1개(다른 안이 반영 중이어도)', gp.length === 2 && gp.every(x => x === a2) && L.length > 0 && L.every(x => x === a2), [gp, L]); const q = im.get(c9); q.status = 'rejected'; im.save(q); }
   // 한 건이 고치지 못함 → 그 안만 되돌리고 나머지는 반영
   modes({ a: 'no', c: 'good' }); W('tools/VibeManager/a.js', A0); const a3 = add('a', 3), c3 = add('c', 3); r = await im.approveWave([a3, c3], 'VMO 자동');
   chk('고치지 못한 안만 대기, 나머지 반영', im.get(a3).status === 'pending' && im.get(a3).noWave && im.get(c3).status === 'applied' && R('tools/VibeManager/a.js') === A0 && /value: 2/.test(R('tools/VibeManager/c.js')), [im.get(a3).status, im.get(c3).status]);
@@ -69,11 +74,38 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   }
   setRepair(false); for (const f of ['a', 'c']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: { items: VF[1] }, c: 'good' }); { const av = addV('a', 'tttttt'), cv = addV('c', 'tttttt'); await im.approveWave([av, cv], 'VMO 자동'); const q = im.get(av);
     chk('검증 항목 실패, selfRepairEnabled false = 종전대로 대기, 1건씩', q.status === 'pending' && q.noWave === true && !q.result && im.get(cv).status === 'applied', [q.status, q.noWave, !!q.result, im.get(cv).status]); }
+  // 개선안 20261203230157_SELF: 병렬 게이트가 어긋나 대기로 돌아간 안 = 사람 승인은 approvedWait(by, why)로 남고, 자동 승인은 남지 않음
+  for (const [by, tag, human] of [['사용자', 'hhhhhh', true], ['VMO 자동', 'kkkkkk', false]]) {
+    for (const f of ['a', 'b']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: 'good', b: 'bad' });
+    const L2 = ['a', 'b'].map(n => { const r0 = im.add({ title: `${n} 승인 유지 ${tag}`, evidence: 'e', targets: [`tools/VibeManager/${n}.js`], before_after: 'x', sig: `keep ${n} ${tag}`, check: 'S5' }, 'self'); const q = im.get(r0.id); q.targets = [`tools/VibeManager/${n}.js`]; q.gated = true; im.save(q); return r0.id; });
+    await im.approveWave(L2, by); const Q = L2.map(i => im.get(i)); const back = Q.every(q => q.status === 'pending' && q.noWave === true) && ['a', 'b'].every(n => R(`tools/VibeManager/${n}.js`) === A0); const seen = Q.map(q => [q.status, q.noWave, q.approvedWait]);
+    if (human) chk("사람 승인 안 2건, 게이트 어긋남 = 대기, approvedWait.by '사용자'와 why(게이트 사유) 남음", back && Q.every(q => q.approvedWait && q.approvedWait.by === by && typeof q.approvedWait.why === 'string' && /게이트/.test(q.approvedWait.why)), seen);
+    else chk('자동 승인 안 2건, 게이트 어긋남 = 대기, approvedWait 없음', back && Q.every(q => !q.approvedWait), seen);
+    for (const q of Q) { q.status = 'rejected'; delete q.approvedWait; im.save(q); } // 남은 승인을 반영 차례가 다시 집어 뒤 시험에 섞이지 않게 함
+  }
   // 묶는 기준
   const mk = (id, t, o) => Object.assign({ id, status: 'pending', title: id, targets: t }, o); const L = [mk('1', ['tools/a.js']), mk('2', ['tools/A.js']), mk('3', ['tools/b.js', 'Doc/verify/_ENGINE_MASTER.md']), mk('4', ['tools/c.js', 'Doc/verify/_ENGINE_MASTER.md']), mk('5', ['tools/d.js'], { noWave: true }), mk('6', ['tools/VibeManager/orch-improve.js']), mk('7', ['tools/e.js'])]; const S = { order: L.map(x => x.id), deps: { 7: ['3'] } };
   const ids = (m, e) => bt.group(S, L, m, e || (() => false)).map(x => x.id).join();
   chk('겹치는 대상(대소문자 무시) 제외, 기록 문서는 겹침 아님', ids(3) === '1,3,4', ids(3)); chk('선후 관계가 있으면 제외, 앞 항목이 끝나면 포함', !/7/.test(ids(6)) && /7/.test(ids(6, id => id === '3')), [ids(6), ids(6, id => id === '3')]);
-  chk('되돌려진 안, 반영 경로 파일은 단독', /1건씩/.test(bt.noPar(L[4])) && /공용/.test(bt.noPar(L[5]))); chk('플랜에 선후 관계가 없으면 순차', bt.group({ order: S.order }, L, 3, () => false).length === 1);
+  chk('되돌려진 안 = 1건씩, 반영 경로 파일 = 단독 아님(묶음에 1건), .claude, nscm-, AsisFacts = 단독', /1건씩/.test(bt.noPar(L[4])) && bt.noPar(L[5]) === '' && bt.isCore(L[5]) && ['.claude/hooks/x.js', 'nscm-fe/a.ts', 'tools/AsisFacts/src/a.cs'].every(t => /공용/.test(bt.noPar(mk('s', [t])))));
+  { // 2026-12-10 사용자 지시 'BATCH JOB 단독 작업이 너무 많음, 부하가 허용하면 동시 수행을 더 활발하게': 반영 경로, 공용 파일 안은 묶음에 1건까지
+    const C = [mk('c1', ['tools/VibeManager/orch-agent.js']), mk('c2', ['tools/VibeManager/workbench.js']), mk('n1', ['tools/n1.js']), mk('n2', ['tools/n2.js'])]; const CS = { order: C.map(x => x.id), deps: {} };
+    chk('공용 파일 안 2건 + 일반 2건 = 묶음 c1, n1, n2(공용 1건)', bt.group(CS, C, 4, () => false).map(x => x.id).join() === 'c1,n1,n2', bt.group(CS, C, 4, () => false).map(x => x.id).join());
+    chk('묶음 차례 = c1 묶음 뒤 c2', JSON.stringify(bt.waves(CS, C, 4, () => false)) === '[["c1","n1","n2"],["c2"]]', JSON.stringify(bt.waves(CS, C, 4, () => false)));
+    chk('적게 묶인 사유 = 공용 파일 안은 묶음에 1건', /묶음에 1건/.test(bt.lessWhy(CS, C[1], [C[1]], [C[0]], new Set(CS.order))));
+    { const bf = path.join(vibeDir, 'orch', 'batch.json'); const old = fs.existsSync(bf) ? fs.readFileSync(bf, 'utf8') : null; const p0 = bt.par(); fs.mkdirSync(path.dirname(bf), { recursive: true }); fs.writeFileSync(bf, JSON.stringify({ id: 'BCORE', phase: 'run', order: CS.order, deps: {} })); bt.setPar(4);
+      const jn = bt.joinable(C.slice(1), { get: id => C.find(q => q.id === id), running: [C[0]], max: 4 }); chk('진행 중 공용 안 1건 + 더하기 = 공용 안 빼고 일반 안만 더함', jn.add.map(x => x.id).join() === 'n1,n2', JSON.stringify(jn));
+      bt.setPar(p0 >= 2 ? p0 : 1); if (old != null) fs.writeFileSync(bf, old); else fs.unlinkSync(bf); }
+    chk('coreClash = 공용 안끼리만', bt.coreClash(C[1], [C[0]]) && !bt.coreClash(C[2], [C[0]]) && !bt.coreClash(C[1], [C[2]]));
+  }
+  { // 개선안 20261210120347_INC: 자동으로 더한 시험(testsAdded)이 다른 안의 직접 대상이면 같은 묶음에 넣지 않음. 둘 다 자동으로 더한 시험이면 종전대로 같이
+    const X = 'tools/VibeManager/test/t_x.js'; const A = mk('ta', ['tools/ta.js', X]); const B = mk('tb', ['tools/tb.js', X], { testsAdded: [X] }); const D = mk('td', ['tools/td.js', X], { testsAdded: [X] }); const TS = { order: ['ta', 'tb', 'td'], deps: {} }; const g = l => bt.group(TS, l, 4, () => false).map(x => x.id).join();
+    chk('직접 대상과 자동 추가 시험이 겹침 = 묶음 1건(순서 무관)', g([A, B]) === 'ta' && g([B, A]) === 'tb', [g([A, B]), g([B, A])]); chk('자동 추가 시험끼리만 겹침 = 묶음 2건', g([B, D]) === 'tb,td', g([B, D]));
+    const all = new Set(TS.order); chk('적게 묶인 사유: 직접 대상과 자동 추가 시험 겹침만 대상 파일 겹침', bt.lessWhy(TS, B, [B], [A], all) === '대상 파일 겹침' && bt.lessWhy(TS, A, [A], [B], all) === '대상 파일 겹침' && bt.lessWhy(TS, D, [D], [B], all) === '', [bt.lessWhy(TS, B, [B], [A], all), bt.lessWhy(TS, A, [A], [B], all), bt.lessWhy(TS, D, [D], [B], all)]);
+    const bf = path.join(vibeDir, 'orch', 'batch.json'); const old = fs.existsSync(bf) ? fs.readFileSync(bf, 'utf8') : null; const p0 = bt.par(); fs.writeFileSync(bf, JSON.stringify({ id: 'BTA', phase: 'run', order: TS.order, deps: {} })); bt.setPar(4);
+    const j = (pend, running, held) => bt.joinable(pend, { get: id => [A, B, D].find(q => q.id === id), running, held, max: 4 }).add.map(x => x.id).join(); const r1 = [j([B, D], [A]), j([A, D], [B]), j([A], [mk('tz', ['tools/tz.js'])], [B])];
+    chk('더하기: 진행 중, 먼저 종료한 안과 같은 기준', r1.join('/') === '/td/', r1); bt.setPar(p0 >= 2 ? p0 : 1); if (old != null) fs.writeFileSync(bf, old); else fs.unlinkSync(bf);
+  } chk('플랜에 선후 관계가 없으면 순차',bt.group({ order: S.order }, L, 3, () => false).length === 1);
   { const all = new Set(L.map(p => p.id)); chk('적게 묶인 사유(R318): 대상 파일 겹침, 선후 관계, 사유 없음', bt.lessWhy(S, L[1], [L[1]], [L[0]], all) === '대상 파일 겹침' && bt.lessWhy(S, L[6], [L[6]], [L[0]], all) === '선후 관계' && bt.lessWhy(S, L[0], [L[0]], [], all) === '', [bt.lessWhy(S, L[1], [L[1]], [L[0]], all), bt.lessWhy(S, L[6], [L[6]], [L[0]], all)]); }
   chk('전체 차례 = 빠짐 없이 한 번씩', bt.waves(S, L, 3, () => false).flat().sort().join() === '1,2,3,4,5,6,7');
   chk('진행 방식 저장: 기본 순차, 2~10만', bt.par() === 1 && bt.setPar(2) === 2 && bt.par() === 2 && bt.setPar(10) === 10 && bt.par() === 10 && bt.setPar(11) === 1);
@@ -104,6 +136,11 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   // 적게 묶인 사유 카드 표시(R318): waveMax 5 인 7건, 10건 선택 = 5건과 2건, 행마다 '되돌려져 5건 이하 묶음'
   await wait(() => !sc.status().applying); J = seed(['a', 'b', 'c', 'd', 'e', 'f', 'g']); for (const i of J) { const q = im.get(i); q.waveMax = 5; im.save(q); } bt.setPar(10); { const vr = bt.view(sc.batchX()).prog ? bt.view(sc.batchX()).st.rows : [];
     chk('waveMax 5 행 = 되돌려져 5건 이하 묶음 사유', vr.length === 7 && vr.every(r => r.lessWhy === '되돌려져 5건 이하 묶음'), vr.map(r => [r.wave, r.lessWhy])); }
+  // 개선안 20261202174939_SELF(R346): 병렬 반영 상한 하한 1, 빼는 기준 = max(jobLoadMemFreeMinMB, memReserveMB)
+  { const hf = 'tools/Harness/harness.json'; const h0 = R(hf); const hj = JSON.parse(h0); Object.assign(hj.orch, { jobLoadCpuMax: 80, jobLoadMemFreeMinMB: 3072, memReserveMB: 6144, batchWaveMemMB: 600 }); W(hf, JSON.stringify(hj));
+    st0.load = () => ({ cpu: 10, memFreeMB: 6500 }); const c1 = sc._waveCap({}, 0);
+    st0.load = () => ({ cpu: 10, memFreeMB: 20000 }); const c2 = sc._waveCap({}, 0);
+    chk('여유 메모리가 사용자 몫 바로 위 = 1건(종전 최소 3건)', c1 === 1, c1); chk('여유 메모리 20000MB = 1 + (20000-6144)/600 = 24건', c2 === 24, c2); W(hf, h0); }
   st0.load = load0;
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

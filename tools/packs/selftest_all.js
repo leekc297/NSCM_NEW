@@ -9,10 +9,11 @@
 //       selftest ← entry.selftest 또는 팩 폴더 selftest.js/selftest.py
 //       name, axis, provides, selftest 가 없으면 FAIL. skills, requires, members 가 없으면 keyGaps 에 적음(--strict 면 FAIL)
 //     C contract_v1.json 축별 필수 계약: axes[축].required 계약마다 provides 에 계약 이름(또는 '계약.' 으로 시작하는 항목)이 있거나
-//       pack.json contracts 에 그 계약을 적었으면 통과. contracts 에 적고 함수가 null 이면 미검증 계약(missing_rule)으로 적고 FAIL 로 보지 않음
-//       name 이 contract_v1.json axes[축].nscm 과 다르면 FAIL. members 에 적은 파일(file 또는 path)이 없으면 FAIL
+//       pack.json contracts 에 그 계약을 적었으면 통과. contracts 에 적고 함수가 null 이면 provides 에 있어도 미검증 계약(missing_rule)으로 적고 FAIL 로 보지 않음
+//       axes[축].optional 계약도 contracts 에 적었으면 같은 기준으로 미검증 계약에 적음. 적지 않은 선택 계약은 오류 아님(20261205015537_SELF)
+//       name 이 contract_v1.json axes[축].nscm 도 아니고 axes[축].packs 목록에도 없으면 FAIL(20261204233547_SELF). members 에 적은 파일(file 또는 path)이 없으면 FAIL
 //       axes 에 없는 축의 계약(spec 축 specLedger, 2026-12-05 20261205161939_SELF)도 축으로 받음. 팩 이름 비교 없음.
-//       프로젝트 종류(--kind, vibe/project.json kind, 기본 conversion)가 계약 skipWhenKind 에 있으면 대상 아님, 아니면 그 축 팩이 없을 때 없는 팩으로 셈
+//       프로젝트 종류(--kind, 맥락 해석기가 고른 프로젝트 kind, 기본 conversion)가 계약 skipWhenKind 에 있으면 대상 아님, 아니면 그 축 팩이 없을 때 없는 팩으로 셈
 //     S 팩 selftest 실행(.js = node, .py = python -u), 팩마다 시간 제한 180초. 종료 코드 0 이면 PASS
 //     D 도메인 팩(axis domain, tools/packs/domain/<팩>)은 domain/_lib/domain_check.js 검사 오류를 팩 오류로 더함(20261208230500_SELF)
 //   DB 접속, 화면 실행 없음(각 팩 selftest 범위 = 결정 목록 L5)
@@ -43,11 +44,18 @@ function contractAxes(cv) {
   return [...m.values()];
 }
 
-// 프로젝트 종류: --kind 값 > vibe/project.json kind > conversion(NSCM 기본, vibe-ctx.js 와 같음)
+// 프로젝트 종류: --kind 값 > 맥락 해석기(vibe-ctx.js)가 고른 프로젝트의 kind > conversion(NSCM 기본). 개선안 20261205164213_SELF
+//   해석기 순서 = VIBE_PROJECT → 현재 폴더에서 위로 vibe/project.json → 저장소. 해석기 파일이 없거나 오류면 저장소 vibe/project.json 을 직접 읽음
 function projectKind(argv) {
   const i = argv.indexOf('--kind'); if (i >= 0 && argv[i + 1]) return argv[i + 1];
-  try { const pj = readJson(path.join(ROOT, 'vibe', 'project.json')); if (pj && pj.kind) return pj.kind; } catch (_) { /* 파일 없음 = 기본값 */ }
-  return 'conversion';
+  let pj = null;
+  try {
+    const vc = require(path.join(ROOT, 'tools', 'VibeManager', 'vibe-ctx.js'));
+    const hit = vc.loadProject(vc.projectRoot()); pj = hit && hit.data;
+  } catch (_) {
+    try { pj = readJson(path.join(ROOT, 'vibe', 'project.json')); } catch (_e) { /* 파일 없음 = 기본값 */ }
+  }
+  return (pj && pj.kind) || 'conversion';
 }
 
 // 팩 폴더 목록: tools/packs/<축 폴더>/<팩 이름>/pack.json
@@ -97,22 +105,25 @@ function checkPack(pack, dir, cv, opt = {}) {
   if (n.selftest !== undefined && !fs.existsSync(path.join(dir, n.selftest))) errors.push(`selftest 파일 없음 ${n.selftest}`);
   const axis = cv && Array.isArray(cv.axes) ? (cv.axes.find(x => x.key === n.axis) || contractAxes(cv).find(x => x.key === n.axis) || null) : null;
   if (n.axis !== undefined && !axis) errors.push(`contract_v1.json 에 없는 축 ${n.axis}`);
-  if (axis && axis.nscm && n.name !== undefined && axis.nscm !== n.name) errors.push(`축 ${axis.key} 팩 이름 ${axis.nscm} 과 다름(${n.name})`);
+  if (axis && axis.nscm && n.name !== undefined && ![axis.nscm, ...(axis.packs || [])].includes(n.name)) errors.push(`축 ${axis.key} 팩 이름 ${axis.nscm} 과 다름(${n.name})`);
   const covered = [];
   if (axis) {
     const prov = Array.isArray(n.provides) ? n.provides : [];
     const decl = pack.contracts && typeof pack.contracts === 'object' ? pack.contracts : {};
+    const inProv = c => prov.some(p => p === c || String(p).startsWith(c + '.'));
+    const hasDecl = c => Object.prototype.hasOwnProperty.call(decl, c);
+    const addUnverified = c => {
+      const fns = decl[c] && typeof decl[c] === 'object' ? Object.entries(decl[c]).filter(([k, v]) => v === null && !['when_missing', 'reason'].includes(k)).map(([k]) => k) : [];
+      if (fns.length) unverified.push(`${c}.${fns.join(',')}`);
+    };
     for (const c of axis.required || []) {
-      const inProv = prov.some(p => p === c || String(p).startsWith(c + '.'));
-      if (inProv) { covered.push(c); continue; }
-      if (Object.prototype.hasOwnProperty.call(decl, c)) {
-        covered.push(c);
-        const fns = decl[c] && typeof decl[c] === 'object' ? Object.entries(decl[c]).filter(([k, v]) => v === null && !['when_missing', 'reason'].includes(k)).map(([k]) => k) : [];
-        if (fns.length) unverified.push(`${c}.${fns.join(',')}`);
-        continue;
-      }
-      errors.push(`필수 계약 없음 ${c}`);
+      if (!inProv(c) && !hasDecl(c)) { errors.push(`필수 계약 없음 ${c}`); continue; }
+      covered.push(c);
+      // provides 에 있어도 contracts 에 null 로 적은 함수는 미검증 계약으로 적음(20261205043631_SELF)
+      if (hasDecl(c)) addUnverified(c);
     }
+    // 선택 계약: 없어도 오류 아님. contracts 에 적고 함수가 null 이면 미검증 계약으로 적음(20261205015537_SELF)
+    for (const c of axis.optional || []) if (hasDecl(c)) addUnverified(c);
   }
   return { name: n.name, axis: n.axis, keys: src, keyGaps, errors, required: axis ? axis.required || [] : [], covered, unverified, missingMembers: missingMembers.length, selftest: n.selftest };
 }

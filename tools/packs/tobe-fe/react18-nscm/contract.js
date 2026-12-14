@@ -97,4 +97,9 @@ const genGate = {
   }
 };
 
-module.exports = { pack: 'react18-nscm', provides: ['tobeFacts', 'genGate'], tobeFacts, genGate };
+// FE 개발 서버 포트 = pack.json values.port(server-service.js HEALTH, LABEL 의 FE 포트). orch-dict.js pack.fePort 가 읽음. 개선안 20261204105008_SELF
+const tobeFe = {
+  port() { const v = readJson(path.join(__dirname, 'pack.json')).values; return v && Number.isInteger(v.port) ? v.port : null; }
+};
+
+module.exports = { pack: 'react18-nscm', provides: ['tobeFacts', 'genGate'], tobeFacts, genGate, tobeFe };

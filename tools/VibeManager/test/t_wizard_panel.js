@@ -172,6 +172,38 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
       await c7.handle({ type: 'wiz:popup', field: 'modules' });
       const npop = mp[mp.length - 1];
       chk('도메인 팩 없는 업무 분야 = 모듈 선택지 0, 직접 입력 안내', npop.options.length === 0 && /도메인 팩 없음/.test(npop.label), npop.label);
+      // 2026-12-13 개선안 20261209012512_SELF: 업무 분야를 바꾸면 새 팩 모듈 목록에 없는 모듈 값을 빼고 안내
+      const c8 = wp.createController({ post: () => { }, run }); c8.state.cur = 2;
+      const s8 = (field, value) => c8.handle({ type: 'wiz:set', field, value });
+      const mods8 = () => JSON.stringify(c8.state.input.modules);
+      const scmIds = wmm.domainModules('SCM', { packsDir: realPacks }).modules.map(x => x.id);
+      await s8('kind', 'generative'); await s8('modules', 'MD, WO, INV'); await s8('domain', 'MES');
+      chk('업무 분야 첫 입력 = 먼저 넣은 모듈 값 그대로, 안내 없음', mods8() === '["MD","WO","INV"]' && !c8.view().note, mods8());
+      await s8('domain', 'MES');
+      chk('같은 업무 분야 다시 고름 = 모듈 값 그대로', mods8() === '["MD","WO","INV"]' && !c8.view().note, mods8());
+      await s8('domain', 'SCM');
+      chk('MES → SCM = SCM 팩에 없는 MD, WO 뺌, 있는 INV 남김', scmIds.includes('INV') && !scmIds.includes('MD') && mods8() === '["INV"]', mods8());
+      chk('뺀 모듈 안내 문구', /MD, WO/.test(c8.view().note) && !/INV/.test(c8.view().note), c8.view().note);
+      await s8('domain', 'CRM');
+      chk('도메인 팩 없는 업무 분야로 바꿈 = 모듈 값 비움, 안내', mods8() === '[]' && /INV/.test(c8.view().note), c8.view().note);
+      await s8('domain', 'MES');
+      chk('뺄 모듈 없음 = 앞 안내 지움', mods8() === '[]' && !c8.view().note, c8.view().note);
+      // 2026-12-13 개선안 20261209011614_SELF: 4-0 필요 기능 = 도메인 팩 needs.json 을 등급, 운영 형태, 모듈로 거름
+      const tpm = require(path.join(dir, 'vm-tobe-propose.js')); const orgNf = tpm.needsFor; let nfOpts = null;
+      tpm.needsFor = (d, opt) => { nfOpts = opt; return orgNf(d, opt); };
+      try {
+        const on9 = () => c8.view().tobe.needs.filter(n => n.on);
+        const txt9 = () => on9().map(n => n.id + (n.required ? '*' : '')).join();
+        await s8('tenancy', 'single'); await s8('modules', 'MD, WO'); await s8('scale', 'S'); c8.state.cur = 4;
+        chk('MES 등급 S 필요 기능 3개(필수 2, 선택 1)', on9().length === 3 && on9().filter(n => n.required).length === 2, txt9());
+        chk('needsFor 에 등급, 운영 형태, 모듈, 팩 폴더 넘김', !!nfOpts && nfOpts.scale === 'S' && nfOpts.tenancy === 'single' && JSON.stringify(nfOpts.modules) === '["MD","WO"]' && path.resolve(nfOpts.packsDir) === path.resolve(realPacks, 'domain'), JSON.stringify(nfOpts));
+        await s8('scale', 'L');
+        chk('등급 L 로 바꿈 = 필요 기능 다시 만듦, 12개(필수 7, 선택 5)', on9().length === 12 && on9().filter(n => n.required).length === 7, txt9());
+        nfOpts = null; await s8('modules', 'MD'); on9();
+        chk('모듈 바꿈 = 필요 기능 다시 만듦', !!nfOpts && JSON.stringify(nfOpts.modules) === '["MD"]', JSON.stringify(nfOpts));
+        nfOpts = null; await s8('tenancy', 'multi'); on9();
+        chk('운영 형태 바꿈 = 필요 기능 다시 만듦', !!nfOpts && nfOpts.tenancy === 'multi', JSON.stringify(nfOpts));
+      } finally { tpm.needsFor = orgNf; }
     }
 
     // 2026-12-04 개선안 20261204194550_SELF: 4번 TO-BE 하위 6화면
@@ -184,7 +216,7 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     let v5 = await g5({ type: 'wiz:init' });
     // 2026-12-09 개선안 20261209042906_SELF: 기능 전체 수 = vm-tobe-propose FEATURES 키 수(12-09 grid.basic 추가로 27 → 28). 고정 숫자 대신 원장 수와 대조
     const featN = Object.keys(require(path.join(dir, 'vm-tobe-propose.js')).FEATURES).length;
-    chk('4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수', v5.tobe.sub === 0 && v5.tobe.needs.length === featN && v5.tobe.needs.filter(n => n.on && n.required).length === 6, `${v5.tobe.needs.length}, ${v5.tobe.needs.filter(n => n.on).map(n => n.id).join()}`);
+    chk('4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 팩 L 등급 15개 켬, 필수 8', v5.tobe.sub === 0 && v5.tobe.needs.length === featN && v5.tobe.needs.filter(n => n.on).length === 15 && v5.tobe.needs.filter(n => n.on && n.required).length === 8, `${v5.tobe.needs.length}, ${v5.tobe.needs.filter(n => n.on).map(n => n.id).join()}`);
     v5 = await g5({ type: 'wiz:tobeNeed', id: 'excel.io', required: false });
     const ex = v5.tobe.needs.find(n => n.id === 'excel.io');
     chk('필수 끔 = 넣음 유지, 선택 기능', ex.on && !ex.required);
@@ -217,12 +249,20 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     v5 = await g5({ type: 'wiz:next' });
     chk('확정 뒤 다음 = 5번', v5.cur === 5, String(v5.cur));
     for (const [k, v] of [['devMode', 'db-first'], ['workMode', 'DB_FE'], ['screenIdRule', '^A']]) await g5({ type: 'wiz:set', field: k, value: v });
-    c5.state.cur = 8;
+    // 개선안 20261204212625_SELF: 생성 전 8번 계획에 tobe 표시, 생성 뒤에는 같음
+    const pjRow = v => ((v.plan && v.plan.items) || []).find(x => x.rel === 'vibe/project.json') || {};
+    c5.state.cur = 7; c5.state.visited = [1, 2, 4, 5, 6, 7, 8];
+    v5 = await g5({ type: 'wiz:goto', n: 8 });
+    chk('8번 계획 = project.json 줄에 tobe 넣음 표시, 파일 쓰기 전', pjRow(v5).action === 'new' && /^tobe 넣음\(.*FE/.test(pjRow(v5).diff) && !fs.existsSync(path.join(root5, 'vibe', 'project.json')), pjRow(v5).diff);
     v5 = await g5({ type: 'wiz:create' });
     const pj5 = JSON.parse(fs.readFileSync(path.join(root5, 'vibe', 'project.json'), 'utf8').replace(/^﻿/, ''));
     const sk5 = JSON.parse(fs.readFileSync(path.join(root5, 'vibe', 'tobe_stack.json'), 'utf8').replace(/^﻿/, ''));
     chk('생성 = project.json tobe fe 출처 직접 입력, 구성 원장 같은 값, project.json 같음', v5.created.ok && v5.created.tobe.ok && v5.created.tobe.projectJson === 'tobe 넣음' && pj5.tobe.axes.fe.srcText === '직접 입력' && pj5.kind === 'greenfield'
       && sk5.items.find(x => x.key === 'fe').src === '직접 입력' && v5.created.tobe.same.includes('vibe/project.json') && v5.created.tobe.rules > 0, JSON.stringify({ t: v5.created.tobe, fe: pj5.tobe && pj5.tobe.axes.fe }));
+    c5.state.cur = 7; v5 = await g5({ type: 'wiz:goto', n: 8 });
+    chk('생성 뒤 8번 계획 = tobe 같음', pjRow(v5).action === 'skip' && pjRow(v5).diff === 'tobe 같음', pjRow(v5).diff);
+    c5.state.tobe.result.axes.fe.value = 'other-fe'; c5.state.cur = 7; v5 = await g5({ type: 'wiz:goto', n: 8 });
+    chk('확정 값이 바뀐 뒤 8번 계획 = tobe 다른 항목 FE', /줄부터 다름.*, tobe 다른 항목 FE$/.test(pjRow(v5).diff), pjRow(v5).diff);
 
     // 2026-12-05 개선안 20261205162007_SELF: 설계 문서 신규 4-0 필요 기능 = 요구 원장 screens.csv 화면 패턴별 화면 수
     //   화면 6개(조회 그리드 3, 마스터-디테일 1, 간트 1, 빈 패턴 1, 칸반 1) → 필수 기준 2개(6 x 20% 올림)
@@ -240,16 +280,17 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     const s10 = v10.tobe.spec;
     chk('요구 원장 요약 = 화면 6, 패턴 빈 화면 1, 기능표에 없는 패턴 칸반 1, 필수 기준 2', s10 && s10.found && s10.total === 6 && s10.noPattern === 1 && s10.requiredMin === 2 && s10.unknown.length === 1 && s10.unknown[0].pattern === '칸반'
       && s10.patterns.find(p => p.pattern === '조회 그리드').screens === 3, JSON.stringify(s10));
+    // 2026-12-13 개선안 20261209011614_SELF: 업무 분야 기능 = SCM 팩 needs.json(등급 빈 값 = 전체 15, 필수 8). 종전 상수 6개에서 바뀜
     v10 = await g10({ type: 'wiz:set', field: 'domain', value: 'SCM' });
     const on10b = v10.tobe.needs.filter(n => n.on);
-    chk('업무 분야 SCM 더함 = 켬 9, 필수 7(SCM 6 + 고정 열·행)', on10b.length === 9 && on10b.filter(n => n.required).length === 7, on10b.map(n => `${n.id}${n.required ? '*' : ''}`).join());
+    chk('업무 분야 SCM 더함 = 켬 16(SCM 15 + 마스터-디테일), 필수 9(SCM 8 + 고정 열·행)', on10b.length === 16 && on10b.filter(n => n.required).length === 9, on10b.map(n => `${n.id}${n.required ? '*' : ''}`).join());
     v10 = await g10({ type: 'wiz:next' });
-    chk('다음 = 안 카드 충족 수 분모 9(원장 기능이 제안 입력에 들어감)', v10.tobe.sub === 1 && v10.tobe.plans.length >= 1 && v10.tobe.plans.every(p => /^9개 중 /.test(p.coverage)), v10.tobe.plans.map(p => p.coverage).join(' | '));
+    chk('다음 = 안 카드 충족 수 분모 16(원장 기능이 제안 입력에 들어감)', v10.tobe.sub === 1 && v10.tobe.plans.length >= 1 && v10.tobe.plans.every(p => /^16개 중 /.test(p.coverage)), v10.tobe.plans.map(p => p.coverage).join(' | '));
     c10.state.tobe.sub = 0;
     v10 = await g10({ type: 'wiz:set', field: 'specDir', value: path.join(spd, 'screens.csv') });
-    chk('요구 원천 값이 .csv 파일 = 그 파일을 읽음, 바꾸면 기본값 다시 만듦', v10.tobe.spec && v10.tobe.spec.found && v10.tobe.spec.total === 6 && v10.tobe.needs.filter(n => n.on).length === 9, JSON.stringify(v10.tobe.spec));
+    chk('요구 원천 값이 .csv 파일 = 그 파일을 읽음, 바꾸면 기본값 다시 만듦', v10.tobe.spec && v10.tobe.spec.found && v10.tobe.spec.total === 6 && v10.tobe.needs.filter(n => n.on).length === 16, JSON.stringify(v10.tobe.spec));
     v10 = await g10({ type: 'wiz:set', field: 'specDir', value: path.join(tmp, 'nospec10') });
-    chk('screens.csv 없음 = 업무 분야 기본값만(켬 6), 없음 표시', v10.tobe.spec && v10.tobe.spec.found === false && v10.tobe.needs.filter(n => n.on).length === 6, JSON.stringify(v10.tobe.spec));
+    chk('screens.csv 없음 = 업무 분야 기본값만(켬 15), 없음 표시', v10.tobe.spec && v10.tobe.spec.found === false && v10.tobe.needs.filter(n => n.on).length === 15, JSON.stringify(v10.tobe.spec));
     const out11 = []; const c11 = wp.createController({ post: m => out11.push(m), run });
     await c11.handle({ type: 'wiz:set', field: 'specDir', value: spd }); c11.state.cur = 4; await c11.handle({ type: 'wiz:init' });
     const v11 = out11[out11.length - 1];
@@ -291,6 +332,8 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     const ra = v7.skills.rows.find(r => r.name === 'sk-a'); const rb = v7.skills.rows.find(r => r.name === 'sk-b'); const rc = v7.skills.rows.find(r => r.name === 'sk-c');
     chk('sk-a 필수 설치됨 판 1.2 단계 TO-BE 개발, sk-b 필수 없음, sk-c 권장 없음', ra.need === '필수' && ra.status === '설치됨' && ra.version === '1.2' && ra.where === '사용자' && ra.steps === 'TO-BE 개발' && ra.from === '팩 tobeFe/fe7'
       && rb.need === '필수' && rb.status === '없음' && rc.need === '권장' && rc.status === '없음' && v7.skills.drafts.length === 1, JSON.stringify(v7.skills.rows));
+    const dn7 = wp.createSkillCtl({ skillsMod: spy, skillOpt: { home: home7, packsDir: pk7 } }).view({ root: path.join(tmp, 'PRJ7'), project: { packs: { tobeFe: 'fe-none' }, skills: { required: ['sk-z'] } } }).drafts;
+    chk('팩 없는 축, 프로젝트 필수 스킬 없음 = 초안 줄 2개', dn7.length === 2 && dn7.some(x => /tobeFe\/fe-none \(팩 없음\)/.test(x)) && dn7.some(x => /project\.json \(없는 스킬 sk-z\)/.test(x)), JSON.stringify(dn7));
     chk('승인 버튼 누르기 전 설치 호출 0', calls7.install === 0 && recs7.length === 0);
     await c7.handle({ type: 'skill:cand', name: 'sk-b' }); v7 = out7[out7.length - 1];
     const cb = v7.skills.rows.find(r => r.name === 'sk-b').cands;
@@ -313,7 +356,9 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     chk('workbench 환경설정 연결 = ／ 메뉴 스킬 표, VMO 환경설정 그룹 항목, openSkills', /id="skillT"/.test(wbSrc) && /type:'skillTable'/.test(wbSrc) && /case 'skillTable'/.test(wbSrc) && /g\.title === '환경설정' \? \[SKILL_ITEM\]/.test(wbSrc) && /m\.label === SKILL_ITEM\.label/.test(wbSrc) && /openSkills\(/.test(wbSrc));
 
     // 2026-12-04 개선안 20261204224305_SELF: 설치 폴더에서 열어도 팩, 기능표, 승인 기록, 하위 실행 위치 = extension 이 넘긴 프로젝트 루트 기준
-    chk('opts 없음 = 종전 경로(마법사 파일 기준 ../packs, ../catalog, 저장소 .vibe)', JSON.stringify(wp.projectOpts({})) === '{}' && wp.pathsOf({}).packsDir === path.join(dir, '..', 'packs') && wp.pathsOf({}).scaleFile === path.join(dir, '..', 'catalog', 'scale_profiles.json') && wp.pathsOf({}).approvalLog === path.join(path.resolve(dir, '..', '..'), '.vibe', 'skill_approvals.jsonl') && wp.pathsOf({}).cwd === path.resolve(dir, '..', '..'), JSON.stringify(wp.pathsOf({})));
+    // 2026-12-13 개선안 20261204215108_SELF: opts 없음 = vibe-ctx resolve 루트 기준(마법사 파일 위치와 상관없음)
+    const vc8 = require(path.join(dir, 'vibe-ctx')); const rt8 = vc8.resolve({}).root; const p8 = wp.pathsOf({}); const pk8 = vc8.packsDirOf(vc8.resolve({}));
+    chk('opts 없음 = 맥락 해석기 루트의 packs, catalog, .vibe', JSON.stringify(wp.projectOpts({})) === '{}' && p8.packsDir === pk8 && p8.scaleFile === path.join(pk8, '..', 'catalog', 'scale_profiles.json') && p8.approvalLog === path.join(rt8, '.vibe', 'skill_approvals.jsonl') && p8.cwd === rt8 && fs.existsSync(p8.packsDir), JSON.stringify(p8));
     const r9 = path.join(tmp, 'ROOT9'); const pk9 = path.join(r9, 'tools', 'packs'); const vb9 = path.join(r9, '.vibe');
     fs.mkdirSync(path.join(pk9, 'tobe-fe', 'fe9'), { recursive: true }); fs.mkdirSync(path.join(r9, 'tools', 'catalog'), { recursive: true });
     fs.writeFileSync(path.join(pk9, 'tobe-fe', 'fe9', 'pack.json'), JSON.stringify({ name: 'fe9' }));
@@ -330,6 +375,18 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     const m9 = path.join(tmp, 'cwd_mod.js'); fs.writeFileSync(m9, 'exports.cwd = () => process.cwd();');
     const cw9 = await wp.runChild(m9, 'cwd', [], 20000, r9);
     chk('하위 실행 위치 = 넘긴 루트', typeof cw9 === 'string' && path.resolve(cw9).toLowerCase() === path.resolve(r9).toLowerCase(), JSON.stringify(cw9));
+    // 2026-12-13 개선안 20261204212627_SELF: 4-1 제안 기능표 = 프로젝트 루트 tools/catalog/components.json. 없으면 초안
+    const tp9 = require(path.join(dir, 'vm-tobe-propose.js')); const prop0 = tp9.propose; const got9 = [];
+    tp9.propose = (inp, op) => { got9.push(op.catalog); return prop0(inp, op); };
+    try {
+      const go9 = async () => { const c = wp.createController(Object.assign({ post: () => { }, run, home: home7 }, o9)); c.state.cur = 4; c.state.visited = [1, 2, 4]; c.state.input.domain = 'SCM'; await c.handle({ type: 'wiz:next' }); return c.state.tobe.prop; };
+      const a9 = await go9();
+      const cat9 = { kinds: [{ key: 'grid', candidates: [{ name: 'Zed Grid', license: 'MIT', pack: 'zed-grid', features: { virtualRows: { support: '지원', status: '미확인' } } }] }] };
+      fs.writeFileSync(p9.catalogFile, JSON.stringify(cat9));
+      const b9 = await go9();
+      const zed = r => r.excluded.some(x => /zed-grid/.test(x.id));
+      chk('4-1 기능표 = components.json 내용, 파일 없으면 초안', got9.length === 2 && got9[0] === null && JSON.stringify(got9[1]) === JSON.stringify(cat9) && a9.plans.length === 3 && zed(b9) && !zed(a9), JSON.stringify(got9.map(x => !!x)));
+    } finally { tp9.propose = prop0; }
     const extSrc = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8');
     chk('extension newProject = wp.open(ctx, wizardOpts(wp)), 팩 폴더 = vibe-ctx packsDirOf(paths())', /wp\.open\(ctx, wizardOpts\(wp\)\)/.test(extSrc) && /packsDirOf\(p\)/.test(extSrc) && /wp\.projectOpts\(\{ root: p\.root, packsDir, vibeDir: p\.vibeDir \}\)/.test(extSrc));
 

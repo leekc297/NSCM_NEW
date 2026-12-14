@@ -1,0 +1,51 @@
+{
+ "proposal": {
+  "id": "20261205124736_SELF",
+  "title": "selftest_all.js 축 이름 검사가 NSCM 밖 팩을 오류로 판정",
+  "evidence": "tools/packs/selftest_all.js:75 `if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)`. 2026-12-05 12:42 실행에서 새 팩 6개 selftest 종료 코드 0인데 ok=false, 전체 7/13",
+  "targets": [
+   "tools/packs/selftest_all.js",
+   "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축의 팩 이름이 axes[].nscm 와 다르면 오류 → 축(axis) 값이 contract 축과 맞으면 이름은 축별 허용 목록(예: contract_v1.json axes[].packs) 또는 폴더 이름과 일치하는지만 검사",
+  "verify": "node tools/packs/selftest_all.js : 지금 잰 값 7/13(2026-12-05 12:42:31, exit 1) → 기대 13/13 ALL PASS exit 0. 그 뒤 node tools/packs/selftest_all.js 결과로 Doc/vm_multi_project/p7/pack_selftest.json 재기록",
+  "sig": "selftest_all.js 축 이름 검사가 nscm 밖 팩을 오류로 판정",
+  "check": "FU",
+  "selfKey": "FU|20261204230937_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "resolved_by": "20261204233547_SELF",
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/packs/selftest_all.js 2회 실행. 2회차 2026-12-12 13:18:52~13:19:28 exit 0, 'ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 3팩'. 기대 13/13 과 팩 수가 다른 것은 doc-spec 팩(spec 축) 추가분이며 기존 13팩은 ok true. 2회차 결과로 Doc/vm_multi_project/p7/pack_selftest.json 재기록함"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p7/pack_selftest.json"
+  ],
+  "verify_result": "반영 전 7/13 exit 1(2026-12-05 12:49:27~12:50:03 기록) → 현재 14/14 ALL PASS exit 0(2026-12-12 13:18:52~13:19:28, 36.6초). 이번 세션에서 대상 코드 편집 없음",
+  "note": "이름 검사 문제는 20261204233547_SELF 에서 해결됨. 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...axis.packs] 포함 여부로 판정, contract_v1.json axes 7개에 packs 목록 있음(powerbuilder, sp-first, express-mssql, mssql, react19-vite-tailwind, tanstack-table-v8 포함). targets 2개는 고치지 않음. pack_selftest.json 은 targets 밖이지만 verify 에 재기록이 적혀 있어 갱신했고, 12-05 결과의 건수, fail_cause, note 는 previous 키에 보존함. 재기록에 쓴 임시 스크립트 %TEMP%/rerecord_pack_selftest.js 가 남아 있음",
+  "followups": []
+ },
+ "gate": null,
+ "history": [
+  "13:13:52 VMO 자동(게이트 통과 조건): 승인",
+  "13:14:19 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:00:29), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1313",
+  "13:14:24 VMO: 반영 시작",
+  "13:16:01 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 20261204233547_SELF 로 해결됨. 근거 tools/packs/selftest_all.js:107 이 axis.nscm 과 axis.packs 목록의 이름을 받음, tools/packs/contract_v1.json:15~21 축 7개에 packs 목록 있음. Doc/vm_multi_project/p7/pack_selftest.json 은 2026-12-05 12:50 결과(exit 1)가 남아 있고 재기록은 20261205151554_SELF 대상임 · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+  "13:16:55 VMO 자동(게이트 통과 조건): 승인",
+  "13:17:13 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:00:29), 정의 정합 통과 · 백업 태그 20261212_self1316",
+  "13:17:18 VMO: 반영 시작",
+  "13:19:52 VMO: 반영 실패. 반영 안 됨: 이름 검사 문제는 20261204233547_SELF 에서 해결됨. 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...axis.packs] 포함 여부로 판정, contract_v1.json axes 7개에 packs 목록 있음(powerbuilder, sp-first, express-mssql, mssql, re · 대상 파일 2개 복원 · 대상 밖 변경 Doc/vm_multi_project/p7/pack_selftest.json 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261205124736_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

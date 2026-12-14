@@ -1,0 +1,30 @@
+{
+  "id": "20261213204716_SELF",
+  "at": "2026-12-13T20:47:16+09:00",
+  "ms": 1797162436332,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_task_pick_edge.js 기본 프로젝트 루트가 vm 폴더 두 단계 위라 core 분리 뒤 vibecore 를 읽음",
+  "title": "t_task_pick_edge.js 기본 프로젝트 루트가 VM 폴더 두 단계 위라 CORE 분리 뒤 VibeCore 를 읽음",
+  "evidence": "t_task_pick_edge.js 의 root = process.argv[3] || path.join(dir, '..', '..'). run_all.js:44 는 VM 폴더만 넘김. 2026-12-13 20:44:55 사본에서 VM 폴더만 넘기면 hover Timeout 30000ms, NSCM 사본 루트를 함께 넘기면 ALL PASS. VibeCore/.vibe 폴더 없음",
+  "targets": [
+    "tools/VibeManager/test/t_task_pick_edge.js"
+  ],
+  "before_after": "인자가 없으면 VM 폴더 두 단계 위 → 인자, VIBE_PROJECT, VM 폴더 두 단계 위 순서로 정함",
+  "verify": "VIBE_PROJECT 를 NSCM 사본으로 두고 사본에서 node t_task_pick_edge.js <VibeCore VM 폴더> 실행. 지금 FAIL 실행 1건, 기대 ALL PASS. 저장소 실행은 지금 ALL PASS, 기대 ALL PASS",
+  "rollback": "root 계산 줄을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209153723_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

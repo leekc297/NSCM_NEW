@@ -242,7 +242,37 @@ def add_image(ws, path, anchor, max_w=640):
     return w, h
 
 
+def selftest():
+    """결과 문구 변환 함수 7개 고정 표본(VMO 20261212024731_SELF). Excel 쓰기, 원장 읽기, DB 접속 없음."""
+    td = test_detail({})
+    cases = [
+        ("ko_result('FAIL')", ko_result('FAIL'), '실패'),
+        ("ko_result('X')", ko_result('X'), 'X'),
+        ("method_ko('E2E+STATIC')", method_ko('E2E+STATIC'), '화면 자동 조작(E2E) + 소스·SP 정적 분석'),
+        ("method_ko('')", method_ko(''), '(기록 없음)'),
+        ("oracle_ko('O1;O3')", oracle_ko('O1;O3'), 'AS-IS 실제 동작과 같아야 함 / 기능이 깨지지 않아야 함(무결성)'),
+        ('cond_ko(json a,b,c)', cond_ko('{"a":1,"b":"","c":[1]}'), 'a: 1 · c: [1]'),
+        ("cond_ko('{bad')", cond_ko('{bad'), '{bad'),
+        ("cond_ko('')", cond_ko(''), '(조건 없음)'),
+        ('cond_ko(빈 값만)', cond_ko('{"a":""}'), '(조건 없음)'),
+        ('split_user_verdict(사용자판정)', split_user_verdict('[사용자판정] OK — 실측: 3건'), ('OK', '3건')),
+        ("split_user_verdict('x')", split_user_verdict('x'), ('', 'x')),
+        ('test_detail({}) AS-IS 근거 없음', '■ AS-IS 근거: (없음)' in td, True),
+        ('test_detail({}) 조건 없음', '■ 조건: (조건 없음)' in td, True),
+        ("experience(PASS)", experience({'result': 'PASS'}), ''),
+    ]
+    ok = True
+    for name, got, want in cases:
+        hit = got == want
+        ok = ok and hit
+        print(f"{'PASS' if hit else 'FAIL'} {name} = {got!r}" + ('' if hit else f' (기대 {want!r})'))
+    print(f"{'ALL PASS' if ok else 'SOME FAIL'} {sum(1 for _, g, w in cases if g == w)}/{len(cases)}")
+    return 0 if ok else 1
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     a = ap.parse_args()
@@ -482,7 +512,15 @@ def main():
     live_info = None
     try:
         import asis_live_doc
-        live_info = asis_live_doc.add_sheet(wb, mid, 'AS-IS 실행 화면')
+        # 2026-12-10 개선안 20261203175429_SELF: 실측은 AS-IS ID 폴더(Doc/asislive/<AS-IS ID>)에 쌓임. 화면ID 와 AS-IS ID 가 다른 화면(SYS0019 → SCM0016)은 대응 ID 로 찾음
+        live_id = mid
+        if not os.path.exists(P('Doc', 'asislive', mid, 'latest.json')):
+            try:
+                import asis_live
+                live_id = asis_live.asis_of(mid) or mid
+            except Exception as ex_a:
+                print(f'[WARN] AS-IS ID 확인 실패, 화면ID 로 찾음: {str(ex_a)[:120]}')
+        live_info = asis_live_doc.add_sheet(wb, live_id, 'AS-IS 실행 화면')
     except Exception as ex_l:
         print(f'[WARN] AS-IS 실측 시트 생성 실패(문서의 나머지는 정상): {str(ex_l)[:160]}')
 
@@ -526,7 +564,7 @@ def main():
     except Exception as _e: print('[문장 규칙] ERROR 검사 못함:', _e)
     doc_archive.archive_previous(out)
     print(f'테스트결과서 v{ver}: {out}')
-    print('  AS-IS 실측 시트: ' + (f"캡처 {live_info['shots']} · 호출 {live_info['calls']}(화면 고유 {live_info['own_calls']}) · 조회조건 {live_info['conditions']} · 그리드 시트 {live_info['sheets']}" if live_info else '없음(AS-IS 실측 미실행 — VM 🎥 AS-IS Live Run)'))
+    print('  AS-IS 실행 화면 시트: ' + (f"캡처 {live_info['shots']} · 호출 {live_info['calls']}(화면 고유 {live_info['own_calls']}) · 조회조건 {live_info['conditions']} · 그리드 시트 {live_info['sheets']}" if live_info else '없음(AS-IS 실측 미실행 — VM 🎥 AS-IS Live Run)'))
     print(f"  항목 {total['전체']} — 통과 {total['통과']} · 실패 {total['실패']} · 확인 필요 {total['확인 필요']} · 미검증 {total['미검증']} · 해당 없음 {total['해당 없음']} · 그룹 {len(by_area)} · 실패 캡처 {len(set(s['file'] for s in shots.values()))} · 스모크 캡처 {len(smokes)} · 실행 테스트 {len(tests)}")
     return 0
 

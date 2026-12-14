@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-10T18:43:32+09:00",
+  "end": "2026-12-10T18:47:23+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "지금 실행중의 Batch Job 이 실행중인지, 대기중인지 눈에 잘 들어오지 않습니다. \nAI Agnet 뒤에 진행상태을 추가하고 뒤쪽에 진행시간을 이동해서 붙여 주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-10T18-43-32_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

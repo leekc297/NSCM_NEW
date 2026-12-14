@@ -3,7 +3,7 @@
   "at": "2026-12-05T13:18:03+09:00",
   "ms": 1796444283090,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "개선안 changed_files 에 같은 안 앞 시도가 쓴 파일 누락",
   "title": "개선안 changed_files 에 같은 안 앞 시도가 쓴 파일 누락",
   "evidence": "changed_outside.md '기록 누락' 표: 230921 factpack.js(cf 0건), 230925 fixtures/synth srd 2건(cf 2건), 230926 factpack CSV 30건 + _gen_summary.json(cf 1건)",
@@ -77,7 +77,57 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T15:50:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T15:50:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8060, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:48:58), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1550"
+    },
+    {
+      "at": "2026-12-12T15:50:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T16:07:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 62개 파일 통과, 시험 59개 통과(53.1초), 문장 규칙 위반 0 · 488.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T16:07:49+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 지금 잰 값 34건(13:15:52), 이 변경만으로 기대값은 다음 단계부터 0건. (기대값 0건은 다음 단계 반영 기록이 쌓여야 잴 수 있음(시간 경과 필요). 대신 같은 현상을 t_orch_)"
+    },
+    {
+      "at": "2026-12-12T16:07:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. P7 기록 누락 34건(2026-12-12 15:51:23) → 34건(15:57:04), 과거 기록이라 같음. t_orch_improve.js: 반영 전 코드(.bak_20261212_self1550)에 새 시험을 돌리면 exit 1, PASS 103, '쓴 파일 기록' FAIL 3 → 반영 뒤 PASS 106, ALL PASS(15:59:12). 대상 시험 파일: 15:57:02 'files 59 ok 58'(t_followups_failed.js 가 찾는 소스 문구가 바뀌어 실패, 코드에서 문구를 되살림) → 15:58:51  · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/t_orch_improve.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T15-51-01_20261205131803SELF_claude_orch.log",
+      "sec": 514,
+      "costUsd": 2.3366832,
+      "files": [
+        "Doc/_doc_style/t_orch_improve.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T16:10:13+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8063, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T17:06:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230940_SELF",
@@ -143,7 +193,74 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797058210599,
+  "autoFp": "4844829e13",
+  "applyStartMs": 1797058259456,
+  "aiEndMs": 1797058775309,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "지금 잰 값 34건(13:15:52), 이 변경만으로 기대값은 다음 단계부터 0건.",
+      "why": "기대값 0건은 다음 단계 반영 기록이 쌓여야 잴 수 있음(시간 경과 필요). 대신 같은 현상을 t_orch_improve.js 시험 3건으로 재현함: 반영 전 코드 FAIL 3(다음 시도 changed_files 빈 값), 반영 뒤 PASS 3(Doc/w/rows/new.csv 기록됨)",
+      "status": "open",
+      "at": "2026-12-12T15:59:40+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-12T15:59:40+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 62개 파일 통과, 시험 59개 통과(53.1초), 문장 규칙 위반 0 · 488.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1550",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797059269509,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/p7_outside/p7_outside.py chk 실행. changed_outside.md 기록 누락 표의 파일을 결과 JSON 과 대조함. 반영 전(15:51:23) 34건 = p7 밖 3 + factpack 31, 반영 뒤(15:57:04, 태그 chk_after) 34건. 이 명령은 12-04~12-05 에 끝난 P7 개선안 기록을 읽으므로 값이 바뀌지 않음"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "기대값 0건은 다음 단계 반영 기록이 쌓여야 잴 수 있음(시간 경과 필요). 대신 같은 현상을 t_orch_improve.js 시험 3건으로 재현함: 반영 전 코드 FAIL 3(다음 시도 changed_files 빈 값), 반영 뒤 PASS 3(Doc/w/rows/new.csv 기록됨)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'반영 전 다시 재지 않음'은 안을 만들 때의 설명 문구임. 이번에는 편집 전에 다시 재서 34건 확인(15:51:23)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "P7 기록 누락 34건(2026-12-12 15:51:23) → 34건(15:57:04), 과거 기록이라 같음. t_orch_improve.js: 반영 전 코드(.bak_20261212_self1550)에 새 시험을 돌리면 exit 1, PASS 103, '쓴 파일 기록' FAIL 3 → 반영 뒤 PASS 106, ALL PASS(15:59:12). 대상 시험 파일: 15:57:02 'files 59 ok 58'(t_followups_failed.js 가 찾는 소스 문구가 바뀌어 실패, 코드에서 문구를 되살림) → 15:58:51 'files 59 ok 59'. node --check orch-improve.js SYNTAX_OK. doc_style.py orch-improve.js 위반 0 → 0, t_orch_improve.js 위반 8 → 13(게이트 목록에 없는 파일). run_all.js 전체는 묶음 끝 게이트 몫이라 미실행",
+    "note": "restoreTargets 가 되돌리지 못해 남은 파일을 개선안 wrote 칸에 보관하고, mergeWrote 가 앞 시도와 이번 시도의 파일을 changed_files 에 합침. 앞서 반영된 20261205140647_SELF 는 실패한 시도의 폴더 안 파일을 치우는 안이라 changed_files 합치기는 남아 있었음. 사본을 만들지 않은 큰 파일과 큰 폴더는 AI 실행 기록에 있는 파일만 더함. P7 의 옛 개선안 기록은 범위 밖이라 고치지 않음. t_orch_improve.js 위반 증가분은 검사기가 종전 문구를 다르게 나눠 센 것이며 원인은 미확인"
+  },
+  "snap": "prop_20261205131803_SELF",
+  "earlyClosed": "2026-12-12T16:07:49+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

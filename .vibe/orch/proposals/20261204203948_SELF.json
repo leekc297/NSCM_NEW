@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:39:48+09:00",
   "ms": 1796384388999,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "to be 구성 확정 기록을 doc 결정 목록에 n줄 남기기",
   "title": "TO-BE 구성 확정 기록을 Doc 결정 목록에 1줄 남기기",
   "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 381줄 '확정 기록은 Doc/ 결정 목록에도 1줄'. 이번 before_after 에 없음",
@@ -19,7 +19,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T18:17:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:18:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8546, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1817"
+    },
+    {
+      "at": "2026-12-13T18:18:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 18:21:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T18:22:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(10.1초), 문장 규칙 위반 0 · 67.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 18:22:49",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213182247_SELF"
+    },
+    {
+      "at": "2026-12-13T18:22:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 18:20:35 반영 전(commit 연결 전) '결정 목록 줄 수 전, 1번, 2번 = 0, 0, 0' → 18:20:56 반영 뒤 '0, 1, 1'. node --check vm-tobe-propose.js = SYNTAX OK. --selftest = SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS, CATALOG PASS. t_tobe_propose.js = ALL PASS(추가 시험 3건 PASS), t_tobe_propose_spec.js = ALL PASS, t_wizard · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p12/flow_test.json",
+      "log": ".vibe\\logs\\2026-12-13T18-18-38_20261204203948SELF_claude_orch.log",
+      "sec": 174,
+      "costUsd": 1.1451346000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T18:34:07+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 88.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T23:18:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T23:16:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194538_SELF",
@@ -27,5 +87,69 @@
   "testsAdded": [
     "tools/VibeManager/test/t_tobe_propose.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-tobe-propose.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797153447679,
+  "autoFp": "dcdc73cb49",
+  "applyStartMs": 1797153517231,
+  "aiEndMs": 1797153692891,
+  "verifyJudge": {
+    "at": "2026-12-13T18:21:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(10.1초), 문장 규칙 위반 0 · 67.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1817",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797153766771,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 폴더에 같은 입력으로 commit 2번 실행. 결정 목록 줄 수(전, 1번, 2번): 반영 전 0, 0, 0 → 반영 뒤 0, 1, 1. t_tobe_propose.js 'commit 두 번(같은 입력) = 결정 목록 1줄(시각, 고른 안, 확정한 사람), 두 번째 +0' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-13 18:20:35 반영 전(commit 연결 전) '결정 목록 줄 수 전, 1번, 2번 = 0, 0, 0' → 18:20:56 반영 뒤 '0, 1, 1'. node --check vm-tobe-propose.js = SYNTAX OK. --selftest = SELFTEST PASS, AIFILL0 PASS, AIFILL2 PASS, CATALOG PASS. t_tobe_propose.js = ALL PASS(추가 시험 3건 PASS), t_tobe_propose_spec.js = ALL PASS, t_wizard_panel.js = ALL PASS(생성 결과 written 에 Doc/tobe_decisions.md 있음), 18:21:07 종료. doc_style.py vm-tobe-propose.js --quiet = '문장 102 | 위반 0'(반영 전 '문장 99 | 위반 0'). run_all.js 전체는 지시에 따라 미실행",
+    "note": "기록 파일 = <project.json paths.doc, 없으면 Doc>/tobe_decisions.md. gen_decisions.md 는 g1_interview.js:95 가 실행 때마다 덮어써서 따로 둠. 있는 줄과 줄바꿈 방식은 그대로 두고 끝에 1줄 더함. 같은 확정인지는 시각, 고른 안, 사람이 같은 줄로 가르며 choice.at 을 주지 않으면 부를 때마다 1줄 늘어남. dryRun 은 쓰지 않음. 되돌리기 = 두 파일 백업 복원, 생긴 줄 삭제",
+    "followups": [
+      {
+        "title": "마법사 TO-BE 확정 때 확정한 사람을 commit 에 넘김",
+        "evidence": "tools/VibeManager/vm-wizard-panel.js:443 tp.commit 호출 인자에 by 가 없음. 결정 목록 줄은 '미기재', vibe/tobe_stack.json by 는 빈 값이 됨",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js",
+          "tools/VibeManager/test/t_wizard_panel.js"
+        ],
+        "before_after": "commit 인자에 by 없음 → 확정한 사람(OS 로그인 이름)을 by 로 넘김",
+        "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager 에 생성 뒤 Doc/tobe_decisions.md 마지막 줄의 확정한 사람 칸 검사를 더함. 기대값: '미기재' 0줄. 반영 전 미측정(코드로만 확인)",
+        "rollback": "by 인자 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204203948_SELF",
+  "earlyClosed": "2026-12-13T18:22:46+09:00",
+  "effectiveMs": 1797171374727,
+  "effectiveAt": "2026-12-13T23:16:14+09:00"
 }

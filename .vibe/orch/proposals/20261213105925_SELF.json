@@ -1,0 +1,31 @@
+{
+  "id": "20261213105925_SELF",
+  "at": "2026-12-13T10:59:25+09:00",
+  "ms": 1797127165735,
+  "source": "self",
+  "status": "pending",
+  "sig": "요구 원장을 쓰는 도구 n개가 paths.specledger 를 읽지 않음",
+  "title": "요구 원장을 쓰는 도구 3개가 paths.specLedger 를 읽지 않음",
+  "evidence": "tools/packs/spec/doc-spec/gen/spec_build.py build() 는 out_dir 기본값이 <project>/Doc/spec, spec_project.py:114 는 spec_dir 기본값이 Doc/spec, tools/Harness/generative/g6_spec.js:241 은 <doc>/spec 고정. 맥락 해석기 expectDir 는 paths.specLedger 를 먼저 씀(vibe_ctx.py:484, vibe-ctx.js:244). 이 키를 채운 프로젝트는 쓰는 폴더와 읽는 폴더가 달라짐. spec_build.py, spec_project.py 는 paths.doc 도 읽지 않음",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_build.py",
+    "tools/packs/spec/doc-spec/gen/spec_project.py",
+    "tools/Harness/generative/g6_spec.js"
+  ],
+  "before_after": "기본 출력 폴더 = Doc/spec 고정(g6_spec.js 는 <doc>/spec) → paths.specLedger, 없으면 <doc>/spec. --out, --spec 인자가 있으면 종전처럼 인자 값",
+  "verify": "paths.specLedger='ledger/req' 시험 프로젝트에서 세 도구를 인자 없이 실행해 출력 폴더 확인. 지금 값 반영 전 미측정(소스 기준 Doc/spec), 기대값 ledger/req. 키가 없는 프로젝트는 출력 폴더 변화 없음. 각 도구 자기 시험 통과",
+  "rollback": "세 파일 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205180023_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

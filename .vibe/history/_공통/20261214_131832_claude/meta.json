@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-14T13:18:32+09:00",
+  "end": "2026-12-14T13:21:31+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "클라우드에서 SSP 화면 사용현황을 HTML 을 열어보면 20261214(오늘자) 데이터는 조회되지 않고, 최종 일자가 20261210 입니다. 그리고 지금 재조회를 한후 BAT 파일을 실행해도 생성일시가 오늘 10:40 분 인 최초 생성분만 보입니다. 원인 확인ㅊ및 보완해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-14T13-18-32_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

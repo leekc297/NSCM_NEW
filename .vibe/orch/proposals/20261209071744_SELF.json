@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:17:44+09:00",
   "ms": 1796768264346,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "같은 문장의 다른 조건이 빠진 예외 행 n곳 보완 dmfn cell scpn 붙여넣은 칸 문구 sspn sum 칸 반복 dmfn chkcolor dmfn drpdatetime",
   "title": "같은 문장의 다른 조건이 빠진 예외 행 5곳 보완(DMF0006 CELL, SCP0007 붙여넣은 칸 문구, SSP0023 SUM 칸 반복, DMF0003 chkColor, DMF0020 drpDateTime)",
   "evidence": "입력 key 5개: L2|popItem…\"CELL\", L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\", L3|SSP0023 EditButton 근사 칸 범위, L2|chkColor.Checked == true, L2|drpDateTime.ValueN < …. 원문은 아래와 같음. DMF0006_CustomerModelMapping.cs:1080 CELL 분기는 PACK 분기(1085~1088)의 앞 조건이고 popItem 은 팝업에서 고른 품목(1061~1072)임. 예외 행 34 는 MODULE, PACK 만 덮음. SCP0007_BOD.cs:1201 Cells[iRow,iCol].Text 는 붙여넣은 칸 문구(1197~1199 e.CellRange)이고 예외 행 24 는 iCol == 조건만 덮음. SSP0023_ShipmentPlanElectrode.cs:2142~2151 j 반복은 cboPlanDate 칸에서 drpPeriod 칸까지이고 칸마다 머리글 2단 SUM 여부로 잠금을 바꿈. 예외 행 5 는 ColumnHeader 조건만 덮고 LOOP~ 범위는 덮지 않음. DMF0003_MktFcst.cs:2795 chkColor 분기 안 2808 은 끝 칸 iResultCol 을 평가할 재료가 없음(예외 행 25). 같은 모양의 예외 행 6 은 chkColor 를 같이 덮음. DMF0020_SalesFuturePrice.cs:1137 drpDateTime 분기 안 1151 은 끝 칸 W_sLastWeek 를 평가할 재료가 없음(예외 행 38). 다섯 곳 모두 문장 전체가 평가 불가이고 남은 조건 하나만 RAW 로 남음.",
@@ -20,17 +20,118 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T08:08:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:11:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7433, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0808"
+    },
+    {
+      "at": "2026-12-10T08:11:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:15:16+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/rules/lockfacts_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T08:21:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T08:21:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. lockfacts_scan.py 12-10 08:12:48 → 08:14:18: L2 41 → 35, L3 21 → 19, 묶음 30 → 25, 대상 5묶음 8건 → 0, 새 묶음 0, 예외 838 → 846, L5 0 → 0. 예외 사유별 일치 변화: DMF0003 iResultCol 2→3, SCP0007 콤보·붙여넣기 51→53, DMF0006 popItem 5→7, DMF0020 W_ 4→5, SSP0023 새 행 0→2. --selftest ALL PASS (08:14). CSV 41행 전부 6열. · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T08-11-32_20261209071744SELF_claude_orch.log",
+      "sec": 220,
+      "costUsd": 1.2496576,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_plans.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L2|popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:26:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796857685822,
+  "autoFp": "e88c929055",
+  "applyStartMs": 1796857891012,
+  "aiEndMs": 1796858111968,
+  "verifyJudge": {
+    "at": "2026-12-10T08:15:16+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
   },
-  "autoWaitMs": 1801952798086,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0808",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796858515987,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --out %TEMP%/lf_after.json (12-10 08:14:18): 사라진 key = L2|popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N, L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\", L3|SSP0023 EditButton 근사 칸 범위, L2|chkColor.Checked == true, L2|drpDateTime.ValueN < System.DateTime.Now.AddDays(-N). 새 묶음 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 재측정 12-10 08:12:48: '52화면 · L2 41 · L3 21 · L5 0 · 묶음 30개 · 예외 838'. 5개 key count = 2+2+2+1+1 = 8. 사안의 12-04 01:06 값(L2 80, L3 24, 합 7) 뒤 T841~T843 반영이 있었음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 08:14:18: '52화면 · L2 35 · L3 19 · L5 0 · L6 0 · 묶음 25개 · 예외 846'. L2 −6, L3 −2 로 사안 기대 감소 폭(80→74, 24→22)과 같음. 절대값 74, 22 는 옛 기준이라 대조 불가. 5개 key 없음, L5 0 유지(새 예외 행 SSP0023 일치 2건)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "지시대로 다시 재지 않음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --selftest 출력 끝줄 'ALL PASS', FAIL 0줄"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "lockfacts_scan.py 12-10 08:12:48 → 08:14:18: L2 41 → 35, L3 21 → 19, 묶음 30 → 25, 대상 5묶음 8건 → 0, 새 묶음 0, 예외 838 → 846, L5 0 → 0. 예외 사유별 일치 변화: DMF0003 iResultCol 2→3, SCP0007 콤보·붙여넣기 51→53, DMF0006 popItem 5→7, DMF0020 W_ 4→5, SSP0023 새 행 0→2. --selftest ALL PASS (08:14). CSV 41행 전부 6열.",
+    "note": "개선안의 '행 N' 은 CSV 파일 줄 번호(머리글 = 1줄)로 확인하고 24, 25, 34, 38줄을 고침. SSP0023 새 행은 파일 끝(41줄)에 추가. _checker_defects.md T844, _ENGINE_MASTER.md '- 12-10 08:14 추가:' 한 줄은 파일 끝에 덧붙임. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, 묶음 끝 VMO 게이트가 실행."
+  },
+  "snap": "prop_20261209071744_SELF"
 }

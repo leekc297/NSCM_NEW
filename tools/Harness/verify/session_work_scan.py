@@ -112,7 +112,7 @@ def user_text(c):
     return '' if not t or RX_SKIP_ASK.match(t) else t
 
 
-REC_V = 6  # 상태 판 번호. 2 = tool_result 의 'OK done' 도 읽음(VMO 20261130092536_SELF) · 3 = 'OK claim', 'OK release' 도 읽음(VMO 20261130224534_SELF) · 4 = 명령 편집, 워크벤치 세션(VMO 20261130183519_SELF_2) · 5 = 사전의 풀지 못한 키, split, * 인자 펼치기(VMO 20261203080605_SELF) · 6 = write_text, write_bytes, appendFileSync, Set-Content, Out-File, WriteAllText(VMO 20261201130154_SELF). 판이 다른 옛 상태는 처음부터 다시 읽음
+REC_V = 8  # 상태 판 번호. 8 = 직접 부르지 않은 함수 안 쓰기, 단계 상한에서 끊긴 쓰기(VMO 20261203080606_SELF) · 7 =파워셸 $null 대상은 풀지 못한 쓰기로 세지 않음(VMO 20261203170731_SELF) · 2 = tool_result 의 'OK done' 도 읽음(VMO 20261130092536_SELF) · 3 = 'OK claim', 'OK release' 도 읽음(VMO 20261130224534_SELF) · 4 = 명령 편집, 워크벤치 세션(VMO 20261130183519_SELF_2) · 5 = 사전의 풀지 못한 키, split, * 인자 펼치기(VMO 20261203080605_SELF) · 6 = write_text, write_bytes, appendFileSync, Set-Content, Out-File, WriteAllText(VMO 20261201130154_SELF). 판이 다른 옛 상태는 처음부터 다시 읽음
 
 
 def new_rec(sid):
@@ -419,11 +419,26 @@ class CeOut:
         return a
 
 
+def ce_has_write(node):
+    """파이썬 구문 나무에 쓰기 호출(open 쓰기 모드나 모드가 변수, write_text, write_bytes)이 있는가"""
+    for c in ast.walk(node):
+        if isinstance(c, ast.Call):
+            f = c.func
+            nm = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ''
+            if nm in ('write_text', 'write_bytes'):
+                return True
+            if nm == 'open':
+                m = c.args[1] if len(c.args) > 1 else next((k.value for k in c.keywords if k.arg == 'mode'), None)
+                if m is not None and not (isinstance(m, ast.Constant) and isinstance(m.value, str) and not re.search(r'[wax+]', m.value)):
+                    return True
+    return False
+
+
 class CePy:
     """파이썬 글의 쓰기 대상. 문장을 차례로 따라가며 글자 값만 푼다(값 = str, list, dict, 모르면 None)"""
 
     def __init__(self, cwd, out):
-        self.cwd, self.out, self.g, self.fn, self.n = cwd, out, {}, {}, 0
+        self.cwd, self.out, self.g, self.fn, self.n, self.called = cwd, out, {}, {}, 0, set()
 
     def run(self, text):
         import warnings
@@ -437,8 +452,27 @@ class CePy:
             return
         try:
             self.body(tree.body, self.g, 0)
+            if self.n > CE_STEPS and ce_has_write(tree):  # 단계 상한에서 끊겨 뒤의 쓰기를 보지 못함(VMO 20261203080606_SELF)
+                self.out.unres = True
+            self.loose()
         except RecursionError:
             self.out.unres = True
+
+    def loose(self):
+        """직접 부르지 않은 함수(사전, 인자, exec, 스레드로 넘김) 안의 쓰기 = 모르는 인자로 1번씩 돌림(VMO 20261203080606_SELF).
+        안에서 정의된 함수는 바깥 함수를 돌린 뒤 다음 차례에 돌림. 단계 상한은 함수마다 새로 셈"""
+        done = set()
+        for _ in range(4):
+            todo = [fd for fd in self.fn.values() if isinstance(fd, (ast.FunctionDef, ast.AsyncFunctionDef))
+                    and id(fd) not in self.called and id(fd) not in done and ce_has_write(fd)]
+            if not todo:
+                return
+            for fd in todo:
+                done.add(id(fd))
+                self.n = 0
+                self.user(fd, [], {}, 0)
+                if self.n > CE_STEPS:
+                    self.out.unres = True
 
     def get(self, k, env):
         return env[k] if k in env else self.g.get(k)
@@ -604,6 +638,7 @@ class CePy:
     def user(self, fd, args, kw, dp):
         if dp >= CE_DEPTH:
             return None
+        self.called.add(id(fd))
         ps = [a.arg for a in fd.args.posonlyargs + fd.args.args]
         env = {p: None for p in ps + [a.arg for a in fd.args.kwonlyargs]}
         for p, d in zip(ps[::-1], fd.args.defaults[::-1]):
@@ -886,6 +921,8 @@ def ce_shell(text, cwd, out, ps, dp=0):
     raw = lambda w: ''.join(t for k, t in w if k == 'lit')
 
     def target(w):
+        if ps and len(w) == 1 and w[0][0] == 'var' and w[0][1].lower() == 'null':  # 파워셸 > $null, Out-File $null = 버림(VMO 20261203170731_SELF)
+            return
         vs = exp(w)
         if vs is None:
             if '.bak' not in raw(w):
@@ -1831,6 +1868,17 @@ def selftest():
         chk('명령 편집 ⑳ [IO.File]::WriteAllText: 글자 경로, 변수 경로 = 1회 · 괄호 겹친 인자 = 풀지 못한 쓰기 1 · ReadAllText = 0회',
             [ps_(t) for t in ("[System.IO.File]::WriteAllText('tools\\VibeManager\\jobs.js', $s, [Text.Encoding]::UTF8)", '$p = "tools/VibeManager/jobs.js"; $t = [IO.File]::ReadAllText($p); [IO.File]::WriteAllText($p, $t)',
                                "[IO.File]::WriteAllText((Join-Path $pwd 'x.js'), 'y')", "$t = [IO.File]::ReadAllText('tools\\VibeManager\\jobs.js')")] == [(['jobs.js'], 0)] * 2 + [([], 1), ([], 0)])
+        chk('명령 편집 ㉑ 파워셸 > $null, Out-File $null, Set-Content $null = 0회, 풀지 못한 쓰기 0 · 모르는 변수 $out = 풀지 못한 쓰기 1(VMO 20261203170731_SELF)',
+            [ps_(t) for t in ('python x.py > $null', 'python x.py > $NULL 2>&1', 'Get-Content a | Out-File $null', 'Set-Content $null x', 'Set-Content -Path $null -Value x',
+                               'python x.py > $out')] == [([], 0)] * 5 + [([], 1)])
+        # VMO 20261203080606_SELF: 사전, exec, 스레드로 넘긴 함수 안 쓰기 · 단계 상한에서 끊긴 쓰기 · 글자 안 open 은 0회
+        chk('명령 편집 ㉒ 부르지 않은 함수: 사전으로 부름 = 1회, exec 로 부름 = 1회, 인자 경로 = 풀지 못한 쓰기 1, 읽기만 = 0회 · 단계 상한 뒤 쓰기 = 풀지 못한 쓰기 1 · 글자 안 open = 0회',
+            wr(f"import sys, os\nB = '{V}'\ndef g1():\n    open(os.path.join(B, 'jobs.js'), 'w').write('x')\nfn = {{'1': g1}}\nfn[sys.argv[1]]()\n") == (['jobs.js'], 0)
+            and sh(f"python - <<'E'\np = '{V}history.js'\ndef sub(f):\n    b = open(p).read()\n    open(p, 'w').write(b)\nexec(src, {{'sub': sub}})\nE") == (['history.js'], 0)
+            and wr("def write_csv(path):\n    with open(path, 'w') as f:\n        f.write('a')\n") == ([], 1)
+            and wr(f"def rd():\n    return open('{V}jobs.js').read()\n") == ([], 0)
+            and wr("L = [" + "'1', " * 200 + f"]\nfor i in L:\n    for j in L:\n        x = i\nopen('{V}jobs.js', 'w').write('x')\n") == ([], 1)
+            and wr("wr = \"    open('o.txt', 'w').write('x')\\n\"\nprint(wr)\n") == ([], 0))
         # 워크벤치 사람 입력(runs.log)과 짝이 맞는 sdk-cli 세션
         _kw = (RUNS_LOG, _WB)
         RUNS_LOG, _WB = os.path.join(pdir, 'runs.log'), None

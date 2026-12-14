@@ -3,7 +3,7 @@
   "at": "2026-12-09T09:15:55+09:00",
   "ms": 1796775355162,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmo 감지기 오판을 고치는 개선안은 재취합 보류 focuspark 에서 빼기",
   "title": "VMO 감지기 오판을 고치는 개선안은 재취합 보류(focusPark)에서 빼기",
   "evidence": "20261204191839_INC 가 12-04 부터 '보완 프로젝트로 재취합' 으로 보류됨. 그동안 같은 U37 오판이 20261205160346_INC, 20261209_083506_R12_ALL 사건으로 다시 올라와 Claude 진단이 2번 더 돌았음",
@@ -18,14 +18,131 @@
   "levelWhy": "",
   "incident": "20261209_083506_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:08:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:09:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0409"
+    },
+    {
+      "at": "2026-12-10T04:09:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:12:40+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 문장 규칙 위반 늘어남: orch-batch.js 0 → 2. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T04:21:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T04:21:02+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 기대값 = 오판 고침 반영 뒤 같은 서명 사건 0건 (반영 뒤 같은 서명 새 사건 0건은 시간 경과 뒤에만 셀 수 있음. 대신 실제 U37 오판 고침 안 2026)"
+    },
+    {
+      "at": "2026-12-10T04:21:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 반영 전 2026-12-10 04:09:49 node tools/VibeManager/test/t_orch_batch_park.js → PASS 11건, ALL PASS. 반영 뒤 04:11:18 node --check orch-batch.js → CHECK_OK. 같은 시험 → PASS 12건(새 확인 '감지기 오판 고침 = 보류 안 함, 다른 코드가 섞이거나 오판이 아닌 감지기 안 = 보류' 포함), ALL PASS. U37 사건 10건 전부 resolved → 열린 사건 0건(반영 전과 같음, 반영 뒤 새 사건 수는 시간 경과 · 변경 14개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_batch_park.js",
+      "log": ".vibe\\logs\\2026-12-10T04-09-06_20261209091555INC_claude_orch.log",
+      "sec": 153,
+      "costUsd": 0.7905496,
+      "files": [
+        "tools/Docs/screen_status.py",
+        "tools/Harness/prompts/vmo_work_asislive.md",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/prompts/vmo_work_formscen.md",
+        "tools/Harness/prompts/vmo_work_gencand.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/claim_proposal.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_claim_proposal.js",
+        "tools/VibeManager/test/t_orch_batch_park.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T09:30:52+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 09:18:19",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843334892,
+  "autoFp": "2b94929159",
+  "testsChecked": true,
+  "applyStartMs": 1796843345465,
+  "aiEndMs": 1796843499222,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "기대값 = 오판 고침 반영 뒤 같은 서명 사건 0건",
+      "why": "반영 뒤 같은 서명 새 사건 0건은 시간 경과 뒤에만 셀 수 있음. 대신 실제 U37 오판 고침 안 20261204191839_INC, 20261205160346_INC 에 B.detFix 적용 결과 true(보류 제외 대상) 확인. 반영 전 이 2건은 focusClass F 라 '기능 추가' 요청으로 보류됐음",
+      "status": "open",
+      "at": "2026-12-10T04:11:45+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T04:11:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801959499485,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0409",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796844062727,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 .vibe/orch/incidents/*.json 의 sig 에 S13|U37|card 가 든 사건 집계(2026-12-10 04:1x): 10건, 전부 resolved, 열린 사건 0건. 반영 전 값 측정 완료"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "반영 뒤 같은 서명 새 사건 0건은 시간 경과 뒤에만 셀 수 있음. 대신 실제 U37 오판 고침 안 20261204191839_INC, 20261205160346_INC 에 B.detFix 적용 결과 true(보류 제외 대상) 확인. 반영 전 이 2건은 focusClass F 라 '기능 추가' 요청으로 보류됐음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch_park.js"
+    ],
+    "verify_result": "반영 전 2026-12-10 04:09:49 node tools/VibeManager/test/t_orch_batch_park.js → PASS 11건, ALL PASS. 반영 뒤 04:11:18 node --check orch-batch.js → CHECK_OK. 같은 시험 → PASS 12건(새 확인 '감지기 오판 고침 = 보류 안 함, 다른 코드가 섞이거나 오판이 아닌 감지기 안 = 보류' 포함), ALL PASS. U37 사건 10건 전부 resolved → 열린 사건 0건(반영 전과 같음, 반영 뒤 새 사건 수는 시간 경과 뒤 확인)",
+    "note": "orch-batch.js:201 detFix 추가. focusPark 에서 focusClass P 판정 다음 줄에 detFix 예외. 내보내기에 detFix 추가. 이미 보류된 안을 푸는 처리는 before_after 밖이라 넣지 않음. 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트)"
+  },
+  "snap": "prop_20261209091555_INC",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

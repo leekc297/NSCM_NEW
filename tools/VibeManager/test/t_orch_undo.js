@@ -117,13 +117,31 @@ for (const [n, c, rels] of REAL_READ) for (const rel of rels) chk(`실제 읽기
 const WR = 'tools/VibeManager/orch-improve.js';
 const WRITE_CASES = ['sed -i s/a/b/ orch-improve.js', 'cp x orch-improve.js', 'echo x > orch-improve.js', 'node -e "fs.writeFileSync(\'tools/VibeManager/orch-improve.js\', s)"',
   "cat > tools/VibeManager/orch-improve.js <<'EOF'\nx\nEOF", "python - <<'EOF'\nopen('tools/VibeManager/orch-improve.js','w').write(s)\nEOF", 'bash -c "sed -i s/a/b/ orch-improve.js"',
-  'powershell -Command "Set-Content -Path C:\\x\\orch-improve.js -Value 1"', 'Set-Content C:\\Projects\\NSCM\\tools\\VibeManager\\orch-improve.js $t', "(Get-Content orch-improve.js) -replace 'a','b' | Set-Content orch-improve.js",
+  'powershell -Command "Set-Content -Path C:\\Projects\\NSCM\\tools\\VibeManager\\orch-improve.js -Value 1"', 'Set-Content C:\\Projects\\NSCM\\tools\\VibeManager\\orch-improve.js $t', "(Get-Content orch-improve.js) -replace 'a','b' | Set-Content orch-improve.js",
   'Out-File -FilePath orch-improve.js', 'Add-Content -Path orch-improve.js -Value x', 'git checkout -- tools/VibeManager/orch-improve.js', 'git restore orch-improve.js', 'git checkout .', 'rm -rf tools/VibeManager', 'Remove-Item tools\\VibeManager\\orch-improve.js',
   'mv orch-improve.js y', 'Move-Item a orch-improve.js', 'Copy-Item a -Destination tools/VibeManager/orch-improve.js', 'echo x >> orch-improve.js', 'node t.js 2>&1 | tee orch-improve.js', 'find . -name orch-improve.js -delete', 'rm *.js', 'perl -pi -e s/a/b/ orch-improve.js'];
 for (const c of WRITE_CASES) chk(`쓰기 명령 = 쓰기: ${c.split('\n')[0].slice(0, 60)}`, U.shellWritesFile(c, WR) === true);
 const READ_CASES = ["cat x <<EOF\ncp a orch-improve.js\nEOF", 'Get-Content orch-improve.js | Select-String cp', 'git diff orch-improve.js', 'rm ../../.vibe/t.txt; grep -c x orch-improve.js', 'cp orch-improve.js /tmp/b',
-  'sed -n 1,5p orch-improve.js > /dev/null', 'ls *.js > list.txt', 'node --check tools/VibeManager/orch-improve.js && echo OK', 'grep -n "writeFile" orch-improve.js', "grep -E 'a > b|rm x' orch-improve.js"];
+  'sed -n 1,5p orch-improve.js > /dev/null', 'ls *.js > list.txt', 'node --check tools/VibeManager/orch-improve.js && echo OK', 'grep -n "writeFile" orch-improve.js', "grep -E 'a > b|rm x' orch-improve.js",
+  'powershell -Command "Set-Content -Path C:\\x\\orch-improve.js -Value 1"'];
 for (const c of READ_CASES) chk(`읽기 명령 = 쓰기 아님: ${c.split('\n')[0].slice(0, 60)}`, U.shellWritesFile(c, WR) === false);
+
+// 16 2026-12-10 개선안 20261201094107_SELF: 읽기 명령(open 모드 'rb', 문자열 잇기)과 다른 폴더의 같은 이름 파일 쓰기를 대상 파일 쓰기로 본 사고 재현
+const REAL_READ2 = [
+  ['12-01 08:59 python 읽기(open …+f,\'rb\')', "cd /c/Projects/NSCM && python -c \"import hashlib\nfor f in ['orch-improve.js','orch-selfcheck.js']: print(f, hashlib.md5(open('C:/Projects/NSCM/tools/VibeManager/'+f,'rb').read()).hexdigest())\"", 'tools/VibeManager/orch-improve.js'],
+  ['12-01 cp 다른 폴더 vmold', 'mkdir -p C:/Projects/NSCM/.vibe/logs/inc1312/vmold && cp C:/Projects/NSCM/tools/VibeManager/orch-selfcheck.js.bak_20261201_self0843 C:/Projects/NSCM/.vibe/logs/inc1312/vmold/orch-selfcheck.js', 'tools/VibeManager/orch-selfcheck.js'],
+  ['11-25 git show 리디렉션 ladder_old', 'mkdir -p .vibe/tmp/ladder_old && git show HEAD:tools/VibeManager/orch-ladder.js > .vibe/tmp/ladder_old/orch-ladder.js', 'tools/VibeManager/orch-ladder.js'],
+];
+for (const [n, c, rel] of REAL_READ2) chk(`실제 읽기 명령 = 쓰기 아님: ${n}`, U.shellWritesFile(c, rel) === false);
+// 같은 폴더 경로(절대, 상대, 폴더 일부)는 여전히 쓰기
+for (const c of ['cp a C:/Projects/NSCM/tools/VibeManager/orch-improve.js', 'echo x > ./VibeManager/orch-improve.js', 'cp a ../tools/VibeManager/orch-improve.js', 'echo x > $D/orch-improve.js', 'rm tools/VibeManager/*.js', 'rm tools/*/orch-improve.js'])
+  chk(`폴더 같은 경로 쓰기 = 쓰기: ${c}`, U.shellWritesFile(c, WR) === true);
+for (const c of ['rm .vibe/tmp/*.js', 'echo x > other/VibeManager2/orch-improve.js'])
+  chk(`다른 폴더 경로 = 쓰기 아님: ${c}`, U.shellWritesFile(c, WR) === false);
+// open 모드 표본: python 입력 안 코드로 판정(파일 이름은 p= 줄에 있음)
+const OPEN_CASES = [["open('C:/Projects/NSCM/tools/VibeManager/'+f,'rb').read()", false], ["open('workbench.js',encoding='utf-8')", false], ["open('a/b.txt')", false], ["open(p,'rt')", false],
+  ["open(p,'r+')", true], ["open(p,'w')", true], ["open(p,mode='a')", true], ["io.open(p,'wb')", true], ["open(os.path.join(a,'b'),'w')", true], ['open(p, "x")', true], ['pathlib.Path(p).write_text(s)', true]];
+for (const [code, w] of OPEN_CASES) chk(`open 모드 ${w ? '쓰기' : '읽기'}: ${code}`, U.shellWritesFile(`python - <<'EOF'\np = 'tools/VibeManager/orch-improve.js'\nx = ${code}\nEOF`, WR) === w);
 // 재현: 읽기 셸 명령 + AI 편집 → AI 편집만 되돌림(종전 = 셸 쓰기 흔적으로 건너뜀)
 fp = setup('orch-improve.js', 'const g = 1;\n');
 fs.writeFileSync(path.join(root, 'orch-improve.js'), 'const g = 2;\n');

@@ -10,6 +10,7 @@ import { probe, parseCsv } from './probe';
 import { typeCell, recordTouched, classifyNoCall, notePrecheck, precheckHints, restoreCell } from './saveprobe';
 import { identExclude, emptyLike, sameRestore, sheetCols, sheetOfGrid, cellRuleOf, pickFreeInt, msgLabelOf, groupMembers, groupFillValue, groupCandidates } from './rowlink';  // T534 · 2026-11-25 T555·T557·T558 · T599 묶음 필수
 import { fillPrereq } from './prereq';
+import { factsCtx, screenFact } from './condeval';  // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir
 import { asisInsertNoop } from './newrow';
 import type { Snap } from './savecheck';
 
@@ -96,9 +97,9 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
   let insertNoop = false;  // insertVisible 은 권한 대조(authcrud)에 그대로 쓴다
   if (out.insertVisible) {
     const mid1 = ((plan as { menuId?: string }).menuId || process.env.VERIFY_ID || nscm.curMenu || '').toUpperCase();
-    const fd = path.join(__dirname, '..', '..', '..', 'Doc', 'asisfacts', 'screens', mid1);
+    const fd = screenFact(mid1); const na = factsCtx().na; if (na) out.notes.push(`AS-IS Insert 무동작 대조 ${na}`);
     const ep = path.join(fd, 'actions_entries.csv'), ap = path.join(fd, 'actions.csv');
-    if (mid1 && fs.existsSync(ep) && fs.existsSync(ap)) {
+    if (!na && mid1 && fs.existsSync(ep) && fs.existsSync(ap)) {
       const ents = parseCsv(fs.readFileSync(ep, 'utf8').replace(/^﻿/, ''));
       const nz = ents.some(z => /insert/i.test(z.entry || '')) ? asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8').replace(/^﻿/, '')), ents) : { noop: false, ref: '' };
       if (nz.noop) { insertNoop = true; out.notes.push(`AS-IS Insert 무동작(${nz.ref}) — Insert 마커 행 경로 대신 기존 행 수정 저장 경로`); }
@@ -369,7 +370,7 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
         // 2026-11-25 T557: 'M' 도 그리드와 겹치는 시트 1개에서만(다른 시트의 'M' 이 본 그리드 칸을 필수로 만들지 않게)
         const req = menuId && fs.existsSync(metaFile) ? sheetCols(parseCsv(fs.readFileSync(metaFile, 'utf8')).filter(r => (r.program_id || '').toUpperCase() === menuId), gridBinds, 'M') : new Set<string>();
         // 2026-11-25 T558: AS-IS 셀 규칙(cell_rules.csv min·max·max_length) — 같은 시트 이름 행 우선
-        const ruleRows = (() => { try { const f = path.join(__dirname, '..', '..', '..', 'Doc', 'asisfacts', 'screens', menuId, 'cell_rules.csv'); if (!menuId || !fs.existsSync(f)) return [] as Record<string, string>[]; const all = parseCsv(fs.readFileSync(f, 'utf8')); const sh = sheetOfGrid(sheetRows, gridBinds); const mine = all.filter(r => (r.sheet || '') === sh); return mine.length ? mine : all; } catch { return [] as Record<string, string>[]; } })();
+        const ruleRows = (() => { try { const f = screenFact(menuId, 'cell_rules.csv'); if (!menuId || !fs.existsSync(f)) return [] as Record<string, string>[]; const all = parseCsv(fs.readFileSync(f, 'utf8')); const sh = sheetOfGrid(sheetRows, gridBinds); const mine = all.filter(r => (r.sheet || '') === sh); return mine.length ? mine : all; } catch { return [] as Record<string, string>[]; } })();
         const copiedVals: Record<string, string> = {};  // T558: 기존 행에서 가져온 칸 값(팝업 짝) — 숫자 필수 칸 중복 회피 범위
         const targetPlain = keyCols.length > 0 || remarkCol >= 0 || plainText >= 0;  // T557: 마커 칸이 일반 문자 칸이 아니면(콤보 등) 필수 채움에서 빼지 않는다
         // T545(2026-11-25 SCP0005 F1 2행): 필수 표시를 DB 메타 'M' 이 아니라 공용 그리드 설정(_requiredMark · 머리글 '*')으로 하는 화면(SCP0005 Country*·City*·Trans Mode*·Port* 등 · 메타 'M' 0건)은

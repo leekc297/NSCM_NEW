@@ -1,0 +1,29 @@
+{
+  "id": "20261210_111707_R12_ALL",
+  "at": "2026-12-10T11:17:07+09:00",
+  "ms": 1796869027185,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-selfcheck.engine S2 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-selfcheck.engine S2 | 엔진 멈춤",
+  "count": 1,
+  "repeat": null,
+  "detail": "엔진 멈춤 · at failAll (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\vmo-engine.js:24:91) < at kill (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\vmo-engine.js:58:71) · 마지막 2026-12-10T11:06:31+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-selfcheck.engine S2 | 엔진 멈춤",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T11:24:26+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-05T10:04:11+09:00",
   "ms": 1796432651774,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "selftest_all.js 축 이름 검사가 nscm 팩 n개만 받음",
   "title": "selftest_all.js 축 이름 검사가 NSCM 팩 1개만 받음",
   "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류. contract_v1.json:21 asisLang nscm = csharp-winforms. powerbuilder 팩 errors '축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)'",
@@ -19,12 +19,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T12:33:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:34:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7962, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:31:24), 정의 정합 통과 · 백업 태그 20261212_self1233"
+    },
+    {
+      "at": "2026-12-12T12:34:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T12:34:40+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 20261204233547_SELF 로 해결됨. 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])].includes(n.name) 로 비교함, 같은 파일 13줄 주석에 안 id 20261204233547_SELF 가 적혀 있음, tools/packs/contract_v1.json). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230917_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797046417313,
+  "autoFp": "962a2e8b9c",
+  "applyStartMs": 1797046446125,
+  "aiEndMs": 1797046475473,
+  "verifyJudge": {
+    "at": "2026-12-12T12:34:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only powerbuilder --no-run 실행. PACK powerbuilder errors [] ok true, 'ALL PASS 팩 1/1', RESULT pass 1 fail 0 ok true"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "node tools/packs/selftest_all.js --only powerbuilder --no-run (2026-12-12 12:34:16). 개선안 작성 때 기록값 fail 1(축 이름) → 이번 실행 'ALL PASS 팩 1/1', fail 0, ok true. 이번에 파일을 고치지 않아 반영 전 값과 반영 뒤 값이 같음",
+    "note": "20261204233547_SELF 로 해결됨. 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])].includes(n.name) 로 비교함, 같은 파일 13줄 주석에 안 id 20261204233547_SELF 가 적혀 있음, tools/packs/contract_v1.json:15 asisLang packs 에 powerbuilder 가 있음. 남은 부분 없음",
+    "followups": []
+  }
 }

@@ -1,86 +1,165 @@
 {
- "id": "20261202181546_SELF",
- "at": "2026-12-02T18:15:46+09:00",
- "ms": 1796202946982,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/orchestra.js|자가진단탭상세scdetailn줄는선택값n개scpick로그려져다른점검",
- "title": "사용자 지시 R361 같은 문제: tools/VibeManager/orchestra.js:1038 자가진단 탭 상세(#scDetail, 1033줄)는 선택값 1개(scPick)로 그려져 다른 점검 항목을 고르면 앞 상세를 덮어씀. 여러 항목을 같이 볼 수 없고",
- "evidence": "규칙 R361 \"객체를 골라 상세를 보이는 패널은 여러 개를 고르면 영역을 상하로 나눠 고른 항목 상세를 같이 보이고 항목마다 닫기를 둠\" (원래 지시 2026-12-02 17:47 \"자비스 모드에서 하나를 선택하면 오른쪽에 상세가 나옵니다. 오른쪽을 상하로 분리해서 여러개를 선택할 수 있으면 더 좋겠습니다.\") · tools/VibeManager/orchestra.js:1038 $('scCards').querySelectorAll('[data-sp]').forEach(function(b){ b.onclick=function(){ scPick=b.dataset.sp; scView='check'; paintSelf({}); }; });",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "scPick 을 고른 순서 배열로 바꾸고, #scDetail 을 고른 항목 수만큼 위아래로 나눠 각 칸에 머리(점검 ID, 이름, 닫기)를 둠. 다시 누르면 그 칸을 뺌. 칸 수 상한은 높이로 정함(orch-orbit.js maxSel 과 같은 기준). 탭 구성이 바뀌므로 반영 전 사용자 확인 대상",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "객체를 골라 상세를 보이는 패널은 여러 개를 고르면 영역을 상하로 나눠 고른 항목 상세를 같이 보이고 항목마다 닫기를 둠 규칙을 tools/VibeManager/orchestra.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R361|tools/VibeManager/orchestra.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202181546_SELF",
+  "at": "2026-12-02T18:15:46+09:00",
+  "ms": 1796202946982,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|자가진단탭상세scdetailn줄는선택값n개scpick로그려져다른점검",
+  "title": "사용자 지시 R361 같은 문제: tools/VibeManager/orchestra.js:1038 자가진단 탭 상세(#scDetail, 1033줄)는 선택값 1개(scPick)로 그려져 다른 점검 항목을 고르면 앞 상세를 덮어씀. 여러 항목을 같이 볼 수 없고",
+  "evidence": "규칙 R361 \"객체를 골라 상세를 보이는 패널은 여러 개를 고르면 영역을 상하로 나눠 고른 항목 상세를 같이 보이고 항목마다 닫기를 둠\" (원래 지시 2026-12-02 17:47 \"자비스 모드에서 하나를 선택하면 오른쪽에 상세가 나옵니다. 오른쪽을 상하로 분리해서 여러개를 선택할 수 있으면 더 좋겠습니다.\") · tools/VibeManager/orchestra.js:1038 $('scCards').querySelectorAll('[data-sp]').forEach(function(b){ b.onclick=function(){ scPick=b.dataset.sp; scView='check'; paintSelf({}); }; });",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "scPick 을 고른 순서 배열로 바꾸고, #scDetail 을 고른 항목 수만큼 위아래로 나눠 각 칸에 머리(점검 ID, 이름, 닫기)를 둠. 다시 누르면 그 칸을 뺌. 칸 수 상한은 높이로 정함(orch-orbit.js maxSel 과 같은 기준). 탭 구성이 바뀌므로 반영 전 사용자 확인 대상",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-11T00:15:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T00:17:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7800, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self0015"
+    },
+    {
+      "at": "2026-12-11T00:17:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T00:27:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7801, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11T00:27:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-11 00:19:13 반영 전 → 00:22:58 반영 뒤. node --check tools/VibeManager/orchestra.js: check-ok → check-ok. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 'OK t_webview_syntax.js PASS 126' → 'OK t_webview_syntax.js PASS 127', 새 줄 'PASS orchestra R361: Health 상세 여러 개(상한 높이 기준 2/4, · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-11T00-17-52_20261202181546SELF_claude_orch.log",
+      "sec": 461,
+      "costUsd": 1.3944112,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_webview_syntax.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:38:07+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "plain": {
+    "what": "객체를 골라 상세를 보이는 패널은 여러 개를 고르면 영역을 상하로 나눠 고른 항목 상세를 같이 보이고 항목마다 닫기를 둠 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R361|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796915693966,
+  "autoFp": "9dfa0b03e5",
+  "applyStartMs": 1796915869159,
+  "aiEndMs": 1796916333201,
+  "verifyJudge": {
+    "at": "2026-12-11T00:25:43+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7801, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self0015",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796916467406,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "2026-12-11 00:19:13 반영 전 → 00:22:58 반영 뒤. node --check tools/VibeManager/orchestra.js: check-ok → check-ok. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 'OK t_webview_syntax.js PASS 126' → 'OK t_webview_syntax.js PASS 127', 새 줄 'PASS orchestra R361: Health 상세 여러 개(상한 높이 기준 2/4, 넘치면 먼저 고른 것 뺌, 다시 누르면 뺌, 칸마다 닫기, 위아래 나눔 CSS) 2 S2,S3 S3|true 4'. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7800 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7801 FAIL 5'. 실패 파일 t_spec_ctx.js(N1 반환 키 35개), t_tokwatch.js(T5)는 반영 전부터 어긋난 항목. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: '위반 0' → '위반 0'",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orchestra.js 통과. run_all PASS 7800→7801, FAIL 5→5. 실패 파일은 반영 전부터 어긋난 t_spec_ctx.js, t_tokwatch.js. t_webview_syntax.js PASS 126→127, R361 시험 통과"
+      }
+    ],
+    "note": "orchestra.js: scPick 을 고른 순서 배열로 바꿈. scMax() 는 orch-orbit.js:423-424 maxSel 기준(칸 최소 140, 간격 6, 최대 4). scToggle() 은 다시 누르면 빼고, 넘치면 먼저 고른 것을 뺌. paintSelf 의 상세를 scPane(sid) 로 묶어 고른 수만큼 .hc-slot 으로 나눔. 칸 머리에 점검 ID, 이름, 상태, 닫기(data-scx) 단추. 2개 이상이면 #scDetail.multi 세로 flex, 칸 높이 = calc((100vh - 200px) / --scN). 사용자가 모두 닫으면 자동 선택 없이 안내 문구를 보임. 앞서 반영된 안 8건(R357, R356, 대기 경과, R325, 승인 대기, R319, R318, status 시각)은 다른 영역이라 이 안과 겹치지 않음. 개선안의 '반영 전 사용자 확인 대상'은 2026-12-03 상시 지시(사람 승인 기다리지 않음)로 진행함. 창 다시 로드 뒤 화면 확인은 미실행."
+  },
+  "snap": "prop_20261202181546_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

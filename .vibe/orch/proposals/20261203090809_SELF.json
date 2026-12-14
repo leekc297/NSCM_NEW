@@ -1,43 +1,134 @@
 {
- "id": "20261203090809_SELF",
- "at": "2026-12-03T09:08:09+09:00",
- "ms": 1796256489634,
- "source": "self",
- "status": "pending",
- "sig": "scpn scpn 화면 열기 실패 창 문구 실측",
- "title": "SCP0095, SCP0100 화면 열기 실패 창 문구 실측",
- "evidence": "SCP0095 5회 'no response within 180s (cmd=open)', SCP0100 5회 'UI thread busy (modal dialog?)', run.json dialogs 0건, 11-13 12:01 뒤 실측 0회",
- "targets": [
-  "tools/AsisLive/asis_live_run.py 실행(코드 변경 없음)",
-  "Doc/asislive/SCP0095",
-  "Doc/asislive/SCP0100"
- ],
- "before_after": "열기 실패 원인 기록 0건 → 막힌 창 제목, 문구, 캡처 기록",
- "verify": "새 run 폴더 run.json dialogs 또는 shots 1건 이상. 반영 전 미측정",
- "rollback": "새 run 폴더 삭제",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201183137_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203090809_SELF",
+  "at": "2026-12-03T09:08:09+09:00",
+  "ms": 1796256489634,
+  "source": "self",
+  "status": "superseded",
+  "sig": "scpn scpn 화면 열기 실패 창 문구 실측",
+  "title": "SCP0095, SCP0100 화면 열기 실패 창 문구 실측",
+  "evidence": "SCP0095 5회 'no response within 180s (cmd=open)', SCP0100 5회 'UI thread busy (modal dialog?)', run.json dialogs 0건, 11-13 12:01 뒤 실측 0회",
+  "targets": [
+    "tools/AsisLive/asis_live_run.py 실행(코드 변경 없음)",
+    "Doc/asislive/SCP0095",
+    "Doc/asislive/SCP0100"
+  ],
+  "before_after": "열기 실패 원인 기록 0건 → 막힌 창 제목, 문구, 캡처 기록",
+  "verify": "새 run 폴더 run.json dialogs 또는 shots 1건 이상. 반영 전 미측정",
+  "rollback": "새 run 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T06:59:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:59:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7393, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0659"
+    },
+    {
+      "at": "2026-12-10T06:59:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:00:02+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 코드 변경이 없는 실행형 개선안임. 로컬 AS-IS 서버(8086)가 꺼져 있어 실측하지 못함. 'AS-IS IIS Start' 로 서버를 켠 뒤 python tools/AsisLive/asis_live_run.py SCP0095, python tools/AsisLive/asis_live_run.py SCP0100 을 실행하고 새 run 폴더 run.json 의 dialogs, shots 건수를 확인해야 함. verify_items 1번은 서버 기동이 필요해 blocked 로 냄 · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T06-59-17_20261203090809SELF_claude_orch.log",
+      "sec": 39,
+      "costUsd": 0.5582628000000001,
+      "files": [
+        "tools/Harness/verify/eg_chain.py",
+        "_artifacts/egc_before.txt"
+      ]
+    },
+    {
+      "at": "2026-12-11T17:45:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T17:45:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 17:44:08), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1745"
+    },
+    {
+      "at": "2026-12-11T17:45:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T17:46:24+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 원인 분류 env. 로컬 AS-IS 서버(IIS Express 8086) 미기동. 실측을 돌려도 exit 5 빈 run 폴더만 생기고 Doc/asislive/<ID>/latest.json 이 FAIL run 에서 서버 미기동 run 으로 바뀌므로 실행하지 않음. 사용자 할 일: VM '🖥 AS-IS IIS Start' 로 서버 기동 → python too · 대상 파일 0개 복원",
+      "kind": "fail",
+      "cause": "대상 어긋남",
+      "log": ".vibe\\logs\\2026-12-11T17-45-20_claude_orch.log",
+      "sec": 53,
+      "costUsd": 0.5482106,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T17:54:34+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261211175433_SELF 로 다시 올림(자동 반영). 원인 반영 세션이 2026-12-11 17:45:56 에 로컬 AS-IS 서버 8086 이 꺼진 것을 확인함(connect_ex 10035, iisexpress.exe 없음). 17:52:50 재확인에서도 8086 연결 실패, iisexpress.exe, GSCM.Launcher.exe 없음. 안이 고른 tools/AsisLive/asis_live_run.py 는 env_ready(266~272줄, 268줄 port_open)에서 서버 미기동이면 exit 5 로 끝나서 dialogs, shots 를 남기지 못함. 같은 실측을 하는 tools/Harness/verify/asis_live_auto.py 는 ensure_iis(209~221줄)에서 asis_iis.cmd 로 IIS Express 를 띄우고 포트를 90초 기다린 뒤 asis_live_run.py 를 부름(문서 머리 3), 5)항). 안이 서버 상태에 걸리는 실행 도구를 고른 것이 원인임"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201183137_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796978704968,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796978719614,
+  "aiEndMs": 1796978774337,
+  "verifyJudge": {
+    "at": "2026-12-11T17:46:23+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "2026-12-11 17:45:56 python socket connect_ex(127.0.0.1:8086) = 10035(연결 실패), tasklist iisexpress.exe 와 GSCM.Launcher.exe 없음. asis_live_run.py env_ready(266~272줄)가 이 상태에서 exit 5 '로컬 AS-IS 서버(8086) 미기동'으로 끝나 dialogs, shots 를 남길 수 없음. 서버 기동은 VM 서버 서비스 몫이라(vm-orchestra.md 지킬 것) 기동하지 않음. 반영 전 값: SCP0095 run 4건, SCP0100 run 4건, acts 2건 모두 dialogs 0, shots 0"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전: Doc/asislive/SCP0095/run_*(4건), SCP0100/run_*(4건), acts 2건 모두 dialogs 0, shots 0. 막힌 사유 SCP0095 'no response within 180s (cmd=open)' 3번, SCP0100 'TimeoutException: UI thread busy (modal dialog?)' 3번, 둘 다 'ProgramID not in this user's menu' 1번. 반영 뒤: 미측정. 2026-12-11 17:45:56 로컬 AS-IS 서버 8086 포트 미기동(connect_ex 10035, iisexpress.exe 없음)이라 asis_live_run.py 를 실행하지 않음",
+    "note": "원인 분류 env. 로컬 AS-IS 서버(IIS Express 8086) 미기동. 실측을 돌려도 exit 5 빈 run 폴더만 생기고 Doc/asislive/<ID>/latest.json 이 FAIL run 에서 서버 미기동 run 으로 바뀌므로 실행하지 않음. 사용자 할 일: VM '🖥 AS-IS IIS Start' 로 서버 기동 → python tools/AsisLive/asis_live_run.py SCP0095, 이어서 SCP0100 실행 → 새 run 폴더 run.json dialogs 또는 shots 확인. 코드 변경 없음"
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-11T17:54:32+09:00",
+    "decision": "revise",
+    "cause": "반영 세션이 2026-12-11 17:45:56 에 로컬 AS-IS 서버 8086 이 꺼진 것을 확인함(connect_ex 10035, iisexpress.exe 없음). 17:52:50 재확인에서도 8086 연결 실패, iisexpress.exe, GSCM.Launcher.exe 없음. 안이 고른 tools/AsisLive/asis_live_run.py 는 env_ready(266~272줄, 268줄 port_open)에서 서버 미기동이면 exit 5 로 끝나서 dialogs, shots 를 남기지 못함. 같은 실측을 하는 tools/Harness/verify/asis_live_auto.py 는 ensure_iis(209~221줄)에서 asis_iis.cmd 로 IIS Express 를 띄우고 포트를 90초 기다린 뒤 asis_live_run.py 를 부름(문서 머리 3), 5)항). 안이 서버 상태에 걸리는 실행 도구를 고른 것이 원인임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-11T17-52-28_claude_orch.log",
+    "costUsd": 0.6682589999999999,
+    "sec": 124
+  },
+  "supersededBy": "20261211175433_SELF"
 }

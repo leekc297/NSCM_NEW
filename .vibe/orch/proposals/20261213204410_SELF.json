@@ -1,0 +1,30 @@
+{
+  "id": "20261213204410_SELF",
+  "at": "2026-12-13T20:44:10+09:00",
+  "ms": 1797162250324,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_gates.py 를 게이트 n n n n 만으로 실행하면 pass 여도 종료 코드 n",
+  "title": "p9_gates.py 를 게이트 2, 3, 4, 6 만으로 실행하면 pass 여도 종료 코드 1",
+  "evidence": "compare() 의 match 가 bool(judged) and all(...) 이고 judged 는 게이트 1, 5 행만 들어감. 2026-12-13 20:43:37 --gates 4 실행에서 gate4_factpack.json pass=True, compare.json match=False, 종료 코드 1",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py"
+  ],
+  "before_after": "판정 대상(게이트 1, 5)이 없으면 match False, 종료 코드 1 → 판정 대상이 없으면 실행한 게이트의 pass 로 종료 코드를 정함(pass 면 0, 아니면 1). compare.json 에 기준 대조 대상 없음을 적음",
+  "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project C:/Projects/NSCM --core C:/Projects/NSCM --out <임시 폴더> --gates 4. 지금 잰 값 = pass=True 에 종료 코드 1(20:43:37), 기대값 = pass=True 에 종료 코드 0. --selftest PASS",
+  "rollback": "p9_gates.py 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131443_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

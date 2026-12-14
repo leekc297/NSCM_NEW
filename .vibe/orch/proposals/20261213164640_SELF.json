@@ -1,0 +1,30 @@
+{
+  "id": "20261213164640_SELF",
+  "at": "2026-12-13T16:46:40+09:00",
+  "ms": 1797148000216,
+  "source": "self",
+  "status": "pending",
+  "sig": "mes 팩 pack.json selftest 값을 selftest.js 로 바꿈",
+  "title": "MES 팩 pack.json selftest 값을 selftest.js 로 바꿈",
+  "evidence": "selftest_all.js --only domain-mes 출력(2026-12-13 16:46) selftest '../_lib/domain_check.js', run.last 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}'. tools/packs/selftest_all.js:135 가 인자 없이 실행해 팩 0개를 검사하고 종료 코드 0 이 됨",
+  "targets": [
+    "tools/packs/domain/mes/pack.json"
+  ],
+  "before_after": "\"selftest\": \"../_lib/domain_check.js\" → \"selftest\": \"selftest.js\"",
+  "verify": "node tools/packs/selftest_all.js --only domain-mes · 지금 selftest '../_lib/domain_check.js', run.pass 0 · 기대 selftest 'selftest.js', run.pass 1, run.fail 0, 종료 코드 0",
+  "rollback": "selftest 값을 ../_lib/domain_check.js 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208234800_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "20261209143140_SELF",
+  "at": "2026-12-09T14:31:40+09:00",
+  "ms": 1796794300204,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 리허설 게이트 n quick.json user_rules.json 이동 목록 누락과 packs 위치 불일치 보완",
+  "title": "P9 리허설 게이트 1: quick.json, user_rules.json 이동 목록 누락과 packs 위치 불일치 보완",
+  "evidence": "gate1_run_all.txt 사본에만 있는 실패 28파일 중 quick.json 없음 12, user_rules.json 없음 1, tools\\packs 없음 7. move_list.csv tools/VibeManager/quick.json, user_rules.json 행 0건(14:31 python csv 조회). tools/packs/ 164행 중 이동 127행 → VibeCore packs/<축>/<팩>(core_root_design.md:19)",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv",
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "두 파일 VibeCore 이동 행 추가 또는 VM 코드가 프로젝트 쪽에서 읽도록 패치. packs 경로를 시험과 해석기가 같은 위치로 보게 맞춤",
+  "verify": "p9_gates.py --gates 1 사본 실행. 지금 사본에만 있는 실패 28(13:41:04) → 기대 8 이하(이 안이 다루는 20파일 제외)",
+  "rollback": "move_list.csv, diff 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T14:49:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T14:50:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1449"
+    },
+    {
+      "at": "2026-12-09T14:50:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 15:05:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T15:07:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 15:07:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261209150716_SELF, 20261209150717_SELF, 20261209150719_SELF, 20261209150720_SELF"
+    },
+    {
+      "at": "2026-12-09T15:07:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 14:53:30~14:55:00 사본 242/270, 사본에만 있는 실패 24 → 1차 반영 14:58:41~15:00:37 257/270, 9 → 최종 15:02:49~15:04:21 258/270, 8(gate1_run_all.txt 5줄 '파일 258/270 PASS 6566 FAIL 29'). 패치 7개 git apply --check rc 0(15:02). 수정한 시험, 코드 9파일 node --check 통과. t_wizard_panel.js 수정본 사본 단독 실행 ALL PASS. 사본은 측정마다 되돌림(res · 변경 5개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-09T14-51-00_20261209143140SELF_claude_orch.log",
+      "sec": 871,
+      "costUsd": 3.6031524000000013,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103425_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796795358892,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796795458259,
+  "aiEndMs": 1796796332371,
+  "verifyJudge": {
+    "at": "2026-12-09T15:05:37+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1449",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796796435632,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9_g1_1449/<before|after|final>/gate --gates 1 --force. 진행기 %TEMP%/p9_g1_1449_tools/drv.py 가 저장소 패치 7개 적용, p9_move copy/delete, 게이트, p9_rollback restore/unpatch 를 차례로 실행함. 3회 모두 실행 전 CheckList, 검증 실행 중 0건, 종료 코드 1(p12 기준 265/269 와 다름)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "사본에만 있는 실패(저장소 공통 4건 t_ai_gate, t_copilot_lm, t_spec_ctx, t_wb_donemark 제외): 반영 전 14:55:00 24건(242/270) → 최종 15:04:21 8건(258/270, PASS 6566, FAIL 29). 남은 8 = t_claim_proposal, t_orch_selfcheck, t_task_pick_edge, t_vibe_ctx(종전 미분류), t_gen_db, t_gen_flow, t_gen_scale_diff(tools/Harness/generative/g2_scope.js:15 팩 경로), t_vm_settings_env(rules/env.json, 00_ENV.md 이동 목록 없음). 기대 8 이하 충족"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv",
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+    ],
+    "verify_result": "반영 전 14:53:30~14:55:00 사본 242/270, 사본에만 있는 실패 24 → 1차 반영 14:58:41~15:00:37 257/270, 9 → 최종 15:02:49~15:04:21 258/270, 8(gate1_run_all.txt 5줄 '파일 258/270 PASS 6566 FAIL 29'). 패치 7개 git apply --check rc 0(15:02). 수정한 시험, 코드 9파일 node --check 통과. t_wizard_panel.js 수정본 사본 단독 실행 ALL PASS. 사본은 측정마다 되돌림(restore 되살림 2150, unpatch 역적용 7, VibeCore 0건 15:04:51). 원문 %TEMP%/p9_g1_1449/<before|after|final>/gate/gate1_run_all.txt",
+    "note": "move_list.csv: tools/VibeManager/quick.json(5588줄, 근거 asset_class 100행), user_rules.json(15443줄, 근거 340행) 이동 행 추가. 분류 BASE-TPL, 비고 'NSCM 값 분리 뒤 이동(split_list)'으로 steps.json 행과 같은 틀. vibemanager.diff: 팩 폴더 = <CORE>/packs(core_root_design.md:19, packs.diff 상대 위치, gen_patches.py 판정 '대상 tools/packs = 수동')에 맞춰 orch-dict.js:24, vm-project-create.js:155,311, vm-tobe-propose.js:94, vm-wizard-model.js:154,316,335, vm-wizard-panel.js:36 과 시험 t_packs.js:17,23, t_project_create.js:102,146, t_wizard_model.js:95,161, t_wizard_panel.js:159,316 을 VM 폴더 기준 ../../packs 로 바꿈(절 16 → 21). t_wizard_panel.js:316 루트 기대값은 이전 안의 REPO_ROOT = projectRoot() 패치에 맞춤. 반영 직전 두 파일이 VMO 백업(.bak_20261209_self1449)과 같은지 확인함. 저장소 VM 코드, 설치 폴더, CHANGELOG 는 건드리지 않음. 리허설 사본 %TEMP%/p9_rehearsal 은 14:20 되돌리기 시험 뒤 상태(VibeCore 0건)로 되돌려 둠.",
+    "followups": [
+      {
+        "title": "P9 harness.diff: g2_scope.js 팩 경로를 <CORE>/packs 로",
+        "evidence": "tools/Harness/generative/g2_scope.js:15 PACKS_DEFAULT = path.join(__dirname, '..', '..', 'packs', 'domain'). 이동 뒤 <CORE>/tools/packs/domain 을 봄. 사본 게이트 1 15:04:21 t_gen_db.js, t_gen_scale_diff.js '도메인 팩 없음: MES (...VibeCore\\tools\\packs\\domain\\mes\\modules.csv)', t_gen_flow.js ⑨ 같은 문구",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/harness.diff"
+        ],
+        "before_after": "g2_scope.js:15 '..', '..', 'packs' → '..', '..', '..', 'packs'(VibeCore 루트 packs)",
+        "verify": "p9_gates.py --gates 1 사본 실행. 지금 사본에만 있는 실패 8(15:04:21) → 기대 5 이하",
+        "rollback": "harness.diff 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 move_list: tools/VibeManager/rules 의 env.json, 00_ENV.md, 20_RULES_SKIP.md, 30_HOOK_DISPOSITION.csv, 40_SEARCH_COND.md 분류",
+        "evidence": "move_list.csv 에 위 5파일 행 0건(10_RULES_KEEP.md 5711줄, 50_DOC_STYLE.md 5729줄만 이동). t_vm_settings_env.js:37 'rules 폴더 있으면 env.json, 00_ENV.md 있음' 이 사본 15:04:21 실패",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv"
+        ],
+        "before_after": "5파일을 이동 또는 프로젝트에 남김으로 분류해 행 추가. 남김이면 시험과 읽는 코드가 프로젝트 쪽 rules 를 보게 vibemanager.diff 패치",
+        "verify": "p9_gates.py --gates 1 사본 실행. 지금 사본에만 있는 실패 8(15:04:21) → 기대 7 이하",
+        "rollback": "move_list.csv 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 ctx_core_root.diff 와 vm-wizard-panel.js:73 카탈로그 위치",
+        "evidence": "vm-wizard-panel.js:73 scaleFile = dirname(packsDir)/catalog. CORE 를 지정하면 packsDirOf = <CORE>/packs(ctx_core_root.diff 44줄)라 <CORE>/catalog 가 됨. move_list 는 tools/catalog → tools/catalog",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+        ],
+        "before_after": "projectOpts scaleFile 을 VM 폴더 기준 ../catalog/scale_profiles.json 으로 바꾸고 시험 t_wizard_panel.js:322 기대값을 맞춤",
+        "verify": "VIBE_CORE 를 준 사본에서 node test/t_wizard_panel.js. 반영 전 미측정",
+        "rollback": "vibemanager.diff 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "P9 gen_patches.py 가 손으로 넣은 vibemanager.diff 절을 보존하도록",
+        "evidence": "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py 는 refs.csv 에서 diff 를 새로 만듦. 이 안과 이전 안(백업 self1335, self1350)이 넣은 시험 파일, 팩 경로 절은 생성 대상이 아님",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+        ],
+        "before_after": "수동 절 폴더(patches/manual/<묶음>/*.diff)를 생성 결과 뒤에 붙이고 같은 파일 절은 수동 절을 우선",
+        "verify": "gen_patches.py 다시 실행 뒤 vibemanager.diff 절 21개 유지. 반영 전 미측정",
+        "rollback": "gen_patches.py 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209143140_SELF"
+}

@@ -6,7 +6,7 @@ const path = require('path'); const fs = require('fs'); const os = require('os')
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agpd-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };
-W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 20, agentTimeoutMin: 1, agentAllIncidents: false } }));
+W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 20, agentTimeoutMin: 1, agentAllIncidents: false, incImmediate: false } })); // 2026-12-10 incImmediate false = 종전 사전 진단 동작 시험(같이 조치는 t_orch_agent_parinc.js)
 fs.mkdirSync(path.join(root, 'Doc', 'e2e'), { recursive: true });
 // 가짜 claude(조치 실행): 받은 지시문에 사전 진단 결과가 있었는지와 사건 ID 를 calls.txt 에 남기고 resolved 결과를 냄
 const fake = W('fake_claude.js', `

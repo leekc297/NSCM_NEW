@@ -1,0 +1,482 @@
+{
+  "id": "20261210001840_INC",
+  "at": "2026-12-10T00:18:40+09:00",
+  "ms": 1796829520223,
+  "source": "incident",
+  "status": "applied",
+  "sig": "sn tn 캐시 끊김 판정에 cache_read 감소 캐시 만료 간격 압축 모델 바뀜 조건을 넣음",
+  "title": "S17 T5 캐시 끊김 판정에 cache_read 감소, 캐시 만료 간격, 압축, 모델 바뀜 조건을 넣음",
+  "evidence": "orch-tokwatch.js:62 `if (resp > 3 && cc > o.tokCacheBreak) { breaks++; ... }`. 세션 분석: 3db17d4d #131 간격 18,998초 cache_read 356,159→17,202 / #267 간격 72초, 직전 압축 2줄, cache_read 361,020→17,242 / 155dda61 #6 간격 17초 cache_read 49,123→49,426 cc 59,945 / 1c6b43bb #5 간격 9초 cache_read 42,394→42,893 cc 50,267 / 13e4a064 #77 간격 23,782초",
+  "targets": [
+    "tools/VibeManager/orch-tokwatch.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "전: cc>5만이면 끊김 1건. 후: summarize 에서 직전 응답 시각, cache_read, 모델, 직전 응답 뒤 압축 표시(compact_boundary 또는 isCompactSummary)를 기억함. 끊김은 cc>tokCacheBreak 이고 cache_read < 직전 cache_read×0.5 이고 간격 < 캐시 수명(cache_creation.ephemeral_1h 면 3600초, 아니면 300초) 이고 압축 없음, 모델 같음일 때만 셈. 나머지는 cacheExpire, cacheCompact, cacheModel 건수로 info 에 남김. cache_read 가 줄지 않은 큰 새 입력은 세지 않음(T2 가 맡음). T5 경고 문구에 만료, 압축 건수를 따로 적음",
+  "verify": "node tools/VibeManager/test/t_tokwatch.js 에 표본 4개 추가: 간격 18,998초 만료 → 끊김 0, 압축 직후 → 끊김 0, cache_read 유지 + cc 6만 → 끊김 0, 간격 60초 + 압축 없음 + cache_read 356K→17K → 끊김 1. 지금 값은 같은 24시간 창 T5 끊김 12번(2.1M 토큰). 이 안만으로 바뀌는 기대값은 같은 세션 기록 기준 끊김 0번이고 S17|T5 경고와 escalate 연속 횟수가 0으로 돌아감. node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "orch-tokwatch.js 를 반영 전 .bak 으로 되돌리고 t_tokwatch.js 에서 추가 표본을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1종(T5). 같은 서명 R12|S17|T5 과거 사건 0건. 12건 가운데 진짜 끊김 0건",
+  "incident": "20261210_001202_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T04:53:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:53:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0453"
+    },
+    {
+      "at": "2026-12-10T04:53:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:01:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(2.2초), 문장 규칙 위반 0 · 171.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:01:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-10 04:56 node --check orch-tokwatch.js SYNTAX_OK · t_tokwatch.js ALL PASS(39) · 실제 세션 T5 끊김 11번(2.1M) → 0번, 경고 연속 횟수 5 → 0(사본 확인) · doc_style orch-tokwatch.js '문장 17 | 위반 0'(반영 전 0) · t_tokwatch.js '문장 50 | 위반 1 | 틀 1'(반영 전 백업 bak_20261210_self0453 '문장 44 | 위반 1 | 틀 1', 21줄 기존 문구라 늘지 않음) · r · 변경 12개 파일 · 대상 목록 밖 변경 5개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/SCP0104_LineAssign_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/t_tokwatch.js.style.csv, Doc/_doc_style/t_tokwatch_before.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-53-51_20261210001840INC_claude_orch.log",
+      "sec": 311,
+      "costUsd": 1.254551,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Recon/recon.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/rules/10_RULES_KEEP.md",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "Doc/_doc_style/SCP0104_LineAssign_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/t_tokwatch.js.style.csv",
+        "Doc/_doc_style/t_tokwatch_before.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:08+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:17:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:17:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0517"
+    },
+    {
+      "at": "2026-12-10T05:17:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:17:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_tokwatch.js)"
+    },
+    {
+      "at": "2026-12-10T05:23:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(0.5초), 문장 규칙 위반 0 · 60.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:23:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-10 05:21:34 node --check orch-tokwatch.js, t_tokwatch.js SYNTAX_OK. t_tokwatch.js 반영 전 FAIL 4건(05:17:50) → 반영 뒤 PASS 39, ALL PASS. 실제 세션 기록 T5 끊김 11번(warn_streak 기록) → 0번(05:21:40, 세션 390개). python tools/Docs/doc_style.py tools/VibeManager/orch-tokwatch.js --quiet: '문장 17 | 위반 0'(반영 전 0). v3 · 변경 13개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, _artifacts/_diagnostics/scen_run_only_20261203/before_now.txt",
+      "log": ".vibe\\logs\\2026-12-10T05-17-28_20261210001840INC_claude_orch.log",
+      "sec": 288,
+      "costUsd": 0.9654925999999999,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Recon/recon.js",
+        "tools/Recon/xlsx_to_csv.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-tokwatch.js",
+        "_artifacts/_diagnostics/scen_run_only_20261203/before_now.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:34+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:34+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개, 되돌리지 못함 tools/VibeManager/test/t_tokwatch.js) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:36:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:36:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0536"
+    },
+    {
+      "at": "2026-12-10T05:36:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:36:42+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:34.431Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:39:28+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T05:45:28+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:28+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 13건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-17-28_20261210001840INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:06:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:10:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7382, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0606"
+    },
+    {
+      "at": "2026-12-10T06:10:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:10:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:28.482Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:11:48+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:16:02+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:16:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:16:03+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-17-28_20261210001840INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:16:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:19:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7386, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0616"
+    },
+    {
+      "at": "2026-12-10T06:19:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:20:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:16:03.027Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T06:20:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T06:24:33+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1.1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T06:24:33+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T06:24:34+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-17-28_20261210001840INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:29:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:31:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0729"
+    },
+    {
+      "at": "2026-12-10T07:31:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:31:40+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T21:24:33.990Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T07:31:48+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T07:35:15+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_spec_ctx.js, t_tokwatch.js 1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-10T07:35:15+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T07:35:15+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-10T05-17-28_20261210001840INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T06:45:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T06:47:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7826, FAIL 6)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261211_self0645"
+    },
+    {
+      "at": "2026-12-11T06:47:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T06:47:59+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T22:35:15.337Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-11T06:50:15+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_tokwatch.js 4.8초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-11T06:50:21+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_tokwatch.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL T5 중간 캐시 끊김 5번(기준 낮추면 경고)  / SOME FAIL · 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7824, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 4.8초(다시 실패 1) · 대상 파일 2개 복원(orch-tokwatch.js AI 편집 6건만 되돌림(반영 전과 같음) / t_tokwatch.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_tokwatch.js.bak_prerestore_20261211_065021)",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-10T05-17-28_20261210001840INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T07:26:44+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 게이트 실패는 안의 결함이 아니고 시험 파일이 옛 판본으로 돌아가 생겼음. (1) 지금 tools/VibeManager/test/t_tokwatch.js 는 24줄 표본이 a([], 60000, null, 100)(cache_read 1000→100)이고 52~69줄에 이 안의 T5 표본 6개가 있음. (2) 게이트 때 파일(복원 전 사본 t_tokwatch.js.bak_prerestore_20261211_065021, 12-10 07:35:15 사본 bak_prerestore_20261210_073515)은 24줄이 a([], 60000)이고 T5 표본 6개가 없음. cache_read 가 1000 그대로라 새 판정에서 끊김 0이 되어 38줄 'T5 중간 캐시 끊김 5번'만 실패함. PASS 32 + FAIL 1 = 33건으로 새 판본 39건에서 새 표본 6건을 뺀 수와 같음. (3) 옛 판본이 들어온 경로: 12-10 05:29:34 보관 때 다른 작업이 이미 t_tokwatch.js 를 바꿔 둠(기록 '되돌리지 못함 tools/VibeManager/test/t_tokwatch.js'). orch-replay.js:25-28 keep 이 AI 가 고치지 "
+    },
+    {
+      "at": "2026-12-11T09:29:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T09:30:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7827, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self0929"
+    },
+    {
+      "at": "2026-12-11T09:31:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T09:33:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 295/296개 파일 통과(PASS 7831, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11T09:33:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-11 09:31:24 반영 전: t_tokwatch FAIL 4(SOME FAIL), doc_style orch-tokwatch.js 위반 0. 2026-12-11 09:31:52 반영 뒤: node --check 통과, t_tokwatch ALL PASS, doc_style '문장 17 | 위반 0', 실제 세션 scan cacheBreaks 12(작성 때) → 0, T5 경고 0 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-11T09-31-05_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.7250938000000001,
+      "files": [
+        "tools/VibeManager/orch-tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-tokwatch.js",
+        "fn": "summarize"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S17|T5 경고에 cache_read 가 줄지 않은 응답 또는 간격 3600초 이상 응답이 들어감"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796948958198,
+  "autoFp": "ed36436257",
+  "testsChecked": true,
+  "applyStartMs": 1796949064077,
+  "aiEndMs": 1796949130772,
+  "verifyJudge": {
+    "at": "2026-12-11T09:32:14+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 295/296개 파일 통과(PASS 7831, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self0929",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-tokwatch.js"
+  ],
+  "synced": [
+    "orch-tokwatch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tokwatch.js tools/VibeManager: 반영 전 PASS 35, FAIL 4(만료, 압축, cache_read 유지, 모델 바뀜) → 반영 뒤 ALL PASS. T5 표본 7개 PASS(만료 b0 e1, 압축 b0 c1, 유지 b0 k1, 60초 끊김 b1, 모델 바뀜 0, 1시간 캐시 b1 e0). 표본은 t_tokwatch.js 52~69줄에 이미 들어 있어서 시험 파일은 고치지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node -e scan({root}) 2026-12-11 09:31: 세션 129개, cacheBreaks 0, cacheExpire 5, cacheCompact 0, cacheModel 0, cacheKept 0, S17|T5 경고 0건. escalate 연속 횟수는 다음 정기 점검에서 T5 경고가 없으면 0이 됨(경고 0건까지만 확인함). 비교 기준 12번은 개선안 작성 때의 24시간 창이고 이번 수치는 다른 시각의 창임"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-tokwatch.js"
+    ],
+    "verify_result": "2026-12-11 09:31:24 반영 전: t_tokwatch FAIL 4(SOME FAIL), doc_style orch-tokwatch.js 위반 0. 2026-12-11 09:31:52 반영 뒤: node --check 통과, t_tokwatch ALL PASS, doc_style '문장 17 | 위반 0', 실제 세션 scan cacheBreaks 12(작성 때) → 0, T5 경고 0",
+    "note": "20261209044302_INC 는 T4(orch-tokwatch.js:64~71)만 고쳤고 T5 판정은 남아 있었음. summarize 에 직전 응답 시각, cache_read, 모델, 1시간 캐시 여부, 압축 표시(compact_boundary, isCompactSummary)를 기억하게 함. 끊김에서 뺀 경우는 cacheExpire, cacheCompact, cacheModel, cacheKept 건수로 info 와 T5 경고 문구에 남김. 1시간 캐시 여부는 직전 응답이나 이번 응답의 cache_creation.ephemeral_1h 로 판정함. t_tokwatch.js 는 표본이 이미 들어 있어서 고치지 않음"
+  },
+  "snap": "prop_20261210001840_INC",
+  "earlyClosed": "2026-12-10T05:23:21+09:00",
+  "waveMax": 2,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-11T07:26:44+09:00",
+    "decision": "retry",
+    "cause": "게이트 실패는 안의 결함이 아니고 시험 파일이 옛 판본으로 돌아가 생겼음. (1) 지금 tools/VibeManager/test/t_tokwatch.js 는 24줄 표본이 a([], 60000, null, 100)(cache_read 1000→100)이고 52~69줄에 이 안의 T5 표본 6개가 있음. (2) 게이트 때 파일(복원 전 사본 t_tokwatch.js.bak_prerestore_20261211_065021, 12-10 07:35:15 사본 bak_prerestore_20261210_073515)은 24줄이 a([], 60000)이고 T5 표본 6개가 없음. cache_read 가 1000 그대로라 새 판정에서 끊김 0이 되어 38줄 'T5 중간 캐시 끊김 5번'만 실패함. PASS 32 + FAIL 1 = 33건으로 새 판본 39건에서 새 표본 6건을 뺀 수와 같음. (3) 옛 판본이 들어온 경로: 12-10 05:29:34 보관 때 다른 작업이 이미 t_tokwatch.js 를 바꿔 둠(기록 '되돌리지 못함 tools/VibeManager/test/t_tokwatch.js'). orch-replay.js:25-28 keep 이 AI 가 고치지 ",
+    "reason": "안과 AI 편집은 맞음. 다른 작업이 바꾼 시험 파일이 반영 결과 보관본에 섞여 같은 옛 시험으로 6번 게이트를 돈 것이 실패 원인임. 그 보관본은 지워졌으므로 같은 안을 다시 반영함",
+    "log": ".vibe\\logs\\2026-12-11T07-08-01_claude_orch.log",
+    "costUsd": 1.258242,
+    "sec": 1123
+  },
+  "retryN": 1,
+  "appliedMs": 1796949231146,
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
+}

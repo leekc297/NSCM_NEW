@@ -1,46 +1,109 @@
 {
- "id": "20261202174942_SELF",
- "at": "2026-12-02T17:49:42+09:00",
- "ms": 1796201382182,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|.claude/agents/vm orchestra.md|사건조치b등급지시가크기상한과생성물제외없이사본을만들게함",
- "title": "사용자 지시 R349 같은 문제: .claude/agents/vm-orchestra.md:39 사건 조치 B 등급 지시가 크기 상한과 생성물 제외 없이 사본을 만들게 함",
- "evidence": "규칙 R349 \"VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀\" (원래 지시 2026-12-02 16:12 \"백업 복사본 정리하고 재발 방지도 보완해주세요\") · .claude/agents/vm-orchestra.md:39 | B | `tools/Harness`, `tools/E2E`, `tools/Docs` 안 파일 수정 | 바로 수정. 수정 전 `.bak_<yyyymmdd>_orch` 백업. 수정 뒤 해당 도구 자체 시험 실행 |",
- "targets": [
-  ".claude/agents/vm-orchestra.md"
- ],
- "before_after": "같은 줄에 '생성물(로그, .bak_, 스냅샷)과 orch.backupMaxMB 넘는 파일은 사본을 만들지 않음'을 더함. .claude/ 아래라 사용자 승인 대상",
- "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": ".claude/agents/vm-orchestra.md.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀 규칙을 .claude/agents/vm-orchestra.md 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R349|.claude/agents/vm-orchestra.md",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202174942_SELF",
+  "at": "2026-12-02T17:49:42+09:00",
+  "ms": 1796201382182,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|.claude/agents/vm orchestra.md|사건조치b등급지시가크기상한과생성물제외없이사본을만들게함",
+  "title": "사용자 지시 R349 같은 문제: .claude/agents/vm-orchestra.md:39 사건 조치 B 등급 지시가 크기 상한과 생성물 제외 없이 사본을 만들게 함",
+  "evidence": "규칙 R349 \"VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀\" (원래 지시 2026-12-02 16:12 \"백업 복사본 정리하고 재발 방지도 보완해주세요\") · .claude/agents/vm-orchestra.md:39 | B | `tools/Harness`, `tools/E2E`, `tools/Docs` 안 파일 수정 | 바로 수정. 수정 전 `.bak_<yyyymmdd>_orch` 백업. 수정 뒤 해당 도구 자체 시험 실행 |",
+  "targets": [
+    ".claude/agents/vm-orchestra.md"
+  ],
+  "before_after": "같은 줄에 '생성물(로그, .bak_, 스냅샷)과 orch.backupMaxMB 넘는 파일은 사본을 만들지 않음'을 더함. .claude/ 아래라 사용자 승인 대상",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": ".claude/agents/vm-orchestra.md.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-11T18:01:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T18:01:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 17:44:08), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1801"
+    },
+    {
+      "at": "2026-12-11T18:01:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T18:07:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T18:07:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 2026-12-11 18:02:01 'SOME FAIL 파일 298/299 PASS 7911 FAIL 1'(FAIL t_spec_ctx.js N1 NSCM 반환 키 35개 = 종전 33키, 반영 전부터 어긋난 항목) → 반영 뒤 18:03:46 'SOME FAIL 파일 298/299 PASS 7911 FAIL 1'(같은 t_spec_ctx.js 1건, 새로 어긋난 항목 없음). 대상이 md 파일이라 t_webview_sy · 변경 5개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, tools/Harness/gate_baseline.tsv, Doc/verify/_common/VQ_REPLY_COMMON_20261211_180314.xlsx",
+      "log": ".vibe\\logs\\2026-12-11T18-01-52_claude_orch.log",
+      "sec": 218,
+      "costUsd": 0.601351,
+      "files": [
+        ".claude/agents/vm-orchestra.md",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/verify/_common/VQ_REPLY_COMMON_20261211_180314.xlsx"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀 규칙을 .claude/agents/vm-orchestra.md 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R349|.claude/agents/vm-orchestra.md",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796979674495,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796979711688,
+  "aiEndMs": 1796979930996,
+  "verifyJudge": {
+    "at": "2026-12-11T18:05:35+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1801",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796980037952,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      ".claude/agents/vm-orchestra.md"
+    ],
+    "verify_result": "node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 2026-12-11 18:02:01 'SOME FAIL 파일 298/299 PASS 7911 FAIL 1'(FAIL t_spec_ctx.js N1 NSCM 반환 키 35개 = 종전 33키, 반영 전부터 어긋난 항목) → 반영 뒤 18:03:46 'SOME FAIL 파일 298/299 PASS 7911 FAIL 1'(같은 t_spec_ctx.js 1건, 새로 어긋난 항목 없음). 대상이 md 파일이라 t_webview_syntax.js 는 해당 없음. 39줄 확인: '... 수정 전 `.bak_<yyyymmdd>_orch` 백업. 생성물(로그, `.bak_`, 스냅샷)과 `orch.backupMaxMB`(기본 100MB) 넘는 파일은 사본을 만들지 않음. 수정 뒤 해당 도구 자체 시험 실행 |'",
+    "verify_items": [],
+    "note": "B 등급 처리 칸의 백업 문장 뒤에 R349 조건 1문장을 더함. 줄의 다른 부분은 그대로 둠. 검증 항목 v1 은 VMO 게이트가 판정하는 항목이라 verify_items 에서 뺌. 참고용으로 run_all 을 반영 전후에 실행함."
+  },
+  "snap": "prop_20261202174942_SELF"
 }

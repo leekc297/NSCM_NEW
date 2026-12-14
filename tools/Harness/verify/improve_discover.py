@@ -9,7 +9,7 @@ VMO 작업 영역 DISCOVER(tools/Harness/rules/vmo_work_areas.csv)로 등록돼 
   D2 실행 로그 오류            .vibe/logs/*.log·*.txt (최근 days 일) 의 Python Traceback · node Error 를 (스크립트, 오류 종류)로 묶음(바로 앞 6줄 안 'Test timeout of N ms exceeded.' 뒤 화면 닫힘 줄은 시간 초과의 결과라 안 셈)
                                · Doc/verify/<ID>/_test_timing.jsonl (최근 days 일) 에서 시험(full)별 마지막 줄이 timedOut 인 시험 = 묶음 e2e-timeout:<ID>(뒤에 passed·failed·skipped 가 있으면 안 셈, _tmp spec 제외)
   D3 코드의 미완 표시          tools/Harness/verify/*.py · tools/E2E/lib/*.ts · tools/VibeManager/*.js 의 TODO·FIXME·미구현·임시 처리 표시
-  D4 자가 시험 없는 도구       tools/Harness/verify/*.py 중 main 이 있는데 --selftest 가 없는 파일(최근 days 일 안에 바뀐 것)
+  D4 자가 시험 없는 도구       SELFTEST 영역으로 넘김(selftest_scan.py · 도구마다 묶음, 내용 변경 우선순위 · VMO 20261204040426_SELF). d4_selftest 는 DETECTORS 에서 뺌
   D5 AS-IS 사실 결손           Doc/asisfacts/screens/<ID> 중 원장(Doc/verify/<ID>/verify_ledger.csv)이 있는데 잠금 사실(lock_rules.csv)이 없는 화면 · files.csv parse_errors > 0
   D6 근거 없는 예외 등록       tools/Harness/rules/*ignore*.csv 의 reason 빈 행
   D7 사람 세션이 남긴 미확인   .vibe/orch/selfcheck/session_work.json open_items(session_work_scan.py 가 데스크톱·VS Code 세션 답변에서 모음)
@@ -383,7 +383,7 @@ def d8_tno(acc, days):
         acc.add('D8', 'tno', '결함 번호(T) 중복', f'{relp(DEFECTS)}:{v[-1][0]}', f'{k} {len(v)}행: ' + ' / '.join(f'{n}행 {d}' for n, d in v))
 
 
-DETECTORS = (d1_records, d2_logs, d2_timeouts, d3_todo, d4_selftest, d5_facts, d6_ignores, d7_sessions, d8_tno)
+DETECTORS = (d1_records, d2_logs, d2_timeouts, d3_todo, d5_facts, d6_ignores, d7_sessions, d8_tno)  # D4 = SELFTEST 영역(selftest_scan.py)
 
 
 def fingerprint(days):
@@ -650,6 +650,9 @@ def selftest():
         finally:
             IGN, DETECTORS = keep_
     chk('F6 scan 예외 경고 = 정규식 오류 행 · 가린 건수 0 행 · 원천 오류면 재지 않음', [(x['reason'], x['why'].split(':')[0]) for x in z] == [('다', '정규식 오류'), ('나', '가린 건수 0')] and ze is None)
+    # VMO 20261204040426_SELF: D4 는 SELFTEST 영역(selftest_scan.py)으로 넘김. 발굴 결과에 D4 0건
+    d4 = scan(3)
+    chk(f"D4 0건(SELFTEST 영역으로 넘김) · DETECTORS 에 d4_selftest 없음 · 결과 D4 {d4['totals'].get('D4', 0)}건", d4_selftest not in DETECTORS and not d4['totals'].get('D4'))
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 

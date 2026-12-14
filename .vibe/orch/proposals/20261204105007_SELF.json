@@ -3,7 +3,7 @@
   "at": "2026-12-04T10:50:07+09:00",
   "ms": 1796349007191,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "server service.js 서버 포트 rn 원천 를 팩 계약 값으로 읽음",
   "title": "server-service.js 서버 포트(R6 원천)를 팩 계약 값으로 읽음",
   "evidence": "tools/VibeManager/server-service.js 22~24줄 HEALTH, LABEL, BAR_PORTS 와 38, 201, 208, 335, 369줄에 8080, 5173 고정",
@@ -25,7 +25,50 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T16:20:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T16:20:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8063, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:09:57), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261212_self1620"
+    },
+    {
+      "at": "2026-12-12T16:21:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T16:28:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 7개 통과(15.3초), 문장 규칙 위반 0 · 78.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 server-service.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T16:28:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 16:22~16:26. (1) stateList 포트 목록 반영 전 8080, 5173 → 반영 뒤 8080, 5173. (2) node --check server-service.js 통과. (3) 관련 시험 8개(t_server_service, t_server_belog, t_spawn_logcap, t_server_probe_lag, t_orch_hotreload, t_proc_registry, t_project_roundtrip, t_project_switch) 반영 전 exit 0 8개 → 반영 뒤 exi · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T16-21-02_20261204105007SELF_claude_orch.log",
+      "sec": 343,
+      "costUsd": 1.4577592,
+      "files": [
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_server_service.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T16:41:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-12T17:06:45+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204080748_SELF",
@@ -39,5 +82,56 @@
     "tools/VibeManager/test/t_server_service.js",
     "tools/VibeManager/test/t_spawn_logcap.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797060044552,
+  "autoFp": "68d0767e0c",
+  "applyStartMs": 1797060061014,
+  "aiEndMs": 1797060405829,
+  "verifyJudge": {
+    "at": "2026-12-12T16:26:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 7개 통과(15.3초), 문장 규칙 위반 0 · 78.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1620",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "server-service.js"
+  ],
+  "appliedMs": 1797060489730,
+  "synced": [
+    "server-service.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "NSCM 루트와 임시 vibeDir 로 init, pollOnce 뒤 stateList() 출력. 반영 전 16:22:16 [[8080,\"BE\",\"up\"],[5173,\"FE\",\"up\"]] → 반영 뒤 16:25:29 [[8080,\"BE\",\"up\"],[5173,\"FE\",\"up\"]]. 실제 .vibe/orch/servers.json 은 쓰지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/server-service.js",
+      "tools/VibeManager/test/t_server_service.js"
+    ],
+    "verify_result": "2026-12-12 16:22~16:26. (1) stateList 포트 목록 반영 전 8080, 5173 → 반영 뒤 8080, 5173. (2) node --check server-service.js 통과. (3) 관련 시험 8개(t_server_service, t_server_belog, t_spawn_logcap, t_server_probe_lag, t_orch_hotreload, t_proc_registry, t_project_roundtrip, t_project_switch) 반영 전 exit 0 8개 → 반영 뒤 exit 0 8개(t_orch_hotreload ALL PASS 40, t_project_roundtrip 19/19, t_project_switch 26/26). (4) 새 시험은 측정 중 프로젝트 전환 결함으로 FAIL 2건 재현 → portGen 추가 뒤 ALL PASS 1회. 5회 반복 실행은 권한 검사에 막혀 미실행. (5) springboot35-mybatis selftest 합계 9/9 통과 → 9/9 통과. (6) doc_style.py server-service.js 위반 0 → 위반 0. 전체 시험 run_all.js 는 지시에 따라 미실행",
+    "note": "먼저 반영된 20261211215102_REVIEW 는 시간 초과 판정만 바꿔 이 안의 포트 고정은 남아 있었음. 포트는 init 의 applyPorts 가 orch-dict.js pack.bePort, pack.fePort 로 읽음(안의 packVal 은 orch-dict.js 에 없고 orch-watch.js 안의 함수라 같은 값을 주는 pack 함수를 씀). HEALTH, LABEL 선언의 8080, 5173 은 팩 값이 없을 때의 기본값이며 springboot35-mybatis/selftest.js 가 이 선언을 글자로 읽어 유지함. targets 의 나머지 시험 6개는 고칠 곳이 없어 수정하지 않음. 열린 안 20261204105010_SELF(R6 서버 포트 출처 server-service.js 를 팩 계약으로)는 제목과 대상 파일이 이 안과 같음, 본문은 읽지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261204105007_SELF",
+  "earlyClosed": "2026-12-12T16:28:09+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

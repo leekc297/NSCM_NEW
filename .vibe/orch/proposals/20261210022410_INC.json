@@ -1,0 +1,157 @@
+{
+  "id": "20261210022410_INC",
+  "at": "2026-12-10T02:24:10+09:00",
+  "ms": 1796837050584,
+  "source": "incident",
+  "status": "applied",
+  "sig": "원인 수정 개선안이 보류 중인 사건은 점검 항목이 잠시 사라져도 해결로 닫지 않음",
+  "title": "원인 수정 개선안이 보류 중인 사건은 점검 항목이 잠시 사라져도 해결로 닫지 않음",
+  "evidence": "사건 20261210_001942_R12_ALL actions '다시 점검한 결과 S5 항목에서 사라짐' 으로 resolved, 같은 시각대 20261210002528_INC 는 pending(park 보완). 01:00:43 같은 서명 사건 20261210_010043_R12_ALL 다시 생성되고 Claude 조치 다시 호출됨",
+  "targets": [
+    "tools/VibeManager (사건 자동 해결 판정 코드, 함수 위치 미확인)"
+  ],
+  "before_after": "전: S5 항목이 다음 점검에 빠지면 연결 개선안이 pending 이어도 resolved, 재발 때 새 사건과 Claude 호출. 후: 연결 개선안이 pending 이나 park 상태면 사건을 '개선안 대기'로 두고 같은 서명 재발은 그 사건 count 만 올림",
+  "verify": "같은 서명 R12|S5|orch-usercheck.require flow-panel 사건 수 지금 2건(20261210_001942, 20261210_010043). 반영 전 다른 서명 미측정. 기대 = 개선안 pending 동안 같은 서명 새 사건 0건",
+  "rollback": "판정 코드 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261210_010043_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T04:07:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:07:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0407"
+    },
+    {
+      "at": "2026-12-10T04:07:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:12:34+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 문장 규칙 위반 늘어남: orch-selfcheck.js 0 → 1. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T04:21:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T04:21:01+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 기대 = 개선안 pending 동안 같은 서명 새 사건 0건 (VMO engine runs the installed copy. The new code only acts a)"
+    },
+    {
+      "at": "2026-12-10T04:21:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-10 04:08~04:11. node --check tools/VibeManager/orch-selfcheck.js → CHECK_OK. node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager → PASS 51, 'ALL PASS'. New case lines: 'PASS (바) 개선안 pending 사건, 항목 사라짐 = 닫지 않음 · 개선안 대기 기록', 'PASS (사) 다시 점검해도 대기 기록 1번만', 'PASS (아) 같은 항목 재발 = 새 사건 · 변경 18개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-selfcheck.js",
+      "log": ".vibe\\logs\\2026-12-10T04-07-44_20261210022410INC_claude_orch.log",
+      "sec": 226,
+      "costUsd": 1.1266590000000003,
+      "files": [
+        "Doc/routine/UI_속도개선_작업매뉴얼.md",
+        "tools/Docs/screen_status.py",
+        "tools/Harness/prompts/vmo_work_asislive.md",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/prompts/vmo_work_formscen.md",
+        "tools/Harness/prompts/vmo_work_gencand.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/claim_proposal.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_claim_proposal.js",
+        "tools/VibeManager/test/t_orch_batch_park.js",
+        "tools/VibeManager/test/t_orch_orbit.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T09:30:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843250830,
+  "autoFp": "42c1adc4c8",
+  "testsChecked": true,
+  "applyStartMs": 1796843262873,
+  "aiEndMs": 1796843490040,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "기대 = 개선안 pending 동안 같은 서명 새 사건 0건",
+      "why": "VMO engine runs the installed copy. The new code only acts after VMO copies it to the install folder and the window reloads, and the check needs time to pass while 20261210022407_INC is pending. Same ",
+      "status": "open",
+      "at": "2026-12-10T04:11:35+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T04:11:35+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0407",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796844061106,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Counted incident files with sig R12|S5|orch-usercheck.require flow-panel | Cannot find module 'vscode' using node -e: before edit 2 (04:08:28, 20261210_001942 resolved c1, 20261210_010043 resolved c1) → after edit 2 (04:10:57, same two). No new incidents"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "Record item. The proposal states other signatures were not measured before the change and gives no command to run. Nothing to execute"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "VMO engine runs the installed copy. The new code only acts after VMO copies it to the install folder and the window reloads, and the check needs time to pass while 20261210022407_INC is pending. Same logic confirmed by unit test (아): repeat while proposal pending = 0 new incidents, count 2"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js"
+    ],
+    "verify_result": "2026-12-10 04:08~04:11. node --check tools/VibeManager/orch-selfcheck.js → CHECK_OK. node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager → PASS 51, 'ALL PASS'. New case lines: 'PASS (바) 개선안 pending 사건, 항목 사라짐 = 닫지 않음 · 개선안 대기 기록', 'PASS (사) 다시 점검해도 대기 기록 1번만', 'PASS (아) 같은 항목 재발 = 새 사건 없이 그 사건 횟수 2 · 대기 표시 풀림 [2,false,\"open\",[]]', 'PASS (자) 개선안 applied 뒤 항목 사라짐 = 종전대로 resolved'. Same-signature incident count 2 → 2",
+    "note": "Cause: orch-selfcheck.js syncIncidents raised.json ledger loop (original line 759) closed incidents without checking the linked proposal status. The second loop only skipped handler.by autoapply; this case had handler autoapply but was in the ledger. Fix: added waitProp(inc) (inc.proposal, handler.ref → proposals/<id>.json status pending|applying) and holdForProp (gone flag, one action line '개선안 대기'). Ledger loop and second loop no longer close waiting incidents. On repeat of a gone incident, count is incremented (also relinks waiting incidents missing from the ledger) instead of raising a new one. Applied proposals close as before. The red-green check (confirming the new cases fail without the fix) was not run because the file is shared with other in-progress edits. Full run_all was not run (VMO gate runs it at batch end)."
+  },
+  "snap": "prop_20261210022410_INC",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
+}

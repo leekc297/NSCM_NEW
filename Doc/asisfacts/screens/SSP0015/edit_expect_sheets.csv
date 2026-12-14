@@ -52,7 +52,7 @@ SEQ,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockR
 PLAN_START_YYYYMMDD,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Mobility & IT)
 MEASURE_NAME,Y,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Mobility & IT)
 MEASURE,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Mobility & IT)
-<DYNAMIC:LOOP>,,NONE,COND,,"RULES:[{""g"": ""RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) && COL(MEASURE)==\""WH_IN\"""", ""lock"": ""N"", ""ref"": ""EditButton:1826""}]",,기존행 SSP0015_ShipmentPSI:1826 LockRange2,,Shipment PSI(Mobility & IT)
+<DYNAMIC:LOOP>,,NONE,COND,,"RULES:[{""g"": ""COL(MEASURE)==\""WH_IN\"""", ""lock"": ""N"", ""ref"": ""EditButton:1826""}]",,기존행 SSP0015_ShipmentPSI:1826 LockRange2,,Shipment PSI(Mobility & IT)
 DIVISION_ID,Y,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Packer)
 FROM_SITE,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Packer)
 FROM_SITE_NM,Y,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Packer)
@@ -70,7 +70,7 @@ SEQ,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockR
 PLAN_START_YYYYMMDD,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Packer)
 MEASURE_NAME,N,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Packer)
 MEASURE,Y,NONE,N,,잠금 (EditButton:1788),,기존행 SSP0015_ShipmentPSI:1788 LockRange2,,Shipment PSI(Packer)
-<DYNAMIC:LOOP>,,NONE,COND,,"RULES:[{""g"": ""RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) && COL(MEASURE)==\""WH_IN\"""", ""lock"": ""N"", ""ref"": ""EditButton:1826""}]",,기존행 SSP0015_ShipmentPSI:1826 LockRange2,,Shipment PSI(Packer)
+<DYNAMIC:LOOP>,,NONE,COND,,"RULES:[{""g"": ""COL(MEASURE)==\""WH_IN\"""", ""lock"": ""N"", ""ref"": ""EditButton:1826""}]",,기존행 SSP0015_ShipmentPSI:1826 LockRange2,,Shipment PSI(Packer)
 DIVISION_ID,Y,Y,Y,,,,,,Shipment Request Detail
 STATUS,Y,Y,Y,,,,,,Shipment Request Detail
 REQUEST_ID,Y,Y,Y,,,,,,Shipment Request Detail

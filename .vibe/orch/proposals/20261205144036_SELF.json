@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:40:36+09:00",
   "ms": 1796449236122,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "결정 목록에 pn gate 판정 항목 기록",
   "title": "결정 목록에 P7 GATE 판정 항목 기록",
   "evidence": "교차검증 차이를 원인 분류만으로 통과로 볼지 결정할 항목이 결정 목록에 없음. P6 는 'P6 GATE 다시 판정' 절에 기록함",
@@ -18,12 +18,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T22:18:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:18:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8618, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2218"
+    },
+    {
+      "at": "2026-12-13T22:18:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T22:19:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T22:19:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. grep -n 'P7 GATE' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 2026-12-13 22:18:58 1줄(556행 N21 언급) → 반영 뒤 22:19:42 2줄(556행, 957행 새 절). ls Doc/vm_multi_project/p7/GATE_PASS: 22:19:32 No such file or directory 로 기록한 선택과 일치 · 변경 13개 파일 · 대상 목록 밖 변경 9개: Doc/_doc_style/orch-improve.js.style.csv, Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+      "log": ".vibe\\logs\\2026-12-13T22-18-49_20261205144036SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.9179322,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T22:28:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230944_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/verify/_TWO_SCREENS_DECISIONS.md",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797167909768,
+  "autoFp": "83bdac1a3e",
+  "applyStartMs": 1797167927522,
+  "aiEndMs": 1797167992411,
+  "verifyJudge": {
+    "at": "2026-12-13T22:19:57+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2218",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797167997850,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -n 'P7 GATE' Doc/verify/_TWO_SCREENS_DECISIONS.md 실행. 반영 전 1줄(556행 N21, 다른 결정의 언급) → 반영 뒤 2줄(556행, 957행 새 절 제목)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 1줄 이상. 반영 전부터 556행 1줄이 있어 새 절 957행으로 판정함. 957행 '## VM 멀티 프로젝트 P7 GATE 판정 (2026-12-13 22:19, 개선안 20261205144036_SELF)'"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "grep -n 'P7 GATE' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 2026-12-13 22:18:58 1줄(556행 N21 언급) → 반영 뒤 22:19:42 2줄(556행, 957행 새 절). ls Doc/vm_multi_project/p7/GATE_PASS: 22:19:32 No such file or directory 로 기록한 선택과 일치",
+    "note": "추가한 내용은 P7-6 항목 1행과 판정 뒤 바뀐 값 3줄임. 플랜 완료 조건은 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:505 에서 확인함. 교차검증은 다시 돌리지 않았고 1,227행은 개선안 20261205000556_SELF 반영 기록의 값임. 대기 안 20261205151558_SELF 는 GATE 판정 부분이 이번 절과 겹치고 단독 CR 줄바꿈 기준 결정만 남음"
+  },
+  "snap": "prop_20261205144036_SELF",
+  "earlyClosed": "2026-12-13T22:19:57+09:00"
 }

@@ -1,86 +1,191 @@
 {
- "id": "20261202181542_SELF",
- "at": "2026-12-02T18:15:42+09:00",
- "ms": 1796202942460,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/orchestra.js|상단사람확인줄은userasked조치지시를보고빼지만상황판사건칸의사용자확인n",
- "title": "사용자 지시 R356 같은 문제: tools/VibeManager/orchestra.js:701 상단 사람확인 줄은 userAsked(조치 지시)를 보고 빼지만 상황판 사건 칸의 '사용자 확인 n'과 경고 색은 상태값 need-user 하나만 봄. workb",
- "evidence": "규칙 R356 \"사용자가 조치를 지시한 사람확인 항목은 대기 상태로 넘어가도 같은 시점에 상단 사람확인 상자와 다른 알림 목록에서 뺌\" (원래 지시 2026-12-02 17:07 \"남은 대기 시험 재사용 조건도 점검해서 보완해주세요 그리고 VMO 에서 상단 노란박스의 사람확인에 대해서 클릭 후 조치지시를 하면 대기상태에 넘어 갔어도 노란박스에서는 제거해주세요.\") · tools/VibeManager/orchestra.js:701 iu=incs.filter(x=>x.status==='need-user').length",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "workbench.js:3288 postIncidents 항목에 userAsked: x.userAsked || '' 를 더함. orchestra.js:701 iu 필터에 `&&!x.userAsked` 를 더하고, 조치를 지시한 건은 '조치 지시' 건수로 따로 보이거나 io 에 넣음",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "사용자가 조치를 지시한 사람확인 항목은 대기 상태로 넘어가도 같은 시점에 상단 사람확인 상자와 다른 알림 목록에서 뺌 규칙을 tools/VibeManager/orchestra.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R356|tools/VibeManager/orchestra.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202181542_SELF",
+  "at": "2026-12-02T18:15:42+09:00",
+  "ms": 1796202942460,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|상단사람확인줄은userasked조치지시를보고빼지만상황판사건칸의사용자확인n",
+  "title": "사용자 지시 R356 같은 문제: tools/VibeManager/orchestra.js:701 상단 사람확인 줄은 userAsked(조치 지시)를 보고 빼지만 상황판 사건 칸의 '사용자 확인 n'과 경고 색은 상태값 need-user 하나만 봄. workb",
+  "evidence": "규칙 R356 \"사용자가 조치를 지시한 사람확인 항목은 대기 상태로 넘어가도 같은 시점에 상단 사람확인 상자와 다른 알림 목록에서 뺌\" (원래 지시 2026-12-02 17:07 \"남은 대기 시험 재사용 조건도 점검해서 보완해주세요 그리고 VMO 에서 상단 노란박스의 사람확인에 대해서 클릭 후 조치지시를 하면 대기상태에 넘어 갔어도 노란박스에서는 제거해주세요.\") · tools/VibeManager/orchestra.js:701 iu=incs.filter(x=>x.status==='need-user').length",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "workbench.js:3288 postIncidents 항목에 userAsked: x.userAsked || '' 를 더함. orchestra.js:701 iu 필터에 `&&!x.userAsked` 를 더하고, 조치를 지시한 건은 '조치 지시' 건수로 따로 보이거나 io 에 넣음",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T23:01:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T23:03:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7794, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self2302"
+    },
+    {
+      "at": "2026-12-10T23:04:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 23:09:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T23:12:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7794, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 23:12:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210231209_SELF"
+    },
+    {
+      "at": "2026-12-10T23:12:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-10 23:06) → 반영 뒤(23:09). node --check tools/VibeManager/orchestra.js: check_ok → orch_ok. node --check tools/VibeManager/workbench.js: wb_ok. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7794 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7794 FAIL 5'. 실패 파 · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/WORKLOG.md, tools/VibeManager/workbench.js",
+      "log": ".vibe\\logs\\2026-12-10T23-04-05_20261202181542SELF_claude_orch.log",
+      "sec": 343,
+      "costUsd": 0.8431808000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:38:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 조치를 지시한 사람확인 항목은 대기 상태로 넘어가도 같은 시점에 상단 사람확인 상자와 다른 알림 목록에서 뺌 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R356|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796911314338,
+  "autoFp": "652e814bad",
+  "applyStartMs": 1796911442832,
+  "aiEndMs": 1796911788798,
+  "verifyJudge": {
+    "at": "2026-12-10T23:09:59+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7794, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261210_self2302",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1796911927311,
+  "synced": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "반영 전(2026-12-10 23:06) → 반영 뒤(23:09). node --check tools/VibeManager/orchestra.js: check_ok → orch_ok. node --check tools/VibeManager/workbench.js: wb_ok. node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 294/296 PASS 7794 FAIL 5' → 'SOME FAIL 파일 294/296 PASS 7794 FAIL 5'. 실패 파일 t_spec_ctx.js(N1 NSCM 반환 키 35개), t_tokwatch.js(T5)는 반영 전부터 어긋난 항목과 같음. t_offthread.js 동시 실패는 혼자 다시 돌려 통과. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 126개 PASS, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: '위반 0' → '위반 0'",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orchestra.js, workbench.js 통과. run_all.js PASS 7794 FAIL 5로 반영 전과 같고 새 실패 0. t_webview_syntax.js ALL PASS"
+      }
+    ],
+    "note": "orchestra.js:756 iu 를 need-user && !userAsked 로 셈. 조치 지시 건 ia(need-user && userAsked)를 따로 셈. orchestra.js:761 사건 칸 합계 io+iu+ia, 경고 색은 iu 만, ia 는 'on' 색과 '조치 지시 n' 문구로 표시. workbench.js:4505 postIncidents 항목에 userAsked 를 더함. before_after 의 workbench.js:3288 은 지금 4505줄이고, 이 값이 없으면 orchestra.js 필터가 동작하지 않아 before_after 범위로 보고 그 한 줄만 Edit 함. 먼저 반영된 안 8건은 orchestra.js:756 iu 계산을 바꾸지 않았음(반영 전 756줄 원문 확인).",
+    "followups": [
+      {
+        "title": "R356 사건 칸 조치 지시 분리 시험 추가",
+        "evidence": "tools/VibeManager/orchestra.js:756 iu, ia 계산을 확인하는 t_*.js 시험이 없음(Grep 'userAsked' 결과 t_need_act.js, t_need_asked.js 2개만 있고 둘 다 orch-watch 줄을 확인함)",
+        "targets": [
+          "tools/VibeManager/test/t_orch_kpi_asked.js"
+        ],
+        "before_after": "시험 없음 → paintKpi 를 incs 표본(need-user 2건 중 userAsked 1건)으로 돌려 '사용자 확인 1 · 조치 지시 1'과 warn 색을 확인함",
+        "verify": "node tools/VibeManager/test/t_orch_kpi_asked.js · 반영 전 미측정(파일 없음) · 기대 PASS",
+        "rollback": "새 파일 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202181542_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

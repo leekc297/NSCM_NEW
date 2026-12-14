@@ -1,0 +1,37 @@
+{
+  "id": "20261213092326_SELF",
+  "at": "2026-12-13T09:23:26+09:00",
+  "ms": 1797121406102,
+  "source": "self",
+  "status": "pending",
+  "sig": "요구 원장 계약 specpack_vn.json 의 pattern 값 이름을 필요 기능 계산의 화면 패턴 이름과 맞춤",
+  "title": "요구 원장 계약 specpack_v1.json 의 pattern 값 이름을 필요 기능 계산의 화면 패턴 이름과 맞춤",
+  "evidence": "tools/packs/specpack_v1.json:40 pattern 설명 = '조회, 조회저장, 마스터디테일, 팝업'. tools/VibeManager/vm-tobe-propose.js:307 PATTERNS = 조회 그리드, 마스터-디테일, 계획 편집, 간트, 대시보드, 단말 입력, 출력. 계약 값 4개로 needsFromSpec 실행 결과 needs 0건, unknown 4건",
+  "targets": [
+    "tools/packs/specpack_v1.json",
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "specpack_v1.json pattern 설명 4개 이름 → 플랜 3.8.1 과 같은 7개 이름, 세미콜론 구분. vm-tobe-propose.js PATTERN_ALIAS 에 조회 → 조회 그리드, 마스터디테일 → 마스터-디테일 추가. 조회저장, 팝업은 대응하는 패턴을 정한 뒤 추가. 시험 파일은 이름 미확인이라 needsFromSpec 을 부르는 기존 시험에 별칭 표본 추가",
+  "verify": "node -e \"const t=require('./tools/VibeManager/vm-tobe-propose.js');console.log(JSON.stringify(t.needsFromSpec([{pattern:'조회'},{pattern:'마스터디테일'}])))\" 의 unknown 건수. 반영 전: 계약 값 4개 입력에서 '조회', '마스터디테일' 둘 다 unknown(2026-12-13 측정) → 기대값 unknown 0건, patterns 2건",
+  "rollback": "specpack_v1.json pattern 설명과 PATTERN_ALIAS 추가분 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205173342_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

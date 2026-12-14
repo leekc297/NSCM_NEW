@@ -29,6 +29,24 @@ except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.ab
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 csv.field_size_limit(10 ** 8)
 COLS = ['check', 'target', 'result', 'detail']
+_SCR_IDX = {}
+
+
+def indexed_screen_dir(mid, base=None):
+    """Doc/tobefacts/screens/<mid> 경로. 폴더가 있는데 screens/_index.csv screen_dir 에 없으면 '' 반환과 '인덱스에 없음' 경고.
+    메뉴ID가 바뀐 뒤 남은 옛 폴더를 지금 사실로 읽지 않음(2026-12-03 SCP0015). 인덱스 파일이 없으면 거르지 않음"""
+    base = base or os.path.join(ROOT, 'Doc', 'tobefacts', 'screens')
+    d = os.path.join(base, mid) if mid else ''
+    if not d or not os.path.isdir(d): return d
+    if base not in _SCR_IDX:
+        try:
+            with open(os.path.join(base, '_index.csv'), encoding='utf-8-sig') as f:
+                _SCR_IDX[base] = {r['screen_dir'].replace('\\', '/').split('/', 1)[-1] for r in csv.DictReader(f) if r.get('screen_dir')}
+        except OSError: _SCR_IDX[base] = None
+    idx = _SCR_IDX[base]
+    if idx is None or mid in idx: return d
+    print(f'[경고] {mid} 인덱스에 없음: tobefacts 화면 폴더가 screens/_index.csv 에 없어 읽지 않음({d})', file=sys.stderr)
+    return ''
 
 
 def rd(p):
@@ -102,6 +120,11 @@ def selftest():
              ('라벨이 다르면 잇지 않는다(변이)', rename_pairs(['A'], ['B'], lambda x: ('L1', '1'), lambda x: ('L2', '1')) == []),
              ('순번이 다르면 잇지 않는다(변이)', rename_pairs(['A'], ['B'], lambda x: ('L1', '1'), lambda x: ('L1', '2')) == []),
              ('후보가 둘이면 잇지 않는다', rename_pairs(['A'], ['B', 'C'], lambda x: ('L1', '1'), lambda x: ('L1', '1')) == [])]
+    import tempfile
+    with tempfile.TemporaryDirectory() as tb:  # 인덱스에 없는 임시 폴더 1개
+        for n in ('AAA0001', 'ZZZ9999'): os.makedirs(os.path.join(tb, n))
+        with open(os.path.join(tb, '_index.csv'), 'w', encoding='utf-8') as f: f.write('page_key,menu_id,screen_dir\na/b,AAA0001,screens/AAA0001\n')
+        cases.append(('화면 인덱스에 없는 폴더 읽지 않음 · 인덱스 행 폴더 읽음', bool(indexed_screen_dir('AAA0001', tb)) and indexed_screen_dir('ZZZ9999', tb) == ''))
     bad = 0
     for n, ok in cases:
         bad += 0 if ok else 1
@@ -112,14 +135,16 @@ def selftest():
 
 def main():
     a = sys.argv[1:]
+    # 2026-12-12 VMO 20261212102805_SELF: 모르는 옵션이면 사용법만 찍고 끝냄(인자 오류 = 3 · 2 는 FAIL 뜻). 종전엔 '--help' 가 화면 ID 로 들어가 Doc/verify/--HELP 를 만듦
+    bad = [x for x in a if x.startswith('-') and x != '--selftest']
+    if bad or not a:
+        print(__doc__); return 0 if bad and set(bad) <= {'-h', '--help'} else 3
     if '--selftest' in a:
         return selftest()
-    if not a:
-        print(__doc__); return 3
     mid = a[0].upper(); vd = os.path.join(ROOT, 'Doc', 'verify', mid); os.makedirs(vd, exist_ok=True)
-    tf = os.path.join(ROOT, 'Doc', 'tobefacts', 'screens', mid)
-    ep_path = os.path.join(tf, 'endpoints.csv'); endpoints = rd(ep_path)
-    consts = rd(os.path.join(tf, 'constants.csv'))
+    tf = indexed_screen_dir(mid)  # 화면 인덱스에 없는 옛 폴더는 읽지 않음 → M2, M6 '측정 경로 없음'
+    ep_path = os.path.join(tf or os.path.join(ROOT, 'Doc', 'tobefacts', 'screens', mid), 'endpoints.csv'); endpoints = rd(ep_path) if tf else []
+    consts = rd(os.path.join(tf, 'constants.csv')) if tf else []
     asis_meta = rd(os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', mid, 'dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv'))
     from dbconn import connect
     out = []

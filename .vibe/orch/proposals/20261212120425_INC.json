@@ -1,0 +1,46 @@
+{
+  "id": "20261212120425_INC",
+  "at": "2026-12-12T12:04:25+09:00",
+  "ms": 1797044665007,
+  "source": "incident",
+  "status": "pending",
+  "sig": "role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌림 n_inc 와 같음",
+  "title": "Role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌림(20261210173840_INC 와 같음)",
+  "evidence": "orch-vision.js:41 byRole = improveByRole !== false, orch-vision.js:249 noTimer: o.noTimer || byRole(), orch-afterwork.js:82, orch-roles.js:170, 424. harness.json orch.roleEnabled false, roleBatchPark true, improveByRole 없음. 창 로드 2026-12-12 10:58:32 뒤 consult.* 0건. 사건 20261212_120208_R12_ALL",
+  "targets": [
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/orch-afterwork.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: improveByRole 이 켜져 있으면 Role 이 꺼져 있어도 정기 컨설팅과 작업 뒤 컨설팅을 건너뜀. 후: improveByRole !== false, roleEnabled !== false, roleBatchPark 아님이 함께 참일 때만 Role 몫으로 보고 건너뜀. Role 이 꺼져 있으면 정기 컨설팅이 종전대로 돌고, Role 이 맡는 동안 U32 는 판정하지 않음",
+  "verify": "t_improve_by_role.js 에 roleEnabled false 면 noTimer false, 둘 다 켜져 있으면 noTimer true 시험 추가. t_orch_usercheck.js 에 Role 이 맡으면 [], Role 이 꺼졌고 consult.* 0건이면 fail 시험 추가. 이어서 run_all.js 실행. 지금 값: 창 로드 뒤 consult.* 0건, U32 fail 63분. 기대값: 반영하고 창을 다시 로드한 뒤 첫 실행(60초)에서 consult.request 또는 consult.hold 1건 이상(AI 한도 멈춤 중이면 제외), U32 fail 0건",
+  "rollback": "orch-vision.js, orch-afterwork.js, orch-usercheck.js 와 시험 2개를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "원인 1건(improveByRole 기본 켬과 Role 꺼짐의 조합). 같은 원인 사건 4건(20261210_173646_R12_ALL_2, 20261210_202327_R12_ALL_2, 20261211_153724_R12_ALL_2, 이번 건)은 개선안 미반영 상태의 반복이며 고친 뒤 재발이 아님",
+  "incident": "20261212_120208_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U32"
+    ],
+    "funcs": [
+      {
+        "file": "orch-vision.js",
+        "fn": "byRole"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "consultCadence"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

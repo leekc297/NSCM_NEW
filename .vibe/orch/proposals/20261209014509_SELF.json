@@ -3,7 +3,7 @@
   "at": "2026-12-09T01:45:09+09:00",
   "ms": 1796748309962,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gn db 팩 컴파일 실행 연결",
   "title": "G4 DB 팩 컴파일 실행 연결",
   "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 289줄 G4 게이트 'DB 팩 컴파일'. g4_db.js 는 compile.run=false 로만 남김. tools/packs/tobe-db/oracle19c/pack.json tobeDb.runner = tools/DbConn/run_sql.py, mssql 팩은 러너 없음",
@@ -20,12 +20,153 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T18:17:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T18:18:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8546, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1817"
+    },
+    {
+      "at": "2026-12-13T18:18:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 18:27:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T18:27:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 18:27:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213182737_SELF"
+    },
+    {
+      "at": "2026-12-13T18:27:38+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 기대값 = 시험 스키마 컴파일 오류 0건이 compile.errors 0 으로 기록 (실제 시험 스키마 컴파일은 실행하지 못함. dbconn.json 접속은 asis, tobe 2개뿐이고 ddl)"
+    },
+    {
+      "at": "2026-12-13T18:27:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-13 18:25:28, 임시 프로젝트 oracle19c, mssql): compile = {run:false, why}, errors 칸 없음, compile 함수 없음 → 반영 뒤(18:25:33): 확정 전 status unconfirmed, errors null. 확정 뒤 접속 결정 없음 status unmeasured, errors null. 가짜 접속 오류 0 이면 errors 0, 오류 1건이면 errors 1. node --check 3개 파일 SYNTAX_OK. g4_db.js --selftes · 변경 21개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p12/flow_test.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T18-18-54_20261209014509SELF_claude_orch.log",
+      "sec": 518,
+      "costUsd": 2.2329350000000003,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/Harness/generative/g4_db.js",
+        "tools/Harness/templates.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wb_vma_bgonly.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "tools/VibeManager/workbench.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-db/oracle19c/pack.json",
+        "tools/packs/tobe-db/oracle19c/selftest.py",
+        "Doc/vm_multi_project/p9/new_assets_class.csv",
+        "tools/packs/tobe-db/mssql/compile.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T18:34:11+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 88.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230520_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/Harness/generative/g4_db.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797153449739,
+  "autoFp": "dcdc73cb49",
+  "applyStartMs": 1797153532416,
+  "aiEndMs": 1797154051789,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "기대값 = 시험 스키마 컴파일 오류 0건이 compile.errors 0 으로 기록",
+      "why": "실제 시험 스키마 컴파일은 실행하지 못함. dbconn.json 접속은 asis, tobe 2개뿐이고 ddl_compile.js FORBIDDEN_CONN 이 둘 다 막음. 시험 접속 등록 안 20261209021009_SELF 는 시험 DB 없음으로 반려됨. 기록 경로는 가짜 접속으로 확인: g4_db.js --selftest S8 oracle19c, m",
+      "status": "open",
+      "at": "2026-12-13T18:27:36+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T18:27:36+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1817",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797154056181,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실제 시험 스키마 컴파일은 실행하지 못함. dbconn.json 접속은 asis, tobe 2개뿐이고 ddl_compile.js FORBIDDEN_CONN 이 둘 다 막음. 시험 접속 등록 안 20261209021009_SELF 는 시험 DB 없음으로 반려됨. 기록 경로는 가짜 접속으로 확인: g4_db.js --selftest S8 oracle19c, mssql '확정 뒤 오류 0 = db_design.json compile.errors 0' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g4_db.js",
+      "tools/packs/tobe-db/oracle19c/pack.json",
+      "tools/packs/tobe-db/oracle19c/selftest.py",
+      "tools/packs/tobe-db/mssql/pack.json",
+      "tools/packs/tobe-db/mssql/selftest.js",
+      "tools/packs/tobe-db/mssql/compile.js"
+    ],
+    "verify_result": "반영 전(2026-12-13 18:25:28, 임시 프로젝트 oracle19c, mssql): compile = {run:false, why}, errors 칸 없음, compile 함수 없음 → 반영 뒤(18:25:33): 확정 전 status unconfirmed, errors null. 확정 뒤 접속 결정 없음 status unmeasured, errors null. 가짜 접속 오류 0 이면 errors 0, 오류 1건이면 errors 1. node --check 3개 파일 SYNTAX_OK. g4_db.js --selftest 'ALL PASS 16'(반영 전 시험 6개), mssql selftest '결과 7/7 통과'(반영 전 6/6), oracle19c selftest 'RESULT PASS 12/12'(반영 전 11/11), t_gen_db.js 'ALL PASS PASS 121', t_gen_flow.js 'ALL PASS 73', ddl_check 'ALL PASS 8', g4_auth 'ALL PASS 6'. t_packs.js 'PASS 28 FAIL 2' 는 반영 전부터 어긋난 domain-scm 항목과 같음. 명령행(18:26:58): 등록 안 된 접속 = 종료 코드 3, db_design.json 없음 = 종료 코드 2. 실제 DB 컴파일은 미측정",
+    "note": "oracle19c 실행기는 앞선 안 20261208230523_SELF 의 ddl_compile.js 를 pack.json tobeDb.compile 로 연결함. 새 파일 tools/packs/tobe-db/mssql/compile.js 는 대상 폴더 안이며 되돌릴 때 삭제해야 함. mssql 실접속 경로(묶음 실행, XACT_STATE 확인, ROLLBACK)는 실제 DB 에서 미측정. GO 묶음 나누기는 등급 E 생성 DDL 40묶음으로 확인함. 전체 시험(run_all.js)은 지시에 따라 실행하지 않음",
+    "followups": [
+      {
+        "title": "flow.js 지점 4 DB 설계 확정 뒤 g4_db.js --compile 자동 실행",
+        "evidence": "tools/Harness/generative/flow.js STEPS 에 컴파일 단계가 없어 지점 4 확정 뒤 바로 G5 로 넘어감. g4_db.js --compile 은 사람이 명령으로 실행해야 함",
+        "targets": [
+          "tools/Harness/generative/flow.js",
+          "tools/VibeManager/test/t_gen_flow.js"
+        ],
+        "before_after": "지점 4 확정 뒤 컴파일 호출 없음 → 확정 직후 g4_db.js <루트> --compile 을 1회 실행하고 state.json 에 결과 기록. 종료 코드 1(컴파일 오류)이면 G5 앞에서 멈춤, 3(미측정)이면 미측정으로 표시하고 계속",
+        "verify": "node tools/VibeManager/test/t_gen_flow.js · 지금 값 ALL PASS 73, 지점 4 뒤 컴파일 호출 시험 없음 · 기대값 = 가짜 실행기에서 지점 4 확정 뒤 --compile 호출 1회, 종료 코드 1 이면 G5 실행 0회, 기존 73개 PASS 유지",
+        "rollback": "flow.js, t_gen_flow.js 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209014509_SELF",
+  "earlyClosed": "2026-12-13T18:27:36+09:00"
 }

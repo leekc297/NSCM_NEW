@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:27:52+09:00",
   "ms": 1796470072870,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/dbconn/dbconn.py|공용접속함수가조회상한calltimeout을걸지않음toolsharnessv",
   "title": "사용자 지시 R418 같은 문제: tools/DbConn/dbconn.py:95 공용 접속 함수가 조회 상한(call_timeout)을 걸지 않음. tools/Harness/verify 에서 dbconn 을 쓰는 64개 파일 중 query_l",
   "evidence": "규칙 R418 \"CheckList 실측 조회는 1번에 5분 상한을 두고 넘으면 기다리지 않고 오류(조치 대상)로 판정함\" (원래 지시 2026-12-03 23:20 \"조회 시 5분 이상 소요되는 것이 있으면 오류 로 판정하고 조치대상으로 설정해주세요. 조회 시간이 많이 걸리는 것 때문에 무한정 기다리면 안됩니다.\") · tools/DbConn/dbconn.py:95 cx = oracledb.connect(user=r['user'], password=r['password'], dsn=dsn)",
@@ -18,7 +18,68 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:53:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:55:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0353"
+    },
+    {
+      "at": "2026-12-10T03:55:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:57:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T03:57:17+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 같은 묶음 안 9건 편집이 섞이므로)"
+    },
+    {
+      "at": "2026-12-10T03:57:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-10 03:56:37 py_compile 통과(COMPILE_OK) · query_limit_s 값 default 300, write 0, limit0 0, limit60 60 · query_limit.py --selftest ALL PASS 14항목 · run_all.js 반영 전 → 반영 뒤 둘 다 미실행(묶음 지시로 blocked) · 변경 15개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_proc_registry.js, tools/VibeManager/test/t_wb_vmu_twin.js, tools/VibeManager/test/t_flow_panel_novscode.js",
+      "log": ".vibe\\logs\\2026-12-10T03-55-47_20261205202752SELF_claude_orch.log",
+      "sec": 86,
+      "costUsd": 0.6877118,
+      "files": [
+        "tools/Analysis/verify_query/ora_guide.csv",
+        "tools/DbConn/dbconn.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orch-mem.js",
+        "tools/VibeManager/prompt-relate.js",
+        "tools/VibeManager/test/t_proc_registry.js",
+        "tools/VibeManager/test/t_prompt_relate.js",
+        "tools/VibeManager/test/t_vma_restore.js",
+        "tools/VibeManager/test/t_wb_vmu_twin.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vma-restore.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_flow_panel_novscode.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:13+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-12T11:19:17+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-12T11:16:21+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "CheckList 실측 조회는 1번에 5분 상한을 두고 넘으면 기다리지 않고 오류(조치 대상)로 판정함 규칙을 tools/DbConn/dbconn.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,12 +89,60 @@
   "check": "S13",
   "selfKey": "S13|R418|tools/DbConn/dbconn.py",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 20:28:03",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796842349003,
+  "autoFp": "f7fbaabbd8",
+  "applyStartMs": 1796842546014,
+  "aiEndMs": 1796842633034,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 같은 묶음 안 9건 편집이 섞이므로 묶음 끝 VMO 게이트가 1회 실행(요청 지시). 대상이 파이썬 파일 1개라 웹뷰 구문 검사는 해당 없음. 대신 python -m py_compile tools/DbConn/dbconn.py = COMPILE_OK, query_limit_s() 기본",
+      "status": "closed",
+      "at": "2026-12-10T03:57:17+09:00",
+      "closedAt": "2026-12-12T11:19:17+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-12T11:16:21+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-10T03:57:17+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801654083593,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0353",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796842637765,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 같은 묶음 안 9건 편집이 섞이므로 묶음 끝 VMO 게이트가 1회 실행(요청 지시). 대상이 파이썬 파일 1개라 웹뷰 구문 검사는 해당 없음. 대신 python -m py_compile tools/DbConn/dbconn.py = COMPILE_OK, query_limit_s() 기본 300, write 0, limit0 0, limit60 60, python tools/Harness/verify/query_limit.py --selftest = ALL PASS(14항목)"
+      }
+    ],
+    "changed_files": [
+      "tools/DbConn/dbconn.py"
+    ],
+    "verify_result": "2026-12-10 03:56:37 py_compile 통과(COMPILE_OK) · query_limit_s 값 default 300, write 0, limit0 0, limit60 60 · query_limit.py --selftest ALL PASS 14항목 · run_all.js 반영 전 → 반영 뒤 둘 다 미실행(묶음 지시로 blocked)",
+    "note": "connect(name, cfg, write, limit) 에 limit 인자 추가. oracle = ALTER SESSION 뒤 cx.call_timeout = lim*1000, pyodbc = cx.timeout = lim(로그인 timeout=15 는 종전대로). pymssql 경로는 개선안 before_after 범위 밖이라 그대로 둠. 상한 값은 query_limit.LIMIT_S(QUERY_LIMIT_S), 불러오지 못하면 환경변수, 기본 300초. write=True 또는 limit=0 이면 상한 없음."
+  },
+  "snap": "prop_20261205202752_SELF",
+  "earlyClosed": "2026-12-10T03:57:17+09:00"
 }

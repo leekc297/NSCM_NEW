@@ -18,6 +18,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   let g = st.sweep(); chk('① 시작 시각 조회 전 = 지우지 않음', !g.some(x => x.runId === 'R_REUSE'));
   for (let i = 0; i < 200; i++) { await wait(500); g = st.sweep(); if (g.some(x => x.runId === 'R_REUSE')) break; }
   chk('② 주인 PID 가 항목 뒤에 시작한 프로세스 = 체인 지움', g.some(x => x.runId === 'R_REUSE'), JSON.stringify(g.map(x => x.runId)));
+  const gr = g.find(x => x.runId === 'R_REUSE');
+  chk('②-1 재사용 주인 체인의 gone 항목 = ownerReused true(개선안 20261203100141_INC)', !!gr && gr.ownerReused === true, JSON.stringify(gr && { owner: gr.owner, ownerReused: gr.ownerReused }));
+  chk('②-2 ownerReused(주인, t0) = true · 항목 뒤 t0 = false', st.ownerReused(child.pid, old) === true && st.ownerReused(child.pid, Date.now() + 1000) === false);
   const s = st.snapshot();
   chk('③ 같은 작업(VMW) 항목도 지움', !(s.jobs || []).some(j => j.job === 'J_REUSE'));
   chk('④ 항목보다 먼저 시작한 주인 = 그대로', (s.chains || []).some(c => c.runId === 'R_LIVE'));

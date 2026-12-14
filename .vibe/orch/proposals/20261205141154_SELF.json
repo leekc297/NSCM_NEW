@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:11:54+09:00",
   "ms": 1796447514203,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "history count revert reapply",
   "title": "반복 수정 집계에서 VMO 되돌림 절을 빼고, 같은 개선안의 재반영은 파일마다 1번만 셈",
   "evidence": "orch-improve.js:983 clRecord가 되돌림 절에도 kind defect와 reverted:true를 남김. orch-history.js:179 applyRecords는 reverted를 무시함. orch-history.js:444~451 buildStats는 절마다 kindDays를 올림. cl_records.jsonl pack.json reverted:true 147줄. stats.json pack.json kindDays.defect 12-05 143, 12-04 11 · 진단 사다리 묶음 L3|edits|pack.json",
@@ -33,7 +33,102 @@
   "levelWhy": "pack.json 7일 결함 수정 154건, 기준 4건 이상. 사례 154건이 같은 집계 함수(buildStats)의 같은 가정(CHANGELOG 절 1개 = 결함 수정 1건)을 공유함. 같은 가정은 반영과 되돌림이 되풀이된 모든 파일에 걸림",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T07:11:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:15:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0711"
+    },
+    {
+      "at": "2026-12-10T07:15:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:22:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(8.5초), 문장 규칙 위반 0 · 12.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T07:22:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-10 07:19~07:21. node --check orch-history.js, t_orch_history.js → CHECK_OK. t_orch_history.js ALL PASS. 대상 시험 14개 파일 전부 exit 0 ALL PASS(t_fs_retry 29, t_offthread 15, t_orch_histauto 10, t_orch_history_kind 71, t_orch_hotreload 40, t_orch_improve 99, t_orch_ladder 104, t_orch_ladder_recur_ti · 변경 54개 파일 · 대상 목록 밖 변경 39개: Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+      "log": ".vibe\\logs\\2026-12-10T07-15-24_20261205141154SELF_claude_orch.log",
+      "sec": 380,
+      "costUsd": 1.6661560000000002,
+      "files": [
+        "Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/004_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/005_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/006_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/007_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/004_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/005_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/006_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/007_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/008_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/009_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/010_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/011_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/012_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/013_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/004_open_ShipmentLotSize_Input_Delete_Popup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/005_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/006_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/007_open_Model_by_DivisionPopup.jpg",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_REPORT_asislive_open_20261201.md",
+        "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_job_resume.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "Doc/_doc_style/t_orch_history.js.style.csv",
+        "Doc/asislive/SCP0037/winlist_watch.py",
+        "Doc/asislive/_cmd_scenrun_071754/001.req",
+        "Doc/asislive/_cmd_scenrun_071754/_ready.txt",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/002_open.jpg",
+        "Doc/verify/_REPORT_asislive_btnfail_20261203.md",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_out.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:26:24+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:56+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
   "plain": {
     "what": "VMO가 반영했다가 되돌린 기록과 같은 안을 다시 반영한 기록을 '여러 번 고친 파일' 건수에서 1번으로 줄입니다.",
     "risk": "사람이 쓴 절이나 개선안 번호가 없는 절은 종전대로 셉니다. 되돌림이 많은 파일의 반복 수정 경고가 줄어듭니다.",
@@ -81,12 +176,70 @@
     "tools/VibeManager/test/t_runs_log.js",
     "tools/VibeManager/test/t_s6_group.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 14:30:34",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796854302448,
+  "autoFp": "a69faa19cd",
+  "applyStartMs": 1796854523102,
+  "aiEndMs": 1796854905034,
+  "verifyJudge": {
+    "at": "2026-12-10T07:21:49+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
   },
-  "autoWaitMs": 1801632634786,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(8.5초), 문장 규칙 위반 0 · 12.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0711",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796854922281,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "개선안의 node -e 명령은 init 없이 h.collect 를 불러 'TypeError: getPaths is not a function'(07:17:18)으로 끝남. 같은 순서(parseChangelog → applyProposalKind → applyRecords → _buildStats)로 CHANGELOG 절만 메모리에서 집계하는 v1.js 로 잼(저장소 파일 쓰기 없음). 반영 전 07:17:40 pack.json kindDays.defect {\"2026-12-09\":1,\"2026-12-04\":6} kinds.defect 7 → 반영 뒤 07:20:43 {\"2026-12-04\":6,\"2026-12-09\":1} 7, reverted 0, reapplied 0. 개선안 근거의 154는 지금 CHANGELOG 에서 다시 나오지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 pack.json 결함 7 = 7일 안 pack.json 을 고친 서로 다른 개선안 수 7(되돌림 절 뺌). 전체: 되돌림 표시 절 0 → 297, 7일 반복 수정 파일 37 → 17"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 값을 이번에 잼(pack.json 7, 반복 수정 파일 37, 되돌림 절 297건 중 결함 285, 같은 (파일, 개선안) 쌍 2번 이상 36쌍, 넘는 절 61)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history.js tools/VibeManager → ALL PASS. 새 시험 6건 PASS: '반영, 되돌림, 재반영 3절 = 결함 1, 되돌림 1, 재반영 1' {defect:1, kd:{2026-12-10:1}, rv:1, ra:1} · '되돌림 절만 있는 기록(reverted:true) = 결함 0' · 기록 없는 옛 되돌림 절 = 결함 0 · 7일 넘게 떨어진 재반영 = 2 · 다른 approveId = 2 · approveId 없는 사람 절 = 2"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history.js"
+    ],
+    "verify_result": "2026-12-10 07:19~07:21. node --check orch-history.js, t_orch_history.js → CHECK_OK. t_orch_history.js ALL PASS. 대상 시험 14개 파일 전부 exit 0 ALL PASS(t_fs_retry 29, t_offthread 15, t_orch_histauto 10, t_orch_history_kind 71, t_orch_hotreload 40, t_orch_improve 99, t_orch_ladder 104, t_orch_ladder_recur_time 25, t_orch_selfcheck 51, t_orch_selfcheck_stale 17, t_orch_usercheck 734, t_orch_userrule 28, t_runs_log 11, t_s6_group 12). pack.json 결함 7 → 7(서로 다른 개선안 7과 일치). 7일 반복 수정 파일 37 → 17. 문장 규칙: 'orch-history.js | 문장 47 | 위반 0'(반영 전 0), 't_orch_history.js | 문장 327 | 위반 21'(반영 전 사본 .bak_20261210_self0711 21, 처음 22로 늘었던 가운뎃점 1건을 고침).",
+    "note": "개선안 verify 명령은 init 없이 h.stats() 를 불러 그대로 실행할 수 없음. 같은 집계를 메모리에서 하는 스크립트(%TEMP%/vmo_hist/v1.js, v2.js)로 잼. 실제 수집(stats.json, WORKLOG.md 다시 쓰기)은 하지 않음. 다음 이력 수집 때 반영됨. 새 시험이 수정 전 코드에서 실패하는지는 실행하지 않음(수정 전에는 reverted, reapplied 칸이 없어 v.reverted === 1 조건이 거짓). 전체 시험 run_all.js 는 묶음 끝 VMO 게이트 몫이라 실행 안 함. 대상의 다른 시험 파일 14개는 수정 없이 실행만 함."
+  },
+  "snap": "prop_20261205141154_SELF",
+  "earlyClosed": "2026-12-10T07:22:02+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

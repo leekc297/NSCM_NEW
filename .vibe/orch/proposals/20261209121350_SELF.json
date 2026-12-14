@@ -1,0 +1,189 @@
+{
+  "id": "20261209121350_SELF",
+  "at": "2026-12-09T12:13:50+09:00",
+  "ms": 1796786030534,
+  "source": "self",
+  "status": "applied",
+  "sig": "harness.json 프로젝트 전용 폴더 안 이동 행 재판정",
+  "title": "harness.json, 프로젝트 전용 폴더 안 이동 행 재판정",
+  "evidence": "개선안 근거는 harness.json 과 AsisLive, AsisLocal, Analysis, CloudPkg, CommonSync 를 프로젝트 전용으로 적음. move_list.csv 는 harness.json 과 이 5개 폴더 안 322개 파일(AsisLive 36, AsisLocal 11, Analysis 266, CloudPkg 2, CommonSync 7)을 이동으로 올림",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "before_after": "이동 322개와 harness.json → 파일마다 남김, 이동, 나눔 판정과 사유 기재",
+  "verify": "move_list 이동 행 중 5개 폴더와 harness.json 건수, 지금 323(322 + harness.json). 기대: 재판정 사유가 적힌 행 수 = 323",
+  "rollback": "move_list.csv 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T19:15:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:16:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:59:45), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1915"
+    },
+    {
+      "at": "2026-12-13T19:16:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 19:21:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T19:21:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 19:22:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261213192200_SELF, 20261213192202_SELF, 20261213192204_SELF, 20261213192206_SELF"
+    },
+    {
+      "at": "2026-12-13T19:22:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 19:21:15 반영 전: 대상 323, 구분 이동 323, 재판정 사유 행 0 → 19:21:20 반영 뒤: 대상 323, 구분 이동 54, 남김 269, 재판정 사유 행 323. 백업(.bak_20261213_self1915) 대조: 행 수 15937 = 15937, 바뀐 행 323, 대상 밖 0, 바뀐 칸 비고 323, 구분 269, BOM 같음. 구분 전체 이동 2150 → 1881, 제외 13787 그대로. python p9_move.py --selftest: 'selftest PASS 19 FAIL 0 · 변경 18개 파일 · 대상 목록 밖 변경 15개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p9/patches/manual/vibemanager/claim_proposal.js.diff, Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff, Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff",
+      "log": ".vibe\\logs\\2026-12-13T19-16-21_20261209121350SELF_claude_orch.log",
+      "sec": 333,
+      "costUsd": 2.3537941999999994,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/claim_proposal.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_packs.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_project_create.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_vibe_ctx.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_model.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_wizard_panel.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-tobe-propose.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-model.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-wizard-panel.js.diff"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:26:57+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.8초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103358_SELF",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/move_list.csv",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797156927718,
+  "autoFp": "9bc9150ded",
+  "applyStartMs": 1797156980630,
+  "aiEndMs": 1797157314733,
+  "verifyJudge": {
+    "at": "2026-12-13T19:21:59+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1915",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797157319348,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 %TEMP%/p9rj/verify.py. 반영 전 19:21:15 '대상(제외 아닌 행) 323 구분 {이동: 323}' → 반영 뒤 19:21:20 '대상 323 구분 {이동: 54, 남김: 269}'. 반영 전 값 323 이 안에 적힌 값과 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령. 재판정 사유 행 반영 전 0 → 반영 뒤 323(남김 269, 나눔 30, 이동 24). 기대 323"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv"
+    ],
+    "verify_result": "2026-12-13 19:21:15 반영 전: 대상 323, 구분 이동 323, 재판정 사유 행 0 → 19:21:20 반영 뒤: 대상 323, 구분 이동 54, 남김 269, 재판정 사유 행 323. 백업(.bak_20261213_self1915) 대조: 행 수 15937 = 15937, 바뀐 행 323, 대상 밖 0, 바뀐 칸 비고 323, 구분 269, BOM 같음. 구분 전체 이동 2150 → 1881, 제외 13787 그대로. python p9_move.py --selftest: 'selftest PASS 19 FAIL 0'(19:21:21)",
+    "note": "앞선 반영 20261209143140_SELF 는 quick.json, user_rules.json 행을 다뤄 이 안의 323행과 겹치지 않음. 나눔 30행은 p9_move.py 가 구분 '이동' 행만 복사하므로 구분을 이동으로 두고 비고에 '재판정 나눔'으로 적음. 분류, 팩 칸은 대기 안 20261213182937_SELF 범위라 고치지 않음. 플랜 5.3절은 배치 속도 점검, LOOKUP 이관 업무를 NSCM 전용으로 적었으나 perf_check.py, lookup_migrate.py 는 pack.json 구성원이고 split_list 에 나누는 방법이 있어 나눔으로 판정함. NSCM 값 줄 수는 낱말 패턴으로 센 값이라 패턴 밖 값은 미확인.",
+    "followups": [
+      {
+        "title": "stay_list.csv, split_list.csv 를 move_list 재판정에 맞추기",
+        "evidence": "move_list.csv 남김 269건 중 stay_list.csv 에 있는 것 0건. split_list.csv 에 남김 파일 19개(45행)가 있고, 나눔 30건 중 22건은 split_list 에 없음. 2026-12-13 19:21 측정. 대기 안 20261213182937_SELF 는 분류 불일치 290건과 PROJECT 147건만 다뤄 범위가 일부만 겹침",
+        "targets": [
+          "Doc/vm_multi_project/p9/stay_list.csv",
+          "Doc/vm_multi_project/p9/split_list.csv"
+        ],
+        "before_after": "stay_list 에 남김 269건 추가, split_list 에서 남김 19파일 45행 제거, 나눔 22파일의 대상 줄과 나누는 방법 추가",
+        "verify": "move_list.csv 구분 남김 경로 중 stay_list 경로에 있는 건수: 지금 0, 기대 269. split_list 파일 중 move_list 구분 남김인 행: 지금 45, 기대 0. 비고가 '재판정 나눔'으로 시작하는 경로 중 split_list 에 없는 건수: 지금 22, 기대 0",
+        "rollback": "두 파일을 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "tools_other.diff 에서 NSCM 에 남는 파일 9개 패치 빼기",
+        "evidence": "tools_other.diff 가 남김으로 바뀐 9파일을 고침: ssp_batch_vt/fetch_facts.py, fix6_gen.py, vt.py, ssp_flow.py, ssp_it_precheck/sqlplus_dryrun.py, ssp_master.py, ssp_ref.py, ssp_ref_extract.py, ssp_shipplan.py. VibeCore 로 복사되지 않으므로 그 사본에는 패치 대상 파일이 없음. harness.diff 는 다른 안이 반영 중이라 읽지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/tools_other.diff",
+          "Doc/vm_multi_project/p9/patches/index.csv"
+        ],
+        "before_after": "남김 9파일 절 포함 → 제외. NSCM 에 남는 파일이 CORE 도구를 찾는 데 필요한 수정은 NSCM 쪽 패치로 따로 둠",
+        "verify": "tools_other.diff 의 '+++ b/' 경로 중 move_list.csv 구분 남김인 파일 수: 지금 9, 기대 0",
+        "rollback": "두 파일을 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "settings_draft.md 의 harness.json 경로를 프로젝트 쪽으로 고치기",
+        "evidence": "settings_draft.md:40 은 'harness.json 은 CORE 로 이동(move_list.csv:2803)'으로 적고, 51, 56줄은 harness.json 경로를 CORE 기준으로 바꾸라고 적음. 재판정은 남김이고 core_root_design.md 3절도 harnessFile 을 프로젝트 파일로 적음",
+        "targets": [
+          "Doc/vm_multi_project/p9/settings_draft.md"
+        ],
+        "before_after": "40, 51, 56줄 CORE 경로 기준 → 프로젝트 루트의 tools/Harness/harness.json 기준(NSCM_HARNESS_JSON 우선은 그대로)",
+        "verify": "settings_draft.md 에서 harness.json 을 CORE 기준으로 적은 줄 수: 지금 3(40, 51, 56줄), 기대 0",
+        "rollback": "settings_draft.md 를 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "이동하는 도구가 NSCM 에 남는 파일을 읽는 자리 보완 패치",
+        "evidence": "common_sync.py:45 STATE = HERE/state.json, common_sync.py:60 HERE/be_local_keep.txt 는 도구 폴더에서 읽는데 두 파일은 남김임. tools_other.diff 에 이 두 자리를 고치는 줄 없음. tools/Docs/ops_tobe.py:232 는 남김인 ssp_batch_flow 를 import 하고 실패하면 SB = None 으로 넘어가 배치 사실이 빠짐. pack.json 구성원 행 중 남김 파일을 가리키는 것 77행",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/tools_other.diff",
+          "Doc/vm_multi_project/p9/patches/docs.diff",
+          "Doc/vm_multi_project/p9/patches/packs.diff"
+        ],
+        "before_after": "도구 폴더 기준 읽기 → 프로젝트 루트의 tools/CommonSync, tools/Analysis 기준 읽기. 팩 구성원 목록에서 남김 파일 77행 제외",
+        "verify": "tools_other.diff 의 추가, 삭제 줄 중 state.json 또는 be_local_keep 을 포함한 줄: 지금 0, 기대 2 이상. 패치를 적용한 사본의 pack.json 에서 move_list 구분 남김인 file 행: 저장소 원문 기준 지금 77, 기대 0",
+        "rollback": "패치 파일을 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209121350_SELF",
+  "earlyClosed": "2026-12-13T19:21:59+09:00"
+}

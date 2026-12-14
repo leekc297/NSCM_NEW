@@ -1,0 +1,29 @@
+{
+  "id": "20261213142019_SELF",
+  "at": "2026-12-13T14:20:19+09:00",
+  "ms": 1797139219816,
+  "source": "self",
+  "status": "pending",
+  "sig": "mes query_grid.json 화면 목록에 inv_trans_list 추가 행 편집 설명 보완",
+  "title": "MES query_grid.json 화면 목록에 INV_TRANS_LIST 추가, 행 편집 설명 보완",
+  "evidence": "tools/packs/domain/mes/ui_patterns/query_grid.json:5~15 screens 에 INV_TRANS_LIST 없음. 61행 grid.edit '기준정보 화면만 행 편집'이 S 등급 입출고 행 입력과 어긋남. 생성기 g6_spec.js:127 은 '조회 전용' 문구만 판정에 써서 생성 결과의 편집 가능 여부는 막히지 않음",
+  "targets": [
+    "tools/packs/domain/mes/ui_patterns/query_grid.json"
+  ],
+  "before_after": "screens 9개 → 10개(INV_TRANS_LIST 추가), grid.edit '기준정보 화면만 행 편집' → '기준정보 화면과 INV_TRANS_LIST 행 편집'",
+  "verify": "modules.csv 의 pattern=query_grid 행과 query_grid.json screens 를 대조함. 파일을 읽어 확인한 지금 값은 screens 에 없는 화면 1건(INV_TRANS_LIST), 기대값 0건. node tools/packs/domain/_lib/domain_check.js mes 는 지금 errors 0, 기대값 errors 0",
+  "rollback": "query_grid.json 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209061557_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

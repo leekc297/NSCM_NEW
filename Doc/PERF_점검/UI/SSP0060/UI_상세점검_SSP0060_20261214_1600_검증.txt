@@ -1,0 +1,18 @@
+SQL*Plus 실행 확인 (사내 ZIOUI1, 2026-12-14). 오류 줄 0건, 19.1초
+[로그 호출 없음] P_SSP0060_GET_SHIPMENT_PLAN 최근 3일 기록 없음. 기본 조건으로 실행
+[로그 호출 없음] P_SSP0060_GET_SHIPMENT_PLAN_DETAIL 최근 3일 기록 없음. 기본 조건으로 실행
+[회차] 메인 1회차 0.30초(프로시저 0.25, 결과 읽기 0.05), 마지막 커서 행 1
+[시간 구성] 메인 1회차, CPU used by this session 0.30초, parse count (hard) 0, parse time elapsed 0.00초, physical reads 0, session logical reads 44336, user I/O wait time 0.00초
+[회차] 메인 2회차 0.36초(프로시저 0.31, 결과 읽기 0.05), 마지막 커서 행 1
+[시간 구성] 메인 2회차, CPU used by this session 0.36초, parse count (hard) 0, parse time elapsed 0.00초, physical reads 0, session logical reads 44616, user I/O wait time 0.00초
+[회차] 상세 1회차 0.65초(프로시저 0.00, 결과 읽기 0.65), 마지막 커서 행 25
+[시간 구성] 상세 1회차, CPU used by this session 0.66초, parse count (hard) 0, parse time elapsed 0.00초, physical reads 0, session logical reads 94458, user I/O wait time 0.00초
+[회차] 상세 2회차 0.63초(프로시저 0.00, 결과 읽기 0.63), 마지막 커서 행 25
+[시간 구성] 상세 2회차, CPU used by this session 0.63초, parse count (hard) 0, parse time elapsed 0.00초, physical reads 0, session logical reads 94456, user I/O wait time 0.00초
+[로그 호출 없음] P_SSP0060_GET_SHIPMENT_PLAN 최근 3일 기록 없음. 기본 조건으로 실행
+[로그 호출 없음] P_SSP0060_GET_SHIPMENT_PLAN_DETAIL 최근 3일 기록 없음. 기본 조건으로 실행
+[회차] 메인 실측 0.85초(프로시저 0.79, 결과 읽기 0.06), 마지막 커서 행 1
+[시간 구성] 메인 실측, CPU used by this session 0.84초, parse count (hard) 0, parse time elapsed 0.00초, physical reads 0, session logical reads 124881, user I/O wait time 0.00초
+[문장] 메인 실측 줄 2045, 0z8620m9yt2pt:3, 계획 3103593847, 0.51초, 읽기 80484, 디스크 0
+[회차] 상세 실측 0.71초(프로시저 0.00, 결과 읽기 0.71), 마지막 커서 행 25
+[시간 구성] 상세 실측, CPU used by this session 0.71초, parse count (hard) 0, parse time elapsed 0.00초, physical reads 0, session logical reads 94456, user I/O wait time 0.00초

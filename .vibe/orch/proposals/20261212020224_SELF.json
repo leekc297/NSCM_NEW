@@ -1,0 +1,168 @@
+{
+  "id": "20261212020224_SELF",
+  "at": "2026-12-12T02:02:24+09:00",
+  "ms": 1797008544871,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/vibe ctx.js|agentmodel기본값이모델id고정문자열이라매일받아오는목록modelli",
+  "title": "사용자 지시 R492 같은 문제: tools/VibeManager/vibe-ctx.js:224 agentModel 기본값이 모델 ID 고정 문자열이라 매일 받아 오는 목록(model-list.js)에 새 Opus 가 나와도 기본값이 바뀌지 않음",
+  "evidence": "규칙 R492 \"고정 목록으로 두던 외부 선택지(AI 모델 목록)는 매일 첫 실행 때 최신 목록을 다시 모으고 모든 선택칸이 그 목록을 씀\" (원래 지시 2026-12-07 14:16 \"AI MODEL 의 경우 메일 최초 실행 시 최신 MODEL 목록을 재취합 할 수 있도록 해주세요. 현재 설정된 MODEL 목록의 경우최신 모델과는 다릅니다.\") · tools/VibeManager/vibe-ctx.js:224 claudeDelay: Number(get('claudeStartupDelayMs') || 6000), agentDriver: get('agentDriver') || 'claude-cli', agentModel: get('agentModel') || 'claude-opus-5-5',",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "고정 문자열 대신 require('./model-list').defaultModel(설정값)을 씀. 목록이 비면 'opus' 별칭으로 돌아감",
+  "verify": "node --check tools/VibeManager/vibe-ctx.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/vibe-ctx.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T17:40:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:41:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/303개 파일 통과(PASS 8136, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:26:19), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1740"
+    },
+    {
+      "at": "2026-12-12T17:41:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 17:42:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T17:43:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 6개 통과(5.1초), 문장 규칙 위반 0 · 60.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 17:44:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212174359_SELF"
+    },
+    {
+      "at": "2026-12-12T17:44:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-12 17:41(반영 전) → 17:42(반영 뒤). node --check vibe-ctx.js: OK → SYNTAX_OK. agentModel 값(목록에 시험용 claude-opus-9-1 추가): 설정 비움 claude-opus-5-5 → claude-opus-9-1, 현재 설정 claude-opus-5-5 → claude-opus-5-5, package.json 기본값 + 새 Opus claude-opus-5-5 → claude-opus-5-5(바뀌지 않음). 시험: t_vibe_ctx 'ALL PASS  5 · 변경 8개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/t_orch_roles.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T17-41-10_20261212020224SELF_claude_orch.log",
+      "sec": 102,
+      "costUsd": 0.8900368000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "Doc/_doc_style/t_orch_roles.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T17:48:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:20+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "plain": {
+    "what": "고정 목록으로 두던 외부 선택지(AI 모델 목록)는 매일 첫 실행 때 최신 목록을 다시 모으고 모든 선택칸이 그 목록을 씀 규칙을 tools/VibeManager/vibe-ctx.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R492|tools/VibeManager/vibe-ctx.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797064817892,
+  "autoFp": "9e854f304c",
+  "applyStartMs": 1797064869910,
+  "aiEndMs": 1797064973145,
+  "verifyJudge": {
+    "at": "2026-12-12T17:42:58+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 6개 통과(5.1초), 문장 규칙 위반 0 · 60.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1740",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797065038977,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-12 17:41(반영 전) → 17:42(반영 뒤). node --check vibe-ctx.js: OK → SYNTAX_OK. agentModel 값(목록에 시험용 claude-opus-9-1 추가): 설정 비움 claude-opus-5-5 → claude-opus-9-1, 현재 설정 claude-opus-5-5 → claude-opus-5-5, package.json 기본값 + 새 Opus claude-opus-5-5 → claude-opus-5-5(바뀌지 않음). 시험: t_vibe_ctx 'ALL PASS  55' → 'ALL PASS  58', t_spec_ctx 'ALL PASS  19' → 'ALL PASS  19', t_project_roundtrip 'ALL PASS 19/19' → 'ALL PASS 19/19', t_orch_hotreload 'ALL PASS 40' → 'ALL PASS 40', t_skills 'ALL PASS  PASS 15' → 'ALL PASS  PASS 15', t_vm_projects 'ALL PASS  39' → 'ALL PASS  39', t_model_list 반영 전 미측정 → 'ALL PASS'. doc_style.py: vibe-ctx.js 위반 0 → 0, t_vibe_ctx.js 위반 0 → 0.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트가 판정하는 항목. node --check 는 실행해 SYNTAX_OK. run_all.js 전체는 묶음 지시에 따라 실행하지 않음. vibe-ctx.js 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님"
+      }
+    ],
+    "note": "package.json:539 의 agentModel 기본값이 claude-opus-5-5 라 설정을 비우기 전에는 새 기본값 계산이 쓰이지 않음. extension.js:110 은 20261212020226_SELF 대상이라 고치지 않음. 대상 시험 파일 5개(t_orch_hotreload, t_project_roundtrip, t_skills, t_spec_ctx, t_vm_projects)는 고칠 곳이 없어 실행만 함.",
+    "followups": [
+      {
+        "title": "package.json vibeManager.agentModel 기본값 claude-opus-5-5 를 빈 값으로 바꿔 목록의 최상위 Opus 가 쓰이게 함",
+        "evidence": "tools/VibeManager/package.json:539 \"default\": \"claude-opus-5-5\". ~/.vibe-manager/user-settings.json 에 agentModel 없음인데 vm-settings.get('agentModel') = claude-opus-5-5. 목록에 claude-opus-9-1 을 넣고 잰 vibe-ctx agentModel = claude-opus-5-5(2026-12-12 17:42)",
+        "targets": [
+          "tools/VibeManager/package.json"
+        ],
+        "before_after": "default \"claude-opus-5-5\" → \"\". description 에 '비우면 모델 목록의 최상위 Opus' 를 적음. extension.js:110 고정값은 20261212020226_SELF 가 처리",
+        "verify": "node -e \"console.log(JSON.stringify(require('./tools/VibeManager/vm-settings').get('agentModel')))\" 지금 \"claude-opus-5-5\" → 기대 \"\". node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 지금 ALL PASS 58 → 기대 ALL PASS 58",
+        "rollback": "package.json 의 default 를 claude-opus-5-5 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212020224_SELF",
+  "earlyClosed": "2026-12-12T17:43:59+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
+}

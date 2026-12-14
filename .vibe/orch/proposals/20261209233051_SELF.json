@@ -1,0 +1,109 @@
+{
+  "id": "20261209233051_SELF",
+  "at": "2026-12-09T23:30:51+09:00",
+  "ms": 1796826651306,
+  "source": "self",
+  "status": "applied",
+  "sig": "doc_proof.py 에 selftest 추가 split_rules project_na 측정 판정 정규식 c_reasons 원인 분류 표본",
+  "title": "doc_proof.py 에 --selftest 추가(split_rules, project_na, 측정 판정 정규식, c_reasons 원인 분류 표본)",
+  "evidence": "입력 key S1|tools/Harness/verify/doc_proof.py(227줄, 우선순위 2). 순수 함수 doc_proof.py:31 split_rules, :41 project_na, 정규식 :22 RX, :23 INH, :47 c_reasons(V, rules, refs)는 V 폴더만 읽고 V 에 _doc_proof_c.csv 를 씀. doc_proof.py:124~126(R281)은 인자가 있으면 사용법을 찍고 2 로 끝나므로 --selftest 는 __main__(226~227줄)에서 받아야 함. grade(179줄)는 main 안 중첩 함수라 표본 밖임",
+  "targets": [
+    "tools/Harness/verify/doc_proof.py"
+  ],
+  "before_after": "전: python doc_proof.py --selftest 는 R281 분기로 사용법을 찍고 종료 2. 후: selftest() 추가, __main__ 을 sys.exit(selftest() if '--selftest' in sys.argv else main()) 로 바꿈. main 의 R281 검사는 그대로 둠. 표본 ① split_rules('A1; C4,E1  K-SA') → ['A1','C4','E1','K-SA'], split_rules('') → [] ② project_na({'tobe_ref':'대상 아님(프로젝트 종류)'}) True, ({'evidence':'[대상 아님 · 신규 프로젝트] x'}) True, ({'evidence':'대상 아님 플랜 3.8.2'}) True, ({'evidence':'대상 아님'}) False ③ RX.match('E2E 조회') 참, RX.match('LLM') 거짓, INH.search('행 집계 3행') 참, INH.search('규칙 C4 판정 12행') 참 ④ tempfile 폴더 V 에 S1/verify_ledger.csv(rule_id C4 행 5개: result NOT_RUN source 빈 값, NA, ERROR, applicable N, source GENERAL, 그리고 tobe_ref '대상 아님(프로젝트 종류)' 행 1개)를 쓰고 c_reasons(V, ['C4'], {'C4': 1}) 실행 → V/_doc_proof_c.csv 의 C4 행 미실행 1, 대상없음 1, 경로오류 1, 적용불가 1, 집계행 1(프로젝트 종류 행은 빠짐). 끝에 ALL PASS(0) 또는 SOME FAIL(1). 저장소 Doc/verify 쓰기 없음. 반영 직전 다시 읽음. 대기 안 20261205192502_SELF(원천 파일 없을 때 Traceback)가 먼저 반영됐으면 그 부분은 건드리지 않음. 반영 뒤 _ENGINE_MASTER.md 한 줄 기록.",
+  "verify": "1) python tools/Harness/verify/doc_proof.py --selftest → 반영 전 사용법 출력 뒤 종료 2(doc_proof.py:124~126 로 확인, 실행 값은 미측정), 반영 뒤 기대 ALL PASS 종료 0. 표본 ④의 미실행 기대값을 2 로 바꾸면 SOME FAIL 종료 1. python -m py_compile tools/Harness/verify/doc_proof.py 오류 0. 2) python tools/Harness/verify/selftest_scan.py 결과 S1 묶음 반영 전 65(22:09:19) → 반영 뒤 기대 S1|tools/Harness/verify/doc_proof.py 없음. 3) python tools/Harness/verify/engine_selfcheck.py → SELFTEST_PY 실행 목록에 doc_proof.py 가 늘어나고 신규 실패 0. 인자 없는 python doc_proof.py 출력 형식 변경 없음",
+  "rollback": "selftest() 함수와 __main__ 분기를 지우고 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T23:54:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T23:57:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 109개 파일 실패 1, 시험 271/273개 파일 통과(PASS 7226, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2354"
+    },
+    {
+      "at": "2026-12-09T23:57:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T00:03:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 109개 파일 실패 1, 시험 271/273개 파일 통과(PASS 7228, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T00:03:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. doc_proof --selftest 종료 2 → 0(ALL PASS 16/16, 23:58:03). 변형 SOME FAIL 15/1, 종료 1. py_compile 0. S1 후보 64 → 63, doc_proof.py 빠짐. engine_selfcheck 전체 PASS, 신규 실패 0, 자가 시험 실행 105개(23:58:54) · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-09T23-57-13_claude_orch.log",
+      "sec": 137,
+      "costUsd": 0.9619559999999999,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/doc_proof.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/doc_proof.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796828083298,
+  "autoFp": "0e684259ed",
+  "applyStartMs": 1796828232709,
+  "aiEndMs": 1796828370972,
+  "verifyJudge": {
+    "at": "2026-12-09T23:59:35+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 109개 파일 실패 1, 시험 271/273개 파일 통과(PASS 7228, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261209_self2354",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796828611166,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/doc_proof.py --selftest: 반영 전 23:57:43 사용법 출력, 종료 2 → 반영 뒤 23:58:03 'ALL PASS  PASS 16  FAIL 0', 종료 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "_SELFTEST_C4['미실행']='2' 로 바꾼 변형: 'SOME FAIL  PASS 15  FAIL 1', 종료 1. py_compile 종료 0, 오류 없음. selftest_scan.candidates(): 반영 전 64개(doc_proof.py 포함) → 반영 뒤 63개(doc_proof.py 없음). engine_selfcheck.py 전체 실행(23:58:54, 43.1초): '[selfcheck] PASS', SELFTEST_PY 0(신규 0), 자가 시험 실행 102(HEAD 10:21) → 105. 저장소 Doc/verify/_doc_proof_c.csv git status 변경 없음. 인자 없는 doc_proof.py 는 저장소 CSV 를 다시 써서 실행하지 않았고, main() 미변경을 diff 로 확인함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/doc_proof.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "doc_proof --selftest 종료 2 → 0(ALL PASS 16/16, 23:58:03). 변형 SOME FAIL 15/1, 종료 1. py_compile 0. S1 후보 64 → 63, doc_proof.py 빠짐. engine_selfcheck 전체 PASS, 신규 실패 0, 자가 시험 실행 105개(23:58:54)",
+    "note": "before_after 에 적힌 대로 _ENGINE_MASTER.md 에 23:59 한 줄을 기록함. 대기 안 20261205192502_SELF 의 원천 파일 처리 부분은 아직 들어가지 않았고 건드리지 않음. 측정 스크립트는 %TEMP%/dp_measure.py 에 둠. 셸 복합 명령이 승인에 걸려 이 스크립트로 측정함."
+  },
+  "snap": "prop_20261209233051_SELF"
+}

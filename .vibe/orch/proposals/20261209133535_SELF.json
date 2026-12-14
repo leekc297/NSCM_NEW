@@ -1,0 +1,139 @@
+{
+  "id": "20261209133535_SELF",
+  "at": "2026-12-09T13:35:35+09:00",
+  "ms": 1796790935038,
+  "source": "self",
+  "status": "applied",
+  "sig": "리허설 게이트 n 판정 비교 못 한 화면 행 차이 미정 compare match rn",
+  "title": "리허설 게이트 5 판정 보강(비교 못 한 화면이 있으면 행 차이 미정, compare match False) · 게이트 5 기록의 첫 조각",
+  "evidence": "Doc/vm_multi_project/p9/tools/p9_gates.py:355 row_diff_total = sum((v.get('run1_vs_run2') or {}).get('row_diff', 0)), 비교 못 한 화면을 0 으로 셈. 564~565줄 '게이트 5 행 차이' same = ref == now == 0 으로 판정하고 g5r['pass'] 를 보지 않음. 572줄 match = all(same). 2026-12-09 13:33:11 실행에서 3화면 exit [1,1,1,1,1,1], rows None, gate5 pass=False 인데 compare.json match=True(%TEMP%/p9_g5_out2.log). 원래 안 20261209103420_SELF(게이트 5 기록)는 선행 안 20261209132118_SELF 가 pending 이라 리허설 사본 vibe_ctx.py:44 순환 import 가 남아 두 번 실패함(13:29:02, 13:34:06). 게이트 5 기록 조각은 그 안 반영과 사본 재적용 뒤 보관 추가 항목 '리허설 게이트 5 재실행'으로 진행함 (반영 실패한 20261209103420_SELF 를 고친 안 · 원인 선행 조건이 풀리지 않은 채 반영해서 실패함. 리허설 사본 C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM/tools/Harness/vibe_ctx.py 44줄, 304줄, 858줄에 __import__('vibe_ctx').project_root() 자기 호출이 남음(진단 중 Grep 으로 확인). 이 줄 때문에 ledger.py 3화면(SCP0005, DMF0042, SSP0014) 2회씩 6회가 exit 1, 출력 0건임(13:13, 13:33:11 실행, repair 입력 result.verify_items[0]). 이 줄을 만든 패치 생성기를 고치는 안 20261209132118_SELF 는 status pending 임(.vibe/orch/proposals/20261209132118_SELF.json:6). 13:29:43 진단의 retry 뒤 13:31 재반영도 같은 이유로 실패해 같은 방법을 다시 쓰지 않음. 같은 실행에서 p9_gates.py:355 row_diff_total 이 비교 못 한 화면을 0 으로 세고, compare() 564~565줄은 g5r pass 를 보지 않아 gate5 pass=Fa)",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py"
+  ],
+  "before_after": "355줄: 화면 중 run1_vs_run2 가 없는 화면이 1개라도 있으면 row_diff_total = None, 그 화면 ID 를 d['not_compared'] 목록에 적음. 전부 비교했으면 종전대로 합계. 564~565줄: same = (g5r.get('pass') is True) and gp.get('gate5_row_diff') == g5r.get('row_diff_total') == 0. 그래서 게이트 5 실행 실패나 비교 못 한 화면이 있으면 compare match False, 종료 코드 1. selftest 에 ⑬ '게이트 5 pass False(행 차이 None) → match 아님', ⑭ '게이트 5 pass False 인데 row_diff_total 0 → match 아님' 표본 추가. 기존 ⑨ 표본 입력 '5' 에 pass True 를 넣어 종전 기대(match True) 유지",
+  "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest: 반영 전 PASS 12건, SELFTEST PASS(2026-12-09 13:35:08) → 반영 뒤 기대 PASS 14건(⑬, ⑭ 추가), SELFTEST PASS. 같은 조건(게이트 5 pass False, row_diff_total 0) compare match: 반영 전 True(13:33:11 p9_g5_out2.log) → 반영 뒤 기대 False",
+  "rollback": "p9_gates.py 를 반영 전 백업(.bak_20261209_orch) 또는 git checkout 판으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09 13:35:36",
+      "by": "VMO",
+      "what": "반영 실패한 20261209103420_SELF 의 추가 항목 1건 포함됨: p9_gates.py compare 가 비교 못 한 게이트 5를 match=True 로 냄"
+    },
+    {
+      "at": "2026-12-09T13:36:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T13:37:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1336"
+    },
+    {
+      "at": "2026-12-09T13:37:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 13:38:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T13:38:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 13:38:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209133852_SELF"
+    },
+    {
+      "at": "2026-12-09T13:38:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -m py_compile p9_gates.py → COMPILE_OK(13:38:28). --selftest 반영 전 PASS 12/FAIL 0 SELFTEST PASS(13:38:15) → 반영 뒤 PASS 14/FAIL 0 SELFTEST PASS(13:38:28). ⑬ now null same false match=False, ⑭ now 0 same false match=False, ⑨ pass True 입력 match=True 유지 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-09T13-37-56_20261209133535SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.6011595999999999,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T13:46:12+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261209103420_SELF",
+  "repairRoot": "20261209103420_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796790949398,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796791075868,
+  "aiEndMs": 1796791125749,
+  "verifyJudge": {
+    "at": "2026-12-09T13:38:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1336",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796791130612,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest: 반영 전 PASS 12건 SELFTEST PASS(13:38:15) → 반영 뒤 PASS 14건 SELFTEST PASS(13:38:28). '⑭ 게이트 5 pass False 인데 row_diff_total 0 → match 아님' 출력 줄 'compare.json match=False ... \"게이트 5 행 차이\", \"ref\": 0, \"now\": 0, \"same\": false'. 반영 전 같은 조건은 match True(13:33:11 p9_g5_out2.log)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/tools/p9_gates.py"
+    ],
+    "verify_result": "python -m py_compile p9_gates.py → COMPILE_OK(13:38:28). --selftest 반영 전 PASS 12/FAIL 0 SELFTEST PASS(13:38:15) → 반영 뒤 PASS 14/FAIL 0 SELFTEST PASS(13:38:28). ⑬ now null same false match=False, ⑭ now 0 same false match=False, ⑨ pass True 입력 match=True 유지",
+    "note": "355줄 not_compared 목록 추가, 비교 못 한 화면이 있으면 row_diff_total None. 565줄 same 에 g5r.get('pass') is True 조건 추가. selftest ⑨ 입력에 pass True, ⑬ ⑭ 추가. 전체 시험(run_all.js)은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "p9_gates.py selftest ⑩ ⑪ 표본에 게이트 5 pass True 넣기",
+        "evidence": "반영 뒤 13:38:28 출력에서 ⑩ 입력 '5': {'row_diff_total': 0} 의 게이트 5 행 same false. ⑩(파일 수 다름)이 게이트 5 줄 때문에도 match False 가 되어 게이트 1 줄만으로 불일치가 나는지 가리지 못함",
+        "targets": [
+          "Doc/vm_multi_project/p9/tools/p9_gates.py"
+        ],
+        "before_after": "⑩ 입력 '5': {'row_diff_total': 0} → {'row_diff_total': 0, 'pass': True}. ⑪ 입력 '5': {'row_diff_total': 2} → {'row_diff_total': 2, 'pass': True}",
+        "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest: 지금 PASS 14건, ⑩ 출력 게이트 5 same false → 기대 PASS 14건, ⑩ 출력 게이트 5 same true, 게이트 1 same false",
+        "rollback": "p9_gates.py 두 줄을 종전 입력으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209133535_SELF",
+  "earlyClosed": "2026-12-09T13:38:50+09:00"
+}

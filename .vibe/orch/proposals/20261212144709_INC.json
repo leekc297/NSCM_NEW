@@ -1,0 +1,39 @@
+{
+  "id": "20261212144709_INC",
+  "at": "2026-12-12T14:47:09+09:00",
+  "ms": 1797054429730,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 할 일 없어 반려한 안 진단 decision reject 을 처리 가능한 안으로 세지 않게 함 대기 안 n_inc 와 같음",
+  "title": "U50 감지기가 할 일 없어 반려한 안(진단 decision reject)을 처리 가능한 안으로 세지 않게 함(대기 안 20261210122129_INC 와 같음)",
+  "evidence": "사건 20261212_144214_R12_ALL · 반려 6건 20261204040426_SELF_2, 20261209021009_SELF, 20261205124736_SELF, 20261210203209_INC, 20261210173950_INC, 20261210174116_INC 의 repair.decision 이 reject 이고 cause 있음 · 감지기 tools/VibeManager/orch-usercheck.js:1562 아래 humanWaitOverReject 에 p.repair 읽기 없음 · U50 사건 12-10 부터 5건",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: humanWaitOverReject 가 VMO 반려를 대상 경로와 before_after 유무로만 셈. 후: 반려 안의 p.repair.decision 이 reject 이고 cause 가 있으면 셈에서 뺌. 진단 결과 없이 포기로 끝난 반려는 계속 셈",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에서 U50 기존 시험과 새 표본(진단 reject 이고 cause 있음 = 0건, 진단 결과 없는 반려 = 실패 1건) 통과. 지금 S13|U50|20261210174116_INC 1건(반려 6건). 이 6건만 있으면 반영 뒤 0건 기대",
+  "rollback": "VMO 반영 전 백업으로 두 파일 복원",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 규칙(U50) 오판 사건 5건으로 '같은 규칙의 오판 2건 이상' 조건에 해당. 수정 뒤 재발은 아니고 수정안이 아직 대기 중임. 공통 원인은 20261210122129_INC, 새 key 마다 사건이 생기는 문제는 20261212120631_INC 가 맡음",
+  "incident": "20261212_144214_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U50"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "humanWaitOverReject"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

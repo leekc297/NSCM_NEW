@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:47:28+09:00",
   "ms": 1796323648551,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orchestra.js|지금실행중batchjob카드bjruncards의이름옆진척율이요청안항목수p",
   "title": "사용자 지시 R374 같은 문제: tools/VibeManager/orchestra.js:1206 '지금 실행 중' BATCH JOB 카드(bjRunCards)의 이름 옆 진척율이 요청 안 항목 수(p.done/p.total)이고, 전체 요청 목록 기준 진척율",
   "evidence": "규칙 R374 \"BATCH JOB 이름 옆에 전체 BATCH JOB 요청 목록 기준 진행률(끝난 요청/전체 요청)을 보이고 요청 안 진행률은 하단 카드에만 둠\" (원래 지시 2026-12-03 06:59 \"그리고 batch Job 의 이름 보여줄 때 옆에 Batch Job 전체 목록을 기준으로 진행율도 보이도록 해주세요. 전체 진행율을 볼때 지금은 하단의 대기 목록에 있는 Batch Job 을 확인해야 하는데, 상단의 Batch job 명을확인할 때 옆에 전체 진행율이 있으면 더 보기 편\") · tools/VibeManager/orchestra.js:1206 <b>BATCH JOB</b><span>'+esc(s.title||s.topic)+'</span><span class=\"chip\">VMO</span><span class=\"a-sp\">'+p.done+'/'+p.total+(KO?' 완료':' done')+'</span>",
@@ -43,7 +43,46 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11T03:10:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T03:12:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7806, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self0310"
+    },
+    {
+      "at": "2026-12-11T03:13:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T03:21:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7810, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11T03:21:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-11 03:18 기준. node --check tools/VibeManager/orchestra.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'SOME FAIL 파일 294/296 PASS 7806 FAIL 5' → 반영 뒤 'SOME FAIL 파일 294/296 PASS 7810 FAIL 5'. FAIL 파일은 반영 전후 같은 t_spec_ctx.js(N1 반환 키 35개), t_tokw · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-11T03-13-09_20261204034728SELF_claude_orch.log",
+      "sec": 332,
+      "costUsd": 0.8143212000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
   "plain": {
     "what": "BATCH JOB 이름 옆에 전체 BATCH JOB 요청 목록 기준 진행률(끝난 요청/전체 요청)을 보이고 요청 안 진행률은 하단 카드에만 둠 규칙을 tools/VibeManager/orchestra.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -80,12 +119,54 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 03:53:20",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796926225688,
+  "autoFp": "9b13c7efbe",
+  "applyStartMs": 1796926386710,
+  "aiEndMs": 1796926721558,
+  "verifyJudge": {
+    "at": "2026-12-11T03:18:51+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801508000295,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7810, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self0310",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796926862437,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_bjrun.js"
+    ],
+    "verify_result": "2026-12-11 03:18 기준. node --check tools/VibeManager/orchestra.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'SOME FAIL 파일 294/296 PASS 7806 FAIL 5' → 반영 뒤 'SOME FAIL 파일 294/296 PASS 7810 FAIL 5'. FAIL 파일은 반영 전후 같은 t_spec_ctx.js(N1 반환 키 35개), t_tokwatch.js(T5)이고 반영 전부터 어긋난 항목임. node tools/VibeManager/test/t_orch_bjrun.js: 'PASS R374 이름 칸 = 요청 이름 + 전체 2/5 (40%)', 'PASS R374 요청 안 3/9 = 막대 바로 아래 줄', 'ALL PASS'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 'PASS orchestra(ko): 스크립트 1개 구문', 'PASS orchestra(en): 같은 이름 함수 선언 없음'. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 87 | 위반 0'",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orchestra.js 통과, run_all.js 반영 전 PASS 7806 FAIL 5 → 반영 뒤 PASS 7810 FAIL 5. 새 실패 없음, FAIL 은 반영 전부터 어긋난 t_spec_ctx.js, t_tokwatch.js. t_webview_syntax.js 에서 orchestra ko, en 구문 통과"
+      }
+    ],
+    "note": "orchestra.js:1267-1268 bjRunCards 이름 줄을 bjName(bjD)로 그림. 이름 옆에 bjD.proj 기준 '전체 j.done/j.total (j.pct%)' 표시. 요청 안 진행률 p.done/p.total 은 a-bar 아래 'a-l3 a-bjin' 줄('이 요청 안 n/N 완료')로 옮김. proj 가 없으면 bjName 이 st.title 만 그림. 먼저 반영된 안 8건 중 bjRunCards 이름 줄을 고친 안은 없음(R373 20261204034727_SELF 는 bjBusy 상단 글만 고침). 시험 t_orch_bjrun.js 는 bjStuck~bjName 을 컨텍스트에 불러오고 R374 시험 4건을 더함. 웹뷰 스크립트가 1개라 bjName(952줄)과 bjRunCards 가 같은 범위에 있음. 실제 창 표시는 창 다시 로드가 필요해 미확인."
+  },
+  "snap": "prop_20261204034728_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

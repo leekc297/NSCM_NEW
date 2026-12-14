@@ -1,0 +1,340 @@
+{
+  "id": "20261211160454_SELF",
+  "at": "2026-12-11T16:04:54+09:00",
+  "ms": 1796972694294,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|dup apply|orch improve.js similaropen resolved_by",
+  "title": "같은 변경을 담은 개선안이 따로 반영되어 결함 절로 쌓이지 않게: 같은 부모 후속 안 등록 때 비교, 반영 때 이미 반영된 내용이면 대체로 닫고 중복 절은 결함으로 세지 않음",
+  "evidence": "orch-improve.js:108 similarOpen 의 같은 출처 제외 · orch-improve.js:944 resolved_by 대체 조건 !files.length · orch-history.js:156, :218 SELF/INC 승인 절 = defect · CHANGELOG.md:462, :499, :507, :60, :67 · open_proposals.md:472/496, :480/481 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_gatekey.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_replay.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_orch_state_deldrop.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: (1) similarOpen 은 source 가 같으면 비교하지 않음. FU|<같은 부모> 후속 안끼리도 중복 판정 밖. (2) 반영 결과 resolved_by 가 있어도 시험, 주석 파일을 바꾸면 대체하지 않고 결함 절을 씀. (3) 제목이나 변경 줄이 '<id> 와 같음', '기존 안과 같음'인 절도 defect. 후: (1) 같은 출처 제외를 '같은 등록 호출에서 함께 나눈 안(같은 ms 묶음)'으로 좁혀, 다른 시각에 올라온 같은 부모 FU 안과 같은 출처 INC 안도 대상 파일과 제목 겹침으로 비교함. 제목에 열린 안 id 와 '같음'이 있으면 겹침과 상관없이 그 안에 붙임. (2) resolved_by 가 laterOnSame 안 id 이고 바뀐 파일이 시험(test/), 주석뿐이면 superseded 로 닫고 시험 변경은 따로 기록함(게이트는 종전대로). (3) fixKindOf 와 fixKindOfProposal 은 '<14자리 id> 와 같음' 또는 resolved_by 기록이 있는 절을 새 종류 dup 으로 셈(반복 수정 L3 올림에서 뺌, 표시만).",
+  "verify": "node tools/VibeManager/test/t_improve_link.js: 반영 전 미측정 → 반영 뒤 새 사례 3건 PASS(같은 부모 FU 안 2건이 다른 시각에 등록되면 두 번째가 첫 안에 붙음 · 제목에 '<열린 안 id> 와 같음' 이면 붙음 · resolved_by 있고 바뀐 파일이 test/ 뿐이면 superseded). node tools/VibeManager/test/t_orch_history_kind.js: 반영 전 미측정 → 반영 뒤 새 사례 PASS(CHANGELOG.md:60 절 원문을 넣으면 dup, :67 절은 defect 유지). 실제 사건 줄 재현: CHANGELOG.md:462, :499, :507 세 절을 시험 표본으로 넣어 defect 3 → 반영 뒤 defect 2, dup 1 이하(053230 절이 resolved_by 기록이 없는 옛 절이면 '같음' 낱말이 없어 defect 유지, 이 경우 기대값 미확인으로 적음).",
+  "rollback": "orch-improve.js, orch-history.js 와 시험 2개를 반영 전 사본(.bak_<yyyymmdd>_self)으로 되돌림. 등록 비교만 끄려면 harness.json orch.dupSimilar 0.",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 변경이 2건 이상 반영된 사례 4묶음(462/499/507 orch-selfcheck.js, 60/67 orch-agent.js)과 대기 중 같은 내용 쌍 3쌍(orch-selfcheck.js 대상)이 같은 두 규칙(orch-improve.js:108, :944)에서 나옴",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T14:29:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:29:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 14:23:48), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1429"
+    },
+    {
+      "at": "2026-12-13T14:29:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:40:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:41:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 76개 파일 통과, 시험 72개 통과(57.9초), 문장 규칙 위반 0 · 83.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js, orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 14:41:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213144130_SELF"
+    },
+    {
+      "at": "2026-12-13T14:41:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-13 14:29~14:39 실행(반영 전 → 반영 뒤). t_improve_link.js: ALL PASS(새 사례 없음) → ALL PASS(새 사례 포함). t_orch_history_kind.js: ALL PASS → ALL PASS(중복 ①~⑤ 추가). 새 시험을 반영 전 코드로 돌리면 두 파일 모두 SOME FAIL(FAIL 6건, 4건). 대상 시험 72개: 첫 실행 '실패 파일 2개, PASS 3239, FAIL 3' → 표 열 위치와 시험 표본 제목 수정 뒤 2회 연속 '시험 72개, 실패 파일 0개,  · 변경 9개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-improve.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T14-29-41_20261211160454SELF_claude_orch.log",
+      "sec": 619,
+      "costUsd": 3.9139058,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_followups_failed.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/test/t_improve_link.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:43:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T14:42:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "같은 고침을 담은 자동 개선안이 두세 번 따로 반영되던 것을 한 번만 반영하고 나머지는 앞 안에 붙여 닫음",
+    "risk": "실제로 다른 내용인 안을 같은 안으로 잘못 붙이면 그 고침이 빠지고 개선안 탭에 '대체됨'으로 보임",
+    "undo": "환경설정 orch.dupSimilar 를 0 으로 두거나 개선안 탭 되돌리기로 반영 전 파일로 돌림"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-improve.js",
+        "fn": "similarOpen"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "add"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "fixKindOf"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "fixKindOfProposal"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck.autoapply",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "note": "사건 규칙으로는 올라오지 않는 결함이라 이벤트 조건만 적음. orch-recursig.js 가 title 낱말 조건을 읽는지는 미확인"
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_gatekey.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_replay.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_orch_state_deldrop.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797139745564,
+  "autoFp": "7439d8c392",
+  "applyStartMs": 1797139780297,
+  "aiEndMs": 1797140400125,
+  "verifyJudge": {
+    "at": "2026-12-13T14:40:05+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 76개 파일 통과, 시험 72개 통과(57.9초), 문장 규칙 위반 0 · 83.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1429",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js",
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797140488513,
+  "synced": [
+    "orch-history.js",
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_improve_link.js: 반영 전 ALL PASS(새 사례 없음). 새 시험을 반영 전 코드로 돌리면 14, 14b, 15, 17, 17b, 18 FAIL. 반영 뒤 ALL PASS. 'PASS 14 같은 부모 후속 안 2건이 다른 시각에 등록되면 두 번째는 첫 안에 붙음', 'PASS 15 제목에 <열린 안 id> 와 같음 = … 그 안에 붙음', 'PASS 17 resolved_by + 바뀐 파일이 test/ 뿐 = superseded'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history_kind.js: 반영 전 ALL PASS(새 사례 없음). 새 시험을 반영 전 코드로 돌리면 중복 ①~④ FAIL('defect,defect'). 반영 뒤 ALL PASS, 'PASS 중복 ① … dup,defect'. CHANGELOG.md 가 자라 당시 :60, :67 절은 지금 1333, 1341 줄. 표본은 제목과 승인 줄 id 가 원문이고 근거, 변경 글은 줄임"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "당시 :462, :499, :507 절(지금 1735, 1772, 1780 줄, 안 20261202053230_SELF, 20261202035715_SELF, 20261202035714_SELF)을 표본으로 넣음. 반영 전 defect 3 → 반영 뒤 defect 2, dup 1. 053230 은 결과 JSON 에 resolved_by 기록이 있어 dup. 파일 집계 'defect 2, dup 1'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_improve_link.js",
+      "tools/VibeManager/test/t_orch_history_kind.js",
+      "tools/VibeManager/test/t_followups_failed.js"
+    ],
+    "verify_result": "2026-12-13 14:29~14:39 실행(반영 전 → 반영 뒤). t_improve_link.js: ALL PASS(새 사례 없음) → ALL PASS(새 사례 포함). t_orch_history_kind.js: ALL PASS → ALL PASS(중복 ①~⑤ 추가). 새 시험을 반영 전 코드로 돌리면 두 파일 모두 SOME FAIL(FAIL 6건, 4건). 대상 시험 72개: 첫 실행 '실패 파일 2개, PASS 3239, FAIL 3' → 표 열 위치와 시험 표본 제목 수정 뒤 2회 연속 '시험 72개, 실패 파일 0개, PASS 3242, FAIL 0'. node --check orch-improve.js, orch-history.js 오류 없음. doc_style.py --quiet: 'orch-improve.js | 문장 274 | 위반 0', 'orch-history.js | 문장 47 | 위반 0'(반영 전 0, 0). run_all.js 전체는 지시에 따라 미실행",
+    "note": "같은 ms 묶음은 한 번의 동기 실행에서 등록한 id 로 판정함(실측 등록 간격이 2초까지 벌어짐). 비교 제외 = 자기 부모 안, 반영 중인 같은 출처 안, L4 단계 하위 안. 대체로 닫은 안은 되돌리기 버튼 대상이 아니라 .bak_<태그> 사본으로 되돌림. t_followups_failed.js 는 사례별 제목 겹침이 0.8 이상이라 새 규칙에 붙어 표본 제목을 바꿈. 이 시험의 사례2가 첫 병렬 실행에서 1회 실패({none:true})했고 이후 4회 통과, 원인 미확인(추가 항목 참고). 대기 안 20261212215619_SELF 의 '<id> 와 같음' 처리 부분은 이번 반영에 들어감. dupOf 읽기와 이미 등록된 같은 안의 AI 호출 전 대체는 그 안에 남음",
+    "followups": [
+      {
+        "title": "반영 실패와 진단이 같은 초에 기록되면 새 실패를 이미 진단한 것으로 봐서 다시 진단하지 않음",
+        "evidence": "orch-propstate.js:17 repairAfterFail 이 ra >= lastFailMs(p) 로 비교하고 두 시각은 초 단위 기록에서 읽음. retry 뒤 같은 초에 다시 실패하면 진단 대상에서 빠지는 식. 2026-12-13 대상 시험 72개 병렬 실행 1회에서 t_followups_failed.js 사례2 가 {none:true} 로 실패, 이후 4회 통과. 그 실패의 두 시각은 확인하지 못함",
+        "targets": [
+          "tools/VibeManager/orch-propstate.js",
+          "tools/VibeManager/test/t_orch_propstate.js"
+        ],
+        "before_after": "전: 시각만 비교해 같은 초면 진단이 뒤라고 봄. 후: 같은 초면 history 에서 마지막 반영 실패 줄과 마지막 반영 실패 진단 줄의 순서로 판정함",
+        "verify": "node tools/VibeManager/test/t_orch_propstate.js: 반영 전 미측정(같은 초 사례 없음) → 반영 뒤 새 사례 PASS(같은 초에 진단 다음 실패면 0, 실패 다음 진단이면 진단 시각)",
+        "rollback": "두 파일을 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261211160454_SELF",
+  "earlyClosed": "2026-12-13T14:41:29+09:00",
+  "effectiveMs": 1797140529790,
+  "effectiveAt": "2026-12-13T14:42:09+09:00"
+}

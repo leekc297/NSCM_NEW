@@ -157,5 +157,59 @@ def main():
     return 0
 
 
+def selftest():
+    """2026-12-09 개선안 20261209233049_SELF: feature_present(T56 숫자 칸 잠금, T62 잠금 해제, 기능 유무)와 정규식 표본. 임시 폴더 CSV 만 씀, DB 접속 없음"""
+    import shutil, tempfile
+    ok = [0, 0]
+
+    def chk(name, got, exp):
+        good = got == exp
+        ok[0 if good else 1] += 1
+        print(f"  {'PASS' if good else 'FAIL'} {name} → {got!r} (기대 {exp!r})")
+
+    def wr(sd, name, rows):
+        with open(os.path.join(sd, name), 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+
+    lk = lambda m, lo, sc, cols, v='': {'method': m, 'locked': lo, 'scope': sc, 'columns': cols, 'variant': v}
+    tmp = tempfile.mkdtemp(prefix='cov_selftest_')
+    try:
+        def fresh(n):
+            d = os.path.join(tmp, n); os.makedirs(d); return d
+        sd = fresh('empty')
+        chk('① 빈 폴더 A6', feature_present('A6', sd), False)
+        chk('② 없는 규칙 ZZ', feature_present('ZZ', sd), None)
+        sd = fresh('c4')
+        wr(sd, 'actions.csv', [{'kind': 'GRID_CLEAR', 'method': 'cboX_SelectedIndexChanged'}])
+        chk('③ GRID_CLEAR + Changed 핸들러 C4', feature_present('C4', sd), True)
+        wr(sd, 'actions.csv', [{'kind': 'GRID_CLEAR', 'method': 'btnX_Click'}])
+        chk('③ GRID_CLEAR + Click 핸들러 C4', feature_present('C4', sd), False)
+        sd = fresh('f1')
+        wr(sd, 'endpoints.csv', [{'candidate': 'SP_X_SAVE_LIST', 'key': ''}])
+        chk('④ 저장 엔드포인트 F1', feature_present('F1', sd), True)
+        sd = fresh('lock')
+        wr(sd, 'cell_rules.csv', [{'column': 'QTY', 'cell_type': 'NUMBER', 'negative_red': ''}])
+        locks = [lk('Find_Data', 'Y', 'ALL_ROWS', 'QTY')]
+        wr(sd, 'lock_rules.csv', locks)
+        chk('⑤ 숫자 칸 전 행 잠금 E1(T56)', feature_present('E1', sd), False)
+        chk('⑤ 숫자 칸 있음 H8', feature_present('H8', sd), True)
+        locks.append(lk('EditButton', 'TOGGLE', 'ALL_ROWS', ''))
+        wr(sd, 'lock_rules.csv', locks)
+        chk('⑥ EditButton 잠금 해제 E1(T62)', feature_present('E1', sd), True)
+        locks.append(lk('EditButton', 'Y', 'ROW_COND', 'QTY'))
+        wr(sd, 'lock_rules.csv', locks)
+        chk('⑦ 같은 메서드가 QTY 다시 잠금 E1', feature_present('E1', sd), False)
+        sd = fresh('variant')
+        wr(sd, 'lock_rules.csv', [lk('Find_Data', 'Y', 'ALL_ROWS', 'QTY', 'Y')])
+        chk('⑧ variant=Y 잠금 행만 D1', feature_present('D1', sd), False)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    chk("⑨ RX_MEASURED 'E2E x'", bool(RX_MEASURED.match('E2E x')), True)
+    chk("⑨ RX_MEASURED 'LLM x'", bool(RX_MEASURED.match('LLM x')), False)
+    chk("⑩ RX_INHERITED '행 집계 — x'", bool(RX_INHERITED.match('행 집계 — x')), True)
+    print(f"[coverage selftest] PASS {ok[0]} FAIL {ok[1]} · {'ALL PASS' if not ok[1] else 'SOME FAIL'}")
+    return 0 if not ok[1] else 1
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(selftest() if '--selftest' in sys.argv else main())

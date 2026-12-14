@@ -1,63 +1,150 @@
 {
- "id": "20261201094107_SELF",
- "at": "2026-12-01T09:41:07+09:00",
- "ms": 1796085667839,
- "source": "self",
- "status": "pending",
- "sig": "undo shellwrite open mode path",
- "title": "되돌림의 셸 쓰기 판정이 읽기 명령(open 경로, 문자열 잇기)과 다른 폴더의 같은 이름 파일 쓰기를 대상 파일 쓰기로 보아 사본으로 덮는 결함",
- "evidence": "vm_errors.jsonl orch-improve.restore 2026-12-01T08:59:24, 2026-11-25T04:54:06. 사본 복원 경로 = orch-undo.js planUndo 227~228, restoreFile 257 뒤. 원인 1: orch-undo.js:24 INLINE_WRITE 의 open\\([^)]*['\"][wax+] 가 모드 인자를 보지 않고 따옴표 다음 글자를 봄. .vibe/logs/2026-12-01T08-50-19_claude_orch.log 의 python -c 는 open('C:/Projects/NSCM/tools/VibeManager/'+f,'rb').read() 로 읽기만 함. 같은 정규식을 python re 로 돌리면 True(2026-12-01 실행), 맞은 자리는 '+ 임. open('workbench.js',encoding='utf-8'), open('a/b.txt') 도 True, 쓰기인 open(p,'r+') 는 False. 원인 2: orch-undo.js:79 pathHits 가 파일 이름만 비교(116 리디렉션, 153 cp 의 마지막 경로)해 다른 폴더의 같은 이름 파일을 대상으로 봄. 같은 로그의 cp …bak_20261201_self0843 C:/Projects/NSCM/.vibe/logs/inc1312/vmold/orch-selfcheck.js 도 코드상 맞음(shellWritesFile 실행은 미측정). 반증: 원인 1 이 아니면 로그의 그 명령에 쓰기 코드가 있어야 하나 읽기와 print 뿐임. 다른 폴더 이름이 원인이 아니면 11-25 명령에 tools/VibeManager/orch-ladder.js 쓰기가 있어야 하나 기록된 명령은 git show HEAD:… > .vibe/tmp/ladder_old/orch-ladder.js 임. 효과: 사본 복원은 다른 쪽이 실행 중 넣은 편집까지 덮음(덮기 전 파일은 .bak_prerestore 로 남음). 12-01 에 덮인 다른 쪽 편집이 있었는지는 미확인",
- "targets": [
-  "tools/VibeManager/orch-undo.js",
-  "tools/VibeManager/test/t_orch_undo.js"
- ],
- "before_after": "변경 전: open( 안 따옴표 뒤 글자가 w, a, x, + 이면 쓰기, 쓰기 대상 경로는 파일 이름만 비교. 변경 후: 1) INLINE_WRITE 의 open 조각을 쉼표 뒤 모드 글자열(또는 mode=)만 보는 open\\((?:[^()]|\\([^()]*\\))*?,\\s*(?:mode\\s*=\\s*)?(['\"])[rbtU]*[wax+][rwaxbt+]*\\1 로 바꿈(정규식에 역참조를 쓰므로 번호를 확인). write_text, write_bytes 를 쓰기에 더함. 2) pathHits 에 rel 을 넘기고 부르는 곳을 모두 맞춤. 구분자 통일, 소문자, 앞의 ./ 와 ../ 제거 뒤 폴더가 있는 경로는 rel 의 끝과 같거나(예 VibeManager/orch-improve.js) 그 경로가 /rel 로 끝날 때만 일치. 폴더 없는 이름, $, %, 백틱이 든 경로, 와일드카드 이름은 지금처럼 이름만 비교(쓰기로 봄). 와일드카드에 폴더가 있으면 폴더도 비교. 3) 쓰기 판정 자체(sed -i, cp, rm, git checkout 등의 분기)는 바꾸지 않음. 4) t_orch_undo.js: WRITE_CASES 의 C:\\\\x\\\\orch-improve.js 는 C:\\\\Projects\\\\NSCM\\\\tools\\\\VibeManager\\\\orch-improve.js 로 바꾸고 C:\\\\x 는 READ_CASES 로 옮김. 실제 명령 재현 3건(12-01 08:59 python 읽기, 같은 로그 cp vmold, 11-25 git show 리디렉션)과 open 모드 표본 10건을 더함",
- "verify": "node tools/VibeManager/test/t_orch_undo.js tools/VibeManager: 반영 전 미측정(이 진단 세션에서 node 실행 승인이 막힘) → 새 시험을 먼저 넣으면 FAIL, 고친 뒤 ALL PASS. 기대: (가) open('C:/Projects/NSCM/tools/VibeManager/'+f,'rb').read() 반영 전 쓰기로 판정(python re 로 True 확인) → 쓰기 아님, (나) open('workbench.js',encoding='utf-8'), open('a/b.txt') 반영 전 True → False, (다) open(p,'r+') 반영 전 False → True, open(p,'w'), open(p,mode='a'), io.open(p,'wb'), open(os.path.join(a,'b'),'w') True 유지(python re 로 고친 정규식 확인 10건), (라) git show … > .vibe/tmp/ladder_old/orch-ladder.js 와 cp … vmold/orch-selfcheck.js = 쓰기 아님, 원래 쓰기 표본 25건은 바꾼 1건 외 그대로 쓰기",
- "rollback": "orch-undo.js, t_orch_undo.js 를 반영 전 사본으로 되돌림",
- "impact": "fix",
- "level": "L3",
- "levelWhy": "20261123215513_INC(2026-11-24 반영) 뒤 같은 판정의 오판 2건: 2026-11-25 04:54 orch-ladder.js(리디렉션 대상 .vibe/tmp/ladder_old/orch-ladder.js), 2026-12-01 08:59 orch-selfcheck.js, orch-usercheck.js, t_orch_usercheck.js(python 읽기). 같은 규칙 오판 2건 이상",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "",
-  "risk": "",
-  "undo": ""
- },
- "self": true,
- "check": "S9",
- "selfKey": "S9|file|orch-selfcheck.js",
- "recurSig": {
-  "rules": [],
-  "funcs": [
-   {
-    "file": "orch-undo.js",
-    "fn": "shellWritesFile"
-   }
+  "id": "20261201094107_SELF",
+  "at": "2026-12-01T09:41:07+09:00",
+  "ms": 1796085667839,
+  "source": "self",
+  "status": "applied",
+  "sig": "undo shellwrite open mode path",
+  "title": "되돌림의 셸 쓰기 판정이 읽기 명령(open 경로, 문자열 잇기)과 다른 폴더의 같은 이름 파일 쓰기를 대상 파일 쓰기로 보아 사본으로 덮는 결함",
+  "evidence": "vm_errors.jsonl orch-improve.restore 2026-12-01T08:59:24, 2026-11-25T04:54:06. 사본 복원 경로 = orch-undo.js planUndo 227~228, restoreFile 257 뒤. 원인 1: orch-undo.js:24 INLINE_WRITE 의 open\\([^)]*['\"][wax+] 가 모드 인자를 보지 않고 따옴표 다음 글자를 봄. .vibe/logs/2026-12-01T08-50-19_claude_orch.log 의 python -c 는 open('C:/Projects/NSCM/tools/VibeManager/'+f,'rb').read() 로 읽기만 함. 같은 정규식을 python re 로 돌리면 True(2026-12-01 실행), 맞은 자리는 '+ 임. open('workbench.js',encoding='utf-8'), open('a/b.txt') 도 True, 쓰기인 open(p,'r+') 는 False. 원인 2: orch-undo.js:79 pathHits 가 파일 이름만 비교(116 리디렉션, 153 cp 의 마지막 경로)해 다른 폴더의 같은 이름 파일을 대상으로 봄. 같은 로그의 cp …bak_20261201_self0843 C:/Projects/NSCM/.vibe/logs/inc1312/vmold/orch-selfcheck.js 도 코드상 맞음(shellWritesFile 실행은 미측정). 반증: 원인 1 이 아니면 로그의 그 명령에 쓰기 코드가 있어야 하나 읽기와 print 뿐임. 다른 폴더 이름이 원인이 아니면 11-25 명령에 tools/VibeManager/orch-ladder.js 쓰기가 있어야 하나 기록된 명령은 git show HEAD:… > .vibe/tmp/ladder_old/orch-ladder.js 임. 효과: 사본 복원은 다른 쪽이 실행 중 넣은 편집까지 덮음(덮기 전 파일은 .bak_prerestore 로 남음). 12-01 에 덮인 다른 쪽 편집이 있었는지는 미확인",
+  "targets": [
+    "tools/VibeManager/orch-undo.js",
+    "tools/VibeManager/test/t_orch_undo.js"
   ],
-  "events": [
-   {
-    "type": "orch",
-    "noRunId": false,
-    "running": false
-   }
-  ]
- },
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "before_after": "변경 전: open( 안 따옴표 뒤 글자가 w, a, x, + 이면 쓰기, 쓰기 대상 경로는 파일 이름만 비교. 변경 후: 1) INLINE_WRITE 의 open 조각을 쉼표 뒤 모드 글자열(또는 mode=)만 보는 open\\((?:[^()]|\\([^()]*\\))*?,\\s*(?:mode\\s*=\\s*)?(['\"])[rbtU]*[wax+][rwaxbt+]*\\1 로 바꿈(정규식에 역참조를 쓰므로 번호를 확인). write_text, write_bytes 를 쓰기에 더함. 2) pathHits 에 rel 을 넘기고 부르는 곳을 모두 맞춤. 구분자 통일, 소문자, 앞의 ./ 와 ../ 제거 뒤 폴더가 있는 경로는 rel 의 끝과 같거나(예 VibeManager/orch-improve.js) 그 경로가 /rel 로 끝날 때만 일치. 폴더 없는 이름, $, %, 백틱이 든 경로, 와일드카드 이름은 지금처럼 이름만 비교(쓰기로 봄). 와일드카드에 폴더가 있으면 폴더도 비교. 3) 쓰기 판정 자체(sed -i, cp, rm, git checkout 등의 분기)는 바꾸지 않음. 4) t_orch_undo.js: WRITE_CASES 의 C:\\\\x\\\\orch-improve.js 는 C:\\\\Projects\\\\NSCM\\\\tools\\\\VibeManager\\\\orch-improve.js 로 바꾸고 C:\\\\x 는 READ_CASES 로 옮김. 실제 명령 재현 3건(12-01 08:59 python 읽기, 같은 로그 cp vmold, 11-25 git show 리디렉션)과 open 모드 표본 10건을 더함",
+  "verify": "node tools/VibeManager/test/t_orch_undo.js tools/VibeManager: 반영 전 미측정(이 진단 세션에서 node 실행 승인이 막힘) → 새 시험을 먼저 넣으면 FAIL, 고친 뒤 ALL PASS. 기대: (가) open('C:/Projects/NSCM/tools/VibeManager/'+f,'rb').read() 반영 전 쓰기로 판정(python re 로 True 확인) → 쓰기 아님, (나) open('workbench.js',encoding='utf-8'), open('a/b.txt') 반영 전 True → False, (다) open(p,'r+') 반영 전 False → True, open(p,'w'), open(p,mode='a'), io.open(p,'wb'), open(os.path.join(a,'b'),'w') True 유지(python re 로 고친 정규식 확인 10건), (라) git show … > .vibe/tmp/ladder_old/orch-ladder.js 와 cp … vmold/orch-selfcheck.js = 쓰기 아님, 원래 쓰기 표본 25건은 바꾼 1건 외 그대로 쓰기",
+  "rollback": "orch-undo.js, t_orch_undo.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "20261123215513_INC(2026-11-24 반영) 뒤 같은 판정의 오판 2건: 2026-11-25 04:54 orch-ladder.js(리디렉션 대상 .vibe/tmp/ladder_old/orch-ladder.js), 2026-12-01 08:59 orch-selfcheck.js, orch-usercheck.js, t_orch_usercheck.js(python 읽기). 같은 규칙 오판 2건 이상",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T22:50:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T22:52:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7770, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self2250"
+    },
+    {
+      "at": "2026-12-10T22:52:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T22:55:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-undo.js"
+    },
+    {
+      "at": "2026-12-10T22:55:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 22:54:55 node --check orch-undo.js OK, t_orch_undo.js OK. node tools/VibeManager/test/t_orch_undo.js tools/VibeManager → PASS 84, ALL PASS(반영 전 ALL PASS, 새 시험을 옛 파일로 돌리면 FAIL 12, SOME FAIL). python tools/Docs/doc_style.py tools/VibeManager/orch-undo.js --quiet → 'orch-undo.js | 문장 22 | 위반 · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-undo.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T22-52-30_20261201094107SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 1.3445106,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-undo.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_orch_undo.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T22:57:07+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7794, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S9",
+  "selfKey": "S9|file|orch-selfcheck.js",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-undo.js",
+        "fn": "shellWritesFile"
+      }
+    ],
+    "events": [
+      {
+        "type": "orch",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796910623076,
+  "autoFp": "89282dbde6",
+  "applyStartMs": 1796910748965,
+  "aiEndMs": 1796910918297,
+  "verifyJudge": {
+    "at": "2026-12-10T22:55:22+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self2250",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-undo.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796910925400,
+  "synced": [
+    "orch-undo.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_undo.js tools/VibeManager: 반영 전 ALL PASS(기존 표본). 새 시험 + HEAD 옛 orch-undo.js = FAIL 12건, SOME FAIL. 새 시험 + 고친 파일 = PASS 84, ALL PASS(2026-12-10 22:54)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "측정 스크립트로 정규식 표본 10건 반영 전 → 반영 뒤: (가) +f,'rb' True→False, (나) encoding='utf-8' True→False, a/b.txt True→False, (다) r+ False→True, w/mode='a'/io.open wb/\"x\" True→True, os.path.join(..),'w' False→True(개선안은 True 유지로 적었으나 실측 반영 전 False), 'rt' False→False. (라) 실제 명령 shellWritesFile: python 읽기 true→false, cp vmold true→false, git show ladder_old true→false. 원래 쓰기 표본 25건은 C:\\x 1건을 저장소 경로로 바꾼 것 외 그대로 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-undo.js",
+      "tools/VibeManager/test/t_orch_undo.js"
+    ],
+    "verify_result": "2026-12-10 22:54:55 node --check orch-undo.js OK, t_orch_undo.js OK. node tools/VibeManager/test/t_orch_undo.js tools/VibeManager → PASS 84, ALL PASS(반영 전 ALL PASS, 새 시험을 옛 파일로 돌리면 FAIL 12, SOME FAIL). python tools/Docs/doc_style.py tools/VibeManager/orch-undo.js --quiet → 'orch-undo.js | 문장 22 | 위반 0 | 제외 1'(반영 전 0 → 반영 뒤 0). 실제 명령 3건 쓰기 판정 true → false.",
+    "note": "12-01 실행 로그(.vibe/logs/2026-12-01T08-50-19_claude_orch.log)가 남아 있지 않음. 재현 명령은 개선안 근거 문구로 다시 만듦. INLINE_WRITE 역참조는 번호 대신 이름 붙은 묶음 (?<q>)\\k<q> 사용. pathHits 는 앞의 ./ ../ 를 떼고, 폴더 있는 경로는 끝에서부터 폴더 단위 비교(와일드카드는 낱말 단위 비교). 폴더 없는 이름, rel 없음, $ % 백틱 경로는 종전처럼 이름만 비교. run_all.js 전체는 지시대로 실행하지 않음(VMO 게이트). orchestra.js 는 읽거나 고치지 않음. 측정용 임시 파일 .vibe/tmp/undo_old, undo_probe.js 는 지움."
+  },
+  "snap": "prop_20261201094107_SELF",
+  "earlyClosed": "2026-12-10T22:55:25+09:00"
 }

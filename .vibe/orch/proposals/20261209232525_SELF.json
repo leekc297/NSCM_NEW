@@ -1,0 +1,119 @@
+{
+  "id": "20261209232525_SELF",
+  "at": "2026-12-09T23:25:25+09:00",
+  "ms": 1796826325542,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn 메인 표 더블클릭 뒤 아래 표 n n칸 잠금의 더블클릭한 칸 검사 예외 행 추가",
+  "title": "DMF0003 메인 표 더블클릭 뒤 아래 표 0~12칸 잠금의 더블클릭한 칸 검사 예외 행 추가",
+  "evidence": "입력 key L2|e.ColumnHeader, L2|sColName.IndexOf(\"M_\") == N, L2|sColName.IndexOf(\"W_\") != -N 3건 = 같은 문장 DMF0003 spdMain_CellDoubleClick:2817 1곳(같은 가드 구조). DMF0003_1_MktFcst.cs:2650 if (e.ColumnHeader) = 머리글 더블클릭 여부, 2694 sColName = siMain.GetColumnTag(e.Column) = 사용자가 더블클릭한 칸, 2698~2702 칸 이름 접두(D_, W_, M_) 검사, 2816 siSub1.Query(dtPSI) 2817 siSub1.LockColumn(0, 12, true). 조건이 더블클릭 이벤트 값이라 조회 뒤 화면 값으로 평가 재료 없음. 같은 종류 예외 = lockfacts_scan_ignore.csv 19행(e.Column 바뀐 칸 검사), 열린 안 20261204040018_SELF(DMF0006 더블클릭, 다른 화면).",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "lockfacts_scan_ignore.csv 끝에 행 1개 추가: DMF0003,spdMain_CellDoubleClick:2817,\"^(?:e\\.ColumnHeader|sColName\\.IndexOf\\(\"\"(?:D_|W_|M_)\"\"\\) (?:==|!=) -?\\d+)$\",\"더블클릭 이벤트의 칸 검사(e.ColumnHeader = 머리글 더블클릭, sColName = GetColumnTag(e.Column) = 더블클릭한 칸, DMF0003_1_MktFcst.cs:2650, 2694, 2698~2702). 잠금 2817 은 그 뒤 아래 표 siSub1 재조회(2816) 다음 문장. 조회 뒤 화면 값으로 평가할 재료 없음\",2026-12-09 23:24,VMO 원문 확인",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py: 반영 전 key 3개 각 count 1(2026-12-04 01:06) → 반영 뒤 3개 key 없음, ignored 에 새 사유 3건 이상. 새 행 일치 0건이 아니라 L5 변화 없음.",
+  "rollback": "lockfacts_scan_ignore.csv 에서 DMF0003 spdMain_CellDoubleClick:2817 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T08:48:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:51:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7451, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0849"
+    },
+    {
+      "at": "2026-12-10T08:51:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:56:46+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/lockfacts_scan_ignore.csv, tools/harness/rules/lockfacts_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T09:00:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7458, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T09:00:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. lockfacts_scan.py 12-10 08:53 → 08:55: [lockfacts_scan] 52화면 · L2 34 · L3 17 · L5 0 · 묶음 23개 · 예외 849 → 52화면 · L2 29 · L3 17 · L5 0 · L6 0 · 묶음 19개 · 예외 854 · L6 제외 603. 사라진 key 4개, 새 key 0. lockfacts_scan.py --selftest: ALL PASS · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-10T08-51-52_20261209232525SELF_claude_orch.log",
+      "sec": 289,
+      "costUsd": 1.0891186,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|e.ColumnHeader",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796860132491,
+  "autoFp": "cf634d6d2f",
+  "applyStartMs": 1796860311748,
+  "aiEndMs": 1796860602243,
+  "verifyJudge": {
+    "at": "2026-12-10T08:56:46+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 278/280개 파일 통과(PASS 7458, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0849",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796860806945,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --out 사용. 반영 전 2026-12-10 08:53 L2 34, 묶음 23, 예외 849. key 'L2|e.ColumnHeader' 1, 'L2|sColName.IndexOf(\"M_\") == N' 1, 'L2|sColName.IndexOf(\"W_\") != -N' 1, 'L2|sColName.IndexOf(\"D_\") == N' 2(개선안 미기재, 같은 잠금 2817). 반영 뒤 08:55 L2 29, 묶음 19, 예외 854, 4개 key 없음, 새 key 0, ignored '더블클릭 이벤트의 칸 검사…' 5건(기대 3건 이상)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행에서 L5 0 → 0. 새 행 일치 0건으로 나오지 않음. --selftest ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "lockfacts_scan.py 12-10 08:53 → 08:55: [lockfacts_scan] 52화면 · L2 34 · L3 17 · L5 0 · 묶음 23개 · 예외 849 → 52화면 · L2 29 · L3 17 · L5 0 · L6 0 · 묶음 19개 · 예외 854 · L6 제외 603. 사라진 key 4개, 새 key 0. lockfacts_scan.py --selftest: ALL PASS",
+    "note": "AS-IS 원문 GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_1_MktFcst/DMF0003_1_MktFcst.cs 2650 if (e.ColumnHeader), 2694 sColName = siMain.GetColumnTag(e.Column), 2698~2702 D_, W_, M_ 검사, 2816 siSub1.Query(dtPSI), 2817 siSub1.LockColumn(0, 12, true) 확인. 결함 번호 T847. 개선안 패턴이 D_ 원자 2건도 덮어 대상이 3묶음이 아니라 4묶음 5건으로 나옴. 고친 VM .js 없음. 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 끝 VMO 게이트가 실행"
+  },
+  "snap": "prop_20261209232525_SELF"
+}

@@ -16,7 +16,7 @@
     "file": "t_spec_ctx.js",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -34,6 +34,12 @@
       "turns": 12,
       "costUsd": 0.614389,
       "files": []
+    },
+    {
+      "at": "2026-12-12T11:33:01+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "agent": {

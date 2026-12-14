@@ -1,0 +1,116 @@
+{
+  "id": "20261209155907_SELF",
+  "at": "2026-12-09T15:59:07+09:00",
+  "ms": 1796799547523,
+  "source": "self",
+  "status": "superseded",
+  "sig": "변경 기록 승인 줄 시각의 때문에 approveid 가 빔",
+  "title": "변경 기록 승인 줄 시각의 ':' 때문에 approveId 가 빔",
+  "evidence": "orch-history.js finishSection approveId 정규식 '^\\s*- 사용자[^:\\n]*:' 는 '사용자(2026-12-05 10:15):' 의 10:15 에서 끊김. 2026-12-09 15:55 node -e 로 확인: 시각 있는 승인 줄 절 approveId ''",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: 시각이 있는 승인 줄은 approveId 가 비어 applyProposalKind 의 sn|newdet 규칙이 실제 절에서 동작하지 않고, applyRecords 의 id 대조가 빠짐. 변경 후: 승인 줄 정규식이 괄호 안 시각을 허용함",
+  "verify": "실제 CHANGELOG 절 중 approveId 빈 절 수: 반영 전 미측정. 기대 = '개선안 <id> 승인' 줄이 있는 절의 approveId 빈 수 0",
+  "rollback": "VMO 창 개선안 탭의 되돌리기 버튼",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:10:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:10:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1410"
+    },
+    {
+      "at": "2026-12-12T14:10:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:11:48+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261201055141_SELF_2 으로 이미 해결됨(AI 확인: 해결 근거: tools/VibeManager/orch-history.js:246 USER_HEAD = /^사용자(?:\\([^)\\n]*\\))?[^:\\n]*:\\s*/ 가 괄호 안 ':' 를 허용하고, :310 approveId 정규식이 USER_HEAD.source 를 씀. 20261201055141_SELF_2 의 before_after 에 approveId). 고치지 않고 대체 처리"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205141504_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797052211377,
+  "autoFp": "dbbda1f690",
+  "applyStartMs": 1797052235228,
+  "aiEndMs": 1797052302244,
+  "verifyJudge": {
+    "at": "2026-12-12T14:11:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "supersededBy": "20261201055141_SELF_2",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261201055141_SELF_2",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "2026-12-12 14:11:10 node %TEMP%/ap_chk.js(실제 CHANGELOG.md 를 parseChangelog 로 읽음) 출력: 절 2728, 승인 줄 절 1807, 시각 있음 1441, approveId 빈 절 0. 이번에 편집하지 않아 반영 전 값과 반영 뒤 값이 같음(0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행에서 '개선안 <id> 승인' 줄이 있는 1807절의 approveId 빈 수 0. _src.pid 가 있고 approveId 가 빈 절도 0. 안이 지적한 종전 정규식으로 재면 빈 절 1441"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 14:11 실행. ap_chk.js: 승인 줄 절 1807, approveId 빈 절 0(편집 없음, 0 → 0). node --check tools/VibeManager/orch-history.js: 'syntax ok'. node tools/VibeManager/test/t_orch_history_kind.js: 'PASS 시각 승인 ① 시각 있는 승인 줄 = ask 0, ruleAsk 있음, approveId 있음', 마지막 줄 'ALL PASS'. doc_style.py orch-history.js: '위반 0'(기준 0). 전체 시험 run_all.js 는 지시에 따라 미실행",
+    "note": "해결 근거: tools/VibeManager/orch-history.js:246 USER_HEAD = /^사용자(?:\\([^)\\n]*\\))?[^:\\n]*:\\s*/ 가 괄호 안 ':' 를 허용하고, :310 approveId 정규식이 USER_HEAD.source 를 씀. 20261201055141_SELF_2 의 before_after 에 approveId 가 같은 상수를 쓴다고 적혀 있고 상태는 applied 임. 시험도 t_orch_history_kind.js:227 에 있음. 183줄과 531줄 주석의 '시각의 : 때문에 approveId 가 빔' 설명은 지금 동작과 다르나 동작 영향이 없어 고치지 않음",
+    "followups": []
+  }
+}

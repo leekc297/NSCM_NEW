@@ -1,0 +1,30 @@
+{
+  "id": "20261212194053_SELF",
+  "at": "2026-12-12T19:40:53+09:00",
+  "ms": 1797072053276,
+  "source": "self",
+  "status": "pending",
+  "sig": "확장 멈춤 n건이 un un un 로 n건 올라가는 중복 제거",
+  "title": "확장 멈춤 1건이 U62, U63, U64 로 3건 올라가는 중복 제거",
+  "evidence": "t_orch_usercheck.js 임시 사본으로 멈춤 20초 표본 1건에 check() 를 실행한 결과 3건: S13|U62|1797071382525, S13|U63|1797071382525, S13|U64|1797071382525 (2026-12-12 19:39:42). 같은 감지기 중복은 U53 이 status closed, dupOf U51 로 처리한 선례가 있음(tools/VibeManager/user_checks.json:657-658)",
+  "targets": [
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "U63, U64 status active → closed, dupOf U62 추가. t_orch_usercheck.js 의 '원장 U63, U64 extHostBlock active' 시험 2건은 closed + dupOf U62 확인으로 바꾸고, 멈춤 표본 1건에 check() 결과 1건 시험을 더함",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. 멈춤 표본 1건의 check() 항목 수 지금 3건 → 기대 1건",
+  "rollback": "U63, U64 를 status active 로 되돌리고 dupOf 삭제, 시험 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209210449_SELF",
+  "kind": "detector",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

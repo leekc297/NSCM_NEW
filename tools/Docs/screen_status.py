@@ -239,7 +239,20 @@ def render(d):
             def _n(v):
                 return fmt(v) if isinstance(v, int) else '-'
             act = tr.get('actionable')
-            out.append(f'<div class="line">미검증 나눔: 처리 대상 <b class="{"warn" if isinstance(act, int) and act else ""}">{_n(act)}</b>, '
+            pa = tr.get('prev_actionable')
+            grow = ''
+            if isinstance(act, int) and isinstance(pa, int) and act > pa:   # R325 후반: 앞 회차보다 늘면 늘어난 행 종류, 사유
+                na = [str(x) for x in (tr.get('new_actionable') or [])]
+                bf = tr.get('before') if isinstance(tr.get('before'), dict) else {}
+                bc = bf.get('by_class') if isinstance(bf.get('by_class'), dict) else {}
+                ac = af.get('by_class') if isinstance(af.get('by_class'), dict) else {}
+                dc = [f'{k} +{ac[k] - bc.get(k, 0)}' for k in ac
+                      if isinstance(ac[k], int) and isinstance(bc.get(k, 0), int) and ac[k] > bc.get(k, 0)]
+                det = ', '.join(na[:3]) + (f' 외 {len(na) - 3}건' if len(na) > 3 else '')
+                if dc:
+                    det += (', ' if det else '') + '종류 ' + ', '.join(dc)
+                grow = f' <b class="warn">+{act - pa}</b>' + (f'({e(det)})' if det else '')
+            out.append(f'<div class="line">미검증 나눔: 처리 대상 <b class="{"warn" if isinstance(act, int) and act else ""}">{_n(act)}</b>{grow}, '
                        f'담당 결정 <b>{_n(af.get("decide"))}</b>, 사람 확인 <b>{_n(af.get("human"))}</b>, '
                        f'집계 <b>{_n(af.get("aggregate"))}</b> (해소 원장 {e(tr.get("at", ""))})</div>')
         out.append('<table><tr><th>축</th><th>전체</th>' + ''.join(f'<th>{k}</th>' for k in RESULTS) + '<th></th></tr>')

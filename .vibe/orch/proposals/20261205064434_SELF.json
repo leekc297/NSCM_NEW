@@ -3,7 +3,7 @@
   "at": "2026-12-05T06:44:34+09:00",
   "ms": 1796420674683,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "selftest_all.js 팩 이름 비교가 nscm 이 아닌 팩을 fail 로 판정",
   "title": "selftest_all.js 팩 이름 비교가 NSCM 이 아닌 팩을 FAIL 로 판정",
   "evidence": "tools/packs/selftest_all.js:202 axis.nscm !== n.name 이면 errors 에 추가. 2026-12-05 06:43 express-mssql, 06:44 powerbuilder 둘 다 '축 … 팩 이름 … 과 다름' 으로 ok false",
@@ -18,12 +18,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T12:14:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T12:14:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1214"
+    },
+    {
+      "at": "2026-12-12T12:15:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T12:15:51+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 이름이 있으면 오류로 보지 않음. tools/packs/contract_v1.json:15 packs 에 powerbuilder, :19 packs 에 express-mssql 등재. NSCM 팩 없음은 selftest). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230917_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797045262806,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797045304557,
+  "aiEndMs": 1797045345397,
+  "verifyJudge": {
+    "at": "2026-12-12T12:15:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only powerbuilder,express-mssql --no-run 실행. powerbuilder errors [], express-mssql errors [], 'ALL PASS 팩 2/2', fail 0. 이름 비교 오류 0"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 12:15:15 node tools/packs/selftest_all.js --only powerbuilder,express-mssql --no-run : 'ALL PASS 팩 2/2', fail 0. 개선안 작성 때(2026-12-05) fail 2 → 이번 반영 전 측정 fail 0. 파일을 고치지 않아 반영 뒤 값은 따로 없음. 12:15:20 node tools/packs/selftest_all.js --no-run : 'ALL PASS 팩 14/14', missingPacks []. 팩별 시험은 --no-run 이라 미실행",
+    "note": "해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 이름이 있으면 오류로 보지 않음. tools/packs/contract_v1.json:15 packs 에 powerbuilder, :19 packs 에 express-mssql 등재. NSCM 팩 없음은 selftest_all.js:174-175 missingPacks 로 확인함. 개선안과 다른 점: packs 목록에 없는 이름은 FAIL 유지. 먼저 반영된 안의 규칙(selftest_all.js:13 주석)이라 바꾸지 않음",
+    "followups": []
+  }
 }

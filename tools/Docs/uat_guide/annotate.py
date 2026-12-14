@@ -3,6 +3,11 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+USAGE = 'python tools/Docs/uat_guide/annotate.py <캡처 폴더> <출력 폴더>'
+if len(sys.argv) != 3 or any(a.startswith('-') for a in sys.argv[1:]):
+    print(USAGE)
+    sys.exit(0 if any(a in ('--help', '-h') for a in sys.argv[1:]) else 2)
+
 CAP = Path(sys.argv[1])
 OUT = Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 FONT = ImageFont.truetype('C:/Windows/Fonts/malgunbd.ttf', 22)

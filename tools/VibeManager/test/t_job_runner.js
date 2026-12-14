@@ -104,6 +104,24 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
     { const us = ev10.find(x => x.type === 'user.stop' && x.wb === `${j10.id}:TST0041`); let lr = null; try { lr = R('.vibe/orch/interventions.jsonl').trim().split('\n').map(l => JSON.parse(l)).find(x => x.kind === 'stop' && x.screen === 'TST0041'); } catch { lr = null; }
       chk('요청 중지 장부: 전제에 중지 요청 시각(stopMs), user.stop 앞', !!lr && lr.premise.key === 'agentRequest' && lr.premise.stopMs > 0 && lr.premise.stopMs <= us.ms && us.ms <= lr.ms, JSON.stringify(lr && lr.premise)); }
     W('.vibe/orch/stop_requests/a2.json', JSON.stringify({ screen: 'TST0099' })); jr2.pollRequests(); chk('실행 중 아닌 화면 = 안 함 사유', /실행 중인 VMW 작업 없음/.test(JSON.parse(R('.vibe/orch/stop_requests/a2.done.json')).none)); }
+  // 개선안 20261209195750_SELF: 시작 주체(by, why)가 job.start 와 job.json startedBy 에 남음. 주체 없이 시작하면 by 빈 값(U48 대상)
+  { const starts = id => R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l)).filter(x => x.type === 'job.start' && x.job === id);
+    const saved = id => JSON.parse(R(`.vibe/jobs/${id}/job.json`)).startedBy || {}; const last = id => starts(id).slice(-1)[0] || {};
+    const end = async id => { const t = Date.now(); while (Date.now() - t < 20000 && jr2.running().some(x => x.id === id)) await sleep(50); await sleep(150); };
+    W('slow.txt', ''); W('fail.txt', 'TST0071'); const jb = jr2.create({ itemLabel: chain.label, screens: ['TST0071'], onFail: 'continue', autoAnswer: true });
+    jr2.start(jb.id, '사용자', 'VMW 실행 단추'); await end(jb.id);
+    chk('시작 주체: 사용자 단추 = job.start by, why · job.json startedBy', last(jb.id).by === '사용자' && last(jb.id).why === 'VMW 실행 단추' && saved(jb.id).by === '사용자' && !!saved(jb.id).at, JSON.stringify([last(jb.id), saved(jb.id)]));
+    jr2.retryFailed(jb.id, '사용자', 'VMW 다시 실행 단추'); await end(jb.id); chk('시작 주체: 실패분 다시 실행', starts(jb.id).length === 2 && last(jb.id).by === '사용자' && last(jb.id).why === 'VMW 다시 실행 단추', JSON.stringify(last(jb.id)));
+    jr2.restartFailed(jb.id, 'TST0071', '사용자', 'VMW 처음부터 다시 단추'); await end(jb.id); chk('시작 주체: 처음부터 다시', starts(jb.id).length === 3 && last(jb.id).by === '사용자' && last(jb.id).why === 'VMW 처음부터 다시 단추', JSON.stringify(last(jb.id)));
+    jr2.requeueScreen('TST0071', '시험 원인 해결'); await end(jb.id); chk('시작 주체: VMO 재수행(by 기본값)', starts(jb.id).length === 4 && last(jb.id).by === 'VMO 재수행' && last(jb.id).why === '시험 원인 해결', JSON.stringify(last(jb.id)));
+    W('.vibe/orch/stop_requests/b1.json', JSON.stringify({ screen: 'TST0071', action: 'rerun', by: '에이전트 대화', why: '시험' })); jr2.pollRequests(); await end(jb.id);
+    chk('시작 주체: 요청 파일 rerun = 요청한 by', starts(jb.id).length === 5 && last(jb.id).by === '에이전트 대화' && saved(jb.id).by === '에이전트 대화', JSON.stringify([last(jb.id), R('.vibe/orch/stop_requests/b1.done.json')]));
+    { const h = jr2.get(jb.id); h.status = 'paused'; h.pausedBy = 'orch'; h.pausedInc = 'INC1'; h.screens[0].status = 'wait'; } const nr = jr2.resumeOrch('INC1'); await end(jb.id);
+    chk('시작 주체: 사건 해결 뒤 재개 = VMO 재개, 사건 ID', nr === 1 && starts(jb.id).length === 6 && last(jb.id).by === 'VMO 재개' && /INC1/.test(last(jb.id).why), JSON.stringify([nr, last(jb.id)]));
+    W('fail.txt', ''); const jx = jr2.create({ itemLabel: chain.label, screens: ['TST0072'], onFail: 'continue', autoAnswer: true }); jr2.start(jx.id); await end(jx.id); chk('시작 주체 없이 시작 = by 빈 값(U48 이 잡음)', last(jx.id).by === '' && saved(jx.id).by === '', JSON.stringify(last(jx.id)));
+    const sj = fs.readFileSync(path.join(dir, 'jobs.js'), 'utf8'); const sr = fs.readFileSync(path.join(dir, 'job-runner.js'), 'utf8');
+    const calls = sj.match(/jr\.(start|retryFailed|restartFailed|resumeFailed)\([^\n]{0,80}/g) || []; chk('VMW 시작 단추 5곳이 주체를 넘김', calls.length === 5 && calls.every(c => /'사용자'/.test(c)), calls.join(' / '));
+    chk('job-runner 에 주체 없는 begin(h) 호출 없음', !/begin\(h\)/.test(sr)); }
   // 2026-12-01 R307(개선안 20261130154218_SELF_2): 실행 중 화면 규칙이 바뀌면 실행 중 화면 중지 + 건너뜀, 대기 화면 건너뜀, alias 새 ID 추가, 전체 건수 다시 셈
   { const qf = path.join(vibeDir, 'quick.json'); const q0 = fs.readFileSync(qf, 'utf8'); const q = JSON.parse(q0); q.groups[0].items[0].subIds = true; fs.writeFileSync(qf, JSON.stringify(q));
     const h0 = JSON.parse(R('tools/Harness/harness.json')); W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200 } })));

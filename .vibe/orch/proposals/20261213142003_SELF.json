@@ -1,0 +1,29 @@
+{
+  "id": "20261213142003_SELF",
+  "at": "2026-12-13T14:20:03+09:00",
+  "ms": 1797139203450,
+  "source": "self",
+  "status": "pending",
+  "sig": "scm 팩 pack.json selftest 키를 selftest.js 로 바꿈",
+  "title": "SCM 팩 pack.json selftest 키를 selftest.js 로 바꿈",
+  "evidence": "tools/packs/domain/scm/pack.json selftest = ../_lib/domain_check.js. selftest_all.js runSelftest 는 인자 없이 실행해 run.last 가 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}'(2026-12-13 14:18). selftest.js 를 만드는 20261208235232_SELF 대상에 pack.json 이 없음",
+  "targets": [
+    "tools/packs/domain/scm/pack.json"
+  ],
+  "before_after": "20261208235232_SELF 로 selftest.js 가 생긴 뒤 selftest '../_lib/domain_check.js' → 'selftest.js', selftest_note 삭제",
+  "verify": "node tools/packs/selftest_all.js --only domain-scm 의 PACK 줄 selftest 값: 지금 '../_lib/domain_check.js' → 기대 'selftest.js', errors 0건 유지",
+  "rollback": "selftest 키를 '../_lib/domain_check.js' 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209010106_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

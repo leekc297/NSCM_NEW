@@ -1,0 +1,108 @@
+{
+  "id": "20261211044411_SELF",
+  "at": "2026-12-11T04:44:11+09:00",
+  "ms": 1796931851535,
+  "source": "self",
+  "status": "superseded",
+  "sig": "rn 제외 주제 원장 .vibe/orch/user_excluded.json 만들기 파워빌더",
+  "title": "R464 제외 주제 원장 .vibe/orch/user_excluded.json 만들기(파워빌더)",
+  "evidence": "ls .vibe/orch/user_excluded.json → No such file or directory(2026-12-11 04:3x). harness.json orch 에 excludeTopics 없음(node -e 키 검색 결과 [])",
+  "targets": [
+    ".vibe/orch/user_excluded.json"
+  ],
+  "before_after": "전: 원장 없음, 파워빌더 추천을 거르지 않음 → 후: {\"topics\":[{\"words\":[\"파워빌더\",\"PowerBuilder\"],\"why\":\"2026-12-04 13:47 사용자 지시\"}]}",
+  "verify": "node -e \"console.log(require('./tools/VibeManager/next-prompt').excluded({root:process.cwd()}))\" 지금 [] → 기대 [ '파워빌더', 'PowerBuilder' ]",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T18:23:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T18:24:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:12:35), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1823"
+    },
+    {
+      "at": "2026-12-12T18:24:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T18:25:35+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: .vibe/orch/user_excluded.json:1 = {\"topics\":[{\"words\":[\"파워빌더\",\"PowerBuilder\"],\"why\":\"2026-12-04 13:47 사용자 지시\",\"at\":\"2026-12-04\"}]} (115바이트, 수정 시각 17:51). 읽는 코드 = tools/VibeManager/next-prompt.js:33~35. 20261210045510_SELF 는 18:09:14 묶음 끝 게이트 통과 기록이 있음. · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-12T18-24-31_20261211044411SELF_claude_orch.log",
+      "sec": 55,
+      "costUsd": 0.3877324,
+      "files": [
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_project_roundtrip.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T07:16:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T07:19:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8887, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0716"
+    },
+    {
+      "at": "2026-12-14T07:19:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T07:20:25+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261210045510_SELF 으로 이미 해결됨(AI 확인: 앞선 안 20261210045510_SELF 가 2026-12-12 17:51 에 원장을 만들어 해결됨. 근거 .vibe/orch/user_excluded.json:1 = {\"topics\":[{\"words\":[\"파워빌더\",\"PowerBuilder\"],\"why\":\"2026-12-04 13:47 사용자 지시\",\"at\":\"2026-12-04\"}]}. 개선안과 다). 고치지 않고 대체 처리"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261210001449_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797200201612,
+  "autoFp": "3b407dcedb",
+  "applyStartMs": 1797200395881,
+  "aiEndMs": 1797200419809,
+  "verifyJudge": {
+    "at": "2026-12-14T07:20:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "supersededBy": "20261210045510_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261210045510_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e \"console.log(require('./tools/VibeManager/next-prompt').excluded({root:process.cwd()}))\" 출력 [ '파워빌더', 'PowerBuilder' ], 기대값과 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-14 07:20:07 실행, 출력 [ '파워빌더', 'PowerBuilder' ]. 이번 작업 전 값도 같음(파일을 고치지 않아 1회 측정). 개선안에 적힌 반영 전 값 [] 는 원장이 없던 2026-12-11 값임.",
+    "note": "앞선 안 20261210045510_SELF 가 2026-12-12 17:51 에 원장을 만들어 해결됨. 근거 .vibe/orch/user_excluded.json:1 = {\"topics\":[{\"words\":[\"파워빌더\",\"PowerBuilder\"],\"why\":\"2026-12-04 13:47 사용자 지시\",\"at\":\"2026-12-04\"}]}. 개선안과 다른 점은 at 키 1개이고 tools/VibeManager/next-prompt.js:29 에 적힌 원장 형식에 있는 키라 그대로 둠. 전체 시험(run_all.js)은 VMO 게이트가 돌리므로 실행하지 않음.",
+    "followups": []
+  }
+}

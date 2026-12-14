@@ -5,6 +5,7 @@ run_sql — 하네스가 생성한 SQL*Plus 스타일 스크립트(<ID>_PKG.sql,
   지원: DEFINE V_X = 'v' 치환(&V_X / &V_X.), SET/PROMPT/UNDEFINE/SPOOL 무시, PL/SQL 블록(DECLARE|BEGIN|CREATE … 끝의 '/' 줄), 일반 문장은 줄 끝 ';'
   CREATE PACKAGE 후 USER_ERRORS 를 출력한다. --commit 없으면 끝에 ROLLBACK (등록 SQL 은 BLOCK 8 결과를 보고 --commit 으로 재실행하거나, 결과가 좋으면 바로 --commit)
   DBMS_OUTPUT 을 수집해 보여준다. 종료코드: 0 전부 성공 / 1 문장 오류 또는 컴파일 오류
+  / 4 --commit 인데 문구 마스터 INSERT, MERGE 가 사용자 확인 전(2026-12-09, msg_guard.py · 확인 = VM 팝업 또는 node tools/VibeManager/msg-guard.js run <요청 ID>)
 """
 import sys as _sys
 try: _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -76,6 +77,13 @@ def main():
     defines = {}
     for d in defs: k, _, v = d.partition('='); defines[k.strip()] = v.strip().strip("'")
     text = open(path, encoding='utf-8-sig').read()
+    # 2026-12-09 사용자 지시 'VM 에서 MSG 를 생성하는 케이스가 있으면 생성하지 않도록. 생성 시 사용자 확인 후 데이터 생성':
+    #   --commit 이고 문구 마스터 INSERT, MERGE 가 있으면 사용자 확인(msg_guard, 원장 .vibe/orch/msg_requests.json) 전에는 접속하지 않고 4 로 끝냄. 미리보기(ROLLBACK)는 그대로
+    if commit:
+        import msg_guard
+        ok, why = msg_guard.check(path, open(path, 'rb').read(), [sys.executable, os.path.abspath(__file__)] + sys.argv[1:], os.getcwd(), dbconn.ROOT)
+        if not ok: print(f'중단: {why}', file=sys.stderr); sys.exit(4)
+        if why: print(why)
     stmts = split_script(text, defines)
     cfg = dbconn.load_cfg(); cx = dbconn.connect('tobe', cfg, write=True); cur = cx.cursor()
     print(f"접속: {dbconn.describe('tobe', cfg)} · 문장 {len(stmts)} · DEFINE {defines}")

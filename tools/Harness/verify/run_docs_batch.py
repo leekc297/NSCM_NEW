@@ -15,8 +15,9 @@ except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.ab
 #   AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 AS-IS 화면 대응표(map_screen.csv)가 없어도 됨(없으면 빈 표)
 try:
     from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
-    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; ASIS_APPLIES = _vc_stage(_VC, 2).get('applies', True)
-except Exception: EXPECT_DIR, ASIS_APPLIES = os.path.join(ROOT, 'Doc', 'asisfacts'), True
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2); ASIS_APPLIES = _ST2.get('applies', True)
+    ASIS_NA = '' if ASIS_APPLIES else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_APPLIES, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), True, ''
 OUT = os.path.join(ROOT, 'Doc', 'verify', '_batch_docs.csv'); LOGD = os.path.join(ROOT, 'Doc', 'verify', '_batch_logs')
 lock = threading.Lock()
 
@@ -28,8 +29,14 @@ def rd(f):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--only', default=''); ap.add_argument('--skip', default=''); ap.add_argument('--workers', type=int, default=3); ap.add_argument('--tier', choices=['all', 'fast', 'slow'], default='fast'); a = ap.parse_args()
-    cnt = collections.Counter(r['menu_id'] for r in rd(os.path.join(ROOT, 'Doc', 'verify', '_doc_proof_rows.csv')))
-    msp = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')
+    src = os.path.join(ROOT, 'Doc', 'verify', '_doc_proof_rows.csv'); msp = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')
+    # 개선안 20261205192502_SELF: 원천 파일 없음 = 신규 프로젝트 대상 아님(0), 전환 프로젝트 오류(2). 종전 Traceback
+    if ASIS_NA and not os.path.exists(src):
+        print(f'run_docs_batch: {ASIS_NA}, 원천 파일 없음 Doc/verify/_doc_proof_rows.csv'); return 0
+    miss = [p for p in (src, msp) if not os.path.exists(p) and (p == src or ASIS_APPLIES)]
+    if miss:
+        print(f"[ERROR] run_docs_batch: 원천 파일 없음 {', '.join(miss)}"); return 2
+    cnt = collections.Counter(r['menu_id'] for r in rd(src))
     smap = {m['tobe_id'].upper(): m for m in rd(msp)} if (ASIS_APPLIES or os.path.exists(msp)) else {}
     only = {x.strip().upper() for x in a.only.split(',') if x.strip()}; skip = {x.strip().upper() for x in a.skip.split(',') if x.strip()}
     todo = [m for m, _ in cnt.most_common() if m and (m in smap or os.path.isdir(os.path.join(EXPECT_DIR, 'screens', m))) and (not only or m in only) and m not in skip]
@@ -61,4 +68,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

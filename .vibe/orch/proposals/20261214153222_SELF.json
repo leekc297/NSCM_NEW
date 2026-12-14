@@ -1,0 +1,30 @@
+{
+  "id": "20261214153222_SELF",
+  "at": "2026-12-14T15:32:22+09:00",
+  "ms": 1797229942258,
+  "source": "self",
+  "status": "pending",
+  "sig": "attach context.sh 가 pythonn 만 불러 이 pc 에서 룰을 첨부하지 못함",
+  "title": "attach-context.sh 가 python3 만 불러 이 PC 에서 룰을 첨부하지 못함",
+  "evidence": "attach-context.sh:8 이 python3 를 부르고 오류를 버림. 이 PC 의 python3 는 WindowsApps 안내 파일로 종료 코드 49, python 은 3.11.5. q_ask.json(PKG_SCP0134 SQL 수정 요청) 출력 0바이트. 14줄 MEM_ROOT 도 다른 사용자 경로 /c/Users/ejene 임",
+  "targets": [
+    ".claude/hooks/attach-context.sh"
+  ],
+  "before_after": "python3 고정, MEM_ROOT=/c/Users/ejene/... → 실행되는 python3 또는 python 을 골라 UTF-8 로 읽음, MEM_ROOT 는 $HOME 기준",
+  "verify": "프롬프트가 'PKG_SCP0134 SQL 을 수정해줘' 인 JSON 을 bash attach-context.sh 에 넣고 wc -c. 지금 잰 값 0바이트, 기대값은 oracle-db-workflow.md 의 BEGIN 줄이 1건 나옴",
+  "rollback": "백업 파일로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261210124648_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797231152867,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

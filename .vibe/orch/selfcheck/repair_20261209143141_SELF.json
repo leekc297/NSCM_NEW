@@ -1,0 +1,30 @@
+{
+ "proposal": {
+  "id": "20261209143141_SELF",
+  "title": "P9 리허설 게이트 2, 5 재측정: 패치 재생성 뒤 사본 재적용과 ledger.py project_root 실패 원인 확인",
+  "evidence": "게이트 2 13:15:06 engine_selfcheck rc 1(vibe_ctx.py:44 순환 import), 20261209132118_SELF 가 harness.diff 를 다시 만들었으나 사본 재적용 뒤 재측정 없음. 게이트 5 %TEMP%\\p9_g5_out2.log 3~5줄 ledger.py 6회 rc 1 'vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님'",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/harness.diff",
+   "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+   "Doc/vm_multi_project/p9/tools/p9_gates.py"
+  ],
+  "before_after": "사본 재생성 뒤 새 harness.diff 적용, ledger.py 실행 맥락에 프로젝트 루트(VIBE_PROJECT 등)를 넘기는 경로 확인 뒤 게이트 2, 5 재측정",
+  "verify": "p9_gates.py --gates 2,5. 지금 게이트 2 engine_selfcheck rc 1, 게이트 5 비교 화면 0/3 → 기대 rc 0, 비교 화면 3/3 행 차이 0",
+  "sig": "pn 리허설 게이트 n n 재측정 패치 재생성 뒤 사본 재적용과 ledger.py project_root 실패 원인 확인",
+  "check": "FU",
+  "selfKey": "FU|20261209103425_SELF"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "15:10:04 VMO 자동(게이트 통과 조건): 승인",
+  "15:11:38 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 265/270개 파일 통과(PASS 6928, FAIL 7)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261209_self1510",
+  "15:11:42 VMO: 반영 시작",
+  "15:16:53 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 3개 복원(p9_gates.py AI 편집 7건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209143141_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

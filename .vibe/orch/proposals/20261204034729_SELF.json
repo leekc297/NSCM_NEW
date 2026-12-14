@@ -3,7 +3,7 @@
   "at": "2026-12-04T03:47:29+09:00",
   "ms": 1796323649291,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|대화창ctrl휠글자확대축소가맨아래붙음만지키고포인터위치를기준으로하지않아맨아",
   "title": "사용자 지시 R378 같은 문제: tools/VibeManager/workbench.js:3080 대화창 Ctrl+휠 글자 확대, 축소가 맨 아래 붙음만 지키고 포인터 위치를 기준으로 하지 않아 맨 아래가 아니면 포인터 밑 글이 밀려남",
   "evidence": "규칙 R378 \"웹뷰의 휠 확대, 축소는 마우스 포인터 위치를 중심으로 함\" (원래 지시 2026-12-03 09:39 \"SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요.\") · tools/VibeManager/workbench.js:3080 c.addEventListener('wheel',e=>{if(!e.ctrlKey||!e.deltaY)return;e.preventDefault();const stick=chatStick();czSet(CZ+(e.deltaY<0?0.1:-0.1),true);chatScroll(stick);},{passive:false});",
@@ -79,7 +79,73 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T13:27:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T13:27:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 13:26:53), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1327"
+    },
+    {
+      "at": "2026-12-14T13:27:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T13:32:23+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 61개(workbench.js 복원 실패: UNKNOWN: unknown error, copyfile 'C:\\Projects\\NSCM\\.vibe\\orch\\snap\\prop_20261204034729_SELF\\files\\tools\\VibeManager\\workbench.js' -> 'C:\\Projects\\NSCM\\tools\\VibeManager\\workbench.js') · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-14T13:33:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T13:36:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1333"
+    },
+    {
+      "at": "2026-12-14T13:36:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T13:40:14+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: tools/VibeManager/workbench.js:3740~3742 에 before_after 내용이 있음. 3741줄에서 y=e.clientY-c.getBoundingClientRect().top, r=(c.scrollTop+y)/(c.scrollHeight||1) 를 재고, 3742줄에서 stick 이면 chatScroll(stick), 아니면 c). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-14T13:43:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T13:43:44+09:00",
+      "by": "VMO",
+      "what": "changed_files 에 결과 JSON 에 없던 대상 파일 1개 더함: tools/VibeManager/workbench.js"
+    },
+    {
+      "at": "2026-12-14T13:43:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14 13:37 뒤 실행(명령별 시각은 재지 않음). 이번에 파일을 고치지 않아 반영 전 값과 반영 뒤 값이 같음. 1) node --check tools/VibeManager/workbench.js: 오류 출력 없음. 2) node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 'PASS workbench(ko): 스크립트 1개 구문', 'PASS workbench(en): 스크립트 1개 구문', 'ALL PASS'. 3) node tools/VibeM · 변경 5개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/workbench.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, Doc/verify/COMMON/SSP_USAGE_CLOUD_20261214.png",
+      "log": ".vibe\\logs\\2026-12-14T13-36-53_20261204034729SELF_claude_orch.log",
+      "sec": 196,
+      "costUsd": 0.6976732,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/verify/COMMON/SSP_USAGE_CLOUD_20261214.png"
+      ]
+    }
+  ],
   "plain": {
     "what": "웹뷰의 휠 확대, 축소는 마우스 포인터 위치를 중심으로 함 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -152,12 +218,49 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 03:53:20",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797222804141,
+  "autoFp": "e0c759aa3a",
+  "applyStartMs": 1797223013793,
+  "wrote": [
+    "tools/VibeManager/workbench.js"
+  ],
+  "interrupted": true,
+  "aiEndMs": 1797223210035,
+  "verifyJudge": {
+    "at": "2026-12-14T13:40:14+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801508000295,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8963, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261214_self1333",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797223424286,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "2026-12-14 13:37 뒤 실행(명령별 시각은 재지 않음). 이번에 파일을 고치지 않아 반영 전 값과 반영 뒤 값이 같음. 1) node --check tools/VibeManager/workbench.js: 오류 출력 없음. 2) node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 'PASS workbench(ko): 스크립트 1개 구문', 'PASS workbench(en): 스크립트 1개 구문', 'ALL PASS'. 3) node tools/VibeManager/test/t_wb_ccview.js tools/VibeManager: 'PASS Ctrl+휠 위 2번 = 120%, 기본 스크롤 막음, 배율 안내 120%', 'ALL PASS'. 4) python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: '위반 2'(기준 2, 늘지 않음). run_all.js 는 VMO 게이트 판정 항목이라 실행하지 않음.",
+    "verify_items": [],
+    "note": "tools/VibeManager/workbench.js:3740~3742 에 before_after 내용이 있음. 3741줄에서 y=e.clientY-c.getBoundingClientRect().top, r=(c.scrollTop+y)/(c.scrollHeight||1) 를 재고, 3742줄에서 stick 이면 chatScroll(stick), 아니면 c.scrollTop=r*c.scrollHeight-y 로 맞춤. 출처는 같은 안의 첫 반영임. events.jsonl 에 apply.start 13:27:35, apply.cut 13:32:23(stage claude)이 있고 파일 수정 시각은 13:28:06 임. workbench.js.bak_20261214_self1327 에는 종전 코드, bak_20261214_self1333 에는 변경된 코드가 있음. 되돌릴 때는 self1327 사본을 써야 함(self1333 사본에는 변경이 이미 들어 있음). 이번 안의 '반영할 때 실행' 항목은 0건이라 verify_items 를 비움. 포인터 위치 고정만 따로 재는 시험은 없고 실제 창 확인은 하지 않음."
+  },
+  "snap": "prop_20261204034729_SELF"
 }

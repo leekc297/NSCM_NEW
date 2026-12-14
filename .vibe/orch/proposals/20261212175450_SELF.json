@@ -1,0 +1,35 @@
+{
+  "id": "20261212175450_SELF",
+  "at": "2026-12-12T17:54:50+09:00",
+  "ms": 1797065690505,
+  "source": "self",
+  "status": "pending",
+  "sig": "vm state key.js at 의 extension.js prompt panel.js 줄 번호 갱신",
+  "title": "vm-state-key.js at 의 extension.js, prompt-panel.js 줄 번호 갱신",
+  "evidence": "2026-12-12 17:50 grep 실측. extension.js: runs 15,197,199(at 은 15,158), lastId 214,216,389,390,532,924(at 은 175,328,454,706), claudeVer 39,44(at 은 27). prompt-panel.js: lastId 125,130(at 은 121,126), vibe.prompt.state 123,129,140(at 은 119,125,136)",
+  "targets": [
+    "tools/VibeManager/vm-state-key.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_state_key.js"
+  ],
+  "before_after": "at 문자열의 extension.js, prompt-panel.js 줄 번호 → 반영 시점에 다시 잰 줄 번호. 편집마다 밀리므로 줄 번호 대신 함수 이름으로 적는 방법도 가능함",
+  "verify": "grep -nE \"skey\\(|vibeManager.claudeVer|vibeManager.runs\" tools/VibeManager/extension.js tools/VibeManager/prompt-panel.js 와 at 값 대조. 지금 어긋난 at 묶음 5건 → 기대값 0건",
+  "rollback": "vm-state-key.js 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202184837_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_state_key.js"
+  ],
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

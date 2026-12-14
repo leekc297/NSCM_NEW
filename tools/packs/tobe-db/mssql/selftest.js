@@ -4,7 +4,8 @@
 //   node tools/packs/tobe-db/mssql/selftest.js
 // T1 pack.json 과 contract_v1.json 대조(축 tobeDb, 필수 계약 dbConvert, entry 파일), T2 계약 함수 제공,
 // T3 convert 같은 DB 원문 그대로(MSSQL 키워드 포함 원문, 빈 문자열, from/to 생략, 대소문자), T4 rules 같은 DB 빈 목록,
-// T5 다른 DB 쌍(mssql → oracle) convert, rules 는 null(미검증), T6 members 파일 존재
+// T5 다른 DB 쌍(mssql → oracle) convert, rules 는 null(미검증), T6 members 파일 존재,
+// T7 컴파일 실행기: GO 묶음 나누기(python 실제 호출), 결정 없음·금지 접속 미측정, 가짜 접속 오류 0·1건
 // DB 접속, 쓰기 없음
 const fs = require('fs');
 const path = require('path');
@@ -51,7 +52,27 @@ try {
 
   // T6
   const miss = pack.members.filter(m => !fs.existsSync(path.join(ROOT, m.path)));
-  T('T6 members', !miss.length && pack.members.length === 3, `${pack.members.length}개 · 없음 ${miss.length}개`);
+  T('T6 members', !miss.length && pack.members.length === 4, `${pack.members.length}개 · 없음 ${miss.length}개`);
+
+  // T7
+  const X = require(path.join(ROOT, pack.tobeDb.compile));
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mssql_pack_st_'));
+  try {
+    const db = path.join(dir, 'vibe', 'gen', 'db'); fs.mkdirSync(db, { recursive: true });
+    const sql = path.join(db, '01_tables.sql');
+    fs.writeFileSync(sql, '-- 머리\nCREATE TABLE ITEM (ITEM_CD NVARCHAR(30) NOT NULL);\nGO\nCREATE INDEX IX_ITEM ON ITEM (ITEM_CD);\nGO\n-- 끝\n');
+    const env = o => fs.writeFileSync(path.join(db, 'compile_env.json'), JSON.stringify(o));
+    const fake = errors => () => ({ connected: true, statements: 2, executed: 2 - errors.length, errors });
+    const never = () => { throw new Error('실행되면 안 됨'); };
+    const sp = X.py({ files: [sql], splitOnly: true });
+    const none = X.run(dir, { runner: never });
+    env({ mode: 'conn', conn: 'asis' });
+    const ban = X.run(dir, { runner: never });
+    env({ mode: 'conn', conn: 'gen_local' });
+    const p0 = X.run(dir, { runner: fake([]) }), p1 = X.run(dir, { runner: fake([{ n: 2, error: 'x' }]) });
+    T('T7 컴파일 실행기', sp.statements === 2 && none.status === 'unmeasured' && ban.status === 'unmeasured' && p0.gate === true && p0.errorCount === 0 && p1.gate === false && p1.errorCount === 1,
+      `묶음 ${sp.statements}개 · 결정 없음 ${none.status} · 금지 접속 ${ban.status} · 오류 0건 ${p0.status} · 오류 1건 ${p1.status}`);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 } catch (e) {
   T('예외', false, e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : String(e));
 }

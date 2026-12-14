@@ -26,4 +26,16 @@ run('hold', '20261126000004_SELF', '사람', '판단');
 const h = rd('20261126000004_SELF');
 chk('hold = impact core, userHold, reason, autoWaitMs 먼 뒤', h.impact === 'core' && h.userHold === true && /사람 판단/.test(h.reason) && h.autoWaitMs > Date.now() + 365 * 86400000);
 chk('잘못된 번호 = 오류', /ERROR/.test(run('claim', 'S-T', '../x')));
+// 2026-12-10 개선안 20261204192320_INC: move = BATCH JOB 목록으로 옮기며 park, autoWaitMs, batchWait, 보류 문구를 같이 정리
+chk('move = 실행 중 BATCH JOB 없으면 오류', /ERROR .*BATCH JOB 없음/.test(run('move', '20261126000004_SELF')));
+const od = path.join(root, '.vibe', 'orch'); const PN = '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)';
+fs.writeFileSync(path.join(od, 'batch.json'), JSON.stringify({ id: 'BT', phase: 'run', order: ['20261126000001_SELF', '20261126000002_SELF'], deferred: ['20261126000005_SELF'] }));
+fs.writeFileSync(path.join(od, 'batch_requests.json'), JSON.stringify([{ id: 'BQ1', origin: 'regroup', unpark: true, group: '보완', ids: ['20261126000005_SELF', '20261126000099_SELF'] }]));
+fs.writeFileSync(path.join(pd, '20261126000005_SELF.json'), JSON.stringify({ id: '20261126000005_SELF', status: 'pending', impact: 'fix', title: 't5', history: [], park: { group: '보완' }, autoWaitMs: Date.now() + 86400000, waitNote: PN }));
+const mo = run('move', '20261126000005_SELF', '--after', '20261126000001_SELF', '--why', '사용자 지시 시험');
+const m5 = rd('20261126000005_SELF'); const bst = JSON.parse(fs.readFileSync(path.join(od, 'batch.json'), 'utf8')); const brq = JSON.parse(fs.readFileSync(path.join(od, 'batch_requests.json'), 'utf8'));
+chk('move = park, autoWaitMs, 보류 문구 같이 지움', /OK move/.test(mo) && !m5.park && !m5.autoWaitMs && !m5.batchWait && m5.waitNote === '', mo);
+chk('move = order 의 --after 뒤에 넣고 deferred 에서 뺌', bst.order.join(',') === '20261126000001_SELF,20261126000005_SELF,20261126000002_SELF' && !bst.deferred.includes('20261126000005_SELF'), bst.order.join(','));
+chk('move = 재취합 요청 ids 에서 뺌, 이력 1줄', brq[0].ids.join(',') === '20261126000099_SELF' && /목록으로 옮김/.test(JSON.stringify(m5.history)) && m5.history.slice(-1)[0].by === '사용자 지시 시험');
+chk('move = 끝난 안은 옮기지 않음', /SKIP 20261126000003_SELF/.test(run('move', '20261126000003_SELF')));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

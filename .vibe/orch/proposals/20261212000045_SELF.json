@@ -1,0 +1,148 @@
+{
+  "id": "20261212000045_SELF",
+  "at": "2026-12-12T00:00:45+09:00",
+  "ms": 1797001245187,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch orbit.js|블랙홀유성루프bhtick가windowjvhold를보지않아클릭이나회전멈춤때",
+  "title": "사용자 지시 R488 같은 문제: tools/VibeManager/orch-orbit.js:1036 블랙홀, 유성 루프(bhTick)가 window.jvHold 를 보지 않아 클릭이나 회전 멈춤 때도 계속 움직임. BATCH JOB 자동 스크롤 bjAuto(80",
+  "evidence": "규칙 R488 \"사용자 조작(클릭, 선택)이나 회전 멈춤으로 은하 회전이 멈추면 그 화면의 장식 움직임도 같이 멈추고 조작을 풀면 같이 다시 시작함\" (원래 지시 2026-12-07 11:35 \"마우스를 클릭하거나 회전을 멈추는 상황이 되면 캐릭터가 돌아다니는 것도 멈추도록 해주세요.\") · tools/VibeManager/orch-orbit.js:1036 const dt = last ? Math.min(50, t - last) : 16; last = t; fit();",
+  "targets": [
+    "tools/VibeManager/orch-orbit.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "before_after": "bhTick 에서 hold = !!window.jvHold 면 dt = 0 으로 step, stepMet 를 부르고 그리기만 함(hopTick 1151줄과 같은 방식). bjAuto 조건에 !window.jvHold 를 더함. t_orch_orbit.js 에 두 루프의 jvHold 검사를 더함",
+  "verify": "node --check tools/VibeManager/orch-orbit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-orbit.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:26:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:26:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1426"
+    },
+    {
+      "at": "2026-12-12T14:26:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:31:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(8.2초), 문장 규칙 위반 0 · 135.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T14:31:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-12 14:27:50, 새 시험을 먼저 넣고 소스는 고치기 전) → 반영 뒤(14:29:06). node --check orch-orbit.js: 통과 → 통과. t_orch_orbit.js: SOME FAIL(R488 4건 FAIL, bhTick dt '16,20,20,20,20', bjAuto 스크롤 '2.7 8.1 10.8', 꼬리 점 110개) → ALL PASS(bhTick dt '16,20,0,0,20', bjAuto '2.7 2.7 5.4', 꼬리 점 1개). t_webview_syntax.js: · 변경 8개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-12T14-26-50_20261212000045SELF_claude_orch.log",
+      "sec": 166,
+      "costUsd": 1.0728414000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/host-lag.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_job_unv.js",
+        "tools/VibeManager/test/t_offthread.js",
+        "tools/VibeManager/test/t_orch_orbit.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:52+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-12T17:06:16+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자 조작(클릭, 선택)이나 회전 멈춤으로 은하 회전이 멈추면 그 화면의 장식 움직임도 같이 멈추고 조작을 풀면 같이 다시 시작함 규칙을 tools/VibeManager/orch-orbit.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R488|tools/VibeManager/orch-orbit.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_jv_bh_v.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_jv_blackhole.js",
+    "tools/VibeManager/test/t_jv_fontsync.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_orbit.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797053181783,
+  "autoFp": "d55d9e11b7",
+  "applyStartMs": 1797053209621,
+  "aiEndMs": 1797053376557,
+  "verifyJudge": {
+    "at": "2026-12-12T14:29:40+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(8.2초), 문장 규칙 위반 0 · 135.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1426",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-orbit.js"
+  ],
+  "appliedMs": 1797053516387,
+  "synced": [
+    "orch-orbit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-orbit.js",
+      "tools/VibeManager/test/t_orch_orbit.js"
+    ],
+    "verify_result": "반영 전(2026-12-12 14:27:50, 새 시험을 먼저 넣고 소스는 고치기 전) → 반영 뒤(14:29:06). node --check orch-orbit.js: 통과 → 통과. t_orch_orbit.js: SOME FAIL(R488 4건 FAIL, bhTick dt '16,20,20,20,20', bjAuto 스크롤 '2.7 8.1 10.8', 꼬리 점 110개) → ALL PASS(bhTick dt '16,20,0,0,20', bjAuto '2.7 2.7 5.4', 꼬리 점 1개). t_webview_syntax.js: ALL PASS → ALL PASS. doc_style.py orch-orbit.js --quiet: 위반 0 → 위반 0. 반영 뒤 t_dblscroll_orbit, t_jv_bh_v, t_jv_bj_cols, t_jv_blackhole, t_jv_fontsync, t_orbit_ask, t_orbit_runidle, t_orch_improve: ALL PASS. t_orbit_board_cover: FAIL 0건, 종료코드 0. t_orch_improve 는 반영 전 미측정. run_all.js 전체는 묶음 지시에 따라 미실행(VMO 게이트가 판정)",
+    "verify_items": [],
+    "note": "개선안 문구에 더해 orch-orbit.js 안에서 2가지를 넣음. drawHole 에 실제 시각 대신 멈춤 동안 가지 않는 ht 를 넘김. stepMet 는 dt 0 이면 바로 끝남(꼬리 점이 쌓여 꼬리가 사라지는 것을 막음). targets 의 나머지 시험 파일 9개는 고칠 것이 없어 그대로 둠. VS Code 실제 창 움직임은 미확인.",
+    "followups": []
+  },
+  "snap": "prop_20261212000045_SELF",
+  "earlyClosed": "2026-12-12T14:31:56+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
+}

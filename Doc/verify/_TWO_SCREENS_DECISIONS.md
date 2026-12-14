@@ -747,3 +747,239 @@ ole-*SKILL.md, but you haven't granted it yet" 각 1건. 실행 permissionMode a
 - 선택: harness.json orch.roleEnabled false(Role 작업, 스스로 점검 멈춤), orch.roleBatchPark true(새 Role 요청도 줄 대신 보관 파일로 감). 줄에 있던 Role 요청 16건을 .vibe/orch/roles/batch_parked.json 으로 옮김. Role 작업 큐의 상태는 바꾸지 않음(batch 19건, split 2건 그대로)
 - 근거: 09:42 기준 진행 중인 Role 실행 0건(tasks.json run, classify 0건, claude.exe 목록에 Role 실행 없음). 줄에 남은 7건은 프로젝트, 보완 요청
 - 되돌리는 방법: node tools/VibeManager/scripts/role_batch_park.js release 로 16건을 줄 끝에 되돌림. harness.json orch.roleEnabled true, orch.roleBatchPark false 로 바꿈. 코드 되돌림은 tools/VibeManager/orch-batch.js.bak_20261209_rolepark, 설정 되돌림은 tools/Harness/harness.json.bak_20261209_rolepark
+
+## N58 (2026-12-09 10:47) GATE 판정 반복 점검 결과와 보완 범위
+- 항목: P12 GATE 판정이 3회(04:57~07:53, 07:57~09:18, 09:20~10:27) 이어지고 2, 3회차 제목이 'P9 VibeCore 분리 GATE 판정' 으로 보인 것
+- 선택: 반복은 그대로 둠. 판정 1회마다 GATE 파일이 없어 고칠 항목을 만들어 반영함(19건, 12건, 9건 반영). 10:23 p12/GATE_PASS 생성 뒤 P9 VibeCore 분리 BATCH JOB(26건)이 시작됨. 고친 것은 결함 2건임. 다시 판정 제목을 GATE 파일을 만들 프로젝트 제목으로 바꿈. GATE 판정 번호가 지난 BATCH JOB 번호(g1)를 다시 쓰지 않게 함
+- 근거: batch_history.jsonl 2, 3회차 gate 값 = Doc/vm_multi_project/p12/GATE_PASS. orch-batch.js regate 제목이 막힌 다음 요청(P9) 제목을 씀. gateCheck 번호가 지금 줄만 보고 BATCH JOB 기록을 보지 않아 3회차가 g1 을 다시 써 .vibe/orch/batches/B20261202_110738xxxxxxxxxxxg1.md 의 04:57 기록이 덮임
+- 되돌리는 방법: tools/VibeManager/orch-batch.js.bak_20261209_gateid 로 덮어쓰고 scripts/sync_install.js 로 설치 폴더에 복사. 덮인 04:57 회차 기록은 batch_history.jsonl 줄과 events.jsonl 에만 남아 있고 md 는 복구하지 않음
+
+## N59 (2026-12-09 16:20) SSP0015 조회 버튼 3개 프로시저 첫 조회 지연, 이번에 고치지 않음
+- 항목: 12-09 15:58~15:59 사용자 로컬 조회 P_SSP0015_GET_SHIPMENT_PSI_COMMENTS 43,484ms, P_SSP0015_GET_SHIPMENT_PSI 64,185ms, 12-04 16:05 P_SSP0015_GET_SHIPMENT_PSI_PACKER 336,272ms
+- 확인: 같은 값으로 사내 직접 호출 2회. COMMENTS 0.10 / 0.10초, PSI 3.08 / 2.05초, PSI_PACKER 85.40 / 1.67초. 회차별 buffer gets 같음. 화면 조회 때 V$SQL 자식 커서: COMMENTS L1360(4qka9bs6nur7c) 43.41초 중 IO 대기 43.06초, 디스크 읽기 6,410블록. PSI L4777(9qspxs7zgcg6k) 43.87초 중 IO 대기 42.8초, 디스크 읽기 94,908블록. ASH 15:57:50~15:59:10 표본 두 문장 각 42개가 db file 읽기 대기
+- 원인: 두 문장이 SSP_ANL_SHIP_PLAN_40(3,835,180행, 99,596블록, 기준일 20261121 판 1,398,252행)을 읽고, 버퍼 캐시(115,392MB)에 없던 블록을 디스크에서 읽음
+- 시험: COMMENTS O_RC1 을 LATERAL 구문으로 바꿈 → 옵티마이저가 원래 조인으로 합쳐 gets 7,844 → 7,776, 효과 없음. LEADING(A) USE_NL(B) INDEX(B PK) 힌트 → 기간 행 0건일 때 7,739 → 31 gets, 메모 350행이 걸리는 기간(2019~2023)에서는 37.45초, 5,950,376 gets 로 나빠져 쓰지 않음
+- 선택: 구문 변경, 힌트 적용 안 함. 인덱스 후보 2개를 제안만 함. (1) SSP_ANL_SHIP_PLAN_40 (DIVISION_ID, ITEM_ID, FROM_SITE, YYYYMMDD, PLAN_START_YYYYMMDD, MEASURE): COMMENTS 메모 행에서 찾아 들어감. (2) SSP_ANL_SHIP_PLAN_40 (DIVISION_ID, PLAN_START_YYYYMMDD, SEQ, ITEM_ID, FROM_SITE, QTY): PSI L4777 담당 품목 SUM(QTY) 를 표 대신 인덱스로 읽음. 효과 미측정. 측정 방법 = 사내 INVISIBLE 인덱스 생성 뒤 세션 OPTIMIZER_USE_INVISIBLE_INDEXES = TRUE 로 두 문장 gets, 블록 수 비교
+- 근거: _artifacts/_diagnostics/SSP0015_PERF_20261209/03b_BASE_*.log, 15_child.py, 16_plan40.log, 17_cmt_variants.py, 18_cache.log
+- 되돌리는 방법: 바꾼 것 없음
+
+## N60 (2026-12-09 16:20) SSP0015 클라우드 UI 점검 쿼리 로그 표본 없는 블록 3개 변수 채움
+- 항목: Doc/PERF_점검/UI/SSP0015/UI_속도점검_SSP0015_20261209_1601 의 [U4-8] P_SSP0015_GET_SCS_STOCK, [U4-9] P_SSP0015_GET_SHIPMENT_PSI_PACKER_PAST, [U4-10] P_SSP0015_GET_SHIPMENT_RESULT 가 최근 50만 행 로그에 호출이 없어 변수 42개가 'ALL' 로 생성됨. [U4-8], [U4-9] 는 ORA-01841 로 실행 실패
+- 선택: 같은 화면 로그 값으로 채움. [U4-8] = LOG_SEQ 7503847, [U4-9] = LOG_SEQ 7480494, [U4-10] = LOG_SEQ 6848651(기간만 20261101~20261130). 쿼리 파일, 일괄 파일, _statements.json 3곳 같게 고침
+- 근거: 사내 검증 4회차 오류 블록 0건, [U4-9] 9.0초(5초 초과 표시). 1회차 [U4-1], [U4-2] ORA-01555(임시 undo)는 같은 조건 단독 실행 4가지와 2회차 검증에서 재현 안 됨, 원인 미확인
+- 되돌리는 방법: _artifacts/_diagnostics/SSP0015_PERF_20261209/23_ilgwal_before.sql, 23_statements_before.json 으로 덮어씀. 생성기(tools/Analysis/perf_check/perf_check.py)가 로그 표본 없는 날짜 변수에 'ALL' 을 넣는 문제는 고치지 않음
+
+## N61 (2026-12-09 16:38) SSP0015 PSI WH_STOCK 적재문 클라우드 지연 보완, 사내 적용
+- 항목: 클라우드 점검 회신(16:19~16:21) [U6] P_SSP0015_GET_SHIPMENT_PSI 사용자 조회(16:15, 76.39초) 안 클라우드 5311줄 8amt9mnf53768 33.61초, CPU 33.18초, buffer gets 2,897,217. [U7] 계획에서 작업 테이블 GT_SSP0015_ROWDATA 를 1행으로 보고 B 뷰(SCP_MST_FINAL_ITEM 전체 읽기)를 행마다 다시 계산함
+- 재현: 사내 세션 OPTIMIZER_DYNAMIC_SAMPLING 0(클라우드 값)으로 같은 문장(사내 5166줄, 같은 SQL_ID) 11.34 / 13.09초, gets 1,429,827. 같은 세션 2(사내 값)에서는 0.06초
+- 선택: 힌트 대신 B, IA 뷰 WHERE 에 ROWNUM > 0 추가(표식 [E20261209-SSP0015WHS]). 뷰를 한 번만 계산하게 함. 사내 16:38:24 적용
+- 근거: 사내 PSI(계획 20261121) 동적 샘플링 0 에서 14.60 / 14.88초 → 2.31 / 2.80초, 2 에서 1.46 / 1.50초 → 1.48 / 1.49초. 결과 커서 3개 해시 같음(a14b206f…), 작업 테이블 27,086행(WH_STOCK 2,080행) 해시 같음. 로그 _artifacts/_diagnostics/SSP0015_PERF_20261209/24_dyn0_psi_ds0.log, 26_measure_bia.log, 27_gtcmp.log, 28_after.log
+- 되돌리는 방법: _artifacts/_apply_corporate/SSP0015_PERF_TEAM_20261209/10_PKG_SSP0015.BODY.TOBE.sql 로 CREATE OR REPLACE. 클라우드는 패키지 99_ROLLBACK
+
+## N62 (2026-12-09 16:45) SSP0015 클라우드 회신에서 찾은 나머지 지연 요소, 이번에 고치지 않음
+- 항목 1: 클라우드 SSP_DNM_SHIP_RESULT_OWMS(17,107,304행, 605,118블록)에 IX02_SSP_DNM_SHIP_RESULT_OWMS(DIVISION_ID, PLANT_ISSUE_DATE) 가 없음. 사내에는 있음. [U4-10] SHIPMENT_RESULT 54.37초 중 문장 1개 디스크 읽기 613,640블록이 이 표 전체 읽기
+- 선택: 인덱스 생성은 제안만 함. 사내 정의 = CREATE INDEX SCM_MGR.IX02_SSP_DNM_SHIP_RESULT_OWMS ON SCM_MGR.SSP_DNM_SHIP_RESULT_OWMS (DIVISION_ID, PLANT_ISSUE_DATE) TABLESPACE TS_SCM_D01. 클라우드 생성 소요, 효과 미측정
+- 항목 2: PSI_PACKER 클라우드 [U4-1] 15.69초 중 GT_SSP0015_PK_ERP_STOCK 적재 13.00초, 디스크 164,857블록. 공용 뷰 SCM_DNM_STOCK_V 안 SCM_ITEM_M 전체 읽기 여러 번과 SSP_DNM_OWMS_STOCK 전체 읽기
+- 선택: 공용 뷰라 SSP0015 범위 밖으로 둠. 추가 확인 후보로만 적음
+- 항목 3: 클라우드 PKG_SSP0015 원문 11,157줄, 사내 10,918줄(PACKAGE 556줄, 539줄). 차이 내용 미확인. 10_PATCH 는 바꿀 곳 5곳을 클라우드 원문에서 찾고 1건이 아니면 바꾸지 않고 멈춤
+- 되돌리는 방법: 바꾼 것 없음
+
+## N63 (2026-12-09 17:30) SSP0015 클라우드 적용 안 됨, 적용 파일 v2
+- 항목: 클라우드 적용 뒤 점검 회신(17:02~17:04) [A0-1] PKG_SSP0015 BODY LAST_DDL 2026-11-30 19:51:03, 수정 표시 TEAM 0, WHS 0. [A8-1] PSI 38.83 / 37.65초 중 5311줄 WH_STOCK 적재문 32.17 / 32.28초(수정 전 문장 그대로). SHIPMENT_RESULT 12.99초, 디스크 608,145블록
+- 선택: 글자가 똑같아야 바꾸던 10_PATCH 를 띄어쓰기, 줄바꿈, 주석 줄 차이를 넘어가는 v2 로 바꾸고, 클라우드 원문 전체를 받는 05_SOURCE_DUMP 를 같이 보냄. v1 실행 결과는 받지 못해 멈춘 원인은 미확인
+- 근거: 사내 시험 4경우 기대대로 나옴(_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/test.log)
+- 되돌리는 방법: 클라우드 99_ROLLBACK. 사내는 바꾼 것 없음
+
+## N64 (2026-12-09 17:58) SSP0060 메인 조회 속도 개선, 사내 적용과 클라우드 적용 파일
+- 항목: PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN. 사내 측정에서 4-1 WH_STOCK(3427줄), 4-3 SHIP_AVAL_GAP(3532줄)이 작업 표 GT_0060_RESULT 를 행마다 다시 읽음(735행에 읽기 63,252, 67,768블록). 1. BOH 적재문(2045줄)은 첫 실행 인자에 따라 계획이 둘로 갈리고, 나쁜 계획은 1회 1,965,458블록, 13.17~25.27초(사업부 82, 회사 MI00)
+- 선택: 4-1, 4-3 은 누적 합계 1번 읽기로 바꿈. 2045줄 ESS Packer 분기 2곳은 SSP_DNM_ESS_PACKER_STOCK_V 를 같은 원문 인라인 뷰로 바꾸고 A.CUTOFF_DATE = V_BOH_DATE + 1 을 더함(뷰가 CUTOFF_DATE - 1 로 내보내 기준일 조건이 인덱스를 못 탐). 뷰는 7개 객체가 같이 써서 고치지 않음. 힌트, 인덱스 변경 없음
+- 근거: 사내 10개 조건 결과 순서 포함 전 행 일치(_artifacts/_diagnostics/SSP0060_PERF_20261209/09_compare2.log, 17_compare_ess.log). 적용 파일 바꾸기 시험 5경우 기대대로(40_pkg/test.log)
+- 맞물림: 인라인 뷰는 2026-12-09 사내 뷰 원문 사본임. 뷰를 바꾸면 PKG_SSP0060 2곳도 같이 바꿔야 함. 10_PATCH 는 클라우드 뷰 원문이 사내와 다르면 멈춤
+- 되돌리는 방법: 사내는 _artifacts/_diagnostics/SSP0060_PERF_20261209/bak/PKG_SSP0060.BODY.20261209_ASIS.sql 로 다시 컴파일. 클라우드는 99_ROLLBACK
+
+## N65 (2026-12-09 18:15) SCP0027 조회 속도, 사내 기준 패키지 수정 안 함, 클라우드 점검 쿼리 먼저
+- 항목: PKG_SCP0027.P_SCP0027_GET_PROJECTROUTE_ELECTRODE. 사내 화면 호출 로그 3건 4,803~6,236ms. DB 안 처리 합계 0.37~0.64초(프로시저 0.00~0.23초, 결과 3종 50,061행 읽기 0.37~0.41초). 첫 실행 2.88~3.2초는 디스크 읽기(계획 2007279725 를 메모리 적재 상태에서 돌리면 0.25~0.49초). 결과를 10행씩 받으면 왕복 5,011회 42.61초, 1,000행씩이면 55회 0.96초이고 BE 는 1,000행씩 받음
+- 선택: 사내 측정으로는 DB 쪽 고칠 곳이 없어 패키지를 바꾸지 않음. 클라우드 시간을 DB 처리와 그 밖으로 나누는 점검 쿼리를 먼저 보냄
+- 근거: _artifacts/_diagnostics/SCP0027_PERF_20261209/03_BASE_ALL8.log, 04_fetchsize.log, 06_nofb.log, 20_check/UI_SCP0027_20261209_1815_RESULT.log
+- 되돌리는 방법: 바꾼 DB 객체 없음
+
+## N66 (2026-12-09 18:35) SSP0026 Pack 메인 조회 속도 개선, 힌트 1개로 사내 적용과 클라우드 적용 파일
+- 항목: PKG_SSP0026.P_SSP0026_GET_SHIPMENT_REQUEST_PACK 결과 조회(1849줄 OPEN, SQL 문자열 1751줄). 화면 호출 로그 11-19 ~ 12-04 7.8 ~ 97.9초. 작업 표가 작을 때 만든 계획(431204749)을 다시 쓰면 출하 동결일 집계 IA 로 조건이 들어가 GT_0026_PIVOT 을 행마다 다시 읽음. 사내 재현 7,246행 738,757블록 2.47초, 18,713행 4,377,427블록 14.49초
+- 선택: 결과 조회 SELECT 에 NO_PUSH_PRED(IA) 1개 추가. 구문 변경 대안(GT_0026_PIVOT 에 DIVISION_ID, ITEM_ID 인덱스)은 작업 표 DDL 이라 쓰는 세션이 있으면 ORA-14450 으로 실패해 고르지 않음. PIVOT_TEMP 적재(1616줄) 사업부 조건 추가는 0.27 → 0.14초, 읽기 10,412 → 11,029블록이라 넣지 않음. PACK_FP 적재(1133줄) 첫 실행 디스크 읽기 4.8초는 고치지 않음
+- 근거: 화면 로그 인자 8개 조건 적용 전후 RC1 순서 포함 일치. 95_PERF_CHECK 59일 4.88 → 0.88초, 120일 15.74 → 1.68초. 기록 _artifacts/_apply_corporate/SSP0026_PERF_20261209/APPLIED_OPERATIONS.md
+- 되돌리는 방법: 사내, 클라우드 99_ROLLBACK(보관 표 ZB_SSP0026_PERF_20261209)
+
+## N67 (2026-12-09 18:38) SCP0027 메인 조회, 닉네임 함수 행마다 호출 제거, 사내 적용과 클라우드 적용 파일
+- 항목: PKG_SCP0027.P_SCP0027_GET_PROJECTROUTE_ELECTRODE 결과 1번(154줄). 클라우드 점검 회신(18:17) 결과 1번 읽기 98.53~118.58초. 154줄 문장 6회 780.43초, 읽기 20,069,358블록, 디스크 1,667,988블록. 닉네임 함수 FN_GET_ITEM_NICKNAME 안 문장 1,924,446회 94.22초(사내 12,533회 0.21초)
+- 선택: 미등록, 등록 두 분기의 함수 호출을 빼고 묶은 뒤 품목마다 SCM_MST_ITEM_SN 에서 NICK_NAME 을 1번 조회함. 함수는 DIVISION_ID 를 쓰지 않아 ITEM_ID 만 씀. 힌트, 인덱스 변경 없음. 154줄 나머지 시간은 클라우드 실행계획 실측(95_PERF_CHECK 3번 항목)을 받은 뒤 정함
+- 근거: 사내 품목 62,544개 중 NICK_NAME 2개 이상 0개. 10개 조건 적용 전후 RC1 행 정렬 뒤, RC2, RC3 순서까지 일치(_artifacts/_diagnostics/SCP0027_PERF_20261209/30_fix/compare_applied.log). 사내는 결과 캐시 덕분에 적용 뒤 0.09~0.16초 늘었음
+- 되돌리는 방법: 사내, 클라우드 99_ROLLBACK(보관 표 ZB_SCP0027_PERF_20261209)
+
+## N68 (2026-12-09 18:52) SSP0046 메인 조회 속도 개선, PKG 기간 조건과 색인 1개 사내 적용
+- 항목: PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST 489줄 GT_SSP0046_MKT 적재. 사내 Pack Biz 81 첫 조회 31.28초 중 26.24초, Pack Biz 82 20.74초 중 18.87초. 대기 = 디스크 읽기(4회 합계 10,112블록). DM_PLN_MKT_FCST MKT_FCST 를 2018~2030년 전체 읽고 590줄에서 출발일 기간으로 거름
+- 선택: ① PKG 에 도착일 범위 조건 추가(출발일 = 도착일 - 리드타임, 최대 6일 더 앞. 범위 = 조회 시작일 + 최소 리드타임 ~ 조회 종료일 + 최대 리드타임 + 6일, SCP_MST_BOD_N_V 사업부 기준). ② 기간 조건만으로는 계획이 IDX_DM_PLN_MKT_FCST_N2 로 315K건을 읽은 뒤 표에서 걸러 블록 수가 그대로라 색인 IDX_DM_PLN_MKT_FCST_N4 (DIVISION_ID, SCM_SITE_ID, MEASURE, YYYYMMDD) 추가. N2 는 그대로 둠. 힌트 없음. EXISTS 바꿔 쓰기는 계획 같아 버림
+- 근거: 10개 조건(Pack Biz 81, 82, 81_HM, 81_HG, Cell Biz 81, 82, 40, 넓은 기간 2건 포함) 수정 전후 결과 행, 열, 순서 일치. 사업부 81 기간 안 표 블록 257개(전체 6,071개). 색인 읽기 315K → 9,655건. 읽힌 블록이 메모리에 있는 상태 기준 Pack Biz 81 2.27초 → 1.97초. 디스크에서 처음 읽는 상태의 초는 미측정(사내 공용 DB 라 메모리 비우기 안 함). DM_PLN_MKT_FCST 를 쓰는 다른 객체 30개 이상의 계획 변화와 저장 부담은 미측정
+- 되돌리는 방법: Doc/PERF_점검/UI/SSP0046/PKG_SSP0046_속도개선_20261209_원복.sql, MKT_FCST_색인N4_SSP0046_20261209_원복.sql
+
+## N69 (2026-12-09 23:1x) VMO 엔진 별도 프로세스 기본값 켬(개선안 20261205150557_VISION 단계 3, 4)
+- 항목: VMO 자가진단과 작업 이력 취합을 VS Code 확장 프로세스에서 돌릴지, 별도 VMO 엔진 프로세스에서 돌릴지. 12-09 확장 멈춤 기록 1,020건 20,314초, 60초 이상 77건, 이름 있는 구간 상위 자가진단 S1 277, S2 129, S13 68
+- 선택: 설정 vibeManager.orch.engineProcess 기본값 false → true. 엔진 대상 = 자가진단 15개(S7 VMO 자기 상태, S8 재발 점검 제외), 작업 이력 취합. 감시 tick, 사전 진단 대상 찾기는 확장에 남김
+- 근거: 개념 문서 .vibe/orch/vision/concept_20261209_L4_useraxis_extHostBlock.md 권장안 B. 확인 기준(켠 뒤 하루 동안 확장 멈춤 기록에 VMO 작업 이름 0건)은 켜야 잴 수 있음. 엔진 호출 실패 때 확장에서 다시 도는 경로를 남김. 사용자 상시 지시 2026-12-03(사람 승인 기다리지 않고 권장안)
+- 되돌리는 방법: VM 환경설정 vibeManager.orch.engineProcess false(바로 반영, 확장 안 경로로 돎)
+
+## N70 (2026-12-10 00:48) 맨 앞 폴더부터 새로 만드는 개선안 1건, 새 파일 표시
+- 항목: 대기 개선안 20261204200941_SELF 대상 CORE/catalog/components.json. CORE 폴더가 저장소에 없어 반영 전 확인이 '대상 파일 없음'으로 실패함. 12-10 고친 판정은 맨 앞 폴더가 있을 때만 새 폴더 안 새 파일을 인정함
+- 선택: 이 안 1건에만 newFiles 칸을 직접 넣음. 판정 코드(맨 앞 폴더가 있어야 함)는 그대로 둠
+- 근거: Doc/VM_MULTI_PROJECT_PLAN_20261202.md 399행이 CORE/catalog/components.json 을 만들 파일로 적음, 593행 D1 권장안 = CORE 를 P9 전까지 NSCM 저장소 안에 둠. 판정 코드를 넓히면 맨 앞 폴더 오타(예: tools/Harnes)도 통과함
+- 되돌리는 방법: .vibe/orch/proposals/20261204200941_SELF.json.bak_20261210_newfiles 로 되돌림(newFiles 칸 없음). D1 을 별도 저장소로 정하면 이 안 대상 경로를 C:/Projects/VibeCore/catalog/components.json 으로 바꿈
+
+## N71 (2026-12-10 11:00) SCP 배치 PR_SCP_ANL_PSI_PRODUCTION, PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF 속도 개선, 사내 적용과 클라우드 이관 파일
+- 항목: 진행 순서, PSI 재고 뷰 반복 읽기, FG_C 삭제 문장 전체 읽기, 동적 표본 2 설정 추가
+- 선택: ① 오늘 점검 쿼리 회신 전이라 12-04 회신 평균(9.0분, 7.6분)으로 PSI 먼저. ② PSI 는 SCP_OPT_PLANT_ONHAND_V 6번 읽기를 새 임시 테이블 GT_PSIP_ONHAND 1번 담기로 바꿈(새 객체 1개). 뷰 정의 수정은 다른 SP, 화면이 같이 써서 고르지 않음. ③ FG 는 삭제 조건에 VERSION_NO = 'SP_W_' 계획 시작일 추가. 계획 시작일 색인 추가는 29.6GB 표 DDL 이라 제안만 함. ④ 두 SP 에 동적 표본 2 설정 2줄(2026-08-06 상시 지시)
+- 근거: PSI 사본 118.8 ~ 178.1초 → 62.1 ~ 67.3초, 결과 1,592,850행 해시 일치 6회. FG 사본 230.1초 → 40.9 ~ 63.7초, 삭제 155.59 → 25.30초, 결과 1,273,545행 해시 일치 3회. 사내 FG_C 130,075,925행 중 VERSION_NO 불일치 0행. 기록 _artifacts/_apply_corporate/SCP_PSIPROD_FGCUTOFF_PERF_20261210/APPLIED_OPERATIONS.md
+- 되돌리는 방법: 사내, 클라우드 99_ROLLBACK(보관 표 ZB_SCP_PSIPROD_FGC_20261210). GT_PSIP_ONHAND 는 남아도 되돌린 원문이 쓰지 않음
+
+## N72 (2026-12-10 14:10) 확인 필요 유사 건 알림 막는 기간, 사건 조치 중 반영 같이 시작
+- 항목: ① 사용자가 확인, 제거, 보류한 건과 같은 건, 유사 건을 다시 알리지 않는 기간 ② 사건 조치 에이전트가 일하는 중 BATCH JOB 반영 시작 조건
+- 선택: ① 확인, 제거 뒤 24시간(harness.json orch.needSimilarHours), 보류 뒤 보류 시각까지. 유사 = 규칙이 같고 제목에서 감지기 번호(U00), 날짜, 숫자를 뺀 글이 같음. 사건 탭과 VMO 자동 조치는 그대로 ② CPU 80% 미만, 여유 메모리 3072MB 이상(기존 jobLoadCpuMax, jobLoadMemFreeMinMB)이면 같이 시작
+- 근거: ① 12-10 13:52 사용자가 확인한 2건이 13:58, 13:59 조치 뒤 다시 확인 필요로 돌아옴. U67 을 13:23 제거한 뒤 같은 문구 U68 이 남음 ② 13:29~13:34, 13:52~13:59 에 반영이 'AI 가 다른 일 중'으로 기다림. 기준값은 VMW 작업 입장 기준과 같은 값
+- 되돌리는 방법: ① .vibe/orch/need_handled.json 삭제 또는 needSimilarHours 0 ② harness.json orch.applyWithAgent false. 코드 = tools/VibeManager 의 *.bak_20261210_needsim, orch-selfcheck.js.bak_20261210_applypar
+
+## N73 (2026-12-10 15:14) VMO Role 적용 설정 켜고 끌 때 Role BATCH JOB 보관 파일 처리
+- 항목: 설정 화면 'VMO Role 적용'을 켜거나 끌 때 orch.roleBatchPark 와 보관 파일(.vibe/orch/roles/batch_parked.json) 처리
+- 선택: 켜기 = orch.roleEnabled true, orch.roleBatchPark false, 보관 요청을 BATCH JOB 줄 뒤에 다시 붙임. 끄기 = orch.roleEnabled false, orch.roleBatchPark true, 줄의 Role 요청을 보관 파일로 옮김. 지금 값(끔)은 바꾸지 않음
+- 근거: 12-09 Role 멈춤이 두 값(roleEnabled false, roleBatchPark true)과 보관 파일 16건으로 되어 있음. 하나만 켜면 Role 작업은 돌고 BATCH JOB 요청은 보관에 남음
+- 되돌리는 방법: tools/Harness/verify/set_harness_flag.py.bak_20261210_roleflag, tools/VibeManager/steps.json.bak_20261210_roleflag, quick.json.bak_20261210_roleflag. 보관 파일은 node tools/VibeManager/scripts/role_batch_park.js park 또는 release
+
+## N74 (2026-12-10 15:25) BATCH JOB 반영 경로, 공용 파일 안의 병렬 묶음
+- 항목: 반영 경로, 공용 파일(orch-agent.js, orch-selfcheck.js, workbench.js, extension.js 등)을 고치는 안을 단독으로만 반영할지
+- 선택: 묶음에 1건까지 다른 안과 같이 반영. 같은 파일을 고치는 안끼리는 종전대로 같이 하지 않음. .claude 폴더, nscm-fe, nscm-be, tools/AsisFacts 안은 단독 유지
+- 근거: 12-10 15:21 대기 120건 중 공용 파일 안 54건이 단독. 묶음 계산 결과 차례 108 → 92, 1건 차례 99 → 65. 묶음 게이트가 어긋나면 절반 묶음, 1건씩 되돌림이 그대로 원인 안을 가려냄
+- 되돌리는 방법: harness.json orch.waveCoreOne false. 코드 = tools/VibeManager 의 orch-batch.js, orch-usercheck.js .bak_20261210_coreone
+
+## N75 (2026-12-10 16:07) 사건 즉시 조치와 오류 없을 때 자가진단 간격
+- 항목: ① 반영이 AI 자리를 잡은 동안 난 사건의 조치 시점 ② 오류 없음 판정 기준
+- 선택: ① BATCH JOB 뒤로 미루지 않음. 반영 중에도 CPU 80% 미만, 여유 메모리 3072MB 이상이면 사건 1건을 같이 조치. 같이 도는 반영 대상 파일 변경은 범위 밖 변경에서 뺌 ② 오류 있음 = 앞 점검이 새 사건을 올림, 실패 수가 앞 점검보다 늘어남, 최근 60분 안에 생긴 사건이 열림, 조치 중, 확인 필요(자동 반영 순서 대기 사건 뺌). 있으면 10분, 없으면 60분
+- 근거: ① 반영 1건마다 AI 자리를 3~8분 잡고 BATCH JOB 이 이어져 사건 조치가 반영 뒤로 계속 밀림(12-10 15:56 코드 확인) ② 12-10 15:13~15:37 점검 6회 실패 5, 경고 7 이 같아 실패 수만으로는 늘 오류 상태가 됨. 조치 중 사건 25건은 대부분 자동 반영 순서 대기
+- 되돌리는 방법: ① harness.json orch.incImmediate false ② orch.selfIdleMin 10. 코드 = orch-agent.js.bak_20261210_incnow, orch-selfcheck.js.bak_20261210_idle60
+
+## N76 (2026-12-10 16:21) 오류 보완과 기능 보완의 담당 나누기, 겹치는 기능 정리
+- 항목: 컨설팅(하루 1회 주기, 작업 끝날 때마다)과 큰 그림 점검이 Role 컨설턴트 스스로 점검과 겹치는지, 정리 방법
+- 선택: 사건 조치, 자가진단, 진단 사다리, 열린 일 장부, 검사기 판정 결함 점검 = 오류 보완. 기능 보완, 새 기능, 새 기술 = Role. 주기 컨설팅과 작업 뒤 컨설팅은 주기 실행을 멈추고 Role 컨설턴트 점검 범위에 목적, 방향 점검을 넣음. 단추 실행은 남김. Role 점검은 오류 3건에 더해 기능 보완, 새 기능, 새 기술 후보 2건까지 찾음
+- 근거: Role 컨설턴트 업무 = 'VMO 와 VM 네 창의 역할, 전체 그림, 컨셉, 방향', 컨설팅 = '기능추가/보완 의견'. 큰 그림 점검은 12-08 부터 컨설팅에 포함되어 실행 안 함(orch-vision.js visionRetired). 지금 Role 적용이 꺼져 있어(roleEnabled false) 설정에서 켜야 기능 보완 작업이 돎
+- 되돌리는 방법: harness.json orch.improveByRole false(주기 컨설팅 타이머는 창 다시 로드 뒤). 코드 = orch-vision.js, orch-afterwork.js, orch-roles.js 의 .bak_20261210_byrole
+
+## N77 (2026-12-10 16:43) 점검, 보완 연결(한 곳에서 고친 문제를 다른 곳에서 다시 고치지 않음)
+- 사용자(2026-12-10 VMA): '한군데에서 보완하면 다른 곳에서는 보완할 필요가 없는데 오류발생 목록만 보고 각각 오류보완을 실시하면 오히려 잘못된 결과로 이어질 수 있음'
+- 측정(16:31): 열린 개선안 526건. 열린 안 2건 이상이 같은 파일을 고치는 파일 90개(orch-selfcheck.js 39건, selftest_all.js 38건, orch-usercheck.js 36건, orch-batch.js 33건). 만든 뒤 24시간 안에 같은 파일 안이 먼저 반영된 열린 안 198건
+- 결정 1(반영 때): 반영 지시문에 이 안을 만든 뒤 같은 대상 파일(시험, 기록 문서 뺌)에 먼저 반영된 안(7일, 8건까지)을 넣음. AI 가 대상 파일을 읽어 이미 해결됐으면 고치지 않고 resolved_by 로 답함. 목록에 있는 id 이고 바뀐 파일 0 이면 상태 superseded, supersededBy 기록. 일부만 해결됐으면 남은 부분만 고침. 16:40 기준 열린 안 345건이 반영 때 이 목록을 받음
+- 결정 2(등록 때): 다른 출처가 올린 열린 안 중 같은 대상 파일을 고치고 제목 낱말 겹침이 0.8 이상이면 새 안을 만들지 않고 그 안 이력에 출처, 근거를 붙임. 같은 출처가 따로 올린 안(후속 항목 묶음, D2, D3)은 붙이지 않음. 숫자가 다른 제목은 다른 안. 16:40 자료로 계산하면 열린 안 1건이 붙음(20261204090534_SELF → 20261204085337_INC)
+- 결정 3(사건): 사건 조치가 해결이면 대기열의 같은 문제 사건(규칙, 화면, 제목 같음, 날짜와 U번호만 뺌)을 따로 조치하지 않고 해결로 닫음. 사람이 누른 실행은 닫지 않음. exit 코드처럼 숫자가 다르면 다른 사건
+- 되돌리기: harness.json orch.dupSimilar 0(등록 때 붙이기 끔), orch.incLinkSame false(사건 함께 닫기 끔). 코드 = orch-improve.js, orch-agent.js 의 .bak_20261210_link
+
+## N78 (2026-12-10 17:07) 반영 게이트를 백그라운드로
+- 사용자(2026-12-10 VMA): 'BATCH JOB 이 개선안을 반영할 때마다 앞뒤로 도는 반영 게이트는 BACKGROUND 에서 돌도록'
+- 확인(16:57~17:00): 게이트의 구문 검사, 시험은 이미 확장 밖 엔진 프로세스에서 돎(멈춤 기록 '엔진 대기 자가진단 S2'). 시험 실행기 run_all.js 는 10번 줄에서 스스로 낮은 우선순위로 내려감. 화면에는 게이트 회차마다 '자가진단 점검 중' 카드가 뜨고, 끝나면 실패 5건이 남아 자가진단 탭에 새 결과 표시가 붙음
+- 선택: 게이트 회차는 ① 실패 시험만 다시 돌리기, 문장 규칙 비교, 엔진 자기점검, 화면 게이트, 점검 프로세스를 낮은 우선순위(BELOW_NORMAL)로 띄움. 손자 프로세스도 같은 우선순위로 뜸(17:01 확인 값 10) ② 진행, 끝 알림에 게이트 표시를 붙여 VMO 화면에 '자가진단 점검 중' 카드와 자가진단 탭 새 결과 표시를 띄우지 않음. 자가진단 탭 문구는 '반영 게이트 백그라운드 점검 중'. 진행은 BATCH JOB 행 'GATE 판정 중'과 개선안 반영 카드로 봄
+- 그대로 둔 것: 게이트 판정 기준, 반영 순서(반영은 게이트 결과를 기다림). 게이트를 기다리지 않고 다음 안을 반영하면 게이트 도중 파일이 바뀌어 다시 재는 회차가 늘어남(14:43~16:37 25회 중 6회가 다시 잼)
+- 되돌리기: harness.json orch.gateBackground false. 코드 = orch-selfcheck.js, orchestra.js, workbench.js 의 .bak_20261210_bggate
+
+## N79 (2026-12-10 17:26) SSP BATCH JOB SCP 2개 테이블 TEST 교체 범위
+- 항목: SCP_ANL_PRODUCTION_PLAN, SCP_ANL_SHIPMENT_PLAN_SEMI 를 _TEST 데이터로 바꿀 때 전체 테이블을 바꿀지, _TEST 에 있는 계획 버전만 바꿀지
+- 선택: _TEST 에 있는 버전(DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ) 행만 백업, 삭제, 입력, 복구. 스크립트 Doc/PERF_점검/BATCH/SSP/BATCH_SSP_재고생성_계획수립_SCP_TEST교체_20261211.sql
+- 근거: 사내 ZIOUI1 건수 1억 2,240만 행, 4,198만 행(통계 2026-11-24). 두 테이블을 읽는 SSP SP 7개는 SCP_PLAN_VERSION_V 최신 버전이나 PLAN_START_YYYYMMDD 로 걸러 읽음(원문 2026-12-10 확인). PK 앞 4개 칼럼이 버전 키
+- 되돌리는 방법: 3-1, 3-2, 7-1 의 버전 키 조건을 지우고 원본 전체를 백업, 삭제, 입력하는 방식으로 바꿈
+- 2026-12-10 18:30 사용자 지시로 _TEST 교체 단계(백업, 이관, 복구) 전부 제거. 이 결정은 쓰지 않음. Oracle 파일 = Doc/PERF_점검/BATCH/SSP/BATCH_SSP_재고생성_계획수립_ORACLE_20261211.sql
+
+## N80 (2026-12-10 18:30) MSSQL 재고 생성 쿼리 기준
+- 항목: Oracle PR_SSP_STOCK_CREATE_FORCED 원문 없이 MSSQL 재고 생성 쿼리를 만드는 기준
+- 선택: 사용자 설명 2줄(법인별 최신 재고를 당일로 복사, 2026-09-01 이후 재고 없는 법인 제외, Plan Master DAILY 당일까지 생성)과 Oracle 파일 2단계 Valid 확인 조건을 맞추는 쿼리. 재고 테이블 7개 복사, IF_STOCK_CHECK SEGMENT5 와 FP AUTO_PLAN_CALL_FLAG ATTRIBUTE1 을 당일로 갱신. 파일 Doc/PERF_점검/BATCH/SSP/BATCH_SSP_재고생성_MSSQL_20261211.sql
+- 근거: Oracle SP 가 사내 ZIOUI1(ALL_OBJECTS, ALL_SOURCE), 저장소, 다운로드 폴더에 없음(2026-12-10 18:00 조회). 예전 MSSQL 실행 쿼리도 저장소 11-01 이후 파일 11,058개에서 찾지 못함
+- 되돌리는 방법: Oracle SP 원문을 받으면 그 원문 기준으로 1-2 블록을 다시 만듦. 실행한 뒤 되돌리기는 파일 1-9 블록
+
+## N81 (2026-12-11 10:18) PLAN_DATE 밀린 일자 생성 방법
+- 항목: 마지막 DAILY 20261121 뒤 20일(20261122 ~ 20261211)과 WEEKLY 월요일 3건(20261123, 20261130, 20261207)을 만드는 방법
+- 선택: 일자 순서로 월요일이면 PR_SCM_MST_PLAN 'WEEKLY' 먼저, 이번 주 월요일(20261207)과 월요일 외 일자는 PR_SCM_MST_PLAN 'DAILY', 지난 주 월요일(20261123, 20261130)은 프로시저 월요일 INSERT 문을 블록에서 직접 실행
+- 근거: PR_SCM_MST_PLAN 월요일 분기 조건이 실행일 주의 월요일(V_CUR_MONDAY)과 같을 때만 참임(Oracle ZIOUI1, MSSQL LGCE_SCMDEV 원문 2026-12-11 조회). 프로시저만 부르면 20261123 ID 가 147101 대신 147007+1 로 이어짐
+- 되돌리는 방법: DELETE FROM SCM_MST_PLAN WHERE PLAN_CYCLE IN ('DAILY','WEEKLY') AND PLAN_NAME BETWEEN '20261122' AND '20261211' AND CREATED_BY = 'scm_batch' AND CREATION_DATE >= 실행일
+
+## N79 (2026-12-11 11:58) BATCH JOB 진행 중 Windows 깨어 있기 요청
+- 사용자(2026-12-11 VMA): 'VMO 의 BATCH JOB 실행 부분에 진행 중에만 Windows 깨어 있기 요청을 걸고, 끝나거나 멈추면 해제'
+- 근거(12-11 11:32 측정): 최근 24시간 PC 멈춤 59회 747분. 밤 23:39~07:24 반영이 끝날 때마다 30~35분 멈춤 11회. 이 PC 는 S0 저전원 유휴 대기 모드(노트북)
+- 선택: 새 모듈 orch-awake.js. 30초마다 BATCH JOB 상태를 보고 진행 중(범위 확정, 플랜, 실행 단계)이면 PowerShell 도우미 1개가 시스템, 화면 유지 요청을 걸어 둠. 멈춤, 끝남, BATCH JOB 없음, VMO 꺼짐, 자동 반영 꺼짐, AI 한도 멈춤, 창 닫힘이면 도우미를 끝내 해제. 도우미는 VS Code 확장 프로세스가 사라지면 30초 안에 스스로 끝남
+- 막지 못하는 것: 덮개 닫기(Windows 덮개 동작 설정을 따름). Windows 전원 요청 목록(powercfg /requests)은 관리자 권한이 필요해 확인 못 함
+- 되돌리기: harness.json orch.batchKeepAwake false. 코드 = orch-selfcheck.js.bak_20261211_awake, orch-awake.js 삭제
+
+## N82 (2026-12-11 10:50) MSSQL 재고 생성 법인 기준, 지우고 다시 만들기
+- 항목: BATCH_SSP_재고생성_MSSQL_20261211.sql 1-2 의 복사 단위, 당일 재고가 있을 때 처리
+- 선택: 법인 칼럼(COMPANY_ID, OWMS 는 ATTRIBUTE5) 하나로 최신 일자를 정함. 사업부는 나누지 않음. 복사할 일자에 그 법인 행이 있으면 백업 테이블(<테이블>_STK<복사일자>)에 남기고 지운 뒤 복사. 2026-09-01 이후 재고가 없는 법인은 지우지 않음. SCM_DNM_SCS_STOCK 은 법인 칼럼이 없어 DIVISION_ID 기준 유지. SSP_DNM_GMES_STOCK_81_82 를 복사 대상에 추가
+- 근거: 사용자 지시(Oracle 은 법인 기준, 재고를 지우고 생성). SSP_DNM_GMES_STOCK_81_82 는 이전 파일 복사 대상 목록에 없었음
+- 되돌리는 방법: 파일 1-9 블록(STOCK_FORCED 행 삭제 → 백업 테이블 행 다시 넣기 → 룩업 백업 복구)
+
+## N83 (2026-12-11 11:20) MSSQL OWMS 재고 복사 일자 = 전일
+- 항목: BATCH_SSP_재고생성_MSSQL_20261211.sql 1-2 의 SSP_DNM_OWMS_STOCK 복사할 일자
+- 선택: 당일 → 전일(GETDATE() - 1). 법인별 최신 일자는 전일 미만에서 고름. 전일 행이 있으면 백업 후 지우고 복사. 1-5 대조, 1-9 되돌리기, Oracle 파일 대조 쿼리도 전일로 맞춤
+- 근거: 사용자 지시(OWMS 는 전일 기준 생성). 2단계 Valid 확인 OWMS 주석 '하루 전 OK'
+- 되돌리는 방법: #STOCK_TARGET SEQ 3 의 복사할 일자를 @TODAY 로 되돌림
+
+## N84 (2026-12-11 14:08) BATCH JOB 30분 넘은 항목 보류, 2시간 넘음 SKIP, 따로 보완할 목록
+- 항목: BATCH JOB 반영 항목 중 오래 걸리는 항목 처리(tools/VibeManager/orch-slow.js)
+- 선택: 걸린 시간 = 그 항목의 반영 시도 시간 합(시도 시작 autoMs 부터 시도가 끝날 때까지, 다시 시도 포함). 순서를 기다린 시간은 세지 않음. 30분(orch.batchSlowMin) 넘으면 AI 단계는 실행을 끊고, 게이트 단계는 끝난 뒤 보류. 120분(orch.batchSkipMin) 넘은 항목은 SKIP 으로 따로 표시. 보류 안을 앞 차례로 둔 대기 안도 같이 보류. 보류 안은 BATCH JOB 에서 끝난 항목으로 세어 마무리를 막지 않음. 목록 .vibe/orch/batch_slow.md, batch_slow.json
+- 근거: 사용자 지시(30분 이상 보류와 목록 관리, 2시간 이상 SKIP, 전체 마무리 뒤 따로 보완). 13:58 측정: B20261203_REGROUP_R 에서 처리를 시작한 210건 중 처음 승인부터 끝까지 30분 이상 38건, 2시간 이상 13건. 20261202074628_SELF 는 1968분이지만 마지막 시도는 4분이라 기다린 시간을 빼고 시도 시간만 셈
+- 연결: orch-selfcheck.js 는 같은 시각 VMO 반영(20261204191531_INC) 대상이라 고치지 않음. 시도 끝은 selfcheck.autoapply 사건을 받아 셈. 감시 기록은 .vibe/orch/batch_slow_state.json(반영 중 개선안 파일은 orch-improve 가 다시 써서 따로 둠)
+- 되돌리는 방법: 보류 풀기 node tools/VibeManager/scripts/batch_slow.js release <id|all>. 기능 끄기 harness.json orch.batchSlowMin 0
+
+## N85 (2026-12-11 14:34) VMO 창 BATCH JOB 카드 보류 건수 표시 범위
+- 항목: BATCH JOB 카드 숫자 줄(반영, 그 밖 끝, 실패 뒤)에 넣는 보류 건수
+- 선택: 보류 = 시간 초과 보류, 2시간 넘음 SKIP, 앞 차례 보류, 보완 프로젝트 보류 4종 합. 시간 초과 3종 합은 괄호로, SKIP 건수는 따로 적음. 마우스를 올리면 4종 건수와 목록 파일 .vibe/orch/batch_slow.md 를 보여줌. 0건이면 표시하지 않음
+- 근거: 사용자 지시(카드에 보류 건수 표시). 4종은 BATCH JOB 에서 끝난 항목으로 세어 '그 밖 끝' 에 섞여 있었음
+- 되돌리는 방법: tools/VibeManager/orchestra.js.bak_20261211_held, orch-batch.js.bak_20261211_held
+
+## N86 (2026-12-11 15:41) BATCH JOB SKIP 기준 2시간 → 1시간
+- 항목: BATCH JOB 반영 시도 시간 합이 길어진 항목의 SKIP 기준(orch.batchSkipMin 기본값)
+- 선택: 120분 → 60분. 30분 보류 기준은 그대로 둠. 표시 문구 '2시간 넘음 SKIP' → '시간 초과 SKIP'(기준 값이 바뀌어도 문구는 같음). SKIP 항목은 보류 목록 .vibe/orch/batch_slow.md 에 같이 올림
+- 근거: 사용자 지시(2시간 SKIP 은 걸리는 시간이 김, 1시간 이상 걸리면 SKIP 하고 보류 명단에 등록). 15:34 보류 목록 13건 중 SKIP 0건, 시간 초과 보류 1건(20261204090536_SELF 34분 37초), 앞 차례 보류 12건
+- 되돌리는 방법: harness.json orch.batchSkipMin 120, 또는 tools/VibeManager 의 *.bak_20261211_skip60 4개 파일
+
+## VM 멀티 프로젝트 P11 GATE 판정 결정 목록 (2026-12-13 21:39, 개선안 20261205204912_SELF)
+
+BATCH B20261202_110738xxxxxxxxxxg1 8줄 사람 결정을 권장안으로 진행한 기록. 사용자 회신 미확인.
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| K6 P11 시험 흐름 보강 실행 12건의 GATE 판정 | '보강 실행 통과'로 판정. 개발, CheckList 문서 단계의 도구 결함은 후속 개선안 20261205194526_SELF, 194528, 194530, 181803 으로 넘김 | 완료 조건 문구 '요구 원장 → 개발 → CheckList 까지', '대상 아님 행이 미검증으로 세지지 않음'. flow_test.json 2026-12-05 19:42:55 기준 3화면 6단계 산출 빠짐 0, 실패 단계 0, 대상 아님 3행 중 미검증 0. 게이트 1~6 판정은 Doc/vm_multi_project/p11/REPORT.md 'GATE 판정' 절(게이트 3 은 rulesDir 1키 차이가 P11 밖 원인이라 무관 변경으로 봄) | Doc/vm_multi_project/p11/GATE_PASS 삭제, 후속 개선안 6건 반영 뒤 flow_test.py, na_tools.py 를 다시 실행해 판정 |
+| K7 P11 도구별 대상 아님 시험 오류 종료 17건의 GATE 판정 | GATE 를 막지 않음. 후속 개선안 20261205185346_SELF(14건), 20261205192502_SELF(3건)로 넘김 | na_tools.json 2026-12-05 19:32:12 기준 88개 중 대상 아님 26, 정상 종료 45, 오류 종료 17, NSCM 쓰기 0. 게이트 1~6 근거는 K6 과 같음 | K6 과 같음 |
+
+- 후속 개선안 상태(2026-12-13 21:38 조회): 반영 5건(194526, 194528, 194530, 181803, 185346), 대기 1건(192502)
+- flow_test.py 는 2026-12-13 14:15:49 에 다시 실행됨. 개발 단계가 3화면 실패(gen.js 종료 코드 2, '요구 원장(기대값 원천) 없음' Doc/spec/screens). flow_test.py 는 투영을 Doc/spec_src/screens 에 만듦. GATE_PASS 는 2026-12-05 값으로 판정한 것이고 이번 기록에서 다시 판정하지 않음
+- na_tools.json 은 2026-12-05 19:32 결과 그대로임. 후속 개선안 반영 뒤 오류 종료 건수는 미측정
+
+## VM 멀티 프로젝트 P7 GATE 판정 (2026-12-13 22:19, 개선안 20261205144036_SELF)
+
+2026-12-05 14:38 판정(개선안 20261204230944_SELF)을 결정 목록에 옮긴 기록. 사용자 회신 미확인.
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| P7-6 파서 교차검증 차이를 원인 분류만으로 통과로 볼지 | 통과로 보지 않음. '차이 0' 미충족이라 Doc/vm_multi_project/p7/GATE_PASS 를 만들지 않음 | 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:505 완료 조건 '파서 교차검증 차이 0'. Doc/vm_multi_project/p7/crosscheck.json 2026-12-05 10:22:47 기준 차이 1,977행(파일 526개), 원인 분류 안 된 행 0 | 파서 결함을 고쳐 차이 0 을 만들거나 완료 조건 변경을 승인한 뒤 GATE 를 다시 판정 |
+
+- 판정 뒤 개선안 20261205000556_SELF(2026-12-05 16:01 반영)가 줄 번호 기준과 잘린 파일 처리를 맞춤. 그 반영 기록의 차이는 15:58:02 기준 1,227행. crosscheck.json 은 10:22 결과 그대로임
+- 판정 때 함께 막던 팩 selftest(13팩 중 7팩 ok)는 2026-12-12 13:19:28 재실행에서 14팩 중 14팩 ok(p7/pack_selftest.json)
+- 이번 기록에서 교차검증을 다시 돌리지 않음. 2026-12-13 기준 차이 행 수는 미측정
+
+## N87 (2026-12-14 11:27) 반영 전후 비교에서 실행마다 바뀌는 번호 제외
+- 항목: tools/VibeManager/orch-improve.js 의 시험 실패 문장 비교
+- 선택: 시험 실패 문장의 개선안 번호, 사건 번호, 시각을 빼고 비교. 번호 종류(INC, SELF)와 사건 규칙(R12)은 남김. 시험 밖 항목은 번호를 그대로 비교. FAIL 건수가 반영 전보다 늘면 문장이 같아도 새 실패로 셈. linkIncidents 는 VMO 가 10:50 에 고쳐(20261212192641_INC) 손대지 않음
+- 근거: 사용자 지시. 12-12 19시 뒤 되돌림 기록 38건이 t_orch_agent.js 의 같은 실패 3건이고 번호만 다름. 실패 문장은 실패 줄 5개, 300자까지만 남아 늘어난 실패가 잘리므로 건수 조건을 더함
+- 되돌리는 방법: tools/VibeManager/orch-improve.js.bak_20261214_gatekey, test/t_orch_gatekey.js.bak_20261214_gatekey
+
+## N88 (2026-12-14 12:00) VM 창 멈춤 수정안 2건 반영
+- 항목: BATCH JOB 마무리 뒤로 미룬 안의 저장 주기, VMO 개선안 목록 갱신 주기
+- 선택: 미룬 안은 대기 표시를 한 번만 저장. 개선안 목록은 저장 알림을 1초 모아 1번 갱신
+- 근거: 사용자 지시. 12-14 11:24 멈춤 470초 동안 개선안 279건이 1.3~1.5초 간격으로 저장됨. 반영 순서를 고르는 단계가 BATCH JOB 목록 밖 안을 이미 빼므로 대기 시각을 늘리지 않아도 끼어들지 않음(시험으로 확인)
+- 되돌리는 방법: tools/VibeManager 의 workbench.js, orch-batch.js, orch-worklist.js, test/t_orch_batch.js, test/t_orch_viewlist.js 에 .bak_20261214_resave 를 덮어씀
+
+## N89 (2026-12-14 15:33) SSP0046, SSP0060 조회 속도 2차 개선 사내 적용
+- 항목: PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST, PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN, P_SSP0060_GET_SHIPMENT_PLAN_DETAIL
+- 선택: 행마다 조회하던 문장과 전체 순번을 대상 행으로 좁힘. 힌트 없음. 인덱스 4개는 적용하지 않고 제안만 함(Doc/PERF_점검/UI/인덱스_제안_SSP0046_SSP0060_20261214.sql). 클라우드 SSP0046 은 12-09 변경과 인덱스 N4 를 같은 패키지에 넣음
+- 근거: 22개 조건 결과 같음. 상세 조회 82/MI00 2.78초 → 0.97초, SSP0046 Cell Biz 40 4.11초 → 0.52초. 상세 조회 변경요청 표를 CONFIRM_ID 로만 좁히면 PK 건너뛰기 읽기로 13.61초가 나와, 열에 빈 문자를 붙여 그 경로를 막음
+- 되돌리는 방법: _artifacts/_apply_corporate/SSP0046_SSP0060_PERF_20261214/APPLIED_OPERATIONS.md

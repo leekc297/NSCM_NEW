@@ -1,0 +1,104 @@
+{
+  "id": "20261210_055349_R12_ALL",
+  "at": "2026-12-10T05:53:49+09:00",
+  "ms": 1796849629189,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: 20261209_072444_R7_ALL 사건도 afterResultKill 종료인지 확인",
+  "screen": "",
+  "sig": "R12|S8|20261209072554_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261209072554_INC 반영 2026-12-10 03:42 · 재발 20261210_050434_R7_ALL",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261209072554_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T12:03:50+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T12:14:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S8(orch-selfcheck.js:441-444)이 파일을 바꾸지 않은 조회 안 20261209072554_INC(바뀐 파일 0개, 실제 수정안 20261205142606_INC 와 같은 원인으로 결론)도 반영 완료 시각 2026-12-10 03:42 부터 재발을 셈. 재발로 센 20261210_050434_R7_ALL(events.jsonl:34475, exit 1, hasResult true, afterResultKill true)은 실제 수정(orch-watch.js:370, 20261205142606_INC 10:16 반 · 개선안 등록 20261210121419_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T12-03-54_claude_orch.log",
+      "sec": 622,
+      "turns": 20,
+      "costUsd": 0.9519904000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T09:47:21+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라졌지만 개선안 20261210121419_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S8(orch-selfcheck.js:441-444)이 파일을 바꾸지 않은 조회 안 20261209072554_INC(바뀐 파일 0개, 실제 수정안 20261205142606_INC 와 같은 원인으로 결론)도 반영 완료 시각 2026-12-10 03:42 부터 재발을 셈. 재발로 센 20261210_050434_R7_ALL(events.jsonl:34475, exit 1, hasResult true, afterResultKill true)은 실제 수정(orch-watch.js:370, 20261205142606_INC 10:16 반영 처리) 전인 05:04 사건임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건 20261209_072444_R7_ALL, 20261210_050434_R7_ALL, 개선안 20261209072554_INC, 20261205142606_INC 기록 조회",
+        "result": "두 사건 모두 결과 받은 뒤 VMO 가 끊은 exit 1. 12-10 09:11 VMA 가 '오류 아님'으로 닫음. 20261205142606_INC 는 10:14 '이미 반영됨' 확인, 10:16 반영 완료"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 36419줄에서 12-10 R7 사건과 afterResultKill true 인 claude.end 조회",
+        "result": "12-10 R7 사건 3건(02:41, 05:04, 07:18). afterResultKill true 47건 중 마지막 07:18, 09:26 이후 0건. 수정 뒤 운영 효과 미측정"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_orch_watch.js 실행",
+        "result": "PASS 80, FAIL 0. 결과 뒤 끊김 = R7 0건, 26158행 값 = R7 0건, afterResultKill false = R7 1건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-10 12:13:05 node tools/VibeManager/test/t_orch_watch.js 출력 PASS 80, FAIL 0(53, 55, 56줄 R7 판정). 운영 효과 = 수정 뒤 afterResultKill 종료 0건이라 미측정",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "S8 재발 판정: 바뀐 파일이 0개인 조회 안은 재발 감시에서 뺌",
+      "evidence": "orch-selfcheck.js:441-444 s8() 가 result.changed_files 를 보지 않고 '반영 완료' 시각부터 같은 rule, sig 사건을 셈. 20261209072554_INC result.changed_files [] · targets .vibe/orch/events.jsonl · gate '구문 검사 0개 파일'. 재발 20261210_050434_R7_ALL(05:04)은 실제 수정안 20261205142606_INC 반영(10:16) 전 사건임. 이 사건 20261210_055349_R12_ALL 이 그 오판",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_s8_nochange.js"
+      ],
+      "before_after": "전: applied 안이면 바뀐 파일 수와 상관없이 원 사건과 rule, sig 가 같은 뒤 사건을 재발로 셈. 후: s8() 루프에서 result.changed_files 가 빈 배열이고 history 반영 완료 줄의 files 에 CHANGELOG.md 말고 다른 파일이 없으면 재발로 세지 않고 info.noChange 에 안 id 를 남김. 나머지 안은 종전 판정",
+      "verify": "새 시험에 이 안 기록(changed_files [], files [CHANGELOG.md])과 05:04 사건을 넣으면 S8 항목 0건, changed_files 1개 이상인 안은 종전대로 1건. 지금 잰 값: 현 코드에서 이 조합 S8 항목 1건(사건 20261210_055349_R12_ALL). 기대값 0건. node --check orch-selfcheck.js, node tools/VibeManager/test/run_all.js",
+      "rollback": "orch-selfcheck.js 의 noChange 조건 줄 삭제와 새 시험 파일 삭제",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "S8 오판 1건(이 사건). S8 판정을 고치는 대기 안 4건(20261202165931_INC 판정 사유 갈래, 20261204085857_INC 사건 잇기, 20261204090329_SELF 재발 서명과 같은 원 사건, 20261204091010_INC 추가 항목 안)은 원인이 달라 dupOf 없음. 같은 원인 사례 2건 미확인이라 L3 아님",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:s8"
+        ],
+        "events": [
+          "R12|S8 사건의 개선안 result.changed_files 빈 배열"
+        ]
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261210121419_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210121419_INC",
+    "at": "2026-12-10T12:14:20+09:00"
+  },
+  "progressAt": "2026-12-10T12:14:20+09:00",
+  "gone": true
+}

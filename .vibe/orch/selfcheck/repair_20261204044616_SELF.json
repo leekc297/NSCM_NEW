@@ -1,0 +1,76 @@
+{
+ "proposal": {
+  "id": "20261204044616_SELF",
+  "title": "개선안 목록(open_proposals.md), BATCH JOB 기록, 메모리 상태 파일 쓰기를 임시 파일 쓰고 바꾸기(writeFileAtomic)로 바꿈",
+  "evidence": "vm_errors.jsonl 서명 orch-batch.writeOpen 41건(입력), 이번 집계 40건 · orch-mem.state 4건 · tools/VibeManager/orch-batch.js:603 writeOpen 이 fs.writeFileSync 직접 호출, :72 BATCH JOB md 도 직접 호출 · tools/VibeManager/orch-mem.js:98 mem_state.json 직접 호출 · tools/VibeManager/fs-retry.js:26 writeFileAtomic(재시도 + 임시 파일 바꾸기) 있음, 같은 모듈 writeJson(orch-batch.js:21)은 이미 재시도 경로 사용. open_proposals.md 는 AI 진단마다 읽는 파일이라 읽는 중 쓰기가 겹침",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-mem.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_batch_proj.js",
+   "tools/VibeManager/test/t_orch_batch_retry.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_preflight_batch_deps.js",
+   "tools/VibeManager/test/t_proc_registry.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "orch-batch.js:72, :603, orch-mem.js:98 fs.writeFileSync(f, s, 'utf8') → require('./fs-retry').writeFileAtomic(f, s, 'utf8'). t_fs_retry.js 에 writeOpen 경로가 writeFileAtomic 을 부르는지 보는 시험 1건 추가",
+  "verify": "grep -c \"fs.writeFileSync(\" tools/VibeManager/orch-batch.js tools/VibeManager/orch-mem.js : 반영 전 2, 1 → 반영 뒤 기대 0, 0 · node tools/VibeManager/test/t_fs_retry.js 시험 수 반영 전 미측정 → 반영 뒤 1건 늘어남 · 창 다시 로드 뒤 vm_errors.jsonl orch-batch.writeOpen, orch-mem.state 새 줄 반영 전 미측정",
+  "sig": "rawwrite openprop memstate",
+  "check": "errors",
+  "selfKey": "orch-batch.writeOpen | UNKNOWN: unknown error, open '<path>'"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "grep -c \"fs.writeFileSync(\" : orch-batch.js 반영 전 2 → 반영 뒤 0, orch-mem.js 반영 전 0(앞선 반영으로 안의 값 1 에서 이미 바뀜) → 반영 뒤 0. node tools/VibeManager/test/t_fs_retry.js : 반영 전 PASS 29건 ALL PASS → 반영 뒤 PASS 30건 ALL PASS(1건 늘어남)"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_fs_retry.js"
+  ],
+  "verify_result": "2026-12-13 14:49 실행(반영 전 → 반영 뒤). 1) grep -c fs.writeFileSync( : orch-batch.js 2 → 0, orch-mem.js 0 → 0. 2) t_fs_retry.js : 29건 ALL PASS → 30건 ALL PASS, 추가 줄 'PASS orch-batch.js writeOpen = writeFileAtomic(대상 직접 쓰기 0번), 모듈 안 직접 쓰기 0곳 직접 쓰기 0번 · 소스 0곳'. 3) 반영 뒤 t_followup_dup.js ALL PASS, t_orch_batch.js ALL PASS. 4) node --check orch-batch.js 오류 없음. 5) doc_style.py --quiet : orch-batch.js 위반 2 → 2, orch-mem.js 위반 0 → 0.",
+  "note": "orch-mem.js 는 앞선 반영 20261204122139_INC 로 해결돼 있어 고치지 않음(:17 require, :104, :111 writeFileAtomic). orch-batch.js:78(BATCH JOB 기록), :740(writeOpen) 2곳만 바꿈. 추가 시험에서 writeOpen 은 동작으로, BATCH JOB 기록 쓰기는 소스의 직접 쓰기 0곳으로 확인함. 창 다시 로드 뒤 vm_errors.jsonl 새 줄(v2)은 미확인. run_all.js 전체는 실행하지 않음(VMO 게이트가 실행)."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8483, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.2초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213145224_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131"
+  ]
+ },
+ "history": [
+  "14:46:04 VMO 자동(게이트 통과 조건): 승인",
+  "14:48:25 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1446",
+  "14:48:30 VMO: 반영 시작",
+  "14:53:09 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 22.2초 · 다시 실패 1건",
+  "14:53:12 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213145224_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131 · 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8483, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.2초(다시 실패 1) · 대상 파일 25개 복원(orch-batch.js AI 편집 2건만 되돌림(반영 전과 같음) / t_fs_retry.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204044616_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

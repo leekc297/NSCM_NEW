@@ -1,0 +1,192 @@
+{
+  "id": "20261211204055_SELF",
+  "at": "2026-12-11T20:40:55+09:00",
+  "ms": 1796989255454,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 화면 열기 대기를 n분 조회 상한에 맞추고 ui 스레드가 바쁜 동안 기다리기",
+  "title": "AS-IS 화면 열기 대기를 5분 조회 상한에 맞추고 UI 스레드가 바쁜 동안 기다리기",
+  "evidence": "입력 key A1|화면 열기 실패: TimeoutException: UI thread busy. Doc/asislive/SCP0095/run_20261211_190840/run.json open at 19:08:59.324, done 19:10:54.355(115초), calls.json:223 UP_FX_GetCommonDataList_SCP_ALL 285,884ms 545행, 19:13:54 UP_FX_SaveMenuConnect = 화면 열림. Doc/asislive/SCP0100/run_20261211_182233/calls.json:465 SCP0100_GET_SITE 207,384ms, :483 77,573ms, 18:27:54 UP_FX_GetSearchCondition. 원인 줄 tools/AsisLive/asis_live_run.py:398 send('open', timeout=180), :100 host timeout=(180-70)//2=55, tools/AsisLive/host/AsisLiveHost.cs:201 OpenUserMenu 대기 55초, :210 OnUi(m, ActiveMdiChild) = :140 60초 고정 넘으면 TimeoutException. 기준 tools/Harness/verify/query_limit.py:14 LIMIT_S 300. 이관 세션 0af975be, fb1fbaaf(실측 실패 보완 VMO 이관 20261128031615_SELF).",
+  "targets": [
+    "tools/AsisLive/asis_live_run.py",
+    "tools/AsisLive/host/AsisLiveHost.cs",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: asis_live_run.py send() 는 open 대기를 호출 값(180초)에서 호스트 55초로 줄이고, AsisLiveHost.cs Open() 은 창 대기 반복 안에서 UI 확인 1번이 60초를 넘으면 예외를 던져 115초에 실패로 끝남. 후: (1) asis_live_run.py send() 의 cmd=='open' 일 때 파이썬 대기를 max(호출 값, 2×(query_limit 300+25)+70=720초)로 올려 호스트 대기가 325초 이상이 되게 함. 호출하는 9곳(asis_live_run, asis_live_save, asis_live_scen_input, asis_live_scen_run 5곳, probe)이 한 곳 변경으로 같이 바뀜. (2) AsisLiveHost.cs Open() 의 창 대기 반복(:208~214)에서 OnUi 가 TimeoutException 을 던지면 res['ui_busy_sec'] 에 누적하고 until 까지 계속 기다림. until 이 지나면 종전처럼 CaptureBlockingForms 뒤 예외를 던짐. 고친 곳 주석에 근거 SCP0095 run_20261211_190840, SCP0100 run_20261211_182233 을 남김. 빨리 열리는 화면은 반복 첫 번에 빠지므로 결과 변화 없음. 호스트는 asis_live_run.py build_host()(:42)가 다음 실행 때 다시 빌드함.",
+  "verify": "1) python -m py_compile tools/AsisLive/asis_live_run.py 오류 0. 2) 호스트 빌드 = python 으로 asis_live_run.build_host() 호출, csc 오류 0. 3) python tools/Harness/verify/asislive_scan.py --selftest ALL PASS(반영 전 미측정, 실행 승인 거부). 4) VMO 재수행으로 SCP0100 1개 실측 뒤 python tools/Harness/verify/asislive_scan.py 실행. 이 묶음 remain 의 SCP0100 이 반영 전 1건(last_fail 2026-12-11 18:22:33) → 반영 뒤 기대 resolved 로 옮겨짐. run.json steps open 의 ok true, ui_busy_sec 200 이상 기록. SCP0095 는 AS-IS 프로시저가 300초 시간 초과로 끝나는 실행이 3번 중 2번 있어 재는 화면에서 뺌.",
+  "rollback": "tools/AsisLive/asis_live_run.py, tools/AsisLive/host/AsisLiveHost.cs 를 반영 전 git 판으로 되돌림. 다음 실측 때 build_host() 가 종전 호스트로 다시 빌드함. _ENGINE_MASTER.md 추가 줄 삭제.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T06:09:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T06:13:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8343, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 05:45:20), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0609"
+    },
+    {
+      "at": "2026-12-13T06:13:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T06:35:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T06:35:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-13 06:13~06:35 실행. py_compile 오류 0 → 0. selftest ALL PASS → ALL PASS. build_host() True. SCP0100 열기: 2026-12-11 18:22 FAIL(UI thread busy) → 2026-12-13 06:28:16~06:33:04 ok true, ui_busy_sec 240.4. asislive_scan 남은 화면 A1 4 → 3, UI thread busy 묶음 remain SCP0095,SCP0100 → SCP0095, resolved 0 → · 변경 65개 파일 · 대상 목록 밖 변경 57개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/asislive/SCP0100/latest.json, tools/AsisLive/host/bin/AsisLive.Host.exe, tools/VibeManager/CHANGELOG.md, Doc/asislive/SCP0100/run_20261213_061510/_cmd/001.res.json",
+      "log": ".vibe\\logs\\2026-12-13T06-13-32_20261211204055SELF_claude_orch.log",
+      "sec": 1293,
+      "costUsd": 1.2807507999999999,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/asislive/SCP0100/latest.json",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/AsisLive/host/AsisLiveHost.cs",
+        "tools/AsisLive/host/bin/AsisLive.Host.exe",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orbit_ask.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "Doc/asislive/SCP0100/run_20261213_061510/_cmd/001.res.json",
+        "Doc/asislive/SCP0100/run_20261213_061510/_cmd/002.res.json",
+        "Doc/asislive/SCP0100/run_20261213_061510/_cmd/003.res.json",
+        "Doc/asislive/SCP0100/run_20261213_061510/_cmd/004.res.json",
+        "Doc/asislive/SCP0100/run_20261213_061510/_cmd/005.req",
+        "Doc/asislive/SCP0100/run_20261213_061510/_cmd/_ready.txt",
+        "Doc/asislive/SCP0100/run_20261213_061510/captures/001_open_LogIn.jpg",
+        "Doc/asislive/SCP0100/run_20261213_061510/captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/001.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/002.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/003.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/004.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/005.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/006.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/007.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/008.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/009.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/010.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/011.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/012.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/013.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/014.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/015.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/016.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/017.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/018.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/019.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/020.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/021.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/022.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/023.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/024.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/025.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/026.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/027.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/028.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/029.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/030.res.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/_cmd/_ready.txt",
+        "Doc/asislive/SCP0100/run_20261213_062759/calls.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/captures/001_open_LogIn.jpg",
+        "Doc/asislive/SCP0100/run_20261213_062759/captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/SCP0100/run_20261213_062759/captures/003_open_Progress.jpg",
+        "Doc/asislive/SCP0100/run_20261213_062759/captures/004_end.jpg",
+        "Doc/asislive/SCP0100/run_20261213_062759/controls.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/dump_find.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/dump_load.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/grids.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/run.json",
+        "Doc/asislive/SCP0100/run_20261213_062759/shots/SCP0100_01_load.png",
+        "Doc/asislive/SCP0100/run_20261213_062759/shots/SCP0100_02_find.png",
+        "Doc/asislive/SCP0100/run_20261213_062759/summary.md"
+      ]
+    },
+    {
+      "at": "2026-12-13T06:40:37+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8351, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 44.2초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797109750210,
+  "autoFp": "715213ea67",
+  "applyStartMs": 1797110009514,
+  "aiEndMs": 1797111306044,
+  "verifyJudge": {
+    "at": "2026-12-13T06:35:15+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0609",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797111315733,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile tools/AsisLive/asis_live_run.py: 반영 전 오류 0 → 반영 뒤 오류 0(PYC_OK, 06:34)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "asis_live_run.build_host() 반환 True, csc 오류 0. AsisLive.Host.exe 06:15:09 새로 빌드. 열기 대기 720초, 호스트 대기 325초 출력 확인"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/asislive_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(06:34)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "asis_live_run.py SCP0100 전경 실행. run_20261213_062759 status OK, exit 0, open ok true, ui_busy_sec 240.4(기준 200 이상), 2,191행. asislive_scan 의 UI thread busy 묶음에서 SCP0100 이 remain → resolved(ok_at 2026-12-13 06:27:59). 첫 실행 run_20261213_061510 은 실행 쪽 595초 제한에 잘려 판정에 쓰지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_run.py",
+      "tools/AsisLive/host/AsisLiveHost.cs",
+      "tools/AsisLive/host/bin/AsisLive.Host.exe",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-13 06:13~06:35 실행. py_compile 오류 0 → 0. selftest ALL PASS → ALL PASS. build_host() True. SCP0100 열기: 2026-12-11 18:22 FAIL(UI thread busy) → 2026-12-13 06:28:16~06:33:04 ok true, ui_busy_sec 240.4. asislive_scan 남은 화면 A1 4 → 3, UI thread busy 묶음 remain SCP0095,SCP0100 → SCP0095, resolved 0 → 1(SCP0100)",
+    "note": "AsisLive.Host.exe 는 build_host() 가 만드는 빌드 결과물로 git 추적 파일이라 changed_files 에 적음. GSCM/02.Launcher/GSCM.Launcher/bin/Debug/AsisLive.Host.exe 에도 복사됨. before_after 문구에 더한 것 1건: OpenUserMenu 호출이 60초 넘게 붙잡힌 시간도 ui_busy_sec 에 넣음. 첫 실행에서 SCP0100_GET_SITE 1회가 413,184ms 로 조회 상한 300초를 넘음. 캐시가 식은 상태에서 2회 합이 호스트 대기 최대 650초를 넘어 열기가 실패하는지는 미확인. 실측 로그 .vibe/logs/scp0100_openwait_20261213.log, scp0100_openwait_20261213_2.log. 전체 시험(run_all.js, engine_selfcheck.py)은 지시에 따라 미실행",
+    "followups": []
+  },
+  "snap": "prop_20261211204055_SELF",
+  "earlyClosed": "2026-12-13T06:35:15+09:00"
+}

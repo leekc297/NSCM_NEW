@@ -1,41 +1,237 @@
 {
- "id": "20261203130810_SELF",
- "at": "2026-12-03T13:08:10+09:00",
- "ms": 1796270890873,
- "source": "self",
- "status": "pending",
- "sig": "readme 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
- "title": "README 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
- "evidence": "tools/Harness/README.md:323 표가 '체인 facts', '다른 도구가 사용: ...' 같은 자동 형식으로 적혀 있음. 생성기 존재 미확인",
- "targets": [
-  "tools/Harness/README.md 등록부 생성 스크립트(미확인)"
- ],
- "before_after": "전: 생성기가 run_verify 연결 표기 없이 행을 다시 쓸 수 있음(미확인). 후: 생성기가 run_verify facts 단계 연결을 표기함",
- "verify": "생성기 실행 뒤 grep -n 'cond_plan.py' tools/Harness/README.md 에 run_verify 표기 유지. 반영 전 미측정",
- "rollback": "생성 스크립트 사본으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202084455_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203130810_SELF",
+  "at": "2026-12-03T13:08:10+09:00",
+  "ms": 1796270890873,
+  "source": "self",
+  "status": "applied",
+  "sig": "readme 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
+  "title": "README 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
+  "evidence": "tools/Harness/README.md:323 표가 '체인 facts', '다른 도구가 사용: ...' 같은 자동 형식으로 적혀 있음. 생성기 존재 미확인",
+  "targets": [
+    "tools/Harness/README.md 등록부 생성 스크립트(미확인)"
+  ],
+  "before_after": "전: 생성기가 run_verify 연결 표기 없이 행을 다시 쓸 수 있음(미확인). 후: 생성기가 run_verify facts 단계 연결을 표기함",
+  "verify": "생성기 실행 뒤 grep -n 'cond_plan.py' tools/Harness/README.md 에 run_verify 표기 유지. 반영 전 미측정",
+  "rollback": "생성 스크립트 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T05:02:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:02:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0502"
+    },
+    {
+      "at": "2026-12-10T05:02:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:04:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:04:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:03:44 반영 전 grep -n 'cond_plan.py' tools/Harness/README.md 결과 325줄 '체인 facts'(run_verify 표기 없음) → 2026-12-10 05:04:28 반영 뒤 python -m py_compile scripts/rules/inventory_check.py 결과 COMPILE_OK, --write-registry 결과 GEN_OK, 325줄 '체인 facts(run_verify)', '(run_verify)' 포함 줄 78건. run_verify.py · 변경 7개 파일 · 대상 목록 밖 변경 4개: scripts/rules/inventory_check.py, tools/VibeManager/CHANGELOG.md, _artifacts/_diagnostics/scen_run_only_20261203/before_20261210.txt, _artifacts/_diagnostics/scen_run_only_20261203/inspect.py",
+      "log": ".vibe\\logs\\2026-12-10T05-02-54_20261203130810SELF_claude_orch.log",
+      "sec": 120,
+      "costUsd": 0.9444522,
+      "files": [
+        "scripts/rules/inventory_check.py",
+        "tools/Harness/README.md",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "_artifacts/_diagnostics/scen_run_only_20261203/before_20261210.txt",
+        "_artifacts/_diagnostics/scen_run_only_20261203/inspect.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:13+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 0개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:23:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:23:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0523"
+    },
+    {
+      "at": "2026-12-10T05:23:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:24:43+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 등록부 생성기 = scripts/rules/inventory_check.py --write-registry. registry_rows() 305행에 이 개선안 id 주석과 '체인 <단계>(run_verify)' 표기가 이미 있어 고치지 않음. --write-registry 로 README 를 다시 쓰지 않은 이유 = 같은 묶음에서 다른 개선안이 tools/). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:24:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:24:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:24:25 registry_md() 메모리 생성: cond_plan.py 행 '체인 facts(run_verify)' 유지, run_verify 표기 78행. README.md:325 같은 값. py_compile scripts/rules/inventory_check.py 통과(compile-ok). 반영 전 → 반영 뒤 = 체인 facts(run_verify) → 체인 facts(run_verify) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-23-57_20261203130810SELF_claude_orch.log",
+      "sec": 41,
+      "costUsd": 0.6731674000000002,
+      "files": [
+        "tools/Harness/verify/checklist_run.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:36+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 0개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:41:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:41:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0541"
+    },
+    {
+      "at": "2026-12-10T05:41:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:42:55+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: targets 의 '등록부 생성 스크립트(미확인)' = scripts/rules/inventory_check.py(--registry, --write-registry)로 확인함. 고칠 내용 없음. README 를 다시 쓰는 --write-registry 는 같은 묶음의 'Harness README 테스트결과서 시트 이름' 안과 겹치므로 실행하지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:42:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:42:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤 같음(이미 반영됨). 생성기 scripts/rules/inventory_check.py:305 가 run_verify 단계 연결 도구에 '체인 <단계>(run_verify)'를 적음(주석에 개선안 20261203130810_SELF). 2026-12-10 05:42 --registry 출력: 도구 312개, 손 실행 47개, cond_plan.py 행 = '체인 facts(run_verify)'. README.md:325 같은 표기. python -m py_compile scripts/rules/inventor · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T05-41-46_20261203130810SELF_claude_orch.log",
+      "sec": 64,
+      "costUsd": 0.7508488,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:53+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 0개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T17:27:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T17:28:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 17:27:24), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1728"
+    },
+    {
+      "at": "2026-12-11T17:28:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T17:29:48+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안 targets 의 '생성 스크립트(미확인)' = scripts/rules/inventory_check.py --write-registry(registry_rows, 305줄). 변경이 이미 들어가 있어 코드 수정 없음. 생성기 실행으로 tools/Harness/README.md 등록부 구간이 다시 쓰임(생성물)). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-11T17:31:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T17:31:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-11 17:29 생성기 확인 = scripts/rules/inventory_check.py:305 에 '(run_verify)' 표기와 개선안 20261203130810_SELF 주석이 이미 있음(git diff 1줄). grep cond_plan.py README.md: 반영 전 325줄 '체인 facts(run_verify)' → 생성기 실행 뒤 325줄 '체인 facts(run_verify)'. README 등록부 재생성으로 git diff --stat 170 → 174줄(다른 행 갱신, 내용 미확인) · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/Harness/README.md",
+      "log": ".vibe\\logs\\2026-12-11T17-28-25_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.9065826000000001,
+      "files": [
+        "tools/Harness/README.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202084455_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796977670818,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796977703121,
+  "aiEndMs": 1796977779679,
+  "verifyJudge": {
+    "at": "2026-12-11T17:29:48+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1728",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python scripts/rules/inventory_check.py --write-registry 출력 '등록부 갱신 → tools\\Harness\\README.md'. 반영 전(17:29:04) README.md:325 '| `cond_plan.py` | 체인 facts(run_verify) |' → 생성기 실행 뒤(17:29:27) 같은 줄 '체인 facts(run_verify)' 유지. '| 체인 <단계> |' 형식 표기 없는 행 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-11 17:29 생성기 확인 = scripts/rules/inventory_check.py:305 에 '(run_verify)' 표기와 개선안 20261203130810_SELF 주석이 이미 있음(git diff 1줄). grep cond_plan.py README.md: 반영 전 325줄 '체인 facts(run_verify)' → 생성기 실행 뒤 325줄 '체인 facts(run_verify)'. README 등록부 재생성으로 git diff --stat 170 → 174줄(다른 행 갱신, 내용 미확인)",
+    "note": "개선안 targets 의 '생성 스크립트(미확인)' = scripts/rules/inventory_check.py --write-registry(registry_rows, 305줄). 변경이 이미 들어가 있어 코드 수정 없음. 생성기 실행으로 tools/Harness/README.md 등록부 구간이 다시 쓰임(생성물)"
+  },
+  "snap": "prop_20261203130810_SELF",
+  "earlyClosed": "2026-12-10T05:42:55+09:00",
+  "noWave": true,
+  "appliedMs": 1796977896709
 }

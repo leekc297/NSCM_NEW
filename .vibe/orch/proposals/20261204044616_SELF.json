@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:46:16+09:00",
   "ms": 1796327176641,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "rawwrite openprop memstate",
   "title": "개선안 목록(open_proposals.md), BATCH JOB 기록, 메모리 상태 파일 쓰기를 임시 파일 쓰고 바꾸기(writeFileAtomic)로 바꿈",
   "evidence": "vm_errors.jsonl 서명 orch-batch.writeOpen 41건(입력), 이번 집계 40건 · orch-mem.state 4건 · tools/VibeManager/orch-batch.js:603 writeOpen 이 fs.writeFileSync 직접 호출, :72 BATCH JOB md 도 직접 호출 · tools/VibeManager/orch-mem.js:98 mem_state.json 직접 호출 · tools/VibeManager/fs-retry.js:26 writeFileAtomic(재시도 + 임시 파일 바꾸기) 있음, 같은 모듈 writeJson(orch-batch.js:21)은 이미 재시도 경로 사용. open_proposals.md 는 AI 진단마다 읽는 파일이라 읽는 중 쓰기가 겹침",
@@ -42,7 +42,48 @@
   "levelWhy": "결함 1종(직접 쓰기 UNKNOWN open 실패). 고친 뒤 재발한 기록이 없어 L3 올림 조건 불충족. 오류 기록 7일 orch-batch.writeOpen 40건(마지막 2026-12-04 01:22), orch-mem.state 4건(마지막 2026-12-04 02:41)",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:46:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:48:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1446"
+    },
+    {
+      "at": "2026-12-13T14:48:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T14:53:09+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 22.2초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-13T14:53:12+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213145224_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131 · 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8483, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.2초(다시 실패 1) · 대상 파일 25개 복원(orch-batch.js AI 편집 2건만 되돌림(반영 전과 같음) / t_fs_retry.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-13T14-48-31_20261204044616SELF_claude_orch.log",
+      "sec": 105,
+      "costUsd": 0.8041305999999999,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_fs_retry.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:55:26+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261213145525_SELF 로 다시 올림(자동 반영). 원인 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 2026-12-13 14:48:25 반영 전 게이트도 시험 304/305, FAIL 3, 반영 전부터 어긋난 항목 1건이고 반영 뒤(14:53:12)도 304/305, FAIL 3 임. 안의 검증은 통과함(orch-batch.js 직접 쓰기 2 → 0, t_fs_retry.js PASS 29 → 30). (2) t_orch_agent.js 실패 문장에 시험이 실행마다 만드는 개선안 번호(20261213145224_INC)가 들어감. tools/VibeManager/orch-improve.js:586 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 빼므로 :601 gateNewBad 가 반영 전 문장과 다르다고 봄. 다시 실행(22.2초)에서도 실패해 되돌림. (3) 시험이 깨진 원인은 orch-improve.js:190~194 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 handler 를 붙이는 것임. t_orch_agent.js:79, :99 는 담당 없음(!handler)을 기대함. result.json 의 세 번째 실패 문"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -76,5 +117,55 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797140761510,
+  "autoFp": "16c3a8025d",
+  "applyStartMs": 1797140910283,
+  "aiEndMs": 1797141016111,
+  "verifyJudge": {
+    "at": "2026-12-13T14:50:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"fs.writeFileSync(\" : orch-batch.js 반영 전 2 → 반영 뒤 0, orch-mem.js 반영 전 0(앞선 반영으로 안의 값 1 에서 이미 바뀜) → 반영 뒤 0. node tools/VibeManager/test/t_fs_retry.js : 반영 전 PASS 29건 ALL PASS → 반영 뒤 PASS 30건 ALL PASS(1건 늘어남)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_fs_retry.js"
+    ],
+    "verify_result": "2026-12-13 14:49 실행(반영 전 → 반영 뒤). 1) grep -c fs.writeFileSync( : orch-batch.js 2 → 0, orch-mem.js 0 → 0. 2) t_fs_retry.js : 29건 ALL PASS → 30건 ALL PASS, 추가 줄 'PASS orch-batch.js writeOpen = writeFileAtomic(대상 직접 쓰기 0번), 모듈 안 직접 쓰기 0곳 직접 쓰기 0번 · 소스 0곳'. 3) 반영 뒤 t_followup_dup.js ALL PASS, t_orch_batch.js ALL PASS. 4) node --check orch-batch.js 오류 없음. 5) doc_style.py --quiet : orch-batch.js 위반 2 → 2, orch-mem.js 위반 0 → 0.",
+    "note": "orch-mem.js 는 앞선 반영 20261204122139_INC 로 해결돼 있어 고치지 않음(:17 require, :104, :111 writeFileAtomic). orch-batch.js:78(BATCH JOB 기록), :740(writeOpen) 2곳만 바꿈. 추가 시험에서 writeOpen 은 동작으로, BATCH JOB 기록 쓰기는 소스의 직접 쓰기 0곳으로 확인함. 창 다시 로드 뒤 vm_errors.jsonl 새 줄(v2)은 미확인. run_all.js 전체는 실행하지 않음(VMO 게이트가 실행)."
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8483, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.2초(다시 실패 1)",
+    "newBad": [
+      "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213145224_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-13T14:55:24+09:00",
+    "decision": "revise",
+    "cause": "안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 2026-12-13 14:48:25 반영 전 게이트도 시험 304/305, FAIL 3, 반영 전부터 어긋난 항목 1건이고 반영 뒤(14:53:12)도 304/305, FAIL 3 임. 안의 검증은 통과함(orch-batch.js 직접 쓰기 2 → 0, t_fs_retry.js PASS 29 → 30). (2) t_orch_agent.js 실패 문장에 시험이 실행마다 만드는 개선안 번호(20261213145224_INC)가 들어감. tools/VibeManager/orch-improve.js:586 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 빼므로 :601 gateNewBad 가 반영 전 문장과 다르다고 봄. 다시 실행(22.2초)에서도 실패해 되돌림. (3) 시험이 깨진 원인은 orch-improve.js:190~194 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 handler 를 붙이는 것임. t_orch_agent.js:79, :99 는 담당 없음(!handler)을 기대함. result.json 의 세 번째 실패 문",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-13T14-53-32_claude_orch.log",
+    "costUsd": 1.0760004,
+    "sec": 112
+  },
+  "supersededBy": "20261213145525_SELF"
 }

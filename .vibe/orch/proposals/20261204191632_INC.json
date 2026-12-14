@@ -19,14 +19,23 @@
   "levelWhy": "고친 뒤 재발이 아님. 원인 같은 개선안 2건이 pending 이라 반영 전 같은 사건이 되풀이됨(U32 사건 16건)",
   "incident": "20261204_184040_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11 15:13:03",
+      "by": "VMO",
+      "what": "앞 차례 20261204042035_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261204042035_SELF 보류, 따로 보완)",
   "park": {
-    "group": "보완",
-    "at": "2026-12-04 19:23:53",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:03",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261204042035_SELF"
   },
-  "autoWaitMs": 1801563833209,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "autoWaitMs": 1802153583928,
+  "autoTried": false
 }

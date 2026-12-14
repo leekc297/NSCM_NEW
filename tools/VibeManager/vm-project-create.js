@@ -40,6 +40,21 @@ function generativeOf(i) {
   return out;
 }
 
+// 마법사 4번 확정 값 {plan, at, axes:{항목:{value,src,srcText}}} → project.json tobe 칸. 항목이 없으면 null(개선안 20261204212625_SELF)
+function tobeOf(i) {
+  const t = obj(i.tobe); const axes = obj(t.axes);
+  return Object.keys(axes).length ? { plan: str(t.plan), at: str(t.at), axes } : null;
+}
+// 있는 project.json 글의 tobe 와 만들 tobe 비교. 값, 출처가 다른 항목 이름을 돌려줌. 확정 시각은 비교하지 않음
+function tobeDiff(have, gen) {
+  let h; try { h = obj(JSON.parse(String(have).replace(/^﻿/, ''))).tobe; } catch { return { state: '읽기 오류', keys: [] }; }
+  if (!h) return { state: '없음', keys: Object.keys(gen.axes) };
+  const a = obj(obj(h).axes); const b = gen.axes;
+  const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => ['value', 'src'].some(x => str(obj(a[k])[x]) !== str(obj(b[k])[x])));
+  if (str(obj(h).plan) !== gen.plan) keys.unshift('plan');
+  return { state: keys.length ? '다름' : '같음', keys };
+}
+
 /** 입력 → project.json 객체(3.4절). 종류별 키를 넣고 없는 축은 넣지 않음 */
 function projectJson(input) {
   const i = obj(input); const kind = str(i.kind) || 'conversion';
@@ -61,6 +76,7 @@ function projectJson(input) {
     defaultScreen: str(i.defaultScreen), domains: i.domains,
   };
   if (kind === 'generative') { p.domain = str(i.domain); p.scale = str(i.scale); p.tenancy = str(i.tenancy); p.generative = generativeOf(i); }
+  const tobe = tobeOf(i); if (tobe) p.tobe = tobe;
   return projectTemplate(p); // id 확인, defaultScreen·domains 정리(vm-projects.js 와 같은 양식)
 }
 
@@ -100,7 +116,8 @@ function diffOf(have, gen) {
 /**
  * 계획. 파일을 쓰지 않음
  * @param {{root:string, id:string, kind?:string, ...}} input
- * @returns {{ root, project, items:[{rel,file,action,content,diff?}], dirs:[{rel,dir,exists}], counts:{new,skip,diff,dirsNew} }}
+ *   input.tobe 가 있으면 project.json 항목에 tobe {state:'넣음'|'없음'|'다름'|'같음'|'읽기 오류', keys} 를 붙임
+ * @returns {{ root, project, items:[{rel,file,action,content,diff?,tobe?}], dirs:[{rel,dir,exists}], counts:{new,skip,diff,dirsNew} }}
  */
 function plan(input) {
   const i = obj(input);
@@ -112,10 +129,11 @@ function plan(input) {
   const t = targets(Object.assign({}, i, { kind }));
   const items = t.files.map(f => {
     const file = path.join(abs, f.rel);
-    if (!fs.existsSync(file)) return { rel: f.rel, file, action: 'new', content: f.content };
+    const tobe = f.rel === 'vibe/project.json' ? t.project.tobe : null;
+    if (!fs.existsSync(file)) return Object.assign({ rel: f.rel, file, action: 'new', content: f.content }, tobe ? { tobe: { state: '넣음', keys: Object.keys(tobe.axes) } } : {});
     let have = null; try { have = fs.readFileSync(file, 'utf8'); } catch (e) { return { rel: f.rel, file, action: 'skip', content: f.content, diff: { error: e.code || e.message } }; }
     const d = diffOf(have, f.content);
-    return Object.assign({ rel: f.rel, file, action: 'skip', content: f.content }, d ? { diff: d } : {});
+    return Object.assign({ rel: f.rel, file, action: 'skip', content: f.content }, d ? { diff: d } : {}, tobe ? { tobe: tobeDiff(have, tobe) } : {});
   });
   const dirs = t.dirs.map(rel => { const dir = path.join(abs, rel); return { rel, dir, exists: fs.existsSync(dir) }; });
   const counts = { new: items.filter(x => x.action === 'new').length, skip: items.filter(x => x.action === 'skip').length, diff: items.filter(x => x.diff).length, dirsNew: dirs.filter(d => !d.exists).length };
@@ -152,7 +170,9 @@ function summary(pl, res) {
 //   초안만 새 프로젝트 vibe/pack_requests/<팩 이름>.md 에 씀. VMO BATCH JOB 요청 등록은 하지 않음(사용자가 올림)
 const PACK_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const axisDir = key => String(key).replace(/[A-Z]/g, c => '-' + c.toLowerCase());
-const packsDirOf = o => obj(o).packsDir || path.join(__dirname, '..', 'packs');
+// 인자가 없을 때 쓰는 저장소 루트, 팩 폴더 = 맥락 해석기 기준(vm-wizard-model basePaths, 개선안 20261204215108_SELF)
+const { basePaths } = require('./vm-wizard-model');
+const packsDirOf = o => obj(o).packsDir || basePaths().packsDir;
 function loadContract(o) {
   const f = obj(o).contractFile || path.join(packsDirOf(o), 'contract_v1.json');
   return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
@@ -222,7 +242,6 @@ const os = require('os');
 const PACK_AXES = ['asisLang', 'asisDb', 'tobeFe', 'tobeGrid', 'tobeBe', 'tobeDb', 'devMode'];
 const CHECK_TIMEOUT = 120000;
 const TOOL_TIMEOUT = 20000;
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const PY = () => process.env.PYTHON || 'python';
 // 도구 이름 → 버전 확인 명령. 목록에 없는 이름은 python 모듈로 확인(import 성공 = 있음)
 const TOOL_CMDS = {
@@ -234,7 +253,7 @@ const firstLine = s => (String(s || '').split(/\r?\n/).find(l => l.trim()) || ''
 
 function runCmd(cmd, args, timeout, cwd) {
   const t0 = Date.now();
-  const r = cp.spawnSync(cmd, args, { cwd: cwd || REPO_ROOT, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 16 * 1024 * 1024, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' }) });
+  const r = cp.spawnSync(cmd, args, { cwd: cwd || basePaths().root, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 16 * 1024 * 1024, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' }) });
   const timedOut = !!(r.error && r.error.code === 'ETIMEDOUT');
   return { code: r.error ? null : r.status, error: r.error ? (timedOut ? `시간 제한 ${Math.round(timeout / 1000)}초 초과` : (r.error.code || r.error.message)) : '', stdout: r.stdout || '', stderr: r.stderr || '', ms: Date.now() - t0 };
 }
@@ -242,7 +261,7 @@ function runCmd(cmd, args, timeout, cwd) {
 /** 도구 1개 확인. 경로(/ 포함)는 저장소 기준 존재, 아는 명령은 버전, 그 밖은 python 모듈 */
 function toolCheck(name, opts) {
   const o = obj(opts); const n = str(name);
-  if (/[\\/]/.test(n)) { const f = path.resolve(o.repoRoot || REPO_ROOT, n); const ex = fs.existsSync(f); return { name: n, kind: '경로', status: ex ? '있음' : '없음', version: '', file: f }; }
+  if (/[\\/]/.test(n)) { const f = path.resolve(o.repoRoot || basePaths().root, n); const ex = fs.existsSync(f); return { name: n, kind: '경로', status: ex ? '있음' : '없음', version: '', file: f }; }
   let cmd, args, kind;
   if (TOOL_CMDS[n]) { [cmd, args] = TOOL_CMDS[n](); kind = '명령'; }
   else if (PY_MOD_RE.test(n)) { cmd = PY(); args = ['-c', `import ${n} as m; print(getattr(m, '__version__', '') or getattr(m, 'version', '') or 'import ok')`]; kind = 'python 모듈'; }
@@ -308,9 +327,8 @@ function parserCheck(p, root, o) {
 }
 
 // 요구 원장 생성기 1화면. 원천 = paths.spec(파일 또는 폴더). 화면 = opts.screen, 없으면 screens.csv 첫 화면
-const SPEC_BUILD = path.join(REPO_ROOT, 'tools', 'packs', 'spec', 'doc-spec', 'gen', 'spec_build.py');
 function specCheck(p, root, o) {
-  const gen = str(o.specBuild) || SPEC_BUILD;
+  const gen = str(o.specBuild) || path.join(basePaths().packsDir, 'spec', 'doc-spec', 'gen', 'spec_build.py');
   if (!fs.existsSync(gen)) return { status: '실행 안 함', reason: `요구 원장 생성기 파일 없음 ${gen}` };
   const src = str(obj(p.paths).spec);
   if (!src) return { status: '실행 안 함', reason: '원천 경로 없음(paths.spec)' };

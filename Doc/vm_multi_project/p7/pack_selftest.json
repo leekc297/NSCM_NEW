@@ -1,11 +1,11 @@
 {
   "id": "20261205124735_SELF",
-  "title": "P7 팩 selftest 전체 실행 기록(판정기 보완 전 현재 결과)",
+  "title": "P7 팩 selftest 전체 실행 기록(판정기 보완 뒤 결과)",
   "command": "node tools/packs/selftest_all.js",
-  "started": "2026-12-05 12:49:27",
-  "finished": "2026-12-05 12:50:03",
-  "exit": 1,
-  "sec": 36.1,
+  "started": "2026-12-12 13:18:52",
+  "finished": "2026-12-12 13:19:28",
+  "exit": 0,
+  "sec": 36.7,
   "packs": [
     {
       "name": "mssql",
@@ -38,7 +38,7 @@
         "fail": 0,
         "failLines": [],
         "last": "ALL PASS",
-        "ms": 91
+        "ms": 82
       },
       "ok": true
     },
@@ -71,8 +71,8 @@
         "pass": 0,
         "fail": 0,
         "failLines": [],
-        "last": "ALL PASS · 6/6 PASS · 21.8초",
-        "ms": 21868
+        "last": "ALL PASS · 6/6 PASS · 21.7초",
+        "ms": 21809
       },
       "ok": true
     },
@@ -89,9 +89,7 @@
         "selftest": "selftest"
       },
       "keyGaps": [],
-      "errors": [
-        "축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)"
-      ],
+      "errors": [],
       "required": [
         "asisParser"
       ],
@@ -108,9 +106,9 @@
         "fail": 0,
         "failLines": [],
         "last": "powerbuilder contract selftest 6/6 PASS",
-        "ms": 117
+        "ms": 102
       },
-      "ok": false
+      "ok": true
     },
     {
       "name": "db-first",
@@ -142,7 +140,7 @@
         "fail": 0,
         "failLines": [],
         "last": "결과 6/6 통과",
-        "ms": 240
+        "ms": 231
       },
       "ok": true
     },
@@ -159,9 +157,7 @@
         "selftest": "selftest"
       },
       "keyGaps": [],
-      "errors": [
-        "축 devMode 팩 이름 db-first 과 다름(sp-first)"
-      ],
+      "errors": [],
       "required": [
         "devMode"
       ],
@@ -178,9 +174,43 @@
         "fail": 0,
         "failLines": [],
         "last": "ALL PASS",
-        "ms": 1702
+        "ms": 1732
       },
-      "ok": false
+      "ok": true
+    },
+    {
+      "name": "doc-spec",
+      "axis": "spec",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "skills": "skills",
+        "requires": "requires",
+        "members": "members",
+        "selftest": "selftest"
+      },
+      "keyGaps": [],
+      "errors": [],
+      "required": [
+        "specLedger"
+      ],
+      "covered": [
+        "specLedger"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.js",
+      "dir": "tools/packs/spec/doc-spec",
+      "run": {
+        "code": 0,
+        "pass": 4,
+        "fail": 0,
+        "failLines": [],
+        "last": "결과 4/4 통과",
+        "ms": 71
+      },
+      "ok": true
     },
     {
       "name": "express-mssql",
@@ -195,9 +225,7 @@
         "selftest": "entry.selftest"
       },
       "keyGaps": [],
-      "errors": [
-        "축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql)"
-      ],
+      "errors": [],
       "required": [
         "genGate"
       ],
@@ -216,9 +244,9 @@
         "fail": 0,
         "failLines": [],
         "last": "합계 9/9 통과",
-        "ms": 88
+        "ms": 96
       },
-      "ok": false
+      "ok": true
     },
     {
       "name": "springboot35-mybatis",
@@ -253,7 +281,7 @@
         "fail": 0,
         "failLines": [],
         "last": "합계 9/9 통과",
-        "ms": 92
+        "ms": 94
       },
       "ok": true
     },
@@ -270,9 +298,7 @@
         "selftest": "selftest"
       },
       "keyGaps": [],
-      "errors": [
-        "축 tobeDb 팩 이름 oracle19c 과 다름(mssql)"
-      ],
+      "errors": [],
       "required": [
         "dbConvert"
       ],
@@ -289,9 +315,9 @@
         "fail": 0,
         "failLines": [],
         "last": "결과 6/6 통과",
-        "ms": 62
+        "ms": 71
       },
-      "ok": false
+      "ok": true
     },
     {
       "name": "oracle19c",
@@ -324,7 +350,7 @@
         "fail": 0,
         "failLines": [],
         "last": "RESULT PASS 11/11",
-        "ms": 56
+        "ms": 58
       },
       "ok": true
     },
@@ -361,7 +387,7 @@
         "fail": 0,
         "failLines": [],
         "last": "ALL PASS 5/5",
-        "ms": 9737
+        "ms": 10369
       },
       "ok": true
     },
@@ -378,9 +404,7 @@
         "selftest": "entry.selftest"
       },
       "keyGaps": [],
-      "errors": [
-        "축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)"
-      ],
+      "errors": [],
       "required": [
         "tobeFacts",
         "genGate"
@@ -401,9 +425,9 @@
         "fail": 0,
         "failLines": [],
         "last": "ALL PASS 8/8",
-        "ms": 451
+        "ms": 462
       },
-      "ok": false
+      "ok": true
     },
     {
       "name": "tanstack-table-v8",
@@ -418,9 +442,7 @@
         "selftest": "entry.selftest"
       },
       "keyGaps": [],
-      "errors": [
-        "축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)"
-      ],
+      "errors": [],
       "required": [
         "tobeProbe"
       ],
@@ -437,9 +459,9 @@
         "fail": 0,
         "failLines": [],
         "last": "ALL PASS 7/7 · 1.3s",
-        "ms": 1392
+        "ms": 1372
       },
-      "ok": false
+      "ok": true
     },
     {
       "name": "wijmo-flexgrid",
@@ -472,16 +494,46 @@
         "fail": 0,
         "failLines": [],
         "last": "대응 함수 없음 0",
-        "ms": 70
+        "ms": 66
       },
       "ok": true
     }
   ],
   "result": {
-    "at": "2026-12-05T03:50:03.651Z",
-    "packs": 13,
-    "pass": 7,
-    "fail": 6,
+    "at": "2026-12-12T04:19:28.925Z",
+    "kind": "conversion",
+    "contractOnly": [
+      {
+        "axis": "spec",
+        "contracts": [
+          "specLedger"
+        ],
+        "skipWhenKind": [
+          "conversion",
+          "maintenance"
+        ],
+        "skipped": true,
+        "packs": [
+          "doc-spec"
+        ]
+      },
+      {
+        "axis": "domain",
+        "contracts": [
+          "domainPack"
+        ],
+        "skipWhenKind": [
+          "conversion",
+          "greenfield",
+          "maintenance"
+        ],
+        "skipped": true,
+        "packs": []
+      }
+    ],
+    "packs": 14,
+    "pass": 14,
+    "fail": 0,
     "missingPacks": [],
     "keyGaps": [
       "mssql: 키 없음 members",
@@ -495,32 +547,33 @@
       "springboot35-mybatis: genGate.scaffold,check",
       "react19-vite-tailwind: genGate.scaffold"
     ],
+    "domainPacks": [],
     "run": true,
     "strict": false,
-    "sec": 36,
-    "ok": false
+    "sec": 36.6,
+    "ok": true
   },
   "stdout_tail": [
-    "PACK {\"name\":\"mssql\",\"axis\":\"asisDb\",\"keys\":{\"name\":\"pack\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"selftest\":\"selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"asisDb\"],\"covered\":[\"asisDb\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/asis-db/mssql\",\"run\":{\"code\":0,\"pass\":16,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS\",\"ms\":91},\"ok\":true}",
-    "PACK {\"name\":\"csharp-winforms\",\"axis\":\"asisLang\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"asisParser\"],\"covered\":[\"asisParser\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/asis-lang/csharp-winforms\",\"run\":{\"code\":0,\"pass\":0,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS · 6/6 PASS · 21.8초\",\"ms\":21868},\"ok\":true}",
-    "PACK {\"name\":\"powerbuilder\",\"axis\":\"asisLang\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[\"축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)\"],\"required\":[\"asisParser\"],\"covered\":[\"asisParser\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"contract.js\",\"dir\":\"tools/packs/asis-lang/powerbuilder\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"powerbuilder contract selftest 6/6 PASS\",\"ms\":117},\"ok\":false}",
-    "PACK {\"name\":\"db-first\",\"axis\":\"devMode\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"devMode\"],\"covered\":[\"devMode\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/dev-mode/db-first\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"결과 6/6 통과\",\"ms\":240},\"ok\":true}",
-    "PACK {\"name\":\"sp-first\",\"axis\":\"devMode\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[\"축 devMode 팩 이름 db-first 과 다름(sp-first)\"],\"required\":[\"devMode\"],\"covered\":[\"devMode\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/dev-mode/sp-first\",\"run\":{\"code\":0,\"pass\":11,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS\",\"ms\":1702},\"ok\":false}",
-    "PACK {\"name\":\"express-mssql\",\"axis\":\"tobeBe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[],\"errors\":[\"축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql)\"],\"required\":[\"genGate\"],\"covered\":[\"genGate\"],\"unverified\":[\"genGate.scaffold\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-be/express-mssql\",\"run\":{\"code\":0,\"pass\":9,\"fail\":0,\"failLines\":[],\"last\":\"합계 9/9 통과\",\"ms\":88},\"ok\":false}",
-    "PACK {\"name\":\"springboot35-mybatis\",\"axis\":\"tobeBe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 requires\",\"키 없음 members\"],\"errors\":[],\"required\":[\"genGate\"],\"covered\":[\"genGate\"],\"unverified\":[\"genGate.scaffold,check\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-be/springboot35-mybatis\",\"run\":{\"code\":0,\"pass\":9,\"fail\":0,\"failLines\":[],\"last\":\"합계 9/9 통과\",\"ms\":92},\"ok\":true}",
-    "PACK {\"name\":\"mssql\",\"axis\":\"tobeDb\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[\"축 tobeDb 팩 이름 oracle19c 과 다름(mssql)\"],\"required\":[\"dbConvert\"],\"covered\":[\"dbConvert\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-db/mssql\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"결과 6/6 통과\",\"ms\":62},\"ok\":false}",
-    "PACK {\"name\":\"oracle19c\",\"axis\":\"tobeDb\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"dbConvert\"],\"covered\":[\"dbConvert\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/tobe-db/oracle19c\",\"run\":{\"code\":0,\"pass\":11,\"fail\":0,\"failLines\":[],\"last\":\"RESULT PASS 11/11\",\"ms\":56},\"ok\":true}",
-    "PACK {\"name\":\"react18-nscm\",\"axis\":\"tobeFe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires_tools\",\"selftest\":\"selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"tobeFacts\",\"genGate\"],\"covered\":[\"tobeFacts\",\"genGate\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-fe/react18-nscm\",\"run\":{\"code\":0,\"pass\":5,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 5/5\",\"ms\":9737},\"ok\":true}",
-    "PACK {\"name\":\"react19-vite-tailwind\",\"axis\":\"tobeFe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[],\"errors\":[\"축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)\"],\"required\":[\"tobeFacts\",\"genGate\"],\"covered\":[\"tobeFacts\",\"genGate\"],\"unverified\":[\"genGate.scaffold\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-fe/react19-vite-tailwind\",\"run\":{\"code\":0,\"pass\":8,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 8/8\",\"ms\":451},\"ok\":false}",
-    "PACK {\"name\":\"tanstack-table-v8\",\"axis\":\"tobeGrid\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[],\"errors\":[\"축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)\"],\"required\":[\"tobeProbe\"],\"covered\":[\"tobeProbe\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-grid/tanstack-table-v8\",\"run\":{\"code\":0,\"pass\":7,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 7/7 · 1.3s\",\"ms\":1392},\"ok\":false}",
-    "PACK {\"name\":\"wijmo-flexgrid\",\"axis\":\"tobeGrid\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 requires\",\"키 없음 members\"],\"errors\":[],\"required\":[\"tobeProbe\"],\"covered\":[\"tobeProbe\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-grid/wijmo-flexgrid\",\"run\":{\"code\":0,\"pass\":0,\"fail\":0,\"failLines\":[],\"last\":\"대응 함수 없음 0\",\"ms\":70},\"ok\":true}",
-    "SOME FAIL 팩 7/13 · 키 빈칸 5팩 · 미검증 계약 3팩 · 36s",
-    "RESULT {\"at\":\"2026-12-05T03:50:03.651Z\",\"packs\":13,\"pass\":7,\"fail\":6,\"missingPacks\":[],\"keyGaps\":[\"mssql: 키 없음 members\",\"springboot35-mybatis: 키 없음 requires, 키 없음 members\",\"oracle19c: 키 없음 members\",\"react18-nscm: 키 없음 members\",\"wijmo-flexgrid: 키 없음 requires, 키 없음 members\"],\"unverified\":[\"express-mssql: genGate.scaffold\",\"springboot35-mybatis: genGate.scaffold,check\",\"react19-vite-tailwind: genGate.scaffold\"],\"run\":true,\"strict\":false,\"sec\":36,\"ok\":false}"
+    "PACK {\"name\":\"csharp-winforms\",\"axis\":\"asisLang\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"asisParser\"],\"covered\":[\"asisParser\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/asis-lang/csharp-winforms\",\"run\":{\"code\":0,\"pass\":0,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS · 6/6 PASS · 21.7초\",\"ms\":21809},\"ok\":true}",
+    "PACK {\"name\":\"powerbuilder\",\"axis\":\"asisLang\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"asisParser\"],\"covered\":[\"asisParser\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"contract.js\",\"dir\":\"tools/packs/asis-lang/powerbuilder\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"powerbuilder contract selftest 6/6 PASS\",\"ms\":102},\"ok\":true}",
+    "PACK {\"name\":\"db-first\",\"axis\":\"devMode\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"devMode\"],\"covered\":[\"devMode\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/dev-mode/db-first\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"결과 6/6 통과\",\"ms\":231},\"ok\":true}",
+    "PACK {\"name\":\"sp-first\",\"axis\":\"devMode\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"devMode\"],\"covered\":[\"devMode\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/dev-mode/sp-first\",\"run\":{\"code\":0,\"pass\":11,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS\",\"ms\":1732},\"ok\":true}",
+    "PACK {\"name\":\"doc-spec\",\"axis\":\"spec\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"specLedger\"],\"covered\":[\"specLedger\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/spec/doc-spec\",\"run\":{\"code\":0,\"pass\":4,\"fail\":0,\"failLines\":[],\"last\":\"결과 4/4 통과\",\"ms\":71},\"ok\":true}",
+    "PACK {\"name\":\"express-mssql\",\"axis\":\"tobeBe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"genGate\"],\"covered\":[\"genGate\"],\"unverified\":[\"genGate.scaffold\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-be/express-mssql\",\"run\":{\"code\":0,\"pass\":9,\"fail\":0,\"failLines\":[],\"last\":\"합계 9/9 통과\",\"ms\":96},\"ok\":true}",
+    "PACK {\"name\":\"springboot35-mybatis\",\"axis\":\"tobeBe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 requires\",\"키 없음 members\"],\"errors\":[],\"required\":[\"genGate\"],\"covered\":[\"genGate\"],\"unverified\":[\"genGate.scaffold,check\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-be/springboot35-mybatis\",\"run\":{\"code\":0,\"pass\":9,\"fail\":0,\"failLines\":[],\"last\":\"합계 9/9 통과\",\"ms\":94},\"ok\":true}",
+    "PACK {\"name\":\"mssql\",\"axis\":\"tobeDb\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"dbConvert\"],\"covered\":[\"dbConvert\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-db/mssql\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"결과 6/6 통과\",\"ms\":71},\"ok\":true}",
+    "PACK {\"name\":\"oracle19c\",\"axis\":\"tobeDb\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"dbConvert\"],\"covered\":[\"dbConvert\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/tobe-db/oracle19c\",\"run\":{\"code\":0,\"pass\":11,\"fail\":0,\"failLines\":[],\"last\":\"RESULT PASS 11/11\",\"ms\":58},\"ok\":true}",
+    "PACK {\"name\":\"react18-nscm\",\"axis\":\"tobeFe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires_tools\",\"selftest\":\"selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"tobeFacts\",\"genGate\"],\"covered\":[\"tobeFacts\",\"genGate\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-fe/react18-nscm\",\"run\":{\"code\":0,\"pass\":5,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 5/5\",\"ms\":10369},\"ok\":true}",
+    "PACK {\"name\":\"react19-vite-tailwind\",\"axis\":\"tobeFe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"tobeFacts\",\"genGate\"],\"covered\":[\"tobeFacts\",\"genGate\"],\"unverified\":[\"genGate.scaffold\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-fe/react19-vite-tailwind\",\"run\":{\"code\":0,\"pass\":8,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 8/8\",\"ms\":462},\"ok\":true}",
+    "PACK {\"name\":\"tanstack-table-v8\",\"axis\":\"tobeGrid\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"tobeProbe\"],\"covered\":[\"tobeProbe\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-grid/tanstack-table-v8\",\"run\":{\"code\":0,\"pass\":7,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 7/7 · 1.3s\",\"ms\":1372},\"ok\":true}",
+    "PACK {\"name\":\"wijmo-flexgrid\",\"axis\":\"tobeGrid\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 requires\",\"키 없음 members\"],\"errors\":[],\"required\":[\"tobeProbe\"],\"covered\":[\"tobeProbe\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-grid/wijmo-flexgrid\",\"run\":{\"code\":0,\"pass\":0,\"fail\":0,\"failLines\":[],\"last\":\"대응 함수 없음 0\",\"ms\":66},\"ok\":true}",
+    "ALL PASS 팩 14/14 · 키 빈칸 5팩 · 미검증 계약 3팩 · 도메인 팩 0개 · 계약 축 spec 대상 아님(conversion), domain 대상 아님(conversion) · 36.6s",
+    "RESULT {\"at\":\"2026-12-12T04:19:28.925Z\",\"kind\":\"conversion\",\"contractOnly\":[{\"axis\":\"spec\",\"contracts\":[\"specLedger\"],\"skipWhenKind\":[\"conversion\",\"maintenance\"],\"skipped\":true,\"packs\":[\"doc-spec\"]},{\"axis\":\"domain\",\"contracts\":[\"domainPack\"],\"skipWhenKind\":[\"conversion\",\"greenfield\",\"maintenance\"],\"skipped\":true,\"packs\":[]}],\"packs\":14,\"pass\":14,\"fail\":0,\"missingPacks\":[],\"keyGaps\":[\"mssql: 키 없음 members\",\"springboot35-mybatis: 키 없음 requires, 키 없음 members\",\"oracle19c: 키 없음 members\",\"react18-nscm: 키 없음 members\",\"wijmo-flexgrid: 키 없음 requires, 키 없음 members\"],\"unverified\":[\"express-mssql: genGate.scaffold\",\"springboot35-mybatis: genGate.scaffold,check\",\"react19-vite-tailwind: genGate.scaffold\"],\"domainPacks\":[],\"run\":true,\"strict\":false,\"sec\":36.6,\"ok\":true}"
   ],
-  "pass_count": 7,
-  "pack_count": 13,
-  "pass": false,
-  "pass_rule": "종료 코드 0, 팩마다 ok. 판정기 보완(20261204233547_SELF) 반영 뒤 다시 기록함",
+  "pass_count": 14,
+  "pack_count": 14,
+  "pass": true,
+  "pass_rule": "종료 코드 0, 팩마다 ok",
   "baseline": {
     "file": "Doc/vm_multi_project/p5/pack_selftest.json",
     "started": "2026-12-04 11:58:47",
@@ -574,40 +627,46 @@
   ],
   "new_packs": [
     {
-      "dir": "tools/packs/asis-lang/powerbuilder",
       "name": "powerbuilder",
       "axis": "asisLang",
-      "ok": false
+      "dir": "tools/packs/asis-lang/powerbuilder",
+      "ok": true
     },
     {
-      "dir": "tools/packs/dev-mode/sp-first",
       "name": "sp-first",
       "axis": "devMode",
-      "ok": false
+      "dir": "tools/packs/dev-mode/sp-first",
+      "ok": true
     },
     {
-      "dir": "tools/packs/tobe-be/express-mssql",
+      "name": "doc-spec",
+      "axis": "spec",
+      "dir": "tools/packs/spec/doc-spec",
+      "ok": true
+    },
+    {
       "name": "express-mssql",
       "axis": "tobeBe",
-      "ok": false
+      "dir": "tools/packs/tobe-be/express-mssql",
+      "ok": true
     },
     {
-      "dir": "tools/packs/tobe-db/mssql",
       "name": "mssql",
       "axis": "tobeDb",
-      "ok": false
+      "dir": "tools/packs/tobe-db/mssql",
+      "ok": true
     },
     {
-      "dir": "tools/packs/tobe-fe/react19-vite-tailwind",
       "name": "react19-vite-tailwind",
       "axis": "tobeFe",
-      "ok": false
+      "dir": "tools/packs/tobe-fe/react19-vite-tailwind",
+      "ok": true
     },
     {
-      "dir": "tools/packs/tobe-grid/tanstack-table-v8",
       "name": "tanstack-table-v8",
       "axis": "tobeGrid",
-      "ok": false
+      "dir": "tools/packs/tobe-grid/tanstack-table-v8",
+      "ok": true
     }
   ],
   "missing_nscm_packs": [],
@@ -618,15 +677,15 @@
       "selftest": "selftest.py",
       "code": 0,
       "last": "ALL PASS",
-      "ms": 91
+      "ms": 82
     },
     {
       "dir": "tools/packs/asis-lang/csharp-winforms",
       "name": "csharp-winforms",
       "selftest": "selftest.py",
       "code": 0,
-      "last": "ALL PASS · 6/6 PASS · 21.8초",
-      "ms": 21868
+      "last": "ALL PASS · 6/6 PASS · 21.7초",
+      "ms": 21809
     },
     {
       "dir": "tools/packs/asis-lang/powerbuilder",
@@ -634,7 +693,7 @@
       "selftest": "contract.js",
       "code": 0,
       "last": "powerbuilder contract selftest 6/6 PASS",
-      "ms": 117
+      "ms": 102
     },
     {
       "dir": "tools/packs/dev-mode/db-first",
@@ -642,7 +701,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "결과 6/6 통과",
-      "ms": 240
+      "ms": 231
     },
     {
       "dir": "tools/packs/dev-mode/sp-first",
@@ -650,7 +709,15 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "ALL PASS",
-      "ms": 1702
+      "ms": 1732
+    },
+    {
+      "dir": "tools/packs/spec/doc-spec",
+      "name": "doc-spec",
+      "selftest": "selftest.js",
+      "code": 0,
+      "last": "결과 4/4 통과",
+      "ms": 71
     },
     {
       "dir": "tools/packs/tobe-be/express-mssql",
@@ -658,7 +725,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "합계 9/9 통과",
-      "ms": 88
+      "ms": 96
     },
     {
       "dir": "tools/packs/tobe-be/springboot35-mybatis",
@@ -666,7 +733,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "합계 9/9 통과",
-      "ms": 92
+      "ms": 94
     },
     {
       "dir": "tools/packs/tobe-db/mssql",
@@ -674,7 +741,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "결과 6/6 통과",
-      "ms": 62
+      "ms": 71
     },
     {
       "dir": "tools/packs/tobe-db/oracle19c",
@@ -682,7 +749,7 @@
       "selftest": "selftest.py",
       "code": 0,
       "last": "RESULT PASS 11/11",
-      "ms": 56
+      "ms": 58
     },
     {
       "dir": "tools/packs/tobe-fe/react18-nscm",
@@ -690,7 +757,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "ALL PASS 5/5",
-      "ms": 9737
+      "ms": 10369
     },
     {
       "dir": "tools/packs/tobe-fe/react19-vite-tailwind",
@@ -698,7 +765,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "ALL PASS 8/8",
-      "ms": 451
+      "ms": 462
     },
     {
       "dir": "tools/packs/tobe-grid/tanstack-table-v8",
@@ -706,7 +773,7 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "ALL PASS 7/7 · 1.3s",
-      "ms": 1392
+      "ms": 1372
     },
     {
       "dir": "tools/packs/tobe-grid/wijmo-flexgrid",
@@ -714,64 +781,74 @@
       "selftest": "selftest.js",
       "code": 0,
       "last": "대응 함수 없음 0",
-      "ms": 70
+      "ms": 66
     }
   ],
-  "fail_cause": [
-    {
-      "dir": "tools/packs/asis-lang/powerbuilder",
-      "name": "powerbuilder",
-      "errors": [
-        "축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)"
-      ],
-      "selftest_code": 0,
-      "fix_proposal": "20261204233547_SELF"
-    },
-    {
-      "dir": "tools/packs/dev-mode/sp-first",
-      "name": "sp-first",
-      "errors": [
-        "축 devMode 팩 이름 db-first 과 다름(sp-first)"
-      ],
-      "selftest_code": 0,
-      "fix_proposal": "20261204233547_SELF"
-    },
-    {
-      "dir": "tools/packs/tobe-be/express-mssql",
-      "name": "express-mssql",
-      "errors": [
-        "축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql)"
-      ],
-      "selftest_code": 0,
-      "fix_proposal": "20261204233547_SELF"
-    },
-    {
-      "dir": "tools/packs/tobe-db/mssql",
-      "name": "mssql",
-      "errors": [
-        "축 tobeDb 팩 이름 oracle19c 과 다름(mssql)"
-      ],
-      "selftest_code": 0,
-      "fix_proposal": "20261204233547_SELF"
-    },
-    {
-      "dir": "tools/packs/tobe-fe/react19-vite-tailwind",
-      "name": "react19-vite-tailwind",
-      "errors": [
-        "축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)"
-      ],
-      "selftest_code": 0,
-      "fix_proposal": "20261204233547_SELF"
-    },
-    {
-      "dir": "tools/packs/tobe-grid/tanstack-table-v8",
-      "name": "tanstack-table-v8",
-      "errors": [
-        "축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)"
-      ],
-      "selftest_code": 0,
-      "fix_proposal": "20261204233547_SELF"
-    }
-  ],
-  "note": "실행 결과를 고치지 않고 기록함. 새 팩 ok=false 원인 = tools/packs/selftest_all.js:75 축마다 contract_v1.json axes[].nscm 팩 이름 1개만 받음"
+  "fail_cause": [],
+  "note": "판정기 보완 20261204233547_SELF 반영 뒤 20261205124736_SELF 검증에서 다시 기록함. 팩 수가 13에서 14로 바뀐 것은 doc-spec 팩 추가분임",
+  "previous": {
+    "id": "20261205124735_SELF",
+    "started": "2026-12-05 12:49:27",
+    "finished": "2026-12-05 12:50:03",
+    "exit": 1,
+    "pass_count": 7,
+    "pack_count": 13,
+    "fail_cause": [
+      {
+        "dir": "tools/packs/asis-lang/powerbuilder",
+        "name": "powerbuilder",
+        "errors": [
+          "축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)"
+        ],
+        "selftest_code": 0,
+        "fix_proposal": "20261204233547_SELF"
+      },
+      {
+        "dir": "tools/packs/dev-mode/sp-first",
+        "name": "sp-first",
+        "errors": [
+          "축 devMode 팩 이름 db-first 과 다름(sp-first)"
+        ],
+        "selftest_code": 0,
+        "fix_proposal": "20261204233547_SELF"
+      },
+      {
+        "dir": "tools/packs/tobe-be/express-mssql",
+        "name": "express-mssql",
+        "errors": [
+          "축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql)"
+        ],
+        "selftest_code": 0,
+        "fix_proposal": "20261204233547_SELF"
+      },
+      {
+        "dir": "tools/packs/tobe-db/mssql",
+        "name": "mssql",
+        "errors": [
+          "축 tobeDb 팩 이름 oracle19c 과 다름(mssql)"
+        ],
+        "selftest_code": 0,
+        "fix_proposal": "20261204233547_SELF"
+      },
+      {
+        "dir": "tools/packs/tobe-fe/react19-vite-tailwind",
+        "name": "react19-vite-tailwind",
+        "errors": [
+          "축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)"
+        ],
+        "selftest_code": 0,
+        "fix_proposal": "20261204233547_SELF"
+      },
+      {
+        "dir": "tools/packs/tobe-grid/tanstack-table-v8",
+        "name": "tanstack-table-v8",
+        "errors": [
+          "축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)"
+        ],
+        "selftest_code": 0,
+        "fix_proposal": "20261204233547_SELF"
+      }
+    ],
+    "note": "실행 결과를 고치지 않고 기록함. 새 팩 ok=false 원인 = tools/packs/selftest_all.js:75 축마다 contract_v1.json axes[].nscm 팩 이름 1개만 받음"
+  }
 }

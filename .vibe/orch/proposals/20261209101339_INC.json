@@ -3,13 +3,33 @@
   "at": "2026-12-09T10:13:39+09:00",
   "ms": 1796778819355,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "un batch job 카드 id 검사가 gn 접미사 id 를 받도록 고침",
   "title": "U37 BATCH JOB 카드 id 검사가 gN 접미사 id 를 받도록 고침",
   "evidence": "tools/VibeManager/orch-usercheck.js:1389. 2026-12-09 10:13 node -e 재현 old false, new true",
   "targets": [
     "tools/VibeManager/orch-usercheck.js",
-    "tools/VibeManager/test/t_orch_usercheck.js"
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "1389행 /^B\\d{8}_\\d{6}x*$/ → /^B\\d{8}_\\w{1,60}$/. 시험 표본에 B20261202_110738xxxxxxxxxxxg1 추가",
   "verify": "node tools/VibeManager/test/t_orch_usercheck.js 통과. 같은 id 카드 보고 뒤 S13 U37 판정 0건(반영 전 1건)",
@@ -19,14 +39,147 @@
   "levelWhy": "같은 서명 4번(12-04, 12-05, 12-09 05:35, 12-09 10:12). 고친 적이 없어 고친 뒤 재발 조건(L3)에 해당하지 않음",
   "incident": "20261209_101203_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T18:28:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T18:28:20+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 20개 더함: tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_offthread.js, tools/VibeManager/test/t_orch_batch_park.js, tools/VibeManager/test/t_orch_ccwork.js"
+    },
+    {
+      "at": "2026-12-09T18:30:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6988, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self1828"
+    },
+    {
+      "at": "2026-12-09T18:30:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:31:50+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 1389행 검사식과 시험 표본(863행 g1·g2 id, 865행 같은 카드 판정 0건)이 이미 반영돼 있어 고치지 않음. 개선안 표본 B20261202_110738xxxxxxxxxxxg1(x 11개)은 시험 표본 B20261202_110738xxxxxxg1(x 6개)과 같은 식으로 통과함. targets 의 다른 시험 파일 20개는 이 변경과 상관없어 손). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-09T18:32:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 22개 파일 통과, 시험 21개 통과(13.3초), 문장 규칙 위반 0 · 15.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T18:32:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 반영 전 → 반영 뒤 같은 상태(변경 이미 들어가 있음). node --check orch-usercheck.js → SYNTAX_OK. t_orch_usercheck.js → PASS 540, FAIL 0, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 314 | 위반 0 | 제외 1'(반영 전 0 → 0) · 변경 25개 파일 · 대상 목록 밖 변경 24개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_orch_watch.js, Doc/PERF_점검/UI/SSP0026/_work/base_after.json, Doc/PERF_점검/UI/SSP0026/_work/base_after.json.0.pkl, Doc/PERF_점검/UI/SSP0026/_work/base_after.json.1.pkl",
+      "log": ".vibe\\logs\\2026-12-09T18-30-37_20261209101339INC_claude_orch.log",
+      "sec": 68,
+      "costUsd": 0.7073057999999999,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.0.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.1.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.2.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.3.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.4.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.5.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.6.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/base_after.json.7.pkl",
+        "Doc/PERF_점검/UI/SSP0026/_work/run/_runner.sql",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_ce40_b.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_ce82_b.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pkHG_b.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/out_pkHM_b.txt",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_ce82_b.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pkHG_b.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/rows_pkHM_b.pkl",
+        "Doc/PERF_점검/UI/SSP0046/_work/s5.out",
+        "Doc/PERF_점검/UI/SSP0046/_work/s5_fn.py",
+        "Doc/PERF_점검/UI/SSP0046/_work/s6.py",
+        "_artifacts/_deploy_packages/SSP0026_PERF_CLOUD_20261209/A_DB/95_PERF_CHECK.sql"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:34:50+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6990, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "kind": "detector",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 10:16:34",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796808484833,
+  "autoFp": "ba2f1f5667",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796808636731,
+  "aiEndMs": 1796808705704,
+  "verifyJudge": {
+    "at": "2026-12-09T18:31:50+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
   },
-  "autoWaitMs": 1801962994324,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 22개 파일 통과, 시험 21개 통과(13.3초), 문장 규칙 위반 0 · 15.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1828",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796808726269,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js → PASS 540줄, FAIL 0줄, 마지막 줄 ALL PASS(2026-12-09)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "시험 865행 'PASS U37 요청형 id 같은 카드 보고 = 판정 0건 []', 377행 'PASS U37 noteUi batch 요청형 id 저장 B20261202_110738xxxxxxg1'. 사건 id B20261202_110738xxxxxxxxxxxg1 node -e 대조: 예전 식 false, 1389행 지금 식 /^B\\d{8}_\\w{1,60}$/ true. 반영 전 1건은 개선안 근거(12-09 10:13 재현) 값이며 이번에 따로 재지 못함. 편집 전 이미 고친 상태였음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-09 반영 전 → 반영 뒤 같은 상태(변경 이미 들어가 있음). node --check orch-usercheck.js → SYNTAX_OK. t_orch_usercheck.js → PASS 540, FAIL 0, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 314 | 위반 0 | 제외 1'(반영 전 0 → 0)",
+    "note": "1389행 검사식과 시험 표본(863행 g1·g2 id, 865행 같은 카드 판정 0건)이 이미 반영돼 있어 고치지 않음. 개선안 표본 B20261202_110738xxxxxxxxxxxg1(x 11개)은 시험 표본 B20261202_110738xxxxxxg1(x 6개)과 같은 식으로 통과함. targets 의 다른 시험 파일 20개는 이 변경과 상관없어 손대지 않음. 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261209101339_INC",
+  "earlyClosed": "2026-12-09T18:32:06+09:00"
 }

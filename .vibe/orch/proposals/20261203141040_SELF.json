@@ -1,41 +1,251 @@
 {
- "id": "20261203141040_SELF",
- "at": "2026-12-03T14:10:40+09:00",
- "ms": 1796274640663,
- "source": "self",
- "status": "pending",
- "sig": "xlsx_to_csv.py 가 xlsx 에서 map_screen.csv 를 다시 만들 때 지운 sysn term 행을 되살림",
- "title": "xlsx_to_csv.py 가 xlsx 에서 map_screen.csv 를 다시 만들 때 지운 SYS0002 Term 행을 되살림",
- "evidence": "tools/Recon/xlsx_to_csv.py 97~108행: manual 행은 asis_id 기준 보존, 그 밖의 xlsx 행은 다시 씀. 행을 빼는 표시 없음",
- "targets": [
-  "tools/Recon/xlsx_to_csv.py"
- ],
- "before_after": "변경 전: 재생성 시 SYS0002,SYS0002,Term,1ST,Common,xlsx 다시 생김 → 변경 후: source=excluded 행(또는 제외 목록)의 asis_id 는 쓰지 않음",
- "verify": "xlsx_to_csv.py 실행 뒤 map_screen.csv tobe_id 중복 0건, Term 행 0건. 반영 전 미측정",
- "rollback": "xlsx_to_csv.py 백업에서 복원",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201142434_SELF_2",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203141040_SELF",
+  "at": "2026-12-03T14:10:40+09:00",
+  "ms": 1796274640663,
+  "source": "self",
+  "status": "applied",
+  "sig": "xlsx_to_csv.py 가 xlsx 에서 map_screen.csv 를 다시 만들 때 지운 sysn term 행을 되살림",
+  "title": "xlsx_to_csv.py 가 xlsx 에서 map_screen.csv 를 다시 만들 때 지운 SYS0002 Term 행을 되살림",
+  "evidence": "tools/Recon/xlsx_to_csv.py 97~108행: manual 행은 asis_id 기준 보존, 그 밖의 xlsx 행은 다시 씀. 행을 빼는 표시 없음",
+  "targets": [
+    "tools/Recon/xlsx_to_csv.py"
+  ],
+  "before_after": "변경 전: 재생성 시 SYS0002,SYS0002,Term,1ST,Common,xlsx 다시 생김 → 변경 후: source=excluded 행(또는 제외 목록)의 asis_id 는 쓰지 않음",
+  "verify": "xlsx_to_csv.py 실행 뒤 map_screen.csv tobe_id 중복 0건, Term 행 0건. 반영 전 미측정",
+  "rollback": "xlsx_to_csv.py 백업에서 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T04:58:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:58:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0458"
+    },
+    {
+      "at": "2026-12-10T04:58:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:01:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:01:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:00:28 python -m py_compile tools/Recon/xlsx_to_csv.py → compile_ok. 임시 사본 실행: tobe_id 중복 SYS0002 2건 → 0건, Term 행 1건 → 0건, 행 수 47 → 46(저장소 map_screen.csv 와 같음). 제외 목록 경로 시험: map_screen_exclude.csv 에 DMF0004 를 넣고 실행 → 뺀 행 2건, rows 45, dup {}. 시험 파일은 지움 · 변경 9개 파일 · 대상 목록 밖 변경 4개: Doc/e2e/results/html/index.html, Doc/e2e/results/results.json, Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T04-59-00_20261203141040SELF_claude_orch.log",
+      "sec": 153,
+      "costUsd": 0.900469,
+      "files": [
+        "Doc/e2e/results/html/index.html",
+        "Doc/e2e/results/results.json",
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Recon/xlsx_to_csv.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:07+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:07+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:19:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:19:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0519"
+    },
+    {
+      "at": "2026-12-10T05:19:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:19:54+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:10:07.685Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:19:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:19:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:00:28 python -m py_compile tools/Recon/xlsx_to_csv.py → compile_ok. 임시 사본 실행: tobe_id 중복 SYS0002 2건 → 0건, Term 행 1건 → 0건, 행 수 47 → 46(저장소 map_screen.csv 와 같음). 제외 목록 경로 시험: map_screen_exclude.csv 에 DMF0004 를 넣고 실행 → 뺀 행 2건, rows 45, dup {}. 시험 파일은 지움 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-59-00_20261203141040SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Recon/xlsx_to_csv.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:25+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:25+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:39:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:39:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0539"
+    },
+    {
+      "at": "2026-12-10T05:39:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:39:13+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:25.783Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:39:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:39:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:00:28 python -m py_compile tools/Recon/xlsx_to_csv.py → compile_ok. 임시 사본 실행: tobe_id 중복 SYS0002 2건 → 0건, Term 행 1건 → 0건, 행 수 47 → 46(저장소 map_screen.csv 와 같음). 제외 목록 경로 시험: map_screen_exclude.csv 에 DMF0004 를 넣고 실행 → 뺀 행 2건, rows 45, dup {}. 시험 파일은 지움 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-59-00_20261203141040SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Recon/xlsx_to_csv.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:44+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:45+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T16:43:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T16:43:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 16:43:08), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1643"
+    },
+    {
+      "at": "2026-12-11T16:43:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T16:43:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:44.949Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-11T16:45:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T16:45:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 05:00:28 python -m py_compile tools/Recon/xlsx_to_csv.py → compile_ok. 임시 사본 실행: tobe_id 중복 SYS0002 2건 → 0건, Term 행 1건 → 0건, 행 수 47 → 46(저장소 map_screen.csv 와 같음). 제외 목록 경로 시험: map_screen_exclude.csv 에 DMF0004 를 넣고 실행 → 뺀 행 2건, rows 45, dup {}. 시험 파일은 지움 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-59-00_20261203141040SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Recon/xlsx_to_csv.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201142434_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796975000269,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796975014648,
+  "aiEndMs": 1796975017063,
+  "verifyJudge": {
+    "at": "2026-12-11T16:43:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1643",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "xlsx 2개와 map_screen.csv 를 %TEMP%/x2c_1210 에 복사하고 python -u tools/Recon/xlsx_to_csv.py --doc <temp>/doc --rules <temp>/rules 실행. 반영 전: rows 47, dup {'SYS0002': 2}, term ['SYS0002','SYS0002','Term','1ST','Common','xlsx']. 반영 뒤: rows 46, dup {}, term [], 출력 '뺀 xlsx 행 1건: SYS0002,SYS0002,Term(manual 과 tobe_id 같음)'. 저장소 map_screen.csv 46행과 차이 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Recon/xlsx_to_csv.py"
+    ],
+    "verify_result": "2026-12-10 05:00:28 python -m py_compile tools/Recon/xlsx_to_csv.py → compile_ok. 임시 사본 실행: tobe_id 중복 SYS0002 2건 → 0건, Term 행 1건 → 0건, 행 수 47 → 46(저장소 map_screen.csv 와 같음). 제외 목록 경로 시험: map_screen_exclude.csv 에 DMF0004 를 넣고 실행 → 뺀 행 2건, rows 45, dup {}. 시험 파일은 지움",
+    "note": "원인 = manual 보존이 asis_id 기준이라 GSCM_USERINFO→SYS0002(manual)와 같은 tobe_id 의 xlsx 행 SYS0002,SYS0002,Term 이 재생성 때 다시 써짐. 고친 것 = manual 행 tobe_id 와 같은 xlsx 행 제외, 선택 파일 rules/map_screen_exclude.csv(asis_id 열)의 asis_id 제외, 뺀 행 출력. source=excluded 표시 행은 쓰지 않음. 소비 도구 40곳 이상이 source 로 거르지 않고 map_screen.csv 를 읽어, 표시 행을 남기면 Term 행과 tobe_id 중복이 그대로 남기 때문임. 저장소 map_screen.csv 와 Doc/recon/_input 은 덮어쓰지 않았고 실행은 %TEMP% 사본으로만 함. 전체 시험(run_all.js)은 지시대로 미실행"
+  },
+  "snap": "prop_20261203141040_SELF",
+  "earlyClosed": "2026-12-10T05:39:18+09:00",
+  "noWave": true,
+  "appliedMs": 1796975119287
 }

@@ -1,0 +1,29 @@
+{
+  "id": "20261210_114045_R12_ALL",
+  "at": "2026-12-10T11:40:45+09:00",
+  "ms": 1796870445462,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S3 설치본 차이: workbench.js 내용 다름",
+  "screen": "",
+  "sig": "R12|S3|workbench.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "저장소 741591바이트 2026-12-10 11:40 / 설치본 741675바이트 2026-12-10 11:22",
+  "evidence": {
+    "check": "S3",
+    "key": "S3|workbench.js",
+    "file": "workbench.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T11:51:13+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S3 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

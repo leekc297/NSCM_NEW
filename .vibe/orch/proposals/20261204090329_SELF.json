@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:03:29+09:00",
   "ms": 1796342609623,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn 재발 판정 원 사건 서명만 비교 형제 안 pending 무시",
   "title": "S8 재발 판정: 재발 서명이 있으면 서명으로만 세고, 같은 원 사건의 다른 안이 끝나지 않았으면 재발로 세지 않으며, L3 묶음은 재발 사건 id 를 1번만 셈",
   "evidence": "orch-selfcheck.js:381, :391 · orch-ladder.js:68 · 사건 20261202_000107_R12_ALL 에서 나온 개선안 3건 상태(applied 2, pending 1) · 사건 20261204_072239_R12_ALL agent.cause orch-improve.js:1052 · selfcheck/result.json:619, :626 · 진단 사다리 묶음 L3|recur|orch-improve.js",
@@ -80,7 +80,53 @@
   "levelWhy": "orch-improve.js 영역 S8 재발 2건(20261202092744_INC, 20261202092745_INC)이 같은 판정 가정(원 사건 서명 같음 = 그 안의 재발)에서 남. 두 건 모두 실제 원인은 다른 안 대상(20261202092746_INC pending, 20261204071809_SELF pending)",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T18:53:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T18:55:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7744, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1853"
+    },
+    {
+      "at": "2026-12-10T18:55:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T19:02:24+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_offthread.js, t_spec_ctx.js, t_tokwatch.js 13.8초 · 다시 실패 0건 · 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_offthread.js 실패: exit 1 · PASS 14 · FAIL 1 · FAIL ④ S1 worker = 같은 스레드  / SOME FAIL)"
+    },
+    {
+      "at": "2026-12-10T19:02:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7748, FAIL 6), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 3개 파일 13.8초(다시 실패 2) · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T19:02:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 2026-12-10 18:5x. node --check orch-selfcheck.js, orch-ladder.js → SYNTAX_OK. t_orch_selfcheck.js 반영 전 SOME FAIL('S8: 같은 원 사건 안 ... 0건' FAIL, 항목 2건) → 반영 뒤 ALL PASS(71줄). t_orch_ladder.js 반영 전 SOME FAIL('근거 1건' FAIL [\"P1\",\"P2\"]) → 반영 뒤 ALL PASS(116줄). t_s8_reload_wait.js ALL PASS, t_orch_ladder_recu · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T18-55-51_20261204090329SELF_claude_orch.log",
+      "sec": 269,
+      "costUsd": 2.1502201999999997,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:47+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
   "plain": {
     "what": "개선안을 반영한 뒤 같은 경고가 다시 나도, 그 경고를 없앨 다른 안이 아직 대기 중이면 '고쳤는데 또 남'으로 세지 않음. 재발 서명이 있는 안은 서명으로만 셈",
     "risk": "형제 안이 오래 pending 이면 그 기간의 진짜 재발도 세지 않음. info.siblingPending 에 남겨 상황판에서 볼 수 있게 함",
@@ -168,12 +214,89 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:14:59",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796896434276,
+  "autoFp": "4eb945914e",
+  "applyStartMs": 1796896550702,
+  "aiEndMs": 1796896820980,
+  "verifyJudge": {
+    "at": "2026-12-10T19:00:25+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
   },
-  "autoWaitMs": 1801527299078,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7748, FAIL 6), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 3개 파일 13.8초(다시 실패 2)"
+  },
+  "selfTag": "20261210_self1853",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796896945236,
+  "synced": [
+    "orch-ladder.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_orch_selfcheck.js 에 실제 사건 20261202_000107_R12_ALL 과 개선안 744/745/746 기록 값(appliedMs, effectiveMs, 반영 완료 시각)으로 재현 확인 3개 추가. node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager → ALL PASS(반영 전 SOME FAIL)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전: FAIL [\"S8|20261202092745_INC\",\"S8|20261202092744_INC\"] → 반영 뒤: PASS [] info {\"siblingPending\":[\"20261202092746_INC\"]}"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "746 applied 로 바꾸면 PASS [\"S8|20261202092744_INC\",\"S8|20261202092745_INC\"] 2건 유지(반영 전후 같음)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "745 에 recurSig rules ['R12|S13|U3|approvedWait'] = PASS 1건, detail '재발 20261204_072239_R12_ALL · 서명 R12|S13|U3|approvedWait'(효력 07:11 뒤 1건), 서명 없는 744 는 형제 pending 이라 0건"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "t_orch_ladder.js: 반영 전 FAIL 근거 [\"P1\",\"P2\"] 2건 → 반영 뒤 PASS [\"P1\"] 1건. 재발 id 가 다르면 근거 2건 PASS. 전체 ALL PASS"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "12-04 측정값(S8|20261202092745_INC, S8|20261202092744_INC 2건)은 개선안 원문 값. 12-10 18:5x selfcheck/result.json 을 다시 읽음: S8 항목 2건은 20261209072554_INC, 20261204192320_INC 이고 744/745 항목은 48시간 감시 창이 지나 없음. 746 은 지금 pending(proposals/20261202092746_INC.json)"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "반영 뒤 기대값(744, 745 항목 제외, 746 pending 동안)을 실제 기록 값 재현 시험 (a)로 확인. 실제 저장소 자료로 도는 첫 S8 점검은 설치 폴더 복사 뒤 VMO 가 돌림(지금 실행하면 결과, 사건 파일이 바뀌어 실행 안 함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js",
+      "tools/VibeManager/test/t_orch_ladder.js"
+    ],
+    "verify_result": "2026-12-10 18:5x. node --check orch-selfcheck.js, orch-ladder.js → SYNTAX_OK. t_orch_selfcheck.js 반영 전 SOME FAIL('S8: 같은 원 사건 안 ... 0건' FAIL, 항목 2건) → 반영 뒤 ALL PASS(71줄). t_orch_ladder.js 반영 전 SOME FAIL('근거 1건' FAIL [\"P1\",\"P2\"]) → 반영 뒤 ALL PASS(116줄). t_s8_reload_wait.js ALL PASS, t_orch_ladder_recur_time.js ALL PASS(18:59:47). python tools/Docs/doc_style.py orch-selfcheck.js orch-ladder.js --quiet → 'orch-selfcheck.js | 위반 1 | 수식어 1', 'orch-ladder.js | 위반 0' (반영 전 1, 0 과 같음)",
+    "note": "반영 전 확인: 앞서 반영된 안 8건 중 20261202165931_INC 는 R12 사유 갈래(diffReason)만 다룸. recurSig, 형제 안, L3 근거 묶기는 대상 파일에 없어 이번에 반영함(orch-selfcheck.js s8, orch-ladder.js scan). 서명이 funcs 만 있거나 넓은 조건(R12, R12|S숫자, events incident)만 있으면 hits 가 0 또는 미측정을 내므로 종전 셈을 유지함(재발 놓침 방지, 사다리의 '재발 미측정' 처리와 같은 기준). 이벤트 조건이 있는 서명만 events.jsonl 끝 6MB 를 읽음. L3 근거 묶기는 detail 의 '재발 ' 뒤 id(yyyymmdd_hhmmss_* 형식)가 있는 항목만 대상이고 '자가 보완 뒤에도 남음' 항목은 종전대로 셈. 백업, 설치 폴더, CHANGELOG 는 건드리지 않음. 다른 작업 파일(orchestra.js, t_orch_bjrun.js, CHANGELOG.md, _TWO_SCREENS_DECISIONS.md)은 고치지 않음."
+  },
+  "snap": "prop_20261204090329_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

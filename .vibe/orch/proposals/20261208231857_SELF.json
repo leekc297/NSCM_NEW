@@ -18,12 +18,78 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:14:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:14:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1414"
+    },
+    {
+      "at": "2026-12-13T14:15:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:18:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:18:13+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거 tools/Harness/gen.js:22~28. genOutDir, feRoot, tobeOutDir, analysisRoot 가 없으면 맥락 해석기 경로로 채움. gen.js 는 커밋 2a66b4c72 와 차이 없음. 지금 3건은 targets 밖 flow_test.py 의 원장 폴더 불일치라 followups 로 올림. 원장을 Doc/spec 에서 읽게 한 상태의 gen.js 실행은 VIBE_PROJECT 를 붙인 명령이 승인 대상이라 미확인. flow_test.json 은 검증 실행으로 3건 결과로  · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T14-15-02_20261208231857SELF_claude_orch.log",
+      "sec": 184,
+      "costUsd": 1.1771192,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/generative/g4_db.js",
+        "tools/Harness/generative/profile.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_profile.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/domain/_lib/domain_check.js",
+        "tools/packs/domainpack_v1.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205194526_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797138880961,
+  "autoFp": "7378c1ebec",
+  "applyStartMs": 1797138901967,
+  "aiEndMs": 1797139086182,
+  "heldFollowups": [
+    {
+      "title": "p11 flow_test.py 가 요구 원장을 해석기가 읽는 폴더가 아닌 paths.spec 에 쓰고, gen.js 실패 원인을 고정 문구로 적음",
+      "evidence": "2026-12-13 14:15 실행: TST0001~TST0003 개발 단계 실패 3, gen.js rc 2 '요구 원장(기대값 원천) 없음: ...\\Doc\\spec\\screens\\TST0001'. flow_test.py prepare() 는 spec_rel = paths.spec(Doc/spec_src), vibe-ctx.js:244,247 expectDir 는 paths.specLedger 또는 <doc>/spec. run_gen 은 경로 키가 없으면 첫 실행 출력과 상관없이 'path.join(undefined) TypeError ERR_INVALID_ARG_TYPE' 를 gaps 에 적음. ledger.py 도 같은 폴더에서 '요구 원장 투영 없음' 경고, ASIS 행 0",
+      "targets": [
+        "Doc/vm_multi_project/p11/flow_test.py"
+      ],
+      "before_after": "원장 폴더 = paths.spec → paths.specLedger, 없으면 <paths.doc>/spec(해석기 expectDir 와 같은 값). 경로 키 보강 실행과 gaps 'gen.js:234' 기록 = 키 없으면 항상 → 첫 실행 출력에 ERR_INVALID_ARG_TYPE 이 있을 때만, 그 밖은 첫 실행 마지막 출력 줄을 원인으로 적음",
+      "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 flow_test.json: gaps 중 tool 'tools/Harness/gen.js:234' 지금 3 → 기대 0, 개발 단계 '실패' 화면 지금 3 → 기대 0. python -u Doc/vm_multi_project/p11/flow_test.py --selftest 전 항목 통과(반영 전 미측정)",
+      "rollback": "flow_test.py 변경 되돌림",
+      "impact": "fix"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-13T14:18:13+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "noWave": true
 }

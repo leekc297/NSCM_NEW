@@ -75,7 +75,16 @@ def append_tables(src):
     return out
 
 
+HELP_OPTS = ('--help', '-h')
+
+
 def main():
+    # 개선안 20261209072303_SELF: '-' 인자는 화면 ID 로 쓰지 않음(종전 --help → Doc/asisfacts/screens/--HELP/append_tables.csv 를 만듦).
+    #   --help, -h = 사용법 출력 후 0, 그 밖의 '-' 인자 = 사용법 출력 후 2. --selftest 는 __main__ 이 main 전에 거름
+    bad = [x for x in sys.argv[1:] if x.startswith('-')]
+    if bad:
+        print(__doc__)
+        return 0 if all(x in HELP_OPTS for x in bad) else 2
     sid = (sys.argv[1] if len(sys.argv) > 1 else '').upper()
     if ASIS_NA:
         print(f"{sid or '-'}: 저장 SP 새 키 표 {ASIS_NA}"); return 0
@@ -103,5 +112,30 @@ def main():
     return 0
 
 
+# --selftest(개선안 20261209233052_SELF): append_tables 순수 함수 표본. 파일 쓰기, DB 없음
+SELFTEST_CASES = [
+    ('① 새 키 INSERT, 임시표 제외, 새 키 없는 INSERT',
+     'DECLARE @K INT\nSET @K = NEXT VALUE FOR SEQ1_X\nINSERT INTO dbo.T_REQ (ID) VALUES (@K)\nINSERT INTO #TMP SELECT 1\nINSERT INTO T_LOG (A) VALUES (1)',
+     [('T_REQ', 3, '@K', 'NEXT VALUE FOR'), ('T_LOG', 5, '', '')]),
+    ('② 파생 키 변수',
+     "SET @K = MAX(SEQ)+1\nSET @R = 'R' + CAST(@K AS VARCHAR(10))\nINSERT INTO T_A (ID) VALUES (@R)",
+     [('T_A', 3, '@R', 'MAX(@K)')]),
+    ('③ 주석 안 INSERT', '-- INSERT INTO T_X VALUES (@K)', []),
+    ('④ 빈 문자열', '', []),
+    ('④ None', None, []),
+]
+
+
+def selftest():
+    fails = 0
+    for name, src, exp in SELFTEST_CASES:
+        got = append_tables(src)
+        ok = got == exp
+        fails += not ok
+        print(f"{'PASS' if ok else 'FAIL'} {name}" + ('' if ok else f" 기대 {exp} 실제 {got}"))
+    print('ALL PASS' if not fails else f'SOME FAIL {fails}')
+    return 0 if not fails else 1
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(selftest() if '--selftest' in sys.argv else main())

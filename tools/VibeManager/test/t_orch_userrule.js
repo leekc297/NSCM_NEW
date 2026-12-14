@@ -84,6 +84,18 @@ const uc = require(path.join(dir, 'orch-usercheck')); uc.init({ paths: () => p, 
   };
   failAt('읽기 전부 실패', () => true); failAt('다시 읽기만 실패', k => k === 2);
   fs.unlinkSync(lf); notes.length = 0; const g4 = tryAdd('원장 파일 없음'); chk('원장 파일이 없으면 새로 만듦(R1)', g4.id === 'R1' && ur.ledger().items.length === 1 && !notes.length, JSON.stringify(g4));
+  // 8) 개선안 20261201052848_SELF: 원장을 못 읽어 규칙이 안 들어가면 learn 이 새 규칙으로 세지 않고, 다음 학습 때 다시 넣음. 소급은 untilMs 를 넘기지 않음
+  const ljf = path.join(vibeDir, 'orch', 'usercheck', 'learn.json'); const ljr = () => JSON.parse(rd.call(fs, ljf, 'utf8'));
+  W('sess/b.jsonl', line(t0 + 600000, 'VMO 상황판 글자가 겹칩니다. 보완해주세요') + '\n');
+  const broken = '{"about":"","items":[{"id":"R1",'; fs.writeFileSync(lf, broken); notes.length = 0;
+  claudeOut = { items: [{ n: 1, kind: 'fix-request', category: 'ui-space', rule: '상황판 글자는 칸 안에서 겹치지 않음', scope: 'VMO 상황판', check: 'position absolute 겹침' }] };
+  const bf0 = (ljr().backfill || {}).untilMs; const rb = await uc.backfill(true);
+  chk('깨진 원장 소급 = ok false, backfill.untilMs 그대로, 원장 그대로', rb.ok === false && rb.ruleFail === 1 && rb.rules === 0 && ljr().backfill.untilMs === bf0 && txt() === broken, `${JSON.stringify({ ok: rb.ok, rules: rb.rules, ruleFail: rb.ruleFail, why: rb.why })} until ${bf0}→${ljr().backfill.untilMs}`);
+  const u0 = ljr().untilMs; const rl = await uc.learn(true);
+  chk('깨진 원장 learn = rules 0, 실패 건수 1 이상, 원장 그대로', rl.ok && rl.rules === 0 && rl.ruleFail >= 1 && txt() === broken, JSON.stringify(rl));
+  chk('깨진 원장 learn = 실패 규칙을 ruleRetry 에 남김, 결과 글에 실패 표시', (ljr().ruleRetry || []).length === 1 && ljr().ruleRetry[0].rule === '상황판 글자는 칸 안에서 겹치지 않음' && /넣기 실패 1/.test(ljr().lastResult) && ljr().untilMs > u0, `${JSON.stringify(ljr().ruleRetry)} ${ljr().lastResult}`);
+  setL(['R1']); const rl2 = await uc.learn(true);
+  chk('원장이 고쳐진 뒤 학습 = 남긴 규칙을 넣고 ruleRetry 비움(새 프롬프트 없어도)', rl2.skipped === '새 프롬프트 없음' && ur.ledger().items.some(r => r.id === 'R2' && r.rule === '상황판 글자는 칸 안에서 겹치지 않음') && !(ljr().ruleRetry || []).length, `${JSON.stringify(rl2)} ${ur.ledger().items.map(r => r.id).join()}`);
   errlog.note = note0;
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

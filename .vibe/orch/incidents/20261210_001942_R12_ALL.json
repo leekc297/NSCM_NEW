@@ -1,0 +1,91 @@
+{
+  "id": "20261210_001942_R12_ALL",
+  "at": "2026-12-10T00:19:42+09:00",
+  "ms": 1796829582151,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-usercheck.require flow-panel 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-usercheck.require flow-panel | Cannot find module 'vscode'",
+  "count": 1,
+  "repeat": null,
+  "detail": "Cannot find module 'vscode'\nRequire stack:\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\flow-panel.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-usercheck.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-selfcheck.js\n- c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\vmo-engine.js · Require stack: < - c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\flow-panel.js · 마지막 2026-12-10T00:11:41+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-usercheck.require flow-panel | Cannot find module 'vscode'",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T00:24:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T00:25:29+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: S13 이 12-09 부터 vmo-engine 자식 프로세스(일반 node, vscode 모듈 없음)에서 돌고(orch-selfcheck.js:667 ENGINE_CHECKS), U14 감지기가 mod('flow-panel')(orch-usercheck.js:393)를 부르는데 flow-panel.js:8 이 파일 맨 위에서 require('vscode') 를 해 불러오기 실패함. vscode 는 open()(flow-panel.js:343,349,351)에서만 쓰고 targets()(33~56행)는 쓰지 않음. U14 는 화면 목 · 개선안 등록 20261210002528_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T00-24-16_claude_orch.log",
+      "sec": 68,
+      "turns": 12,
+      "costUsd": 0.7035538,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T00:29:46+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S13 이 12-09 부터 vmo-engine 자식 프로세스(일반 node, vscode 모듈 없음)에서 돌고(orch-selfcheck.js:667 ENGINE_CHECKS), U14 감지기가 mod('flow-panel')(orch-usercheck.js:393)를 부르는데 flow-panel.js:8 이 파일 맨 위에서 require('vscode') 를 해 불러오기 실패함. vscode 는 open()(flow-panel.js:343,349,351)에서만 쓰고 targets()(33~56행)는 쓰지 않음. U14 는 화면 목록 원본 없이 판정해 명칭 빠짐을 놓침.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 같은 오류 기록 확인",
+        "result": "530행 00:11:41, 531행 00:19:29 2건 모두 orch-usercheck|require flow-panel"
+      },
+      {
+        "grade": "A",
+        "what": "VS Code 밖 node 에서 flow-panel 불러오기 재현",
+        "result": "ERR Cannot find module 'vscode' (2026-12-10 00:24)"
+      },
+      {
+        "grade": "A",
+        "what": "orch-usercheck mod() 대상 12개 모듈의 맨 위 vscode require 점검",
+        "result": "flow-panel 1개만 해당"
+      }
+    ],
+    "changed_files": [],
+    "verify": "재현만 실행(2026-12-10 00:24, 오류 재현됨). 수정은 C 등급이라 하지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "flow-panel.js 의 vscode 불러오기를 open() 안으로 옮겨 VMO 엔진 프로세스에서 targets() 를 쓸 수 있게 함",
+      "evidence": "사건 20261210_001942_R12_ALL · vm_errors.jsonl 530, 531행 · flow-panel.js:8 const vscode = require('vscode') · vscode 사용 = open() 343, 349, 351행만 · orch-usercheck.js:393 mod('flow-panel') · orch-selfcheck.js:667 ENGINE_CHECKS 에 S13 · vmo-engine.js:1-6(12-09 개선안 20261209222154_SELF 로 엔진 분리)",
+      "targets": [
+        "tools/VibeManager/flow-panel.js"
+      ],
+      "before_after": "전: 8행 const vscode = require('vscode') 를 파일 맨 위에서 실행해 확장 밖 node 에서 불러오기 실패, U14 화면 목록 원본 빠짐. 후: 8행 삭제, open(api) 함수 첫 줄에 const vscode = require('vscode'); 추가. targets, stageStatus, STAGES 등 내보내기는 vscode 없이 불러짐. 확장 안 FLOW 패널 동작은 같음. test/t_flow_panel_novscode.js 추가: VS Code 밖 node 에서 require('./flow-panel') 이 throw 하지 않고 typeof targets === 'function' 인지 확인",
+      "verify": "cd tools/VibeManager && node -e \"require('./flow-panel');console.log('loaded')\" 지금 = ERR Cannot find module 'vscode', 기대 = loaded. node test/t_flow_panel_novscode.js 통과. node test/t_webview_syntax.js tools/VibeManager 통과. node test/run_all.js 새 실패 0. 반영 뒤 다음 S13 실행에서 vm_errors.jsonl 에 'require flow-panel' 새 줄 0건",
+      "rollback": "flow-panel.js 를 반영 전 백업으로 되돌리고 test/t_flow_panel_novscode.js 삭제",
+      "level": "L2",
+      "levelWhy": "새 서명 1건(오류 기록 2줄, 같은 원인). 고친 뒤 다시 난 이력 0건, 같은 파일 결함 반복 없음. 엔진 분리 뒤 확장 밖에서 vscode 를 부르는 모듈 점검 결과 usercheck 경로에서 1개뿐",
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261210002528_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210002528_INC",
+    "at": "2026-12-10T00:25:29+09:00"
+  },
+  "progressAt": "2026-12-10T00:25:29+09:00"
+}

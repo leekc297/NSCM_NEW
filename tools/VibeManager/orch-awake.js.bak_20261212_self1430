@@ -1,0 +1,76 @@
+// orch-awake.js — BATCH JOB 진행 중에만 Windows 깨어 있기 요청
+// 2026-12-11 사용자 지시 'VMO 의 BATCH JOB 실행 부분에 진행 중에만 Windows 깨어 있기 요청을 걸고, 끝나거나 멈추면 해제'
+//   배경(12-11 11:32 측정): 최근 24시간 중 PC 멈춤(절전) 59회 747분. 밤 23:39~07:24 반영이 끝날 때마다 30~35분씩 멈춤 11회(VMO 시계 기록 watch.suspend, Windows 시스템 기록 0건 구간 일치).
+//   이 PC 는 S0 저전원 유휴 대기 모드라 화면이 꺼지면 데스크톱 프로그램이 멈춤. 전원 설정 '절전 안 함, 화면 끄기 안 함' 이어도 잠금 화면, 덮개 닫기로 들어감
+//   방식: 진행 중이면 PowerShell 도우미 1개를 띄워 SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED)를 걸어 둠.
+//   끝남, 멈춤, VMO 꺼짐, 창 닫힘이면 도우미를 끝냄(프로세스가 끝나면 Windows 가 요청을 풂). 도우미는 VS Code 확장 프로세스가 사라지면 스스로 끝남(30초마다 확인)
+//   덮개를 닫는 동작은 이 요청으로 막지 못함(Windows 덮개 동작 설정을 따름)
+//   끄기 = harness.json orch.batchKeepAwake false
+'use strict';
+const cp = require('./proc-registry').cp('orch-awake'); // 프로세스 원장(proc-registry) 경유
+let errlog; try { errlog = require('./orch-errlog'); } catch { errlog = { note() { } }; }
+
+const CHECK_MS = 30000;
+let helper = null; let timer = null; let getCfg = () => ({}); let getState = () => null; let aiStop = () => false; let onChange = null;
+let last = { on: false, why: '', at: 0 };
+
+/** 도우미 PowerShell 글. 부모(확장 프로세스) pid 가 사라지면 끝남 */
+function helperScript(parentPid) {
+  return [
+    "$ErrorActionPreference='SilentlyContinue'",
+    "Add-Type -Namespace VibeMate -Name Power -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint esFlags);'",
+    '$f = [uint32]2147483651', // ES_CONTINUOUS 0x80000000 | ES_DISPLAY_REQUIRED 0x2 | ES_SYSTEM_REQUIRED 0x1
+    '[void][VibeMate.Power]::SetThreadExecutionState($f)',
+    "Write-Output 'AWAKE_ON'",
+    `while ($true) { Start-Sleep -Seconds 30; if (-not (Get-Process -Id ${Number(parentPid) || 0} -ErrorAction SilentlyContinue)) { break }; [void][VibeMate.Power]::SetThreadExecutionState($f) }`,
+    '[void][VibeMate.Power]::SetThreadExecutionState([uint32]2147483648)',
+  ].join('; ');
+}
+
+/** 지금 깨어 있기가 필요한지. 반환 { on, why } */
+function wanted() {
+  const c = getCfg() || {};
+  if (process.platform !== 'win32') return { on: false, why: 'Windows 아님' };
+  if (c.batchKeepAwake === false) return { on: false, why: '설정 꺼짐(orch.batchKeepAwake false)' };
+  if (c.enabled === false) return { on: false, why: 'VMO 꺼짐' };
+  if (c.selfAutoApply === false) return { on: false, why: '자동 반영 꺼짐' };
+  let st = null; try { st = getState(); } catch (e) { errlog.note('orch-awake', 'state', e); st = null; }
+  if (!st || !st.phase) return { on: false, why: 'BATCH JOB 없음' };
+  if (st.paused) return { on: false, why: 'BATCH JOB 멈춤' };
+  if (st.phase === 'done' || st.phase === 'closed') return { on: false, why: 'BATCH JOB 끝남' };
+  let lim = false; try { lim = !!aiStop(); } catch { lim = false; }
+  if (lim) return { on: false, why: 'AI 한도 멈춤' };
+  return { on: true, why: `BATCH JOB ${st.id || ''} ${st.phase} 진행 중`.replace(/\s+/g, ' ').trim() };
+}
+
+function start() {
+  if (helper) return true;
+  try {
+    const enc = Buffer.from(helperScript(process.pid), 'utf16le').toString('base64');
+    const ch = cp.spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-EncodedCommand', enc], { windowsHide: true, stdio: ['ignore', 'ignore', 'ignore'] });
+    ch.on('error', e => { errlog.note('orch-awake', 'spawn', e); if (helper === ch) helper = null; });
+    ch.on('exit', () => { if (helper === ch) helper = null; });
+    helper = ch; return true;
+  } catch (e) { errlog.note('orch-awake', 'start', e); helper = null; return false; }
+}
+function stop() {
+  const ch = helper; helper = null; if (!ch) return;
+  try { cp.spawn('taskkill', ['/pid', String(ch.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }); } catch (e) { errlog.note('orch-awake', 'stop', e); }
+}
+/** 상태를 맞춤. 반환 { on, why, pid } */
+function sync() {
+  const w = wanted();
+  if (w.on) start(); else stop();
+  if (w.on !== last.on || w.why !== last.why) { last = { on: w.on, why: w.why, at: Date.now() }; if (onChange) { try { onChange(w); } catch (e) { errlog.note('orch-awake', 'onChange', e); } } }
+  return { on: w.on, why: w.why, pid: helper ? helper.pid : 0 };
+}
+/** o = { cfg: () => harness orch, state: () => BATCH JOB 상태, aiStop?: () => bool, onChange?: fn({on,why}), timer?: false } */
+function init(o) {
+  o = o || {}; if (typeof o.cfg === 'function') getCfg = o.cfg; if (typeof o.state === 'function') getState = o.state; if (typeof o.aiStop === 'function') aiStop = o.aiStop; onChange = o.onChange || null;
+  if (timer) { clearInterval(timer); timer = null; }
+  if (o.timer !== false) { timer = setInterval(sync, CHECK_MS); if (timer.unref) timer.unref(); setTimeout(sync, 5000); }
+}
+function dispose() { if (timer) { clearInterval(timer); timer = null; } stop(); }
+function status() { return { on: !!helper, pid: helper ? helper.pid : 0, why: last.why, since: last.at }; }
+
+module.exports = { init, dispose, sync, status, wanted, helperScript, _stop: stop };

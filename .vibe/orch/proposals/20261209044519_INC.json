@@ -3,26 +3,117 @@
   "at": "2026-12-09T04:45:19+09:00",
   "ms": 1796759119625,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_copilot_lm t_wb_donemark t_spec_ctx 실패 원인 진단 n n n부터 run_all 실패로 남음",
-  "title": "t_copilot_lm, t_wb_donemark, t_spec_ctx 실패 원인 진단(2026-12-08부터 run_all 실패로 남음)",
-  "evidence": "tools/VibeManager/CHANGELOG.md:429 '남은 실패 t_ai_gate, t_copilot_lm, t_wb_donemark(workbench.js 10:30 변경분, 12-08 사람 입력 예외), t_spec_ctx(vibe-ctx.js 08:07 변경분)', 378, 404, 414, 418, 424행 같은 4건",
+  "title": "t_copilot_lm, t_wb_donemark 실패 원인 진단(2026-12-08부터 run_all 실패로 남음)",
+  "evidence": "tools/VibeManager/CHANGELOG.md:429 '남은 실패 t_ai_gate, t_copilot_lm, t_wb_donemark(workbench.js 10:30 변경분, 12-08 사람 입력 예외), t_spec_ctx(vibe-ctx.js 08:07 변경분)', 378, 404, 414, 418, 424행 같은 4건 · t_spec_ctx 원인은 incidents/20261208_230544_R12_ALL_4.json agent.cause(2026-12-09 04:47) 에서 확인, 20261209044747_INC 로 범위에서 뺌",
   "targets": [
     "tools/VibeManager/test/t_copilot_lm.js",
-    "tools/VibeManager/test/t_wb_donemark.js",
-    "tools/VibeManager/test/t_spec_ctx.js"
+    "tools/VibeManager/test/t_wb_donemark.js"
   ],
-  "before_after": "미확인. 이번 사건 밖이라 원인 미진단",
-  "verify": "node tools/VibeManager/test/run_all.js 실패 파일 수. 반영 전 미측정(CHANGELOG 기준 4파일), 이번 안만 반영하면 기대 3파일",
+  "before_after": "미확인. t_spec_ctx 는 사건 20261208_230544_R12_ALL_4 에서 원인 확인됨(vibe-ctx.js:222 반환 키 35개, test/t_spec_ctx.js:33, :43 이 33키 기준) · 조치 안 20261209044745_INC 로 넘김. 이 안은 t_copilot_lm, t_wb_donemark 2개만 진단",
+  "verify": "node tools/VibeManager/test/run_all.js 실패 파일 중 t_copilot_lm, t_wb_donemark 수. 반영 전 미측정(CHANGELOG 기준 2파일), 이 안 반영 뒤 기대 0파일",
   "rollback": "진단 단계라 해당 없음",
   "impact": "fix",
   "level": "",
   "levelWhy": "",
   "incident": "20261208_230544_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10",
+      "by": "VMO 반영 20261209044747_INC",
+      "what": "t_spec_ctx 를 진단 범위에서 뺌(사건 20261208_230544_R12_ALL_4, 안 20261209044745_INC)"
+    },
+    {
+      "at": "2026-12-12T11:12:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:12:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7958, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 11:10:25), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self1112"
+    },
+    {
+      "at": "2026-12-12T11:13:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:13:52+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 진단 결과: 원인은 workbench.js 12-08 자동 압축 블록과 시험 검사식의 불일치임. t_copilot_lm ④ 는 20261209160405_SELF, 20261209044634_INC 가, t_wb_donemark ⑨ 는 20261209044902_INC 가 고침(CHANGELOG.md 2800, 2837, 2973행). 전체 시험(run_a). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-12T11:14:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 2개 통과(9.1초) · 29.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T11:14:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(이번 실행, 편집 없음): node t_copilot_lm.js 'ALL PASS'(PASS 39), node t_wb_donemark.js 'ALL PASS'(PASS 14). 파일을 고치지 않아 반영 뒤 값도 같음. 2026-12-12 11:13 run_all.js --only 2파일: 'OK   t_wb_donemark.js  PASS 14', 'OK   t_copilot_lm.js  PASS 39', 'ALL OK  파일 2/2  PASS 53  FAIL 0'. 실패 파일 수 0 → 0(CHANGELOG 의 종전 기 · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T11-13-01_20261209044519INC_claude_orch.log",
+      "sec": 47,
+      "costUsd": 0.5147228,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:16:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 실패 1, 시험 301/301개 파일 통과(PASS 7959, FAIL 0), 정의 정합 통과"
+    }
+  ],
   "kind": "detector",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797041570788,
+  "autoFp": "8731f6c541",
+  "testsChecked": true,
+  "applyStartMs": 1797041580510,
+  "aiEndMs": 1797041628263,
+  "verifyJudge": {
+    "at": "2026-12-12T11:13:52+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 2개 통과(9.1초) · 29.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1112",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797041661986,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_copilot_lm,t_wb_donemark → 'ALL OK  파일 2/2  PASS 53  FAIL 0'. 두 파일 중 실패 0파일. 전체 시험은 묶음 지시로 실행하지 않고 --only 로 한정함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 0파일, 실측 0파일(t_copilot_lm PASS 39, t_wb_donemark PASS 14). 이번 편집 전 실측도 0파일임. CHANGELOG 기준 2파일 실패는 12-09 다른 개선안 반영으로 없어짐"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전(이번 실행, 편집 없음): node t_copilot_lm.js 'ALL PASS'(PASS 39), node t_wb_donemark.js 'ALL PASS'(PASS 14). 파일을 고치지 않아 반영 뒤 값도 같음. 2026-12-12 11:13 run_all.js --only 2파일: 'OK   t_wb_donemark.js  PASS 14', 'OK   t_copilot_lm.js  PASS 39', 'ALL OK  파일 2/2  PASS 53  FAIL 0'. 실패 파일 수 0 → 0(CHANGELOG 의 종전 기록은 2)",
+    "note": "진단 결과: 원인은 workbench.js 12-08 자동 압축 블록과 시험 검사식의 불일치임. t_copilot_lm ④ 는 20261209160405_SELF, 20261209044634_INC 가, t_wb_donemark ⑨ 는 20261209044902_INC 가 고침(CHANGELOG.md 2800, 2837, 2973행). 전체 시험(run_all.js 전체)은 미실행, 묶음 끝 VMO 게이트가 실행함"
+  },
+  "snap": "prop_20261209044519_INC",
+  "earlyClosed": "2026-12-12T11:14:22+09:00"
 }

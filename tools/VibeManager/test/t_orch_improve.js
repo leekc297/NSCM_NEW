@@ -15,9 +15,15 @@ function go(){if(done)return;done=true;const mode=fs.readFileSync(path.join('.vi
  fs.appendFileSync(path.join('.vibe','calls.txt'),mode+'|'+(process.argv.includes('default')?'readonly':'edit')+'\\n');
  let j;
  if(mode==='review') j={proposals:[{title:'입장 간격 120초 → 60초',evidence:'wait admit 3건 합계 1500초(.vibe/orch/events.jsonl)',targets:['tools/E2E/e2e.config.json'],before_after:'verifyAdmitRampSec 120 → 60',verify:'python -c 1',rollback:'값 복원',sig:'admit ramp'},{title:'근거 없는 안',evidence:'',targets:[],before_after:'',verify:'',rollback:''}],summary:'대기 합계가 큼'};
- else { if(mode==='apply-gate')fs.writeFileSync(path.join('tools','VibeManager','GATE_PASS'),'ok\\n');else fs.writeFileSync(path.join('tools','E2E','e2e.config.json'),'{"verifyAdmitRampSec":60}\\n'); j={applied:true,verified:mode==='apply-ok'||mode==='apply-gate',changed_files:['tools/E2E/e2e.config.json'],verify_result:mode==='apply-ok'?'OK 17:40':'검증 실패: 값 불일치',note:''}; }
+ else { if(mode==='apply-gate')fs.writeFileSync(path.join('tools','VibeManager','GATE_PASS'),'ok\\n');else if(!/^apply-dir/.test(mode))fs.writeFileSync(path.join('tools','E2E','e2e.config.json'),'{"verifyAdmitRampSec":60}\\n'); j={applied:true,verified:mode==='apply-ok'||mode==='apply-gate',changed_files:['tools/E2E/e2e.config.json'],verify_result:mode==='apply-ok'?'OK 17:40':'검증 실패: 값 불일치',note:''}; }
  const tu=[];
  if(mode==='apply-out'){const t=path.join('tools','VibeManager','test','t_out.js');const o=fs.readFileSync(t,'utf8');fs.writeFileSync(t,o.replace('const n = 1;','const n = 1;\\nconst ai = 2;'));tu.push({type:'tool_use',id:'e1',name:'Edit',input:{file_path:path.resolve(t),old_string:'const n = 1;',new_string:'const n = 1;\\nconst ai = 2;'}});fs.appendFileSync(path.join('tools','VibeManager','other_s.js'),'// 다른 세션 편집\\n');}
+ if(mode==='apply-dirnew'){const d=path.join('Doc','x','_doc_style');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'a.csv'),'a\\n');tu.push({type:'tool_use',id:'b1',name:'Bash',input:{command:'node gen.js --out Doc/x/_doc_style'}});}
+ if(mode==='apply-dirold'){const d=path.join('Doc','y','rows');fs.writeFileSync(path.join(d,'keep.csv'),'k1\\nai\\n');fs.writeFileSync(path.join(d,'new.csv'),'n\\n');fs.writeFileSync(path.join(d,'other_new.csv'),'o\\n');fs.appendFileSync(path.join(d,'other.csv'),'o2\\n');
+  tu.push({type:'tool_use',id:'d1',name:'Edit',input:{file_path:path.resolve(d,'keep.csv'),old_string:'k1\\n',new_string:'k1\\nai\\n'}});tu.push({type:'tool_use',id:'d2',name:'Write',input:{file_path:path.resolve(d,'new.csv'),content:'n\\n'}});}
+ if(/^apply-dirok/.test(mode)){j.verified=true;j.verify_result='OK';j.changed_files=mode==='apply-dirok1'?[path.join('Doc','w','rows','keep.csv')]:[];}
+ if(mode==='apply-dirok1'){const d=path.join('Doc','w','rows');fs.writeFileSync(path.join(d,'keep.csv'),'k1\\nai\\n');fs.writeFileSync(path.join(d,'new.csv'),'n\\n');fs.appendFileSync(path.join(d,'other.csv'),'o2\\n');
+  tu.push({type:'tool_use',id:'w1',name:'Edit',input:{file_path:path.resolve(d,'keep.csv'),old_string:'k1\\n',new_string:'k1\\nai\\n'}});tu.push({type:'tool_use',id:'w2',name:'Write',input:{file_path:path.resolve(d,'new.csv'),content:'n\\n'}});}
  out({type:'system',subtype:'init',session_id:'s'});
  if(tu.length)out({type:'assistant',message:{content:tu}});
  out({type:'assistant',message:{content:[{type:'text',text:'결과\\n\`\`\`json\\n'+JSON.stringify(j)+'\\n\`\`\`'}]}});
@@ -64,6 +70,9 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const bp = im.claudeByPurpose([{ type: 'claude.end', source: 'orch', label: '개선안 반영 R1 같은 문제', exit: 0, ms_run: 5000 }, { type: 'claude.end', source: 'orch', label: '개선안 반영 R2', exit: 1, ms_run: 3000 }, { type: 'claude.end', source: 'prompt', label: '', exit: 0, ms_run: 1000, timedOut: true }]);
     const bpa = bp.find(x => x.purpose === '개선안 반영'); const bpp = bp.find(x => x.purpose === '프롬프트');
     chk('집계: Claude 용도별 3건 → 2행 · n 합 3 · 소요 큰 순 · 실패 1 · 시간 초과 1', bp.length === 2 && bp.reduce((a, x) => a + x.n, 0) === 3 && bp[0].key === 'orch 개선안 반영' && bpa.n === 2 && bpa.sec === 8 && bpa.fail === 1 && bpp.n === 1 && bpp.timedOut === 1, JSON.stringify(bp));
+    // 개선안 20261211215103_REVIEW: Role, BATCH JOB 호출이 '그 밖'에 섞이지 않음
+    { const pu = l => (im.claudeByPurpose([{ type: 'claude.end', source: 'orch', label: l, exit: 0, ms_run: 1000 }])[0] || {}).purpose; const rl = ['FE 엔지니어 분류 조치 대기', '컨설턴트 컨설팅 로드맵 진단', 'DB Engineer self check', 'PM 나누기 작업'].map(pu); const bl = ['요청 BATCH JOB 플랜', 'BATCH JOB 범위 멀티 프로젝트', 'R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목', '개선안 반영 BATCH JOB 카드'].map(pu);
+      chk('집계: 용도 Role label = Role 작업', rl.every(x => x === 'Role 작업'), JSON.stringify(rl)); chk('집계: 용도 BATCH label = BATCH JOB, 사건과 개선안 제목 속 BATCH 는 종전 용도', bl.join('|') === 'BATCH JOB|BATCH JOB|진단|개선안 반영', JSON.stringify(bl)); }
     const db = d2.claude.byPurpose; chk('집계: digest claude.byPurpose n 합 = calls', Array.isArray(db) && db.reduce((a, x) => a + x.n, 0) === d2.claude.calls, JSON.stringify(db)); }
   // 개선안 20261201065648_REVIEW_2: 자가진단 4줄 → 게이트 S2 포함 n 2 합 660, S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372. applyCost = 게이트 S2 포함 합 + 개선안 반영 AI 시간
   { const G = '개선안 반영 게이트';
@@ -74,12 +83,34 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('집계: 자가진단 게이트 S2 포함 n 2 합 660 중앙값 330 최대 360 fail 1', a.n === 2 && a.sec === 660 && a.medianSec === 330 && a.maxSec === 360 && a.fail === 1, JSON.stringify(sc));
     chk('집계: 자가진단 게이트 S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372', b.n === 1 && b.sec === 2 && c.n === 1 && c.sec === 372, JSON.stringify(sc));
     const ac = ds.applyCost || {}; chk('집계: applyCost 게이트 660초, 개선안 반영 AI 0회, 건당 null(뒤 시험의 Claude 건수를 바꾸지 않게 AI 사건은 넣지 않음)', ac.gateSec === 660 && ac.n === 0 && ac.aiSec === 0 && ac.perApplySec === null, JSON.stringify(ac)); }
+  // 개선안 20261209075233_REVIEW: 안 3건 반영 호출 6번(3, 2, 1번). 되돌림 이력은 기간 안 2줄만 셈. 쓴 기록과 개선안 파일은 끝에 되돌림
+  { const evF = ev.file(); const ev0 = fs.readFileSync(evF, 'utf8'); const t = Date.now() - 100000; const pd = path.join(vibeDir, 'orch', 'proposals'); const had = fs.existsSync(pd); fs.mkdirSync(pd, { recursive: true });
+    const W1 = '먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남'; const longT = '나'.repeat(150); const pf = [];
+    const prop = (id, title, hs) => { const f = path.join(pd, id + '.json'); fs.writeFileSync(f, JSON.stringify({ id, title, status: 'rejected', history: hs.map(h => ({ at: ev.nowLocal(h[0]), by: 'VMO', what: h[1] })) })); pf.push(f); };
+    prop('20261201000001_SELF', '가 안', [[t, W1], [t, W1 + ': S2'], [t - 30 * 86400000, W1], [t, '묶음 끝 게이트 통과']]); prop('20261201000002_REVIEW_2', longT, []);
+    const call = (i, title, sec, log) => emitAt('claude.end', { ms: t + i, source: 'orch', label: ('개선안 반영 ' + title).slice(0, 140), exit: 0, ms_run: sec * 1000, log });
+    const LA = 'x_20261201000001SELF_claude_orch.log', LN = 'x_claude_orch.log';
+    call(1, '가 안', 10, LA); call(2, longT, 20, LN); call(3, '가 안', 30, LA); call(4, '다 안', 40, LN); call(5, longT, 50, LN); call(6, '가 안', 60, LA);
+    const ar = im.digest(7).applyCost; fs.writeFileSync(evF, ev0); pf.forEach(f => fs.unlinkSync(f)); if (!had) fs.rmdirSync(pd);
+    chk('집계: applyCost 호출 6, 고유 안 3, 다시 반영 3번 140초', ar.n === 6 && ar.aiSec === 210 && ar.distinct === 3 && ar.repeatCalls === 3 && ar.repeatSec === 140, JSON.stringify(ar));
+    chk('집계: applyCost 묶음 끝 되돌림 기간 안 2줄, 많이 부른 안 2건(로그 이름, 라벨 앞 140자로 id 찾음)', ar.waveReverts === 2 && JSON.stringify(ar.topRepeat) === JSON.stringify([{ id: '20261201000001_SELF', n: 3 }, { id: '20261201000002_REVIEW_2', n: 2 }]), JSON.stringify(ar.topRepeat)); }
   // 개선안 20261130010108_REVIEW: 끝 기록 없는 호출 1건(TSTK001) + run.cut(what claude)로 끊긴 호출 1건(TSTK002) → unfinished 1, unfinishedRows 1행, cutByReload 1. 주인 PID 가 다른 run.cut 항목은 맞추지 않음
   { emitAt('claude.start', { ms: t108 + 1000, pid: 999995, wb: 2, screen: 'TSTK002', source: 'chain', label: '끊긴 호출', childPid: 880003 });
     ev.emit('run.cut', { owner: 999995, runs: [{ what: 'claude', owner: 999996, screen: 'TSTK001', t0: t108 }, { what: 'claude', owner: 999995, screen: 'TSTK002', label: '끊긴 호출', t0: t108 + 1000 }] });
     const c8 = im.digest(7).claude; const rw = c8.unfinishedRows || []; const r0 = rw[0] || {};
     chk('집계: 끝 기록 없는 Claude 호출 목록 1행(화면, 출처, 라벨 80자, pid, childPid, 주인 생존 false)', rw.length === 1 && r0.screen === 'TSTK001' && r0.source === 'chain' && r0.label === openLabel.slice(0, 80) && r0.pid === 999994 && r0.childPid === 880002 && r0.live === false && !!r0.at, JSON.stringify(rw));
     chk('집계: run.cut 으로 끊긴 Claude 호출 = unfinished 에서 빼고 cutByReload 1, started 4, calls 2 그대로', c8.unfinished === 1 && c8.cutByReload === 1 && c8.started === 4 && c8.calls === 2, JSON.stringify({ u: c8.unfinished, cut: c8.cutByReload, s: c8.started, n: c8.calls })); }
+  // 개선안 20261209075234_REVIEW: run.cut 기록이 없는 호출. 주인 PID 가 끝났고 시작 뒤 다른 PID 창 로드가 있으면 cutByReload, 주인 PID 가 살아 있거나 뒤 창 로드가 없으면 unfinished. 쓴 기록은 끝에 되돌림
+  { const evF = ev.file(); const ev0 = fs.readFileSync(evF, 'utf8'); const actF = path.join(vibeDir, 'orch', 'activations.jsonl'); const act0 = fs.existsSync(actF) ? fs.readFileSync(actF, 'utf8') : null;
+    emitAt('claude.start', { ms: t108 - 5000, pid: 999993, screen: 'TSTK003', source: 'orch', label: '주인 끝남', childPid: 880004 });
+    emitAt('claude.start', { ms: t108 - 5000, pid: process.pid, screen: 'TSTK004', source: 'orch', label: '주인 살아 있음', childPid: 880005 });
+    const act = rows => fs.writeFileSync(actF, rows.map(r => JSON.stringify(r)).join('\n') + '\n'); const scr = c => (c.unfinishedRows || []).map(r => r.screen).sort().join(',');
+    act([{ ms: t108 - 9000, pid: 999993 }, { ms: t108 - 2000, kind: 'lock.stopclean' }, { ms: t108 - 1500, pid: 999993 }]); const n9 = im.digest(7).claude;
+    chk('집계: 뒤에 다른 PID 창 로드가 없으면 unfinished 그대로 3, cutByReload 1', n9.unfinished === 3 && n9.cutByReload === 1 && scr(n9) === 'TSTK001,TSTK003,TSTK004', JSON.stringify({ u: n9.unfinished, cut: n9.cutByReload, s: scr(n9) }));
+    act([{ ms: t108 - 9000, pid: 999993 }, { ms: t108 - 1000, pid: 999992 }]); const c9 = im.digest(7).claude; const k9 = (c9.cutRows || []).find(r => r.screen === 'TSTK003') || {};
+    chk('집계: 주인 pid 다음 activation 있음 → cut(cutByReload 2, cutRows by VM 다시 켜짐)', c9.cutByReload === 2 && k9.by === 'VM 다시 켜짐' && k9.pid === 999993 && !scr(c9).includes('TSTK003'), JSON.stringify(c9.cutRows));
+    chk('집계: 주인 pid 살아 있음 → unfinished(창 로드보다 늦게 시작한 TSTK001 도 그대로)', c9.unfinished === 2 && scr(c9) === 'TSTK001,TSTK004' && c9.unfinishedRows.find(r => r.screen === 'TSTK004').live === true, JSON.stringify(c9.unfinishedRows));
+    fs.writeFileSync(evF, ev0); if (act0 === null) fs.unlinkSync(actF); else fs.writeFileSync(actF, act0); }
   // 개선안 20261120115806_VISION: 끊긴 체인 끝 기록에 실행 단계 수 · chain.start 뒤 chain.end 없는 체인 = 끝 기록 없음
   { const Module = require('module'); const vs = new Proxy({}, { get: (t, k) => { if (k === 'window') return new Proxy({}, { get: () => () => Promise.resolve(undefined) }); if (k === 'commands') return { executeCommand: () => Promise.resolve(), registerCommand: () => ({ dispose() { } }) }; if (k === 'workspace') return { getConfiguration: () => ({ get: () => undefined }), workspaceFolders: [] }; if (k === 'Uri') return { file: f => ({ fsPath: f }), parse: s => s }; return function () { }; } });
     const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? vs : orig.call(this, r, ...a); };
@@ -136,7 +167,12 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('집계: ms_wait 없는 옛 기록 = 같은 wb, 같은 단계 이름 claude.wait 30초만 뺌(다른 wb 50초, 수선 라벨 7초 제외) → waitSec 30, netMedianSec 70', wo && wo.waitSec === 30 && wo.netMedianSec === 70 && wo.medianSec === 100, JSON.stringify(wo));
     chk('집계: 전부 중지인 단계 = medianSec, p90Sec, netMedianSec null', ws && ws.medianSec === null && ws.p90Sec === null && ws.netMedianSec === null && ws.stopped === 1, JSON.stringify(ws));
     const cw = (dw.claude.waits || []).find(x => x.reason === 'gate' && x.step === '옛 대기 단계'); const cb2 = (dw.claude.waits || []).find(x => x.reason === 'busy' && x.step === '수선 1/3');
-    chk('집계: claude.waits = reason, 단계 이름별 n 2, 합 80, 중앙값 40, 최대 50 · reason 없는 대기 = busy', cw && cw.n === 2 && cw.sec === 80 && cw.medianSec === 40 && cw.maxSec === 50 && cb2 && cb2.n === 1 && typeof dw.claude.waitedSec === 'number', JSON.stringify(dw.claude.waits)); }
+    chk('집계: claude.waits = reason, 단계 이름별 n 2, 합 80, 중앙값 40, 최대 50 · reason 없는 대기 = busy', cw && cw.n === 2 && cw.sec === 80 && cw.medianSec === 40 && cw.maxSec === 50 && cb2 && cb2.n === 1 && typeof dw.claude.waitedSec === 'number', JSON.stringify(dw.claude.waits));
+    // 개선안 20261204193045_REVIEW: queuedAtStart 가 있는 기록만 queuedMedian 에 셈
+    for (const q of [0, 2, 3]) ev.emit('claude.wait', { wb: 94, label: '[2/3] 줄 선 단계', ms_wait: 2000, reason: 'gate', limit: 2, activeAtStart: 2, queuedAtStart: q });
+    ev.emit('claude.wait', { wb: 94, label: '[2/3] 줄 선 단계', ms_wait: 2000, reason: 'gate' });
+    const cq = (im.digest(7).claude.waits || []).find(x => x.reason === 'gate' && x.step === '줄 선 단계');
+    chk('집계: 앞에 선 대기 수 0, 2, 3 + 값 없는 옛 기록 1건 → n 4, queuedMedian 2 · 옛 기록만 있는 단계 = null', cq && cq.n === 4 && cq.queuedMedian === 2 && cw.queuedMedian === null, JSON.stringify({ cq, cw })); }
   // 개선안 20261128230406_REVIEW: 같은 job user.stop 4줄 21초 안(by 사용자) → stopActions 1건, screens 4, 중지로 센 단계 소요 합 = cancelSec. 다른 job 중지 1줄 = 따로 1건
   { const t0 = Date.now() - 120000; const scr = ['TSTU001', 'TSTU002', 'TSTU003', 'TSTU004']; const off = [0, 12000, 17000, 21000];
     scr.forEach((s, i) => emitAt('user.stop', { ms: t0 + off[i], wb: `JTST_STOP:${s}`, screen: s, job: 'JTST_STOP', runId: `${s}_1`, by: '사용자', why: 'Workbench 창에서 중지' }));
@@ -166,6 +202,7 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   const prompts = []; const origRun = agent.runClaude; agent.runClaude = (pr, o) => { prompts.push({ label: (o && o.label) || '', pr: String(pr) }); return origRun(pr, o); };
   const VR = im.VERIFY_RULE;
   chk('VERIFY_RULE: 반영 전 값 → 반영 뒤 기대 · 대상 밖 절대값 금지 문구', typeof VR === 'string' && VR.includes('반영 전 N → 반영 뒤 기대 M') && VR.includes('대상 밖 파일 상태에 걸린 절대값을 적지 않는다') && VR.includes('targets 변경으로만 달라지는 값'), VR);
+  chk('VERIFY_RULE: 자체 시험은 사용법 형식', VR.includes('사용법 문구에 적힌 형식') && VR.includes('verify_query.py 는 하위 명령 selftest'), VR);
   { const sc = require(path.join(dir, 'orch-selfcheck')); const vi = require(path.join(dir, 'orch-vision')); const la = require(path.join(dir, 'orch-ladder'));
     // 재현: 232523_SELF(대상 tools/Docs/doc_style.py, 검증이 대상 밖 tabview.js 위반 0건에 걸려 실패)의 입력으로 자가진단 지시문을 만든다
     W('.vibe/orch/selfcheck/diag_in.json', JSON.stringify({ failed: [{ id: '20261119232523_SELF', targets: ['tools/Docs/doc_style.py'], evidence: 'tools/Docs/doc_style.py:96 _STR 정규식이 주석과 정규식 리터럴을 가리지 않음', before_after: '.js 는 // 주석, /* */ 주석, 정규식 리터럴을 건너뛴 뒤 문자열만 뽑음' }] }));
@@ -193,6 +230,13 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     fs.writeFileSync(pf, JSON.stringify({ id: '20261122000421_SELF', status: 'applied', needsReload: true, appliedMs: AP, title: 'verify 작성 규칙 공용화', history: [{ at: '2026-11-22T00:21:04+09:00', by: 'VMO', what: '반영 완료 · 검증 통과.' }] }));
     const p0 = im.get('20261122000421_SELF'); const n0 = im.markEffective(); const p1 = im.get('20261122000421_SELF'); const w0 = im.reloadWait();
     chk('효력 (1) needsReload 안, 반영 뒤 창 로드 없음(kind 줄 제외) → effectiveMs 없음 · 효력 전 null · 로드 대기 1건', im.effectiveMsOf(p0) === null && n0 === 0 && p1.effectiveMs === undefined && w0.n === 1 && w0.ids[0] === '20261122000421_SELF' && /^2026-11-22T00:21/.test(w0.oldestAt) && im.codeInfo().waitingReload === 1, JSON.stringify({ eff: im.effectiveMsOf(p0), n0, w0 }));
+    // 개선안 20261210040501_SELF: 창 로드 기록과 사건 기록을 날짜 파일까지 함께 읽음
+    { const od = path.join(vibeDir, 'orch'); const n = new Date(); const y = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate(); const fs3 = [path.join(od, 'activations_' + y + '.jsonl'), path.join(od, 'activations_20200101.jsonl'), path.join(od, 'events_' + y + '.jsonl')]; const ms = Date.now();
+      const c0 = im.digest(7).claude.costCounted; const l0 = im.loadTimes().length;
+      fs.writeFileSync(fs3[0], JSON.stringify({ at: 'd', ms, pid: 77 }) + '\n'); fs.writeFileSync(fs3[1], JSON.stringify({ at: 'o', ms: 1577800000000, pid: 78 }) + '\n'); fs.writeFileSync(fs3[2], JSON.stringify({ ms: ms - 1000, type: 'claude.result', session: 'sess-dayfile', costUsd: 1 }) + '\n');
+      const l1 = im.loadTimes(); const ci = im.codeInfo(); const c1 = im.digest(7).claude.costCounted; for (const f of fs3) fs.unlinkSync(f);
+      chk('원장 날짜 파일: 창 로드 시각에 오늘 파일 더함, 2020년 파일 뺌, codeInfo 도 같은 기록', l1.length === l0 + 1 && l1[l1.length - 1] === ms && ci.loadedPid === 77, JSON.stringify({ l0, l1, pid: ci.loadedPid }));
+      chk('원장 날짜 파일: events_<yyyymmdd>.jsonl 도 집계에 듦', c1 === c0 + 1, c0 + ' → ' + c1); }
     chk('효력: needsReload 아닌 안 = appliedMs 가 효력 시각', im.effectiveMsOf({ status: 'applied', appliedMs: AP }) === AP);
     const L2 = AP + 3600000; fs.appendFileSync(af, JSON.stringify({ at: 'y', ms: L2, pid: 2 }) + '\n');
     const n1 = im.markEffective(); const p2 = im.get('20261122000421_SELF');
@@ -244,6 +288,11 @@ const sleep = t => new Promise(r => setTimeout(r, t));
       const s3 = im.get(id); s3.approvedWait.nextMs = Date.now() - 1000; im.save(s3); const h3 = s3.history.length; const t3 = Date.now();
       const r3 = await im.pumpApprovals(); const s4 = im.get(id); const w4 = s4.approvedWait;
       chk('바쁠 때 nextMs 지남 = nextMs 만 10분 뒤로 · why, tries, 이력 그대로 · 반영 안 함', r3 === '' && s4.status === 'pending' && w4.nextMs >= t3 + 600000 && w4.why === '시험 사유' && w4.tries === w0.tries && s4.history.length === h3, JSON.stringify(w4));
+      // 개선안 20261210174431_INC: 남은 시간이 30초 이하이면 지나기 전에 미리 다시 적음. 60초 남으면 그대로
+      for (const [how, go] of [['같은 사유', async () => im._noteSkipped({ id }, '시험 사유')], ['에이전트 바쁨', () => im.pumpApprovals()]]) for (const [left, again] of [[20000, true], [60000, false]]) {
+        const s5 = im.get(id); const n5 = Date.now() + left; s5.approvedWait.nextMs = n5; im.save(s5); const t5 = Date.now(); await go(); const w5 = im.get(id).approvedWait;
+        chk(`${how}, ${left / 1000}초 남음 = ${again ? '미리 10분 뒤로 다시 적음' : '그대로'}`, (again ? w5.nextMs >= t5 + 600000 : w5.nextMs === n5) && w5.tries === w0.tries, JSON.stringify(w5)); }
+      { const s6 = im.get(id); s6.approvedWait.nextMs = w4.nextMs; im.save(s6); }
       const n4 = w4.nextMs; await im.pumpApprovals();
       chk('바쁠 때 nextMs 안 지남 = 그대로', im.get(id).approvedWait.nextMs === n4); }
     release(); await hold; setMode('apply-ok');
@@ -255,12 +304,45 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     setMode('apply-ok'); const ra = await im.approve(id, '사용자'); agent.runClaude = run0;
     chk('반영은 자리를 잡은 채 진행: 반영 중 다른 일 = busy · 끝나면 자리 놓음', ra.ok === true && seen && seen.busy === true && seen.cur === `prop_${id}` && seen.other && seen.other.busy === true && agent.status().busy === false, JSON.stringify([ra, seen]));
     im.revert(id, '사용자'); }
+  // 개선안 20261204071809_SELF: 승인 안을 반영하는 중(pumping)에 온 두 번째 차례도 다른 대기 안의 지난 nextMs 를 10분 뒤로 다시 적음
+  { const run0 = agent.runClaude; const wid = 'T_PUMPWAIT'; const wf = path.join(vibeDir, 'orch', 'proposals', `${wid}.json`); let seen = null;
+    agent.runClaude = async (p, o) => {
+      fs.writeFileSync(wf, JSON.stringify({ id: wid, status: 'pending', title: '반영 중 대기 시험', evidence: 'e', targets: ['tools/E2E/e2e.config.json'], before_after: 'b', verify: '', rollback: 'r', history: [], approvedWait: { by: '사용자', ms: Date.now(), why: '반영 차례 대기', nextMs: Date.now() - 1000, tries: 1 } }));
+      const t = Date.now(); const r = await im.pumpApprovals(); const x = im.get(wid); seen = { t, r, st: x.status, w: x.approvedWait, h: x.history.length }; fs.unlinkSync(wf); return run0(p, o); };
+    const s5 = im.get(id); s5.approvedWait = { by: '사용자', ms: Date.now(), why: '시험 사유', nextMs: Date.now() + 600000, tries: 1 }; im.save(s5);
+    setMode('apply-ok'); const r5 = await im.pumpApprovals(); agent.runClaude = run0;
+    chk('반영 중 두 번째 차례에서 지난 nextMs 갱신 · why, tries, 이력 그대로 · 두 번째 반영 없음', r5 === id && im.get(id).status === 'applied' && seen && seen.r === '' && seen.st === 'pending' && seen.w.nextMs >= seen.t + 600000 && seen.w.why === '반영 차례 대기' && seen.w.tries === 1 && seen.h === 0, JSON.stringify([r5, seen]));
+    im.revert(id, '사용자'); }
   // 개선안 20261123145412_VISION_2: 반영 실패 = 실행 기록의 AI 편집을 대상 밖 파일까지 되돌림 · 같은 시각 다른 쪽이 고친 대상 밖 파일은 그대로
   //   재현 = 000419_VISION 11:31, 13:13(대상 밖 t_orch_usercheck.js 시험 편집이 '그대로 남음')
   { const outRel = 'tools/VibeManager/test/t_out.js', othRel = 'tools/VibeManager/other_s.js'; W(outRel, '// 시험\nconst n = 1;\n'); W(othRel, '// 다른 세션 파일\n'); await sleep(50);
     setMode('apply-out'); const ao = await im.approve(id, '사용자'); const po = im.get(id); const fl = po.history.filter(h => /^반영 실패/.test(h.what)).slice(-1)[0] || { what: '' };
     chk('반영 실패: 대상 밖 시험 파일에 넣은 AI Edit 되돌림 · 실패 문구 대상 밖 변경에 그 파일 없음', ao.ok === false && po.status === 'apply-failed' && R(outRel) === '// 시험\nconst n = 1;\n' && R('tools/E2E/e2e.config.json').includes('120') && !/대상 밖 변경[^·]*t_out\.js/.test(fl.what) && po.history.some(h => /대상 밖 파일 AI 편집 되돌림: .*t_out\.js/.test(h.what)), JSON.stringify([R(outRel), fl.what.slice(-200)]));
     chk('반영 실패: 같은 시각 다른 쪽이 고친 대상 밖 파일은 그대로 · 문구에 남은 파일로 표시', R(othRel) === '// 다른 세션 파일\n// 다른 세션 편집\n' && /대상 밖 변경 [^·]*other_s\.js 는 AI 가 고치지 않아 그대로 남음/.test(fl.what), fl.what.slice(-200)); }
+  // 개선안 20261205140647_SELF: 폴더 대상. 반영 전 = 폴더를 unlink 해 복원 실패 1개, 폴더 안 파일이 '대상 밖 변경'으로 적힘
+  { const mkP = (pid, t) => fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`), JSON.stringify({ id: pid, status: 'pending', title: `폴더 대상 시험 ${pid}`, evidence: 'e', targets: [t], before_after: 'b', verify: '', rollback: 'r', history: [] }));
+    const run = async (pid, t, mode) => { mkP(pid, t); setMode(mode); const r = await im.approve(pid, '사용자'); const pr = im.get(pid); fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`)); return { r, pr, what: (pr.history.filter(h => /^반영 실패/.test(h.what)).slice(-1)[0] || { what: '' }).what }; };
+    const ex = rel => fs.existsSync(path.join(root, rel));
+    W('Doc/x/z.md', 'z\n');
+    const c1 = await run('T_DIRNEW', 'Doc/x/_doc_style/ (신규)', 'apply-dirnew');
+    chk('폴더 대상(신규): 반영 실패 = 복원 실패 0개, 폴더째 .bak_failed_ 로 이름 바뀜, 대상 밖 변경에 a.csv 없음', c1.r.ok === false && c1.pr.status === 'apply-failed' && c1.pr.restored === true && !/복원 실패/.test(c1.what) && !/a\.csv/.test(c1.what) && !ex('Doc/x/_doc_style') && ex('Doc/x/_doc_style.bak_failed_T_DIRNEW/a.csv'), c1.what);
+    W('Doc/y/rows/keep.csv', 'k1\n'); W('Doc/y/rows/other.csv', 'o1\n'); await sleep(50);
+    const c2 = await run('T_DIROLD', 'Doc/y/rows/', 'apply-dirold');
+    chk('폴더 대상(이미 있음): AI 가 만든 새 파일만 치움, AI 편집 되돌림, 다른 작업이 바꾼 파일 2개 그대로, 대상 밖 변경 없음', c2.r.ok === false && c2.pr.restored === true && !/복원 실패|대상 밖 변경/.test(c2.what) && R('Doc/y/rows/keep.csv') === 'k1\n' && !ex('Doc/y/rows/new.csv') && ex('Doc/y/rows/new.csv.bak_failed_T_DIROLD') && ex('Doc/y/rows/other_new.csv') && R('Doc/y/rows/other.csv') === 'o1\no2\n', c2.what);
+    const sd = { kept: ['tools/VibeManager/templates/a.md', 'tools/VibeManager/templates/b.md'], dirFiles: ['tools/VibeManager/templates/a.md', 'tools/VibeManager/templates/b.md'], absent: [], dirs: ['tools/VibeManager/templates'], absentDirs: [], skipped: [] };
+    const s = im._applySet(sd, ['tools/VibeManager/templates/a.md', 'tools/VibeManager/templates/c.md', 'tools/VibeManager/zz.js'], '', { ok: true, ops: [{ file: 'tools/vibemanager/templates/a.md', kind: 'edit' }] });
+    chk('폴더 대상 집합: 폴더 안 파일 = 대상 안, 복사와 CHANGELOG 목록 = 폴더에서 바뀐 파일 2개만', s.outside.join() === 'tools/VibeManager/zz.js' && s.foreign.join() === 'tools/VibeManager/zz.js' && s.vmCopy.sort().join() === 'templates/a.md,templates/c.md' && (s.target || []).slice().sort().join() === 'tools/VibeManager/templates/a.md,tools/VibeManager/templates/c.md', JSON.stringify(s)); }
+  // 개선안 20261205131803_SELF: 반영 전 = 결과 JSON changed_files 만 남아 앞 시도와 이번 시도가 대상 안에 쓴 파일이 빠짐(실례 20261204230921_SELF 0건)
+  { const W2 = 'T_WROTE'; const cfOf = () => ((im.get(W2).result || {}).changed_files || []).map(x => x.split(String.fromCharCode(92)).join('/')).sort().join();
+    W('Doc/w/rows/keep.csv', 'k1\n'); W('Doc/w/rows/other.csv', 'o1\n'); await sleep(50);
+    fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', `${W2}.json`), JSON.stringify({ id: W2, status: 'pending', title: '쓴 파일 기록 시험', evidence: 'e', targets: ['Doc/w/rows/'], before_after: 'b', verify: '', rollback: 'r', history: [] }));
+    setMode('apply-dirok1'); const w1 = await im.approve(W2, '사용자');
+    chk('쓴 파일 기록: 결과 JSON 에 없던 새 파일을 더함, 적힌 파일은 1번만, 다른 작업이 바꾼 other.csv 는 뺌', w1.ok === true && cfOf() === 'Doc/w/rows/keep.csv,Doc/w/rows/new.csv' && im.get(W2).history.some(h => /없던 대상 파일 1개 더함: Doc\/w\/rows\/new\.csv/.test(h.what)), JSON.stringify([w1, cfOf()]));
+    W('Doc/w/rows/new.csv', 'n\n다른 작업\n'); im.revert(W2, '사용자'); // new.csv = 반영 뒤 다른 작업이 고쳐 되돌리지 않음, keep.csv = 되돌림
+    chk('쓴 파일 기록: 되돌리지 못해 남은 파일만 개선안에 보관', (im.get(W2).wrote || []).join() === 'Doc/w/rows/new.csv' && R('Doc/w/rows/keep.csv') === 'k1\n', JSON.stringify(im.get(W2).wrote));
+    setMode('apply-dirok2'); const w2 = await im.approve(W2, '사용자');
+    chk('쓴 파일 기록: 다음 시도 결과가 0건이어도 앞 시도가 쓴 new.csv 를 적음, 되돌린 keep.csv 는 안 적음', w2.ok === true && cfOf() === 'Doc/w/rows/new.csv', JSON.stringify([w2, cfOf()]));
+    fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${W2}.json`)); }
   // 반려 → 같은 안 재등록 불가
   im.reject(id, '간격을 줄이면 BE 풀 고갈', '사용자');
   const again = im.add({ title: '입장 간격 120초 → 60초', evidence: 'x', sig: 'admit ramp' }, 'review');
@@ -344,6 +426,28 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('게이트 키 비교: 반영 뒤에만 있는 키 S1|undef|orch-orbit.js|NEWNAME = 새 항목 1', nb2.length === 1 && /'NEWNAME'/.test(nb2[0]), JSON.stringify(nb2));
     const names = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7']; const pre3 = mk(names.map((n, i) => u(n, String(100 + i)))); const post3 = mk(['A6', 'A7', 'A1'].map((n, i) => u(n, String(200 + i))));
     chk('게이트 키 비교: 반영 전 앞 5건 밖(A6, A7)이 반영 뒤 앞 5건에 옴 = 새 항목 0(종전 문장 비교는 2)', !pre3.detail.some(x => /'A6'/.test(x)) && im.gateNewBad(pre3, post3).length === 0 && im.gateNewBad({ detail: pre3.detail }, { detail: post3.detail }).length === 2, JSON.stringify(im.gateNewBad(pre3, post3))); }
+  // 개선안 20261204085857_INC: 자가진단 개선안(selfKey 'S8|X')을 같은 서명 사건(R12|S8|X)에 이음. open, need-user, acting 만
+  { const incD = path.join(vibeDir, 'orch', 'incidents'); fs.mkdirSync(incD, { recursive: true });
+    const mkI = (id, sig, status) => fs.writeFileSync(path.join(incD, `${id}.json`), JSON.stringify({ id, rule: 'R12', status, ms: Date.now(), title: id, sig, actions: [] }));
+    const ref = id => { const h = JSON.parse(fs.readFileSync(path.join(incD, `${id}.json`), 'utf8')).handler; return h ? h.ref : ''; };
+    const T = { open: ['T_LNK_OPEN', 'R12|S8|X'], acting: ['T_LNK_ACT', 'R12|S8|X'], done: ['T_LNK_DONE', 'R12|S8|X', 'resolved'], other: ['T_LNK_Y', 'R12|S8|Y'], longer: ['T_LNK_X2', 'R12|S8|X2'] };
+    for (const [k, v] of Object.entries(T)) mkI(v[0], v[1], v[2] || (k === 'acting' ? 'acting' : 'open'));
+    const a = im.add({ title: 'selfKey 사건 잇기 시험', evidence: '근거', targets: ['tools/VibeManager/T_LNK.js'], selfKey: 'S8|X', check: 'S8' }, 'self');
+    const got = Object.fromEntries(Object.entries(T).map(([k, v]) => [k, ref(v[0])]));
+    // 개선안 20261204193557_SELF: 등록한 안 파일에 변경 종류(changeKind) 저장. 후속 항목은 부모 안 파일의 값을 이어받음
+    { const ids = ['BQ|T_CK', `FU|${a.id}`].map((k, i) => im.add({ title: i ? '후속 항목 종류 저장' : '접수 항목 종류 저장', evidence: 'a', targets: [`tools/VibeManager/T_CK${i}.js`], selfKey: k, check: k.slice(0, 2) }, 'self').id);
+      const ck = [a.id, ...ids].map(id => (im.get(id) || {}).changeKind); chk('등록한 안의 changeKind: S8 = defect, BQ = request, S8 안의 FU = defect', ck.join() === 'defect,request,defect', ck.join());
+      for (const id of ids) if (id) fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${id}.json`)); }
+    chk('selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)의 handler.ref 가 그 안 id', !!a.id && got.open === a.id && got.acting === a.id, JSON.stringify({ a, got }));
+    chk('selfKey S8|X 개선안 = R12|S8|Y, R12|S8|X2, 닫힌 사건은 그대로', got.other === '' && got.longer === '' && got.done === '', JSON.stringify(got));
+    const none = im.linkIncidents({ id: 'T_LNK_NOKEY', source: 'self', evidence: '근거', sig: 's', selfKey: '' });
+    chk('selfKey 빈 개선안 = 잇는 사건 0건', none.length === 0, JSON.stringify(none));
+    // 개선안 20261212192641_INC: incident 로 가리킨 사건은 open 이면 잇고 acting 이면 잇지 않음
+    mkI('T_LNK_IA', 'R1|T_LNK_IA', 'acting'); mkI('T_LNK_IO', 'R1|T_LNK_IO', 'open');
+    const byInc = ['T_LNK_IA', 'T_LNK_IO'].map(x => im.linkIncidents({ id: `P_${x}`, source: 'agent', evidence: '근거', sig: 's', selfKey: '', incident: x }).join());
+    chk('incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id', byInc.join('|') === '|T_LNK_IO' && ref('T_LNK_IA') === '' && ref('T_LNK_IO') === 'P_T_LNK_IO', JSON.stringify({ byInc, ia: ref('T_LNK_IA'), io: ref('T_LNK_IO') }));
+    for (const x of ['T_LNK_IA', 'T_LNK_IO']) fs.unlinkSync(path.join(incD, `${x}.json`));
+    if (a.id) fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${a.id}.json`)); for (const v of Object.values(T)) fs.unlinkSync(path.join(incD, `${v[0]}.json`)); }
   const m = im.meta(); chk('상태 조회', m.enabled === true && m.pending === 0 && !!m.lastAt, JSON.stringify(m).slice(0, 160));
   im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

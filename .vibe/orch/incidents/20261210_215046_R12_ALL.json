@@ -1,0 +1,93 @@
+{
+  "id": "20261210_215046_R12_ALL",
+  "at": "2026-12-10T21:50:46+09:00",
+  "ms": 1796907046594,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 게이트 시험 2건",
+  "screen": "",
+  "sig": "R12|S13|U21|게이트 시험|20261202152255_INC|1796904895000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 게이트 시험 2건 · 다른 부류(부류마다 2건 미만이면 따로 올리지 않음) 대상 어긋남 2 · 고친 안 반영 완료 41건 제외 · 개선안 2개 · 마지막 2026-12-10 21:14 20261202152255_INC '반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_offthread.js 실패: exit 1 · PASS 14 · FAIL 1 · FAI' · 20261203124928_SELF 2026-12-10 20:29, 20261202152255_INC 2026-12-10 21:14",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|게이트 시험|20261202152255_INC|1796904895000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T22:07:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T22:09:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U21 게이트 시험 2건은 원인이 다름. 20261203124928_SELF 는 반영 세션이 orch-checkerscan.js:111 문구 '--selftest ALL PASS' 를 바꿔 test/t_checkerscan.js:20 이 실패함(이미 superseded, 고친 안 20261210204126_SELF pending). 20261202152255_INC 는 test/t_offthread.js:72 가 selfcheck-s1.js:88 반환값 전체를 JSON 비교하는데 undef, hidden 칸에 걸린 시간 ms 가 들 · 개선안 등록 20261210220927_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T22-08-11_inc20261210215046R12ALL_claude_orch.log",
+      "sec": 69,
+      "turns": 10,
+      "costUsd": 0.6222434000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T07:28:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210220927_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T12:02:09+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U21 게이트 시험 2건은 원인이 다름. 20261203124928_SELF 는 반영 세션이 orch-checkerscan.js:111 문구 '--selftest ALL PASS' 를 바꿔 test/t_checkerscan.js:20 이 실패함(이미 superseded, 고친 안 20261210204126_SELF pending). 20261202152255_INC 는 test/t_offthread.js:72 가 selfcheck-s1.js:88 반환값 전체를 JSON 비교하는데 undef, hidden 칸에 걸린 시간 ms 가 들어 게이트 부하에서 ④ 가 실패함. 안 대상 orch-watch.js, orch-agent.js 와 관계없음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "두 개선안 json 의 gate.newBad, repair, history 와 open_proposals.md 대조",
+        "result": "t_offthread ms 비교 안 3건 pending(522~525행), verify_query 문구 안은 20261210204126_SELF 로 넘어감"
+      },
+      {
+        "grade": "A",
+        "what": "부하 없이 node test/t_offthread.js . 1회 실행(22:08:49)",
+        "result": "④ S1 worker = 같은 스레드 PASS, ALL PASS. 부하가 있을 때만 실패하는 시간값 비교와 맞음. 부하 재현 시험은 미실행"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node test/t_offthread.js . 2026-12-10 22:08:49 ALL PASS(부하 없음). 수정이 없어 반영 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_offthread.js ④ S1 worker 비교에서 걸린 시간(ms) 칸 제외",
+      "dupOf": "20261210184011_INC",
+      "level": "L2",
+      "levelWhy": "U21 게이트 시험 부류 2건이지만 원인이 다름(시험 문구 변경 1건, ms 비교 1건). 같은 원인의 반영 실패 2건 조건에 맞지 않음",
+      "evidence": "test/t_offthread.js:72 JSON.stringify(q1) === JSON.stringify(q2), selfcheck-s1.js:88 undef 와 hidden 칸에 'N건 · Xms'. 20261202152255_INC gate.newBad '④ S1 worker = 같은 스레드' 21:14",
+      "targets": [
+        "tools/VibeManager/test/t_offthread.js"
+      ],
+      "before_after": "전: 결과 전체를 문자열로 비교함 → 후: items, files 만 비교함",
+      "verify": "node test/t_offthread.js . 지금 ALL PASS(부하 없음). 게이트 부하 아래에서도 ④ PASS 기대, 반영 전 미측정",
+      "rollback": "t_offthread.js 72행 원복"
+    },
+    "followups": []
+  },
+  "proposal": "20261210220927_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210220927_INC",
+    "at": "2026-12-10T22:09:31+09:00"
+  },
+  "progressAt": "2026-12-10T22:09:31+09:00",
+  "gone": true
+}

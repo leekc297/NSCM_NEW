@@ -1,0 +1,111 @@
+{
+  "id": "20261213_094721_R12_ALL",
+  "at": "2026-12-13T09:47:21+09:00",
+  "ms": 1797122841154,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 425초(기준 300초) 20261203215442_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261203215442_SELF|1797119069169",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-13 08:44~2026-12-13 08:51 회차 2개: 2026-12-13 08:47 S1,S2,S4 195초 · 2026-12-13 08:51 S1,S2,S4 187초 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261203215442_SELF|1797119069169",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T10:01:10+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T10:05:26+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U49 감지기 오판. tools/VibeManager/orch-usercheck.js gateDurationLong(1560줄 주석 아래 함수)이 같은 propId 이고 간격 60초 이하인 회차를 게이트 1회로 묶음. 20261203215442_SELF 는 보관한 AI 편집을 Claude 호출 없이 다시 써서(08:48:14) 반영 전 게이트(08:47:44 끝, 195초)와 반영 뒤 게이트(08:51:33 끝, 187초)의 간격이 42초였고, 2회가 425초 1회로 합쳐짐. 두 회차 모두 restaleNo 0, S2 포함이라 이어 · 허용 범위 밖 파일 변경 1개: tools/VibeManager/WORKLOG.md · 개선안 등록 20261213100521_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T10-01-21_claude_orch.log",
+      "sec": 231,
+      "turns": 23,
+      "costUsd": 1.2869711999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T10:05:52+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261213100521_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-14T08:44:08+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261213100521_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213100521_INC",
+    "at": "2026-12-13T10:05:52+09:00"
+  },
+  "progressAt": "2026-12-13T10:05:52+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U49 감지기 오판. tools/VibeManager/orch-usercheck.js gateDurationLong(1560줄 주석 아래 함수)이 같은 propId 이고 간격 60초 이하인 회차를 게이트 1회로 묶음. 20261203215442_SELF 는 보관한 AI 편집을 Claude 호출 없이 다시 써서(08:48:14) 반영 전 게이트(08:47:44 끝, 195초)와 반영 뒤 게이트(08:51:33 끝, 187초)의 간격이 42초였고, 2회가 425초 1회로 합쳐짐. 두 회차 모두 restaleNo 0, S2 포함이라 이어진 회차가 아님.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 08:44~08:52 회차와 개선안 20261203215442_SELF 이력 대조",
+        "result": "반영 전 195초, 반영 뒤 187초의 별개 게이트 2회. 각각 300초 이하"
+      },
+      {
+        "grade": "A",
+        "what": "대기 안 20261209231239_INC 의 이어짐 조건을 실제 기록에 적용해 300초 초과 묶음 수 계산",
+        "result": "사건 시각 앞 24시간 1건 → 0건, 12-09 17:09 뒤 6건 → 5건"
+      },
+      {
+        "grade": "A",
+        "what": "게이트 소요 추이 확인(selfcheck/history.jsonl, cpu_check.jsonl)",
+        "result": "S2 포함 회차 12-12 18:09~22:19 126.7~143.4초, 22:34 뒤 157.7~205.6초. 원인 미확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "수정 없음. 2026-12-13 10시대에 node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 실행, 마지막 줄 ALL PASS(현재 소스 기준). 이어짐 조건은 별도 계산으로만 확인했고 소스 반영 뒤 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U49 게이트 소요 감지기가 반영 전 게이트와 반영 뒤 게이트를 한 게이트로 합쳐 300초 넘김 오판(기존 안과 같음)",
+      "evidence": "events.jsonl 51153줄 195초, 51168줄 187초(propId 20261203215442_SELF, restaleNo 0, ran S1,S2,S4). 개선안 이력 08:47:58 반영 전 게이트, 08:48:14 AI 편집 다시 씀, 08:52:21 반영 실패. orch-usercheck.js gateDurationLong 의 묶음 조건 = 같은 pid, 간격 gapSec 60초 이하",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "변경 전: 같은 안 번호, 간격 60초 이하면 묶음. 변경 후: 여기에 restaleNo > 0, why 에 '다시 잼' 있음, 묶음 마지막 회차 ran 에 S2 없음 가운데 하나를 더함(20261209231239_INC 와 같음). 시험 표본에 이번 사례(같은 propId, S1,S2,S4 195초와 187초, 간격 42초, restaleNo 0 = 실패 0)를 더함",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 의 U49 시험 통과. 실제 events.jsonl 2026-12-12 09:47~12-13 09:47 구간의 300초 초과 묶음: 반영 전 1건 → 이 변경만으로 기대값 0건",
+      "rollback": "orch-usercheck.js 반영 전 백업으로 묶음 조건을 되돌리고 더한 시험을 지움",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 묶음 조건의 오판이 2건 이상(20261209231239_INC 근거의 12-09 사건 6건, 이번 1건). 안 번호가 기록된 뒤에도 다시 남",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          "orch-usercheck.js:gateDurationLong"
+        ],
+        "events": []
+      },
+      "dupOf": "20261209231239_INC"
+    },
+    "followups": []
+  },
+  "proposal": "20261213100521_INC",
+  "autoRec": "2026-12-13T10:05:52+09:00",
+  "gone": true
+}

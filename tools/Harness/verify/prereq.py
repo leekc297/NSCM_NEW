@@ -264,7 +264,7 @@ def not_pass_why(mid, kind, rows=None, ledger=None):
     rows = e2e_paths.summary_rows(mid, kind) if rows is None else rows
     bad = [r for r in rows if (r.get('status') or '').strip().upper() not in SUITE_OK]
     if bad:
-        return f"지난 요약 PASS 아님 {len(bad)}행({', '.join(sorted({(r.get('status') or '빈 값') for r in bad}))})"
+        return f"지난 요약 PASS·NA 아님 {len(bad)}행({', '.join(sorted({(r.get('status') or '빈 값') for r in bad}))})"
     if ledger is None:
         try:
             csv.field_size_limit(10 ** 8)
@@ -274,7 +274,7 @@ def not_pass_why(mid, kind, rows=None, ledger=None):
             ledger = []
     lb = [r for r in ledger if (r.get('tobe_ref') or '').startswith(f'E2E @e2e-{kind} ') and (r.get('result') or '') not in SUITE_OK]
     if lb:
-        return f"지난 판정 PASS 아님 {len(lb)}행({', '.join(sorted({(r.get('result') or '빈 값') for r in lb}))})"
+        return f"지난 판정 PASS·NA 아님 {len(lb)}행({', '.join(sorted({(r.get('result') or '빈 값') for r in lb}))})"
     return ''
 
 

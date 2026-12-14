@@ -1,45 +1,159 @@
 {
- "id": "20261202184837_SELF",
- "at": "2026-12-02T18:48:37+09:00",
- "ms": 1796204917043,
- "source": "self",
- "status": "pending",
- "sig": "vm state key.js keys 의 at 줄 번호 갱신",
- "title": "vm-state-key.js KEYS 의 at 줄 번호 갱신",
- "evidence": "vm-state-key.js:12,15 at = workbench.js:815,3346,…,3262,3643. 이번 반영 뒤 실제 줄 = 823,3354,3382,3386,3529,3533,3713,3717(lastId), 3270,3651(logOn), 814(stateKey)",
- "targets": [
-  "tools/VibeManager/vm-state-key.js",
-  "tools/VibeManager/test/t_state_key.js"
- ],
- "before_after": "at 문자열의 workbench.js 줄 번호 → 현재 줄 번호",
- "verify": "grep -n \"skey(\" tools/VibeManager/workbench.js 와 at 값 대조",
- "rollback": "vm-state-key.js 이전 판 복원",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202171747_SELF",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_state_key.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202184837_SELF",
+  "at": "2026-12-02T18:48:37+09:00",
+  "ms": 1796204917043,
+  "source": "self",
+  "status": "applied",
+  "sig": "vm state key.js keys 의 at 줄 번호 갱신",
+  "title": "vm-state-key.js KEYS 의 at 줄 번호 갱신",
+  "evidence": "vm-state-key.js:12,15 at = workbench.js:815,3346,…,3262,3643. 이번 반영 뒤 실제 줄 = 823,3354,3382,3386,3529,3533,3713,3717(lastId), 3270,3651(logOn), 814(stateKey)",
+  "targets": [
+    "tools/VibeManager/vm-state-key.js",
+    "tools/VibeManager/test/t_state_key.js"
+  ],
+  "before_after": "at 문자열의 workbench.js 줄 번호 → 현재 줄 번호",
+  "verify": "grep -n \"skey(\" tools/VibeManager/workbench.js 와 at 값 대조",
+  "rollback": "vm-state-key.js 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-12T17:49:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:50:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1749"
+    },
+    {
+      "at": "2026-12-12T17:50:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 17:53:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T17:54:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(7.9초), 문장 규칙 위반 0 · 76.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-state-key.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 17:54:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212175450_SELF"
+    },
+    {
+      "at": "2026-12-12T17:54:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 17:51 실행. at 대조 반영 전: 'DIFF vibeManager.lastId at=815,3346,3374,3378,3521,3525,3705,3709 real=1101,4578,4620,4624,4787,4791,5052,5056', 'DIFF vibe.wb.state at=806 real=1083', 'DIFF vibeManager.orch.logOn at=3262,3643 real=4476,4929,5598' → 반영 뒤: 'OK vibeManager.lastId at=1101,4578,4620,46 · 변경 10개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/vm-settings-env.js",
+      "log": ".vibe\\logs\\2026-12-12T17-50-41_20261202184837SELF_claude_orch.log",
+      "sec": 166,
+      "costUsd": 0.6292788,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/vm-settings-env.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:41+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171747_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_state_key.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-state-key.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797065360114,
+  "autoFp": "8c6842191d",
+  "applyStartMs": 1797065440091,
+  "aiEndMs": 1797065607186,
+  "verifyJudge": {
+    "at": "2026-12-12T17:53:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(7.9초), 문장 규칙 위반 0 · 76.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1749",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-state-key.js"
+  ],
+  "appliedMs": 1797065689313,
+  "synced": [
+    "vm-state-key.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "workbench.js 의 skey( 줄을 grep 으로 뽑고, 같은 조건의 임시 대조 스크립트로 KEYS 의 at 값과 비교함. 반영 전 DIFF 3건(lastId, vibe.wb.state, orch.logOn) → 반영 뒤 DIFF 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-state-key.js"
+    ],
+    "verify_result": "2026-12-12 17:51 실행. at 대조 반영 전: 'DIFF vibeManager.lastId at=815,3346,3374,3378,3521,3525,3705,3709 real=1101,4578,4620,4624,4787,4791,5052,5056', 'DIFF vibe.wb.state at=806 real=1083', 'DIFF vibeManager.orch.logOn at=3262,3643 real=4476,4929,5598' → 반영 뒤: 'OK vibeManager.lastId at=1101,4578,4620,4624,4787,4791,5052,5056', 'OK vibe.wb.state at=1083 real=1083', 'OK vibeManager.orch.logOn at=4476,4929,5598'. node test/t_state_key.js: ALL PASS → ALL PASS. node --check vm-state-key.js: 오류 출력 없음. doc_style.py: 'vm-state-key.js | 문장 0 | 위반 0 |' → 같음. 전체 시험(run_all.js)은 묶음 지시에 따라 미실행",
+    "note": "개선안 evidence 의 줄 번호는 이후 편집으로 밀려 현재 실측 줄로 넣음. at 은 설명용 값이고 이 값을 읽는 코드는 tools/VibeManager 검색에서 나오지 않음. t_state_key.js 는 수정하지 않음. 줄 번호 시험을 넣으면 workbench.js 편집마다 실패함. 20261204124405_SELF 는 vibe.wbfree.state 행 추가만 해 이 안의 문제는 남아 있었음. 대조용 임시 파일 %TEMP%/at_chk.js 는 삭제함",
+    "followups": [
+      {
+        "title": "vm-state-key.js at 의 extension.js, prompt-panel.js 줄 번호 갱신",
+        "evidence": "2026-12-12 17:50 grep 실측. extension.js: runs 15,197,199(at 은 15,158), lastId 214,216,389,390,532,924(at 은 175,328,454,706), claudeVer 39,44(at 은 27). prompt-panel.js: lastId 125,130(at 은 121,126), vibe.prompt.state 123,129,140(at 은 119,125,136)",
+        "targets": [
+          "tools/VibeManager/vm-state-key.js"
+        ],
+        "before_after": "at 문자열의 extension.js, prompt-panel.js 줄 번호 → 반영 시점에 다시 잰 줄 번호. 편집마다 밀리므로 줄 번호 대신 함수 이름으로 적는 방법도 가능함",
+        "verify": "grep -nE \"skey\\(|vibeManager.claudeVer|vibeManager.runs\" tools/VibeManager/extension.js tools/VibeManager/prompt-panel.js 와 at 값 대조. 지금 어긋난 at 묶음 5건 → 기대값 0건",
+        "rollback": "vm-state-key.js 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202184837_SELF",
+  "earlyClosed": "2026-12-12T17:54:49+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
 }

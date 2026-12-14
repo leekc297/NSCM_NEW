@@ -24,7 +24,54 @@ function undefNames(dir, root, files) {
   for (const f of files) { let msgs = []; try { msgs = undefLinter.linter.verify(readText(path.join(dir, f)), undefLinter.config, { filename: f }); } catch { continue; } for (const m of msgs) { if (m.ruleId == null && m.fatal) { const k = `${f}|구문`; if (!by.has(k)) by.set(k, { file: f, name: `해석 실패: ${String(m.message).slice(0, 60)}`, lines: [m.line || 0] }); continue; } if (m.ruleId !== 'no-undef') continue; /* filename 은 상대 이름(설정 files '**' + '/*.js' 가 실행 폴더 기준이라 절대 경로면 '설정 없음'으로 0건, 11-27 10:2x 시험에서 확인) */ const nm = (/'([^']+)'/.exec(m.message) || [])[1] || m.message; const k = `${f}|${nm}`; if (!by.has(k)) by.set(k, { file: f, name: nm, lines: [] }); by.get(k).lines.push(m.line); } }
   return { hits: [...by.values()], ms: Date.now() - t0 };
 }
-/** a = { vmDir, root, undef(정의 안 된 이름 검사 켬) }. 반환 { items, files, undef } */
+// 2026-12-10 개선안 20261210181705_SELF: 웹뷰 CSS 가 hidden 속성을 덮어써 빈 상자가 보이는 결함 검사.
+//   12-02 orchestra.js .needtop{display:flex} 가 id=bNeed, bEng 의 hidden 을 덮어써 상단에 노란 상자 2개가 보였고 S1~S16 이 0건이었음.
+//   대상 = 단일 클래스 규칙 .<클래스>{display:flex|grid|block|inline-flex|inline-block|inline-grid} 와, 그 클래스를 가진 태그 중 hidden 속성이 있거나 getElementById/$('id') 로 .hidden= 을 거는 요소.
+//   막는 규칙 = .<클래스>[hidden]{display:none}, [hidden]{display:none!important}, 클래스 규칙보다 뒤의 [hidden]{display:none}, 태그 안 style display:none. aria-hidden, .hidden== 비교는 제외.
+const HID_SHOW = /(?:^|;)\s*display\s*:\s*(flex|grid|block|inline-flex|inline-block|inline-grid)\s*(?:!important\s*)?(?:;|$)/;
+const HID_NONE = /(?:^|;)\s*display\s*:\s*none\s*(!important)?\s*(?:;|$)/;
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** 파일 글 1개 검사. 반환 [{ cls, display, ids, line }] (클래스마다 1건) */
+function hiddenScanSrc(src, file) {
+  src = String(src || ''); const lineOf = i => src.slice(0, i).split('\n').length;
+  const show = new Map(); const blockCls = new Set(); const plainHid = []; let hidImportant = false;
+  const RULE = /([^{}<>;]+)\{([^{}]*)\}/g; let m;
+  while ((m = RULE.exec(src))) {
+    const k = m[1].lastIndexOf('*/'); const sel = k < 0 ? m[1] : m[1].slice(k + 2); /* 앞 규칙 뒤 주석(orchestra.js:280)은 선택자에서 뺌 */
+    const parts = sel.split(',').map(s => s.trim()); const body = m[2];
+    const sh = HID_SHOW.exec(body); const nn = HID_NONE.exec(body);
+    for (const p of parts) {
+      let c;
+      if (sh && (c = /^\.([\w-]+)$/.exec(p))) show.set(c[1], { display: sh[1], at: m.index });
+      if (nn && (c = /^\.([\w-]+)\[hidden\]$/.exec(p))) blockCls.add(c[1]);
+      if (nn && /^\*?\[hidden\]$/.test(p)) { if (nn[1]) hidImportant = true; else plainHid.push(m.index); }
+    }
+  }
+  if (!show.size || hidImportant) return [];
+  const out = new Map();
+  const TAG = /<[a-zA-Z][\w-]*(\s[^<>]*?)?\/?>/g;
+  while ((m = TAG.exec(src))) {
+    const at = m[1] || ''; const cm = /\sclass\s*=\s*(["'])([^"']*)\1/.exec(at); if (!cm) continue;
+    if (/\sstyle\s*=\s*(["'])[^"']*display\s*:\s*none/.test(at)) continue;
+    const idm = /\sid\s*=\s*(["'])([^"']*)\1/.exec(at); const id = idm ? idm[2] : '';
+    let hid = /\shidden(?=[\s>/=]|$)/.test(at);
+    if (!hid && id) { const q = reEsc(id); hid = new RegExp(`(?:getElementById|\\$)\\(\\s*['"]${q}['"]\\s*\\)\\.hidden\\s*=(?!=)`).test(src); if (!hid) { const vm2 = new RegExp(`\\b(\\w+)\\s*=\\s*(?:document\\.)?(?:getElementById|\\$)\\(\\s*['"]${q}['"]\\s*\\)`).exec(src); if (vm2) hid = new RegExp(`\\b${reEsc(vm2[1])}\\.hidden\\s*=(?!=)`).test(src.slice(vm2.index, vm2.index + 600)); } }
+    if (!hid) continue;
+    for (const c of cm[2].split(/\s+/)) {
+      const s = show.get(c); if (!s || blockCls.has(c) || plainHid.some(i => i > s.at)) continue;
+      if (!out.has(c)) out.set(c, { cls: c, display: s.display, ids: [], line: lineOf(m.index), file });
+      out.get(c).ids.push(id || '(id 없음)');
+    }
+  }
+  return [...out.values()];
+}
+/** VM .js 파일 목록 검사. 반환 { hits, ms } */
+function hiddenScan(dir, files) {
+  const t0 = Date.now(); const hits = [];
+  for (const f of files) for (const h of hiddenScanSrc(readText(path.join(dir, f)), f)) hits.push(h);
+  return { hits, ms: Date.now() - t0 };
+}
+/** a = { vmDir, root, undef(정의 안 된 이름 검사 켬) }. 반환 { items, files, undef, hidden } */
 function scan(a) {
   const dir = a.vmDir; const items = []; const files = vmJsFiles(dir);
   const add = (what, detail, key, file) => items.push({ what, detail: String(detail || '').slice(0, 600), key, file });
@@ -36,6 +83,17 @@ function scan(a) {
   for (const f of ['package.json', 'quick.json', 'steps.json']) { const t = readText(path.join(dir, f)); if (!t) continue; try { JSON.parse(t.replace(/^﻿/, '')); } catch (e) { add(`${f} JSON 오류`, e.message, `S1|${f}`, f); } }
   const u = a.undef ? undefNames(dir, a.root, files) : { hits: [], skip: '꺼짐(harness orch.selfUndefCheck · 로컬 lint 실행 금지 지시 2026-06-17 과 겹쳐 사용자 결정 대기)' };
   for (const h of u.hits) add(`${h.file} 정의 안 된 이름 '${h.name}'`, `${h.lines.slice(0, 5).join(', ')}줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)`, `S1|undef|${h.file}|${h.name}`, h.file);
-  return { items, files: files.length, undef: u.skip || `${u.hits.length}건 · ${u.ms}ms` };
+  const hs = hiddenScan(dir, files);
+  for (const h of hs.hits) add(`${h.file} 숨김 덮어씀 .${h.cls}`, `${h.line}줄 id=${h.ids.join(', ')} · .${h.cls}{display:${h.display}} 이 hidden 을 덮어써 빈 상자로 보임 · .${h.cls}[hidden]{display:none} 추가`, `S1|hidden|${h.file}|${h.cls}`, h.file);
+  return { items, files: files.length, undef: u.skip || `${u.hits.length}건 · ${u.ms}ms`, hidden: `${hs.hits.length}건 · ${hs.ms}ms` };
 }
-module.exports = { scan, UNDEF_WEBVIEW };
+// 2026-12-14 개선안 20261210200115_SELF: 편집 직후 hook(.claude/hooks/check-vm-doc-style.py)이 고친 파일 1개만 검사할 때 부름
+/** 파일 1개의 정의 안 된 이름 검사. root = nscm-fe 가 있는 저장소 루트. 반환 { hits: [{ file, name, lines }], ms } 또는 { hits: [], skip } */
+function undefFile(file, root) {
+  let on = false; try { on = JSON.parse(readText(path.join(root, 'tools', 'Harness', 'harness.json')).replace(/^﻿/, '')).orch.selfUndefCheck === true; } catch { /* 설정을 못 읽으면 꺼짐(orch-selfcheck.js 기본값과 같음) */ }
+  if (!on) return { hits: [], skip: '꺼짐(harness orch.selfUndefCheck)' };
+  return undefNames(path.dirname(file), root, [path.basename(file)]);
+}
+module.exports = { scan, UNDEF_WEBVIEW, hiddenScanSrc, hiddenScan, undefFile };
+// 사용: node selfcheck-s1.js --undef <파일> → 결과 JSON 1줄
+if (require.main === module && process.argv[2] === '--undef' && process.argv[3]) process.stdout.write(JSON.stringify(undefFile(path.resolve(process.argv[3]), path.join(__dirname, '..', '..'))) + '\n');

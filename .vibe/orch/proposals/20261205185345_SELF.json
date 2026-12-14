@@ -3,7 +3,7 @@
   "at": "2026-12-05T18:53:45+09:00",
   "ms": 1796464425368,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ene 실행 lib 의 doc/asisfacts 고정 경로를 expectdir as is 단계 판정으로",
   "title": "E2E 실행 lib 의 Doc/asisfacts 고정 경로를 expectDir, AS-IS 단계 판정으로",
   "evidence": "crud.ts:99,372 · insertpre.ts:17,46,60,94,107,132 · prereq.ts:16 · saveprobe.ts:58 · btnpopup.ts:19 · condeval.ts:33 · periodasis.ts:22 가 path.join(ROOT,'Doc','asisfacts',…) 고정",
@@ -24,12 +24,180 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T02:45:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T02:45:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8307, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0245"
+    },
+    {
+      "at": "2026-12-13T02:45:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 02:53:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T02:53:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 02:53:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213025307_SELF"
+    },
+    {
+      "at": "2026-12-13T02:53:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 02:49~02:51. 고정 경로 13곳 → 0곳. NSCM 반영 전(.bak_20261213_self0245) 대 반영 뒤 함수 결과 대조 '화면 293, 차이 0', dir = C:\\Projects\\NSCM\\Doc\\asisfacts, na ''. 임시 신규 프로젝트: NSCM 값 읽음 → Doc/spec, '대상 아님'. tsc --noEmit -p tools/E2E/tsconfig.json: 오류 0 → 오류 0. 자기 시험 반영 전후 같음: btnpopup 38/38, condeval 100/100, in · 변경 56개 파일 · 대상 목록 밖 변경 49개: tools/E2E/lib/asisdelete.selftest.js, tools/E2E/lib/btnmodal.selftest.js, tools/E2E/lib/btnpopup.selftest.js, tools/E2E/lib/cellclear.selftest.js, tools/E2E/lib/celledit.selftest.js, tools/E2E/lib/cellfill.selftest.js",
+      "log": ".vibe\\logs\\2026-12-13T02-45-46_20261205185345SELF_claude_orch.log",
+      "sec": 428,
+      "costUsd": 2.0900860000000003,
+      "files": [
+        "tools/E2E/lib/asisdelete.selftest.js",
+        "tools/E2E/lib/btnmodal.selftest.js",
+        "tools/E2E/lib/btnpopup.selftest.js",
+        "tools/E2E/lib/btnpopup.ts",
+        "tools/E2E/lib/cellclear.selftest.js",
+        "tools/E2E/lib/celledit.selftest.js",
+        "tools/E2E/lib/cellfill.selftest.js",
+        "tools/E2E/lib/colsetting.selftest.js",
+        "tools/E2E/lib/condcol.selftest.js",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/E2E/lib/condmemo.selftest.js",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/crud.ts",
+        "tools/E2E/lib/disp2.selftest.js",
+        "tools/E2E/lib/docui.selftest.js",
+        "tools/E2E/lib/dynperiod.selftest.js",
+        "tools/E2E/lib/excelcheck.selftest.js",
+        "tools/E2E/lib/exceldl.selftest.js",
+        "tools/E2E/lib/extrabtn.selftest.js",
+        "tools/E2E/lib/filterkeep.selftest.js",
+        "tools/E2E/lib/griddisp.selftest.js",
+        "tools/E2E/lib/inputcheck.selftest.js",
+        "tools/E2E/lib/insertpre.selftest.js",
+        "tools/E2E/lib/insertpre.ts",
+        "tools/E2E/lib/insertrowconds.selftest.js",
+        "tools/E2E/lib/langlock.selftest.js",
+        "tools/E2E/lib/layout2.selftest.js",
+        "tools/E2E/lib/lookupguard.selftest.js",
+        "tools/E2E/lib/m1upload.selftest.js",
+        "tools/E2E/lib/mergecheck.selftest.js",
+        "tools/E2E/lib/multisel.selftest.js",
+        "tools/E2E/lib/newrow.selftest.js",
+        "tools/E2E/lib/nscm.required.selftest.js",
+        "tools/E2E/lib/numguard.selftest.js",
+        "tools/E2E/lib/pagereg.selftest.js",
+        "tools/E2E/lib/periodasis.selftest.js",
+        "tools/E2E/lib/periodasis.ts",
+        "tools/E2E/lib/popk3.selftest.js",
+        "tools/E2E/lib/prereq.ts",
+        "tools/E2E/lib/rowlink.selftest.js",
+        "tools/E2E/lib/rowlink.u4.selftest.js",
+        "tools/E2E/lib/rowlink.u5.selftest.js",
+        "tools/E2E/lib/rowstate.selftest.js",
+        "tools/E2E/lib/savecheck.selftest.js",
+        "tools/E2E/lib/saveerr.selftest.js",
+        "tools/E2E/lib/savehist.selftest.js",
+        "tools/E2E/lib/savepath.selftest.js",
+        "tools/E2E/lib/saveprobe.ts",
+        "tools/E2E/lib/scenario.selftest.js",
+        "tools/E2E/lib/share5xx.selftest.js",
+        "tools/E2E/lib/shellcheck.selftest.js",
+        "tools/E2E/lib/snap.selftest.js",
+        "tools/E2E/lib/sumcheck.selftest.js",
+        "tools/E2E/lib/viewcheck.selftest.js",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-13T03:03:10+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8337, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 33.2초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161957_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797097489313,
+  "autoFp": "3cc51f829c",
+  "applyStartMs": 1797097542840,
+  "aiEndMs": 1797097974153,
+  "verifyJudge": {
+    "at": "2026-12-13T02:53:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0245",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797097984873,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep \"'Doc', 'asisfacts'\" tools/E2E/lib/*.ts: 반영 전 13곳(crud 2, insertpre 6, prereq, saveprobe, btnpopup, condeval, periodasis 각 1. 개선안의 14곳과 1곳 다름) → 반영 뒤 0곳(Grep 'No matches found')"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "임시 greenfield 프로젝트(VIBE_PROJECT)에서 lib 함수를 node 로 직접 호출. 반영 전 SSP0021 asisInsertSheet = NSCM 'Hold stock', 팝업 버튼 3건 → 반영 뒤 폴더 = <임시>/Doc/spec, ref '대상 아님(AS-IS 단계 대상 아님: 신규 프로젝트, 플랜 3.8.2)', 팝업 버튼 0건, Doc/spec 의 cell_prereq.csv 1행 읽음. crud.ts, saveprobe.ts 는 타입 검사만 함. 브라우저 E2E 실행은 하지 않음, Playwright --list 는 권한 차단으로 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/condeval.ts",
+      "tools/E2E/lib/crud.ts",
+      "tools/E2E/lib/insertpre.ts",
+      "tools/E2E/lib/prereq.ts",
+      "tools/E2E/lib/saveprobe.ts",
+      "tools/E2E/lib/btnpopup.ts",
+      "tools/E2E/lib/periodasis.ts"
+    ],
+    "verify_result": "2026-12-13 02:49~02:51. 고정 경로 13곳 → 0곳. NSCM 반영 전(.bak_20261213_self0245) 대 반영 뒤 함수 결과 대조 '화면 293, 차이 0', dir = C:\\Projects\\NSCM\\Doc\\asisfacts, na ''. 임시 신규 프로젝트: NSCM 값 읽음 → Doc/spec, '대상 아님'. tsc --noEmit -p tools/E2E/tsconfig.json: 오류 0 → 오류 0. 자기 시험 반영 전후 같음: btnpopup 38/38, condeval 100/100, insertpre 10/10, periodasis ALL PASS, saveerr 55/55, insertrowconds 13/13, nscm.required [PASS] 7건",
+    "note": "공용 함수 factsCtx, screenFact 를 condeval.ts 에 둠. 해석 실패 때는 종전 경로 Doc/asisfacts 를 씀. periodasis 는 신규 프로젝트에서 빈 값을 돌려줌(글을 돌려주면 judgePeriodReverse 가 PASS 로 판정). 앞선 반영 20261209232524_SELF 는 condeval.ts 의 EXISTS 해석이며 이 안의 내용은 들어 있지 않았음. 전체 시험은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "공용 spec _trace, _verify 의 Doc/asisfacts 고정 경로를 screenFact, factsCtx 로",
+        "evidence": "Doc/e2e/specs/_trace.spec.ts:89,175,180,421,470 등 40줄, Doc/e2e/specs/_verify.spec.ts 26줄이 path.join(ROOT, 'Doc', 'asisfacts', ...) 고정. 신규 프로젝트에서 lib 는 expectDir 를 읽고 spec 은 NSCM 사실을 읽음",
+        "targets": [
+          "Doc/e2e/specs/_trace.spec.ts",
+          "Doc/e2e/specs/_verify.spec.ts"
+        ],
+        "before_after": "spec 안 고정 경로 → tools/E2E/lib/condeval.ts 의 screenFact(ID, 파일), factsCtx().dir. factsCtx().na 가 있으면 AS-IS 원문에서만 나오는 검사 행을 NA(대상 아님 사유)로 기록",
+        "verify": "grep -c \"'Doc', 'asisfacts'\" Doc/e2e/specs/_trace.spec.ts Doc/e2e/specs/_verify.spec.ts: 지금 40줄, 26줄 → 반영 뒤 0줄, 0줄. tsc --noEmit -p tools/E2E/tsconfig.json 오류 0 유지",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205185345_SELF",
+  "earlyClosed": "2026-12-13T02:53:04+09:00"
 }

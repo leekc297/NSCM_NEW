@@ -1,0 +1,123 @@
+{
+  "id": "20261211_072818_R12_ALL",
+  "at": "2026-12-11T07:28:18+09:00",
+  "ms": 1796941698619,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 같은 원인 반영 실패 2회 사용자 중지 뒤 '사용자 확인 필요' 사건이 다시 조치 중으로 바뀌어 C",
+  "screen": "",
+  "sig": "R12|S13|U21|title|사용자 중지 뒤 '사용자 확인 필요' 사건이 다시 조치 중으로 바뀌어 Claude 가 또 불림|2",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261202152255_INC 2026-12-10 21:14, 20261202152255_INC 2026-12-10 22:14 · 마지막 '반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_offthread.js 실패: exit 1 · PASS 14 · FAIL 1 · FAI'",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|title|사용자 중지 뒤 '사용자 확인 필요' 사건이 다시 조치 중으로 바뀌어 Claude 가 또 불림|2",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-11T08:01:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-11T08:33:49+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 20261202152255_INC 반영 실패 2회(12-10 21:14:55, 22:14:25)는 둘 다 게이트 시험 t_offthread.js ④ 1건 실패임. tools/VibeManager/test/t_offthread.js:72 가 selfcheck-s1.scan 결과 전체를 JSON 문자열로 비교하는데 tools/VibeManager/selfcheck-s1.js:88 반환값 undef, hidden 칸에 걸린 시간 ms 가 들어 있어 게이트 부하에서 두 실행 값이 달라짐. 같은 수정 개선안 4건(20261210184 · 같은 개선안이 이미 있음 20261210220927_INC(pending, 자동 반영 순서 대기) · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261211083341_INC, 20261211083346_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-11T08-01-35_claude_orch.log",
+      "sec": 1917,
+      "turns": 20,
+      "costUsd": 0.9379622000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-11T15:37:26+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261210220927_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-12T12:02:09+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 20261202152255_INC 반영 실패 2회(12-10 21:14:55, 22:14:25)는 둘 다 게이트 시험 t_offthread.js ④ 1건 실패임. tools/VibeManager/test/t_offthread.js:72 가 selfcheck-s1.scan 결과 전체를 JSON 문자열로 비교하는데 tools/VibeManager/selfcheck-s1.js:88 반환값 undef, hidden 칸에 걸린 시간 ms 가 들어 있어 게이트 부하에서 두 실행 값이 달라짐. 같은 수정 개선안 4건(20261210184011_INC 외 3건)은 반영을 시작하지 않은 채 대기 중임(history 0줄).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "selfcheck/result.json S13 항목, 개선안 20261202152255_INC, 20261210222929_SELF, 20261210222930_SELF, 20261210184011_INC, 20261210192344_SELF, 20261210193749_SELF, 20261210220927_INC 의 history 조회",
+        "result": "실패 2회 원인이 같음(t_offthread ④). 같은 수정 안 4건이 pending 이고 history 0줄. 20261202152255_INC 는 20261210222929_SELF 로 대체됐고 이 안도 pending"
+      },
+      {
+        "grade": "A",
+        "what": "orch-usercheck.js:670-735 applyFailRepeat 읽기",
+        "result": "원인 부류 묶음(689-704)과 제목 묶음(718-723)이 같은 실패를 따로 센다. 이번 2건은 '게이트 시험 4건' 사건과 겹침"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_offthread.js 단독 실행(2026-12-11 08:02)",
+        "result": "ALL PASS, 종료코드 0. 부하 없을 때 통과하고 게이트에서 실패하므로 실행 시간에 따라 흔들리는 시험임"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-11 08:02 node tools/VibeManager/test/t_offthread.js 단독 실행, ALL PASS, 종료코드 0(.vibe/orch/selfcheck/t_off_20261211.txt). 게이트 부하에서는 재현하지 않음. 실패 기록은 12-10 21:14:55, 22:14:25 반영 이력에 있음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_offthread.js ④ S1 worker 비교에서 걸린 시간(ms) 칸 제외",
+      "level": "L3",
+      "levelWhy": "같은 원인 반영 실패 2건 이상. 20261202152255_INC 2회, 24시간 게이트 시험 실패 4건(안 3개)이 모두 t_offthread.js ④ 1건임",
+      "dupOf": "20261210184011_INC",
+      "evidence": "t_offthread.js:72 JSON.stringify(q1) === JSON.stringify(q2). selfcheck-s1.js:88 undef `${u.hits.length}건 · ${u.ms}ms`, hidden `${hs.hits.length}건 · ${hs.ms}ms`. 반영 이력 21:14:55, 22:14:25 'S2 t_offthread.js 실패 ④ S1 worker = 같은 스레드'",
+      "targets": [
+        "tools/VibeManager/test/t_offthread.js"
+      ],
+      "before_after": "전: 결과 전체 문자열 비교라 ms 가 다르면 실패함. 후: undef, hidden 칸의 ' · Nms' 를 지우고 items, files, 건수만 비교함",
+      "verify": "node tools/VibeManager/test/t_offthread.js 를 게이트(test/run_all.js)와 함께 실행. 지금 단독 실행은 PASS. 게이트 부하 실행은 반영 전 미측정. 기대값은 게이트에서 ④ PASS, 20261210222929_SELF 반영 게이트에서 새로 어긋난 항목 0건",
+      "rollback": "tools/VibeManager/test/t_offthread.js 를 .bak 백업으로 되돌림"
+    },
+    "followups": [
+      {
+        "title": "U21 제목 묶음이 원인 부류 묶음과 같은 실패를 다시 올리지 않게 함",
+        "evidence": "orch-usercheck.js:718-723 제목 묶음은 byCauseOn 일 때도 돌아감. 이번 20261202152255_INC 2건은 key 'S13|U21|게이트 시험|20261210001840_INC|…' 사건 4건에 이미 들어 있었는데 key 'S13|U21|title|…|2' 로 사건 20261211_072818_R12_ALL 이 하나 더 생김",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+        ],
+        "before_after": "전: byCauseOn 일 때 같은 실패가 부류 사건과 제목 사건 2건으로 올라감. 후: 제목 묶음의 실패가 모두 이번에 올린 부류 묶음에 들어 있으면 warn 으로 내리고 detail 에 부류 key 를 적음",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js 에 이번 표본(같은 안 2회 게이트 시험 실패, 부류 4건)을 넣으면 fail 은 부류 1건만 남음. 반영 전 미측정",
+        "rollback": ".bak 백업으로 orch-usercheck.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "모든 반영 게이트를 막는 시험의 수정 안은 자동 반영 줄 앞으로 보냄",
+        "evidence": "t_offthread 수정 안 4건(20261210184011_INC, 20261210192344_SELF, 20261210193749_SELF, 20261210220927_INC)이 history 0줄로 대기함. 자동 반영 대기 518건(S13 U3, 2026-12-11 06:50). 그동안 다른 안이 같은 시험에서 반영 실패함(12-10 20:29 ~ 12-11 06:50 4건)",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "전: 게이트를 막는 시험의 수정 안이 일반 대기 순서를 따르고, 같은 안이 다시 올라와도 dupOf 로 묶이지 않음. 후: 대상이 최근 반영 실패 원인 시험 파일뿐인 안을 줄 맨 앞에 두고, 같은 대상의 대기 안은 먼저 올라온 안에 묶음",
+        "verify": "같은 시험 실패로 반영 실패가 2건 이상이고 그 시험만 고치는 대기 안이 있을 때 다음 반영 차례가 그 안인지 시험함. 반영 전 미측정",
+        "rollback": ".bak 백업으로 두 파일 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261210220927_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210220927_INC",
+    "at": "2026-12-11T08:33:49+09:00"
+  },
+  "progressAt": "2026-12-11T08:33:49+09:00",
+  "gone": true
+}

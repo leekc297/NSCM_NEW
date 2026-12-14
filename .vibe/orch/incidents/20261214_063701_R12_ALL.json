@@ -1,0 +1,116 @@
+{
+  "id": "20261214_063701_R12_ALL",
+  "at": "2026-12-14T06:37:01+09:00",
+  "ms": 1797197821888,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: resume 시작 때 Claude CLI 가 내는 빈 결과(0턴)를 보고로 세지 않음",
+  "screen": "",
+  "sig": "R12|S8|20261210024501_INC",
+  "count": 2,
+  "repeat": null,
+  "detail": "개선안 20261210024501_INC 반영 2026-12-13 18:27 · 재발 이벤트 1건 · 서명 R12|S13|U67, R12|S13|U68, claude.result",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261210024501_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T06:37:18+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T06:39:30+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213190743_VISION 에 붙임"
+    },
+    {
+      "at": "2026-12-14T06:39:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 재발이 아닌 S8 오판. orch-recursig.js:27 norm 이 원문 조건 'claude.result turns 0 isError false win vma' 에서 type 만 저장해 {type: claude.result} 가 됨. orch-selfcheck.js s8() 이 2026-12-14 06:24:10 VMA#1 정상 보고(turns 8, isError false) 1건을 재발로 셈. · 같은 개선안이 이미 있음 20261213190743_VISION(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T06-37-23_inc20261214063701R12ALL_claude_orch.log",
+      "sec": 121,
+      "turns": 21,
+      "costUsd": 1.2302198,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T08:44:09+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라졌지만 개선안 20261213190743_VISION 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-14T09:53:56+09:00",
+      "by": "VMO",
+      "what": "S8 항목 다시 나옴. 개선안 20261213190743_VISION 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213190743_VISION",
+    "at": "2026-12-14T06:39:31+09:00"
+  },
+  "progressAt": "2026-12-14T06:39:31+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "재발이 아닌 S8 오판. orch-recursig.js:27 norm 이 원문 조건 'claude.result turns 0 isError false win vma' 에서 type 만 저장해 {type: claude.result} 가 됨. orch-selfcheck.js s8() 이 2026-12-14 06:24:10 VMA#1 정상 보고(turns 8, isError false) 1건을 재발로 셈.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl, 사건 파일, 저장된 서명과 원문 조건 대조",
+        "result": "효력(2026-12-13 23:16:14) 뒤 원문 조건에 맞는 줄 0건, U67·U68 사건 0건, claude.preResult 0건. 재발로 센 줄은 turns 8 정상 보고 1건"
+      },
+      {
+        "grade": "A",
+        "what": "같은 원인 대기 안 대조와 재발 건수 계산",
+        "result": "20261211154921_INC 는 24시간 창에서 n 1, base 0, recur true 라 이 건을 풀지 못함. 종류만 있는 조건을 뺀 서명은 n 0, recur false 로 20261213190743_VISION 단계 2 와 맞음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-14 06:38 node 로 orch-recursig.js hits 계산: 저장된 서명 n 1, base 0, recur true. 종류만 있는 조건을 뺀 서명 n 0, base 0, recur false. node tools/VibeManager/test/t_orch_recursig.js tools/VibeManager = ALL PASS(현재 코드 기준). 코드 수정 없음, 20261213190743_VISION 반영 뒤 값은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L3",
+    "levelWhy": "이벤트 조건이 있는 저장 서명 73개 중 19개가 같은 norm 손실을 가짐. 같은 손실로 난 S8 오판이 이 건 외에 20261211_153724_R12_ALL, 20261212_181420_R12_ALL 2건 있어 오판 2건 이상 조건 충족",
+    "proposal": {
+      "title": "S8 재발 판정: 종류만 남은 저장 서명을 세지 않음(20261210024501_INC 사례 추가, 대기 안 20261213190743_VISION 과 같음)",
+      "dupOf": "20261213190743_VISION",
+      "evidence": "사건 20261214_063701_R12_ALL. 원문 조건 incidents/20261210_010044_R12_ALL_2.json 'claude.result turns 0 isError false win vma' → 저장값 proposals/20261210024501_INC.json {type: claude.result}. orch-recursig.js:27. 재발로 센 줄 events.jsonl 2026-12-14 06:24:10 turns 8. 24시간 창 n 1, base 0, recur true 라 20261211154921_INC 만으로는 이 항목이 남음",
+      "targets": [
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "before_after": "변경 전: 종류만 있는 이벤트 조건도 세어 정상 claude.result 1건을 재발로 올림. 변경 후: 종류만 있고 표본이 없는 조건은 unproven 으로 두고 세지 않음. 같은 서명의 좁은 규칙 R12|S13|U67, R12|S13|U68 은 종전대로 셈. 내용은 20261213190743_VISION 단계 2 와 같음",
+      "verify": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 에 표본 추가: rules R12|S13|U67, R12|S13|U68 + events {type: claude.result}, 효력 뒤 24시간 안 turns 8 결과 1건, 기준 구간 0건 → S8 항목 0건. 같은 서명에서 효력 뒤 R12|S13|U67 사건 1건 → 항목 1건. 지금 잰 값 = result.json 2026-12-14 06:36:31 의 S8|20261210024501_INC 항목 1건. 이 변경만으로 기대하는 값 = 0건",
+      "rollback": "orch-recursig.js, orch-selfcheck.js 와 시험 파일을 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "저장 서명 73개 중 19개가 같은 손실, 같은 손실로 난 S8 오판 3건",
+      "recurSig": {
+        "rules": [
+          "R12|S8|20261210024501_INC"
+        ],
+        "funcs": [
+          "orch-recursig.js:norm",
+          "orch-recursig.js:hits",
+          "orch-selfcheck.js:s8"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261213190743_VISION",
+  "gone": false,
+  "lastAt": "2026-12-14T00:53:56.427Z",
+  "lastMs": 1797209636427
+}

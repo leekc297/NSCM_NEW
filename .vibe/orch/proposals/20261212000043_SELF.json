@@ -1,0 +1,233 @@
+{
+  "id": "20261212000043_SELF",
+  "at": "2026-12-12T00:00:43+09:00",
+  "ms": 1797001243245,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|pulsemode사용자승인필요팝업에서확인보류제거가하는일needactn",
+  "title": "사용자 지시 R487 같은 문제: tools/VibeManager/orchestra.js:709 PULSE MODE '사용자 승인 필요' 팝업에서 확인, 보류, 제거가 하는 일(NEED_ACT 688줄)이 title 툴팁에만 있어 화면에 보이지 않고 권장안 ",
+  "evidence": "규칙 R487 \"사람 판단 팝업은 권장안이 하는 일을 설명하고 권장안 외 선택지 목록을 같이 보이며 선택지마다 고르면 바뀌는 결과를 1줄로 적음\" (원래 지시 2026-12-07 10:35 \"VMO 에서 BATCH JOB 진행 시 사용자 판단을 받아야 하는 경우에 POPUP 을 기동해서 사용자회신을 받도록 처리되고 있습니다. 여러개을 때 순차구조로 답을 받도록 진행했습니다. 권장안을 기본으로 제안해달라는 요구도 정상 반영 되어 있습니다. 하지만 권장안이 무슨 일을 하는지에 \") · tools/VibeManager/orchestra.js:709 return '<div class=\"ja-r\" title=\"'+esc(x.line+' · '+x.id)+'\"><span>'+esc(x.line+' · '+(KO?'다음 행동: ':'Next: ')+x.next)+'</span>'+needBtn('confirm','data-ja',String(n))+needBtn('snooze','data-ja',String",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_load_rings.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_need_act.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "행 아래에 선택지마다 '이름(권장): NEED_ACT[act][2]' 를 1줄씩 보이고 확인에 권장 표시를 붙임. 사건 보기, 나중에도 결과 1줄을 같은 목록에 넣음. 웹뷰 구문은 t_webview_syntax.js 로 확인",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T06:09:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T06:12:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8343, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 05:45:20), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0609"
+    },
+    {
+      "at": "2026-12-13T06:12:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 06:16:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T06:27:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 43개 파일 통과, 시험 40개 통과(23.7초), 문장 규칙 위반 0 · 652.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 06:27:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213062735_SELF"
+    },
+    {
+      "at": "2026-12-13T06:27:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-13 06:14~06:15. (1) node --check tools/VibeManager/orchestra.js: SYNTAX_OK → SYNTAX_OK. (2) t_orbit_ask.js 에 더한 R487 시험 3건: 반영 전 'FAIL R487 선택지 설명 5줄(확인, 보류, 제거, 사건 보기, 나중에) []', 'SOME FAIL' → 반영 뒤 R487 3건 PASS, 'ALL PASS'. (3) t_webview_syntax.js: ALL PASS → ALL PASS('PASS orchestra(ko): 스크 · 변경 10개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orchestra.js.style.csv, tools/AsisLive/host/bin/AsisLive.Host.exe, Doc/asislive/_run.lock",
+      "log": ".vibe\\logs\\2026-12-13T06-12-59_20261212000043SELF_claude_orch.log",
+      "sec": 209,
+      "costUsd": 0.9015006,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/AsisLive/host/AsisLiveHost.cs",
+        "tools/AsisLive/host/bin/AsisLive.Host.exe",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orbit_ask.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "Doc/asislive/_run.lock"
+      ]
+    },
+    {
+      "at": "2026-12-13T06:40:30+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8351, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 44.2초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:29:55+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사람 판단 팝업은 권장안이 하는 일을 설명하고 권장안 외 선택지 목록을 같이 보이며 선택지마다 고르면 바뀌는 결과를 1줄로 적음 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R487|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_load_rings.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_need_act.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797109744142,
+  "autoFp": "715213ea67",
+  "applyStartMs": 1797109976862,
+  "aiEndMs": 1797110188780,
+  "verifyJudge": {
+    "at": "2026-12-13T06:16:39+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 43개 파일 통과, 시험 40개 통과(23.7초), 문장 규칙 위반 0 · 652.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0609",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797110852623,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orbit_ask.js"
+    ],
+    "verify_result": "2026-12-13 06:14~06:15. (1) node --check tools/VibeManager/orchestra.js: SYNTAX_OK → SYNTAX_OK. (2) t_orbit_ask.js 에 더한 R487 시험 3건: 반영 전 'FAIL R487 선택지 설명 5줄(확인, 보류, 제거, 사건 보기, 나중에) []', 'SOME FAIL' → 반영 뒤 R487 3건 PASS, 'ALL PASS'. (3) t_webview_syntax.js: ALL PASS → ALL PASS('PASS orchestra(ko): 스크립트 1개 구문', 'PASS orchestra(en): 스크립트 1개 구문'). (4) t_need_act.js: ALL PASS → ALL PASS. (5) 반영 뒤만 실행: t_webview_kit, t_longsess, t_longsess_hold, t_orch_orbit, t_orbit_board_cover, t_orbit_runidle, t_dblscroll_orbit, t_orch_bjrun, t_webview_theme_sel, t_orch_usercheck, t_orch_userrule 에서 ALL PASS, 실패 줄 없음. (6) doc_style.py orchestra.js --quiet: 위반 0 → 위반 0. 전체 시험 run_all.js 는 미실행(묶음 끝 VMO 게이트가 실행)",
+    "verify_items": [],
+    "note": "orchestra.js 에 needOpts() 와 #jvAsk .ja-o CSS 를 더하고 jvAsk 의 사람 확인 행 뒤에 붙임. 권장 표시는 설명 줄 '확인(권장)'에 붙였고 단추 글 '확인'은 그대로 둠. 나머지 시험 파일 targets 는 고칠 것이 없어 손대지 않음. 실제 PULSE 화면 표시는 미확인(창 다시 로드 필요)",
+    "followups": [
+      {
+        "title": "PULSE 팝업 긴 대화 건의 선택지(새 대화로 옮기기, 보류, 지우기, 새 세션) 결과가 툴팁에만 있음",
+        "evidence": "규칙 R487. tools/VibeManager/orchestra.js jvAsk 의 r.kind==='long' 행은 longBtns 설명을 title 로만 넣고, '새 대화로 옮기기' 단추에는 title 도 없음",
+        "targets": [
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/test/t_orbit_ask.js"
+        ],
+        "before_after": "긴 대화 행 아래에도 ja-o 목록으로 선택지 4개의 결과를 1줄씩 보임. longBtns 의 설명 글을 상수로 빼서 단추 title 과 목록이 같은 글을 씀",
+        "verify": "node tools/VibeManager/test/t_orbit_ask.js tools/VibeManager. 지금 값: 긴 대화 1건, 사람 확인 1건일 때 ja-o 목록 1개(R487 시험 3번째 PASS). 기대값: 목록 2개. 이 시험의 'R487 사람 확인 건에만 1번' 조건도 2개로 고침",
+        "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212000043_SELF",
+  "earlyClosed": "2026-12-13T06:27:33+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
+}

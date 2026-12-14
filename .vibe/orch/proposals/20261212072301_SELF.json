@@ -1,0 +1,173 @@
+{
+  "id": "20261212072301_SELF",
+  "at": "2026-12-12T07:23:01+09:00",
+  "ms": 1797027781339,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|answerlangko",
+  "title": "사용자 지적 감지기 추가 U93 answerLangKo: AI 답변이 한글 대신 영문으로 나옴",
+  "evidence": "사용자 지적(2026-12-08T11:37:23+09:00) \"대화는 한글로.. 왜 영문이 나오는 걸까요?\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 answerLangKo 없음 → 추가. 판정: AI 답변 블록 글자 중 한글 비율이 정한 값 미만인 답변이 있으면 실패(코드, 경로 제외) · 읽을 기록: .vibe/history/*/*/console.jsonl 의 assistant 답변 text. user_checks.json U93 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13 23:31:54",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261210000602_SELF): U93 answerLangKo 를 새로 만들지 않고 U75 감지기 aiReplyLanguage 로 연결 / user_checks.json U93 증상 'AI 답변이 한글 대신 영문으로 나옴' 이 U75 와 같음. orch-usercheck.js check() 는 같은 감지기를 여러 지적이 함께 쓸 수 있음(U62, U63, U64 가 extHostBlock 을 같이 씀)"
+    },
+    {
+      "at": "2026-12-14T03:08:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T03:09:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8779, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 03:01:53), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0308"
+    },
+    {
+      "at": "2026-12-14T03:09:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T03:12:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(13.2초), 문장 규칙 위반 0 · 83.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-14T03:12:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: 반영 전 ALL PASS(U93 표본 없음, 2026-12-14 03:10:14) → 반영 뒤 ALL PASS(U93 줄 12건 PASS, 03:10:45~03:10:54). 출력 줄 'PASS 원장 U93 answerLangKo active + 감지기 함수 있음', 'PASS U93 실패 표본: 영문 답변 2건 = 실행 1건으로 묶음', 'PASS U93 check() 결과에 U93 실패'. node --check orch-usercheck.js 오류 없음. doc_style.py orch-u · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T03-09-20_20261212072301SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 1.2014888,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T03:23:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8798, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 90.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U93",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797185321153,
+  "autoFp": "aff22ad82b",
+  "applyStartMs": 1797185358744,
+  "aiEndMs": 1797185488743,
+  "verifyJudge": {
+    "at": "2026-12-14T03:11:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(13.2초), 문장 규칙 위반 0 · 83.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0308",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797185578647,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. U93 표본 11건과 원장 확인 1건 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_usercheck.js: 반영 전 ALL PASS(U93 표본 없음, 2026-12-14 03:10:14) → 반영 뒤 ALL PASS(U93 줄 12건 PASS, 03:10:45~03:10:54). 출력 줄 'PASS 원장 U93 answerLangKo active + 감지기 함수 있음', 'PASS U93 실패 표본: 영문 답변 2건 = 실행 1건으로 묶음', 'PASS U93 check() 결과에 U93 실패'. node --check orch-usercheck.js 오류 없음. doc_style.py orch-usercheck.js: 위반 0 → 위반 0. 실제 이력 실행(03:11:05): 판정 시각 12-11 23:00 = 실패 3건(표시 상한 3건), 12-14 03:10 = 0건",
+    "note": "targets 의 나머지 시험 파일 22개는 before_after 에 변경 내용이 없어 고치지 않음. user_checks.json 은 U93 status 값만 바꿈. run_all.js 는 지시에 따라 미실행. 영문 답변의 원인 조치는 이 안의 범위 밖이라 하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261212072301_SELF",
+  "earlyClosed": "2026-12-14T03:12:59+09:00"
+}

@@ -103,7 +103,68 @@
   "levelWhy": "같은 원인 반영 실패 2건(20261202163134_SELF 12-03 11:59, 12-04 08:00). 승인 판정과 실행 폴더 목록이 따로 있어 저장소 밖 대상 안마다 되풀이되는 구조",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-11T14:31:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T14:35:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7910, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 1, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1431"
+    },
+    {
+      "at": "2026-12-11T14:35:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T14:36:01+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 85개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T14:38:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T14:38:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7910, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 14:35:02), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1438"
+    },
+    {
+      "at": "2026-12-11T14:38:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11 15:08:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-11T15:12:53+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_harness_ps1_parse.js, t_reap_orphans.js, t_spec_ctx.js 81.9초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-11T15:12:58+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 86개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-11T15:12:58+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/WORKLOG.md · 새로 어긋난 항목 2건은 개선안 실패로 세지 않음 · 대상 파일 86개 되돌림(orch-agent.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: node -e \"const fs=require('fs'),p=require('path');const T=p.join(require('os').tmpdir(),'vmcopy_execdirs');fs.rmSync(T,{). 덮기 전 파일 tools/VibeManager/orch-agent.js.bak_prerestore_20261211_151258 / orch-selfcheck.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: node -e \"const fs=require('fs'),p=require('path');const T=p.join(require('os').tmpdir(),'vmcopy_execdirs');fs.rmSync(T,{). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_20261211_151258 / t_orch_selfcheck_eligible.js AI 편집 2건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-11 15:12:59",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 34분 37초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_exec_dirs.js"
   ],
@@ -226,12 +287,42 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:14:59",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "시간 초과 보류(반영 시도 34분 37초, 따로 보완)",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 1,
+  "autoMs": 1796967502840,
+  "autoFp": "564e442645",
+  "applyStartMs": 1796967536545,
+  "interrupted": true,
+  "aiEndMs": 1796969301828,
+  "heldFollowups": [
+    {
+      "title": "t_decide_popup_np.js ④ 반영 세션 권한 검사를 코드 글자 대신 execDirs 결과로 확인",
+      "evidence": "tools/VibeManager/test/t_decide_popup_np.js:71 이 orch-agent.js 의 'for (const d of Array.isArray(opts.addDirs) ? opts.addDirs : [])' 글자를 찾음. 14:45 전체 시험에서 이 줄을 execDirs 로 옮기자 ④ FAIL",
+      "targets": [
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/orch-agent.js"
+      ],
+      "before_after": "전: 코드 글자 비교라 같은 동작을 다른 모양으로 쓰면 실패함. 후: ag.execDirs(null, { cfg: {}, extra: ['D:/x'] }) 에 d:/x 가 들어가는지로 확인하고, orch-agent.js runClaude 의 extraDirs 반복 줄을 execDirs(opts.pr || null, { cfg, extra: opts.addDirs }) 한 줄로 줄임",
+      "verify": "node tools/VibeManager/test/t_decide_popup_np.js tools/VibeManager → 지금 ALL PASS(15:02). 반영 뒤 기대 ALL PASS, t_orch_exec_dirs 정규식도 extra: opts.addDirs 로 맞춤",
+      "rollback": "t_decide_popup_np.js:71 과 orch-agent.js runClaude 두 줄을 이번 반영 상태로 되돌림",
+      "impact": "fix"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-11T15:08:26+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
   },
-  "autoWaitMs": 1801527299078,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "autoWaitMs": 1802153579541,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-11 15:12:59",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 2077
+  }
 }

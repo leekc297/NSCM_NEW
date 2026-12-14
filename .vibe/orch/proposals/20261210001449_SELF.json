@@ -1,0 +1,326 @@
+{
+  "id": "20261210001449_SELF",
+  "at": "2026-12-10T00:14:49+09:00",
+  "ms": 1796829289169,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/next prompt.js|추천프롬프트생성promptclean에사용자가진행하지않겠다고한작업예파워빌더",
+  "title": "사용자 지시 R464 같은 문제: tools/VibeManager/next-prompt.js:27 추천 프롬프트 생성(PROMPT, clean)에 사용자가 진행하지 않겠다고 한 작업(예: 파워빌더 관련)을 거르는 목록이 없음. workbench.js:4741 ",
+  "evidence": "규칙 R464 \"사용자가 진행하지 않겠다고 한 작업은 추천 프롬프트, BATCH JOB 대기 항목, 다음 작업 안내에서 뺌\" (원래 지시 2026-12-04 13:47 \"지금 파워빌더 관련 작업 진행 하지 않겠습니다. 이 작업 관련 추천 하지마세요. 현재 batch job 진행의 최초 목적은 프로젝트 개념을 도입하는 것 이였습니다. 이 목적을 위해서 batch job 이 잘 돌아가고 있는지 , 대기중인 작업에 누락은 없는지 확인 해주세요.\") · tools/VibeManager/next-prompt.js:27 function make(p, ask, result, o) {",
+  "targets": [
+    "tools/VibeManager/next-prompt.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_sugg_reply.js"
+  ],
+  "before_after": "사용자 제외 주제 원장(예: harness.json orch.excludeTopics 또는 .vibe/orch/user_excluded.json)을 읽어 PROMPT 에 '아래 주제는 추천하지 않음' 줄로 넣고, clean() 에서 제외 낱말이 든 글은 null 로 버림. 원장이 비면 종전과 같음",
+  "verify": "node --check tools/VibeManager/next-prompt.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/next-prompt.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T04:49:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:52:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449"
+    },
+    {
+      "at": "2026-12-10T04:52:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 04:54:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T04:55:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(3.2초), 문장 규칙 위반 0 · 56초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 04:55:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261210045510_SELF, 20261210045513_SELF"
+    },
+    {
+      "at": "2026-12-10T04:55:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. 반영 전 → 반영 뒤: node --check next-prompt.js 통과 → 통과(시험 2개도 SYNTAX_OK). doc_style next-prompt.js '문장 6 | 위반 0' → '문장 7 | 위반 0'. node test/t_decide_popup_np.js tools/VibeManager → 'PASS ① 제외 원장 있음 = 지시문에 추천하지 않을 주제 줄, 그 낱말 든 답은 버림', 'PASS ① 제외 목록 빔 = 지시문 종전과 같음', 'ALL PASS'. node test/t_su · 변경 17개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_longsess.js",
+      "log": ".vibe\\logs\\2026-12-10T04-52-08_20261210001449SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 0.7218518,
+      "files": [
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vq-route.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:09:53+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:53+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:13:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:16:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513"
+    },
+    {
+      "at": "2026-12-10T05:16:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:16:27+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:53.125Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10 05:17:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T05:17:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(0.3초), 문장 규칙 위반 0 · 26.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:17:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. 반영 전 → 반영 뒤: node --check next-prompt.js 통과 → 통과(시험 2개도 SYNTAX_OK). doc_style next-prompt.js '문장 6 | 위반 0' → '문장 7 | 위반 0'. node test/t_decide_popup_np.js tools/VibeManager → 'PASS ① 제외 원장 있음 = 지시문에 추천하지 않을 주제 줄, 그 낱말 든 답은 버림', 'PASS ① 제외 목록 빔 = 지시문 종전과 같음', 'ALL PASS'. node test/t_su · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-52-08_20261210001449SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:17+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:17+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:33:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:35:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0533"
+    },
+    {
+      "at": "2026-12-10T05:35:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:35:42+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:17.007Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10 05:36:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T05:36:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 2개 통과(0.4초), 문장 규칙 위반 0 · 7.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T05:36:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 실행. 반영 전 → 반영 뒤: node --check next-prompt.js 통과 → 통과(시험 2개도 SYNTAX_OK). doc_style next-prompt.js '문장 6 | 위반 0' → '문장 7 | 위반 0'. node test/t_decide_popup_np.js tools/VibeManager → 'PASS ① 제외 원장 있음 = 지시문에 추천하지 않을 주제 줄, 그 낱말 든 답은 버림', 'PASS ① 제외 목록 빔 = 지시문 종전과 같음', 'ALL PASS'. node test/t_su · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-52-08_20261210001449SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:36+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T04:37:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T04:39:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7813, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261211_self0437"
+    },
+    {
+      "at": "2026-12-11T04:39:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T04:39:51+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/next-prompt.js)"
+    },
+    {
+      "at": "2026-12-11 04:42:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-11T04:44:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7819, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 next-prompt.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-11 04:44:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261211044411_SELF"
+    },
+    {
+      "at": "2026-12-11T04:44:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-11 04:3x): node --check tools/VibeManager/next-prompt.js CHECK_OK, t_decide_popup_np.js PASS 24, t_sugg_reply.js 'ALL PASS', doc_style 위반 0 → 반영 뒤(04:41:27): node --check next-prompt.js, t_decide_popup_np.js, t_sugg_reply.js 'CHECK_OK1/2/3'. t_decide_popup_np.js 'PASS ① 제외 주제 낱말 든 글 = 버 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-11T04-39-53_claude_orch.log",
+      "sec": 125,
+      "costUsd": 1.0849356,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:37:32+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 진행하지 않겠다고 한 작업은 추천 프롬프트, BATCH JOB 대기 항목, 다음 작업 안내에서 뺌 규칙을 tools/VibeManager/next-prompt.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R464|tools/VibeManager/next-prompt.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_sugg_reply.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796931439740,
+  "autoFp": "3669d1651c",
+  "applyStartMs": 1796931588067,
+  "aiEndMs": 1796931718978,
+  "verifyJudge": {
+    "at": "2026-12-11T04:42:08+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7819, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261211_self0437",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "next-prompt.js"
+  ],
+  "synced": [
+    "next-prompt.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/next-prompt.js",
+      "tools/VibeManager/test/t_decide_popup_np.js",
+      "tools/VibeManager/test/t_sugg_reply.js"
+    ],
+    "verify_result": "반영 전(2026-12-11 04:3x): node --check tools/VibeManager/next-prompt.js CHECK_OK, t_decide_popup_np.js PASS 24, t_sugg_reply.js 'ALL PASS', doc_style 위반 0 → 반영 뒤(04:41:27): node --check next-prompt.js, t_decide_popup_np.js, t_sugg_reply.js 'CHECK_OK1/2/3'. t_decide_popup_np.js 'PASS ① 제외 주제 낱말 든 글 = 버림(대소문자 무시), 없으면 종전', 'PASS ① 제외 원장 없음 = 빈 목록', 'PASS ① 제외 원장 읽기(off 항목 뺌)', 'PASS ① 제외 원장 있음 = 지시문에 추천하지 않을 주제 줄, 그 낱말 든 답은 버림', 'PASS ① 제외 목록 빔 = 지시문 종전과 같음', 'ALL PASS'. t_sugg_reply.js 'PASS ⑦ AI 추천 정리 = 사용자 제외 주제 낱말 든 글 버림(R464)', 'ALL PASS'. t_next_prompt_echo.js(04:41:36) PASS 7, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/next-prompt.js --quiet 'next-prompt.js | 문장 7 | 위반 0 |'(반영 전 0 → 0). run_all.js 는 VMO 게이트가 반영 전후로 판정하므로 이번에 실행하지 않음.",
+    "verify_items": [],
+    "note": "12-10 04:55 에 같은 안이 반영(CHANGELOG.md 1612~1617줄)됐지만 그 뒤 보낸 글 되풀이 버림 보완(recent, similar, clean2)이 같은 파일을 덮어써 R464 코드가 빠짐. 근거 = next-prompt.js.bak_prerestore_20261210_054535 와 지금 파일 diff. 지금 파일을 다시 읽고 Edit 로 필요한 줄만 고쳐 되풀이 버림(clean2)과 제외 주제 버림을 같이 둠. 20261209235056_SELF(R450 되묻는 글)는 next-prompt.js:21 에 반영돼 있고 이번 안과 원인이 다름. 원장 .vibe/orch/user_excluded.json 은 아직 없어 지금 걸러내는 주제 0개(목록이 비면 종전 동작과 같음).",
+    "followups": [
+      {
+        "title": "R464 제외 주제 원장 .vibe/orch/user_excluded.json 만들기(파워빌더)",
+        "evidence": "ls .vibe/orch/user_excluded.json → No such file or directory(2026-12-11 04:3x). harness.json orch 에 excludeTopics 없음(node -e 키 검색 결과 [])",
+        "targets": [
+          ".vibe/orch/user_excluded.json"
+        ],
+        "before_after": "전: 원장 없음, 파워빌더 추천을 거르지 않음 → 후: {\"topics\":[{\"words\":[\"파워빌더\",\"PowerBuilder\"],\"why\":\"2026-12-04 13:47 사용자 지시\"}]}",
+        "verify": "node -e \"console.log(require('./tools/VibeManager/next-prompt').excluded({root:process.cwd()}))\" 지금 [] → 기대 [ '파워빌더', 'PowerBuilder' ]",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261210001449_SELF",
+  "earlyClosed": "2026-12-10T05:36:25+09:00",
+  "noWave": true,
+  "appliedMs": 1796931849407,
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
+}

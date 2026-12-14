@@ -1,0 +1,203 @@
+5160                  , A.FCST_ETD_DATE
+5161                  , A.ETD_DATE
+5162                  , A.ORIGIN_FROM_DIVISION_ID
+5163                  , A.ORIGIN_TO_DIVISION_ID;
+5164 None
+5165             /* -------------4------------ [I]WH_STOCK */
+5166             INSERT INTO GT_SSP0015_ROWDATA
+5167                    (DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ, ITEM_ID, FROM_SITE, TO_SITE, MEASURE
+5168                   , YYYYMMDD, BOD_ID, QTY, INCOTERMS, TRANSPORT_MODE, PROJECT_CODE, FCST_TYPE, CONFIRM_ID
+5169                   , ORIGIN_FROM_DIVISION_ID, ORIGIN_TO_DIVISION_ID)
+5170             SELECT Z.DIVISION_ID
+5171                  , Z.PLAN_START_YYYYMMDD
+5172                  , Z.PLAN_TYPE
+5173                  , Z.SEQ
+5174                  , Z.ITEM_ID
+5175                  , Z.FROM_SITE
+5176                  , '-'
+5177                  , 'WH_STOCK'
+5178                  , Z.YYYYMMDD
+5179                  , '-'
+5180                    /* 전일 WH_IN , 전일 SHIP_CONFIRM 누적 */
+5181                  , (CASE WHEN V_PLAN_START_YYYYMMDD < Z.YYYYMMDD
+5182                          THEN (SELECT NVL(SUM(CASE X.MEASURE WHEN 'SHIP_CONFIRM'    THEN -1 * NVL(X.QTY, 0)
+5183                                                              WHEN 'POSTP_PLAN'      THEN -1 * NVL(X.QTY, 0)
+5184                                                              WHEN 'MES_FCS_HOLD'    THEN -1 * NVL(X.QTY, 0)
+5185                                                              WHEN 'WH_IN'           THEN      NVL(X.QTY, 0)
+5186                                                              WHEN 'MES_FCS_RELEASE' THEN      NVL(X.QTY, 0)
+5187                                                         ELSE 0.0 END), 0)
+5188                                  FROM GT_SSP0015_ROWDATA X
+5189                                 WHERE 1 = 1
+5190                                   AND X.DIVISION_ID         = Z.DIVISION_ID
+5191                                   AND X.PLAN_START_YYYYMMDD = Z.PLAN_START_YYYYMMDD
+5192                                   AND X.PLAN_TYPE           = Z.PLAN_TYPE
+5193                                   AND X.SEQ                 = Z.SEQ
+5194                                   AND X.ITEM_ID             = Z.ITEM_ID
+5195                                   AND X.FROM_SITE           = Z.FROM_SITE
+5196                                   AND X.MEASURE IN ('SHIP_CONFIRM', 'WH_IN', 'POSTP_PLAN', 'MES_FCS_HOLD', 'MES_FCS_RELEASE')
+5197                                   AND X.YYYYMMDD >= V_DATA_START_YYYYMMDD
+5198                                   AND X.YYYYMMDD  < Z.YYYYMMDD)
+5199                          ELSE 0 END)
+5200                    /* 당일 OWMS 재고 */
+5201                    + NVL(BOH.QTY, 0)
+5202                    /* 2020.09.09 KBK : POUCH_WH_IN_DAY 처리 */
+5203                    - (CASE WHEN V_PLAN_START_YYYYMMDD <= Z.YYYYMMDD
+5204                            THEN CASE WHEN NVL(B.SEGMENT3, '/') = 'P' THEN NVL(B.WH_IN_QTY2, 0) ELSE 0 END
+5205                            ELSE 0 END)
+5206                    /* HOLD 재고 제외 */
+5207 --                 - NVL((SELECT SUM(H.HOLD_QTY)
+5208 --                          FROM SSP_ANL_HOLD_STOCK H
+5209 --                             , SCM_SYS_CALENDAR_M C
+5210 --                         WHERE H.DIVISION_ID         = V_DIVISION_ID
+5211 --                           AND H.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5212 --                           AND H.PLAN_TYPE           = V_PLAN_TYPE
+5213 --                           AND H.SEQ                 = V_SEQ
+5214 --                           AND C.BASIS_YYYYMMDD >= H.HOLD_YYYYMMDD
+5215 --                           AND C.BASIS_YYYYMMDD <= H.RELEASE_YYYYMMDD
+5216 --                           AND C.BASIS_YYYYMMDD >= V_DATA_START_YYYYMMDD
+5217 --                           AND C.BASIS_YYYYMMDD  < V_DATA_END_YYYYMMDD
+5218 --                           AND H.DIVISION_ID = Z.DIVISION_ID
+5219 --                           AND H.FROM_SITE   = Z.FROM_SITE
+5220 --                           AND H.ITEM_ID     = Z.ITEM_ID
+5221 --                           AND C.BASIS_YYYYMMDD = Z.YYYYMMDD
+5222 --                         GROUP BY H.DIVISION_ID, H.FROM_SITE, H.ITEM_ID, C.BASIS_YYYYMMDD), 0) AS QTY
+5223                    - NVL(IA.HOLD_QTY, 0) AS QTY
+5224                  , '/'
+5225                  , '-'
+5226                  , '/'
+5227                  , '/'
+5228                  , '-'
+5229                  , Z.DIVISION_ID
+5230                  , Z.DIVISION_ID
+5231               FROM (
+5232                     SELECT DISTINCT
+5233                            P.DIVISION_ID
+5234                          , P.PLAN_START_YYYYMMDD
+5235                          , P.PLAN_TYPE
+5236                          , P.SEQ
+5237                          , P.ITEM_ID
+5238                          , P.FROM_SITE
+5239                          , P.YYYYMMDD
+5240                       FROM GT_SSP0015_ROWDATA P
+5241                      WHERE 1 = 1
+5242                        AND P.DIVISION_ID         = V_DIVISION_ID
+5243                        AND P.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5244                        AND P.PLAN_TYPE           = V_PLAN_TYPE
+5245                        AND P.SEQ                 = V_SEQ
+5246                        AND P.MEASURE IN ('SHIP_CONFIRM', 'WH_IN', 'POSTP_PLAN', 'MES_FCS_HOLD', 'MES_FCS_RELEASE')
+5247                        AND P.YYYYMMDD >= V_DATA_START_YYYYMMDD
+5248                        AND P.YYYYMMDD <= P_TO_YYYYMMDD
+5249                    ) Z
+5250                  , (SELECT XA.DIVISION_ID
+5251                          , XA.PLAN_START_YYYYMMDD
+5252                          , XA.PLAN_TYPE
+5253                          , XA.SEQ
+5254                          , XA.FROM_SITE
+5255                          , XA.ITEM_ID
+5256                          , SUM(XA.QTY) AS QTY
+5257                       FROM (
+5258                             SELECT A.DIVISION_ID, A.PLAN_START_YYYYMMDD, A.PLAN_TYPE, A.SEQ, A.FROM_SITE, A.ITEM_ID
+5259                                  , (CASE WHEN NVL(C.SEGMENT3, '/') = 'P' THEN SUM(A.LOT_QTY_MES) ELSE 0 END) AS QTY
+5260                               FROM SSP_ANL_MES_FCS_STOCK_40_C A
+5261                                  , SCP_MST_FINAL_ITEM B
+5262                                  , SCM_ADM_LOOKUP_MASTER_DETAIL C
+5263                              WHERE B.DIVISION_ID(+) = A.DIVISION_ID
+5264                                AND B.ITEM_ID(+)     = A.ITEM_ID
+5265                                AND C.LOOKUP_TYPE(+) = 'CELL_TYPE_CODE'
+5266                                AND C.VALID_YN(+)    = 'Y'
+5267                                AND C.SEGMENT1(+)    = B.CELL_TYPE_GROUP_CODE
+5268                                AND A.DIVISION_ID         = V_DIVISION_ID
+5269                                AND A.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5270                                AND A.PLAN_TYPE           = V_PLAN_TYPE
+5271                                AND A.SEQ                 = V_SEQ
+5272                                AND A.AVAILABLE_YN       <> 'N'
+5273 --                               AND NVL(A.CHANGE_STATUS, '-') <> 'D'
+5274                                AND NVL(A.CHANGE_STATUS, '/') <> 'D'
+5275                              GROUP BY A.DIVISION_ID, A.PLAN_START_YYYYMMDD, A.PLAN_TYPE, A.SEQ, A.FROM_SITE, A.ITEM_ID, C.SEGMENT3
+5276                             UNION ALL
+5277                             SELECT A.DIVISION_ID, A.PLAN_START_YYYYMMDD, A.PLAN_TYPE, A.SEQ, A.FROM_SITE, A.ITEM_ID
+5278                                  , SUM(A.AVAILABLE_QTY) AS QTY
+5279                               FROM SSP_ANL_OWMS_STOCK_C A
+5280                              WHERE 1 = 1
+5281                                AND A.DIVISION_ID         = V_DIVISION_ID
+5282                                AND A.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5283                                AND A.PLAN_TYPE           = V_PLAN_TYPE
+5284                                AND A.SEQ                 = V_SEQ
+5285                              GROUP BY A.DIVISION_ID, A.PLAN_START_YYYYMMDD, A.PLAN_TYPE, A.SEQ, A.FROM_SITE, A.ITEM_ID
+5286                             UNION ALL
+5287                             /* STORAGE ID : B100(TCO Ass.BS D/F), R100(TCO Ass.SW D/F) 외주 재고 */
+5288                             SELECT T.DIVISION_ID, T.PLAN_START_YYYYMMDD, T.PLAN_TYPE, T.SEQ, T.SCM_SITE_ID, T.ITEM_ID
+5289                                  , ROUND(SUM(T.QTY), 0) AS QTY
+5290                               FROM SSP_ANL_TCO_STOCK_C T
+5291                              WHERE 1 = 1
+5292                                AND T.DIVISION_ID         = V_DIVISION_ID
+5293                                AND T.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5294                                AND T.PLAN_TYPE           = V_PLAN_TYPE
+5295                                AND T.SEQ                 = V_SEQ
+5296                              GROUP BY T.DIVISION_ID, T.PLAN_START_YYYYMMDD, T.PLAN_TYPE, T.SEQ, T.ITEM_ID, T.SCM_SITE_ID
+5297                            ) XA
+5298                      GROUP BY XA.DIVISION_ID, XA.PLAN_START_YYYYMMDD, XA.PLAN_TYPE, XA.SEQ, XA.FROM_SITE, XA.ITEM_ID) BOH
+5299                  , (SELECT A.DIVISION_ID, A.PLAN_START_YYYYMMDD, A.PLAN_TYPE, A.SEQ, A.ITEM_ID, A.FROM_SITE
+5300                          , SUM(A.QTY) AS WH_IN_QTY2, C.SEGMENT3
+5301                       FROM GT_SSP0015_ROWDATA A
+5302                          , SCP_MST_FINAL_ITEM B
+5303                          , SCM_ADM_LOOKUP_MASTER_DETAIL C
+5304                          , SCM_ADM_LOOKUP_MASTER_DETAIL D
+5305                      WHERE B.DIVISION_ID(+) = A.DIVISION_ID
+5306                        AND B.ITEM_ID(+)     = A.ITEM_ID
+5307                        AND C.LOOKUP_TYPE = 'CELL_TYPE_CODE'
+5308                        AND C.VALID_YN    = 'Y'
+5309                        AND C.SEGMENT3    = 'P'
+5310                        AND C.SEGMENT1    = B.CELL_TYPE_GROUP_CODE
+5311                        AND D.LOOKUP_TYPE = 'POUCH_WH_IN_DAY'
+5312                        AND D.SEGMENT1    = SUBSTR(A.ITEM_ID, 1, 3)
+5313                        AND D.VALID_YN    = 'Y'
+5314                        AND A.DIVISION_ID         = V_DIVISION_ID
+5315                        AND A.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5316                        AND A.PLAN_TYPE           = V_PLAN_TYPE
+5317                        AND A.SEQ                 = V_SEQ
+5318                        AND A.MEASURE  = 'WH_IN'
+5319                        AND A.YYYYMMDD > V_DATA_START_YYYYMMDD
+5320                        AND A.YYYYMMDD <= TO_CHAR(TO_DATE(V_DATA_START_YYYYMMDD, 'YYYYMMDD')
+5321                                                  + TO_NUMBER(D.SEGMENT2 DEFAULT NULL ON CONVERSION ERROR), 'YYYYMMDD')
+5322                        AND V_REAL_FLAG = 'Y'
+5323                      GROUP BY A.DIVISION_ID, A.PLAN_START_YYYYMMDD, A.PLAN_TYPE, A.SEQ, A.ITEM_ID, A.FROM_SITE, C.SEGMENT3) B
+5324                  , (SELECT /*+ INDEX_SS(H PK_SSP_ANL_HOLD_STOCK_C) */
+5325                            H.DIVISION_ID
+5326                          , H.FROM_SITE
+5327                          , H.ITEM_ID
+5328                          , C.BASIS_YYYYMMDD
+5329                          , SUM(H.HOLD_QTY) AS HOLD_QTY
+5330                       FROM SSP_ANL_HOLD_STOCK H
+5331                          , SCM_SYS_CALENDAR_M C
+5332                      WHERE C.BASIS_YYYYMMDD >= H.HOLD_YYYYMMDD
+5333                        AND C.BASIS_YYYYMMDD <= H.RELEASE_YYYYMMDD
+5334                        AND H.DIVISION_ID         = V_DIVISION_ID
+5335                        AND H.PLAN_START_YYYYMMDD = V_PLAN_START_YYYYMMDD
+5336                        AND H.PLAN_TYPE           = V_PLAN_TYPE
+5337                        AND H.SEQ                 = V_SEQ
+5338                        AND C.BASIS_YYYYMMDD >= V_DATA_START_YYYYMMDD
+5339                        AND C.BASIS_YYYYMMDD  < V_DATA_END_YYYYMMDD
+5340                      GROUP BY H.DIVISION_ID, H.FROM_SITE, H.ITEM_ID, C.BASIS_YYYYMMDD) IA
+5341              WHERE Z.DIVISION_ID         = BOH.DIVISION_ID(+)
+5342                AND Z.PLAN_START_YYYYMMDD = BOH.PLAN_START_YYYYMMDD(+)
+5343                AND Z.PLAN_TYPE           = BOH.PLAN_TYPE(+)
+5344                AND Z.SEQ                 = BOH.SEQ(+)
+5345                AND Z.ITEM_ID             = BOH.ITEM_ID(+)
+5346                AND Z.FROM_SITE           = BOH.FROM_SITE(+)
+5347                AND Z.DIVISION_ID         = B.DIVISION_ID(+)
+5348                AND Z.PLAN_START_YYYYMMDD = B.PLAN_START_YYYYMMDD(+)
+5349                AND Z.PLAN_TYPE           = B.PLAN_TYPE(+)
+5350                AND Z.SEQ                 = B.SEQ(+)
+5351                AND Z.ITEM_ID             = B.ITEM_ID(+)
+5352 --             AND Z.FROM_SITE           = B.FROM_SITE(+);
+5353                AND Z.FROM_SITE           = B.FROM_SITE(+)
+5354                AND Z.DIVISION_ID         = IA.DIVISION_ID(+)
+5355                AND Z.FROM_SITE           = IA.FROM_SITE(+)
+5356                AND Z.ITEM_ID             = IA.ITEM_ID(+)
+5357                AND Z.YYYYMMDD            = IA.BASIS_YYYYMMDD(+);
+5358 None
+5359             /* -------------5------------ [I]BALANCE : 당일 WH_STOCK - 당일 SHIP_CONFIRM - 당일 POSTP_PLAN */
+5360             INSERT INTO GT_SSP0015_ROWDATA
+5361                    (DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ, ITEM_ID, FROM_SITE, TO_SITE, MEASURE
+5362                   , YYYYMMDD, BOD_ID, QTY, INCOTERMS, TRANSPORT_MODE, PROJECT_CODE, FCST_TYPE, CONFIRM_ID

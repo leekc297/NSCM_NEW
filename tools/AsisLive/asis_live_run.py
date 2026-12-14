@@ -12,6 +12,8 @@ import argparse, datetime as dt, glob, json, os, re, shutil, socket, subprocess,
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
 import vibe_ctx  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Harness", "verify"))
+from query_limit import LIMIT_S  # noqa: E402  조회 1번 상한(초, 기본 300)
 ROOT = vibe_ctx.project_root()
 GSCM = os.path.join(ROOT, "GSCM")
 LAUNCH_DIR = os.path.join(GSCM, "02.Launcher", "GSCM.Launcher", "bin", "Debug")
@@ -26,6 +28,10 @@ PORT = 8086
 for s in (sys.stdout, sys.stderr):
     try: s.reconfigure(encoding="utf-8", errors="replace")
     except Exception: pass
+
+# 2026-12-13 VMO 20261211204055_SELF: 화면 열기 대기(초) = 2×(조회 상한+25)+70. 호스트 대기가 조회 상한+25초(기본 325초)가 됨
+# 근거 SCP0095 run_20261211_190840(열기 중 조회 285,884ms, 115초에 실패), SCP0100 run_20261211_182233(SCP0100_GET_SITE 207,384ms)
+OPEN_WAIT_S = 2 * (LIMIT_S + 25) + 70
 
 STEP = {"i": 0, "n": 4}
 def step(msg):
@@ -96,6 +102,7 @@ class Host:
     def send(self, cmd, timeout=120, **kw):
         # 2026-11-28 VMO ASISLIVE: DMF0081 run_20261112_214238 no response 원인 미기록
         # 호스트 대기 시간은 kw 'host_timeout' 으로 넘김(요청 파일 'timeout=' 줄). open 은 호스트 최대 대기(2×host_timeout+60초)가 파이썬 대기 안에 들게 맞춤
+        if cmd == "open": timeout = max(int(timeout), OPEN_WAIT_S)
         if "host_timeout" in kw: kw["timeout"] = kw.pop("host_timeout")
         elif cmd == "open" and "timeout" not in kw: kw["timeout"] = max(30, (int(timeout) - 70) // 2)
         res = self._send(cmd, timeout, kw)
@@ -309,6 +316,8 @@ SELECT COUNT(*) FROM #m; DROP TABLE #m;""", (user, g))
 
 def start_session(cmddir):
     """호스트 기동 → 로그인 → 메인 대기 → 최대화. 반환 (host|None, info, why)"""
+    # 2026-12-11 8086 미기동이면 메뉴 데우기, 런처 기동 전에 사유 반환(종전: 'host exited (code 4294967295)' 만 남음)
+    if not port_open(PORT): return None, {}, "로컬 AS-IS 서버(%d) 미기동 — VM '🖥 AS-IS IIS Start' 먼저" % PORT
     sec, n = warm_menu(live_user())
     if sec is None: print("[WARN] AS-IS 메뉴 SP 데우기 실패(실측은 계속): %s" % n, flush=True)
     else: print("[AS-IS 메뉴 데우기] UP_FX_GetGSCMAuthenticationMenuList %s초 · %s행%s" % (sec, n, " · 캐시가 식어 있었음(런처 제한 30초 초과 구간)" if sec > 30 else ""), flush=True)

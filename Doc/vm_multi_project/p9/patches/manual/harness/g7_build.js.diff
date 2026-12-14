@@ -1,0 +1,12 @@
+diff --git a/tools/Harness/generative/g7_build.js b/tools/Harness/generative/g7_build.js
+--- a/tools/Harness/generative/g7_build.js
++++ b/tools/Harness/generative/g7_build.js
+@@ -23,7 +23,7 @@
+ const HARNESS_DIR = path.join(__dirname, '..');
+ const GEN_JS = path.join(HARNESS_DIR, 'gen.js');
+ const CHECK_JS = path.join(HARNESS_DIR, 'check.js');
+-const SPEC_PROJECT = path.join(HARNESS_DIR, '..', 'packs', 'spec', 'doc-spec', 'gen', 'spec_project.py');
++const SPEC_PROJECT = path.join(HARNESS_DIR, '..', '..', 'packs', 'spec', 'doc-spec', 'gen', 'spec_project.py');
+ const OUT_JSON = 'vibe/gen/build.json';
+ const TIMEOUT = { project: 10 * 60 * 1000, gen: 5 * 60 * 1000, check: 10 * 60 * 1000 };
+ const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));

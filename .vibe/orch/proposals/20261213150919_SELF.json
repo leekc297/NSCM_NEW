@@ -1,0 +1,37 @@
+{
+  "id": "20261213150919_SELF",
+  "at": "2026-12-13T15:09:19+09:00",
+  "ms": 1797142159688,
+  "source": "self",
+  "status": "pending",
+  "sig": "제안 엔진이 프로젝트 후보의 팩 유무를 팩 없음 project 으로 고정 표시",
+  "title": "제안 엔진이 프로젝트 후보의 팩 유무를 '팩 없음(project)'으로 고정 표시",
+  "evidence": "vm-tobe-propose.js propose 의 hasPack 은 source 가 pack, variant 일 때만 true. 2026-12-13 15:07 실행: 항목 react18-nscm, wijmo-flexgrid, springboot35-mybatis, mssql 인 프로젝트 후보가 pack=false, 이유 '팩 없음(project), 팩 만들기 BATCH JOB 필요'",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "프로젝트 후보는 늘 팩 없음 → 프로젝트 후보의 fe, grid, be, db 값이 tools/packs 축 폴더에 다 있으면 팩 있음, 없으면 없는 팩 이름 표시",
+  "verify": "propose 에 packStacks [] 와 위 4개 항목 프로젝트 후보를 넘겨 plans 의 pack 확인. 지금 값 false, 기대값 true. 팩 폴더에 없는 fe 값이면 false 와 그 값 이름",
+  "rollback": "hasPack 판정 줄을 종전 식으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204212628_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

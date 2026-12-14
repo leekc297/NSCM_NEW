@@ -1,0 +1,96 @@
+{
+  "id": "20261213_021827_R12_ALL",
+  "at": "2026-12-13T02:18:27+09:00",
+  "ms": 1797095907024,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-improve.restore 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-improve.restore | N_INC t_gate_background.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음 / t_orch_bjrun.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261205141942_INC t_gate_background.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음 / t_orch_bjrun.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음 ·  · 마지막 2026-12-13T01:24:58+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-improve.restore | N_INC t_gate_background.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음 / t_orch_bjrun.js AI 편집만 되돌리지 못함(AI 실행 기록에 이 파일 편집 없음). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-13T02:25:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-13T02:28:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/orch-improve.js restoreTargets 의 b.kept 반복문이 이 안의 AI 가 손대지 않은 대상 파일도 사본과 다르면 되돌릴 대상으로 넘김. orch-undo.js:234 가 '편집 없음', orch-undo.js:266 이 skip 을 돌려주고 orch-improve.js:716, 718 이 오류로 기록함. 두 시험 파일의 00:57 편집은 같은 묶음의 20261212092759_SELF 것이며 되돌리지 않은 동작은 맞음. · 개선안 등록 20261213022840_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-13T02-26-08_inc20261213021827R12ALL_claude_orch.log",
+      "sec": 143,
+      "turns": 16,
+      "costUsd": 1.1940576,
+      "files": []
+    },
+    {
+      "at": "2026-12-13T03:12:29+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라졌지만 개선안 20261213022840_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213022840_INC",
+    "at": "2026-12-13T02:28:44+09:00"
+  },
+  "progressAt": "2026-12-13T02:28:44+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-improve.js restoreTargets 의 b.kept 반복문이 이 안의 AI 가 손대지 않은 대상 파일도 사본과 다르면 되돌릴 대상으로 넘김. orch-undo.js:234 가 '편집 없음', orch-undo.js:266 이 skip 을 돌려주고 orch-improve.js:716, 718 이 오류로 기록함. 두 시험 파일의 00:57 편집은 같은 묶음의 20261212092759_SELF 것이며 되돌리지 않은 동작은 맞음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "20261205141942_INC 의 AI 실행 기록, after.json 지문, 반영 전 사본, 지금 파일을 대조",
+        "result": "AI 편집 0건, 두 파일을 쓴 셸 명령 0건. AI 종료 지문은 사본과 같음(4123바이트, 24085바이트). 지금 파일은 4134바이트, 25995바이트"
+      },
+      {
+        "grade": "A",
+        "what": "20261212092759_SELF 의 AI 실행 기록 조회",
+        "result": "t_orch_bjrun.js 편집 4건, t_gate_background.js 편집 1건 확인"
+      },
+      {
+        "grade": "A",
+        "what": "끝나지 않은 개선안 목록 대조",
+        "result": "원인과 대상이 같은 대기 안 20261213022554_INC 확인, dupOf 로 연결"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 변경 없음. 2026-12-13 02:27:48 node -e 로 지문과 AI 실행 기록 대조: ops 0, shells 7, 두 파일 셸 쓰기 false, false. 수정 시험 t_restore_untouched.js 는 20261213022554_INC 반영 때 만들어 실행하므로 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261213022554_INC",
+      "title": "반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠",
+      "evidence": "vm_errors.jsonl:684, 685(2026-12-13 01:24:58). 20261205141942_INC 의 AI 편집 0건, after.json 지문이 반영 전 사본과 같음. 00:57 편집은 20261212092759_SELF 실행 기록에 있음. 20261205141942_INC 의 wrote 칸에 AI 가 쓰지 않은 두 파일이 들어감",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_restore_untouched.js"
+      ],
+      "before_after": "20261213022554_INC 와 같음. 변경 전 = 사본과 다른 대상 파일을 전부 undo.restoreFile 로 넘김. 변경 후 = AI 종료 지문이 사본과 같은 파일은 다른 작업의 편집으로 보고 그대로 두며 skipped, pr.wrote, 오류 기록에 넣지 않음",
+      "verify": "node tools/VibeManager/test/t_restore_untouched.js(새 시험). AI 종료 지문이 사본과 같고 그 뒤 다른 쪽이 고친 파일: 지금 값 restoreSkipped 1줄, restore 오류 1줄(vm_errors.jsonl:684, 685). 기대값 둘 다 0줄, pr.wrote 없음, 다른 쪽 편집 유지. node tools/VibeManager/test/t_orch_undo.js 통과 유지(이번 조치에서는 반영 전 미측정)",
+      "rollback": "orch-improve.js 를 반영 전 .bak 으로 되돌리고 t_restore_untouched.js 삭제",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 원인의 오판 2건 이상이면 L3. 20261213022554_INC 가 집계한 5건(12-09 2건, 12-10 2건, 12-13 1건)을 인용했고 이번에 직접 확인한 것은 12-13 1건"
+    },
+    "followups": []
+  },
+  "proposal": "20261213022840_INC",
+  "gone": true
+}

@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L22,기호,exit 1 · PASS 133 · FAIL 1,가운뎃점 나열 → 쉼표,S2 t_orch_usercheck.js 실패: exit 1 · PASS 133 · FAIL 1 · FAIL U3 장부 막힘 2건 = 실패 1항목(S13|U3|worklist) [] / SOME FAIL,문장
+,L23,기호,exit 1 · PASS 137 · FAIL 1,가운뎃점 나열 → 쉼표,S2 t_orch_usercheck.js 실패: exit 1 · PASS 137 · FAIL 1 · FAIL U3 장부 막힘 2건 = 실패 1항목(S13|U3|worklist) [] / SOME FAIL,문장
+,L72,기호,git 없음 → 건너뜀,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),④ git 없음 → 건너뜀,문장

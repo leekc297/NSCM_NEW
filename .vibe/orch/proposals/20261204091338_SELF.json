@@ -3,7 +3,7 @@
   "at": "2026-12-04T09:13:38+09:00",
   "ms": 1796343218466,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|greentextcolor",
   "title": "사용자 지적 감지기 추가 U61 greenTextColor: 36번 반영 뒤에도 글자색이 초록 계열이고 스크롤하면 입력 프롬프트가 사라지며 Bash, Edit 상자 글자가 큼",
   "evidence": "사용자 지적(2026-12-03T20:40:32+09:00) \"font color 가 아직도 green 계열이네요. 이부분 theme 에 맞도록 변경해주세요. 기본적으로 black theme 에는 whte 를 사용해주세요. 그리고 입력한 프롬프트가 scroll 되면 보이지 않습니다. 보이는 console 의 마지막 프롬프트는 항상 고정되어 보이도록 해주세요. bash 의 in/out edit 의 좌/우 에 box 내에 보이는 글자의 폰트는 더 작게 줄여주세요.\"",
@@ -40,7 +40,42 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T21:23:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T21:24:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7135, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2123"
+    },
+    {
+      "at": "2026-12-09T21:24:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T21:30:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7145, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09T21:30:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 반영 전: t_orch_usercheck.js 'ALL PASS', PASS 678 → 반영 뒤: node --check orch-usercheck.js 통과, t_orch_usercheck.js 'PASS 원장 U61 greenTextColor active + 감지기 함수 있음' ... 'ALL PASS', PASS 688. 실제 소스 판정 greenTextColor = [] (workbench.js:2978 .ccpin sticky 있음, Console 선택자 초록 고정색 0건). doc_style: 'orc · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T21-25-01_20261204091338SELF_claude_orch.log",
+      "sec": 250,
+      "costUsd": 1.2873658000000006,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U61",
@@ -67,12 +102,53 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 09:14:59",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796818989250,
+  "autoFp": "2298117177",
+  "applyStartMs": 1796819099403,
+  "aiEndMs": 1796819351522,
+  "verifyJudge": {
+    "at": "2026-12-09T21:29:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801527299078,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7145, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self2123",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796819453557,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 678 ALL PASS → 반영 뒤 PASS 688 ALL PASS. U61 시험 10건 PASS(통과 표본 2개, 실패 표본 3개, hueMax 지정, check() 결과 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 반영 전: t_orch_usercheck.js 'ALL PASS', PASS 678 → 반영 뒤: node --check orch-usercheck.js 통과, t_orch_usercheck.js 'PASS 원장 U61 greenTextColor active + 감지기 함수 있음' ... 'ALL PASS', PASS 688. 실제 소스 판정 greenTextColor = [] (workbench.js:2978 .ccpin sticky 있음, Console 선택자 초록 고정색 0건). doc_style: 'orch-usercheck.js | 문장 397 | 위반 0' (반영 전 0 → 반영 뒤 0). run_all.js: 'SOME FAIL 파일 270/272 PASS 7145 FAIL 2' 실패는 반영 전부터 있던 t_proc_registry.js, t_spec_ctx.js 2건뿐",
+    "note": "targets 중 test 파일 19개는 고칠 필요가 없어 그대로 둠. 감지기 범위 = Console 선택자(.cc*, #cc*, #log, .logbody, .console)의 color 고정색, workbench.js .ccpin sticky. workbench.js:2645, 2648 .step.done .sno #56d364, #1a7f37 은 Console 밖이라 대상 아님. followups: [{\"title\":\"U61 Bash IN/OUT, Edit 좌우 상자 글자 크기 판정 추가\",\"evidence\":\"U61 원문 'bash 의 in/out edit 의 좌/우 에 box 내에 보이는 글자의 폰트는 더 작게 줄여주세요' · 이번 before_after 에 글자 크기 판정 없음\",\"targets\":[\"tools/VibeManager/orch-usercheck.js\",\"tools/VibeManager/test/t_orch_usercheck.js\"],\"before_after\":\"greenTextColor 가 .ccsplit, .ccr.sh 글자 크기를 보지 않음 → 상자 안 font-size 가 Console 본문보다 작지 않으면 fail\",\"verify\":\"node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS · 반영 전 미측정\",\"rollback\":\"두 파일을 반영 전 스냅샷으로 되돌림\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261204091338_SELF"
 }

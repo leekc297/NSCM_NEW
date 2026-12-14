@@ -8,7 +8,7 @@
 //   비교
 //     P1 paths 33키(project 제외) NSCM 출발 값 = 돌아온 값
 //     P2 메모 키 5종(vm-state-key.js KEYS) NSCM 값 전후 같음, 시험 프로젝트 값은 '<id>:<키>' 로 따로 저장
-//     P3 NSCM .vibe 안 orch/batch.json, orch/batch_requests.json, jobs 목록, runs.log, orch/incidents 파일 sha256·수정 시각 전후 같음(읽기만)
+//     P3 NSCM .vibe 안 orch/batch.json, orch/batch_requests.json, jobs 목록, runs.log, runs_<yyyymmdd>.log(runs-log.js files()), orch/incidents 파일 sha256·수정 시각 전후 같음(읽기만)
 //     P4 이 프로세스가 NSCM 폴더 아래에 쓴 파일 0(fs 쓰기 함수 감싸 기록)
 //     P5 시험 프로젝트 쪽에 생긴 파일 목록, 그중 NSCM 경로가 들어간 파일 0, 시험 프로젝트 상태의 경로 키 중 NSCM 루트를 가리키는 키 0
 //     P6 감시 시작 인자 = 시험 프로젝트 때 시험 .vibe, 돌아온 뒤 NSCM .vibe · orch-errlog 기록 0 · VIBE_PROJECT 시험 뒤 원래 값
@@ -27,12 +27,13 @@ const OUT = path.join(NSCM, 'Doc', 'vm_multi_project', 'p2', 'roundtrip.json');
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('PASS ' + m); } else { fails++; console.log('FAIL ' + m); } };
 
-let sw, ctxMod, keyMod, projMod;
+let sw, ctxMod, keyMod, projMod, runsLog;
 try {
   sw = require(path.join(VM, 'vm-project-switch.js'));
   ctxMod = require(path.join(VM, 'vibe-ctx.js'));
   keyMod = require(path.join(VM, 'vm-state-key.js'));
   projMod = require(path.join(VM, 'vm-projects.js'));
+  runsLog = require(path.join(VM, 'runs-log.js'));
 } catch (e) { console.log('LOAD_FAIL ' + e.message); process.exit(1); }
 
 const ENV0 = Object.prototype.hasOwnProperty.call(process.env, 'VIBE_PROJECT') ? process.env.VIBE_PROJECT : undefined;
@@ -43,7 +44,7 @@ const under = (p, root) => { const a = low(p), b = low(root); return a === b || 
 function nscmTargets() {
   const v = path.join(NSCM, '.vibe'); const out = [];
   const add = f => { try { if (fs.statSync(f).isFile()) out.push(f); } catch { } };
-  add(path.join(v, 'orch', 'batch.json')); add(path.join(v, 'orch', 'batch_requests.json')); add(path.join(v, 'runs.log'));
+  add(path.join(v, 'orch', 'batch.json')); add(path.join(v, 'orch', 'batch_requests.json')); for (const f of runsLog.files(v, 0)) add(f); // 옛 runs.log + 날짜 파일 전체
   try { for (const n of fs.readdirSync(path.join(v, 'orch', 'incidents')).sort()) add(path.join(v, 'orch', 'incidents', n)); } catch { }
   return out;
 }
@@ -167,7 +168,7 @@ try {
   for (const n of mtD.filter(x => !shaD.includes(x))) diff.push(`nscm.mtime ${n}`);
   if (s0.jobsSha !== s1.jobsSha) diff.push(`nscm.jobs 목록 ${s0.jobs.length} → ${s1.jobs.length}`);
   result.nscmVibe = { files: names.length, incidents: names.filter(n => n.includes('/incidents/')).length, jobs: s0.jobs.length, shaDiff: shaD, mtimeDiff: mtD, jobsSame: s0.jobsSha === s1.jobsSha, filesSha: Object.fromEntries(['.vibe/orch/batch.json', '.vibe/orch/batch_requests.json', '.vibe/runs.log'].map(n => [n, s1.files[n] ? s1.files[n].sha256 : '없음'])) };
-  ok(shaD.length === 0 && s0.jobsSha === s1.jobsSha, `P3 NSCM .vibe 파일 ${names.length}개(사건 ${result.nscmVibe.incidents}개) sha256 같음, jobs 목록 ${s0.jobs.length}개 같음 (다른 파일 ${shaD.length})`);
+  ok(shaD.length === 0 && s0.jobsSha === s1.jobsSha, `P3 NSCM .vibe 파일 ${names.length}개(사건 ${result.nscmVibe.incidents}개, 실행 기록 ${names.filter(n => /\/runs[^/]*\.log$/.test(n)).length}개) sha256 같음, jobs 목록 ${s0.jobs.length}개 같음 (다른 파일 ${shaD.length})`);
   ok(mtD.length === 0, `P3 NSCM .vibe 파일 ${names.length}개 수정 시각 같음 (다른 파일 ${mtD.length})`);
 
   // P4

@@ -1,0 +1,31 @@
+// 2026-12-10 사용자 지시 'VM 이 잠깐 멈춘 상태 표시(A 멈춤 띠, B 입력 즉시 반응)'. 11:40 A 적용 제외, B 만: workbench.js 웹뷰 함수를 가짜 화면 위에서 돌려 판정만 확인
+'use strict';
+const fs = require('fs'), path = require('path');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : JSON.stringify(x).slice(0, 300)); if (!c) ok = false; };
+const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const L = src.split('\n');
+const a = L.findIndex(l => l.startsWith('let HB=Date.now(),FZ=false,PEND=null;')); const b = L.findIndex((l, i) => i > a && l.startsWith('document.addEventListener(\'visibilitychange\''));
+chk('웹뷰 함수 묶음 있음', a > 0 && b > a, [a, b]);
+const code = L.slice(a, b).join('\n').replace(/\\\\/g, '\\');
+// 가짜 화면
+const mk = (cls) => ({ cls, hidden: true, textContent: '', removed: false, remove() { this.removed = true; } });
+const banner = mk('vmfz'); const chat = { kids: [], scrollTop: 0, scrollHeight: 0, appendChild(d) { this.kids.push(d); } };
+const bodyCls = new Set(); const doc = { visibilityState: 'visible', body: { classList: { add: c => bodyCls.add(c), remove: c => bodyCls.delete(c) } } };
+const $ = id => (id === 'vmfz' ? banner : id === 'chat' ? chat : null); const el = (t, c, x) => Object.assign(mk(c), { textContent: x || '' });
+const api = new Function('$', 'el', 'document', code + '\nreturn { vmAlive, vmPend, vmFzTick, get: () => ({ HB, FZ, PEND }), setHB: v => { HB = v; } };')($, el, doc);
+const t0 = 1000000; api.setHB(t0);
+api.vmFzTick(t0 + 9500); chk('9.5초 신호 없음 = 띠 없음', banner.hidden && !bodyCls.has('vmfz'));
+api.vmFzTick(t0 + 120000); chk('12-10 11:40 A 적용 제외: 120초 신호 없어도 띠, 전송 단추 흐림 없음', banner.hidden && !bodyCls.has('vmfz'), banner.textContent);
+api.vmAlive(); chk('신호 다시 옴 = 띠 숨김 그대로', banner.hidden && !bodyCls.has('vmfz'));
+const n = Date.now(); api.setHB(n); api.vmPend('보내는 중'); const chip = chat.kids[chat.kids.length - 1];
+chk('전송 즉시 칩 보내는 중', chip && chip.textContent === '보내는 중' && chip.cls === 'vmpend', chip);
+api.vmFzTick(n + 1000); chk('1초 안 = 칩 글 그대로', chip.textContent === '보내는 중', chip.textContent);
+api.vmFzTick(n + 4000); chk('4초 답 없음 = 칩에 VM 멈춤 대기 표시', /보내는 중 · VM 멈춤, 대기 4초/.test(chip.textContent), chip.textContent);
+api.vmAlive(); chk('VM 메시지 옴 = 칩 지움', chip.removed && api.get().PEND === null);
+doc.visibilityState = 'hidden'; api.setHB(n); api.vmFzTick(n + 60000); chk('창이 가려진 동안 = 판정 안 함', banner.hidden, banner.textContent); doc.visibilityState = 'visible';
+chk('확장 쪽 1초 신호와 정리', /setInterval\(\(\) => \{ try \{ if \(panel\.visible\) panel\.webview\.postMessage\(\{ type: 'hb' \}\); \} catch \{ \} \}, 1000\); panel\.onDidDispose\(\(\) => clearInterval\(hbT\)\)/.test(src));
+chk('메시지 받으면 살아 있음 처리, hb 는 여기서 끝', /const m=e\.data;vmAlive\(\);if\(m&&m\.type==='hb'\)return;/.test(src));
+chk('전송, 첨부, 이미지 붙여넣기 = 즉시 칩', /vmPend\('보내는 중'\)/.test(src) && /vmPend\('첨부 창 여는 중'\)/.test(src) && /vmPend\('이미지 붙이는 중'\)/.test(src));
+chk('띠 자리(Console 위)', /<div id="vmfz" class="vmfz" role="status" aria-live="polite" hidden><\/div>\n  <div id="chat"/.test(src));
+chk('전송 단추 흐림 양식 없음', !/body\.vmfz #send/.test(src));
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

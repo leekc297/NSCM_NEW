@@ -167,6 +167,14 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
   const x = run(true, ''); x.set(data); x.pick({ r: 'rw' }, true); x.pick({ i: '0' }, true); x.pick({ j: '0' }, true); x.pick({ k: '1' }, false); x.opts(O); x.typ('화면ID', 'ssp0045'); t = x.tf(); g = x.get();
   chk('⑫ VMA UI 속도개선 = 화면 ID 직접 입력(대문자) + 목록 거름, Esc = 목록으로', t.vals['화면ID'] === 'SSP0045' && g.html.includes('SSP0045  Shipment Plan'));
   x.esc(); t = x.tf(); g = x.get(); chk('⑫ Esc 뒤 = 첫 메뉴 목록, 입력 POPUP 닫힘', !t.item && !t.on && g.html.includes('data-r="rw"'));
+  // 개선안 20261210001452_SELF(R470): 종류, 화면 모듈 0건 = 목록 위 경고(VMA, VMU 공통)
+  { const M = ['COM', 'DMF', 'SCM', 'SCP', 'SDM', 'SSP', 'SYS'].map(m => ({ id: m + '0001', name: m, type: 'SCREEN' })); const warn = h => (h.match(/<div class="tpe tfw">([^<]*)<\/div>/) || ['', ''])[1];
+    const open = (free, k) => { const e = run(free, ''); e.set(data); e.pick({ r: 'rw' }, true); if (free) e.pick({ i: '0' }, true); e.pick({ j: '0' }, true); e.pick({ k }, false); return o => { e.opts(o); return warn(e.get().html); }; };
+    const bt = open(true, '0'); const full = Object.assign({}, O, { screens: M });
+    const b1 = [bt(full), bt(Object.assign({}, full, { batch: O.batch.filter(x => x.kind !== 'PKG') })), bt(Object.assign({}, full, { counts: { jobs: 1, packages: 0, procedures: 1 } })), bt(null)];
+    chk('⑰ BATCH 목록 경고 = 3종 있으면 없음, PKG 0건(목록, counts 기준)이면 보임, 목록 받기 전 없음', b1.join('|') === '|PKG 0건, 사내 DB 조회 확인|PKG 0건, 사내 DB 조회 확인|', b1.join('|'));
+    for (const [nm, f] of [['VMA', open(true, '1')], ['VMU', open(false, '0')]]) { const r = [f(full), f(Object.assign({}, full, { screens: M.filter(x => !x.id.startsWith('SSP')) }))]; chk(`⑰ ${nm} 화면 모듈 SSP 0건 = 경고, 전 모듈 있으면 없음`, r.join('|') === '|SSP 0건, 사내 DB 조회 확인', r.join('|')); }
+    const real = tp.readOpts(path.resolve(dir, '..', '..')); if (real) { const r = [bt(real), open(true, '1')(real)]; chk('⑰ 지금 routine_options.json = 0건 종류 없음', r.join('') === '', r.join('|')); } }
   const vals = { 대상: ['A', 'B'], 상황: '', 화면ID: 'X' };
   chk('⑫ 글 만들기 규칙 = 확장 쪽 fillText, 웹뷰 tfText 같은 규칙(빈 값 줄 뺌, 여러 값 쉼표)', tp.fillText('대상: {대상}\n상황: {상황}\n{화면ID} 끝', vals) === '대상: A, B\nX 끝' && wb.includes("function tfText(t,vals){return String(t||'').split(TFNL).filter("));
   chk('⑫ 선택 목록 = 확장 쪽 routineOpts(없거나 12시간 지남, 새로 = routine_options.py 1개만, 180초 상한) · 새 입력 코드에 상단 입력 상자 없음', wb.includes("case 'routineOpts': routineOpts(p, !!m.refresh); break;") && wb.includes("'scripts', 'routine_options.py')") && wb.includes('if (!(!j || refresh || age > 12 * 3600000) || optRun.on) return;') && wb.includes("e2 = '180초 넘음'") && !/QuickPick|InputBox/.test(wb.slice(wb.indexOf('let tfItem=null'), wb.indexOf('function tpOpen(){'))) && fs.existsSync(path.join(dir, 'scripts', 'routine_options.py')));
@@ -184,4 +192,27 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
   if (o) { const b = o.batch || [], c = o.counts || {}; const n = k => b.filter(e => e.kind === k).length;
     chk('⑭ BATCH 목록 = DB PACKAGE, PROCEDURE 전부 + JOB', n('PKG') >= c.packages && n('SP') >= c.procedures && n('JOB') === c.jobs && c.packages > 0, `JOB ${n('JOB')}, PKG ${n('PKG')}(DB ${c.packages}), SP ${n('SP')}(DB ${c.procedures})`);
     const ssp = (o.screens || []).filter(x => /^SSP/.test(x.id)).length; chk('⑭ 화면 목록에 SSP 화면 있음', ssp > 0, 'SSP ' + ssp + '개 / 전체 ' + (o.screens || []).length); } }
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+// 개선안 20261209204222_SELF: 웹뷰 수신, 송신 기록(noteWv) → U70 판정. 가짜 vscode 로 VMA, VMU 창을 열고 pickTask 를 보냄
+(async () => {
+  const Module = require('module'); const stub = new Proxy(function () { }, { get: (t, k) => (k === 'then' ? undefined : k === Symbol.toPrimitive ? () => '' : stub), apply: () => stub, construct: () => stub });
+  const orig = Module._load; Module._load = function (req, ...rest) { return req === 'vscode' ? stub : orig.call(this, req, ...rest); };
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tpwv-')); fs.mkdirSync(path.join(root, '.vibe', 'orch'), { recursive: true });
+  try {
+    const wbm = require(path.join(dir, 'workbench')); const uc = require(path.join(dir, 'orch-usercheck'));
+    const api = { paths: () => ({ root, vibeDir: path.join(root, '.vibe'), extDir: dir, python: path.join(root, 'no_python.exe'), language: 'ko', modelList: [], claudeModel: '', permissionMode: 'bypassPermissions' }), loadSteps: () => [], record() { }, ctx: { extensionPath: dir, workspaceState: { get: (k, d) => d, update: () => Promise.resolve() } } };
+    const det = () => uc.DETECTORS.webviewActionNoAck({ id: 'U70', params: {} }, { now: Date.now() + 6000 });
+    for (const [nm, openW] of [['VMA', wbm.restoreFree], ['VMU', wbm.restoreVmu]]) {
+      const sent = []; const recv = []; let mute = false; const disp = () => ({ dispose() { } });
+      const panel = { visible: true, active: true, title: '', webview: { html: '', cspSource: '', options: {}, asWebviewUri: u => u, postMessage: m => { if (mute) throw new Error('닫힌 창'); sent.push(m); return Promise.resolve(true); }, onDidReceiveMessage: f => { recv.push(f); return disp(); } }, onDidDispose: disp, onDidChangeViewState: disp, reveal() { } };
+      openW(api, panel, {}); const push = m => Promise.all(recv.map(f => f(m)));
+      uc.wvClear(); await push({ type: 'pickTask' });
+      chk(`⑯ ${nm} 작업 고르기 누름 = pickData 보냄, U70 실패 0건`, sent.some(m => m.type === 'pickData') && det().length === 0, JSON.stringify(det()));
+      uc.wvClear(); mute = true; await push({ type: 'pickTask' }); const r = det();
+      chk(`⑯ ${nm} pickData 를 못 보냄 = U70 실패 1건(수신 기록 있음, 창 ${nm})`, r.length === 1 && r[0].detail.includes(`창 ${nm}`), JSON.stringify(r));
+      uc.wvClear(); await push({ type: 'pickTask', rebuild: true }); chk(`⑯ ${nm} 목록 다시 취합 = 5초 판정에서 뺌`, det().length === 0, JSON.stringify(det()));
+    }
+    uc.wvClear();
+  } catch (e) { chk('⑯ 예외 없음', false, e && e.stack); }
+  finally { Module._load = orig; try { fs.rmSync(root, { recursive: true, force: true }); } catch { } }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+})();

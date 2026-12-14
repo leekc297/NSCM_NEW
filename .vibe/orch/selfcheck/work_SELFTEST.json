@@ -1,0 +1,543 @@
+{
+ "at": "2026-12-14 15:48:17",
+ "days": 3,
+ "totals": {
+  "S1": 52
+ },
+ "prio": {
+  "1": 4,
+  "2": 0,
+  "3": 48
+ },
+ "clusters": [
+  {
+   "key": "S1|tools/Harness/verify/facts_popup_golden.py",
+   "kind": "S1",
+   "prio": 1,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_popup_golden.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_popup_meta.py",
+   "kind": "S1",
+   "prio": 1,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_popup_meta.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/run_docs_batch.py",
+   "kind": "S1",
+   "prio": 1,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/run_docs_batch.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/verify_if_stale.py",
+   "kind": "S1",
+   "prio": 1,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/verify_if_stale.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 verify_if_stale.py 180줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/asis_layout.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/asis_layout.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 asis_layout.py 143줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/asis_live.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/asis_live.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 asis_live.py 158줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/asis_live_ingest.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/asis_live_ingest.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 asis_live_ingest.py 214줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/checker_regress.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/checker_regress.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 checker_regress.py 133줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/checklist_selftest.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/checklist_selftest.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 checklist_selftest.py 130줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/cleanup_marker.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/cleanup_marker.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 cleanup_marker.py 223줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/db_snapshot.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/db_snapshot.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 db_snapshot.py 66줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/defects_import.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/defects_import.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 defects_import.py 150줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/defects_sources_merge.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/defects_sources_merge.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 defects_sources_merge.py 177줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/doc_patterns.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/doc_patterns.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 doc_patterns.py 188줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/e2e_paths.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/e2e_paths.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 e2e_paths.py 97줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/eg_ingest.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/eg_ingest.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 eg_ingest.py 329줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/engine_audit.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/engine_audit.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 engine_audit.py 79줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/engine_gap_merge.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/engine_gap_merge.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 engine_gap_merge.py 54줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/evidence_check.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/evidence_check.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 evidence_check.py 150줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_auth_combo.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_auth_combo.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_auth_combo.py 80줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_cellclear.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_cellclear.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_cellclear.py 104줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_combosrc.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_combosrc.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_combosrc.py 754줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_combovalues.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_combovalues.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_combovalues.py 104줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_gridcols.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_gridcols.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_gridcols.py 135줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_popup.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_popup.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_popup.py 431줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/facts_prereq.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/facts_prereq.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 facts_prereq.py 126줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/gap267_setprice_run.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/gap267_setprice_run.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 gap267_setprice_run.py 126줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/gen_cleanup_spec.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/gen_cleanup_spec.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 gen_cleanup_spec.py 140줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/impl_engine.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/impl_engine.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 impl_engine.py 191줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/keyset_guard.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/keyset_guard.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 keyset_guard.py 96줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/ledger_guard.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/ledger_guard.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 ledger_guard.py 111줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/make_ui_test_sheet.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/make_ui_test_sheet.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 make_ui_test_sheet.py 357줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/oracle_class.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/oracle_class.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 oracle_class.py 161줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/pattern_coverage.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/pattern_coverage.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 pattern_coverage.py 137줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/precision.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/precision.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 precision.py 123줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/regress.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/regress.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 regress.py 256줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/repair_plan.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/repair_plan.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 repair_plan.py 66줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/save_residue.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/save_residue.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 save_residue.py 41줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/snap_expect.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/snap_expect.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 snap_expect.py 141줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/snap_parallel.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/snap_parallel.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 snap_parallel.py 53줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/snap_validate.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/snap_validate.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 snap_validate.py 171줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/sources_extract.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/sources_extract.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 sources_extract.py 527줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/static_gate.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/static_gate.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 static_gate.py 60줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/syn_check.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/syn_check.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 syn_check.py 250줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/syn_fix.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/syn_fix.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 syn_fix.py 140줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/test_decide_reapply.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/test_decide_reapply.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 test_decide_reapply.py 63줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/timing_report.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/timing_report.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 timing_report.py 357줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/titleset_guard.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/titleset_guard.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 titleset_guard.py 66줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/trace_all.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/trace_all.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 trace_all.py 112줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/validate_classified.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/validate_classified.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 validate_classified.py 149줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/weaken_check.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/weaken_check.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 weaken_check.py 116줄 · 우선순위 3(나머지)"
+  },
+  {
+   "key": "S1|tools/Harness/verify/xlsx_probe.py",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/xlsx_probe.py"
+   ],
+   "what": "자가 시험 없는 검증 도구 xlsx_probe.py 104줄 · 우선순위 3(나머지)"
+  }
+ ],
+ "cluster_count": 52,
+ "ignored": {
+  "tools/Harness/verify/_tmp_new_sort.py": "facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음) (tools/Harness/verify/_tmp_new_sort.py:4)",
+  "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)"
+ },
+ "ignore_bad": [],
+ "errors": [],
+ "tool": "tools/Harness/verify/selftest_scan.py",
+ "fingerprint": "7b50da62d1c2178d126065c9603680114f175429"
+}

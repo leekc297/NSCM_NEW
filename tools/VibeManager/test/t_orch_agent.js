@@ -36,6 +36,19 @@ const waitFor = async (fn, ms = 20000) => { const t0 = Date.now(); while (Date.n
 const R = f => fs.readFileSync(path.join(root, f), 'utf8');
 (async () => {
   chk('결과 JSON 추출', agent.lastJsonBlock('x\n```json\n{"cause_class":"env","status":"resolved"}\n```').cause_class === 'env');
+  // 개선안 20261204223909_INC: 문자열 안 백틱 3개, 블록 2개, 깨진 블록
+  { const B = '```';
+    const inStr = 'x\n' + B + 'json\n{"cause_class":"engine","note":"' + B + 'json 표시 뒤 ' + B + ' 에서 자름","status":"proposal"}\n' + B + '\n끝';
+    const r1 = agent.lastJsonBlock(inStr);
+    chk('결과 JSON 추출: 문자열 안 백틱 3개 블록', !!r1 && r1.status === 'proposal' && r1.note.includes(B), JSON.stringify(r1));
+    chk('jsonParseError: 문자열 안 백틱 3개 블록 = 오류 없음', agent.jsonParseError(inStr) === null);
+    const two = B + 'json\n{"status":"first"}\n' + B + '\n중간\n' + B + 'json\n{"status":"second"}\n' + B;
+    chk('결과 JSON 추출: 블록 2개 중 뒤', (agent.lastJsonBlock(two) || {}).status === 'second');
+    const broken = 'x\n' + B + 'json\n{"status": "a",}\n' + B;
+    chk('결과 JSON 추출: 깨진 블록 null', agent.lastJsonBlock(broken) === null);
+    const pe = agent.jsonParseError(broken);
+    chk('jsonParseError: 깨진 블록 = 오류와 위치', !!pe && !!pe.message && /^\d+:\d+$/.test(pe.pos), JSON.stringify(pe));
+    chk('jsonParseError: 블록 없음 = null', agent.jsonParseError('글만 있음') === null); }
   // 1) R9 죽은 잠금 = 코드 조치(Claude 호출 없음)
   W('Doc/e2e/_run.verify.TST0001.lock', JSON.stringify({ pid: 999999, started: 'x', args: 'verify TST0001' }));
   const i9 = watch.raise('R9', { screen: 'TST0001', sig: 'R9|_run.verify.TST0001.lock', title: '죽은 잠금', evidence: { file: 'Doc/e2e/_run.verify.TST0001.lock', pid: 999999 } });
@@ -187,6 +200,24 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
   await waitFor(() => watch.get(i7.id).status === 'need-user');
   chk('R7 분류 안내 · Claude 호출 없음 · 권장안(rec) 남김', watch.get(i7.id).status === 'need-user' && calls() === c7 && /로그인 자동 처리/.test(watch.get(i7.id).rec || '')); // 2026-12-04 권장안 자동 진행은 needUserAuto false 로 이 항목에서 끔(자동 진행은 t_need_rec.js)
   const s = agent.status(); chk('상태 조회', s.enabled === true && s.busy === false, JSON.stringify(s));
+  // 2026-12-10 R328(개선안 20261201113000_SELF): 중지 표시 화면 = 사람이 쓴 문장 안 중지 낱말과 같은 문장의 화면 ID 만
+  const ss = agent.stopScreensOf;
+  chk('같은 문장의 중지 낱말, 화면 ID = 표시', JSON.stringify(ss('SCP0028 실행 중지해 주세요')) === '["SCP0028"]', JSON.stringify(ss('SCP0028 실행 중지해 주세요')));
+  const pasteLog = '이 오류 원인을 봐주세요\n2026-12-10 10:00:01 SCP0028 단계 중단 stop\n[ERROR] SSP0014 kill';
+  chk('붙여 넣은 로그의 중단, stop 과 화면 ID = 표시 안 함', ss(pasteLog).length === 0, JSON.stringify(ss(pasteLog)));
+  const twoSent = 'SCP0028 결과를 확인해 주세요. SSP0014 는 멈춰 주세요.';
+  chk('다른 문장의 화면 ID = 표시 안 함', JSON.stringify(ss(twoSent)) === '["SSP0014"]', JSON.stringify(ss(twoSent)));
+  chk('화면 ID 없는 중지 지시 = 표시 안 함', ss('지금 실행 중지해 주세요').length === 0);
+  // 개선안 20261210125021_VISION 단계 1: 자리 잡기, 놓기 = ai.slot take/free · 반영 Claude 시작 = apply.start 1건(claude.start '개선안 반영' 과 같은 수)
+  { const evs = () => { try { return fs.readFileSync(path.join(vibeDir, 'orch', 'events.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return {}; } }); } catch { return []; } };
+    const n0 = evs().length; setMode('ok'); await waitFor(() => !agent.status().busy, 30000);
+    const tok = agent.reserve('prop_TSLOT'); chk('reserve 자리 잡음', !!tok);
+    await agent.withLock('prop_TSLOT', () => agent.runClaude('시험', { label: '개선안 반영 자리 기록 시험' })); await agent.withLock('prop_TSLOT', () => agent.runClaude('시험', { label: '개선안 반영 자리 기록 시험 2' })); agent.release(tok);
+    await agent.withLock('selfdiag_T', async () => 1);
+    const nw = evs().slice(n0); const cs = nw.filter(e => e.type === 'claude.start' && e.source === 'orch' && /^개선안 반영/.test(e.label || '')).length; const as = nw.filter(e => e.type === 'apply.start').length;
+    const sl = nw.filter(e => e.type === 'ai.slot').map(e => `${e.state}:${e.owner}:${e.kind}`);
+    chk('apply.start 수 = claude.start(source orch, 개선안 반영) 수 = 2', cs === 2 && as === 2, `claude.start ${cs} apply.start ${as}`);
+    chk('ai.slot = reserve take, release free(kind apply) · withLock 다른 일 take/free(kind other)', JSON.stringify(sl) === JSON.stringify(['take:prop_TSLOT:apply', 'free:prop_TSLOT:apply', 'take:selfdiag_T:other', 'free:selfdiag_T:other']) && nw.filter(e => e.type === 'ai.slot' && e.state === 'free').every(e => Number.isFinite(e.ms_run)), JSON.stringify(sl)); }
   agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

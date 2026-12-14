@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:48:14+09:00",
   "ms": 1796384894724,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "harness.json 직접 읽는 호출부를 loadharness 경유로 non legacy 기본값 합치기",
   "title": "harness.json 직접 읽는 호출부를 loadHarness 경유로(non-legacy 기본값 합치기)",
   "evidence": "docPathsLocal(vibe-ctx.js 104줄)과 harnessFileOf 를 쓰는 VM js 40여 파일은 readJson(harnessFileOf(...)) 로 파일 1개만 읽음. NSCM(legacy) 영향 없음",
@@ -23,7 +23,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:02:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:04:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8419, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1402"
+    },
+    {
+      "at": "2026-12-13T14:04:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 14:08:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T14:09:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(8.4초), 문장 규칙 위반 0 · 70.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 14:09:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213140918_SELF"
+    },
+    {
+      "at": "2026-12-13T14:09:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 14:07 실행. t_vibe_ctx.js: 시험 추가 전 'ALL PASS 62', H4 추가 뒤 코드 수정 전 'SOME FAIL PASS 63 FAIL 4' → 수정 뒤 'ALL PASS 67'. H4 출력: 'non-legacy readHarnessOf = 기본값 + 프로젝트 값 키 24', 'NSCM readHarnessOf = harness.json 1개 내용(키 42)', 'docPathsLocal 프로젝트 값 없음 = 기본값 파일 값'은 UI_CHECKLIST(FAIL) → CLD(PASS). no · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-improve.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-13T14-04-56_20261204204814SELF_claude_orch.log",
+      "sec": 181,
+      "costUsd": 1.2556958,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:24:15+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8464, FAIL 3), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 22.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T14:43:10+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T14:42:09+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204204054_SELF",
@@ -35,5 +95,99 @@
     "tools/VibeManager/test/t_vibe_ctx.js",
     "tools/VibeManager/test/t_vm_projects.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797138124218,
+  "autoFp": "64683b4de0",
+  "applyStartMs": 1797138294394,
+  "aiEndMs": 1797138477652,
+  "verifyJudge": {
+    "at": "2026-12-13T14:08:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(8.4초), 문장 규칙 위반 0 · 70.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1402",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797138556957,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "verify 에 명령이 없어 t_vibe_ctx.js 에 H4 사례 5건을 추가해 잼. node tools/VibeManager/test/t_vibe_ctx.js: 코드 수정 전 'SOME FAIL PASS 63 FAIL 4' → 수정 뒤 'ALL PASS 67'. 수정 전 실행 뒤 H4 마지막 사례에서 조건 1개(프로젝트 checklistDir 이 기본값 paths.checklistDir 보다 앞)를 뺌. 기본값 파일에 checklistDir 키가 없어 지금은 생기지 않는 상황임"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-13 14:07 실행. t_vibe_ctx.js: 시험 추가 전 'ALL PASS 62', H4 추가 뒤 코드 수정 전 'SOME FAIL PASS 63 FAIL 4' → 수정 뒤 'ALL PASS 67'. H4 출력: 'non-legacy readHarnessOf = 기본값 + 프로젝트 값 키 24', 'NSCM readHarnessOf = harness.json 1개 내용(키 42)', 'docPathsLocal 프로젝트 값 없음 = 기본값 파일 값'은 UI_CHECKLIST(FAIL) → CLD(PASS). node --check vibe-ctx.js SYNTAX_OK. 수정 뒤 관련 시험: t_spec_ctx 'ALL PASS 21', t_orch_hotreload 'ALL PASS 40', t_project_roundtrip 'ALL PASS 19/19', t_skills 'ALL PASS PASS 15', t_vm_projects 'ALL PASS 39'. resolve 1000회 427.1ms → 438.4ms. doc_style vibe-ctx.js 위반 0 → 0. 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "vibe-ctx.js 에 readHarnessOf(x) 추가(기억 안 함, legacy 는 파일 1개, non-legacy 는 기본값 + 프로젝트 값). docPathsLocal 과 loadHarness 가 같은 합치기 식을 씀. 호출부가 loadHarness 를 그대로 쓰지 않은 이유: env, cwd 로 루트를 고르고 프로세스 안에서 값을 기억해 harness.json 변경을 못 봄. 개선안 제목의 VM js 호출부 31개 파일 50곳은 targets 밖이라 미반영, followups 로 올림. 앞선 반영 4건과 겹치는 변경 없음. 나머지 시험 대상 파일 4개는 고칠 것이 없어 실행만 함",
+    "followups": [
+      {
+        "title": "VM js 의 harness.json 값 읽기 50곳을 vibe-ctx readHarnessOf 로 바꿈(non-legacy 기본값 합치기)",
+        "evidence": "2026-12-13 14:07 Grep '(readJson|read|readFileSync)((require(./vibe-ctx)|vc).harnessFileOf(' 결과 31개 파일 50곳. 예: orch-watch.js:59, orch-agent.js:50, workbench.js:481. non-legacy 프로젝트에서 vibe/harness.json 만 읽고 templates/project/harness.default.json 값을 합치지 않음. vm-settings-env.js:27 은 경로를 변수에 받아 읽어 이 건수에 없음",
+        "targets": [
+          "tools/VibeManager/ai-gate.js",
+          "tools/VibeManager/chain-runner.js",
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/flow-panel.js",
+          "tools/VibeManager/job-runner.js",
+          "tools/VibeManager/jobs.js",
+          "tools/VibeManager/log-retention.js",
+          "tools/VibeManager/next-prompt.js",
+          "tools/VibeManager/orch-afterwork.js",
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-consult.js",
+          "tools/VibeManager/orch-decide.js",
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/orch-ladder.js",
+          "tools/VibeManager/orch-ledger.js",
+          "tools/VibeManager/orch-longrun.js",
+          "tools/VibeManager/orch-longsess.js",
+          "tools/VibeManager/orch-mem.js",
+          "tools/VibeManager/orch-roles.js",
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/orch-sessionwork.js",
+          "tools/VibeManager/orch-skills.js",
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/orch-userrule.js",
+          "tools/VibeManager/orch-vision.js",
+          "tools/VibeManager/orch-watch.js",
+          "tools/VibeManager/orch-worklist.js",
+          "tools/VibeManager/server-service.js",
+          "tools/VibeManager/vq-route.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/vm-settings-env.js"
+        ],
+        "before_after": "readJson(require('./vibe-ctx').harnessFileOf(x), {}) 와 JSON.parse(fs.readFileSync(harnessFileOf(x))) → require('./vibe-ctx').readHarnessOf(x). 파일에 쓰는 곳(orch-agent.js:787, vm-settings-env.js:113)과 폴더 경로만 얻는 path.dirname(harnessFileOf(x)) 는 그대로 둠. 파일 없음, 구문 오류를 catch 로 구분하던 곳은 {} 를 받았을 때 종전과 같은 값이 되는지 줄마다 확인",
+        "verify": "tools/VibeManager/*.js 에서 '(readJson|read|readFileSync)\\((require\\('\\./vibe-ctx'\\)|vc)\\.harnessFileOf\\(' 건수: 지금 50(31개 파일) → 기대 0. 바꾼 파일마다 node --check 와 해당 시험. NSCM 은 readHarnessOf 가 harness.json 1개 내용과 같음(t_vibe_ctx.js H4)",
+        "rollback": "git checkout 대신 VMO 백업(.bak)으로 대상 파일 되돌림(커밋 안 된 다른 변경이 함께 있음)",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204204814_SELF",
+  "earlyClosed": "2026-12-13T14:09:17+09:00",
+  "effectiveMs": 1797140529790,
+  "effectiveAt": "2026-12-13T14:42:09+09:00"
 }

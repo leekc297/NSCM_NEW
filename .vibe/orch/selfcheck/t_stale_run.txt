@@ -1,0 +1,17 @@
+PASS 지문 바뀐 회차: S1 실패는 판정됨(bad.js) ["S1|bad.js"]
+PASS 지문 바뀐 회차: res.stale true · R12 사건 0건 {"stale":true,"r12":0}
+PASS history.jsonl 에 stale 남김 
+PASS 지문 같은 회차: stale 없음 · R12 사건 1건(종전대로) {"stale":false,"r12":1}
+PASS history.jsonl 지문 같은 회차 = stale 필드 없음 
+PASS gate: stale 이면 최대 2번 다시 잼 · 결과 stale 
+PASS 준비: 반영 전 게이트 통과, 열린 R12 0건 {"open":[],"bad":[]}
+PASS ① 반영 뒤 게이트 S1 실패 = 새 R12 0건, detail 에 항목 있음 {"add":0,"open":[],"detail":1}
+PASS ⑤ 진단 입력: 지문 같으면 S1 있음, 되돌려 지문 바뀌면 없음(droppedStale 에 이름), fp 없는 옛 결과는 있음 {"same":["S1"],"diff":[],"dropped":["S1 구문"],"noFp":["S1"]}
+PASS ② 반영 전 게이트와 정기 점검의 같은 실패 = R12 1건씩 {"byBase":1,"keysBase":["S1|good.js"],"keysRun":["S1|good.js"]}
+PASS ③ 반영 뒤 게이트 통과 = 열려 있던 같은 key 사건 resolved 열림 0
+PASS ④ 실패 있는 반영 뒤 게이트 = 열린 R12 유지, 새 사건 없음 ["S1|good.js"]
+PASS ④ 뒤 통과한 반영 뒤 게이트 = 사건 닫힘 {"text":"구문 검사 2개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0), 정의 정합 통과","open":[]}
+PASS ⑥ emit 인자 표본: stale true, staleWhy 200자, restaleNo 2, propId P1 ["why","ran","sec","fail","warn","newIncidents","stale","staleWhy","restaleNo","propId"]
+PASS ⑥ 지문 같은 회차, S2 안 잰 회차: stale false, staleWhy 빈 값, restaleNo 0, propId 빈 값 {"why":"","ran":["S1"],"sec":1,"fail":0,"warn":0,"newIncidents":0,"stale":false,"staleWhy":"","restaleNo":0,"propId":""}
+PASS ⑥ gate({propId}) 뒤 events.jsonl selfcheck 줄 = stale, staleWhy, restaleNo, propId P9 {"at":"2026-12-09T16:22:40+09:00","ms":1796800960585,"type":"selfcheck","src":"vm","pid":30444,"why":"개선안 반영 게이트","ran":["S1","S2","S4"],"sec":0,"fail":0,"warn":0,"newIncidents":0,"stale":false,"staleWhy":"","restaleNo":0,"propId":"P9"}
+ALL PASS

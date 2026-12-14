@@ -1,0 +1,2 @@
+@"C:/Projects/NSCM/Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261209_1815.sql"
+EXIT

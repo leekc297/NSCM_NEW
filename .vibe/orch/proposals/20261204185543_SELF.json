@@ -3,7 +3,7 @@
   "at": "2026-12-04T18:55:43+09:00",
   "ms": 1796378143510,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "prompt panel.js 의 옛 source backup git upload 경로가 계정 없이 원격 이름으로 push",
   "title": "prompt-panel.js 의 옛 Source Backup(git-upload) 경로가 계정 없이 원격 이름으로 push",
   "evidence": "tools/VibeManager/prompt-panel.js:62~69 if (item.kind === 'git-upload') ... t.sendText(`git add -A && git commit -m \"${safe}\" && git push ${item.remote} ${item.branch}`)",
@@ -21,7 +21,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:52:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:53:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1752"
+    },
+    {
+      "at": "2026-12-12T17:53:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:57:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(8.1초), 문장 규칙 위반 0 · 117.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 prompt-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12T17:57:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 17:54 실행. 대상 문자열 반영 전 1건 → 반영 뒤 0건. node --check prompt-panel.js 오류 출력 없음. t_quick_tpl.js ALL PASS('PASS ④-3 git-upload = runQuick 1번, 터미널 명령 0', 'PASS ④-3 git-status = 터미널 실행'). t_tiptheme.js, t_webview_theme_sel.js, t_quick_common.js ALL PASS. t_vm_popup.js ALL PASS(입력 팝업 호출 27 → 26, 시험 · 변경 14개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T17-53-19_20261204185543SELF_claude_orch.log",
+      "sec": 154,
+      "costUsd": 1.0202028,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T18:09:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8190, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-12T20:19:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T20:17:51+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202133233_SELF",
@@ -31,5 +86,57 @@
     "tools/VibeManager/test/t_tiptheme.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797065534719,
+  "autoFp": "6a9e8deb4d",
+  "applyStartMs": 1797065598327,
+  "aiEndMs": 1797065753306,
+  "verifyJudge": {
+    "at": "2026-12-12T17:56:00+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(8.1초), 문장 규칙 위반 0 · 117.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1752",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "prompt-panel.js"
+  ],
+  "appliedMs": 1797065877400,
+  "synced": [
+    "prompt-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "resolved_by": "",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 도구로 prompt-panel.js 에서 git push \\$\\{item\\.remote\\} 검색: 반영 전 1건(69줄) → 반영 뒤 0건(Found 0 total occurrences). Bash grep 묶음 명령은 권한 확인에 걸려 같은 패턴을 Grep 도구로 실행함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/prompt-panel.js",
+      "tools/VibeManager/test/t_quick_tpl.js"
+    ],
+    "verify_result": "2026-12-12 17:54 실행. 대상 문자열 반영 전 1건 → 반영 뒤 0건. node --check prompt-panel.js 오류 출력 없음. t_quick_tpl.js ALL PASS('PASS ④-3 git-upload = runQuick 1번, 터미널 명령 0', 'PASS ④-3 git-status = 터미널 실행'). t_tiptheme.js, t_webview_theme_sel.js, t_quick_common.js ALL PASS. t_vm_popup.js ALL PASS(입력 팝업 호출 27 → 26, 시험 기준 26 이상). doc_style.py: 반영 전 '문장 17 | 위반 0' → 반영 뒤 '문장 14 | 위반 0'.",
+    "note": "before_after 의 두 방법 중 workbench.js Source Backup 으로 넘기는 쪽을 적용함. gitAction 의 git-upload 는 터미널을 열지 않고 vibeManager.runQuick 을 부름. 커밋 메시지 입력과 push 확인 창은 이 경로에서 없어지고 quick.json autoMessage 로 자동 실행됨. t_tiptheme.js, t_webview_theme_sel.js 는 고칠 내용이 없어 수정하지 않음. t_vm_popup.js 시험 이름의 'prompt-panel 2' 는 지금 1곳이나 targets 밖이라 고치지 않음(판정은 PASS). 호출 수가 기준 26과 같아 입력 팝업이 1곳 더 줄면 이 시험이 FAIL 이 됨. 실제 push 와 run_all.js 전체 시험은 미실행.",
+    "followups": []
+  },
+  "snap": "prop_20261204185543_SELF",
+  "earlyClosed": "2026-12-12T17:57:57+09:00",
+  "effectiveMs": 1797074271421,
+  "effectiveAt": "2026-12-12T20:17:51+09:00"
 }

@@ -20,7 +20,7 @@ watch.init(p, { noReloadSweep: true }); agent.init({ paths: () => p, serverSvc: 
   const acts = (watch.get(inc.id) || {}).actions || [];
   chk('② 사건 창 R12 = 사람 누름 없이 에이전트 조치 시작, 담당 아님 기록 없음', acts.some(a => /^Claude 조치 시작/.test(String(a.what || ''))) && !acts.some(a => /^에이전트 담당 아님/.test(String(a.what || ''))), JSON.stringify(acts.map(a => a.what)).slice(0, 300));
   const src = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
-  chk('③ 기본값 agentAllIncidents true', /snapKeepDays: 14, agentAllIncidents: true \}/.test(src));
+  chk('③ 기본값 agentAllIncidents true', /snapKeepDays: 14, agentAllIncidents: true[,}]/.test(src));
   try { agent.dispose(); } catch { } try { watch.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

@@ -3,7 +3,7 @@
   "at": "2026-12-05T16:44:37+09:00",
   "ms": 1796456677734,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "화면 단위 신규 방식 플랜 n.n screens.greenfield screens.csv kind 열 을 stageapplies 에 반영",
   "title": "화면 단위 신규 방식(플랜 3.8.4 screens.greenfield, screens.csv kind 열)을 stageApplies 에 반영",
   "evidence": "플랜 216~217줄. 이번 stageApplies 는 프로젝트 kind 만 봄",
@@ -25,7 +25,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T14:56:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T14:58:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1456"
+    },
+    {
+      "at": "2026-12-13T14:58:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 15:03:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T15:04:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 6개 통과(7.9초), 문장 규칙 위반 0 · 101.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 15:04:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213150445_SELF"
+    },
+    {
+      "at": "2026-12-13T15:04:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 14:59:08~15:00:35) → 반영 뒤(15:02:12~15:02:26). t_spec_ctx.js 'ALL PASS  21' → 'ALL PASS  36'. conversion + screens.greenfield [NEW001] 의 stageApplies(ctx,2,'NEW001') = {applies:true, reason:''} → {applies:false, reason:'전환 프로젝트의 신규 화면, 플랜 3.8.4'}. 'PASS P2 섞인 경우 JS·Python 값 같음 13건 (차이 · 변경 9개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-13T14-59-00_20261205164437SELF_claude_orch.log",
+      "sec": 238,
+      "costUsd": 1.6505759999999998,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_spec_ctx.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T15:22:30+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8521, FAIL 3), 정의 정합 통과, 문장 규칙 위반 4 → 4, 시험 다시 실행 1개 파일 21.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T15:52:42+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T15:50:40+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161947_SELF",
@@ -37,7 +97,86 @@
     "tools/VibeManager/test/t_vibe_ctx.js",
     "tools/VibeManager/test/t_vm_projects.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797141348523,
+  "autoFp": "16c3a8025d",
+  "applyStartMs": 1797141539102,
+  "aiEndMs": 1797141778517,
+  "verifyJudge": {
+    "at": "2026-12-13T15:03:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 6개 통과(7.9초), 문장 규칙 위반 0 · 101.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1456",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797141884502,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_spec_ctx.js 에 섞인 경우 사례 추가. 반영 전 'ALL PASS  21'(섞인 경우 사례 0) → 반영 뒤 'ALL PASS  36'(M0, M1, M2 14건, P2 JS·Python 비교 1건 추가)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_spec_ctx.js"
+    ],
+    "verify_result": "반영 전(2026-12-13 14:59:08~15:00:35) → 반영 뒤(15:02:12~15:02:26). t_spec_ctx.js 'ALL PASS  21' → 'ALL PASS  36'. conversion + screens.greenfield [NEW001] 의 stageApplies(ctx,2,'NEW001') = {applies:true, reason:''} → {applies:false, reason:'전환 프로젝트의 신규 화면, 플랜 3.8.4'}. 'PASS P2 섞인 경우 JS·Python 값 같음 13건 (차이 0)'. node --check vibe-ctx.js, t_spec_ctx.js 통과(SYNTAX_OK). 전후 같은 시험: t_vibe_ctx 'ALL PASS  68', t_project_roundtrip 'ALL PASS 19/19', t_skills 'ALL PASS  PASS 18', t_vm_projects 'ALL PASS  39', t_orch_hotreload 'ALL PASS 40', vibe_ctx.py --selftest 'ALL PASS (46)'. doc_style.py vibe-ctx.js '위반 0' → '위반 0'. run_all.js 는 묶음 안내에 따라 미실행",
+    "note": "인자 순서는 기존 호출부(ctx, 단계)에 맞춰 stageApplies(ctx, 단계, 화면ID). 화면ID 를 주지 않으면 종전 값. 신규 화면 = project.json screens.greenfield 목록 또는 요구 원장 screens.csv 의 kind greenfield 확정 행(초안, 미해결 행은 플랜 3.8.1 에 따라 쓰지 않음). ctx 에 root 가 없으면 목록만 봄. resolve().project 에 screens 키 추가. targets 중 t_orch_hotreload.js, t_project_roundtrip.js, t_skills.js, t_vibe_ctx.js, t_vm_projects.js 는 고칠 것이 없어 실행만 함. 기존 호출부는 화면ID 를 넘기지 않아 도구 동작은 아직 같음(followups)",
+    "followups": [
+      {
+        "title": "AS-IS 실측 도구와 E2E 생성기가 stageApplies 에 화면ID 와 root 를 넘겨 전환 프로젝트 안 신규 화면을 대상 아님으로 처리",
+        "evidence": "tools/Harness/verify/save_diff.py:34 등 호출부가 stage_applies({'project': _lite_pick()['project']}, 2) 로 화면ID, root 없이 부름. tools/E2E/gen-e2e.js:21 은 stageApplies(CTX, 2). 개선안 20261205164437_SELF 로 세 번째 인자가 생겼으나 넘기는 곳 0",
+        "targets": [
+          "tools/Harness/verify/asislive_scan.py",
+          "tools/Harness/verify/asis_delete.py",
+          "tools/Harness/verify/asis_fp.py",
+          "tools/Harness/verify/asis_live_auto.py",
+          "tools/Harness/verify/asis_live_doc.py",
+          "tools/Harness/verify/asis_live_rows.py",
+          "tools/Harness/verify/asis_sp_src.py",
+          "tools/Harness/verify/g2_asis.py",
+          "tools/Harness/verify/gen_param_map_manual.py",
+          "tools/Harness/verify/judge.py",
+          "tools/Harness/verify/pkg_asis_map.py",
+          "tools/Harness/verify/port_review.py",
+          "tools/Harness/verify/save_audit.py",
+          "tools/Harness/verify/save_diff.py",
+          "tools/Harness/verify/save_diff_targets.py",
+          "tools/Harness/verify/scenario_env.py",
+          "tools/Harness/verify/sp_dml_check.py",
+          "tools/E2E/gen-e2e.js"
+        ],
+        "before_after": "stage_applies({'project': ...}, 2) → 화면ID 인자를 받는 도구는 stage_applies(_vc._lite_pick(), 2, 화면ID). 화면ID 인자가 없는 도구는 그대로 둠",
+        "verify": "임시 전환 프로젝트(screens.greenfield=[NEW001])에서 VIBE_PROJECT 를 주고 화면ID 를 받는 도구를 NEW001 로 실행해 '대상 아님' 출력 수를 셈. 반영 전 미측정. 기대값 = 화면ID 를 받는 도구 수와 같음, NSCM 은 screens.greenfield 가 없어 종전 동작",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205164437_SELF",
+  "earlyClosed": "2026-12-13T15:04:44+09:00",
+  "effectiveMs": 1797144640817,
+  "effectiveAt": "2026-12-13T15:50:40+09:00"
 }

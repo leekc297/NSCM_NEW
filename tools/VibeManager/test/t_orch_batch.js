@@ -45,7 +45,8 @@ const min = m => { t += m * 60000; };
   mk('s3', { title: '중간에 나온 속도 추가' }); mk('u1', { selfKey: 'S2|t_x', title: '시험 실패 보완' }); await go();
   chk('중간에 나온 속도 안도 이번 목록에 안 들어감', db.s3.batchWait === B.state().id && !B.state().order.includes('s3'));
   chk('게이트를 막는 안(S2)은 끼어듦', ids() === 'u1,s2,s1'); db.u1.status = 'applied';
-  min(18); await go(); chk('대기 시각을 다시 늘림', db.v1.autoWaitMs > t + 300000);
+  { const sv = []; const old = db.v1.autoWaitMs; min(18); await go({ save: p => { sv.push(p.id); db[p.id] = p; } }); min(10); await go({ save: p => { sv.push(p.id); db[p.id] = p; } });
+    chk('이미 대기로 적은 안은 다시 저장하지 않음(2026-12-14 창 멈춤)', !sv.includes('v1') && !sv.includes('s3') && db.v1.autoWaitMs === old, sv); chk('대기 시각이 지나도 목록 밖 안은 반영 차례에 없음', db.v1.autoWaitMs < t && ids() === 's2,s1', ids()); }
   db.s2.status = 'apply-failed'; r = await go(); chk('실패한 안은 끝난 것이 아님', r.phase === 'run' && r.ended === 0);
   db.s2.status = 'superseded'; db.s2.supersededBy = 's2b'; mk('s2b', { repairOf: 's2', title: '다시 세운 안' }); db.s2b.batchWait = B.state().id; db.s2b.autoWaitMs = t + 9e5; r = await go();
   chk('다시 세운 안은 목록 끝에, 대기 풀림', B.state().order.join() === 's2,s1,s2b' && !db.s2b.batchWait && !db.s2b.autoWaitMs);
@@ -79,15 +80,16 @@ const min = m => { t += m * 60000; };
   // 개선안 20261201162150_SELF: followups 의 verify 작성 문장
   chk('VERIFY_RULE followups 설명에 verify 작성 문장(지금 잰 값, 기대값, 반영 전 미측정)', /verify 에는 확인 명령과 지금 잰 값, 이 안의 변경만으로 달라지는 기대값을 적고 지금 재지 못했으면 반영 전 미측정으로 적는다/.test(B.note()));
   // ── 사용자 일괄 작업
-  db = {}; t = Date.now(); let seq = 0; const imp = { add: (o, src) => { const id = `Q${++seq}`; if (o.title === '중복') return { dup: 'old1', status: 'pending' }; mk(id, { title: o.title, selfKey: o.selfKey, targets: o.targets }); return { id }; } };
+  db = {}; t = Date.now(); let seq = 0; const imp = { add: (o, src) => { const id = `Q${++seq}`; if (o.title === '중복') return { dup: 'old1', status: 'pending' }; mk(id, { title: o.title, selfKey: o.selfKey, targets: o.targets, work: o.work }); return { id }; } };
   chk('빈 요청은 받지 않음', !!B.request({}).error);
   mk('auto1', { title: '대기 안' }); await go(); const autoId = B.state().id; chk('자동 묶음이 범위 확정 중', B.state().phase === 'scope');
   const rq = B.request({ text: '할 일 1\n할 일 2', sessions: [{ id: 's', title: 'VM 기능개선', file: 'C:/x/s.jsonl' }], pending: true, confirm: true });
   chk('범위를 확정하지 않은 자동 묶음보다 요청이 먼저', rq.id && B.state() === null && B.reqs().length === 1);
   chk('요청에 밀려 없어진 자동 묶음의 범위 확정 중 파일은 남지 않음', !fs.existsSync(path.join(vibeDir, 'orch', 'batches', `${autoId}.md`)));
-  const IT = (n, o) => Object.assign({ title: n, evidence: 'e', targets: ['tools/q.js'] }, o); plan = { summary: '4건 = 할 일 2', items: [IT('일1'), IT('일2'), IT('중복'), { title: '대상 없음', evidence: 'e' }], include: ['auto1', '없음'], done: [{ title: '끝난 것', why: 'CHANGELOG' }], human: [{ title: '결정', question: '어느 쪽?' }] };
+  const IT = (n, o) => Object.assign({ title: n, evidence: 'e', targets: ['tools/q.js'] }, o); plan = { summary: '4건 = 할 일 2', items: [IT('일1', { work: true }), IT('일2', { work: 'x' }), IT('중복'), { title: '대상 없음', evidence: 'e' }], include: ['auto1', '없음'], done: [{ title: '끝난 것', why: 'CHANGELOG' }], human: [{ title: '결정', question: '어느 쪽?' }] };
   mk('old1', { title: '중복' }); asked = 0; r = await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => (asked === 1 ? plan : { order: ['auto1', 'Q2', 'Q1', 'old1'], why: '바탕 먼저' }) }) });
   chk('범위 확정(할 일 2 + 같은 대기 안 + 대기 개선안) → 플랜 → 확인 대기', r.phase === 'confirm' && B.state().order.join() === 'auto1,Q2,Q1,old1' && B.state().topic === '요청', B.state());
+  chk('범위 확정 결과의 work 를 true, false 로 넘김(개선안 20261205140646_SELF)', db.Q1.work === true && db.Q2.work === false, [db.Q1, db.Q2]);
   chk('확인 전에는 반영 차례에 안 섬', ids() === '');
   let v = B.view({ list: () => Object.values(db), get: id => db[id], eligible: () => true, now: t }); chk('화면 자료: 항목 4, 사람 결정 1, 반영됨 1', v.st.rows.length === 4 && v.st.human.length === 1 && v.st.done === 1 && v.st.title === '할 일 1');
   const X = { list: () => Object.values(db), get: id => db[id] ? JSON.parse(JSON.stringify(db[id])) : null, save: p => { db[p.id] = p; }, eligible: () => true, now: t };
@@ -124,7 +126,7 @@ const min = m => { t += m * 60000; };
       chk('10분 지난 사유 = 빈 값', vw(t + 600001)[0].why === '');
       B.setWaitWhy('', t); chk('빈 사유 = 지움', vw(t)[0].why === '');
       B.setWaitWhy('반영 중', t); const src = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8'); chk('tick 첫 줄에서 사유 지움', /async function tick\(x0\) \{\s*waitWhy = null;/.test(src));
-      const sc = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8'); chk('selfcheck 분기 사유 4종 기록', ["bjWait('AI 주간 한도 멈춤')", "bjWait('자동 반영 꺼짐')", "bjWait('반영 중')", "bjWait('AI 가 다른 일 중')"].every(k => sc.includes(k)));
+      const sc = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8'); chk('selfcheck 분기 사유 4종 기록', ["bjWait('AI 주간 한도 멈춤')", "bjWait('자동 반영 꺼짐')", "bjWait('반영 중')", "bjWait(applyWaitWhy())", "return 'AI 가 다른 일 중'", 'AI 가 다른 일 중, 부하 기준 넘음'].every(k => sc.includes(k))); // 2026-12-10 사건 조치 중이어도 부하 기준 안이면 반영(applyIdle), 대기 사유 = applyWaitWhy
     }
     said.length = 0; await go(zero);
     chk('tick 이 불린 뒤 why 빈 값', B.view({ list: () => [], get: () => null, now: t }).reqs.every(q => q.why === ''));
@@ -141,7 +143,7 @@ const min = m => { t += m * 60000; };
       said.length = 0; const n0 = fs.readFileSync(gb, 'utf8').split('\n').filter(Boolean).length; const o1 = B.orphanCheck(null, rx);
       const rows = fs.readFileSync(gb, 'utf8').split('\n').filter(Boolean); const last = JSON.parse(rows[rows.length - 1]);
       chk('막힌 요청 1회 기록(kind orphan, req, after)', o1.length === 1 && rows.length === n0 + 1 && last.kind === 'orphan' && last.req === B.reqs()[0].id && last.after === 'Doc/p2/GATE_PASS', [o1, last]);
-      chk('막힌 요청 알림, 사건 R4', said.some(x => /선행 파일 Doc\/p2\/GATE_PASS 없음/.test(x)) && raised.length === 1 && raised[0].rule === 'R4' && raised[0].o.sig === `R4|BATCH|orphan|${B.reqs()[0].id}`, [said, raised]);
+      chk('막힌 요청 알림, 사건 R4', said.some(x => /선행 파일 Doc\/p2\/GATE_PASS 없음/.test(x)) && raised.length === 1 && raised[0].rule === 'R4' && raised[0].o.sig === 'R4|BATCH|orphan|Doc/p2/GATE_PASS', [said, raised]);
       const o2 = B.orphanCheck(null, rx); chk('같은 요청은 다시 올리지 않음', o2.length === 0 && raised.length === 1 && fs.readFileSync(gb, 'utf8').split('\n').filter(Boolean).length === n0 + 1, o2);
       await go(Object.assign({}, zero, { raise: rx.raise })); chk('tick 에서도 다시 올리지 않음', raised.length === 1, raised.length); }
     fs.mkdirSync(path.dirname(gf), { recursive: true }); fs.writeFileSync(gf, 'ok'); await go(zero);
@@ -165,12 +167,62 @@ const min = m => { t += m * 60000; };
     chk('대기 표시의 막힌 요청 = 판정 요청이 있으면 막힘 아님', B.view({ list: () => [], get: () => null }).reqs.find(q => q.id === w).orphan === false);
     const os2 = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8'); const ob = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8');
     chk('카드 막힌 요청 줄에 GATE 다시 판정 링크, regate 동작', /r\.orphan\?' <a href="#" data-bjg=/.test(os2) && os2.includes("act:'regate:'+a.dataset.bjg"));
+    chk('카드 대기 줄에 만들 요청 표시', os2.includes('!r.orphan&&r.producer&&r.producer.title') && os2.includes('만들 요청: '));
+    // 2026-12-13 개선안 20261209074722_SELF(R443): 짧은 값 열은 좁게, 상태 열은 줄바꿈, 남는 폭은 항목 열
+    const bw = n => Number((new RegExp('\\}\\.bj-t th:nth-child\\(' + n + '\\)\\{width:(\\d+)px\\}').exec(os2) || [])[1] || 0); const bs = [1, 3, 4, 5, 6].map(bw);
+    chk('전체 목록 표 고정 열 5개 합 260px 이하, 항목 열은 너비 없음', bs.every(v => v > 0) && bs.reduce((a, v) => a + v, 0) <= 260 && bw(2) === 0, bs);
+    chk('전체 목록 표 상태 열 줄바꿈 허용(nowrap 규칙 뒤)', os2.indexOf('.bj-t td:nth-child(4){white-space:normal') > os2.indexOf('.bj-t td:nth-child(n+3){white-space:nowrap}') && os2.includes('.bj-t td:nth-child(n+3){white-space:nowrap}') && os2.includes('}.bj-t td:nth-child(2){overflow-wrap:anywhere}'));
     chk('마무리 때 gateCheck 뒤 regateOnClose', /gateCheck\(st, x\);\s*\r?\n\s*try \{ regateOnClose\(st, x\);/.test(ob));
     for (const q of B.reqs()) B.cancelRequest(q.id); fs.rmSync(seenF, { force: true }); db = dbKeep; }
+  { // 개선안 20261204025619_INC: 같은 선행 파일에 걸린 요청 2건 = 사건 1건, 만들 요청이나 파일이 생기면 사건 닫음
+    const W = require(path.join(dir, 'orch-watch')); const r2 = fs.mkdtempSync(path.join(os.tmpdir(), 'orphan-')); const od = path.join(r2, '.vibe', 'orch'); fs.mkdirSync(od, { recursive: true });
+    const store = {}; const G4 = 'Doc/vm_multi_project/p4/GATE_PASS'; const SF = path.join(od, 'batch_orphan_seen.json'); const RF = path.join(od, 'batch_requests.json');
+    const put = a => fs.writeFileSync(RF, JSON.stringify(a)); const seen = () => JSON.parse(fs.readFileSync(SF, 'utf8')); let n = 0;
+    const x = { now: t, say() { }, get: () => null, raise: (rule, o) => { const i = Object.assign({ id: 'I' + (++n), rule, status: 'open', actions: [] }, o); store[i.id] = i; return i; }, incGet: id => store[id] || null, incUpdate: (id, p, a) => { Object.assign(store[id], p); store[id].actions.push(a); return store[id]; } };
+    const open = () => Object.values(store).filter(i => i.status !== 'resolved');
+    const A = { id: 'BQA', title: 'P5 팩 구분', after: G4 }, C = { id: 'BQC', title: 'VM 전환 연결', after: G4 }, D = { id: 'BQD', title: 'P6', after: './' + G4 }, MK = { id: 'BQG2', title: 'P4 GATE 판정', gate: G4 };
+    B.init({ paths: () => ({ root: r2, vibeDir: path.join(r2, '.vibe') }) });
+    try {
+      put([A, C]); const o = B.orphanCheck(null, x);
+      chk('같은 after 대기 요청 2건 = raise 1회, 서명 = 선행 파일, detail 에 제목 2개', n === 1 && store.I1.sig === 'R4|BATCH|orphan|Doc/vm_multi_project/p4/GATE_PASS' && o.join() === 'BQA,BQC' && store.I1.detail.includes(A.title) && store.I1.detail.includes(C.title), [o, store]);
+      B.orphanCheck(null, x); chk('다시 점검해도 사건 1건, 기록 키 = 선행 파일', n === 1 && Object.keys(seen()).join() === G4, seen());
+      put([A, C, D]); B.orphanCheck(null, x); B.orphanCheck(null, x); chk('뒤에 걸린 요청 = 사건을 새로 만들지 않고 detail 에 1회 더함', n === 1 && store.I1.actions.length === 1 && store.I1.detail.includes('P6'), store.I1);
+      put([MK, A, C]); B.orphanCheck(null, x); chk('gate 가 같은 요청이 줄에 들어옴 = 사건 resolved, 만들 요청 id 기록, 기록 키 삭제', open().length === 0 && /만들 요청 BQG2 생김/.test(store.I1.actions[store.I1.actions.length - 1].what) && Object.keys(seen()).length === 0, [store, seen()]);
+      put([A, C]); B.orphanCheck(null, x); chk('만들 요청이 없어져 다시 막히면 새 사건 1건', n === 2 && open().length === 1);
+      const rg = B.control('regate:BQA', x); chk('카드 GATE 다시 판정 = 막힘 사건 닫음, 기록 키 삭제', rg.ok && open().length === 0 && Object.keys(seen()).length === 0, [rg, store]);
+      put([A, C]); for (const i of ['O1', 'O2']) store[i] = { id: i, status: 'open', actions: [] }; fs.writeFileSync(SF, JSON.stringify({ ['BQA|' + G4]: { at: 'x', inc: 'O1' }, ['BQC|' + G4]: { at: 'x', inc: 'O2' } }));
+      B.orphanCheck(null, x); chk('옛 키(요청 id|파일)가 있으면 다시 올리지 않음', n === 2 && open().length === 2, store);
+      fs.mkdirSync(path.dirname(path.join(r2, G4)), { recursive: true }); fs.writeFileSync(path.join(r2, G4), 'ok'); B.orphanCheck(null, x); chk('선행 파일이 생김 = 옛 키의 사건 2건 닫음', open().length === 0 && /선행 파일 .*GATE_PASS 생김/.test(store.O2.actions[0].what) && Object.keys(seen()).length === 0, store);
+      chk('사건 조회, 갱신 함수가 orch-watch 에 있음', typeof W.get === 'function' && typeof W.update === 'function');
+    } finally { B.init({ paths: () => ({ root, vibeDir }) }); fs.rmSync(r2, { recursive: true, force: true }); } }
+  { // 개선안 20261205201416_INC: 사람 보류 재개 요청을 선행 GATE 파일의 만들 요청으로 봄(2026-12-05 batch_requests.json 의 P8, P13, SAMWON_PB 모양)
+    const RF = path.join(vibeDir, 'orch', 'batch_requests.json'); const keep = fs.existsSync(RF) ? fs.readFileSync(RF, 'utf8') : '[]'; const G7 = 'Doc/vm_multi_project/p7/GATE_PASS';
+    const P8 = { id: 'BQ20261202_110738xxxxxxx', after: G7, gate: 'Doc/vm_multi_project/p8/GATE_PASS', title: 'P8' }, P13 = { id: 'BQ20261202_110738xxxxxxxx', after: G7, gate: 'Doc/vm_multi_project/p13/GATE_PASS', title: 'P13' };
+    const PB = { id: 'BQ20261205_SAMWON_PB', after: 'Doc/vm_multi_project/hold/RESUME_SAMWON_PB', title: '재개', origin: 'regroup', group: 'SAMWON·PB 상세', unpark: true, ids: ['h1', 'h2'] };
+    const put = a => fs.writeFileSync(RF, JSON.stringify(a)); const hp = { h1: { id: 'h1', status: 'pending', targets: ['tools/x.py'] }, h2: { id: 'h2', status: 'pending', park: { group: 'SAMWON·PB 상세' }, targets: [G7 + ' (신규)', 'Doc/vm_multi_project/p7/REPORT.md'] } }; const hg = id => hp[id] || null;
+    put([P8, P13, PB]); const pr = B.producerOf(P8, null, hg);
+    chk('보류 재개 요청이 선행 GATE 를 만들면 막힘 아님, 만들 요청 = 재개 요청', B.orphanOf(P8, null, hg) === false && B.orphanOf(P13, null, hg) === false && !!pr && pr.id === PB.id && pr.hold === true, pr);
+    const vw = B.view({ list: () => [], get: hg, now: t }).reqs; chk('카드 = 선행 단계 사람 보류(재개 요청 id), 재개 요청은 재개 대기, 막힘 링크 없음', vw[0].producer.title === `선행 단계 사람 보류(재개 요청 ${PB.id})` && vw[2].producer.title === '재개 대기' && vw.every(q => q.orphan === false), vw);
+    const pd = path.join(vibeDir, 'orch', 'proposals'); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, 'h2.json'), JSON.stringify(hp.h2)); chk('조회 함수를 안 주면 개선안 파일을 읽음', B.orphanOf(P8, null) === false);
+    const rs = []; const rx = { now: t, say() { }, get: hg, raise: (r0, o) => { rs.push(o.sig); return { id: 'I' }; } }; chk('hold 아래 파일을 기다리는 요청, 그 뒤 단계 = 사건 0회', B.orphanCheck(null, rx).length === 0 && rs.length === 0, rs);
+    hp.h2.status = 'rejected'; chk('반려된 안은 선행 파일을 만들지 않음 = 종전대로 막힘', B.orphanOf(P8, null, hg) === true && B.producerOf(P8, null, hg) === null); hp.h2.status = 'pending';
+    put([P8, Object.assign({}, PB, { after: G7 })]); chk('같은 파일을 기다리는 재취합 요청은 만들 요청이 아님', B.orphanOf(P8, null, hg) === true);
+    put([P8]); const rp = B.producerOf(P8, { req: PB }, hg); chk('재개 요청이 진행 중이면 만들 요청, 보류 표시 없음', !!rp && rp.id === PB.id && rp.hold === false, rp);
+    const c1 = B.request({ text: '보류 1', after: 'Doc/vm_multi_project/hold/RESUME_X', ids: ['h2'], origin: 'regroup' }), c2 = B.request({ text: '보류 아님', after: 'Doc/p9/REPORT.md', ids: ['h2'] }); const gOf = id => B.reqs().find(q => q.id === id).gate;
+    chk('보류 요청을 만들 때 gate 칸 = 묶은 안의 GATE 파일, 보류가 아니면 빈 값', gOf(c1.id) === G7 && gOf(c2.id) === '', B.reqs());
+    fs.rmSync(path.join(pd, 'h2.json'), { force: true }); fs.writeFileSync(RF, keep); }
+  { // 개선안 20261210180618_SELF: 대기 요청과 글, 세션, 대기 개선안 포함이 같으면 접수하지 않음
+    const S = (...a) => a.map(id => ({ id, title: id, file: id + '.jsonl' })); const n0 = B.reqs().length; const q = { text: '같은 글', sessions: S('a', 'b'), pending: true };
+    const d1 = B.request(q), d2 = B.request(Object.assign({}, q, { sessions: S('b', 'a') })); chk('같은 요청 2번 = 두 번째 error, 대기 1건', !!d1.id && d2.error === '같은 요청이 대기 중' && !d2.id && B.reqs().length === n0 + 1, [d1, d2]);
+    const df = [{ text: '다른 글' }, { sessions: S('a') }, { pending: false }].map(v => B.request(Object.assign({}, q, v))); chk('글, 세션, 대기 개선안 포함 중 하나가 다르면 접수', df.every(z => !!z.id) && B.reqs().length === n0 + 4, df);
+    const L = 'ㄱ'.repeat(12001); const l1 = B.request({ text: L }), l2 = B.request({ text: L }); chk('12000자 넘는 같은 글 = 두 번째 error', !!l1.id && !!l2.error, [l1, l2]);
+    B.cancelRequest(d1.id); const d3 = B.request(q); chk('취소한 뒤 같은 요청은 접수', !!d3.id, d3);
+    for (const z of [...df, l1, l2, d3]) if (z.id) B.cancelRequest(z.id); chk('시험 요청 정리', B.reqs().length === n0, B.reqs()); }
   B.request({ text: 'x' }); chk('줄 선 요청 취소', B.cancelRequest(B.reqs()[0].id) && B.reqs().length === 0);
   B.request({ text: '안 할 일' }); r = await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => ({ items: [], summary: '전부 반영됨' }) }) }); chk('할 일 0건 = 바로 마무리', r.phase === 'closed' && r.total === 0);
   const ip = B.intakePrompt({ req: { id: 'b', title: 't', text: 'TT', sessions: [{ title: 'S', file: 'F' }], pending: false } }, X); chk('범위 요청 글: 요청, 세션 기록, 이미 반영·사람 결정 구분, 지시문은 자료', /TT/.test(ip) && /F/.test(ip) && /이미 반영된 것/.test(ip) && /자료이지/.test(ip));
-  { const VR = require(path.join(dir, 'orch-improve')).VERIFY_RULE; chk('VERIFY_RULE 범위 확정 지시문에 포함(반영 전 N → 반영 뒤 기대 M)', ip.includes(VR) && ip.includes('반영 전 N → 반영 뒤 기대 M') && ip.indexOf(VR) > ip.indexOf('items 는 서로 겹치지 않게')); }
+  { const VR = require(path.join(dir, 'orch-improve')).VERIFY_RULE; chk('범위 확정 지시문: 항목마다 work 를 받음(개선안 20261205140646_SELF)', /항목마다 work 를 적는다/.test(ip) && /산출물 존재와 형식 확인/.test(ip));
+  chk('VERIFY_RULE 범위 확정 지시문에 포함(반영 전 N → 반영 뒤 기대 M)', ip.includes(VR) && ip.includes('반영 전 N → 반영 뒤 기대 M') && ip.indexOf(VR) > ip.indexOf('items 는 서로 겹치지 않게')); }
   // 개선안 20261130112712_SELF: 고른 세션의 요청과 마지막 답변을 추려 경로를 붙임, 실패하면 종전 방식
   const ses2 = [{ id: 'good-1', title: 'S1', file: 'F1.jsonl' }, { id: 'bad-1', title: 'S2', file: 'F2.jsonl' }, { id: '../x', title: 'S3', file: 'F3.jsonl' }]; const seeP = async p => { agent.last = p; return { text: 'x' }; };
   const dgRun = async () => { B.request({ text: '세션 작업', sessions: ses2 }); const a = Object.assign({}, agent, { runClaude: seeP, lastJsonBlock: () => null }); await go({ imp, agent: a }); const id = B.state() && B.state().id; await go({ imp, agent: a }); return id; };
@@ -179,6 +231,46 @@ const min = m => { t += m * 60000; };
   fs.writeFileSync(PYF, "import sys\na = sys.argv\nif a[a.index('--digest') + 1] != 'good-1':\n    sys.exit(3)\nopen(a[a.index('--out') + 1], 'w').write('digest')\n"); const dId = await dgRun(); const dRel = `.vibe/orch/batches/${dId}_sessions/good-1.md`;
   chk('추린 기록 파일을 만들고 요청에 경로와 읽는 방법', fs.existsSync(path.join(root, dRel)) && agent.last.includes(`- S1 · 추린 기록 ${dRel} · 기록 F1.jsonl`) && /추린 기록이 있는 세션은/.test(agent.last), agent.last);
   chk('만들지 못한 세션(실패, 잘못된 id)은 종전 방식', /- S2 · F2\.jsonl/.test(agent.last) && /- S3 · F3\.jsonl/.test(agent.last) && fs.readdirSync(path.join(root, path.dirname(dRel))).join() === 'good-1.md');
+  { // 개선안 20261212000041_SELF(사용자 지시 R485): AI 호출을 기다리는 동안 사람이 멈춤, 마무리를 누르면 처음 읽은 상태로 덮어쓰지 않음
+    db = {}; t = Date.now(); const xc = { list: () => Object.values(db), get: id => db[id] || null, save: p => { db[p.id] = p; }, eligible: () => true, now: t };
+    const ag = act => Object.assign({}, agent, { runClaude: async () => { B.control(act, xc); return { text: 'x' }; } });
+    mk('w1', {}); mk('w2', {}); await go(); min(11); plan = { order: ['w2', 'w1'], why: 'x' };
+    r = await go({ agent: ag('close') }); chk('플랜 AI 대기 중 마무리 = 상태 파일을 다시 쓰지 않고 끝냄', r.gone === true && r.phase === 'closed' && !B.state(), [r, B.state()]);
+    await go(); min(11); r = await go({ agent: ag('pause') }); const sp = B.state();
+    chk('플랜 AI 대기 중 멈춤 = 멈춤 표시 유지, 플랜 결과는 씀, 진행은 멈춤', r.paused === true && sp && sp.paused === true && sp.phase === 'run' && sp.order.join() === 'w2,w1', [r, sp]);
+    B.control('resume', xc); B.control('close', xc); r = await go(); chk('풀고 마무리하면 닫힘', r.phase === 'closed' && !B.state(), r);
+    db = {}; mk('s9', { title: 'CheckList 속도 개선 9' }); await go(); min(11); r = await go({ detect: async () => { B.control('pause', xc); return { more: false }; } }); const sd = B.state();
+    chk('속도 탐지 대기 중 멈춤 = 멈춤 표시 유지, 범위 확정에 머묾', r.paused === true && sd && sd.paused === true && sd.phase === 'scope', [r, sd]);
+    B.control('close', xc); chk('범위 확정 단계 마무리 = 상태 파일 지움', !B.state());
+    db = {}; let adds = 0; const imp2 = { add: () => { adds++; return { id: 'n1', status: 'pending' }; } };
+    B.request({ text: '범위 AI 대기 중 마무리' }); r = await go({ imp: imp2, agent: Object.assign(ag('close'), { lastJsonBlock: () => ({ items: [{ title: 'a', evidence: 'e', targets: ['t'] }] }) }) });
+    chk('범위 확정 AI 대기 중 마무리 = 안을 등록하지 않고 상태 파일을 다시 쓰지 않음', r.gone === true && adds === 0 && !B.state(), [r, adds, B.state()]);
+    const src = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8'); chk('AI 대기 뒤 쓰기 전 다시 읽기 3곳(범위, 속도 탐지, 플랜)', (src.match(/if \(!afterWait\(st\)\) return goneRes\(st\);/g) || []).length === 3);
+  }
+  { // 개선안 20261210031714_SELF: runStage 안(실행 작업)을 BATCH JOB 실행 단계가 실행하고 결과로 종결하거나 재진단으로 넘김
+    const r3 = fs.mkdtempSync(path.join(os.tmpdir(), 'runs-')); const v3 = path.join(r3, '.vibe'); B.init({ paths: () => ({ root: r3, vibeDir: v3 }) });
+    const sf = path.join(v3, 'orch', 'batch.json'); let ans = null, n = 0, opt = null, ask = '', res = { ok: true, text: 'x', code: 0 };
+    const ag3 = { withLock: (k, f) => f(), runClaude: async (p, o) => { n++; ask = p; opt = o; return res; }, lastJsonBlock: () => ans };
+    const set = (o, deps) => { db = {}; n = 0; mk('r1', Object.assign({ title: 'P4 게이트 다시 잼', targets: ['Doc/x.md'], runStage: { at: 'x', why: '실행 작업' } }, o)); mk('k1', {}); fs.mkdirSync(path.dirname(sf), { recursive: true }); fs.writeFileSync(sf, JSON.stringify({ id: 'BR', topic: '보완', phase: 'run', at: 'x', ms: t, lastEndMs: t, endedN: 0, ids: ['k1', 'r1'], order: ['k1', 'r1'], deps: deps || {}, deferred: [] })); };
+    const g3 = o => go(Object.assign({ agent: ag3, chainBusy: () => false }, o || {})); const kind = p => require(path.join(dir, 'orch-usercheck')).applyFailKind(p.history[p.history.length - 1]);
+    set(); ans = { state: 'done', result: '위반 0건', evidence: 'node x.js 출력 0', files: [] }; let q3 = await g3(); const it3 = B.state().runItems || [];
+    chk('runStage 안 1건 = 실행 항목 1건 생성, AI 호출 1번, 일반 안은 실행하지 않음', it3.length === 1 && it3[0].id === 'r1' && it3[0].state === 'done' && n === 1 && db.k1.status === 'pending', [it3, n]);
+    chk('실행 결과로 종결(applied), 표시 지움, 기록 문서에 항목', db.r1.status === 'applied' && !db.r1.runStage && !db.r1.runItem && db.r1.result.result === '위반 0건' && q3.ran.id === 'r1' && /실행 단계 항목 1건/.test(fs.readFileSync(path.join(v3, 'orch', 'batches', 'BR.md'), 'utf8')), db.r1);
+    chk('수정 도구를 주지 않고 요청에 항목이 들어감', !/Edit|Write/.test(opt.allowedTools) && opt.permissionMode === 'default' && /P4 게이트 다시 잼/.test(ask)); await g3(); chk('끝난 항목은 다시 실행하지 않음', n === 1);
+    set(); ans = { state: 'fail', reason: '서버 없음' }; await g3(); chk('실패 = apply-failed(재진단 대상), 다시 시도 때 실행 작업으로 판정', db.r1.status === 'apply-failed' && !db.r1.runStage && !db.r1.needsUser && kind(db.r1).na === '실행 작업', db.r1);
+    set(); ans = null; res = { ok: false, text: '', timedOut: true, stoppedBy: '시간 초과' }; await g3(); chk('결과 JSON 없음 = 재진단', db.r1.status === 'apply-failed' && /시간 초과/.test(db.r1.history[db.r1.history.length - 1].what)); res = { ok: true, text: 'x', code: 0 };
+    set(); ans = { state: 'done', result: '1', evidence: 'e', files: ['Doc/no.md'] }; await g3(); chk('적은 결과 파일이 없으면 종결하지 않음', db.r1.status === 'apply-failed' && /Doc\/no\.md/.test(db.r1.history[db.r1.history.length - 1].what));
+    set(); ans = { state: 'wait', waitFile: 'Doc/end.txt' }; await g3(); await g3(); chk('끝 파일 대기 = 파일이 생길 때까지 AI 호출 없음', n === 1 && db.r1.status === 'pending' && db.r1.runItem.state === 'wait', [n, db.r1]);
+    fs.mkdirSync(path.join(r3, 'Doc'), { recursive: true }); fs.writeFileSync(path.join(r3, 'Doc', 'end.txt'), '0'); ans = { state: 'done', result: '1', evidence: 'e', files: ['Doc/end.txt'] }; await g3(); chk('끝 파일이 생기면 판정하고 종결', n === 2 && db.r1.status === 'applied' && /Doc\/end\.txt/.test(ask));
+    set(); ans = { state: 'wait', waitFile: '../밖.txt' }; await g3(); chk('저장소 밖 끝 파일은 받지 않음', db.r1.status === 'apply-failed');
+    set(); res = { stoppedBy: 'VS Code 종료', text: '' }; await g3(); await g3(); await g3(); chk('창 종료로 끊김 = 실패로 세지 않고 이어서', n === 3 && db.r1.status === 'pending' && db.r1.runItem.calls === 3); await g3(); chk('AI 호출 3번 상한 뒤 재진단', n === 3 && db.r1.status === 'apply-failed');
+    set(); res = { limited: true, text: '' }; await g3(); chk('AI 한도 = 실행 항목 그대로, 호출 수에 넣지 않음', db.r1.status === 'pending' && db.r1.runStage && !db.r1.runItem); res = { ok: true, text: 'x', code: 0 }; ans = { state: 'done', result: '1', evidence: 'e' };
+    set(); await g3({ chainBusy: () => true }); await g3({ agent: null }); chk('화면 작업 실행 중, AI 자리 없는 점검 = 실행하지 않음', n === 0 && db.r1.status === 'pending');
+    set({}, { r1: ['k1'] }); await g3(); chk('앞 차례가 끝나기 전에는 실행하지 않음', n === 0); db.k1.status = 'applied'; await g3(); chk('앞 차례가 끝나면 실행', n === 1 && db.r1.status === 'applied');
+    set(); await g3({ agent: Object.assign({}, ag3, { runClaude: async () => { B.control('pause'); return res; } }) }); chk('실행 중 사람이 누른 멈춤이 지워지지 않음', B.state().paused === true && db.r1.status === 'applied');
+    set(); chk('병렬 묶음에 넣지 않음', B.noPar(db.r1) === '실행 단계 항목' && B.noPar(db.k1) === '');
+    B.init({ paths: () => ({ root, vibeDir }) }); fs.rmSync(r3, { recursive: true, force: true }); db = {}; plan = null;
+  }
   // ── 진행 상황 표시
   db = {}; t = Date.now(); const X2 = o => Object.assign({ list: () => Object.values(db), get: id => db[id] ? JSON.parse(JSON.stringify(db[id])) : null, save: p => { db[p.id] = p; }, eligible: () => true, now: t }, o);
   ['a', 'b', 'c', 'd'].forEach(k => mk(k, { targets: ['tools/x.js', 'tools/VibeManager/test/t_x.js'] })); await go(); let pv = B.view(X2()); chk('범위 확정 단계: 확정 시각과 지금 건수', pv.prog.stage === 0 && pv.prog.total === 4 && pv.prog.scopeTo === t + 600000);

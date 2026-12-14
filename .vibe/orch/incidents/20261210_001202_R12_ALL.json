@@ -1,0 +1,106 @@
+{
+  "id": "20261210_001202_R12_ALL",
+  "at": "2026-12-10T00:12:02+09:00",
+  "ms": 1796829122874,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S17 토큰 낭비: 세션 중간 캐시 끊김 12번(2.1M 토큰)(경고 3번 연속)",
+  "screen": "",
+  "sig": "R12|S17|T5",
+  "count": 1,
+  "repeat": null,
+  "detail": "4번째 응답부터 cache_creation 50000 토큰 넘음. 세션 13e4a064(1), 155dda61(1), 1c6b43bb(1), 3db17d4d(9). 모델 바꿈, 긴 대기, 압축 여부 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+  "evidence": {
+    "check": "S17",
+    "key": "S17|T5",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-10T00:14:56+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-10T00:18:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-tokwatch.js:62 가 4번째 응답부터 cache_creation 이 5만 토큰을 넘으면 cache_read 감소, 간격, 압축 여부를 보지 않고 끊김으로 셈. 12건 분류 결과는 1시간 캐시 만료 5건(간격 5,789~30,127초), 압축 직후 다시 쌓기 5건(3db17d4d #267, #364, #398, #411, #531), cache_read 가 그대로인 큰 새 입력 2건(155dda61 #6, 1c6b43bb #5). 간격이 짧고 압축 없이 cache_read 가 줄어든 끊김은 0건임 · 개선안 등록 20261210001840_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-10T00-15-01_claude_orch.log",
+      "sec": 215,
+      "turns": 17,
+      "costUsd": 0.8175737999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-10T20:23:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S17 항목에서 사라졌지만 개선안 20261210001840_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-11T15:37:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S17 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-tokwatch.js:62 가 4번째 응답부터 cache_creation 이 5만 토큰을 넘으면 cache_read 감소, 간격, 압축 여부를 보지 않고 끊김으로 셈. 12건 분류 결과는 1시간 캐시 만료 5건(간격 5,789~30,127초), 압축 직후 다시 쌓기 5건(3db17d4d #267, #364, #398, #411, #531), cache_read 가 그대로인 큰 새 입력 2건(155dda61 #6, 1c6b43bb #5). 간격이 짧고 압축 없이 cache_read 가 줄어든 끊김은 0건임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "selfcheck/result.json, orch-tokwatch.js:10,16,62,114-116 을 읽음. 세션 기록 4개(3db17d4d, 13e4a064, 155dda61, 1c6b43bb)를 응답 단위로 분석함(간격, cache_read 앞뒤, 모델, 직전 압축 표시)",
+        "result": "12건 분류 끝남. 진짜 중간 끊김 0건, 모델 바뀜 0건"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 S17 개선안 찾기",
+        "result": "20261209044302_INC(T4 같은 호출 반복)만 있음. T5 와 원인, 대상이 다름"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단 단계라 고치지 않음. 2026-12-10 00:2x 세션 기록 분석 출력만 근거로 씀",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "S17 T5 캐시 끊김 판정에 cache_read 감소, 캐시 만료 간격, 압축, 모델 바뀜 조건을 넣음",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1종(T5). 같은 서명 R12|S17|T5 과거 사건 0건. 12건 가운데 진짜 끊김 0건",
+      "evidence": "orch-tokwatch.js:62 `if (resp > 3 && cc > o.tokCacheBreak) { breaks++; ... }`. 세션 분석: 3db17d4d #131 간격 18,998초 cache_read 356,159→17,202 / #267 간격 72초, 직전 압축 2줄, cache_read 361,020→17,242 / 155dda61 #6 간격 17초 cache_read 49,123→49,426 cc 59,945 / 1c6b43bb #5 간격 9초 cache_read 42,394→42,893 cc 50,267 / 13e4a064 #77 간격 23,782초",
+      "targets": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ],
+      "before_after": "전: cc>5만이면 끊김 1건. 후: summarize 에서 직전 응답 시각, cache_read, 모델, 직전 응답 뒤 압축 표시(compact_boundary 또는 isCompactSummary)를 기억함. 끊김은 cc>tokCacheBreak 이고 cache_read < 직전 cache_read×0.5 이고 간격 < 캐시 수명(cache_creation.ephemeral_1h 면 3600초, 아니면 300초) 이고 압축 없음, 모델 같음일 때만 셈. 나머지는 cacheExpire, cacheCompact, cacheModel 건수로 info 에 남김. cache_read 가 줄지 않은 큰 새 입력은 세지 않음(T2 가 맡음). T5 경고 문구에 만료, 압축 건수를 따로 적음",
+      "verify": "node tools/VibeManager/test/t_tokwatch.js 에 표본 4개 추가: 간격 18,998초 만료 → 끊김 0, 압축 직후 → 끊김 0, cache_read 유지 + cc 6만 → 끊김 0, 간격 60초 + 압축 없음 + cache_read 356K→17K → 끊김 1. 지금 값은 같은 24시간 창 T5 끊김 12번(2.1M 토큰). 이 안만으로 바뀌는 기대값은 같은 세션 기록 기준 끊김 0번이고 S17|T5 경고와 escalate 연속 횟수가 0으로 돌아감. node tools/VibeManager/test/run_all.js 통과",
+      "rollback": "orch-tokwatch.js 를 반영 전 .bak 으로 되돌리고 t_tokwatch.js 에서 추가 표본을 지움",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-tokwatch.js:summarize"
+        ],
+        "events": [
+          "S17|T5 경고에 cache_read 가 줄지 않은 응답 또는 간격 3600초 이상 응답이 들어감"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": [],
+    "summary": "S17 T5 경고 12건은 사용자가 쉰 뒤 캐시 만료 5건, 대화 압축 직후 5건, 캐시가 유지된 큰 새 입력 2건이고 읽는 양 낭비는 0건임. 감지기 조건을 고치는 개선안 1건을 올림. 다른 세션이 고치는 orch-batch.js, attach-context.ps1 은 이 안과 무관함"
+  },
+  "proposal": "20261210001840_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261210001840_INC",
+    "at": "2026-12-10T00:18:41+09:00"
+  },
+  "progressAt": "2026-12-10T00:18:41+09:00",
+  "gone": true
+}

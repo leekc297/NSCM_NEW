@@ -1,0 +1,71 @@
+{
+ "id": "SCP0095",
+ "started": "2026-12-11 18:15:03.476",
+ "tool": "asis_live_run.py",
+ "steps": [
+  {
+   "step": "open",
+   "cmd": "open",
+   "at": "2026-12-11 18:15:50.102",
+   "in_menu": true,
+   "open_timed_out": true,
+   "ok": false,
+   "error": "TimeoutException: UI thread busy (modal dialog?)",
+   "done": "2026-12-11 18:17:45.141",
+   "open_diag": {
+    "forms": [
+     "GSCM_MainForm",
+     "AlertForm"
+    ],
+    "dialogs": []
+   }
+  },
+  {
+   "step": "sweep",
+   "ok": false,
+   "left": null,
+   "dialogs_open": null,
+   "closed": 0,
+   "error": "no response within 150s (cmd=sweep)"
+  }
+ ],
+ "status": "FAIL",
+ "gate": {
+  "opened": false,
+  "grid_headers": false,
+  "grid_rows": false,
+  "shots": 0,
+  "calls": 0,
+  "calls_with_params": 0
+ },
+ "client_base_url": "http://localhost:8086/",
+ "other_launchers": [],
+ "scenario": null,
+ "menu_warm_sec": 0.48,
+ "menu_warm_rows": 255,
+ "user_id": "jaeuk.shin",
+ "prev_user_id": "jaeuk.shin",
+ "main": {
+  "title": "SCM DEV ",
+  "user": "DEV ENV : Login : 신재욱 [업무혁신.SCM PI.공급/생산SCM PI팀]",
+  "menu_count": 255
+ },
+ "dialogs": [],
+ "popups_closed": [],
+ "counts": {
+  "controls": 0,
+  "layout_items": 0,
+  "grids": 0,
+  "sheets": 0,
+  "header_cols": 0,
+  "data_rows": 0,
+  "grid_rows": 0,
+  "calls_total": 14,
+  "calls_screen": 0,
+  "calls_find": 0,
+  "dialogs": 0
+ },
+ "why": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+ "ended": "2026-12-11 18:22:20.759",
+ "exit": 2
+}

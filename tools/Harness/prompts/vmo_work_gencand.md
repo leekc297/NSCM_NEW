@@ -23,7 +23,7 @@
    - 등록: tools/Harness/rules/vmo_generators.csv 에 1행. key = 묶음 key 그대로, baseline_sec = sec_avg, baseline_n = runs, steps = 더한 작업 ID(빈칸으로 구분), applied_at = 반영 시각(date 실행값), status = active
 4. G5 는 로그와 생성기 결과를 보고 원인을 적는다. 고칠 수 있으면 고치는 안, 효과가 없으면 종전 방식으로 되돌리고 status 를 off 로 바꾸는 안을 올린다.
 5. G4 는 느린 원인(같은 조회 반복, 전체 다시 읽기, 순차 실행)을 로그와 코드에서 확인한 뒤 올린다.
-6. 최대 3건. 남은 것은 summary 끝에 '남은 후보: key 목록'.
+6. 최대 3건. 남은 것은 summary 둘째 줄에 '남은 후보: key 목록'.
 
 ## 지킬 것
 - 할 일을 빼서 빠르게 하지 않는다. 결과가 종전과 같아야 한다(KEEP A-13).

@@ -1,0 +1,69 @@
+{
+  "name": "domain-mes",
+  "axis": "domain",
+  "label": "업무 분야 MES",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "domainpack_ref": "tools/packs/domainpack_v1.json",
+  "written_at": "2026-12-13",
+  "proposal": "20261209004406_SELF",
+  "business": "mes",
+  "applies_when_kind": ["generative"],
+  "provides": [
+    "domainPack",
+    "domainPack.modules",
+    "domainPack.entities",
+    "domainPack.processes",
+    "domainPack.uiPatterns",
+    "domainPack.industry",
+    "domainPack.glossary",
+    "domainPack.seed",
+    "domainPack.rules",
+    "domainPack.needs",
+    "domainPack.bundles"
+  ],
+  "contracts": {
+    "domainPack": {
+      "modules": null,
+      "entities": null,
+      "processes": null,
+      "uiPatterns": null,
+      "industry": null,
+      "glossary": null,
+      "seed": null,
+      "rules": null,
+      "needs": null,
+      "bundles": null,
+      "when_missing": "미검증",
+      "reason": "자료 파일만 있음(files). 등급, 모듈로 행을 고르는 함수 코드가 팩에 없음"
+    }
+  },
+  "files": {
+    "modules": "modules.csv",
+    "entities": "entities.csv",
+    "processes": "processes.md",
+    "uiPatterns": "ui_patterns/",
+    "industry": "industry/",
+    "glossary": "glossary.csv",
+    "seed": "seed/",
+    "rules": "rules/",
+    "needs": "needs.json",
+    "bundles": "bundles.json"
+  },
+  "skills": { "required": [], "recommended": [] },
+  "requires": ["node"],
+  "selftest": "../_lib/domain_check.js",
+  "selftest_note": "팩 전용 selftest 없음. 인자 없이 실행하면 팩 0개를 검사하고 종료 코드 0. 팩 자료 검사는 selftest_all.js applyDomainCheck 가 domain_check.js checkDomainPack 으로 함",
+  "members": [
+    { "file": "tools/packs/domain/mes/modules.csv", "role": "모듈, 화면, 등급별 포함 여부" },
+    { "file": "tools/packs/domain/mes/entities.csv", "role": "엔터티, 속성, 관계" },
+    { "file": "tools/packs/domain/mes/processes.md", "role": "표준 업무 흐름" },
+    { "file": "tools/packs/domain/mes/ui_patterns", "role": "화면 패턴" },
+    { "file": "tools/packs/domain/mes/industry", "role": "세부 업종 변형" },
+    { "file": "tools/packs/domain/mes/glossary.csv", "role": "용어 사전" },
+    { "file": "tools/packs/domain/mes/seed", "role": "코드 그룹 초안" },
+    { "file": "tools/packs/domain/mes/rules", "role": "상태 전이, 검증 규칙" },
+    { "file": "tools/packs/domain/mes/needs.json", "role": "필요 기능" },
+    { "file": "tools/packs/domain/mes/bundles.json", "role": "화면 패턴별 컴포넌트 묶음" }
+  ]
+}

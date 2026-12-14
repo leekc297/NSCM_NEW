@@ -29,6 +29,25 @@ sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
 import dbconn, golden  # noqa: E402
 import sheet_data_cond as sdc  # noqa: E402
 
+_SCR_IDX = {}
+
+
+def indexed_screen_dir(mid, base=None):
+    """Doc/tobefacts/screens/<mid> 경로. 폴더가 있는데 screens/_index.csv screen_dir 에 없으면 '' 반환과 '인덱스에 없음' 경고.
+    메뉴ID가 바뀐 뒤 남은 옛 폴더를 지금 사실로 읽지 않음(2026-12-03 SCP0015). 인덱스 파일이 없으면 거르지 않음"""
+    base = base or P('Doc', 'tobefacts', 'screens')
+    d = os.path.join(base, mid) if mid else ''
+    if not d or not os.path.isdir(d): return d
+    if base not in _SCR_IDX:
+        try:
+            with open(os.path.join(base, '_index.csv'), encoding='utf-8-sig') as f:
+                _SCR_IDX[base] = {r['screen_dir'].replace('\\', '/').split('/', 1)[-1] for r in csv.DictReader(f) if r.get('screen_dir')}
+        except OSError: _SCR_IDX[base] = None
+    idx = _SCR_IDX[base]
+    if idx is None or mid in idx: return d
+    print(f'[경고] {mid} 인덱스에 없음: tobefacts 화면 폴더가 screens/_index.csv 에 없어 읽지 않음({d})', file=sys.stderr)
+    return ''
+
 VER = 2                # 출력 형식·측정 순서가 바뀌면 올린다(옛 결과 재사용 안 함) · 2 = 팝업 조회 시트 추가
 CAP = 1000             # 행을 여기까지만 센다(넘으면 capped)
 KEYROWS = 200          # 키 값을 남기는 행 수
@@ -413,8 +432,10 @@ class Runner:
 def load_inputs(mid):
     vd = P('Doc', 'verify', mid); rj = sdc.rj
     ctl = []
+    td = indexed_screen_dir(mid)
     try:
-        with open(P('Doc', 'tobefacts', 'screens', mid, 'controls.csv'), encoding='utf-8-sig') as f: ctl = list(csv.DictReader(f))
+        if td:
+            with open(os.path.join(td, 'controls.csv'), encoding='utf-8-sig') as f: ctl = list(csv.DictReader(f))
     except OSError: pass
     asis = rj(P('Doc', 'asisfacts', 'screens', mid, 'combo_values.json'), None)
     if asis is None:  # AS-IS 화면 ID 가 다른 화면(_V2 등)은 asis_live 결과의 ID 를 쓴다
@@ -652,6 +673,12 @@ def selftest():
         ('상태 커서 정상', status_note(['RESULT_CODE'], ['0']), ''),
         ('md 시나리오·미측정 표기', ('| M | 1행 | Company=A | 1 |' in md, '| AE/00 | A | 미측정 |' in md), (True, True)),
     ]
+    import tempfile
+    with tempfile.TemporaryDirectory() as tb:  # 인덱스에 없는 임시 폴더 1개
+        for n in ('AAA0001', 'ZZZ9999'): os.makedirs(os.path.join(tb, n))
+        with open(os.path.join(tb, '_index.csv'), 'w', encoding='utf-8') as f: f.write('page_key,menu_id,screen_dir\na/b,AAA0001,screens/AAA0001\n')
+        ix = (bool(indexed_screen_dir('AAA0001', tb)), indexed_screen_dir('ZZZ9999', tb), indexed_screen_dir('QQQ0000', tb).endswith('QQQ0000'))
+    cases.append(('화면 인덱스에 없는 폴더 읽지 않음 · 인덱스 행 폴더 읽음 · 없는 폴더는 종전대로', ix, (True, '', True)))
     bad = 0
     for n, got, want in cases:
         k = got == want; bad += 0 if k else 1

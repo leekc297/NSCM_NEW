@@ -1,0 +1,188 @@
+{
+ "proposal": "20261209103409_SELF_2",
+ "title": "리허설 이동과 패치 적용",
+ "written": "2026-12-09 13:09:56",
+ "rehearsal": {
+  "nscm_copy": "%TEMP%/p9_rehearsal/NSCM",
+  "vibecore": "%TEMP%/p9_rehearsal/VibeCore",
+  "env_doc": "Doc/vm_multi_project/p9/rehearsal_env.md",
+  "before": "VibeCore 항목 0건(rehearsal_env.md 12:26:59 확인), rehearsal_move.json 없음"
+ },
+ "patch": {
+  "order": [
+   "ctx_core_root.diff",
+   "vibemanager.diff",
+   "harness.diff",
+   "e2e.diff",
+   "docs.diff",
+   "packs.diff",
+   "tools_other.diff"
+  ],
+  "command": "git apply --check <diff> → git apply <diff> → git apply --check -R <diff>(적용 확인), cwd = 사본 NSCM",
+  "at": "2026-12-09 13:08:38",
+  "results": [
+   {
+    "diff": "ctx_core_root.diff",
+    "files": 3,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   },
+   {
+    "diff": "vibemanager.diff",
+    "files": 17,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   },
+   {
+    "diff": "harness.diff",
+    "files": 344,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   },
+   {
+    "diff": "e2e.diff",
+    "files": 13,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   },
+   {
+    "diff": "docs.diff",
+    "files": 13,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   },
+   {
+    "diff": "packs.diff",
+    "files": 20,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   },
+   {
+    "diff": "tools_other.diff",
+    "files": 57,
+    "check_rc": 0,
+    "apply_rc": 0,
+    "reverse_check_rc": 0
+   }
+  ],
+  "files_total": 467,
+  "fail": 0
+ },
+ "move": {
+  "command": "python -u Doc/vm_multi_project/p9/tools/p9_move.py copy --src %TEMP%/p9_rehearsal/NSCM --dst %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9_rehearsal/move_out --run --no-busy",
+  "no_busy_why": "사본은 다른 세션이 고치지 않음. 실제 이동 때는 --no-busy 를 빼고 실행함",
+  "at": "2026-12-09 13:09:11",
+  "sec": 24.6,
+  "exit": 0,
+  "list_rows": 15935,
+  "list_move_rows": 2148,
+  "plan_rows": 15935,
+  "plan_count": {
+   "복사": 2148,
+   "제외": 13787
+  },
+  "copied": 2148,
+  "copied_hash_ok": 2148,
+  "copied_hash_fail": 0,
+  "vibecore_files": 2148,
+  "missing_dst": 0,
+  "failed_rows": [],
+  "plan_csv": "%TEMP%/p9_rehearsal/move_out/plan_copy.csv",
+  "actions": "%TEMP%/p9_rehearsal/move_out/actions_copy.jsonl"
+ },
+ "hash_vs_list": {
+  "diff": 400,
+  "by_patch": 398,
+  "after_list_edit": [
+   "tools/VibeManager/CHANGELOG.md",
+   "tools/VibeManager/WORKLOG.md"
+  ]
+ },
+ "patched_outside_move": {
+  "count": 66,
+  "list_state": {
+   "목록에 없음": 58,
+   "제외": 8
+  },
+  "files": [
+   "tools/DbConn/_scratch/scp0100_3span_sample.py",
+   "tools/DbConn/_scratch/scp0100_pkg_fetch.py",
+   "tools/DbConn/_scratch/scp0100_planend_parity.py",
+   "tools/DbConn/_scratch/scp0100_planend_probe.py",
+   "tools/DbConn/_scratch/scp0100_planend_probe2.py",
+   "tools/DbConn/_scratch/scp0104_sop_data.py",
+   "tools/DbConn/_scratch/scp0104_sop_sim.py",
+   "tools/DbConn/_scratch/scp0104_sop_src.py",
+   "tools/E2E/lib/rowlink.u4.selftest.js",
+   "tools/Harness/verify/align_check.py",
+   "tools/Harness/verify/all_cols_check.py",
+   "tools/Harness/verify/applicability.py",
+   "tools/Harness/verify/checker_defect_scan.py",
+   "tools/Harness/verify/combo_live_check.py",
+   "tools/Harness/verify/combo_oracle.py",
+   "tools/Harness/verify/criteria_build.py",
+   "tools/Harness/verify/db_orphan_sessions.py",
+   "tools/Harness/verify/db_ref_check.py",
+   "tools/Harness/verify/decisions.py",
+   "tools/Harness/verify/diagnose_layer.py",
+   "tools/Harness/verify/dict_sweep.py",
+   "tools/Harness/verify/diff_verify.py",
+   "tools/Harness/verify/e2e_shard.py",
+   "tools/Harness/verify/e2e_suite_ingest.py",
+   "tools/Harness/verify/eg_ingest.py",
+   "tools/Harness/verify/excel_stage_clean.py",
+   "tools/Harness/verify/facts_auth.py",
+   "tools/Harness/verify/facts_auth_db.py",
+   "tools/Harness/verify/facts_cellrules.py",
+   "tools/Harness/verify/facts_combosrc.py",
+   "tools/Harness/verify/facts_dyncols.py",
+   "tools/Harness/verify/facts_gridcols.py",
+   "tools/Harness/verify/facts_lockrules.py",
+   "tools/Harness/verify/facts_popup_golden.py",
+   "tools/Harness/verify/facts_popup_meta.py",
+   "tools/Harness/verify/fe_gate.py",
+   "tools/Harness/verify/form_scen_gen.py",
+   "tools/Harness/verify/gen_cleanup_spec.py",
+   "tools/Harness/verify/i18n_lang_check.py",
+   "tools/Harness/verify/impl_engine.py",
+   "tools/Harness/verify/judge.py",
+   "tools/Harness/verify/ledger.py",
+   "tools/Harness/verify/lookup_check.py",
+   "tools/Harness/verify/make_verify_docs.py",
+   "tools/Harness/verify/mapping_trace.py",
+   "tools/Harness/verify/master_sweep.py",
+   "tools/Harness/verify/measure_by_site_check.py",
+   "tools/Harness/verify/measure_sweep.py",
+   "tools/Harness/verify/menu_auth_sync.py",
+   "tools/Harness/verify/meta_live_check.py",
+   "tools/Harness/verify/new_screen_precheck.py",
+   "tools/Harness/verify/pkg_gate.py",
+   "tools/Harness/verify/plain_detail.py",
+   "tools/Harness/verify/popup_data_check.py",
+   "tools/Harness/verify/prereq.py",
+   "tools/Harness/verify/repair_scope.py",
+   "tools/Harness/verify/run_verify.py",
+   "tools/Harness/verify/snap_expect.py",
+   "tools/Harness/verify/sort_check.py",
+   "tools/Harness/verify/sort_ci_check.py",
+   "tools/Harness/verify/source_snap.py",
+   "tools/Harness/verify/sqllog_calls.py",
+   "tools/Harness/verify/syn_check.py",
+   "tools/Harness/verify/titleset_check.py",
+   "tools/Harness/verify/verify_if_stale.py",
+   "tools/Role/security/secret_scan.py"
+  ],
+  "note": "패치 생성기는 목록에 없는 파일을 상위 폴더 기준으로 이동으로 봄(patches/README_refs_patches.md 판정 기준). 이동 도구는 move_list 행만 옮겨 이 66파일은 사본 NSCM 에 남음. 실제 이동 전 move_list 보완 필요(followup)"
+ },
+ "verify": {
+  "v1_moved_eq_move_rows": true,
+  "v2_patch_fail_0": true
+ },
+ "rollback": "사본 삭제(%TEMP%/p9_rehearsal/NSCM, VibeCore, move_out) 또는 p9_rollback.py(항목 15)"
+}

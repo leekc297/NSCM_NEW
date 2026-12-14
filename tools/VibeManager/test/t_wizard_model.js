@@ -177,4 +177,25 @@ chk('없는 종류 = 예외', thrown);
   chk('업무 분야 목록 = 팩 유무(MES 팩, CRM 없음), 목록 밖 팩 폴더 추가', byV.MES === (fs.existsSync(mf) ? 'mes' : null) && byV.CRM === null && ch.length >= 2, JSON.stringify(ch));
 }
 
+// 2026-12-13 개선안 20261204215108_SELF: 설치 폴더처럼 저장소 밖에 둔 사본도 경로 인자 없이 프로젝트 루트의 packs 를 봄
+{
+  const fs = require('fs'); const os = require('os'); const cp = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vm_t_wizbase_'));
+  try {
+    const inst = path.join(tmp, 'ext', 'marisoft.vibe-manager'); const prj = path.join(tmp, 'PRJ'); const pk = path.join(prj, 'tools', 'packs');
+    fs.mkdirSync(inst, { recursive: true }); fs.mkdirSync(path.join(prj, 'vibe'), { recursive: true });
+    fs.readdirSync(dir).filter(f => f.endsWith('.js')).forEach(f => fs.copyFileSync(path.join(dir, f), path.join(inst, f)));
+    fs.writeFileSync(path.join(prj, 'vibe', 'project.json'), JSON.stringify({ id: 'PRJ' }));
+    fs.mkdirSync(path.join(pk, 'domain', 'zz'), { recursive: true }); fs.writeFileSync(path.join(pk, 'domain', 'zz', 'modules.csv'), 'module_id,module_name\nM1,모듈1\n');
+    fs.mkdirSync(path.join(pk, 'tobe-fe', 'fez'), { recursive: true }); fs.writeFileSync(path.join(pk, 'tobe-fe', 'fez', 'pack.json'), '{}');
+    const code = "const w=require('./vm-wizard-model'),c=require('./vm-project-create'),p=require('./vm-wizard-panel');console.log('R '+JSON.stringify({b:w.basePaths(),ch:w.domainChoices(null),dm:w.domainModules('ZZ').modules.length,st:c.packStatus('tobeFe','fez').exists,po:p.pathsOf()}))";
+    const r = cp.spawnSync(process.execPath, ['-e', code], { cwd: inst, encoding: 'utf8', windowsHide: true, timeout: 60000, env: Object.assign({}, process.env, { VIBE_PROJECT: prj }) });
+    const line = String(r.stdout).split(/\r?\n/).find(l => l.startsWith('R ')); const j = line ? JSON.parse(line.slice(2)) : null;
+    const same = (a, b) => path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase();
+    chk('저장소 밖 사본: 루트, 팩 폴더 = 프로젝트 루트 기준', !!j && same(j.b.root, prj) && same(j.b.packsDir, pk), line || String(r.stderr).slice(0, 300));
+    chk('저장소 밖 사본: 업무 분야 팩 zz, 모듈 1, 팩 상태 fez 있음', !!j && j.ch.some(x => x.pack === 'zz') && j.dm === 1 && j.st === true);
+    chk('저장소 밖 사본: 마법사 패널 경로 = 프로젝트 루트 기준', !!j && same(j.po.packsDir, pk) && same(j.po.cwd, prj) && same(j.po.approvalLog, path.join(prj, '.vibe', 'skill_approvals.jsonl')));
+  } finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { } }
+}
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

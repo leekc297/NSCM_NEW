@@ -1,86 +1,170 @@
 {
- "id": "20261202181543_SELF",
- "at": "2026-12-02T18:15:43+09:00",
- "ms": 1796202943389,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/orchestra.js|일반모드의부하표시는상황판board탭안의bload하나뿐임사건개선안자가진단h",
- "title": "사용자 지시 R357 같은 문제: tools/VibeManager/orchestra.js:524 일반 모드의 부하 표시는 상황판(board) 탭 안의 #bLoad 하나뿐임. 사건, 개선안, 자가진단, History, 에이전트, 사전, Log 탭에서는 부하가 ",
- "evidence": "규칙 R357 \"웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임\" (원래 지시 2026-12-02 17:20 \"VMO 의 UI/UX 에 대해서 한가지 제안을 더 해볼게요. VMO 의 현재 UI 는 제가 작업하는 입장에서 필요한 것들만 한눈에 잘 보이도록 되어 있습니다. 하지만 다른 사람이 보면 너무 많은 내용이 한눈에 보여서 눈이 피곤할 수도 있을 것 같아요. 그래서 현재의 UI/UX 을 그대로\") · tools/VibeManager/orchestra.js:524 <section class=\"panel glass\"><h2>${T('부하', 'Load')}<small>${T('동시 실행 입장 기준', 'admission limits')}</small></h2><div class=\"a-rings\" id=\"bLoad\"></div></section>",
- "targets": [
-  "tools/VibeManager/orchestra.js",
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "before_after": "aLoad()(1226줄)가 채우는 작은 부하 줄을 일반 모드에서도 상단(.top 칩)이나 하단 띠로 늘 보이게 함. #jvBand 를 같이 쓰면 orch-orbit.js css 의 `#jvBand{display:none}`(61줄) 규칙을 일반 모드용 낮은 높이 규칙으로 나눔. orch-orbit.js 는 다른 세션이 고치는 중이라 반영 직전에 다시 읽음",
- "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임 규칙을 tools/VibeManager/orchestra.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R357|tools/VibeManager/orchestra.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claude_usage.js",
-  "tools/VibeManager/test/t_engine_block.js",
-  "tools/VibeManager/test/t_orch_bjrun.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_errlog.js",
-  "tools/VibeManager/test/t_orch_history.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_inc_time.js",
-  "tools/VibeManager/test/t_orch_orbit.js",
-  "tools/VibeManager/test/t_orch_ladder_card.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_unv.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_vision_history.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js",
-  "tools/VibeManager/test/t_webview_theme_sel.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202181543_SELF",
+  "at": "2026-12-02T18:15:43+09:00",
+  "ms": 1796202943389,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|일반모드의부하표시는상황판board탭안의bload하나뿐임사건개선안자가진단h",
+  "title": "사용자 지시 R357 같은 문제: tools/VibeManager/orchestra.js:524 일반 모드의 부하 표시는 상황판(board) 탭 안의 #bLoad 하나뿐임. 사건, 개선안, 자가진단, History, 에이전트, 사전, Log 탭에서는 부하가 ",
+  "evidence": "규칙 R357 \"웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임\" (원래 지시 2026-12-02 17:20 \"VMO 의 UI/UX 에 대해서 한가지 제안을 더 해볼게요. VMO 의 현재 UI 는 제가 작업하는 입장에서 필요한 것들만 한눈에 잘 보이도록 되어 있습니다. 하지만 다른 사람이 보면 너무 많은 내용이 한눈에 보여서 눈이 피곤할 수도 있을 것 같아요. 그래서 현재의 UI/UX 을 그대로\") · tools/VibeManager/orchestra.js:524 <section class=\"panel glass\"><h2>${T('부하', 'Load')}<small>${T('동시 실행 입장 기준', 'admission limits')}</small></h2><div class=\"a-rings\" id=\"bLoad\"></div></section>",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "aLoad()(1226줄)가 채우는 작은 부하 줄을 일반 모드에서도 상단(.top 칩)이나 하단 띠로 늘 보이게 함. #jvBand 를 같이 쓰면 orch-orbit.js css 의 `#jvBand{display:none}`(61줄) 규칙을 일반 모드용 낮은 높이 규칙으로 나눔. orch-orbit.js 는 다른 세션이 고치는 중이라 반영 직전에 다시 읽음",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T23:26:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T23:29:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 294/296개 파일 통과(PASS 7794, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self2327"
+    },
+    {
+      "at": "2026-12-10T23:29:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T23:39:37+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_offthread.js, t_spec_ctx.js, t_tokwatch.js 10초 · 다시 실패 0건 · 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_offthread.js 실패: exit 1 · PASS 14 · FAIL 1 · FAIL ④ S1 worker = 같은 스레드  / SOME FAIL)"
+    },
+    {
+      "at": "2026-12-10T23:39:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7799, FAIL 6), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 3개 파일 10초(다시 실패 2) · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T23:39:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤. node --check tools/VibeManager/orchestra.js: CHECK_OK → CHECK_OK(23:30, 23:32). node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL  파일 293/296  PASS 7793  FAIL 6'(실패 t_offthread, t_spec_ctx, t_tokwatch) → 'SOME FAIL  파일 294/296  PASS 7800  FAIL 5'(실패 t_spec_ctx 'N1 NSC · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T23-29-44_20261202181543SELF_claude_orch.log",
+      "sec": 433,
+      "costUsd": 0.9715098000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_orbit.js"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:38:09+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-11T14:35:57+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R357|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796912808839,
+  "autoFp": "e4d24d2ee9",
+  "applyStartMs": 1796912981717,
+  "aiEndMs": 1796913417914,
+  "verifyJudge": {
+    "at": "2026-12-10T23:37:08+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 293/296개 파일 통과(PASS 7799, FAIL 6), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 3개 파일 10초(다시 실패 2)"
+  },
+  "selfTag": "20261210_self2327",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796913582151,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_orbit.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. node --check tools/VibeManager/orchestra.js: CHECK_OK → CHECK_OK(23:30, 23:32). node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL  파일 293/296  PASS 7793  FAIL 6'(실패 t_offthread, t_spec_ctx, t_tokwatch) → 'SOME FAIL  파일 294/296  PASS 7800  FAIL 5'(실패 t_spec_ctx 'N1 NSCM 반환 키 35개 = 종전 33키', t_tokwatch 'T5 ...', 둘 다 반영 전부터 어긋난 항목, 23:36:38). 반영 전에만 실패한 t_offthread 는 반영 뒤 2회 통과, 실패 원인 미확인. 'OK   t_orch_orbit.js  PASS 251'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 'PASS orchestra(ko): 스크립트 1개 구문', 'PASS orchestra(ko): 같은 이름 함수 선언 없음', en 같음. python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: '위반 0' → 'orchestra.js | 문장 87 | 위반 0'.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "실행 = VMO 게이트 항목이지만 같은 명령을 직접 돌림. node --check 통과, run_all 새 실패 0(반영 전 실패 t_spec_ctx, t_tokwatch 만 남음), t_webview_syntax orchestra ko/en 통과"
+      }
+    ],
+    "note": "상단 .top 에 칩 #cload 추가. aLoad() 끝에서 CPU, 여유 메모리 MB, TCP, AI 주간 한도를 채우고 경고, 초과 값만 색 표시. 누르거나 Enter 누르면 show('board'). aLoad 는 paintBoard → paintKpi → paintA 경로라 모든 탭에서 갱신됨. ORBIT 모드(body.jv)는 #jvBand 가 부하를 보이므로 orchestra.js css 에서 칩 숨김. #jvBand 는 쓰지 않아 orch-orbit.js 는 고치지 않음. 시험 t_orch_orbit.js 에 ko/en 각 3건 추가. VS Code 창을 다시 로드한 뒤 실제 화면 확인은 미실행(창 다시 로드 필요)."
+  },
+  "snap": "prop_20261202181543_SELF",
+  "effectiveMs": 1796967357633,
+  "effectiveAt": "2026-12-11T14:35:57+09:00"
 }

@@ -1,0 +1,87 @@
+{
+ "proposal": {
+  "id": "20261211090657_INC",
+  "title": "U47 감지기: 재진단으로 대체된 안(superseded, 대체 안 대기 중)의 지난 실패를 다시 사건으로 올리지 않음",
+  "evidence": "tools/VibeManager/orch-usercheck.js:1328 'if (p && propState.stateOf(p, byId) !== 'open') continue', tools/VibeManager/orch-propstate.js:18 superseded 는 마지막 안이 applied 일 때만 done. events.jsonl 38020(2026-12-10 22:29 selfcheck.repair revise next 20261210222929_SELF), 39564(2026-12-11 07:28 U47 사건 20261202152255_INC). proposals/20261202152255_INC.json status superseded, supersededBy 20261210222929_SELF(pending)",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_u33_consult.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: 재진단 revise 로 대체된 안도 대체 안이 반영 전이면 옛 id 로 U47 사건이 올라와 Claude 가 다시 불림 → 후: gatePassRepeatFail 에서 p.status superseded 이고 supersededBy 안이 있으면 옛 안은 건너뜀(대체 안의 실패는 대체 안 id 로 따로 셈). 마지막 실패 뒤 repair.decision revise 가 있는 안도 같은 처리",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 에 표본 추가: (가) 실패 2건 + status superseded + supersededBy pending 안 → U47 0건, (나) 실패 2건 + status apply-failed(대체 없음) → U47 1건(종전 유지), (다) 대체 안 자체가 실패 2건 → 대체 안 id 로 1건. 지금 값: 07:28 사건 1건(events.jsonl 39564). 기대값: 같은 상태에서 U47 사건 0건",
+  "sig": "un 감지기 재진단으로 대체된 안 superseded 대체 안 대기 중 의 지난 실패를 다시 사건으로 올리지 않음"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 감지기 수정 전 exit 1, PASS 791, 새 표본 7건 중 FAIL 3건((가), (다), 재진단 revise). 수정 뒤 exit 0, PASS 794, ALL PASS. (가) 대체 안 pending = 0건, (나) apply-failed 대체 없음 = 1건, (다) 대체 안 2회 실패 = S13|U47|a3 1건"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "events.jsonl 39564줄에서 2026-12-11T07:28:19 사건 20261211_072819_R12_ALL(U47, 20261202152255_INC) 1건 확인. 실패 기록은 37863줄(21:15:02), 38003줄(22:14:32)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "node -e 재현. 실제 events.jsonl(07:28:19 까지)과 개선안 2건 사용, 대체 안 status 는 당시 값 pending 으로 바꾸고 batch.json 은 두 안을 담은 임시 파일 사용. 새 조건 줄을 뺀 코드 = [\"S13|U47|20261202152255_INC\"] 1건, 지금 코드 = [] 0건"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "verify_result": "2026-12-13 16:35 실행. t_orch_usercheck.js: 표본 추가 전 ALL PASS → 표본 추가, 감지기 수정 전 exit 1 PASS 791 FAIL 3 → 수정 뒤 exit 0 PASS 794 'ALL PASS'. 07:28 기록 재현 U47 1건 → 0건. t_orch_propstate.js 'ALL PASS'. node --check orch-usercheck.js 오류 출력 없음. doc_style.py 'orch-usercheck.js | 문장 459 | 위반 0 |  | 제외 1'(반영 전 0 → 반영 뒤 0). run_all.js 전체는 미실행(VMO 게이트가 실행)",
+  "note": "superseded 이지만 supersededBy 안의 기록이 없으면 종전대로 사건을 올림. targets 의 나머지 시험 파일 22개는 before_after 에 바꿀 내용이 없어 고치지 않음. 대체 안 20261210222929_SELF 는 2026-12-11 11:46:49 반영 완료라 지금 상태에서는 변경 전 코드도 이 안을 건너뜀. 그래서 v3 은 07:28 시점 상태로 재현함",
+  "followups": []
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8516, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 26.3초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213163819_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131"
+  ]
+ },
+ "history": [
+  "15:22:41 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 24개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "15:22:41 VMO: 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_propstate.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL · AI 편집만 되돌림(대상 파일 24개) · 1건씩 다시(실패로 세지 않음)",
+  "16:32:59 VMO 자동(게이트 통과 조건): 승인",
+  "16:33:37 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 16:31:39), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1633",
+  "16:33:43 VMO: 반영 시작",
+  "16:33:45 VMO: AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/orch-usercheck.js)",
+  "16:39:11 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js 26.3초 · 다시 실패 1건",
+  "16:39:14 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213163819_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612131 · 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8516, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 26.3초(다시 실패 1) · 대상 파일 24개 복원(orch-usercheck.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: node -e \"\nconst fs=require('fs'),path=require('path'),os=require('os'),Module=require('module');\nconst root=process.cwd(). 덮기 전 파일 tools/VibeManager/orch-usercheck.js.bak_prerestore_20261213_163914 / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-usercheck.js.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261211090657_INC",
+ "heldFollowups": [],
+ "followups": []
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:48:13+09:00",
   "ms": 1796384893607,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "resolve harnessdir 기본값과 non legacy 프로젝트 harness 파일 위치 맞추기",
   "title": "resolve() harnessDir 기본값과 non-legacy 프로젝트 harness 파일 위치 맞추기",
   "evidence": "vibe-ctx.js resolve 186줄 harnessDir = val('harnessDir','harness',t('Harness')) 로 non-legacy 기본 paths.tools/Harness. 이번 안의 harnessFile, harnessFileOf(문자열 루트) 기본은 <root>/vibe/harness.json. harnessFileOf(paths()) 는 x.harnessDir 를 먼저 씀",
@@ -24,7 +24,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T11:43:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T11:45:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1143"
+    },
+    {
+      "at": "2026-12-13T11:45:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T11:52:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(13.8초), 문장 규칙 위반 0 · 227.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T11:52:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 11:47 실행. t_vibe_ctx.js: 반영 전 'SOME FAIL PASS 61 FAIL 1' → 반영 뒤 'ALL PASS 62'. node --check vibe-ctx.js SYNTAX_OK. 반영 뒤 관련 시험: t_spec_ctx 'ALL PASS 21', t_orch_hotreload 'ALL PASS 40', t_project_roundtrip 'ALL PASS 19/19', t_skills 'ALL PASS PASS 15', t_vm_projects 'ALL PASS 39', vibe_ctx · 변경 7개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T11-45-52_20261204204813SELF_claude_orch.log",
+      "sec": 187,
+      "costUsd": 0.8836641999999999,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:30:07+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204204054_SELF",
@@ -36,5 +84,56 @@
     "tools/VibeManager/test/t_vibe_ctx.js",
     "tools/VibeManager/test/t_vm_projects.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797129782032,
+  "autoFp": "18114c43dd",
+  "applyStartMs": 1797129948338,
+  "aiEndMs": 1797130139358,
+  "verifyJudge": {
+    "at": "2026-12-13T11:49:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(13.8초), 문장 규칙 위반 0 · 227.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1143",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797130377144,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_vibe_ctx.js 에 H3 사례 4건 추가 후 node tools/VibeManager/test/t_vibe_ctx.js 실행. 반영 전 FAIL(harnessFileOf(resolve)=...\\h2_vibe\\tl\\Harness\\harness.json) → 반영 뒤 PASS(...\\h2_vibe\\vibe\\harness.json, harnessFile() 과 같음). ALL PASS 62"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-13 11:47 실행. t_vibe_ctx.js: 반영 전 'SOME FAIL PASS 61 FAIL 1' → 반영 뒤 'ALL PASS 62'. node --check vibe-ctx.js SYNTAX_OK. 반영 뒤 관련 시험: t_spec_ctx 'ALL PASS 21', t_orch_hotreload 'ALL PASS 40', t_project_roundtrip 'ALL PASS 19/19', t_skills 'ALL PASS PASS 15', t_vm_projects 'ALL PASS 39', vibe_ctx.py --selftest 'ALL PASS (46)'. 문장 규칙 vibe-ctx.js 위반 0 → 0('문장 10 | 위반 0'). 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "harnessDir 기본값은 도구 폴더(verify, hooks, prompts)로 유지하고 harnessFileOf 만 고침. paths.harness 있는 non-legacy(hz/harness.json)와 NSCM(tools/Harness/harness.json) 경로는 반영 전후 같음(H3). vibe_ctx.py 는 harness_file 이 이미 vibe/harness.json 을 돌려주고 tools/Harness 의 다른 py 에 harnessDir 사용처가 없어 수정하지 않음. targets 의 나머지 시험 4개도 수정 없이 통과",
+    "followups": []
+  },
+  "snap": "prop_20261204204813_SELF",
+  "earlyClosed": "2026-12-13T11:52:57+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
 }

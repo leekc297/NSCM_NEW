@@ -258,7 +258,7 @@ def _excluded(row):
 #   이름 인용 = quick.json, steps.json 에 있는 메뉴 이름을 그대로 적은 곳(사용자 원문 인용).
 # 표지, 이름 인용은 보고 csv 에 분류만 남기고 위반 수에서 뺀다. 줄 머리가 아닌 기호와 줄표, 가운뎃점은 문장으로 센다.
 JS_MARKERS = ('▶', '✅', '⛔', '⚠', '✖', '✘', '❌', '✔', '🔎', '💬')   # 줄 머리 상태 표지. 더할 때는 쓰는 코드 파일:줄을 주석에 적는다
-_NOTIFY_HEAD = 'VIBEMATE'                                             # 알림 머리 'VIBEMATE ✅ …'(workbench.js 알림)
+_NOTIFY_HEAD = 'VIMAESTRO'                                             # 알림 머리 'VIMAESTRO ✅ …'(workbench.js 알림)
 NOT_SENTENCE = ('제외', '표지', '이름 인용')
 _menu_names = None
 
@@ -382,10 +382,18 @@ def scan(path):
 scan.excluded = []
 
 
+def report_path(path, out_dir=None):
+    return os.path.join(out_dir or OUT_DIR, os.path.basename(path) + '.style.csv')
+
+
+def need_report(path, rows, excluded, out_dir=None):
+    """쓸 행이 있거나, 행이 없어도 이전 보고 csv 가 남아 있으면 True(머리 줄만 남겨 덮음). VMO 20261205204913_SELF"""
+    return bool(rows or excluded) or os.path.isfile(report_path(path, out_dir))
+
+
 def report(path, rows, cells, out_dir=None, excluded=()):
-    out_dir = out_dir or OUT_DIR
-    os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, os.path.basename(path) + '.style.csv')
+    out = report_path(path, out_dir)
+    os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     tmp = out + '.tmp'
     with open(tmp, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
@@ -407,9 +415,9 @@ def after_save(path, quiet=False):
     """생성기 저장 직후 호출 — 실패해도 문서 생성에는 영향이 없다. → 위반 수(검사 실패 = -1)"""
     try:
         rows, cells = scan(path)
-        if scan.excluded:
-            report(path, rows, cells, excluded=scan.excluded)
         if not rows:
+            if need_report(path, rows, scan.excluded):
+                report(path, rows, cells, excluded=scan.excluded)
             if not quiet:
                 print(f'[문장 규칙] 위반 0, 문장 {cells}개, {os.path.basename(path)}')
             return 0
@@ -655,6 +663,22 @@ def hook_main():
         return 0
 
 
+def arg_error(a):
+    """모르는 옵션이나 값 없는 --out 이면 오류 문구, 정상이면 ''"""
+    i = 0
+    while i < len(a):
+        x = a[i]
+        if x == '--out':
+            if i + 1 >= len(a) or a[i + 1].startswith('--'):
+                return '--out 값 없음'
+            i += 2
+            continue
+        if x.startswith('-') and x not in ('--quiet', '--help', '-h'):
+            return f'모르는 옵션 {x}'
+        i += 1
+    return ''
+
+
 def main(argv):
     try:
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -662,6 +686,15 @@ def main(argv):
         pass
     if '--hook' in argv:
         return hook_main()
+    # 2026-12-10 VMO 20261202071254_SELF_2: 사용법에 없는 옵션, 값 없는 --out 이면 검사와 csv 쓰기 없이 사용법만 출력(--help, -h 만이면 0, 그 밖 2)
+    err = arg_error(argv)
+    if err:
+        print(f'인자 오류: {err}')
+        print(__doc__)
+        return 2
+    if any(x in ('--help', '-h') for x in argv):
+        print(__doc__)
+        return 0
     quiet = '--quiet' in argv
     out_dir = argv[argv.index('--out') + 1] if '--out' in argv else None
     files = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or argv[i - 1] != '--out')]
@@ -682,7 +715,8 @@ def main(argv):
             continue
         c = summary(rows)
         ex = scan.excluded
-        out = report(p, rows, cells, out_dir, ex) if rows or ex else ''
+        if need_report(p, rows, ex, out_dir):
+            report(p, rows, cells, out_dir, ex)
         nx = {k: sum(1 for r in ex if r[2] == k) for k in NOT_SENTENCE}
         print(f"{os.path.basename(p)} | 문장 {cells} | 위반 {len(rows)} | {' '.join(f'{k} {v}' for k, v in c.items() if v)}" + ''.join(f' | {k} {v}' for k, v in nx.items() if v))
         if not quiet:

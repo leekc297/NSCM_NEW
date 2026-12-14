@@ -65,7 +65,7 @@ const hasLog = (id, re) => (im.get(id).history || []).some(h => re.test(h.what))
   H(true);
   // ⑤ 빈 자리 채우기: 먼저 종료한 안은 진행 수에서 빠지고, 대상 파일은 묶음 끝까지 겹침에서 뺌
   const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const bsrc = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8');
-  chk('⑤ 진행 수(active)에서 먼저 종료한 안 뺌, held 로 대상 파일 잡아 둠', /active\(\) \{ return prs\.filter\(p => !dropped\.has\(p\.id\) && !early\.has\(p\.id\)\); \}/.test(src) && /held: \[\.\.\.liveCtx\.early\.keys\(\)\]/.test(src) && /new Set\(\[\.\.\.run, \.\.\.\(x\.held \|\| \[\]\)\]\.flatMap\(tgt\)/.test(bsrc));
+  chk('⑤ 진행 수(active)에서 먼저 종료한 안 뺌, held 로 대상 파일 잡아 둠', /active\(\) \{ return prs\.filter\(p => !dropped\.has\(p\.id\) && !early\.has\(p\.id\)\); \}/.test(src) && /held: \[\.\.\.liveCtx\.early\.keys\(\)\]/.test(src) && /const used = \[\.\.\.run, \.\.\.\(x\.held \|\| \[\]\)\]\.map\(filesOf\)/.test(bsrc));
   chk('⑤ 먼저 종료 뒤 빈 자리에 다음 차례(autoApplyNext join)', /autoApplyNext\(false, \{ join: true \}\)/.test(src) && /early && early\.ok && ctx && ctx\.open/.test(src));
   // ⑥ 2026-12-05 사용자 'batch job 에서 동일 작업이 반복': b 가 전체 시험(t_all.js)을 깨뜨려도, BATCH JOB 순서표의 뒤 차례 안 d 가 t_all.js 를 고칠 대상이면 되돌리지 않음
   reset(); modes({ a: { v: 2, d: 300 }, b: { v: -5, d: 4000 } }); const a6 = add('a'), b6 = add('b'); const d6 = add('d', ['tools/VibeManager/test/t_all.js']);

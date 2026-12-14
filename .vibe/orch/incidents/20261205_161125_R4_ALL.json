@@ -17,7 +17,7 @@
     "file": ".vibe/orch/batch_requests.json",
     "log": ".vibe/orch/gate_blocked.jsonl"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -35,8 +35,16 @@
       "turns": 12,
       "costUsd": 1.0593468000000001,
       "files": []
+    },
+    {
+      "at": "2026-12-13T20:41:00+09:00",
+      "by": "VMO",
+      "what": "의도한 보류로 닫음. 2026-12-05 16:01:51 사용자 P7 보류, 재개 요청 BQ20261205_SAMWON_PB. 개선안 20261205201420_INC",
+      "grade": "A"
     }
   ],
+  "prevStatus": "acting",
+  "resolvedBy": "VMO",
   "agent": {
     "cause_class": "engine",
     "cause": "사용자가 2026-12-05 16:01:51 P7 남은 일을 재개 요청 BQ20261205_SAMWON_PB(선행 Doc/vm_multi_project/hold/RESUME_SAMWON_PB)로 보류함. 이 요청은 P7 GATE_PASS를 만드는 안 20261205151600_SELF를 포함하지만 gate 칸이 비어 있음. orch-batch.js:136-139 orphanOf가 gate 칸만 보고 '만들 요청 없음'으로 판정해 P8 요청 BQ20261202_110738xxxxxxx를 R4 사건으로 올림(gate_blocked.jsonl 6줄). P7 GATE 판정 g1은 16:08:03 실패(gate_blocked.jsonl 5줄)",

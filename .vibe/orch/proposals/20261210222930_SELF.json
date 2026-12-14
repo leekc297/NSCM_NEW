@@ -1,0 +1,132 @@
+{
+  "id": "20261210222930_SELF",
+  "at": "2026-12-10T22:29:30+09:00",
+  "ms": 1796909370979,
+  "source": "self",
+  "status": "applied",
+  "sig": "열린 일 장부가 사용자 중지 표시 stophold 가 있는 사람 확인 사건을 다시 열어 에이전트에 넘김",
+  "title": "열린 일 장부가 사용자 중지 표시(stopHold)가 있는 사람 확인 사건을 다시 열어 에이전트에 넘김",
+  "evidence": "tools/VibeManager/orch-worklist.js:293~295 담당 VMO 사건(owner vmo)은 시한이 지나면 watch.update status open 뒤 agent.enqueue 함. stopHold 를 보지 않음",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "before_after": "전: 사용자 중지로 끝난 화면의 need-user 사건도 시한(worklistDueMin)이 지나면 다시 열림 → 후: stopHold 가 있는 사건은 기다리는 사유(사용자 중지)로 보고 다시 넘기지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager 에 stopHold 표본 추가. 반영 전 미측정. 기대값 = stopHold 사건 status need-user 유지, 대기열 없음",
+  "rollback": "orch-worklist.js 이전 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T14:14:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T14:14:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:05:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261212_self1414"
+    },
+    {
+      "at": "2026-12-12T14:14:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T14:17:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 6개 통과(5.8초), 문장 규칙 위반 0 · 15.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-12-12T14:17:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(2026-12-12 14:16:43, 표본만 추가) t_orch_worklist.js --contract: FAIL 2건, {\"enq\":[\"H_R1\",\"H_DONE\",\"H_FREE\"],\"diag\":[\"H_R12\"]}, SOME FAIL → 반영 뒤(14:17:08) t_orch_worklist.js 전체: {\"enq\":[\"H_FREE\"],\"diag\":[]}, 기다리는 사유 '사용자 중지(2026-11-23 21:00)' 3건, ALL PASS. node --check orch-worklist.js 통과. t_agent_al · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T14-14-51_20261210222930SELF_claude_orch.log",
+      "sec": 157,
+      "costUsd": 1.2534466000000002,
+      "files": [
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_worklist.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:39:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202152255_INC",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797052472683,
+  "autoFp": "2a1ff34fee",
+  "applyStartMs": 1797052490706,
+  "aiEndMs": 1797052649302,
+  "verifyJudge": {
+    "at": "2026-12-12T14:17:33+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 6개 통과(5.8초), 문장 규칙 위반 0 · 15.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1414",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797052673214,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_orch_worklist.js --contract 에 중지 표시 표본 5건(R1, R12, 반영 끝난 개선안 붙은 사건, 표시 없는 대조 사건, 진행 중 개선안 붙은 사건)과 확인 4건 추가. node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager 출력 ALL PASS. 표본은 실제 기록 이름 cancelHold 를 씀"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 중지 표시 사건 H_R1, H_DONE 이 에이전트 대기열, H_R12 가 진단 대상에 들어감 → 반영 뒤 3건 status need-user 유지, enq 는 대조 사건 H_FREE 1건, diag []"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_worklist.js"
+    ],
+    "verify_result": "반영 전(2026-12-12 14:16:43, 표본만 추가) t_orch_worklist.js --contract: FAIL 2건, {\"enq\":[\"H_R1\",\"H_DONE\",\"H_FREE\"],\"diag\":[\"H_R12\"]}, SOME FAIL → 반영 뒤(14:17:08) t_orch_worklist.js 전체: {\"enq\":[\"H_FREE\"],\"diag\":[]}, 기다리는 사유 '사용자 중지(2026-11-23 21:00)' 3건, ALL PASS. node --check orch-worklist.js 통과. t_agent_all_incidents, t_orch_hotreload, t_orch_plans, t_orch_propstate, t_fs_retry 각각 ALL PASS. doc_style.py orch-worklist.js 위반 0 → 0. run_all.js 는 지시대로 미실행",
+    "note": "개선안의 stopHold 는 tools/VibeManager 의 .js 와 .vibe/orch/incidents 에 0건임. 같은 뜻의 표시는 orch-watch.js holdOnCancel 이 쓰고 orch-agent.js autoNeedUser 가 읽는 cancelHold 라 장부도 cancelHold 를 읽게 함. 지금 사건 파일 중 cancelHold 가 있는 것은 0건이라 실제 사건으로는 미확인. targets 의 나머지 시험 파일 5개는 고칠 내용이 없어 실행만 함",
+    "followups": []
+  },
+  "snap": "prop_20261210222930_SELF",
+  "earlyClosed": "2026-12-12T14:17:53+09:00"
+}

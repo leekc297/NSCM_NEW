@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:11:55+09:00",
   "ms": 1796447515332,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "history file key basename",
   "title": "반복 수정 집계 파일 단위를 이름 대신 경로로 나눔(같은 이름이 서로 다른 폴더에 2곳 이상 있을 때)",
   "evidence": "orch-history.js:446, 449 path.basename 기준 byFile. worklog.jsonl pack.json 경로 6종(tools/packs/asis-lang/powerbuilder, dev-mode/sp-first, tobe-fe/react19-vite-tailwind, tobe-be/express-mssql, tobe-db/mssql, tobe-grid/tanstack-table-v8) · 진단 사다리 묶음 L3|edits|pack.json",
@@ -40,7 +40,51 @@
   "levelWhy": "L3로 올리는 기준 파일 단위를 바꾸는 변경이라 판단이 서지 않아 core로 둠. pack.json 6개 경로가 한 행으로 합쳐짐",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T07:56:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:59:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7429, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0757"
+    },
+    {
+      "at": "2026-12-10T07:59:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:02:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 21개 통과(30.5초), 문장 규칙 위반 0 · 34.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T08:02:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-10 08:01. node --check orch-history.js, t_orch_history.js 통과(CHECK_OK). t_orch_history.js, t_orch_history_kind.js, t_orch_ladder.js, t_orch_ladder_recur_time.js, t_orch_histauto.js 모두 ALL PASS. pack.json 열쇠: 반영 전 'pack.json' 1행 159건 → 반영 뒤 경로 16행, 이름 행 없음. 문장 규칙(python tools/Docs/doc_style.p · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-10T07-59-41_20261205141155SELF_claude_orch.log",
+      "sec": 136,
+      "costUsd": 1.2543456,
+      "files": [
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T08:05:07+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7433, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:55+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
   "plain": {
     "what": "이름이 같아도 폴더가 다른 파일(팩마다 있는 pack.json)을 따로 셉니다.",
     "risk": "진단 묶음 이름이 파일 이름에서 경로로 바뀌어 기존 묶음 1건이 닫히고 경로별 묶음이 새로 생깁니다.",
@@ -94,12 +138,75 @@
     "tools/VibeManager/test/t_runs_log.js",
     "tools/VibeManager/test/t_s6_group.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 14:30:34",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796857013572,
+  "autoFp": "1999d47a52",
+  "applyStartMs": 1796857180514,
+  "aiEndMs": 1796857317866,
+  "verifyJudge": {
+    "at": "2026-12-10T08:02:02+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
   },
-  "autoWaitMs": 1801632634786,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 21개 통과(30.5초), 문장 규칙 위반 0 · 34.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0757",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796857356621,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "2026-12-10 08:01. worklog.jsonl 기록에 지금 orch-history.js 집계(_buildStats)를 다시 돌려 byFile 열쇠를 확인함. pack.json 열쇠는 tools/packs/<축>/<팩>/pack.json 경로 16행이고 'pack.json' 이름 행은 없음. 세션 기록 전체를 다시 읽는 수집은 돌리지 않았고 stats.json 파일도 다시 쓰지 않음. 다음 자동 수집 때 새 열쇠로 기록됨"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 stats.json(07:19 집계) byFile['pack.json'] 1행 159건 합산. 개선안의 154건은 그 뒤 기록이 늘어난 값임"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 'pack.json' 이름 행 없음, byNameAmbig['pack.json'] null. 개선안의 6개 경로 행: sp-first 31, tobe-db/mssql 31, express-mssql 31, powerbuilder 28, react19-vite-tailwind 25, tanstack-table-v8 1건. 그 밖의 경로 10행 1~2건. 경로 열쇠 분리는 20261205141503_SELF(07:53)가 먼저 반영함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 전 행별 건수는 미측정 항목이라 행별 비교 대상 없음. 반영 뒤 행별 건수는 n3 note 에 적음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history.js tools/VibeManager → ALL PASS. 새 시험 4건 통과: 'PASS 경로가 다른 pack.json 2개 각 3절 = 행 2개, 각 3건, 이름 행 없음'. 이름만 적힌 pack.json 과 같은 폴더 경로 파일이 있는 절은 그 경로로 셈. 이름만 적힌 pack.json 단독 절은 byNameAmbig 에 둠. 경로가 1개인 이름은 종전 이름 열쇠"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history.js"
+    ],
+    "verify_result": "2026-12-10 08:01. node --check orch-history.js, t_orch_history.js 통과(CHECK_OK). t_orch_history.js, t_orch_history_kind.js, t_orch_ladder.js, t_orch_ladder_recur_time.js, t_orch_histauto.js 모두 ALL PASS. pack.json 열쇠: 반영 전 'pack.json' 1행 159건 → 반영 뒤 경로 16행, 이름 행 없음. 문장 규칙(python tools/Docs/doc_style.py orch-history.js orch-ladder.js --quiet): 'orch-history.js | 문장 47 | 위반 0', 'orch-ladder.js | 문장 146 | 위반 0' (반영 전 0, 0 → 반영 뒤 0, 0). run_all.js 는 묶음 끝 게이트가 돌리므로 실행하지 않음. 새 시험이 코드 변경 전에 실패하는지는 따로 확인하지 않음",
+    "note": "경로 열쇠 분리 본체는 20261205141503_SELF(2026-12-10 07:53)가 이미 반영함. 이번에 더한 것은 이름만 적힌 파일을 같은 절 경로 파일 폴더의 같은 이름 경로로 셈하는 규칙(orch-history.js buildStats 의 dirsHere, sibOf)과 시험 4건. 같은 폴더 경로가 없으면 before_after 의 '이름 행' 대신 20261205141503_SELF 가 정한 byNameAmbig 에 따로 둠. 이름 행을 다시 만들면 v3 기대와 맞지 않아 이렇게 정함. orch-ladder.js 는 묶음 key, 제목이 이미 byFile 열쇠(x.file)를 쓰고 basename 사용 0건이라 고치지 않음. 나머지 시험 파일 targets 도 고칠 내용이 없어 손대지 않음"
+  },
+  "snap": "prop_20261205141155_SELF",
+  "earlyClosed": "2026-12-10T08:02:37+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

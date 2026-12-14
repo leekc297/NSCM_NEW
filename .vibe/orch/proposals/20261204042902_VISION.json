@@ -3,7 +3,7 @@
   "at": "2026-12-04T04:29:02+09:00",
   "ms": 1796326142299,
   "source": "vision",
-  "status": "pending",
+  "status": "superseded",
   "sig": "ln|useraxis|cpumetricmismatch",
   "title": "개념 재정립: VMO CPU 사용량 측정 원천을 Windows 성능 카운터 하나로 모으고 1초 값과 30초 평균을 나눠 표시, 입장 판단은 평균",
   "evidence": ".vibe/orch/cpu_check.jsonl 112행(12-03 04:25Z~18:54Z): vmoCpu - winTime 중앙값 +5, 범위 -19~+66, winTime 50 미만 15행(예 17:54:48Z 83 대 41), winUtility 100 초과 94행. orch-state.js:169-176 os.cpus 2초 1개, 180-181 측정 구간 2,557~16,343ms 5/7건, 182 비교 카운터 정정, 187 80 이상만 기록. run_verify.py:2533-2538 Get-Counter 1초 3회 평균. orchestra.js:1259 주석은 '작업관리자 = % Processor Utility' 로 남음 · 진단 사다리 묶음 L4|useraxis|cpuMetricMismatch · 문서 .vibe/orch/vision/concept_20261204_L4_useraxis_cpuMetricMismatch.md",
@@ -27,7 +27,13 @@
   "levelWhy": "같은 목적 축 사용자 지적 7건(U51, U53~U58, 12-03 12:04~14:34)이 비교 기록 추가, 측정 시각 표시, 비교 카운터 정정 3번의 조치 뒤에도 이어짐. 원인이 계산식 1곳이 아니고 CPU 값의 원천 2개, 구간 3종, 측정 주체(확장 호스트 타이머)라 개념 단위로 다시 정함",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T22:11:50+09:00",
+      "by": "VMO",
+      "what": "L4 단계 원장 20261209043116_VISION 단계 5 으로 흡수(같은 축 원장 열림). 이 안은 따로 반영하지 않음"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/cpu-sampler.js"
   ],
@@ -84,12 +90,7 @@
     ]
   },
   "kind": "fix",
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-04 04:29:22",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
-  },
-  "autoWaitMs": 1801510162112,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "waitNote": "앞 차례 대기: 20261209043116_VISION",
+  "supersededBy": "20261209043116_VISION",
+  "absorbedInto": "20261209043116_VISION"
 }

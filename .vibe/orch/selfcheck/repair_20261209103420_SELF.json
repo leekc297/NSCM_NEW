@@ -1,0 +1,88 @@
+{
+ "proposal": {
+  "id": "20261209103420_SELF",
+  "title": "리허설 게이트 5(원장 ledger.py 2회 행 대조)",
+  "evidence": "플랜 4.3 :449 ledger.py --out 임시 경로, verify_ledger.csv 는 비교 기준에서 뺌",
+  "targets": [
+   "Doc/vm_multi_project/p9/gate5_ledger.json (신규)"
+  ],
+  "before_after": "없음 → 3화면 이동 전후 ledger.py 출력 행 다중집합 차이",
+  "verify": "3화면 행 차이 0",
+  "sig": "리허설 게이트 n 원장 ledger.py n회 행 대조",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9_g5_out2 --ref Doc/vm_multi_project/p12 --gates 5 (2026-12-09 13:33:11). 실행 전 확인 프로세스 382개 중 실행 중 0건. SCP0005, DMF0042, SSP0014 run1 exit 1, 0.1초, 출력 파일 없음, tail 'RuntimeError: vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님'. 작성 gate5_ledger.json pass=False. 행 다중집합 비교 못 함. 원인 = 사본 vibe_ctx.py:44 순환 import(AttributeError partially initialized module 'vibe_ctx'). live verify_ledger.csv sha256 전후 같음 3/3"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/gate5_ledger.json"
+  ],
+  "verify_result": "반영 전 → 반영 뒤. 반영 전: 저장소에 gate5_ledger.json 없음. 13:13 임시 결과 %TEMP%/p9_g5_out/gate5_ledger.json pass=False, exit_code [1,1,1,1,1,1]. 반영 뒤: 13:33:11 재실행 결과를 Doc/vm_multi_project/p9/gate5_ledger.json 으로 저장. 확인 출력 'pass False row_diff_total 0 exit [1, 1, 1, 1, 1, 1]', 화면 3개 'rows None live_untouched True run1 1 False'. compare.json 은 비교 못 한 화면도 row_diff 0 으로 세어 match=True 로 냄(판정 결함, followup 2)",
+  "note": "대상 파일만 새로 만듦. 게이트 실행 결과는 %TEMP%/p9_g5_out2 에 쓴 뒤 diagnosis(원인, 근거 파일:줄, 다음 할 일)를 붙여 복사함. 순환 import 원인은 대기 개선안 20261209132118_SELF(P9 패치 생성기에서 vibe_ctx.py 자기 호출 치환 빼기, 대상 gen_patches.py, harness.diff)와 원인, 대상이 같아 새 안을 올리지 않음(dupOf 20261209132118_SELF). 그 안 반영과 리허설 사본 재적용 뒤 게이트 5 재실행이 필요함. 사본 VibeCore/tools/Harness/verify 에 ledger.py 없음(프로젝트 사본 쪽 사용).",
+  "followups": [
+   {
+    "title": "리허설 게이트 5 재실행(20261209132118_SELF 반영 뒤)",
+    "evidence": "%TEMP%/p9_rehearsal/NSCM/tools/Harness/vibe_ctx.py:44 자기 모듈 project_root() 호출로 순환 import, Doc/vm_multi_project/p9/patches/harness.diff:4612",
+    "targets": [
+     "Doc/vm_multi_project/p9/gate5_ledger.json"
+    ],
+    "before_after": "pass False, 화면 3개 exit 1 → 화면 3개 2회 실행 exit 0, 행 다중집합 차이 0",
+    "verify": "p9_gates.py --gates 5. 지금 값 = exit [1,1,1,1,1,1], rows None. 기대 = row_diff 0, 기준 행 수 SCP0005 1357, DMF0042 2685, SSP0014 1068 참고",
+    "rollback": "gate5_ledger.json 을 이번 판으로 되돌림",
+    "impact": "fix",
+    "dupOf": "20261209132118_SELF"
+   },
+   {
+    "title": "p9_gates.py compare 가 비교 못 한 게이트 5를 match=True 로 냄",
+    "evidence": "%TEMP%/p9_g5_out2.log '작성 compare.json match=True [{item: 게이트 5 행 차이, ref: 0, now: 0, same: true}]', 같은 실행 gate5 pass=False. p9_gates.py:349 row_diff_total 이 run1_vs_run2 없는 화면을 0 으로 셈",
+    "targets": [
+     "Doc/vm_multi_project/p9/tools/p9_gates.py"
+    ],
+    "before_after": "비교 못 한 화면 row_diff 0 집계, match True → 비교 못 한 화면이 있거나 gate pass False 면 match False",
+    "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest 에 '게이트 5 실행 실패 → compare match False' 표본 추가. 지금 값 = 같은 조건에서 match True, 기대 = match False",
+    "rollback": "p9_gates.py 백업으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "13:28:09 VMO: 반영 시작",
+  "13:29:02 VMO: 반영 실패. 반영 안 됨: gate5_ledger.json 의 pass=false 기록을 다시 쓰면 앞 반영과 같이 되돌려지므로 파일을 만들지 않음. 20261209132118_SELF 반영 뒤 리허설 사본을 다시 만들고 python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --co · 대상 파일 0개 복원",
+  "13:29:43 VMO: 반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 리허설 사본 %TEMP%/p9_rehearsal/NSCM/tools/Harness/vibe_ctx.py:44 REPO 줄(304, 858줄 같음)이 __import__('vibe_ctx').project_root() 를 불러 순환 import 가 생김. 13:29 Grep 으로 아직 남아 있음을 확인함. 이 때문에 이동 뒤 ledger.py 가 6회 exit 1, 출력 0건(13:13:00). 원인은 P9 패치 산출물 Doc/vm_multi_project/p9/patches/harness.diff 이고, 고치는 안 20261209132118_SELF 가 pending(.vibe/orch/proposals/20261209132118_SELF.json:6, open_proposals.md:615). 13:28 반영은 같은 방법 재시도 금지로 실행하지 않음(changed_files 0). 이동 전 원본 3화면 2회 행 차이 0(SCP0005 1357, DMF0042 2685, SSP0014 1068, 13:13:59). 게이트 5 안의 대상과 기준에는 결함 없음",
+  "13:29:52 VMO 자동(게이트 통과 조건): 승인",
+  "13:31:25 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1329",
+  "13:31:29 VMO: 반영 시작",
+  "13:34:06 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:34:06 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 반영 전 → 반영 뒤. 반영 전: 저장소에 gate5_ledger.json 없음. 13:13 임시 결과 %TEMP%/p9_g5_out/gate5_ledger.json pass=False, exit_code [1,1,1,1,1,1]. 반영 뒤: 13:33:11 재실행 결과를 Doc/vm_multi_project/p9/gate5_ledger.json 으로 저장 · 대상 파일 1개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209103420_SELF",
+ "heldFollowups": [
+  {
+   "title": "리허설 게이트 5 재실행(20261209132118_SELF 반영 뒤)",
+   "evidence": "%TEMP%/p9_rehearsal/NSCM/tools/Harness/vibe_ctx.py:44 자기 모듈 project_root() 호출로 순환 import, Doc/vm_multi_project/p9/patches/harness.diff:4612",
+   "targets": [
+    "Doc/vm_multi_project/p9/gate5_ledger.json"
+   ]
+  },
+  {
+   "title": "p9_gates.py compare 가 비교 못 한 게이트 5를 match=True 로 냄",
+   "evidence": "%TEMP%/p9_g5_out2.log '작성 compare.json match=True [{item: 게이트 5 행 차이, ref: 0, now: 0, same: true}]', 같은 실행 gate5 pass=False. p9_gates.py:349 row_diff_total 이 run1_vs_run2 없는 화면을 0 으로 셈",
+   "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py"
+   ]
+  }
+ ],
+ "followups": []
+}

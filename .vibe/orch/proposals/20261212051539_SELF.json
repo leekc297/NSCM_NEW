@@ -1,0 +1,169 @@
+{
+  "id": "20261212051539_SELF",
+  "at": "2026-12-12T05:15:39+09:00",
+  "ms": 1797020139093,
+  "source": "self",
+  "status": "superseded",
+  "sig": "sn|newdet|sessionmoveproject",
+  "title": "사용자 지적 감지기 추가 U89 sessionMoveProject: VMO 에서 새 대화 옮기기를 누르면 현재 프로젝트(NSCM_NEW) 대신 samwon_PartnerERP 가 골라짐",
+  "evidence": "사용자 지적(2026-12-08T07:35:07+09:00) \"그리고 방금의 경우에도 vmo 에서 옮기기 클릭 시 samwon_partnerERP 가 나왔습니다. 확인해서 보완해주세요.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 sessionMoveProject 없음 → 추가. 판정: 옮긴 새 세션의 프로젝트가 원래 세션의 프로젝트나 VM 에서 고른 프로젝트와 다르면 실패 · 읽을 기록: .vibe/orch/handover/moved.json 의 원래, 새 세션 project 필드와 VM 의 선택 프로젝트 설정. user_checks.json U89 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T02:05:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T02:05:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8724, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 01:58:58), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0205"
+    },
+    {
+      "at": "2026-12-14T02:05:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T02:15:26+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js, t_packs.js 91.4초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-14T02:15:30+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261214021259_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612140 · 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8739, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 91.4초(다시 실패 2) · 대상 파일 25개 복원(orch-usercheck.js AI 편집 2건만 되돌림(반영 전과 같음) / user_checks.json AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-usercheck.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-14T02-05-57_20261212051539SELF_claude_orch.log",
+      "sec": 297,
+      "costUsd": 1.3614393999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-14T02:22:56+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261214022255_SELF 로 다시 올림(자동 반영). 원인 U89 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(잰 시각 2026-12-14 01:58:58)와 반영 뒤 게이트(02:15:30)가 둘 다 시험 303/305, FAIL 5 임. PASS 만 8724 → 8739 로 15건 늘었고 앞 반영이 더한 U89 시험 15건과 같은 수임. 반영 전 실패 문장의 원문은 입력 파일에 없어 건수로 대조함. (2) t_orch_agent.js 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214021259_INC)가 들어가는데 tools/VibeManager/orch-improve.js:613 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 빼서 gateNewBad(:628~635)가 새 항목으로 셈. (3) 시험 실패의 원인은 orch-improve.js:190~194 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 담당(handler)을 붙이는 것임. orch-agent.js:516 이 조치 중에 incident 를 넣어 개선안을 등록하므로 담당이 붙고, t_orch_agent.js:79, :99, :113 의 '담"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U89",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797181527689,
+  "autoFp": "bdeb0ab273",
+  "applyStartMs": 1797181556540,
+  "aiEndMs": 1797181855410,
+  "verifyJudge": {
+    "at": "2026-12-14T02:11:00+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. U89 표본 15줄 PASS(원장 1, 통과·실패·판정 안 함 표본과 check() 결과 포함), FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-14 02:06~02:10 실행. t_orch_usercheck.js: 반영 전 ALL PASS(U89 표본 없음, 원장 pending-detector) → 반영 뒤 ALL PASS(U89 표본 15줄 PASS, 'OK t_orch_usercheck.js PASS 920'). node --check orch-usercheck.js 오류 없음. doc_style.py orch-usercheck.js --quiet: 반영 전 '문장 506 | 위반 0' → 반영 뒤 '문장 510 | 위반 0'. run_all.js: 반영 뒤 'SOME FAIL 파일 303/305 PASS 8739 FAIL 5', 실패 파일은 반영 전부터 어긋난 t_orch_agent.js, t_packs.js 2개(run_all 반영 전 값은 미측정, 요청에 적힌 목록과 대조)",
+    "note": "moved.json 은 size, at 만 있고 project 필드가 없어 넘겨주기 문서와 새 세션 기록의 cwd 로 판정함. VM 에서 고른 프로젝트 = VM 이 열고 있는 루트 폴더(paths().root). 원래 프로젝트와 다른 사건은 U88 과 key 를 같게 해 1건으로 셈. 새 대화가 첫 줄 안내대로 폴더를 옮기면 통과. 24시간 안 넘겨주기 문서가 없어 실제 옮기기 기록으로는 미확인. targets 의 나머지 시험 파일 22개는 고칠 내용이 없어 손대지 않음",
+    "followups": []
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8739, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 91.4초(다시 실패 2)",
+    "newBad": [
+      "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261214021259_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612140"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-14T02:22:54+09:00",
+    "decision": "revise",
+    "cause": "U89 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(잰 시각 2026-12-14 01:58:58)와 반영 뒤 게이트(02:15:30)가 둘 다 시험 303/305, FAIL 5 임. PASS 만 8724 → 8739 로 15건 늘었고 앞 반영이 더한 U89 시험 15건과 같은 수임. 반영 전 실패 문장의 원문은 입력 파일에 없어 건수로 대조함. (2) t_orch_agent.js 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214021259_INC)가 들어가는데 tools/VibeManager/orch-improve.js:613 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 빼서 gateNewBad(:628~635)가 새 항목으로 셈. (3) 시험 실패의 원인은 orch-improve.js:190~194 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 담당(handler)을 붙이는 것임. orch-agent.js:516 이 조치 중에 incident 를 넣어 개선안을 등록하므로 담당이 붙고, t_orch_agent.js:79, :99, :113 의 '담",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-14T02-15-50_claude_orch.log",
+    "costUsd": 1.2761580000000001,
+    "sec": 424
+  },
+  "supersededBy": "20261214022255_SELF"
+}

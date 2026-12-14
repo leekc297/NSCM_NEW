@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:28:43+09:00",
   "ms": 1796459323870,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "excel 표지 시트 화면 목록 를 screens.csv 미해결 행으로 읽음",
   "title": "Excel 표지 시트(화면 목록)를 screens.csv 미해결 행으로 읽음",
   "evidence": "spec_xlsx.read_xlsx 로 TST_화면설계_시험표본.xlsx 판독 시 '표지' 시트에서 screens.csv 미해결 3행(사유 '필수 열 없음: kind,menu_path,auth_groups')과 미해결 문장 4행이 나옴. 같은 화면이 TST0001~3 시트에서 초안으로 다시 나와 spec_build 에서 키 중복 미해결이 생김",
@@ -18,12 +18,91 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T09:23:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T09:23:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0923"
+    },
+    {
+      "at": "2026-12-13T09:24:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T09:26:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T09:26:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 차이 7 → 0, screens.csv 미해결 xlsx 3 → 0(md 0), 원장 행 xlsx 71 → 68(md 68), 표현 못 한 문장 xlsx 156 → 153. 반영 뒤 측정 2026-12-13 09:25:24, 반영 전 측정 09:25:32(HEAD 코드). 자체 시험: spec_xlsx.py --selftest '결과 9/9 통과'(반영 전 6/6, 시험 3건 추가), spec_crosscheck.py --selftest '결과 5/5 통과', spec_md.py --selftest '결과 7/ · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T09-24-10_20261205172843SELF_claude_orch.log",
+      "sec": 147,
+      "costUsd": 0.8925346000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:37:29+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161945_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797121423724,
+  "autoFp": "1edca8e0e5",
+  "applyStartMs": 1797121446975,
+  "aiEndMs": 1797121597149,
+  "verifyJudge": {
+    "at": "2026-12-13T09:26:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0923",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797121607675,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "spec_crosscheck.py --xlsx TST_화면설계_시험표본.xlsx --md TST0001~3 md 3개(표지 제외 없음, --out 은 %TEMP%). 반영 뒤 exit 0, '차이 0 (파일별 0, 화면별 0, 값 0)', 원장 행 xlsx 68, md 68. 반영 전은 git HEAD 의 spec_xlsx.py 를 메모리에 올려 같은 원천으로 crosscheck() 를 호출해 잼: 차이 7, screens.csv 미해결 xlsx 3, md 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 차이 7 → 0, screens.csv 미해결 xlsx 3 → 0(md 0), 원장 행 xlsx 71 → 68(md 68), 표현 못 한 문장 xlsx 156 → 153. 반영 뒤 측정 2026-12-13 09:25:24, 반영 전 측정 09:25:32(HEAD 코드). 자체 시험: spec_xlsx.py --selftest '결과 9/9 통과'(반영 전 6/6, 시험 3건 추가), spec_crosscheck.py --selftest '결과 5/5 통과', spec_md.py --selftest '결과 7/7 통과'",
+    "note": "편집 전 verify 명령은 echo 를 묶어 실행해 권한 확인에 막힘. 반영 전 값은 편집 뒤 HEAD 코드로 잼. 편집 전에는 표지 시트의 screens.csv 미해결 3행과 미해결 문장 4행을 read_xlsx 로 확인함. spec_build.py 는 다른 안이 반영 중이라 실행하지 않았고 키 중복 미해결 해소는 미확인. Doc/vm_multi_project/p11/spec_crosscheck.json 은 다시 만들지 않음"
+  },
+  "snap": "prop_20261205172843_SELF",
+  "earlyClosed": "2026-12-13T09:26:47+09:00"
 }

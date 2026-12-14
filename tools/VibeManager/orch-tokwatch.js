@@ -5,9 +5,9 @@
 //   찾는 것(T1~T5) → 실패 항목이면 자가진단 사건 R12 → VMO 진단 → 개선안. 보완 방향은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄이는 것(사용자 12-07 '작업을 스킵하거나 결과가 달라지면 안됩니다')
 //   T1 같은 개선안을 여러 세션이 반영(tokRepeatMax, 기본 4세션 넘으면 실패)
 //   T2 같은 파일, 같은 명령이 2만 자 넘는 결과를 반복해서 냄(tokBigRepeat 5번 이상 + 다시 읽은 추정 tokBigTokens 1천만 토큰 이상이면 실패, 5번 이상이면 경고)
-//   T3 반영 세션이 응답 10번 넘게 쓰고 편집 없이 끝남(tokNoEditMax 8개 이상이면 실패, 3개 이상이면 경고)
+//   T3 반영 세션이 응답 10번 넘게 쓰고 편집 없이 끝남(tokNoEditMax 8개 이상이면 실패, 3개 이상이면 경고). 편집 = 편집 도구 호출 또는 결과 JSON changed_files 1개 이상(2026-12-12 안 20261209101257_INC)
 //   T4 한 세션 안 같은 Read, Bash, Grep 을 편집 없이 다시 부름(창 안 합계 tokSameCallWarn 20번 이상이면 경고)
-//   T5 세션 중간 캐시 끊김(4번째 응답부터 cache_creation 5만 토큰 넘음, tokCacheBreakWarn 10번 이상이면 경고)
+//   T5 세션 중간 캐시 끊김(4번째 응답부터 cache_creation 5만 토큰 넘고 cache_read 가 직전 절반 미만, 캐시 수명 5분(1시간 캐시면 60분) 안, 압축 없음, 모델 같음. tokCacheBreakWarn 10번 이상이면 경고)
 //   T6 VMO 호출 첫 응답 맥락 중앙값 tokFirstCtx(62000) 이상 = 실패(2026-12-08) · T2~T5 경고가 tokWarnEscalate(3)번 연속 = 실패로 올림(escalate)
 //   읽기 = worker(offthread.js, 이름 tokwatch)에서. 파일 크기, 수정 시각이 같으면 지난 계산 재사용. 결과 = .vibe/orch/tokwatch/latest.json, 하루 합계 daily.jsonl(전후 효과 비교)
 'use strict';
@@ -31,6 +31,8 @@ function callKey(name, i) {
   if (name === 'Glob') return `Glob ${i.pattern || ''} ${String(i.path || '').replace(/\\/g, '/')}`;
   return name;
 }
+/** T4 같은 호출 판정 키 = 도구 이름 + 입력 전체(2026-12-10). 앞 80자만 같은 다른 명령을 반복으로 세지 않음 */
+function sameCallKey(name, i) { let s = ''; try { s = JSON.stringify(i || {}); } catch { s = String(i); } return `${name} ${s}`; }
 function producerKey(k) { return k.replace(/:\d+\+\d*$/, ''); } // 같은 파일의 다른 범위는 한 생산자
 /** 첫 요청 글 → 종류. VMO 는 '이번 일은 …' 문장으로 나눔(12-07 측정: 모든 VMO 글 머리에 보완 절차 문단이 있어 낱말만으로는 못 나눔) */
 function kindOf(first) {
@@ -43,14 +45,32 @@ function kindOf(first) {
 /** 반영 안 id = '이번 일은' 문장 뒤에 처음 나오는 안 id(앞쪽 글머리에는 다른 세션이 고치는 안 목록이 들어 있음, 12-07 기록 확인) */
 function propOf(first) { const t = String(first || ''); const i = t.indexOf('이번 일은'); if (i < 0) return ''; const m = /\d{14}_[A-Z]+(?:_\d+)?/.exec(t.slice(i)); return m ? m[0] : ''; }
 
+/** 글의 마지막 json 코드 블록 객체. 없거나 해석 실패면 null. 문자열 값 안에 ``` 가 있어도 되게 닫는 자리를 뒤에서부터 맞춰 봄 */
+function resultJson(text) {
+  const t = String(text || '');
+  for (let i = t.lastIndexOf('```json'); i >= 0; i = i ? t.lastIndexOf('```json', i - 1) : -1) {
+    for (let e = t.lastIndexOf('```'); e > i; e = t.lastIndexOf('```', e - 1)) { try { const v = JSON.parse(t.slice(i + 7, e)); if (v && typeof v === 'object' && !Array.isArray(v)) return v; } catch { /* 다음 닫는 자리 */ } }
+  }
+  return null;
+}
+/** 세션 끝 상태(T3 이유). result = 결과 JSON 있음, waitEnd = 결과 JSON 없이 마지막 도구가 Monitor 또는 run_in_background, noResult = 나머지 */
+function endOf(lastText, lastTool) {
+  const j = resultJson(lastText); const cf = j && Array.isArray(j.changed_files) ? j.changed_files.filter(x => typeof x === 'string' && x.trim()) : [];
+  return { endState: j ? 'result' : lastTool && (lastTool.name === 'Monitor' || lastTool.bg) ? 'waitEnd' : 'noResult', applied: !!(j && j.applied === true), alreadyApplied: !!(j && j.already_applied === true), changed: cf.length };
+}
+
 /** 세션 기록 1개 요약. VM 실행(sdk-cli)이 아니면 null */
 function summarize(file, o) {
   const txt = fs.readFileSync(file, 'utf8'); const lines = txt.split('\n');
   let ep = '', first = '', sid = '', start = '', end = ''; const seenMsg = new Set(); let resp = 0, ctx = 0, out = 0, edits = 0, breaks = 0, breakTok = 0, firstCtx = 0;
   const big = []; const calls = new Map(); const pending = new Map(); let same = 0; const sameKeys = {};
+  // T5 판정용 직전 응답 상태(2026-12-10 안 20261210001840_INC). 압축 = 직전 응답 뒤 compact_boundary 또는 isCompactSummary
+  let prevAt = 0, prevCr = -1, prevModel = '', prev1h = false, compacted = false, cacheExpire = 0, cacheCompact = 0, cacheModel = 0, cacheKept = 0;
+  let lastText = '', lastMid = '', lastTool = null; // T3 끝 상태용. 마지막 assistant 응답의 글, 마지막 도구
   for (const ln of lines) {
     if (!ln) continue; let j; try { j = JSON.parse(ln); } catch { continue; } if (j.isSidechain) continue;
     if (j.entrypoint && !ep) ep = String(j.entrypoint); if (j.sessionId && !sid) sid = j.sessionId; if (j.timestamp) { if (!start) start = j.timestamp; end = j.timestamp; }
+    if ((j.type === 'system' && j.subtype === 'compact_boundary') || j.isCompactSummary) compacted = true;
     if (j.type === 'user') {
       const c = j.message && j.message.content;
       if (!first && !j.isMeta) { const t = textOf(c); if (t && !(Array.isArray(c) && c.some(x => x && x.type === 'tool_result'))) first = t; }
@@ -59,18 +79,33 @@ function summarize(file, o) {
     }
     if (j.type !== 'assistant') continue;
     const mid = j.message && j.message.id; const u = j.message && j.message.usage;
-    if (u && mid && !seenMsg.has(mid)) { seenMsg.add(mid); resp++; const cc = Number(u.cache_creation_input_tokens) || 0; const one = (Number(u.input_tokens) || 0) + (Number(u.cache_read_input_tokens) || 0) + cc; if (resp === 1) firstCtx = one; ctx += one; out += Number(u.output_tokens) || 0; if (resp > 3 && cc > o.tokCacheBreak) { breaks++; breakTok += cc; } }
+    if (u && mid && !seenMsg.has(mid)) { seenMsg.add(mid); resp++; const cc = Number(u.cache_creation_input_tokens) || 0; const one = (Number(u.input_tokens) || 0) + (Number(u.cache_read_input_tokens) || 0) + cc; if (resp === 1) firstCtx = one; ctx += one; out += Number(u.output_tokens) || 0;
+      const cr = Number(u.cache_read_input_tokens) || 0; const at = Date.parse(j.timestamp || '') || 0; const model = String((j.message && j.message.model) || '');
+      const is1h = !!(u.cache_creation && Number(u.cache_creation.ephemeral_1h_input_tokens) > 0);
+      // T5 끊김 = cc 기준 초과 + cache_read 가 직전의 절반 미만 + 캐시 수명 안 + 압축 없음 + 모델 같음. 나머지는 사유별 건수만 남김
+      if (resp > 3 && cc > o.tokCacheBreak) {
+        const ttl = (prev1h || is1h) ? 3600 : 300;
+        if (prevCr < 0 || cr >= prevCr * 0.5) cacheKept++;
+        else if (prevModel && model && model !== prevModel) cacheModel++;
+        else if (compacted) cacheCompact++;
+        else if (prevAt && at && (at - prevAt) / 1000 >= ttl) cacheExpire++;
+        else { breaks++; breakTok += cc; }
+      }
+      prevAt = at; prevCr = cr; prevModel = model || prevModel; prev1h = is1h; compacted = false; }
     for (const c of (j.message && Array.isArray(j.message.content)) ? j.message.content : []) {
-      if (!c || c.type !== 'tool_use') continue; const i = c.input || {};
-      if (/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(c.name)) { edits++; const f = String(i.file_path || i.notebook_path || '').replace(/\\/g, '/'); for (const k of [...calls.keys()]) if (k.startsWith('Read ' + f)) calls.delete(k); continue; }
+      if (c && c.type === 'text' && c.text) { lastText = mid && mid === lastMid ? `${lastText}\n${c.text}` : c.text; lastMid = mid || ''; }
+      if (!c || c.type !== 'tool_use') continue; const i = c.input || {}; lastTool = { name: c.name, bg: i.run_in_background === true };
+      // 편집 뒤 = 고친 파일의 Read 와 Bash, PowerShell, Grep, Glob 키를 지움(편집 뒤 같은 명령은 결과가 달라지는 확인이라 반복으로 세지 않음, 2026-12-10 안 20261209044302_INC)
+      if (/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(c.name)) { edits++; const f = String(i.file_path || i.notebook_path || '').replace(/\\/g, '/'); for (const [k, v] of [...calls]) if (v.name !== 'Read' || v.file === f) calls.delete(k); continue; }
       const k = callKey(c.name, i); pending.set(c.id, k);
-      if (/^(Read|Bash|PowerShell|Grep|Glob)$/.test(c.name)) { if (calls.has(k)) { same++; sameKeys[k] = (sameKeys[k] || 0) + 1; } else calls.set(k, resp); }
+      // T4 반복 판정 = 입력 전체 일치(sameCallKey). callKey(앞 80자, 숫자 #)는 T2 생산자 묶음에만 씀
+      if (/^(Read|Bash|PowerShell|Grep|Glob)$/.test(c.name)) { const sk = sameCallKey(c.name, i); if (calls.has(sk)) { same++; sameKeys[sk] = (sameKeys[sk] || 0) + 1; } else calls.set(sk, { resp, name: c.name, file: c.name === 'Read' ? String(i.file_path || '').replace(/\\/g, '/') : '' }); }
     }
   }
   if (ep !== 'sdk-cli') return null;
   const kind = kindOf(first); const prop = /^vmo-(apply|faildiag)$/.test(kind) ? propOf(first) : '';
   const bigOut = big.map(b => ({ key: b.key, chars: b.chars, reread: b.chars * Math.max(0, resp - b.at) }));
-  return { id: sid || path.basename(file, '.jsonl'), file: file.replace(/\\/g, '/'), kind, prop, start, end, resp, ctx, firstCtx, out, edits, breaks, breakTok, same, sameKeys, big: bigOut };
+  return { id: sid || path.basename(file, '.jsonl'), file: file.replace(/\\/g, '/'), kind, prop, start, end, resp, ctx, firstCtx, out, edits, breaks, breakTok, cacheExpire, cacheCompact, cacheModel, cacheKept, same, sameKeys, big: bigOut, ...endOf(lastText, lastTool) };
 }
 
 /** 창 안 세션 요약 목록. o = { root, home, now, ...DEF } */
@@ -104,21 +139,24 @@ function scan(o) {
     const d = `${x.n}번, 결과 ${Math.round(x.chars / 1000)}K 자, 뒤 응답이 다시 읽은 추정 ${fmtM(tok)} 토큰(글자 × 남은 응답 수 × ${TOK_PER_CHAR}). 종류 ${[...x.kinds].join(', ')}. 세션 ${[...x.ses].slice(0, 5).join(', ')}. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. ${GUIDE}`;
     items.push(tok >= o.tokBigTokens ? F(`큰 도구 결과 반복: ${k.slice(0, 120)}`, d, `S17|T2|${crypto.createHash('sha1').update(k).digest('hex').slice(0, 10)}`) : W(`큰 도구 결과 반복: ${k.slice(0, 120)}`, d, `S17|T2|${crypto.createHash('sha1').update(k).digest('hex').slice(0, 10)}`)); }
   // T3 편집 없이 끝난 긴 반영 세션
-  const noEdit = list.filter(s => s.kind === 'vmo-apply' && !s.edits && s.resp > o.tokNoEditResp);
-  if (noEdit.length >= o.tokNoEditWarn) { const tok = noEdit.reduce((n, s) => n + s.ctx, 0); const d = `${noEdit.length}개 ${fmtM(tok)} 토큰. 안 ${[...new Set(noEdit.map(s => s.prop).filter(Boolean))].slice(0, 6).join(', ')}. 세션 ${noEdit.slice(0, 6).map(s => String(s.id).slice(0, 8)).join(', ')}. 세션 끝 보고에서 편집하지 않은 이유(이미 반영, before_after 비어 있음, 시험 대기)를 보고 띄우기 전에 코드로 가를 수 있는 것을 찾음. ${GUIDE}`;
+  const noEdit = list.filter(s => s.kind === 'vmo-apply' && !s.edits && !s.changed && s.resp > o.tokNoEditResp);
+  const WHY = ['이미 반영', '백그라운드 대기 종료', '결과 없이 끝남', '결과 있고 바뀐 파일 0']; const why = s => s.alreadyApplied ? WHY[0] : s.endState === 'waitEnd' ? WHY[1] : s.endState === 'noResult' ? WHY[2] : WHY[3];
+  if (noEdit.length >= o.tokNoEditWarn) { const tok = noEdit.reduce((n, s) => n + s.ctx, 0); const by = WHY.map(k => [k, noEdit.filter(s => why(s) === k)]).filter(x => x[1].length).map(([k, a]) => `${k} ${a.length}개 ${fmtM(a.reduce((n, s) => n + s.ctx, 0))}`).join(', ');
+    const d = `${noEdit.length}개 ${fmtM(tok)} 토큰(${by}). 안 ${[...new Set(noEdit.map(s => s.prop).filter(Boolean))].slice(0, 6).join(', ')}. 세션 ${noEdit.slice(0, 6).map(s => String(s.id).slice(0, 8)).join(', ')}. 이유별로 띄우기 전에 코드로 가를 수 있는 것을 찾음. ${GUIDE}`;
     items.push(noEdit.length >= o.tokNoEditMax ? F(`편집 없이 끝난 반영 세션 ${noEdit.length}개`, d, 'S17|T3') : W(`편집 없이 끝난 반영 세션 ${noEdit.length}개`, d, 'S17|T3')); }
   // T4 같은 호출 반복
   const sameN = list.reduce((n, s) => n + s.same, 0);
   if (sameN >= o.tokSameCallWarn) { const agg = {}; for (const s of list) for (const [k, v] of Object.entries(s.sameKeys)) agg[k] = (agg[k] || 0) + v; const top = Object.entries(agg).sort((a, b) => b[1] - a[1]).slice(0, 5);
     items.push(W(`같은 읽기, 명령 반복 ${sameN}번`, `편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 ${top.map(([k, v]) => `${k.slice(0, 60)} ${v}번`).join(' / ')}. ${GUIDE}`, 'S17|T4')); }
   // T5 중간 캐시 끊김
-  const br = list.reduce((n, s) => n + s.breaks, 0);
-  if (br >= o.tokCacheBreakWarn) { const tok = list.reduce((n, s) => n + s.breakTok, 0); items.push(W(`세션 중간 캐시 끊김 ${br}번(${fmtM(tok)} 토큰)`, `4번째 응답부터 cache_creation ${o.tokCacheBreak} 토큰 넘음. 세션 ${list.filter(s => s.breaks).slice(0, 6).map(s => `${String(s.id).slice(0, 8)}(${s.breaks})`).join(', ')}. 모델 바꿈, 긴 대기, 압축 여부 확인. ${GUIDE}`, 'S17|T5')); }
+  const br = list.reduce((n, s) => n + s.breaks, 0); const sum = k => list.reduce((n, s) => n + (s[k] || 0), 0);
+  const cache = { expire: sum('cacheExpire'), compact: sum('cacheCompact'), model: sum('cacheModel'), kept: sum('cacheKept') };
+  if (br >= o.tokCacheBreakWarn) { const tok = list.reduce((n, s) => n + s.breakTok, 0); items.push(W(`세션 중간 캐시 끊김 ${br}번(${fmtM(tok)} 토큰)`, `4번째 응답부터 cache_creation ${o.tokCacheBreak} 토큰 넘고 cache_read 가 직전의 절반 밑으로 줆(캐시 수명 안, 압축 없음, 모델 같음). 세지 않은 것: 캐시 만료 ${cache.expire}번, 압축 ${cache.compact}번, 모델 바뀜 ${cache.model}번, cache_read 유지 ${cache.kept}번. 세션 ${list.filter(s => s.breaks).slice(0, 6).map(s => `${String(s.id).slice(0, 8)}(${s.breaks})`).join(', ')}. 모델 바꿈, 긴 대기, 압축 여부 확인. ${GUIDE}`, 'S17|T5')); }
   // T6 VMO 호출 첫 응답 맥락(2026-12-08). 창 안 vmo-* 세션 tokFirstMin 개 이상, 첫 응답 중앙값 >= tokFirstCtx 면 실패
   const vf = list.filter(s => /^vmo-/.test(s.kind) && s.firstCtx > 0).map(s => s.firstCtx).sort((a, b) => a - b); const firstMed = vf.length ? vf[Math.floor(vf.length / 2)] : 0;
   if (vf.length >= o.tokFirstMin && firstMed >= o.tokFirstCtx) items.push(F(`VMO 호출 첫 응답 맥락 중앙값 ${firstMed} 토큰(기준 ${o.tokFirstCtx})`, `${o.tokWatchHours}시간 안 VMO 세션 ${vf.length}개, 최소 ${vf[0]}, 최대 ${vf[vf.length - 1]}. 호출마다 들어가는 고정 비용(MCP 도구 목록, CLAUDE.md, MEMORY.md, 시작 지침, 스킬 목록)을 줄임. orch-agent runClaude 인자(--strict-mcp-config 등)와 지침 파일 크기를 확인. ${GUIDE}`, 'S17|T6'));
   const byKind = {}; for (const s of list) { const x = byKind[s.kind] || (byKind[s.kind] = { sessions: 0, resp: 0, ctx: 0 }); x.sessions++; x.resp += s.resp; x.ctx += s.ctx; }
-  const info = { hours: o.tokWatchHours, sessions: list.length, ctx: list.reduce((n, s) => n + s.ctx, 0), byKind, bigResults: list.reduce((n, s) => n + s.big.length, 0), firstMed, firstN: vf.length, sameCalls: sameN, cacheBreaks: br, skipped, ms: Date.now() - t0 };
+  const info = { hours: o.tokWatchHours, sessions: list.length, ctx: list.reduce((n, s) => n + s.ctx, 0), byKind, bigResults: list.reduce((n, s) => n + s.big.length, 0), firstMed, firstN: vf.length, sameCalls: sameN, cacheBreaks: br, cacheExpire: cache.expire, cacheCompact: cache.compact, cacheModel: cache.model, cacheKept: cache.kept, skipped, ms: Date.now() - t0 };
   return { items, info };
 }
 
@@ -152,4 +190,4 @@ async function check(o) {
   return res;
 }
 
-module.exports = { scan, check, escalate, summarize, sessions, kindOf, propOf, callKey, ledger, DEF, TOK_PER_CHAR, _memo: memo };
+module.exports = { scan, check, escalate, summarize, resultJson, sessions, kindOf, propOf, callKey, sameCallKey, ledger, DEF, TOK_PER_CHAR, _memo: memo };

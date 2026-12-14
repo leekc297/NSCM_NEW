@@ -3,7 +3,7 @@
   "at": "2026-12-04T21:26:28+09:00",
   "ms": 1796387188414,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "원천 n 같은 pc 다른 프로젝트 설정 를 마법사 제안에 넘김",
   "title": "원천 2(같은 PC 다른 프로젝트 설정)를 마법사 제안에 넘김",
   "evidence": "propose(opts.projects) 지원, panel 은 projects 를 넘기지 않음(플랜 3.11.3 원천 2)",
@@ -19,7 +19,65 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T15:04:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T15:05:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1505"
+    },
+    {
+      "at": "2026-12-13T15:05:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 15:08:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T15:09:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(5.6초), 문장 규칙 위반 0 · 61.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13 15:09:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213150919_SELF"
+    },
+    {
+      "at": "2026-12-13T15:09:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-13 15:05:45): t_wizard_panel.js ALL PASS, projects 후보 시험 0건, 패널이 projects 를 넘기는 코드 0곳 → 반영 뒤(15:07): t_wizard_panel.js ALL PASS, projects 후보 시험 8건 PASS. 안 카드 = 프로젝트 목록 있음 'project:PRJX | NSCM+react-pivottable | NSCM+wijmo-olap', 목록 파일 없음 'NSCM+react-pivottable | NSCM+wijmo-olap | SAMWON · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/vm_multi_project/p11/tobe_confirm.json",
+      "log": ".vibe\\logs\\2026-12-13T15-05-22_20261204212628SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 1.4393872,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p11/tobe_confirm.json",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T15:22:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8521, FAIL 3), 정의 정합 통과, 문장 규칙 위반 4 → 4, 시험 다시 실행 1개 파일 21.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T15:52:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T15:50:40+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194550_SELF",
@@ -27,5 +85,69 @@
   "testsAdded": [
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-wizard-panel.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797141895589,
+  "autoFp": "948d439928",
+  "applyStartMs": 1797141921088,
+  "aiEndMs": 1797142090486,
+  "verifyJudge": {
+    "at": "2026-12-13T15:08:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(5.6초), 문장 규칙 위반 0 · 61.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1505",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1797142158267,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_wizard_panel.js 에 projects 후보 시험 8건 추가. node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager → 'PASS projects 후보 = PRJX 1개(...)', 'PASS 4-1 안 카드에 같은 PC 프로젝트 안, 이유에 프로젝트 ID project:PRJX | NSCM+react-pivottable | NSCM+wijmo-olap', 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "반영 전(2026-12-13 15:05:45): t_wizard_panel.js ALL PASS, projects 후보 시험 0건, 패널이 projects 를 넘기는 코드 0곳 → 반영 뒤(15:07): t_wizard_panel.js ALL PASS, projects 후보 시험 8건 PASS. 안 카드 = 프로젝트 목록 있음 'project:PRJX | NSCM+react-pivottable | NSCM+wijmo-olap', 목록 파일 없음 'NSCM+react-pivottable | NSCM+wijmo-olap | SAMWON+ag-grid-enterprise'. t_wizard_model.js ALL PASS. node --check vm-wizard-panel.js 오류 출력 없음. doc_style.py vm-wizard-panel.js --quiet: '문장 66 | 위반 0'(반영 전 0). 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "projectStacks 함수를 추가하고 tobePropose 가 결과를 propose opts.projects 로 넘김. 프로젝트 안 id 는 'project:' 를 붙여 팩 조합 id(NSCM, SAMWON)와 겹치지 않음. ID, 루트를 바꾸면 안을 다시 만듦. 시험은 빈 임시 홈 폴더를 써서 이 PC 의 프로젝트 목록이 결과에 섞이지 않음. t_wizard_panel.js 는 같은 묶음의 다른 안 대상에도 있어 추가 부분만 Edit 로 넣음. 이 PC 에 ~/.vibe-manager/projects.json 이 없어 실제 프로젝트 목록으로는 미확인, VS Code 실제 창 미확인",
+    "followups": [
+      {
+        "title": "제안 엔진이 프로젝트 후보의 팩 유무를 '팩 없음(project)'으로 고정 표시",
+        "evidence": "vm-tobe-propose.js propose 의 hasPack 은 source 가 pack, variant 일 때만 true. 2026-12-13 15:07 실행: 항목 react18-nscm, wijmo-flexgrid, springboot35-mybatis, mssql 인 프로젝트 후보가 pack=false, 이유 '팩 없음(project), 팩 만들기 BATCH JOB 필요'",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js",
+          "tools/VibeManager/test/t_tobe_propose.js"
+        ],
+        "before_after": "프로젝트 후보는 늘 팩 없음 → 프로젝트 후보의 fe, grid, be, db 값이 tools/packs 축 폴더에 다 있으면 팩 있음, 없으면 없는 팩 이름 표시",
+        "verify": "propose 에 packStacks [] 와 위 4개 항목 프로젝트 후보를 넘겨 plans 의 pack 확인. 지금 값 false, 기대값 true. 팩 폴더에 없는 fe 값이면 false 와 그 값 이름",
+        "rollback": "hasPack 판정 줄을 종전 식으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204212628_SELF",
+  "earlyClosed": "2026-12-13T15:09:18+09:00",
+  "effectiveMs": 1797144640817,
+  "effectiveAt": "2026-12-13T15:50:40+09:00"
 }

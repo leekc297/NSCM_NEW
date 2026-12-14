@@ -1,0 +1,31 @@
+{
+  "id": "20261213204751_SELF",
+  "at": "2026-12-13T20:47:51+09:00",
+  "ms": 1797162471100,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn/roundtrip.json pn/gaten_assets.json 을 지금 분류표 기준으로 다시 씀",
+  "title": "p3/roundtrip.json, p3/gate6_assets.json 을 지금 분류표 기준으로 다시 씀",
+  "evidence": "p3/roundtrip.json measuredAt 2026-12-03T20:21:37, files 603. 2026-12-13 20:47:02 --dry 는 files 605. 이번 안은 두 파일이 targets 에 없어 다시 쓰지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p3/roundtrip.json",
+    "Doc/vm_multi_project/p3/gate6_assets.json"
+  ],
+  "before_after": "roundtrip.json files 603 → 605, gate6 totals.compared 280 → 282. 자산 8개 등록 안을 먼저 반영하면 그만큼 더 늘어남",
+  "verify": "node -e 로 roundtrip.json files, gate6_assets.json totals.compared 읽기. 지금 roundtrip.json files 603, gate6 compared 280. 이 안만으로 기대 605, 282",
+  "rollback": "두 파일 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203201715_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -62,6 +62,26 @@ def mdir(mod):
     return os.path.join(ROOT, 'Doc', 'UserManual', mod)
 
 
+_SCR_IDX = {}
+
+
+def indexed_screen_dir(mid, base=None):
+    """Doc/tobefacts/screens/<mid> 경로. 폴더가 있는데 screens/_index.csv screen_dir 에 없으면 '' 반환과 '인덱스에 없음' 경고.
+    메뉴ID가 바뀐 뒤 남은 옛 폴더를 지금 사실로 읽지 않음(2026-12-03 SCP0015). 인덱스 파일이 없으면 거르지 않음"""
+    base = base or os.path.join(ROOT, 'Doc', 'tobefacts', 'screens')
+    d = os.path.join(base, mid) if mid else ''
+    if not d or not os.path.isdir(d): return d
+    if base not in _SCR_IDX:
+        try:
+            with open(os.path.join(base, '_index.csv'), encoding='utf-8-sig') as f:
+                _SCR_IDX[base] = {r['screen_dir'].replace('\\', '/').split('/', 1)[-1] for r in csv.DictReader(f) if r.get('screen_dir')}
+        except OSError: _SCR_IDX[base] = None
+    idx = _SCR_IDX[base]
+    if idx is None or mid in idx: return d
+    print(f'[경고] {mid} 인덱스에 없음: tobefacts 화면 폴더가 screens/_index.csv 에 없어 읽지 않음({d})', file=sys.stderr)
+    return ''
+
+
 def rj(f, d=None):
     try:
         with open(f, encoding='utf-8-sig') as fh:
@@ -613,7 +633,7 @@ def cmd_prep(a):
                 draft.update({k: old[k] for k in ('definition', 'overview', 'pages', 'keyPoint') if k in old}); draft['reusedFrom'] = moved[code]
         draft.pop('legacy', None)
         draft.update({'id': code, 'uiName': name, 'menuPath': mp, 'captures': files,
-                      'facts': list(dict.fromkeys([f for x in dict.fromkeys((mid(code), code)) for f in [f'Doc/tobefacts/screens/{x}/', f'Doc/asisfacts/screens/{x}/', f'Doc/gen/{x}/'] if os.path.isdir(os.path.join(ROOT, f))]
+                      'facts': list(dict.fromkeys([f for x in dict.fromkeys((mid(code), code)) for f in [f'Doc/tobefacts/screens/{x}/', f'Doc/asisfacts/screens/{x}/', f'Doc/gen/{x}/'] if os.path.isdir(os.path.join(ROOT, f)) and (not f.startswith('Doc/tobefacts/') or indexed_screen_dir(x))]
                                                   + [f for x in [asis.get(code), asis.get(mid(code))] if x for f in [f'Doc/asisfacts/screens/{x}/'] if os.path.isdir(os.path.join(ROOT, f))])),
                       'buttons': di.get('buttons', [])})
         draft.setdefault('definition', ''); draft.setdefault('pages', [])

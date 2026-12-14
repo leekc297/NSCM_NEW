@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:15:04+09:00",
   "ms": 1796447704370,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ln|edits|newfile as defect",
   "title": "새 파일만 만드는 자가 보완 절을 결함 수정 대신 요청(기능 추가)으로 분류",
   "evidence": "orch-history.js:168 fixKindOfProposal(_SELF 면 defect) · orch-history.js:134 fixKindOf 에 새 파일 판정 없음 · CHANGELOG.md:120, :154, :160 '- 변경: … 팩 없음 →' 절, '- 원인' 줄 없음 · 진단 사다리 묶음 L3|edits|contract.js",
@@ -33,7 +33,87 @@
   "levelWhy": "contract.js 반영 절 148개 중 144개가 '없음 →' 새 파일 생성이고, 같은 구조가 pack.json, selftest.js 묶음에도 있음. 기능 추가 묶음(BATCH JOB 팩 생성)마다 반복 결함 묶음 재료가 됨. 결함, 요청 분류 기준 변경이라 core",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T15:50:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T15:53:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1550"
+    },
+    {
+      "at": "2026-12-09T15:53:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 15:58:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T15:59:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(8.3초), 문장 규칙 위반 0 · 10.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-09 15:59:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209155907_SELF"
+    },
+    {
+      "at": "2026-12-09T15:59:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-09 15:54~15:58. node --check orch-history.js, t_orch_history_kind.js 통과. 대상 시험 15개 개별 실행 모두 exit 0 FAIL 0(t_orch_history_kind 67, t_fs_retry 28, t_offthread 15, t_orch_histauto 10, t_orch_history 87, t_orch_hotreload 40, t_orch_improve 99, t_orch_ladder 104, t_orch_ladder_recur_time 22, t_or · 변경 29개 파일 · 대상 목록 밖 변경 13개: Doc/_doc_style/t_orch_watch.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, _artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/00_PRECHECK.sql",
+      "log": ".vibe\\logs\\2026-12-09T15-53-47_20261205141504SELF_claude_orch.log",
+      "sec": 304,
+      "costUsd": 2.246705,
+      "files": [
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_chain_resume.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/test/t_wb_donemark.js",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/12_build_cloud_pkg.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/13_sqlplus_test.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/_runner.sql",
+        "tools/Harness/prompts/vmo_work_selftest.md",
+        "tools/Harness/rules/selftest_scan_ignore.csv",
+        "tools/Harness/verify/selftest_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:02:38+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 265/270개 파일 통과(PASS 6949, FAIL 10), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 5개 파일 7초(다시 실패 5) · 시험 실패 2건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_timeout_burst.js → 20261203112618_REVIEW, t_orch_watch_fecpu.js → 20261203112618_REVIEW)"
+    },
+    {
+      "at": "2026-12-09T17:10:35+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-09T17:09:28+09:00"
+    }
+  ],
   "plain": {
     "what": "VM 이 새 기능 파일을 처음 만든 기록을 '결함 수정'으로 세지 않고 '기능 추가'로 셈. 팩을 여러 개 새로 만든 날 반복 결함 경고가 뜨지 않음",
     "risk": "새 파일을 만들면서 결함도 함께 고친 절은 '- 원인' 줄이 없으면 기능 추가로 분류됨",
@@ -80,12 +160,74 @@
     "tools/VibeManager/test/t_runs_log.js",
     "tools/VibeManager/test/t_s6_group.js"
   ],
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-05 14:30:34",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796798985034,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796799226423,
+  "aiEndMs": 1796799531798,
+  "verifyJudge": {
+    "at": "2026-12-09T15:58:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
   },
-  "autoWaitMs": 1801632634786,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(8.3초), 문장 규칙 위반 0 · 10.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1550",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796799546313,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_orch_history_kind.js: 반영 전 코드 사본(orch-history.js.bak_20261209_self1550) PASS 61 FAIL 6(새 파일 ①⑤⑥⑦⑩⑪) → 반영 뒤 PASS 67 FAIL 0 ALL PASS. tobe-db mssql 팩 절 defect → request, '- 원인:' 줄을 더한 절 defect 유지. 시험 11건 추가(요구 2건 포함)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/vmo_hk/m.js 재집계(parseChangelog → applyProposalKind → applyRecords → buildStats): 15:54:32 contract.js 절 148 {defect 148} → 15:57:25 {request 144, defect 4}, byFile.kinds.request 144. 전체 2273절 defect 970, request 1010"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "2026-12-09 15:54~15:58. node --check orch-history.js, t_orch_history_kind.js 통과. 대상 시험 15개 개별 실행 모두 exit 0 FAIL 0(t_orch_history_kind 67, t_fs_retry 28, t_offthread 15, t_orch_histauto 10, t_orch_history 87, t_orch_hotreload 40, t_orch_improve 99, t_orch_ladder 104, t_orch_ladder_recur_time 22, t_orch_selfcheck 43, t_orch_selfcheck_stale 13, t_orch_usercheck 535, t_orch_userrule 24, t_runs_log 11, t_s6_group 12). python tools/Docs/doc_style.py orch-history.js --quiet: '문장 44 | 위반 0'(반영 전 0). 전체 run_all.js 는 묶음 끝 게이트가 1회 실행하므로 실행하지 않음",
+    "note": "감지기 추가 절('DETECTORS 에 … 없음 → 추가')은 새 파일 규칙에서 뺌(처음 반영 때 기존 감지기 시험 4건 실패 → 예외 추가 뒤 통과). 기록 파일의 옛 kind defect 는 applyRecords 에서 절 글 또는 newFiles 로 다시 판정함. 섞인 절은 buildStats 에서 newFiles 파일만 request 로 셈. targets 의 다른 시험 파일 14개는 고치지 않았고 실행만 함.",
+    "followups": [
+      {
+        "title": "변경 기록 승인 줄 시각의 ':' 때문에 approveId 가 빔",
+        "evidence": "orch-history.js finishSection approveId 정규식 '^\\s*- 사용자[^:\\n]*:' 는 '사용자(2026-12-05 10:15):' 의 10:15 에서 끊김. 2026-12-09 15:55 node -e 로 확인: 시각 있는 승인 줄 절 approveId ''",
+        "targets": [
+          "tools/VibeManager/orch-history.js",
+          "tools/VibeManager/test/t_orch_history_kind.js"
+        ],
+        "before_after": "변경 전: 시각이 있는 승인 줄은 approveId 가 비어 applyProposalKind 의 sn|newdet 규칙이 실제 절에서 동작하지 않고, applyRecords 의 id 대조가 빠짐. 변경 후: 승인 줄 정규식이 괄호 안 시각을 허용함",
+        "verify": "실제 CHANGELOG 절 중 approveId 빈 절 수: 반영 전 미측정. 기대 = '개선안 <id> 승인' 줄이 있는 절의 approveId 빈 수 0",
+        "rollback": "VMO 창 개선안 탭의 되돌리기 버튼",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205141504_SELF",
+  "earlyClosed": "2026-12-09T15:59:06+09:00",
+  "effectiveMs": 1796803768190,
+  "effectiveAt": "2026-12-09T17:09:28+09:00"
 }

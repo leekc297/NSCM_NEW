@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:28:00+09:00",
   "ms": 1796470080086,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmo에이전트입력창agin에남은항목권장문구를흐린글로보이는처리와tabarr",
   "title": "사용자 지시 R426 같은 문제: tools/VibeManager/orchestra.js:1008 VMO 에이전트 입력창(agIn)에 남은 항목 권장 문구를 흐린 글로 보이는 처리와 Tab, ArrowRight 로 넣는 처리가 없음. VMA, VMU 는 wor",
   "evidence": "규칙 R426 \"남은 항목이 있으면 프롬프트 입력칸에 그 항목 진행 권장 문구를 흐린 글로 먼저 보이고 Tab, 화살표로 입력칸에 넣음\" (원래 지시 2026-12-04 00:48 \"남긴 작업이 있는 경우에는 프롬프트에 남긴항목에 대한 진행을 할 수 있도록 권장메세지를 먼저 보여주고 화살표나 텝을 하면 프롬프트 입력되도록 해주세요. 남은 항목인 VS Code 실제 탭에서 '✔ ' 표시 확인 도 진행해주세요\") · tools/VibeManager/orchestra.js:1008 if(e.key==='ArrowUp'&&!e.shiftKey&&!e.altKey&&!e.ctrlKey){ if(ta.value.slice(0,ta.selectionStart).includes(NL)) return;",
@@ -44,7 +44,86 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T20:16:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T20:17:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-12T20:20:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 점검 중 VMO 가 다시 시작됨(창 다시 로드). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-12T20:21:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T20:24:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8249, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 20:12:03), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self2021"
+    },
+    {
+      "at": "2026-12-12T20:24:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 20:31:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T20:32:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 29개 파일 통과, 시험 26개 통과(19.1초), 문장 규칙 위반 0 · 45.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 20:32:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212203205_SELF"
+    },
+    {
+      "at": "2026-12-12T20:32:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-12 20:25~20:30 실행. node --check orchestra.js: 통과 → 'check ok'. node test/t_webview_syntax.js: 'ALL PASS' → 'ALL PASS'. node test/t_webview_kit.js: 'ALL PASS'(권장 글 시험 없음) → 'ALL PASS'(권장 글 시험 17건 PASS, 예 'PASS 권장 글: Tab = 입력, 안내 글 되돌림'). python tools/Docs/doc_style.py orchestra.js --quiet: '문 · 변경 13개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T20-24-18_20261205202800SELF_claude_orch.log",
+      "sec": 414,
+      "costUsd": 1.9626416000000004,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Docs/doc_style.py",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_applyfail.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/test/t_orch_improve_prior.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T20:36:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8280, FAIL 3), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 24.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261211184855_SELF)"
+    },
+    {
+      "at": "2026-12-12T21:58:10+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T21:57:19+09:00"
+    }
+  ],
   "plain": {
     "what": "남은 항목이 있으면 프롬프트 입력칸에 그 항목 진행 권장 문구를 흐린 글로 먼저 보이고 Tab, 화살표로 입력칸에 넣음 규칙을 tools/VibeManager/orchestra.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -82,12 +161,66 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "park": {
-    "group": "보완",
-    "at": "2026-12-05 20:28:03",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 2,
+  "autoMs": 1797074487145,
+  "autoFp": "89e40346c0",
+  "applyStartMs": 1797074657603,
+  "aiEndMs": 1797075072992,
+  "verifyJudge": {
+    "at": "2026-12-12T20:31:19+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801654083593,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 29개 파일 통과, 시험 26개 통과(19.1초), 문장 규칙 위반 0 · 45.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self2021",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797075124843,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "2026-12-12 20:25~20:30 실행. node --check orchestra.js: 통과 → 'check ok'. node test/t_webview_syntax.js: 'ALL PASS' → 'ALL PASS'. node test/t_webview_kit.js: 'ALL PASS'(권장 글 시험 없음) → 'ALL PASS'(권장 글 시험 17건 PASS, 예 'PASS 권장 글: Tab = 입력, 안내 글 되돌림'). python tools/Docs/doc_style.py orchestra.js --quiet: '문장 87 | 위반 0' → '문장 87 | 위반 0'. 나머지 대상 시험 24개와 t_sugg_reply.js 는 반영 뒤에만 실행, 25개 모두 'ALL PASS'(반영 전 값 미측정). run_all.js 는 묶음 규칙에 따라 실행하지 않음(VMO 게이트 판정).",
+    "verify_items": [],
+    "note": "앞서 반영된 안 8건으로는 해결되지 않은 상태였음(반영 전 orchestra.js 에 sugg 처리 0건). 호스트는 workbench.js 의 기존 sugg:ask 처리가 VMO 창에도 쓰이는 같은 switch 안에 있어 수정하지 않음. 이 연결은 소스로 확인했고 실제 VMO 창 화면은 미확인. suggTake 의 webview-kit.js 이동은 targets 밖이라 하지 않고 followups 에 적음. 병렬 사건 조치의 글이 대화 중에 섞이면 마지막 글 기준으로 권장 글을 고름.",
+    "followups": [
+      {
+        "title": "권장 글 고르기와 Tab, → 입력 함수를 webview-kit.js 로 옮겨 VMA, VMU, VMO 가 같이 쓰기",
+        "evidence": "개선안 20261205202800_SELF 의 before_after 에 있으나 targets 에 webview-kit.js, workbench.js 가 없어 남음. 같은 규칙이 workbench.js(secItems, remainItems, addItems, replyWait, suggRec, suggTake)와 orchestra.js(sgItems, sgReply, sgPick, sgTake)에 각각 있음",
+        "targets": [
+          "tools/VibeManager/webview-kit.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/test/t_webview_kit.js",
+          "tools/VibeManager/test/t_sugg_reply.js"
+        ],
+        "before_after": "전: 목록 읽기, 회신 대기 판정, 키 처리가 두 파일에 따로 있음. 후: webview-kit.js 에 묶음 sugg 를 두고 두 파일이 script() 로 불러 씀. 화면 글과 순서는 그대로",
+        "verify": "grep -cE 'function (replyWait|sgReply)' tools/VibeManager/workbench.js tools/VibeManager/orchestra.js = 지금 소스에서 각 1건, 반영 뒤 각 0건. node tools/VibeManager/test/t_webview_kit.js, t_sugg_reply.js 지금 ALL PASS, 반영 뒤 ALL PASS",
+        "rollback": "대상 파일의 .bak_<날짜>_self<시각> 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205202800_SELF",
+  "earlyClosed": "2026-12-12T20:32:04+09:00",
+  "effectiveMs": 1797080239069,
+  "effectiveAt": "2026-12-12T21:57:19+09:00"
 }

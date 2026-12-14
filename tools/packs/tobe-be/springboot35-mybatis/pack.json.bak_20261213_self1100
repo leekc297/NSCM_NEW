@@ -1,0 +1,30 @@
+{
+  "name": "springboot35-mybatis",
+  "axis": "tobeBe",
+  "label": "TO-BE BE Spring Boot 3.5 + MyBatis",
+  "contract_version": "v1",
+  "written_at": "2026-12-04",
+  "proposal": "20261204080745_SELF",
+  "entry": { "js": "contract.js", "selftest": "selftest.js" },
+  "provides": ["tobeBe.endpoints", "tobeBe.logDir", "tobeBe.port"],
+  "contracts": {
+    "genGate": { "scaffold": null, "check": null, "when_missing": "미검증", "reason": "BE 생성기, BE 금지 패턴 검사기가 tools 에 없음(2026-12-04 tools/**/*.js, *.py 에서 System.out, @Autowired, ResponseEntity 검색 0건)" }
+  },
+  "skills": ["java-springboot"],
+  "rules": {
+    "source": "Doc/vm_multi_project/p0/asset_class.csv 의 pack 열에 spring-be 가 있는 행(part_file rules_hooks.csv)",
+    "primary": ".claude/rules/01-be.md"
+  },
+  "values": {
+    "beRoot": "nscm-be",
+    "logDir": "nscm-be/logs",
+    "port": 8080,
+    "endpointsCsv": "Doc/tobefacts/be_endpoints.csv"
+  },
+  "valueSources": {
+    "logDir": "tools/VibeManager/orch-dict.js 46줄 S10 문구 'BE 파일 로그 nscm-be/logs', tools/VibeManager/orch-selfcheck.js 441~444줄",
+    "port": "tools/VibeManager/server-service.js 22~24줄 HEALTH, LABEL, BAR_PORTS 의 BE 포트",
+    "endpointsCsv": "tools/TobeFacts/tobefacts.json outDir + tools/TobeFacts/src/be.js be_endpoints 열"
+  },
+  "writes": []
+}

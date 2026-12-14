@@ -111,6 +111,22 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
     const keep = ['Playwright 실측은 미실행.', '사례 5건(변경 감지 미실행 = 대상만 복사) ALL PASS, 실화면 미확인.', '사례 5건(실DB 미실행) ALL PASS.', '사례 5건(변경 감지 미실행 = 대상만 복사) FAIL 1.', '규칙(0건 = 어긋남)을 더함, 실제 동작 미측정.', 'selftest 실행(selftest JS 40, PY 84 실행, DB 필요 3개 미실행), 실데이터 미확인.', 'DB 필요 3개 미실행.', '반영 뒤 확인 1건: 실화면 미실행.'];
     chk('다른 할 일이 섞인 조각 = 그대로 셈', keep.every(x => h.isUnverifiedSentence(x)), JSON.stringify(keep.filter(x => !h.isUnverifiedSentence(x))));
     const k2 = unv(['- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 실화면 미실행.']); chk('할 일이 있는 반영 뒤 확인 묶음 = 그대로 2건', k2.length === 2, JSON.stringify(k2)); }
+  // 개선안 20261201022120_SELF: 반영 전 값 표기의 '미측정' 은 반영 뒤 값이 있으면 남은 일로 세지 않음. 원문 = CHANGELOG.md 2026-11-30 절 확인 줄(1bcquk2, 1pzlku0, 1o85c7g, vxxy76, vu7hg2) 과 2026-11-24 절 개선안 확인 줄
+  { const NOT = [
+      ['1bcquk2 괄호 반영 전 구문 검사', '- 확인: node --check 3파일 오류 출력 없음(반영 전 구문 검사는 미측정).'],
+      ['1pzlku0 반영 전 미측정 → 반영 뒤 값', '- 확인: t_orch_sessionwork.js: 반영 전 미측정 → 반영 뒤 14건 PASS.'],
+      ['1o85c7g 반영 전 미측정(사유), 반영 뒤 값', '- 확인: node --check 반영 전 미측정(명령이 권한에 막힘), 반영 뒤 SYNTAX_OK.'],
+      ['vxxy76 반영 뒤 값(반영 전 값 미측정)', '- 확인: t_orch_ladder_recur_time.js 반영 뒤 ALL PASS(반영 전 값 미측정).'],
+      ['vu7hg2 괄호 반영 전 수치 나열', '- 확인: CR 과 0x08 검색: 반영 뒤 0건(반영 전 CR 0건, 0x08 미측정).'],
+      ['반영 전: 미측정(사유) → 반영 뒤: 명령', '- 확인: 개선안 확인: 반영 전: 미측정(편집 전 run_all.js 실행 2회가 권한 확인에서 차단) → 반영 뒤: node tools/VibeManager/test/run_all.js 통과.']];
+    for (const [n, b] of NOT) { const r = unv([b]); chk('반영 전 값 미측정 안 셈: ' + n, r.length === 0, JSON.stringify(r)); }
+    const KEEP = [
+      ['반영 전, 반영 뒤 모두 미측정', '- 확인: run_all.js: 반영 전 미측정, 반영 뒤 미측정(지시에 따라 실행하지 않음).'],
+      ['반영 전 값 미측정 → 반영 뒤 값 미측정', '- 확인: 반영 전 값 미측정 → 반영 뒤 값 미측정.'],
+      ['반영 뒤 없는 반영 전 미측정 + 실화면 미확인', '- 확인: 반영 전 미측정, 실화면 미확인.'],
+      ['편집 전 측정 미실행', '- 확인: 편집 전 측정 미실행.'],
+      ["'- 미확인:' 줄 안 반영 전 미측정", '- 미확인: 반영 뒤 확인 1건: 구간 줄 수(반영 전 미측정).']];
+    for (const [n, b] of KEEP) { const r = unv([b]); chk('그대로 셈: ' + n, r.length === 1, JSON.stringify(r)); } }
   // 2026-11-30 S-Y: VMO 자동 절의 승인 줄(evidence)과 변경 줄(before_after)은 남은 일로 세지 않음. 원문 = CHANGELOG.md 2026-11-30 01:53, 2026-11-28 18:36 절
   { const au = (head, body) => h.parseChangelog(['## (판 번호 없음, VM 저장소 + 설치 폴더) ' + head + ' (2026-11-30 01:53)', ...body].join(String.fromCharCode(10)))[0].unverified;
     const OKL = '- 사용자(2026-11-30): 개선안 20261130010108_REVIEW 승인(VM 자가진단  ). 근거 = 집계 claude.started 632. 다른 1건은 집계에 화면과 라벨이 없어 찾지 못함(미확인). 끝'; const CHG = '- 변경: 예외 건수 15 → 18 예상치는 미측정.. 파일 a.csv.';
@@ -188,6 +204,36 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
     { const b = bf(['tools/VibeManager/test/t_a.js', 'README.md', LG]); chk('시험 파일 + README + 예외 원장 절 = 셋 다 0건(원장은 종전처럼 시험, README 판정의 다른 파일)', ['t_a.js', 'README.md', 'lockfacts_scan_ignore.csv'].every(n => cnt0(b[n])), JSON.stringify(b)); }
     { const b = bf(['tools/VibeManager/test/t_a.js']); chk('시험 파일만 고친 절 = 종전 1건', b['t_a.js'].kinds.defect === 1, JSON.stringify(b)); }
     { const b = bf(['tools/AsisFacts/README.md']); chk('README.md 만 고친 절 = 종전 1건', b['README.md'].kinds.defect === 1, JSON.stringify(b)); } }
+  // 개선안 20261205141154_SELF: 되돌림 절은 결함 수에서 뺌(reverted). 같은 approveId 재반영은 파일마다 7일 안 1번(reapplied). 절 형식은 CHANGELOG.md 2026-12-10 05:45~06:11 절
+  { const H = '(판 번호 없음, VM 저장소 + 설치 폴더) '; const PID = '20261203170727_SELF';
+    const apply = (t, id) => [`## ${H}VMO 자가 보완: 회신 해석 이상 줄 제한 (2026-12-${t})`, `- 사용자(2026-12-${t}): 개선안 ${id} 승인(VM 자가진단 FU FU|20261201112950_SELF). 근거 = verify_query.py answer()`, '- 변경: 이상 줄을 코드별로 나눔. 파일 tools/VibeManager/pack.json.', `- 확인(${t.slice(3)} 실행): 구문 검사 통과.`, '- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/pack.json.bak_20261210_self0559(설치 폴더는 같은 태그).'];
+    const revert = (t, id) => [`## ${H}VMO 자가 보완 되돌림: 회신 해석 이상 줄 제한 (2026-12-${t})`, `- 사용자(2026-12-${t}): 개선안 ${id} 되돌리기 실행.`, '- 복원: tools/VibeManager/pack.json. 설치 폴더 복사 0개.'];
+    const run = (secs, recs) => { const cl = h.applyRecords(h.parseChangelog(secs.map(s => s.join(NL)).join(NL + NL)), recs || []); return { cl, v: h._buildStats(cl, [], [], { refMs: new Date(2026, 11, 10, 12).getTime() }).byFile['pack.json'] || { kinds: {}, kindDays: { defect: {} } } }; };
+    const rec = (s, id, reverted) => ({ head: s[0].slice(3).trim(), id, kind: 'defect', files: ['tools/VibeManager/pack.json'], open: [], reverted });
+    { const a1 = apply('10 05:39', PID); const r1 = revert('10 05:45', PID); const a2 = apply('10 06:03', PID);
+      const { cl, v } = run([a1, r1, a2], [rec(a1, PID, false), rec(r1, PID, true), rec(a2, PID, false)]);
+      chk('같은 approveId 반영, 되돌림, 재반영 3절 = 결함 1, 되돌림 1, 재반영 1, kindDays 처음 날짜만', v.kinds.defect === 1 && v.reverted === 1 && v.reapplied === 1 && JSON.stringify(v.kindDays.defect) === '{"2026-12-10":1}' && cl.filter(c => c.reverted).length === 1, JSON.stringify({ kinds: v.kinds, kd: v.kindDays.defect, rv: v.reverted, ra: v.reapplied })); }
+    { const r1 = revert('10 05:45', PID); const { cl, v } = run([r1], [rec(r1, PID, true)]);
+      chk('되돌림 절만 있는 기록(reverted:true) = 결함 0', v.kinds.defect === 0 && v.changes === 0 && v.reverted === 1 && cl[0].reverted === true, JSON.stringify({ kinds: v.kinds, rv: v.reverted })); }
+    { const { v } = run([revert('10 05:45', PID)]); chk('기록 없는 옛 되돌림 절(제목 자가 보완 되돌림:) = 결함 0', (v.kinds.defect || 0) === 0 && v.reverted === 1, JSON.stringify({ kinds: v.kinds, rv: v.reverted })); }
+    { const a1 = apply('01 05:39', PID); const a2 = apply('09 06:03', PID); const { v } = run([a1, a2], [rec(a1, PID, false), rec(a2, PID, false)]);
+      chk('같은 approveId 재반영이 7일 넘게 떨어지면 다시 셈 = 결함 2', v.kinds.defect === 2 && v.reapplied === 0, JSON.stringify({ kinds: v.kinds, kd: v.kindDays.defect })); }
+    { const a1 = apply('10 05:39', PID); const a2 = apply('10 06:03', '20261203141040_SELF'); const { v } = run([a1, a2], [rec(a1, PID, false), rec(a2, '20261203141040_SELF', false)]);
+      chk('다른 approveId 2절 = 결함 2', v.kinds.defect === 2 && v.reapplied === 0, JSON.stringify(v.kinds)); }
+    { const hum = t => [`## ${H}pack.json 결함 정정 (2026-12-${t})`, '- 원인: x', '- 변경: tools/VibeManager/pack.json']; const { v } = run([hum('10 05:00'), hum('10 06:00')]);
+      chk('approveId 없는 사람 절 2개 = 종전대로 결함 2', v.kinds.defect === 2 && v.reapplied === 0, JSON.stringify(v.kinds)); } }
+  // 개선안 20261205141155_SELF: 같은 이름이 폴더가 다른 경로 2곳이면 경로 열쇠. 이름만 적힌 절은 같은 절 경로 파일 폴더에 그 이름 경로가 있으면 그 경로
+  { const PA = 'tools/packs/tobe-db/mssql/pack.json'; const PB = 'tools/packs/dev-mode/sp-first/pack.json';
+    const sec = (i, files) => [`## (판 번호 없음, VM 저장소 + 설치 폴더) pack.json 결함 정정 ${i} (2026-12-10 0${i}:00)`, '- 원인: x', `- 변경: ${files.join(', ')}`];
+    const sb = secs => h._buildStats(h.parseChangelog(secs.map(s => s.join(NL)).join(NL + NL)), [], [], { refMs: new Date(2026, 11, 10, 12).getTime() });
+    { const st = sb([1, 2, 3].map(i => sec(i, [PA])).concat([4, 5, 6].map(i => sec(i, [PB])))); const ks = Object.keys(st.byFile).filter(k => /pack\.json$/.test(k)).sort();
+      chk('경로가 다른 pack.json 2개 각 3절 = 행 2개, 각 3건, 이름 행 없음', ks.length === 2 && st.byFile[PA].changes === 3 && st.byFile[PB].changes === 3 && !st.byFile['pack.json'], JSON.stringify(ks)); }
+    { const st = sb([sec(1, [PA]), sec(2, [PB]), sec(3, ['pack.json', 'tools/packs/tobe-db/mssql/contract.js'])]);
+      chk('이름만 적힌 pack.json + 같은 폴더 경로 파일 절 = 그 폴더 경로에 셈(2건)', st.byFile[PA].changes === 2 && st.byFile[PB].changes === 1 && !st.byNameAmbig['pack.json'], JSON.stringify({ a: st.byFile[PA].changes, amb: st.byNameAmbig['pack.json'] })); }
+    { const st = sb([sec(1, [PA]), sec(2, [PB]), sec(3, ['pack.json'])]);
+      chk('이름만 적힌 pack.json 단독 절 = 경로 행에 넣지 않고 byNameAmbig', st.byFile[PA].changes === 1 && st.byNameAmbig['pack.json'] && st.byNameAmbig['pack.json'].withSrc === 1, JSON.stringify(st.byNameAmbig)); }
+    { const st = sb([sec(1, ['tools/VibeManager/orch-improve.js']), sec(2, ['tools/VibeManager/orch-improve.js'])]);
+      chk('경로가 1개인 이름 = 종전 이름 열쇠', st.byFile['orch-improve.js'] && st.byFile['orch-improve.js'].changes === 2, JSON.stringify(Object.keys(st.byFile))); } }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

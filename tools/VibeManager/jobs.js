@@ -27,7 +27,7 @@ function notifyEnd(p, jobId) {
   const j = jr.get(jobId); if (!j || notified.has(jobId + '|' + j.endedAt) || !/^(done|stopped)$/.test(j.status)) return; notified.add(jobId + '|' + j.endedAt);
   const inS = j.screens.filter(s => !s.out); const c = {}; for (const s of inS) c[s.status] = (c[s.status] || 0) + 1; const outs = j.screens.flatMap(s => s.outputs || []);
   const ok = (c.done || 0) + (c.warn || 0); const bad = (c.fail || 0) + (c.cancel || 0);
-  const msg = `VIBEMATE VMW ${j.id} ${j.itemLabel.slice(0, 40)}: ${j.status === 'done' ? '끝남' : '중지'} · 완료 ${ok}/${inS.length}${bad ? ` · 실패 ${bad}` : ''}${outs.length ? ` · 산출물 ${outs.length}개: ${outs.join(', ')}` : ''}`;
+  const msg = `VIMAESTRO VMW ${j.id} ${j.itemLabel.slice(0, 40)}: ${j.status === 'done' ? '끝남' : '중지'} · 완료 ${ok}/${inS.length}${bad ? ` · 실패 ${bad}` : ''}${outs.length ? ` · 산출물 ${outs.length}개: ${outs.join(', ')}` : ''}`;
   const btns = outs.length ? ['산출물 열기', '폴더 열기', '결과 요약'] : ['결과 요약'];
   (bad ? vscode.window.showWarningMessage : vscode.window.showInformationMessage)(msg, ...btns).then(a => {
     if (a === '산출물 열기') for (const o of outs) vscode.env.openExternal(vscode.Uri.file(path.join(p.root, o)));
@@ -37,12 +37,12 @@ function notifyEnd(p, jobId) {
 }
 
 /** 2026-12-01 사용자: 실행되었다고 토스트로 알림. 이미 실행 중이면 그 사실을 알림 */
-function notifyStart(job, how) { if (!job) return; const ids = jr.openUnits(job); const dup = job.dup || []; vscode.window.showInformationMessage(`VIBEMATE VMW ${how || '실행 시작'}: ${job.itemLabel.slice(0, 40)} · ${job.unit === 'module' ? '모듈' : '화면'} ${ids.length}개 (${ids.slice(0, 5).join(', ')}${ids.length > 5 ? ` 외 ${ids.length - 5}` : ''}) · ${job.id}${dup.length ? ` · 이미 실행 중이라 뺀 것 ${dup.join(', ')}` : ''}`); }
+function notifyStart(job, how) { if (!job) return; const ids = jr.openUnits(job); const dup = job.dup || []; vscode.window.showInformationMessage(`VIMAESTRO VMW ${how || '실행 시작'}: ${job.itemLabel.slice(0, 40)} · ${job.unit === 'module' ? '모듈' : '화면'} ${ids.length}개 (${ids.slice(0, 5).join(', ')}${ids.length > 5 ? ` 외 ${ids.length - 5}` : ''}) · ${job.id}${dup.length ? ` · 이미 실행 중이라 뺀 것 ${dup.join(', ')}` : ''}`); }
 /** 개선안 20261130124711_INC: 매뉴얼 캡처가 없는 화면 알림 글(job.missingInputs). 없으면 '' */
 function missText(job) { const ids = (job && job.missingInputs) || []; return ids.length ? ` · UI 캡처 없음 ${ids.length}화면: ${ids.join(', ')}. UI 캡처 칸에 파일을 넣지 않으면 준비 단계에서 멈춤` : ''; }
 /** 개선안 20261130132125_INC: 사내 메뉴에 없는 화면 알림 글(job.unknownScreens). 없으면 '' */
 function unknownText(job) { const ids = (job && job.unknownScreens) || []; return ids.length ? ` · 사내 메뉴에 없는 화면 ${ids.length}개: ${ids.join(', ')}. 화면 대응표 TO-BE ID 확인` : ''; }
-function notifyDup(dup, jobId) { vscode.window.showWarningMessage(`VIBEMATE VMW: 이미 실행 중이라 다시 실행하지 않음 · ${dup.join(', ')} · ${jobId}`); }
+function notifyDup(dup, jobId) { vscode.window.showWarningMessage(`VIMAESTRO VMW: 이미 실행 중이라 다시 실행하지 않음 · ${dup.join(', ')} · ${jobId}`); }
 /** 이어서 실행, 다시 실행 전 확인: 남은 화면이 같은 업무의 다른 작업에서 실행 중이면 막음 */
 function dupBlocked(id) { const j = jr.get(id); if (!j) return false; const act = jr.activeUnits(j.itemLabel, id); const open = new Set([...jr.openUnits(j), ...j.screens.filter(s => /^(fail|cancel)$/.test(s.status)).flatMap(s => (j.unit === 'module' ? s.id.split('_') : [s.id]))]); const dup = [...open].filter(u => act.has(u)); if (!dup.length) return false; notifyDup(dup, act.get(dup[0])); return true; }
 
@@ -98,13 +98,14 @@ function recentSelNamed(p, list) {
 }
 
 /** 웹뷰 CFG(동시 상한, 부하 기준). harness.json 을 그때마다 다시 읽음(개선안 20261201104235_SELF) */
-function cfgOf(p) { const jc = jr.loadCfg(); return { maxPar: jc.jobMaxPar, maxClaude: jc.jobMaxClaude, cpuMax: jc.cpuMax, memMin: jc.memMin, rampSec: jc.rampSec, clTargetMin: clTargetMin(p) }; }
-function open(api, focusId) {
+function cfgOf(p) { const jc = jr.loadCfg(); return { maxPar: jc.jobMaxPar, maxClaude: jc.jobMaxClaude, cpuMax: jc.cpuMax, memMin: jc.memMin, memReserve: jc.memReserve, workerMem: jc.workerMem, rampSec: jc.rampSec, clTargetMin: clTargetMin(p) }; }
+function open(api, focusId, restored) { // restored = 다시 로드 뒤 VS Code 가 되살린 VMW 창(extension.js 직렬화 복원, 개선안 20261205202749_SELF)
   jr.init(api);
   // 2026-11-20 사용자 지적 '다시 로드 후 작업 재개 시 WORKBENCH 에서는 재개 되는데 VMW 에 재개된 작업이 보이지 않습니다': 작업 ID 를 받으면 열린 VMW 창이 있을 때 새 창 없이 그 창을 그 작업으로 바꾼다
   if (focusId && panels.size) { const st0 = [...panels][panels.size - 1]; st0.cur = focusId; try { st0.panel.reveal(); st0.panel.webview.postMessage({ type: 'jobs', items: jobItems() }); st0.panel.webview.postMessage({ type: 'job', job: jr.get(focusId) }); } catch { } return; }
   const p0 = api.paths(); const ko = p0.language === 'ko';
-  const panel = vscode.window.createWebviewPanel('vibeManager.jobs', 'VMW', vscode.ViewColumn.Active, { enableScripts: true, retainContextWhenHidden: true });
+  const panel = restored || vscode.window.createWebviewPanel('vibeManager.jobs', 'VMW', vscode.ViewColumn.Active, { enableScripts: true, retainContextWhenHidden: true });
+  if (restored) try { panel.webview.options = { enableScripts: true }; panel.title = 'VMW'; } catch { }
   try { panel.iconPath = { light: vscode.Uri.file(path.join(api.ctx.extensionPath, 'media', 'vibe.svg')), dark: vscode.Uri.file(path.join(api.ctx.extensionPath, 'media', 'vibe-color.svg')) }; } catch { }
   const st = { panel, cur: focusId || '' }; panels.add(st); let barT = null;
   const post = m => { try { panel.webview.postMessage(m); } catch { } };
@@ -137,7 +138,7 @@ function open(api, focusId) {
             if (e.dup) { notifyDup(e.dup, e.job); const cj = jr.get(e.job); if (cj) { st.cur = cj.id; post({ type: 'job', job: cj }); } } // 실행 중인 작업을 보여 줌
             post({ type: 'note', text: e.dup ? e.message : `작업을 만들 수 없음: ${e.message}`, bad: true }); post({ type: 'jobs', items: jobItems() }); post({ type: 'created', ok: false }); break;
           }
-          st.cur = job.id; jr.start(job.id); post({ type: 'job', job: jr.get(job.id) }); post({ type: 'jobs', items: jobItems() });
+          st.cur = job.id; jr.start(job.id, '사용자', 'VMW 실행 단추'); post({ type: 'job', job: jr.get(job.id) }); post({ type: 'jobs', items: jobItems() });
           post({ type: 'created', ok: true }); post({ type: 'note', text: `실행 시작: ${job.id}${job.dup ? ` · 이미 실행 중이라 뺀 것 ${job.dup.join(', ')}` : ''}${unknownText(job)}${missText(job)}` }); notifyStart(job);
           post({ type: 'recentSel', items: recentSelNamed(p, addRecentSel(p, String(m.itemLabel || ''), (m.screens || []).map(String))) });
           break;
@@ -150,15 +151,15 @@ function open(api, focusId) {
         case 'openOut': { const f = path.resolve(p.root, String(m.path || '')); if (path.relative(p.root, f).startsWith('..') || !fs.existsSync(f)) { post({ type: 'note', text: `파일 없음: ${m.path}`, bad: true }); break; } if (m.reveal) vscode.commands.executeCommand('revealFileInOS', vscode.Uri.file(f)); else vscode.env.openExternal(vscode.Uri.file(f)); break; } // 2026-11-23 산출물(PPTX 등)은 연결 프로그램으로 열기, 폴더 열기
         case 'openJob': { const j = jr.get(m.id); if (j) { st.cur = j.id; post({ type: 'job', job: j }); } else post({ type: 'note', text: `기록 깨짐: ${String(m.id || '').slice(0, 40)} 의 .vibe/jobs/<작업>/job.json 을 읽지 못해 열 수 없음(오류 기록 vm_errors.jsonl job-runner list)`, bad: true }); break; } // 2026-11-27 U17 후속: 종전에는 말없이 무시
         // 개선안 20261201090238_SELF_2(R319): 결과마다 started 를 보내 웹뷰가 잠근 단추를 풂. 시작하지 못하면 알림 1번(중복은 notifyDup 이 알림)
-        case 'start': { const blk = dupBlocked(m.id); const ok = !blk && !!jr.start(m.id); if (ok) notifyStart(jr.get(m.id), '이어서 실행'); else if (!blk) { post({ type: 'note', text: '실행할 화면이 없거나 이미 실행 중입니다' }); vscode.window.showWarningMessage(`VIBEMATE VMW 이어서 실행 안 함: 실행할 화면이 없거나 이미 실행 중임 · ${m.id}`); } post({ type: 'started', id: m.id, ok }); break; }
-        case 'retry': { const blk = dupBlocked(m.id); const ok = !blk && !!jr.retryFailed(m.id); if (ok) notifyStart(jr.get(m.id), '다시 실행'); else if (!blk) { post({ type: 'note', text: '실패·중지한 화면이 없거나 실행 중입니다' }); vscode.window.showWarningMessage(`VIBEMATE VMW 다시 실행 안 함: 실패, 중지한 화면이 없거나 실행 중임 · ${m.id}`); } post({ type: 'started', id: m.id, ok }); break; }
+        case 'start': { const blk = dupBlocked(m.id); const ok = !blk && !!jr.start(m.id, '사용자', 'VMW 이어서 실행 단추'); if (ok) notifyStart(jr.get(m.id), '이어서 실행'); else if (!blk) { post({ type: 'note', text: '실행할 화면이 없거나 이미 실행 중입니다' }); vscode.window.showWarningMessage(`VIMAESTRO VMW 이어서 실행 안 함: 실행할 화면이 없거나 이미 실행 중임 · ${m.id}`); } post({ type: 'started', id: m.id, ok }); break; }
+        case 'retry': { const blk = dupBlocked(m.id); const ok = !blk && !!jr.retryFailed(m.id, '사용자', 'VMW 다시 실행 단추'); if (ok) notifyStart(jr.get(m.id), '다시 실행'); else if (!blk) { post({ type: 'note', text: '실패·중지한 화면이 없거나 실행 중입니다' }); vscode.window.showWarningMessage(`VIMAESTRO VMW 다시 실행 안 함: 실패, 중지한 화면이 없거나 실행 중임 · ${m.id}`); } post({ type: 'started', id: m.id, ok }); break; }
         // 개선안 20261201104235_SELF(R320): 진행 중 작업의 동시·순차, 최대 화면 수를 바로 적용. 결과 글 = note, VS Code 알림, 작업 머리줄(job.parNote)
-        case 'resumeFail': { const r = jr.resumeFailed(m.screen, { job: m.id, by: '사용자', why: 'VMW 이어서 실행' }); const ok = !r.none; if (ok) notifyStart(jr.get(m.id), `${m.screen} 실패 단계부터 이어서 실행`); else { post({ type: 'note', text: `${m.screen} 이어서 실행 안 함: ${r.none}`, bad: true }); vscode.window.showWarningMessage(`VIBEMATE VMW 이어서 실행 안 함: ${r.none} · ${m.screen}`); } post({ type: 'started', id: m.id, ok }); break; } // 개선안 20261202043220_VISION
-        case 'restartFail': { const r = jr.restartFailed(m.id, m.screen); const ok = !r.none; if (ok) notifyStart(jr.get(m.id), `${m.screen} 처음부터 다시`); else post({ type: 'note', text: `${m.screen} 다시 실행 안 함: ${r.none}`, bad: true }); post({ type: 'started', id: m.id, ok }); break; }
+        case 'resumeFail': { const r = jr.resumeFailed(m.screen, { job: m.id, by: '사용자', why: 'VMW 이어서 실행' }); const ok = !r.none; if (ok) notifyStart(jr.get(m.id), `${m.screen} 실패 단계부터 이어서 실행`); else { post({ type: 'note', text: `${m.screen} 이어서 실행 안 함: ${r.none}`, bad: true }); vscode.window.showWarningMessage(`VIMAESTRO VMW 이어서 실행 안 함: ${r.none} · ${m.screen}`); } post({ type: 'started', id: m.id, ok }); break; } // 개선안 20261202043220_VISION
+        case 'restartFail': { const r = jr.restartFailed(m.id, m.screen, '사용자', `VMW ${m.screen} 처음부터 다시 단추`); const ok = !r.none; if (ok) notifyStart(jr.get(m.id), `${m.screen} 처음부터 다시`); else post({ type: 'note', text: `${m.screen} 다시 실행 안 함: ${r.none}`, bad: true }); post({ type: 'started', id: m.id, ok }); break; }
         case 'par': {
           const r = await jr.setPar(m.id, { mode: m.mode, maxPar: m.maxPar });
           post({ type: 'cfg', cfg: cfgOf(p) }); post({ type: 'parDone', id: m.id }); post({ type: 'note', text: r.text, bad: !r.ok });
-          if (r.ok) vscode.window.showInformationMessage(`VIBEMATE VMW ${m.id}: ${r.text}`); else vscode.window.showWarningMessage(`VIBEMATE VMW 동시 건수 바꾸지 않음: ${r.text}`);
+          if (r.ok) vscode.window.showInformationMessage(`VIMAESTRO VMW ${m.id}: ${r.text}`); else vscode.window.showWarningMessage(`VIMAESTRO VMW 동시 건수 바꾸지 않음: ${r.text}`);
           const j = jr.get(m.id); if (j && st.cur === j.id) post({ type: 'job', job: j }); post({ type: 'jobs', items: jobItems() });
           break;
         }
@@ -234,6 +235,7 @@ button:disabled{opacity:.4;cursor:default}
 .seg input{display:none}
 .seg label:has(input:checked){background:var(--sel);color:var(--vscode-list-activeSelectionForeground,inherit)}
 .mini{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--b);border-radius:999px;padding:1px 4px 1px 9px;font-size:11.5px}
+.mini[hidden]{display:none}
 .mini input{width:30px;border:none;background:transparent;text-align:center;padding:2px}
 .togg{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--b);border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer}
 .togg:has(input:checked){border-color:var(--acc);background:var(--sel)}
@@ -484,13 +486,15 @@ function paintSel(){ paintSel0(); paintGo(isMod()?((curItem().modules||[]).filte
 function paintSel0(){ if(isMod()){ const it=curItem(); const a=(it.modules||[]).filter(m=>modSel.has(m)); const miss=jinMissing(); $('selTxt').textContent=a.length?((KO?'모듈 ':'Modules ')+a.join(', ')+(miss.length?(KO?' · 입력 빠짐: ':' · missing: ')+miss.join(', '):'')):(KO?'선택한 모듈 없음':'No modules selected'); $('go').disabled=!a.length||miss.length>0||!!it.disabled; $('mcnt').textContent=a.length+' / '+(it.modules||[]).length; return; }
   const a=[...sel]; $('selTxt').textContent=a.length?(KO?'선택 '+a.length+'개: ':'Selected '+a.length+': ')+a.join(', '):(KO?'선택한 화면 없음':'No screens selected'); { const itx=items.find(x=>x.label===$('item').value); const miss=jinMissing(); if(a.length&&miss.length) $('selTxt').textContent+=(KO?' · 입력 빠짐: ':' · missing: ')+miss.join(', '); $('go').disabled=!a.length||!$('item').value||miss.length>0||!!(itx&&itx.disabled); } $('cnt').textContent=(KO?'보이는 ':'shown ')+shown().length+' / '+screens.length+(KO?' · 선택 ':' · selected ')+sel.size; }
 function paintDoms(){ const ds=[...new Set(screens.map(s=>s.dom))].sort(); $('doms').innerHTML='<button data-d=""'+(dom===''?' class="on"':'')+'>'+(KO?'전체':'All')+'</button>'+ds.map(d=>'<button data-d="'+d+'"'+(dom===d?' class="on"':'')+'>'+d+' '+screens.filter(s=>s.dom===d).length+'</button>').join(''); $('doms').querySelectorAll('button').forEach(b=>b.onclick=()=>{dom=b.dataset.d;paintDoms();paintList();}); }
-let CFG={maxPar:3,maxClaude:2,cpuMax:80,memMin:3072,rampSec:120};
+let CFG={maxPar:3,maxClaude:2,cpuMax:80,memMin:3072,memReserve:6144,workerMem:1721,rampSec:120};
+/* 2026-12-12 개선안 20261204140252_SELF: 안내 메모리 기준 = job-runner 입장 판정과 같은 식 max(memMin, memReserve) + workerMem */
+function memNeed(){ return Math.max(Number(CFG.memMin)||0,Number(CFG.memReserve)||0)+(Number(CFG.workerMem)||0); }
 /* 2026-11-30 사용자: 업무별 동시 상한(quick.json maxPar, maxClaude). 없으면 공용 상한 */
 function parCap(it){ return (it&&it.maxPar)||CFG.maxPar; }
 let mpItem='';
 function mpDefault(){ if($('item').value===mpItem) return; mpItem=$('item').value; $('mp').value=String(parCap(curItem())); }
 function paintPar(){ const it=items.find(x=>x.label===$('item').value); const cap=parCap(it), capAi=(it&&it.maxClaude)||CFG.maxClaude; const par=document.querySelector('input[name=md]:checked').value==='par'; let n=Math.max(1,Math.min(cap,parseInt($('mp').value,10)||cap)); $('mp').disabled=!par;
-  $('parInfo').textContent=par?((KO?'동시 '+n+'화면까지(상한 '+cap+'). ':'Up to '+n+'. ')+(it&&it.selfAdmit?(KO?'CheckList 는 실행 스크립트가 부하를 재서 스스로 입장을 기다림. ':'CheckList admits itself. '):(KO?'두 번째 화면부터 CPU < '+CFG.cpuMax+'% · 여유 메모리 ≥ '+CFG.memMin+'MB · 입장 간격 '+CFG.rampSec+'초일 때만 시작, 아니면 순차. ':'2nd+ screen only when load allows. '))+(it&&it.claudeSteps?(KO?'AI Agent 는 동시에 '+capAi+'개까지.':'AI Agent sessions up to '+capAi+'.'):'')):(KO?'같은 화면이 다른 창에서 실행 중이면 뒤로 미룸':'Screens busy elsewhere are deferred'); }
+  $('parInfo').textContent=par?((KO?'동시 '+n+'화면까지(상한 '+cap+'). ':'Up to '+n+'. ')+(it&&it.selfAdmit?(KO?'CheckList 는 실행 스크립트가 부하를 재서 스스로 입장을 기다림. ':'CheckList admits itself. '):(KO?'두 번째 화면부터 CPU < '+CFG.cpuMax+'% · 여유 메모리 ≥ '+memNeed()+'MB · 입장 간격 '+CFG.rampSec+'초일 때만 시작, 아니면 순차. ':'2nd+ screen only when load allows. '))+(it&&it.claudeSteps?(KO?'AI Agent 는 동시에 '+capAi+'개까지.':'AI Agent sessions up to '+capAi+'.'):'')):(KO?'같은 화면이 다른 창에서 실행 중이면 뒤로 미룸':'Screens busy elsewhere are deferred'); }
 function paintItem0(){ { const it0=items.find(x=>x.label===$('item').value); const w=$('itemWarn'); const msg=it0&&it0.disabled?it0.why:(it0&&it0.newScreen?(KO?'이미 생성된 화면은 건너뜁니다(일괄 작업은 기존 화면을 지우지 않음)':'Screens that already exist are skipped'):''); w.style.display=msg?'':'none'; w.textContent=msg; paintPar(); }
   const it=items.find(x=>x.label===$('item').value); $('itemInfo').textContent=it?((KO?'단계 ':'steps ')+(it.steps||1)+(it.claudeSteps?(KO?' · AI Agent 단계 ':' · AI Agent steps ')+it.claudeSteps:(KO?' · 스크립트만':' · script only'))+(it.hint?' · '+it.hint:'')):''; $('askRow').style.display=it&&it.hasAsk?'':'none'; if(it&&it.hasAsk) $('askTxt').textContent=(KO?'승인이 필요한 단계도 전 화면에 실행: ':'Also run steps that need approval: ')+String(it.askText||'').replace(/\\$\\{id\\}/g,KO?'화면':'screen').slice(0,120); paintSel(); }
 // 2026-11-20 B 스튜디오: 화면별 카드(상태 점 · 진행 원 · 지금 단계 · 세부 진행 · 주체 · 소요 · 실패 원인 · 링크)

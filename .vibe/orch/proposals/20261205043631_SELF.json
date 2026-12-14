@@ -3,7 +3,7 @@
   "at": "2026-12-05T04:36:31+09:00",
   "ms": 1796412991907,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "selftest_all.js 가 provides 에 있는 계약의 null 함수를 미검증으로 세지 않음",
   "title": "selftest_all.js 가 provides 에 있는 계약의 null 함수를 미검증으로 세지 않음",
   "evidence": "selftest_all.js 81~82줄 provides 에 있으면 covered 로 넘어가고 contracts 의 null 검사(83~86줄)를 건너뜀. powerbuilder 팩 asisParser.parse 가 null 인데 '미검증 계약 0팩'",
@@ -18,12 +18,112 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T13:33:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T13:33:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:32:29), 정의 정합 통과 · 백업 태그 20261212_self1333"
+    },
+    {
+      "at": "2026-12-12T13:33:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 13:35:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T13:37:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12 13:37:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212133714_SELF"
+    },
+    {
+      "at": "2026-12-12T13:37:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-12 13:33~13:35. 반영 전 → 반영 뒤: asisParser.parse null 사본의 미검증 계약 [] → ['asisParser.parse']. --only powerbuilder --no-run 1팩 → 1팩(asisLive). 팩 전체 --no-run 'ALL PASS 팩 14/14 · 미검증 계약 4팩' → 같은 값, 같은 목록. node --check 오류 없음. node tools/VibeManager/test/t_packs.js tools/VibeManager '결과 PASS 28 FAIL 0 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-12T13-33-26_20261205043631SELF_claude_orch.log",
+      "sec": 100,
+      "costUsd": 0.6463068000000001,
+      "files": [
+        "tools/packs/selftest_all.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230917_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797049980051,
+  "autoFp": "27975a48ae",
+  "applyStartMs": 1797050005332,
+  "aiEndMs": 1797050107152,
+  "verifyJudge": {
+    "at": "2026-12-12T13:35:11+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7968, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261212_self1333",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797050234579,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only powerbuilder --no-run 실행. 반영 전(13:33:32) '미검증 계약 1팩'(asisLive.open,query,dump) → 반영 뒤(13:33:58) 1팩, 같은 목록, ALL PASS 1/1. 안에 적힌 '지금 0팩'은 20261205015537_SELF 반영 전 값이라 편집 전에 이미 1팩이었음. 현재 pack.json 의 asisParser.parse 는 null 이 아니어서 asisParser 는 목록에 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "pack.json 파일은 바꾸지 않고 checkPack 에 contracts.asisParser.parse=null 로 바꾼 메모리 사본을 넣어 확인(CLI 실행 아님). asisLive 를 뺀 사본: 반영 전 unverified [] (0팩에 해당) → 반영 뒤 ['asisParser.parse'] (1팩에 해당). asisLive 를 둔 사본: ['asisLive.open,query,dump'] → ['asisParser.parse','asisLive.open,query,dump']. errors 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/selftest_all.js"
+    ],
+    "verify_result": "2026-12-12 13:33~13:35. 반영 전 → 반영 뒤: asisParser.parse null 사본의 미검증 계약 [] → ['asisParser.parse']. --only powerbuilder --no-run 1팩 → 1팩(asisLive). 팩 전체 --no-run 'ALL PASS 팩 14/14 · 미검증 계약 4팩' → 같은 값, 같은 목록. node --check 오류 없음. node tools/VibeManager/test/t_packs.js tools/VibeManager '결과 PASS 28 FAIL 0'(반영 뒤만 실행)",
+    "note": "20261205015537_SELF 는 선택 계약만 처리해 provides 에 있는 계약의 null 함수는 남아 있었음. 남은 부분만 수정. 선택 계약 줄의 같은 조건(!inProv)도 제거했고 머리 주석 1줄을 맞춤. run_all.js 전체는 VMO 게이트 몫이라 실행하지 않음",
+    "followups": [
+      {
+        "title": "t_packs.js 에 provides 에 있는 계약의 null 함수 표본 추가",
+        "evidence": "t_packs.js 출력의 null 계약 시험은 'F3 null 계약 = 미검증 계약(dbConvert.convert,rules)' 1건임. 2026-12-12 반영 전 코드에서 provides 에 있는 asisParser.parse null 이 세어지지 않았음. t_packs.js 소스는 읽지 않아 F3 표본의 provides 값은 미확인",
+        "targets": [
+          "tools/VibeManager/test/t_packs.js"
+        ],
+        "before_after": "F3 시험 1건 → provides 에 계약 이름이 있고 contracts 에 null 함수가 있는 표본이 unverified 에 나오는지 보는 시험 1건 추가. F3 가 이미 그 표본이면 추가하지 않음",
+        "verify": "node tools/VibeManager/test/t_packs.js tools/VibeManager 지금 'PASS 28 FAIL 0' → 기대 'PASS 29 FAIL 0'",
+        "rollback": "추가한 시험 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205043631_SELF"
 }

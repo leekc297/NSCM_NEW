@@ -15,6 +15,7 @@ Markdown 판독
   - 표(| 로 시작하는 줄): 칸 = 셀. 구분 줄(|---|)은 건너뜀
   - 목록·문단 줄: '키: 값' 이면 셀 2개, 아니면 셀 1개
   - 코드 블록 안 줄: 셀 1개(대부분 미해결로 남음)
+  - HTML 주석(<!-- ... -->, 여러 줄 포함): 건너뜀. 같은 줄의 주석 밖 글은 읽음
 """
 import os
 import re
@@ -58,10 +59,49 @@ def line_cells(text):
     return [(0, t)]
 
 
+def drop_comments(lines):
+    """HTML 주석을 뺀 줄 목록(줄 수 같음). 주석만 있던 줄은 None.
+    코드 블록, 백틱 안과 닫는 표시가 없는 주석은 원문 그대로 둠"""
+    out = []
+    in_code = in_comment = False
+    for i, line in enumerate(lines):
+        if not in_comment:
+            s = line.strip()
+            if s.startswith('```') or s.startswith('~~~'):
+                in_code = not in_code
+                out.append(line)
+                continue
+            if in_code or '<!--' not in line:
+                out.append(line)
+                continue
+        keep, pos = '', 0
+        while True:
+            if in_comment:
+                end = line.find('-->', pos)
+                if end < 0:
+                    break
+                in_comment, pos = False, end + 3
+            start = line.find('<!--', pos)
+            if start < 0:
+                keep += line[pos:]
+                break
+            if (keep + line[pos:start]).count('`') % 2:
+                keep += line[pos:start + 4]
+                pos = start + 4
+                continue
+            if '-->' not in line[start + 4:] and not any('-->' in x for x in lines[i + 1:]):
+                keep += line[pos:]
+                break
+            keep += line[pos:start]
+            in_comment, pos = True, start + 4
+        out.append(keep if keep.strip() else None)
+    return out
+
+
 def read_md(path, rel=None):
     rel = rel or os.path.relpath(path, core.ROOT).replace('\\', '/')
     with open(path, encoding='utf-8-sig') as f:
-        lines = f.read().splitlines()
+        lines = drop_comments(f.read().splitlines())
     eng = core.SpecEngine(rel, core.file_sha256(path))
     heads = []            # [(단계, 글)]
     screen_level = None
@@ -72,7 +112,9 @@ def read_md(path, rel=None):
         return ' > '.join(t for _, t in heads)
 
     for no, line in enumerate(lines, 1):
-        pos = {'page': '', 'section': section(), 'row': no}
+        if line is None:      # 주석만 있던 줄
+            continue
+        pos ={'page': '', 'section': section(), 'row': no}
         s = line.strip()
         if s.startswith('```') or s.startswith('~~~'):
             in_code = not in_code
@@ -179,6 +221,25 @@ def selftest():
     key = lambda x: (x['target'], x['row_status'], tuple(sorted(x['values'].items())))
     same = sorted(map(key, rows)) == sorted(map(key, xrows))
     res.append(('md·xlsx 같은 표본 값 일치 %d/%d행' % (len(rows), len(xrows)), same, '대상·상태·값 비교'))
+    # HTML 주석 → 행 없음, 주석 밖 글과 코드 블록·백틱·닫히지 않은 주석은 그대로
+    src = ['<!-- 한 줄 | 주석 -->', '앞 <!-- 가 --> 뒤', '<!-- 여러', '## 제목', '줄 --> 끝 글', '`<!-- 코드 -->`',
+           '```', '<!-- 블록 -->', '```', '<!-- 안 닫힘']
+    exp = [None, '앞  뒤', None, None, ' 끝 글', '`<!-- 코드 -->`', '```', '<!-- 블록 -->', '```', '<!-- 안 닫힘']
+    got = drop_comments(src)
+    res.append(('md HTML 주석만 뺌, 줄 수 유지', got == exp, '%d줄 → %d줄' % (len(src), len(got))))
+    cpath = os.path.join(tmp, 'sample_comment.md')
+    with open(cpath, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(['<!-- 시험 | 주석 -->'] + lines) + '\n')
+    crows = read_md(cpath, rel='sample_spec.md')
+    ok = [(x['row'] - 1, key(x)) for x in crows] == [(x['row'], key(x)) for x in rows]
+    res.append(('md 첫 줄 주석 넣음 → 행 수·값 같고 줄 번호 1 밀림', ok, '%d행 → %d행' % (len(rows), len(crows))))
+    # 화면 절 안 테이블 표('형식' 머리글, PK Y/N) → 초안, 화면ID, PK 순서
+    dpath = os.path.join(tmp, 'sample_data.md')
+    tbl = ['| ' + ' | '.join(r) + ' |' for r in core.DATA_SAMPLE]
+    tbl.insert(1, '|' + '---|' * len(core.DATA_SAMPLE[0]))
+    with open(dpath, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(['# %s 시험 화면' % core.DATA_SAMPLE_SCREEN, '', '## 데이터', ''] + tbl) + '\n')
+    res.append(core.check_data_rows(read_md(dpath, rel='sample_data.md'), 'md'))
     return res, rows, tmp
 
 

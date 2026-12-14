@@ -1,0 +1,172 @@
+{
+  "id": "20261212061657_SELF",
+  "at": "2026-12-12T06:16:57+09:00",
+  "ms": 1797023817293,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|orchvisioninit이n시간setinterval과첫settimeou",
+  "title": "사용자 지시 R527 같은 문제: tools/VibeManager/extension.js:1052 orch-vision.init 이 1시간 setInterval 과 첫 setTimeout(orch-vision.js 253, 255행)을 계속 켬. run 은 v",
+  "evidence": "규칙 R527 \"다른 VMO 기능이 포함하는 주기 기능은 따로 돌리지 않고 주기 실행, 메뉴, 설정에서 같이 뺌\" (원래 지시 2026-12-08 09:27 \"큰그림 점검의 경우에 컨설팅 업무에 포함되므로 큰그림 점검은 하지 않도록 할게요.\") · tools/VibeManager/extension.js:1052 require('./orch-vision').init({ paths, settings: () => ({ visionEnabled: cfg().get('orch.visionEnabled') !== false, visionEveryDays: Number(cfg().get('orch.visionEveryDays')) || 1 }), notify: ...",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "visionRetired 일 때 init 이 타이머를 만들지 않게 함(orch-vision.js init 첫 줄에서 return). 지난 결과 보기(meta, history)는 그대로 둠",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T01:46:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T01:49:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8707, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0146"
+    },
+    {
+      "at": "2026-12-14T01:49:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T01:53:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(11.7초), 문장 규칙 위반 0 · 100.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T01:53:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14 01:51 실행. 연결 줄을 현재 harness.json 사본과 가짜 타이머로 돌려 셈: 반영 전 {\"vision\":2,\"consult\":3,\"sub\":1} → 반영 뒤 {\"vision\":0,\"consult\":3,\"sub\":1}. node --check extension.js: 반영 전 BEFORE_SYNTAX_OK → 반영 뒤 SYNTAX_OK(t_batch_slow.js 포함). doc_style.py extension.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 305 | 위반 0'. t_ba · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T01-49-49_20261212061657SELF_claude_orch.log",
+      "sec": 134,
+      "costUsd": 1.2126974000000004,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/test/t_batch_slow.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T02:00:34+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8724, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 91초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-14T05:13:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T05:11:56+09:00"
+    }
+  ],
+  "plain": {
+    "what": "다른 VMO 기능이 포함하는 주기 기능은 따로 돌리지 않고 주기 실행, 메뉴, 설정에서 같이 뺌 규칙을 tools/VibeManager/extension.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R527|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797180369932,
+  "autoFp": "a875341e21",
+  "applyStartMs": 1797180587687,
+  "aiEndMs": 1797180722804,
+  "verifyJudge": {
+    "at": "2026-12-14T01:52:08+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(11.7초), 문장 규칙 위반 0 · 100.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0146",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797180829678,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_batch_slow.js"
+    ],
+    "verify_items": [],
+    "verify_result": "2026-12-14 01:51 실행. 연결 줄을 현재 harness.json 사본과 가짜 타이머로 돌려 셈: 반영 전 {\"vision\":2,\"consult\":3,\"sub\":1} → 반영 뒤 {\"vision\":0,\"consult\":3,\"sub\":1}. node --check extension.js: 반영 전 BEFORE_SYNTAX_OK → 반영 뒤 SYNTAX_OK(t_batch_slow.js 포함). doc_style.py extension.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 305 | 위반 0'. t_batch_slow.js ALL PASS(추가 시험 9d, 9e, 9f PASS), t_improve_by_role.js ALL PASS, t_orch_vision.js ALL PASS, t_orch_hotreload.js ALL PASS 40. 이 시험 4개의 반영 전 실행은 하지 않음. run_all.js 전체는 VMO 게이트 담당이라 미실행. 웹뷰 파일 변경 없음.",
+    "note": "before_after 는 orch-vision.js init 첫 줄 return 이나 그 파일은 targets 와 백업에 없어 고치지 않음. 첫 줄 return 은 같은 init 이 부르는 orch-consult, orch-afterwork 초기화도 빠뜨림. extension.js 호출부에서 visionRetired 가 false 가 아니면 noTimer 로 부르고 두 모듈은 종전 조건으로 다시 init 함. 지난 결과 보기(meta, history)는 그대로임. visionRetired 를 false 로 바꾸면 창 다시 로드 뒤 주기 실행이 돌아옴.",
+    "followups": []
+  },
+  "snap": "prop_20261212061657_SELF",
+  "earlyClosed": "2026-12-14T01:53:49+09:00",
+  "effectiveMs": 1797192716788,
+  "effectiveAt": "2026-12-14T05:11:56+09:00"
+}

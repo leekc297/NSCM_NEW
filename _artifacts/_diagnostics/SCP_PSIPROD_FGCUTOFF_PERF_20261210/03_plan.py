@@ -1,0 +1,22 @@
+import sys, os
+sys.path.insert(0, r'C:\Projects\NSCM\tools\Analysis\perf_check')
+import perf_check as P
+t, c = P.connect(); t.call_timeout = 180000
+def q(title, sql, **b):
+    try:
+        c.execute(sql, b); rows = c.fetchall()
+    except Exception as e:
+        print('=====', title, 'ERR', e); return []
+    print('=====', title, len(rows))
+    for r in rows: print(' | '.join('' if v is None else str(v) for v in r))
+for ph in (3693199940, 3113182874):
+    q('plan fcyk %s' % ph, """SELECT ID, LPAD(' ',DEPTH)||OPERATION||' '||OPTIONS, OBJECT_NAME, CARDINALITY, BYTES, TEMP_SPACE FROM DBA_HIST_SQL_PLAN WHERE SQL_ID='fcykrwtqsvwdq' AND PLAN_HASH_VALUE=:p ORDER BY ID""", p=ph)
+q('text a5fx', "SELECT DBMS_LOB.SUBSTR(SQL_TEXT, 900, 1) FROM DBA_HIST_SQLTEXT WHERE SQL_ID='a5fxgdnh805d3'")
+q('stat a5fx', "SELECT PLAN_HASH_VALUE, SUM(EXECUTIONS_DELTA), ROUND(SUM(ELAPSED_TIME_DELTA)/1e6,1), SUM(ROWS_PROCESSED_DELTA) FROM DBA_HIST_SQLSTAT WHERE SQL_ID='a5fxgdnh805d3' GROUP BY PLAN_HASH_VALUE")
+q('fcyk per snap', """SELECT TO_CHAR(N.BEGIN_INTERVAL_TIME,'MM-DD HH24:MI'), S.PLAN_HASH_VALUE, S.EXECUTIONS_DELTA, ROUND(S.ELAPSED_TIME_DELTA/1e6,1), S.ROWS_PROCESSED_DELTA, S.DIRECT_WRITES_DELTA
+  FROM DBA_HIST_SQLSTAT S JOIN DBA_HIST_SNAPSHOT N ON N.SNAP_ID=S.SNAP_ID AND N.INSTANCE_NUMBER=S.INSTANCE_NUMBER WHERE S.SQL_ID='fcykrwtqsvwdq' ORDER BY N.BEGIN_INTERVAL_TIME""")
+q('plan 1457', "SELECT PLAN_ID, DIVISION_ID, PLAN_START_DATE, HORIZON_END_DATE FROM SCM_MGR.SCM_MST_PLAN WHERE PLAN_ID='1457'")
+q('psi rows 1457', "SELECT PLAN_TYPE, SEQ, PSI_TYPE, COUNT(*), COUNT(DISTINCT YYYYMMDD) FROM SCM_MGR.SCP_ANL_PSI_PRODUCTION WHERE DIVISION_ID='81' AND PLAN_START_YYYYMMDD='20260817' GROUP BY PLAN_TYPE, SEQ, PSI_TYPE")
+q('GT def', "SELECT TABLE_NAME, TEMPORARY, DURATION FROM ALL_TABLES WHERE OWNER='SCM_MGR' AND TABLE_NAME='GT_PSIP_TMP'")
+q('GT idx', "SELECT INDEX_NAME, COLUMN_NAME, COLUMN_POSITION FROM ALL_IND_COLUMNS WHERE TABLE_OWNER='SCM_MGR' AND TABLE_NAME='GT_PSIP_TMP' ORDER BY 1,3")
+q('params', "SELECT NAME, VALUE FROM V$PARAMETER WHERE NAME IN ('optimizer_dynamic_sampling','optimizer_adaptive_plans','pga_aggregate_target','workarea_size_policy','cpu_count')")

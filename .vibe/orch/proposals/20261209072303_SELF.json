@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:23:03+09:00",
   "ms": 1796768583921,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "검증 도구 n종 main 시작에서 허용 옵션만 받고 모르는 인자는 사용법 출력 뒤 종료",
   "title": "검증 도구 4종 main 시작에서 허용 옵션만 받고 모르는 '-' 인자는 사용법 출력 뒤 종료",
   "evidence": "T6 입력 4건 원문. facts_append_tables.py:79 sid=argv[1].upper() → 83 rd() 빈 목록(sp_branch_check.py:33) → 97-100 makedirs Doc/asisfacts/screens/--HELP 에 append_tables.csv 씀, 종료 코드 0. dup_audit.py:117-125 --since/--until 밖 오타는 무시하고 128 dup_audit.json·144 dup_audit.md 씀, --since 값 없으면 123 IndexError. e2e_suite_ingest.py:254 --selftest 만 거르고 80 mid=argv[1] → '--HELP'면 93 rc 0 '원장 없음, 생략', '<ID> --bogus'면 199 원장·204 e2e_results.json 씀. facts_auth.py:323 '-' 인자를 말없이 버리고 333 결과 씀, --help 면 325 makedirs, 326 DB 접속(읽기)만 하고 rc 0. 호출자 인자: run_verify.py:1825 facts_append_tables <asis ID>, run_verify.py:2471·row_run.py:341 e2e_suite_ingest <ID>, eg_chain.py:365 facts_auth <ID>, dup_audit 은 js·cmd 호출 없음(user_rules.json:1908 기록만).",
@@ -21,17 +21,138 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:12:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:12:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0412"
+    },
+    {
+      "at": "2026-12-10T04:12:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:17:37+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 8개(tools/Harness/verify/facts_append_tables.py, tools/Harness/verify/dup_audit.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T04:21:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T04:21:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-10 04:13~04:16. 반영 전 → 반영 뒤: facts_append_tables --help/-h/--bogus 새 파일 1·1·1 → 0·0·0, 종료 코드 0·0·0 → 0·0·2. 'SSP0060 --bogus' 결과 파일 덮어씀(4개 도구 중 3개, facts_auth 는 접속 도달) → 4개 모두 rc 2, 쓴 파일 0, 접속 0. dup_audit --help/-h/--bogus rc 3·3·3 → 0·0·2. facts_auth --help 접속·폴더 생성 → rc 0, 접속 없음. 정상 'SSP0 · 변경 22개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-10T04-12-33_20261209072303SELF_claude_orch.log",
+      "sec": 300,
+      "costUsd": 1.8444294000000008,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Docs/doc_style.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Docs/md2xlsx.py",
+        "tools/Harness/verify/combo_oracle.py",
+        "tools/Harness/verify/db_ref_check.py",
+        "tools/Harness/verify/decisions.py",
+        "tools/Harness/verify/dedup_pre.py",
+        "tools/Harness/verify/diagnose_layer.py",
+        "tools/Harness/verify/diff_ingest.py",
+        "tools/Harness/verify/diff_verify.py",
+        "tools/Harness/verify/display_sort_check.py",
+        "tools/Harness/verify/dup_audit.py",
+        "tools/Harness/verify/e2e_suite_ingest.py",
+        "tools/Harness/verify/facts_append_tables.py",
+        "tools/Harness/verify/facts_auth.py",
+        "tools/Harness/verify/facts_auth_db.py",
+        "tools/Harness/verify/facts_defcols.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "T6|tools/Harness/verify/facts_append_tables.py|argv",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:26:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796843539222,
+  "autoFp": "47ff4e9b98",
+  "applyStartMs": 1796843551220,
+  "aiEndMs": 1796843853011,
+  "verifyJudge": {
+    "at": "2026-12-10T04:17:37+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
   },
-  "autoWaitMs": 1801952798086,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0412",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796844070915,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "run_cases.py 가 임시 사본(C:/Users/LG/AppData/Local/Temp/vmo_t6_work/before, after)에서 도구 4개마다 --help, -h, --bogus, 'SSP0060 --bogus', 'SSP0060' 을 실행함. 반영 전 04:14:11~04:14:55, 반영 뒤 04:15:53~04:16:26. 로그 before.log, after.log"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값을 편집 전에 사본에서 잼. facts_append_tables --help/-h/--bogus = rc 0, 새 파일 1(Doc/asisfacts/screens/--HELP/append_tables.csv 등). 'SSP0060 --bogus' = facts_append_tables append_tables.csv 바뀜, dup_audit 은 dup_audit.json·md 2개 새로 씀, e2e_suite_ingest 는 e2e_results.json·verify_ledger.csv 바뀜, facts_auth 는 rc 9(가짜 접속 도달). facts_auth --help 는 _parallel/E03/facts 폴더를 만들고 접속함. dup_audit --help/-h/--bogus = rc 3(원장 없음), e2e_suite_ingest --help = rc 0 '원장 없음, 생략'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 도구 4개 모두 --help 0, -h 0, --bogus 2, 'SSP0060 --bogus' 2, 새 파일·바뀐 파일·새 폴더 0. 정상 'SSP0060' 결과를 before/after 사본에서 대조함: append_tables.csv 차이 0줄, e2e_results.json 29962줄 차이 0, verify_ledger.csv 4593줄 차이 0, dup_audit.json·md 는 실행 시각 줄만 다르고 시각 줄을 빼면 차이 0. 사본에 AS-IS SP 원문이 없어 append_tables.csv 는 머리글 1줄로 비교함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "사본의 tools/DbConn/dbconn.py 를 FAKE_CONNECT 를 찍고 9로 끝나는 가짜 함수로 바꿈. 반영 뒤 --help/-h = rc 0, --bogus/'SSP0060 --bogus' = rc 2, 둘 다 FAKE_CONNECT 출력 없고 폴더 생성 0. 정상 'SSP0060' 은 반영 전후 모두 FAKE_CONNECT, rc 9 로 같음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "04:15:47 python tools/Harness/verify/e2e_suite_ingest.py --selftest → 'ALL PASS', python tools/Harness/verify/dup_audit.py --selftest → 'PASS SP·TRACE 같은 확인 1묶음, 신규행·기존행은 다른 확인' / 'selftest OK'. facts_append_tables.py --selftest → 'ALL PASS'. py_compile 4개 파일 COMPILE_OK"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "반영 전 toolhealth_scan.t6_check(편집 전 04:13): facts_append_tables (79, 99), dup_audit (164, 128), e2e_suite_ingest (80, 199), facts_auth (323, 333) = 4건. 반영 뒤 t6_check 4개 모두 None. 04:16:44 toolhealth_scan.py --out %TEMP%/vmo_t6_scripts/th_after.json 출력 '묶음 64개 · T6 64 · 예외 7'. 키 'T6|tools/Harness/verify/<파일>.py' 4개 모두 없음(같은 형식 키 'T6|tools/AsisLive/asis_live_excel.py' 는 있음). 반영 전은 전체 탐지 대신 탐지기가 쓰는 t6_check 함수로 잼. 4 → 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_append_tables.py",
+      "tools/Harness/verify/dup_audit.py",
+      "tools/Harness/verify/e2e_suite_ingest.py",
+      "tools/Harness/verify/facts_auth.py"
+    ],
+    "verify_result": "2026-12-10 04:13~04:16. 반영 전 → 반영 뒤: facts_append_tables --help/-h/--bogus 새 파일 1·1·1 → 0·0·0, 종료 코드 0·0·0 → 0·0·2. 'SSP0060 --bogus' 결과 파일 덮어씀(4개 도구 중 3개, facts_auth 는 접속 도달) → 4개 모두 rc 2, 쓴 파일 0, 접속 0. dup_audit --help/-h/--bogus rc 3·3·3 → 0·0·2. facts_auth --help 접속·폴더 생성 → rc 0, 접속 없음. 정상 'SSP0060' 결과는 실행 시각 줄 말고 같음. T6 탐지 4건 → 0건(toolhealth_scan 묶음 64, 대상 4개 키 없음). 자체 시험: e2e_suite_ingest ALL PASS, dup_audit selftest OK, facts_append_tables ALL PASS. py_compile 4개 통과. run_all.js, engine_selfcheck.py 전체 실행은 지시대로 하지 않음(VMO 게이트가 묶음 끝에 실행)",
+    "note": "옵션 처리 규칙: --help, -h 만 있으면 사용법(__doc__)을 출력하고 종료 코드 0, 그 밖의 '-' 인자는 사용법을 출력하고 2. dup_audit 은 화면 ID가 없거나 --since/--until 값이 없으면 2(종전 IndexError). e2e_suite_ingest 도 인자가 없으면 2(종전 IndexError). facts_auth 는 __main__ 을 sys.exit(main()) 으로 바꿔 종료 코드를 돌려줌. 정상 ID 경로는 그대로임. 호출자 run_verify.py:1825, run_verify.py:2471/2492/2522, row_run.py:341, eg_chain.py:365 는 화면 ID만 넘기는 것을 확인함. toolhealth_scan.py 는 다른 반영 안(20261209072307_SELF)이 고치는 중이라 읽고 실행만 함. 시험 스크립트와 사본은 %TEMP%/vmo_t6_scripts, %TEMP%/vmo_t6_work 에 있음. 저장소 hook 이나 작업 모드 차단 없음"
+  },
+  "snap": "prop_20261209072303_SELF"
 }

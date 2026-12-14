@@ -17,6 +17,24 @@ const norm = t => fwd(t).replace(TAIL_PAREN, '').trim().replace(/^\.\//, '');
 const newTag = t => { const m = TAIL_PAREN.exec(fwd(t)); return !!m && /신규|새 파일/.test(m[0]); };
 const key = t => norm(t).replace(/\/+$/, '').toLowerCase(); // 비교용: 끝 / 와 대소문자를 보지 않음
 const uniq = a => { const s = new Set(); return a.filter(x => { const k = key(x); if (!k || s.has(k)) return false; s.add(k); return true; }); };
+// 개선안 20261205140647_SELF: 폴더 대상. 종전 = 폴더 경로를 파일 1개로 보아 복원 때 unlink 실패, 폴더 안 파일은 대상 밖 변경으로 적힘
+/** 폴더 대상인가: 끝이 / 이거나 root 아래에 이미 있는 폴더 */
+function isDirTarget(t, root) { const n = norm(t); if (!n) return false; if (n.endsWith('/')) return true; if (!root) return false; try { return fs.statSync(path.resolve(root, n)).isDirectory(); } catch { return false; } }
+/** 파일 f 가 폴더 dir 아래에 있는가(대소문자 안 봄, 폴더 자신은 아님) */
+const under = (dir, f) => { const d = key(dir); return !!d && fwd(f).replace(/^\.\//, '').toLowerCase().startsWith(d + '/'); };
+const WALK_SKIP = new Set(['.git', 'node_modules', '__pycache__']);
+/** 폴더 안 파일 목록(저장소 기준 경로). 사본 파일(.bak_)과 생성물, WALK_SKIP 폴더는 뺌. max 개를 넘으면 null */
+function dirFiles(root, dir, max) {
+  const out = []; const top = norm(dir).replace(/\/+$/, ''); const st = [top];
+  while (st.length) {
+    const d = st.pop(); let es = []; try { es = fs.readdirSync(path.join(root, d), { withFileTypes: true }); } catch { continue; }
+    for (const e of es) {
+      const r = `${d}/${e.name}`; if (/\.bak_/.test(e.name) || isGen(r)) continue;
+      if (e.isDirectory()) { if (!WALK_SKIP.has(e.name)) st.push(r); } else if (e.isFile()) { out.push(r); if (max && out.length > max) return null; }
+    }
+  }
+  return out.sort();
+}
 /** 정리한 대상 목록 */
 const targets = pr => ((pr && pr.targets) || []).map(norm).filter(Boolean);
 /** 새 파일 목록 = newFiles 칸 + 대상 끝 괄호의 신규 표시 */
@@ -57,9 +75,12 @@ function editDist2(a, b) { // 편집 거리(2 초과면 3)
   return Math.min(prev[b.length], 3);
 }
 /** n = 정리된 대상 경로(저장소에 없음), ts = 같은 안의 대상 목록. 반환 true = 새로 만들 파일 */
+// 2026-12-10 사용자 지시 '반영 전 확인이 새로 만들 파일을 없음으로 실패 처리': 새 파일이 새 폴더 안이면(tools/Gen/pkg_perf_bench.py, 20261209232854_SELF) 상위 폴더가 없어 newFiles 가 버려지고 준비 확인이 '대상 파일 없음'으로 실패함
+//   newFiles 로 적은 경로만: 상위 폴더가 있거나, 맨 앞 폴더(tools, Doc 등)가 있으면 새 파일 자리로 봄. 맨 앞 폴더부터 없는 경로(no/such/c.js, CORE/…)는 종전처럼 버림
+const dirOk = (root, n) => { const there = p => { try { return fs.existsSync(path.join(root, p)); } catch { return false; } }; const d = path.posix.dirname(n); if (there(d)) return true; const seg = n.split('/'); return seg.length >= 3 && !!seg[0] && there(seg[0]); };
 function newFileTarget(pr, n, ts, root) {
   const there = p => { try { return fs.existsSync(path.join(root, p)); } catch { return false; } };
-  if (n.includes('..') || !there(path.posix.dirname(n))) return false;
+  if (n.includes('..') || !there(path.posix.dirname(n))) return false; // 글 근거만 있는 새 파일은 상위 폴더가 있어야 함(tools/Harnes 오타 폴더 막음). 새 폴더 허용은 newFiles 로 적은 것만(dirOk)
   const low = n.toLowerCase(); const b = low.split('/').pop();
   for (const f of ['title', 'before_after', 'verify']) {
     const s = String(pr[f] || '').split(String.fromCharCode(92)).join('/'); const sl = s.toLowerCase();
@@ -85,8 +106,8 @@ function missing(pr, root) {
 /** 등록할 때 저장할 칸. newFiles = 저장소에 없고 상위 폴더가 있는 것만, deletes = targets 에 있는 것만. 0건이면 칸을 두지 않음 */
 function fields(o, root) {
   const out = {}; const ts = targets(o);
-  const nf = uniq((Array.isArray(o && o.newFiles) ? o.newFiles : []).map(norm)).filter(n => { if (n.split('/').includes('..') || /^[A-Za-z]:|^\//.test(n)) return false; try { return !fs.existsSync(path.join(root, n)) && fs.existsSync(path.join(root, path.posix.dirname(n))); } catch { return false; } });
+  const nf = uniq((Array.isArray(o && o.newFiles) ? o.newFiles : []).map(norm)).filter(n => { if (n.split('/').includes('..') || /^[A-Za-z]:|^\//.test(n)) return false; try { return !fs.existsSync(path.join(root, n)) && dirOk(root, n); } catch { return false; } });
   const dl = uniq((Array.isArray(o && o.deletes) ? o.deletes : []).map(norm)).filter(n => has(ts, n));
   if (nf.length) out.newFiles = nf; if (dl.length) out.deletes = dl; return out;
 }
-module.exports = { envAbs, FIELDS_RULE, norm, targets, newFiles, deletes, isDelete, deletesAll, noCopy, isGen, newFileTarget, missing, fields, GEN_FILE };
+module.exports = { envAbs, FIELDS_RULE, isDirTarget, under, dirFiles, norm, targets, newFiles, deletes, isDelete, deletesAll, noCopy, isGen, newFileTarget, missing, fields, GEN_FILE };

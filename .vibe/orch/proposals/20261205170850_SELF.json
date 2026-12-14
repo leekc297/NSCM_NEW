@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:08:50+09:00",
   "ms": 1796458130550,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "pn 시험 표본 미해결 기대값 원장",
   "title": "P11 시험 표본 미해결 기대값 원장",
   "evidence": "sample_src 는 승인 범위가 Excel 1권과 Markdown 3개라서 미해결 2줄 위치를 적은 기대값 파일이 없음",
@@ -18,12 +18,125 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T11:10:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T11:11:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8359, FAIL 3)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/verify/backlog_types.py, tools/Harness/verify/doc_proof.py, tools/Harness/verify/run_docs_batch.py), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1111"
+    },
+    {
+      "at": "2026-12-13T11:11:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 11:13:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T11:13:44+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 미해결 78(sample_expect.csv 없음) → 반영 뒤 미해결 78(기대 2, 불일치). 반영 뒤 출력: 'screens.csv 6행 (미해결 3, 초안 3)', 'actions.csv 26행 (미해결 13, 초안 13)', 'validations.csv 20행 (미해결 20)', 'data.csv 68행 (미해결 34, 초안 34)', 'rules.csv 16행 (미해결 8, 초안 8)'. Markdown 3개만 넣으면 '미해결 10건'(사유 '필수 열 없음: cond_ · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T11-11-17_20261205170850SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 0.8948577999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p11/sample_expect.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T11:37:41+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261213113737_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 틀림. 안의 verify 는 '생성기 실행 뒤 미해결 행 수 = 2'인데, 기대값 2문장은 target 이 빈 중간 행이라 원장 미해결 수에 들어가지 않음. spec_build.py:23, 154 가 이런 문장을 _summary.json unmapped 에 넣고, 미해결 수는 spec_build.py:235 가 원장 행만 셈. 반영 세션 측정(2026-12-13 11:12:47)은 반영 전후 모두 미해결 78건이었고, sample_expect.csv 를 읽는 코드가 doc-spec/gen 에 없어 파일을 만들어도 값이 바뀌지 않음. 파일 내용은 원문과 2/2 일치했음. 게이트는 실행 전에 검증 실패로 끝남(gate null)."
+    },
+    {
+      "at": "2026-12-13 11:37:41",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261213113737_SELF 에 포함됨(등록 안 함): sample_expect.csv 검증을 미해결 행 수 대신 문장, 위치 대조로 변경"
+    },
+    {
+      "at": "2026-12-13 11:37:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213113744_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161941_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797127851379,
+  "autoFp": "8c2d04b136",
+  "applyStartMs": 1797127874091,
+  "aiEndMs": 1797128015615,
+  "verifyJudge": {
+    "at": "2026-12-13T11:13:44+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <임시 폴더> Doc/vm_multi_project/p11/sample_src 실행. 출력 '미해결 78건, 열로 표현 못 한 문장 228건'. 기대 2와 다름. 기대값 2문장은 원장 행이 아닌 _summary.json unmapped 에 있음. 별도 대조(spec_md.read_md 중간 행)는 '기대값 대조 2/2'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/sample_expect.csv"
+    ],
+    "verify_result": "반영 전 미해결 78(sample_expect.csv 없음) → 반영 뒤 미해결 78(기대 2, 불일치). 반영 뒤 출력: 'screens.csv 6행 (미해결 3, 초안 3)', 'actions.csv 26행 (미해결 13, 초안 13)', 'validations.csv 20행 (미해결 20)', 'data.csv 68행 (미해결 34, 초안 34)', 'rules.csv 16행 (미해결 8, 초안 8)'. Markdown 3개만 넣으면 '미해결 10건'(사유 '필수 열 없음: cond_kind' 10). 파일 내용 대조: 'TST0002 비고 3행 원문 줄 100 문장 같음 True', 'TST0003 비고 4행 원문 줄 92 문장 같음 True', '기대값 대조 2/2'. 2026-12-13 11:12:47",
+    "note": "CSV 는 이웃 파일과 같은 UTF-8 BOM, 열 5개(화면ID, 파일, 위치, 문장, 기대 row_status), 2행. 승인 범위가 2행이라 같은 문장의 Excel 위치(TST0002 시트 A80, TST0003 시트 A74)는 넣지 않음. v1 실패 원인은 기대값 파일 내용이 아닌 생성기 동작과 검증 기준임. 생성기 실행 결과는 %TEMP%/p11_expect 에만 씀",
+    "followups": [
+      {
+        "title": "p11 표본 머리글 '검사 종류'를 cond_kind 로 읽지 못하고 컨트롤, 그리드 열 표가 0행",
+        "evidence": "2026-12-13 표본 Markdown 3개만 실행: validations.csv 10행 전부 미해결(필수 열 없음: cond_kind), controls.csv 0행, grid_columns.csv 0행. 표본 TST0001 md 50줄 머리글은 '검사 종류', spec_xlsx.py:107 cond_kind 별칭은 '검증 종류', '종류'. 컨트롤 표(20줄)와 그리드 열 표(29줄)는 원본에 있음. 0행 원인은 미확인",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+        ],
+        "before_after": "cond_kind 별칭에 '검사 종류' 없음 → 추가. 컨트롤, 그리드 열 표 0행 → 원인 확인 뒤 표의 행을 원장 행으로 읽음",
+        "verify": "python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <임시 폴더> <sample_src 의 md 3개>: validations.csv 미해결 10 → 0, controls.csv 0행 → 1행 이상, grid_columns.csv 0행 → 1행 이상. spec_xlsx.py --selftest 와 spec_md.py --selftest 통과(반영 전 미측정)",
+        "rollback": "spec_xlsx.py 백업 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "sample_expect.csv 검증을 미해결 행 수 대신 문장, 위치 대조로 변경",
+        "evidence": "기대값 2문장은 target 이 빈 미해결 중간 행이라 spec_build.py 가 _summary.json unmapped 에 넣음. 원장 unresolved_count 에 들어가지 않음. sample_src 전체 실행은 Excel 과 Markdown 이 같은 화면이라 키가 겹쳐 78건, Markdown 단독 10건",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_crosscheck.py"
+        ],
+        "before_after": "sample_expect.csv 를 읽는 검사 없음 → 기본 실행 때 sample_expect.csv 의 문장이 Markdown 중간 행에 row_status=미해결로 1번씩 있는지 대조하고 일치 수를 출력",
+        "verify": "python -u tools/packs/spec/doc-spec/gen/spec_crosscheck.py 출력에 '기대값 대조 2/2' 줄 수: 지금 0(sample_expect 를 읽는 코드 없음, Grep 0건) → 기대 1",
+        "rollback": "spec_crosscheck.py 백업 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-13T11:37:34+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 틀림. 안의 verify 는 '생성기 실행 뒤 미해결 행 수 = 2'인데, 기대값 2문장은 target 이 빈 중간 행이라 원장 미해결 수에 들어가지 않음. spec_build.py:23, 154 가 이런 문장을 _summary.json unmapped 에 넣고, 미해결 수는 spec_build.py:235 가 원장 행만 셈. 반영 세션 측정(2026-12-13 11:12:47)은 반영 전후 모두 미해결 78건이었고, sample_expect.csv 를 읽는 코드가 doc-spec/gen 에 없어 파일을 만들어도 값이 바뀌지 않음. 파일 내용은 원문과 2/2 일치했음. 게이트는 실행 전에 검증 실패로 끝남(gate null).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-13T11-35-40_claude_orch.log",
+    "costUsd": 0.8230268,
+    "sec": 114
+  },
+  "supersededBy": "20261213113737_SELF"
 }

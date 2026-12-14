@@ -1,0 +1,12 @@
+tool,argv_line,write_line,reason
+tools/Harness/verify/facts_cellclear.py,104: main(sys.argv[1].upper() if len(sys.argv) > 1 or not ASIS_NA else ''),"96: with open(p, 'w', encoding='utf-8-sig', newline='') as f:","AS-IS 화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_cellrules.py,99: if '--selftest' in sys.argv[1:]:,"351: with open(out, 'w', encoding='utf-8-sig', newline='') as f:","AS-IS 화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_combosrc.py,471: if len(sys.argv) < 2:,"746: with open(out, 'w', encoding='utf-8-sig', newline='') as f:","화면 파일 없음 rc 1로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_combovalues.py,"38: print(f""{(sys.argv[1] if len(sys.argv) > 1 else '-').upper()}: AS-IS 콤보 원천 값 {ASIS_NA}""); return 0","97: json.dump(res, open(os.path.join(sd, 'combo_values.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)","combo_src.csv 없음 rc 0으로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_dyncols.py,93: sid = (sys.argv[1] if len(sys.argv) > 1 else '').upper(),"146: with open(p, 'w', encoding='utf-8-sig', newline='') as f:","화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_gridcols.py,122: asis = (sys.argv[1] if len(sys.argv) > 1 else '').upper(),"58: with open(p, 'w', encoding='utf-8-sig', newline='') as f:","화면 폴더 아님(isdir) rc 1로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_popup.py,420: ids = sys.argv[1:] or [],"414: with open(os.path.join(OUT, f'{aid}.json'), 'w', encoding='utf-8') as f:","화면 폴더 아님(361행 isdir) None으로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_prereq.py,125: for s in sys.argv[1:] or ([''] if ASIS_NA else []):,"117: with open(p, 'w', encoding='utf-8-sig', newline='') as fo:","actions.csv 없음(63행) return으로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/facts_sortrules.py,274: a = sys.argv[1:],"223: open(os.path.join(d, 'src', 'Main.cs'), 'w', encoding='utf-8').write('class Main {\n void A() {\n  var p = new NS.Pop();\n  // new Ghost();\n  p.ShowDialog();\n  var q = new Sub();\n  pnl.Controls.Add(q);\n }\n}\n')","화면 폴더 없음(244행) SKIP으로 끝남, 223행 쓰기는 자체 시험 _selftest_popup_owner 안"
+tools/Harness/verify/feature_inventory.py,164: a = sys.argv[1:],"180: with open(os.path.join(d, 'features.csv'), 'w', encoding='utf-8-sig', newline='') as f:","'--' 인자 제외 뒤 화면 ID 없음 rc 3, '-h'는 actions.csv 없음 rc 3으로 끝남, 쓰기 전 막힘"
+tools/Harness/verify/gen_param_map.py,579: if '--selftest' in sys.argv[1:]:,"207: with open(tmp, 'w', encoding='utf-8-sig', newline='') as f:","'--' 인자 제외 뒤 화면 ID 없음 rc 2, '-h'는 화면 ID 형식 아님(584행) rc 2로 끝남, 쓰기 전 막힘"

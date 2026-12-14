@@ -15,11 +15,14 @@ let gateL = { stop: false }; const reqs = []; const used = []; const need = [];
 let plan = {}; const calls = []; const gates = {};
 // 가짜 runClaude: 작업 글의 표지로 분류 결과, 실행 결과를 고름. gates[표지] = 끝나기 전까지 기다리는 Promise
 let scanOut = { summary: '없음', findings: [] }; const scanCalls = [];
+const labels = []; // R532: 실행 이름 = 영문 Role 이름
 const runner = async (prompt, o) => {
+  labels.push({ label: String(o.label || ''), wave: String(o.wave || '') });
   if (/\[스스로 점검\]/.test(prompt)) { scanCalls.push({ prompt, o }); return { ok: true, text: J(scanOut), log: 'scan.log' }; } // 2026-12-08 스스로 점검
   const m = /\[작업 (RT\S+)\] (.+)/.exec(prompt); const title = m ? m[2] : ''; const key = Object.keys(plan).find(k => title.includes(k)) || '';
   const p = plan[key] || {}; const cls = o.allowedTools === 'Skill,Read,Glob,Grep'; calls.push({ cls, key, wave: o.wave, prompt });
   if (gates[key] && !cls) await gates[key].p;
+  if (!cls && typeof p.act === 'function') p.act(); // 실행 중 파일 쓰기 흉내
   if (cls) return { ok: true, text: J(p.cls || { size: 'small', reason: '한 파일', files: [], plan: [] }) };
   return { ok: p.ok !== false, text: J(p.out || { done: true, summary: '고침', skills_used: ['db'], need_skills: [] }), writes: (p.writes || []).map(w => path.join(root, w)), log: 'x.log' };
 };
@@ -34,10 +37,10 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
 (async () => {
   R.init({ paths: () => ({ root, vibeDir }), runner, mods, tickMs: 0, noScan: true });
   // R1
-  const rs = R.roles(); chk('R1 역할 8개, 화면 순서 컨설턴트, PM, DBA, DB 엔지니어, 보안전문가, Solution, FE, 4GL(2026-12-08 사용자 지시), 담당자 자동(일 없으면 0, 역할별 상한 4)', rs.map(r => r.k).join() === 'consultant,pm,dba,dbeng,security,solution,fe,4gl' && R.view().roles.map(r => r.k).join() === 'consultant,pm,dba,dbeng,security,solution,fe,4gl' && rs.every(r => r.workers === 0 && r.workerMax === 4));
+  const rs = R.roles(); chk('R1 역할 8개, 화면 순서 PM, 컨설턴트, DBA, DB 엔지니어, 보안전문가, Solution, FE, 4GL(2026-12-08 사용자 지시, 12-10 PM 맨 앞), 담당자 자동(일 없으면 0, 역할별 상한 4)', rs.map(r => r.k).join() === 'pm,consultant,dba,dbeng,security,solution,fe,4gl' && R.view().roles.map(r => r.k).join() === 'pm,consultant,dba,dbeng,security,solution,fe,4gl' && rs.every(r => r.workers === 0 && r.workerMax === 4));
   { const sc = rs.find(r => r.k === 'security') || {}; chk('R1 보안전문가 = 쓰기 Doc/VMO_ROLES/security/ 만, 시작 스킬 security-review, 비밀값 원문 옮기지 않음', sc.en === 'Security Specialist' && sc.write.join() === 'Doc/VMO_ROLES/security/' && sc.skills.includes('security-review') && /비밀값 원문은 결과에 옮기지 않음/.test(sc.duty));
     chk('R8 배정: SQL 인젝션, .env 비밀번호 = security / PKG 튜닝 = dba / 배치 JOB = dbeng', R.route('SQL 인젝션 점검') === 'security' && R.route('.env 비밀번호 노출') === 'security' && R.route('PKG 튜닝') === 'dba' && R.route('배치 JOB 실패') === 'dbeng'); }
-  chk('R1 컨설턴트 = VM 솔루션 컨설팅만(12-08 사용자), 큰 그림 점검 맡음', /VM\(VIBEMATE\) 솔루션 컨설팅/.test(rs[0].duty) && /관계없는 일반론/.test(rs[0].duty) && /큰 그림 점검/.test(rs[0].duty));
+  chk('R1 컨설턴트 = VM 솔루션 컨설팅만(12-08 사용자), 큰 그림 점검 맡음', /VM\(VIMAESTRO\) 솔루션 컨설팅/.test(rs.find(r => r.k === 'consultant').duty) && /관계없는 일반론/.test(rs.find(r => r.k === 'consultant').duty) && /큰 그림 점검/.test(rs.find(r => r.k === 'consultant').duty));
   chk('R1 DB 엔지니어 = DB 배치 프로그램(12-08 회신 D2)', /배치 프로그램/.test((rs.find(r => r.k === 'dbeng') || {}).duty));
   chk('R1 담당자 수 단추 없음(2026-12-08 자동 배정) = setWorkers 아무것도 안 바꿈', R.setWorkers('fe', 3) === null && R.roles().find(r => r.k === 'fe').workerMax === 4);
   hj({ orch: { roles: { dba: { workers: 0, skills: ['db', 'x-skill'] } } } });
@@ -202,6 +205,56 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
     const pt = T('consultant', p0.id); chk('PM 이 나눈 작업 = tools/Role/pm/ 는 범위 안, 다른 역할 도구는 범위 밖', pt.outside.join() === 'tools/Role/dba/x.py', JSON.stringify(pt.outside));
     plan['직접 PM'] = { writes: ['tools/Role/pm/scan.js'] }; const p1 = R.add({ role: 'consultant', title: '직접 PM', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', p1.id).status));
     chk('PM 이 나누지 않은 작업 = tools/Role/pm/ 는 범위 밖', T('consultant', p1.id).outside.join() === 'tools/Role/pm/scan.js'); }
+  // 개선안 20261209071023_INC: Role 작업이 VM 코드를 고치면 자가진단 반영과 같은 게이트 → 통과 = 설치 폴더 복사, 실패 = 사본으로 되돌림, 작업 fail
+  { const gCalls = [], syncs = [], hots = []; let gRes = null;
+    const PRE = { checks: { S1: { status: 'fail', items: [{ key: 'S1|undef|workbench.js|cwd', what: 'workbench.js cwd', detail: '4949줄' }] } } };
+    mods['orch-selfcheck'] = { gate: async o => { gCalls.push(o); return gRes; }, result: () => PRE, syncInstalled: (by, tag, files) => { syncs.push({ by, tag, files }); return { ok: true, copied: files, fail: [] }; }, applySynced: f => hots.push(f) };
+    mods['orch-improve'] = { gateNewBad: (pre, post) => (post.detailKeys || []).filter(k => !pre.detailKeys.includes(k)) };
+    const vf = path.join(root, 'tools', 'VibeManager', 'x.js'); fs.mkdirSync(path.dirname(vf), { recursive: true }); fs.writeFileSync(vf, 'old');
+    const cl = path.join(root, 'tools', 'VibeManager', 'CHANGELOG.md'); fs.writeFileSync(cl, '# 기록\n');
+    chk('vmCode = tools/VibeManager, Harness, E2E, Docs 코드만(.bak_, 문서, tools/Role 제외)', R.vmCode(['tools/VibeManager/x.js', 'tools\\Harness\\verify\\a.py', 'tools/E2E/b.ps1', 'tools/Docs/c.md', 'tools/VibeManager/x.js.bak_20261209_orch', 'tools/Role/pm/s.js', 'nscm-be/A.java']).join() === 'tools/VibeManager/x.js,tools/Harness/verify/a.py,tools/E2E/b.ps1');
+    chk('반영 전 상태 = 자가진단 결과 실패 키', R._preFail(mods['orch-selfcheck']).detailKeys.join() === 'S1|undef|workbench.js|cwd');
+    // 통과: 반영 전부터 있던 실패(S1 workbench.js cwd)만 남음
+    gRes = { ok: false, bad: ['S1'], text: '구문 검사 1개 파일 실패 1, 시험 통과', detail: ['S1 workbench.js cwd: 4949줄'], detailKeys: ['S1|undef|workbench.js|cwd'], keyText: ['S1 workbench.js cwd: 4949줄'] };
+    plan['VM통과'] = { cls: { size: 'small', reason: 'x', files: ['tools/VibeManager/x.js'] }, writes: ['tools/VibeManager/x.js'], act: () => fs.writeFileSync(vf, 'new1') };
+    const g1 = R.add({ role: 'consultant', title: 'VM통과', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', g1.id).status), 4000);
+    const a1 = T('consultant', g1.id);
+    chk('VM 코드 게이트 통과 = 게이트 호출(대상, 작업 id), 반영 전부터 있던 실패는 새로 어긋남 아님, 설치 폴더 복사(x.js), 다시 읽기, CHANGELOG 절, 작업 done', a1.status === 'done' && gCalls.length === 1 && gCalls[0].targets.join() === 'tools/VibeManager/x.js' && gCalls[0].propId === g1.id && syncs.length === 1 && syncs[0].files.join() === 'x.js' && hots.length === 1 && fs.readFileSync(vf, 'utf8') === 'new1' && a1.vmGate.ok && /VMO Role 작업 반영: VM통과/.test(fs.readFileSync(cl, 'utf8')) && /게이트 통과/.test(a1.result), JSON.stringify([a1.status, a1.vmGate, syncs, a1.result]));
+    // 실패: 새 시험 실패 → 사본으로 되돌림, 새 파일 삭제, 복사 안 함
+    fs.writeFileSync(vf, 'old2'); const nf = path.join(root, 'tools', 'Harness', 'verify', 'n.py');
+    gRes = { ok: false, bad: ['S1', 'S2'], text: '시험 실패', detail: [], detailKeys: ['S1|undef|workbench.js|cwd', 'S2|t_x.js'], keyText: ['S1 workbench.js cwd: 4949줄', 'S2 t_x.js 실패: exit 1'] };
+    plan['VM실패'] = { cls: { size: 'small', reason: 'x', files: ['tools/VibeManager/x.js', 'tools/Harness/verify/n.py'] }, writes: ['tools/VibeManager/x.js', 'tools/Harness/verify/n.py', 'tools/E2E/z.js'], act: () => { fs.writeFileSync(vf, 'bad'); fs.mkdirSync(path.dirname(nf), { recursive: true }); fs.writeFileSync(nf, 'p'); } };
+    const g2 = R.add({ role: 'consultant', title: 'VM실패', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', g2.id).status), 4000);
+    const a2 = T('consultant', g2.id);
+    chk('VM 코드 게이트 실패 = 사본으로 되돌림(x.js old2), 새 파일 삭제(n.py), 사본 없는 파일은 되돌리지 못함 기록, 복사 안 함, 작업 fail', a2.status === 'fail' && gCalls.length === 2 && fs.readFileSync(vf, 'utf8') === 'old2' && !fs.existsSync(nf) && syncs.length === 1 && !a2.vmGate.ok && /S2\|t_x\.js/.test(a2.vmGate.why) && a2.vmGate.none.join() === 'tools/E2E/z.js' && /게이트 실패/.test(a2.result), JSON.stringify([a2.status, a2.vmGate, a2.result]));
+    hj({ orch: { roleVmGate: false } }); plan['VM끔'] = { writes: ['tools/VibeManager/x.js'] };
+    const g3 = R.add({ role: 'consultant', title: 'VM끔', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', g3.id).status));
+    chk('orch.roleVmGate false = 게이트 안 부름(종전처럼 범위 밖 기록만)', gCalls.length === 2 && T('consultant', g3.id).status === 'done' && !T('consultant', g3.id).vmGate && T('consultant', g3.id).outside.join() === 'tools/VibeManager/x.js');
+    hj({}); delete mods['orch-selfcheck']; delete mods['orch-improve']; }
+  // 개선안 20261212061700_SELF(R532): 실행 이름, BATCH JOB 요청 이름의 Role 이름은 영문
+  { const n0 = reqs.length; plan['영문이름'] = { cls: { size: 'batch', reason: 'x', files: [], plan: ['1단계'] } }; const e0 = R.add({ role: 'fe', title: '영문이름', text: 'x' }); R.schedule(); await until(() => T('fe', e0.id).status === 'batch');
+    const ens = R.ROLES.map(r => r.en); const bad = labels.filter(x => !ens.some(n => x.label.startsWith(`${n} `))); const has = re => labels.some(x => re.test(x.label));
+    chk('R532 실행 이름 = 영문 Role 이름(분류, 실행, PM 나누기, 점검)', !bad.length && has(/^FE Engineer classify /) && has(/^FE Engineer 병렬1/) && has(/^PM split /) && has(/ self check$/), JSON.stringify(bad.slice(0, 3)));
+    chk('R532 BATCH JOB 요청 이름 = 영문 Role 이름', reqs.length === n0 + 1 && reqs[n0].title === '[FE Engineer] 영문이름', JSON.stringify(reqs.slice(n0).map(x => x.title))); }
+  // 개선안 20261212061704_SELF(R536): Role 이 정해져 들어온 작업도 여러 Role 에 걸치면 PM 이 먼저 읽음
+  { const mk = o => R.add(Object.assign({ noKick: true }, o)); const made = []; const put = o => { const t = mk(o); made.push(t); return t.role; }; const two = 'PKG 튜닝 후 React 화면 조회 조건 반영';
+    const cs = R.addFromConsult({ role_tasks: [{ role: 'dba', title: 'R536 걸침', text: two }, { role: 'dba', title: 'R536 하나', text: 'PKG 튜닝' }] }, 'R536'); const at = id => R.KEYS.find(k => T(k, id)); cs.forEach(id => made.push(T(at(id), id)));
+    chk('R536 컨설팅 과제 = 여러 Role 에 걸치면 pm, 하나면 정해진 Role', cs.map(at).join() === 'pm,dba', cs.map(at).join());
+    const got = [put({ role: 'dba', title: 'R536 점검 글', text: two, from: 'self' }), put({ role: 'fe', title: 'R536 점검 파일', text: 'x', files: ['_apply_corporate/a.sql', 'nscm-fe/features/b.tsx'], from: 'self' }), put({ role: 'dba', title: 'R536 파일 하나', text: two, files: ['_apply_corporate/a.sql'], from: 'self' }), put({ role: 'dba', title: 'R536 PM 나눔', text: two, from: 'pm' })];
+    chk('R536 스스로 점검 = 글, 파일이 걸치면 pm, 파일이 한 Role 이면 그대로, PM 이 나눈 작업은 정해진 Role', got.join() === 'pm,pm,dba,dba', got.join());
+    hj({ orch: { roleUse: ['dba', 'fe'] } }); const np = put({ role: 'fe', title: 'R536 PM 안 씀', text: two, from: 'self' }); chk('R536 PM 을 안 쓰면 = 정해진 Role', np === 'fe', np);
+    hj({ orch: { roleUse: ['pm', 'dba'] } }); const n1 = put({ role: 'dba', title: 'R536 쓰는 실행 Role 하나', text: two, from: 'self' }); chk('R536 쓰는 실행 Role 이 1개만 걸림 = 정해진 Role', n1 === 'dba', n1); hj({});
+    for (const t of made) R.stopTask(t.role, t.id);
+    const f = path.join(vibeDir, 'orch', 'roles', 'pm', 'tasks.json'); const a = R.tasks('pm'); const kid = T('dba', made.find(t => t.role === 'dba').id); const da = R.tasks('dba'); Object.assign(da.find(x => x.id === kid.id), { status: 'done', changed: ['tools/Role/dba/r536.py'] }); fs.writeFileSync(path.join(vibeDir, 'orch', 'roles', 'dba', 'tasks.json'), JSON.stringify(da));
+    a.push({ id: 'RTR536', role: 'pm', title: '[기능] R536 도구', text: 'x', from: 'self-cap', ref: 'cap:dba:r536-tool', status: 'split', children: [kid.id], log: [] }); fs.writeFileSync(f, JSON.stringify(a)); R.syncPm();
+    chk('R536 PM 으로 간 기능 작업 완료 = 기능을 찾은 Role(dba) 원장에 남음', R.capsOf('dba').some(c => c.topic === 'r536-tool') && !R.capsOf('pm').some(c => c.topic === 'r536-tool')); }
+  // 개선안 20261212091100_SELF: withLock 밖 AI 실행(역할 작업, PM 나누기, 스스로 점검) = ai.slot take/free 짝
+  { const ev = fs.readFileSync(path.join(vibeDir, 'orch', 'events.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(e => e.type === 'ai.slot');
+    const n = (st, re) => ev.filter(e => e.state === st && re.test(e.owner)).length; const tk = /^role_RT/, sc = /^role_scan_/;
+    const ran = [...new Set(calls.map(c => (/^role_(RT.+)_[cx]$/.exec(c.wave || '') || [])[1]).filter(Boolean))]; const miss = ran.filter(id => !ev.some(e => e.state === 'take' && e.owner === `role_${id}`));
+    chk('실행한 역할 작업마다 ai.slot take 있음(빠진 작업 0건)', ran.length > 0 && miss.length === 0, JSON.stringify([ran.length, miss]));
+    chk('스스로 점검 실행마다 ai.slot take, free 1건씩', scanCalls.length > 0 && n('take', sc) === scanCalls.length && n('free', sc) === scanCalls.length, JSON.stringify([scanCalls.length, n('take', sc), n('free', sc)]));
+    const open = R._running.size; chk('역할 작업 free 수 = take 수에서 진행 중을 뺀 수, kind other, ms_run 있음', n('take', tk) - n('free', tk) === open && ev.every(e => e.kind === 'other' && (e.state !== 'free' || e.ms_run >= 0)), JSON.stringify([n('take', tk), n('free', tk), open])); }
   // 화면 자료
   const v = R.view(); const fe = v.roles.find(r => r.k === 'fe');
   chk('R9 자료 = 역할 8개, 담당자 수, 건수, 최근 작업(최대 15건, 진행 중 먼저, 최신 먼저)', v.roles.length === 8 && fe.workerMax === 4 && fe.n.done >= 5 && fe.recent.length === Math.min(15, R.tasks('fe').length) && fe.recent[0].id === (R.tasks('fe').filter(t => !/^(done|fail|stop|batch)$/.test(t.status)).slice(-1)[0] || R.tasks('fe').slice(-1)[0]).id && !/^(done|fail|stop|batch)$/.test(fe.recent[0].status) && /^(done|fail|stop|batch)$/.test(fe.recent[1].status) && fe.recent[0].statusKo, JSON.stringify(fe.n) + ' ' + fe.recent.length + ' ' + fe.recent.map(x => x.status).join() + ' ' + R.tasks('fe').map(x => x.status).join());

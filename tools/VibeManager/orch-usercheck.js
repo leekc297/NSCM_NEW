@@ -45,6 +45,78 @@ function ledgerCuts(now) {
   }
   return out;
 }
+// 개선안 20261210125021_VISION(L4 U3 개념 재정립, .vibe/orch/vision/concept_20261210_L4_struct_usercheck_U3.md): AI 자리 점유 장부.
+//   점유 구간 = ai.slot(take, free, orch-agent.js) · claude.start, claude.end(source orch) · 반영 게이트(selfcheck why '개선안 반영 게이트' 의 sec).
+//   VM 본체 pid 가 바뀌면(창 다시 로드) 열린 구간은 그 시각에 끊김. 반영 Claude 실행 뒤 selfcheck.autoapply 없이 창이 다시 로드되거나 자리가 다른 AI 일로 넘어가면 끊긴 반영
+const HOST_EV = /^(ai\.slot|apply\.(start|cut)|selfcheck(\..+)?|incident|proposal|watch\.suspend|run\.cut|user\.stop)$/;
+const SLOT_NAME = { apply: '개선안 반영', incident: '사건 에이전트', ask: '에이전트 대화', diag: '진단', other: '기타 AI 일' };
+const slotKindOf = lb => { const s = String(lb || ''); return /^개선안 반영/.test(s) ? 'apply' : /사전 진단|^진단 |진단 사다리|^VM 자가진단|실패 원인 진단/.test(s) ? 'diag' : /^R\d+ /.test(s) ? 'incident' : /^에이전트 대화/.test(s) ? 'ask' : 'other'; };
+/** events → { segs[{ kind, owner, from, to, cut, live, src }], runs{kind: { n, end, cut, live }}, applyCut, busy(지금 점유 구간), lastEnd, pid, reloads } */
+function slotLedger(evs, now) {
+  const list = (evs || []).filter(e => e && (e.ms || 0) >= now - DAY && (e.ms || 0) <= now).sort((a, b) => (a.ms || 0) - (b.ms || 0));
+  const segs = []; const open = new Map(); let pid = null; let reloads = 0; const isOrchC = e => /^claude\.(start|end)$/.test(e.type) && e.source === 'orch';
+  const close = (k, ms, cut) => { const o = open.get(k); if (!o) return; open.delete(k); segs.push(Object.assign(o, { to: ms, cut: !!cut, live: false })); };
+  const pidAt = []; // [ms, pid] 본체 pid 가 바뀐 시각
+  for (const e of list) {
+    if ((HOST_EV.test(e.type) || isOrchC(e)) && e.pid != null && e.pid !== pid) { if (pid != null) { reloads++; for (const k of [...open.keys()]) close(k, e.ms, true); } pid = e.pid; pidAt.push([e.ms, pid]); }
+    if (e.type === 'ai.slot') { const k = `s|${e.owner}`; if (e.state === 'take') { close(k, e.ms, false); open.set(k, { kind: e.kind || 'other', owner: String(e.owner || ''), from: e.ms, src: 'slot' }); } else close(k, e.ms, false); }
+    else if (isOrchC(e)) { const k = `c|${e.label}`; if (e.type === 'claude.start') { close(k, e.ms, true); open.set(k, { kind: slotKindOf(e.label), owner: String(e.label || '').slice(0, 60), from: e.ms, src: 'claude', i: list.indexOf(e), pid0: pid }); } else close(k, e.ms, false); }
+    else if (e.type === 'selfcheck' && /^개선안 반영 게이트/.test(String(e.why || '')) && Number(e.sec) > 0) segs.push({ kind: 'apply', owner: '반영 게이트', from: e.ms - Number(e.sec) * 1000, to: e.ms, cut: false, live: false, src: 'gate' });
+  }
+  for (const [, o] of open) segs.push(Object.assign(o, { to: now, cut: false, live: true }));
+  const runs = {}; let applyCut = 0; let applyLive = 0;
+  for (const s of segs.filter(v => v.src === 'claude')) {
+    const r = runs[s.kind] = runs[s.kind] || { n: 0, end: 0, cut: 0, live: 0 }; r.n++; if (s.cut) r.cut++; else if (s.live) r.live++; else r.end++;
+    if (s.kind !== 'apply') continue;
+    if (s.cut) { applyCut++; continue; } if (s.live) { applyLive++; continue; }
+    let st = 'live'; // 끝난 반영 Claude 뒤 결과 이벤트(autoapply)가 먼저인지, 창 다시 로드나 다른 AI 일 시작이 먼저인지
+    for (let j = s.i + 1; j < list.length && st === 'live'; j++) { const e = list[j]; if ((e.ms || 0) < s.to) continue;
+      if (e.type === 'selfcheck.autoapply') st = 'done';
+      else if ((HOST_EV.test(e.type) || isOrchC(e)) && e.pid != null && s.pid0 != null && e.pid !== s.pid0) st = 'cut';
+      else if (isOrchC(e) && e.type === 'claude.start' && slotKindOf(e.label) !== 'apply' && !/사전 진단/.test(String(e.label || ''))) st = 'cut'; }
+    if (st === 'cut') applyCut++; else if (st === 'live') applyLive++;
+  }
+  const busy = segs.filter(s => s.live); const lastEnd = Math.max(0, ...segs.filter(s => !s.live).map(s => s.to));
+  return { segs, runs, applyCut, applyLive, busy, lastEnd, pid, reloads, pidAt, first: list.length ? list[0].ms || 0 : 0 };
+}
+/** from ~ now 사이 PC, VM 창이 멈춘 시간(ms). watch.suspend 의 from_ms, to_ms 를 쓰고 겹치는 구간은 한 번만 셈. U3, U43 공용(개선안 20261212084130_INC) */
+function sleptBetween(events, from, now) {
+  const susp = (events || []).filter(e => e && e.type === 'watch.suspend' && Number(e.to_ms) > Number(e.from_ms)).map(e => [Number(e.from_ms), Number(e.to_ms)]).sort((a, b) => a[0] - b[0]);
+  let n = 0, end = from; for (const [f, t] of susp) { const s = Math.max(f, end), u = Math.min(t, now); if (u > s) { n += u - s; end = u; } } return n;
+}
+/** U3 전환 단계. 설정 orch.u3SlotIdleStage(2 또는 3)가 있으면 그 값. 없으면 첫 ai.slot 기록 뒤 24시간 동안 2(slotIdle warn, 종전 stuckProp 같이 돎), 그 뒤 3 */
+function u3Stage(x) {
+  const c = Number(x.cfg.u3SlotIdleStage); if (c === 2 || c === 3) return c;
+  const f = (x.events || []).filter(e => e && e.type === 'ai.slot').reduce((m, e) => Math.min(m, e.ms || Infinity), Infinity);
+  if (Number.isFinite(f)) x.state.u3SlotFirst = Math.min(Number(x.state.u3SlotFirst) || Infinity, f);
+  return Number(x.state.u3SlotFirst) > 0 && x.now - x.state.u3SlotFirst >= DAY ? 3 : 2;
+}
+/** 실행 중인 orch-agent(시험 대역 또는 이미 불러온 모듈만. 새로 불러오지 않음) */
+function liveAgent() { if (opts.mods && opts.mods['orch-agent']) return opts.mods['orch-agent']; try { const k = require.resolve('./orch-agent'); return require.cache[k] ? require.cache[k].exports : null; } catch { return null; } }
+/** U3 slotIdle: AI 자리가 비었는데 지금 시작할 수 있는 일(반영 줄 ready, 에이전트 대기 사건)을 2주기(selfLightMin x 2) 넘게 시작하지 않으면 실패(단계 2 는 warn).
+ *   자리를 다른 일이 차지했으면 slotUse warn 에 점유 주체를 적음. 할 일이 없으면 판정 없음. 멈춘 구간(watch.suspend)은 빈 시간에서 뺌 */
+function slotJudge(x, readyApply, stage) {
+  const out = []; const ag = liveAgent(); let st = null; try { st = ag && typeof ag.status === 'function' ? ag.status() : null; } catch { st = null; }
+  const waitInc = (x.incidents || []).filter(i => i.status === 'open' && !i.notice && String(i.waitWhy || '').trim());
+  const incN = st && Number.isFinite(Number(st.queued)) ? Number(st.queued) : waitInc.length; const work = readyApply.length + incN;
+  const L = slotLedger(x.events, x.now); const win = (x.cfg.selfLightMin || 10) * 2 * 60000; const mm = ms => Math.round(ms / 60000);
+  // 반영은 Claude 끝 뒤 결과(selfcheck.autoapply)까지 봄: 결과 · 끊김(창 다시 로드, 결과 없이 다른 AI 일 시작) · 결과 기다림
+  const runs = Object.entries(L.runs).map(([k, r]) => (k === 'apply' ? `${SLOT_NAME[k]} ${r.n}번(결과 ${r.n - L.applyCut - L.applyLive}, 끊김 ${L.applyCut}${L.applyLive ? `, 결과 기다림 ${L.applyLive}` : ''})` : `${SLOT_NAME[k] || k} ${r.n}번(끝 ${r.end}${r.cut ? `, 끊김 ${r.cut}` : ''}${r.live ? `, 진행 ${r.live}` : ''})`)).join(', ');
+  const ap = L.runs.apply ? ` · 끊긴 반영 ${L.applyCut}건` : '';
+  const sum = `24시간 AI 실행: ${runs || '기록 없음'}${ap}${L.reloads ? ` · 창 다시 로드 ${L.reloads}번` : ''}`;
+  const todo = `지금 시작할 수 있는 일: 반영 ${readyApply.length}건${readyApply.length ? `(${readyApply.slice(0, 3).map(p => p.id).join(', ')})` : ''}, 사건 ${incN}건`;
+  const liveOwner = st && st.busy ? String(st.current || '이름 없음') : ''; const segOwner = L.busy.length ? L.busy.map(s => `${SLOT_NAME[s.kind] || s.kind} ${s.owner} ${mm(x.now - s.from)}분째`).join(' / ') : '';
+  if (!work) return out;
+  if (liveOwner || segOwner) { out.push({ level: 'warn', what: `AI 자리 사용 중, 할 일 ${work}건 기다림`, detail: `점유 ${[liveOwner && `에이전트 ${liveOwner}`, segOwner].filter(Boolean).join(' / ')} · ${todo} · ${sum}`, key: 'S13|U3|slotUse' }); return out; }
+  let lim = null; try { lim = ag && typeof ag.aiLimit === 'function' ? ag.aiLimit() : null; } catch { lim = null; }
+  if (lim && lim.stop) { out.push({ level: 'warn', what: `AI 자리 비었지만 AI 한도 멈춤, 할 일 ${work}건 기다림`, detail: `${String(lim.why || '').slice(0, 120)} · ${todo} · ${sum}`, key: 'S13|U3|slotUse' }); return out; }
+  const from = L.lastEnd || L.first || x.now - DAY; const slept = sleptBetween(x.events, from, x.now);
+  const idleMs = Math.max(0, x.now - from - slept);
+  const head = `AI 자리 마지막 사용 끝 ${L.lastEnd ? hm(L.lastEnd) : `24시간 기록 없음(빈 시간 기준 ${hm(from)})`}${slept ? ` · 멈춘 구간 ${mm(slept)}분 뺌` : ''} · 기준 2주기 ${mm(win)}분`;
+  if (idleMs > win) out.push({ level: stage >= 3 ? 'fail' : 'warn', what: `AI 자리가 ${mm(idleMs)}분 비었는데 할 일 ${work}건 시작 안 함`, detail: `${head} · ${todo} · ${sum}${stage >= 3 ? '' : ' · 전환 단계 2(종전 판정과 대조 중, warn)'}`, key: 'S13|U3|slotIdle' });
+  else out.push({ level: 'warn', what: `AI 자리 빈 지 ${mm(idleMs)}분, 할 일 ${work}건`, detail: `${head} · ${todo} · ${sum}`, key: 'S13|U3|slotUse' });
+  return out;
+}
 
 // ── 감지기(코드) ── 각 함수는 (항목 u, 문맥 x) → [{ level, what, detail, key }]
 // 2026-11-26 S-Z: U22 promptSerialize 파일별 읽은 위치·찾은 줄 기억(f → { size, mtime, head, off, hits: Map(key → { f, item }) })
@@ -59,6 +131,37 @@ function psScan(u, x, d, e, f, txt, pat, hits) {
     const key = `S13|${u.id}|${e.name.slice(0, 8)}|${ms}`; if (hits.has(key)) continue;
     hits.set(key, { f, item: { level: 'fail', what: `VM 프롬프트 직렬화 실패 '[object Object]' ${hm(ms)}`, detail: `${path.relative(d, f)} ${nowLocal(ms)} type user, 입력 경로 ${r.entrypoint || '-'}, 내용 앞 '${t.replace(/\s+/g, ' ').trim().slice(0, 120)}', 객체 배열(첨부 이미지, 붙여넣기)을 문자열로 바꾸지 못함`, key, ms } });
   }
+}
+// 개선안 20261210025907_SELF(L4 원장 20261209043116_VISION 단계 6, 흡수 20261204035043_VISION): 개선안 history 글의 종류와 원인 부류.
+//   U21(applyFailRepeat), orch-improve.js(반영 실패 기록 kind), orch-selfcheck.js preflight(반영할 수 없는 안), orch-ladder.js(U21 재발 부류)가 같이 씀
+//   kind = fail(반영 실패) · note(안내 글 '반영 실패한 <id> 의 추가 항목') · diag(반영 실패 진단) · pre(반영 실패(준비 확인)) · notApplicable(반영할 수 없는 안) · ''(반영 실패 글 아님)
+//   na = 반영할 수 없는 안 부류(권한 막힘, 사람 작업, 변경 없음, 환경 대기, 실행 작업) · cause = 원인 부류(문장 규칙, 게이트 시험, 실행 끊김, 검증, 대상 어긋남, 반영 안 됨, 기타)
+const U21_CAUSES = ['게이트 시험', '문장 규칙', '검증', '실행 끊김', '대상 어긋남', '반영 안 됨', '기타'];
+const U21_KINDS = ['fail', 'note', 'diag', 'pre', 'notApplicable'];
+//   반영 안 됨 중 반영할 수 없는 안. 실례 20261202163134_SELF(rm 권한 막힘), 20261203020147_SELF(STOP 은 사람이 지움), 20261201182200_SELF(재추출만)
+//   개선안 20261210202522_INC: 첫 ' · ' 앞 본문만 봄. VMO 가 붙이는 꼬리 글(대상 파일 N개 복원, 복원 실패, 대상 밖 변경)을 대상 어긋남으로 읽던 결함. 실례 20261205201938_INC
+//   개선안 20261211183839_INC: 환경 대기 = 로컬 서버가 꺼져 실행하지 못한 안. 실례 20261203090809_SELF, 20261203090811_SELF(AS-IS 로컬 서버 8086 미기동). kind fail 로 기록된 옛 줄도 본문이 환경 대기면 notApplicable
+const applyFailBody = w => String(w || '').split(' · ')[0];
+const applyFailNa = w => { const t = applyFailBody(w); if (!/반영 안 됨/.test(t)) return ''; return /권한|needs approval|승인 필요|실행 hook/.test(t) ? '권한 막힘' : /사람이 (지우|지워|실행)|사용자가 [^.]{0,40}(회신|지워|직접|실행)|회신해야/.test(t) ? '사람 작업' : /변경 없음|코드 수정 없이|바뀌는 파일 0|고칠 것이 없/.test(t) ? '변경 없음' : /환경 문제|서버[^.]{0,30}미기동|원인 분류 env/.test(t) ? '환경 대기' : /실행만|longrun|재추출만|검사만/.test(t) ? '실행 작업' : ''; };
+const applyFailCause = w => { const t = applyFailBody(w); return /S11 /.test(t) ? '문장 규칙' : /게이트에서 새로 어긋난 항목/.test(t) ? '게이트 시험' : /Claude exit|시간 초과|결과 JSON 없음/.test(t) ? '실행 끊김' : /검증 실패/.test(t) ? '검증' : /반영 안 됨/.test(t) ? (/대상 (파일|밖|어긋|이 틀)|저장소에 없/.test(t) ? '대상 어긋남' : '반영 안 됨') : '기타'; };
+/** history 줄(또는 글) → { kind, na, cause }. 줄에 kind 가 기록돼 있으면(orch-improve.js 반영 실패 기록) 그 값을 씀. 기록된 cause 대상 어긋남은 꼬리 글로 판정한 옛 기록이 섞여 있어 본문으로 다시 판정 */
+function applyFailKind(h) {
+  const isObj = h && typeof h === 'object'; const w = String((isObj ? h.what : h) || '').trim();
+  if (isObj && h.kind === 'fail' && applyFailNa(w) === '환경 대기') return { kind: 'notApplicable', na: '환경 대기', cause: applyFailCause(w) };
+  if (isObj && U21_KINDS.includes(h.kind)) return { kind: h.kind, na: h.kind === 'notApplicable' ? (h.na || applyFailNa(w)) : '', cause: (h.cause !== '대상 어긋남' && h.cause) || (h.kind === 'fail' || h.kind === 'notApplicable' ? applyFailCause(w) : '') };
+  if (!/^반영 실패/.test(w)) return { kind: '', na: '', cause: '' };
+  if (/^반영 실패한/.test(w)) return { kind: 'note', na: '', cause: '' };
+  if (/^반영 실패 진단/.test(w)) return { kind: 'diag', na: '', cause: '' };
+  if (/^반영 실패\(준비 확인\)/.test(w)) return { kind: 'pre', na: '', cause: '' };
+  const na = applyFailNa(w); return { kind: na ? 'notApplicable' : 'fail', na, cause: applyFailCause(w) };
+}
+/** 개선안이 고친 U21 원인 부류 목록. u21Causes 칸 → 없으면 제목과 sig 의 낱말. 못 정하면 [](사다리는 종전대로 전부 셈) */
+function u21CausesOf(p) {
+  if (!p) return []; if (Array.isArray(p.u21Causes) && p.u21Causes.length) return p.u21Causes.filter(c => U21_CAUSES.includes(c));
+  const t = `${p.title || ''} ${p.sig || ''}`; const out = [];
+  if (/게이트/.test(t)) out.push('게이트 시험'); if (/문장 규칙|S11|doc_style/.test(t)) out.push('문장 규칙');
+  if (/시간 초과|Claude exit|결과 JSON 없음|끊김/.test(t)) out.push('실행 끊김'); if (/검증 (실패|판정|항목)/.test(t)) out.push('검증');
+  if (/대상 (파일|밖|어긋)|준비 확인/.test(t)) out.push('대상 어긋남'); return out;
 }
 const DETECTORS = {
   // U1 업무 작업 카드 표시가 진행을 따라가지 않음: 스크립트 단계 화면의 로그는 늘었는데 단계, 세부 진행 글이 staleMin 넘게 그대로
@@ -127,7 +230,16 @@ const DETECTORS = {
     //   handler 없는 옛 사건만 종전 조건(actions 문구, 개선안 근거 낱말)으로 판정
     const pAt = i => Date.parse(String(i.progressAt || (i.handler && i.handler.at) || '')) || (i.ms || 0);
     const stalled = i => (i.handler ? !i.handler.ref && x.now - pAt(i) > gap : !prog(i).length && !propLinked(i));
-    const idle = x.incidents.filter(i => i.status === 'open' && !i.notice && stalled(i) && x.now - (i.ms || 0) > gap && i.sig !== 'R12|S13|U3|idleInc');
+    const idle0 = x.incidents.filter(i => i.status === 'open' && !i.notice && stalled(i) && x.now - (i.ms || 0) > gap && i.sig !== 'R12|S13|U3|idleInc');
+    // 개선안 20261204030245_SELF: drain 이 사유를 적고 남긴 사건(waitWhy, waitAt)은 '조치 없음'에서 빼고 '사유 있는 대기'로 셈. waitAt 부터 gap 까지 warn, 넘으면 fail
+    const idle = idle0.filter(i => !String(i.waitWhy || '').trim());
+    const waits = idle0.filter(i => String(i.waitWhy || '').trim()).map(i => { const w = Date.parse(String(i.waitAt || '')); return { i, min: Math.round((x.now - (Number.isFinite(w) ? w : (i.ms || 0))) / 60000) }; });
+    if (waits.length) {
+      const over = waits.filter(w => w.min * 60000 > gap);
+      if (over.length) out.push({ level: 'fail', what: `사유 있는 대기 ${gap / 60000}분 넘음 ${over.length}건`, detail: over.slice(0, 8).map(w => `${w.i.id} ${w.i.rule} 대기 ${w.min}분 사유 ${String(w.i.waitWhy).slice(0, 80)}`).join(' / '), key: 'S13|U3|idleWait' });
+      else { const by = {}; for (const w of waits) { const k = String(w.i.waitWhy).slice(0, 80); by[k] = (by[k] || 0) + 1; }
+        out.push({ level: 'warn', what: `사유 있는 대기 ${waits.length}건`, detail: Object.entries(by).map(([k, n]) => `${k} ${n}건`).join(' / '), key: 'S13|U3|idleWait' }); }
+    }
     if (idle.length) out.push({ level: 'fail', what: `조치 기록 없는 열린 사건 ${idle.length}건`, detail: idle.slice(0, 8).map(i => `${i.id} ${i.rule} ${String(i.title).slice(0, 60)} (${Math.round((x.now - i.ms) / 60000)}분)`).join(' / '), key: 'S13|U3|idleInc' });
     //   need-user 계약: 사용자 행동 기록이 없거나 원인이 VM, VMO 코드인 need-user 사건(담당 VMO)이 마지막 기록 뒤 gap 넘게 그대로면 fail
     const wl = mod('orch-worklist');
@@ -147,8 +259,11 @@ const DETECTORS = {
     const preHeld = p => { try { return ['sessionOnly', 'modeBlocked'].some(k => sc && typeof sc[k] === 'function' && sc[k](p).length > 0); } catch (e) { errlog.note('orch-usercheck', 'preHeld', e); return false; } };
     const holdOk = p => x.cfg.autoApplyAll === true && p.userHold && !p.autoTried && !claimed(p) && !preHeld(p);
     const held = p => propState.stateOf(p, id => x.proposals.find(q => q && q.id === id)) === 'hold' && !holdOk(p);
-    const pendAll = x.proposals.filter(p => p.status === 'pending' && x.now - (p.ms || 0) > (x.cfg.selfLightMin || 10) * 6 * 60000).filter(p => !held(p)).filter(p => { const e = elig(p); return e.ok && e.kind === 'code'; });
+    // 개선안 20261209073902_INC: 보류(park) 안은 대기 수와 줄에서 빼고 건수만 적음(판정 = orch-propstate.isParked, applyQueue 와 같음)
+    const pendOld = x.proposals.filter(p => p.status === 'pending' && x.now - (p.ms || 0) > (x.cfg.selfLightMin || 10) * 6 * 60000); const nPark = pendOld.filter(propState.isParked).length;
+    const pendAll = pendOld.filter(p => !propState.isParked(p) && !held(p)).filter(p => { const e = elig(p); return e.ok && e.kind === 'code'; });
     const pend = pendAll.filter(p => !claimed(p)); const nClaim = pendAll.length - pend.length;
+    const stage = u3Stage(x); let readyApply = []; // 개선안 20261210125021_VISION: 지금 시작할 수 있는 반영(반영 줄 ready). BATCH JOB 목록 밖, 보류, 준비 확인 안은 넣지 않음
     if (!pend.length) delete x.state.u3Head;
     else {
       // 개선안 20261130131200_INC: 줄 순서, 보류, 단계를 실제 반영 줄(orch-selfcheck.js applyQueue)에서 읽음. 줄에 설 수 있는 안이 없으면 사유와 함께 warn.
@@ -171,13 +286,12 @@ const DETECTORS = {
         }
       } catch (e) { q = null; errlog.note('orch-usercheck', 'applyQueue', e); }
       const idle = !!q && q.phase === 'none' && !q.ready.length; // 진행 중인 BATCH JOB 없음: 다음 주기에 열림
-      const line = !q ? (bLine || order) : idle ? q.outside : q.ready; if (q) order = [...q.ready, ...q.held, ...q.blocked, ...q.outside];
+      const line = !q ? (bLine || order) : idle ? q.outside : q.ready; if (q) order = [...q.ready, ...q.held, ...q.blocked, ...q.outside]; readyApply = idle ? [] : line;
       const autos = x.proposals.map(p => Number(p.autoMs) || 0).filter(v => v && v <= x.now && x.now - v < DAY);
       const lastTry = Math.max(0, tries.length ? tries[tries.length - 1] : 0, ...autos, q && q.phase === 'run' ? q.phaseMs : 0);
       // 개선안 20261202154631_SELF(사건 20261202_152237_R12_ALL): VM 창이 멈춘 구간(watch.suspend from_ms, to_ms)은 반영 시도도 멈추므로 대기 시간에서 뺌.
       //   이벤트 기록을 읽어 창을 다시 로드해도 값이 같음. 겹치는 구간은 한 번만 셈
-      const susp = x.events.filter(e => e.type === 'watch.suspend' && Number(e.to_ms) > Number(e.from_ms)).map(e => [Number(e.from_ms), Number(e.to_ms)]).sort((a, b) => a[0] - b[0]);
-      const slept = a => { let n = 0, end = a; for (const [f, t] of susp) { const s = Math.max(f, end), u = Math.min(t, x.now); if (u > s) { n += u - s; end = u; } } return n; };
+      const slept = a => sleptBetween(x.events, a, x.now);
       const sleptTry = lastTry > 0 ? slept(lastTry) : 0; let sleptHead = 0;
       const head = line[0] || null; let headAge = 0;
       if (!head) delete x.state.u3Head;
@@ -190,20 +304,28 @@ const DETECTORS = {
       const scopeLim = (Number(x.cfg.batchScopeMaxMin) || 60) * 2 * 60000;
       const phaseOver = !!q && !q.paused && q.phaseMs > 0 && x.now - q.phaseMs > scopeLim && (/^(intake|scope)$/.test(q.phase) || (q.phase === 'plan' && !busy));
       const slMs = Math.max(sleptTry, sleptHead);
-      const base = `최근 시도 ${lastTry ? hm(lastTry) : '없음(24시간)'}${slMs ? ` · 멈춘 구간 ${mm(slMs)}분 뺌` : ''} · 최근 간격 중앙값 ${med ? `${mm(med)}분(간격 ${gaps.length}개 실측)` : `없음, 주기 ${mm(cyc)}분 기준`} · ${head ? `줄 맨 앞 ${head.id} ${mm(headAge)}분째` : '줄에 설 수 있는 안 없음'}${why ? ` · ${why}` : ''}${nClaim ? ` · 세션이 맡은 안 ${nClaim}건 제외` : ''}`;
+      const base = `최근 시도 ${lastTry ? hm(lastTry) : '없음(24시간)'}${slMs ? ` · 멈춘 구간 ${mm(slMs)}분 뺌` : ''} · 최근 간격 중앙값 ${med ? `${mm(med)}분(간격 ${gaps.length}개 실측)` : `없음, 주기 ${mm(cyc)}분 기준`} · ${head ? `줄 맨 앞 ${head.id} ${mm(headAge)}분째` : '줄에 설 수 있는 안 없음'}${why ? ` · ${why}` : ''}${nClaim ? ` · 세션이 맡은 안 ${nClaim}건 제외` : ''}${nPark ? ` · 보완 프로젝트 보류 ${nPark}건 제외` : ''}`;
       const list = order.slice(0, 8).map((p, i) => `${i + 1}. ${p.id} ${String(p.title).slice(0, 50)} (${mm(x.now - (p.ms || 0))}분${p.waitNote ? ` · ${p.waitNote}` : ''})`).join(' / ');
       const moving = lastTry > 0 && x.now - lastTry - sleptTry <= win;
       const fine = !phaseOver && (!head || (headAge <= win && (moving || idle)));
       if (fine) out.push({ level: 'warn', what: `자동 반영 대기 ${pend.length}건(${head && !idle ? '반영 줄 진행 중' : idle ? 'BATCH JOB 시작 전' : '지금 줄에 설 수 있는 안 없음'})`, detail: `${base} · ${list}`, key: 'S13|U3|propQueue' });
+      // 개선안 20261210125021_VISION 단계 3: 대기 수, 줄 정체는 표시만(propQueue warn). 실패는 slotIdle(AI 자리가 비었는데 할 일을 시작하지 않은 시간)이 냄. 단계 2 까지는 종전 판정
+      else if (stage >= 3) out.push({ level: 'warn', what: `자동 반영 대기 ${pend.length}건(줄 정체 표시, 실패 판정은 AI 자리 빈 시간)`, detail: `${phaseOver ? `BATCH JOB ${q.phase} 단계 ${mm(x.now - q.phaseMs)}분째(기준${mm(scopeLim)}분 넘음)` : moving || (idle && headAge > win) ? `같은 안이 줄 맨 앞에서 ${mm(headAge)}분(2주기 ${mm(win)}분 넘음)` : `${mm(win)}분(최근 간격 x 2) 안에 반영 시도 기록 없음`} · ${base} · ${list}`, key: 'S13|U3|propQueue' });
       else out.push({ level: 'fail', what: `자동 반영 대상인데 반영 안 된 개선안 ${pend.length}건`, detail: `${phaseOver ? `BATCH JOB ${q.phase} 단계 ${mm(x.now - q.phaseMs)}분째(기준${mm(scopeLim)}분 넘음)` : moving || (idle && headAge > win) ? `같은 안이 줄 맨 앞에서 ${mm(headAge)}분(2주기 ${mm(win)}분 넘음)` : `${mm(win)}분(최근 간격 x 2) 안에 반영 시도 기록 없음`} · ${base} · ${list}`, key: 'S13|U3|stuckProp' });
     }
+    out.push(...slotJudge(x, readyApply, stage));
     // 개선안 20261130154214_SELF(R305): 사용자가 승인한 안(approvedWait, pending · apply-failed)을 자동 반영 대상과 따로 셈(core, userHold 안 포함).
-    //   승인 뒤 approvedStartMin(기본 30분)을 넘고 사유(approvedWait.why, waitNote)가 없거나 다음 시도 시각(nextMs)이 지났으면 fail 1건, 사유가 있으면 warn
+    //   승인 뒤 approvedStartMin(기본 30분)을 넘고 사유(approvedWait.why, waitNote)가 없거나 다음 시도 시각(nextMs)이 60초 넘게 지났으면 fail 1건, 사유가 있으면 warn
     const apLim = (Number(x.cfg.approvedStartMin) || 30) * 60000; const apMin = p => Math.round((x.now - (Number(p.approvedWait.ms) || p.ms || 0)) / 60000);
-    const apWhy = p => String(p.approvedWait.why || p.waitNote || '').trim(); const apOver = p => Number(p.approvedWait.nextMs) > 0 && Number(p.approvedWait.nextMs) < x.now;
+    const apWhy = p => String(p.approvedWait.why || p.waitNote || '').trim(); const AP_NEXT_GRACE_MS = 60000; // 승인 대기열 주기 15초의 4번
+    const apOver = p => Number(p.approvedWait.nextMs) > 0 && x.now - Number(p.approvedWait.nextMs) > AP_NEXT_GRACE_MS;
+    // 개선안 20261210174431_INC: 작업 모드 사유는 시각 대신 지금도 참인지로 판정. DB_ONLY 이고 대상이 FE, BE 이면 대기, 작업 모드가 바뀌었는데 사유가 그대로면 fail. 나머지는 시각 판정
+    const apScope = String((readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}).repairScope || 'DB_ONLY'); const apMode = p => /^반영 대기\(작업 모드\)/.test(apWhy(p));
+    const apModeOff = p => apMode(p) && apScope !== 'DB_ONLY'; const apModeOn = p => apMode(p) && apScope === 'DB_ONLY' && (p.targets || []).some(t => /^(?:\.\/)?nscm-(?:fe|be)\//i.test(String(t || '').trim().replace(/\\/g, '/')));
+    const apFail = p => !apWhy(p) || apModeOff(p) || (!apModeOn(p) && apOver(p));
     const apWait = x.proposals.filter(p => p.approvedWait && /^(pending|apply-failed)$/.test(p.status || '') && x.now - (Number(p.approvedWait.ms) || p.ms || 0) > apLim).sort((a, b) => apMin(b) - apMin(a));
-    const apBad = apWait.filter(p => !apWhy(p) || apOver(p)); const apOk = apWait.filter(p => apWhy(p) && !apOver(p));
-    const apRow = p => `${p.id} ${String(p.title || '').slice(0, 50)} (승인 뒤 ${apMin(p)}분 · ${p.status} · ${apWhy(p) ? `사유 ${apWhy(p).slice(0, 80)}` : '사유 없음'}${Number(p.approvedWait.nextMs) > 0 ? ` · 다음 시도 ${hm(Number(p.approvedWait.nextMs))}${apOver(p) ? ' 지남' : ''}` : ''})`;
+    const apBad = apWait.filter(apFail); const apOk = apWait.filter(p => !apFail(p));
+    const apRow = p => `${p.id} ${String(p.title || '').slice(0, 50)} (승인 뒤 ${apMin(p)}분 · ${p.status} · ${apWhy(p) ? `사유 ${apWhy(p).slice(0, 80)}` : '사유 없음'}${Number(p.approvedWait.nextMs) > 0 ? ` · 다음 시도 ${hm(Number(p.approvedWait.nextMs))}${apOver(p) ? ' 지남' : ''}` : ''}${apModeOff(p) ? ` · 작업 모드 사유가 지금은 맞지 않음(repairScope ${apScope})` : ''})`;
     if (apBad.length) out.push({ level: 'fail', what: `승인했는데 반영 시작 안 된 개선안 ${apBad.length}건`, detail: `기준 ${Math.round(apLim / 60000)}분 · ${apBad.slice(0, 8).map(apRow).join(' / ')}`, key: 'S13|U3|approvedWait' });
     if (apOk.length) out.push({ level: 'warn', what: `승인 뒤 사유가 있어 기다리는 개선안 ${apOk.length}건`, detail: `기준 ${Math.round(apLim / 60000)}분 · ${apOk.slice(0, 8).map(apRow).join(' / ')}`, key: 'S13|U3|approvedQueue' });
     const imp = mod('orch-improve'); let rm = null; try { rm = imp && imp.meta ? imp.meta() : null; } catch { rm = null; }
@@ -232,7 +354,7 @@ const DETECTORS = {
   uiShown(u, x) {
     const ui = readJson(path.join(ucDir(), 'ui.json'), { miss: [] }); const gapMs = (u.params.gapMin || 10) * 60000;
     // 개선안 20261120184003_SELF: 생긴 시각 ms 를 넣고 최신 먼저(같은 key 묶기에서 최신 항목이 남음)
-    return (ui.miss || []).filter(m => x.now - m.ms < DAY && m.gapMs > gapMs).sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 5).map(m => ({ level: 'fail', what: `VMO ${m.tab} 화면 표시 누락`, detail: `${hm(m.ms)} 화면이 받은 최신 활동 ${m.shownAt || '없음'} · 원본 최신 ${m.srcAt} (${m.srcId}) · 받은 ${m.received}건 / 원본 ${m.total}건${m.kind === 'cut' ? ' · 원인 종류 cut(보낸 목록 밖)' : m.kind === 'time' ? ' · 원인 종류 time(보냈지만 화면 시각 다름)' : ''}`, key: `S13|U8|${m.tab}`, ms: m.ms }));
+    return (ui.miss || []).filter(m => x.now - m.ms < DAY && m.gapMs > gapMs && m.kind !== 'unsent').sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 5).map(m => ({ level: 'fail', what: `VMO ${m.tab} 화면 표시 누락`, detail: `${hm(m.ms)} 화면이 받은 최신 활동 ${m.shownAt || '없음'} · 원본 최신 ${m.srcAt} (${m.srcId}) · 받은 ${m.received}건 / 원본 ${m.total}건${m.kind === 'cut' ? ' · 원인 종류 cut(보낸 목록 밖)' : m.kind === 'time' ? ' · 원인 종류 time(보냈지만 화면 시각 다름)' : ''}`, key: `S13|U8|${m.tab}`, ms: m.ms }));
   },
   // U9 중지 뒤 계속 실행(R14) · 업무 작업 기록과 실제 불일치
   stopLeak(u, x) {
@@ -282,7 +404,9 @@ const DETECTORS = {
   //      24시간 창과 경과 시간은 이 ms 로만 셈. job.json 수정 시각, interruptedAt, R5 사건 시각은 판정에 쓰지 않음
   //   ② 재개 가능 = jobs.js 작업 재개 단추 조건(실행 중 아님, 남은 화면 있음). job-runner 에 canResume 이 있으면 그것을 씀.
   //      job.json 이 없으면(사용자가 작업을 지움) 판정 안 함. 업무 작업 밖 Workbench 체인은 재개 기록(chain_progress 같은 runId)이 없으면 판정 안 함
-  //   ③ 재실행 = 중단 뒤 같은 화면 chain.start(작업 번호 무관) 또는 같은 작업 job.start. waitMin 넘게 없으면 fail · key S13|U13|<중단 runId>
+  //   ③ 재실행 = 중단 뒤 같은 화면 chain.start(작업 번호 무관), 같은 작업 job.start, 같은 실행 progress.drop(why resume).
+  //      fail = 재개 단추 조건 거짓인데 중단 화면이 남음 · 재개 시도 뒤 같은 실행, 같은 작업이 다시 chain.end aborted, step.end FAIL · key S13|U13|<중단 runId>
+  //      재개할 수 있는데 waitMin 넘게 재실행 없음 = warn 1건(key S13|U13|waiting, 개선안 20261204030538_SELF_2)
   //   ④ 단계 재개 기록(chain_progress)은 fail 조건 아님. 없으면 detail 에 '단계 처음부터' 만 적음
   //   ⑤ 중단 사건 줄이 없는 중단 작업: 첫 중단 사건 줄 시각 앞에 시작 = 옛 기록 warn 1건 · 뒤에 시작 = 기록 빠짐 fail(key S13|U13|nolog|<작업ID>)
   //      개선안 20261128055552_SELF: interruptedAt(없으면 시작 시각)이 지금보다 24시간 넘게 앞이면 fail 대신 warn 1건(key S13|U13|nolog-late)으로 묶음
@@ -314,19 +438,41 @@ const DETECTORS = {
     }
     const cutJobs = new Set(cuts.map(c => c.job).filter(Boolean));
     const seen = new Set();
+    // 개선안 20261204030538_SELF_2: fail = (가) 재개 단추가 꺼졌는데 중단 화면이 남음 · (나) 재개 시도 뒤 같은 실행, 같은 작업이 다시 중단(chain.end aborted)이나 step FAIL 로 끝남.
+    //   재개할 수 있는데 30분 넘게 재실행 없는 중단 = warn 1건(key S13|U13|waiting)으로 묶음(재개는 사용자 선택)
+    const leftSt = /^(wait|busy|run|admit)$/; const waiting = [];
+    const mine = (v, c) => (c.runId && v.runId === c.runId) || (c.job && v.job === c.job);
     for (const c of cuts) {
       if (seen.has(c.id) || !c.screen || x.now - c.ms > DAY || x.now - c.ms < settleMs) continue; seen.add(c.id);
-      let jobTxt = '';
+      let jobTxt = ''; let resumable = true;
       if (c.job) {
         const j = readJson(path.join(P().vibeDir, 'jobs', c.job, 'job.json'), null); if (!j) continue; // 사용자가 작업을 지움
-        if (!canResume(j)) continue;
-        jobTxt = ` · 작업 ${c.job} 상태 ${j.status}, 남은 화면 ${(j.screens || []).filter(s => /^(wait|busy|run|admit)$/.test(s.status)).map(s => s.id).join(', ')}`;
+        resumable = canResume(j);
+        const sc = (j.screens || []).find(s => up(s.id) === c.screen);
+        // (가) 중단 화면이 job.json 에 없거나 남은 상태인데 재개 단추 조건이 거짓(실행 중, 일시 정지 중은 다시 돌고 있으므로 뺌)
+        if (!resumable && !/^(running|pausing)$/.test(j.status) && (!sc || leftSt.test(sc.status))) {
+          out.push({ level: 'fail', what: `창 다시 로드 뒤 재개 불가 ${c.screen}`, detail: `중단 ${hm(c.ms)} ${c.runId || c.wb} · 작업 ${c.job} 상태 ${j.status} · 중단 화면 ${c.screen} ${sc ? `상태 ${sc.status}` : 'job.json screens 에 없음'} · 재개 단추 조건(canResume) 거짓`.slice(0, 600), key: `S13|U13|${c.id}`, ms: c.ms });
+          continue;
+        }
+        if (!resumable) continue;
+        jobTxt = ` · 작업 ${c.job} 상태 ${j.status}, 남은 화면 ${(j.screens || []).filter(s => leftSt.test(s.status)).map(s => s.id).join(', ')}`;
       } else if (!c.runId || !prog.has(c.runId)) continue; // VMU 체인: 재개 기록을 지움 또는 없음
-      const again = x.events.some(v => (v.ms || 0) > c.ms && ((v.type === 'chain.start' && up(v.screen) === c.screen) || (c.job && v.type === 'job.start' && v.job === c.job)));
-      if (again || x.now - c.ms <= waitMs) continue;
+      // (나) 재개 시도 = 중단 뒤 같은 작업 job.start, 같은 실행 progress.drop(why resume), 같은 화면 chain.start
+      const tries = x.events.filter(v => (v.ms || 0) > c.ms && ((c.job && v.type === 'job.start' && v.job === c.job) || (v.type === 'progress.drop' && v.why === 'resume' && mine(v, c)) || (v.type === 'chain.start' && up(v.screen) === c.screen)));
+      if (tries.length) {
+        const t0 = tries[0].ms || 0;
+        const bad = x.events.find(v => (v.ms || 0) > t0 && mine(v, c) && ((v.type === 'chain.end' && v.aborted) || (v.type === 'step.end' && up(v.status) === 'FAIL')));
+        if (bad) out.push({ level: 'fail', what: `창 다시 로드 뒤 재개 실패 ${c.screen}`, detail: `중단 ${hm(c.ms)} ${c.runId || c.wb} · 재개 시도 ${hm(t0)} ${tries[0].type} · 다시 ${bad.type === 'chain.end' ? '중단(chain.end aborted)' : `단계 FAIL ${bad.no || ''} ${String(bad.name || '').slice(0, 40)}`} ${hm(bad.ms)}${jobTxt}`.slice(0, 600), key: `S13|U13|${c.id}`, ms: c.ms });
+        continue;
+      }
+      if (x.now - c.ms <= waitMs) continue;
       const pr = c.runId ? prog.get(c.runId) : null;
-      const stepTxt = pr && pr.interruptedAt ? `단계 재개 기록 있음(${Number(pr.resumeFrom) || ((Number(pr.cur) || 0) + 1)}/${pr.steps || '?'}단계)` : '단계 재개 기록 없음, 재개하면 단계 처음부터';
-      out.push({ level: 'fail', what: `창 다시 로드 뒤 재실행 없음 ${c.screen}`, detail: `중단 ${hm(c.ms)} ${c.runId || c.wb}${c.label ? ` ${String(c.label).slice(0, 40)}` : ''} 뒤 ${Math.round((x.now - c.ms) / 60000)}분째 같은 화면 chain.start, 같은 작업 job.start 없음${jobTxt} · ${stepTxt}`.slice(0, 600), key: `S13|U13|${c.id}`, ms: c.ms });
+      const stepTxt = pr && pr.interruptedAt ? `${Number(pr.resumeFrom) || ((Number(pr.cur) || 0) + 1)}/${pr.steps || '?'}단계부터` : '단계 처음부터';
+      waiting.push({ c, min: Math.round((x.now - c.ms) / 60000), stepTxt });
+    }
+    if (waiting.length) {
+      const scr = [...new Set(waiting.map(w => w.c.screen))];
+      out.push({ level: 'warn', what: `창 다시 로드 뒤 재개 대기 ${waiting.length}건 ${scr.slice(0, 8).join(', ')}`, detail: waiting.slice(0, 10).map(w => `${w.c.screen} ${w.c.job || w.c.runId || w.c.wb} 중단 ${hm(w.c.ms)} 뒤 ${w.min}분째 재실행 없음, ${w.stepTxt}`).join(' / ').concat(waiting.length > 10 ? ` 외 ${waiting.length - 10}건` : '', ' · 재개 단추로 이어서 실행할 수 있음').slice(0, 600), key: 'S13|U13|waiting', ms: Math.min(...waiting.map(w => w.c.ms)) });
     }
     // ⑤ 중단 사건 줄이 없는 중단 작업(개선안 20261127190518_VISION_2: 기록 시각으로 나눔)
     //    기준 시각 = events.jsonl 첫 chain.end(aborted) 또는 user.stop(vscode.dispose) 줄 시각. 기준 앞에 시작한 작업 = 옛 기록 warn 1건으로 묶음.
@@ -466,6 +612,42 @@ const DETECTORS = {
     if (!bars) return [{ level: 'warn', what: `VMW 실행 중 작업 표시 판정 못 함 ${ids.join(', ')}`, detail: `${head} · 실행 중 작업 줄 보고 없음(.vibe/orch/usercheck/ui.json jobs.barIds) · 카드에 없는 작업 ${names}`, key: `S13|U34|nobar|${ids.join('+')}`, ms: since }];
     return [{ level: 'fail', what: `VMW 화면에 실행 중 작업 없음 ${ids.join(', ')}`, detail: `${head}, 실행 중 작업 줄 ${bars.size}건에 없음: ${names}`, key: `S13|U34|${ids.join('+')}`, ms: since }];
   },
+  // U71 VMA, VMU 실행 중 VMO 상황판 프롬프트 칸이 '-' 로 보임(개선안 20261209073724_SELF · 2026-12-04 07:06 지적)
+  //   읽을 기록 = orch-state.js snapshot().claudes(상황판 카드가 그리는 목록, orchestra.js 카드 = label 없으면 source 'prompt' 와 '-')
+  //   대상 = 작업 창 실행(win vma, vmu 또는 wb 1 이상 숫자). VMO(wb 0), 업무 작업 체인(wb '작업:화면') 제외. 시작 뒤 graceSec(30초) 안은 판정 안 함
+  //   판정 = label 이 비었거나 '-' 뿐이면 fail. detail 에 워크벤치 마지막 입력 기록(runs.log, 시작 10분 앞부터)의 첫 줄 앞부분을 붙임
+  runningPromptShown(u, x) {
+    const graceSec = Number((u.params || {}).graceSec) || 30; const cl = (x.snap && Array.isArray(x.snap.claudes)) ? x.snap.claudes : []; const out = [];
+    const blank = s => { const t = String(s == null ? '' : s).trim(); return !t || /^-+$/.test(t); };
+    for (const c of cl) {
+      const win = String(c.win || '').toLowerCase(); const wbN = /^\d+$/.test(String(c.wb == null ? '' : c.wb)) ? Number(c.wb) : -1;
+      if (win !== 'vma' && win !== 'vmu' && !(wbN > 0)) continue;
+      if ((Number(c.sec) || 0) < graceSec || !blank(c.label)) continue;
+      const kind = win === 'vmu' ? 'VMU' : (win === 'vma' || !String(c.screen || '').trim()) ? 'VMA' : 'VMU';
+      const t0 = Number(c.t0) || (x.now - (Number(c.sec) || 0) * 1000);
+      let last = ''; try { const ins = wbInputs(t0 - 600000).filter(i => i.ms <= x.now); const li = ins[ins.length - 1]; last = li ? `마지막 입력 ${hm(li.ms)} '${li.head}'` : '마지막 입력 기록 없음(runs.log)'; } catch (e) { last = `마지막 입력 읽기 실패 ${e.message}`; }
+      out.push({ level: 'fail', what: `${kind}${wbN > 0 ? `#${wbN}` : ''} 실행 중 상황판 프롬프트 칸 '-'`, detail: `실행 ${Number(c.sec) || 0}초, 화면 ${c.screen || '-'}, source ${c.source || '-'}, PID ${c.pid || '-'}, label '${String(c.label || '').trim()}'(상황판 카드가 '-' 와 '${c.source || 'AI Agent'}' 표시), ${last}`, key: `S13|U71|${c.wb == null ? '' : c.wb}|${c.pid || t0}`, ms: t0 });
+    }
+    return out;
+  },
+  // U69 VMA 실행이 VMO 상황판에 VMU #1 로 표시됨(개선안 20261209073721_SELF · 2026-12-04 01:23 지적)
+  //   읽을 기록 = orch-state.js snapshot() 의 claudes, procs(상황판 실행 목록) 항목의 wb, win, screen
+  //   상황판 표시 = orchestra.js aWin(wb, win) 과 같은 규칙: wb 0 = VMO, win 'vma' = VMA, 그 밖 숫자 wb = VMU#n
+  //   대상 = 작업 창 실행(wb 1 이상 숫자). VMO(wb 0), 업무 작업 체인(wb '작업:화면') 제외
+  //   판정 = 화면 ID 가 없고(VMA 창 실행 기록, workbench.js evBase screen = titleId) win 이 'vmu' 가 아닌데 상황판 표시가 VMU 면 fail
+  windowKindShown(u, x) {
+    const s = x.snap || {}; const rows = [].concat((Array.isArray(s.claudes) ? s.claudes : []).map(c => ['Claude', c]), (Array.isArray(s.procs) ? s.procs : []).map(c => ['프로세스', c]));
+    const shown = (wb, win) => wb === 0 ? 'VMO' : (win === 'vma' ? 'VMA' : `VMU#${wb}`);
+    const out = [];
+    for (const [what, c] of rows) {
+      const wbN = /^\d+$/.test(String(c.wb == null ? '' : c.wb)) ? Number(c.wb) : -1; if (!(wbN > 0)) continue;
+      const win = String(c.win || '').toLowerCase(); const scr = String(c.screen || '').trim();
+      if (scr || win === 'vmu') continue; const label = shown(wbN, win); if (!/^VMU/.test(label)) continue;
+      const t0 = Number(c.t0) || (x.now - (Number(c.sec) || 0) * 1000);
+      out.push({ level: 'fail', what: `VMA 실행이 상황판에 ${label} 로 표시됨`, detail: `${what} 실행 ${Number(c.sec) || 0}초, 화면 ID 없음, win '${c.win || ''}'(VMA 창이면 'vma'), 제목 '${String(c.title || '').slice(0, 40)}', label '${String(c.label || '').slice(0, 40)}', PID ${c.pid || '-'}`, key: `S13|U69|${wbN}|${c.pid || t0}`, ms: t0 });
+    }
+    return out;
+  },
   // U18 재개가 끊긴 단계를 처음부터 다시 돎(개선안 20261120151817_SELF_2 · UI 생성, UI 보완, CheckList 체인 공통)
   //   ① 단계 번호: 끊긴 체인 기록(chain_progress interruptedAt · resumeFrom 또는 cur+1)을 상태(state.json resumeRun)에 남김(재개하면 workbench 가 원본 기록을 지움).
   //      재개 실행 = 새 기록 resumedFrom 연결, 없으면 끊긴 뒤 같은 창(wb)·체인의 첫 chain.start. 그 runId 의 첫 step.start no 가 끊긴 단계보다 작으면 fail
@@ -583,35 +765,59 @@ const DETECTORS = {
   applyFailRepeat(u, x) {
     const out = []; const minN = u.params.countMin || 2; const winMs = (u.params.titleDays || 7) * DAY;
     // 개선안 20261126183411_SELF(L4 원장 20261124000718_VISION 단계 7): 준비 확인(orch-selfcheck preflight)을 통과한 뒤의 실패만 셈. '반영 실패(준비 확인)' 줄과 지금 준비 확인에서 막힐 안(대상 재진단)의 실패는 빼고, 원인 부류를 detail 에 적음
-    const isFail = w => /^반영 실패/.test(String(w || '').trim()) && !/^반영 실패 진단/.test(String(w || '').trim()) && !/^반영 실패\(준비 확인\)/.test(String(w || '').trim());
+    // 개선안 20261204121911_INC(L4 원장 20261204035043_VISION): 안내 글('반영 실패한 <id> 의 추가 항목 … 포함됨')은 반영 실패가 아님. 셈에서 뺌
+    //   '반영 안 됨' 중 반영할 수 없는 안(권한 막힘, 사람 작업, 변경 없음, 환경 대기, 실행 작업)은 반영 실패에서 빼고 detail 에 부류별 건수를 적음. 실례 20261202163134_SELF 3건(rm 권한 막힘)
+    //   개선안 20261210025907_SELF: 글 종류 판정은 applyFailKind 하나로 모음(history 줄에 kind 가 기록돼 있으면 그 값). fail, notApplicable 만 이 감지기 대상
+    //   원인 부류마다 따로 판정(harness.json orch.u21ByCause, user_checks.json U21 params.byCause, 둘 다 없으면 켬). false = 종전 합계 판정
+    const byCauseOn = x.cfg.u21ByCause !== false && u.params.byCause !== false;
     const sc = mod('orch-selfcheck'); const pfMemo = new Map(); const blocked = p => { if (!sc || typeof sc.preflight !== 'function') return false; if (!pfMemo.has(p.id)) { let r = null; try { r = sc.preflight(p, { busyFiles: [] }); } catch { r = null; } pfMemo.set(p.id, !!(r && !r.ok && r.kind === 'retarget')); } return pfMemo.get(p.id); };
-    const causeOf = w => { const t = String(w || ''); return /S11 /.test(t) ? '문장 규칙' : /게이트에서 새로 어긋난 항목/.test(t) ? '게이트 시험' : /Claude exit|시간 초과|결과 JSON 없음/.test(t) ? '실행 끊김' : /검증 실패/.test(t) ? '검증' : /반영 안 됨/.test(t) ? '반영 안 됨' : '기타'; };
     // 개선안 20261126223020_SELF: 고친 안으로 대체(superseded)된 안은 supersededBy 를 따라간 마지막 안이 반영 완료면 그 실패를 빼고 셈(orch-ladder.js lastOf 와 같은 조건)
     const byId = new Map((x.proposals || []).map(p => [p.id, p]));
     // 2026-11-27 사건 20261127_104631_R12_ALL(key S13|U21|count|20261126172039_SELF|…): 실패 뒤 같은 안이 반영 완료(applied)된 경우도 뺌.
     //   실례 172039_SELF(10:24 hook 쓰기 막힘 → 11-27 10:28 세션 반영), 095034_SELF(10:06 창 다시 로드 끊김 → 10:19 세션 반영)
     // 개선안 20261130090917_SELF: 판정 = orch-propstate.stateOf. 사람 판단 대기(hold) 안의 실패도 빼고 건수를 detail 에 적음(그 안은 U11 '사람 판단 대기' 경고에 나옴)
     const stOf = p => propState.stateOf(p, id => byId.get(id));
-    const fails = []; let skippedPf = 0; let skippedDone = 0; let skippedHold = 0;
-    for (const p of x.proposals || []) for (const h of p.history || []) { const ms = Date.parse(h.at || ''); if (isFail(h.what) && ms && x.now - ms < winMs) { if (blocked(p)) { skippedPf++; continue; } const st = stOf(p); if (st === 'done') { skippedDone++; continue; } if (st === 'hold') { skippedHold++; continue; } fails.push({ p, ms, what: String(h.what).slice(0, 80), cause: causeOf(h.what) }); } }
+    const fails = []; let skippedPf = 0; let skippedDone = 0; let skippedHold = 0; const skippedNa = {};
+    for (const p of x.proposals || []) for (const h of p.history || []) { const ms = Date.parse(h.at || ''); const fk = applyFailKind(h); if ((fk.kind === 'fail' || fk.kind === 'notApplicable') && ms && x.now - ms < winMs) { if (blocked(p)) { skippedPf++; continue; } const st = stOf(p); if (st === 'done') { skippedDone++; continue; } if (st === 'hold') { skippedHold++; continue; } if (fk.kind === 'notApplicable') { const na = fk.na || '기타'; if (x.now - ms < DAY) skippedNa[na] = (skippedNa[na] || 0) + 1; continue; } fails.push({ p, ms, what: String(h.what).slice(0, 80), cause: fk.cause }); } }
+    const naTxt = Object.keys(skippedNa).length ? ` · 반영할 수 없는 안 ${Object.entries(skippedNa).map(([k, n]) => `${k} ${n}`).join(', ')}건 제외` : '';
+    const skipTxt = `${skippedPf ? ` · 준비 확인에서 막힐 안의 실패 ${skippedPf}건 제외` : ''}${skippedDone ? ` · 고친 안 반영 완료 ${skippedDone}건 제외` : ''}${skippedHold ? ` · 사람 판단 대기 ${skippedHold}건 제외` : ''}${naTxt}`;
+    const raisedBy = new Map(); // 실패 → 이번에 올린 부류 묶음 key(제목 묶음 중복 판정용)
+    if (byCauseOn) {
+      // 원인 부류별 판정. x.state.u21LastBy[부류] = 그 부류를 fail 로 올린 마지막 실패 ms. 건수가 countMin 아래로 내려간 부류는 지움
+      delete x.state.u21Last; const lastBy = x.state.u21LastBy = Object.assign({}, x.state.u21LastBy || {});
+      const dayAll = fails.filter(f => x.now - f.ms < DAY).sort((a, b) => a.ms - b.ms); const groups = {};
+      for (const f of dayAll) (groups[f.cause] = groups[f.cause] || []).push(f);
+      for (const k of Object.keys(lastBy)) if (!groups[k] || groups[k].length < minN) delete lastBy[k];
+      const others = c => Object.entries(groups).filter(([k]) => k !== c).map(([k, v]) => `${k} ${v.length}`).join(', ');
+      for (const [cause, day] of Object.entries(groups)) {
+        if (day.length < minN) continue;
+        const last = day[day.length - 1]; const prev = Number(lastBy[cause]) || 0; const old = prev > 0 && last.ms < prev;
+        if (!old) lastBy[cause] = last.ms;
+        const oth = others(cause); for (const f of day) raisedBy.set(f, `S13|${u.id}|${cause}|${last.p.id}|${last.ms}`);
+        out.push({ level: old ? 'warn' : 'fail', what: `VMO 반영 실패 24시간 ${cause} ${day.length}건`, detail: `${old ? `이미 올린 실패, 뒤 실패는 처리됨(올린 마지막 실패 ${hm(prev)}) · ` : ''}원인 부류 ${cause} ${day.length}건${oth ? ` · 다른 부류(부류마다 ${minN}건 미만이면 따로 올리지 않음) ${oth}` : ''}${skipTxt} · 개선안 ${new Set(day.map(f => f.p.id)).size}개 · 마지막 ${hm(last.ms)} ${last.p.id} '${last.what}' · ${day.slice(-5).map(f => `${f.p.id} ${hm(f.ms)}`).join(', ')}`.slice(0, 600), key: `S13|${u.id}|${cause}|${last.p.id}|${last.ms}`, ms: last.ms });
+      }
+      if (!Object.keys(lastBy).length) delete x.state.u21LastBy;
+    }
     // 개선안 20261201174148_SELF(사건 20261201_164138_R12_ALL): x.state.u21Last = 건수 fail 로 올린 마지막 실패 ms. 건수가 countMin 아래로 내려가면 지움
     if (!fails.length) { delete x.state.u21Last; return out; }
     fails.sort((a, b) => a.ms - b.ms);
-    const day = fails.filter(f => x.now - f.ms < DAY);
-    if (day.length < minN) delete x.state.u21Last;
-    if (day.length >= minN) {
+    const day = byCauseOn ? [] : fails.filter(f => x.now - f.ms < DAY);
+    if (!byCauseOn && day.length < minN) delete x.state.u21Last;
+    if (!byCauseOn && day.length >= minN) {
       const last = day[day.length - 1];
       const byCause = {}; for (const f of day) byCause[f.cause] = (byCause[f.cause] || 0) + 1;
       // 나중 실패가 집계에서 빠져(done, hold) 남은 마지막 실패가 이미 올린 실패보다 앞이면 옛 실패로 사건을 다시 만들지 않음(warn)
       const u21Last = Number(x.state.u21Last) || 0; const old = u21Last > 0 && last.ms < u21Last;
       if (!old) x.state.u21Last = last.ms;
-      out.push({ level: old ? 'warn' : 'fail', what: `VMO 반영 실패 24시간 ${day.length}건`, detail: `${old ? `이미 올린 실패, 뒤 실패는 처리됨(올린 마지막 실패 ${hm(u21Last)}) · ` : ''}원인 부류 ${Object.entries(byCause).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}${skippedPf ? ` · 준비 확인에서 막힐 안의 실패 ${skippedPf}건 제외` : ''}${skippedDone ? ` · 고친 안 반영 완료 ${skippedDone}건 제외` : ''}${skippedHold ? ` · 사람 판단 대기 ${skippedHold}건 제외` : ''} · 개선안 ${new Set(day.map(f => f.p.id)).size}개 · 마지막 ${hm(last.ms)} ${last.p.id} '${last.what}' · ${day.slice(-5).map(f => `${f.p.id} ${hm(f.ms)}`).join(', ')}`.slice(0, 600), key: `S13|${u.id}|count|${last.p.id}|${last.ms}`, ms: last.ms });
+      out.push({ level: old ? 'warn' : 'fail', what: `VMO 반영 실패 24시간 ${day.length}건`, detail: `${old ? `이미 올린 실패, 뒤 실패는 처리됨(올린 마지막 실패 ${hm(u21Last)}) · ` : ''}원인 부류 ${Object.entries(byCause).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}${skipTxt} · 개선안 ${new Set(day.map(f => f.p.id)).size}개 · 마지막 ${hm(last.ms)} ${last.p.id} '${last.what}' · ${day.slice(-5).map(f => `${f.p.id} ${hm(f.ms)}`).join(', ')}`.slice(0, 600), key: `S13|${u.id}|count|${last.p.id}|${last.ms}`, ms: last.ms });
     }
     const byTitle = {};
     for (const f of fails) { const t = String(f.p.title || '').trim(); if (t) (byTitle[t] = byTitle[t] || []).push(f); }
     for (const [t, fs2] of Object.entries(byTitle)) {
       const last = fs2[fs2.length - 1]; if (fs2.length < minN || x.now - last.ms >= DAY) continue;
-      out.push({ level: 'fail', what: `같은 원인 반영 실패 ${fs2.length}회 ${t.slice(0, 40)}`, detail: `${fs2.map(f => `${f.p.id} ${hm(f.ms)}`).join(', ')} · 마지막 '${last.what}'`.slice(0, 600), key: `S13|${u.id}|title|${t.slice(0, 60)}|${fs2.length}`, ms: last.ms });
+      // 개선안 20261211083341_INC(사건 20261211_072818_R12_ALL): 제목 묶음의 실패가 하나도 빠짐없이 이번에 올린 부류 묶음에 들어 있으면 warn. 24시간 밖 실패나 안 올린 부류가 섞이면 종전대로 fail
+      const dupKeys = fs2.every(f => raisedBy.has(f)) ? [...new Set(fs2.map(f => raisedBy.get(f)))] : [];
+      out.push({ level: dupKeys.length ? 'warn' : 'fail', what: `같은 원인 반영 실패 ${fs2.length}회 ${t.slice(0, 40)}`, detail: `${dupKeys.length ? `부류 묶음으로 올림 ${dupKeys.join(', ')} · ` : ''}${fs2.map(f => `${f.p.id} ${hm(f.ms)}`).join(', ')} · 마지막 '${last.what}'`.slice(0, 600), key: `S13|${u.id}|title|${t.slice(0, 60)}|${fs2.length}`, ms: last.ms });
     }
     const incs = x.events.filter(e => e.type === 'incident' && e.sig);
     const sigOfInc = id => { const e = id && incs.find(v => v.id === id); return e ? e.sig : ''; };
@@ -839,12 +1045,15 @@ const DETECTORS = {
     if (seen && x.now - seen > (Number(x.cfg.selfLightMin) || 10) * 2 * 60000) return [];
     const base = `lastTry ${tx(lastTry)} · lastOk ${tx(lastOk)} · nextMs ${tx(nextMs)} · 갱신 주기 ${mm(per)}분`;
     // 2026-11-28 개선안 20261128055551_SELF: 로그인 토큰 만료(claude-usage.js:51)는 VM 결함 아님, Claude Code 를 쓰면 갱신 = 경고 1건만(사건 R12 안 올림).
-    //   근거 사건 20261128_054143_R12_ALL · ai_usage_state.json fails 8건 중 7건 토큰 만료. 그 밖의 오류(HTTP 429, ECONNRESET)와 err 없는 오래됨은 종전대로 fail
+    //   근거 사건 20261128_054143_R12_ALL · ai_usage_state.json fails 8건 중 7건 토큰 만료. 그 밖의 오류(HTTP 429)와 err 없는 오래됨은 종전대로 fail
     if (err && /토큰 만료/.test(err) && (!lastOk || x.now - lastOk > lim || lastTry > lastOk)) {
       out.push({ level: 'warn', what: 'AI 주간 한도 조회 멈춤(로그인 토큰 만료, Claude Code 를 쓰면 갱신)', detail: `${base}${lastOk ? ` · 마지막 정상 조회 ${mm(x.now - lastOk)}분 전` : ''} · 오류 ${err.slice(0, 120)}`, key: 'S13|U27|aiUsage|token', ms: lastTry || x.now });
       return out;
     }
     if (!lastOk || x.now - lastOk > lim) out.push({ level: 'fail', what: `AI 주간 한도 값 오래됨 ${lastOk ? mm(x.now - lastOk) + '분' : '정상 조회 없음'}`, detail: `${base} · 기준 ${mm(lim)}분(주기 2배, 최대 20분) 넘음${err ? ` · 마지막 오류 ${err.slice(0, 120)}` : ''}`, key: 'S13|U27|aiUsage|stale', ms: lastOk || lastTry || x.now });
+    // 2026-12-12 개선안 20261211192853_INC: 연결 일시 오류이고 마지막 정상 조회가 기준 안이면 경고만(사건 R12 안 올림). 재시도는 claude-usage.js 가 60초 뒤 함. 기준을 넘으면 위 stale 실패
+    //   근거 사건 20261211_192703_R12_ALL · ai_usage_state.json fails 20건 중 19건 연결 오류
+    else if (lastTry > lastOk && /ECONNRESET|ECONNABORTED|ETIMEDOUT|시간 초과/.test(err)) out.push({ level: 'warn', what: 'AI 주간 한도 조회 연결 일시 오류(다시 조회함)', detail: `${base} · 오류 ${err.slice(0, 160)}`, key: 'S13|U27|aiUsage|net', ms: lastTry });
     else if (lastTry > lastOk && err) out.push({ level: 'fail', what: 'AI 주간 한도 마지막 조회 실패', detail: `${base} · 오류 ${err.slice(0, 160)}`, key: 'S13|U27|aiUsage|err', ms: lastTry });
     return out;
   },
@@ -950,8 +1159,8 @@ const DETECTORS = {
   },
   // U32 창 다시 로드 뒤 VMO 컨설팅이 바로 기동하지 않음(개선안 20261126180937_SELF)
   //   읽는 기록: .vibe/orch/activations.jsonl(창 로드 = VM 기동) 마지막 줄, .vibe/orch/consult/meta.json lastMs, harness.json orch.consultEveryDays · consultEnabled
-  //   공백 = 마지막 컨설팅이 창 로드보다 앞이고 주기를 넘었는데(실행 기록 없음 포함) 새 실행 기록이 없음. 창 로드 때 이미 주기를 넘었으면 창 로드 뒤 graceMin(10)분부터 셈
-  //   (orch-consult.js init 의 창 연 뒤 25분 고정 대기도 공백으로 셈). 창 로드 뒤에 주기가 찼으면 1시간 타이머 몫으로 60분 + graceMin 뒤부터 셈. 실행 중이면 판정 안 함
+  //   공백 = 마지막 컨설팅이 창 로드보다 앞이고 주기를 넘었는데(실행 기록 없음 포함) 새 실행 기록이 없음. 창 로드 때 이미 주기를 넘었으면 창 로드 뒤 첫 실행 대기 + graceMin(10)분부터 셈
+  //   (첫 실행 대기 = orch-consult.js firstDelayMs(창 로드 시각). 읽지 못하면 graceMin 만 셈. 개선안 20261209191635_SELF). 창 로드 뒤에 주기가 찼으면 1시간 타이머 몫으로 60분 + graceMin 뒤부터 셈. 실행 중이면 판정 안 함
   // 2026-11-26 개선안 20261126191217_SELF(U33): 컨설팅 요청(consult.request) 뒤 waitMin(기본 3)분 안에 대기, 시작, 끝(consult.wait, consult.start, consult.end) 기록이 없으면 미응답. 24시간 안 요청만 봄
   consultNoResponse(u, x) {
     const waitMs = (Number((u.params || {}).waitMin) || 3) * 60000; const out = [];
@@ -964,6 +1173,7 @@ const DETECTORS = {
   },
   consultCadence(u, x) {
     const c = x.cfg; if (c.enabled === false || c.consultEnabled === false) return [];
+    if (require('./orch-vision').byRole(c)) return []; // 개선안 20261210173840_INC: 정기 컨설팅을 Role 컨설턴트가 맡음(타이머 없음) = 판정 안 함. Role 이 멈춰 있으면 종전대로 판정
     const lines = (() => { try { return fs.readFileSync(path.join(P().vibeDir, 'orch', 'activations.jsonl'), 'utf8').split('\n'); } catch { return []; } })();
     let A = 0; for (const ln of lines) { if (!ln.trim()) continue; try { const m = Number(JSON.parse(ln).ms) || 0; if (m <= x.now && m > A) A = m; } catch { /* 깨진 줄 */ } }
     if (!A) return [];
@@ -972,10 +1182,17 @@ const DETECTORS = {
     const cm = opts.mods && opts.mods['orch-consult'] ? opts.mods['orch-consult'] : null; // 실행 중 여부는 시험이나 init 된 모듈에서만 앎(파일 기록 없음)
     try { const live = cm || require('./orch-consult'); if (live && (!live.ready || live.ready()) && live.meta && live.meta().running) return []; } catch { /* 모듈 없음 */ }
     const per = Math.max(0.01, Number(c.consultEveryDays) || 1) * DAY; const grace = (Number((u.params || {}).graceMin) || 10) * 60000;
-    const dueAt = L ? L + per : 0; const dueAtLoad = !L || dueAt <= A; const from = dueAtLoad ? A + grace : dueAt + 60 * 60000 + grace;
+    // 개선안 20261204075517_INC: 첫 실행 대기는 25분 고정이 아님(orch-consult.js firstDelayMs). 모듈 값을 분으로 적고, 읽지 못하면 미확인
+    const fdMs = (() => { try { const m = cm || require('./orch-consult'); if (m && typeof m.firstDelayMs === 'function' && (!m.ready || m.ready())) { const v = Number(m.firstDelayMs(A)); if (v >= 0) return v; } } catch { /* 모듈 없음 */ } return null; })();
+    const dueAt = L ? L + per : 0; const dueAtLoad = !L || dueAt <= A; const from = dueAtLoad ? A + (fdMs || 0) + grace : dueAt + 60 * 60000 + grace;
     if (x.now < from) return [];
     const mm = ms => Math.round(ms / 60000);
-    return [{ level: 'fail', what: `창 로드 뒤 컨설팅 미기동 ${mm(x.now - A)}분`, detail: `창 로드 ${hm(A)}(activations.jsonl) · 마지막 컨설팅 ${L ? `${hm(L)}(${String(meta.lastResult || '').slice(0, 60)})` : '기록 없음'} · 주기 ${Number(c.consultEveryDays) || 1}일 · ${dueAtLoad ? '창 로드 때 이미 주기 넘음' : `주기 찬 시각 ${hm(dueAt)}`} · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)`, key: `S13|U32|${A}`, ms: A }];
+    // 개선안 20261204044617_SELF: 창 로드 뒤 BATCH JOB 때문에 미룬 기록(consult.hold, orch-consult.js batchBusy)이 60분 + graceMin 안이면 사유 있는 대기 = warn
+    let H = null; for (const e of x.events || []) { if (e && e.type === 'consult.hold' && (e.ms || 0) >= A && (e.ms || 0) <= x.now && (!H || e.ms > H.ms)) H = e; }
+    const base = `창 로드 ${hm(A)}(activations.jsonl) · 마지막 컨설팅 ${L ? `${hm(L)}(${String(meta.lastResult || '').slice(0, 60)})` : '기록 없음'} · 주기 ${Number(c.consultEveryDays) || 1}일 · ${dueAtLoad ? '창 로드 때 이미 주기 넘음' : `주기 찬 시각 ${hm(dueAt)}`}`;
+    if (H && x.now - H.ms <= 60 * 60000 + grace) return [{ level: 'warn', what: `컨설팅 대기(${String(H.why || '미룸 사유 없음').slice(0, 80)}) ${mm(x.now - A)}분, 마지막 미룸 ${hm(H.ms).slice(-5)}`, detail: `${base} · 창 로드 뒤 미룸 기록 ${(x.events || []).filter(e => e && e.type === 'consult.hold' && (e.ms || 0) >= A && (e.ms || 0) <= x.now).length}건(events.jsonl consult.hold) · 마지막 미룸 뒤 60분 + ${mm(grace)}분 넘게 새 기록이 없으면 fail`, key: `S13|U32|${A}`, ms: A }];
+    const fd = fdMs == null ? '미확인' : `${Math.round(fdMs / 6000) / 10}분`;
+    return [{ level: 'fail', what: `창 로드 뒤 컨설팅 미기동 ${mm(x.now - A)}분`, detail: `${base} · 창 연 뒤 첫 실행 대기 ${fd}(orch-consult.js firstDelayMs) · ${H ? `마지막 미룸 ${hm(H.ms)}(${String(H.why || '').slice(0, 60)}) 뒤 ${mm(x.now - H.ms)}분 새 기록 없음 · ` : ''}지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)`, key: `S13|U32|${A}`, ms: A }];
   },
   // U38 CheckList 측정이 엔진 변경 게이트에서 막힘(개선안 20261130222332_SELF · 2026-11-30 21:44, 21:52 SCP0005 exit 3)
   //   실패 = step.end FAIL 의 why '엔진 변경 게이트 실패' 또는 S8.checklistRun exit 3, 24시간 안. 사용자 중지(stopped)와 사용자가 닫은 사건의 실패는 뺌
@@ -1134,6 +1351,7 @@ const DETECTORS = {
   //   ① gate_blocked.jsonl 최근 24시간 줄(GATE 판정 뒤에도 없음 = gate, 막힌 요청 kind orphan = after)의 파일이 지금도 없고 그 파일을 after 로 기다리는 요청이 batch_requests.json 에 남음 → fail
   //   ② 선행 파일이 없고 만들 요청(진행 중 BATCH JOB req.gate, 대기 요청 gate)도 없는 요청(orch-batch.js orphanOf 와 같은 조건)을 처음 본 뒤 graceMin(10분) 넘음 → fail
   //   그 파일을 만들 요청이 줄에 있으면(GATE 판정 재시도 포함) 막힘 아님. 같은 파일은 1건(key S13|U41|<파일>)
+  //   개선안 20261205201829_INC: 묶은 안이 그 파일을 만드는 보류 재개 요청도 만들 요청임. 그 요청이 hold/ 아래 파일을 기다리면 fail 대신 '사용자 보류 연쇄' 경고 1건(사건 없음). hold/ 파일은 사용자가 재개할 때 만들어 막힘으로 세지 않음
   batchGateBlocked(u, x) {
     const out = []; if (x.cfg.batchMode === false) { delete x.state.u41; return out; }
     const graceMs = (Number(u.params.graceMin) || 10) * 60000; const c = batchCtx(); const hit = new Map();
@@ -1142,15 +1360,26 @@ const DETECTORS = {
     let lines = []; try { lines = fs.readFileSync(path.join(c.od, 'gate_blocked.jsonl'), 'utf8').split('\n'); } catch { /* 기록 없음 */ }
     for (const ln of lines) {
       if (!ln.trim()) continue; let g; try { g = JSON.parse(ln); } catch { continue; } const f = g && (g.gate || g.after); const ms = locMs(g && g.at);
-      if (!f || !ms || x.now - ms > DAY || c.has(f) || c.made(f) || !waitOn(f).length) continue;
+      if (!f || !ms || x.now - ms > DAY || c.has(f) || c.held(f) || c.made(f) || !waitOn(f).length) continue;
       add(f, `gate_blocked.jsonl ${g.at} ${g.kind === 'orphan' ? '막힌 요청' : 'GATE 판정 뒤에도 없음'}`, ms, g.id);
     }
     const seen = x.state.u41 || {}; const keep = {};
     for (const q of c.reqs) {
-      if (!q || !q.after || c.has(q.after) || c.made(q.after)) continue; const since = Number(seen[q.id]) || x.now; keep[q.id] = since;
+      if (!q || !q.after || c.has(q.after) || c.held(q.after) || c.made(q.after)) continue; const since = Number(seen[q.id]) || x.now; keep[q.id] = since;
       if (x.now - since > graceMs) add(q.after, `막힌 요청 ${q.id} ${Math.round((x.now - since) / 60000)}분(기준 ${Math.round(graceMs / 60000)}분)`, since, '');
     }
-    x.state.u41 = keep;
+    x.state.u41 = keep; const shown = new Set(); const inChain = new Set();
+    for (const q of c.reqs) {
+      if (!q || !q.after || c.has(q.after) || shown.has(c.abs(q.after))) continue; const mk = c.maker(q.after); const h = mk && c.reqs.find(r => r && r.id === mk.id); if (!h || !c.held(h.after) || c.has(h.after)) continue;
+      shown.add(c.abs(q.after)); inChain.add(c.abs(h.after)); const f =String(q.after).replace(/\\/g, '/'); const w = waitOn(f);
+      out.push({ level: 'warn', what: `BATCH JOB 사용자 보류 연쇄 요청 ${w.length}건 ${f}`, detail: `만들 요청 ${h.id} ${String(h.title || '').slice(0, 40)} · 이 요청은 재개 파일 ${h.after} 대기 · 기다리는 요청 ${w.map(r => `${r.id} ${String(r.title || '').slice(0, 40)}`).join(', ').slice(0, 300)}`, key: `S13|U41|hold|${f}`, ms: locMs(h.at) });
+    }
+    // 개선안 20261205201418_INC: hold/ 파일을 기다리는 요청은 '사람 보류' 경고 1건(사건 없음). 위 보류 연쇄에 나온 파일은 다시 적지 않음
+    for (const q of c.reqs) {
+      if (!q || !c.held(q.after) || c.has(q.after) || inChain.has(c.abs(q.after))) continue;
+      inChain.add(c.abs(q.after)); const f = String(q.after).replace(/\\/g, '/'); const w = waitOn(f);
+      out.push({ level: 'warn', what: `BATCH JOB 사람 보류 요청 ${w.length}건 ${f}`, detail: `재개 파일은 사용자가 재개할 때 만듦 · 기다리는 요청 ${w.map(r => `${r.id} ${String(r.title || '').slice(0, 40)}`).join(', ').slice(0, 300)}`, key: `S13|U41|hold|${f}`, ms: locMs(q.at) });
+    }
     for (const h of hit.values()) {
       const w = waitOn(h.file);
       out.push({ level: 'fail', what: `BATCH JOB 요청 ${w.length}건 선행 파일 없음 ${h.file}`, detail: `${h.src.join(' · ')} · 기다리는 요청 ${w.map(q => `${q.id} ${String(q.title || '').slice(0, 40)}`).join(', ').slice(0, 300)} · 만들 요청 없음 · 기록 ${h.batch ? `.vibe/orch/batches/${h.batch}.md` : '미확인'} · REPORT ${path.posix.dirname(h.file)}/REPORT.md`, key: `S13|U41|${h.file}`, ms: h.at });
@@ -1160,23 +1389,29 @@ const DETECTORS = {
   // U43, U44 BATCH JOB 이 실행 중 다음 항목으로 넘어가지 않음(개선안 20261202165312_SELF, 2026-12-02 15:21, 15:40 지적)
   //   batch.json phase run, 멈춤 아님, 남은 항목 있음(endedN < 목록 길이), 목록 안 중 반영 중(applying) 없음
   //   기준 시각 = 마지막 항목 끝(lastEndMs, 없으면 runMs), 목록 안 반영 시작(applyStartMs), 목록 안 selfcheck.autoapply 중 늦은 것
-  //   기준 시각 뒤 stepMin(5분) 넘게 다음 항목 시작 기록 없음 → fail. 대기 사유 = 다음 항목 상태, waitNote(선행 파일, 부하), 대기 시각, 사람 보류, 자가진단 실행 기록
+  //   기준 시각 뒤 stepMin(5분) 넘게 다음 항목 시작 기록 없음 → fail. 대기 사유 = 다음 항목 상태, waitNote(선행 파일, 부하), 시작 대기 사유(orch-batch.js getWaitWhy), 대기 시각, 사람 보류, 자가진단 실행 기록
+  //   PC 멈춤 구간(watch.suspend)은 경과에서 뺌(개선안 20261212084130_INC, 12-12 08:37 사례 7분 → 46초)
   //   목록 다 끝남, batch.json 없음은 U46(batchStepStall) 이 봄. U43, U44 두 항목이 같은 key 를 써서 1건으로 묶음
   batchJobStall(u, x) {
     const out = []; if (x.cfg.batchMode === false) return out;
     const stepMs = (Number(u.params.stepMin) || 5) * 60000; const mm = ms => Math.round(ms / 60000); const b = batchCtx().b;
     if (!b || !b.id || b.phase !== 'run' || b.paused) return out;
     const order = Array.isArray(b.order) ? b.order.map(String) : []; if (!order.length || Number(b.endedN) >= order.length) return out;
+    // 개선안 20261210125021_VISION 단계 4: BATCH JOB 처리 속도(U3 에서 넘겨받음). run 시작 뒤 시간당 끝낸 항목과 남은 항목 수를 표시(warn)
+    { const runMs = Number(b.runMs) || 0; const h = runMs ? (x.now - runMs) / 3600000 : 0; const n = Number(b.endedN) || 0;
+      if (h >= 0.05) out.push({ level: 'warn', what: `BATCH JOB ${b.id} 처리 속도 시간당 ${Math.round(n / h * 10) / 10}건`, detail: `run 시작 ${hm(runMs)} 뒤 ${Math.round(h * 10) / 10}시간, 끝 ${n}/${order.length}, 남은 항목 ${order.length - n}건 · 기록 .vibe/orch/batches/${b.id}.md`, key: `S13|U43|rate|${b.id}` }); }
     const inOrder = new Set(order); const props = (x.proposals || []).filter(p => p && inOrder.has(String(p.id)));
     if (props.some(p => p.status === 'applying')) return out;
     let since = Number(b.lastEndMs) || Number(b.runMs) || 0; for (const p of props) since = Math.max(since, Number(p.applyStartMs) || 0);
     for (const e of x.events) if (e.type === 'selfcheck.autoapply' && inOrder.has(String(e.id))) since = Math.max(since, e.ms || 0);
-    if (!since || x.now - since <= stepMs) return out;
+    if (!since) return out; const slept = sleptBetween(x.events, since, x.now); const waitMs = x.now - since - slept; if (waitMs <= stepMs) return out;
     const byId = new Map(props.map(p => [String(p.id), p])); const byGet = id => byId.get(String(id));
     const next = order.map(byGet).find(p => p && !['applied', 'rejected', 'superseded', 'planned'].includes(p.status) && propState.stateOf(p, byGet) === 'open');
     const sc = x.events.filter(e => e.type === 'selfcheck' && (e.ms || 0) > since).pop();
-    const why = next ? [`다음 항목 ${next.id} 상태 ${next.status || '미확인'}`, next.waitNote ? `대기 사유 ${String(next.waitNote).slice(0, 80)}` : '대기 사유 기록 없음', Number(next.autoWaitMs) > x.now ? `대기 끝 ${hm(Number(next.autoWaitMs))}` : '', next.userHold ? '사람 보류' : '', next.claimedBy ? `세션 ${next.claimedBy} 가 맡음` : ''].filter(Boolean).join(' · ') : '남은 항목의 안을 찾지 못함';
-    out.push({ level: 'fail', what: `BATCH JOB 다음 항목 시작 안 됨 ${mm(x.now - since)}분 ${b.id}`, detail: `BATCH JOB ${b.id}${b.req && b.req.title ? ` ${String(b.req.title).slice(0, 60)}` : ''} 단계 run, 끝 ${Number(b.endedN) || 0}/${order.length}, 마지막 끝 또는 시작 ${hm(since)}, 기준 ${mm(stepMs)}분 · ${why} · 자가진단 ${sc ? `${hm(sc.ms || 0)} ${String(sc.why || '').slice(0, 40)}` : '기준 시각 뒤 기록 없음'} · 기록 .vibe/orch/batches/${b.id}.md`, key: `S13|U43|${b.id}`, ms: since });
+    // 개선안 20261204090824_INC: 안의 waitNote 와 자가진단이 orch-batch 메모리에 적은 시작 대기 사유(getWaitWhy, 10분 안, 예 'AI 가 다른 일 중')를 같이 적음. 판정(fail)은 그대로
+    const bt = mod('orch-batch'); const notes = [next && next.waitNote, bt && bt.getWaitWhy ? bt.getWaitWhy(x.now) : ''].map(s => String(s || '').trim().slice(0, 80)).filter(Boolean);
+    const why = next ? [`다음 항목 ${next.id} 상태 ${next.status || '미확인'}`, notes.length ? `대기 사유 ${notes.join(', ')}` : '대기 사유 기록 없음', Number(next.autoWaitMs) > x.now ? `대기 끝 ${hm(Number(next.autoWaitMs))}` : '', next.userHold ? '사람 보류' : '', next.claimedBy ? `세션 ${next.claimedBy} 가 맡음` : ''].filter(Boolean).join(' · ') : '남은 항목의 안을 찾지 못함';
+    out.push({ level: 'fail', what: `BATCH JOB 다음 항목 시작 안 됨 ${mm(waitMs)}분 ${b.id}`, detail: `BATCH JOB ${b.id}${b.req && b.req.title ? ` ${String(b.req.title).slice(0, 60)}` : ''} 단계 run, 끝 ${Number(b.endedN) || 0}/${order.length}, 마지막 끝 또는 시작 ${hm(since)}${slept ? `, 멈춤 ${mm(slept)}분 뺌` : ''}, 기준 ${mm(stepMs)}분 · ${why} · 자가진단 ${sc ? `${hm(sc.ms || 0)} ${String(sc.why || '').slice(0, 40)}` : '기준 시각 뒤 기록 없음'} · 기록 .vibe/orch/batches/${b.id}.md`, key: `S13|U43|${b.id}`, ms: since });
     return out;
   },
   // U46 BATCH JOB 이 다음 단계로 넘어가지 않음(개선안 20261203043317_SELF, 2026-12-02 16:55 지적)
@@ -1214,7 +1449,57 @@ const DETECTORS = {
     for (const [id, r] of by) {
       if (r.fail.length < minN) continue; const lastF = Math.max(...r.fail.map(e => e.ms || 0)); if (r.okMs > lastF) continue;
       const p = byId(id); if (p && propState.stateOf(p, byId) !== 'open') continue;
-      out.push({ level: 'fail', what: `BATCH JOB 항목 반영 ${r.fail.length}회 실패 ${id}`, detail: `BATCH JOB ${b.id} 목록 항목 ${id} ${r.title.slice(0, 80)} · 실패 ${r.fail.map(e => `${hm(e.ms || 0)} ${e.status || ''}`.trim()).join(', ')}(events.jsonl selfcheck.autoapply) · 실패 뒤 반영 성공 없음 · 지금 상태 ${p ? p.status : '안 없음'}`, key: `S13|U47|${id}`, ms: lastF });
+      const ls = lineShiftFail(p);
+      out.push({ level: 'fail', what: `BATCH JOB 항목 반영 ${r.fail.length}회 실패 ${id}`, detail: `BATCH JOB ${b.id} 목록 항목 ${id} ${r.title.slice(0, 80)} · 실패 ${r.fail.map(e => `${hm(e.ms || 0)} ${e.status || ''}`.trim()).join(', ')}(events.jsonl selfcheck.autoapply) · 실패 뒤 반영 성공 없음 · 지금 상태 ${p ? p.status : '안 없음'}${ls ? ` · 줄 이동 거짓 실패(새로 어긋난 항목 ${ls.n}건 = 반영 전 기준 ${ls.n}건, 파일:줄만 다름: ${ls.pos.slice(0, 3).join(', ')}${ls.same ? ` · 앞 실패 ${ls.same} 와 같은 항목, 위치만 다름` : ''})` : ''}`, key: `S13|U47|${id}`, ms: lastF, lineShift: !!ls });
+    }
+    return out;
+  },
+  // U59 BATCH JOB 요청을 항목이 남은 채 완료로 기록함(개선안 20261204091332_SELF, 2026-12-03 17:45 지적: P4 343건 중 212건 끝, 나머지 실행 중인데 완료로 판정)
+  //   ① 최근 24시간 batch_history.jsonl 마무리 줄의 left(마무리 시각에 running, pending 이던 항목)가 1건 이상(left 칸이 없으면 n - ended) → fail
+  //      기록 문서(batches/<id>.md)의 마무리 줄 사유가 '사용자 중단'이면 warn(사건 없음). 같은 id 가 여러 번 마무리되면 마지막 줄만 봄
+  //   ② 마무리 줄이 있는데 같은 id 의 batch.json 이 남아 있고 끝나지 않은 항목이 1건 이상 → fail. 마무리 뒤 같은 id 로 다시 시작한 것(batch.json at 이 end 보다 늦음)은 뺌
+  //   마무리 뒤 일괄로 넘긴 추가 항목(deferred)은 요청 항목이 아니라 세지 않음
+  batchPrematureDone(u, x) {
+    const out = []; if (x.cfg.batchMode === false) return out; const c = batchCtx(); const b = c.b; const last = new Map();
+    let lines = []; try { lines = fs.readFileSync(path.join(c.od, 'batch_history.jsonl'), 'utf8').split('\n'); } catch { /* 기록 없음 */ }
+    for (const ln of lines) { if (!ln.trim()) continue; let h; try { h = JSON.parse(ln); } catch { continue; } if (h && h.id && locMs(h.end)) last.set(String(h.id), h); }
+    const byId = new Map((x.proposals || []).filter(p => p && p.id).map(p => [String(p.id), p]));
+    const states = ids => { const m = {}; for (const id of ids) { const p = byId.get(String(id)); const s = (p && p.status) || '안 없음'; m[s] = (m[s] || 0) + 1; } return Object.entries(m).map(([k, n]) => `${k} ${n}건`).join(', '); };
+    for (const h of last.values()) {
+      const id = String(h.id); const end = locMs(h.end); const name = `BATCH JOB ${id}${h.title ? ` ${String(h.title).slice(0, 60)}` : ''}`; const md = `.vibe/orch/batches/${id}.md`;
+      if (b && String(b.id) === id && locMs(b.at) <= end) {
+        const order = (Array.isArray(b.order) && b.order.length ? b.order : b.ids || []).map(String); const open = order.length - (Number(b.endedN) || 0);
+        if (open > 0) { out.push({ level: 'fail', what: `BATCH JOB 완료 기록 뒤에도 남은 항목 ${open}건 ${id}`, detail: `${name} · 완료 기록 ${h.end} · batch.json 단계 ${b.phase || '미확인'}, 끝 ${Number(b.endedN) || 0}/${order.length} · 항목 상태 ${states(order)} · 기록 ${md}`, key: `S13|U59|${id}`, ms: end }); continue; }
+      }
+      if (x.now - end > DAY) continue;
+      const left = Array.isArray(h.left) ? h.left.map(String) : []; const n = left.length || Math.max(0, (Number(h.n) || 0) - (Number(h.ended) || 0)); if (!n) continue;
+      let why = ''; try { const t = fs.readFileSync(path.join(c.od, 'batches', `${id}.md`), 'utf8').split('\n').filter(l => l.startsWith('마무리 ')).pop() || ''; why = (t.match(/\((사용자 중단 [^)]*|[\d.]+시간 동안 끝난 항목 없음)\)/) || [])[1] || ''; } catch { /* 기록 문서 없음 */ }
+      const user = why.startsWith('사용자 중단');
+      out.push({ level: user ? 'warn' : 'fail', what: `BATCH JOB ${user ? '사용자 중단' : '완료 기록'} 때 남은 항목 ${n}건 ${id}`, detail: `${name} · 완료 기록 ${h.end}, 끝 ${Number(h.ended) || 0}/${Number(h.n) || 0} · 마무리 사유 ${why || '미확인'}${left.length ? ` · 남은 항목 ${left.slice(0, 5).join(', ')}${left.length > 5 ? ` 외 ${left.length - 5}건` : ''} · 지금 상태 ${states(left)}` : ''} · 기록 ${md}`, key: `S13|U59|${id}`, ms: end });
+    }
+    return out;
+  },
+  // U52 BATCH JOB 항목이 반영 전 점검에 오래 머묾(개선안 20261204042623_SELF_2, 2026-12-03 13:49 지적: 133, 160, 185, 191번이 28분 넘게 반영 전 점검)
+  //   batch.json 항목에는 단계 칸이 없음. 화면 문구와 같은 조건(orch-batch.js stepOf)으로 개선안 기록을 봄: status approved, 또는 pending 이고 autoTried
+  //   시작 시각 = autoMs. approved 는 마지막 승인 줄(history)이 더 늦으면 그 시각. PC 멈춤 구간(watch.suspend)은 뺌
+  //   한 묶음 = 앞 항목과 시작 차이 groupSec(60초) 이하. 1건이면 stepMin(10분), 2건 이상이면 groupMin(8분) 넘을 때 묶음마다 fail 1건
+  //   기준 근거 = 개선안 1,871건의 autoMs ~ applyStartMs: 95% 가 421초 이하, 600초 초과 26건(2026-12-13 측정)
+  //   검사별 소요 = selfcheck/result.json checks 중 시작 뒤에 잰 것(gate_blocked.jsonl 에는 검사별 소요 칸이 없음)
+  preGateSlow(u, x) {
+    const out = []; if (x.cfg.batchMode === false) return out; const b = batchCtx().b; if (!b || !b.id || b.phase !== 'run') return out;
+    const stepMs = (Number(u.params.stepMin) || 10) * 60000; const groupMs = (Number(u.params.groupMin) || 8) * 60000; const gap = (Number(u.params.groupSec) || 60) * 1000; const mm = ms => Math.floor(ms / 60000);
+    const no = new Map(); for (const id of [...(Array.isArray(b.order) ? b.order : []), ...(Array.isArray(b.ids) ? b.ids : [])].map(String)) if (!no.has(id)) no.set(id, no.size + 1);
+    const okMs = p => (p.history || []).filter(h => h && /^(승인|대기한 승인으로 반영 시작)$/.test(String(h.what || ''))).reduce((m, h) => Math.max(m, locMs(h.at)), 0);
+    const rows = (x.proposals || []).filter(p => p && no.has(String(p.id)) && (p.status === 'approved' || (p.status === 'pending' && p.autoTried)))
+      .map(p => ({ p, since: Math.max(Number(p.autoMs) || 0, p.status === 'approved' ? okMs(p) : 0) })).filter(r => r.since > 0).sort((a, c) => a.since - c.since);
+    const groups = []; for (const r of rows) { const g = groups[groups.length - 1]; if (g && r.since - g[g.length - 1].since <= gap) g.push(r); else groups.push([r]); }
+    for (const g of groups) {
+      const since = g[0].since; const slept = sleptBetween(x.events, since, x.now); const wait = x.now - since - slept; const lim = g.length > 1 ? groupMs : stepMs; if (wait <= lim) continue;
+      const rel = slotLedger(x.events, x.now).pidAt.slice(1).map(v => v[0]).filter(t => t > since);
+      const runs = x.events.filter(e => e.type === 'selfcheck' && (e.ms || 0) > since).slice(-3).map(e => `${hm(e.ms)} ${String(e.why || '').slice(0, 30)} ${Number(e.sec) || 0}초`);
+      const rj = readJson(path.join(P().vibeDir, 'orch', 'selfcheck', 'result.json'), null);
+      const per = Object.entries((rj && rj.checks) || {}).map(([k, c]) => ({ k, ms: Number(c && c.ms) || 0, at: locMs(c && c.at) })).filter(c => c.ms > 0 && c.at >= since).sort((a, c) => c.ms - a.ms).slice(0, 3);
+      out.push({ level: 'fail', what: `BATCH JOB 항목 ${g.length}건 반영 전 점검 ${mm(wait)}분째(기준 ${mm(lim)}분) ${b.id}`, detail: `시작 ${hm(since)}${slept ? `, 멈춤 ${mm(slept)}분 뺌` : ''} · 항목 ${g.slice(0, 5).map(r => `${no.get(String(r.p.id))}번 ${r.p.id}(${r.p.status}) ${String(r.p.title || '').slice(0, 40)}`).join(', ')}${g.length > 5 ? ` 외 ${g.length - 5}건` : ''} · 시작 뒤 창 다시 로드 ${rel.length ? rel.slice(-3).map(t => hm(t)).join(', ') : '기록 없음'} · 자가진단 ${runs.length ? runs.join(', ') : '시작 뒤 기록 없음'} · 검사별 소요 상위 ${per.length ? per.map(c => `${c.k} ${Math.round(c.ms / 100) / 10}초`).join(', ') : '시작 뒤 기록 없음'} · 기록 .vibe/orch/batches/${b.id}.md`, key: `S13|U52|${b.id}|${since}`, ms: since });
     }
     return out;
   },
@@ -1242,7 +1527,7 @@ const DETECTORS = {
         const p = get(id); if (can >= N) break; if (!p || p.status !== 'pending') continue;
         if (dps(id).some(d => ids.has(d) && !done(d)) || [...run, ...pick].some(q => dps(String(q.id)).includes(id))) continue;
         if (noPar(p)) { if (!can) { can = 1; pick.push(p); break; } continue; }
-        const t = tg(p); if (t.some(f => used.has(f))) continue; pick.push(p); can++; t.forEach(f => used.add(f));
+        const t = tg(p); if (t.some(f => used.has(f))) continue; if (bt && typeof bt.coreClash === 'function' && bt.coreClash(p, [...run, ...pick])) continue; /* 2026-12-10 반영 경로, 공용 파일 안은 묶음에 1건 */ pick.push(p); can++; t.forEach(f => used.add(f));
       }
     }
     if (can < 2 || run.length >= Math.min(N, can)) { delete x.state.u45; return out; }
@@ -1304,15 +1589,1078 @@ const DETECTORS = {
     }
     return out;
   },
+  // U48 사용자가 실행하지 않은 VMW CheckList 작업이 진행 중으로 보이고 누가 왜 띄웠는지 알 수 없음(개선안 20261203112018_SELF, 2026-12-03 08:52 지적)
+  //   실행 중 작업 = 24시간 안 마지막 job.start 뒤 job.end, job.delete, job.autodelete, user.stop 없음. 시작 주체 근거(하나라도 있으면 통과):
+  //   ① job.start 의 by, origin, startedBy, trigger 칸 ② 같은 작업 job.request(rerun, resume) 또는 job.item.requeue 가 시작 전 120초 안 ③ 같은 작업 chain.resume 이 시작 전 120초 안
+  //   근거 없음 = fail. 작업 ID 없는 job.item.start(실행 중) = fail. procs.jsonl 의 시작 뒤 120초 안 workbench, job-runner, chain-runner 프로세스 PID 를 근거에 붙임
+  jobOriginMissing(u, x) {
+    const out = []; const ev = x.events || []; const win = (u.params.originWinSec || 120) * 1000;
+    const ORIGIN = ['by', 'origin', 'startedBy', 'trigger']; const ENDS = new Set(['job.end', 'job.delete', 'job.autodelete', 'user.stop']);
+    const last = new Map(); const ended = new Map();
+    for (const e of ev) {
+      if (!e) continue; const ms = Number(e.ms) || 0;
+      if (e.type === 'job.start' && e.job) { const p = last.get(e.job); if (!p || ms >= (Number(p.ms) || 0)) last.set(e.job, e); }
+      else if (ENDS.has(e.type) && e.job) { if (ms > (ended.get(e.job) || 0)) ended.set(e.job, ms); }
+    }
+    const procs = (() => { try { return opts.procs ? opts.procs() : procTail(); } catch (e) { errlog.note('orch-usercheck', 'procs', e); return []; } })();
+    const pidsAfter = t => procs.filter(p => p && p.ev === 'start' && /^(workbench|job-runner|chain-runner)$/.test(String(p.mod || '')) && (Number(p.ms) || 0) >= t && (Number(p.ms) || 0) <= t + win).map(p => p.pid);
+    for (const [id, s] of last) {
+      const t = Number(s.ms) || 0; if (!t || x.now - t > DAY || (ended.get(id) || 0) >= t) continue;
+      const own = ORIGIN.map(k => s[k]).find(v => String(v || '').trim()); if (own) continue;
+      const near = ev.find(e => e && e.job === id && (Number(e.ms) || 0) <= t && t - (Number(e.ms) || 0) <= win && ((e.type === 'job.request' && /^(rerun|resume)$/.test(String(e.action || ''))) || e.type === 'job.item.requeue' || e.type === 'chain.resume'));
+      if (near) continue;
+      const pids = pidsAfter(t);
+      out.push({ level: 'fail', what: `VMW 작업 ${id} 시작 주체 기록 없음(실행 중)`, detail: `업무 '${s.label || '-'}' 시작 ${hm(t)} · job.start 칸 ${ORIGIN.join(', ')} 없음 · 시작 전 ${win / 1000}초 안 같은 작업 job.request(rerun, resume), job.item.requeue, chain.resume 없음 · 시작 뒤 프로세스 ${pids.length ? `PID ${pids.join(', ')}` : '없음'}(procs.jsonl) · 기록 events.jsonl`, key: `S13|${u.id}|${id}|${t}`, ms: t });
+    }
+    const itemEnd = new Map(); for (const e of ev) if (e && e.type === 'job.item.end') itemEnd.set(String(e.screen || '').toUpperCase(), Math.max(itemEnd.get(String(e.screen || '').toUpperCase()) || 0, Number(e.ms) || 0));
+    for (const e of ev) {
+      if (!e || e.type !== 'job.item.start' || String(e.job || '').trim()) continue; const t = Number(e.ms) || 0; const scr = String(e.screen || '').toUpperCase();
+      if (!t || x.now - t > DAY || (itemEnd.get(scr) || 0) >= t) continue;
+      out.push({ level: 'fail', what: `작업 ID 없는 VMW 실행 ${scr || '-'}`, detail: `job.item.start ${hm(t)} 업무 '${e.label || '-'}' 작업 ID 빈 값. 같은 화면 job.item.end 없음(실행 중). 기록 events.jsonl`, key: `S13|${u.id}|nojob|${scr}|${t}`, ms: t });
+    }
+    return out;
+  },
+  // U49 개선안 반영 게이트 소요가 김(개선안 20261203112020_SELF, 2026-12-03 11:00 지적 '게이트 시간이 너무 길어요'. 그때 게이트 10:15~11:02 4회 572.7~632.4초, selfcheck/history.jsonl)
+  //   기록 = events.jsonl type selfcheck, why '개선안 반영 게이트'로 시작(orch-selfcheck run() 끝 줄: ms 끝 시각, sec 소요, ran, propId, restaleNo, staleWhy)
+  //   게이트 1회 = 같은 propId 회차 중 앞 회차 끝과 다음 회차 시작(ms - sec) 간격이 gapSec(기본 60) 이하인 묶음(S1, S4 → S1, S2, S4 → 다시 잼)
+  //   판정 = 24시간 안 묶음의 첫 시작 ~ 마지막 끝이 maxSec(기본 300) 넘으면 fail. 검사별 소요는 selfcheck/result.json checks[id].ms 중 그 구간에 잰 것만 상위 3개(없으면 기록 없음 표시)
+  //   게이트 직전 waitIdle(실행 중 점검 기다림) 시간은 기록이 없어 묶음 소요에 들어가지 않음
+  gateDurationLong(u, x) {
+    const out = []; const maxMs = (Number(u.params.maxSec) || 300) * 1000; const gap = (Number(u.params.gapSec) || 60) * 1000;
+    const rows = (x.events || []).filter(e => e && e.type === 'selfcheck' && /^개선안 반영 게이트/.test(String(e.why || '')) && Number(e.ms) > 0 && x.now - Number(e.ms) <= DAY)
+      .map(e => ({ e, end: Number(e.ms), start: Number(e.ms) - (Number(e.sec) || 0) * 1000, pid: String(e.propId || '') })).sort((a, b) => a.start - b.start);
+    const groups = []; const open = new Map();
+    for (const r of rows) { const g = open.get(r.pid); if (g && r.start - g.end <= gap) { g.rows.push(r); g.end = Math.max(g.end, r.end); } else { const n = { pid: r.pid, start: r.start, end: r.end, rows: [r] }; groups.push(n); open.set(r.pid, n); } }
+    const T = s => Date.parse(/T/.test(String(s || '')) ? s : String(s || '').replace(' ', 'T'));
+    const rj = readJson(path.join(P().vibeDir, 'orch', 'selfcheck', 'result.json'), null); const chks = (rj && rj.checks) || {};
+    for (const g of groups) {
+      const dur = g.end - g.start; if (dur <= maxMs) continue;
+      const per = Object.entries(chks).map(([k, c]) => ({ k, ms: Number(c && c.ms) || 0, at: T(c && c.at) })).filter(c => c.ms > 0 && Number.isFinite(c.at) && c.at >= g.start - 1000 && c.at <= g.end + 1000).sort((a, b) => b.ms - a.ms).slice(0, 3);
+      const top = per.length ? `검사별 소요 상위 ${per.map(c => `${c.k} ${Math.round(c.ms / 100) / 10}초`).join(', ')}(selfcheck/result.json)` : '검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음)';
+      const runs = g.rows.map(r => `${hm(r.end)} ${(r.e.ran || []).join(',')} ${r.e.sec}초${r.e.restaleNo ? ` 다시 잼 ${r.e.restaleNo}` : ''}${r.e.staleWhy ? `(${String(r.e.staleWhy).slice(0, 80)})` : ''}`).join(' · ');
+      out.push({ level: 'fail', what: `개선안 반영 게이트 ${Math.round(dur / 1000)}초(기준 ${maxMs / 1000}초) ${g.pid || '안 id 없음'}`, detail: `${hm(g.start)}~${hm(g.end)} 회차 ${g.rows.length}개: ${runs} · ${top} · 기록 events.jsonl selfcheck`.slice(0, 700), key: `S13|${u.id}|${g.pid}|${Math.round(g.start)}`, ms: g.end });
+    }
+    return out;
+  },
+  // U50 사람 판단 대기, 반려로 분류했는데 처리할 수 있던 개선안(개선안 20261204042622_SELF · 사용자 지적 2026-12-03 11:44 '3건 중 2건은 처리 가능')
+  //   대상 = winHours(24시간) 안에 분류된 안: 사람 판단 대기(orch-propstate.stateOf hold) 또는 VMO 가 반려(history '반려' 줄 by VMO…)
+  //   승인 예외 = 저장소 밖 경로, .claude/settings*.json, 실행 hook 스크립트(.claude/hooks, tools/Harness/hooks), 작업 모드(harness.json 의 repairScope 변경),
+  //     DB MODE(harness.json repairScope ≠ DB_FE)의 nscm-fe·nscm-be, GSCM/(AS-IS 소스). orch-selfcheck.js NO_HUMAN_EXCEPT, autoEligible 과 같은 목록
+  //   예외 밖 대상이 1개 이상이고 before_after 가 있으면 오판으로 셈(사용자 지시 2026-12-03 '처리 가능한 부분은 최대한 권장안으로'). 사용자가 반려한 안, 반영 완료로 끝난 안은 뺌
+  //   반영 실패 진단이 할 일 없음으로 반려한 안(p.repair decision reject, cause 있음 · orch-selfcheck.js repairPrompt)도 뺌. 포기로 끝난 반려(같은 원래 안 반복 실패, 진단 결과 없음 2번, 고친 안 내용 빔)는 셈(개선안 20261210122129_INC)
+  humanWaitOverReject(u, x) {
+    const out = []; const win = (Number(u.params.winHours) || 24) * 3600000; const T = v => Date.parse(String(v || '').trim().replace(' ', 'T')) || 0;
+    const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}; const scope = String(h.repairScope || 'DB_ONLY');
+    const byId = id => x.proposals.find(q => q && q.id === id) || null;
+    const exceptOf = (t, p) => {
+      const n = String(t || '').trim().replace(/\\/g, '/').replace(/^\.\//, '');
+      if (/(^|\/)\.\.(\/|$)/.test(n) || /^[A-Za-z]:|^\/|^%/.test(n)) return '저장소 밖';
+      if (/^\.claude\/settings(?:\.local)?\.json$/i.test(n)) return '.claude 설정';
+      if (/^(?:\.claude|tools\/Harness)\/hooks\//i.test(n)) return '실행 hook';
+      if (/^tools\/Harness\/harness\.json$/i.test(n) && /repairScope|작업 모드/.test(String(p.before_after || ''))) return '작업 모드';
+      if (/^GSCM\//i.test(n)) return 'AS-IS 소스';
+      if (scope !== 'DB_FE' && /^nscm-(?:fe|be)\//i.test(n)) return 'DB MODE FE·BE';
+      return '';
+    };
+    const rows = [];
+    for (const p of x.proposals) {
+      if (!p || !p.id) continue; const hist = Array.isArray(p.history) ? p.history : []; let kind = ''; let at = 0;
+      if (p.status === 'rejected') {
+        const r = hist.filter(e => /^반려/.test(String(e.what || '').trim())).pop(); if (!r || !/^VMO/.test(String(r.by || ''))) continue;
+        let rp = p.repair; if (typeof rp === 'string') { try { rp = JSON.parse(rp); } catch { rp = null; } }
+        if (rp && rp.decision === 'reject' && String(rp.cause || '').trim()) continue;
+        kind = '반려'; at = T(r.at);
+      } else if (propState.stateOf(p, byId) === 'hold') {
+        kind = '사람 판단 대기'; at = hist.length ? T(hist[hist.length - 1].at) : Number(p.ms) || 0;
+      } else continue;
+      if (!at || x.now - at > win) continue;
+      if (!String(p.before_after || '').trim()) continue;
+      const ts = (p.targets || []).map(String).filter(t => t.trim()); if (!ts.length) continue;
+      const ok = ts.filter(t => !exceptOf(t, p)); if (!ok.length) continue;
+      const ex = ts.filter(t => exceptOf(t, p)).map(t => `${t}(${exceptOf(t, p)})`);
+      rows.push({ p, kind, at, ok, ex });
+    }
+    if (!rows.length) return out;
+    rows.sort((a, b) => a.at - b.at); const last = rows[rows.length - 1];
+    out.push({ level: 'fail', what: `처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 ${rows.length}건`, detail: `${Math.round(win / 3600000)}시간 안 · 작업 모드 ${scope} · ${rows.slice(-8).map(r => `${r.p.id} ${r.kind} ${hm(r.at)} · 처리 가능 대상 ${r.ok.slice(0, 3).join(', ')}${r.ok.length > 3 ? ` 외 ${r.ok.length - 3}개` : ''}${r.ex.length ? ` · 예외 ${r.ex.slice(0, 2).join(', ')}` : ''}`).join(' / ')}`.slice(0, 900), key: `S13|${u.id}|${last.p.id}`, ms: last.at });
+    return out;
+  },
+  // U60 프로젝트 도입 BATCH JOB 안에서 목적과 맞지 않는 실제 실행(E2E, 화면 측정, CheckList)이 돎(개선안 20261204091335_SELF, 2026-12-03 18:18 지적 '실제 E2E을 왜 실행하나요?')
+  //   요청 분류 = batch.json req.group(재취합 요청 '기능 추가', '보완'). group 없으면 제목, 선행 파일(after), 본문의 멀티 프로젝트 문구로 '프로젝트 도입'
+  //   실제 실행을 하지 않는 요청 = 프로젝트 도입, 또는 본문에 '재측정(row_run, CheckList, E2E)이 필요한 항목은 사람 결정으로 넘김' 문구가 있는 요청(REGROUP_F, REGROUP_R)
+  //   실행 기록 = events.jsonl proc.start(cmd), job.start(label), procs.jsonl start(cmd) 중 BATCH JOB 실행 구간(runMs ~ 지금, run 단계가 아니면 lastEndMs)에 시작한 것. 24시간 안만
+  //   작업 종류 = CheckList(checklist_run), 화면 측정(run_verify, row_run), E2E(run-e2e, playwright, e2e_suite, e2e_shard, eg_chain). --selftest, --help, --dry-run 은 뺌. 시작 주체 칸(by, origin, startedBy, trigger)이 사용자면 뺌
+  //   항목 연결 = procs.jsonl ppid 가 '개선안 반영 <제목>' claude.start childPid 와 같으면 그 제목. BATCH JOB 1개에 1건(key S13|U60|<BATCH JOB id>)
+  batchOffPurposeItem(u, x) {
+    const out = []; const b = batchCtx().b; if (!b || !b.id || !b.req) return out; const r = b.req;
+    const purpose = String(r.group || '').trim() || (U60_PROJ_RE.test([r.title, r.after, r.text].map(s => String(s || '')).join(' ')) ? '프로젝트 도입' : '');
+    const noRun = U60_NORUN_RE.test(String(r.text || '')); if (purpose !== '프로젝트 도입' && !noRun) return out;
+    const t0 = Number(b.runMs) || Number(b.ms) || 0; const t1 = b.phase === 'run' ? x.now : (Number(b.lastEndMs) || x.now); if (!t0) return out;
+    const inWin = ms => ms >= t0 && ms <= t1 && x.now - ms <= DAY; const byUser = e => ['by', 'origin', 'startedBy', 'trigger'].some(k => /사용자|^user$/i.test(String(e[k] || '').trim()));
+    const ev = x.events || []; const items = new Map();
+    for (const e of ev) if (e && e.type === 'claude.start' && e.childPid && /^개선안 반영 /.test(String(e.label || ''))) items.set(Number(e.childPid), String(e.label).replace(/^개선안 반영 /, ''));
+    const hits = []; const seen = new Set();
+    const add = (ms, kind, what, scr, item) => { const k = `${kind}|${scr}|${Math.floor(ms / 60000)}`; if (seen.has(k)) return; seen.add(k); hits.push({ ms, kind, what, scr, item }); };
+    for (const e of ev) {
+      if (!e || (e.type !== 'proc.start' && e.type !== 'job.start')) continue; const ms = Number(e.ms) || 0; if (!inWin(ms) || byUser(e)) continue;
+      const s = String(e.type === 'proc.start' ? e.cmd || '' : e.label || ''); if (U60_SKIP_RE.test(s)) continue; const kind = u60Kind(s, e.type === 'job.start'); if (!kind) continue;
+      add(ms, kind, s, String(e.screen || e.job || ''), '');
+    }
+    const procs = (() => { try { return opts.procs ? opts.procs() : procTail(); } catch (e) { errlog.note('orch-usercheck', 'procs', e); return []; } })();
+    for (const p of procs) {
+      if (!p || p.ev !== 'start') continue; const ms = Number(p.ms) || 0; const s = String(p.cmd || ''); if (!inWin(ms) || U60_SKIP_RE.test(s)) continue;
+      const kind = u60Kind(s, false); if (!kind) continue; add(ms, kind, s, '', items.get(Number(p.ppid)) || '');
+    }
+    if (!hits.length) return out; hits.sort((a, c) => a.ms - c.ms); const kinds = [...new Set(hits.map(h => h.kind))];
+    out.push({ level: 'fail', what: `BATCH JOB ${b.id} 목적(${purpose || r.group || '-'})과 다른 실행 ${kinds.join(', ')} ${hits.length}건`, detail: `요청 '${String(r.title || '').slice(0, 60)}' 분류 ${purpose || '-'}${noRun ? ', 본문 재측정 사람 결정으로 넘김' : ''} · 실행 구간 ${hm(t0)}~${b.phase === 'run' ? '실행 중' : hm(t1)} · ${hits.slice(-5).map(h => `${hm(h.ms)} ${h.kind}${h.scr ? ` ${h.scr}` : ''} ${h.what.replace(/\s+/g, ' ').slice(0, 80)}${h.item ? ` 항목 '${h.item.slice(0, 60)}'` : ''}`).join(' / ')} · 기록 events.jsonl proc.start, job.start, procs.jsonl`.slice(0, 900), key: `S13|${u.id}|${b.id}`, ms: hits[hits.length - 1].ms });
+    return out;
+  },
+  // U70 웹뷰 단추를 눌러도 반응 없음(개선안 20261209073723_SELF · 2026-12-04 02:14 '작업 고르기 를 눌러도 아무 반응이 없습니다.')
+  //   읽을 기록 = noteWv(dir, win, type) 가 남긴 웹뷰 메시지 수신(in), 송신(out) 기록(메모리 WV, 최근 WV_MAX 건)
+  //   대상 단추 = params.cmds { 받은 명령: [응답 type, ...] }. 없으면 WV_ACK_DEFAULT(VMA 작업 고르기 pickTask → pickData)
+  //   판정 = 대상 명령을 받은 뒤 ackSec(5초) 안에 같은 창으로 응답 type 송신이 없으면 fail. 받은 지 ackSec 이 안 지난 것은 판정 안 함. 기록이 없으면 판정 안 함
+  webviewActionNoAck(u, x) {
+    const ackMs = (Number(u.params.ackSec) || 5) * 1000; const cmds = (u.params.cmds && typeof u.params.cmds === 'object' && Object.keys(u.params.cmds).length) ? u.params.cmds : WV_ACK_DEFAULT;
+    const out = []; const recs = WV.filter(r => x.now - r.ms < DAY);
+    for (const r of recs) {
+      if (r.dir !== 'in' || !Object.prototype.hasOwnProperty.call(cmds, r.type) || x.now - r.ms < ackMs) continue;
+      const acks = [].concat(cmds[r.type] || []).map(String);
+      const ack = recs.find(o => o.dir === 'out' && o.win === r.win && o.ms >= r.ms && o.ms - r.ms <= ackMs && (!acks.length || acks.includes(o.type)));
+      if (ack) continue;
+      const late = recs.find(o => o.dir === 'out' && o.win === r.win && o.ms > r.ms + ackMs && (!acks.length || acks.includes(o.type)));
+      out.push({ level: 'fail', what: `웹뷰 단추 ${r.type} 를 받은 뒤 ${Math.round(ackMs / 1000)}초 안에 응답 없음`, detail: `창 ${r.win || '-'} · 받은 시각 ${hm(r.ms)} · 기다린 응답 ${acks.join(', ') || '아무 송신'} · ${late ? `늦은 응답 ${late.type} ${Math.round((late.ms - r.ms) / 1000)}초 뒤` : '응답 송신 기록 없음'}`, key: `S13|${u.id}|${r.win || '-'}|${r.type}|${r.ms}`, ms: r.ms });
+    }
+    return out.slice(-3);
+  },
+  // U73 작업 중 추가 프롬프트를 넣어도 작업 순서 목록이 보이지 않음(개선안 20261209102725_SELF · 2026-12-04 11:48 지적)
+  //   읽을 기록 = VMA, VMU Console 녹화 .vibe/history/<화면 또는 _공통>/<시각>_claude/console.jsonl(history.js 줄 = { t, m }) 중 24시간 안에 바뀐 파일
+  //   작업 중 입력 = m.type chat, role meta, inject 칸 있음. 뒤 5줄 안에 '➕ 진행 중인 작업에 추가' 안내(workbench.js FREE_MERGE_PRE 경로, 순서 먼저 지시)가 있는 입력만 판정
+  //   통과 = 입력 뒤 첫 AI 글(assistant, 글 있는 thinking)에 번호 줄 2개 이상, 또는 그 앞에 '📋' 카드나 '[작업 목록]' 도구 출력(workbench.js ORDER_MARK)
+  //   실패 = 번호 목록 없는 첫 assistant 글 · 목록 없이 턴 끝남 · waitSec(기본 120초) 지나도 목록 없음. 번호 없는 thinking 은 다음 출력까지 판정을 미룸
+  //   입력 graceSec(기본 15초) 안에 나온 assistant 글 바로 뒤에 턴이 끝나면(run done) 앞 턴 결론으로 보고 다음 글로 판정. 판정 전에 다른 입력이 오면 그 입력으로 넘김
+  midTurnOrderShown(u, x) {
+    const waitMs = (Number(u.params.waitSec) || 120) * 1000; const graceMs = (Number(u.params.graceSec) || 15) * 1000; const out = [];
+    const hd = path.join(P().vibeDir, 'history');
+    for (const s of lsDir(hd)) {
+      if (!s.isDirectory()) continue;
+      for (const r of lsDir(path.join(hd, s.name))) {
+        if (!r.isDirectory()) continue; const f = path.join(hd, s.name, r.name, 'console.jsonl'); let stt; try { stt = fs.statSync(f); } catch { continue; }
+        if (x.now - stt.mtimeMs > DAY) continue;
+        let c = MT_CACHE.get(f);
+        if (!c || c.size !== stt.size || c.mtime !== stt.mtimeMs) { c = { size: stt.size, mtime: stt.mtimeMs, recs: mtRecs(f) }; MT_CACHE.set(f, c); }
+        for (const it of mtJudge(c.recs, x.now, waitMs, graceMs)) out.push({ level: 'fail', what: `작업 중 추가 입력 뒤 작업 순서 목록 안 보임 ${hm(it.ms)}`, detail: `${path.join(s.name, r.name)} console.jsonl · 입력 '${it.ask}' · ${it.why}`, key: `S13|${u.id}|${r.name}|${it.ms}`, ms: it.ms });
+      }
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U74 중지 뒤에도 PowerBuilder 오류창이 계속 뜸(개선안 20261210000559_SELF · 2026-12-04 13:44 지적)
+  //   읽을 기록 = events.jsonl 의 user.stop, proc.start, claude.start, proc.end, claude.end + procs.jsonl 끝 2MB(start, end, kill)
+  //   procs.jsonl 에 작업 ID 칸이 없어 중지 기록의 확장 pid + 창 번호(wb)가 같은 시작 기록의 childPid 로 작업을 잇고, 그 PID 를 ppid 로 가진 원장 줄을 자식으로 봄(scRuns)
+  //   대상 = 창 번호 1 이상인 중지(VMA, VMU), VMU 창에서 멈춘 VMW 화면. 상황판(wb 0), keep 프로세스(서버) = 판정 안 함. VMW 작업 중지는 U9 stopLeak 이 봄
+  //   실패 = 중지 전에 시작한 프로세스나 자식이 중지 graceSec(기본 60초) 뒤까지 살아 있음 · 중지 graceSec 뒤 같은 runId(빈 값 제외)나 자식으로 새 프로세스 등록. 중지 뒤 새 프롬프트 실행은 runId 가 달라 뺌
+  //   끝 기록이 없으면 PID 가 살아 있는지 보고, 살아 있으면 프로세스 시작 시각을 1번 읽어 PID 재사용을 가림. 시작 시각을 못 읽으면 warn
+  //   원장에 없는 프로그램(AI Agent 의 Bash 가 띄운 exe)은 이 기록으로 볼 수 없음
+  stopChildLeak(u, x) {
+    const graceMs = (Number(u.params.graceSec) || 60) * 1000; const out = []; const evs = x.events || [];
+    const stops = evs.filter(e => e.type === 'user.stop' && x.now - (e.ms || 0) < DAY && x.now - (e.ms || 0) >= graceMs && (Number(e.wb) > 0 || /(VMU|Workbench) 창에서 중지/.test(String(e.why || '')))).sort((a, b) => a.ms - b.ms);
+    if (!stops.length) return out;
+    const runs = scRuns(evs, procTail()); const seen = new Set();
+    for (const s of stops) {
+      const lim = s.ms + graceMs; const mine = new Set(); // runs 는 부모가 자식보다 앞
+      for (const r of runs) {
+        const same = !r.parent && r.host === s.pid && String(r.wb) === String(s.wb); const sameRun = same && !!s.runId && r.runId === s.runId;
+        if (!(r.parent ? mine.has(r.parent) : sameRun || (same && r.ms <= s.ms))) continue;
+        mine.add(r); if ((r.end && r.end <= s.ms) || r.keep || seen.has(r)) continue;
+        let why = ''; let level = 'fail';
+        if (r.ms > lim) why = `중지 ${Math.round((r.ms - s.ms) / 1000)}초 뒤 새로 등록됨`;
+        else if (r.end) { if (r.end > lim) why = `중지 ${Math.round((r.end - s.ms) / 1000)}초 뒤 끝남(${hm(r.end)})`; }
+        else { const a = scAlive(r, x); if (a) why = `중지 ${Math.round((x.now - s.ms) / 1000)}초째 살아 있음${a === 'unknown' ? '(PID 시작 시각 미확인)' : ''}`; if (a === 'unknown') level = 'warn'; }
+        if (!why) continue; seen.add(r);
+        out.push({ level, what: `중지 뒤 프로세스 남음 ${r.parent ? '자식 ' : ''}PID ${r.pid}, 중지 ${hm(s.ms)}`, detail: `창 ${s.wb}${s.screen ? ` ${s.screen}` : ''} · 중지 주체 ${s.by || '-'} · ${why} · 시작 ${hm(r.ms)}${r.parent ? ` · 부모 PID ${r.parent.pid}` : ''} · 명령 ${String(r.cmd || '-').slice(0, 160)}`, key: `S13|${u.id}|${r.pid}|${r.ms}`, ms: s.ms });
+      }
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U82 VM Source Backup 실행 때 화면과 상관없는 VMU 창이 뜸(개선안 20261211225902_SELF · 2026-12-07 10:03 지적)
+  //   읽을 기록 = 공통 작업: events.jsonl 의 quick.route(to VMO) + .vibe/history/_공통/<시각>_menu_<종류>/meta.json 의 start, label(화면 ID 없는 기록만)
+  //             VMU 창 열림: .vibe/orch/vma/<창 키>.json, .jsonl. 창 키 앞 8자 = 창을 만든 시각(vma-restore.js newKey, 36진수 ms). 다시 로드로 되살린 창은 예전 키를 써서 열림으로 세지 않음
+  //   events.jsonl 에는 창 열림 기록이 없음. VMA 창도 같은 폴더를 쓰므로 창 이름, Console 첫머리의 'VMA' 글로 뺌. 화면 ID 도 VMA 표시도 없으면 창 종류 미확인 warn
+  //   실패 = 공통 작업 시각 앞뒤 windowSec(기본 10초) 안에 VMU 창이 만들어짐. 창 1개 = 1건(가장 가까운 공통 작업)
+  commonTaskOpensVmu(u, x) {
+    const winMs = (Number(u.params.windowSec) || 10) * 1000; const out = []; const wins = vmuOpens(x.now); if (!wins.length) return out;
+    const acts = (x.events || []).filter(e => e.type === 'quick.route' && e.to === 'VMO' && x.now - (e.ms || 0) < DAY).map(e => ({ ms: e.ms, label: String(e.label || e.kind || ''), src: 'events.jsonl quick.route' }));
+    const hd = path.join(P().vibeDir, 'history', '_공통');
+    for (const r of lsDir(hd)) {
+      const k = /^(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)_menu_(?!browser|git_upload_ui)/.exec(r.name); if (!k || !r.isDirectory()) continue;
+      const ms = new Date(+k[1], k[2] - 1, +k[3], +k[4], +k[5], +k[6]).getTime(); if (x.now - ms >= DAY || !wins.some(w => Math.abs(w.ms - ms) <= winMs + 1000)) continue;
+      const m = readJson(path.join(hd, r.name, 'meta.json'), null); acts.push({ ms: (m && Date.parse(m.start)) || ms, label: String((m && m.label) || r.name), src: `history ${r.name}` });
+    }
+    for (const w of wins) {
+      const a = acts.filter(o => Math.abs(o.ms - w.ms) <= winMs).sort((p, q) => Math.abs(p.ms - w.ms) - Math.abs(q.ms - w.ms))[0]; if (!a) continue;
+      const gap = Math.round(Math.abs(a.ms - w.ms) / 1000);
+      out.push({ level: w.kind === 'vmu' ? 'fail' : 'warn', what: `공통 작업 '${a.label}' 실행 때 ${w.kind === 'vmu' ? 'VMU 창' : '창(종류 미확인)'} 열림 ${hm(w.ms)}`, detail: `작업 ${hm(a.ms)}(${a.src}) · 창 열림이 ${gap}초 ${w.ms <= a.ms ? '앞' : '뒤'} · 창 키 ${w.key} · 창 화면 ID ${w.id || '없음'}${w.routed ? " · 창 Console 에 'VMO 창에서 실행' 넘김 글 있음" : ''}`, key: `S13|${u.id}|${w.key}`, ms: w.ms });
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U84 AI 주간 사용률이 상한(orch.aiWeeklyStopPct) 이상인데 감시 외 AI 작업이 실행됨(개선안 20261212010052_SELF · 2026-12-07 16:03 지적)
+  //   읽을 기록 = 사용률: .vibe/logs/*claude*.log 첫머리의 rate_limit_event(주간 사용률, 재설정 시각, written_at) + ai_usage.json(최근 값 1개뿐이라 점검 때마다 state.aiCap.hist 에 쌓음)
+  //             실행 시작: events.jsonl claude.start + Doc/verify/_llm_usage.csv(CheckList AI 검토. 시작 = at - ms). activations.jsonl 은 창 로드 기록이라 쓰지 않음
+  //   대상 = VMO 실행(source orch), 창 없는 화면 작업(wb 가 작업 ID J...), CheckList AI 검토. VMA, VMU 창에서 시작한 실행은 상한을 넘어도 실행함(사용자 지시 2026-12-08)이라 뺌
+  //   실패 = 실행 직전 사용률이 상한 이상, 재설정 전, 상한을 넘은 지 graceMin(기본 15분, 사용률 조회 주기 10분) 지남. 재설정 시각 1개 = 1건
+  //   기준값을 처음 보거나 바뀐 것을 안 시각(state.aiCap.since) 앞 실행 = 그때 기준을 몰라 판정 안 함. 5시간 한도는 보지 않음
+  aiCapBypassRun(u, x) {
+    const graceMs = (Number(u.params.graceMin) || 15) * 60000; const lim = require('./ai-gate').caps(P()).weekly;
+    const st = x.state || (x.state = {}); let ac = st.aiCap; if (!ac || ac.lim !== lim) ac = st.aiCap = { lim, since: x.now, hist: (ac && ac.hist) || [] };
+    acNote(ac, x.now); if (!(lim > 0)) return [];
+    const from = Math.max(ac.since, x.now - DAY);
+    const runs = (x.events || []).filter(e => e.type === 'claude.start' && e.ms >= from && e.ms <= x.now && (e.source === 'orch' || /^J\d{8}_/.test(String(e.wb || '')))).map(e => ({ ms: e.ms, label: `${e.source === 'orch' ? 'VMO' : 'VMW'} ${[e.screen, e.label].filter(Boolean).join(' ') || '이름 없음'}`.replace(/^VMO VMO /, 'VMO ') })).concat(acReviews(from, x.now));
+    if (!runs.length) return []; const sm = ac.hist.concat(acLogs(x.now)).sort((a, b) => a.at - b.at); const groups = new Map();
+    for (const r of runs.sort((a, b) => a.ms - b.ms)) {
+      let i = sm.length - 1; while (i >= 0 && sm[i].at > r.ms) i--;
+      const last = sm[i]; if (!last || last.pct < lim || (last.reset && last.reset <= r.ms)) continue;
+      const own = sm[i + 1]; if (own && own.at - r.ms <= 60000 && own.pct < lim) continue; // 실행 직후 값이 상한 아래 = 계정을 바꿈
+      let k = i; while (k > 0 && sm[k - 1].pct >= lim && acWin(sm[k - 1]) === acWin(last)) k--;
+      if (r.ms - sm[k].at < graceMs) continue;
+      const g = groups.get(acWin(last)) || { n: 0, names: [] }; g.n++; g.names.push(`${hm(r.ms)} ${r.label.slice(0, 60)}`); Object.assign(g, { ms: r.ms, pct: last.pct, over: sm[k].at, reset: last.reset }); groups.set(acWin(last), g);
+    }
+    return [...groups].map(([w, g]) => ({ level: 'fail', what: `AI 주간 한도 ${g.pct}%(멈춤 기준 ${lim}%)에서 감시 외 AI 실행 ${g.n}건`, detail: `상한 넘은 값 첫 기록 ${hm(g.over)} · 재설정 ${g.reset ? hm(g.reset) : '시각 없음'} · 실행 ${g.names.slice(-3).join(' / ')}`, key: `S13|${u.id}|${w}`, ms: g.ms })).sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U87 VMO 에서 새 대화로 옮긴 뒤에도 원래 대화가 남음(개선안 20261212032012_SELF · 2026-12-07 20:06 지적)
+  //   읽을 기록 = .vibe/orch/handover/moved.json({ 기록 파일: { size, at } }, 데스크톱과 VS Code 대화) + 넘겨주기 문서(<세션 앞 8자>_<시각>.md) + 원래 세션 기록의 옮김 뒤 줄 + .vibe/orch/vma/<창 키>.json(VMA, VMU 창이 쓰는 세션)
+  //   옮김 = moved.json 줄 앞 30분 안에 넘겨주기 문서가 있음. 지우기, 새 세션 단추도 moved.json 을 쓰므로 events.jsonl longsess.clear, longsess.new 와 시각이 같은 줄은 뺌
+  //   실패 = 옮김 graceSec(기본 60초) 뒤에 ① 사람 글 없이 원래 대화의 응답이 이어짐 ② 대화 줄 없이 부가 기록만 늘어 옮긴 대화가 긴 대화 알림에 다시 오름 ③ VMA, VMU 창이 원래 세션을 그대로 씀
+  //   옮긴 뒤 사람이 원래 대화에 글을 보냄 = 다시 쓰는 것이라 판정 안 함. 문서만 있고 옮김 기록이 없는 데스크톱, VS Code 대화 = 새 대화를 열지 못한 것과 구분되지 않아 warn
+  handoverOldSessionLeft(u, x) {
+    const grace = (Number(u.params.graceSec) || 60) * 1000; const out = []; const LS = require('./orch-longsess'); const docs = hoDocs(x.now); const moved = LS.readMoved(P().vibeDir); const wins = hoWins();
+    const push = (level, sid, ms, what, detail) => out.push({ level, what: `${what} ${hm(ms)}`, detail: `세션 ${sid.slice(0, 8)} · ${detail}`, key: `S13|${u.id}|${sid.slice(0, 8)}|${ms}`, ms });
+    for (const [file, v] of Object.entries(moved)) {
+      const at = Number((v || {}).at) || 0; const size = Number((v || {}).size); if (!at || x.now - at >= DAY || x.now - at <= grace) continue;
+      const base = path.basename(file); const sid = base.replace(/\.jsonl$/, '');
+      if (!docs.some(d => d.sid8 === sid.slice(0, 8) && d.ms <= at + 5000 && at - d.ms <= 30 * 60000)) continue;
+      if ((x.events || []).some(e => /^longsess\.(clear|new)$/.test(e.type) && e.file === base && Math.abs((e.ms || 0) - at) <= 10000)) continue;
+      const w = wins.find(o => o.session === sid && o.at > at + grace); if (w) { push('fail', sid, at, '새 대화로 옮긴 뒤 원래 세션을 쓰는 창이 남음', `창 키 ${w.key}${w.title ? ` '${w.title}'` : ''} · 창 기록 ${hm(w.at)}`); continue; }
+      let st; try { st = fs.statSync(file); } catch { continue; } if (!(st.size > size)) continue;
+      const a = hoAfter(file, size, st.size, at + grace); if (a.human) continue;
+      if (a.run) { push('fail', sid, at, '새 대화로 옮긴 뒤 원래 대화가 계속 실행됨', `옮긴 뒤 사람 글 없이 응답 기록 ${hm(a.run)} · 기록 ${size} → ${st.size} 바이트`); continue; }
+      const sn = LS.readSnooze(P().vibeDir)[file]; if (a.talk || (sn && Number(sn.until) > x.now)) continue;
+      const lim = LS.limitOf(P().root); const row = hoTail(file, st.size); if (!(lim > 0) || !row || !row.human || row.compacted || row.ctx < lim) continue;
+      push('fail', sid, at, '새 대화로 옮긴 대화가 긴 대화 알림에 다시 오름', `옮긴 뒤 대화 줄 없이 부가 기록만 늘어 크기가 달라짐 ${size} → ${st.size} 바이트, 맥락 ${row.ctx}(기준 ${lim}), 마지막 기록${hm(st.mtimeMs)}`);
+    }
+    for (const d of docs) {
+      if (x.now - d.ms <= grace || docs.some(o => o.sid8 === d.sid8 && o.ms > d.ms)) continue; // 같은 세션은 마지막 문서만
+      if (d.app) { if (!Object.entries(moved).some(([k, v]) => path.basename(k).startsWith(d.sid8) && Number((v || {}).at) >= d.ms - 1000)) push('warn', d.sid8, d.ms, '넘겨주기 문서만 있고 옮김 기록이 없음', `문서 ${d.name} · 새 대화를 열지 못했거나 옮김 기록을 쓰지 못함. 원래 대화가 VMO 알림에 남음`); continue; }
+      const w = wins.find(o => o.session.startsWith(d.sid8) && o.at > d.ms + grace && hoSwapped(o.key, d.name)); if (w) push('fail', w.session, d.ms, '새 세션으로 바꾼 창이 원래 세션을 다시 씀', `창 키 ${w.key}${w.title ? ` '${w.title}'` : ''} · 창 기록 ${hm(w.at)} · 문서 ${d.name}`);
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U88 새 대화로 옮길 때 Claude 데스크톱 프로젝트가 원래 프로젝트와 다름(개선안 20261212032014_SELF · 2026-12-08 07:16 지적)
+  //   moved.json 은 { size, at } 만 있고 프로젝트 필드가 없음(2026-12-14 확인). 원래 프로젝트 = 넘겨주기 문서 '- 프로젝트 폴더:' 줄, 그 줄이 없는 옛 문서는 '- 원문 기록:' 세션의 첫 cwd
+  //   새 대화 = ~/.claude/projects 의 프로젝트 폴더 전부에서 첫 사람 글이 '이전 대화 이어받기'로 시작하고 그 문서 이름이 든 데스크톱, VS Code 세션. 새 대화 프로젝트 = 첫 cwd(.claude/worktrees 아래는 원래 폴더로 봄)
+  //   실패 = 두 폴더가 다르고 graceSec(기본 120초)이 지나도 원래 폴더로 옮긴 기록이 없음. 새 대화가 첫 줄 안내대로 작업 폴더를 옮겼으면 통과. 새 대화 기록이 없거나 폴더를 모르면 판정 안 함
+  handoverProjectMismatch(u, x) {
+    const grace = (Number(u.params.graceSec) || 120) * 1000; const out = []; const docs = hoDocs(x.now); if (!docs.length) return out;
+    const news = hoNews(Math.min(...docs.map(d => d.ms)));
+    for (const d of docs) {
+      const mine = news.filter(n => n.text.includes(d.name)); if (!mine.length) continue; const from = hoProject(d.name); if (!from) continue;
+      if (mine.some(n => hoSame(n.cwd, from) || hoMoved(n.file, n.size, from))) continue;
+      const n = mine[mine.length - 1]; if (x.now - n.ms <= grace) continue;
+      out.push({ level: 'fail', what: `새 대화 프로젝트가 원래 프로젝트와 다름 ${hm(n.ms)}`, detail: `원래 ${from} · 새 대화 ${n.cwd} · 새 세션 ${path.basename(n.file).slice(0, 8)} · 문서 ${d.name}`, key: `S13|${u.id}|${d.sid8}|${d.ms}`, ms: n.ms });
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U90 VMA 가 실행 중으로 보이는데 멈춰 있고 경과 시간만 올라감(개선안 20261212051540_SELF · 2026-12-08 07:44 지적)
+  //   대상 = chain_progress 의 VMA 단독 실행 기록(free, single) 중 interruptedAt, failedAt 이 없고 주인 VM(ownerPid)이 살아 있는 것. 정상 종료와 중지는 기록을 지우므로 남은 기록 = 실행 중 표시
+  //   Claude PID = events.jsonl 의 같은 창(pid, wb) 마지막 claude.start childPid. 없으면 procs.jsonl 에서 ownerPid 가 시작 60초 안에 띄운 claude. 생존 = scAlive(PID 재사용은 시작 시각으로 구분)
+  //   실패 = ① claude.end 가 있거나 PID 가 없는데 graceSec(기본 60초) 넘게 실행 중 ② console.jsonl 이 stallMin(기본 10분) 넘게 늘지 않음(2026-12-14 VMA 실행 228건의 줄 간격 최대 494초)
+  //   PC 절전(watch.suspend)과 주인 VM 멈춤(host_block.jsonl) 시간은 뺌. 창 안의 입력(claude.label)도 움직임으로 봄
+  vmaRunStall(u, x) {
+    const graceMs = (Number(u.params.graceSec) || 60) * 1000; const stallMs = (Number(u.params.stallMin) || 10) * 60000; const out = [];
+    for (const r of vsRuns(x)) {
+      const evs = (x.events || []).filter(e => e && e.win === 'vma' && e.pid === r.ownerPid && e.wb === r.wb && /^claude\./.test(String(e.type)) && e.ms >= r.t0 - 1000);
+      const st = evs.filter(e => e.type === 'claude.start').pop(); const p = st ? { pid: st.childPid, ms: st.ms } : vsProc(r);
+      const end = st ? evs.find(e => e.type === 'claude.end' && e.childPid === st.childPid && e.ms >= st.ms) : null; const con = vsConsole(r);
+      const last = Math.max(r.t0, con ? con.mtime : 0, ...evs.map(e => Number(e.ms) || 0));
+      const away = hbTail().filter(b => b.pid === r.ownerPid).map(b => ({ type: 'watch.suspend', from_ms: Date.parse(String(b.from || '')), to_ms: Date.parse(String(b.to || '')) }));
+      const dead = end ? 'claude.end 기록 있음' : p && !scAlive(p, x) ? 'Claude 프로세스 없음' : ''; const from = end ? end.ms : last;
+      const gap = x.now - from - sleptBetween((x.events || []).concat(away), from, x.now);
+      if (gap <= (dead ? graceMs : stallMs)) continue; const dur = gap >= 120000 ? `${Math.round(gap / 60000)}분` : `${Math.round(gap / 1000)}초`;
+      out.push({ level: 'fail', what: `VMA 실행 중 표시인데 ${dead ? `Claude 끝남 ${dur}째` : `${dur} 동안 기록 없음`} ${hm(r.t0)}`, detail: `${r.runId} '${String(r.label || '').slice(0, 60)}' · 경과 표시 ${Math.round((x.now - r.t0) / 60000)}분 · Claude PID ${p ? p.pid : '기록 없음'}${dead ? `, ${dead}` : p ? ', 살아 있음' : ''} · 마지막 움직임 ${hm(from)} · ${con ? `${con.rel} 마지막 줄 ${con.tail()}` : 'console.jsonl 없음'}`, key: `S13|${u.id}|${r.runId}`, ms: from });
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U92 같은 사건이 하루에 되풀이해 올라왔다가 해결됨(개선안 20261212051546_SELF · 2026-12-08 10:50 지적)
+  //   읽을 기록 = events.jsonl incident(rule, sig, title, id), incident.update(status resolved, closed) + 사건 파일 incidents/<id>.json(evidence.pids, status). 알림 사건은 해결 이벤트가 없어 사건 파일의 status 로 봄
+  //   대상 규칙 = params.rules(기본 R18). 같은 사건 = 같은 날, 같은 서명 + 같은 PID 묶음. PID 가 없는 사건은 제목 문구로 비교. PID 묶음이 바뀐 알림은 새 프로세스라 따로 셈
+  //   실패 = 해결된 사건이 하루 max(기본 3)번을 넘음. 실측 2026-12-08 PID 35992 13번 = 실패, 2026-12-09 6번은 PID 묶음이 매번 달라 통과
+  incidentFlapRepeat(u, x) {
+    const max = Number(u.params.max) || 3; const rules = Array.isArray(u.params.rules) && u.params.rules.length ? u.params.rules : ['R18']; const groups = new Map();
+    const isDone = s => s === 'resolved' || s === 'closed'; const files = new Map((x.incidents || []).map(i => [i.id, i]));
+    const done = new Set((x.events || []).filter(e => e.type === 'incident.update' && isDone(e.status)).map(e => e.id));
+    for (const e of x.events || []) {
+      if (e.type !== 'incident' || !rules.includes(e.rule) || !(e.ms <= x.now && x.now - e.ms < DAY)) continue;
+      const inc = files.get(e.id) || readJson(path.join(P().vibeDir, 'orch', 'incidents', `${e.id}.json`), null); if (!done.has(e.id) && !(inc && isDone(inc.status))) continue;
+      const pids = inc && inc.evidence && Array.isArray(inc.evidence.pids) ? inc.evidence.pids.map(Number).sort((a, b) => a - b).join(',') : '';
+      const day = dfmt.fmtDate(e.ms); const k = [e.sig || e.rule, day, pids || String(e.title || '')].join('|'); const g = groups.get(k) || { rule: e.rule, title: String(e.title || ''), day, pids, at: [] }; g.at.push(e.ms); groups.set(k, g);
+    }
+    return [...groups].filter(([, g]) => g.at.length > max).map(([k, g]) => {
+      const from = Math.min(...g.at); const ms = Math.max(...g.at);
+      return { level: 'fail', what: `같은 사건이 올라왔다 해결되기를 ${g.at.length}번 되풀이 ${g.rule} ${g.day}`, detail: `${g.title.slice(0, 100)}${g.pids ? ` · PID ${g.pids.slice(0, 80)}` : ''} · 첫 사건 ${hm(from)}, 마지막 ${hm(ms)} · 기준 하루 ${max}번`, key: `S13|${u.id}|${k}`, ms };
+    }).sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U93 AI 답변이 한글 대신 영문으로 나옴(개선안 20261212072301_SELF · 2026-12-08 11:37 지적)
+  //   읽을 기록 = .vibe/history/<화면 또는 _공통>/<시각>_claude/console.jsonl 중 24시간 안에 바뀐 파일의 assistant 줄(m.type chat, role assistant) text
+  //   한글 비율 = 한글 글자 ÷ (한글 + 영문 글자). 코드, 경로, 주소, 식별자, 숫자 섞인 낱말, 대문자 약어는 빼고 셈(alText)
+  //   실패 = 남은 글자가 minChars(기본 40) 이상이고 비율이 minPct(기본 30)% 미만인 답변. 실행마다 1건으로 묶음
+  //   기준 근거 = 2026-12-14 실측: 40자 이상 답변의 비율 30% 미만 419건, 30~60% 11건. 30% 이상은 한글 답변 머리의 룰 이름 표기가 섞임
+  answerLangKo(u, x) {
+    const min = Number(u.params.minChars) || 40; const pct = Number(u.params.minPct) || 30; const out = [];
+    const hd = path.join(P().vibeDir, 'history');
+    for (const s of lsDir(hd)) {
+      if (!s.isDirectory()) continue;
+      for (const r of lsDir(path.join(hd, s.name))) {
+        if (!r.isDirectory()) continue; const f = path.join(hd, s.name, r.name, 'console.jsonl'); let stt; try { stt = fs.statSync(f); } catch { continue; }
+        if (x.now - stt.mtimeMs > DAY) continue;
+        let c = AL_CACHE.get(f);
+        if (!c || c.size !== stt.size || c.mtime !== stt.mtimeMs) { c = { size: stt.size, mtime: stt.mtimeMs, recs: alRecs(f) }; AL_CACHE.set(f, c); }
+        const day = c.recs.filter(o => x.now - o.t < DAY); const bad = day.filter(o => o.ko + o.en >= min && o.ko * 100 < pct * (o.ko + o.en)); if (!bad.length) continue;
+        const b = bad[bad.length - 1];
+        out.push({ level: 'fail', what: `AI 답변 ${bad.length}건이 영문 ${hm(b.t)}`, detail: `${path.join(s.name, r.name)} console.jsonl, 답변 ${day.length}건 중 ${bad.length}건, 마지막 '${b.head}' 한글 ${b.ko}자, 영문 ${b.en}자. 기준 한글 ${pct}% 미만`, key: `S13|${u.id}|${s.name}|${r.name}`, ms: b.t });
+      }
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U95 자가진단 카드가 움직임 없이 실행 중으로 보임(개선안 20261212072305_SELF · 2026-12-08 12:58 지적)
+  //   카드가 보인 구간 = events.jsonl selfcheck 의 끝 시각 - sec ~ 끝 시각(24시간), 지금 실행 중이면 orch-selfcheck status().runSince ~ 지금. 반영 게이트 회차는 카드를 띄우지 않아 뺌
+  //   움직임 = 그 VM(pid)의 selfcheck 이벤트, 원장(procs.jsonl)의 orch-selfcheck, vmo-engine 프로세스가 살아 있던 시간. PC 절전(watch.suspend)과 VM 멈춤(host_block.jsonl)은 뺌
+  //   실패 = 움직임 없는 시간이 staleMin(기본 2분)을 넘음. 원장 첫 줄보다 앞선 구간은 판정 안 함
+  //   기준 근거 = 2026-12-14 실측: 2026-12-09 ~ 12-14 게이트 아닌 자가진단 146회의 움직임 없는 시간 최대 45초
+  //   끝난 뒤 웹뷰에만 남은 카드는 기록이 없어 읽지 못함
+  selfcheckCardStale(u, x) {
+    const staleMs = (Number(u.params.staleMin) || 2) * 60000; const out = []; const runs = [];
+    const evs = (x.events || []).filter(e => e && e.type === 'selfcheck' && Number(e.ms));
+    for (const e of evs) if (x.now - e.ms < DAY && e.ms <= x.now && !/^개선안 반영 게이트/.test(String(e.why || ''))) runs.push({ from: e.ms - (Number(e.sec) || 0) * 1000, to: e.ms, pid: e.pid, why: e.why, ran: e.ran, key: e.ms });
+    const sc = mod('orch-selfcheck'); let s = null; try { s = sc && typeof sc.status === 'function' ? sc.status() : null; } catch (e) { errlog.note('orch-usercheck', 'selfcheckCardStale', e); }
+    const since = s && s.running && !s.gateRun ? locMs(s.runSince) : 0; if (since) runs.push({ from: since, to: x.now, pid: process.pid, why: s.runWhy, live: true, key: since });
+    const long = runs.filter(r => r.to - r.from > staleMs); if (!long.length) return out;
+    const L = csProcs(Math.min(...long.map(r => r.from)), x); const blocks = hbTail();
+    for (const r of long) {
+      if (!L.first || L.first > r.from) continue; const mine = v => r.pid == null || v == null || v === r.pid;
+      const act = L.procs.filter(p => mine(p.ppid)).map(p => [p.ms, p.end]).concat(evs.filter(e => mine(e.pid)).map(e => [e.ms, e.ms]), blocks.filter(b => mine(b.pid)).map(b => [Date.parse(String(b.from || '')), Date.parse(String(b.to || ''))]), (x.events || []).filter(e => e && e.type === 'watch.suspend').map(e => [Number(e.from_ms), Number(e.to_ms)]));
+      const g = csGap(act, r.from, r.to); if (g.ms <= staleMs) continue;
+      out.push({ level: 'fail', what: `자가진단 카드가 움직임 없이 ${Math.round(g.ms / 60000)}분 실행 중 ${hm(r.from)}`, detail: `${hm(r.from)} ~ ${r.live ? '지금' : hm(r.to)} 실행 중 표시 ${Math.round((r.to - r.from) / 60000)}분 · ${hm(g.from)} ~ ${hm(g.to)} 자가진단 이벤트, 원장 프로세스 없음 · 이유 ${String(r.why || '기록 없음').slice(0, 40)}${Array.isArray(r.ran) ? ` · 점검 ${r.ran.join(', ')}` : ''} · 기준 ${staleMs / 60000}분`, key: `S13|${u.id}|${r.key}`, ms: g.to });
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U100 VMO Role 작업 실패가 시스템 오류 때문인지 확인 요청(개선안 20261212093021_SELF · 2026-12-08 23:11 지적)
+  //   읽을 기록 = .vibe/orch/roles/<역할>/tasks.json 의 status fail, result, endAt, logFile + vm_errors.jsonl 의 orch-roles 줄
+  //   시스템 오류 = result 가 예외, 결과 JSON 없음, BATCH JOB 이관 실패, 시간 초과 문구이거나, logFile 끝 종료 코드가 0 이 아니고 결과 JSON 이 없음(rtSysCause)
+  //   업무 판단 실패(쓰기 범위 밖, 권한, 사용자 단계, 끝난 기준 미달)와 하위 작업, BATCH JOB 결과를 옮겨 적은 실패는 세지 않음
+  //   실패 = 최근 days(기본 7일) 안 시스템 오류 min(기본 2건) 이상
+  //   기준 근거 = 2026-12-14 실측: 실패 29건 중 종료 코드 0 아님 1건(RT20261209_072157_security_54), 28건은 업무 판단
+  roleTaskFailCause(u, x) {
+    const min = Number(u.params.min) || 2; const days = Number(u.params.days) || 7; const from = x.now - days * DAY; const bad = []; let fails = 0;
+    const errs = rtErrs(from, x.now); const rd = path.join(P().vibeDir, 'orch', 'roles');
+    for (const d of lsDir(rd)) {
+      if (!d.isDirectory()) continue; const a = readJson(path.join(rd, d.name, 'tasks.json'), []); if (!Array.isArray(a)) continue;
+      for (const t of a) {
+        if (!t || t.status !== 'fail') continue; const ms = locMs(t.endAt || t.updatedAt || t.at); if (!ms || ms < from || ms > x.now) continue;
+        fails++; const why = rtSysCause(t, errs); if (why) bad.push({ ms, id: String(t.id || ''), role: d.name, why, head: flat(t.result).slice(0, 60) });
+      }
+    }
+    if (bad.length < min) return []; bad.sort((p, q) => p.ms - q.ms); const last = errs[errs.length - 1];
+    return [{ level: 'fail', what: `VMO Role 작업 시스템 오류 실패 ${bad.length}건`, detail: `최근 ${days}일 Role 실패 ${fails}건 중 ${bad.length}건 · ${bad.slice(-3).map(b => `${b.id}(${b.role}) ${hm(b.ms)} ${b.why} '${b.head}'`).join(' / ')} · orch-roles 오류 기록 ${errs.length}건${last ? `, 마지막 ${last.fn} '${flat(last.msg).slice(0, 80)}'` : ''} · 기준 ${min}건`, key: `S13|${u.id}|roleSysFail`, ms: bad[bad.length - 1].ms }];
+  },
+  // U101 전체 실행에서만 실패하는 VM 시험(개선안 20261212093023_SELF · 2026-12-08 23:36 지적)
+  //   읽을 기록 = .vibe/orch/selfcheck/flaky_tests.jsonl(자가진단 S2, 반영 게이트가 적은 '전체 실행 실패, 단독 실행 통과' 시험) + 손으로 돌린 run_all.js 결과 파일(%TEMP%)의 parRerun
+  //   gate_blocked.jsonl 은 BATCH JOB 선행 파일 기록이고 시험 결과가 없어 읽지 않음
+  //   실패 = 최근 hours(기본 24시간) 안 같은 시험 min(기본 1번) 이상
+  //   단독 실행도 실패한 시험(S2 실패로 올라감)과 도는 중 소스가 바뀐 실패(rerun)는 세지 않음
+  selfTestFail(u, x) {
+    const min = Number(u.params.min) || 1; const hours = Number(u.params.hours) || 24; const by = new Map();
+    for (const r of stfRows()) { if (r.ms > x.now || x.now - r.ms >= hours * 3600000) continue; if (!by.has(r.file)) by.set(r.file, []); by.get(r.file).push(r); }
+    const out = [];
+    for (const [file, a] of by) {
+      if (a.length < min) continue; a.sort((p, q) => p.ms - q.ms);
+      out.push({ level: 'fail', what: `VM 시험 ${file} 전체 실행에서만 실패 ${a.length}번`, detail: `최근 ${hours}시간 · ${a.slice(-3).map(r => `${hm(r.ms)} ${r.from} '${flat(r.first).slice(0, 100)}'`).join(' / ')} · 단독 실행은 통과 · 기준 ${min}번`, key: `S13|${u.id}|${file}`, ms: a[a.length - 1].ms });
+    }
+    return out.sort((p, q) => p.ms - q.ms);
+  },
+  // U66 VMA 보고 완료 뒤 후속 작업이 오래 걸림(개선안 20261205150228_SELF · 2026-12-03 23:39 지적)
+  //   읽을 기록 = .vibe/history/<화면 또는 _공통>/<시각>_claude/console.jsonl 중 24시간 안에 바뀐 파일
+  //   턴 = 앞 턴 끝(run done, claude end) 뒤 ~ 이번 턴 끝. 최종 보고 = 턴 끝 앞 마지막 assistant 글
+  //   실패 = 최종 보고 시각 → 턴 끝 시각이 tailSec(기본 60초) 넘음. 그 사이 도구 호출 수, 다른 작업 ID 대기 글이 있으면 detail 에 적음
+  //   Stop hook 실행 시각은 기록 파일이 없어 읽지 않음(auto-improve-on-stop.js 기록 없음). 끝나지 않은 턴 = 판정 안 함
+  postReportTail(u, x) {
+    const tailMs = (Number(u.params.tailSec) || 60) * 1000; const out = [];
+    const hd = path.join(P().vibeDir, 'history');
+    for (const s of lsDir(hd)) {
+      if (!s.isDirectory()) continue;
+      for (const r of lsDir(path.join(hd, s.name))) {
+        if (!r.isDirectory()) continue; const f = path.join(hd, s.name, r.name, 'console.jsonl'); let stt; try { stt = fs.statSync(f); } catch { continue; }
+        if (x.now - stt.mtimeMs > DAY) continue;
+        let c = PT_CACHE.get(f);
+        if (!c || c.size !== stt.size || c.mtime !== stt.mtimeMs) { c = { size: stt.size, mtime: stt.mtimeMs, recs: ptRecs(f) }; PT_CACHE.set(f, c); }
+        for (const it of ptJudge(c.recs, x.now, tailMs)) out.push({ level: 'fail', what: `보고 완료 뒤 턴 종료까지 ${Math.round(it.tail / 1000)}초 ${hm(it.ms)}`, detail: `${path.join(s.name, r.name)} console.jsonl, 최종 보고 ${hm(it.at)} '${it.head}', 턴 끝 ${hm(it.ms)}(${it.end}), 보고 뒤 도구 ${it.tools}건${it.toolNames ? `(${it.toolNames})` : ''}${it.wait ? `, 다른 작업 대기 ${it.wait}` : ''}`, key: `S13|${u.id}|${r.name}|${it.ms}`, ms: it.ms });
+      }
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U67, U68 VMA 가 보고 뒤 사용자 입력 없이 결과를 다시 내거나 다른 작업 감시 때문에 실행이 이어짐(개선안 20261205150853_VISION · 2026-12-03 23:54, 23:55 지적)
+  //   읽을 기록 = .vibe/orch/events.jsonl 끝 4MB 중 win vma 의 claude.start, claude.label, claude.result, claude.end. 실행 = wb + childPid
+  //   보고 = claude.result(중간 보고 claude.midResult 는 보고로 세지 않음). 실패 = 첫 보고 뒤 claude.label 없이 나온 claude.result 1회 이상, 또는 마지막 보고 → claude.end 가 tailSec(기본 60초) 넘음
+  //   끝나지 않은 실행, 24시간 지난 실행 = 판정 안 함. 오류 아닌 0턴 결과(resume 시작 때 CLI 가 내는 빈 결과) = 보고로 세지 않음(개선안 20261210024501_INC)
+  //   마지막 보고 → claude.end 시간에서 같은 pid 의 확장 멈춤 구간(host_block.jsonl)과 겹친 시간을 뺌(개선안 20261211172330_INC)
+  postReportNoInput(u, x) {
+    const tailMs = (Number(u.params.tailSec) || 60) * 1000; const out = []; const runs = new Map(); let blocks = null;
+    for (const e of prniTail()) {
+      if (!e || e.win !== 'vma' || typeof e.type !== 'string' || !e.type.startsWith('claude.')) continue;
+      const k = `${e.wb}|${e.childPid}`; const ms = Number(e.ms) || 0;
+      if (e.type === 'claude.start') { runs.set(k, { first: 0, last: 0, noInput: 0, label: false, head: String(e.label || '').slice(0, 60), mid: 0 }); continue; }
+      const r = runs.get(k); if (!r) continue;
+      if (e.type === 'claude.label') { if (r.first) r.label = true; }
+      else if (e.type === 'claude.midResult') r.mid++;
+      else if (e.type === 'claude.result' && e.turns === 0 && !e.isError) continue;
+      else if (e.type === 'claude.result') { if (!r.first) r.first = ms; else if (!r.label) r.noInput++; r.last = ms; r.label = false; }
+      else if (e.type === 'claude.end') {
+        runs.delete(k); if (!r.first || x.now - ms > DAY) continue; let tail = ms - r.last; let blk = 0;
+        if (tail > tailMs) { if (!blocks) blocks = hbTail(); blk = blockOverlap(blocks, e.pid, r.last, ms); tail -= blk; }
+        if (!r.noInput && tail <= tailMs) continue;
+        const why = [r.noInput ? `보고 뒤 사용자 입력 없는 결과 ${r.noInput}회` : '', tail > tailMs ? `마지막 보고 뒤 ${Math.round(tail / 1000)}초 실행` : ''].filter(Boolean).join(', ');
+        out.push({ level: 'fail', what: `VMA ${why} ${hm(ms)}`, detail: `events.jsonl 창 ${e.wb} 실행 '${r.head}' 첫 보고 ${hm(r.first)}, 마지막 보고 ${hm(r.last)}, 끝 ${hm(ms)}(종료 ${e.exit}${e.stoppedBy ? `, ${e.stoppedBy}` : ''}), 중간 보고 ${r.mid}회${blk ? `, 확장 멈춤 ${Math.round(blk / 1000)}초 제외` : ''}`, key: `S13|${u.id}|${e.wb}|${ms}`, ms });
+      }
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U62 VMA 에서 보낸 프롬프트가 CONSOLE 에 보이지 않음(개선안 20261205150224_SELF · 2026-12-03 22:42 지적)
+  //   읽을 기록 = .vibe/orch/host_block.jsonl(host-lag.js 줄 = { from, to, ms }) 끝 2MB 중 24시간 안, ms >= minSec(기본 10초)
+  //             + .vibe/history/<화면 또는 _공통>/<시각>_claude/console.jsonl 의 user 줄(m.type chat, role user) 시각 t
+  //   멈춤 중에는 확장이 웹뷰 입력을 받지 못하고 CONSOLE 기록도 쓰지 못함. user 줄 t 가 멈춤 시작 ~ 끝 + graceSec(기본 5초) 안 = 멈춤 구간에 보낸 프롬프트가 그동안 CONSOLE 에 없었음 → 실패
+  //   멈춤 밖에 기록된 user 줄, 10초 미만 멈춤 = 판정 안 함
+  extHostBlock(u, x) {
+    const minMs = (Number(u.params.minSec) || 10) * 1000; const graceMs = (Number(u.params.graceSec) || 5) * 1000; const out = [];
+    const blocks = hbTail().map(r => ({ from: Date.parse(String(r.from || '')), to: Date.parse(String(r.to || '')), ms: Number(r.ms) || 0 }))
+      .filter(b => Number.isFinite(b.from) && Number.isFinite(b.to) && b.ms >= minMs && x.now - b.to < DAY);
+    if (!blocks.length) return out;
+    const hd = path.join(P().vibeDir, 'history'); const users = [];
+    for (const s of lsDir(hd)) {
+      if (!s.isDirectory()) continue;
+      for (const r of lsDir(path.join(hd, s.name))) {
+        if (!r.isDirectory()) continue; const f = path.join(hd, s.name, r.name, 'console.jsonl'); let stt; try { stt = fs.statSync(f); } catch { continue; }
+        if (x.now - stt.mtimeMs > DAY) continue;
+        let c = HB_CACHE.get(f);
+        if (!c || c.size !== stt.size || c.mtime !== stt.mtimeMs) { c = { size: stt.size, mtime: stt.mtimeMs, recs: mtRecs(f).filter(o => o.type === 'chat' && o.role === 'user') }; HB_CACHE.set(f, c); }
+        for (const o of c.recs) users.push({ t: o.t, text: o.text, rel: path.join(s.name, r.name) });
+      }
+    }
+    for (const b of blocks) {
+      const hit = users.filter(o => o.t >= b.from && o.t <= b.to + graceMs); if (!hit.length) continue;
+      const head = String(hit[0].text || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      out.push({ level: 'fail', what: `확장 멈춤 ${Math.round(b.ms / 1000)}초 동안 보낸 프롬프트가 CONSOLE 에 안 보임 ${hm(b.from)}`, detail: `멈춤 ${hm(b.from)}~${hm(b.to)} · 멈춤 뒤 CONSOLE 기록 ${hit.length}건 · 첫 기록 ${hm(hit[0].t)} ${hit[0].rel} '${head}'`, key: `S13|${u.id}|${b.from}`, ms: b.from });
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U65 VMU, VMW CheckList 가 부하로 작업자 1개로 줄어 진행되지 않음(개선안 20261205150226_SELF · 2026-12-03 23:16 지적)
+  //   읽을 기록 = 작업 로그 .vibe/jobs/<작업>/<화면>.log, .vibe/logs/*.log 중 24시간 안에 바뀐 파일 끝 tailKB(기본 1024KB)의
+  //             '[부하 기록] HH:MM:SS <단계> 작업자 N · CPU x% · 여유 메모리 yMB · claude a개 bMB · node c개 ...' 줄(e2e_shard.py LoadSampler)
+  //   판정 = 마지막 표본부터 거꾸로 작업자 workers(기본 1) 이하 표본이 이어지고 그 사이와 마지막 표본 뒤에 [부하 기록] 아닌 로그 줄이 없는 구간이 stallMin(기본 10분) 이상 = fail
+  //   근거 = 구간 CPU 최대, claude, node 수 최대 + procs.jsonl 원장에 구간 끝 시각 살아 있는 claude, node 수(원장 밖 = 표본 수 - 원장 수) + mem.jsonl, cpu_check.jsonl 구간 끝 10분 안 가장 가까운 기록
+  loadAdmitStall(u, x) {
+    const maxW = Number(u.params.workers) || 1; const stallMs = (Number(u.params.stallMin) || 10) * 60000; const tailB = (Number(u.params.tailKB) || 1024) * 1024; const out = [];
+    for (const f of laLogFiles(x.now)) {
+      let stt; try { stt = fs.statSync(f); } catch { continue; } if (x.now - stt.mtimeMs > DAY) continue;
+      let c = LA_CACHE.get(f);
+      if (!c || c.size !== stt.size || c.mtime !== stt.mtimeMs) { c = { size: stt.size, mtime: stt.mtimeMs, st: laStall(laTail(f, tailB), stt.mtimeMs, maxW) }; LA_CACHE.set(f, c); }
+      const s = c.st; if (!s || s.last.ms - s.first.ms < stallMs) continue;
+      const reg = laRegistered(s.last.ms); const offC = Math.max(0, s.claudeN - reg.claude); const offN = Math.max(0, s.nodeN - reg.node);
+      const near = (rows, k) => rows.map(r => ({ r, d: Math.abs(k(r) - s.last.ms) })).filter(o => Number.isFinite(o.d) && o.d <= 600000).sort((a, b) => a.d - b.d).map(o => o.r)[0];
+      const mm = near(laJsonl('mem.jsonl'), r => locMs(r.at)); const cc = near(laJsonl('cpu_check.jsonl'), r => Date.parse(String(r.at || '')));
+      const rel = path.relative(P().root, f); const mins = Math.round((s.last.ms - s.first.ms) / 60000);
+      out.push({ level: 'fail', what: `CheckList 작업자 ${s.maxWorkers}개로 ${mins}분 동안 진행 없음(부하) ${hm(s.first.ms)}`,
+        detail: `${rel} ${s.first.ln}~${s.last.ln}줄 표본 ${s.n}개, 단계 '${s.phase}', 그 사이 [부하 기록] 밖 로그 줄 0, CPU 최대 ${s.cpuMax}%, 여유 메모리 최소 ${s.memMin == null ? '미측정' : `${s.memMin}MB`}. claude 최대 ${s.claudeN}개 ${s.claudeMB}MB(원장 ${reg.claude}개, 원장 밖 ${offC}개), node 최대 ${s.nodeN}개(원장 ${reg.node}개, 원장 밖 ${offN}개), 원장 = procs.jsonl 끝 2MB`
+          + `${mm ? `. mem.jsonl ${mm.at} 여유 ${mm.freeMB}MB, 상위 ${String(mm.top || '').slice(0, 120)}` : '. mem.jsonl 10분 안 기록 없음'}${cc ? `. cpu_check.jsonl VMO CPU ${cc.vmoCpu}%` : ''}`.slice(0, 900),
+        key: `S13|${u.id}|${rel}|${s.first.ms}`, ms: s.first.ms });
+    }
+    return out.sort((a, b) => a.ms - b.ms).slice(-3);
+  },
+  // U51 작업관리자 CPU 50% 미만인데 VMO 는 90% 이상, 100% 로 표시함(개선안 20261204042623_SELF · 2026-12-03 12:04 지적)
+  //   읽을 기록 = .vibe/orch/cpu_check.jsonl 끝 1MB(orch-state.js cpuCheck 가 5분에 1번 같은 시각 typeperf 로 잰 표본, 12-10 부터 80% 조건 없음, 칸 src · vmoCpu, taskMgr, winTime, winUtility)
+  //   mem.jsonl 에는 CPU 값 칸 없음, fe_cpu.json 은 'FE 5173 CPU 코어 90% 미만' 글뿐이라 비교 표본으로 쓰지 않음
+  //   비교 값 = taskMgr(orch-state.js 14:23 실측으로 작업관리자 값 = % Processor Time 으로 정정한 칸). 없으면 winTime, 그것도 없으면 winUtility(100 상한)
+  //   판정(2026-12-10 개선안 20261210025217_SELF) = 24시간 안 표본에서 |vmoCpu - 비교 값| 이 diffPct(기본 15)%p 이상인 표본이 첫 표본부터 끝 표본까지 runMin(기본 10)분 이상 이어지면 fail
+  //   cpu_check.jsonl 은 5분에 1번 기록하므로 3행 = 10분. 표본 사이가 gapMin(기본 15)분을 넘으면 끊긴 것으로 봄(VM 꺼짐)
+  cpuMetricMismatch(u, x) {
+    const lim = Number(u.params.diffPct) || 15; const runMin = Number(u.params.runMin) || 10; const gapMs = (Number(u.params.gapMin) || 15) * 60000; const out = [];
+    const win = r => { for (const k of ['taskMgr', 'winTime']) if (r[k] != null && Number.isFinite(Number(r[k]))) return { v: Number(r[k]), k }; return r.winUtility != null && Number.isFinite(Number(r.winUtility)) ? { v: Math.min(100, Number(r.winUtility)), k: 'winUtility' } : null; };
+    const rows = laJsonl('cpu_check.jsonl').map(r => ({ r, ms: Date.parse(String(r.at || '')), w: win(r), vmo: Number(r.vmoCpu) }))
+      .filter(o => Number.isFinite(o.ms) && x.now - o.ms < DAY && o.w && Number.isFinite(o.vmo)).sort((a, b) => a.ms - b.ms);
+    let run = [];
+    const flush = () => {
+      const mins = run.length ? Math.round((run[run.length - 1].ms - run[0].ms) / 60000) : 0;
+      if (run.length && mins >= runMin) {
+        const s = run.map(o => `${hm(o.ms)} VMO ${o.vmo}% · ${o.w.k} ${o.w.v}%`).slice(-5).join(' / ');
+        out.push({ level: 'fail', what: `VMO CPU 값이 작업관리자 값과 ${lim}%p 이상 다름 ${mins}분 연속 ${hm(run[0].ms)}`, detail: `cpu_check.jsonl ${hm(run[0].ms)}~${hm(run[run.length - 1].ms)} 표본 ${run.length}개 · 차이 최대 ${Math.max(...run.map(o => Math.abs(o.vmo - o.w.v)))}%p · ${s}`.slice(0, 900), key: `S13|${u.id}|${run[0].ms}`, ms: run[0].ms });
+      }
+      run = [];
+    };
+    for (const o of rows) {
+      if (Math.abs(o.vmo - o.w.v) >= lim) { if (run.length && o.ms - run[run.length - 1].ms > gapMs) flush(); run.push(o); } else flush();
+    }
+    flush();
+    return out.slice(-3);
+  },
+  // U61 36번 반영 뒤에도 Console 글자색이 초록 계열이고 스크롤하면 입력 프롬프트가 사라짐(개선안 20261204091338_SELF · 2026-12-03 20:40 지적 'font color 가 아직도 green 계열이네요')
+  //   읽을 기록 = VM 폴더 웹뷰 소스 params.files(기본 workbench.js, orchestra.js)의 CSS 규칙 '선택자{선언}'. 파일 크기, 수정 시각이 같으면 다시 읽지 않음
+  //   대상 규칙 = 선택자가 Console 줄(params.selRe 기본 .cc 로 시작하는 클래스, #cc 로 시작하는 id, #log, .logbody, .console)인 규칙의 color 선언(background-color, border-color 는 뺌)
+  //   고정색 = var(...) 를 지운 값에 남은 #hex, rgb(), rgba(). 색상(hue)이 hueMin(기본 90)~hueMax(기본 150)도면 초록 계열 = fail(파일마다 1건)
+  //   프롬프트 고정 = pinFile(기본 workbench.js)에 pinSel(기본 .ccpin) 규칙 중 position:sticky 가 1건도 없으면 fail. 소스 파일이 없으면 판정 안 함
+  greenTextColor(u, x) {
+    const p = u.params || {}; const files = Array.isArray(p.files) && p.files.length ? p.files.map(String) : ['workbench.js', 'orchestra.js'];
+    const selRe = p.selRe ? new RegExp(String(p.selRe)) : GT_SEL_RE; const hMin = Number(p.hueMin) || 90; const hMax = Number(p.hueMax) || 150;
+    const pinFile = String(p.pinFile || 'workbench.js'); const pinSel = String(p.pinSel || '.ccpin'); const out = [];
+    for (const name of files) {
+      const r = gtRules(path.join(vmDir(), name)); if (!r) continue;
+      const hits = [];
+      for (const it of r.rules) {
+        if (!selRe.test(it.sel)) continue;
+        for (const c of gtTextColors(it.decl)) { const h = gtHue(c); if (h != null && h >= hMin && h <= hMax) hits.push({ ln: it.ln, sel: it.sel, c, h }); }
+      }
+      if (hits.length) out.push({ level: 'fail', what: `Console 글자색 초록 계열 고정색 ${hits.length}건 ${name}`, detail: `${hits.slice(0, 5).map(o => `${name}:${o.ln} ${o.sel.slice(-60)} color ${o.c}(색상 ${o.h}도)`).join(' / ')} · 테마 색(var(--vscode-...))으로 바꿀 대상 · 기준 색상 ${hMin}~${hMax}도`.slice(0, 900), key: `S13|${u.id}|green|${name}`, ms: r.mtime });
+      if (name === pinFile) {
+        const pins = r.rules.filter(it => it.sel.split(',').some(s => s.includes(pinSel)));
+        if (!pins.some(it => /position\s*:\s*sticky/i.test(it.decl))) out.push({ level: 'fail', what: `Console 마지막 프롬프트 고정 없음 ${name}`, detail: `${name} ${pinSel} 규칙 ${pins.length}건 중 position:sticky 0건 · 스크롤하면 입력 프롬프트가 안 보임`, key: `S13|${u.id}|pin|${name}`, ms: r.mtime });
+      }
+    }
+    return out;
+  },
+  // 개선안 20261205144956_VISION: 웹뷰 표시 보고(noteUi tab look → ui.json look.by.<vmo|wb>)로 화면 표시 지적을 판정. 보고가 repMin(기본 60분) 안에 없으면 판정 안 함
+  // U40 VMO 상단에 내용 없는 노란 상자 2개. 보고 empty(보이는 알림 상자 중 글자 없는 것)가 1개 이상이면 fail(창마다 1건)
+  uiEmptyBox(u, x) {
+    return lookReps(u, x).filter(r => Array.isArray(r.empty) && r.empty.length).map(r => ({ level: 'fail', what: `내용 없는 알림 상자 ${r.empty.length}개 ${LOOK_SRC[r.src] || r.src}`, detail: `${r.empty.slice(0, 5).join(', ')} · 보고 ${hm(r.ms)}(.vibe/orch/usercheck/ui.json look) · 글자 없는 상자는 숨겨야 함`, key: `S13|${u.id}|empty|${r.src}`, ms: r.ms }));
+  },
+  // U12 어두운 테마에서 History 영역, 기간, 찾기 칸 배경이 흰색 · U61 글자색이 테마와 다름(초록 계열)
+  //   글자색 = 보고 diff(본문, Console, 로그 글자색과 VS Code 테마 글자색 --vscode-foreground 의 RGB 칸별 차이 중 최대)가 maxDiff(기본 60) 넘으면 fail
+  //   배경 = 어두운 테마 보고의 bright(배경 밝기 평균 200 넘는 보이는 입력칸)가 1개 이상이면 fail
+  uiTextColor(u, x) {
+    const maxDiff = Number((u.params || {}).maxDiff) || 60; const out = [];
+    for (const r of lookReps(u, x)) {
+      const at = `보고 ${hm(r.ms)}(.vibe/orch/usercheck/ui.json look) · 테마 ${r.theme || '미확인'}`; const nm = LOOK_SRC[r.src] || r.src;
+      if (Number(r.diff) > maxDiff) out.push({ level: 'fail', what: `글자색 테마와 다름 ${nm} ${r.worst || ''}`.trim(), detail: `${r.worst || ''} 글자 rgb(${r.fg || ''}) · 테마 글자 rgb(${r.themeFg || ''}) · 차이 ${r.diff}(기준 ${maxDiff}) · ${at}`, key: `S13|${u.id}|fg|${r.src}`, ms: r.ms });
+      if (r.theme === 'dark' && Array.isArray(r.bright) && r.bright.length) out.push({ level: 'fail', what: `어두운 테마에 밝은 입력칸 배경 ${r.bright.length}개 ${nm}`, detail: `${r.bright.slice(0, 5).join(', ')} · ${at}`, key: `S13|${u.id}|bg|${r.src}`, ms: r.ms });
+    }
+    return out;
+  },
+  // U26 WORKBENCH 파일 탭을 연 상태(편집 모드 아님)에서 Ctrl+A 하면 Console 부터 프롬프트 입력창까지 선택됨
+  //   파일 탭을 연 때 보낸 sel { file, target }: 보이는 파일 탭이 있는데 Ctrl+A 대상(target)이 비면 fail
+  uiSelectScope(u, x) {
+    return lookReps(u, x).filter(r => r.sel && r.sel.file === true && !String(r.sel.target || '')).map(r => ({ level: 'fail', what: `Ctrl+A 대상 없음 ${LOOK_SRC[r.src] || r.src} 파일 탭`, detail: `파일 탭이 보이는데 Ctrl+A 대상이 비어 창 전체가 선택됨 · 보고 ${hm(r.selMs || r.ms)}(.vibe/orch/usercheck/ui.json look sel)`, key: `S13|${u.id}|sel|${r.src}`, ms: r.selMs || r.ms }));
+  },
 };
+// 개선안 20261205144956_VISION look 보고 자료. 창 이름, repMin 안 보고 목록
+const LOOK_SRC = { vmo: 'VMO', wb: 'WORKBENCH' };
+function lookReps(u, x) {
+  const by = ((readJson(path.join(ucDir(), 'ui.json'), {}) || {}).look || {}).by || {}; const lim = (Number((u.params || {}).repMin) || 60) * 60000;
+  return Object.keys(by).map(k => Object.assign({ src: k }, by[k])).filter(r => x.now - (Number(r.ms) || 0) < lim);
+}
+// U61 greenTextColor 자료. Console 선택자, 파일별 CSS 규칙 캐시(크기, 수정 시각이 같으면 다시 읽지 않음)
+const GT_SEL_RE = /\.cc[a-zA-Z]|#cc[A-Z]|#log\b|\.logbody\b|\.console\b/;
+const GT_CACHE = new Map();
+/** 소스 파일의 CSS 규칙 목록 { mtime, rules: [{ sel, decl, ln }] }. 파일 없으면 null */
+function gtRules(f) {
+  let st; try { st = fs.statSync(f); } catch { return null; }
+  const c = GT_CACHE.get(f); if (c && c.size === st.size && c.mtime === st.mtimeMs) return c;
+  let t; try { t = fs.readFileSync(f, 'utf8'); } catch (e) { errlog.note('orch-usercheck', 'gtRules', e); return null; }
+  const rules = []; const re = /([^{}\n`'"]{1,300})\{([^{}]{0,2000})\}/g; let m; let ln = 1; let at = 0;
+  while ((m = re.exec(t))) {
+    if (!/(^|[;\s{])color\s*:/.test(m[2]) && !/position\s*:/.test(m[2])) continue;
+    for (let i = at; i < m.index; i++) if (t.charCodeAt(i) === 10) ln++; at = m.index;
+    rules.push({ sel: m[1].trim(), decl: m[2], ln });
+  }
+  const o = { size: st.size, mtime: st.mtimeMs, rules }; GT_CACHE.set(f, o); return o;
+}
+/** 선언 문자열에서 글자색(color) 값의 고정색. var(...) 안 값은 테마 색이라 뺌 */
+function gtTextColors(decl) {
+  const out = []; const re = /(^|[;\s{])color\s*:\s*([^;}]+)/g; let d;
+  while ((d = re.exec(decl))) {
+    let v = d[2]; for (let k = 0; k < 3; k++) v = v.replace(/var\([^()]*(\([^()]*\))*[^()]*\)/g, '');
+    const cm = v.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g); if (cm) out.push(...cm);
+  }
+  return out;
+}
+/** #hex, rgb(), rgba() 의 색상(0~359도). 무채색, 읽지 못한 값은 null */
+function gtHue(c) {
+  let r, g, b; let m; c = String(c).trim().toLowerCase();
+  if ((m = /^#([0-9a-f]{3,8})$/.exec(c))) { let h = m[1]; if (h.length === 3 || h.length === 4) h = h.slice(0, 3).split('').map(s => s + s).join(''); else if (h.length === 6 || h.length === 8) h = h.slice(0, 6); else return null; r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16); }
+  else if ((m = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/.exec(c))) { r = +m[1]; g = +m[2]; b = +m[3]; } else return null;
+  const mx = Math.max(r, g, b); const mn = Math.min(r, g, b); const d = mx - mn; if (!d) return null;
+  let h; if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+  h = Math.round(h * 60); return h < 0 ? h + 360 : h;
+}
+// U65 loadAdmitStall 자료. 파일별 크기, 수정 시각이 같으면 다시 읽지 않음
+const LA_CACHE = new Map();
+const LA_RE = /\[부하 기록\] (\d\d):(\d\d):(\d\d) (.*?)\s*작업자 (\d+)(.*)$/;
+/** 판정 대상 작업 로그 경로. .vibe/logs 는 이름 앞 날짜(YYYY-MM-DD)가 2일 안인 것, 날짜 없는 이름은 모두 */
+function laLogFiles(now) {
+  const out = []; const ld = path.join(P().vibeDir, 'logs'); const since = new Date(now - 2 * DAY).toISOString().slice(0, 10);
+  for (const e of lsDir(ld)) { if (!e.isFile() || !e.name.endsWith('.log')) continue; const d = /^(\d{4}-\d\d-\d\d)/.exec(e.name); if (d && d[1] < since) continue; out.push(path.join(ld, e.name)); }
+  const jd = path.join(P().vibeDir, 'jobs');
+  for (const e of lsDir(jd)) { if (!e.isDirectory()) continue; for (const lf of lsDir(path.join(jd, e.name))) if (lf.isFile() && lf.name.endsWith('.log')) out.push(path.join(jd, e.name, lf.name)); }
+  return out;
+}
+/** 파일 끝 n 바이트를 줄 배열로. 첫 줄 번호 base(파일 전체 기준) 같이 반환 */
+function laTail(f, n) {
+  let fd = null;
+  try {
+    const sz = fs.statSync(f).size; const k = Math.min(sz, n); const b = Buffer.alloc(k); fd = fs.openSync(f, 'r'); fs.readSync(fd, b, 0, k, sz - k);
+    let lines = b.toString('utf8').split(/\r?\n/); let base = 1;
+    if (k < sz) { lines = lines.slice(1); base = null; }   // 잘린 첫 줄 버림. 앞쪽 줄 수 모름 = 끝에서 센 번호
+    return { lines, base };
+  } catch { return { lines: [], base: 1 }; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+}
+/** 끝에서 이어진 작업자 maxW 이하, 진행 줄 없는 표본 구간. 없으면 null. 표본 시각 = 파일 수정 날짜 + HH:MM:SS(수정 시각보다 1분 넘게 뒤면 전날) */
+function laStall(tl, mtime, maxW) {
+  const lines = tl.lines; const smp = []; const d0 = new Date(mtime);
+  for (let i = 0; i < lines.length; i++) {
+    const m = LA_RE.exec(lines[i]); if (!m) continue;
+    let ms = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), +m[1], +m[2], +m[3]).getTime(); if (ms > mtime + 60000) ms -= DAY;
+    const rest = m[6]; const num = re => { const q = re.exec(rest); return q ? Number(q[1]) : null; };
+    smp.push({ i, ms, phase: m[4], workers: Number(m[5]), cpu: num(/CPU ([\d.]+)%/), mem: num(/여유 메모리 (\d+)MB/), claudeN: num(/claude (\d+)개/), claudeMB: num(/claude \d+개 (\d+)MB/), nodeN: num(/node (\d+)개/) });
+  }
+  if (!smp.length) return null;
+  const prog = (a, b) => { for (let k = a + 1; k < b; k++) { const t = lines[k].trim(); if (t && !t.includes('[부하 기록')) return true; } return false; };
+  const last = smp[smp.length - 1]; if (last.workers > maxW || prog(last.i, lines.length)) return null;
+  let j = smp.length - 1; while (j > 0 && smp[j - 1].workers <= maxW && !prog(smp[j - 1].i, smp[j].i)) j--;
+  const run = smp.slice(j); const mx = k => Math.max(0, ...run.map(r => r[k] || 0)); const mems = run.map(r => r.mem).filter(v => v != null);
+  const ln = i => (tl.base ? tl.base + i : `끝에서 ${lines.length - i}`);
+  return { first: { ms: run[0].ms, ln: ln(run[0].i) }, last: { ms: last.ms, ln: ln(last.i) }, n: run.length, phase: last.phase, maxWorkers: mx('workers'), cpuMax: mx('cpu'), memMin: mems.length ? Math.min(...mems) : null, claudeN: mx('claudeN'), claudeMB: mx('claudeMB'), nodeN: mx('nodeN') };
+}
+/** procs.jsonl 원장에 t 시각 살아 있는 claude, node 프로세스 수(시작 기록 있고 그 시각 전 종료 기록 없음) */
+function laRegistered(t) {
+  const live = new Map();
+  for (const r of procTail()) {
+    const pid = r && r.pid; if (pid == null) continue; const ms = r.ev === 'start' ? (Number(r.ms) || locMs(r.at)) : locMs(r.at); if (!ms || ms > t) continue;
+    if (r.ev === 'start') { const cmd = String(r.cmd || ''); const kind = /claude/i.test(cmd) ? 'claude' : /(^|[\\/\s"])node(\.exe)?(["\s]|$)/i.test(cmd) ? 'node' : ''; if (kind) live.set(pid, kind); else live.delete(pid); }
+    else live.delete(pid);
+  }
+  const n = { claude: 0, node: 0 }; for (const k of live.values()) n[k]++; return n;
+}
+/** .vibe/orch/<name> jsonl 끝 1MB 줄 배열 */
+function laJsonl(name) {
+  const f = path.join(P().vibeDir, 'orch', name); let fd = null;
+  try { const sz = fs.statSync(f).size; const n = Math.min(sz, 1024 * 1024); const b = Buffer.alloc(n); fd = fs.openSync(f, 'r'); fs.readSync(fd, b, 0, n, sz - n); return b.toString('utf8').split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); }
+  catch { return []; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+}
+// U62 extHostBlock 자료. console.jsonl user 줄만 보관(파일별 크기, 수정 시각이 같으면 다시 읽지 않음)
+const HB_CACHE = new Map();
+/** host_block.jsonl 끝 2MB 줄 배열 */
+function hbTail() {
+  const f = path.join(P().vibeDir, 'orch', 'host_block.jsonl'); let fd = null;
+  try { const sz = fs.statSync(f).size; const n = Math.min(sz, 2 * 1024 * 1024); const b = Buffer.alloc(n); fd = fs.openSync(f, 'r'); fs.readSync(fd, b, 0, n, sz - n); return b.toString('utf8').split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); }
+  catch { return []; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+}
+/** pid 가 같은 멈춤 구간이 [from, to] 와 겹친 ms. 구간끼리 겹친 시간은 1번만 셈 */
+function blockOverlap(blocks, pid, from, to) {
+  if (!pid) return 0; let sum = 0; let cur = from;
+  const L = blocks.filter(b => b.pid === pid).map(b => ({ s: Date.parse(String(b.from || '')), e: Date.parse(String(b.to || '')) })).filter(b => b.e > from && b.s < to).sort((a, b) => a.s - b.s);
+  for (const b of L) { const s = Math.max(b.s, cur); const e = Math.min(b.e, to); if (e > s) { sum += e - s; cur = e; } }
+  return sum;
+}
+// U73 midTurnOrderShown 자료. 파일별 크기, 수정 시각이 같으면 다시 읽지 않음
+const MT_CACHE = new Map();
+const MT_ORDER_RE = /\[작업 목록\]/;
+const mtNumbered = s => (String(s || '').match(/^\s*\d+[.)]\s+\S/gm) || []).length >= 2;
+/** console.jsonl 을 { t, type, role, text, inject } 배열로 읽음 */
+function mtRecs(f) {
+  const recs = []; let txt = ''; try { txt = fs.readFileSync(f, 'utf8'); } catch (e) { errlog.note('orch-usercheck', 'mtRecs', e); return recs; }
+  for (const ln of txt.split(/\r?\n/)) {
+    if (!ln) continue; let r; try { r = JSON.parse(ln); } catch { continue; } const m = (r && r.m) || {};
+    recs.push({ t: Number(r.t) || 0, type: String(m.type || ''), role: String(m.role || ''), state: String(m.state || ''), text: typeof m.text === 'string' ? m.text : '', inject: typeof m.inject === 'string' ? m.inject : null });
+  }
+  return recs;
+}
+/** 작업 중 입력마다 판정. 반환 = 실패한 입력 [{ ms, ask, why }] */
+function mtJudge(recs, now, waitMs, graceMs) {
+  const fails = []; const head = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  for (let i = 0; i < recs.length; i++) {
+    const q = recs[i]; if (q.type !== 'chat' || q.role !== 'meta' || q.inject == null || now - q.t > DAY) continue;
+    if (!recs.slice(i + 1, i + 6).some(o => o.type === 'chat' && o.role === 'meta' && o.text.startsWith('➕ 진행 중인 작업에 추가'))) continue;
+    let verdict = ''; let why = '';
+    for (let j = i + 1; j < recs.length && !verdict; j++) {
+      const o = recs[j];
+      if (o.type === 'chat' && o.role === 'meta' && o.inject != null) { verdict = 'next'; break; }
+      if (o.type === 'chat' && o.role === 'meta' && (o.text.startsWith('📋') || MT_ORDER_RE.test(o.text))) { verdict = 'pass'; break; }
+      if (o.type === 'chat' && o.role === 'result' && o.text.trimStart().startsWith('[작업 목록]')) { verdict = 'pass'; break; }
+      if (o.type === 'chat' && (o.role === 'assistant' || o.role === 'thinking') && o.text.trim()) {
+        if (mtNumbered(o.text) || MT_ORDER_RE.test(o.text)) { verdict = 'pass'; break; }
+        if (o.role === 'thinking') continue;
+        const nx = recs.slice(j + 1).find(k => !(k.type === 'chat' && k.role === 'thinking' && !k.text.trim()));
+        if (o.t - q.t <= graceMs && nx && nx.type === 'run') continue;
+        verdict = 'fail'; why = `첫 AI 글 ${hm(o.t)}(입력 뒤 ${Math.round((o.t - q.t) / 1000)}초) '${head(o.text)}' 에 번호 목록 없음`; break;
+      }
+      if (o.t - q.t > waitMs && !verdict) { verdict = 'fail'; why = `입력 뒤 ${Math.round(waitMs / 1000)}초 안에 번호 목록, 작업 목록 카드 없음`; break; }
+    }
+    if (!verdict) {
+      const last = recs[recs.length - 1]; const ended = recs.slice(i + 1).some(o => o.type === 'claude' && o.state === 'end');
+      if (ended) { verdict = 'fail'; why = '번호 목록 없이 실행 끝남'; } else if (now - q.t >= waitMs) { verdict = 'fail'; why = `입력 뒤 ${Math.round((now - q.t) / 1000)}초째 번호 목록, 작업 목록 카드 없음(마지막 기록 ${hm(last.t)})`; }
+    }
+    if (verdict === 'fail') fails.push({ ms: q.t, ask: head(q.inject), why });
+  }
+  return fails;
+}
+// U74 stopChildLeak 자료. PID 시작 시각 확인 결과(프로세스마다 1번)
+const SC_SEEN = new Map();
+/** 창이 띄운 프로세스와 원장 자식 목록 [{ pid, ms, end, host, wb, runId, cmd, keep, parent }]. end 0 = 끝 기록 없음. 부모가 자식보다 앞 */
+function scRuns(evs, led) {
+  const recs = []; const lastOf = new Map(); // pid → 원장 시작 줄(같은 PID 가 다시 시작하면 앞 줄은 그때 끝난 것으로 봄)
+  for (const j of led) {
+    if (!j || j.pid == null) continue; const ms = Number(j.ms) || locMs(j.at); const o = lastOf.get(j.pid);
+    if (j.ev === 'start') { if (o && !o.end) o.end = ms; const r = { pid: j.pid, ppid: j.ppid, ms, end: 0, cmd: j.cmd, keep: !!j.keep }; recs.push(r); lastOf.set(j.pid, r); }
+    else if (o && !o.end && (j.ev === 'end' || (j.ev === 'kill' && j.ok))) o.end = Math.max(o.ms, ms);
+  }
+  const runs = []; const open = new Map();
+  for (const e of evs) {
+    if (!e || e.childPid == null || !/^(proc|claude)\.(start|end)$/.test(String(e.type))) continue; const k = `${e.pid}|${e.childPid}`;
+    if (/\.start$/.test(e.type)) {
+      const l = recs.find(r => r.pid === e.childPid && Math.abs(r.ms - e.ms) < 5000);
+      const r = { pid: e.childPid, ms: e.ms, end: l ? l.end : 0, host: e.pid, wb: e.wb, runId: e.runId || '', cmd: e.cmd || (l && l.cmd) || e.label, keep: !!(l && l.keep), parent: null }; runs.push(r); open.set(k, r);
+    } else { const r = open.get(k); if (r) { r.end = r.end ? Math.min(r.end, e.ms) : e.ms; open.delete(k); } }
+  }
+  const byPpid = new Map(); for (const c of recs) { if (!byPpid.has(c.ppid)) byPpid.set(c.ppid, []); byPpid.get(c.ppid).push(c); }
+  const used = new Set();
+  for (let i = 0; i < runs.length; i++) { // 자식이 뒤에 붙어 손자까지 이어짐
+    const p = runs[i];
+    for (const c of byPpid.get(p.pid) || []) if (c.ms >= p.ms && (!p.end || c.ms <= p.end) && !used.has(c)) { used.add(c); runs.push(Object.assign({}, c, { host: p.host, wb: p.wb, runId: p.runId, parent: p })); }
+  }
+  return runs;
+}
+/** 끝 기록 없는 프로세스: '' = 없음(또는 PID 재사용), 'live' = 같은 프로세스가 살아 있음, 'unknown' = PID 는 있으나 시작 시각을 못 읽음 */
+function scAlive(r, x) {
+  const alive = x.pidAlive || (pid => { try { process.kill(pid, 0); return true; } catch (e) { return !!(e && e.code === 'EPERM'); } });
+  if (!alive(r.pid)) return ''; const k = `${r.pid}|${r.ms}`; if (SC_SEEN.has(k)) return SC_SEEN.get(k);
+  const t = (x.procStart || scStartMs)(r.pid); const v = !t ? 'unknown' : Math.abs(t - r.ms) < 10000 ? 'live' : ''; SC_SEEN.set(k, v); return v;
+}
+/** PID 의 시작 시각(ms). 못 읽으면 0 */
+function scStartMs(pid) {
+  try { const t = require('./proc-registry').cp('orch-usercheck').execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${Number(pid)}).StartTime.ToUniversalTime().ToString('o')`], { encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }); return Date.parse(t.trim()) || 0; }
+  catch (e) { errlog.note('orch-usercheck', 'scStartMs', e); return 0; }
+}
+/** U82 24시간 안에 만든 창 [{ key, ms, id, kind: 'vmu' | 'unknown', routed }]. VMA 창은 뺌 */
+function vmuOpens(now) {
+  const dir = path.join(P().vibeDir, 'orch', 'vma'); const keys = new Set(); const out = [];
+  for (const e of lsDir(dir)) { const k = /^([a-z0-9]{8})[a-f0-9]{6}\.jsonl?$/.exec(e.name); if (k && e.isFile()) { const ms = parseInt(k[1], 36); if (ms <= now && now - ms < DAY) keys.add(e.name.replace(/\.jsonl?$/, '')); } }
+  for (const key of keys) {
+    const m = readJson(path.join(dir, key + '.json'), {}) || {}; let head = ''; let fd = null; const f = path.join(dir, key + '.jsonl');
+    if (fs.existsSync(f)) try { fd = fs.openSync(f, 'r'); const b = Buffer.alloc(65536); head = b.toString('utf8', 0, fs.readSync(fd, b, 0, b.length, 0)); } catch (e) { errlog.note('orch-usercheck', 'vmuOpens', e); } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+    const id = String(m.id || ''); if (!id && (m.title || /\[화면 ID 없음 · VMA\]/.test(head))) continue;
+    out.push({ key, ms: parseInt(key.slice(0, 8), 36), id, kind: id || /VMU#\d+ 열림/.test(head) ? 'vmu' : 'unknown', routed: /↪ 기능 [^\n]*VMO 창에서 실행/.test(head) });
+  }
+  return out.sort((a, b) => a.ms - b.ms);
+}
+// U84 aiCapBypassRun 자료. 사용률 표본 = { at, pct, reset }
+const AC_LOG = new Map(); // 실행 기록 파일 이름 → 표본 또는 null(없음)
+/** 같은 주간 한도인지 가르는 값 = 재설정 시각(분). 조회 값과 실행 기록 값의 ms 차이를 없앰 */
+const acWin = s => Math.round((s.reset || 0) / 60000);
+/** ai_usage.json 의 지금 값을 이력에 더함. 값이 그대로면 마지막 시각만 옮김. 재설정 뒤 하루 지난 값은 지움 */
+function acNote(ac, now) {
+  const j = readJson(path.join(P().vibeDir, 'orch', 'ai_usage.json'), null); const w = j && j.weekly; const h = ac.hist = (ac.hist || []).filter(s => !s.reset || now - s.reset < DAY); if (!w || typeof w.pct !== 'number') return;
+  const s = { at: Number(j.checkedAt) || Number(j.at) || 0, pct: w.pct, reset: Number(w.resetsAt) || 0 }; const n = h.length; if (!s.at || (n && s.at <= h[n - 1].at)) return;
+  const same = o => !!o && o.pct === s.pct && acWin(o) === acWin(s);
+  if (same(h[n - 1]) && same(h[n - 2])) h[n - 1].at = s.at; else h.push(s);
+}
+/** 최근 24시간 안에 시작한 Claude 실행 기록의 주간 사용률 표본. 파일마다 첫머리만 1번 읽음 */
+function acLogs(now) {
+  const dir = path.join(P().vibeDir, 'logs'); const out = []; const seen = new Set();
+  for (const e of lsDir(dir)) {
+    const k = /^(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)_.*claude.*\.log$/i.exec(e.name); if (!k) continue;
+    const t = locMs(`${k[1]} ${k[2]}:${k[3]}:${k[4]}`); if (!t || now - t >= DAY + 3600000) continue; seen.add(e.name);
+    if (!AC_LOG.has(e.name)) { const s = acHead(path.join(dir, e.name), t); if (!s && now - t < 600000) continue; AC_LOG.set(e.name, s); } // 방금 시작한 실행은 다음 점검 때 다시 읽음
+    if (AC_LOG.get(e.name)) out.push(AC_LOG.get(e.name));
+  }
+  for (const n of AC_LOG.keys()) if (!seen.has(n)) AC_LOG.delete(n);
+  return out;
+}
+/** 실행 기록 첫머리(64KB, 없으면 512KB)의 첫 rate_limit_event 줄 → 표본. 주간 값이 없으면 null */
+function acHead(f, t) {
+  let fd = null;
+  try {
+    fd = fs.openSync(f, 'r');
+    for (const n of [65536, 524288]) {
+      const b = Buffer.alloc(n); const got = fs.readSync(fd, b, 0, n, 0); const ls = b.toString('utf8', 0, got).split('\n'); if (got === n) ls.pop();
+      for (const l of ls) {
+        if (!l.startsWith('{"type":"rate_limit_event"')) continue; let j; try { j = JSON.parse(l); } catch { continue; }
+        const w = ((j.rate_limit_info || {}).unifiedWindows || {}).seven_day; if (w && typeof w.utilization === 'number') return { at: Date.parse(j.written_at || '') || t, pct: Math.round(w.utilization * 100), reset: (Number(w.resetsAt) || 0) * 1000 };
+      }
+      if (got < n) break;
+    }
+  } catch (e) { errlog.note('orch-usercheck', 'acHead', e); } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+  return null;
+}
+/** CheckList AI 검토 호출(_llm_usage.csv)의 시작 시각. 캐시 답, 호출하지 않은 줄(rc 음수: 상한 멈춤, 실행 실패)은 뺌 */
+function acReviews(from, now) {
+  const f = path.join(P().root, 'Doc', 'verify', '_llm_usage.csv'); let txt = ''; try { if (fs.statSync(f).mtimeMs < from) return []; txt = fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''); } catch { return []; }
+  const rows = csvRows(txt); const ix = n => (rows[0] || []).indexOf(n); const [a, m, k, d, r, c] = ['at', 'menu_id', 'kind', 'ms', 'rc', 'cached'].map(ix); if ([a, d, r, c].some(i => i < 0)) return [];
+  return rows.slice(1).filter(o => o[c] !== 'Y' && !(Number(o[r]) < -1)).map(o => ({ ms: locMs(o[a]) - (Number(o[d]) || 0), label: `CheckList AI 검토 ${o[m] || ''} ${o[k] || ''}`.trim() })).filter(o => o.ms >= from && o.ms <= now);
+}
+// U87 handoverOldSessionLeft 자료
+/** 24시간 안 넘겨주기 문서 [{ name, sid8, ms, app }]. app = 데스크톱, VS Code 대화(첫 줄에 이전 대화 모델 안내가 있음. VMA, VMU 창 문서에는 없음) */
+function hoDocs(now) {
+  const dir = path.join(P().vibeDir, 'orch', 'handover'); const out = [];
+  for (const e of lsDir(dir)) {
+    const k = /^([0-9a-zA-Z]{8})_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)\.md$/.exec(e.name); if (!k || !e.isFile()) continue;
+    const ms = new Date(+k[2], k[3] - 1, +k[4], +k[5], +k[6], +k[7]).getTime(); if (ms > now || now - ms >= DAY) continue;
+    out.push({ name: e.name, sid8: k[1], ms, app: /이전 대화 모델 /.test(hoRead(path.join(dir, e.name), 0, 4096).split('\n')[0]) });
+  }
+  return out;
+}
+/** 창 기록 [{ key, session, title, at }]. 닫은 창의 파일도 남으므로 at(마지막 저장 시각)이 옮김 뒤인지로 봄 */
+function hoWins() {
+  const dir = path.join(P().vibeDir, 'orch', 'vma'); const out = [];
+  for (const e of lsDir(dir)) { if (!e.isFile() || !e.name.endsWith('.json')) continue; const m = readJson(path.join(dir, e.name), null); if (m && m.session) out.push({ key: e.name.slice(0, -5), session: String(m.session), title: String(m.title || ''), at: Date.parse(m.at || '') || 0 }); }
+  return out;
+}
+/** 창 Console 기록에 이 문서로 새 세션을 연 줄이 있는지 */
+function hoSwapped(key, doc) { let t = ''; try { t = fs.readFileSync(path.join(P().vibeDir, 'orch', 'vma', key + '.jsonl'), 'utf8'); } catch { return false; } return t.split('\n').some(l => l.includes('긴 대화 넘겨주기: 새 세션으로 바꿈') && l.includes(doc)); }
+/** 파일의 from 부터 n 바이트 */
+function hoRead(f, from, n) { let fd = null; try { fd = fs.openSync(f, 'r'); const b = Buffer.alloc(n); return b.toString('utf8', 0, fs.readSync(fd, b, 0, n, from)); } catch (e) { errlog.note('orch-usercheck', 'hoRead', e); return ''; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } } }
+function hoTail(f, size) { const n = Math.min(size, 1024 * 1024); return require('./orch-longsess').parseTail(hoRead(f, size - n, n)); }
+/** 옮김 뒤 늘어난 기록(앞 4MB). human = 사람 글이 응답보다 먼저 나옴, run = 사람 글 없이 after 뒤에 나온 첫 응답 시각, talk = 대화 줄 있음 */
+function hoAfter(f, from, size, after) {
+  const r = { human: false, run: 0, talk: false };
+  for (const l of hoRead(f, from, Math.min(size - from, 4 * 1024 * 1024)).split('\n')) {
+    if (!/"type":"(?:user|assistant)"/.test(l)) continue; let j; try { j = JSON.parse(l); } catch { continue; } if (j.isSidechain || j.isMeta || j.isCompactSummary || !/^(user|assistant)$/.test(j.type)) continue;
+    const c = j.message && j.message.content; const k = j.origin && j.origin.kind; const txt = typeof c === 'string' ? c : Array.isArray(c) ? c.filter(o => o && o.type === 'text').map(o => o.text).join('\n') : '';
+    if (j.type === 'user' && !(Array.isArray(c) && c.some(o => o && o.type === 'tool_result')) && (!k || k === 'human') && !/^\s*<(?:task-notification|local-command|command-|bash-)/.test(txt)) { r.human = true; return r; }
+    r.talk = true; const t = Date.parse(j.timestamp || '') || 0; if (j.type === 'assistant' && t > after) { r.run = t; return r; }
+  }
+  return r;
+}
+// U88 handoverProjectMismatch 자료
+const HO_HEAD = 256 * 1024;
+function hoDir(p) { return require('./orch-longsess').winPath(p).replace(/\//g, '\\').replace(/\\\.claude\\worktrees\\.*$/i, '').replace(/\\+$/, ''); }
+function hoSame(a, b) { return hoDir(a).toLowerCase() === hoDir(b).toLowerCase(); }
+/** 기록 앞 n 바이트의 줄을 JSON 으로. 잘린 끝 줄은 뺌 */
+function hoLines(f, size, n) { return hoRead(f, 0, Math.min(size, n)).split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(j => j && !j.isSidechain); }
+/** 넘겨주기 문서의 원래 프로젝트 폴더. 모르면 '' */
+function hoProject(name) {
+  const t = hoRead(path.join(P().vibeDir, 'orch', 'handover', name), 0, 8192); const g = re => ((re.exec(t) || [])[1] || '').trim();
+  const p = g(/^- 프로젝트 폴더: (.+)$/m); if (p && p !== '미확인') return hoDir(p);
+  const src = g(/^- 원문 기록: (.+)$/m); let st; try { st = fs.statSync(src); } catch { return ''; } const j = hoLines(src, st.size, HO_HEAD).find(o => o.cwd); return j ? hoDir(j.cwd) : '';
+}
+/** from 뒤에 쓴 이어받기 대화 [{ file, size, cwd, ms, text }], 시작 시각순. 다른 프로젝트로 열린 대화를 찾으므로 프로젝트 폴더 전부를 봄 */
+function hoNews(from) {
+  const bases = opts.sessionDirs ? [...new Set(opts.sessionDirs.map(d => path.dirname(d)))] : [path.join(os.homedir(), '.claude', 'projects')]; const out = [];
+  for (const b of bases) for (const d of lsDir(b)) {
+    if (!d.isDirectory()) continue;
+    for (const e of lsDir(path.join(b, d.name))) {
+      if (!e.isFile() || !e.name.endsWith('.jsonl')) continue; const file = path.join(b, d.name, e.name); let st; try { st = fs.statSync(file); } catch { continue; } if (st.mtimeMs < from) continue;
+      const j = hoLines(file, st.size, HO_HEAD).find(o => o.type === 'user' && !o.isMeta); if (!j || !j.cwd || !/^claude-(?:desktop|vscode)$/.test(j.entrypoint || '')) continue;
+      const c = j.message && j.message.content; const text = (typeof c === 'string' ? c : Array.isArray(c) ? c.filter(o => o && o.type === 'text').map(o => o.text).join('\n') : '').replace(/^\s*<pasted_content[^>]*>\s*/, '').split('\n')[0];
+      const ms = Date.parse(j.timestamp || '') || 0; if (ms >= from && text.startsWith('이전 대화 이어받기')) out.push({ file, size: st.size, cwd: hoDir(j.cwd), ms, text });
+    }
+  }
+  return out.sort((a, b) => a.ms - b.ms);
+}
+/** 새 대화가 원래 폴더로 옮겼는지(앞 4MB 의 cwd) */
+function hoMoved(f, size, to) { return hoLines(f, size, 4 * 1024 * 1024).some(j => j.cwd && hoSame(j.cwd, to)); }
+// U90 vmaRunStall 자료
+/** 실행 중 표시인 VMA 단독 실행 기록. 주인 VM 이 끝난 기록은 화면에 경과가 없어 뺌 */
+function vsRuns(x) {
+  const pd = path.join(P().vibeDir, 'orch', 'chain_progress'); const alive = x.pidAlive || (pid => { try { process.kill(pid, 0); return true; } catch (e) { return !!(e && e.code === 'EPERM'); } });
+  return lsDir(pd).filter(e => e.isFile() && e.name.endsWith('.json')).map(e => readJson(path.join(pd, e.name), null))
+    .filter(r => r && r.runId && r.free && r.single && Number(r.t0) && !r.interruptedAt && !r.failedAt && r.ownerPid && alive(r.ownerPid));
+}
+/** events 에 시작 줄이 없을 때 procs.jsonl 에서 찾은 claude { pid, ms }. 없으면 null */
+function vsProc(r) {
+  const c = procTail().find(j => j.ev === 'start' && j.ppid === r.ownerPid && /claude/i.test(String(j.cmd || '')) && Number(j.ms) >= r.t0 - 1000 && Number(j.ms) - r.t0 <= 60000); return c ? { pid: c.pid, ms: Number(c.ms) } : null;
+}
+/** 실행의 console.jsonl { rel, mtime, tail() }. 시작 시각이 t0 와 가장 가까운 VMA 이력(60초 안), 로그 이름에 창 번호가 있으면 같은 창만. 없으면 null */
+function vsConsole(r) {
+  const base = path.join(P().vibeDir, 'history', '_공통'); let best = null;
+  for (const e of lsDir(base)) {
+    const n = /^(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)_claude/.exec(e.name); if (!e.isDirectory() || !n) continue;
+    const at = new Date(+n[1], n[2] - 1, +n[3], +n[4], +n[5], +n[6]).getTime(); const d = at - r.t0; if (d < -2000 || d > 60000 || (best && Math.abs(d) >= best.d)) continue;
+    const m = readJson(path.join(base, e.name, 'meta.json'), null); if (!m || m.win !== 'vma') continue;
+    const wb = (m.logs || []).map(l => /_wb(\d+)\.log$/.exec(String(l))).filter(Boolean).pop(); if (wb && Number(wb[1]) !== Number(r.wb)) continue;
+    const f = path.join(base, e.name, 'console.jsonl'); let st; try { st = fs.statSync(f); } catch { continue; }
+    best = { d: Math.abs(d), rel: path.join('_공통', e.name), mtime: st.mtimeMs, tail: () => { const L = laTail(f, 256 * 1024).lines.filter(Boolean); try { const q = JSON.parse(L[L.length - 1]).m || {}; return [q.type, q.role || q.state, q.name].filter(Boolean).join(' '); } catch { return '읽지 못함'; } } };
+  }
+  return best;
+}
+// U66 postReportTail 자료. 파일별 크기, 수정 시각이 같으면 다시 읽지 않음
+const PT_CACHE = new Map();
+/** U67, U68 postReportNoInput 자료 = events.jsonl 끝 4MB 의 claude.* 줄(크기, 수정 시각이 같으면 다시 읽지 않음) */
+let PRNI = { size: -1, mtime: -1, recs: [] };
+function prniTail() {
+  const f = path.join(P().vibeDir, 'orch', 'events.jsonl'); let fd = null; let stt;
+  try { stt = fs.statSync(f); } catch { return []; }
+  if (PRNI.size === stt.size && PRNI.mtime === stt.mtimeMs) return PRNI.recs;
+  try {
+    const n = Math.min(stt.size, 4 * 1024 * 1024); const b = Buffer.alloc(n); fd = fs.openSync(f, 'r'); fs.readSync(fd, b, 0, n, stt.size - n);
+    const recs = b.toString('utf8').split('\n').filter(l => l.includes('"claude.') && l.includes('"vma"')).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+    PRNI = { size: stt.size, mtime: stt.mtimeMs, recs }; return recs;
+  } catch (e) { errlog.note('orch-usercheck', 'prniTail', e); return []; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+}
+// 다른 작업 대기 글: 대기 낱말 + 작업 ID(업무 작업 J, BATCH JOB B, 화면 ID)
+const PT_WAIT_RE = /대기|기다|wait/i;
+const PT_ID_RE = /\b(J\d{8}_\d{6}|B\d{8}_[A-Za-z0-9_]+|(?:DMF|SCP|SSP|SCM|FP[A-Z]?)\d{4})\b/;
+// U93 answerLangKo 자료. 파일별 크기, 수정 시각이 같으면 다시 읽지 않음
+const AL_CACHE = new Map();
+/** 답변 글에서 코드 블록, 인라인 코드, 링크 주소, 경로, 식별자, 숫자 섞인 낱말, 대문자 약어를 뺀 글 */
+function alText(s) {
+  return String(s || '').replace(/```[\s\S]*?(?:```|$)/g, ' ').replace(/`[^`\n]*`/g, ' ').replace(/\]\([^)\s]*\)/g, ' ')
+    .replace(/[^\s가-힣]*[\\/_.:=<>{}][^\s가-힣]*[A-Za-z0-9][^\s가-힣]*/g, ' ').replace(/[A-Za-z]*\d[A-Za-z\d]*/g, ' ').replace(/\b[A-Z]{2,}\b/g, ' ');
+}
+/** console.jsonl 의 assistant 답변마다 { t, ko, en, head }. ko, en = alText 뒤 한글, 영문 글자 수 */
+function alRecs(f) {
+  const recs = []; let txt = ''; try { txt = fs.readFileSync(f, 'utf8'); } catch (e) { errlog.note('orch-usercheck', 'alRecs', e); return recs; }
+  for (const ln of txt.split(/\r?\n/)) {
+    if (!ln.includes('"assistant"')) continue; let r; try { r = JSON.parse(ln); } catch { continue; } const m = (r && r.m) || {};
+    if (m.type !== 'chat' || m.role !== 'assistant' || typeof m.text !== 'string') continue; const t = alText(m.text);
+    recs.push({ t: Number(r.t) || 0, ko: (t.match(/[가-힣]/g) || []).length, en: (t.match(/[A-Za-z]/g) || []).length, head: m.text.replace(/\s+/g, ' ').trim().slice(0, 60) });
+  }
+  return recs;
+}
+// U95 selfcheckCardStale 자료
+/** 원장(procs.1.jsonl, procs.jsonl)의 자가진단 프로세스 { first: 원장 첫 줄 시각, procs: [{ pid, ppid, mod, ms, end }] }. 끝 기록이 없으면 살아 있는 것은 지금까지, 아니면 같은 모듈의 다음 시작까지 */
+function csProcs(sinceMs, x) {
+  const procs = []; const open = new Map(); let first = 0;
+  for (const f of require('./proc-registry').ledgerFiles(path.join(P().vibeDir, 'orch'), 'procs', sinceMs)) {
+    let t = ''; try { t = fs.readFileSync(f, 'utf8'); } catch (e) { errlog.note('orch-usercheck', 'csProcs', e); continue; }
+    for (const ln of t.split('\n')) {
+      if (!ln || (first && !ln.includes('"orch-selfcheck"') && !ln.includes('"vmo-engine"'))) continue; let j; try { j = JSON.parse(ln); } catch { continue; }
+      if (!first) first = Number(j.ms) || locMs(j.at); if (j.mod !== 'orch-selfcheck' && j.mod !== 'vmo-engine') continue;
+      if (j.ev === 'start') { const p = { pid: j.pid, ppid: j.ppid, mod: j.mod, ms: Number(j.ms) || locMs(j.at), end: 0 }; procs.push(p); open.set(j.pid, p); }
+      else if (open.has(j.pid)) { open.get(j.pid).end = locMs(j.at) + 999; open.delete(j.pid); }
+    }
+  }
+  for (const p of procs) { if (p.end) continue; const nx = procs.find(q => q.mod === p.mod && q.ms > p.ms); p.end = scAlive(p, x) ? x.now : nx ? nx.ms : p.ms; }
+  return { first, procs };
+}
+/** from ~ to 에서 구간 목록 act([시작, 끝])가 덮지 않은 가장 긴 시간 { ms, from, to } */
+function csGap(act, from, to) {
+  let cur = from; let g = { ms: 0, from, to: from }; const put = t => { if (t - cur > g.ms) g = { ms: t - cur, from: cur, to: t }; };
+  for (const [s, e] of act.filter(v => v[1] >= from && v[0] <= to).sort((a, b) => a[0] - b[0])) { put(s); cur = Math.max(cur, e); }
+  put(to); return g;
+}
+// U100 roleTaskFailCause 자료. result 문구는 첫머리만 봄(업무 요약 안의 '종료 코드 0', 'FAIL' 글은 세지 않음)
+const RT_DERIVED = /^(?:나눈 작업 끝|BATCH JOB \S+ 끝) /;
+const RT_RESULT = [
+  [/^(?:분류|나누기) 결과 JSON 없음/, '결과 JSON 없음'], [/^BATCH JOB 이관 실패/, 'BATCH JOB 이관 실패'],
+  [/^(?:Claude )?exit (?:code )?-?[1-9]/i, '종료 코드 오류'], [/^시간 초과/, '시간 초과'],
+  [/^\[VM 코드 게이트 실패: 게이트 예외/, '예외'],
+  [/^(?:API Error\b|[A-Za-z]*Error: |E[A-Z]{3,}: |runClaude 없음|spawn |Cannot (?:read|access|find|set) |\S+ is not (?:defined|a function|iterable))/, '예외'],
+];
+/** vm_errors.jsonl 의 orch-roles 줄(from ~ to) */
+function rtErrs(from, to) {
+  const f = path.join(P().vibeDir, 'orch', 'vm_errors.jsonl'); let t = ''; try { t = fs.readFileSync(f, 'utf8'); } catch { return []; }
+  const out = []; for (const ln of t.split(/\r?\n/)) { if (!ln.includes('"orch-roles"')) continue; let r; try { r = JSON.parse(ln); } catch { continue; } if (r.mod === 'orch-roles' && r.ms >= from && r.ms <= to) out.push(r); }
+  return out;
+}
+/** 실패한 Role 작업의 시스템 오류 이름. 업무 판단 실패 = '' */
+function rtSysCause(t, errs) {
+  const s = String(t.result || '').trim(); if (RT_DERIVED.test(s)) return '';
+  const hit = RT_RESULT.find(([re]) => re.test(s)); if (hit) return hit[1];
+  if (s && errs.some(e => e.fn === 'work' && String(e.msg || '').slice(0, 300).trim() === s)) return '예외';
+  if (!t.logFile) return ''; const f = path.resolve(P().root, String(t.logFile).replace(/\\/g, '/')); let fd = null; let tail = '';
+  try { fd = fs.openSync(f, 'r'); const size = fs.fstatSync(fd).size; const n = Math.min(size, 65536); const b = Buffer.alloc(n); fs.readSync(fd, b, 0, n, size - n); tail = b.toString('utf8'); } catch { return ''; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+  const m = /--- exit (\S+) ---\s*$/.exec(tail); if (!m || m[1] === '0') return '';
+  return /\\"done\\"\s*:/.test(tail) ? '' : `Claude exit ${m[1]}, 결과 JSON 없음`; // 결과 JSON 을 낸 뒤 프로세스만 끊긴 실행은 그 JSON 대로 업무 판단
+}
+// U101 selfTestFail 자료
+/** run_all.js 가 사람용 실행 결과를 남기는 파일. 이름 규칙은 run_all.js 의 RESULT_FILE 과 같음 */
+const stfManual = () => path.join(os.tmpdir(), `vm_run_all_result_${require('crypto').createHash('md5').update(path.resolve(vmDir()).toLowerCase()).digest('hex').slice(0, 12)}.json`);
+/** 전체 실행 실패, 단독 실행 통과 기록 [{ ms, file, first, from }] */
+function stfRows() {
+  const out = []; const put = (ms, file, first, from) => { if (ms > 0 && /^t_[\w.-]+\.js$/.test(String(file || ''))) out.push({ ms, file, first: String(first || '첫 실패 기록 없음'), from }); };
+  let t = ''; try { t = fs.readFileSync(path.join(P().vibeDir, 'orch', 'selfcheck', 'flaky_tests.jsonl'), 'utf8'); } catch { /* 기록 없음 */ }
+  for (const ln of t.split(/\r?\n/)) { if (!ln.trim()) continue; let r; try { r = JSON.parse(ln); } catch { continue; } if (r) put(Number(r.ms) || 0, r.file, r.first, r.src === 'gate' ? '반영 게이트' : '자가진단'); }
+  const j = readJson(stfManual(), null); const ms = j ? Date.parse(j.at) || 0 : 0;
+  for (const p of (j && Array.isArray(j.parRerun) ? j.parRerun : [])) { const f = (p && p.first) || {}; put(ms, p && p.file, (f.failLines || [])[0] || `종료 코드 ${f.code}`, '직접 실행'); }
+  return out;
+}
+/** console.jsonl 을 { t, type, role, state, text, name } 배열로 읽음. 도구 줄은 text 에 입력(cc.in)을 넣음 */
+function ptRecs(f) {
+  const recs = []; let txt = ''; try { txt = fs.readFileSync(f, 'utf8'); } catch (e) { errlog.note('orch-usercheck', 'ptRecs', e); return recs; }
+  for (const ln of txt.split(/\r?\n/)) {
+    if (!ln) continue; let r; try { r = JSON.parse(ln); } catch { continue; } const m = (r && r.m) || {}; const cc = (m.cc && typeof m.cc === 'object') ? m.cc : {};
+    const text = typeof m.text === 'string' ? m.text : (typeof cc.in === 'string' ? cc.in : '');
+    recs.push({ t: Number(r.t) || 0, type: String(m.type || ''), role: String(m.role || ''), state: String(m.state || ''), text, name: String(m.name || cc.name || '') });
+  }
+  return recs;
+}
+/** 끝난 턴마다 최종 보고 → 턴 끝 시간 판정. 반환 = 실패한 턴 [{ ms, at, tail, end, head, tools, toolNames, wait }] */
+function ptJudge(recs, now, tailMs) {
+  const fails = []; const head = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60); let from = 0;
+  for (let k = 0; k < recs.length; k++) {
+    const e = recs[k]; const isRun = e.type === 'run' && e.state === 'done'; const isEnd = e.type === 'claude' && e.state === 'end';
+    if (!isRun && !isEnd) continue;
+    const seg = recs.slice(from, k); from = k + 1;
+    if (now - e.t > DAY) continue;
+    let ai = -1; for (let i = seg.length - 1; i >= 0; i--) if (seg[i].type === 'chat' && seg[i].role === 'assistant' && seg[i].text.trim()) { ai = i; break; }
+    if (ai < 0) continue; const a = seg[ai]; const tail = e.t - a.t; if (tail <= tailMs) continue;
+    const after = seg.slice(ai + 1); const tl = after.filter(o => o.type === 'chat' && o.role === 'tool');
+    let wait = ''; for (const o of after) { if (!o.text || !PT_WAIT_RE.test(o.text)) continue; const m = o.text.match(PT_ID_RE); if (m) { wait = m[1]; break; } }
+    fails.push({ ms: e.t, at: a.t, tail, end: isRun ? 'run done' : 'claude end', head: head(a.text), tools: tl.length, toolNames: [...new Set(tl.map(o => o.name).filter(Boolean))].slice(0, 5).join(', '), wait });
+  }
+  return fails;
+}
+// 개선안 20261209073723_SELF: 웹뷰 메시지 수신, 송신 기록(U70 webviewActionNoAck 판정 자료). 보내는 쪽(workbench.js onDidReceiveMessage, postMessage)이 noteWv 를 부름
+const WV = []; const WV_MAX = 400;
+const WV_ACK_DEFAULT = { pickTask: ['pickData'] };
+/** 웹뷰 메시지 기록. dir = 'in'(웹뷰 → VM, type = 명령 이름) | 'out'(VM → 웹뷰, type = 메시지 type). win = 창 구분 문자열 */
+function noteWv(dir, win, type, ms) {
+  try {
+    if (dir !== 'in' && dir !== 'out') return; const t = String(type || ''); if (!t) return;
+    WV.push({ dir, win: String(win || ''), type: t, ms: Number(ms) || Date.now() }); if (WV.length > WV_MAX) WV.splice(0, WV.length - WV_MAX);
+  } catch (e) { errlog.note('orch-usercheck', 'noteWv', e); }
+}
+/** U60 요청 분류, 실행 종류 */
+const U60_PROJ_RE = /멀티 프로젝트|vm_multi_project|VM_MULTI_PROJECT|프로젝트 (?:개념|도입)/;
+const U60_NORUN_RE = /재측정[^.]*(?:E2E|CheckList|row_run)[^.]*사람 결정으로 넘김/;
+const U60_SKIP_RE = /--selftest|--self-test|--help|--dry-run|py_compile/i;
+function u60Kind(s, isLabel) {
+  if (/checklist_run\.py/i.test(s) || (isLabel && /CheckList/.test(s))) return 'CheckList';
+  if (/run_verify\.py|row_run\.py/i.test(s)) return '화면 측정';
+  if (/run-e2e|playwright|e2e_suite\.py|e2e_shard\.py|eg_chain/i.test(s) || (isLabel && /\bE2E\b/.test(s))) return 'E2E';
+  return '';
+}
+/** procs.jsonl 끝 2MB(U48 시작 뒤 프로세스 PID 근거). 줄 = { ev, pid, mod, ms } */
+function procTail() {
+  const f = path.join(P().vibeDir, 'orch', 'procs.jsonl'); let fd = null;
+  try { const sz = fs.statSync(f).size; const n = Math.min(sz, 2 * 1024 * 1024); const b = Buffer.alloc(n); fd = fs.openSync(f, 'r'); fs.readSync(fd, b, 0, n, sz - n); return b.toString('utf8').split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); }
+  catch { return []; } finally { if (fd != null) try { fs.closeSync(fd); } catch { /* 닫기 실패 무시 */ } }
+}
+/** U47 줄 이동 거짓 실패(개선안 20261203093532_SELF, 20261202233533_SELF before_after 판정).
+ *  개선안 history 의 마지막 '반영 실패. 게이트에서 새로 어긋난 항목 M건: a / b' 줄과 그 앞 '반영 전 게이트: ... 반영 전부터 어긋난 항목 N건' 줄(orch-improve.js 858, 955줄이 씀)을 읽음.
+ *  M = N(0 아님)이고 새 항목 전부에 위치(파일:줄 또는 'N줄')가 있으면 줄 이동 거짓 실패. 반영 전 항목 문장은 기록에 없어 건수로 대조함.
+ *  앞 실패 줄의 항목과 위치 숫자만 빼고 같으면 same = 그 시각 */
+const POS_RE = /[\w.-]+\.(?:js|ts|tsx|jsx|py|json|md|csv|ps1|sql):\d+(?:-\d+)?|\d+(?:, \d+)*줄/g;
+function lineShiftFail(p) {
+  const h = (p && Array.isArray(p.history)) ? p.history : []; const FAIL = /^반영 실패\. 게이트에서 새로 어긋난 항목 (\d+)건: (.*?)(?: · 구문 검사|$)/; const PRE = /^반영 전 게이트: /;
+  const norm = s => String(s).replace(POS_RE, m => m.replace(/\d+/g, 'N'));
+  const fails = []; let preN = null;
+  for (const e of h) {
+    const w = String((e && e.what) || '');
+    if (PRE.test(w)) { const m = w.match(/반영 전부터 어긋난 항목 (\d+)건/); preN = m ? Number(m[1]) : 0; continue; }
+    const m = w.match(FAIL); if (m) fails.push({ at: String(e.at || ''), n: Number(m[1]), preN, items: m[2].split(' / ').map(s => s.trim()).filter(Boolean) });
+  }
+  const last = fails[fails.length - 1]; if (!last || !last.n || last.preN !== last.n || !last.items.length) return null;
+  const pos = []; for (const it of last.items) { const m = it.match(POS_RE); if (!m) return null; pos.push(...m); }
+  const key = last.items.map(norm).join('\n'); const prev = fails.slice(0, -1).reverse().find(f => f.items.map(norm).join('\n') === key && f.items.join('\n') !== last.items.join('\n'));
+  return { n: last.n, pos, same: prev ? (prev.at.slice(11, 16) || prev.at) : '' };
+}
 /** U42 앞 단계 산출물 부재 문구(checklist_run.py '원장 없음 ... CheckList 먼저 실행', 사전 작업 미충족 등) */
 const PREREQ_RE = /원장 없음|먼저 실행|사전 작업 미충족|선행 (?:파일|산출물) 없음/;
+/** 사람 보류 재개 파일 폴더. orch-batch.js HOLD_DIR 과 같은 값(isHold 가 없을 때 씀) */
+const HOLD_RE = /(?:^|\/)Doc\/vm_multi_project\/hold\//i;
 /** BATCH JOB 상태 파일 묶음(U41, U46, U47). 선행 파일 판정은 orch-batch.js orphanOf, readyReq 와 같은 조건(같은 batch.json, batch_requests.json 을 읽음) */
 function batchCtx() {
   const od = path.join(P().vibeDir, 'orch'); const b = readJson(path.join(od, 'batch.json'), null); const rq = readJson(path.join(od, 'batch_requests.json'), []); const reqs = Array.isArray(rq) ? rq : [];
   const abs = f => path.resolve(P().root, String(f || '')); const has = f => { try { return fs.existsSync(abs(f)); } catch { return false; } };
-  const made = f => { const a = abs(f); const same = q => !!(q && q.gate && abs(q.gate) === a); return same(b && b.req) || reqs.some(same); };
-  return { od, b, reqs, abs, has, made };
+  const bt = mod('orch-batch'); const get = id => readJson(path.join(od, 'proposals', `${id}.json`), null);
+  const byGate = f => [b && b.req, ...reqs].find(q => q && q.gate && abs(q.gate) === abs(f)) || null; // 이 파일만 다시 읽혀(HOT_REINIT) 예전 orch-batch.js 에 makerOf 가 없을 때 씀
+  const maker = f => (bt && bt.makerOf ? bt.makerOf(f, b, { root: P().root, reqs: reqs.filter(Boolean), get }) : byGate(f)); const made = f => !!maker(f); // 개선안 20261205201829_INC: 만들 요청 판정 = orch-batch.js makerOf
+  const held = f => !!f && (bt && bt.isHold ? !!bt.isHold({ after: f }) : HOLD_RE.test(String(f).replace(/\\/g, '/'))); // 개선안 20261205201418_INC: 예전 orch-batch.js(창 다시 로드 전)에 isHold 가 없어도 hold/ 파일을 사람 보류로 봄
+  return { od, b, reqs, abs, has, made, maker, held };
 }
 /** 'YYYY-MM-DD HH:MM:SS'(지역 시각) → ms. 못 읽으면 0 */
 function locMs(s) { const v = Date.parse(String(s || '').replace(' ', 'T')); return Number.isFinite(v) ? v : 0; }
@@ -1364,12 +2712,12 @@ function check() {
 
 // 개선안 20261121001943_SELF: 웹뷰 보고(noteUi tab)를 판정 자료로 읽는 감지기 → 그 tab 을 보내는 쪽. 시험(t_orch_usercheck.js)이 웹뷰 소스에 송출 줄이 있는지 정적 검사함
 //   job = VMW(jobs.js) 작업 카드 · scr = VMW(jobs.js) 화면 목록 · wb = WORKBENCH(workbench.js) 체인 진행 보드
-const UI_SOURCES = { resumedJobShown: 'job', runningJobShown: 'job',screenNameMissing: 'scr', workbenchResumeProgress: 'wb', aiUsageShown: 'ai', batchRunShown: 'batch', jobCardTimeShown: 'card' }; // ai = orchestra.js aiShownReport(2026-11-27 U28) · batch = orchestra.js bjShownReport(개선안 20261202060314_SELF)
+const UI_SOURCES = { resumedJobShown: 'job', runningJobShown: 'job',screenNameMissing: 'scr', workbenchResumeProgress: 'wb', aiUsageShown: 'ai', batchRunShown: 'batch', jobCardTimeShown: 'card', uiEmptyBox: 'look', uiTextColor: 'look', uiSelectScope: 'look' }; // look = orchestra.js, workbench.js lookReport(개선안 20261205144956_VISION) · ai =orchestra.js aiShownReport(2026-11-27 U28) · batch = orchestra.js bjShownReport(개선안 20261202060314_SELF)
 // 보내는 웹뷰 코드가 아직 없는 tab. 보내는 줄을 넣을 때 UI_SOURCES 로 옮김
 const UI_PENDING = {};
 const WB_SEEN_MS = 3 * 60000;
 // 개선안 20261202091417_SELF: workbench.js postIncidents, postProposals 가 웹뷰로 보낸 id 목록(tab = inc, prop). U8 누락 행의 kind 판정용
-//   cut = 원본 최신 id 가 보낸 목록 밖(잘려서 안 보냄) · time = 보냈지만 화면이 보고한 최신 시각이 다름
+//   cut = 원본 최신 id 가 보낸 목록 밖(잘려서 안 보냄) · time = 보냈지만 화면이 보고한 최신 시각이 다름 · unsent = 마지막 송출 뒤 생긴 활동(uiShown 이 실패로 세지 않음)
 const SENT = {};
 /** 웹뷰로 보낸 목록의 id 를 남김. 같은 tab 은 마지막 송출로 덮어씀 */
 function noteSent(tab, ids) { try { SENT[String(tab || '')] = { ms: Date.now(), ids: new Set((Array.isArray(ids) ? ids : []).map(v => String(v))) }; } catch (e) { errlog.note('orch-usercheck', 'noteSent', e); } }
@@ -1386,7 +2734,16 @@ function noteUi(m) {
     // U36 VMW 실행 중 카드 보고(진도 글, 경과 글, 보이는 범위) → ui.json card 에 덮어씀(개선안 20261130171411_SELF)
     if (tab === 'card') { const jobId = String(m.jobId || ''); if (!/^J\d{8}_\d{6}\w*$/.test(jobId)) return { card: '' }; const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); ui.card = { ms: Date.now(), jobId, screenId: String(m.screenId || '').slice(0, 40), pctText: String(m.pctText || '').slice(0, 40), elText: String(m.elText || '').slice(0, 40), runCardVisible: m.runCardVisible === true, changed: m.changed === true }; writeJson(f, ui); return { card: jobId }; }
     // U37 VMO 상황판 '지금 실행 중' BATCH JOB 카드 보고(id 빈 값 = 카드 없음) → ui.json batch 에 덮어씀(batchRunShown 이 읽음)
-    if (tab === 'batch') { if (m.visible === false) return { batch: '', hidden: true }; const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); const id = String(m.id || ''); ui.batch = { ms: Date.now(), id: /^B\d{8}_\d{6}x*$/.test(id) ? id : '', phase: String(m.phase || '').slice(0, 20), done: Number(m.done) || 0, total: Number(m.total) || 0 }; writeJson(f, ui); return { batch: ui.batch.id }; }
+    if (tab === 'batch') { if (m.visible === false) return { batch: '', hidden: true }; const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); const id = String(m.id || ''); ui.batch = { ms: Date.now(), id: /^B\d{8}_\w{1,60}$/.test(id) ? id : '', phase: String(m.phase || '').slice(0, 20), done: Number(m.done) || 0, total: Number(m.total) || 0 }; writeJson(f, ui); return { batch: ui.batch.id }; }
+    // 개선안 20261205144956_VISION: 표시 상태 보고(orchestra.js, workbench.js lookReport) → ui.json look.by.<vmo|wb>(uiEmptyBox, uiTextColor, uiSelectScope 가 읽음). sel 없는 보고는 앞 sel 을 남김
+    if (tab === 'look') {
+      const src = m.src === 'wb' ? 'wb' : 'vmo'; const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); const t = Date.now();
+      const by = (ui.look && ui.look.by && typeof ui.look.by === 'object') ? ui.look.by : {}; const prev = by[src] || {};
+      const names = v => (Array.isArray(v) ? v : []).map(s => String(s).slice(0, 80)).slice(0, 20);
+      const r = { ms: t, theme: m.theme === 'light' ? 'light' : 'dark', empty: names(m.empty), fg: String(m.fg || '').slice(0, 20), themeFg: String(m.themeFg || '').slice(0, 20), diff: Number.isFinite(Number(m.diff)) ? Number(m.diff) : -1, worst: String(m.worst || '').slice(0, 80), bright: names(m.bright) };
+      if (m.sel && typeof m.sel === 'object') { r.sel = { file: m.sel.file === true, target: String(m.sel.target || '').slice(0, 80) }; r.selMs = t; } else if (prev.sel) { r.sel = prev.sel; r.selMs = prev.selMs; }
+      by[src] = r; ui.look = { ms: t, by }; writeJson(f, ui); return { look: src, empty: r.empty.length, diff: r.diff };
+    }
     // 개선안 20261125000907_VISION 재개 원장: WORKBENCH 재개 띠 보고(창의 화면 ID, 띠에 올린 원장 runId) → ui.json wbResume(화면별 마지막 보고)
     if (tab === 'wbResume') {
       const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); const scr = String(m.screen || '').toUpperCase(); if (!scr) return { runs: 0 };
@@ -1410,10 +2767,13 @@ function noteUi(m) {
     if (tab === 'prop') src = proposals().map(p => ({ id: p.id, ms: viewlist.lastMsOf('prop', p) }));
     else if (tab === 'inc') src = incidents().map(i => ({ id: i.id, ms: viewlist.lastMsOf('inc', i) }));
     else return null;
-    const top = src.sort((a, b) => b.ms - a.ms)[0]; if (!top) return null;
+    // 개선안 20261210165322_INC: 지금보다 5분 넘게 뒤인 시각은 기록 오류라 그 행을 빼고 다음 최신과 비교
+    const top = src.filter(r => r.ms <= Date.now() + 5 * 60000).sort((a, b) => b.ms - a.ms)[0]; if (!top) return null;
+    // 마지막 송출 뒤 생긴 활동 = 아직 보내지 않은 것(unsent). 다음 송출 뒤에도 늦으면 cut, time 으로 남음
+    const sent = SENT[tab]; const kind = sent && top.ms > sent.ms ? 'unsent' : sent && sent.ids.has(String(top.id)) ? 'time' : 'cut';
     const shown = Number(m.newestMs) || 0; const gapMs = top.ms - shown;
     const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); ui.last = ui.last || {}; ui.last[tab] = { ms: Date.now(), received: m.received, total: src.length, gapMs };
-    if (gapMs > 60000) { ui.miss = (ui.miss || []).concat([{ ms: Date.now(), tab, received: Number(m.received) || 0, total: src.length, gapMs, shownAt: shown ? nowLocal(shown) : '', srcAt: nowLocal(top.ms), srcId: top.id, kind: (SENT[tab] && SENT[tab].ids.has(String(top.id))) ? 'time' : 'cut' }]).slice(-50); }
+    if (gapMs > 60000) { ui.miss = (ui.miss || []).concat([{ ms: Date.now(), tab, received: Number(m.received) || 0, total: src.length, gapMs, shownAt: shown ? nowLocal(shown) : '', srcAt: nowLocal(top.ms), srcId: top.id, kind }]).slice(-50); }
     writeJson(f, ui); return { gapMs };
   } catch (e) { errlog.note('orch-usercheck', 'noteUi', e); return null; }
 }
@@ -1439,6 +2799,53 @@ function editedFiles(c) {
   if (/^(Edit|MultiEdit|Write|NotebookEdit)$/.test(c.name) && inp.file_path) { const r0 = rel(inp.file_path); if (/^(tools|Doc|\.vibe\/orch)\//.test(r0) || VM_FILE_RE.test(r0)) out.add(r0); VM_FILE_RE.lastIndex = 0; if (/scratchpad|\.py$/.test(String(inp.file_path)) && inp.content) for (const f of writeTargets(inp.content)) out.add(f); }
   else if (/^(Bash|PowerShell)$/.test(c.name) && inp.command) { let sw = null; try { sw = require('./orch-undo').SHELL_WRITE; } catch { sw = null; } if (sw && sw.test(String(inp.command))) for (const f of writeTargets(inp.command)) out.add(f); }
   VM_FILE_RE.lastIndex = 0; return [...out].filter(f => !/\.bak_|^test\/|\/test\//.test(f)).slice(0, 20);
+}
+// 개선안 20261202071654_SELF_2: 정규식(writeTargets)은 변수로 모은 경로, E['a.js'] 꼴 패치 스크립트를 못 읽어 학습 [고친 파일], 규칙 fixedIn 이 빈 값(R311, R312, R318, R319).
+//   session_work_scan.py 가 세션마다 남긴 편집 기록(session_work_state.json rec.edlog = [[시각 UTC, 경로, 'cmd'?]])을 같은 세션 프롬프트 edits 에 더함. 읽기만 함
+const STATE_EDIT_SKIP = /\.bak|(^|\/)test\//;
+let swCache = null;
+const sessionWorkFile = () => opts.sessionWorkState || path.join(P().vibeDir, 'orch', 'selfcheck', 'session_work_state.json');
+/** 상태 파일 → { 세션 파일 이름 앞 8자: [[ms, 경로]] }. 파일이 없거나 JSON, 형식이 어긋나면 null(종전 결과 그대로). 크기, 수정 시각이 같으면 앞 결과 */
+function sessionEdlogs() {
+  const f = sessionWorkFile(); let st; try { st = fs.statSync(f); } catch { return null; }
+  if (swCache && swCache.f === f && swCache.size === st.size && swCache.mtime === st.mtimeMs) return swCache.map;
+  let j; try { j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { errlog.note('orch-usercheck', 'sessionEdlogs', e); return null; }
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+  const map = {};
+  for (const [k, v] of Object.entries(j)) {
+    const log = v && v.rec && v.rec.edlog; if (!Array.isArray(log)) continue; const rows = [];
+    for (const e of log) { if (!Array.isArray(e)) continue; const ts = String(e[0] || ''); const ms = Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(ts) ? ts : `${ts}Z`); const rp = String(e[1] || '').replace(/\\/g, '/'); if (Number.isFinite(ms) && rp && !STATE_EDIT_SKIP.test(rp)) rows.push([ms, rp]); }
+    if (rows.length) { const s = k.slice(0, 8); map[s] = (map[s] || []).concat(rows); }
+  }
+  swCache = { f, size: st.size, mtime: st.mtimeMs, map }; return map;
+}
+/** 프롬프트 목록의 edits 에 같은 세션 편집 기록을 더함. 범위 = 프롬프트 시각(초 단위)부터 같은 세션 다음 프롬프트 앞까지, 프롬프트마다 20개 상한. 반환 = 같은 배열 */
+function addStateEdits(prompts) {
+  const list = Array.isArray(prompts) ? prompts : []; let map = null; try { map = sessionEdlogs(); } catch (e) { errlog.note('orch-usercheck', 'addStateEdits', e); map = null; } if (!map) return list;
+  const bySess = {}; for (const p of list) if (p && p.session) (bySess[p.session] || (bySess[p.session] = [])).push(p);
+  for (const [s, ps] of Object.entries(bySess)) {
+    const rows = map[s]; if (!rows) continue; ps.sort((a, b) => a.ms - b.ms);
+    ps.forEach((p, i) => { const start = Math.floor(p.ms / 1000) * 1000; const end = i + 1 < ps.length ? ps[i + 1].ms : Infinity; p.edits = Array.isArray(p.edits) ? p.edits : [];
+      for (const [ms, rp] of rows) if (ms >= start && ms < end && !p.edits.includes(rp) && p.edits.length < 20) p.edits.push(rp); });
+  }
+  return list;
+}
+/** 상태 파일이 편집보다 늦게 갱신된 경우: 7일 안 규칙 중 fixedIn 빈 값이고 at, quote 앞 40자가 같은 프롬프트에 편집이 있으면 채움. 값 있는 규칙은 바꾸지 않음. 반환 { want, filled } */
+const FILL_DAYS = 7;
+const ruleAtMs = s => { const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN; };
+async function fillFixedIn(o) {
+  o = o || {}; const now = o.now || Date.now(); const f = path.join(vmDir(), 'user_rules.json');
+  const L = readJson(f, null); if (!L || !Array.isArray(L.items)) return { want: 0, filled: 0, skipped: '원장 없음' };
+  const want = L.items.filter(r => { const t = ruleAtMs(r && r.at); return r && !String(r.fixedIn || '').trim() && Number.isFinite(t) && now - t <= FILL_DAYS * DAY && now - t >= 0; });
+  if (!want.length) return { want: 0, filled: 0 };
+  const from = Math.min(...want.map(r => ruleAtMs(r.at))) - 60000;
+  const ps = addStateEdits(await pendingPromptsAsync(from)); const fills = {};
+  for (const r of want) { const q = String(r.quote || '').slice(0, 40); const p = ps.find(x => String(x.at || '').slice(0, 16).replace('T', ' ') === r.at && String(x.text || '').slice(0, 40) === q && (x.edits || []).length); if (p) fills[r.id] = `Claude Code ${p.at.slice(0, 16)} ${p.edits.slice(0, 10).join(', ')}`.slice(0, 300); }
+  if (!Object.keys(fills).length) return { want: want.length, filled: 0 };
+  const L2 = readJson(f, null); if (!L2 || !Array.isArray(L2.items)) return { want: want.length, filled: 0, skipped: '원장 다시 읽기 실패' }; // 쓰기 직전 다시 읽고 빈 값만 채움
+  let filled = 0; for (const r of L2.items) if (r && fills[r.id] && !String(r.fixedIn || '').trim()) { r.fixedIn = fills[r.id]; filled++; }
+  if (filled) writeJson(f, L2);
+  return { want: want.length, filled, ids: Object.keys(fills) };
 }
 // 2026-11-26 S-Z(실측 프로파일 check() 2회 중 pendingPrompts 자체 1.5초 + 파일 읽기 2.4초): 세션 기록은 뒤에만 붙으므로 파일별로 읽은 위치(off), 찾은 프롬프트, 마지막 프롬프트(편집 파일을 붙일 대상)를 기억하고 새로 붙은 줄만 읽음.
 //   앞 256바이트가 바뀌었거나 크기가 줄면(덮어쓰기) 처음부터 다시 읽음. 마지막 줄이 끝나지 않았으면(쓰는 중) 그 줄은 다음에 읽음. from(이미 학습한 시각) 거름은 꺼낼 때 함
@@ -1624,10 +3031,20 @@ function mergeLedger(cur, news, alsos) {
 /** 새 프롬프트 분류(Claude, 읽기 전용) → 원장 인용 추가 · 새 감지기 개선안 · 제외 기록. 반환 { ok, mapped, added, excluded } | { skipped } */
 // 2026-11-23 사용자 지시: 프롬프트 패턴에서 보완 지시(fix-request)를 뽑아 규칙(user_rules.json)으로 모으고 자가진단이 같은 문제를 찾게 함(orch-userrule.js)
 //   o.sinceMs = 그 시각 뒤 프롬프트(소급) · o.rulesOnly = 규칙만 뽑음(지적 원장 U, coveredUntil, 제외 기록을 건드리지 않음)
+/** 2026-12-09 개선안 20261201052848_SELF: 지난 학습에서 원장을 못 읽어 넣지 못한 규칙(learn.json ruleRetry)을 다시 넣음. 반환 null(할 일 없음) 또는 { rules, ruleDup, ruleFail } */
+function retryRules() {
+  const lf = path.join(ucDir(), 'learn.json'); const q = readJson(lf, {}).ruleRetry; if (!Array.isArray(q) || !q.length) return null;
+  const ur = mod('orch-userrule'); if (!ur) return null; if (!ur.ready()) ur.init({ paths: getPaths, vmDir: vmDir() });
+  let rules = 0, ruleDup = 0; const left = [];
+  for (const x of q) { let a; try { a = ur.addRule(x); } catch (e) { a = { error: e.message }; } if (a && a.id) { if (a.dup) ruleDup++; else rules++; } else left.push(Object.assign({}, x, { lastError: String((a && a.error) || '결과 없음').slice(0, 200), tries: (x.tries || 0) + 1 })); }
+  const lj = readJson(lf, {}); lj.ruleRetry = left; lj.lastRetryAt = nowLocal(); writeJson(lf, lj);
+  return { rules, ruleDup, ruleFail: left.length };
+}
 async function learn(manual, o) {
   o = o || {}; const c = cfg(); if (!manual && (c.enabled === false || c.userCheckEnabled === false)) return { skipped: '꺼짐' };
   if (learning) return { skipped: '학습 중' };
-  let all; try { all = await pendingPromptsAsync(o.sinceMs); } catch (e) { errlog.note('orch-usercheck', 'learn pendingPromptsAsync', e); return { skipped: `세션 기록 읽기 실패 ${String(e.message).slice(0, 80)}` }; } // 2026-12-03 확장 = worker 스캔
+  const retried = retryRules(); // 2026-12-09 개선안 20261201052848_SELF: 지난 학습에서 넣지 못한 규칙 먼저
+  let all; try { all = addStateEdits(await pendingPromptsAsync(o.sinceMs)); /* 개선안 20261202071654_SELF_2: 상태 파일 편집 기록을 더함 */ } catch (e) { errlog.note('orch-usercheck', 'learn pendingPromptsAsync', e); return { skipped: `세션 기록 읽기 실패 ${String(e.message).slice(0, 80)}` }; } // 2026-12-03 확장 = worker 스캔
   const ps = all.filter(p => (!o.onlyRem || p.rem) && (!o.onlyWb || p.wb)); if (!ps.length) return { skipped: '새 프롬프트 없음' }; // o.onlyRem = 안내 블록 뒤에서 살린 프롬프트만(개선안 20261128153338_SELF 소급)
   const lf = path.join(ucDir(), 'learn.json'); const lj = readJson(lf, {});
   if (!manual && !o.rulesOnly && lj.lastMs && Date.now() - lj.lastMs < c.userLearnGapMin * 60000) return { skipped: '학습 간격 전' };
@@ -1637,7 +3054,7 @@ async function learn(manual, o) {
     const L = ledger(); const batch = ps.slice(0, o.limit || 40);
     const prompt = [
       '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 사용자 지적 학습이다. 파일을 고치지 않는다(읽기만).',
-      '아래 [새 프롬프트] 는 사용자가 VM(VIBEMATE), VMO, VMW 를 쓰다가, 또는 Claude Code 세션에서 VM 을 고치라고 직접 입력한 글이다. 글마다 판단한다.',
+      '아래 [새 프롬프트] 는 사용자가 VM(VIMAESTRO), VMO, VMW 를 쓰다가, 또는 Claude Code 세션에서 VM 을 고치라고 직접 입력한 글이다. 글마다 판단한다.',
       '- 글 뒤 [고친 파일] 은 그 지시로 Claude Code 가 고친 파일이다. 고친 파일이 있으면 사용자가 직접 고친 수정사항이다. 같은 문제가 다른 화면, 기능에서 생기면 VMO 가 조치할 수 있게 rule, scope, check 를 적는다(scope 에 고친 파일과 같은 종류의 다른 파일 포함).',
       '- issue: VM, VMO 의 동작을 보고 잘못을 지적한 글(멈춤, 표시 안 됨, 조치 안 함, 중지 안 됨, 오래 걸림, 오류 등).',
       '- fix-request: VM, VMO, VMW(사용자가 쓰는 도구) 의 화면이나 동작을 고치거나 바꾸라고 한 지시. 표시, 색, 잘림, 배치, 단추, 입력 조작, 키보드, 대기열, 속도, 누락, 문장 표현, 산출물 형식 포함. 기능 추가 요청도 그 안에 다른 곳에 적용할 원칙이 있으면 fix-request.',
@@ -1662,11 +3079,14 @@ async function learn(manual, o) {
     const out = agent.lastJsonBlock(r.text);
     const meta = Object.assign(lj, { lastMs: Date.now(), lastAt: nowLocal(), log: r.log, sec: Math.round((r.ms || 0) / 1000) });
     if (!r.ok || !out || !Array.isArray(out.items)) { meta.lastResult = !r.ok ? `학습 실패 exit ${r.code}` : '결과 JSON 없음'; writeJson(lf, meta); agent.say('end', { id: 'usercheck', ok: false, text: meta.lastResult }); return { ok: false, why: meta.lastResult }; }
-    const L2 = ledger(); L2.items = L2.items || []; const news = [], alsos = [], detProps = []; let mapped = 0, added = 0, excluded = 0, rules = 0, ruleDup = 0, ledgerProps = 0; meta.excluded = meta.excluded || [];
+    const L2 = ledger(); L2.items = L2.items || []; const news = [], alsos = [], detProps = []; let mapped = 0, added = 0, excluded = 0, rules = 0, ruleDup = 0, ruleFail = 0, ledgerProps = 0; meta.excluded = meta.excluded || []; const failRules = [];
     const addNew = u => { L2.items.push(u); news.push(u); return u; };
     for (const it of out.items) {
       const p = batch[(Number(it.n) || 0) - 1]; if (!p) continue;
-      if ((it.kind === 'fix-request' || it.kind === 'issue') && it.rule && ur) { const a = ur.addRule({ at: p.at, quote: p.text, rule: it.rule, category: it.category, scope: it.scope, check: it.check, fixedIn: (p.edits || []).length ? `Claude Code ${p.at.slice(0, 16)} ${p.edits.slice(0, 10).join(', ')}` : '' }); if (a.dup) ruleDup++; else rules++; }
+      if ((it.kind === 'fix-request' || it.kind === 'issue') && it.rule && ur) { // 2026-12-09 개선안 20261201052848_SELF: id 가 있을 때만 규칙으로 셈. error 면 실패로 세고 다시 넣을 목록에 남김
+        const ro = { at: p.at, quote: p.text, rule: it.rule, category: it.category, scope: it.scope, check: it.check, fixedIn: (p.edits || []).length ? `Claude Code ${p.at.slice(0, 16)} ${p.edits.slice(0, 10).join(', ')}` : '' };
+        let a; try { a = ur.addRule(ro); } catch (e) { a = { error: e.message }; }
+        if (a && a.id) { if (a.dup) ruleDup++; else rules++; } else { ruleFail++; failRules.push(Object.assign(ro, { ms: p.ms, lastError: String((a && a.error) || '결과 없음').slice(0, 200) })); } }
       if (o.rulesOnly) continue;
       { let lu = null; try { lu = ledgerUpdateFor(p, it, readJson(path.join(P().vibeDir, 'orch', 'purpose_ledger.json'), null)); } catch (e) { errlog.note('orch-usercheck', 'ledgerUpdateFor', e); } // 개선안 20261126180324_SELF
         if (lu) { const imp = mod('orch-improve'); if (imp) { const a = imp.add(lu, 'self'); if (a && a.id) ledgerProps++; } } }
@@ -1686,12 +3106,16 @@ async function learn(manual, o) {
         if (imp) detProps.push(() => { const id = nu.id; const a = imp.add({ title: `사용자 지적 감지기 추가 ${id} ${nd.name}: ${String(it.symptom || '').slice(0, 80)}`, evidence: `사용자 지적(${p.at}) "${p.text.replace(/\s+/g, ' ').slice(0, 300)}"`, targets: ['tools/VibeManager/orch-usercheck.js', 'tools/VibeManager/user_checks.json', 'tools/VibeManager/test/t_orch_usercheck.js'], before_after: `DETECTORS 에 ${nd.name} 없음 → 추가. 판정: ${nd.judge || ''} · 읽을 기록: ${nd.data || ''}. user_checks.json ${id} status pending-detector → active`, verify: 'node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)', rollback: '두 파일을 반영 전 스냅샷으로 되돌림', sig: `S13|newdet|${nd.name}`, check: 'S13', selfKey: `S13|${id}` }, 'self'); if (a.id) added++; });
       }
     }
-    if (o.rulesOnly) { meta.lastRuleResult = `소급 ${batch.length}건: 새 규칙 ${rules} · 같은 규칙 ${ruleDup}`; writeJson(lf, meta); agent.say('end', { id: 'usercheck', ok: true, text: `사용자 지시 규칙 소급. ${meta.lastRuleResult}` }); return { ok: true, rules, ruleDup, lastMs: batch[batch.length - 1].ms, n: batch.length }; }
+    if (o.rulesOnly) { // 소급: 넣기 실패가 있으면 ok false = 호출한 쪽이 untilMs 를 넘기지 않음(같은 프롬프트를 다시 읽음)
+      meta.lastRuleResult = `소급 ${batch.length}건: 새 규칙 ${rules} · 같은 규칙 ${ruleDup}${ruleFail ? ` · 넣기 실패 ${ruleFail}(${failRules[0].lastError})` : ''}`; writeJson(lf, meta); agent.say('end', { id: 'usercheck', ok: !ruleFail, text: `사용자 지시 규칙 소급. ${meta.lastRuleResult}` });
+      if (ruleFail) return { ok: false, why: `규칙 넣기 실패 ${ruleFail}건: ${failRules[0].lastError}`, rules, ruleDup, ruleFail, n: batch.length };
+      return { ok: true, rules, ruleDup, ruleFail, lastMs: batch[batch.length - 1].ms, n: batch.length }; }
+    if (failRules.length) meta.ruleRetry = (Array.isArray(meta.ruleRetry) ? meta.ruleRetry : []).concat(failRules).slice(-200); // 지적 원장 coveredUntil 은 넘기되 규칙은 다음 학습 때 retryRules 가 다시 넣음
     const now2 = readJson(ledgerFile(), null); const L3 = now2 && Array.isArray(now2.items) ? mergeLedger(now2, news, alsos) : mergeLedger(Object.assign({}, L2, { items: L2.items.filter(u => !news.includes(u)) }), news, alsos); // 다시 읽기 실패 = 앞에서 읽은 사본에 더함
     L3.coveredUntil = nowLocal(batch[batch.length - 1].ms); writeJson(ledgerFile(), L3); for (const f of detProps) f();
-    meta.untilMs = batch[batch.length - 1].ms; meta.excluded = meta.excluded.slice(-200); meta.lastResult = `새 프롬프트 ${batch.length}건: 기존 감지기 ${mapped} · 새 감지기 개선안 ${added} · 사용자 지시 규칙 ${rules}(같은 규칙 ${ruleDup}) · 지적 아님 ${excluded}${ledgerProps ? ` · 목적 원장 갱신안 ${ledgerProps}` : ''}`; writeJson(lf, meta);
-    agent.say('end', { id: 'usercheck', ok: true, text: `사용자 지적 학습 완료. ${meta.lastResult}` });
-    return { ok: true, mapped, added, excluded, rules, ruleDup };
+    meta.untilMs = batch[batch.length - 1].ms; meta.excluded = meta.excluded.slice(-200); meta.lastResult = `새 프롬프트 ${batch.length}건: 기존 감지기 ${mapped} · 새 감지기 개선안 ${added} · 사용자 지시 규칙 ${rules}(같은 규칙 ${ruleDup}${ruleFail ? ` · 넣기 실패 ${ruleFail}, 다음 학습 때 다시 넣음` : ''}) · 지적 아님 ${excluded}${ledgerProps ? ` · 목적 원장 갱신안 ${ledgerProps}` : ''}${retried ? ` · 지난 실패 규칙 다시 넣음 ${retried.rules + retried.ruleDup}, 남음 ${retried.ruleFail}` : ''}`; writeJson(lf, meta);
+    agent.say('end', { id: 'usercheck', ok: !ruleFail, text: `사용자 지적 학습 완료. ${meta.lastResult}` });
+    return { ok: true, mapped, added, excluded, rules, ruleDup, ruleFail, retried };
   })();
   try { return await learning; } catch (e) { errlog.note('orch-usercheck', 'learn', e); return { ok: false, why: e.message }; } finally { learning = null; }
 }
@@ -1734,6 +3158,9 @@ function maybeLearn() { if (learning) return false; const c = cfg(); if (c.enabl
   if (!(lj.remBackfill && lj.remBackfill.done) && !(lastRem && Date.now() - lastRem < 5 * 60000)) { remBackfill(false).catch(e => errlog.note('orch-usercheck', 'remBackfill', e)); return true; }
   const lastWb = Math.max(lastRem, (lj.wbBackfill && Date.parse(lj.wbBackfill.at || '')) || 0);
   if (!(lj.wbBackfill && lj.wbBackfill.done) && !(lastWb && Date.now() - lastWb < 5 * 60000)) { wbBackfill(false).catch(e => errlog.note('orch-usercheck', 'wbBackfill', e)); return true; }
+  // 개선안 20261202071654_SELF_2: 할 일이 없을 때 60분마다 7일 안 규칙의 빈 fixedIn 채움(기다리지 않음). 결과 = learn.json fillFixed
+  const lastFill = (lj.fillFixed && Date.parse(lj.fillFixed.at || '')) || 0;
+  if (!(lastFill && Date.now() - lastFill < 60 * 60000)) { const lf = path.join(ucDir(), 'learn.json'); const mark = r => { const l = readJson(lf, {}); l.fillFixed = Object.assign({ at: nowLocal() }, r); writeJson(lf, l); }; mark({ running: true }); fillFixedIn().then(r => mark(r)).catch(e => { errlog.note('orch-usercheck', 'fillFixedIn', e); mark({ error: String(e.message).slice(0, 200) }); }); }
   return false; }
 
 // 2026-12-03: 메인 스레드에서 init(활성화, 다시 읽기) = 옛 코드를 쥔 스캔 worker 를 끝냄(다음 스캔이 새 코드로 worker 를 띄움). worker 안 init(inWorker) 은 건드리지 않음
@@ -1755,4 +3182,4 @@ function evidenceFile(key, vibeDir) {
 function evidenceGone(key, vibeDir) { const f = evidenceFile(key, vibeDir); return !!f && !fs.existsSync(f); }
 
 // 개선안 20261126162524_SELF(L4 단계 원장 20261124000718_VISION 단계 6): 반영 즉시 다시 읽기(orch-selfcheck.js hotReload HOT_REINIT). _initOpts = 다시 읽은 뒤 같은 인자로 init, busy = 학습 중이면 다시 읽지 않음
-module.exports = { nextUid, mergeLedger, ledgerUpdateFor, CONCEPT_FILE_RE, _initOpts: () => (getPaths ? opts : null), busy: () => !!learning, ready, init, check, checkAsync, noteUi, noteSent, learn, backfill, remBackfill, wbBackfill, maybeLearn, pendingPrompts, pendingPromptsAsync, collectPrompts, finishPrompts, scanAll, refreshSnap, snapState: () => (SNAP ? { at: SNAP.at, from: SNAP.from, raw: SNAP.raw.length, ms: SNAP.ms } : null), wbInputs, wbStat, ledger, DETECTORS, UI_SOURCES, UI_PENDING, purposeOf, purposeFor, purposeGroups, isDetectorProposal, evidenceFile, evidenceGone };
+module.exports = { slotLedger, slotJudge, u3Stage, addStateEdits, sessionEdlogs, fillFixedIn, nextUid, mergeLedger, ledgerUpdateFor, CONCEPT_FILE_RE, _initOpts: () => (getPaths ? opts : null), busy: () => !!learning, ready, init, check, checkAsync, noteUi, noteSent, noteWv, wvClear: () => { WV.length = 0; }, learn, backfill, remBackfill, wbBackfill, maybeLearn, pendingPrompts, pendingPromptsAsync, collectPrompts, finishPrompts, scanAll, refreshSnap, snapState: () => (SNAP ? { at: SNAP.at, from: SNAP.from, raw: SNAP.raw.length, ms: SNAP.ms } : null), wbInputs, wbStat, ledger, DETECTORS, UI_SOURCES, UI_PENDING, purposeOf, purposeFor, purposeGroups, isDetectorProposal, evidenceFile, evidenceGone, applyFailKind, u21CausesOf, U21_CAUSES };

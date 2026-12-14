@@ -1,0 +1,198 @@
+{
+  "id": "20261210001450_SELF",
+  "at": "2026-12-10T00:14:50+09:00",
+  "ms": 1796829290974,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|상황판실행중표의aiagent행n과프로세스행n은vma일때창이름첫프롬",
+  "title": "사용자 지시 R467 같은 문제: tools/VibeManager/orchestra.js:650 상황판 실행 중 표의 AI Agent 행(650)과 프로세스 행(651)은 VMA 일 때 창 이름(첫 프롬프트 요약, orch-state vma.title)을 쓰",
+  "evidence": "규칙 R467 \"실행 중 목록의 VMA 항목은 VMO 상황판과 같게 'VMA - 첫 프롬프트 요약 이름' 을 보임\" (원래 지시 2026-12-04 14:19 \"지금 실행중에 VMA 에 대한 목록 표기시 VMO 와 같이 상단에 VMA - 제목 (EX.VMA - 마지막 세션 프롬프트 조회) 을 표기 추가해주세요.\") · tools/VibeManager/orchestra.js:650 rows.push('<tr><td>AI Agent</td><td>'+esc(c.screen)+'</td><td>'+esc(c.label||c.source)+'</td><td>PID '+(c.pid||'-')+'</td><td>'+actor('claude')+' '+win(c.wb,c.win)+'</td>",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "c.win==='vma' 이고 화면이 없으면 화면 칸에 'VMA - '+(c.title||'제목 없음') 을 넣음. 651행 프로세스 행도 p.title 로 같게 고침",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T11:43:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T11:45:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1143"
+    },
+    {
+      "at": "2026-12-13T11:45:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T12:01:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 36개 파일 통과, 시험 35개 통과(15.2초), 문장 규칙 위반 0 · 762초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T12:01:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤(2026-12-13 11:47 실행). node --check orchestra.js: OK → CHECK_OK. t_vma_win_label.js: ALL PASS(화면 칸 시험 없음, 코드는 esc(c.screen), esc(p.screen)) → ALL PASS(⑤ 2건 추가, 출력 [\"VMA - 세션 조회\",\"VMA - 세션 조회\",\"VMA - 제목 없음\",\"VMA - 제목 없음\",\"SSP0046\",\"\",\"VMA - untitled\"]). t_vma_vmo_label.js: ALL PASS → ALL P · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T11-45-35_20261210001450SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 0.8692738000000001,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:26+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T13:30:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T13:28:06+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 목록의 VMA 항목은 VMO 상황판과 같게 'VMA - 첫 프롬프트 요약 이름' 을 보임 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R467|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797129778711,
+  "autoFp": "18114c43dd",
+  "applyStartMs": 1797129931342,
+  "aiEndMs": 1797130127943,
+  "verifyJudge": {
+    "at": "2026-12-13T11:48:59+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 36개 파일 통과, 시험 35개 통과(15.2초), 문장 규칙 위반 0 · 762초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1143",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797130901452,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_vma_win_label.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-13 11:47 실행). node --check orchestra.js: OK → CHECK_OK. t_vma_win_label.js: ALL PASS(화면 칸 시험 없음, 코드는 esc(c.screen), esc(p.screen)) → ALL PASS(⑤ 2건 추가, 출력 [\"VMA - 세션 조회\",\"VMA - 세션 조회\",\"VMA - 제목 없음\",\"VMA - 제목 없음\",\"SSP0046\",\"\",\"VMA - untitled\"]). t_vma_vmo_label.js: ALL PASS → ALL PASS. t_webview_syntax.js: ALL PASS → ALL PASS. 나머지 대상 시험 32개: 반영 전 미측정 → run 32 bad 0. doc_style.py orchestra.js --quiet: 위반 0 → 위반 0.",
+    "verify_items": [],
+    "note": "v1 은 VMO 게이트 판정 항목이라 run_all.js 는 실행하지 않음. 앞선 반영 8건에는 이 변경이 없었음(고치기 전 659행이 esc(c.screen)). 개선안의 650, 651행은 지금 661, 662행. c.title 은 workbench.js:388 freeLabel 이 만든 'VMA - 제목' 형식이라 앞의 'VMA - ' 를 떼고 한 번만 붙임. 영문 화면은 'VMA - untitled'. 설정 freeWorkbenchName 으로 창 이름을 바꾸면 'VMA - 바꾼 이름 - 제목' 으로 보임. 사용자 설정 파일에는 이 값이 없고 기본값은 'VMA'(workbench.js:323). VS Code 창 실제 표시는 미확인.",
+    "followups": []
+  },
+  "snap": "prop_20261210001450_SELF",
+  "earlyClosed": "2026-12-13T12:01:41+09:00",
+  "effectiveMs": 1797136086082,
+  "effectiveAt": "2026-12-13T13:28:06+09:00"
+}

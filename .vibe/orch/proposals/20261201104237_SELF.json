@@ -1,62 +1,196 @@
 {
- "id": "20261201104237_SELF",
- "at": "2026-12-01T10:42:37+09:00",
- "ms": 1796089357533,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/chain runner.js|ai세션상한harnessjsonorchjobmaxclaudequickjs",
- "title": "사용자 지시 R320 같은 문제: tools/VibeManager/chain-runner.js:15 AI 세션 상한(harness.json orch.jobMaxClaude, quick.json maxClaude)을 올려도 pump 는 acquire(16줄)와 자",
- "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/chain-runner.js:15 const pump = () => { while (waiters.length && active < Math.max(1, Number(limitFn()) || 1)) {",
- "targets": [
-  "tools/VibeManager/chain-runner.js",
-  "tools/VibeManager/test/t_chain_loop.js",
-  "tools/VibeManager/test/t_chain_resume.js",
-  "tools/VibeManager/test/t_chain_runner.js",
-  "tools/VibeManager/test/t_chain_userstop.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_resume_inner.js",
-  "tools/VibeManager/test/t_run_end.js"
- ],
- "before_after": "makeGate 반환에 pump 를 넣고, 기다리는 세션이 있는 동안만 상한을 다시 읽어 pump 를 돌림(5초 간격 타이머, unref, 대기 0건이면 끔). gateFor 는 g.max 를 바꾼 뒤 g.pump() 를 부름. 업무별 상한은 quick.json 값을 다시 읽어 진행 중 작업에도 적용함.\n줄이면 실행 중 세션은 끊지 않고 새 자리만 막음. 상한이 바뀌면 기다리는 화면의 로그와 카드 대기 글(job-runner.js 168줄이 읽는 '동시 AI Agent 세션 상한 N개 사용 중')을 새 값으로 1번 다시 냄. t_job_par.js 에 대기 중 상한 1 → 2 시험을 더함.",
- "verify": "node --check tools/VibeManager/chain-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/chain-runner.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/chain-runner.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R320|tools/VibeManager/chain-runner.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_chain_loop.js",
-  "tools/VibeManager/test/t_chain_resume.js",
-  "tools/VibeManager/test/t_chain_runner.js",
-  "tools/VibeManager/test/t_chain_userstop.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_resume_inner.js",
-  "tools/VibeManager/test/t_run_end.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201104237_SELF",
+  "at": "2026-12-01T10:42:37+09:00",
+  "ms": 1796089357533,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/chain runner.js|ai세션상한harnessjsonorchjobmaxclaudequickjs",
+  "title": "사용자 지시 R320 같은 문제: tools/VibeManager/chain-runner.js:15 AI 세션 상한(harness.json orch.jobMaxClaude, quick.json maxClaude)을 올려도 pump 는 acquire(16줄)와 자",
+  "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/chain-runner.js:15 const pump = () => { while (waiters.length && active < Math.max(1, Number(limitFn()) || 1)) {",
+  "targets": [
+    "tools/VibeManager/chain-runner.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_runner.js",
+    "tools/VibeManager/test/t_chain_userstop.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "makeGate 반환에 pump 를 넣고, 기다리는 세션이 있는 동안만 상한을 다시 읽어 pump 를 돌림(5초 간격 타이머, unref, 대기 0건이면 끔). gateFor 는 g.max 를 바꾼 뒤 g.pump() 를 부름. 업무별 상한은 quick.json 값을 다시 읽어 진행 중 작업에도 적용함.\n줄이면 실행 중 세션은 끊지 않고 새 자리만 막음. 상한이 바뀌면 기다리는 화면의 로그와 카드 대기 글(job-runner.js 168줄이 읽는 '동시 AI Agent 세션 상한 N개 사용 중')을 새 값으로 1번 다시 냄. t_job_par.js 에 대기 중 상한 1 → 2 시험을 더함.",
+  "verify": "node --check tools/VibeManager/chain-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/chain-runner.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T04:00:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:01:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0401"
+    },
+    {
+      "at": "2026-12-10T04:01:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 04:07:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T04:08:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 7개 통과(23.3초), 문장 규칙 위반 0 · 50.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 chain-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10 04:08:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210040847_SELF"
+    },
+    {
+      "at": "2026-12-10T04:08:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 · node --check chain-runner.js 출력 없음 · doc_style.py chain-runner.js --quiet: 반영 전 0(지시값) → 반영 뒤 '문장 8 | 위반 0' · t_chain_runner, t_chain_loop, t_chain_resume, t_chain_userstop, t_orch_hotreload(ALL PASS 40), t_resume_inner, t_run_end, t_job_par 모두 종료코드 0, ALL PASS · 편집 전 시험은 돌리지 못함(반영 전 값  · 변경 29개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/history.js.style.csv, Doc/routine/UI_속도개선_작업매뉴얼.md, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/orch-dict.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-01-14_20261201104237SELF_claude_orch.log",
+      "sec": 395,
+      "costUsd": 1.2856397999999996,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/routine/UI_속도개선_작업매뉴얼.md",
+        "tools/Harness/verify/align_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_log_retention.js",
+        "tools/VibeManager/test/t_orch_dict.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_orbit.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "tools/VibeManager/test/t_orch_verify.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "Doc/_doc_style/orch-dict.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:32+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:31:08+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/chain-runner.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R320|tools/VibeManager/chain-runner.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_runner.js",
+    "tools/VibeManager/test/t_chain_userstop.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796842855182,
+  "autoFp": "d866c7872e",
+  "applyStartMs": 1796842872305,
+  "aiEndMs": 1796843269638,
+  "verifyJudge": {
+    "at": "2026-12-10T04:07:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 7개 통과(23.3초), 문장 규칙 위반 0 · 50.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0401",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "chain-runner.js"
+  ],
+  "appliedMs": 1796843326697,
+  "synced": [
+    "chain-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/chain-runner.js 출력 없음(구문 정상) · run_all.js 전체는 묶음 지시로 미실행(VMO 게이트가 1회 실행), 대신 targets 시험 7개 실행: t_chain_runner ALL PASS(새 R320 시험 8건 PASS 포함: '대기 중 상한 1 → 2 = 타이머가 다시 읽어 두 번째 세션 시작 {\"a\":2,\"w\":1}', '손잡이 = 카드가 읽는 문구로 새 상한 1번'), t_chain_loop ALL PASS, t_chain_resume ALL PASS, t_chain_userstop ALL PASS, t_orch_hotreload ALL PASS 40, t_resume_inner ALL PASS, t_run_end ALL PASS · 웹뷰 파일 아님(t_webview_syntax 해당 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/chain-runner.js",
+      "tools/VibeManager/test/t_chain_runner.js"
+    ],
+    "verify_result": "2026-12-10 · node --check chain-runner.js 출력 없음 · doc_style.py chain-runner.js --quiet: 반영 전 0(지시값) → 반영 뒤 '문장 8 | 위반 0' · t_chain_runner, t_chain_loop, t_chain_resume, t_chain_userstop, t_orch_hotreload(ALL PASS 40), t_resume_inner, t_run_end, t_job_par 모두 종료코드 0, ALL PASS · 편집 전 시험은 돌리지 못함(반영 전 값 미측정)",
+    "note": "makeGate(limitFn, {tickMs}) = 대기 있을 때만 5초 타이머(unref), 대기 0건이면 끔, acquire(onLimit) 로 남은 대기 세션에 새 상한 1번 알림, pump 반환. gateFor = readMax(quick.json 다시 읽기, 2초 보관) 반영, max 가 바뀌면 바로 pump. gateHandle = 실행기별 손잡이로 workbench out 에 job-runner.js 240줄이 읽는 문구를 다시 냄. workbench.js 는 고치지 않음(acquire 인자 없이 부르는 그대로 동작). before_after 의 t_job_par.js 시험 추가는 targets 밖이라 같은 시험을 t_chain_runner.js 에 넣음(t_job_par.js 는 고치지 않고 실행해 ALL PASS).",
+    "followups": [
+      {
+        "title": "t_job_par.js 에 업무 작업 단위 상한 1 → 2 시험 추가",
+        "evidence": "개선안 before_after 'EOF t_job_par.js 에 대기 중 상한 1 → 2 시험을 더함' · targets 에 t_job_par.js 없음",
+        "targets": [
+          "tools/VibeManager/test/t_job_par.js"
+        ],
+        "before_after": "업무 작업 2화면, harness.json orch.jobMaxClaude 1 로 시작 → 대기 중 2 로 바꾸면 5초 안에 두 번째 화면 Claude 시작, 카드 대기 글 '상한 2개'로 바뀜을 확인하는 시험 추가",
+        "verify": "node tools/VibeManager/test/t_job_par.js tools/VibeManager · 지금 ALL PASS(새 시험 없음) · 기대 = 새 시험 PASS 포함 ALL PASS",
+        "rollback": "추가한 시험 블록 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201104237_SELF",
+  "earlyClosed": "2026-12-10T04:08:46+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

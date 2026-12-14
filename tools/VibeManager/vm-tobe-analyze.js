@@ -4,6 +4,7 @@
 //     항목 = { value, display, evidence:['상대경로:줄'] }. 못 읽은 항목은 unread 에 이유와 함께 적음(추측으로 채우지 않음)
 //   toFixed(result) → { 'fe.framework':'react 18', ... } 제안 엔진의 고정값(읽은 항목만)
 //   fitsFixed(fixed, candidate) → 후보 값이 고정값과 다른 항목 목록(빈 배열 = 맞음). 있는 층 값과 맞지 않는 후보를 제안에서 뺄 때 씀
+//   fitsPack(fixed, items) → 제안 안의 항목 값(팩 이름)을 PACK_VIEW 로 분석 표시값으로 바꿔 fitsFixed 로 비교. 다른 항목 목록
 //   paths = { fe:'nscm-fe', be:'nscm-be', db:'nscm-be/db' } (root 기준, 비우면 root 아래 1단계에서 찾음)
 //   opts.workspaces = false 면 FE 작업 공간(pnpm-workspace.yaml, workspaces) 하위 package.json 을 읽지 않고 루트 package.json 만 읽음
 //   사용: node vm-tobe-analyze.js <root> [--fe 폴더] [--be 폴더] [--db 폴더] [--no-workspaces] [--json]
@@ -343,7 +344,36 @@ function fitsFixed(fixed, candidate) {
   return bad;
 }
 
-module.exports = { analyze, toFixed, fitsFixed, _internal: { verOf, stripGradleComments, detectPaths } };
+// 2026-12-13 개선안 20261204212631_SELF: 제안 항목 값(팩 이름) → 분석 표시값 대응표
+//   값이 배열이면 그중 하나만 맞아도 맞음. 표에 없는 값(직접 입력, 다른 프로젝트 값)은 비교하지 않음
+const PACK_VIEW = {
+  fe: { 'react18-nscm': { 'fe.framework': 'react 18' }, 'react19-vite-tailwind': { 'fe.framework': 'react 19', 'fe.build': 'vite', 'fe.uiKit': 'tailwind' } },
+  grid: { 'wijmo-flexgrid': { 'fe.grid': 'wijmo flexgrid' }, 'tanstack-table-v8': { 'fe.grid': 'tanstack table 8' }, 'ag-grid-enterprise': { 'fe.grid': 'ag-grid' }, 'ag-grid-community': { 'fe.grid': 'ag-grid' } },
+  be: { 'springboot35-mybatis': { 'be.framework': 'spring boot 3.5' }, 'express-mssql': { 'be.framework': 'express 5' } },
+  db: { oracle19c: { 'db.kind': 'oracle' }, mssql: { 'db.kind': 'mssql' } },
+  logic: { sp: { 'db.logicLocation': 'SP 중심' }, app: { 'db.logicLocation': 'SQL 문 중심(앱)' } },
+  dataAccess: { mybatis: { 'be.dataAccess': 'mybatis' }, jpa: { 'be.dataAccess': 'jpa' }, sql: { 'be.dataAccess': ['jdbc', 'mssql', 'oracledb', 'pg', 'mysql2'] } },
+};
+// 업무 로직 위치 표시값은 판정 뒤에 건수가 붙음. 판정만 남기고, SP 호출과 SQL 문이 둘 다 0건이면 근거가 없어 비교하지 않음
+function packFixed(fixed) {
+  const f = Object.assign({}, fixed); const v = f['db.logicLocation']; if (v == null) return f;
+  if (/\(SP 호출 0건, SQL 문 0건/.test(v)) delete f['db.logicLocation']; else f['db.logicLocation'] = String(v).replace(/\(SP 호출 .*$/, '');
+  return f;
+}
+// fixed = toFixed 결과, items = { fe, grid, be, db, logic, dataAccess } → [{ item, pack, key, fixed, candidate }](빈 배열 = 맞음)
+function fitsPack(fixed, items) {
+  const f = packFixed(fixed); const bad = [];
+  for (const [item, pack] of Object.entries(items || {})) {
+    const view = (PACK_VIEW[item] || {})[pack] || {};
+    for (const [key, want] of Object.entries(view)) {
+      const cands = [].concat(want);
+      if (cands.every(c => fitsFixed(f, { [key]: c }).length)) bad.push({ item, pack, key, fixed: f[key], candidate: cands.join(' 또는 ') });
+    }
+  }
+  return bad;
+}
+
+module.exports = { analyze, toFixed, fitsFixed, fitsPack, PACK_VIEW, _internal: { verOf, stripGradleComments, detectPaths } };
 
 if (require.main === module) {
   const a = process.argv.slice(2); const arg = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };

@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:09:42+09:00",
   "ms": 1796382582557,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scm 유료 라이브러리 사용 불가 안 n개",
   "title": "SCM + 유료 라이브러리 사용 불가 = 안 0개",
   "evidence": "t_tobe_propose.js 3번 시험: short '필수 기능을 채우는 후보 0개'. 무료 그리드 하나로 피벗, 소계, 다단 머리글을 함께 못 채움",
@@ -19,7 +19,57 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T17:30:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T17:30:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8524, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1730"
+    },
+    {
+      "at": "2026-12-13T17:30:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T17:33:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(8.1초), 문장 규칙 위반 0 · 41.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-13T17:33:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13T08:32:09Z(17:32 KST) v1: plans.length 0 → 0, short 안내 없음 → '행 그룹·소계(바꾸면 안 2개)', 초안 기능표와 tools/catalog/components.json 결과 같음. node --check vm-tobe-propose.js 오류 없음. t_tobe_propose.js ALL PASS → ALL PASS(추가한 시험 'PASS 안내대로 행 그룹·소계 를 선택으로 바꿈 = 안 2개, 유료 0, 안내 없음 SAMWON+ag-grid-community+react- · 변경 9개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T17-30-50_20261204200942SELF_claude_orch.log",
+      "sec": 108,
+      "costUsd": 1.042176,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T17:47:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8552, FAIL 5), 정의 정합 통과, 문장 규칙 위반 3 → 3, 시험 다시 실행 2개 파일 87.7초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-13T23:18:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-13T23:16:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194536_SELF",
@@ -27,5 +77,55 @@
   "testsAdded": [
     "tools/VibeManager/test/t_tobe_propose.js"
   ],
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/vm-tobe-propose.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797150628169,
+  "autoFp": "eb57f40700",
+  "applyStartMs": 1797150649315,
+  "aiEndMs": 1797150758434,
+  "verifyJudge": {
+    "at": "2026-12-13T17:32:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(8.1초), 문장 규칙 위반 0 · 41.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1730",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797150809288,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e propose({needs:needsFor('SCM'),org:{paidOk:false}}) 실행. plans.length 반영 전 0, 반영 뒤 0. before_after 의 첫째 방법(선택으로 바꾸도록 안내)을 골라 0 이 기대값임. 반영 뒤 relax=[{ids:[grid.group],labels:[행 그룹·소계],plans:2}], short 에 '마법사 4번 0단계에서 필수를 선택으로 바꿀 기능: 행 그룹·소계(바꾸면 안 2개)' 추가됨. 안내대로 바꾸면 안 2개, 유료 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-13T08:32:09Z(17:32 KST) v1: plans.length 0 → 0, short 안내 없음 → '행 그룹·소계(바꾸면 안 2개)', 초안 기능표와 tools/catalog/components.json 결과 같음. node --check vm-tobe-propose.js 오류 없음. t_tobe_propose.js ALL PASS → ALL PASS(추가한 시험 'PASS 안내대로 행 그룹·소계 를 선택으로 바꿈 = 안 2개, 유료 0, 안내 없음 SAMWON+ag-grid-community+react-pivottable+sheetjs | NSCM+ag-grid-community+react-pivottable+sheetjs' 포함). t_tobe_propose_spec.js ALL PASS. t_wizard_panel.js ALL PASS. --selftest 마지막 3줄 AIFILL0, AIFILL2, CATALOG PASS. doc_style.py vm-tobe-propose.js 위반 0 → 0. 전체 시험(run_all.js)은 지시대로 실행하지 않음.",
+    "note": "무료 피벗 추가 조합은 이미 후보에 있었고 '행 그룹·소계'만 못 채움. 필수 미충족 후보를 빼는 결정 D27 을 지키려고 안내 방법을 씀. propose 결과에 relax 키를 더함(안 0개이고 안내할 기능이 있을 때만). 마법사는 기존 short 출력(vm-wizard-panel.js:684)으로 문구를 보여 주며 그 파일은 고치지 않음. 실제 창 화면은 미확인."
+  },
+  "snap": "prop_20261204200942_SELF",
+  "earlyClosed": "2026-12-13T17:33:29+09:00",
+  "effectiveMs": 1797171374727,
+  "effectiveAt": "2026-12-13T23:16:14+09:00"
 }

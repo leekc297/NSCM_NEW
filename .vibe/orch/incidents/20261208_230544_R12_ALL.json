@@ -16,7 +16,7 @@
     "file": "t_ai_gate.js",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -34,6 +34,12 @@
       "turns": 13,
       "costUsd": 0.613849,
       "files": []
+    },
+    {
+      "at": "2026-12-09T18:30:06+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "agent": {

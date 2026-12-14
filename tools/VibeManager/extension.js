@@ -1,4 +1,4 @@
-// VIBEMATE v1.0 — NSCM 전환 6단계 작업 관리 (의존성 없음, VS Code API 만 사용)
+// VIMAESTRO v1.0 — NSCM 전환 6단계 작업 관리 (의존성 없음, VS Code API 만 사용)
 'use strict';
 const vscode = require('vscode');
 const promptPanel = require('./prompt-panel');
@@ -60,7 +60,7 @@ function resolveClaude(force) {
   for (const f of claudeCandidates()) { const v = claudeVersionOf(f); seen.push(`${f} = ${v || '?'}`); if (v && (!best || cmpVer(v, best.ver) > 0)) best = { file: f, ver: v }; }
   claudeBin = best || { file: 'claude', ver: '' }; claudeBin.seen = seen;
   log(`Claude CLI 선택: ${claudeBin.file} (${claudeBin.ver || '버전 미확인'}), 후보 ${seen.join(' · ') || '없음'}`);
-  if (claudeBin.ver && cmpVer(claudeBin.ver, CLAUDE_MIN) < 0) vscode.window.showWarningMessage(`VIBEMATE: 찾은 Claude CLI 최신이 ${claudeBin.ver} 입니다. 최신 모델은 ${CLAUDE_MIN} 이상 필요. 터미널에서 'claude update' 또는 VS Code Claude Code 확장을 업데이트하세요.`);
+  if (claudeBin.ver && cmpVer(claudeBin.ver, CLAUDE_MIN) < 0) vscode.window.showWarningMessage(`VIMAESTRO: 찾은 Claude CLI 최신이 ${claudeBin.ver} 입니다. 최신 모델은 ${CLAUDE_MIN} 이상 필요. 터미널에서 'claude update' 또는 VS Code Claude Code 확장을 업데이트하세요.`);
   return claudeBin;
 }
 
@@ -107,7 +107,7 @@ function pathsLegacy() {
     dbconnDir: abs(c.get('dbconnDir') || 'tools/DbConn'), reconDir: abs(c.get('reconDir') || 'tools/Recon'), e2eDir: abs(c.get('e2eDir') || 'tools/E2E'), dbOutDir: abs('Doc/db'), reconOutDir: abs('Doc/recon'), e2eOutDir: abs('Doc/e2e'), goldenDir: abs('Doc/golden'), checklistDir: (() => { try { return require('./workbench').docPaths(root).checklist; } catch { return abs('Doc/UI_CHECKLIST'); } })(), /* 2026-11-26 R83(개선안 20261124012049_SELF_3): steps.json ${checklistDir} = harness.json paths.checklistDir */
     python: c.get('pythonCommand') || 'python', powershell: c.get('powershell') || 'powershell', node: c.get('nodeCommand') || 'node', claude: (() => { const s = (c.get('claudeCommand') || '').trim(); const b = s && s !== 'claude' ? s : resolveClaude().file; try { return require('./copilot-bridge').claudeFor(b); } catch { return b; } })(), // 2026-12-07 AI 접속 = Copilot 이면 claude 자리에 중계 실행 파일(copilot-claude.cmd) claudeModelSet: c.get('claudeModel') || '', planModel: c.get('planModel') || '', modelList: Array.isArray(c.get('modelList')) ? c.get('modelList') : [], get claudeModel() { try { return require('./model-list').defaultModel(this); } catch { return this.claudeModelSet || ''; } }, /* 2026-12-08 사용자 지시: 비어 있으면 최상위 Opus(목록 modelList 기준) */ permissionMode: c.get('defaultPermissionMode') || 'bypassPermissions',
     language: (c.get('language') === 'ko' ? 'ko' : 'en'), // 1.8.3: 메뉴·라벨 언어 (기본 en)
-    claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: c.get('agentModel') || 'claude-opus-5-5', // 1.8.5: 기본 Opus 5.5 (이전 sonnet-4-5)
+    claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: (() => { const v = String(c.get('agentModel') || '').trim(); try { return require('./model-list').defaultModel({ claudeModelSet: v, modelList: c.get('modelList') }); } catch { return v || 'opus'; } })(), // 비어 있으면 목록 modelList 의 최상위 Opus, 목록도 비면 opus 별칭(R492, vibe-ctx.js 와 같은 식)
     excludeScreens: (c.get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: c.get('envFiles') || []
   };
 }
@@ -124,7 +124,7 @@ function loadStepsRaw() {
 //   titleByKind[_en], detailByKind = 그 종류 제목, 설명. naKinds 에 든 종류 = '대상 아님' 단계(작업 숨김).
 //   작업 kinds = 그 종류에서만 보임. 신규(greenfield, generative) = requiresAsis 작업 숨김. project.json 없으면 conversion
 const NO_ASIS_KINDS = ['greenfield', 'generative'];
-function projectKind(root) { try { const pj = require('./vibe-ctx').loadProject(root); const k = pj && !pj.error && pj.data && pj.data.kind; return k ? String(k) : 'conversion'; } catch { return 'conversion'; } }
+function projectKind(root) { return workbench.projectKind(root); } // 판별은 workbench.js 1곳(개선안 20261209030411_SELF)
 function applyStepKind(steps, kind) {
   const k = String(kind || 'conversion'); const noAsis = NO_ASIS_KINDS.includes(k);
   return (steps || []).map(s => {
@@ -225,7 +225,7 @@ function e2eForId(target, p) { try { const id = String(workbench.currentId() || 
 function pageDirOfId(id) { try { const p = paths(); const r = JSON.parse(fs.readFileSync(path.join(p.genDir, id, 'register.json'), 'utf8')); return path.join(p.tobeDir, 'features', r.feature, 'src', 'pages', r.pageDir); } catch { return ''; } }
 async function runTask(task, preset) {
   if (!task) { const items = allTasks().map(x => ({ label: x.task.title, description: x.step.title, task: x.task })); const pick = await require('./vm-popup').showQuickPick(items, { placeHolder: '실행할 작업' }); if (!pick) return; task = pick.task; }
-  const p = paths(); if (!p.root) { vscode.window.showErrorMessage('VIBEMATE: 프로젝트 루트를 찾지 못했습니다. 설정 vibeManager.projectRoot 를 지정하세요.'); return; }
+  const p = paths(); if (!p.root) { vscode.window.showErrorMessage('VIMAESTRO: 프로젝트 루트를 찾지 못했습니다. 설정 vibeManager.projectRoot 를 지정하세요.'); return; }
   if (workbench.GEN_TASK.test(task.id || '') && workbench.dbModeBlock(p, `${task.id} ${task.title || ''}`.trim(), t => log(t.trim()))) return; // 2026-11-12: DB MODE = 일괄 생성 작업 차단(트리·FLOW 칸·명령 팔레트 공통)
   const vars = await collectInputs(task, preset); if (!vars) return;
   log(`▶ ${task.id} ${task.title}`);
@@ -256,7 +256,8 @@ async function runShell(task, vars, extraArgs) {
   //        프로파일(-NoExit · shellIntegration off) 때문에 종료를 못 잡아 exit undefined 경고·'실행 중' 고착 → fallback 으로만.
   if (await workbench.runShell(task, vars, args)) return;
   // 1.9.14: 새 화면 생성 작업은 기존 생성분 확인(중지/삭제 후 신규)이 워크벤치에 있다 — 워크벤치 없이 터미널로 바로 돌리지 않는다
-  if (task.newScreen) { vscode.window.showWarningMessage(`VIBEMATE: '${task.title}' 는 VMU 에서 실행하세요 (기존 생성분 확인 후 진행)`); return; }
+  if (task.newScreen) { vscode.window.showWarningMessage(`VIMAESTRO: '${task.title}' 는 VMU 에서 실행하세요 (기존 생성분 확인 후 진행)`); return; }
+  const runKey = extRunBegin(task, vars); if (!runKey) return; // 개선안 20261201090237_SELF_2(R319): VMU 창 실행은 workbench.runShell 이 막으므로 VS Code 작업 실행에서만 검사(두 번 검사 안 함)
   const so = { cwd, env: claudeEnv(p) }; // 1.7.5: 하네스·agent 가 같은 (최신) Claude CLI 를 쓰도록
   const exec = task.kind === 'node' ? new vscode.ShellExecution(p.node, [script, ...args], so) : task.kind === 'python' ? new vscode.ShellExecution(p.python || 'python', [script, ...args], so) : task.kind === 'cmd' ? new vscode.ShellExecution('cmd', ['/c', script, ...args], so) : new vscode.ShellExecution(p.powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, ...args], so);
   const histId = (vars.inputs && (vars.inputs.id || (vars.inputs.ids || '').split(/\s+/)[0]) || '').toUpperCase();
@@ -264,12 +265,23 @@ async function runShell(task, vars, extraArgs) {
   // 개선안 20261202035814_SELF: VS Code 작업 실행도 proc.start, proc.end 를 남겨 orch-state 실행 중 목록에 넣는다(History 행 경과 표시). procId 는 워크벤치 번호와 겹치지 않게 'vt' 접두
   const evProcId = `vt${++taskEvSeq}`; const evT0 = Date.now(); const evCmd = `${path.basename(script)} ${args.join(' ')}`.trim();
   taskEvt(p, 'proc.start', { wb: 0, screen: histId, label: task.title || task.id, stream: 'task', procId: evProcId, childPid: null, log: '', cmd: evCmd.slice(0, 400) });
-  const t = new vscode.Task({ type: 'vibeManager', task: task.id, histDir: histDir || '', evProcId, evT0, evScreen: histId, evLabel: task.title || task.id }, vscode.TaskScope.Workspace, task.title, 'VIBEMATE', exec);
+  const t = new vscode.Task({ type: 'vibeManager', task: task.id, histDir: histDir || '', evProcId, evT0, evScreen: histId, evLabel: task.title || task.id, runKey }, vscode.TaskScope.Workspace, task.title, 'VIMAESTRO', exec);
   t.presentationOptions = { reveal: vscode.TaskRevealKind.Always, panel: vscode.TaskPanelKind.Dedicated, clear: true, showReuseMessage: false, echo: true, focus: false };
   recordRun(task.id, { event: 'start', time: Date.now(), exitCode: null, note: `${path.basename(script)} ${args.join(' ')}`.trim() }); tree.refresh();
-  try { await vscode.tasks.executeTask(t); } catch (e) { taskEvt(p, 'proc.end', { wb: 0, screen: histId, label: task.title || task.id, stream: 'task', procId: evProcId, exit: -1, ms_run: Date.now() - evT0, server: false, stopped: false, why: String(e.message || '').slice(0, 200), sig: '' }); recordRun(task.id, { event: 'error', exitCode: -1, note: e.message }); vscode.window.showErrorMessage(`실행 실패: ${e.message}`); }
+  try { await vscode.tasks.executeTask(t); } catch (e) { extRunEnd(runKey); taskEvt(p, 'proc.end', { wb: 0, screen: histId, label: task.title || task.id, stream: 'task', procId: evProcId, exit: -1, ms_run: Date.now() - evT0, server: false, stopped: false, why: String(e.message || '').slice(0, 200), sig: '' }); recordRun(task.id, { event: 'error', exitCode: -1, note: e.message }); vscode.window.showErrorMessage(`실행 실패: ${e.message}`); }
 }
 let taskEvSeq = 0;
+// 개선안 20261201090237_SELF_2(R319): VMU 창 없이 도는 실행(VS Code 작업 터미널, claude 터미널)의 실행 중 키 '작업 ID|화면 ID'.
+//   같은 키로 다시 누르면 시작하지 않고 경고 1번, 시작하면 알림 1번. 작업은 onTaskEnd, claude 는 터미널 닫힘에서 뺌
+// 개선안 20261210171308_SELF: 중복 검사는 workbench.runningTasks(VMU 창 실행과 같은 Set). extRunning 은 이 파일이 넣은 키와 터미널만 담아, 끝날 때 VMU 창이 넣은 키를 지우지 않게 함
+const extRunning = new Map();
+function extRunKeyOf(task, vars) { const ins = (vars && vars.inputs) || {}; const sid = String(ins.id || String(ins.ids || '').split(/\s+/)[0] || '').toUpperCase(); return { key: workbench.taskRunKey(task.id, sid), sid }; }
+function extRunBegin(task, vars, owner) {
+  const { key, sid } = extRunKeyOf(task, vars); const name = `${task.title || task.id}${sid ? ` ${sid}` : ''}`;
+  if (workbench.runningTasks.has(key)) { vscode.window.showWarningMessage(`VIMAESTRO: 이미 실행 중인 작업이라 다시 시작하지 않음: ${name}`); log(`[WARN] 중복 실행 막음 ${key}`); return null; }
+  workbench.runningTasks.add(key); extRunning.set(key, owner || true); vscode.window.showInformationMessage(`VIMAESTRO: 작업 시작: ${name}`); return key;
+}
+function extRunEnd(key) { if (key && extRunning.delete(key)) workbench.runningTasks.delete(key); }
 function taskEvt(p, type, data) { try { if (!p || !p.vibeDir) return; const oe = require('./orch-events'); oe.init(p.vibeDir); oe.emit(type, data); } catch (ex) { try { require('./orch-errlog').note('extension', `taskEvt.${type}`, ex); } catch { /* 기록 실패 = 그대로 진행 */ } } }
 function claudeEnv(p, model) {
   const e = { CLAUDE_BIN: p.claude, ASISFACTS_CLAUDE: p.claude };
@@ -278,30 +290,65 @@ function claudeEnv(p, model) {
 }
 function onTaskEnd(e) {
   const def = e.execution && e.execution.task && e.execution.task.definition; if (!def || def.type !== 'vibeManager') return;
-  const id = def.task, code = e.exitCode; recordRun(id, { event: 'end', endTime: Date.now(), exitCode: code });
+  const id = def.task, code = e.exitCode; extRunEnd(def.runKey); recordRun(id, { event: 'end', endTime: Date.now(), exitCode: code });
   if (def.evProcId) taskEvt(paths(), 'proc.end', { wb: 0, screen: def.evScreen || '', label: def.evLabel || id, stream: 'task', procId: def.evProcId, exit: code == null ? null : code, ms_run: Date.now() - (def.evT0 || Date.now()), server: false, stopped: false, why: '', sig: '' });
   if (def.histDir) { try { history.finish(Object.assign({}, paths(), { pageDirOf: pageDirOfId }), def.histDir, code); } catch (err) { log(`이력 after 실패: ${err.message}`); } }
   const task = findTask(id); const title = task ? task.title : id;
-  if (code == null) { vscode.window.showWarningMessage(`VIBEMATE ? ${title}. 터미널이 종료 코드를 돌려주지 않았습니다(터미널 프로파일 -NoExit/shellIntegration off). VMU 를 열어 두고 실행하면 작업 출력 탭에서 실제 결과를 볼 수 있습니다.`); tree.refresh(); refreshDashboard(); updateStatusBar(); return; }
-  if (code === 0) vscode.window.showInformationMessage(`VIBEMATE ✓ ${title}`);
-  else if (code === 1 && task && task.kind === 'node' && /check\.js|gap\.js|recon\.js|repair-loop\.js|probe\.py|golden\.py/.test(task.script || '')) vscode.window.showWarningMessage(`VIBEMATE ! ${title}. 경고 있음 (터미널 확인)`);
-  else vscode.window.showWarningMessage(`VIBEMATE ✗ ${title} (exit ${code}). 터미널 출력을 확인하세요`);
+  if (code == null) { vscode.window.showWarningMessage(`VIMAESTRO ? ${title}. 터미널이 종료 코드를 돌려주지 않았습니다(터미널 프로파일 -NoExit/shellIntegration off). VMU 를 열어 두고 실행하면 작업 출력 탭에서 실제 결과를 볼 수 있습니다.`); tree.refresh(); refreshDashboard(); updateStatusBar(); return; }
+  if (code === 0) vscode.window.showInformationMessage(`VIMAESTRO ✓ ${title}`);
+  else if (code === 1 && task && task.kind === 'node' && /check\.js|gap\.js|recon\.js|repair-loop\.js|probe\.py|golden\.py/.test(task.script || '')) vscode.window.showWarningMessage(`VIMAESTRO ! ${title}. 경고 있음 (터미널 확인)`);
+  else vscode.window.showWarningMessage(`VIMAESTRO ✗ ${title} (exit ${code}). 터미널 출력을 확인하세요`);
   tree.refresh(); refreshDashboard(); updateStatusBar();
+}
+// 개선안 20261212061650_SELF(R524 '플랜 종료 시 Opus 로 자동 전환'): claude 터미널(대화형)은 띄운 뒤 --model 을 바꿀 수 없어 세션 기록(jsonl)에서 플랜 종료를 읽고 /model 을 보냄.
+//   플랜 종료 = ExitPlanMode 승인 결과, 또는 권한 모드가 plan 에서 다른 값으로 바뀐 기록. 거절된 ExitPlanMode 는 플랜이 이어지므로 제외
+function planSessionFile(root, sid) { return path.join(process.env.CLAUDE_CONFIG_DIR || path.join(require('os').homedir(), '.claude'), 'projects', String(root).replace(/[^A-Za-z0-9]/g, '-'), `${sid}.jsonl`); }
+function planLeft(st, line) {
+  let o; try { o = JSON.parse(line); } catch { return false; }
+  if (!o || o.isSidechain) return false;
+  if (o.permissionMode === 'plan') st.plan = true; else if (o.permissionMode && st.plan) return true;
+  const c = o.message && o.message.content; if (!Array.isArray(c)) return false;
+  for (const b of c) {
+    if (b && b.type === 'tool_use' && b.name === 'ExitPlanMode') st.ids.add(b.id);
+    if (b && b.type === 'tool_result' && st.ids.has(b.tool_use_id) && !b.is_error) return true;
+  }
+  return false;
+}
+/** 2초마다 늘어난 부분만 읽음. 플랜 종료 때 /model 1번 보내고 멈춤, 터미널이 닫혀도 멈춤 */
+function planWatch(term, file, back, ms) {
+  const st = { plan: false, ids: new Set() }; let pos = 0, rest = Buffer.alloc(0);
+  const tm = setInterval(() => {
+    if (!vscode.window.terminals.includes(term)) { clearInterval(tm); return; }
+    try {
+      if (!fs.existsSync(file)) return;
+      const size = fs.statSync(file).size; if (size <= pos) return;
+      const buf = Buffer.alloc(size - pos); const fd = fs.openSync(file, 'r'); let n = 0; try { n = fs.readSync(fd, buf, 0, buf.length, pos); } finally { fs.closeSync(fd); }
+      pos += n; const all = Buffer.concat([rest, buf.subarray(0, n)]); const e = all.lastIndexOf(10); rest = all.subarray(e + 1);
+      if (!all.subarray(0, e + 1).toString('utf8').split('\n').some(l => planLeft(st, l))) return;
+      clearInterval(tm); term.sendText(`/model ${back}`); log(`플랜 종료: claude 터미널 모델을 ${back} 로 되돌림`);
+    } catch (ex) { clearInterval(tm); log(`플랜 종료 감시 중단(모델은 터미널에서 /model ${back}): ${ex.message}`); try { require('./orch-errlog').note('extension', 'planWatch', ex); } catch { /* 기록 실패 = 그대로 진행 */ } }
+  }, ms || 2000);
+  if (tm.unref) tm.unref();
+  return tm;
 }
 async function runClaude(task, vars) {
   const p = paths(); const promptFile = path.join(p.promptsDir, task.prompt);
   if (!fs.existsSync(promptFile)) { vscode.window.showErrorMessage(`프롬프트 파일이 없습니다: ${promptFile}`); return; }
   const id = vars.inputs.id || vars.inputs.ids || '';
   const rel = path.relative(p.root, promptFile).split(path.sep).join('/');
-  const term = vscode.window.createTerminal({ name: `Vibe: ${task.id}${id ? ' ' + id : ''}`, cwd: p.root }); term.show(true);
-  const model = (p.claudeModel ? ` --model ${p.claudeModel}` : '') + ` --permission-mode ${p.permissionMode}`;
+  const runKey = extRunBegin(task, vars); if (!runKey) return; // 개선안 20261201090237_SELF_2(R319): 같은 작업·화면 claude 터미널이 열려 있으면 다시 띄우지 않음
+  const term = vscode.window.createTerminal({ name: `Vibe: ${task.id}${id ? ' ' + id : ''}`, cwd: p.root }); term.show(true); extRunning.set(runKey, term);
+  const ml = require('./model-list'); const mid = ml.pick(p, p.permissionMode, p.claudeModelSet); const model = (mid ? ` --model ${mid}` : '') + ` --permission-mode ${p.permissionMode}`; // R524: Plan = 플랜 모델, 그 밖 = 기본 모델(최상위 Opus). 한 번 실행(-p)과 대화형 공통
   const genNotes = id ? `Doc/gen/${id}/GEN_NOTES.md` : '';
   let ruleNote = ''; try { ruleNote = require('./run-rule').NOTE + ' '; } catch (ex) { try { require('./orch-errlog').note('extension', 'runClaude.runRule', ex); } catch { /* 기록 실패 = 그대로 진행 */ } } // 2026-11-24 개선안 20261123204531_SELF: 실행 룰 A-13(진행 보고·끝까지 진행)을 claude 터미널 실행 앞에도 붙임(workbench.js 970행 방식)
   const instruction = `${ruleNote}${rel} 를 읽고 그 지시대로 화면 ${id} 작업을 해주세요.${genNotes ? ` 메모: ${genNotes}.` : ''} TODO(이식) 지점만 채우고 끝나면 __asis-mapping__.md 상태를 갱신하세요.`;
   const cl = /\s/.test(p.claude) ? `& "${p.claude}"` : p.claude; // PowerShell 터미널 — 공백 경로는 호출 연산자
-  if (task.headless) { const hm = require('./model-list').pick(p, p.permissionMode, p.claudeModelSet); if (p.permissionMode === 'plan' && hm) { term.sendText(`${cl} -p --model ${hm} --permission-mode plan "${instruction.replace(/"/g, '\\"')}"`); recordRun(task.id, { event: 'claude', time: Date.now(), exitCode: null, note: `${rel} ${id}` }); tree.refresh(); return; } } // 2026-12-08 한 번 실행(-p) Plan = 플랜 모델
   if (task.headless) term.sendText(`${cl} -p${model} "${instruction.replace(/"/g, '\\"')}"`);
-  else { term.sendText(`${cl}${model}`); setTimeout(() => term.sendText(instruction), p.claudeDelay); }
+  else {
+    const back = ml.defaultModel(p); const sid = p.permissionMode === 'plan' && mid !== back ? require('crypto').randomUUID() : ''; // R524: 플랜 모델로 연 대화형만 세션 ID 를 정해 플랜 종료를 지켜봄
+    term.sendText(`${cl}${model}${sid ? ` --session-id ${sid}` : ''}`); setTimeout(() => term.sendText(instruction), p.claudeDelay);
+    if (sid) planWatch(term, planSessionFile(p.root, sid), back);
+  }
   recordRun(task.id, { event: 'claude', time: Date.now(), exitCode: null, note: `${rel} ${id}` }); tree.refresh();
 }
 // 1.9.5: 드라이브 문자 대문자 통일 — VS Code 가 주는 'c:\…' 와 설정 파일의 'C:\…' 가 섞이면 Node 가 같은 모듈을 두 번 로드한다(Playwright "second time", SCP0100 체인 E2E 무실행 원인)
@@ -444,7 +491,7 @@ class HarnessProvider {
       const groups = { cfg: ['설정 파일 (하네스, AS-IS, TO-BE, E2E, DB 접속, 단계 정의)', 'settings-gear'], entry: ['룰 진입점 (CLAUDE.md 4단계 라우팅)', 'compass'], vibe: ['이관 룰셋 (VibeManager/rules, ENV, KEEP, SKIP, 문장 규칙, 처분표)', 'law'], rules: ['룰 사전 (tools/Harness/rules/*.csv · TO-BE 룰 원장 포함)', 'book'], verify: ['CheckList 검사 규칙 · 판정 입력', 'checklist'], hookdocs: [`Hook 문서 (Doc/_rules_v2/hooks · ${nh}개)`, 'note'], hooks: ['Claude Code 실행 Hook (.claude/settings.json)', 'plug'], hhooks: ['하네스 실행 Hook (tools/Harness/hooks)', 'shield'], husky: [`Git Hook (${projLabels(p).fe}/.husky)`, 'git-commit'], docs: ['룰 문서, 색인, 참고자료', 'library'] };
       return Object.entries(groups).map(([k, [label, icon]]) => { const it = new vscode.TreeItem(label, k === 'hookdocs' || k === 'rules' ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.Expanded); it.group = k; it.iconPath = new vscode.ThemeIcon(icon); return it; }); }
     // 2026-12-07 사용자 지시 '하네스.JSON 파일은 룰, HOOK, 하네스 에': quick.json area 'harness' 그룹(설정 파일 열기) 항목. AS-IS 없는 프로젝트는 requiresAsis 항목 숨김(menuSections 와 같은 판별)
-    if (el.group === 'cfg') { const g = (promptPanel.loadQuick(p.extDir, p.root).groups || []).find(x => x.area === 'harness'); let its = (g && g.items) || [];
+    if (el.group === 'cfg') { const g = workbench.quickByKind(promptPanel.loadQuick(p.extDir, p.root).groups, projectKind(p.root)).find(x => x.area === 'harness'); let its = (g && g.items) || [];
       try { const cr = require('./chain-runner'); if (!cr.projectHasAsis(p.root)) its = its.filter(it => !cr.needsAsis(it)); } catch (e) { log(`AS-IS 메뉴 숨김 판별 실패: ${e.message}`); }
       if (!its.length) return [leaf('quick.json 설정 파일 그룹(area harness) 없음', 'warning')];
       return its.map(it => { const lb = isEn() && it.label_en ? it.label_en : it.label; if (it.kind === 'open') { const full = String(it.path || '').replace(/\$\{root\}/g, p.root); if (!fs.existsSync(full)) { const w = leaf(lb, 'warning', '없음'); w.tooltip = full; return w; } return fileLeaf(lb, full, 'settings-gear'); } const x = leaf(lb, 'play'); x.tooltip = it.hint || it.command || it.kind; x.command = { command: 'vibeManager.runQuick', title: '실행', arguments: [it] }; return x; }); }
@@ -570,7 +617,8 @@ class DodProvider {
       for (const [k, icon] of [['FAIL', 'error'], ['판정필요', 'question'], ['미검증', 'circle-slash']]) items.push(leaf(`${k} ${sm[k]}`, sm[k] ? icon : 'pass-filled'));
       if (cc) { const it = leaf(`미검증 시트 ${cc.unverified_sheet}`, cc.unverified_sheet ? 'circle-slash' : 'pass-filled', Object.entries(cc.unverified_by_reason || {}).map(([k, v]) => `${k} ${v}`).join(' · ') + (cc.direct_unmeasured ? ` · 직접 실측 없음 ${cc.direct_unmeasured}` : '')); items.push(it); }
       else items.push(leaf('미검증 시트 미집계', 'info', '다음 CheckList 실행부터 집계'));
-      { const ut = js2('unverified_triage.json'); if (ut) items.push(openFile(leaf(`미검증 해소: 처리 대상 ${ut.actionable} · 사람 확인 ${ut.human}`, ut.actionable ? 'tools' : 'pass-filled', `원장 미검증 ${(ut.before || {}).total} → ${(ut.after || {}).total} · 라운드 ${ut.round} · ${ut.at}`), path.join(paths().root, 'Doc', 'verify', ID, 'unverified_triage.md'))); } // 2026-11-18 CheckList 뒤 미검증 해소
+      { const ut = js2('unverified_triage.json'); const tri = ut && flowPanel.triageSplit(vd2, env); // 개선안 20261203175431_SELF: WORKBENCH 상태 타일과 같은 판정(분류가 지금 원장 기준이 아니면 건수 대신 '분류 미갱신')
+        if (ut) items.push(openFile(leaf(tri && tri.fresh ? `미검증 해소: 처리 대상 ${tri['처리대상']} · 결정 ${tri['결정']} · 집계 ${tri['집계']}` : '미검증 해소: 분류 미갱신', !(tri && tri.fresh) ? 'info' : tri['처리대상'] ? 'tools' : 'pass-filled', `${tri && !tri.fresh ? `${tri.why} · ` : ''}원장 미검증 ${(ut.before || {}).total} → ${(ut.after || {}).total} · 라운드 ${ut.round} · ${ut.at}`), path.join(paths().root, 'Doc', 'verify', ID, 'unverified_triage.md'))); } // 2026-11-18 CheckList 뒤 미검증 해소
       const docs = env.docs || {}; for (const [k, v] of Object.entries(docs)) items.push(openFile(leaf(k, 'file', path.basename(v)), path.join(paths().root, v)));
       const fe = latestOf(vd2, /^FE_GUIDE_.*\.md$/); if (fe) items.push(openFile(leaf('FE 가이드(DB MODE)', 'book', path.basename(fe)), fe));
       for (const x of (env.issues || []).slice(0, 40)) items.push(leaf(`${x.id} ${x.msg || ''}`.slice(0, 120), 'error', x.class || ''));
@@ -618,7 +666,7 @@ const CAT = { steps: ['NSCM Migration Steps', 'NSCM 전환 단계'], dod: ['Defi
 const T = k => CAT[k][isEn() ? 0 : 1];
 // 2026-12-05 개선안 20261205162000_SELF(20261203133840_SELF): AS-IS 없는 프로젝트 = requiresAsis 메뉴(표시 전 체인 asislive 포함) 숨김. 판별 = chain-runner projectHasAsis, needsAsis
 function menuSections() {
-  const p = paths(); let groups = (promptPanel.loadQuick(p.extDir, p.root).groups || []);
+  const p = paths(); let groups = workbench.quickByKind(promptPanel.loadQuick(p.extDir, p.root).groups, projectKind(p.root)); // 항목 kinds = 그 종류에서만 보임
   try { const cr = require('./chain-runner'); if (!cr.projectHasAsis(p.root)) groups = groups.map(g => Object.assign({}, g, { items: (g.items || []).filter(it => !cr.needsAsis(it)) })).filter((g, i) => g.items.length || !((groups[i].items || []).length)); } catch (e) { log(`AS-IS 메뉴 숨김 판별 실패: ${e.message}`); }
   // 2026-12-07 사용자 지시 '환경설정에 있는 목록도 전부 설정으로 기능 넣고, 환경설정 아래에 설정 기능 하나만', '하네스.JSON 파일은 룰, HOOK, 하네스 에':
   //   quick.json area 'settings'(설정 항목) = VM 설정 화면 환경설정 탭에서만 · area 'harness'(설정 파일) = 룰, Hook, 하네스 카테고리 안(HarnessProvider cfg). 사이드바 최상위 메뉴에는 안 보임
@@ -698,9 +746,9 @@ async function checkEnv() {
 
 // ───────────────────────── 상태 표시줄 · 대시보드 ─────────────────────────
 function updateStatusBar() {
-  if (!statusBar) return; const p = paths(); if (!p.root) { statusBar.text = '$(warning) VIBEMATE: 루트 없음'; statusBar.show(); updateProjectBar(); return; }
+  if (!statusBar) return; const p = paths(); if (!p.root) { statusBar.text = '$(warning) VIMAESTRO: 루트 없음'; statusBar.show(); updateProjectBar(); return; }
   const vars = Object.assign({}, p, { inputs: {} }); const steps = loadSteps(); const done = steps.filter(s => stepStatus(s, vars).state === 'pass').length;
-  statusBar.text = `$(rocket) VIBEMATE ${done}/${steps.length}`; statusBar.tooltip = `${projName()} 전환 단계. 클릭하면 대시보드`; statusBar.show();
+  statusBar.text = `$(rocket) VIMAESTRO ${done}/${steps.length}`; statusBar.tooltip = `${projName()} 전환 단계. 클릭하면 대시보드`; statusBar.show();
   updateProjectBar();
 }
 function updateProjectBar() {
@@ -736,7 +784,7 @@ function fmtUsed(s) { if (!s) return '사용 기록 없음'; const ms = Date.par
 // 상태 표시줄 프로젝트 항목 → 목록(id, 이름, 루트, 마지막 사용) + 폴더 추가. 고르면 vm-project-switch 로 전환
 async function selectProject() {
   const vp = require('./vm-projects'); const sw = require('./vm-project-switch');
-  let reg; try { reg = vp.list(); } catch (e) { vscode.window.showErrorMessage(`VIBEMATE: VM 프로젝트 목록 읽기 실패 ${e.message}`); return; }
+  let reg; try { reg = vp.list(); } catch (e) { vscode.window.showErrorMessage(`VIMAESTRO: VM 프로젝트 목록 읽기 실패 ${e.message}`); return; }
   const cur = curProject(); const curRoot = paths().root; const curId = String(cur.id || 'NSCM');
   const items = reg.projects.map(x => ({ label: `${String(x.id).toUpperCase() === curId.toUpperCase() ? '$(check) ' : ''}${x.name || x.id}`, description: x.id, detail: `${x.root}${x.missing ? ' (폴더 없음)' : ''}, 마지막 사용 ${fmtUsed(x.lastUsed)}`, id: x.id }));
   if (!reg.projects.some(x => String(x.id).toUpperCase() === curId.toUpperCase())) items.unshift({ label: `$(check) ${projName()}`, description: curId, detail: `${curRoot}, 목록에 없음(다른 프로젝트로 바꿀 때 목록에 추가)`, id: curId, current: true });
@@ -749,10 +797,10 @@ async function selectProject() {
   if (pick.add) {
     const sel = await vscode.window.showOpenDialog({ canSelectFolders: true, canSelectFiles: false, canSelectMany: false, openLabel: '프로젝트 폴더 추가' });
     if (!sel || !sel[0]) return; const dir = sel[0].fsPath;
-    if (!fs.existsSync(path.join(dir, 'vibe', 'project.json'))) { vscode.window.showWarningMessage(`VIBEMATE: ${dir} 에 vibe/project.json 이 없어 추가하지 않았습니다. 새로 만들려면 목록의 '새 프로젝트 만들기'를 고릅니다`); return; }
-    const d = vp.detect(dir); if (!d || d.source !== 'project.json') { vscode.window.showWarningMessage(`VIBEMATE: ${dir} 의 vibe/project.json 을 읽지 못했습니다. ${(d && d.warnings || []).join(' ')}`); return; }
+    if (!fs.existsSync(path.join(dir, 'vibe', 'project.json'))) { log(`${dir} 에 vibe/project.json 없음, 생성 마법사를 엶`); newProject(dir); return; }
+    const d = vp.detect(dir); if (!d || d.source !== 'project.json') { vscode.window.showWarningMessage(`VIMAESTRO: ${dir} 의 vibe/project.json 을 읽지 못했습니다. ${(d && d.warnings || []).join(' ')}`); return; }
     try { vp.add({ id: d.id, name: d.name, root: d.root }); log(`VM 프로젝트 추가 ${d.id} ${d.root}`); }
-    catch (e) { if (e.code !== 'EDUP') { vscode.window.showErrorMessage(`VIBEMATE: 프로젝트 추가 실패 ${e.message}`); return; } log(`VM 프로젝트 ${d.id} 는 목록에 이미 있음`); }
+    catch (e) { if (e.code !== 'EDUP') { vscode.window.showErrorMessage(`VIMAESTRO: 프로젝트 추가 실패 ${e.message}`); return; } log(`VM 프로젝트 ${d.id} 는 목록에 이미 있음`); }
     targetId = d.id;
   }
   switchProject(targetId, reg);
@@ -767,12 +815,12 @@ function switchProject(targetId, reg) {
   const r = sw.switchTo(targetId);
   if (!r.ok) {
     const why = (r.reasons || []).join(', ') || r.error || '사유 미확인';
-    vscode.window.showWarningMessage(`VIBEMATE: ${targetId} 로 바꾸지 못했습니다. ${why}${r.error ? (r.restored ? '. 원래 프로젝트로 돌아옴' : '. 원래 프로젝트 복귀 실패') : ''}`);
+    vscode.window.showWarningMessage(`VIMAESTRO: ${targetId} 로 바꾸지 못했습니다. ${why}${r.error ? (r.restored ? '. 원래 프로젝트로 돌아옴' : '. 원래 프로젝트 복귀 실패') : ''}`);
     if (r.error) afterProjectChange(); // 전환 중 실패 = 되돌린 루트로 감시 다시 만듦. 거절(실행 중 일 있음)은 바뀐 것 없음
     return;
   }
   afterProjectChange();
-  vscode.window.showInformationMessage(`VIBEMATE: VM 프로젝트 ${r.from || curId} → ${r.to}. 창 ${r.windows || 0}개 다시 그림`);
+  vscode.window.showInformationMessage(`VIMAESTRO: VM 프로젝트 ${r.from || curId} → ${r.to}. 창 ${r.windows || 0}개 다시 그림`);
 }
 // 새 프로젝트 만들기(명령 vibeManager.newProject, 선택 목록 '새 프로젝트 만들기'). 마법사 = vm-wizard-panel.open
 //   8번 '생성'이 끝나면 만든 루트를 vm-projects 목록에 추가하고 전환할지 묻는다. 같은 루트는 1번만 처리
@@ -782,10 +830,19 @@ function wizardOpts(wp) {
   let packsDir = ''; try { packsDir = require('./vibe-ctx').packsDirOf(p); } catch (e) { log(`생성 마법사 팩 폴더 계산 실패: ${e.message}`); }
   return wp.projectOpts({ root: p.root, packsDir, vibeDir: p.vibeDir });
 }
-function newProject() {
+// 마법사 1번 '루트 폴더' 기본값. 열려 있던 마법사에 다른 루트가 적혀 있으면 그 값을 남기고 알림
+function fillWizardRoot(ctl, dir) {
+  const now = String((ctl.state && ctl.state.input && ctl.state.input.root) || '').trim();
+  if (!now) { Promise.resolve(ctl.handle({ type: 'wiz:set', field: 'root', value: dir })).catch(e => log(`생성 마법사 루트 폴더 채우기 실패: ${e.message}`)); return; }
+  if (path.resolve(now).toLowerCase() !== path.resolve(dir).toLowerCase()) vscode.window.showWarningMessage(`VIMAESTRO: 열려 있는 생성 마법사의 루트 폴더 ${now} 를 그대로 둡니다. ${dir} 에 만들려면 1번 화면에서 루트 폴더를 바꿉니다`);
+}
+//   2026-12-14 개선안 20261204211457_SELF: startRoot = '폴더 추가'에서 고른 vibe/project.json 없는 폴더. 명령, 선택 목록으로 열면 없음
+function newProject(startRoot) {
   const wp = require('./vm-wizard-panel');
-  let panel; try { panel = wp.open(ctx, wizardOpts(wp)); } catch (e) { vscode.window.showErrorMessage(`VIBEMATE: 생성 마법사 열기 실패 ${e.message}`); return; }
-  const ctl = panel && panel.__ctl; if (!ctl || ctl.__vmNewProject) return; ctl.__vmNewProject = true;
+  let panel; try { panel = wp.open(ctx, wizardOpts(wp)); } catch (e) { vscode.window.showErrorMessage(`VIMAESTRO: 생성 마법사 열기 실패 ${e.message}`); return; }
+  const ctl = panel && panel.__ctl; if (!ctl) return;
+  if (typeof startRoot === 'string' && startRoot) fillWizardRoot(ctl, startRoot);
+  if (ctl.__vmNewProject) return; ctl.__vmNewProject = true;
   const done = new Set(); const orig = ctl.handle.bind(ctl);
   ctl.handle = async m => {
     const r = await orig(m);
@@ -798,12 +855,12 @@ async function afterProjectCreate(ctl, done) {
   if (!root || !st.created || !st.created.ok || done.has(root)) return;
   done.add(root);
   const vp = require('./vm-projects');
-  const d = vp.detect(root); if (!d || d.source !== 'project.json') { vscode.window.showWarningMessage(`VIBEMATE: ${root} 의 vibe/project.json 을 읽지 못해 목록에 추가하지 않았습니다. ${(d && d.warnings || []).join(' ')}`); return; }
+  const d = vp.detect(root); if (!d || d.source !== 'project.json') { vscode.window.showWarningMessage(`VIMAESTRO: ${root} 의 vibe/project.json 을 읽지 못해 목록에 추가하지 않았습니다. ${(d && d.warnings || []).join(' ')}`); return; }
   try { vp.add({ id: d.id, name: d.name, root: d.root }); log(`VM 프로젝트 추가(새로 만듦) ${d.id} ${d.root}`); }
-  catch (e) { if (e.code !== 'EDUP') { vscode.window.showErrorMessage(`VIBEMATE: 프로젝트 추가 실패 ${e.message}`); return; } log(`VM 프로젝트 ${d.id} 는 목록에 이미 있음`); }
-  const go = await vscode.window.showInformationMessage(`VIBEMATE: 새 프로젝트 ${d.id} 를 목록에 추가했습니다. 지금 이 프로젝트로 바꿀까요?`, '바꾸기', '나중에');
+  catch (e) { if (e.code !== 'EDUP') { vscode.window.showErrorMessage(`VIMAESTRO: 프로젝트 추가 실패 ${e.message}`); return; } log(`VM 프로젝트 ${d.id} 는 목록에 이미 있음`); }
+  const go = await vscode.window.showInformationMessage(`VIMAESTRO: 새 프로젝트 ${d.id} 를 목록에 추가했습니다. 지금 이 프로젝트로 바꿀까요?`, '바꾸기', '나중에');
   if (go !== '바꾸기') return;
-  let reg; try { reg = vp.list(); } catch (e) { vscode.window.showErrorMessage(`VIBEMATE: VM 프로젝트 목록 읽기 실패 ${e.message}`); return; }
+  let reg; try { reg = vp.list(); } catch (e) { vscode.window.showErrorMessage(`VIMAESTRO: VM 프로젝트 목록 읽기 실패 ${e.message}`); return; }
   switchProject(d.id, reg);
 }
 // 전환 뒤(성공, 되돌림 공통) 파일 감시, 트리, 대시보드, 상태 표시줄을 지금 루트로 맞춤
@@ -832,9 +889,9 @@ async function openDashboard() {
     if (ok) return;
   } catch { /* 구 패널로 */ }
   if (dashboard) { dashboard.reveal(); refreshDashboard(); return; }
-  dashboard = vscode.window.createWebviewPanel('vibeManager.dashboard', 'NSCM 전환 흐름, VIBEMATE', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  dashboard = vscode.window.createWebviewPanel('vibeManager.dashboard', 'NSCM 전환 흐름, VIMAESTRO', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   dashboard.onDidDispose(() => { dashboard = null; });
-  dashboard.webview.onDidReceiveMessage(m => { if (m.type === 'run') { const t = findTask(m.id); if (t) runTask(t); } if (m.type === 'refresh') refreshDashboard(); if (m.type === 'quick') quickScreen(); });
+  dashboard.webview.onDidReceiveMessage(m => { if (m.type === 'run') { const t = findTask(m.id); const done = () => { try { dashboard && dashboard.webview.postMessage({ type: 'runDone', id: m.id }); } catch { } }; if (t) Promise.resolve(runTask(t)).then(done, done); else done(); } if (m.type === 'refresh') refreshDashboard(); if (m.type === 'quick') quickScreen(); });
   refreshDashboard();
 }
 function refreshDashboard() { if (dashboard) dashboard.webview.html = require('./tiptheme').inject(dashboardHtml()); try { workbench.refreshHtmlTab && workbench.refreshHtmlTab('dashboard'); } catch { } }
@@ -854,21 +911,101 @@ body{font-family:var(--vscode-font-family);color:var(--vscode-foreground);backgr
 .detail{font-size:12px;color:var(--idle);margin:6px 0 8px 34px}ul{list-style:none;margin:0;padding:0 0 0 34px}.task{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--idle);flex:none}.task.ok .dot{background:var(--ok)}.task.fail .dot{background:var(--fail)}.task.plain .dot{background:transparent;border:1px solid var(--idle)}.title{flex:1}.meta{font-size:11px;color:var(--idle);white-space:nowrap}
 button{background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);border:0;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:11px}button:hover{background:var(--vscode-button-background);color:var(--vscode-button-foreground)}.top{display:flex;gap:8px;align-items:center;margin-bottom:16px}.top .sp{flex:1}</style></head><body>
-<div class="top"><div><h1>NSCM 전환 작업 흐름</h1><p class="sub">VIBEMATE ${esc(require('./package.json').version)}, 루트 <code>${esc(p.root)}</code>, 단계 정의 <code>${esc(stepsFile())}</code></p></div><div class="sp"></div><button id="quick">⚡ 프로그램 ID 로 작업</button><button id="refresh">↻ 다시 판정</button></div>
+<div class="top"><div><h1>NSCM 전환 작업 흐름</h1><p class="sub">VIMAESTRO ${esc(require('./package.json').version)}, 루트 <code>${esc(p.root)}</code>, 단계 정의 <code>${esc(stepsFile())}</code></p></div><div class="sp"></div><button id="quick">⚡ 프로그램 ID 로 작업</button><button id="refresh">↻ 다시 판정</button></div>
 <div class="spine"><b>공통 Fact 스키마(척추)</b>. As-is 파서(1)와 To-Be 파서(2)가 같은 CSV 스키마로 출력하고, 문서(3), GAP(4), 하네스(5), 룰 보완(6)이 이 스키마와 rules/*.csv 만 읽는다. 단계마다 완료 기준은 건수·0건으로 기계 판정.</div>
 ${stepHtml}
-<script>const vscode=acquireVsCodeApi();document.querySelectorAll('button[data-id]').forEach(b=>b.addEventListener('click',()=>vscode.postMessage({type:'run',id:b.dataset.id})));document.getElementById('refresh').addEventListener('click',()=>vscode.postMessage({type:'refresh'}));document.getElementById('quick').addEventListener('click',()=>vscode.postMessage({type:'quick'}));</script></body></html>`;
+<script>const vscode=acquireVsCodeApi();document.querySelectorAll('button[data-id]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;b.disabled=true;vscode.postMessage({type:'run',id:b.dataset.id});}));window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='runDone')document.querySelectorAll('button[data-id]').forEach(b=>{if(b.dataset.id===m.id)b.disabled=false;});});document.getElementById('refresh').addEventListener('click',()=>vscode.postMessage({type:'refresh'}));document.getElementById('quick').addEventListener('click',()=>vscode.postMessage({type:'quick'}));</script></body></html>`;
 }
 
 // ───────────────────────── 기타 명령 · 활성화 ─────────────────────────
 async function editSteps() { const p = paths(); if (!p.root) return; const target = path.join(p.vibeDir, 'steps.json'); if (!fs.existsSync(target)) { fs.mkdirSync(p.vibeDir, { recursive: true }); fs.copyFileSync(path.join(p.extDir, 'steps.json'), target); vscode.window.showInformationMessage('기본 steps.json 을 .vibe/steps.json 으로 복사했습니다. 이 파일이 있으면 내장본 대신 사용됩니다.'); } await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(vscode.Uri.file(target))); }
 async function openTaskLog() { const f = require('./runs-log').current(paths().vibeDir); if (!f || !fs.existsSync(f)) { vscode.window.showInformationMessage('실행 기록이 아직 없습니다.'); return; } await openPath(f); }
+// 개선안 20261212020221_SELF(규칙 R497): FLOW, Task History, Revision 명령은 화면 ID 와 관계없어 VMU 를 새로 띄우지 않음
+//   열린 VMU 가 있으면 그 창을 앞으로 가져와 show() 로 탭을 열고 true. 없으면 false(호출 쪽이 단독 패널을 새 탭으로 엶). VMA 창은 VMU 로 세지 않음
+function showInOpenVmu(api, show) {
+  if (![...workbench._done.panels].some(w => w.panel && !w.free)) return false;
+  workbench.open(api); return show() !== false;
+}
+// Task History 단독 패널: 내용 = history.innerHtml(task). 일자별, 화면별, 새로고침 단추와 행 선택, 검색, Console 다시 보기(글), 이력 삭제를 이 패널에서 처리
+let taskHist = null;
+function openTaskHistoryPanel(api) {
+  if (taskHist) { taskHist.reveal(); taskHist._draw(); return; }
+  const panel = taskHist = vscode.window.createWebviewPanel('vibeManager.taskHistory', 'Task History, VIMAESTRO ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  const v = { mode: 'date', src: 'all', sel: '' };
+  panel._draw = () => panel.webview.postMessage({ type: 'body', html: history.innerHtml(api.paths(), v.mode, v.sel, v.src, 'task') });
+  panel.onDidDispose(() => { taskHist = null; });
+  panel.webview.onDidReceiveMessage(async m => {
+    const p = api.paths(); const item = () => history.list(p).find(x => x.dir === m.dir);
+    if (m.type === 'draw') { for (const k of ['mode', 'src', 'sel']) if (typeof m[k] === 'string') v[k] = m[k]; panel._draw(); }
+    else if (m.type === 'select') { const it = item(); if (it && !it.afterMode) { try { history.finish(Object.assign({}, p, { pageDirOf: api.pageDirOf }), it.dir, it.exit, 'view'); } catch { /* 끝 기록 실패 = 목록만 다시 그림 */ } } v.sel = m.dir; panel._draw(); }
+    else if (m.type === 'orch:openWb') workbench.openForScreen(api, m.screen);
+    else if (m.type === 'console') { const it = item(); if (it) panel.webview.postMessage({ type: 'replay', title: `${it.label || it.task} · ${history.fmtLocal(it.start, 16)}`, lines: taskHistoryLines(p, it, m.file) }); }
+    else if (m.type === 'delete') {
+      const it = item(); if (!it) return; // 목록에 있는 이력 폴더만 지움
+      const yes = await vscode.window.showWarningMessage(`이력 삭제: ${path.basename(it.dir)}`, { modal: true }, '삭제');
+      if (yes === '삭제') { fs.rmSync(it.dir, { recursive: true, force: true }); v.sel = ''; panel._draw(); }
+    }
+  });
+  panel.webview.html = require('./tiptheme').inject(taskHistoryHtml());
+}
+// Console 글: 로그 단추는 그 이력의 로그 파일, 녹화 단추는 console.jsonl 에서 글이 있는 줄. 4,000줄까지
+function taskHistoryLines(p, it, file) {
+  if (file) return history.consoleLogs(p, it).files.includes(file) ? history.replayLines(p, it, file) : [{ text: 'Console 로그 파일이 없습니다\n', cls: 'bad' }];
+  const L = history.recRead(it.dir).filter(m => /^(chat|out|run)$/.test(m.type) && m.role !== 'thinking' && m.text)
+    .map(m => ({ text: `${m.role === 'user' ? '> ' : m.role === 'tool' ? '● ' : m.role === 'result' ? '  ⎿  ' : ''}${String(m.text).replace(/\n$/, '')}\n`, cls: m.err || m.ok === false ? 'bad' : m.cls || (m.role === 'user' || m.role === 'tool' ? 'cmd' : '') }));
+  return L.length > 4000 ? [{ text: `(앞 ${L.length - 4000}줄 생략)\n`, cls: 'warn' }].concat(L.slice(-4000)) : L;
+}
+function taskHistoryHtml() {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+${history.GLASS_CSS}
+:root{--b:var(--vscode-editorWidget-border,#444);--warn:var(--vscode-editorWarning-foreground,#d29922);--bad:var(--vscode-errorForeground,#f85149)}
+body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
+body{font:12px var(--vscode-font-family);color:var(--vscode-foreground);margin:0;padding:8px;height:100vh;box-sizing:border-box;display:flex;flex-direction:column}
+#bar{margin-bottom:6px}#box{flex:1;min-height:0}
+button{background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:0;padding:2px 7px;margin:1px;cursor:pointer;border-radius:2px;font-size:11px}button.sec{background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground)}button.on{outline:1px solid var(--vscode-focusBorder)}
+.hist-root{display:flex;flex-direction:column;height:100%}.hist-top{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:4px}.hqw{margin-left:auto}.hq{width:220px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border,var(--b));padding:2px 8px;font-size:11px}
+.hist-cols{flex:1;display:grid;grid-template-columns:46% minmax(0,1fr);gap:8px;min-height:0}.hist-l,.hist-r{overflow:auto;padding:6px 8px;background:var(--g1);border:1px solid var(--gb);border-radius:12px}
+summary{cursor:pointer;font-weight:600;margin-top:6px}.hint,.n,.when{opacity:.6}.n,.when{font-size:11px}h3{margin:4px 0}h4{margin:10px 0 4px}
+.hit{padding:3px 5px;border-radius:7px;cursor:pointer;margin:2px 0}.hit:hover{background:var(--vscode-list-hoverBackground)}.hit.hsel{background:var(--vscode-list-activeSelectionBackground);color:var(--vscode-list-activeSelectionForeground)}.hit:focus-visible,a.lk:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}.lk{cursor:pointer}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.run,.warn{color:var(--warn)}.cmd{color:var(--acc)}
+.hkv{border-collapse:collapse;margin:4px 0 6px}.hkv td{padding:1px 8px 1px 0;vertical-align:top}.hkv td:first-child{opacity:.65;white-space:nowrap}
+.hpre{white-space:pre-wrap;word-break:break-all;max-height:320px;overflow:auto;font-size:11px;background:var(--vscode-textCodeBlock-background);padding:6px;border-radius:3px}.hpre.full{max-height:none;font-family:var(--vscode-editor-font-family)}
+</style></head><body><div id="bar"><button class="sec" data-m="date">일자별</button><button class="sec" data-m="screen">화면별</button><button class="sec" id="rf">새로고침</button></div><div id="box"><div class="hint">불러오는 중</div></div>
+<script>const vscode=acquireVsCodeApi();const box=document.getElementById('box');let Q='';
+const flt=()=>{const w=Q.toLowerCase().split(/\\s+/).filter(Boolean);let n=0,t=0;box.querySelectorAll('.hist-l details').forEach(d=>{let k=0;d.querySelectorAll('.hit').forEach(e=>{const ok=w.every(x=>(e.dataset.s||'').includes(x));e.style.display=ok?'':'none';t++;if(ok)k++;});d.style.display=k?'':'none';n+=k;});const c=box.querySelector('.hqn');if(c)c.textContent=w.length?' '+n+'/'+t+'건':'';};
+const draw=o=>vscode.postMessage(Object.assign({type:'draw'},o||{}));
+document.querySelectorAll('#bar [data-m]').forEach(b=>b.onclick=()=>draw({mode:b.dataset.m}));document.getElementById('rf').onclick=()=>draw();
+box.addEventListener('input',e=>{if(e.target.matches('.hq')){Q=e.target.value;flt();}});
+box.addEventListener('keydown',e=>{if(e.target.matches('.hit')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
+box.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-hsrc]'))draw({src:b.dataset.hsrc,sel:''});
+ else if(b=q('.hist-rec'))vscode.postMessage({type:'console',dir:b.dataset.dir});
+ else if(b=q('.hist-log'))vscode.postMessage({type:'console',dir:b.dataset.dir,file:b.dataset.file});
+ else if(b=q('#hist-del'))vscode.postMessage({type:'delete',dir:b.dataset.dir});
+ else if(b=q('.hit'))vscode.postMessage({type:'select',dir:b.dataset.dir});});
+window.addEventListener('message',e=>{const m=e.data||{};
+ if(m.type==='body'){box.innerHTML=m.html;const t=box.querySelector('.hist-top');document.querySelectorAll('#bar [data-m]').forEach(b=>b.classList.toggle('on',!!t&&t.dataset.mode===b.dataset.m));const i=box.querySelector('.hq');if(i)i.value=Q;flt();}
+ else if(m.type==='replay'){const r=box.querySelector('.hist-r');if(!r)return;const h=document.createElement('h3');h.textContent=m.title;const p=document.createElement('pre');p.className='hpre full';for(const l of m.lines){const s=document.createElement('span');if(l.cls)s.className=l.cls;s.textContent=l.text;p.appendChild(s);}if(!m.lines.length)p.textContent='(내용 없음)';r.replaceChildren(h,p);r.scrollTop=0;}});
+draw();</script></body></html>`;
+}
+// 2026-12-05 사용자 지시 '다시 로드하지 않으면 작업이 진행되지 않고 대기가 발생할 때는 팝업으로 사용자에게 알려주세요': 가운데 팝업(모달)으로 바로 회신(reload-ask.js)
+// 개선안 20261212000039_SELF(R484): 반영 뒤 다시 로드 알림(notifyReload), 막힘(askReloadBlocked), 새 버전 안내가 인스턴스 1개를 같이 써서 팝업이 겹치지 않음
+let reloadAsk = null;
+function askReload(text, files, info) {
+  if (!reloadAsk) reloadAsk = require('./reload-ask').make({
+    show: (t, detail, buttons) => vscode.window.showWarningMessage(`VIMAESTRO VMO. ${String(t).slice(0, 400)}`, { modal: true, detail }, ...buttons),
+    reload: () => vscode.commands.executeCommand('workbench.action.reloadWindow'),
+    busyCount: () => { const m = workbench._liveChains; return m ? m.size : 0; },
+    onChainEnd: fn => { const off = require('./orch-events').on(ev => { if (ev && ev.type === 'chain.end') setTimeout(fn, 1000); }); const iv = setInterval(fn, 60000); if (iv.unref) iv.unref(); return () => { try { off(); } catch { } clearInterval(iv); }; },
+    emit: (t, x) => { try { require('./orch-events').emit(t, x); } catch { } } });
+  reloadAsk.ask(text, files, info).catch(e => log(`다시 로드 팝업 실패: ${e.message}`));
+}
 function log(msg) { if (out) out.appendLine(`[${new Date().toLocaleTimeString()}] ${msg}`);
   // 2026-11-19 자가진단 Q1: 실패·오류 문구는 파일(.vibe/orch/vm_errors.jsonl)에도 남긴다. 종전에는 Output 채널에만 남았다
   if (/실패|오류|error|fail|cannot|없음\b/i.test(String(msg))) { try { require('./orch-errlog').note('extension', 'log', String(msg)); } catch { } } }
 
 function activate(context) {
-  ctx = context; out = vscode.window.createOutputChannel('VIBEMATE');
+  ctx = context; out = vscode.window.createOutputChannel('VIMAESTRO');
   // 2026-12-02 VM 멀티 프로젝트 P2: 첫 paths() 전에 이 창의 프로젝트를 정함(창 선택 → 작업 폴더 감지)
   try { vscode.commands.executeCommand('setContext', 'vibeManager.menuStyle', cfg().get('menuStyle')); } catch { } // 2026-12-07 사이드바 메뉴 모양 = VM 설정(package.json when 절이 이 값을 봄)
   try { const why = pickStartProject(context); pathsMemo = null; log(`VM 프로젝트 확정: ${why}`); } catch (e) { log(`VM 프로젝트 확정 실패, 종전 계산으로 진행: ${e.message}`); }
@@ -914,7 +1051,7 @@ function activate(context) {
     ...[['vibeManager.qRestart', '🔄 BE & FE Finish & Start'], ['vibeManager.qSourceSync', '⬇️🔀 Source Download & Merge'], ['vibeManager.qFullChain', '🚀 ID 하나로 전체'], ['vibeManager.qCheckList', '🔎 CheckList']]
       .map(([cmd, pre]) => vscode.commands.registerCommand(cmd, () => {
         const it = promptPanel.loadQuick(paths().extDir, paths().root).groups.flatMap(g => g.items || []).find(x => String(x.label || '').startsWith(pre));
-        if (!it) { vscode.window.showWarningMessage(`VIBEMATE: quick.json 에 '${pre}' 메뉴가 없습니다`); return; }
+        if (!it) { vscode.window.showWarningMessage(`VIMAESTRO: quick.json 에 '${pre}' 메뉴가 없습니다`); return; }
         return vscode.commands.executeCommand('vibeManager.runQuick', it);
       })),
     vscode.commands.registerCommand('vibeManager.refresh', () => { tree.refresh(); refreshDashboard(); }),
@@ -925,17 +1062,20 @@ function activate(context) {
     vscode.commands.registerCommand('vibeManager.openWorkbenchNew', () => { workbench.open(wbApi(), { fresh: true }); }),
     vscode.commands.registerCommand('vibeManager.openWorkbenchFree', () => { workbench.openFree(wbApi()); }), // 2026-12-03 사용자 지시: WORKBENCH-UI비종속형(화면 ID 없이 BATCH JOB, VM 작업)
     // 2026-12-03 사용자 지시 '오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈': VS Code 가 되살린 VMA 창에 이름, 세션, Console 기록을 다시 채움(vma-restore.js) · 7일 넘은 기록 정리
-    vscode.window.registerWebviewPanelSerializer('vibeManager.vma', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreFree(wbApi(), panel, state || {}); } catch (e) { try { require('./orch-errlog').note('extension', 'vmaRestore', e); } catch { } vscode.window.showErrorMessage(`VIBEMATE VMA 창 복원 실패: ${e.message}`); } } }),
+    vscode.window.registerWebviewPanelSerializer('vibeManager.vma', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreFree(wbApi(), panel, state || {}); } catch (e) { try { require('./orch-errlog').note('extension', 'vmaRestore', e); } catch { } vscode.window.showErrorMessage(`VIMAESTRO VMA 창 복원 실패: ${e.message}`); } } }),
     // 2026-12-04 사용자 지시 'VMU 와 VMA 는 쌍둥이(인터페이스, UI/UX 공통)': VMU 창도 다시 로드 때 이름(화면 ID), 세션, Console 기록 복원
-    vscode.window.registerWebviewPanelSerializer('vibeManager.workbench', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreVmu(wbApi(), panel, state || {}); } catch (e) { try { require('./orch-errlog').note('extension', 'vmuRestore', e); } catch { } vscode.window.showErrorMessage(`VIBEMATE VMU 창 복원 실패: ${e.message}`); } } }),
+    vscode.window.registerWebviewPanelSerializer('vibeManager.workbench', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreVmu(wbApi(), panel, state || {}); } catch (e) { try { require('./orch-errlog').note('extension', 'vmuRestore', e); } catch { } vscode.window.showErrorMessage(`VIMAESTRO VMU 창 복원 실패: ${e.message}`); } } }),
+    // 개선안 20261205202749_SELF(규칙 R411 같은 문제): VMO 창, VMW 창도 다시 로드 뒤 되살림. VMO 는 1개만 두므로 이미 열린 VMO 창이 있으면 되살린 창을 닫음
+    vscode.window.registerWebviewPanelSerializer('vibeManager.orchestra', { deserializeWebviewPanel: async (panel, state) => { try { const w = workbench.openOrchestra(wbApi(), { panel, background: true, tab: state && typeof state.tab === 'string' ? state.tab : '' }); if (!w || w.panel !== panel) panel.dispose(); } catch (e) { try { require('./orch-errlog').note('extension', 'vmoRestore', e); } catch { } vscode.window.showErrorMessage(`VIMAESTRO VMO 창 복원 실패: ${e.message}`); } } }),
+    vscode.window.registerWebviewPanelSerializer('vibeManager.jobs', { deserializeWebviewPanel: async (panel) => { try { require('./jobs').open(wbApi(), '', panel); } catch (e) { try { require('./orch-errlog').note('extension', 'vmwRestore', e); } catch { } vscode.window.showErrorMessage(`VIMAESTRO VMW 창 복원 실패: ${e.message}`); } } }),
     (() => { try { require('./vma-restore').prune(wbApi().paths()); } catch { } return { dispose() { } }; })(),
     // 2026-11-19 VMO P2: VMO 창(기능 · BE/FE Log · 상황판). tab = board | belog | felog | task
     // 2026-11-19 VMO P8: 업무 작업창(업무 1개 × 화면 여러 개 일괄 실행). 여러 개 열 수 있다
-    vscode.commands.registerCommand('vibeManager.openJobs', (id) => { try { require('./jobs').open(wbApi(), typeof id === 'string' ? id : ''); } catch (e) { vscode.window.showErrorMessage(`VIBEMATE VMW 창을 열 수 없음: ${e.message}`); } }),
+    vscode.commands.registerCommand('vibeManager.openJobs', (id) => { try { require('./jobs').open(wbApi(), typeof id === 'string' ? id : ''); } catch (e) { vscode.window.showErrorMessage(`VIMAESTRO VMW 창을 열 수 없음: ${e.message}`); } }),
     vscode.commands.registerCommand('vibeManager.openOrchestra', tab => { workbench.openOrchestra(wbApi(), { tab: typeof tab === 'string' ? tab : '' }); }),
-    vscode.commands.registerCommand('vibeManager.openFlow', async () => { await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (workbench.openFlowTab()) return; return flowPanel.open({ paths, runTaskById: (tid, preset) => runTask(findTask(tid), preset), openPath }); }),
-    vscode.commands.registerCommand('vibeManager.openTaskHistory', async () => { await vscode.commands.executeCommand('vibeManager.openWorkbench'); workbench.showTab('thist'); }),
-    vscode.commands.registerCommand('vibeManager.openHistory', async () => { await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (workbench.showTab('hist')) return; return history.open({ paths, openPath }); }),
+    vscode.commands.registerCommand('vibeManager.openFlow', () => { if (!showInOpenVmu(wbApi(), () => workbench.openFlowTab())) flowPanel.open(wbApi()); }),
+    vscode.commands.registerCommand('vibeManager.openTaskHistory', () => { if (!showInOpenVmu(wbApi(), () => workbench.showTab('thist'))) openTaskHistoryPanel(wbApi()); }),
+    vscode.commands.registerCommand('vibeManager.openHistory', () => { if (!showInOpenVmu(wbApi(), () => workbench.showTab('hist'))) history.open(wbApi()); }),
     vscode.commands.registerCommand('vibeManager.gateReport', gateReport),
     vscode.commands.registerCommand('vibeManager.openOutputFolder', () => openPath(paths().outDir)),
     vscode.commands.registerCommand('vibeManager.editSteps', editSteps),
@@ -947,20 +1087,21 @@ function activate(context) {
       openPath(t, node.line || 0); }), // 2026-12-07 트리 항목 = VMU 밖 → 편집기로 바로(파일:줄 이면 그 줄)
     vscode.commands.registerCommand('vibeManager.checkEnv', checkEnv),
     vscode.tasks.onDidEndTaskProcess(onTaskEnd),
+    vscode.window.onDidCloseTerminal(term => { for (const [k, v] of extRunning) if (v === term) extRunEnd(k); }), // 개선안 20261201090237_SELF_2(R319): claude 터미널 닫힘 = 실행 중 키 뺌
     require('./vm-settings').onChange((keys, e) => { if (e.affectsConfiguration('vibeManager')) { pathsMemo = null; // 2026-12-07 VM 설정 바뀜(VM 설정 화면). VS Code 의 vibeManager.* 는 보지 않음
       if (e.affectsConfiguration('vibeManager.menuStyle')) vscode.commands.executeCommand('setContext', 'vibeManager.menuStyle', cfg().get('menuStyle'));
       // projectRoot 설정을 바꿨고 창 선택(vibeManager.projectId)이 없으면 활성화 때 넣은 VIBE_PROJECT 를 지우고 다시 정함(VIBE_PROJECT 가 설정보다 앞이라 그대로 두면 새 설정이 안 먹음)
       if (e.affectsConfiguration('vibeManager.projectRoot')) { let sel; try { sel = context.workspaceState.get(require('./vm-project-switch').SEL_KEY); } catch { sel = undefined; }
         if (!sel) { delete process.env.VIBE_PROJECT; try { const why = pickStartProject(context); log(`projectRoot 설정 바뀜, VM 프로젝트 다시 정함: ${why}`); } catch (ex) { log(`projectRoot 설정 바뀜, VM 프로젝트 다시 정하기 실패, 종전 계산으로 진행: ${ex.message}`); } try { afterProjectChange(); } catch (ex) { log(`프로젝트 맞춤 실패: ${ex.message}`); } } }
       if (e.affectsConfiguration('vibeManager.claudeCommand')) { const p1 = paths(); process.env.CLAUDE_BIN = p1.claude; process.env.ASISFACTS_CLAUDE = p1.claude; }
-      if (e.affectsConfiguration('vibeManager.language')) { const ko = paths().language === 'ko'; vscode.window.showInformationMessage(ko ? 'VIBEMATE 언어: 한국어. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용됩니다.' : 'VIBEMATE language: English — sidebar menu updates now; VMU applies to newly opened windows.'); }
+      if (e.affectsConfiguration('vibeManager.language')) { const ko = paths().language === 'ko'; vscode.window.showInformationMessage(ko ? 'VIMAESTRO 언어: 한국어. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용됩니다.' : 'VIMAESTRO language: English — sidebar menu updates now; VMU applies to newly opened windows.'); }
       tree.refresh(); refreshDashboard(); } }));
   // 1.8.3: 새 VSIX 가 설치됐는데 아직 이전 버전이 실행 중이면(Reload 전) 메뉴(quick.json 실시간)와 코드가 어긋난다 → 활성화 시 안내
   try {
     const mine = String((context.extension && context.extension.packageJSON && context.extension.packageJSON.version) || '');
     const extRoot = path.dirname(context.extensionPath); const vers = fs.readdirSync(extRoot).filter(d => /^marisoft\.vibe-manager-\d/.test(d)).map(d => d.replace(/^marisoft\.vibe-manager-/, ''));
     const newest = vers.sort((a, b) => cmpVer(a, b)).pop();
-    if (mine && newest && cmpVer(newest, mine) > 0) vscode.window.showWarningMessage(`VIBEMATE ${newest} 이 설치되어 있지만 지금은 ${mine} 이 실행 중입니다. 메뉴와 기능이 어긋날 수 있으니 창을 새로고침하세요.`, 'Reload Window').then(a => { if (a) vscode.commands.executeCommand('workbench.action.reloadWindow'); });
+    if (mine && newest && cmpVer(newest, mine) > 0) askReload(`새 버전 ${newest} 이 설치되어 있지만 지금은 ${mine} 이 실행 중입니다. 메뉴와 기능이 어긋나지 않게 창을 다시 로드하세요.`, []);
   } catch { }
   const p = paths();
   // 2026-11-19 자가진단 Q1: 오류 기록 시작 · 활성화 시각 기록(.vibe/orch/activations.jsonl — CHANGELOG 의 '창 다시 로드 필요' 항목이 로드됐는지 판정하는 근거)
@@ -998,7 +1139,7 @@ function activate(context) {
       let lastNote = 0;
       watch.on((inc, isNew) => {
         if (!isNew || inc.notice || Date.now() - lastNote < 60000) return; lastNote = Date.now();
-        Promise.resolve(vscode.window.showWarningMessage(`VIBEMATE 사건 ${inc.rule} ${inc.ruleName}${inc.screen ? ` · ${inc.screen}` : ''} — ${String(inc.title).slice(0, 160)}`, '사건 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', 'inc'); }, () => { });
+        Promise.resolve(vscode.window.showWarningMessage(`VIMAESTRO 사건 ${inc.rule} ${inc.ruleName}${inc.screen ? ` · ${inc.screen}` : ''} — ${String(inc.title).slice(0, 160)}`, '사건 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', 'inc'); }, () => { });
       });
       // P4 에이전트: 새 사건을 받아 조치(코드 조치 → Claude 조치). 파일을 고쳤거나 사용자 확인이 필요하면 알림
       // 개선안 20261126164445_VISION_3: VMO 알림 한곳(orch-notify.js). 반영 완료는 10분 묶음, 실패와 사건은 바로, 같은 문구는 10분에 1번, 기록 events.jsonl notify.shown·notify.merged
@@ -1010,41 +1151,43 @@ function activate(context) {
       require('./orch-agent').init({
         paths, serverSvc: require('./server-service'),
         loadQuick: () => promptPanel.loadQuick(paths().extDir, paths().root).groups.flatMap(g => g.items || []),
-        notify: (inc, what) => { vmoNt.send('incident', `VIBEMATE VMO — ${inc.rule}${inc.screen ? ` ${inc.screen}` : ''}: ${String(what).slice(0, 200)}`, { button: '사건 보기', open: 'inc' }); },
+        notify: (inc, what) => { vmoNt.send('incident', `VIMAESTRO VMO — ${inc.rule}${inc.screen ? ` ${inc.screen}` : ''}: ${String(what).slice(0, 200)}`, { button: '사건 보기', open: 'inc' }); },
       });
       // P8·P9 업무 작업 실행기. 서버 이상(R6)·TCP 연결 수(R8) 사건이 생기면 실행 중 작업을 일시 중지하고 사건이 해결되면 다시 진행한다
       try { const jr = require('./job-runner'); jr.init(wbApi()); jr.attachWatch(watch); } catch (e) { log(`VMW 실행기 시작 실패: ${e.message}`); }
       // 2026-11-20 자가 복구: 화면 진입 실패(R13) → 원인 확인 → 해결 → 확인 → 그 화면 다시 실행. 풀지 못하면 에이전트로 넘김
-      try { require('./orch-heal').init({ paths, notify: (inc, what) => { vmoNt.send('incident', `VIBEMATE VMO 자가 복구 ${inc.screen}: ${String(what).slice(0, 200)}`, { button: '사건 보기', open: 'inc' }); } }); } catch (e) { log(`자가 복구 시작 실패: ${e.message}`); }
+      try { require('./orch-heal').init({ paths, notify: (inc, what) => { vmoNt.send('incident', `VIMAESTRO VMO 자가 복구 ${inc.screen}: ${String(what).slice(0, 200)}`, { button: '사건 보기', open: 'inc' }); } }); } catch (e) { log(`자가 복구 시작 실패: ${e.message}`); }
       // P5 상시 개선안: 체인이 끝났을 때와 1시간마다 확인해 마지막 분석에서 reviewEveryHours 지났으면 분석 1회. 반영은 사용자 승인 뒤에만
-      require('./orch-improve').init({ notify: (text, kind, key) => { vmoNt.send(kind || vmoNt.kindOf(text), `VIBEMATE VMO — ${String(text).slice(0, 200)}`, { key, button: '개선안 보기', open: 'prop' }); } });
+      require('./orch-improve').init({ notify: (text, kind, key) => { vmoNt.send(kind || vmoNt.kindOf(text), `VIMAESTRO VMO — ${String(text).slice(0, 200)}`, { key, button: '개선안 보기', open: 'prop' }); } });
       // 2026-11-19 자가진단 Q2~Q6: 작업 이력 취합과 VM 자가진단. 수집 · 점검은 코드만 쓰고 Claude 는 진단과 주제별 정리에서만 부른다
       // 2026-12-03 사용자 지시(Extension Host 멈춤 해소): 세션 기록 스캔, 작업 이력 취합, S1 구문 검사를 worker 스레드에서(offthread.js) · 메인 스레드 멈춤 기록(host-lag.js → .vibe/orch/host_block.jsonl)
       try { require('./offthread').enable(cfg().get('orch.offthread') !== false); } catch (e) { log(`offthread 시작 실패: ${e.message}`); }
       try { require('./host-lag').start({ paths }); } catch (e) { log(`멈춤 기록 시작 실패: ${e.message}`); }
+      // 개선안 20261209224903_SELF: 자가진단 S1, S2 를 VMO 엔진 별도 프로세스에서. 설정 vibeManager.orch.engineProcess. 바꾸면 vm-settings onChange 로 바로 반영
+      // 개선안 20261205150557_VISION 단계 3, 4: 엔진 대상 = 자가진단 15개(S7, S8 제외), 작업 이력 취합. 기본 true(끄기 = 설정 false)
+      try { const eng = require('./vmo-engine'); eng.enable(cfg().get('orch.engineProcess') !== false); context.subscriptions.push(require('./vm-settings').onChange((keys, e) => { if (e.affectsConfiguration('vibeManager.orch.engineProcess')) eng.enable(cfg().get('orch.engineProcess') !== false); })); } catch (e) { log(`VMO 엔진 설정 실패: ${e.message}`); }
       try {
         require('./orch-history').init({ paths });
         // 2026-11-20 사용자 지적 점검(S13)과 큰 그림 점검. 큰 그림 점검 주기·적용 여부 = 환경설정 orch.visionEveryDays(기본 1일) · orch.visionEnabled(기본 적용)
         require('./orch-usercheck').init({ paths });
         // 2026-11-20 작업 재개: 켜진 뒤 8초에 창 다시 로드로 끊긴 체인이 있으면 알림 1건(VMW 작업 · Workbench 체인)
         setTimeout(() => { try { const rs = workbench.resumable(paths()); if (!rs.length) return; const jobsN = new Set(rs.filter(r => r.job).map(r => r.job)).size; const wbN = rs.filter(r => !r.job && !r.free).length; const vmaN = rs.filter(r => r.free).length; // 2026-12-03 사용자 지시: VMA 창의 끊긴 대화도 재개(VMA 열기 = 재개 띠)
-          Promise.resolve(vscode.window.showInformationMessage(`VIBEMATE: 창 다시 로드로 끊긴 작업 재개 가능 ${rs.length}건(VMW 작업 ${jobsN} · VMU 체인 ${wbN} · VMA 대화 ${vmaN}). 끊긴 단계부터 다시 실행할 수 있습니다`, ...(jobsN ? ['VMW 열기'] : []), ...(wbN ? ['VMU 열기'] : []), ...(vmaN ? ['VMA 열기'] : []))).then(a => { if (a === 'VMW 열기') vscode.commands.executeCommand('vibeManager.openJobs'); else if (a === 'VMU 열기') vscode.commands.executeCommand('vibeManager.openWorkbench'); else if (a === 'VMA 열기') vscode.commands.executeCommand('vibeManager.openWorkbenchFree'); });
+          Promise.resolve(vscode.window.showInformationMessage(`VIMAESTRO: 창 다시 로드로 끊긴 작업 재개 가능 ${rs.length}건(VMW 작업 ${jobsN} · VMU 체인 ${wbN} · VMA 대화 ${vmaN}). 끊긴 단계부터 다시 실행할 수 있습니다`, ...(jobsN ? ['VMW 열기'] : []), ...(wbN ? ['VMU 열기'] : []), ...(vmaN ? ['VMA 열기'] : []))).then(a => { if (a === 'VMW 열기') vscode.commands.executeCommand('vibeManager.openJobs'); else if (a === 'VMU 열기') vscode.commands.executeCommand('vibeManager.openWorkbench'); else if (a === 'VMA 열기') vscode.commands.executeCommand('vibeManager.openWorkbenchFree'); });
         } catch (e) { log(`재개 알림 실패: ${e.message}`); } }, 8000);
-        require('./orch-vision').init({ paths, settings: () => ({ visionEnabled: cfg().get('orch.visionEnabled') !== false, visionEveryDays: Number(cfg().get('orch.visionEveryDays')) || 1 }), notify: text => { vmoNt.send('approval', `VIBEMATE VMO. ${String(text).slice(0, 200)}`, { button: '개선안 보기', open: 'prop' }); } });
+        // 개선안 20261212061657_SELF(R527): 큰 그림 점검을 안 하면(harness.json orch.visionRetired 가 false 아님) 1시간 타이머와 첫 실행 타이머를 만들지 않음. 지난 결과 보기는 그대로. false 로 바꾸면 창 다시 로드 뒤 적용
+        //   noTimer 는 정기 컨설팅 타이머와 작업 뒤 처리 구독도 같이 끄므로 두 모듈은 종전 조건으로 다시 부름
+        const viNotify = text => { vmoNt.send('approval', `VIMAESTRO VMO. ${String(text).slice(0, 200)}`, { button: '개선안 보기', open: 'prop' }); };
+        const viRetired = (() => { try { return ((require('./vibe-ctx').readHarnessOf(paths()) || {}).orch || {}).visionRetired !== false; } catch { return true; } })();
+        require('./orch-vision').init({ paths, settings: () => ({ visionEnabled: cfg().get('orch.visionEnabled') !== false, visionEveryDays: Number(cfg().get('orch.visionEveryDays')) || 1 }), notify: viNotify, noTimer: viRetired });
+        if (viRetired) { require('./orch-consult').init({ paths, notify: viNotify, noTimer: require('./orch-vision').byRole() }); require('./orch-afterwork').init({ paths, notify: viNotify }); } // 큰 그림 점검 연결 끝
         try { require('./orch-roles').init({ paths }); } catch (e) { log(`VMO 역할 담당자 시작 실패: ${e.message}`); } // 2026-12-08 VMO 역할 담당자(Doc/VMO_ROLES_PLAN_20261208.md)
         // 개선안 20261122130655_REVIEW_2: busy = 실행 중 체인(workbench liveChains) 있음 · subscribeChainEnd = events chain.end 구독 · notifyReload = 실행 중 체인 0개일 때 창 다시 로드 알림 1회
-        require('./orch-selfcheck').init({ paths, notify: (text, kind, key) => { const k = kind || vmoNt.kindOf(text); vmoNt.send(k === 'other' ? 'selfcheck' : k, `VIBEMATE VMO 자가진단. ${String(text).slice(0, 200)}`, { key, button: k === 'applied' || k === 'apply-failed' ? '개선안 보기' : '자가진단 보기', open: k === 'applied' || k === 'apply-failed' ? 'prop' : 'self' }); },
+        // 2026-12-11 사용자 지시: BATCH JOB 반영 시도 시간 합 30분 넘으면 보류, 2시간 넘으면 SKIP, 목록 .vibe/orch/batch_slow.md(orch-slow.js)
+        try { require('./orch-slow').init({ paths, cfg: () => { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(paths()), 'utf8')); return (h && h.orch) || {}; } catch { return {}; } }, imp: () => require('./orch-improve'), state: () => { try { return require('./orch-batch').state(); } catch { return null; } }, say: text => { try { require('./orch-events').emit('batch.slow', { text: String(text).slice(0, 300) }); } catch { } } }); } catch (e) { log(`BATCH JOB 시간 초과 보류 시작 실패: ${e.message}`); }
+        require('./orch-selfcheck').init({ paths, notify: (text, kind, key) => { const k = kind || vmoNt.kindOf(text); vmoNt.send(k === 'other' ? 'selfcheck' : k, `VIMAESTRO VMO 자가진단. ${String(text).slice(0, 200)}`, { key, button: k === 'applied' || k === 'apply-failed' ? '개선안 보기' : '자가진단 보기', open: k === 'applied' || k === 'apply-failed' ? 'prop' : 'self' }); },
           busy: () => { const m = workbench._liveChains; return !!(m && m.size > 0); },
           subscribeChainEnd: fn => { const off = require('./orch-events').on(ev => { if (ev && ev.type === 'chain.end') setTimeout(fn, 1000); }); const iv = setInterval(fn, 60000); if (iv.unref) iv.unref(); return () => { try { off(); } catch { } clearInterval(iv); }; }, // 단일 질문 실행(workbench.js:846)은 chain.end 가 없어 60초 확인을 같이 둠
-          notifyReload: text => { Promise.resolve(vscode.window.showInformationMessage(`VIBEMATE VMO. ${String(text).slice(0, 240)}`, 'Reload Window')).then(a => { if (a) vscode.commands.executeCommand('workbench.action.reloadWindow'); }, () => { }); },
-          // 2026-12-05 사용자 지시 '다시 로드하지 않으면 작업이 진행되지 않고 대기가 발생할 때는 팝업으로 사용자에게 알려주세요': 가운데 팝업(모달)으로 바로 회신(reload-ask.js)
-          askReloadBlocked: (() => { const ra = require('./reload-ask').make({
-            show: (text, detail, buttons) => vscode.window.showWarningMessage(`VIBEMATE VMO. ${String(text).slice(0, 400)}`, { modal: true, detail }, ...buttons),
-            reload: () => vscode.commands.executeCommand('workbench.action.reloadWindow'),
-            busyCount: () => { const m = workbench._liveChains; return m ? m.size : 0; },
-            onChainEnd: fn => { const off = require('./orch-events').on(ev => { if (ev && ev.type === 'chain.end') setTimeout(fn, 1000); }); const iv = setInterval(fn, 60000); if (iv.unref) iv.unref(); return () => { try { off(); } catch { } clearInterval(iv); }; },
-            emit: (t, x) => { try { require('./orch-events').emit(t, x); } catch { } } });
-            return (text, files, info) => { ra.ask(text, files, info).catch(e => log(`다시 로드 팝업 실패: ${e.message}`)); }; })() });
+          notifyReload: askReload, askReloadBlocked: askReload }); // 둘 다 가운데 팝업(모달) 하나로 바로 회신(위 askReload)
       } catch (e) { log(`자가진단 시작 실패: ${e.message}`); }
       if (cfg().get('orch.autoOpen') !== false) setTimeout(() => { try { workbench.openOrchestra(wbApi(), { background: true }); } catch (e) { log(`VMO 창 열기 실패: ${e.message}`); } }, 1500);
     }
@@ -1055,11 +1198,13 @@ function deactivate() {
   // 서버는 기본으로 남긴다(다시 로드하면 server-service 가 .vibe/orch/servers.json 으로 다시 붙는다). 설정 vibeManager.orch.stopServersOnExit=true 면 종료
   try { require('./server-service').dispose(cfg().get('orch.stopServersOnExit') === true); } catch { }
   try { require('./vma-restore').flushAll(); } catch { } // 2026-12-03 VMA 다시 로드 복원: 모아 둔 Console 기록을 쓰고 끝냄
+  try { require('./orch-slow').dispose(); } catch { } // 2026-12-11 BATCH JOB 시간 초과 보류 감시 끝
   try { require('./job-runner').dispose(); } catch { } // 실행 중이던 업무 작업은 '중단됨'으로 남긴다(다시 열어 이어서 실행)
   try { require('./workbench').abortRunningChains('VM 창 종료로 중단'); } catch { } // 개선안 20261120065425_SELF: job 없이 띄운 체인도 chain.end(aborted) 를 남긴다
   try { require('./orch-selfcheck').dispose(); } catch { }
   try { require('./offthread').stopAll(); } catch { } // 2026-12-03 worker 스레드 끝냄
   try { require('./host-lag').stop(); } catch { }
+  try { require('./vmo-engine').enable(false); } catch { } // 개선안 20261209224903_SELF: VMO 엔진 프로세스 끝냄
   try { require('./orch-vision').dispose(); } catch { }
   try { require('./orch-roles').dispose(); } catch { } // 2026-12-08
   try { require('./orch-improve').dispose(); } catch { }
@@ -1072,4 +1217,4 @@ function deactivate() {
   try { disposeFileWatchers(); } catch { }
   try { require('./proc-registry').killAll({ sync: true, why: 'VM 창 종료' }); } catch { } // 2026-12-02 메모리 플랜 M2-4: 위 정리 뒤에도 남은 VM 하위 프로세스(서버, 장시간 재추출 같은 keep 제외)를 끝냄
 }
-module.exports = { activate, deactivate, _projLabels: projLabels, _applyStepKind: applyStepKind };
+module.exports = { activate, deactivate, _taskHist: { showInOpenVmu, open: openTaskHistoryPanel, html: taskHistoryHtml, lines: taskHistoryLines }, _projLabels: projLabels, _applyStepKind: applyStepKind, _extRun: { begin: extRunBegin, end: extRunEnd, running: extRunning } }; // _extRun = 시험용(test/t_wb_load.js R319)

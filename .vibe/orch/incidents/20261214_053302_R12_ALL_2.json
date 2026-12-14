@@ -1,0 +1,87 @@
+{
+  "id": "20261214_053302_R12_ALL_2",
+  "at": "2026-12-14T05:33:02+09:00",
+  "ms": 1797193982940,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U101 VM 시험 t_orch_usercheck.js 전체 실행에서만 실패 2번",
+  "screen": "",
+  "sig": "R12|S13|U101|t_orch_usercheck.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "최근 24시간 · 2026-12-13 08:51 자가진단 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패' / 2026-12-13 18:59 자가진단 'FAIL U67 실패 표본: 3턴 보고 뒤 입력 없는 2턴 결과 = 실패 1 []' · 단독 실행은 통과 · 기준 1번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U101|t_orch_usercheck.js",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T05:36:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T05:40:00+09:00",
+      "what": "같은 문제를 다루는 개선안 20261213072011_INC 에 붙임"
+    },
+    {
+      "at": "2026-12-14T05:40:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 시험 표본 결함. 감지기는 파일 크기와 수정 시각이 같으면 앞 내용을 다시 쓰는데(orch-usercheck.js:2051, 2495) 표본이 같은 크기 내용을 같은 파일에 잇달아 써서 수정 시각이 겹치면 앞 표본으로 판정함. U67(12-13 18:59)은 12-13 19:45 반영으로 고쳐짐(t_orch_usercheck.js:1872). U62(12-13 08:51)는 t_orch_usercheck.js:1909 con() 이 수정 시각을 정하지 않아 남아 있음. 전체 실행에서만 겹친 이유는 미확인 · 같은 개선안이 이미 있음 20261213072011_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T05-36-36_claude_orch.log",
+      "sec": 199,
+      "turns": 24,
+      "costUsd": 1.0804673999999999,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261213072011_INC",
+    "at": "2026-12-14T05:40:00+09:00"
+  },
+  "progressAt": "2026-12-14T05:40:00+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "시험 표본 결함. 감지기는 파일 크기와 수정 시각이 같으면 앞 내용을 다시 쓰는데(orch-usercheck.js:2051, 2495) 표본이 같은 크기 내용을 같은 파일에 잇달아 써서 수정 시각이 겹치면 앞 표본으로 판정함. U67(12-13 18:59)은 12-13 19:45 반영으로 고쳐짐(t_orch_usercheck.js:1872). U62(12-13 08:51)는 t_orch_usercheck.js:1909 con() 이 수정 시각을 정하지 않아 남아 있음. 전체 실행에서만 겹친 이유는 미확인",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "임시 폴더의 preload 로 같은 크기 다시 쓰기 91곳의 수정 시각을 겹치게 하고 시험 실행",
+        "result": "2회 모두 U62 graceSec 줄 1건만 FAIL. 수정 시각을 늦춘 조건 2회와 그대로 1회는 FAIL 0"
+      },
+      {
+        "grade": "A",
+        "what": "대기 안 20261213072011_INC 의 con() 수정을 넣은 임시 사본 실행",
+        "result": "겹침 조건 3회, 그대로 3회 모두 ALL PASS(FAIL 0)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node C:/Users/LG/AppData/Local/Temp/vmo_u101/run.js none same same bump bump 와 fixcheck.js, 2026-12-14 05:37~05:39 실행. 저장소 파일은 고치지 않았고 저장소 반영 뒤 확인은 미실행(대기 안 반영 때 확인)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_orch_usercheck.js U62 표본이 쓸 때마다 console.jsonl 수정 시각을 다르게 정해 간헐 실패를 없앰(20261213072011_INC 와 같음)",
+      "dupOf": "20261213072011_INC",
+      "level": "L2",
+      "levelWhy": "시험 표본 1곳의 결함. 같은 원인의 U67 은 12-13 19:45 반영 뒤 재발 0건이고, U62 실패 2건(12-13 01:46, 08:51)은 수정 반영 전이라 고친 뒤 재발이 아님. 겹침을 강제해도 다른 표본 실패 0건이라 L3 로 올리지 않음",
+      "impact": "fix",
+      "evidence": "flaky_tests.jsonl 3건(12-13 01:46 U62, 08:51 U62, 18:59 U67). orch-usercheck.js:2051 캐시 조건 = 크기와 수정 시각. t_orch_usercheck.js:1909 con() 은 수정 시각을 정하지 않음. 수정 시각 겹침 강제 2회 모두 U62 graceSec 줄만 FAIL",
+      "targets": [
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "전: con() 이 W() 로 쓰기만 함. 후: con() 이 쓴 뒤 호출마다 1초씩 커지는 값(시작 = 현재 시각 60초 전)으로 fs.utimesSync 를 부름. 시험 항목 수와 기대값은 그대로 둠",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 를 20회 실행해 U62 FAIL 수를 셈. 지금 값: 그대로 1회 FAIL 0, 수정 시각 겹침 강제 2회 중 2회 FAIL 1. 기대값: 20회 FAIL 0, 겹침 강제에서도 FAIL 0(임시 사본 3회 FAIL 0)",
+      "rollback": "t_orch_usercheck.js 를 반영 백업으로 되돌림"
+    },
+    "followups": []
+  },
+  "proposal": "20261213072011_INC"
+}

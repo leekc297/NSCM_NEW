@@ -8,6 +8,14 @@
 const fs = require('fs'); const path = require('path');
 const { readCsv, CsvOut } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
+// 2026-12-10 VMO 20261203080116_SELF: --help, -h = 사용법만 출력하고 Doc/recon 5파일을 쓰지 않고 종료
+if (a.includes('--help') || a.includes('-h')) {
+  process.stdout.write('사용법: node recon.js [--config <harness.json 경로>]\n'
+    + '  선행: python xlsx_to_csv.py (Doc/recon/_input/*.csv, rules/map_screen.csv)\n'
+    + '  산출: Doc/recon/대사표_화면.csv, 대사표_SP.csv, 대사표_시트.csv, 대사표.md, index.html\n'
+    + '  --help, -h  이 사용법만 출력하고 파일을 쓰지 않음\n');
+  process.exit(0);
+}
 // 2026-12-03 VMO 20261202234731_SELF_2: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
 const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, '..', 'Harness', 'harness.json'); } })();
 const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));

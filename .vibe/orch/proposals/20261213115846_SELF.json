@@ -1,0 +1,30 @@
+{
+  "id": "20261213115846_SELF",
+  "at": "2026-12-13T11:58:46+09:00",
+  "ms": 1797130726807,
+  "source": "self",
+  "status": "pending",
+  "sig": "합치기 도구가 spec_text.json 교체 문장 행 키 을 읽는 연결 없음",
+  "title": "합치기 도구가 spec_text.json(교체 문장, 행 키)을 읽는 연결 없음",
+  "evidence": "vibe-merge.js loadSpecIndex 는 key 를 색인 '항목' 값으로 내고 text 를 내지 않음. user_rules, user_checks, quick 60행은 항목(UR-R15, Q003)과 합치기 행 키(R15, groups[0].items[2])가 달라 NO_ROW 60(2026-12-13 11:57)",
+  "targets": [
+    "tools/VibeManager/vibe-merge.js",
+    "tools/VibeManager/test/t_vibe_merge.js"
+  ],
+  "before_after": "loadSpecIndex 결과 text 0행, 키 불일치 60행 → opts.textFile(spec_text.json)을 주면 file, item 으로 짝지어 key, text 를 채움",
+  "verify": "loadSpecIndex 에 textFile 을 준 뒤 greenfield merge 의 specReport 집계. 지금 SWAP 0, NO_ROW 60. 이 변경만으로 기대 SWAP 87, NO_ROW 0",
+  "rollback": "vibe-merge.js .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205170229_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

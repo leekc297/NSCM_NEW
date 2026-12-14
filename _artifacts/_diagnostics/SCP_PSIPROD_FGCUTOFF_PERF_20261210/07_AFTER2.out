@@ -1,0 +1,9 @@
+10:48:01 proc=PR_SCP_ANL_PSI_PRODUCTION_T1210F oid=186564 args={'cyc': 'WEEKLY', 'st': '20260817', 'pid': '1457', 'mid': '2', 'seq': '1', 'pt': 'PR', 'mst': '81::WEEKLY', 'div': '81', 'eng': '1457::PR::1'} opts=[]
+10:49:04 elapsed=63.0 ret=1 gets=12386678 tempwrites=0
+10:49:05   stmt sec=18.03 sql=60u6gkp386a8b plan=435411409 line=266 gets=83386 rows=223799
+10:49:05   stmt sec=1.92 sql=d42dv89w1bsmx plan=1065193715 line=280 gets=127770 rows=226564
+10:49:05   stmt sec=0.11 sql=024yt4qbc3nk6 plan=3138087481 line=611 gets=8416 rows=167262
+10:49:05   stmt sec=0.02 sql=3apg5wnnzxj4g plan=3138087481 line=587 gets=2349 rows=457
+10:49:05   stmt sec=0.0 sql=3ru94nbf97zca plan=500087736 line=131 gets=0 rows=0
+10:49:11 final rows,hash,qtysum=(1592850, 3422755540530479, -5519119272.040469)
+10:49:22 rollback done

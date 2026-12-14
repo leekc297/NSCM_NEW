@@ -1,0 +1,30 @@
+{
+  "id": "20261213221801_SELF",
+  "at": "2026-12-13T22:18:01+09:00",
+  "ms": 1797167881243,
+  "source": "self",
+  "status": "pending",
+  "sig": "asset_class_summary.md 확인 필요 건수를 hrn confirm n 반영 뒤 값으로 갱신",
+  "title": "asset_class_summary.md 확인 필요 건수를 HR045 confirm N 반영 뒤 값으로 갱신",
+  "evidence": "HR045(부분 3, PROJECT) confirm 이 Y → N 으로 바뀜. 반영 뒤 합본 집계는 부분 3 Y 106, 전체 Y 430, N 695. asset_class_summary.md 13행은 107, 16행은 431, 25행은 PROJECT Y 100, N 101 임",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "before_after": "13행 확인 필요 Y 107 → 106, 16행 431 → 430, 25행 PROJECT Y 100 → 99, N 101 → 102, 3행의 건수 갱신 시각과 기준 판 시각 갱신",
+  "verify": "python csv.DictReader 로 asset_class.csv 의 part, class 별 confirm 건수를 세어 요약 표와 비교. 지금 잰 값은 부분 3 Y 106, 전체 Y 430 이고 요약은 107, 431. 기대값은 차이 0. PROJECT 별 Y, N 건수는 반영 전 미측정(HR045 1행 변경분으로 계산한 값)",
+  "rollback": "asset_class_summary.md 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203194149_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

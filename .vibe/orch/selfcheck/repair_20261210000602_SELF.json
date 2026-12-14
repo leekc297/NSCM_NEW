@@ -1,0 +1,102 @@
+{
+ "proposal": {
+  "id": "20261210000602_SELF",
+  "title": "사용자 지적 감지기 추가 U75 aiReplyLanguage: VM 답변이 영어로 나옴",
+  "evidence": "사용자 지적(2026-12-04T13:51:02+09:00) \"갑자기 영문으로 나오네요.. vm의 기본 대화 언어는 한글입니다.\"",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/user_checks.json",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_u33_consult.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 aiReplyLanguage 없음 → 추가. 판정: VM 이 띄운 AI 답변 블록의 한글 문자 비율이 30% 미만이면 실패(코드, 경로, 원문 인용 제외) · 읽을 기록: .vibe/history/<영역>/<세션>/console.jsonl 의 답변 항목. user_checks.json U75 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "sig": "sn|newdet|aireplylanguage",
+  "check": "S13",
+  "selfKey": "S13|U75"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 PASS 837 FAIL 0 ALL PASS, 반영 뒤 PASS 851 FAIL 0 ALL PASS. U75 시험 14건(통과 표본, 실패 표본, 원장 active, check() 포함) PASS"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/user_checks.json",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "verify_result": "t_orch_usercheck.js: PASS 837 FAIL 0 → PASS 851 FAIL 0, 마지막 줄 ALL PASS(2026-12-13 23:25 확인). node --check orch-usercheck.js 오류 출력 없음. doc_style.py orch-usercheck.js --quiet: 위반 0 → '문장 486 | 위반 0'. 실제 .vibe/history 로 감지기 실행: 최근 24시간 0건, 기준 시각을 2일 전으로 옮기면 2026-12-11 17:37, 18:00, 19:06 영어 답변 실행 3건 검출(감지기는 최근 3건까지만 반환).",
+  "note": "앞선 반영은 2026-12-13 23:16 창 다시 로드로 끊겨 사본 복원됨(시험 실패 기록 없음). 그 편집본을 지금 파일과 대조해 이 안의 변경만 있음을 확인하고 다시 넣음. 추가한 것 = Claude CLI 고정 오류 글(Failed to authenticate, API Error) 제외와 시험 표본 1건. 실제 기록에 Failed to authenticate 글 3건이 답변 줄로 남아 있었음. 나머지 targets 시험 파일은 고칠 내용이 없어 수정하지 않음. run_all.js 전체 시험은 미실행(VMO 게이트가 실행).",
+  "followups": [
+   {
+    "title": "U93 answerLangKo 를 새로 만들지 않고 U75 감지기 aiReplyLanguage 로 연결",
+    "evidence": "user_checks.json U93 증상 'AI 답변이 한글 대신 영문으로 나옴' 이 U75 와 같음. orch-usercheck.js check() 는 같은 감지기를 여러 지적이 함께 쓸 수 있음(U62, U63, U64 가 extHostBlock 을 같이 씀)",
+    "targets": [
+     "tools/VibeManager/user_checks.json",
+     "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "before_after": "U93 detector answerLangKo, status pending-detector → detector aiReplyLanguage, status active. DETECTORS 에 새 함수 추가 없음",
+    "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 지금 PASS 851 FAIL 0, 반영 뒤 U93 원장 확인 1건이 늘어 PASS 852 FAIL 0",
+    "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+    "impact": "fix",
+    "dupOf": "20261212072301_SELF"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8663, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 86.7초(다시 실패 2)",
+  "newBad": [
+   "S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213232801_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612132"
+  ]
+ },
+ "history": [
+  "23:07:00 VMO: 반영 시작",
+  "23:16:17 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 23개(orch-usercheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-usercheck.js.bak_prerestore_20261213_231617 / user_checks.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/user_checks.json.bak_prerestore_20261213_231617 / t_orch_usercheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_usercheck.js.bak_prerestore_20261213_231617) · 다시 대기(실패로 세지 않음)",
+  "23:22:38 VMO 자동(게이트 통과 조건): 승인",
+  "23:23:11 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8649, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 23:06:54), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2322",
+  "23:23:18 VMO: 반영 시작",
+  "23:25:59 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "23:30:21 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_agent.js, t_packs.js 86.7초 · 다시 실패 1건",
+  "23:30:24 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_agent.js 실패: exit 1 · PASS 63 · FAIL 3 · FAIL 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261213232801_INC(승인 대기) / FAIL 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 202612132 · 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8663, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 86.7초(다시 실패 2) · 대상 파일 23개 복원(orch-usercheck.js AI 편집 2건만 되돌림(반영 전과 같음) / user_checks.json AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-usercheck.js.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261210000602_SELF",
+ "heldFollowups": [
+  {
+   "title": "U93 answerLangKo 를 새로 만들지 않고 U75 감지기 aiReplyLanguage 로 연결",
+   "evidence": "user_checks.json U93 증상 'AI 답변이 한글 대신 영문으로 나옴' 이 U75 와 같음. orch-usercheck.js check() 는 같은 감지기를 여러 지적이 함께 쓸 수 있음(U62, U63, U64 가 extHostBlock 을 같이 씀)",
+   "targets": [
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+   ]
+  }
+ ],
+ "followups": []
+}

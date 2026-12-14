@@ -1,5 +1,5 @@
 'use strict';
-// VIBEMATE 2.0.0 — 사이드바 "전체 메뉴" 웹뷰 (2026-11-11 사용자 지시 · 2026-11-12 배치 = 아코디언)
+// VIMAESTRO 2.0.0 — 사이드바 "전체 메뉴" 웹뷰 (2026-11-11 사용자 지시 · 2026-11-12 배치 = 아코디언)
 //   · 항목 원천 = 기존 MenuProvider(트리) 그대로. 이 파일은 트리 항목을 읽어 그리기만 한다 → 항목·명령 누락 없음.
 //     (quick.json 그룹 · 서브그룹 · NSCM 전환 단계 · DoD · 룰/Hook/하네스 · 환경설정 모두 같은 getChildren 결과)
 //   · 클릭 = 트리 항목의 command 를 그대로 executeCommand. 트리의 인라인 버튼(Hook 켜기/끄기 · 열기)은 행 오른쪽 버튼.
@@ -211,7 +211,7 @@ class MenuViewProvider {
       if (m.type === 'run' && el.command && el.command.command) await vscode.commands.executeCommand(el.command.command, ...(el.command.arguments || []));
       else if (m.type === 'act' && m.act === 'toggle') await vscode.commands.executeCommand('vibeManager.toggleHook', el);
       else if (m.type === 'act' && m.act === 'open') await vscode.commands.executeCommand('vibeManager.openItem', el);
-    } catch (e) { vscode.window.showErrorMessage(`VIBEMATE 메뉴: ${e.message}`); }
+    } catch (e) { vscode.window.showErrorMessage(`VIMAESTRO 메뉴: ${e.message}`); }
   }
   html() {
     const nonce = Array.from({ length: 24 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('');

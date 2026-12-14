@@ -1,0 +1,5 @@
+10:42:39 proc=PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF_T1210 div=81 start=20261116
+10:43:43 elapsed=63.7 {'session logical reads': 27796477, 'physical reads': 1404, 'redo size': 3167384500}
+10:43:43   stmt line=90 sec=25.30 sql=5t2jj5vw53z90 plan=409143005 gets=14207293 rows=984816 disk=0
+10:43:48 result rows,hash,qty=(1273545, 2732860716327873, 2717684468.2879176)
+10:44:22 rollback done 33.8

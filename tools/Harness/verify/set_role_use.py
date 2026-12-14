@@ -23,7 +23,7 @@ try:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import harness_file as _vc_hfile; PATH = _vc_hfile()
 except Exception:
     PATH = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness.json'))
-KNOWN = ['consultant', 'pm', 'dba', 'dbeng', 'security', 'solution', 'fe', '4gl']  # orch-roles.js ROLES 순서
+KNOWN = ['pm', 'consultant', 'dba', 'dbeng', 'security', 'solution', 'fe', '4gl']  # orch-roles.js ROLES 순서(2026-12-10 PM 맨 앞)
 RX = re.compile(r'(\s*)"roleUse"\s*:\s*\[[^\]]*\]\s*,?')
 ORCH = re.compile(r'("orch"\s*:\s*\{)(\s*)')
 

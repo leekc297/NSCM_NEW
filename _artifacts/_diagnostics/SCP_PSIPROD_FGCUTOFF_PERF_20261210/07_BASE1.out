@@ -1,0 +1,19 @@
+10:29:00 proc=PR_SCP_ANL_PSI_PRODUCTION_B1210F oid=180813 args={'cyc': 'WEEKLY', 'st': '20260817', 'pid': '1457', 'mid': '2', 'seq': '1', 'pt': 'PR', 'mst': '81::WEEKLY', 'div': '81', 'eng': '1457::PR::1'} opts=[]
+10:31:58 elapsed=178.1 ret=1 gets=12463112 tempwrites=5983
+10:31:59   stmt sec=28.22 sql=16wwa8pyp8bdb plan=633630366 line=599 gets=56195 rows=167262
+10:31:59   stmt sec=23.04 sql=7q6g548ftaa6a plan=4118690946 line=654 gets=21468 rows=293314
+10:31:59   stmt sec=6.77 sql=7wuqkfjx69z3k plan=1509978971 line=716 gets=4301228 rows=885108
+10:31:59   stmt sec=4.5 sql=bjxzm4bz66pjb plan=3284907581 line=587 gets=1388564 rows=488474
+10:31:59   stmt sec=4.45 sql=9dzyruy5xt3pc plan=3146277323 line=610 gets=168807 rows=146400
+10:31:59   stmt sec=3.54 sql=9vaf6z7hqtur6 plan=3637926328 line=735 gets=1898785 rows=885108
+10:31:59   stmt sec=2.7 sql=dxgvh9235fcm6 plan=3381787765 line=691 gets=1848814 rows=910364
+10:31:59   stmt sec=1.86 sql=4x70ttjx8rhq3 plan=3942247761 line=641 gets=15049 rows=293314
+10:31:59   stmt sec=1.72 sql=acabqjrkrwzbs plan=3177120147 line=699 gets=1832976 rows=910364
+10:31:59   stmt sec=1.46 sql=gxf70w7ta0xd2 plan=324813608 line=557 gets=27969 rows=226043
+10:31:59   stmt sec=1.35 sql=dk4a6ktn0m7zd plan=3232897259 line=680 gets=96579 rows=63714
+10:31:59   stmt sec=1.01 sql=cwz2b1mgg459n plan=3461630242 line=755 gets=63256 rows=783510
+10:31:59   stmt sec=0.64 sql=d314kymxy5f3p plan=968569126 line=632 gets=21364 rows=293314
+10:31:59   stmt sec=0.44 sql=8uh2ng60a1cux plan=3042587788 line=707 gets=121633 rows=108486
+10:31:59   stmt sec=0.39 sql=7up5c6tcjy49f plan=633630366 line=575 gets=25053 rows=457
+10:32:05 final rows,hash,qtysum=(1592850, 3422755540530479, -5519119272.040469)
+10:32:17 rollback done

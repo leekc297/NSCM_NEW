@@ -1,0 +1,30 @@
+{
+  "id": "20261212163356_SELF",
+  "at": "2026-12-12T16:33:56+09:00",
+  "ms": 1797060836390,
+  "source": "self",
+  "status": "pending",
+  "sig": "토큰 낭비 점검 tn 상세의 편집 없음 n개 가 changed_files 를 보지 않음",
+  "title": "토큰 낭비 점검 T1 상세의 '편집 없음 n개'가 changed_files 를 보지 않음",
+  "evidence": "tools/VibeManager/orch-tokwatch.js scan 의 T1 부분 noEd = a.filter(s => !s.edits). T3 는 이번 안에서 !s.edits && !s.changed 로 바뀌어 두 항목의 편집 기준이 다름. T1 의 실패 판정은 세션 수만 써서 영향 없음",
+  "targets": [
+    "tools/VibeManager/orch-tokwatch.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "noEd = a.filter(s => !s.edits).length → a.filter(s => !s.edits && !s.changed).length",
+  "verify": "node tools/VibeManager/test/t_tokwatch.js 에 changed_files 만 있는 같은 안 세션 5개 표본 추가, T1 상세 '편집 없음 0개' 기대. 반영 전 미측정",
+  "rollback": "orch-tokwatch.js, t_tokwatch.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209101257_INC",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

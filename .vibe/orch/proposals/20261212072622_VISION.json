@@ -1,0 +1,62 @@
+{
+  "id": "20261212072622_VISION",
+  "at": "2026-12-12T07:26:22+09:00",
+  "ms": 1797027982588,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|useraxis|pulserotationstall",
+  "title": "개념 재정립: PULSE 움직임 지적을 실제 창 기록으로 판정하고 감지기로 닫음",
+  "evidence": "user_checks.json:1101-1128 (U96~U98 pending-detector). pulse_diag.jsonl 261행 중 reduce true, raf false 16건(마지막 18행 2026-12-08T06:14:46Z). 21행 이후 rotY 증가. 마지막 pulse_diag.json 2026-12-11T08:36:55Z ticks 19. orch-orbit.js:395-396, 401, 410-411, 797, 808, 1045, 1048. workbench.js:4936-4937. CHANGELOG 12-08 회전 수정 절 없음(머리줄 3732, 3739만). CHANGELOG 2820-2823 12-09 같은 원인 외계인 건. 관련 대기안 20261212072307_SELF(감지기 추가), 20261212000045_SELF(블랙홀 jvHold). 원인과 대상이 일부만 같아 dupOf 없음 · 진단 사다리 묶음 L4|useraxis|pulseRotationStall · 문서 .vibe/orch/vision/concept_20261212_L4_useraxis_pulseRotationStall.md",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-orbit.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_pulse_motion.js"
+  ],
+  "before_after": "지금: PULSE 움직임 지적을 지적 건수로 올리고 세션이 원인을 추측해 고치며, 효과마다 움직임 줄이기 처리가 다르고 해결이 기록되지 않음. 바뀐 뒤: 실제 창 진단 기록이 판정 원천이 되고, 움직임 정책은 표 하나에서 정하며, 감지기가 효력 뒤 거짓이면 지적 묶음을 닫음.",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에서 pulse_diag.jsonl 2~18행 표본은 참, 21행 이후 표본은 거짓. node tools/VibeManager/test/t_pulse_motion.js 에서 정책 표대로 reduce true일 때 구 회전, 궤도, 로봇 유지. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager PASS. node tools/VibeManager/test/run_all.js FAIL 0. 사다리 묶음 L4|useraxis|pulseRotationStall이 감지기 거짓으로 닫힘. 지금 값: 감지기 없음, 묶음 open, 반영 전 시험 미측정",
+  "rollback": "대상 파일을 반영 전 .bak로 복원. user_checks.json U96~U98 status를 pending-detector로 되돌림",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "같은 목적 키 pulseRotationStall 사용자 지적 3건이 7일 안에 있음(U96 12-08 14:52, U97 14:59, U98 15:07). 3건 이상 기준 충족. 2건은 추측 수정 뒤 재지적이었고, 해결 뒤에도 기록이 없어 12-12 07:23에 재상신됨.",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_pulse_motion.js"
+  ],
+  "plain": {
+    "what": "PULSE가 돌지 않는다는 지적을 실제 화면 기록으로 확인하고, 고친 뒤 기록에서 다시 멈춤이 없으면 그 지적을 자동으로 닫음. Windows 움직임 줄이기가 켜져도 어떤 움직임을 유지할지 한 표로 정함.",
+    "risk": "화면 기록 파일이 500KB를 넘으면 더 쓰지 않아 오래된 기록으로 판정할 수 있음. 감지 조건이 모자라면 실제 멈춤을 놓침.",
+    "undo": "바뀐 파일을 백업으로 되돌리면 종전처럼 지적 건수로만 올라감."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-orbit.js",
+        "fn": "tick"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "pulseRotationStall"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      }
+    ],
+    "events": [
+      {
+        "type": "pulse_diag",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261212072307_SELF(다시 세운 20261214041511_SELF)"
+}

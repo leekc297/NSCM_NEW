@@ -1,0 +1,68 @@
+{
+  "id": "20261213004643_INC",
+  "at": "2026-12-13T00:46:43+09:00",
+  "ms": 1797090403610,
+  "source": "incident",
+  "status": "pending",
+  "sig": "열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 개선안 진행 대기로 보고 다시 넘기지 않음",
+  "title": "열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음",
+  "evidence": "orch-worklist.js:99 는 need-user 이거나 handler.by 가 autoapply 일 때만 needUserContract 로 개선안을 봄. orch-improve.js:169 linkIncidents 가 handler 를 새 안의 { by, ref } 로 덮으면 owner agent 분기(:101~107)로 가고, 이 분기는 inc.proposal 과 handler.ref 를 보지 않아 wait 가 빈칸임. refWait(:69)는 owner selfdiag 분기에서만 부르는데 2026-12-04 부터 :49 가 R12 담당을 agent 로 돌려줌. 2026-12-13 00:42 집계(12-05 이후 사건 파일): 자기 개선안이 열린 open, acting 사건 중 handler 가 autoapply 가 아닌 것 26건, 다시 넘김 받은 사건 25건, 넘김 28번. 사례 20261212_212917_R12_ALL: 21:43 개선안 20261212144520_INC 연결, 21:56 handler 가 20261212215625_SELF 로 바뀜, 23:52 다시 넘김. 대기 안 20261212210900_SELF, 20261212220032_SELF, 20261212221406_SELF 는 acting 사건의 덮임만 막으므로 open 사건 24건은 남음",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "전: orch-worklist.js build 의 owner agent, code 분기가 에이전트 상태와 대기열만 보고 wait 를 정함. 후: 조치 중(ag.current) 확인 다음에 사건 자신의 개선안(inc.proposal)을 orch-propstate.lastOf 로 마지막 안까지 따라가 상태가 pending, approved, applying, apply-failed 이면 wait 를 '개선안 <id> 진행' 으로 둠. inc.proposal 이 비어 있으면 refWait(inc, imp) 로 handler.ref 안을 같은 기준으로 봄. inc.proposal 이 반영 완료, 반려이면 handler.ref 를 보지 않고 종전대로 시한 뒤 다시 넘김. linkIncidents 와 사건 파일은 고치지 않음",
+  "verify": "1) node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager: 지금 ALL PASS, PASS 76줄(2026-12-13 00:42) → 반영 뒤 기대 PASS 81줄 이상, FAIL 0. 더할 사례 5건(agentAllIncidents 켬): 자기 안 pending 이고 handler 가 selfdiag 의 다른 안 = 시한이 지나도 다시 넘기지 않음 / 자기 안 superseded 이고 이어진 안 pending = 다시 넘기지 않음 / 자기 안 applied = 시한 뒤 다시 넘김 / 자기 안 없음, handler.ref 안 pending = 다시 넘기지 않음 / 자기 안과 ref 없음 = 시한 뒤 다시 넘김. 2) 실제 기록: 자기 개선안이 열린 사건 26건(00:42)의 worklist.json wait 가 '개선안 <id> 진행' 또는 '조치 중'이고, 반영 뒤 그 사건에 새 '열린 일 장부' 다시 넘김 기록 0건",
+  "rollback": "orch-worklist.js, t_orch_worklist.js 를 반영 전 사본으로 되돌리고 설치 폴더의 orch-worklist.js 를 다시 복사",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인으로 다시 넘어간 사건 25건, 넘김 28번(기준 2건 이상)",
+  "incident": "20261212_212917_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13 05:54:35",
+      "by": "VMO",
+      "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261212_192044_R12_ALL_2): 열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음 / 사례 추가 20261212_192044_R12_ALL_2: 자기 안 20261212193025_INC pending, 2026-12-12 21:41:37 handler 가 { by agent, ref 20261212214136_INC } 로 바뀜, 23:52, 12-13 02:18, 05:30 에 3번 다시 넘김"
+    },
+    {
+      "at": "2026-12-13 07:28:44",
+      "by": "VMO",
+      "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261213_021827_R12_ALL_2): 열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음 / 사례 1건 추가: 20261213_021827_R12_ALL_2. 자기 개선안 20261212192641_INC 는 pending, 07:10:24 handler 가 { by selfdiag, ref 20261213071018_SELF } 로 바뀜, 07:15:01 다시 넘김. 20261213004643_INC 도 deferred 80번째"
+    },
+    {
+      "at": "2026-12-13 07:32:18",
+      "by": "VMO",
+      "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261212_235215_R12_ALL): 열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음 / 사례 1건 추가: 20261212_235215_R12_ALL 은 proposal 20261212192641_INC(pending)가 있는데 07:10:24 handler 가 selfdiag, 20261213071018_SELF 로 바뀌고 07:15:02 장부가 에이전트에 다시 넘김(1번째). orch-worklist.js:99 조건과 :101~107 분기를 2026-12-13 07:30 확인"
+    },
+    {
+      "at": "2026-12-13 10:08:58",
+      "by": "VMO",
+      "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261213_052957_R12_ALL): 열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음 / 같은 사례 1건 추가: 20261213_052957_R12_ALL. 자기 개선안 20261212192641_INC 가 pending 인데 07:10 handler 가 selfdiag, 20261213071018_SELF 로 바뀌었고 09:47 장부가 마지막 기록 뒤 143분, 기다리는 사유 없음으로 다시 넘김. orch-worklist.js:99 조건이 그대로임(2026-12-13 소스 확인)"
+    },
+    {
+      "at": "2026-12-13 17:13:16",
+      "by": "VMO",
+      "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261211_072819_R12_ALL): 열린 일 장부가 사건 자신의 개선안이 열려 있으면 '개선안 진행' 대기로 보고 다시 넘기지 않음 / 사건 20261211_072819_R12_ALL: proposal 20261211090657_INC(superseded, 이어진 안 20261213164132_SELF pending), handler.by selfdiag 인데 2026-12-13 17:04:53 '기다리는 사유 없음'으로 다시 넘김. orch-worklist.js:99 조건 확인"
+    }
+  ],
+  "plain": {
+    "what": "고칠 안이 이미 대기 중인 사건을 AI 가 다시 조사하지 않게 함",
+    "risk": "잘못되면 개선안이 멈춘 사건이 목록에 '개선안 진행'으로 남음",
+    "undo": "orch-worklist.js 를 백업본으로 되돌림"
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-worklist.js",
+        "fn": "build"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

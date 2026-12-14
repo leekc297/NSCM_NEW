@@ -1,0 +1,25 @@
+{
+  "id": "20261210174330_INC",
+  "at": "2026-12-10T17:43:30+09:00",
+  "ms": 1796892210874,
+  "source": "incident",
+  "status": "pending",
+  "sig": "cpu 비교 기록을 같은 n초끼리 짝짓고 un 감지기는 짝이 맞는 기록만 판정 n_inc 와 같음",
+  "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정(20261210123618_INC 와 같음)",
+  "evidence": "사건 20261210_173647_R12_ALL_4 표본 4개. orch-state.js:210 note 'vmo 값은 카운터 1초 값(vmoAt), win 값은 기록 시각 다음 1초'. samples.jsonl 16:54:03 74.9%, 16:54:04 71.1%(작업관리자 72%), 17:01:05 48.8%(작업관리자 48%). 17:01 표본 vmoAt 16:59:45(78초 지연)",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "20261210123618_INC 의 before_after 와 같음",
+  "verify": "20261210123618_INC 의 verify 와 같음. 지금 값은 24시간 안 U51 fail 1건(16:54~17:09, 4표본). 이 안을 반영하면 짝이 맞지 않는 4표본이 판정에서 빠져 이 구간 fail 은 0건이 됨",
+  "rollback": "20261210123618_INC 의 rollback 과 같음",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건이고 같은 서명의 과거 사건은 0건임. U51 감지기 수정 안이 여러 개(20261210025217_SELF, 20261209212034_SELF, 20261210123618_INC)라 L3 판정 대상인지는 orch-ladder.js 묶음 판정에 맡김(이번 진단에서는 미확인)",
+  "incident": "20261210_173647_R12_ALL_4",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261210123618_INC(다시 세운 20261213180801_SELF)"
+}

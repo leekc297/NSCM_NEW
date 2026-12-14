@@ -1,0 +1,14 @@
+diff --git a/tools/VibeManager/vm-wizard-panel.js b/tools/VibeManager/vm-wizard-panel.js
+--- a/tools/VibeManager/vm-wizard-panel.js
++++ b/tools/VibeManager/vm-wizard-panel.js
+@@ -32,8 +32,8 @@ const pc = require('./vm-project-create');
+ const tp = require('./vm-tobe-propose');
+ const vsk = require('./vm-skills');
+ 
+-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+-const PACKS_DIR = path.join(__dirname, '..', 'packs');
++const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
++const PACKS_DIR = path.join(__dirname, '..', '..', 'packs');
+ const SCALE_FILE = path.join(__dirname, '..', 'catalog', 'scale_profiles.json');
+ const CHILD_TIMEOUT = { scan: 40000, check: 300000, analyze: 60000 };
+ 

@@ -9,10 +9,11 @@ const DEFAULT_PROJECT = 'NSCM';
 // 대상 키(실측 위치)
 const KEYS = [
   { name: 'vibeManager.runs', store: 'workspaceState', at: 'extension.js:15,158' },
-  { name: 'vibeManager.lastId', store: 'workspaceState', at: 'extension.js:175,328,454,706, workbench.js:815,3346,3374,3378,3521,3525,3705,3709, prompt-panel.js:121,126' },
-  { name: 'vibe.wb.state', store: 'workspaceState', at: 'workbench.js:806', suffix: true }, // 두 번째 창부터 vibe.wb.state.<n>
+  { name: 'vibeManager.lastId', store: 'workspaceState', at: 'extension.js:175,328,454,706, workbench.js:1101,4578,4620,4624,4787,4791,5052,5056, prompt-panel.js:121,126' },
+  { name: 'vibe.wb.state', store: 'workspaceState', at: 'workbench.js:1083', suffix: true }, // 두 번째 창부터 vibe.wb.state.<n>
+  { name: 'vibe.wbfree.state', store: 'workspaceState', at: 'workbench.js:1083' }, // 공통 작업 창(VMA) stateKey()
   { name: 'vibe.prompt.state', store: 'workspaceState', at: 'prompt-panel.js:119,125,136' },
-  { name: 'vibeManager.orch.logOn', store: 'globalState', at: 'workbench.js:3262,3643' },
+  { name: 'vibeManager.orch.logOn', store: 'globalState', at: 'workbench.js:4476,4929,5598' },
 ];
 
 // 제외 키(PC 캐시)

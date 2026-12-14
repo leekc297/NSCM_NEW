@@ -1,0 +1,203 @@
+{
+  "id": "20261210000559_SELF",
+  "at": "2026-12-10T00:05:59+09:00",
+  "ms": 1796828759944,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|stopchildleak",
+  "title": "사용자 지적 감지기 추가 U74 stopChildLeak: 중지 뒤에도 PowerBuilder 오류창이 계속 뜸",
+  "evidence": "사용자 지적(2026-12-04T13:44:01+09:00) \"중지해도 파워빌더 오류창 계속 올라옵니다. 무슨 오류인가요? 당장 멈추고 왜 오류 발생했는지 알려주세요.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 stopChildLeak 없음 → 추가. 판정: VMA, VMU 중지 기록 시각 뒤 60초가 지나도 그 작업 ID 로 등록된 프로세스(외부 프로그램과 자식 포함)가 살아 있거나 새 프로세스가 등록되면 실패 · 읽을 기록: .vibe/orch/procs.jsonl(proc-registry 작업 ID, PID, 시작 시각), .vibe/orch/events.jsonl 의 stop 기록. user_checks.json U74 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T22:13:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T22:16:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8618, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2213"
+    },
+    {
+      "at": "2026-12-13T22:16:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 22:22:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T22:22:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 21개 통과(11.5초), 문장 규칙 위반 0 · 13.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-13 22:22:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261213222255_SELF"
+    },
+    {
+      "at": "2026-12-13T22:22:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(22:17:40): t_orch_usercheck.js ALL PASS, DETECTORS 에 stopChildLeak 없음, U74 status pending-detector → 반영 뒤(22:21:40): ALL PASS, 'PASS 원장 U74 stopChildLeak active + 감지기 함수 있음', 'PASS U74 실패 표본: AI Agent 는 끝났고 자식 pb190.exe 가 살아 있음 = 실패 1'. node --check orch-usercheck.js 오류 없음. 문장 규칙: 'orch-userche · 변경 21개 파일 · 대상 목록 밖 변경 12개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/verify/_engine_selfcheck.json, Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+      "log": ".vibe\\logs\\2026-12-13T22-16-51_20261210000559SELF_claude_orch.log",
+      "sec": 345,
+      "costUsd": 2.4853965999999996,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T22:28:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8634, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 시험 다시 실행 2개 파일 88.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U74",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797167617138,
+  "autoFp": "83bdac1a3e",
+  "applyStartMs": 1797167809603,
+  "aiEndMs": 1797168156157,
+  "verifyJudge": {
+    "at": "2026-12-13T22:22:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 21개 통과(11.5초), 문장 규칙 위반 0 · 13.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2213",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797168175008,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(2026-12-13 22:21:40). U74 시험 14건 PASS: 원장 active 1, 통과 표본 5, 자식 종료 뒤 0건 1, 실패 표본 3, warn 1, graceSec 지정 1, check() 연결 2"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전(22:17:40): t_orch_usercheck.js ALL PASS, DETECTORS 에 stopChildLeak 없음, U74 status pending-detector → 반영 뒤(22:21:40): ALL PASS, 'PASS 원장 U74 stopChildLeak active + 감지기 함수 있음', 'PASS U74 실패 표본: AI Agent 는 끝났고 자식 pb190.exe 가 살아 있음 = 실패 1'. node --check orch-usercheck.js 오류 없음. 문장 규칙: 'orch-usercheck.js | 문장 478 | 위반 0'(반영 전 0). targets 의 나머지 시험 20개와 t_proc_registry.js, t_orch_usercheck_u21_cause.js 종료 코드 0(22:22:17). 실제 node 프로세스로 확인: 살아 있는 같은 프로세스 = 실패 1건(291ms), 시작 시각이 1시간 다름 = 0건. 실제 events.jsonl 로 지금, 12-04 13:50, 12-04 16:50, 12-02 15:25 기준 실행 = 각 0건(85~126ms). run_all.js 전체는 미실행(묶음 게이트가 실행)",
+    "note": "procs.jsonl 에 작업 ID 칸이 없어 확장 pid, 창 번호, childPid, ppid 로 이었음. targets 의 다른 시험 파일 20개는 고칠 것이 없어 실행만 함. AI Agent 의 Bash 가 띄운 exe 는 procs.jsonl 에 기록되지 않아 이 감지기로 볼 수 없음. 12-04 13:42:58 중지 건도 그래서 0건임. followups 에 적음",
+    "followups": [
+      {
+        "title": "중지할 때 AI Agent 자손 프로세스를 procs.jsonl 에 남겨 U74 감지기가 외부 프로그램도 보게 함",
+        "evidence": "procs.jsonl 은 proc-registry.js track() 이 띄운 프로세스만 기록함. workbench.js stopAll 은 liveDescendants(claudeProc.pid) 로 자손을 읽지만 CONSOLE 글로만 보내고 원장에 남기지 않음. 2026-12-04 13:42:58 중지 건(창 1, pid 2460)을 stopChildLeak 으로 판정하면 0건",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/proc-registry.js",
+          "tools/VibeManager/test/t_proc_registry.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "stopAll 이 자손 목록을 CONSOLE 글로만 보냄 → 자손마다 procs.jsonl 에 start 줄(pid, ppid, cmd, 프로세스 시작 시각 ms)을 남김. 부모가 먼저 끝나 트리에서 떨어진 프로그램은 중지 시점 조회로 찾지 못하므로 실행 중 주기 기록이 필요한지 같이 정함",
+        "verify": "node tools/VibeManager/test/t_proc_registry.js tools/VibeManager, node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 지금 값: PASS 27, ALL PASS. 기대값: 자손 기록 표본을 더한 뒤 FAIL 0",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261210000559_SELF",
+  "earlyClosed": "2026-12-13T22:22:55+09:00"
+}

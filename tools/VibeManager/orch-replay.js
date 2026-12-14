@@ -8,9 +8,24 @@
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 const sha = b => crypto.createHash('sha1').update(b).digest('hex');
 const fileSha = f => { try { return sha(fs.readFileSync(f)); } catch { return 'absent'; } };
+/** 크기|수정 시각. orch-improve.js fileSig 와 같은 모양(없는 파일 = '') */
+const fileSig = f => { try { const st = fs.statSync(f); return `${st.size}|${Math.round(st.mtimeMs)}`; } catch { return ''; } };
 const propFp = pr => sha(JSON.stringify({ t: pr.targets || [], b: pr.before_after || '', v: pr.verify || '' })).slice(0, 16);
 const rdir = snapDir => path.join(snapDir, 'replay');
 const readJ = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+/** 다른 프로세스가 파일을 잠깐 잡아 난 실패(fs-retry.js RETRY 코드)는 250ms 간격으로 최대 6번 다시 함. 다른 오류와 마지막 실패는 던짐 */
+function retry(fn, tries = 6, gapMs = 250) {
+  const { RETRY } = require('./fs-retry');
+  for (let i = 1; ; i++) {
+    try { return fn(); }
+    catch (e) { if (i >= tries || !RETRY.has(e && e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, gapMs); }
+  }
+}
+/** from 이 null 이면 대상을 지우고, 아니면 from 내용을 대상에 복사 */
+function put(from, to) {
+  if (from === null) return retry(() => fs.rmSync(to, { force: true }));
+  fs.mkdirSync(path.dirname(to), { recursive: true }); return retry(() => fs.copyFileSync(from, to));
+}
 
 /** 되돌리기 직전 호출. o = { root, snapDir, pr, out, log, aiNew, skipped }. 반환 { kept, why } */
 function keep(o) {
@@ -21,6 +36,9 @@ function keep(o) {
   const b = readJ(path.join(snapDir, 'before.json')); if (!b) return { kept: false, why: '반영 전 사본 없음' };
   const rels = [...(b.kept || []), ...(b.absent || [])]; if (!rels.length) return { kept: false, why: '대상 파일 없음' };
   const d = rdir(snapDir); try { fs.rmSync(d, { recursive: true, force: true }); } catch { }
+  // 개선안 20261210120347_INC: AI 가 끝난 직후 지문(after.json sig, orch-improve markAfter)과 지금 파일이 다르면 다른 안, 다른 작업의 편집이 섞여 있어 보관하지 않음. 지문 기록이 없는 파일은 종전대로
+  const sig = (readJ(path.join(snapDir, 'after.json')) || {}).sig || {}; const moved = rels.filter(r => r in sig && sig[r] !== fileSig(path.join(root, r)));
+  if (moved.length) return { kept: false, why: `보관 전 다른 쪽이 대상 파일을 고침(${moved.slice(0, 3).join(', ')})` };
   const pre = {}, post = {};
   for (const rel of rels) {
     pre[rel] = (b.kept || []).includes(rel) ? fileSha(path.join(snapDir, 'files', rel)) : 'absent';
@@ -30,6 +48,7 @@ function keep(o) {
   }
   if (rels.every(r => pre[r] === post[r]) && out.already_applied !== true) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { } return { kept: false, why: '대상 파일 변경 없음' }; }
   const prev = readJ(path.join(snapDir, 'replay_n.json')) || {};
+  fs.mkdirSync(d, { recursive: true }); // 2026-12-12 개선안 20261211224115_SELF: 지금 남은 대상이 0개면 위 반복에서 폴더가 만들어지지 않음
   fs.writeFileSync(path.join(d, 'replay.json'), JSON.stringify({ at: new Date().toISOString(), id: pr.id, fp: propFp(pr), out, log: o.log || '', pre, post }, null, 1), 'utf8');
   fs.writeFileSync(path.join(snapDir, 'replay_n.json'), JSON.stringify({ kept: (Number(prev.kept) || 0) + 1, used: Number(prev.used) || 0 }), 'utf8');
   return { kept: true, n: rels.length };
@@ -48,10 +67,19 @@ function take(o) {
   for (const rel of keys) { // 쓰기 전 보관본이 다 있는지 먼저 확인
     if (j.post[rel] !== 'absent' && fileSha(path.join(d, 'files', rel)) !== j.post[rel]) return drop(`보관본 손상(${rel})`);
   }
+  // 2026-12-12 개선안 20261211224115_SELF: 쓰다가 실패하면 손댄 파일(실패한 파일 포함)을 반영 전 사본으로 되돌리고 종전대로 Claude 반영
+  const touched = [];
   for (const rel of keys) {
-    const cur = path.join(root, rel);
-    if (j.post[rel] === 'absent') { try { fs.rmSync(cur, { force: true }); } catch { } }
-    else { fs.mkdirSync(path.dirname(cur), { recursive: true }); fs.copyFileSync(path.join(d, 'files', rel), cur); }
+    touched.push(rel);
+    try { put(j.post[rel] === 'absent' ? null : path.join(d, 'files', rel), path.join(root, rel)); }
+    catch (e) {
+      const left = [];
+      for (const t of touched) {
+        const cur = path.join(root, t); if (fileSha(cur) === j.pre[t]) continue;
+        try { put(j.pre[t] === 'absent' ? null : path.join(snapDir, 'files', t), cur); } catch { left.push(t); }
+      }
+      return drop(`다시 쓰기 실패: ${rel} (${(e && e.code) || (e && e.message) || e})${left.length ? ` · 되돌리지 못한 파일 ${left.join(', ')}` : ''}`);
+    }
   }
   const n = readJ(path.join(snapDir, 'replay_n.json')) || {}; try { fs.writeFileSync(path.join(snapDir, 'replay_n.json'), JSON.stringify({ kept: Number(n.kept) || 0, used: (Number(n.used) || 0) + 1 }), 'utf8'); } catch { }
   drop('사용함');

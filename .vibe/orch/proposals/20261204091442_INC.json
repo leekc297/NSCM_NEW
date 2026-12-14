@@ -3,13 +3,26 @@
   "at": "2026-12-04T09:14:42+09:00",
   "ms": 1796343282146,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
+  "dupOf": "20261204075515_INC",
   "sig": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 n분 대신 n초 뒤 첫 실행 n_inc 와 같음",
   "title": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 25분 대신 60초 뒤 첫 실행(20261204075515_INC 와 같음)",
   "evidence": "orch-consult.js:204 firstDelayMs lastMs 있으면 25*60000 · activations.jsonl 2026-12-04 08:59:31 · meta.json lastAt 2026-12-02 14:14:08 · events.jsonl 08:59~09:11 consult 줄 0건 · 사건 20261204_091127_R12_ALL_2",
   "targets": [
     "tools/VibeManager/orch-consult.js",
-    "tools/VibeManager/test/t_orch_consult.js"
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
   ],
   "before_after": "075515_INC 그대로",
   "verify": "075515_INC 그대로",
@@ -19,14 +32,283 @@
   "levelWhy": "원인 1곳(orch-consult.js:204 firstDelayMs). U32 사건 오늘 3건(07:22, 08:57, 09:11)은 반영 전 보류 상태의 반복이며 고친 뒤 재발이 아니라 L3 조건 아님",
   "incident": "20261204_091127_R12_ALL_2",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T04:49:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:49:08+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 12개 더함: tools/VibeManager/test/t_ai_gate.js, tools/VibeManager/test/t_consult_batch.js, tools/VibeManager/test/t_consult_wait.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_orch_afterwork.js"
+    },
+    {
+      "at": "2026-12-10T04:51:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0449"
+    },
+    {
+      "at": "2026-12-10T04:51:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T04:53:05+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:217-218 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. 창 다시 로드 뒤 events.jsonl 확인은 다시 로드 뒤에만 볼 수 있음.). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T04:53:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 14개 파일 통과, 시험 13개 통과(8.5초), 문장 규칙 위반 0 · 13.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T04:53:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:52 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드(orch-consult.js:218, t_orch_consult.js:35). t_orch_consult.js 종료코드 0, PASS 15 FAIL 0, ALL PASS. node --check orch-consult.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet = 'orch-consult.js | 문장 67 | 위반 0', 반영 전 0 → · 변경 11개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_longsess.js",
+      "log": ".vibe\\logs\\2026-12-10T04-51-53_20261204091442INC_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.6622212,
+      "files": [
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/vq-route.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:09:50+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 14개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:09:51+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 14개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:13:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:16:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0513"
+    },
+    {
+      "at": "2026-12-10T05:16:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:16:16+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:09:50.977Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 14개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:16:59+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:217-218 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. 창 다시 로드 뒤 events.jsonl 확인은 다시 로드 뒤에만 볼 수 있음.). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:22:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 14개 파일 통과, 시험 13개 통과(24.6초), 문장 규칙 위반 0 · 359초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:22:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:52 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드(orch-consult.js:218, t_orch_consult.js:35). t_orch_consult.js 종료코드 0, PASS 15 FAIL 0, ALL PASS. node --check orch-consult.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet = 'orch-consult.js | 문장 67 | 위반 0', 반영 전 0 → · 변경 8개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-53_20261204091442INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:33+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 14개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:33+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 14개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:32:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:35:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0533"
+    },
+    {
+      "at": "2026-12-10T05:35:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:35:31+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:33.391Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 14개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:36:10+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:217-218 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. 창 다시 로드 뒤 events.jsonl 확인은 다시 로드 뒤에만 볼 수 있음.). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T05:42:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 14개 파일 통과, 시험 13개 통과(71.9초), 문장 규칙 위반 0 · 360.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:42:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 04:52 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드(orch-consult.js:218, t_orch_consult.js:35). t_orch_consult.js 종료코드 0, PASS 15 FAIL 0, ALL PASS. node --check orch-consult.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet = 'orch-consult.js | 문장 67 | 위반 0', 반영 전 0 → · 변경 8개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-51-53_20261204091442INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/VibeManager/test/t_lk_job.js",
+        "tools/VibeManager/test/t_sugg_reply.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:52+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 14개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:52+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 14개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T16:01:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T16:07:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 288/290개 파일 통과(PASS 7638, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self1602"
+    },
+    {
+      "at": "2026-12-10T16:07:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T16:07:49+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/orch-consult.js)"
+    },
+    {
+      "at": "2026-12-10T16:09:02+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 20261204075515_INC(status applied)가 orch-consult.js:223-224 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. targets 의 나머지 시험 파일 12개는 변경 대상 아님. 창 다시 로드 뒤 even). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-10T16:11:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 288/290개 파일 통과(PASS 7638, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T16:11:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 16:08:24 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드임(orch-consult.js:224, t_orch_consult.js:35). node --check orch-consult.js 결과 CHECK_OK. t_orch_consult.js 결과 PASS 15건, FAIL 0건, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet 결과 'orch-consult.js | 문장 67 | 위반  · 변경 3개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-10T16-07-50_claude_orch.log",
+      "sec": 68,
+      "costUsd": 0.7659948,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv"
+      ]
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 09:14:59",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796886114493,
+  "autoFp": "762447a4e3",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "applyStartMs": 1796886468300,
+  "aiEndMs": 1796886538530,
+  "verifyJudge": {
+    "at": "2026-12-10T16:09:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801527299078,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 288/290개 파일 통과(PASS 7638, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261210_self1602",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "075515_INC verify 그대로 실행함. node tools/VibeManager/test/t_orch_consult.js tools/VibeManager 결과 PASS 15건, FAIL 0건, 'PASS ⑤ 실행 기록이 2일 전 = 주기 넘음, 첫 실행 60초 뒤 60000', 'PASS ⑤ 실행 기록 있음 = 첫 실행 종전대로 25분 뒤 1500000', 'ALL PASS'. 실제 기록 읽기만 함(init 실제 경로, noTimer): lastMs 1796188448413, 창 로드 1796335873373 기준 firstDelayMs 60000(종전 코드 1500000), lastMs+60초 1500000, 지금 시각 60000. 창 다시 로드 뒤 events.jsonl 2분 안 consult 줄 확인은 다시 로드가 필요해 판정에서 뺌"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-10 16:08:24 실행. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 코드임(orch-consult.js:224, t_orch_consult.js:35). node --check orch-consult.js 결과 CHECK_OK. t_orch_consult.js 결과 PASS 15건, FAIL 0건, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet 결과 'orch-consult.js | 문장 67 | 위반 0'(반영 전 0 → 반영 뒤 0). 실제 기록 기준 firstDelayMs 값: 12-04 창 로드 시각 60000, 지금 시각 60000, 종전 코드 1500000",
+    "note": "20261204075515_INC(status applied)가 orch-consult.js:223-224 firstDelayMs 에 due(now) 분기를 넣고 t_orch_consult.js:35 에 2일 전 사례를 넣어 둠. 이번 안은 같은 내용이라 고치지 않음. targets 의 나머지 시험 파일 12개는 변경 대상 아님. 창 다시 로드 뒤 events.jsonl 확인은 다시 로드 뒤에만 볼 수 있음."
+  },
+  "snap": "prop_20261204091442_INC",
+  "earlyClosed": "2026-12-10T05:42:12+09:00",
+  "noWave": true,
+  "appliedMs": 1796886690625
 }

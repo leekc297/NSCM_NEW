@@ -165,9 +165,29 @@ def page_root(files):
     return next((m.group(1) for m in (re.match(r'(.*/pages/[^/]+)/', f.replace(os.sep, '/')) for f in files) if m), '')
 
 
+_SCR_IDX = {}
+
+
+def indexed_screen_dir(mid, base=None):
+    """Doc/tobefacts/screens/<mid> 경로. 폴더가 있는데 screens/_index.csv screen_dir 에 없으면 '' 반환과 '인덱스에 없음' 경고.
+    메뉴ID가 바뀐 뒤 남은 옛 폴더를 지금 사실로 읽지 않음(2026-12-03 SCP0015). 인덱스 파일이 없으면 거르지 않음"""
+    base = base or os.path.join(ROOT, 'Doc', 'tobefacts', 'screens')
+    d = os.path.join(base, mid) if mid else ''
+    if not d or not os.path.isdir(d): return d
+    if base not in _SCR_IDX:
+        try:
+            with open(os.path.join(base, '_index.csv'), encoding='utf-8-sig') as f:
+                _SCR_IDX[base] = {r['screen_dir'].replace('\\', '/').split('/', 1)[-1] for r in csv.DictReader(f) if r.get('screen_dir')}
+        except OSError: _SCR_IDX[base] = None
+    idx = _SCR_IDX[base]
+    if idx is None or mid in idx: return d
+    print(f'[경고] {mid} 인덱스에 없음: tobefacts 화면 폴더가 screens/_index.csv 에 없어 읽지 않음({d})', file=sys.stderr)
+    return ''
+
+
 def tobe_dir_of(sid, asis):
     for x in (sid, asis):
-        d = os.path.join(ROOT, 'Doc', 'tobefacts', 'screens', x) if x else ''
+        d = indexed_screen_dir(x) if x else ''
         if d and os.path.exists(os.path.join(d, 'files.csv')):
             return d
     return ''

@@ -471,6 +471,13 @@ def selftest():
 
 
 def main():
+    av = sys.argv[1:]
+    # 2026-12-10 VMO 20261204041644_SELF: 모르는 '-' 인자는 diff 폴더를 지우기 전에 막음(허용 = --selftest, --force, --procs=<목록>. 빈 목록은 막음)
+    if '--help' in av or '-h' in av:
+        print(__doc__); return 0
+    bad = [x for x in av if x.startswith('-') and x not in ('--selftest', '--force') and not (x.startswith('--procs=') and x[8:].strip(', '))]
+    if bad:
+        print(f'[ERROR] 모르는 옵션 {" ".join(bad)}'); print(__doc__); return 2
     if '--selftest' in sys.argv:
         return selftest()
     force = '--force' in sys.argv  # AS-IS 시간 초과 기록, 같은 실행 앞 판정을 쓰지 않고 다시 실행

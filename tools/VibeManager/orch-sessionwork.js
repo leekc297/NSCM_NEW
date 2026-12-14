@@ -138,11 +138,12 @@ async function diagRun(o, meta, metaF, fresh, inF, input, prompt, label, lockKey
     }
   }
   // VMO 20261130205030_SELF: 결과 remaining 에 있는 묶음은 seen 에 넣지 않아 다음 진단에 다시 오름(묶음마다 LEFT_MAX 번까지). 입력 key 는 탐지기 key(영역) 또는 S16 key(세션 작업)
+  // VMO 20261201062850_SELF: 결과 JSON 이 없으면(out null) 입력 묶음 전부를 remaining 과 같게 남김(LEFT_MAX 상한 뒤 seen)
   const remain = new Set((out && Array.isArray(out.remaining) ? out.remaining : []).map(k => String(k).trim()));
   meta.seen = meta.seen || {}; meta.left = meta.left || {}; meta.remaining = [];
   fresh.forEach((it, i) => {
     const inKey = String(((input.items || [])[i] || {}).key || ''); const n = meta.left[it.key] || 0;
-    if ((remain.has(it.key) || remain.has(inKey)) && n < LEFT_MAX) { meta.left[it.key] = n + 1; meta.remaining.push(it.key); return; }
+    if ((!out || remain.has(it.key) || remain.has(inKey)) && n < LEFT_MAX) { meta.left[it.key] = n + 1; meta.remaining.push(it.key); return; }
     meta.seen[it.key] = { rows: it.rows, at: meta.lastAt }; delete meta.left[it.key];
   });
   meta.lastResult = out ? `개선안 ${added}건${dups ? `, 중복 ${dups}건` : ''}` : `결과 JSON 없음(exit ${r && r.code})`; meta.summary = String((out && out.summary) || '').slice(0, 600);

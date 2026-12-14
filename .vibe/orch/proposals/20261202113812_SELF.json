@@ -1,42 +1,250 @@
 {
- "id": "20261202113812_SELF",
- "at": "2026-12-02T11:38:12+09:00",
- "ms": 1796179092096,
- "source": "self",
- "status": "pending",
- "sig": "검증 쿼리 단계 vq.sqlerror vq.user 에 실행 여부 입력을 두고 n 이면 no run 넘기기",
- "title": "검증 쿼리 단계 VQ.sqlerror, VQ.user 에 실행 여부 입력을 두고 N 이면 '--no-run' 넘기기",
- "evidence": "개선안 before_after 에 있지만 승인 대상(quick.json) 밖임. 사용자 지시 R332(2026-12-01 13:17 '실행하지 말고 쿼리만 제공해주세요.')",
- "targets": [
-  "tools/VibeManager/steps.json",
-  "VQ.sqlerror 와 VQ.user 가 부르는 스크립트(--no-run 지원 여부 미확인)"
- ],
- "before_after": "steps.json VQ.sqlerror, VQ.user 의 inputs 에 실행 여부(Y/N, 기본 Y) 추가. N 이면 args 에 '--no-run' 을 넘김. 스크립트가 '--no-run' 을 받지 못하면 같이 고치고, 실행하지 않은 쿼리는 결과 파일에 '미실행' 으로 표시함",
- "verify": "node tools/VibeManager/test/t_vq_route.js tools/VibeManager · node tools/VibeManager/test/run_all.js tools/VibeManager",
- "rollback": "steps.json 과 스크립트를 .bak 사본으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201140641_SELF_2",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "기능 추가",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202113812_SELF",
+  "at": "2026-12-02T11:38:12+09:00",
+  "ms": 1796179092096,
+  "source": "self",
+  "status": "applied",
+  "sig": "검증 쿼리 단계 vq.sqlerror vq.user 에 실행 여부 입력을 두고 n 이면 no run 넘기기",
+  "title": "검증 쿼리 단계 VQ.sqlerror, VQ.user 에 실행 여부 입력을 두고 N 이면 '--no-run' 넘기기",
+  "evidence": "개선안 before_after 에 있지만 승인 대상(quick.json) 밖임. 사용자 지시 R332(2026-12-01 13:17 '실행하지 말고 쿼리만 제공해주세요.')",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "VQ.sqlerror 와 VQ.user 가 부르는 스크립트(--no-run 지원 여부 미확인)"
+  ],
+  "before_after": "steps.json VQ.sqlerror, VQ.user 의 inputs 에 실행 여부(Y/N, 기본 Y) 추가. N 이면 args 에 '--no-run' 을 넘김. 스크립트가 '--no-run' 을 받지 못하면 같이 고치고, 실행하지 않은 쿼리는 결과 파일에 '미실행' 으로 표시함",
+  "verify": "node tools/VibeManager/test/t_vq_route.js tools/VibeManager · node tools/VibeManager/test/run_all.js tools/VibeManager",
+  "rollback": "steps.json 과 스크립트를 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-09T15:54:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T15:54:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1554"
+    },
+    {
+      "at": "2026-12-09T15:54:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T15:56:55+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T16:02:34+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_orch_timeout_burst.js, t_orch_watch_fecpu.js, t_spec_ctx.js 7초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-09T16:02:34+09:00",
+      "by": "VMO",
+      "what": "대상 밖 파일 AI 편집 되돌림: tools/Analysis/verify_query/verify_query.py, tools/VibeManager/test/t_vq_route.js"
+    },
+    {
+      "at": "2026-12-09T16:02:34+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S2 t_orch_timeout_burst.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 새 실행(다른 로그) = 새 알림 1건 1 / SOME FAIL / S2 t_orch_watch_fecpu.js 실패: exit 1 · PASS 19 · FAIL 6 · FAIL 24시간 뒤 반복 = 새 알림 1 / FAIL 사이에 종료 0 = 처음부터 1 / FAIL 측정 실패(60초 초과) = 처음부터 1 / FAIL 종료 2 두 번 = 기록 2건과 · AI 편집만 되돌림(대상 파일 1개) · 3건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T15-54-30_20261202113812SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.1785460000000003,
+      "files": [
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/12_build_cloud_pkg.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/13_sqlplus_test.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/_runner.sql",
+        "tools/Harness/rules/selftest_scan_ignore.csv",
+        "tools/Harness/verify/selftest_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:33:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T16:36:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 268/271개 파일 통과(PASS 6963, FAIL 3)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 4건 · 백업 태그 20261209_self1633"
+    },
+    {
+      "at": "2026-12-09T16:36:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T16:38:46+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-09T16:42:19+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_copilot_lm.js, t_orch_timeout_burst.js, t_orch_watch_fecpu.js, t_spec_ctx.js 6.5초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-09T16:42:19+09:00",
+      "by": "VMO",
+      "what": "대상 밖 파일 AI 편집 되돌림: tools/Analysis/verify_query/verify_query.py, tools/VibeManager/test/t_vq_route.js"
+    },
+    {
+      "at": "2026-12-09T16:42:19+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S2 t_orch_timeout_burst.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 새 실행(다른 로그) = 새 알림 1건 1 / SOME FAIL / S2 t_orch_watch_fecpu.js 실패: exit 1 · PASS 19 · FAIL 6 · FAIL 24시간 뒤 반복 = 새 알림 1 / FAIL 사이에 종료 0 = 처음부터 1 / FAIL 측정 실패(60초 초과) = 처음부터 1 / FAIL 종료 2 두 번 = 기록 2건과 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-09T16-36-34_20261202113812SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.1159309999999998,
+      "files": [
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/28_apply2.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/PKG_SSP0015.BODY.TOBE2.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/out_H0_PSI_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/out_H0_PSI_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/out_H0_PSI_RC3.tsv",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/out_H2_PSI_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/out_H2_PSI_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/out_H2_PSI_RC3.tsv"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:16:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:18:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1716"
+    },
+    {
+      "at": "2026-12-09T17:18:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:26:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T17:26:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 17:24:00. t_vq_route.js ALL PASS → ALL PASS. run_all.js 268/272 PASS 6962 FAIL 4 → 268/272 PASS 6962 FAIL 4(91.8s → 90.9s). node -e 로 steps.json 다시 읽음: VQ.sqlerror args [make,--kind,sqlerror,--id,${input:id},--run,${input:run}] inputs id=DMF0082,run=Y. VQ.user args [make,--kind,user,--use · 변경 25개 파일 · 대상 목록 밖 변경 24개: Doc/_doc_style/00_README.md.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-09T17-18-32_claude_orch.log",
+      "sec": 346,
+      "costUsd": 0.7292902000000001,
+      "files": [
+        "Doc/_doc_style/00_README.md.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/steps.json",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/00_README.md",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/A_DB/05_SOURCE_DUMP.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0015_PERF_CLOUD_20261209_V2/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/05_SOURCE_DUMP.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/10_PATCH.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/SSP0015_CLOUD_BODY_20261209.txt",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/a_proc.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/build.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/exit.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/run_sp.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/t05.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/t10.sql",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/test.py",
+        "_artifacts/_diagnostics/SSP0015_PERF_20261209/40_v2/test2.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201140641_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796804195562,
+  "autoFp": "e44c060f19",
+  "applyStartMs": 1796804310245,
+  "aiEndMs": 1796804658059,
+  "verifyJudge": {
+    "at": "2026-12-09T17:24:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 3,
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1716",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796804765834,
+  "synced": [
+    "steps.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vq_route.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS(메뉴와 단계 VQ.sqlerror, VQ.user, verify_query.py selftest PASS). node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 SOME FAIL 파일 268/272 PASS 6962 FAIL 4 → 반영 뒤 SOME FAIL 파일 268/272 PASS 6962 FAIL 4. 실패 4건 t_ai_gate, t_copilot_lm, t_proc_registry, t_spec_ctx 는 반영 전부터 있던 항목이고 새로 어긋난 항목 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/steps.json"
+    ],
+    "verify_result": "2026-12-09 17:24:00. t_vq_route.js ALL PASS → ALL PASS. run_all.js 268/272 PASS 6962 FAIL 4 → 268/272 PASS 6962 FAIL 4(91.8s → 90.9s). node -e 로 steps.json 다시 읽음: VQ.sqlerror args [make,--kind,sqlerror,--id,${input:id},--run,${input:run}] inputs id=DMF0082,run=Y. VQ.user args [make,--kind,user,--user,${input:user},--run,${input:run}] inputs user=,run=Y",
+    "note": "verify_query.py 는 이미 --no-run 과 --run Y|N 을 받음(verify_query.py:1763 run = not ('--no-run' in av or opt('run','Y') in N/NO/0)). 미실행 쿼리는 결과 파일에 at='미실행', norun=True 로 남김(verify_query.py:998-999). 스크립트는 고치지 않음. steps.json 은 고정 args 라서 N 일 때만 --no-run 을 넘기지 않고 --run ${input:run} 을 늘 넘김. 빈 값과 Y 는 실행, N 은 미실행. 두 단계 inputs 에 run(기본 Y) 항목 추가. 다른 줄은 Edit 로 손대지 않음. quick.json 은 승인 대상 밖이라 고치지 않음. N 입력으로 실제 make 를 돌려 보지는 않음(Doc 아래 산출물이 생김)"
+  },
+  "snap": "prop_20261202113812_SELF"
 }

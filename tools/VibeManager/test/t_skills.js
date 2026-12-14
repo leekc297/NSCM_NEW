@@ -10,6 +10,7 @@
 //     K6 팩 없음, project.json skills 없음 = 빈 표
 //     K7 승인 기록 없는 install 거부, 실제 ~/.claude/skills 폴더 목록은 읽기만(sha256 전후 비교)
 //     K8 vibe-ctx skillsFor 단계별 스킬: 맥락 없음 = 종전 기본값, 팩과 project.json 단계 선언이 앞에 붙음
+//     K9 팩 없는 축 초안 1건씩, project.json 필수 스킬 없음 초안 1건(팩 초안과 겹치는 이름 제외)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -62,6 +63,15 @@ try {
   // K6
   const t6 = sk.table({ root: ROOT, project: { packs: {} } }, { home: HOME, packs: [] });
   ok(t6.rows.length === 0 && t6.drafts.length === 0 && t6.installed.length === 4, `K6 빈 표 (설치 목록 ${t6.installed.length})`);
+  // K9 팩 없는 축, project.json 필수 스킬 없음 초안(개선안 20261204215826_SELF)
+  const pj9 = (packs, skills) => sk.table({ root: ROOT, project: { layout: 'legacy-in-repo', packs, skills } }, { home: HOME, packsDir: PACKS }).drafts;
+  const a9 = pj9({ asisLang: 'pb-none', tobeDb: 'oracle19c' }, { required: ['pb-datawindow', 'db'], recommended: ['rec-none'] });
+  const n9 = a9.find(d => d.kind === 'nopack') || {}; const p9 = a9.find(d => d.kind === 'project') || {};
+  ok(a9.length === 2 && n9.axis === 'asisLang' && n9.pack === 'pb-none' && /팩 없음/.test(n9.title) && p9.missing && p9.missing.join() === 'pb-datawindow' && a9.every(d => d.materials.join() === '프로젝트 분석 산출물'), `K9 팩 없는 축 1건 + 프로젝트 필수 1건, 권장은 제외 (${a9.map(d => d.title).join(' | ')})`);
+  ok(pj9({ tobeDb: 'oracle19c' }, { required: ['db'] }).length === 0, 'K9 팩 있음, 프로젝트 필수 설치됨 = 초안 0');
+  put(path.join(PACKS, 'asis-lang', 'dup', 'pack.json'), JSON.stringify({ name: 'dup', skills: { required: ['dup-x'] } }));
+  const b9 = pj9({ asisLang: 'dup' }, { required: ['dup-x'] });
+  ok(b9.length === 1 && b9[0].kind === 'pack', `K9 팩과 project.json 이 같은 스킬 선언 = 팩 초안 1건 (${b9.length})`);
   // K7 승인 기록 없는 install 거부(개선안 20261204194545_SELF). 실제 ~/.claude/skills 폴더 목록 sha256 전후 같음
   const crypto = require('crypto');
   const realSkills = path.join(os.homedir(), '.claude', 'skills');

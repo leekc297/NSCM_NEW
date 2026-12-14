@@ -1,0 +1,188 @@
+{
+  "id": "20261210002410_SELF",
+  "at": "2026-12-10T00:24:10+09:00",
+  "ms": 1796829850517,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|count reverted reapply",
+  "title": "반복 수정 집계에서 되돌림 절 제외, 같은 개선안 재반영 1건으로 셈",
+  "evidence": "orch-history.js:207, :474-483, cl_records.jsonl:1181,1189,1197 reverted true kind defect, worklog.jsonl:949,953,957,961,965,969,912, stats.json g8_test.js defect 10 · 진단 사다리 묶음 L3|edits|g8_test.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "before_after": "전: cl_records reverted:true 절도 kind defect 로 셈. 같은 approveId 의 반영 절이 7일 안에 여러 번 있으면 절마다 셈. 후: applyRecords 에서 r.reverted 이면 c.reverted=true, buildStats 에서 reverted 절은 kindDays 에 넣지 않고 따로 reverts 로 셈(표시만). 같은 파일에서 같은 approveId(또는 _src.pid) 반영 절은 7일 구간에서 처음 1건만 defect, 나머지는 reapply 로 따로 셈",
+  "verify": "stats.json g8_test.js defect: 반영 전 10(2026-12-10 Grep 측정) → 반영 뒤 기대 4(033124, 062826, 080102, 094609 각 1). t_orch_history_kind.js 에 사례 추가: 같은 안 반영 2절 + 되돌림 1절 → defect 1, 되돌림 0. 시험 수 반영 전 대비 +2",
+  "rollback": "orch-history.js, t_orch_history_kind.js 를 .bak 로 되돌리고 history 집계를 다시 돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "g8_test.js 7일 결함 수정 10건 ≥ l3FileEditsMin 4(orch-ladder.js:13). 10건 중 6건이 같은 안 033124 의 재반영 3절과 자동 되돌림 3절. 같은 부풀림이 묶음 끝 되돌림을 겪는 모든 파일에 생김(orch-improve.js:783 주석 '12-04 23:09 ~ 12-05 09:44 개선안 7건이 26~30번 되풀이')",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-10T07:35:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:38:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0735"
+    },
+    {
+      "at": "2026-12-10T07:38:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T07:41:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 16개 통과(8.3초), 문장 규칙 위반 0 · 12.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T07:41:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-10 07:40:48. node --check orch-history.js, t_orch_history_kind.js 출력 없음(오류 0). t_orch_history_kind.js PASS 71 → 73 ALL PASS. t_orch_history.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-history.js --quiet: '문장 47 | 위반 0' → '문장 47 | 위반 0'. g8_test.js 12-09 결함: stats.json  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-10T07-38-27_20261210002410SELF_claude_orch.log",
+      "sec": 164,
+      "costUsd": 1.3189718000000001,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history_kind.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:44:03+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7428, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:45+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
+  "plain": {
+    "what": "같은 고침을 여러 번 다시 적용하거나 자동으로 되돌린 기록을 '또 고장 나서 고침'으로 세지 않습니다.",
+    "risk": "잘못되면 실제로 되풀이되는 고장을 덜 세어 구조 점검이 늦게 올라옵니다.",
+    "undo": "집계 파일 2개를 백업으로 되돌리면 종전 셈으로 돌아갑니다."
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S9"
+    ],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "applyRecords"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "buildStats"
+      }
+    ],
+    "events": [
+      {
+        "type": "ladder",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "unparsed": [
+      "같은 approveId 반영 절 2건 이상이 같은 파일 defect 로 셈"
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796855737478,
+  "autoFp": "5e2667c776",
+  "applyStartMs": 1796855906048,
+  "aiEndMs": 1796856071762,
+  "verifyJudge": {
+    "at": "2026-12-10T07:41:16+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 19개 파일 통과, 시험 16개 통과(8.3초), 문장 규칙 위반 0 · 12.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0735",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796856089182,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/vmo_g8/m.js C:/Projects/NSCM 로 CHANGELOG.md + cl_records.jsonl + 개선안 기록을 collectHere 와 같은 순서(applyProposalKind → applyRecords → _buildStats)로 다시 셈. g8_test.js kindDays.defect 반영 전 {2026-12-09:4, 2026-12-10:1} → 반영 뒤 {2026-12-09:4, 2026-12-10:1}, reverted 3, reapplied 3. 12-09 결함 4건 = 033124, 062826, 080102, 094609. 되돌림 3절(05:11, 05:17, 05:25)은 결함 0. stats.json(07:19:22 수집)의 10은 반영 전 저장소 코드로 다시 세도 4로, 이 코드를 쓰지 않은 수집이 남긴 값임. 어떤 수집인지는 미확인. 파일 값은 다음 이력 수집 때 바뀜"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history_kind.js tools/VibeManager: PASS 71/FAIL 0 → PASS 73/FAIL 0, ALL PASS(+2). 'PASS 재반영 ① 같은 안 반영 2절 + 되돌림 1절 = 결함 1, 되돌림 절 결함 0(reverted 1, reapplied 1) {\"rev\":[false,true,false],\"kinds\":{\"defect\":1,...},\"kd\":{\"2026-12-09\":1},\"reverted\":1,\"reapplied\":1}', 'PASS 재반영 ② approveId 가 비고 _src.pid 만 같은 2절 = 결함 1, reapplied 1'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "2026-12-10 07:40:48. node --check orch-history.js, t_orch_history_kind.js 출력 없음(오류 0). t_orch_history_kind.js PASS 71 → 73 ALL PASS. t_orch_history.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-history.js --quiet: '문장 47 | 위반 0' → '문장 47 | 위반 0'. g8_test.js 12-09 결함: stats.json 파일 값 10, 다시 센 값은 반영 전 4 → 반영 뒤 4. run_all.js 는 묶음 게이트가 돌리므로 실행하지 않음",
+    "note": "before_after 중 되돌림 절 제외(applyRecords c.reverted, buildStats reverted)와 같은 승인 번호 7일 1건(reapplied)은 개선안 20261205141154_SELF 로 이미 반영되어 있었음(orch-history.js:215, :484-501). 이번에는 빠져 있던 _src.pid 대체(orch-history.js:498)와 시험 2건만 넣음. 시험 ②가 고치기 전 코드에서 실패하는지는 돌려 보지 않음(미측정). 다른 작업과 겹치는 orch-history.js 는 고치기 직전 484-501줄을 다시 읽고 1줄만 Edit 함. 측정 스크립트는 %TEMP%/vmo_g8 에 둠. 설치 폴더와 CHANGELOG.md 는 건드리지 않음"
+  },
+  "snap": "prop_20261210002410_SELF",
+  "earlyClosed": "2026-12-10T07:41:29+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
+}

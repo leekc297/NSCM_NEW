@@ -1,0 +1,30 @@
+{
+  "id": "20261213201005_SELF",
+  "at": "2026-12-13T20:10:05+09:00",
+  "ms": 1797160205063,
+  "source": "self",
+  "status": "pending",
+  "sig": "refs.csv 에 psn ts 폴더 간 참조와 .claude/hooks 루트 계산 줄 추가",
+  "title": "refs.csv 에 ps1, ts 폴더 간 참조와 .claude/hooks 루트 계산 줄 추가",
+  "evidence": "refs.csv 의 폴더 간 참조 816행은 py 778, js 38 이고 ps1, ts 는 0행. 빠진 줄: tools/AsisFacts/agent.ps1:28(..\\Docs\\md2xlsx.py), tools/Harness/new-screen.ps1:10(..\\VibeManager\\vibe-ctx.js), tools/E2E/playwright.config.ts:51(../VibeManager, ../Harness), tools/E2E/lib/condeval.ts:38(tools/VibeManager). refs.csv 는 tools 만 담아 .claude/hooks/check-plan-before-test.ps1:31 과 .claude/hooks/check-work-mode.ps1:15 의 ..\\..\\tools\\Harness 참조도 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs.csv"
+  ],
+  "before_after": "ps1, ts 폴더 간 참조 0행 → 4행, .claude/hooks 루트 계산 0행 → 2행",
+  "verify": "python csv 로 refs.csv 에서 위 파일:줄 6건을 셈. 지금 0건(2026-12-13 20:09 기준 파일), 기대 6건",
+  "rollback": "추가한 6행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209121858_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

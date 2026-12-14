@@ -1,0 +1,71 @@
+{
+ "proposal": {
+  "id": "20261209030416_SELF",
+  "title": "vmo_work_areas.csv GENCAND 행 kinds 열 빠짐",
+  "evidence": "csv.DictReader 결과 GENCAND kinds = None(11줄 열 9개)",
+  "targets": [
+   "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "GENCAND 행 열 9개 → 끝에 빈 kinds 칸을 더해 10개(동작 같음, 빈칸 = 모든 종류)",
+  "verify": "python csv 로 34행 모두 kinds 키 값이 None 아님. conversion 켜지는 행 29 유지(지금 29)",
+  "sig": "vmo_work_areas.csv gencand 행 kinds 열 빠짐",
+  "check": "FU",
+  "selfKey": "FU|20261208230532_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python csv.DictReader 로 35행 확인(안 작성 뒤 SELFTEST 행이 추가되어 34 → 35). kinds None 행 26 → 25, 기대 0. GENCAND 는 None → '' 로 바뀜. 남은 25행은 before_after 범위 밖이라 고치지 않음"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "orch-sessionwork.js areas('conversion') 30 → 30, python 계산(반영 뒤)도 30. 안에 적힌 29 는 SELFTEST 행 추가 전 값이며 이번 변경으로 늘거나 준 행 0"
+   }
+  ],
+  "changed_files": [
+   "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "verify_result": "2026-12-12 18:57:38 반영 전 → 18:57:55 반영 뒤. python csv: 'rows 35 None 25', \"GENCAND ['']\", 'conversion 30' (반영 전 None 26행, GENCAND None). node areas(): 'conversion 30 greenfield 29' → 'areas conversion 30 greenfield 29'. 백업 .bak_20261212_self1856 과 바이트 비교: 10724 → 10725, 'diff lines [11]', CRLF 36 → 36. node tools/VibeManager/test/t_orch_sessionwork.js: 'ALL PASS'. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행",
+  "note": "안의 근거가 GENCAND 1행만 적었으나 안 작성 직전 백업본(.bak_20261209_self1550, 12-09 02:59)에도 kinds 열 없는 행이 25개 있어 v1 은 GENCAND 행만 고쳐서는 통과할 수 없는 조건임. 동작 영향 없음: orch-sessionwork.js:45 가 빠진 칸을 빈 문자열로 읽고 :49 kindOk 가 빈칸을 모든 종류로 처리함. 먼저 반영된 20261204040426_SELF 는 SELFTEST 행을 더했고 그 행도 열 9개라 이 문제를 해결하지 않음.",
+  "followups": [
+   {
+    "title": "vmo_work_areas.csv 나머지 25행의 빠진 끝 칸(since, kinds) 채우기",
+    "evidence": "2026-12-12 18:57:55 csv.DictReader 결과 35행 중 25행 kinds = None: DISCOVER, CHECKER, VM, VERIFY_PERF, CHKSPEED, SELFTEST, VERIFY, RULES, HOOKS, DB, FE, BE, ARTIFACT, ANALYSIS, DOCS_TOOL, HARNESS_NEXT, HARNESS_DOC, HARNESS, TOOLS, ORCHSTATE, VIBE, CLOUDPKG, ASIS, DOC, CLAUDE. 열 9개 행은 kinds, 열 8개 행은 since 와 kinds 가 없음. 안 20261209030416_SELF 의 검증 v1 이 이 25행 때문에 불합격",
+    "targets": [
+     "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "before_after": "열 9개인 행 끝에 쉼표 1개, 열 8개인 행 끝에 쉼표 2개를 더해 35행 열 10개로 맞춤. 다른 칸 값과 CRLF 줄바꿈 유지(동작 같음, 빈칸 = 모든 종류)",
+    "verify": "python csv.DictReader 로 kinds 가 None 인 행 수: 지금 25 → 기대 0. orch-sessionwork.js areas('conversion') 수: 지금 30 → 기대 30, areas('greenfield') 수: 지금 29 → 기대 29",
+    "rollback": ".bak 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "18:56:20 VMO 자동(게이트 통과 조건): 승인",
+  "18:56:52 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8234, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:45:25), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261212_self1856",
+  "18:56:58 VMO: 반영 시작",
+  "18:59:05 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "18:59:05 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-12 18:57:38 반영 전 → 18:57:55 반영 뒤. python csv: 'rows 35 None 25', \"GENCAND ['']\", 'conversion 30' (반영 전 None 26행, GENCAND None). node areas(): 'conversion 30 greenfield 29' → 'areas conversion 30 greenfield 29'. 백업 .bak_20261212_self1856 과 바이트 비교: 10724 → 10725, 'diff  · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209030416_SELF",
+ "heldFollowups": [
+  {
+   "title": "vmo_work_areas.csv 나머지 25행의 빠진 끝 칸(since, kinds) 채우기",
+   "evidence": "2026-12-12 18:57:55 csv.DictReader 결과 35행 중 25행 kinds = None: DISCOVER, CHECKER, VM, VERIFY_PERF, CHKSPEED, SELFTEST, VERIFY, RULES, HOOKS, DB, FE, BE, ARTIFACT, ANALYSIS, DOCS_TOOL, HARNESS_NEXT, HARNESS_DOC, HARNESS, TOOLS, ORCHSTATE, VIBE, CLOUDPKG, ASIS, DOC, CLAUDE. 열 9개 행은 kinds, 열 8개 행은 since 와 kinds 가 없음. 안 20261209030416_SELF 의 검증 v1 이 이 25행 때문에 불합격",
+   "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+   ]
+  }
+ ],
+ "followups": []
+}

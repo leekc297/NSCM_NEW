@@ -1,0 +1,188 @@
+{
+  "id": "20261209131027_SELF",
+  "at": "2026-12-09T13:10:27+09:00",
+  "ms": 1796789427938,
+  "source": "self",
+  "status": "applied",
+  "sig": "패치 적용 파일 n개가 move_list 밖 목록 없음 n 제외 n",
+  "title": "패치 적용 파일 66개가 move_list 밖(목록 없음 58, 제외 8)",
+  "evidence": "rehearsal_move.json patched_outside_move: tools/Harness/verify 56, tools/DbConn/_scratch 8(제외 사유 _scratch), tools/E2E/lib/rowlink.u4.selftest.js, tools/Role/security 1. tools/Harness/verify .py 211개 중 move_list 에 있는 것 154개. 패치 생성기는 patches/README_refs_patches.md 판정 기준에 따라 목록 밖 파일을 상위 폴더 기준 이동으로 보지만 p9_move.py 는 move_list 행만 옮김",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv",
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+  ],
+  "before_after": "목록 밖 패치 파일 66개 → 0개. move_list 에 58개 이동 행을 더하거나 패치에서 _scratch 8개를 뺌",
+  "verify": "python %TEMP%/p9_tools/p9_rehearsal_sum.py 의 patched_not_in_move. 지금 66, 기대 0",
+  "rollback": "move_list.csv, 패치를 이전 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T19:40:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T19:40:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8580, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 19:33:44), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1940"
+    },
+    {
+      "at": "2026-12-13T19:40:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 19:46:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T19:46:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 19:46:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261213194608_SELF, 20261213194610_SELF, 20261213194612_SELF, 20261213194615_SELF"
+    },
+    {
+      "at": "2026-12-13T19:46:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-13 19:45:15 반영 전: list_rows 15937, list_move_rows 1881, patched_files 469, patched_in_move 394, patched_not_in_move 75 → 19:45:18 반영 뒤: list_rows 15995, list_move_rows 1939, patched_files 452, patched_in_move 452, patched_not_in_move 0 []. move_list 는 종전 바이트 그대로 두고 끝에 58행 추가, 중복 경로 0. 고친 생성기 · 변경 10개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/patches/tools_other.diff",
+      "log": ".vibe\\logs\\2026-12-13T19-40-59_20261209131027SELF_claude_orch.log",
+      "sec": 302,
+      "costUsd": 2.8697802000000006,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/split_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-13T19:51:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8584, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 85.2초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103409_SELF_2",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/move_list.csv",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797158404779,
+  "autoFp": "9bc9150ded",
+  "applyStartMs": 1797158457274,
+  "aiEndMs": 1797158761577,
+  "verifyJudge": {
+    "at": "2026-12-13T19:46:07+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1940",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797158767219,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 %TEMP%/p9_tools/p9_rehearsal_sum.py <저장소> <리허설 폴더> <출력 json>. 인자 3개가 필요해 %TEMP%/p9_131027/before, after 에 입력을 만들어 실행함. plan_copy.csv 는 p9_move.py copy --dry 로 지금 move_list 에서 새로 만듦. harness.diff 는 같은 묶음의 다른 안이 고치는 중이라 백업본 harness.diff.bak_20261213_self1940 을 씀. 반영 전 'patched_not_in_move 75', 반영 뒤 'patched_not_in_move 0 []'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 0, 반영 뒤 0. 반영 전 값은 안에 적힌 66이 아닌 75. 차이 9건은 앞선 반영 20261209121350_SELF 가 남김으로 바꾼 tools/Analysis 파일"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv",
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/tools_other.diff",
+      "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "verify_result": "2026-12-13 19:45:15 반영 전: list_rows 15937, list_move_rows 1881, patched_files 469, patched_in_move 394, patched_not_in_move 75 → 19:45:18 반영 뒤: list_rows 15995, list_move_rows 1939, patched_files 452, patched_in_move 452, patched_not_in_move 0 []. move_list 는 종전 바이트 그대로 두고 끝에 58행 추가, 중복 경로 0. 고친 생성기를 임시 폴더로 실행한 출력 'patched_not_in_move 0 []'. 새 함수 drop_unmoved 시험 4건 PASS. index.csv 변경 행 중 diff 절 없음 0, 1569행, 중복 0. tools_other.diff 57절 → 40절, 남은 절은 원문 그대로. p9_move.py --selftest 'selftest PASS 19 FAIL 0'(19:45:22). 리허설 사본에 git apply, verify_patches.py 실행은 하지 않음(미실행)",
+    "note": "58행은 분류 BASE-TPL, 구분 이동으로 추가함. 57개는 asset_class 분류 PROJECT 이고 stay_list 에 남는 파일로 있으나, 개선안 before_after 의 '58개 이동 행을 더함'을 따르고 비고에 그 사실과 근거를 적음. secret_scan.py 는 분류 원장에 없어 대기 안 20261213190946_SELF 의 값(BASE-TPL)을 씀. targets 밖 tools_other.diff, index.csv 는 before_after 의 '패치에서 _scratch 8개를 뺌'과 기대값 0 을 맞추려고 고침. 남김 9개 절 제거는 대기 안 20261213192202_SELF 와 같은 내용이라 그 안은 기대값(남김 파일 0)을 이미 만족함. 대기 안 20261213190951_SELF 의 5행 중 tools/Role/security/secret_scan.py 는 이번에 들어가 나머지 4행만 추가하면 됨. 생성기를 저장소에 다시 실행하지 않은 이유: refs.csv 작성 뒤 원문이 바뀐 파일의 패치가 빠지고, 다른 안이 고치는 harness.diff 를 덮어씀. tools_other.diff, index.csv 의 반영 전 사본은 %TEMP%/p9_131027/tools_other.diff.before, index.csv.before",
+    "followups": [
+      {
+        "title": "stay_list.csv 에서 move_list 이동 행이 된 59건 빼기",
+        "evidence": "2026-12-13 측정: stay_list.csv 경로 중 move_list.csv 구분 이동인 것 59건. 이번 안이 추가한 57건(asset_class 분류 PROJECT)과 종전 2건. 대기 안 20261213191153_SELF 는 제외 행 101건, 20261213192200_SELF 는 남김 269건만 다룸",
+        "targets": [
+          "Doc/vm_multi_project/p9/stay_list.csv"
+        ],
+        "before_after": "이동 행과 겹치는 59건 있음 → 삭제하고 순번을 다시 매김",
+        "verify": "python -X utf8 %TEMP%/p9_131027/fu.py 의 'stay_list 중 이동'. 지금 59, 기대 0",
+        "rollback": "stay_list.csv 를 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "move_list.csv 에 tools/E2E/lib/rowlink.ts 이동 행 추가",
+        "evidence": "이동 행인 rowlink.selftest.js:5, rowlink.u4.selftest.js:5, rowlink.u5.selftest.js:5 가 같은 폴더의 rowlink.ts 를 읽음. rowlink.ts 는 move_list.csv 에 행이 없고 stay_list.csv:162 에 PROJECT 로 있음. 이동 뒤 시험 3개가 읽을 파일이 VibeCore 에 없음",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv",
+          "Doc/vm_multi_project/p9/stay_list.csv"
+        ],
+        "before_after": "rowlink.ts 행 없음 → move_list 끝에 이동 행 1건 추가, stay_list 에서 1건 제거",
+        "verify": "move_list.csv 에서 현재 경로가 tools/E2E/lib/rowlink.ts 이고 구분이 이동인 행 수. 지금 0, 기대 1",
+        "rollback": "두 파일을 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "refs.csv 줄 원문을 지금 소스에 맞추고 P9 패치 다시 만들기",
+        "evidence": "2026-12-13 생성기를 임시 폴더로 실행한 결과 '줄 원문이 refs.csv 와 다름' 76행, 그중 지금 index.csv 처리 변경인 행 20건. 지금 다시 생성하면 ledger_diff.py, annotate.py, cloud_pkg.py, tools/packs 5파일의 절이 빠짐. e2e.diff 의 rowlink.u4, u5 절은 문맥 줄(4줄)이 지금 원문과 다름",
+        "targets": [
+          "Doc/vm_multi_project/p9/refs.csv",
+          "Doc/vm_multi_project/p9/patches/harness.diff",
+          "Doc/vm_multi_project/p9/patches/e2e.diff",
+          "Doc/vm_multi_project/p9/patches/docs.diff",
+          "Doc/vm_multi_project/p9/patches/packs.diff",
+          "Doc/vm_multi_project/p9/patches/tools_other.diff",
+          "Doc/vm_multi_project/p9/patches/index.csv"
+        ],
+        "before_after": "12-09 원문 기준 줄 번호와 원문 → 지금 원문 기준으로 고친 뒤 gen_patches.py 로 다시 생성. harness.diff 에 손으로 넣은 절이 있으면 patches/manual/harness 로 먼저 옮김",
+        "verify": "생성 뒤 index.csv 사유 '줄 원문이 refs.csv 와 다름' 행 수: 지금 76(임시 생성본), 기대 0. python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 pass: 반영 전 미측정, 기대 true",
+        "rollback": "refs.csv, 패치, index.csv 를 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "README_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
+        "evidence": "README_refs_patches.md 의 'move_list 에 없는 파일 = 상위 폴더에 이동 파일이 있으면 이동으로 봄' 은 diff 생성 기준과 다름. 생성기는 이제 이동 행만 diff 를 만듦. 묶음 표의 tools_other.diff 파일 수 57 은 지금 40",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+        ],
+        "before_after": "종전 기준 문구와 파일 수 57 → 이동 행만 diff 를 만든다는 기준과 지금 파일 수, 행 수",
+        "verify": "README 묶음 표의 tools_other.diff 파일 수와 tools_other.diff 의 'diff --git' 줄 수 비교. 지금 57 과 40, 기대 같은 값",
+        "rollback": "README_refs_patches.md 를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209131027_SELF",
+  "earlyClosed": "2026-12-13T19:46:07+09:00"
+}

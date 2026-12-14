@@ -59,5 +59,11 @@ const lastJob = pn => { const m = pn.posts.filter(x => x.type === 'job').pop(); 
   chk('상세 링크 Enter, Space = 클릭, 누르고 있으면 1번', /D\.onkeydown=[^\n]*matches\('a\.lk'\)[^\n]*!e\.repeat/.test(pd));
   chk('상세 다시 그린 뒤 초점 되돌림(같은 작업, 화면만)', /D\.dataset\.s===j\.id\+'\|'\+s\.id/.test(pd) && /if\(dk\)[^\n]*focus\(/.test(pd));
   chk('상세 링크 :focus-visible 테두리', /#detail a\.lk:focus-visible/.test(src));
+  // 2026-12-12 개선안 20261204140252_SELF: 동시 실행 안내 메모리 기준 = max(memMin, memReserve) + workerMem(job-runner 입장 판정과 같은 식)
+  chk('cfgOf 가 memReserve, workerMem 전달', /function cfgOf\([^\n]*memReserve: jc\.memReserve[^\n]*workerMem: jc\.workerMem/.test(src));
+  const mn = (/function memNeed\(\)\{[^\n]*\}/.exec(src) || [''])[0];
+  const memNeedOf = c => (mn ? new Function('CFG', mn + '; return memNeed();')(c) : NaN);
+  chk('안내 기준 = max(memMin, memReserve) + workerMem', memNeedOf({ memMin: 3072, memReserve: 6144, workerMem: 1721 }) === 7865 && memNeedOf({ memMin: 9000, memReserve: 6144, workerMem: 1000 }) === 10000, String(memNeedOf({ memMin: 3072, memReserve: 6144, workerMem: 1721 })));
+  chk('parInfo 안내가 memNeed() 사용(3072 고정 아님)', /여유 메모리 ≥ '\+memNeed\(\)\+'MB/.test(src) && !/여유 메모리 ≥ '\+CFG\.memMin\+'MB/.test(src));
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

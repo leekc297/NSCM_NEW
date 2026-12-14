@@ -1,0 +1,27 @@
+{
+  "id": "20261213001630_INC",
+  "at": "2026-12-13T00:16:30+09:00",
+  "ms": 1797088590582,
+  "source": "incident",
+  "status": "pending",
+  "sig": "끊긴 반영을 되돌리기 전에 남아 있는 반영 claude 프로세스를 먼저 끝냄",
+  "title": "끊긴 반영을 되돌리기 전에 남아 있는 반영 Claude 프로세스를 먼저 끝냄",
+  "evidence": "events.jsonl 22:24:33 apply.start wave 20261209073902_INC childPid 6604, 22:25:46 run.cut owner 54468. procs.jsonl:8919 는 start 만 있고 kill, end 없음. 개선안 이력 22:24:54 '사본 복원'. Claude 세션 82af51c6 은 22:26:37 시험 파일, 22:27:05 코드 4개 파일을 python 으로 쓰고 22:29:19 에 끝남. 4개 파일 수정 시각 22:27:07. 22:31 백업(.bak_20261212_self2231)이 이 편집을 담아 23:22:11 되돌림 뒤에도 편집이 남음. orch-improve.js:723-734 recoverInterrupted 에 프로세스 확인 없음. 사건 20261212_235211~235214_R12_ALL",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js"
+  ],
+  "before_after": "전: recoverInterrupted 가 AI 실행 기록을 찾아 바로 restoreTargets 를 부름. 후: restoreTargets 전에 (1) events.jsonl 에서 wave 가 이 개선안 id 이고 시각이 applyStartMs 이후인 마지막 apply.start 의 childPid 와 pid(주인)를 읽음. (2) 주인이 이 프로세스가 아니고 이미 끝났으며, childPid 가 살아 있고, 프로세스 이름이 claude 이고 시작 시각이 apply.start 와 5초 안이면(PID 재사용 방지) proc-registry.killTree(pid, true) 로 트리를 끝냄. (3) 끝난 것을 확인한 뒤 종전대로 복원하고 이력에 '남아 있던 반영 Claude PID n 종료'를 적음. (4) 끝내지 못하면 복원하지 않고 1분 뒤 다시 시도하며 그동안 이 안을 다시 반영하지 않음. 주인이 살아 있으면(다른 VS Code 창) 손대지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_apply_recover.js 에 확인 3개를 더함: 주인이 끝나고 1초 뒤 대상 파일을 쓰는 가짜 프로세스를 띄운 뒤 recoverInterrupted → 프로세스 종료, 3초 뒤 파일 내용이 반영 전과 같음 / 주인이 살아 있으면 종료하지 않음 / 시작 시각이 다른 PID 는 종료하지 않음. 지금 값 = 기존 항목 ALL PASS(2026-12-13 00:15), 새 확인은 반영 전 미측정. 기대값 = 새 확인 포함 ALL PASS",
+  "rollback": "orch-improve.js, t_orch_apply_recover.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건(20261209073902_INC, 2026-12-12 22:24). 끊긴 반영 이력은 55건이나 복원 뒤 다시 쓴 사례는 이 1건만 확인했고 나머지는 미측정이라 L3 로 올리지 않음",
+  "incident": "20261212_235211_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

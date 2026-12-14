@@ -30,6 +30,19 @@ except ImportError:
 
 out_base = os.path.join(ROOT, 'Doc', 'documents')
 argv = sys.argv[1:]
+# 2026-12-10 VMO 20261202071254_SELF_2: 사용법에 없는 옵션, 값 없는 --out 이면 폴더와 문서를 만들지 않고 사용법만 출력(--help, -h 만이면 0, 그 밖 2)
+def arg_error(a):
+    i = 0
+    while i < len(a):
+        x = a[i]
+        if x == '--out':
+            if i + 1 >= len(a) or a[i + 1].startswith('--'): return '--out 값 없음'
+            i += 2; continue
+        if x.startswith('-') and x not in ('--help', '-h'): return f'모르는 옵션 {x}'
+        i += 1
+    return ''
+if arg_error(argv): print(f'인자 오류: {arg_error(argv)}'); print(__doc__); sys.exit(2)
+if any(x in ('--help', '-h') for x in argv): print(__doc__); sys.exit(0)
 if '--out' in argv: i = argv.index('--out'); out_base = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
 args = [a for a in argv if not a.startswith('--')]
 if not args: sys.exit(__doc__)

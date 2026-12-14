@@ -1,79 +1,177 @@
 {
- "id": "20261203112020_SELF",
- "at": "2026-12-03T11:20:20+09:00",
- "ms": 1796264420107,
- "source": "self",
- "status": "pending",
- "sig": "sn|newdet|gatedurationlong",
- "title": "사용자 지적 감지기 추가 U49 gateDurationLong: 반영 전 게이트 소요가 길어 줄여 달라는 요청",
- "evidence": "사용자 지적(2026-12-03T11:00:43+09:00) \"게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요\"",
- "targets": [
-  "tools/VibeManager/orch-usercheck.js",
-  "tools/VibeManager/user_checks.json",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_json_retry.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_ledger.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_propstate.js",
-  "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_orch_vision.js",
-  "tools/VibeManager/test/t_u33_consult.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_wave_own_fail.js"
- ],
- "before_after": "DETECTORS 에 gateDurationLong 없음 → 추가. 판정: 반영 전 게이트 1회 소요가 설정 기준을 넘으면 사건으로 올리고 검사별 소요 상위 구간을 남김 · 읽을 기록: 반영 전 게이트 시작, 종료 기록. events.jsonl 에 gate type 0건(12-03 확인)이라 기록 위치 미확인. 게이트 실행부(workbench.js, orch-improve.js)에 검사별 시작, 종료 기록 추가 필요. user_checks.json U49 status pending-detector → active",
- "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
- "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
- "impact": "",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "S13",
- "selfKey": "S13|U49",
- "kind": "detector",
- "testsAdded": [
-  "tools/VibeManager/test/t_fs_retry.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_json_retry.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_ledger.js",
-  "tools/VibeManager/test/t_orch_plans.js",
-  "tools/VibeManager/test/t_orch_propstate.js",
-  "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_orch_vision.js",
-  "tools/VibeManager/test/t_u33_consult.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_wave_own_fail.js"
- ],
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "기능 추가",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203112020_SELF",
+  "at": "2026-12-03T11:20:20+09:00",
+  "ms": 1796264420107,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|gatedurationlong",
+  "title": "사용자 지적 감지기 추가 U49 gateDurationLong: 반영 전 게이트 소요가 길어 줄여 달라는 요청",
+  "evidence": "사용자 지적(2026-12-03T11:00:43+09:00) \"게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 gateDurationLong 없음 → 추가. 판정: 반영 전 게이트 1회 소요가 설정 기준을 넘으면 사건으로 올리고 검사별 소요 상위 구간을 남김 · 읽을 기록: 반영 전 게이트 시작, 종료 기록. events.jsonl 에 gate type 0건(12-03 확인)이라 기록 위치 미확인. 게이트 실행부(workbench.js, orch-improve.js)에 검사별 시작, 종료 기록 추가 필요. user_checks.json U49 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-09T20:00:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T20:02:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7042, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2000"
+    },
+    {
+      "at": "2026-12-09T20:02:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 20:05:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T20:06:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7051, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09 20:07:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209200659_SELF"
+    },
+    {
+      "at": "2026-12-09T20:07:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: t_orch_usercheck.js ALL PASS PASS 585 → ALL PASS PASS 594(2026-12-09 20:04:39). 반영 전 값은 감지기 함수를 넣은 뒤 원장 U49 를 active 로 바꾸기 전에 잼(원장 pending-detector 상태라 감지기가 실행되지 않으므로 종전 동작과 같음). node --check orch-usercheck.js, t_orch_usercheck.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orc · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T20-02-22_20261203112020SELF_claude_orch.log",
+      "sec": 175,
+      "costUsd": 1.5083924000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U49",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796814036542,
+  "autoFp": "a855c9a137",
+  "applyStartMs": 1796814139959,
+  "aiEndMs": 1796814317474,
+  "verifyJudge": {
+    "at": "2026-12-09T20:05:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7051, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self2000",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796814418738,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, PASS 594(반영 전 585). U49 표본 9건 PASS: 632초 실패 1, 94초 0, 같은 안 회차 3개 묶음 343초 실패 1(다시 잼 표시), 간격 200초 0, 다른 안 id 0, 게이트 아닌 점검 0, 24시간 지남 0, result.json 구간 안 상위 S2 610초 S1 2.7초 S4 0.5초, 원장 active. 2026-12-09 20:04:39"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_orch_usercheck.js ALL PASS PASS 585 → ALL PASS PASS 594(2026-12-09 20:04:39). 반영 전 값은 감지기 함수를 넣은 뒤 원장 U49 를 active 로 바꾸기 전에 잼(원장 pending-detector 상태라 감지기가 실행되지 않으므로 종전 동작과 같음). node --check orch-usercheck.js, t_orch_usercheck.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 352 | 위반 0 | | 제외 1'(반영 전 0 → 0). 실제 events.jsonl 로 감지기 실행 = 24시간 안 300초 넘은 게이트 묶음 7건(357, 417, 541초 등, 옛 기록이라 안 id 없음)",
+    "note": "판정 기록 = events.jsonl type selfcheck(why '개선안 반영 게이트', ms, sec, propId, restaleNo, staleWhy). 기준 maxSec 300은 지적 때 게이트 572.7~632.4초(12-03 10:15~11:02, selfcheck/history.jsonl)와 12-09 19:42~20:02 게이트 91~101초를 보고 정함. 게이트 직전 waitIdle 대기 시간은 기록이 없어 소요에 들어가지 않음. 게이트 실행부의 검사별 기록 추가는 orch-selfcheck.js 가 targets 밖이라 followups 로 넘김. targets 에 적힌 다른 test 파일 17개는 이번 변경과 관계없어 고치지 않음.",
+    "followups": [
+      {
+        "title": "자가진단 회차 기록에 검사별 소요(ms) 추가",
+        "evidence": "tools/VibeManager/orch-selfcheck.js:781 history.jsonl 줄과 :744 selfcheckEv 에 검사별 ms 칸 없음. 검사별 ms 는 :759 res.checks[id].ms 에만 있고 result.json 은 다음 점검이 덮어씀. U49 감지기가 지난 게이트의 검사별 상위 구간을 '기록 없음'으로 표시함",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "selfcheckEv 와 history.jsonl 줄에 msBy: { S1: ms, S2: ms, S4: ms } 없음 → 추가. gateDurationLong 은 msBy 가 있으면 result.json 대신 그 값을 씀",
+        "verify": "실제 events.jsonl 로 gateDurationLong 실행했을 때 '검사별 소요 기록 없음' 건수. 지금 잰 값 7건 중 7건(2026-12-09 20:04). 이 변경 뒤 새 게이트 기록은 0건이 기대값",
+        "rollback": "orch-selfcheck.js, t_orch_usercheck.js 를 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203112020_SELF"
 }

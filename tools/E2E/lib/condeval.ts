@@ -27,10 +27,27 @@ function weekMonday(a: string, ctx: CondCtx): string {
   return ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1 - t.getDay()));
 }
 
+// VMO 20261205185345_SELF: 화면 사실 폴더 = 맥락 해석기(vibe-ctx resolve) project.expectDir(전환 NSCM = Doc/asisfacts 종전 값, 신규 greenfield, generative = 요구 원장).
+//   na = AS-IS 단계(2)가 대상 아닌 프로젝트의 사유 글(AS-IS 원문에서만 나오는 검사는 이 값이 있으면 하지 않음), 대상이면 ''. 해석 실패 = 종전 경로. 프로세스에서 1번만 계산
+let FACTS: { dir: string; na: string } | undefined;
+export function factsCtx(): { dir: string; na: string } {
+  if (FACTS) return FACTS;
+  const tools = path.resolve(__dirname, '..', '..');
+  let f = { dir: path.join(tools, '..', 'Doc/asisfacts'), na: '' };
+  try {
+    const c = require(path.join(tools, 'VibeManager', 'vibe-ctx.js')); const r = c.resolve({ cwd: process.cwd() }); const st = c.stageApplies(r, 2);
+    const isNew = (c.NEW_KINDS || []).includes(r.project.kind);
+    f = { dir: r.project.expectDir || f.dir, na: isNew || st.applies === false ? `대상 아님(AS-IS 단계 대상 아님: ${st.reason || r.project.kind})` : '' };
+  } catch { /* 해석 실패 = 종전 경로 */ }
+  return (FACTS = f);
+}
+/** 화면 사실 파일 경로(<expectDir>/screens/<ID>/...) */
+export const screenFact = (id: string, ...names: string[]): string => path.join(factsCtx().dir, 'screens', id, ...names);
+
 // 2026-11-18: 화면 공통 코드 값(Doc/asisfacts/screens/<ID>/lookups.json · facts_lockrules) — 문맥에 lookups 가 없을 때 쓰는 화면 기본값
 let DEFAULT_LOOKUPS: Record<string, Record<string, string[]>> | undefined;
 export function useScreenLookups(id: string): void {
-  try { const ROOT = path.resolve(__dirname, '..', '..', '..'); const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'lookups.json'), 'utf8')) as { types?: Record<string, Record<string, string[]>> }; DEFAULT_LOOKUPS = j.types; } catch { DEFAULT_LOOKUPS = undefined; }
+  try { const j = JSON.parse(fs.readFileSync(screenFact(id, 'lookups.json'), 'utf8')) as { types?: Record<string, Record<string, string[]>> }; DEFAULT_LOOKUPS = j.types; } catch { DEFAULT_LOOKUPS = undefined; }
 }
 
 function evalAtom(a: string, ctx: CondCtx): boolean {
@@ -51,6 +68,8 @@ function evalAtom(a: string, ctx: CondCtx): boolean {
   if (mex) {
     if (!ctx.rows) throw new Unknown(`${a} — 조회 결과 전체 행 문맥 없음`);
     const preds = split(mex[1], '&&').map(c => { const q = /^\s*(\w+)\s*(==|!=)\s*(?:COL\((\w+)\)|"([^"]*)")\s*$/.exec(c); if (!q) throw new Unknown(`EXISTS 절 해석 불가: ${c}`); const want = q[3] !== undefined ? ctx.col(q[3]) : q[4]; if (want == null) throw new Unknown(`COL(${q[3]}) 없음`); return { k: q[1], eq: q[2] === '==', want }; });
+    // 2026-12-10 VMO 20261209232524_SELF: 조회 결과가 1행 이상인데 어느 행에도 그 키가 없으면 평가 불가(SSP0200 OPERATION_GROUP 은 TO-BE 응답에 없을 수 있음 · 종전 '' 비교 = 잠금 아님 오판)
+    if (ctx.rows.length) for (const pr of preds) if (!ctx.rows.some(r => Object.keys(r).some(z => z.toUpperCase() === pr.k.toUpperCase()))) throw new Unknown(`EXISTS 키 없음: ${pr.k}`);
     return ctx.rows.some(r => preds.every(pr => { const key = Object.keys(r).find(z => z.toUpperCase() === pr.k.toUpperCase()); const v = key ? String(r[key] ?? '') : ''; return pr.eq ? v === pr.want : v !== pr.want; }));
   }
   // 2026-11-12 T264: AUTH = AS-IS 편집 권한 플래그(bEdit_Auth) — 문맥에 권한 여부가 있을 때만 평가

@@ -7,7 +7,7 @@ import { measurable as precond } from '../../../tools/E2E/lib/precond';
 import { fillPrereq } from '../../../tools/E2E/lib/prereq';  // 2026-11-09 T176 선행 칸(AS-IS 사용자 순서)
 import * as fs from 'node:fs';
 import { asisDeleteNewOnly, asisInsertGuard, asisInsertNoop } from '../../../tools/E2E/lib/newrow';
-import { gridSheetsResolved } from '../../../tools/E2E/lib/sheetid';  // 2026-11-10 T203
+import { gridSheetsResolved, pickSheetGrid } from '../../../tools/E2E/lib/sheetid';  // 2026-11-10 T203
 import { createHash } from 'node:crypto';
 import * as path from 'node:path';
 import type { Locator } from '@playwright/test';
@@ -1021,9 +1021,14 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     // H5 · A5(컬럼) · D5 — 조회 직후(편집 전) 판정
     const a5Diff: { b: string; want: boolean; shown: boolean }[] = [];  // A5 화면 행에 누락·추가 컬럼을 이름으로 적기 위해 모은다(2026-10-29)
     for (const { x, c } of cols) {
-      const b = c.name || ''; const info = await colInfoOf(b);
+      const b = c.name || ''; let info = await colInfoOf(b);
       if (x.rule_id === 'H5') {
-        if (!info) { put(x.row_id, all.includes(b) ? 'NA' : '판정필요', `${b} 현재 그리드에 없음 — 표시 여부는 A5`); continue; }
+        // 2026-12-11 20261204035716_SELF: 처음 보이는 그리드에 없는 칸은 A5 와 같은 경로(shownIn → AS-IS 시트의 TO-BE 그리드)로 그 그리드를 지정해 다시 읽는다. 못 찾으면 측정 경로 없음
+        if (!info) {
+          const sh = shownIn(b).sheet || '';
+          if (sh) { const psg = await pickSheetGrid(p, ID, sh).catch(() => ({ ok: false, how: '시트 판정 오류' })); if (psg.ok) info = await colInfoOf(b).catch(() => null); await probe.pickGrid(p, null).catch(() => undefined); }
+          if (!info) { put(x.row_id, 'ERROR', `[측정 경로 없음] ${b} 메인 그리드와 AS-IS 시트 ${sh || '미확정'} 의 TO-BE 그리드에 칸 없음 — 라벨 미측정(표시 여부는 A5)`); continue; }
+        }
         if (!c.asisLabel) { put(x.row_id, '판정필요', `${b} TO-BE 헤더 '${info.header}' — AS-IS 라벨(grid_effective·grid_rule) 없음`); continue; }
         const hdr = info.header.replace(/\*/g, ''); const same = nrm(hdr) === nrm(c.asisLabel);
         const metaLbl = (c.tobeMeta?.column_label_name || '').replace(/\*/g, '');
@@ -1822,7 +1827,15 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
   test('W4 M4 팝업 선택값 반영 = AS-IS', async ({ nscm }) => {
     test.setTimeout(600_000);
     const p = nscm.page;
-    const tr = rows.filter(x => x.rule_id === 'M4').map(x => ({ x, c: condOf(x) })).filter(({ c }) => c.m4 && c.m4.length);
+    const tr0 = rows.filter(x => x.rule_id === 'M4').map(x => ({ x, c: condOf(x) })).filter(({ c }) => c.m4 && c.m4.length);
+    // VMO 20261204035714_SELF: 넣을 칸 0개(mapping_trace m4 targets [])인 항목은 측정 대상에서 뺀다. 남은 항목이 0개인 행은 해당없음
+    const tr: typeof tr0 = [];
+    for (const t of tr0) {
+      const ms = (t.c.m4 || []).filter(m => (m.targets || []).length > 0);
+      if (ms.length) { tr.push({ x: t.x, c: { ...t.c, m4: ms } }); continue; }
+      const hs = (t.c.m4 || []).map(m => `${m.handler || m.trigger} 팝업(${m.popup || '?'})`).join(', ');
+      put(t.x.row_id, 'NA', `AS-IS ${hs} 뒤 행에 값을 넣는 문장 없음(넣을 칸 0개, mapping_trace m4) — 선택값 반영 대상 아님`.slice(0, 600));
+    }
     if (!tr.length) return;
     const r = await openReady(nscm);
     if (!r.authorized) { for (const { x } of tr) put(x.row_id, 'ERROR', '화면 권한 없음'); return; }
@@ -1830,7 +1843,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     if (n0 <= 0) { for (const { x } of tr) put(x.row_id, 'ERROR', '[측정 전제 미충족] Division 후보 순회 뒤에도 조회 0행 — 팝업 프로브 불가'); return; }  /* VMO 20261126130850_SELF_3 */
     const ex = await probe.findRow(p, 'existing'); if (!ex) return;
     const pcolTrig = pcolTrigger();  // D4
-    const done = new Map<string, { ok: boolean; ev: string }>();
+    // VMO 20261204035715_SELF: measured = 팝업을 열고 고른 경우 true. false(트리거 그리드 0행, 셀 위치 확인 불가, 팝업 열림 감지 실패 등)면 ERROR '[측정 실패]' 로 적고 '값 미반영' 꼬리를 붙이지 않는다
+    const done = new Map<string, { ok: boolean; ev: string; measured?: boolean }>();
     for (const { x, c } of tr) {
       const col = c.name || '';
       for (const m of c.m4 || []) {
@@ -1879,9 +1893,10 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
           if (await dlg.isVisible().catch(() => false)) await closeVisibleDialogs(nscm);
           const after = Object.fromEntries(await Promise.all(m.targets.map(async t => [t, (await probe.value(p, useRow, t)) ?? ''] as const)));
           const changed = m.targets.filter(t => before[t] !== after[t]); const filled = m.targets.filter(t => after[t]);
-          done.set(m.trigger, { ok: filled.length > 0 || changed.length > 0, ev: `${m.trigger} 더블클릭 → Distribution Route 팝업(${m.popup || 'ROUTE_ID 더블클릭'}) ${picked ? '행 선택 후 OK' : 'OK(현재 행 적용)'} → 대상 ${m.targets.length}개 중 채워짐 ${filled.length} · 변경 ${changed.length}: ${m.targets.slice(0, 12).map(t => `${t}='${String(after[t]).slice(0, 12)}'`).join(', ')}` });
+          done.set(m.trigger, { ok: filled.length > 0 || changed.length > 0, measured: true, ev:`${m.trigger} 더블클릭 → Distribution Route 팝업(${m.popup || 'ROUTE_ID 더블클릭'}) ${picked ? '행 선택 후 OK' : 'OK(현재 행 적용)'} → 대상 ${m.targets.length}개 중 채워짐 ${filled.length} · 변경 ${changed.length}: ${m.targets.slice(0, 12).map(t => `${t}='${String(after[t]).slice(0, 12)}'`).join(', ')}` });
         }
         const d = done.get(m.trigger)!;
+        if (!d.measured) { put(x.row_id, 'ERROR', ('[측정 실패] ' + d.ev).slice(0, 600)); continue; }
         if (col && m.targets.includes(col)) {
           const v = d.ev.includes(`${col}='`) ? (/(?:^|, )COL='([^']*)'/.exec(d.ev.replace(col, 'COL')) || [])[1] ?? '' : '';
           put(x.row_id, !d.ok ? 'FAIL' : v ? 'PASS' : 'NA', `${col}: ${d.ev}`.slice(0, 600) + (!d.ok ? ' — 팝업에서 가져온 값이 행에 하나도 반영되지 않음' : v ? '' : ` — ${col} 은 비어 있음(선택 Route 에 값이 없을 수 있음 · 컬럼 단위 확정 판정은 W4d 팝업 데이터 대조)`));

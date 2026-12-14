@@ -15,6 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+# 개선안 20261205192502_SELF: 신규 프로젝트(AS-IS 단계 2 대상 아님)에서 원천 파일이 없으면 main 에서 대상 아님
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _ST2 = _vc_stage(_vc_resolve(), 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: ASIS_NA = ''
 VD = os.path.join(ROOT, 'Doc', 'verify')
 
 # (유형 id, 이름, 사유 정규식, 고칠 것)
@@ -84,6 +90,10 @@ def main():
     if '--selftest' in sys.argv:
         return selftest()
     src = os.path.join(VD, '_proof_backlog_detail.csv')
+    if not os.path.exists(src):
+        if ASIS_NA:
+            print(f'backlog_types: {ASIS_NA}, 원천 파일 없음 Doc/verify/_proof_backlog_detail.csv'); return 0
+        print(f'[ERROR] backlog_types: 원천 파일 없음 {src}'); return 2
     rows = list(csv.DictReader(open(src, encoding='utf-8-sig')))
     tot_in = 0; agg = {}; un = {}
     for r in rows:

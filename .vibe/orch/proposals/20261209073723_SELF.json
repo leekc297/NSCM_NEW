@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:37:23+09:00",
   "ms": 1796769443358,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|webviewactionnoack",
   "title": "사용자 지적 감지기 추가 U70 webviewActionNoAck: 작업 고르기 단추를 눌러도 반응 없음",
   "evidence": "사용자 지적(2026-12-04T02:14:00+09:00) \"작업 고르기 를 눌러도 아무 반응이 없습니다.\"",
@@ -40,7 +40,52 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T20:35:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T20:36:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7075, FAIL 2)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261209_self2035"
+    },
+    {
+      "at": "2026-12-09T20:36:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 20:40:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T20:42:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7088, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-09 20:42:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209204222_SELF"
+    },
+    {
+      "at": "2026-12-09T20:42:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 20:37~20:40. ① node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 618 'ALL PASS' → 반영 뒤 PASS 631 'ALL PASS'(U70 13건 포함, 예: 'PASS U70 응답 송신 없음 = 실패', 'PASS U70 10초 뒤 늦은 응답 = 실패(늦은 응답 표시)'). ② node --check orch-usercheck.js: syntax-ok. ③ python tools/Docs/doc_style · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-09T20-36-53_20261209073723SELF_claude_orch.log",
+      "sec": 227,
+      "costUsd": 1.1183265999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U70",
@@ -67,12 +112,66 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "park": {
-    "group": "기능 추가",
-    "at": "2026-12-09 07:53:10",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796816102421,
+  "autoFp": "ef95d23b25",
+  "applyStartMs": 1796816211340,
+  "aiEndMs": 1796816440906,
+  "verifyJudge": {
+    "at": "2026-12-09T20:40:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801954390048,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 7088, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261209_self2035",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796816541717,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 PASS 618 ALL PASS(2026-12-09 20:37:46) → 반영 뒤 PASS 631 ALL PASS(20:38:34). 새 감지기 U70 통과 표본(2초 뒤 pickData 응답) 및 실패 표본(응답 없음, 10초 늦은 응답, 다른 창, 다른 type) 13건 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-09 20:37~20:40. ① node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 618 'ALL PASS' → 반영 뒤 PASS 631 'ALL PASS'(U70 13건 포함, 예: 'PASS U70 응답 송신 없음 = 실패', 'PASS U70 10초 뒤 늦은 응답 = 실패(늦은 응답 표시)'). ② node --check orch-usercheck.js: syntax-ok. ③ python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 374 | 위반 0' (반영 전 0 → 반영 뒤 0). ④ node tools/VibeManager/test/run_all.js tools/VibeManager: 'SOME FAIL 파일 270/272 PASS 7088 FAIL 2'. 실패 2건 t_proc_registry.js(msg-guard.js), t_spec_ctx.js(N1 35키)는 반영 전부터 어긋난 항목",
+    "note": "DETECTORS 에 webviewActionNoAck 추가: 받은 단추 명령(params.cmds, 기본 pickTask → pickData) 뒤 ackSec(5초) 안에 같은 창으로 응답 type 송신이 없으면 fail. 늦은 응답은 상세에 'N초 뒤'로 적음. 받은 지 5초가 안 된 기록, 하루 지난 기록, 기록 없음은 판정 안 함. 기록 함수 noteWv(dir, win, type)와 wvClear 를 export 하고 메모리에 최근 400건을 남김. user_checks.json U70 pending-detector → active, params ackSec 5, cmds pickTask: [pickData]. 대상 목록의 다른 test 파일 20개는 run_all 에서 새로 어긋난 것이 없어 수정하지 않음. workbench.js 는 targets 밖이라 noteWv 호출을 넣지 않음. 넣기 전까지 U70 은 기록 0건이라 실제 실행에서 판정하지 않음(아래 followups).",
+    "followups": [
+      {
+        "title": "workbench.js 웹뷰 메시지 수신·송신 기록에 noteWv 호출 추가(U70 판정 자료)",
+        "evidence": "tools/VibeManager/workbench.js:4522 case 'pickTask' 수신, 4529 postMessage pickData, 358 pickPost pickData 에 orch-usercheck noteWv 호출 없음. 반영된 webviewActionNoAck 는 noteWv 기록만 읽음",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "before_after": "웹뷰 메시지 수신(onDidReceiveMessage m.type), 송신(wb.post, panel.webview.postMessage, pickPost) 기록 없음 → 수신 때 noteWv('in', 창 id, m.type), 송신 때 noteWv('out', 창 id, msg.type) 호출. 창 id 는 수신과 송신에 같은 값을 씀",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 와 workbench.js 정적 검사(noteWv('in' 과 noteWv('out' 줄 있음). 지금 workbench.js 의 noteWv 호출 0건. 이 변경 뒤 기대값: 1건 이상, VMA 작업 고르기를 누르면 U70 실패 0건",
+        "rollback": "workbench.js 의 noteWv 호출 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209073723_SELF"
 }

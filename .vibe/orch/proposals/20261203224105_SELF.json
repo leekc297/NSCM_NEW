@@ -24,5 +24,5 @@
   "check": "FU",
   "selfKey": "FU|20261203123303_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/asset_class.csv"
 }

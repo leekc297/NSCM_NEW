@@ -3,7 +3,7 @@
   "at": "2026-12-05T14:06:46+09:00",
   "ms": 1796447206020,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ln|applyfail|work item absolute verify",
   "title": "BATCH JOB 작업 항목 판정 분리: 결과 기대값 실패는 반영 실패가 아니라 작업 결과와 추가 항목으로 처리",
   "evidence": "orch-batch.js:292, 314 / orch-improve.js:54, 917 / orch-verify.js:53~61, 121 / 20261204230943_SELF 이력 13:27:19, 20261202234725_SELF_2 이력 02:01:47, 02:02:26 · 진단 사다리 묶음 L3|applyfail| (신규)",
@@ -86,7 +86,68 @@
   "levelWhy": "같은 원인의 반영 실패 2건(7일). BQ 작업 항목 95건이 같은 형태의 절대값 verify를 쓰고 있음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T16:12:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T16:12:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8063, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:09:57), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261212_self1612"
+    },
+    {
+      "at": "2026-12-12T16:12:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 16:19:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T16:30:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 70개 파일 통과, 시험 66개 통과(54.3초), 문장 규칙 위반 2 · 627.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-verify.js · 창 다시 로드 뒤 적용 orch-batch.js, orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 16:30:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261212163027_SELF"
+    },
+    {
+      "at": "2026-12-12T16:30:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-12 16:14~16:18 실행. 반영 전 → 반영 뒤: '위반 0' fail 입력 verified false(실행한 항목 실패 1건(v1)) → true(findings 1건), 20261202234725_SELF_2 원문 false → true(findings 1건), work 없는 안 false → false. t_orch_verify.js ALL PASS → ALL PASS(PASS 64건), t_orch_batch.js ALL PASS → ALL PASS. node --check 3개 파일 통과. 관련 시험  · 변경 10개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T16-12-59_20261205140646SELF_claude_orch.log",
+      "sec": 414,
+      "costUsd": 2.1363822,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_verify.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T16:41:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-12T17:06:37+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "plain": {
     "what": "BATCH JOB의 조사·검사 작업이 결함을 찾으면 '반영 실패'로 끝나지 않습니다. 작업 결과로 남기고, 찾은 결함은 추가 항목으로 등록합니다.",
     "risk": "work 판정이 틀려 코드 수정 안이 work로 분류되면, 대상 밖 절대값 실패가 합격으로 넘어갑니다. targets에 코드 파일이 1개라도 있으면 work false로 고정해서 막습니다.",
@@ -188,7 +249,97 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797059538139,
+  "autoFp": "24e2a36181",
+  "applyStartMs": 1797059578155,
+  "aiEndMs": 1797059993904,
+  "verifyJudge": {
+    "at": "2026-12-12T16:19:59+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 70개 파일 통과, 시험 66개 통과(54.3초), 문장 규칙 위반 2 · 627.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1612",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-verify.js"
+  ],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797060626344,
+  "synced": [
+    "orch-batch.js",
+    "orch-improve.js",
+    "orch-verify.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_verify.js: 20261204230943_SELF verify '위반 0'(work true)에 fail 결과를 넣은 시험 추가, PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전(16:14:45, node -e 로 같은 입력) verified false, 실패 1건(v1) → 반영 뒤 verified true, findings 1건, fails 0건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "20261202234725_SELF_2 verify 원문 재현 시험 추가. 반영 전 verified false, 실패 1건 → 반영 뒤 verified true, findings 1건"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "t_orch_verify.js PASS 줄 반영 뒤 64건. 이번에 더한 시험 14건(판정 9, 가짜 claude 반영 5), 기대 +2 이상"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "work 없는 안에 같은 두 입력: verified false, fails 1건씩 유지(시험 1건 추가). 반영 경로에서도 apply-failed 유지 시험 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-verify.js",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_verify.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-12 16:14~16:18 실행. 반영 전 → 반영 뒤: '위반 0' fail 입력 verified false(실행한 항목 실패 1건(v1)) → true(findings 1건), 20261202234725_SELF_2 원문 false → true(findings 1건), work 없는 안 false → false. t_orch_verify.js ALL PASS → ALL PASS(PASS 64건), t_orch_batch.js ALL PASS → ALL PASS. node --check 3개 파일 통과. 관련 시험 t_orch_plans, t_orch_worklist, t_orch_improve, t_followups_failed, t_followup_dup, t_orch_selfapply, t_wave_own_fail, t_wave_early_close, t_orch_applyfail, t_orch_postcheck 10개 ALL PASS. 문장 규칙 위반 orch-batch.js 2 → 2, orch-verify.js 0 → 0, orch-improve.js 0 → 0. run_all.js 는 묶음 지시에 따라 미실행",
+    "note": "승인 내용에 더한 제한 1건: work 는 대상이 전부 Doc, _analysis, .vibe 안이고 Doc/_rules* 가 아닐 때만 저장하고, 아니면 이력에 사유를 적고 일반 개선안으로 판정함. 코드 수정 안이 검증 실패인데 합격하는 것을 막기 위함. 먼저 반영된 안 8건 뒤에도 이 문제는 남아 있었음(반영 전 재현으로 확인).",
+    "followups": [
+      {
+        "title": "반영 실패 진단이 고쳐 올린 안에 작업 항목(work) 표시가 이어지지 않음",
+        "evidence": "tools/VibeManager/orch-selfcheck.js 의 revise 처리 imp.add(Object.assign({}, np, { sig, check, selfKey, evidence }), 'self') 가 원래 안(pick)의 work 를 넘기지 않음. 산출물 없음 등으로 실패한 작업 항목을 고쳐 올리면 일반 개선안으로 판정되어 '위반 0' 같은 기대값 실패가 다시 반영 실패가 됨",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_applyfail.js"
+        ],
+        "before_after": "revise 로 올린 안에 work 없음 → 원래 안의 work 가 true 면 새 안에도 work true 를 넘김(orch-improve.js add 가 대상 자리를 다시 확인)",
+        "verify": "node tools/VibeManager/test/t_orch_applyfail.js: work true 인 실패 안을 revise 로 고쳐 올리는 시험 1건 추가. 새 안의 work 반영 전 미측정 → 반영 뒤 기대 true",
+        "rollback": "두 파일을 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205140646_SELF",
+  "earlyClosed": "2026-12-12T16:30:27+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

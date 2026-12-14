@@ -2,6 +2,7 @@
 """스크롤 · 키 입력 · 붙여넣기 분기 실행 (2026-11-14, 플랜 P6-2)
 
   python tools/AsisLive/asis_live_scen_event.py <ID> [ID ...] [--scroll] [--key] [--paste]     (셋 다 생략 = 셋 다)
+  python tools/AsisLive/asis_live_scen_event.py <ID> [--scroll|--key|--paste] --only=<목록 파일>   (한 줄에 시나리오 ID 1개 · 목록 분기와, 목록 밖이지만 정적 판정이 없는 분기만 실행 · 실행 분기 0건이면 런처를 띄우지 않음 · 규칙 = asis_live_scen_run.only_pick · 2026-12-10)
 대상  Doc/asislive/<ID>/scenarios_cov.csv 의 진입점
         스크롤     event:<그리드>.TopChange | LeftChange
         키 입력    event:<그리드·입력 상자>.KeyDown | KeyUp | KeyPress
@@ -47,6 +48,17 @@ def targets(mid):
             lst = out[k].setdefault((ctl, m.group(2)), [])
             if r["scenario_id"] not in [x["id"] for x in lst]: lst.append({"id": r["scenario_id"], "text": txt})
             if any(I.SAVE.search(x.split(".")[-1]) for x in (r.get("endpoints") or "").split(";") if x.strip()) and r["scenario_id"] not in out["save_like"].setdefault(k, []): out["save_like"][k].append(r["scenario_id"])
+    return out
+
+
+def only_filter(mid, t):
+    """2026-12-10 VMO 20261203170718_SELF: --only 목록(SR.ONLY)이 있으면 스크롤·키·붙여넣기 분기를 실행 분기(SR.only_pick 규칙)로 줄인다. 없으면 t 그대로.
+       save_like 는 줄이지 않는다(종전 안전 판정 유지)"""
+    go = SR.only_go(mid, {x["id"] for k in ("scroll", "key", "paste") for v in t[k].values() for x in v})
+    if go is None: return t
+    out = {"save_like": t["save_like"]}
+    for k in ("scroll", "key", "paste"):
+        out[k] = {ce: hit for ce, hit in ((ce, [x for x in v if x["id"] in go]) for ce, v in t[k].items()) if hit}
     return out
 
 
@@ -161,9 +173,11 @@ def main():
     av = sys.argv[1:]; ids = [a.upper() for a in av if not a.startswith("-")]
     kinds = [k for k in ("scroll", "key", "paste") if ("--" + k) in av] or ["scroll", "key", "paste"]
     if not ids: print(__doc__); return 2
+    SR.ONLY = SR.only_ids(av)                                # 2026-12-10 --only=<목록 파일> · 종전에는 허용만 하고 targets 전체(정적 분기 포함)를 실행함
     plan = {}; work = []
     for m in ids:
-        t = targets(m); ks = []
+        t = only_filter(m, targets(m)); ks = []
+        if SR.ONLY is not None: print("[%s] 실행 대상 %s" % (m, " · ".join("%s %d" % (KN[k], sum(len(v) for v in t[k].values())) for k in kinds)), flush=True)
         for k in kinds:
             if not t[k]: continue
             if t["save_like"].get(k): print("[%s] %s 분기에 저장 계열 호출이 있는 분기 %d개 — 실행하지 않음" % (m, KN[k], len(t["save_like"][k]))); continue

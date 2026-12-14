@@ -1,42 +1,280 @@
 {
- "id": "20261203170718_SELF",
- "at": "2026-12-03T17:07:18+09:00",
- "ms": 1796285238717,
- "source": "self",
- "status": "pending",
- "sig": "asis_live_scen_input.py asis_live_scen_event.py 가 only 목록을 읽지 않음",
- "title": "asis_live_scen_input.py, asis_live_scen_event.py 가 --only= 목록을 읽지 않음",
- "evidence": "tools/AsisLive/asis_live_scen_input.py:167, asis_live_scen_event.py:159 는 --only= 를 허용 옵션으로만 거르고 main 에서 쓰지 않음. targets() 전체(정적 분기 포함)를 실행함. open_proposals 의 20261201103046_SELF 는 asis_live_scen_run.py 만 대상",
- "targets": [
-  "tools/AsisLive/asis_live_scen_input.py",
-  "tools/AsisLive/asis_live_scen_event.py"
- ],
- "before_after": "전: --only= 무시, targets 전체 실행. 후: --only=<목록 파일> 이 있으면 그 파일의 분기 ID 로 targets 를 거름(빈 목록이면 런처 안 띄움)",
- "verify": "DMF0042 scen_input targets 55개 중 동적 54개(16:37:54 측정). 반영 뒤 --only 적용 시 input 실행 대상 55 → 54 기대. 실행 대상 수 출력은 반영 전 미측정",
- "rollback": "두 파일을 반영 전 백업으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201103044_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203170718_SELF",
+  "at": "2026-12-03T17:07:18+09:00",
+  "ms": 1796285238717,
+  "source": "self",
+  "status": "applied",
+  "sig": "asis_live_scen_input.py asis_live_scen_event.py 가 only 목록을 읽지 않음",
+  "title": "asis_live_scen_input.py, asis_live_scen_event.py 가 --only= 목록을 읽지 않음",
+  "evidence": "tools/AsisLive/asis_live_scen_input.py:167, asis_live_scen_event.py:159 는 --only= 를 허용 옵션으로만 거르고 main 에서 쓰지 않음. targets() 전체(정적 분기 포함)를 실행함. open_proposals 의 20261201103046_SELF 는 asis_live_scen_run.py 만 대상",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_input.py",
+    "tools/AsisLive/asis_live_scen_event.py"
+  ],
+  "before_after": "전: --only= 무시, targets 전체 실행. 후: --only=<목록 파일> 이 있으면 그 파일의 분기 ID 로 targets 를 거름(빈 목록이면 런처 안 띄움)",
+  "verify": "DMF0042 scen_input targets 55개 중 동적 54개(16:37:54 측정). 반영 뒤 --only 적용 시 input 실행 대상 55 → 54 기대. 실행 대상 수 출력은 반영 전 미측정",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T04:59:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:00:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0500"
+    },
+    {
+      "at": "2026-12-10T05:00:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:03:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:03:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-10 05:00:39 반영 전: DMF0042 셀 값 입력 대상 55(동적 54, 정적 우선 1), 이벤트 대상 2. 반영 전에는 --only 무시, 실행 대상 수 출력 미측정 → 05:02:43 반영 뒤: python -m py_compile 두 파일 COMPILE_OK. --only 적용 셀 값 입력 55 → 54, 이벤트 2 → 1. --only 없음 55 유지. 실행 분기 0건이면 런처 안 띄우고 rc 0. git diff --stat 두 파일 29줄 추가 3줄 삭제 · 변경 21개 파일 · 대상 목록 밖 변경 10개: Doc/e2e/results/html/index.html, Doc/e2e/results/results.json, Doc/verify/_engine_selfcheck.json, Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T05-00-10_20261203170718SELF_claude_orch.log",
+      "sec": 215,
+      "costUsd": 1.0727408,
+      "files": [
+        "Doc/e2e/results/html/index.html",
+        "Doc/e2e/results/results.json",
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "tools/Analysis/ssp_it_precheck/dbeaver.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Recon/xlsx_to_csv.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v4.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v3.xlsx"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:11+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:12+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:20:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:20:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0520"
+    },
+    {
+      "at": "2026-12-10T05:20:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:20:22+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:10:11.962Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:20:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:20:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-10 05:00:39 반영 전: DMF0042 셀 값 입력 대상 55(동적 54, 정적 우선 1), 이벤트 대상 2. 반영 전에는 --only 무시, 실행 대상 수 출력 미측정 → 05:02:43 반영 뒤: python -m py_compile 두 파일 COMPILE_OK. --only 적용 셀 값 입력 55 → 54, 이벤트 2 → 1. --only 없음 55 유지. 실행 분기 0건이면 런처 안 띄우고 rc 0. git diff --stat 두 파일 29줄 추가 3줄 삭제 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-00-10_20261203170718SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:27+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:29:28+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T05:40:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T05:40:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0540"
+    },
+    {
+      "at": "2026-12-10T05:40:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T05:40:19+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:29:27.954Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10T05:40:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T05:40:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-10 05:00:39 반영 전: DMF0042 셀 값 입력 대상 55(동적 54, 정적 우선 1), 이벤트 대상 2. 반영 전에는 --only 무시, 실행 대상 수 출력 미측정 → 05:02:43 반영 뒤: python -m py_compile 두 파일 COMPILE_OK. --only 적용 셀 값 입력 55 → 54, 이벤트 2 → 1. --only 없음 55 유지. 실행 분기 0건이면 런처 안 띄우고 rc 0. git diff --stat 두 파일 29줄 추가 3줄 삭제 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-10T05-00-10_20261203170718SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:45:46+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:45:46+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-11T16:49:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-11T16:50:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 16:49:35), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261211_self1649"
+    },
+    {
+      "at": "2026-12-11T16:50:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-11T16:50:09+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:45:46.881Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-11T16:51:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-11T16:51:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-10 05:00:39 반영 전: DMF0042 셀 값 입력 대상 55(동적 54, 정적 우선 1), 이벤트 대상 2. 반영 전에는 --only 무시, 실행 대상 수 출력 미측정 → 05:02:43 반영 뒤: python -m py_compile 두 파일 COMPILE_OK. --only 적용 셀 값 입력 55 → 54, 이벤트 2 → 1. --only 없음 55 유지. 실행 분기 0건이면 런처 안 띄우고 rc 0. git diff --stat 두 파일 29줄 추가 3줄 삭제 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-10T05-00-10_20261203170718SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201103044_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796975390459,
+  "autoFp": "4199b9b9e5",
+  "applyStartMs": 1796975407586,
+  "aiEndMs": 1796975410568,
+  "verifyJudge": {
+    "at": "2026-12-11T16:50:14+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 실패 1, 시험 298/299개 파일 통과(PASS 7911, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261211_self1649",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c I.targets('DMF0042') 05:00:39: 셀 값 입력 대상 55, 시트 전환 0, scen_units.csv 분류 Counter({'동적': 54, '정적 우선': 1}). 측정값과 같은 55개 중 동적 54개"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "05:02:43 python -c 로 I.main() 실행(R.acquire_lock 을 False 로 바꿔 런처 띄우지 않음) DMF0042 --only=Doc/asislive/DMF0042/scen_only_input.txt: '[DMF0042] --only 목록 6행 · 실행 분기 54(목록 1 + 정적 판정 목록에 없어 남긴 분기 53) · 정적 판정으로 뺀 분기 1', '[DMF0042] 실행 대상 시트 전환 0 · 셀 값 입력 54'. --only 없음 = 55. 55 → 54 기대와 일치. 이벤트 도구 E.main() --only=scen_only_event.txt: 대상 2 → '실행 대상 스크롤 0 · 키 입력 1 · 붙여넣기 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 실행 대상 수 출력 미측정(종전 코드에 출력 없음). 반영 뒤 '[ID] 실행 대상 …' 줄 출력 확인(위 05:02:43 출력). 실행 분기 0건 경우(전 분기 정적으로 바꾸고 목록에 없는 ID 1개): '실행 분기 0 … 정적 판정으로 뺀 분기 55', '시트 전환·셀 값 입력 실행 분기(--only 적용) 없음 — 런처를 띄우지 않음', rc 0"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_scen_input.py",
+      "tools/AsisLive/asis_live_scen_event.py"
+    ],
+    "verify_result": "2026-12-10 05:00:39 반영 전: DMF0042 셀 값 입력 대상 55(동적 54, 정적 우선 1), 이벤트 대상 2. 반영 전에는 --only 무시, 실행 대상 수 출력 미측정 → 05:02:43 반영 뒤: python -m py_compile 두 파일 COMPILE_OK. --only 적용 셀 값 입력 55 → 54, 이벤트 2 → 1. --only 없음 55 유지. 실행 분기 0건이면 런처 안 띄우고 rc 0. git diff --stat 두 파일 29줄 추가 3줄 삭제",
+    "note": "SR.only_ids, SR.only_go(버튼 분기 실행 도구 공용 규칙) 재사용. 목록 파일이 비거나 없으면 종전처럼 전체 실행. 실행 분기 0건이면 런처 안 띄움. 저장 계열 분기 안전 판정(input_save_like, save_like)은 거르지 않고 종전 유지. 확인은 런처 시작 함수를 바꿔 끼운 python -c 로만 했고, 실측 런처 실행은 하지 않음. DMF0042 scen_only_input.txt 는 11-26 22:51 파일이라 목록 6행 중 대상과 겹치는 행 1, 나머지 53은 정적 판정이 없어 남긴 분기. 추가 확인 후보: 버튼 분기 실행 도구 주석의 'scen_input.only_ids 와 같은 규칙' 표기(대상 밖이라 고치지 않음)",
+    "followups": []
+  },
+  "snap": "prop_20261203170718_SELF",
+  "earlyClosed": "2026-12-10T05:40:23+09:00",
+  "noWave": true,
+  "appliedMs": 1796975512540
 }

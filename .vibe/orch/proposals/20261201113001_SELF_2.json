@@ -119,15 +119,8 @@
   "check": "S13",
   "selfKey": "S13|R328|tools/Harness/hooks/harness-gen-context.ps1",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-03 18:26:24",
-    "by": "사용자 지시 2026-12-03 재취합",
-    "from": "묶음 밖"
-  },
-  "autoWaitMs": 1801473984264,
   "autoTried": false,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "waitNote": "",
   "applyStartMs": 1796344550517,
   "aiEndMs": 1796344816912,
   "result": {

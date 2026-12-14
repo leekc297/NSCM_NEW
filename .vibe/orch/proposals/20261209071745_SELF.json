@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:17:45+09:00",
   "ms": 1796768265789,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn 수정 버튼 이번 달 칸 위치 icurcol 범위 예외 행 추가",
   "title": "DMF0044 수정 버튼 이번 달 칸 위치 iCurCol 범위 예외 행 추가",
   "evidence": "입력 key L3|DMF0044 EditButton 근사 칸 범위(EditButton:337, 359). DMF0044_Sales_Reports.cs:287 sCurMonth = 오늘 yyyyMM, 288 iStartCol = MEASURE 다음 칸. 295~315 에서 iCurCol 을 정함: 첫 M_ 칸이 이번 달 이상이거나 clbType REPORT_BP_M 이면 시작 칸, 마지막 M_ 칸이 이번 달 미만이면 마지막 칸, 그 밖에는 M_<이번 달> 칸. M_ 칸 목록은 제목 SP DM.DMF0044_GET_SPREAD_TITLE(cs:225) 결과임. 337 LockRange(iRow, iStartCol, iRow, iCurCol - 1), 359 LockRange(iRow, iCurCol, iRow, GetMaxColumnIndex()) 는 이 칸 순서로 정해짐. 같은 구조의 DMF0003 예외 행 20, 25 와 같은 근거임.",
@@ -20,17 +20,101 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T08:25:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T08:28:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7441, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0825"
+    },
+    {
+      "at": "2026-12-10T08:28:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T08:31:33+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 1개(tools/Harness/rules/lockfacts_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-10T08:34:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 110개 파일 실패 1, 시험 277/279개 파일 통과(PASS 7445, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T08:34:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. lockfacts_scan.py 12-10 08:29:22 → 08:30:52: L3 19 → 17, 묶음 25 → 24, 대상 묶음 2건 → 0, 예외 846 → 848, L2 35 → 35, L5 0 → 0. lockfacts_scan.py --selftest ALL PASS(08:31). 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, VMO 게이트에서 실행 · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-10T08-28-18_20261209071745SELF_claude_orch.log",
+      "sec": 190,
+      "costUsd": 1.1549126,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder_applyfail_repair.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L3|DMF0044 EditButton 근사 칸 범위",
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-09 07:26:38",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796858724013,
+  "autoFp": "d9af6265fb",
+  "applyStartMs": 1796858897280,
+  "aiEndMs": 1796859089186,
+  "verifyJudge": {
+    "at": "2026-12-10T08:31:33+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
   },
-  "autoWaitMs": 1801952798086,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 110개 파일 실패 1, 시험 277/279개 파일 통과(PASS 7445, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261210_self0825",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796859245461,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --out .vibe/orch/tmp/lf_after_0044.json (12-10 08:30:52): key L3|DMF0044 EditButton 근사 칸 범위 없음. 반영 전 08:29:22 같은 명령 count 2(refs EditButton:337, 359)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "출력 '[lockfacts_scan] 52화면 · L2 35 · L3 17 · L5 0 · L6 0 · 묶음 24개 · 예외 848'. 반영 전 'L2 35 · L3 19 · L5 0 · 묶음 25개 · 예외 846'. L3 2 줄어듦, 새 행 일치 2건, L5 0 유지. --selftest 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "lockfacts_scan.py 12-10 08:29:22 → 08:30:52: L3 19 → 17, 묶음 25 → 24, 대상 묶음 2건 → 0, 예외 846 → 848, L2 35 → 35, L5 0 → 0. lockfacts_scan.py --selftest ALL PASS(08:31). 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, VMO 게이트에서 실행",
+    "note": "예외 행 42행 추가. 근거 원문 DMF0044_Sales_Reports.cs:225, 287~315, 337, 359 확인. 남은 것: 같은 문장 337 의 L2 원자 'iCurCol - 1 > iStartCol'(묶음 L2|iCurCol - N > iStartCol 1건)은 이번 안 범위 밖이라 남김. followups: [{\"title\":\"DMF0044 EditButton:337 조건 iCurCol - 1 > iStartCol 예외 행 추가\",\"evidence\":\"lockfacts_scan 12-10 08:30 묶음 L2|iCurCol - N > iStartCol count 1, DMF0044_Sales_Reports.cs:335 if (iCurCol - 1 > iStartCol), iCurCol 근거 287~315\",\"targets\":[\"tools/Harness/rules/lockfacts_scan_ignore.csv\"],\"before_after\":\"42행 pattern 에 ^iCurCol - 1 > iStartCol$ 갈래 추가 또는 같은 근거 행 추가\",\"verify\":\"lockfacts_scan.py 지금 L2 35, 묶음 1건 → 기대 L2 34, L5 0\",\"rollback\":\"추가한 갈래 삭제\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261209071745_SELF"
 }

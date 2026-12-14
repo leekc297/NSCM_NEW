@@ -1,0 +1,30 @@
+{
+  "id": "20261213141903_SELF",
+  "at": "2026-12-13T14:19:03+09:00",
+  "ms": 1797139143387,
+  "source": "self",
+  "status": "pending",
+  "sig": "프로필에 있고 gn_db.js 가 만들지 않는 조직 번호 다국어 표 생성",
+  "title": "프로필에 있고 g4_db.js 가 만들지 않는 조직, 번호, 다국어 표 생성",
+  "evidence": "2026-12-13 측정. 생성기에 대응 표가 없는 프로필 표: orgKey TB_COMPANY, TB_PLANT, TB_COMP_PLANT_MAP, TB_TENANT, TB_GROUP / codeNumbering S TB_CODE, L TB_NUM_SEQ / localeCurrency TB_MSG, TB_CODE_LANG, TB_MENU_LANG, TB_TIMEZONE",
+  "targets": [
+    "tools/Harness/generative/g4_db.js",
+    "tools/VibeManager/test/t_gen_db.js"
+  ],
+  "before_after": "전: 프로필 표 11개가 생성 DDL 에 없음. 후: 등급별 gen 목록대로 생성",
+  "verify": "등급 S, M, L, E 마다 gen 표 목록 = 생성 표 대조. 지금 값 = 생성되지 않는 표 11개, 기대 0",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209015744_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

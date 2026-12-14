@@ -1,0 +1,35 @@
+{
+  "id": "20261214095613_SELF",
+  "at": "2026-12-14T09:56:13+09:00",
+  "ms": 1797209773398,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/user_rules.json|rn문장이n시간기준그대로이고status가active라n시간기준인rn",
+  "title": "사용자 지시 R591 같은 문제: tools/VibeManager/user_rules.json:7331 R589 문장이 2시간 기준 그대로이고 status 가 active 라 1시간 기준인 R591 과 어긋나는 규칙 2개가 함께 살아 있음",
+  "evidence": "규칙 R591 \"여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP 으로 두고 보류 명단에 등록한 뒤 다음 항목을 진행하며 그 항목은 전체 마무리 뒤 따로 보완함(R589 의 2시간 기준을 바꿈)\" (원래 지시 2026-12-11 15:33 \"2시간 넘으면 SKIP 으로 처리는 너무 시간을 많이 소모합니다... 1시간 이상 소요 시 SKIP 하고 보류 명단으로 등록해주세요\") · tools/VibeManager/user_rules.json:7331 \"rule\": \"여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 2시간을 넘으면 SKIP 으로 두고 다음 항목을 진행하며 그 항목은 목록에 남겨 전체 마무리 뒤 따로 보완함\"",
+  "targets": [
+    "tools/VibeManager/user_rules.json"
+  ],
+  "before_after": "R589 의 rule 에서 '2시간을 넘으면 SKIP'을 '1시간을 넘으면 SKIP(2026-12-11 15:33 R591 로 바꿈)'으로 고침. quote(7330줄)는 사용자 원문이라 그대로 두고 id, status 도 유지함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/user_rules.json.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP 으로 두고 보류 명단에 등록한 뒤 다음 항목을 진행하며 그 항목은 전체 마무리 뒤 따로 보완함(R589 의 2시간 기준을 바꿈) 규칙을 tools/VibeManager/user_rules.json 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R591|tools/VibeManager/user_rules.json",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -129,7 +129,8 @@ function rosterAccounts(u, okIds, area) {
 const tobeGroupsOf = uid => [...new Set(ugUser.filter(r => up(r.user_id) === up(uid) && (r.use_yn || 'Y') !== 'N').map(r => r.user_gr_id))];
 // 권한 메타 스냅샷 나이 — 사내 권한은 수시로 바뀐다(2026-10-20: SCM Viewer 의 SCP0096 SAVE 가 10-19 export 뒤 제거돼 기대가 어긋남). run-e2e.cmd 가 실행 전 새로고침한다
 { const f = path.join(cfg.tobeOutDir, 'db', 'btn_auth.csv'); if (fs.existsSync(f)) { const h = (Date.now() - fs.statSync(f).mtimeMs) / 36e5; if (h > 24) console.error(`  ⚠ 권한 메타(btn_auth.csv) 가 ${Math.round(h)}시간 전 스냅샷 — python tools/DbConn/export_tobe_meta.py btn_auth user_group_user user_group_menu 로 새로고침 권장`); } }
-const mapScreen = readCsv(path.join(path.dirname(cfg.genOutDir), '..', 'tools', 'Harness', 'rules', 'map_screen.csv'));
+// 2026-12-11 VMO 20261203055801_SELF: map_screen.csv = HARNESS_RULES(81줄, NSCM = 종전 genOutDir/../tools/Harness/rules 와 같은 폴더)
+const mapScreen = readCsv(path.join(HARNESS_RULES, 'map_screen.csv'));
 const tobeIdOf = id => { const m = mapScreen.find(r => up(r.asis_id) === id); return m && m.tobe_id ? up(m.tobe_id) : id; };
 
 const planDirs = ids.length ? ids : (a.includes('--all') ? fs.readdirSync(cfg.genOutDir).filter(d => fs.existsSync(path.join(cfg.genOutDir, d, 'e2e_plan.json'))) : []);
@@ -506,7 +507,7 @@ for (const acc of PLAN.accounts) {
         for (const c of calls) expect.soft(c.status, \`[\${d}] call-proc \${c.sheet}/\${c.btn}\`).toBeLessThan(400);
         const alert = await nscm.alertText(); if (alert) await nscm.closeAlert();
         // T812(2026-12-02 SSP0005 ES-b745a06c Division 40 조회 0행): 기본 조회조건(Company 등 첫 후보)에 데이터가 없으면 화면 후보를 차례로 골라 행이 나오는 조건으로 범위를 본다
-        let via = ''; if (ok && (await nscm.gridRowCount(0)) === 0) { const tr: string[] = []; const sw = await sweepCondCombos(nscm, 1, tr).catch(() => null); const cap = tr.find(t => t.startsWith(SWEEP_CAP_TAG)); via = sw ? sw.req.label + ' ' + (sw.req.idx + 1) + '번째 후보' : cap ? cap + ' · 남은 후보 미측정' : '후보 전부 0행'; }  // 2026-12-03 20261202093226_SELF: 60초 상한으로 멈추면 '후보 전부 0행'으로 적지 않음
+        let via = ''; if (ok && (await nscm.gridRowCount(0)) === 0) { const tr: string[] = []; let swErr = ''; const sw = await sweepCondCombos(nscm, 1, tr).catch((e: unknown) => { swErr = String(e instanceof Error ? e.message : e).split('\\n')[0].slice(0, 200) || '알 수 없음'; return null; }); const cap = tr.find(t => t.startsWith(SWEEP_CAP_TAG)); via = sw ? sw.req.label + ' ' + (sw.req.idx + 1) + '번째 후보' : swErr ? '순회 오류: ' + swErr + ' · 남은 후보 미측정' : cap ? cap + ' · 남은 후보 미측정' : '후보 전부 0행'; }  // 2026-12-03 20261202093226_SELF: 60초 상한으로 멈추면 '후보 전부 0행'으로 적지 않음 · 20261203125916_SELF: 순회 예외도 '후보 전부 0행'으로 적지 않음
         // DIVISION 컬럼이 있으면 값이 선택 Division 과 같아야 한다
         const divVals = (await nscm.gridColumnValues('DIVISION')).concat(await nscm.gridColumnValues('DIVISION_ID')).concat(await nscm.gridColumnValues('Division'));
         if (divVals.length) expect.soft(divVals.every(v => !v || v.startsWith(d)), \`[\${d}] 그리드 DIVISION 값 범위\`).toBeTruthy();

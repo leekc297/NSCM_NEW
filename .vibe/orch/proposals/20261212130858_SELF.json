@@ -1,0 +1,42 @@
+{
+  "id": "20261212130858_SELF",
+  "at": "2026-12-12T13:08:58+09:00",
+  "ms": 1797048538346,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch roles.js|role작업을fail로바꾸는n줄이원인",
+  "title": "사용자 지시 R557 같은 문제: tools/VibeManager/orch-roles.js:284 Role 작업을 fail 로 바꾸는 186, 284, 292, 316, 332, 350, 468 줄이 원인 구분 값을 남기지 않음. 시스템 오류와 정상 실패가 r",
+  "evidence": "규칙 R557 \"VMO 는 Role 작업 실패를 정상 실패와 시스템 오류로 나눠 기록하고 시스템 오류는 사용자 지시 없이 원인을 찾아 보완함\" (원래 지시 2026-12-08 23:11 \"VMO Role 에서의 실패 케이스가 시스템 오류 때문인지 확인해서 버그나 시스템 오류 때문이면 보완 해주세요. 정상적인 실패 케이스이면 아무 작업 하지 않아도 됩니다.\") · tools/VibeManager/orch-roles.js:284 upd(k, t.id, { status: 'fail', result: `분류 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "fail 로 바꿀 때 failKind('system' 또는 'normal')와 failWhy 를 같이 저장하는 함수 1개를 두고 7곳이 씀. system = 예외, 실행 실패, 결과 JSON 없음, BATCH JOB 이관 실패, 게이트 실행 실패. normal = AI 가 done false 로 낸 결과. 하위 작업과 BATCH JOB 실패(350, 468)는 하위 원인을 이어받음. system 은 사건이나 개선안으로 올려 원인 진단을 시작함.",
+  "verify": "node --check tools/VibeManager/orch-roles.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-roles.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMO 는 Role 작업 실패를 정상 실패와 시스템 오류로 나눠 기록하고 시스템 오류는 사용자 지시 없이 원인을 찾아 보완함 규칙을 tools/VibeManager/orch-roles.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R557|tools/VibeManager/orch-roles.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

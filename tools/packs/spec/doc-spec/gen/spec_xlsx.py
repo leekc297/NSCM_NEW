@@ -27,6 +27,10 @@ sources.csv 행과 source_id 는 spec_build.py(20261205161944_SELF)가 만든다
   5 그 밖의 비어 있지 않은 줄 = 미해결(target 빈 값)
   6 머리글에 맞지 않은 열의 값 = 그 값마다 미해결 행 1개
   7 필수 열 누락, 허용 값 밖 = 그 행을 미해결로 둠
+  8 (Excel) 표지 등의 화면 목록 표 = 같은 파일에 그 화면의 시트가 있으면 대조용. 원장 행을 만들지 않고
+    화면 시트와 다른 값만 미해결(target 빈 값)로 남김. 화면 시트가 없는 화면의 목록 행은 종전대로 원장 행
+  9 화면 문서(시트, 절) 안 테이블 표 = 화면ID 열이 없으면 그 화면ID 를 채움(쓰는 화면). 화면 밖 DB 설계 표는 빈 값.
+    PK 열이 Y/N 표시면 Y = 테이블 안 순서(1, 2, ...), N = 빈 값. 숫자로 적은 순서는 그대로
 """
 import hashlib
 import json
@@ -109,7 +113,7 @@ ALIASES = {
     'data.csv': {
         'table': ['테이블', '테이블명', '테이블 이름'],
         'column': ['컬럼', '컬럼명', '컬럼 이름'],
-        'data_type': ['자료형', '타입', '데이터 타입'],
+        'data_type': ['자료형', '타입', '데이터 타입', '형식'],
         'length': ['길이'],
         'scale': ['소수', '소수 자리'],
         'nullable': ['NULL', 'NULL 허용', '널 허용', 'NULLABLE'],
@@ -227,6 +231,7 @@ class SpecEngine:
         self.src_file = src_file
         self.sha = sha
         self.rows = []
+        self.list_rows = []       # 화면 목록 표(screens.csv 표) 행: (행, [열로 표현 못 한 값 행])
         self.hint = None          # (파일, 기본값 열, 값)
         self.table = None         # dict(file, colmap, unmapped, auto_seq, n)
         self.screen = None        # dict(id, id_from, kv, kv_pos, kv_cells, kv_raw)
@@ -415,10 +420,19 @@ class SpecEngine:
         for i, col in t['colmap'].items():
             values[col] = self._norm_value(fname, col, cdict.get(i, ''))
         # 문맥 기본값
-        if 'screen_id' in sd['required'] and not values.get('screen_id'):
+        if 'screen_id' in sd['columns'] and not values.get('screen_id'):
             if self.screen and self.screen.get('id'):
                 values['screen_id'] = self.screen['id']
                 defaults['screen_id'] = '화면 문맥(%s)' % (self.screen['id_from'] or 'kv')
+        if fname == 'data.csv':
+            pk = values.get('pk', '').strip().lower()
+            if pk and not pk.isdigit() and pk in YN_TRUE:
+                order = t.setdefault('pk_n', {})
+                order[values.get('table')] = order.get(values.get('table'), 0) + 1
+                values['pk'] = str(order[values.get('table')])
+                defaults['pk'] = 'PK 표시 %s, 테이블 안 순서' % pk.upper()
+            elif pk and not pk.isdigit() and pk in YN_FALSE:
+                values['pk'] = ''
         for scol in ('seq', 'sort'):
             if scol in sd['columns'] and scol not in t['colmap'].values():
                 values[scol] = str(t['n'])
@@ -434,11 +448,14 @@ class SpecEngine:
                 defaults[col] = '빈 값 기본 %s' % values[col]
         texts = [x for _, x in ne]
         self._emit(pos, fname, values, defaults, texts, ' | '.join(texts))
+        at = len(self.rows)
         for i, head in t['unmapped'].items():
             v = cdict.get(i, '')
             if v:
                 self._emit(pos, '', {'screen_id': values.get('screen_id', '')} if values.get('screen_id') else {},
                            {}, [v], v, "열 '%s' 값 표현 못 함(%s 행)" % (head, fname))
+        if fname == 'screens.csv':
+            self.list_rows.append((self.rows[at - 1], self.rows[at:]))
 
     def finish(self):
         self.end_table()
@@ -454,6 +471,33 @@ def col_letter(i):
         i, r = divmod(i - 1, 26)
         s = chr(65 + r) + s
     return s
+
+
+def drop_listed_screens(eng):
+    """화면 목록 표 행 중 다른 시트에 화면 정보가 있는 화면은 대조만 함(판독 규칙 8)"""
+    listed = {id(row) for row, _ in eng.list_rows}
+    own = {}
+    for x in eng.rows:
+        if x['target'] == 'screens.csv' and id(x) not in listed and x['values'].get('screen_id'):
+            own.setdefault(x['values']['screen_id'], x)
+    drop = set()
+    for row, extras in eng.list_rows:
+        sid = row['values'].get('screen_id')
+        ref = own.get(sid)
+        if not ref or ref['page'] == row['page']:
+            continue
+        diffs = ["%s 목록 '%s', 화면 시트 '%s'" % (c, v, ref['values'].get(c, ''))
+                 for c, v in row['values'].items()
+                 if v and c not in row['defaults'] and v != ref['values'].get(c, '')]
+        if diffs:
+            row.update({'target': '', 'doc_kind': '', 'row_status': '미해결', 'values': {'screen_id': sid}, 'defaults': {},
+                        'missing': [], 'bad_values': [],
+                        'reason': '화면 목록 값이 화면 시트(%s)와 다름: %s' % (ref['page'], '; '.join(diffs))})
+        else:
+            drop.add(id(row))
+        # 시트 이름, 화면ID 를 다시 적은 값은 뺌. 그 밖의 값(비고 등)은 미해결로 남김
+        drop.update(id(x) for x in extras if x['raw'] in (sid, ref['page'].strip()))
+    eng.rows = [x for x in eng.rows if id(x) not in drop]
 
 
 def read_xlsx(path, rel=None):
@@ -485,7 +529,9 @@ def read_xlsx(path, rel=None):
             eng.cells(cells, pos)
         eng.end_table()
         eng.screen_end()
-    return eng.finish()
+    eng.finish()
+    drop_listed_screens(eng)
+    return eng.rows
 
 
 # ---------- 시험 표본(3화면 + DB 설계). spec_md.py 도 같은 표본을 씀 ----------
@@ -629,7 +675,57 @@ def selftest():
     # 셀 범위 표기 확인(시트 첫 열부터 마지막 값 열까지)
     sec_bad = [x for x in rows if not re.match(r'^[A-Z]+\d+:[A-Z]+\d+$', x['section'] or '')]
     res.append(('xlsx 셀 범위 표기', not sec_bad, '어긋남 %d' % len(sec_bad)))
+    res += selftest_cover(path, tmp, rows)
+    dpath = os.path.join(tmp, 'sample_data.xlsx')
+    wbd = openpyxl.Workbook()
+    wbd.active.title = DATA_SAMPLE_SCREEN
+    for line in [['데이터']] + DATA_SAMPLE:
+        wbd.active.append([v or None for v in line])
+    wbd.save(dpath)
+    res.append(check_data_rows(read_xlsx(dpath, rel='sample_data.xlsx'), 'xlsx'))
     return res, rows, tmp
+
+
+# 화면 문서 안 테이블 표(머리글 '형식', PK Y/N). spec_md.py 도 같은 표본을 씀
+DATA_SAMPLE_SCREEN = 'SCR001'
+DATA_SAMPLE = [['테이블', '컬럼', '형식', '길이', '소수', 'NULL 허용', 'PK', 'FK'],
+               ['TB_H', 'REQ_NO', 'VARCHAR2', '15', '', 'N', 'Y', ''],
+               ['TB_H', 'REMARK', 'VARCHAR2', '200', '', 'Y', 'N', ''],
+               ['TB_D', 'REQ_NO', 'VARCHAR2', '15', '', 'N', 'Y', 'TB_H.REQ_NO'],
+               ['TB_D', 'LINE_NO', 'NUMBER', '5', '0', 'N', 'Y', '']]
+DATA_EXPECTED = [('TB_H', 'REQ_NO', 'VARCHAR2', '1', 'SCR001', '초안'), ('TB_H', 'REMARK', 'VARCHAR2', '', 'SCR001', '초안'),
+                 ('TB_D', 'REQ_NO', 'VARCHAR2', '1', 'SCR001', '초안'), ('TB_D', 'LINE_NO', 'NUMBER', '2', 'SCR001', '초안')]
+
+
+def check_data_rows(rows, label):
+    got = [tuple(x['values'].get(c, '') for c in ('table', 'column', 'data_type', 'pk', 'screen_id')) + (x['row_status'],)
+           for x in rows if x['target'] == 'data.csv']
+    return (label + ' 화면 안 테이블 표 = 초안, 화면ID, PK 순서', got == DATA_EXPECTED, json.dumps(got, ensure_ascii=False))
+
+
+def selftest_cover(path, tmp, base):
+    """표지에 화면 목록 표를 더한 표본: 같은 값은 행 없음, 다른 값, 비고, 시트 없는 화면만 남음"""
+    import openpyxl
+    wb = openpyxl.load_workbook(path)
+    ws = wb.create_sheet('표지', 0)
+    for line in (['화면ID', '화면명', '패턴', '시트', '비고'],
+                 ['SCR001', '생산계획 조회', '조회', 'SCR001', None],
+                 ['SCR002', '생산계획 등록', '조회저장', 'SCR002', None],
+                 ['SCR003', '품목 선택 팝업', '팝업', 'SCR003', '2차 개발'],
+                 ['SCR009', '시트 없는 화면', '조회', None, None]):
+        ws.append(line)
+    cpath = os.path.join(tmp, 'sample_cover.xlsx')
+    wb.save(cpath)
+    rows = read_xlsx(cpath, rel='sample_cover.xlsx')
+    cover = [(x['row'], x['target'], x['raw']) for x in rows if x['page'] == '표지']
+    want = [(3, '', 'SCR002 | 생산계획 등록 | 조회저장 | SCR002'), (4, '', '2차 개발'),
+            (5, 'screens.csv', 'SCR009 | 시트 없는 화면 | 조회')]
+    why = [x['reason'] for x in rows if x['page'] == '표지' and x['row'] == 3]
+    rest = count([x for x in rows if x['page'] != '표지'])
+    return [('xlsx 표지 화면 목록 = 대조용', cover == want, json.dumps(cover, ensure_ascii=False)),
+            ('xlsx 표지 목록과 화면 시트 값 다름 사유', len(why) == 1 and '생산계획 등록' in why[0] and '생산계획 저장' in why[0],
+             ' / '.join(why)),
+            ('xlsx 표지를 더해도 화면 시트 행 같음', rest == count(base), '%d행' % sum(rest.values()))]
 
 
 def print_summary(rows):

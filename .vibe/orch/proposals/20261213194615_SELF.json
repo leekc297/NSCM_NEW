@@ -1,0 +1,30 @@
+{
+  "id": "20261213194615_SELF",
+  "at": "2026-12-13T19:46:15+09:00",
+  "ms": 1797158775696,
+  "source": "self",
+  "status": "pending",
+  "sig": "readme_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
+  "title": "README_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
+  "evidence": "README_refs_patches.md 의 'move_list 에 없는 파일 = 상위 폴더에 이동 파일이 있으면 이동으로 봄' 은 diff 생성 기준과 다름. 생성기는 이제 이동 행만 diff 를 만듦. 묶음 표의 tools_other.diff 파일 수 57 은 지금 40",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+  ],
+  "before_after": "종전 기준 문구와 파일 수 57 → 이동 행만 diff 를 만든다는 기준과 지금 파일 수, 행 수",
+  "verify": "README 묶음 표의 tools_other.diff 파일 수와 tools_other.diff 의 'diff --git' 줄 수 비교. 지금 57 과 40, 기대 같은 값",
+  "rollback": "README_refs_patches.md 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

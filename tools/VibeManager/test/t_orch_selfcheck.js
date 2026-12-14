@@ -57,10 +57,37 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
     chk('(라) handler autoapply 인 acting 사건 = acting 유지', stOf(d) === 'acting', stOf(d));
     chk('(마) need-user 사건 = need-user 유지 · raised.json 그대로', stOf(e) === 'need-user' && rd0 === rd1, stOf(e));
     for (const id of [a, b, c, d, e]) fs.rmSync(path.join(vibeDir, 'orch', 'incidents', `${id}.json`), { force: true }); }
+  // 개선안 20261210022410_INC: 원인 수정 개선안이 pending 인 사건은 항목이 사라져도 닫지 않고, 다시 나오면 횟수만 올림. 개선안이 applied 면 종전대로 닫음
+  { const pd = path.join(vibeDir, 'orch', 'proposals'); fs.mkdirSync(pd, { recursive: true }); const pf = path.join(pd, 'TP_WAIT.json');
+    fs.writeFileSync(pf, JSON.stringify({ id: 'TP_WAIT', status: 'pending', park: { group: '보완' } }));
+    const x = watch.raise('R12', { screen: '', sig: 'R12|S1|gone4.js', key: 'S1', title: 'waitP', detail: '', evidence: { check: 'S1', key: 'S1|gone4.js', file: '', result: '' } });
+    watch.update(x.id, { proposal: 'TP_WAIT', handler: { by: 'agent', ref: 'TP_WAIT', at: '' } }, null);
+    const n0 = watch.list().filter(i => i.rule === 'R12').length;
+    r = await sc.run(['S1'], '시험 개선안 대기'); let w = watch.get(x.id); const lw = (w.actions || []).slice(-1)[0] || {};
+    chk('(바) 개선안 pending 사건, 항목 사라짐 = 닫지 않음 · 개선안 대기 기록', w.status === 'open' && w.gone === true && /개선안 TP_WAIT 대기/.test(lw.what || ''), JSON.stringify([w.status, w.gone, lw.what]));
+    r = await sc.run(['S1'], '시험 개선안 대기 2'); w = watch.get(x.id);
+    chk('(사) 다시 점검해도 대기 기록 1번만', (w.actions || []).filter(a => /개선안 대기/.test(a.what || '')).length === 1, String((w.actions || []).length));
+    mk(path.join(vmd, 'gone4.js'), 'function broken( {\n'); r = await sc.run(['S1'], '시험 개선안 대기 재발'); w = watch.get(x.id);
+    chk('(아) 같은 항목 재발 = 새 사건 없이 그 사건 횟수 2 · 대기 표시 풀림', keys(r, 'S1').includes('S1|gone4.js') && watch.list().filter(i => i.rule === 'R12').length === n0 && r.newIncidents.length === 0 && w.count === 2 && w.gone === false && w.status === 'open', JSON.stringify([w.count, w.gone, w.status, r.newIncidents]));
+    fs.rmSync(path.join(vmd, 'gone4.js'), { force: true }); fs.writeFileSync(pf, JSON.stringify({ id: 'TP_WAIT', status: 'applied' }));
+    r = await sc.run(['S1'], '시험 개선안 반영 뒤'); w = watch.get(x.id);
+    chk('(자) 개선안 applied 뒤 항목 사라짐 = 종전대로 resolved', w.status === 'resolved' && ((w.actions || []).slice(-1)[0] || {}).what === '다시 점검한 결과 S1 항목에서 사라짐', w.status);
+    fs.rmSync(path.join(vibeDir, 'orch', 'incidents', `${x.id}.json`), { force: true }); fs.rmSync(pf, { force: true }); }
   // S5 실행 오류: 새 서명 1건 → fail, 같은 서명 다시 점검 = 기준 미만이면 통과
   errlog.note('orch-watch', 'tick', new Error('boom 12'));
   r = await sc.run(['S5'], '시험'); chk('S5 새 오류 서명 = 실패 1건', r.checks.S5.status === 'fail' && r.checks.S5.count === 1 && /새 서명/.test(r.checks.S5.items[0].what), JSON.stringify(r.checks.S5.items));
   r = await sc.run(['S5'], '시험'); chk('S5 본 서명 1회 = 통과(3회 미만)', r.checks.S5.status === 'ok' && r.checks.S5.info.week === 1);
+  // 개선안 20261203065709_INC: S5 사건(20261203_041816_R12_ALL_2)이 항목에서 빠졌다고 닫혔으나 같은 서명 오류가 04:26:16 에 또 기록됨.
+  //   같은 서명 오류가 사건 뒤(마지막으로 본 시각 뒤)에 또 기록됐으면 열린 채 두고, 새 기록이 없는 다음 점검에서 닫음
+  { const ef = errlog.file(); const add = ms => fs.appendFileSync(ef, JSON.stringify({ at: new Date(ms).toISOString(), ms, mod: 'orch-selfcheck', fn: 'worklistCycle', msg: 'require(...).harnessFileOf is not a function', code: '', stack: [], sig: errlog.signature('orch-selfcheck', 'worklistCycle', 'require(...).harnessFileOf is not a function'), skipped: 0 }) + NL, 'utf8');
+    const sKey = `S5|${errlog.signature('orch-selfcheck', 'worklistCycle', 'require(...).harnessFileOf is not a function')}`; const incOf = () => watch.list(400).find(i => i.rule === 'R12' && (i.evidence || {}).key === sKey);
+    add(Date.now() - 1000); r = await sc.run(['S5'], '시험 S5 재발 04:18'); const i0 = incOf();
+    chk('(S5-가) 새 서명 = 사건 open(04:18 사건)', !!i0 && i0.status === 'open' && keys(r, 'S5').includes(sKey), JSON.stringify(i0 && i0.status));
+    add(Date.now() + 5); await new Promise(res => setTimeout(res, 20)); r = await sc.run(['S5'], '시험 S5 재발 04:26'); let i1 = watch.get(i0.id);
+    chk('(S5-나) 항목에서 빠졌어도 같은 서명 오류가 사건 뒤 또 기록됨 = resolved 아님', !keys(r, 'S5').includes(sKey) && i1.status !== 'resolved', JSON.stringify([i1.status, (i1.actions || []).slice(-1)[0]]));
+    r = await sc.run(['S5'], '시험 S5 새 기록 없음'); i1 = watch.get(i0.id);
+    chk('(S5-다) 그 뒤 새 기록 없음 = resolved', i1.status === 'resolved' && /S5 항목에서 사라짐/.test(((i1.actions || []).slice(-1)[0] || {}).what || ''), i1.status);
+    fs.rmSync(path.join(vibeDir, 'orch', 'incidents', `${i0.id}.json`), { force: true }); }
   // S6 미확인 원장
   r = await sc.run(['S6'], '시험'); chk('S6 이력 수집 전 = 건너뜀', r.checks.S6.status === 'skip');
   await hist.collect(); r = await sc.run(['S6', 'S9'], '시험');
@@ -70,6 +97,20 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
   chk('창 로드 기록이 절 시각 뒤 = 로드 표시', sc.ledger().find(x => x.reload).loaded !== '');
   sc.markUnverified(rows[0].key, 'confirmed', '사용자', '확인함'); r = await sc.run(['S6'], '시험');
   chk('확인 처리 뒤 열림 2건', r.checks.S6.info.open === 2 && r.checks.S6.info.confirmed === 1);
+  // 개선안 20261201055141_SELF: '반영 뒤 확인 N건:' 행은 그 절 개선안이 applied 이고 postChecks N건이 전부 closed 면 VMO 확인. 시험 뒤 CHANGELOG, 개선안을 되돌림
+  { const clF = path.join(vmd, 'CHANGELOG.md'); const cl0 = fs.readFileSync(clF, 'utf8'); const pd = path.join(vibeDir, 'orch', 'proposals'); fs.mkdirSync(pd, { recursive: true });
+    const sec = (n, id, cnt) => ['', `## (판 번호 없음, VM 저장소) 반영 뒤 확인 시험 ${n} (2026-11-20 1${n}:00)`, `- 개선안 ${id} 반영`, `- 미확인: 반영 뒤 확인 ${cnt}건: v1 가 화면 확인 / v2 나 화면 확인`].join(NL);
+    const pc = (...s) => s.map((x, i) => x === 'closed' ? { n: i + 1, status: 'closed', closedAt: `2026-11-21 0${i + 1}:00`, closedBy: 'log', closedWhy: `근거 ${i + 1}` } : { n: i + 1, status: 'open' });
+    const P5 = { A: ['20261201000001_SELF', 2, pc('closed', 'closed')], B: ['20261201000002_SELF', 2, pc('closed', 'open')], C: ['20261201000003_SELF', 3, pc('closed', 'closed')], D: ['20261201000004_SELF', 2, null], E: ['20261201000005_SELF', 2, pc('closed', 'closed')] };
+    let n = 0; for (const [, [id, cnt, pcs]] of Object.entries(P5)) { n++; fs.appendFileSync(clF, sec(n, id, cnt)); if (pcs) fs.writeFileSync(path.join(pd, `${id}.json`), JSON.stringify({ id, status: 'applied', postChecks: pcs })); }
+    await hist.collect(); const rowOf = id => (sc.ledger() || []).find(x => /^반영 뒤 확인/.test(x.text) && x.title.includes(`시험 ${Object.keys(P5).indexOf(id) + 1}`)) || {};
+    const eKey = rowOf('E').key; if (eKey) sc.markUnverified(eKey, 'open', '사용자', '사람이 다시 봄');
+    const a = rowOf('A'); chk('반영 뒤 확인: postChecks 전부 닫힘 = confirmed · VMO · 마지막 닫은 시각 · 닫은 근거', a.status === 'confirmed' && a.by === 'VMO' && a.at === '2026-11-21 02:00' && a.note === '근거 1 / 근거 2', JSON.stringify(a));
+    chk('반영 뒤 확인: 일부만 닫힘 = open', rowOf('B').status === 'open', JSON.stringify(rowOf('B')));
+    chk('반영 뒤 확인: 글의 건수와 postChecks 수 다름 = open', rowOf('C').status === 'open', JSON.stringify(rowOf('C')));
+    chk('반영 뒤 확인: 개선안 파일 없음 = open', rowOf('D').status === 'open', JSON.stringify(rowOf('D')));
+    chk('반영 뒤 확인: 사람이 open 으로 정함 = open(unverified.json 먼저)', !!eKey && rowOf('E').status === 'open' && rowOf('E').by === '사용자', JSON.stringify(rowOf('E')));
+    fs.writeFileSync(clF, cl0); for (const [id] of Object.values(P5)) fs.rmSync(path.join(pd, `${id}.json`), { force: true }); await hist.collect(); }
   // S7 · S12
   watch.tick(); r = await sc.run(['S7', 'S12'], '시험');
   chk('S7 감시기 tick 시각 · 규칙별 건수', r.checks.S7.info.started === true && !!r.checks.S7.info.lastTickAt && r.checks.S7.info.byRule.R12 === 7 /* S1 1 · S3 1 · S4 4 · S5 1 */, JSON.stringify(r.checks.S7.info));
@@ -79,7 +120,7 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
   chk('회차 기록', h.length >= 9 && JSON.parse(h[0]).status.S1 === 'fail:1');
   // tick(): VM 파일을 바꾼 직후에는 가벼운 점검에서 S3 를 빼고, selfSettleSec 뒤 무거운 점검에서 판정한다
   const selfF = path.join(vibeDir, 'orch', 'selfcheck'); const resNow = () => JSON.parse(fs.readFileSync(path.join(selfF, 'result.json'), 'utf8')); const r12 = () => watch.list().filter(x => x.rule === 'R12').length;
-  const setCfg = o => mk(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: Object.assign({ agentEnabled: false, selfErrRepeat: 3, tickSec: 30, selfDiagOnFail: false, selfAutoApply: false, selfLightMin: 0 }, o) }));
+  const setCfg = o => mk(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: Object.assign({ agentEnabled: false, selfErrRepeat: 3, tickSec: 30, selfDiagOnFail: false, selfAutoApply: false, selfLightMin: 0, selfIdleMin: 0 }, o) /* 2026-12-10 오류 없을 때 간격(selfIdleMin)도 0 = 매 tick 정기 점검 */ }));
   mk(path.join(selfF, 'diag_meta.json'), JSON.stringify({ lastMs: Date.now() })); // 하루 1회 진단(Claude 호출)이 시험에서 돌지 않게 함
   setCfg({ selfSettleSec: 120 }); await sc.tick(); // 첫 tick = 무거운 점검(기준 지문 기록)
   let rn = resNow(); const ran1 = fs.readFileSync(path.join(selfF, 'history.jsonl'), 'utf8').trim().split(NL).slice(-2).map(l => JSON.parse(l).ran); // 첫 tick 은 무거운 점검 뒤 하루 1회 점검(S10 S6 S9)도 돌린다
@@ -107,7 +148,41 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
     const k8c = (await sc.run(['S8'], '시험 원인 분류')).checks.S8.items.map(i => i.key);
     chk('S8: cause_class env → engine = 0건', !k8c.includes('S8|P_CC_DIFF'), JSON.stringify(k8c));
     chk('S8: cause_class 같음 = 1건', k8c.filter(k => k === 'S8|P_CC_SAME').length === 1, JSON.stringify(k8c));
-    chk('S8: cause_class 없음 = 1건(종전대로)', k8c.filter(k => k === 'S8|P_CC_NONE').length === 1, JSON.stringify(k8c)); }
+    chk('S8: cause_class 없음 = 1건(종전대로)', k8c.filter(k => k === 'S8|P_CC_NONE').length === 1, JSON.stringify(k8c));
+    // 개선안 20261202165931_INC: R12 사건은 detail 첫 ' · ' 앞 판정 사유(숫자 → #)가 둘 다 있고 다르면 재발 아님. 실제 사건 20261130_124536_R12_ALL, 20261202_152237_R12_ALL · 개선안 20261130131200_INC 반영 2026-12-01 09:37
+    setCfg({ selfSettleSec: 0, selfRepeatWatchHours: 48 });
+    const inc12 = (id, ms, detail) => fs.writeFileSync(path.join(id8, id + '.json'), JSON.stringify({ id, rule: 'R12', sig: 'R12|S13|U3|stuckProp', ms, at: new Date(ms).toISOString(), status: 'open', title: id, detail }));
+    const D1 = '같은 안이 줄 맨 앞에서 58분(2주기 47분 넘음) · 최근 시도 2026-11-30 12:44 · 최근 간격 중앙값 24분(간격 40개 실측)';
+    const D2 = '34분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-02 14:41 · 최근 간격 중앙값 17분(간격 72개 실측)';
+    fs.writeFileSync(path.join(id8, 'R12REAL_SRC.json'), JSON.stringify({ id: 'R12REAL_SRC', rule: 'R12', sig: 'R12|S13|U3|stuckProp', ms: Date.parse('2026-11-30T12:45:36+09:00'), at: '2026-11-30T12:45:36+09:00', status: 'open', title: 'R12REAL_SRC', detail: D1, agent: { cause_class: 'engine' } }));
+    inc12('R12REAL_AGAIN', Date.parse('2026-12-02T15:22:37+09:00'), D2);
+    fs.writeFileSync(path.join(pd, 'P_R12_REAL.json'), JSON.stringify({ id: 'P_R12_REAL', status: 'applied', incident: 'R12REAL_SRC', title: 'P_R12_REAL', history: [{ at: '2026-12-01T09:37:18+09:00', what: '반영 완료' }] }));
+    const tR = Date.now() - 3600000; inc12('R12SAME_SRC', tR - 600000, '같은 안이 줄 맨 앞에서 58분(2주기 47분 넘음) · 최근 시도 a'); inc12('R12SAME_AGAIN', Date.now() - 600000, '같은 안이 줄 맨 앞에서 71분(2주기 50분 넘음) · 최근 시도 b');
+    fs.writeFileSync(path.join(pd, 'P_R12_SAME.json'), JSON.stringify({ id: 'P_R12_SAME', status: 'applied', incident: 'R12SAME_SRC', title: 'P_R12_SAME', history: [{ at: new Date(tR).toISOString(), what: '반영 완료' }] }));
+    const r8r = await sc.run(['S8'], '시험 R12 사유'); const k8r = r8r.checks.S8.items.map(i => i.key);
+    chk('S8: 실제 R12 사건 2건(맨 앞 정체 → 시도 기록 없음) = 0건', !k8r.includes('S8|P_R12_REAL'), JSON.stringify(k8r));
+    chk('S8: R12 같은 사유 갈래, 숫자만 다름 = 1건', k8r.filter(k => k === 'S8|P_R12_SAME').length === 1, JSON.stringify(k8r));
+    chk('S8: R5 분류 없음 = 1건(종전대로)', k8r.filter(k => k === 'S8|P_CC_NONE').length === 1, JSON.stringify(k8r));
+    chk('S8: 사유가 달라 뺀 건수 info.diffReason = 1', r8r.checks.S8.info && r8r.checks.S8.info.diffReason === 1, JSON.stringify(r8r.checks.S8.info));
+    // 개선안 20261204090329_SELF: 실제 사건 20261202_000107_R12_ALL 재현. 같은 원 사건의 다른 안(20261202092746_INC)이 pending 이면 재발로 세지 않음, recurSig 가 있으면 서명 건수로 셈
+    { const SIG = 'R12|S13|U3|approvedWait'; const DU = '기준 30분 · 20261201155212_SELF DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 (승인 뒤 58분 · pending';
+      const incU = (id, at, cc) => fs.writeFileSync(path.join(id8, id + '.json'), JSON.stringify(Object.assign({ id, rule: 'R12', sig: SIG, ms: Date.parse(at), at, status: 'open', title: id, detail: DU }, cc ? { agent: { cause_class: cc } } : {})));
+      const SRC = '20261202_000107_R12_ALL'; const AG = ['20261204_065527_R12_ALL', '20261204_070355_R12_ALL', '20261204_072239_R12_ALL'];
+      incU(SRC, '2026-12-02T00:01:07+09:00', 'engine'); incU(AG[0], '2026-12-04T06:55:27+09:00'); incU(AG[1], '2026-12-04T07:03:55+09:00'); incU(AG[2], '2026-12-04T07:22:39+09:00', 'engine');
+      const P44 = { id: '20261202092744_INC', status: 'applied', incident: SRC, needsReload: false, appliedMs: 1796319244769, title: '같은 사유로 막힌 승인 안의 다음 시도 시각 갱신', targets: ['tools/VibeManager/orch-improve.js'], history: [{ at: '2026-12-04T02:34:05+09:00', what: '반영 완료' }] };
+      const P45 = { id: '20261202092745_INC', status: 'applied', incident: SRC, needsReload: true, appliedMs: 1796320091836, effectiveMs: 1796335873373, title: '작업 모드 대기 경로에서 사람 승인 이력 승인 줄을 남김', targets: ['tools/VibeManager/orch-improve.js'], history: [{ at: '2026-12-04T02:48:11+09:00', what: '반영 완료' }] };
+      const P46 = { id: '20261202092746_INC', status: 'pending', incident: SRC, title: 'DMF0020 지난 월 칸 잠금 차이 확인을 화면별 보완 판정 항목으로 옮김', targets: ['nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx'], history: [] };
+      const wp = o => fs.writeFileSync(path.join(pd, o.id + '.json'), JSON.stringify(o)); wp(P44); wp(P45); wp(P46);
+      setCfg({ selfSettleSec: 0, selfRepeatWatchHours: 48 });
+      const mine = k => k.filter(x => /^S8\|2026120209274[456]_INC$/.test(x));
+      let r8u = await sc.run(['S8'], '시험 형제 안'); let ku = mine(r8u.checks.S8.items.map(i => i.key));
+      chk('S8: 같은 원 사건 안 20261202092746_INC pending = 744, 745 항목 0건 · info.siblingPending', ku.length === 0 && ((r8u.checks.S8.info || {}).siblingPending || []).includes('20261202092746_INC'), JSON.stringify([ku, r8u.checks.S8.info]));
+      wp(Object.assign({}, P46, { status: 'applied' })); r8u = await sc.run(['S8'], '시험 형제 안 반영'); ku = mine(r8u.checks.S8.items.map(i => i.key));
+      chk('S8: 20261202092746_INC applied = 종전대로 2건(744, 745)', ku.sort().join() === 'S8|20261202092744_INC,S8|20261202092745_INC', JSON.stringify(ku));
+      wp(P46); wp(Object.assign({}, P45, { recurSig: { rules: [SIG] } })); r8u = await sc.run(['S8'], '시험 재발 서명'); const it45 = r8u.checks.S8.items.filter(i => /^S8\|2026120209274[456]_INC$/.test(i.key));
+      chk('S8: recurSig 있는 745 = 서명 건수(효력 07:11 뒤 072239 1건) · 서명 없는 744 = 형제 pending 이라 0건', it45.length === 1 && it45[0].key === 'S8|20261202092745_INC' && /같은 사건 1건/.test(it45[0].what) && /20261204_072239_R12_ALL/.test(it45[0].detail), JSON.stringify(it45));
+      for (const id of [P44.id, P45.id, P46.id]) fs.rmSync(path.join(pd, id + '.json'), { force: true }); for (const id of [SRC, ...AG]) fs.rmSync(path.join(id8, id + '.json'), { force: true }); }
+    setCfg({ selfSettleSec: 0 }); }
   // 2026-11-20 개선안 VISION_3: 자동 동기화 조건(S1 · S2 통과, S4 통과)이 맞으면 동기화를 먼저 하고 S3 를 다시 잰 뒤 사건을 연결한다
   { const vmd2 = path.join(root, 'vm2'); const inst2 = path.join(root, 'installed2');
     const runAll = okFlag => `console.log('RESULT ' + JSON.stringify({ files: [{ file: 't_x.js', ok: ${okFlag}, code: ${okFlag ? 0 : 1}, pass: 1, fail: ${okFlag ? 0 : 1}, failLines: [], last: '' }], pass: 1, fail: ${okFlag ? 0 : 1}, sec: 0, skipped: [] }));\n`;
@@ -167,6 +242,58 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
     const bse = JSON.parse(fs.readFileSync(path.join(v3, 'orch', 'selfcheck', 'style_base.json'), 'utf8'));
     chk('위반 0 = 기준선 0 으로 내리고 새 안 없음', rs.checks.S11.status === 'ok' && (bse.per['a.js'] || 0) === 0 && l1s().length === 2, JSON.stringify([rs.checks.S11.status, bse]));
     agent.dispose && agent.dispose(); im.dispose && im.dispose(); }
+  { // 2026-12-10 개선안 20261210014704_SELF 단계 3: 입장 판단 CPU 출처가 job-runner, orch-selfcheck, run_verify 에서 같은 파일
+    const jrm = require(path.join(dir, 'job-runner'));
+    const ctr = { now: 70, avg: 42.5, n: 30, at: Date.now(), stale: false };
+    const Lc = { cpu: 95, cpuSource: 'counter', ctr }, Ls = { cpu: 95, cpuSource: 'counter', ctr: Object.assign({}, ctr, { stale: true }) }, Lo = { cpu: 33, cpuSource: 'oscpus', ctr };
+    const a = [Lc, Ls, Lo, { cpu: 12, cpuSource: 'counter', ctr: null }].map(L => [jrm.admitCpu(L), sc.admitCpu(L)]);
+    chk('단계 3 counter = 30초 평균, 두 모듈 같은 값과 출처', a[0][0].cpu === 42.5 && JSON.stringify(a[0][0]) === JSON.stringify(a[0][1]) && a[0][0].src.includes(jrm.CPU_FILE), JSON.stringify(a[0]));
+    chk('단계 3 기록 멈춤 = 미측정, oscpus = 종전 값, 수집 꺼짐 = 종전 값', a[1][0].cpu === null && a[1][1].cpu === null && a[2][0].cpu === 33 && a[2][1].cpu === 33 && a[3][0].cpu === 12 && a[3][1].cpu === 12, JSON.stringify(a.slice(1)));
+    chk('단계 3 CPU_FILE 같음(job-runner, orch-selfcheck)', jrm.CPU_FILE === sc.CPU_FILE && jrm.CPU_FILE === '.vibe/orch/cpu/samples.jsonl', jrm.CPU_FILE + ' ' + sc.CPU_FILE);
+    const rv = path.resolve(dir, '..', 'Harness', 'verify'); const pr = fs.mkdtempSync(path.join(os.tmpdir(), 'cpu3-'));
+    fs.mkdirSync(path.join(pr, 'tools', 'Harness'), { recursive: true }); fs.writeFileSync(path.join(pr, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { cpuSource: 'counter', cpuAvgSec: 30 } }));
+    fs.mkdirSync(path.join(pr, '.vibe', 'orch', 'cpu'), { recursive: true }); const t0 = 1796834000000; const rows = [];
+    for (let i = 0; i < 40; i++) rows.push(JSON.stringify({ ms: t0 + i * 1000, ctr: i < 10 ? 99 : 40 + (i % 2) * 2 }));
+    fs.writeFileSync(path.join(pr, ...jrm.CPU_FILE.split('/')), rows.join('\n') + '\n');
+    const py = "import sys,json;sys.path.insert(0,sys.argv[1]);import run_verify as R;R.ROOT=sys.argv[2];print(json.dumps([R.CPU_FILE,R.counter_avg(float(sys.argv[3])),R.counter_avg(float(sys.argv[3])+60000)]))";
+    const o = require('child_process').spawnSync('python', ['-c', py, rv, pr, String(t0 + 39000 + 500)], { encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    let res = null; try { res = JSON.parse(String(o.stdout).trim().split(/\r?\n/).pop()); } catch { }
+    chk('단계 3 run_verify 같은 CPU_FILE, 30초 평균 41, 기록 멈춤 = None', !!res && res[0] === jrm.CPU_FILE && res[1] && res[1][0] === 41 && res[1][1] === 30 && res[2] === null, String(o.stdout).slice(-300) + String(o.stderr).slice(-300));
+    try { fs.rmSync(pr, { recursive: true, force: true }); } catch { } }
+  // 개선안 20261201120857_SELF: 앞 500개 밖 끝나지 않은 안도 propList, 자가진단 입력 known 에 들어감
+  { const pr5 = fs.mkdtempSync(path.join(os.tmpdir(), 'self-prop-')); const p5 = { root: pr5, vibeDir: path.join(pr5, '.vibe'), extDir: path.join(pr5, 'installed') }; mk(path.join(pr5, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { agentEnabled: false } }));
+    sc.init({ paths: () => p5, timer: false, autoSync: false, inventory: false, incidents: false, docStyle: false }); const pd = path.join(p5.vibeDir, 'orch', 'proposals'); fs.mkdirSync(pd, { recursive: true }); const W = (id, o) => fs.writeFileSync(path.join(pd, `${id}.json`), JSON.stringify(Object.assign({ id, title: `안 ${id}`, targets: ['tools/VibeManager/x.js'] }, o)));
+    for (let i = 0; i < 510; i++) W(`20991201${String(100000 + i)}_TA`, { status: 'applied' });
+    W('20991130000000_OLDP', { status: 'pending', title: 'P'.repeat(300) }); W('20991129000000_OLDF', { status: 'apply-failed' }); W('20991128000000_OLDR', { status: 'rejected', reason: '할 일 없음' }); W('20991127000000_OLDA', { status: 'applied' });
+    let t0 = Date.now(); const L1 = sc._propList(); const ms1 = Date.now() - t0; t0 = Date.now(); const L2 = sc._propList(); const ms2 = Date.now() - t0;
+    const ids = new Set(L1.map(x => x.id));
+    chk('propList: 앞 500개 밖 대기, 반영 실패 안 포함, 반영 완료 안 제외', ids.has('20991130000000_OLDP') && ids.has('20991129000000_OLDF') && !ids.has('20991127000000_OLDA') && !ids.has('20991128000000_OLDR') && L2.length === L1.length, `건수 ${L1.length} 첫 ${ms1}ms 둘째 ${ms2}ms`);
+    const kn = sc._knownList(); const kp = kn.find(x => x.id === '20991130000000_OLDP');
+    chk('known: 대기 안 전부(앞 500개 밖 포함), 제목 160자, 오래된 반려 안 사유 포함', !!kp && kp.title.length === 160 && kn.some(x => x.id === '20991129000000_OLDF') && kn.some(x => x.id === '20991128000000_OLDR' && x.reason === '할 일 없음') && !kn.some(x => x.status === 'applied') && kn.filter(x => /^(pending|approved|applying|apply-failed)$/.test(x.status)).length === L1.filter(x => /^(pending|approved|applying|apply-failed)$/.test(x.status)).length, `known ${kn.length}건`);
+    await new Promise(x => setTimeout(x, 30)); W('20991130000000_OLDP', { status: 'applied', title: 'done' });
+    chk('상태 캐시: 파일이 바뀌면 다시 읽음(반영 완료 → 제외)', !sc._propList().some(x => x.id === '20991130000000_OLDP'));
+    t0 = Date.now(); let aq = null; try { aq = sc.applyQueue(sc._propList(), { chainBusy: false }); } catch (e) { aq = { err: String(e) }; }
+    console.log(`INFO applyQueue 소요 ${Date.now() - t0}ms · propList 첫 ${ms1}ms 둘째 ${ms2}ms · ready ${aq && aq.ready ? aq.ready.length : '-'} blocked ${aq && aq.blocked ? aq.blocked.length : '-'}${aq && aq.err ? ' ' + aq.err : ''}`);
+    try { fs.rmSync(pr5, { recursive: true, force: true }); } catch { } }
+  // 개선안 20261210170823_INC: 시험 도중 VM 파일이 바뀌면 실패한 시험만 1번 다시 돌린 결과로 판정. 가짜 run_all.js 가 부른 인자를 calls.txt 에 남김
+  { const r6 = fs.mkdtempSync(path.join(os.tmpdir(), 'self-edit-')); const v6 = path.join(r6, 'tools', 'VibeManager'); const p6 = { root: r6, vibeDir: path.join(r6, '.vibe'), extDir: path.join(r6, 'installed') };
+    mk(path.join(r6, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { agentEnabled: false, selfTestTimeoutSec: 60 } })); const good = path.join(v6, 'good.js'); const calls = path.join(r6, 'calls.txt');
+    const w6 = require(path.join(dir, 'orch-watch')); w6.init(p6, {}); sc.init({ paths: () => p6, timer: false, autoSync: false, inventory: false, docStyle: false });
+    // 전체 실행 = t_e.js 실패, edit 면 good.js 를 고침. --only 실행 = again('ok' 통과, 'bad' 실패, 'none' 결과 줄 없음)
+    const runner = (edit, again) => `const fs = require('fs'); const only = process.argv.includes('--only'); fs.appendFileSync(${JSON.stringify(calls)}, process.argv.slice(3).join(' ') + '\\n');
+      if (!only && ${edit}) fs.writeFileSync(${JSON.stringify(good)}, 'module.exports = 22;'); const ok = only && ${JSON.stringify(again)} === 'ok'; const F = { file: 't_e.js', ok, code: ok ? 0 : 1, pass: 1, fail: ok ? 0 : 1, failLines: ok ? [] : [only ? 'FAIL 다시 잰 값' : 'FAIL 첫 값'], last: '', ms: 5 };
+      const files = only ? [F] : [F, { file: 't_ok.js', ok: true, code: 0, pass: 1, fail: 0, failLines: [], last: 'ALL PASS', ms: 5 }]; if (!(only && ${JSON.stringify(again)} === 'none')) console.log('RESULT ' + JSON.stringify({ files, pass: files.length, fail: ok ? 0 : 1, sec: 1, skipped: [], parRerun: [] }));`;
+    const go = async (edit, again) => { mk(good, 'module.exports = 1;'); mk(path.join(v6, 'test', 'run_all.js'), runner(edit, again)); fs.rmSync(calls, { force: true }); const r = await sc.run(['S2'], '시험 편집 도중'); const c = r.checks.S2; return { c, inc: r.newIncidents.length, k: c.items.map(i => i.key).join(), e: c.info.editedDuringRun, n: fs.readFileSync(calls, 'utf8').trim().split(/\r?\n/) }; };
+    const a1 = await go(true, 'ok'); const x1 = (a1.e || [])[0] || {};
+    chk('S2 편집 (1) 도중에 바뀌고 재실행 통과 = 항목 0건, 사건 0건, editedDuringRun 1건', a1.k === '' && a1.c.status === 'ok' && a1.inc === 0 && (a1.e || []).length === 1 && x1.file === 'good.js' && /^\d{4}-/.test(x1.at) && x1.rerun['t_e.js'] === '통과' && a1.c.info.ok === 2 && a1.c.info.fail === 0, JSON.stringify([a1.k, a1.inc, a1.e]));
+    chk('S2 편집 (1) 재실행 1번, 실패한 시험만', a1.n.length === 2 && /--only t_e$/.test(a1.n[1]), JSON.stringify(a1.n));
+    const a2 = await go(true, 'bad');
+    chk('S2 편집 (2) 재실행에서도 실패 = S2|t_e.js 유지, 내용은 다시 잰 것, 재실행 1번', a2.k === 'S2|t_e.js' && a2.c.status === 'fail' && /다시 잰 값/.test(a2.c.items[0].detail) && a2.e[0].rerun['t_e.js'] === '실패' && a2.n.length === 2, JSON.stringify([a2.c.items, a2.e]));
+    const a4 = await go(true, 'none');
+    chk('S2 편집 (2) 재실행 결과 없음 = 종전 항목 유지', a4.k === 'S2|t_e.js' && /첫 값/.test(a4.c.items[0].detail) && a4.e[0].rerun === '결과 없음', JSON.stringify([a4.c.items, a4.e]));
+    const a3 = await go(false, 'ok');
+    chk('S2 편집 (3) 수정 시각 그대로 = 재실행 없음, S2|t_e.js 유지, editedDuringRun 없음', a3.k === 'S2|t_e.js' && a3.n.length === 1 && a3.e === undefined, JSON.stringify([a3.k, a3.n, a3.e]));
+    try { fs.rmSync(r6, { recursive: true, force: true }); } catch { } }
   sc.dispose(); watch.dispose(); st.dispose(); await new Promise(x => setTimeout(x, 100)); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

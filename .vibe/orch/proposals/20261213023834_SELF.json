@@ -1,0 +1,29 @@
+{
+  "id": "20261213023834_SELF",
+  "at": "2026-12-13T02:38:34+09:00",
+  "ms": 1797097114562,
+  "source": "self",
+  "status": "pending",
+  "sig": "조회조건 동작 칸의 뒤에 sp 이름이 없는 다른 문구 확인 필요 추출 없음 등 가 붙음",
+  "title": "조회조건 동작 칸의 ' → ' 뒤에 SP 이름이 없는 다른 문구('확인 필요', '추출 없음', '–' 등)가 붙음",
+  "evidence": "2026-12-13 mm2_all.py 32화면 출력: 24건. '확인 필요' 9건(DMF0045 4, SCP0122 2, SSP0026 2, SSP0014 1), '추출 없음' 9건(SCP0100 7, SSP0017 1, SSP0201 1), '–' 2건(SSP0015), '묶음상 없음' 2건(SCP0096), '추출 안 됨' 1건(SCP0041), '추출된 호출 SP 없음' 1건(SSP0012). tools/Docs/make_docs.py sp_tail 은 '-', 빈칸, '없음', 괄호 설명만 거름",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "sp_tail 이 '–', '추출 없음', '추출 안 됨', '묶음상 없음', '추출된 호출 SP 없음' 도 붙이지 않음. '확인 필요' 는 처리 칸에 '확인 필요' 가 이미 있으면 붙이지 않고, 없으면 ' (호출 SP 확인 필요)' 로 적음",
+  "verify": "python -X utf8 -u %TEMP%/mm2_all.py 의 REMAIN 줄: 지금 25줄(대상 24건, DMF0045 조회 버튼 처리 문구 '→ (행≥1) SetSpreadColumn' 1줄은 정상). 기대 1줄",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261211112634_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "20261211204343_SELF",
+  "at": "2026-12-11T20:43:43+09:00",
+  "ms": 1796989423424,
+  "source": "self",
+  "status": "superseded",
+  "sig": "sspn 조회 속도 측정 생성기 대기 안과 같음",
+  "title": "SSP0015 조회 속도 측정 생성기(대기 안과 같음)",
+  "evidence": "_artifacts/_diagnostics/SSP0015_PERF_20261209/01_fetch.py, 02_sqllog.py, 03_measure.py = 대기 안 calls, dump, run 과 같은 일",
+  "targets": [
+    "tools/Gen/pkg_perf_bench.py"
+  ],
+  "before_after": "",
+  "verify": "",
+  "rollback": "",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12T08:37:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T08:38:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 실패 1, 시험 300/301개 파일 통과(PASS 7940, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 08:29:03), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261212_self0837"
+    },
+    {
+      "at": "2026-12-12T08:38:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T08:39:42+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261209232854_SELF 으로 이미 해결됨(AI 확인: 20261209232854_SELF 가 이미 해결함. 근거: tools/Gen/pkg_perf_bench.py 의 dump(cmd_dump 202~216줄)가 01_fetch.py 원문 저장, calls(cmd_calls 161~199줄)가 02_sqllog.py 호출 기록 조회, run(cmd_run 228~283줄)이 03_measure.py 조건별 측). 고치지 않고 대체 처리"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G1|화면+조회+속도+개선+대상+부분+SHIPMENTRESULT+SEARCH",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797032263534,
+  "autoFp": "550ae12e64",
+  "applyStartMs": 1797032338421,
+  "aiEndMs": 1797032377441,
+  "supersededBy": "20261209232854_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261209232854_SELF",
+    "verified": true,
+    "changed_files": [],
+    "verify_result": "개선안 verify 비어 있음. 생성기 자체 시험 python tools/Gen/pkg_perf_bench.py --selftest 1회 실행: PASS 21건, 마지막 줄 'ALL PASS'. 파일 변경 없어 반영 전 → 반영 뒤 같음. 시각 미기록(시각 명령이 승인 단계에서 막힘). 전체 시험 run_all.js 는 묶음 마지막 VMO 게이트 몫이라 blocked",
+    "note": "20261209232854_SELF 가 이미 해결함. 근거: tools/Gen/pkg_perf_bench.py 의 dump(cmd_dump 202~216줄)가 01_fetch.py 원문 저장, calls(cmd_calls 161~199줄)가 02_sqllog.py 호출 기록 조회, run(cmd_run 228~283줄)이 03_measure.py 조건별 측정, 해시, v$sql 문장별 소요 차이, diff(286줄)가 전후 대조를 대신함. 업무 단계 연결은 tools/Harness/rules/vmo_generators.csv:3 G1 active, tools/VibeManager/workbench.js:5624 perfNote"
+  }
+}

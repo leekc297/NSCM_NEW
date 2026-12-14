@@ -1,46 +1,194 @@
 {
- "id": "20261201112953_SELF_2",
- "at": "2026-12-01T11:29:53+09:00",
- "ms": 1796092193741,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/rules/n_rules_keep.md|anan에사용자가회신한실행결과를분석할때의답변항목이없음runrulejs",
- "title": "사용자 지시 R323 같은 문제: tools/VibeManager/rules/10_RULES_KEEP.md:36 A-11, A-12 에 사용자가 회신한 실행 결과를 분석할 때의 답변 항목이 없음. run-rule.js 요약 문구에도 없음",
- "evidence": "규칙 R323 \"사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함\" (원래 지시 2026-11-25 14:11 \"클라우드 분석 내용이 안보입니다..\") · tools/VibeManager/rules/10_RULES_KEEP.md:36 8. 답변에는 SQL 파일 링크(A-11), 실행 방법(QA, LIVE 같은 계정으로 전체 F5, DBMS_OUTPUT 켜기)",
- "targets": [
-  "tools/VibeManager/rules/10_RULES_KEEP.md"
- ],
- "before_after": "A-12 에 '회신 결과 분석 답변 = 원인, 근거 값, 조치를 본문에 적고 분석 파일 링크를 함께 제시' 항목을 더함. run-rule.js NOTE 에 같은 뜻 1구를 더함.",
- "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/rules/10_RULES_KEEP.md.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함 규칙을 tools/VibeManager/rules/10_RULES_KEEP.md 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R323|tools/VibeManager/rules/10_RULES_KEEP.md",
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201112953_SELF_2",
+  "at": "2026-12-01T11:29:53+09:00",
+  "ms": 1796092193741,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/rules/n_rules_keep.md|anan에사용자가회신한실행결과를분석할때의답변항목이없음runrulejs",
+  "title": "사용자 지시 R323 같은 문제: tools/VibeManager/rules/10_RULES_KEEP.md:36 A-11, A-12 에 사용자가 회신한 실행 결과를 분석할 때의 답변 항목이 없음. run-rule.js 요약 문구에도 없음",
+  "evidence": "규칙 R323 \"사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함\" (원래 지시 2026-11-25 14:11 \"클라우드 분석 내용이 안보입니다..\") · tools/VibeManager/rules/10_RULES_KEEP.md:36 8. 답변에는 SQL 파일 링크(A-11), 실행 방법(QA, LIVE 같은 계정으로 전체 F5, DBMS_OUTPUT 켜기)",
+  "targets": [
+    "tools/VibeManager/rules/10_RULES_KEEP.md"
+  ],
+  "before_after": "A-12 에 '회신 결과 분석 답변 = 원인, 근거 값, 조치를 본문에 적고 분석 파일 링크를 함께 제시' 항목을 더함. run-rule.js NOTE 에 같은 뜻 1구를 더함.",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/rules/10_RULES_KEEP.md.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-10T04:56:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T04:56:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7380, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0456"
+    },
+    {
+      "at": "2026-12-10T04:57:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 04:59:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T04:59:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 04:59:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210045927_SELF"
+    },
+    {
+      "at": "2026-12-10T04:59:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:58:30 grep -n R323 tools/VibeManager/rules/10_RULES_KEEP.md: 반영 전 0건(Grep '분석 파일|R323|회신한 실행 결과' No matches) → 반영 뒤 37줄 '9. 사용자가 회신한 실행 결과를 분석할 때는 원인, 근거 값(회신 블록 이름과 값), 조치를 답변 본문에 적고 분석 파일 링크(A-11)를 함께 적는다.' v1 run_all.js 는 VMO 게이트 판정 항목이라 이번에 실행하지 않음. md 파일이라 node --check, t_webview_ · 변경 7개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/t_tokwatch.js.style.csv, Doc/_doc_style/t_tokwatch_before.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-10T04-57-04_20261201112953SELF2_claude_orch.log",
+      "sec": 137,
+      "costUsd": 0.5199568000000001,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/E2E/gen-e2e.js",
+        "tools/Recon/recon.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/rules/10_RULES_KEEP.md",
+        "Doc/_doc_style/t_tokwatch.js.style.csv",
+        "Doc/_doc_style/t_tokwatch_before.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-10T05:10:01+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-10T05:10:02+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S1 webview-kit.js 정의 안 된 이름 'vscode': 95, 95, 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 15건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-10T06:32:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T06:35:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0632"
+    },
+    {
+      "at": "2026-12-10T06:35:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T06:35:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T20:10:01.961Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-10 06:36:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T06:36:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10T06:36:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-10 04:58:30 grep -n R323 tools/VibeManager/rules/10_RULES_KEEP.md: 반영 전 0건(Grep '분석 파일|R323|회신한 실행 결과' No matches) → 반영 뒤 37줄 '9. 사용자가 회신한 실행 결과를 분석할 때는 원인, 근거 값(회신 블록 이름과 값), 조치를 답변 본문에 적고 분석 파일 링크(A-11)를 함께 적는다.' v1 run_all.js 는 VMO 게이트 판정 항목이라 이번에 실행하지 않음. md 파일이라 node --check, t_webview_ · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-10T04-57-04_20261201112953SELF2_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/VibeManager/rules/10_RULES_KEEP.md"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:39:49+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7390, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함 규칙을 tools/VibeManager/rules/10_RULES_KEEP.md 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R323|tools/VibeManager/rules/10_RULES_KEEP.md",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796851940000,
+  "autoFp": "dd7d5ab19c",
+  "applyStartMs": 1796852127959,
+  "aiEndMs": 1796852159091,
+  "verifyJudge": {
+    "at": "2026-12-10T06:36:03+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0632",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/rules/10_RULES_KEEP.md"
+    ],
+    "verify_result": "2026-12-10 04:58:30 grep -n R323 tools/VibeManager/rules/10_RULES_KEEP.md: 반영 전 0건(Grep '분석 파일|R323|회신한 실행 결과' No matches) → 반영 뒤 37줄 '9. 사용자가 회신한 실행 결과를 분석할 때는 원인, 근거 값(회신 블록 이름과 값), 조치를 답변 본문에 적고 분석 파일 링크(A-11)를 함께 적는다.' v1 run_all.js 는 VMO 게이트 판정 항목이라 이번에 실행하지 않음. md 파일이라 node --check, t_webview_syntax.js 대상 아님.",
+    "verify_items": [],
+    "note": "before_after 의 run-rule.js NOTE 1구 추가는 targets 에 없음. 같은 묶음에서 '실행 룰 4-1 을 참조 읽기에도 적용' 안이 run-rule.js 를 반영 중이라 읽지도 고치지도 않고 followups 로 넘김.",
+    "followups": [
+      {
+        "title": "run-rule.js 요약 문구에 회신 결과 분석 답변 항목(R323) 1구 추가",
+        "evidence": "개선안 20261201112953_SELF_2 before_after 'run-rule.js NOTE 에 같은 뜻 1구를 더함'. targets 는 10_RULES_KEEP.md 하나뿐임. run-rule.js 는 같은 묶음의 '실행 룰 4-1 참조 읽기' 안이 반영 중이었음. 10_RULES_KEEP.md:37 A-12-9 추가 끝남",
+        "targets": [
+          "tools/VibeManager/run-rule.js"
+        ],
+        "before_after": "요약 문구 8) 또는 15) 뒤에 '회신 결과 분석은 원인, 근거 값, 조치를 본문에 적고 분석 파일 링크를 함께 적음' 1구를 더함",
+        "verify": "node --check tools/VibeManager/run-rule.js · grep -c '근거 값' tools/VibeManager/run-rule.js 반영 전 미측정, 기대값 1 이상 · 요약 문구 시험이 있으면 그 t_*.js",
+        "rollback": "run-rule.js 의 .bak 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201112953_SELF_2",
+  "earlyClosed": "2026-12-10T06:36:16+09:00",
+  "waveMax": 15,
+  "appliedMs": 1796852176255
 }

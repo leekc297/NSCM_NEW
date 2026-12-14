@@ -128,7 +128,30 @@ def apply(rows, mid, asis_id=''):
     return cnt, F
 
 
+def selftest():
+    """decide 고정 표본 5건(파일 읽기·쓰기·DB 없음)."""
+    F = {'ALWAYS': (True, 'a'), 'GRID': (False, 'g'), 'SAVE': (None, 's')}
+    table = {'R1': {'feature': 'GRID|ALWAYS'}, 'R2': {'feature': 'GRID'}, 'R3': {'feature': 'GRID|SAVE'}, 'R4': {'feature': 'NOPE'}}
+    cases = [
+        ('R1 기능 중 True 1개 → Y', 'R1', 'Y', lambda w: w == 'ALWAYS: a'),
+        ('R2 전부 False → N', 'R2', 'N', lambda w: w == '대상 없음(근거: GRID: g)'),
+        ('R3 None 섞임 → UNKNOWN', 'R3', 'UNKNOWN', lambda w: w.startswith('사실 파일 없음') and 'SAVE: s' in w),
+        ('R4 탐지기 없는 기능 → UNKNOWN', 'R4', 'UNKNOWN', lambda w: '기능 NOPE 탐지기 없음' in w),
+        ('R9 표 미등록 → UNKNOWN', 'R9', 'UNKNOWN', lambda w: w.startswith('규칙→기능표 미등록(R9)')),
+    ]
+    fails = 0
+    for name, rid, exp, wok in cases:
+        a, why = decide(rid, F, table)
+        ok = a == exp and wok(why)
+        fails += 0 if ok else 1
+        print(f"{'PASS' if ok else 'FAIL'} {name} (결과 {a} · {why[:80]})")
+    print('ALL PASS' if fails == 0 else f'SOME FAIL {fails}')
+    return 0 if fails == 0 else 1
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__); return 2

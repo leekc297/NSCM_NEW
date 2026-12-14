@@ -3,7 +3,7 @@
   "at": "2026-12-05T16:42:13+09:00",
   "ms": 1796456533261,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "selftest_all.js 의 프로젝트 종류를 맥락 해석기에서 읽기",
   "title": "selftest_all.js 의 프로젝트 종류를 맥락 해석기에서 읽기",
   "evidence": "C:/Projects/NSCM 에 project.json, .vibe/project.json, tools/Harness/project.json 없음(16:41 Glob 결과 0건). 이번 반영은 --kind 인자와 기본값 conversion 으로 처리함",
@@ -18,12 +18,101 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T11:36:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:37:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:36:21), 정의 정합 통과 · 백업 태그 20261212_self1137"
+    },
+    {
+      "at": "2026-12-12T11:37:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:39:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T11:39:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-12 11:37~11:39. (1) node tools/packs/selftest_all.js --no-run: kind conversion → conversion, 'SOME FAIL 팩 8/14' 전후 같음. (2) projectKind 를 .bak_20261212_self1137 과 비교: 'VIBE_PROJECT=greenfield before conversion after greenfield', 'cwd=greenfield before conversion after greenfield', 'NSCM befor · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T11-37-32_20261205164213SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 0.911899,
+      "files": [
+        "tools/VibeManager/test/t_harness_ps1_parse.js",
+        "tools/packs/selftest_all.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:42:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161939_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797043011390,
+  "autoFp": "63fd7b5f34",
+  "applyStartMs": 1797043051280,
+  "aiEndMs": 1797043180771,
+  "verifyJudge": {
+    "at": "2026-12-12T11:39:44+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1137",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797043184585,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --no-run: RESULT kind conversion → conversion. 팩 8/14, fail 6, 종료 코드 1 은 반영 전후 같음(축 팩 이름 비교 오류 6건, 이번 변경과 무관)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 RESULT kind = conversion 확인(2026-12-12 11:37:43)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "맥락 해석기 vibe-ctx.js 가 있어 측정함. NSCM conversion. 임시 프로젝트(kind greenfield)를 VIBE_PROJECT 로 고르면 conversion → greenfield, 현재 폴더로 고르면 conversion → greenfield. project.json 없는 임시 폴더에서는 conversion → conversion"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/selftest_all.js"
+    ],
+    "verify_result": "2026-12-12 11:37~11:39. (1) node tools/packs/selftest_all.js --no-run: kind conversion → conversion, 'SOME FAIL 팩 8/14' 전후 같음. (2) projectKind 를 .bak_20261212_self1137 과 비교: 'VIBE_PROJECT=greenfield before conversion after greenfield', 'cwd=greenfield before conversion after greenfield', 'NSCM before conversion after conversion', --kind maintenance 는 네 조건에서 maintenance. (3) node --check 오류 없음. (4) node tools/VibeManager/test/t_packs.js tools/VibeManager: 반영 뒤 '결과 PASS 28 FAIL 0'(반영 전 미측정)",
+    "note": "20261205161939_SELF 로 저장소 vibe/project.json 의 kind 를 직접 읽는 부분까지 들어가 있었고, 해석기 연결(VIBE_PROJECT, 현재 폴더 순서)만 남아 있어 그 부분을 고침. 해석기를 읽지 못할 때 저장소 vibe/project.json 으로 돌아가는 경로는 실행해 보지 않음. 개선안 근거의 'project.json 없음'은 지금과 다름: vibe/project.json 에 kind conversion 이 있음. 전체 시험 run_all.js 는 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261205164213_SELF",
+  "earlyClosed": "2026-12-12T11:39:44+09:00"
 }

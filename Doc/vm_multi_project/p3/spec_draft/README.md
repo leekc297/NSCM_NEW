@@ -6,6 +6,7 @@
 - 색인: `Doc/vm_multi_project/p3/spec_draft_index.csv`
 - 대응표: `line_map.csv`
 - 판: 원본 파일마다 `<원본 경로>.spec.md` 1개
+- 교체 문장: `spec_text.json`. 행 키별 text, `_build_spec_draft.py --text` 로 이것만 다시 만듦
 
 ## 행 상태
 

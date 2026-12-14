@@ -3,7 +3,7 @@
   "at": "2026-12-05T20:49:13+09:00",
   "ms": 1796471353479,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "doc_style.py 위반 n 일 때 이전 위반 보고 csv 가 남음",
   "title": "doc_style.py 위반 0 일 때 이전 위반 보고 csv 가 남음",
   "evidence": "tools/Docs/doc_style.py 406~416줄 after_save 와 CLI 경로는 rows 0 이면 report() 를 부르지 않음. 20:46 REPORT.md 위반 0 검사 뒤에도 _doc_style/REPORT.md.style.csv(20:10, L103 위반 1행)가 그대로 남음",
@@ -18,12 +18,113 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T20:16:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T20:17:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-12T20:20:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 점검 중 VMO 가 다시 시작됨(창 다시 로드). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-12T20:21:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T20:24:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/304개 파일 통과(PASS 8249, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 20:12:03), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261212_self2022"
+    },
+    {
+      "at": "2026-12-12T20:24:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T20:28:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T20:28:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python ds_4913/v.py(임시 시험 스크립트, 실행 뒤 삭제). 고친 뒤 재검사 csv 행 수: CLI 2행 → 1행, after_save 2행 → 1행(반영 전 → 반영 뒤). 이전 csv 가 없는 위반 0 파일은 반영 전후 csv 없음. python -m py_compile tools/Docs/doc_style.py 출력 compile_ok. 반영 전 측정 2026-12-12 20:25:25, 구문 검사까지 끝난 시각 20:27:49 · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-12T20-24-41_20261205204913SELF_claude_orch.log",
+      "sec": 218,
+      "costUsd": 0.7548773999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Docs/doc_style.py",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_applyfail.js",
+        "tools/VibeManager/test/t_orch_improve_prior.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T20:36:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8280, FAIL 3), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 24.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261211184855_SELF)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205203453_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 2,
+  "autoMs": 1797074490365,
+  "autoFp": "89e40346c0",
+  "applyStartMs": 1797074680276,
+  "aiEndMs": 1797074899031,
+  "verifyJudge": {
+    "at": "2026-12-12T20:28:23+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self2022",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797074903938,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 폴더의 사본 md 로 위반본 검사 → 고친 뒤 재검사. CLI(--out) 출력: 'CLI 위반본 1 a.md | 문장 1 | 위반 1 | 수식어 1 csv행 2', 'CLI 고친 뒤 0 a.md | 문장 1 | 위반 0 | csv행 1'. after_save 출력: 'after_save 위반본 1 csv행 2', 'after_save 고친 뒤 0 csv행 1'"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/doc_style.py"
+    ],
+    "verify_result": "python ds_4913/v.py(임시 시험 스크립트, 실행 뒤 삭제). 고친 뒤 재검사 csv 행 수: CLI 2행 → 1행, after_save 2행 → 1행(반영 전 → 반영 뒤). 이전 csv 가 없는 위반 0 파일은 반영 전후 csv 없음. python -m py_compile tools/Docs/doc_style.py 출력 compile_ok. 반영 전 측정 2026-12-12 20:25:25, 구문 검사까지 끝난 시각 20:27:49",
+    "note": "20261202071254_SELF_2 는 모르는 옵션 처리만 바꿨고 이 결함은 반영 전 측정에서 재현됨. report_path, need_report 함수를 추가하고 after_save 와 main 에서 사용. 기존 Doc/_doc_style/REPORT.md.style.csv 는 targets 밖이라 수정하지 않음. REPORT.md 재검사에서 위반 0 이면 머리 줄만 남음. 전체 시험은 지시대로 미실행"
+  },
+  "snap": "prop_20261205204913_SELF",
+  "earlyClosed": "2026-12-12T20:28:23+09:00"
 }

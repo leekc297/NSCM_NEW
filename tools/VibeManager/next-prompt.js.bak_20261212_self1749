@@ -1,0 +1,56 @@
+'use strict';
+// 2026-12-04 사용자 지시 '추천 프롬프트 = 추천해 주세요가 아닌 추천받은 프롬프트를 제안'(VMA, VMU 공통)
+//   실행이 끝났는데 남은 항목, 추가 조치가 없으면 요청 글과 결론을 Claude(haiku)에 한 번 보내 사용자가 다음에 보낼 지시문 1개를 받음.
+//   받은 글은 입력 칸에 연하게 보이고 Tab, → 로 입력(workbench.js suggSet). 실패, 시간 초과면 화면에 먼저 띄운 기본 추천 글이 그대로 남음
+//   끄기 = harness.json orch.nextPromptAi false
+const PROMPT = [
+  '아래는 AI 작업 창에서 사용자가 보낸 요청과 AI 결론이다. 사용자가 이어서 보낼 다음 프롬프트 1개를 써라.',
+  '규칙: 한국어 한 문장, 120자 이내, \'~해 주세요\' 로 끝나는 지시문. 결론에 나온 화면ID, 파일명, 기능 이름을 그대로 넣는다.',
+  '\'추천해 주세요\', \'제안해 주세요\', \'알려 주세요\' 처럼 되묻는 글, 이미 끝난 일, 결론에 없는 일은 쓰지 않는다. 따옴표, 머리말, 설명 없이 문장만 출력.',
+  '결론이 클라우드 실행 결과(점검 쿼리, 검증 쿼리) 회신을 기다리면 다음 단계 대신 \'점검 결과 회신합니다.\' 만 쓴다(2026-12-04 사용자 지시: 작업 순서).',
+  '사용자가 직접 할 일(제공한 SQL, 이관 파일을 클라우드에 실행, 적용, 회신)을 AI 에게 시키는 지시문으로 쓰지 않는다. 결론의 남은 항목이 사용자 몫뿐이면 AI 가 할 다음 작업을 쓴다(2026-12-04 사용자 지시).',
+  '',
+].join('\n');
+const MAX = 160;
+/** 한 줄로 정리. 되묻는 글, 제외 주제 낱말(ex)이 든 글이면 null */
+function clean(s, ex) {
+  let t = String(s || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean)[0] || '';
+  t = t.replace(/^(추천\s*(프롬프트)?\s*[:：]\s*|다음\s*프롬프트\s*[:：]\s*|[-*•]\s*|\d+[.)]\s*)/, '').replace(/^["'“‘`]+|["'”’`]+$/g, '').trim();
+  if (t.length < 4) return null;
+  // 2026-12-10 R450: '제안해 주세요', '추천 부탁', '골라 주세요' 처럼 되묻는 글도 버림
+  if (/추천해\s*주세요|알려\s*주세요|무엇을\s*할까요|제안해\s*주세요|추천\s*(부탁|바랍니다)|골라\s*주세요/.test(t)) return null;
+  // 2026-12-04 사용자 지시: 사용자가 할 일(클라우드 적용, 실행)을 되묻거나 AI 에게 시키는 글은 버림
+  if (/(넣을|적용할|실행할|반영할)까요/.test(t) || /클라우드(에|에서)\s*(적용|실행|반영)/.test(t)) return null;
+  // 2026-12-10 R464: 사용자가 진행하지 않겠다고 한 주제(excluded) 낱말이 들면 버림
+  if (hitExcluded(t, ex)) return null;
+  return t.length > MAX ? t.slice(0, MAX) : t;
+}
+/** 제외 주제 낱말 목록. 원장 = <root>/.vibe/orch/user_excluded.json { topics: [{ words: [..], why, at }] 또는 '낱말' } + harness.json orch.excludeTopics(같은 형식). 없으면 [] */
+function words(v) { const out = []; for (const x of Array.isArray(v) ? v : []) { if (typeof x === 'string') out.push(x); else if (x && Array.isArray(x.words) && x.off !== true) out.push(...x.words); } return out.map(w => String(w || '').trim()).filter(w => w.length >= 2); }
+function excluded(p) {
+  const fs = require('fs'); const path = require('path'); const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
+  const root = typeof p === 'string' ? p : ((p && p.root) || '');
+  const led = root ? read(path.join(root, '.vibe', 'orch', 'user_excluded.json')) : null;
+  let h = null; try { h = read(require('./vibe-ctx').harnessFileOf(p)); } catch { h = null; }
+  return [...new Set([...words(led && (Array.isArray(led) ? led : led.topics)), ...words(h && h.orch && h.orch.excludeTopics)])];
+}
+function hitExcluded(t, ex) { const lo = String(t || '').toLowerCase(); return (Array.isArray(ex) ? ex : []).some(w => lo.includes(String(w).toLowerCase())); }
+/* 2026-12-10 사용자 지시 '방금 입력했던 프롬프트가 추천 프롬프트로 보임, 보완': 추천 글이 사용자가 보낸 글과 같거나 비슷하면(공백, 기호 뺀 글 포함 관계 또는 두 글자 묶음 겹침 0.6 이상) 버림.
+   VM 머리말(' — 참고 후: ' 앞)은 빼고 비교 */
+function bare(t) { t = String(t || ''); const K = ' — 참고 후: '; const i = t.indexOf(K); return i >= 0 ? t.slice(i + K.length) : t; }
+function norm(t) { return bare(t).replace(/\[추가 요청[^\]]*\][^\n]*\n?/g, '').toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); }
+function similar(a, b) { const x = norm(a), y = norm(b); if (!x || !y) return 0; if (x === y) return 1; if (Math.min(x.length, y.length) >= 8 && (x.includes(y) || y.includes(x))) return 1;
+  const bg = t => { const m = new Map(); for (let i = 0; i < t.length - 1; i++) { const k = t.slice(i, i + 2); m.set(k, (m.get(k) || 0) + 1); } return m; }; const A = bg(x), B = bg(y); let c = 0; for (const [k, v] of A) c += Math.min(v, B.get(k) || 0);
+  const dice = (2 * c) / Math.max(1, x.length - 1 + y.length - 1); const sh = Math.min(x.length, y.length); /* 짧은 글이 긴 글 안에 든 비율. 15자 이상이고 0.8 이상일 때만(화면ID 만 같은 짧은 요청은 되풀이로 보지 않음) */ const cov = sh >= 15 ? c / Math.max(1, sh - 1) : 0; return cov >= 0.8 ? Math.max(dice, cov) : dice; }
+const ECHO_MIN = 0.6;
+function enabled(p) { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h && h.orch && h.orch.nextPromptAi === false); } catch { return true; } }
+/** p = paths, ask = 사용자 요청 글, result = 결론 줄들. 반환 Promise<string|null> */
+function make(p, ask, result, o) {
+  if (require('./ai-gate').check(p).stop) return Promise.resolve(null); // 2026-12-12 R509: 자동 호출이라 AI 한도 상한을 넘으면 시작하지 않음(force 도 같음). 화면의 기본 추천 글은 그대로 남음
+  o = o || {}; if (!o.force && !enabled(p)) return Promise.resolve(null);
+  const body = `[요청]\n${String(ask || '').slice(0, 1500)}\n\n[결론]\n${String(result || '').slice(-3500)}${o.id ? `\n\n[화면ID] ${o.id}` : ''}`;
+  const ex = o.excluded || excluded(p); const prompt = ex.length ? `${PROMPT}추천하지 않을 주제(사용자가 진행하지 않겠다고 함): ${ex.join(', ')}. 이 낱말이 든 지시문은 쓰지 않는다.\n` : PROMPT; // 2026-12-10 R464
+  const asks = [ask].concat(Array.isArray(o.recent) ? o.recent : []); const clean2 = t => { const c = clean(t, ex); return c && asks.some(a => similar(c, a) >= ECHO_MIN) ? null : c; }; // 2026-12-10 보낸 글 되풀이 버림
+  return require('./vma-title').ai(p, body, { prompt, clean: clean2, maxIn: 6000, timeoutMs: o.timeoutMs || 60000, model: o.model, cp: o.cp });
+}
+module.exports = { similar, norm, ECHO_MIN, make, clean, enabled, excluded, hitExcluded, PROMPT, MAX };

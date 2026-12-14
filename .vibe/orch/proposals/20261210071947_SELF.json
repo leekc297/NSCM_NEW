@@ -1,0 +1,155 @@
+{
+  "id": "20261210071947_SELF",
+  "at": "2026-12-10T07:19:47+09:00",
+  "ms": 1796854787775,
+  "source": "self",
+  "status": "superseded",
+  "sig": "n n n 창 안 처음 읽기 n구간 다시 읽기 n구간 측정 뒤 보고서 n절 미측정 행 채움",
+  "title": "2026-12-10 창 안 처음 읽기 2구간, 다시 읽기 2구간 측정 뒤 보고서 4절 미측정 행 채움",
+  "evidence": "4절 7180000, 7185000 행 미측정. 07:17 창 밖 2구간 177MB/s, 0.32~0.34ms 측정 완료",
+  "targets": [
+    "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md"
+  ],
+  "before_after": "15:00~19:00 사이 pwsh -File _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1 실행 → 03_out_in_a~d.txt 값으로 4절 미측정 행을 채우고 다시 읽기 2행 추가",
+  "verify": "03_out_in_a.txt 첫 줄 '열린 창 WEDNESDAY_WINDOW'(KST 목요일)와 경과가 있음. 반영 전 미측정",
+  "rollback": "추가한 4절 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T08:15:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T08:15:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8351, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0815"
+    },
+    {
+      "at": "2026-12-13T08:15:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 08:17:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T08:17:08+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 승인된 측정 시간 2026-12-10 15:00~19:00 이 지났고 창 안 결과 파일이 없어 채울 값이 없음. 12-10 에 결과가 남지 않은 원인은 미확인. 03_in_window_run.ps1 4행의 시각이 지나 지금 실행하면 바로 측정이 시작되고, 처음 읽기용 7180000, 7185000 구간을 쓰게 되어 실행하지 않음. DB 조회 실행 0건. · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T08-15-52_20261210071947SELF_claude_orch.log",
+      "sec": 65,
+      "costUsd": 0.5822526000000001,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:48:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T15:48:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8994, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 15:48:00), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1548"
+    },
+    {
+      "at": "2026-12-14T15:48:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T15:49:34+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 반영 안 됨. 승인된 측정일 2026-12-10 이 지났고 결과 파일이 없음. 결과가 남지 않은 원인은 미확인. 처음 읽기 구간 7180000, 7185000 을 다른 창에서 쓰지 않으려고 03_in_window_run.ps1 을 실행하지 않음. DB 는 창 일정 SELECT 만 실행함. 이 안은 2026-12-17 15:00 전에 다시 반영해도 같은 결과 · 대상 파일 1개 복원 · 대상 밖 변경 Doc/verify/_vq/runs.jsonl, Doc/PERF_점검/UI/SSP0046/UI_속도점검_SSP0046_20261214_1548_검증.txt, _artifacts/_diagnostics/SSP0060_PERF_20261214B/01_recent.py 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "반영 안 됨",
+      "log": ".vibe\\logs\\2026-12-14T15-48-50_claude_orch.log",
+      "sec": 41,
+      "costUsd": 0.5898664,
+      "files": [
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/PERF_점검/UI/SSP0046/UI_속도점검_SSP0046_20261214_1548_검증.txt",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214B/01_recent.py"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:53:06+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261214155306_SELF 로 다시 올림(자동 반영). 원인 안이 측정일을 2026-12-10 15:00~19:00 로 고정했고 그날 측정이 실행되지 않음. .vibe/logs/2026-12-10T07-16-29_20261203095653SELF_claude_orch.log 133~135행: 15:05 까지 기다리는 Start-Process 가 'launches a nested PowerShell process which cannot be validated' 로 거절됨(2026-12-10 07:18:35 KST). 03_in_window_run.ps1:4 의 시각이 지나 지금 실행하면 바로 측정함. 검증 기대값도 WEDNESDAY_WINDOW 로 고정돼 2026-12-14 15:49 반영에서 SUNDAY_WINDOW 가 열려 있는데도 측정하지 않음. 2026-12-14 15:52:04 DB 조회: CURRENT_OPEN_WINDOW = SUNDAY_WINDOW(2026-12-13 06:00 PST8PDT 시작, 20시간, KST 12-14 19:00 까지), 자동 작업 ORA$AT_OS_OPT_SY_386 실행 중"
+    },
+    {
+      "at": "2026-12-14 15:53:06",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261214155306_SELF 에 포함됨(등록 안 함): sqllog_calls 창 안 측정을 2026-12-17(목) 15:05 로 다시 잡고 보고서 4절 미측정 행 채움"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203095653_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797230909261,
+  "autoFp": "595be2c656",
+  "applyStartMs": 1797230930146,
+  "aiEndMs": 1797230971034,
+  "verifyJudge": {
+    "at": "2026-12-14T15:49:34+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "시간 경과 필요. ls 03_out_in_a.txt → No such file or directory. 2026-12-14 15:49:15 DB 조회: CURRENT_OPEN_WINDOW = SUNDAY_WINDOW, WEDNESDAY_WINDOW 다음 시작 2026-12-17 15:00 KST(4시간). 지금 측정하면 첫 줄이 SUNDAY_WINDOW 로 남아 기대값과 다름"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전: 03_out_in_a.txt 없음, 보고서 4절 미측정 행 2건(49, 50행) → 반영 뒤: 편집이 없어 같음. 확인 시각 2026-12-14 15:49:15. 창 안 측정은 미실행",
+    "note": "반영 안 됨. 승인된 측정일 2026-12-10 이 지났고 결과 파일이 없음. 결과가 남지 않은 원인은 미확인. 처음 읽기 구간 7180000, 7185000 을 다른 창에서 쓰지 않으려고 03_in_window_run.ps1 을 실행하지 않음. DB 는 창 일정 SELECT 만 실행함. 이 안은 2026-12-17 15:00 전에 다시 반영해도 같은 결과이므로 그때까지 보류 권장",
+    "followups": [
+      {
+        "title": "sqllog_calls 창 안 측정을 2026-12-17(목) 15:05 로 다시 잡고 보고서 4절 미측정 행 채움",
+        "evidence": "2026-12-14 15:49 확인: 03_out_in_a.txt 없음, 열린 창 SUNDAY_WINDOW, WEDNESDAY_WINDOW 다음 시작 2026-12-17 15:00 KST. 03_in_window_run.ps1 의 $at 이 2026-12-10 15:05:00 고정이라 지금 실행하면 기다리지 않음. 보고서 49, 50행 미측정. 20261210071947_SELF 의 heldFollowups 1건과 같은 내용에 같은 날 창 밖 측정을 더함",
+        "targets": [
+          "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+          "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md"
+        ],
+        "before_after": "03_in_window_run.ps1 의 $at 2026-12-10 15:05:00 → 2026-12-17 15:05:00, 표시 in1210 → in1217, 열린 창이 WEDNESDAY_WINDOW 가 아니면 측정하지 않고 끝내는 확인 추가. 2026-12-17 15:00 전에 7170000, 7175000 구간을 창 밖에서 다시 재고, 15:05~19:00 에 스크립트를 실행함. 03_out_in_a~d.txt 값으로 4절 49, 50행을 채우고 다시 읽기 행을 추가하고 53행 측정 날짜를 고침. 2026-12-17 15:05 전에는 보고서를 고치지 않음",
+        "verify": "2026-12-17 15:05 이후 03_out_in_a.txt 첫 줄에 '열린 창 WEDNESDAY_WINDOW', 둘째 줄에 경과가 있음. 지금 값: 파일 없음, 보고서 4절 미측정 행 2건. 기대값: 파일 4개, 미측정 행 0건",
+        "rollback": "03_in_window_run.ps1 의 시각, 표시, 창 확인을 되돌리고 4절에 추가한 행과 값 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-14T15:53:05+09:00",
+    "decision": "revise",
+    "cause": "안이 측정일을 2026-12-10 15:00~19:00 로 고정했고 그날 측정이 실행되지 않음. .vibe/logs/2026-12-10T07-16-29_20261203095653SELF_claude_orch.log 133~135행: 15:05 까지 기다리는 Start-Process 가 'launches a nested PowerShell process which cannot be validated' 로 거절됨(2026-12-10 07:18:35 KST). 03_in_window_run.ps1:4 의 시각이 지나 지금 실행하면 바로 측정함. 검증 기대값도 WEDNESDAY_WINDOW 로 고정돼 2026-12-14 15:49 반영에서 SUNDAY_WINDOW 가 열려 있는데도 측정하지 않음. 2026-12-14 15:52:04 DB 조회: CURRENT_OPEN_WINDOW = SUNDAY_WINDOW(2026-12-13 06:00 PST8PDT 시작, 20시간, KST 12-14 19:00 까지), 자동 작업 ORA$AT_OS_OPT_SY_386 실행 중",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-14T15-50-01_claude_orch.log",
+    "costUsd": 1.0121688,
+    "sec": 184
+  },
+  "supersededBy": "20261214155306_SELF"
+}

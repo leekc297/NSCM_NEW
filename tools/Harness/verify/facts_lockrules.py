@@ -116,6 +116,40 @@ def param_default_fold(cond, defaults, calls):
     return cond if new == cond else spec_sheet(new, None)
 
 
+# 2026-12-10 VMO 20261209232524_SELF(SSP0200 FindData_Main:1555~1570): 조회 결과 행 루프 안 지역 변수 비교 뒤 표 전체 칸 잠금
+#   1555 siMain.Query(ds, true) · 1560 foreach (DataRow r in ds.Tables[0].Rows) · 1563 operation = r["OPERATION_GROUP"].SafeString() · 1564 if (operation == "E") · 1570 siMain.LockColumn(0, Max, true)
+#   LockColumn 은 행과 상관없이 표 전체를 잠그므로 조회 결과에 E 행이 1건이라도 있으면 잠김 = EXISTS(OPERATION_GROUP=="E")(condeval EXISTS).
+#   조건 4개가 모두 맞을 때만 바꾼다: ① 잠금 API = LockColumn ② 같은 메서드 앞줄 같은 컨트롤 GRID_BIND 값 (ds) · (ds.Tables[0]) (뒤 bool 인자 허용) · 바인딩 가드가 루프 바깥 가드와 같거나 그 앞
+#   ③ 가드 끝 2마디 = 'foreach (DataRow r in ds.Tables[0].Rows) ▸ if (v == "lit")' ④ v 대입이 루프 시작 ~ 잠금 줄 사이에 r["COL"](SafeString·ToString 허용) 정의 1개뿐
+def row_loop_exists(cond, guard, src_lines, ln, api, binds):
+    """binds = [(바인딩 가드, 바인딩 값)] · src_lines = 주석 뺀 원문 줄(1줄 = 0번) · ln = 잠금 줄 번호"""
+    if api != 'LockColumn' or not cond or 'RAW(' not in cond or not src_lines:
+        return cond
+    segs = [s_.strip() for s_ in (guard or '').split(' ▸ ')]
+    if len(segs) < 2:
+        return cond
+    mf = re.fullmatch(r'foreach\s*\(\s*DataRow\s+(\w+)\s+in\s+(\w+)\.Tables\[0\]\.Rows\s*\)', segs[-2])
+    mi = re.fullmatch(r'if\s*\(\s*(\w+)\s*==\s*"([^"]*)"\s*\)', segs[-1])
+    if not mf or not mi:
+        return cond
+    rv, ds = mf.groups(); v, lit = mi.groups()
+    outer = ' ▸ '.join(segs[:-2])
+    rx_bv = re.compile(r'\(\s*' + re.escape(ds) + r'(?:\.Tables\[0\])?\s*(?:,\s*(?:true|false)\s*)?\)')
+    if not any(rx_bv.fullmatch((bv or '').strip()) and (not bg or bg == outer or outer.startswith(bg + ' ▸ ')) for bg, bv in binds):
+        return cond
+    rx_fe = re.compile(r'\bforeach\s*\(\s*DataRow\s+' + re.escape(rv) + r'\s+in\s+' + re.escape(ds) + r'\.Tables\[0\]\.Rows\s*\)')
+    fl = next((i for i in range(min(ln, len(src_lines)) - 1, -1, -1) if rx_fe.search(src_lines[i])), None)
+    if fl is None:
+        return cond
+    body = '\n'.join(src_lines[fl:ln])
+    defs = re.findall(r'\b(?:string|var)\s+' + re.escape(v) + r'\s*=\s*' + re.escape(rv) + r'\s*\[\s*"(\w+)"\s*\](?:\.SafeString\(\)|\.ToString\(\))?\s*;', body)
+    sets = re.findall(r'\b' + re.escape(v) + r'\s*(?:=(?!=)|\+=)', body)
+    if len(defs) != 1 or len(sets) != 1:
+        return cond
+    new = re.sub(r'RAW\(\s*' + re.escape(v) + r'\s*==\s*"' + re.escape(lit) + r'"\s*\)', lambda _m: f'EXISTS({defs[0]}=="{lit}")', cond)
+    return cond if new == cond else spec_sheet(new, None)
+
+
 def fw_consts():
     """T542(2026-11-25 SCP0005 FACT-c0e149fc): 프레임워크 CAppSetting 의 `public const string X = "v";` 상수(CAppSetting.cs:149~151 FlagM·FlagI·FlagD) → {'CAppSetting.X': '"v"'}
     종전엔 StringY·StringN 두 개만 코드에 적어 'action != CAppSetting.FlagI' 가 RAW 였다. 원문을 읽는다(하드코딩 없음 · 파일 없으면 빈 표)"""
@@ -2669,6 +2703,10 @@ def main():
         cond = lookup_fix(key, cond, int(x['line'] or 0))
         cond = data_exists_fix(x, ctl, cond)
         cond = param_fix(x, ctl, cond)
+        if x.get('file') == main_file:  # VMO 20261209232524_SELF: 행 루프 지역 변수 비교 뒤 LockColumn = EXISTS(SSP0200 FindData_Main:1570)
+            cond = row_loop_exists(cond, x['guard'], src_lines, int(x['line'] or 0), tgt.split('.')[-1],
+                                   [((b.get('guard') or '').strip(), b.get('value') or '') for b in acts if b['kind'] == 'GRID_BIND' and b['method'] == x['method'] and b['class'] == x['class']
+                                    and (b['target'] or '').split('.')[0] == ctl and int(b['line'] or 0) < int(x['line'] or 0)])
         # T763: 사업부마다 칸 순서가 다른 화면 = 사업부 순서마다 다시 전개해 합집합(DMF0049 InsertRow:988 = 81 순서에서만 FCST_TYPE 이 MEASURE 앞)
         if _dorders and how in ('RANGE', 'LOOP', 'LOOP~'):
             parts, hows, keep_ = [], [how], order
@@ -3352,6 +3390,17 @@ def selftest():
         param_default_fold('RAW(isReLoad == false)', {'isReLoad': False}, 0) == 'RAW(isReLoad == false)'
         and param_default_fold('RAW(bFlag == false)', *d_pd) == 'RAW(bFlag == false)'
         and method_bool_defaults(s_pd.replace('FindData_Main();', 'FindData_Main(false);'), 'FindData_Main')[1] == 0)
+    # VMO 20261209232524_SELF: 행 루프 지역 변수 비교 뒤 LockColumn = EXISTS(SSP0200 FindData_Main:1555~1570)
+    s_rl = ['void FindData_Main()', '{', '  siMain.Query(ds, true);', '  foreach(DataRow r in ds.Tables[0].Rows)', '  {', '    string model = r["ITEM_ID"].SafeString();',
+            '    string operation = r["OPERATION_GROUP"].SafeString();', '    if(operation == "E")', '    {', '      siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);', '    }', '  }', '}']
+    g_rl = 'try ▸ foreach (DataRow r in ds.Tables[0].Rows) ▸ if (operation == "E")'
+    b_rl = [('try', '(ds, true)')]
+    chk('행 루프 EXISTS: SSP0200 형 = EXISTS(OPERATION_GROUP=="E") · 대조(LockRange · 바인딩 없음 · 다른 표 · 루프 안 재대입) = RAW 유지',
+        row_loop_exists('RAW(operation == "E")', g_rl, s_rl, 10, 'LockColumn', b_rl) == 'EXISTS(OPERATION_GROUP=="E")'
+        and row_loop_exists('RAW(operation == "E")', g_rl, s_rl, 10, 'LockRange', b_rl) == 'RAW(operation == "E")'
+        and row_loop_exists('RAW(operation == "E")', g_rl, s_rl, 10, 'LockColumn', [('try', '(ds.Tables[1])')]) == 'RAW(operation == "E")'
+        and row_loop_exists('RAW(operation == "E")', g_rl.replace('Tables[0]', 'Tables[1]'), s_rl, 10, 'LockColumn', b_rl) == 'RAW(operation == "E")'
+        and row_loop_exists('RAW(operation == "E")', g_rl, s_rl[:8] + ['    operation = "X";'] + s_rl[9:], 10, 'LockColumn', b_rl) == 'RAW(operation == "E")')
     chk('T679 else of (!X) = X', R_.expr(('C', 'M'), 'else of (siMain.GetColumnTag(iCol).IndexOf("M_") != 0)') == 'SELF~"^M_"')
     # T693·T694(VMO 20261127130640_SELF · 20261127130639_SELF_2)
     s93 = ['void EditButton()', '{', '  for (int j = 0; j < 9; j++)', '  {', '    sColName = siMain.ActiveSheet.Columns[j].Tag.ToString();', '    siMain.LockRange(i, j, i, j, false);', '    siSub1.LockColumn(0, 12, true);', '  }', '}']

@@ -1,0 +1,33 @@
+{
+  "id": "20261210_122945_R5_ALL",
+  "at": "2026-12-10T12:29:45+09:00",
+  "ms": 1796873385114,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|72092",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude R12 VM 자가진단 S13 사용자 지적: U68 VMA 보고 뒤 사용자 입력 없는 결과 1회 2026-12-10 01:03 · 시작 12:21",
+  "evidence": {
+    "owner": 72092,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "R12 VM 자가진단 S13 사용자 지적: U68 VMA 보고 뒤 사용자 입력 없는 결과 1회 2026-12-10 01:03",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-10T12:29:45+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 입력  Doc/verify/<ID>/verify_ledger.csv (ledger.py → judge.py 판정 반영본)
 산출  Doc/UI_CHECKLIST/<ID>_<화면명>_CheckList_v<N>.xlsx    (2026-10-28 정합검증서 → CheckList · 폴더 = harness.json paths.checklistDir, 기본 Doc/UI_CHECKLIST)
       Doc/UI_CHECKLIST/<ID>_<화면명>_ActionItemList_v<N>.xlsx ← 보완 적용(P6) 전에 사용자가 확인하는 목록
-      Doc/verify/<ID>/fixlist.csv                         ← 보완 실행기(VIBEMATE 🩹·🛠️·🧯)가 읽는 기계용 사본
+      Doc/verify/<ID>/fixlist.csv                         ← 보완 실행기(VIMAESTRO 🩹·🛠️·🧯)가 읽는 기계용 사본
 버전 N 은 기존 파일 다음 번호(덮어쓰지 않음 · old/ 와 이전 위치 Doc/화면분석서 의 '정합검증서' 번호까지 이어서). 새 버전을 만들면 같은 화면의 이전 버전은
   Doc/UI_CHECKLIST/old/ 로 옮긴다(이전 위치 Doc/화면분석서 의 정합검증서·보완대상 포함 — tools/Docs/doc_archive.py). 보완 범위 = --scope 또는 tools/Harness/harness.json repairScope(기본 DB_ONLY).
 
@@ -803,7 +803,58 @@ def lrow(i, r):
     return [by[h] for h in LH]
 
 
+def selftest():
+    """개선안 20261212093419_SELF: 보완 계층, 적용 상태, 셀 정제, 근거 등급, 미검증 사유, 집계 결과 판정 고정 표본. 파일 쓰기, harness.json, DB 없음"""
+    def row(**k):
+        b = {'rule_id': 'ZZ', 'result': 'FAIL', 'expected': '', 'condition': '', 'asis_ref': '', 'evidence': '', 'tobe_ref': ''}
+        b.update(k); return b
+    cases = [
+        ('decide_layer fix_layer', decide_layer(row(fix_layer='FE')), ('FE', '원장 지정')),
+        ('decide_layer 판정필요', decide_layer(row(result='판정필요'))[0], 'HUMAN'),
+        ('decide_layer D1 R 편집 가능', decide_layer(row(rule_id='D1', asis_ref='INPUT_TP_CD=R', expected='편집 가능'))[0], 'DB_META'),
+        ('decide_layer D1 O 편집 가능', decide_layer(row(rule_id='D1', asis_ref='INPUT_TP_CD=O', expected='편집 가능'))[0], 'FE'),
+        ('decide_layer I1', decide_layer(row(rule_id='I1'))[0], 'DB_META'),
+        ('decide_layer A1', decide_layer(row(rule_id='A1'))[0], 'DB_OBJECT'),
+        ('decide_layer K1', decide_layer(row(rule_id='K1'))[0], 'COMMON'),
+        ("decide_layer I2 '_'", decide_layer(row(rule_id='I2', evidence="'_'"))[0], 'DB_META'),
+        ('decide_layer ZZ', decide_layer(row(rule_id='ZZ'))[0], 'FE'),
+        ('apply_status DB_META DB_ONLY', apply_status('DB_META', 'DB_ONLY'), '적용 예정'),
+        ('apply_status FE DB_FE', apply_status('FE', 'DB_FE'), '적용 예정'),
+        ('apply_status FE DB_ONLY', apply_status('FE', 'DB_ONLY'), '범위 밖(가이드만)'),
+        ('apply_status COMMON DB_FE', apply_status('COMMON', 'DB_FE'), '범위 밖(가이드만 · 공통 컴포넌트)'),
+        ('apply_status HUMAN DB_FE', apply_status('HUMAN', 'DB_FE'), '사람판정 대기'),
+        ('xl_safe 제어문자', xl_safe('\x1b[2mabc\x1b[0m\x01d'), 'abcd'),
+        ('xl_safe 숫자', xl_safe(5), 5),
+        ('evidence_grade NOT_RUN', evidence_grade(row(result='NOT_RUN')), '없음(미검증)'),
+        ('evidence_grade WARN', evidence_grade(row(result='WARN')), '없음(판정 대기)'),
+        ('evidence_grade 사용자판정', evidence_grade(row(result='PASS', tobe_ref='수동 사용자판정 x')), '사람'),
+        ('evidence_grade AI 검토', evidence_grade(row(result='PASS', tobe_ref='AI 검토(근거 확인) x')), 'AI 작성·인용 확인'),
+        ('evidence_grade 수동 결정', evidence_grade(row(result='PASS', tobe_ref='수동 결정 x')), 'AI 판단만'),
+        ('evidence_grade 상속', evidence_grade(row(result='PASS', tobe_ref='상속 x')), '기계(상속·집계)'),
+        ('evidence_grade E2E', evidence_grade(row(result='PASS', tobe_ref='E2E x')), '기계'),
+        ('evidence_grade 출처 없음', evidence_grade(row(result='PASS')), '출처 미기록'),
+        ('unverified_reason applicable N', unverified_reason(row(applicable='N')), '적용 불가(제외)'),
+        ('unverified_reason 스냅샷', unverified_reason(row(evidence='[재실측 스냅샷 x] 골든 없음')), '승인대기(스냅샷)'),
+        ('unverified_reason ERROR', unverified_reason(row(result='ERROR')), '측정못함'),
+        ('unverified_reason 시험 검사', unverified_reason(row(result='판정필요', evidence='[시험 검사] x')), '시험검사'),
+        ('unverified_reason W4 UNKNOWN', unverified_reason(row(result='NA', tobe_ref='W4 x', applicable='UNKNOWN')), '대상불명'),
+        ('unverified_reason W4', unverified_reason(row(result='NA', tobe_ref='W4 x')), '상속생략'),
+        ('unverified_reason PASS', unverified_reason(row(result='PASS')), ''),
+        ('effective_result AI 판단만 PASS', effective_result(row(result='PASS', _grade='AI 판단만')), '판정필요'),
+        ('effective_result AI 판단만 FAIL', effective_result(row(result='FAIL', _grade='AI 판단만')), 'FAIL'),
+    ]
+    bad = 0
+    for name, got, want in cases:
+        ok = got == want
+        bad += 0 if ok else 1
+        print(f"{'PASS' if ok else 'FAIL'} {name}: {got!r}" + ('' if ok else f' (기대 {want!r})'))
+    print(f'{len(cases) - bad}/{len(cases)}', 'ALL PASS' if not bad else 'SOME FAIL')
+    return 1 if bad else 0
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     ap.add_argument('--scope', choices=['DB_ONLY', 'DB_FE'])
@@ -1276,7 +1327,7 @@ def main():
             s0.append([f"실행 모드: E2E 생략 재판정 ({_rm.get('at')}) — E2E 행은 직전 실행 결과"])
     except (OSError, ValueError):
         pass
-    s0.append([f'작업 모드 repairScope = {scope}  (tools/Harness/harness.json · VIBEMATE 환경설정 🧭 작업 모드에서 변경)'])
+    s0.append([f'작업 모드 repairScope = {scope}  (tools/Harness/harness.json · VIMAESTRO 환경설정 🧭 작업 모드에서 변경)'])
     s0.append(['DB_ONLY(DB MODE): DB 객체·메타만 적용, 화면 FE 는 가이드 / DB_FE(UI/DB MODE): 화면 FE 까지 적용 / 공통 컴포넌트는 항상 가이드만 / 검사 항목·판정은 모드와 무관'])
     s0.append(['종결 근거: 보완 후 해결로 인정하는 조건은 각 행의 "종결 근거" 열 — 기계 재판정(E2E·정적·메타·DB) 또는 사람 판정만 인정, 보완 세션의 자기 보고는 인정하지 않음'])
     s0.append([])

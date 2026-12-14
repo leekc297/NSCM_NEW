@@ -13,8 +13,8 @@
    "at": "2026-11-28 03:38:08"
   },
   "S16|A|ASISLIVE|A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)": {
-   "rows": 4,
-   "at": "2026-11-28 03:38:08"
+   "rows": 8,
+   "at": "2026-12-11 20:40:54"
   },
   "S16|A|ASISLIVE|A2|화면 열기 실패: InvalidOperationException: ProgramID not in this u": {
    "rows": 205,
@@ -41,8 +41,10 @@
    "at": "2026-11-28 09:57:39"
   }
  },
- "lastMs": 1795827459352,
- "lastAt": "2026-11-28 09:57:39",
- "lastResult": "개선안 0건",
- "summary": "ASISLIVE 진단 묶음 2건, 둘 다 remain 0건이라 고칠 대상 없음. (1) SCP0041 조건 설정 실패: Doc/asislive/SCP0041/run_20261113_052947/run.json 11-13 05:29:47, 기간 컨트롤 dCalendar 에 ControlValues 를 쓰다 AsisLiveHost.cs:273 에서 InvalidOperationException 발생. 실행기 결함이었고 현재 asis_live_scen.py:78 이 기간 쌍을 InitValue 로 넣음. 같은 조건을 넣은 실행 run_20261113_054904, 055147, 055221 성공. 입력 파일이 해소로 잡은 053048 실행은 조건을 바꾸지 않은 실행이라 같은 경우가 아님. (2) SSP0015 호스트 종료: Doc/asislive/SSP0015/run_20261114_231403/run.json 11-14 23:14:03~23:18:12, 다른 런처 AsisLive.Host.exe(32276)가 떠 있는 중에 종료 코드 1. 실행 잠금 시각을 갱신하지 않아 실행이 겹친 결함(_ENGINE_MASTER.md:1108-1112)이었고 현재 asis_l"
+ "lastMs": 1796989254914,
+ "lastAt": "2026-12-11 20:40:54",
+ "lastResult": "개선안 1건",
+ "summary": "항목 1개 = 원인 1개. A1 SCP0095, SCP0100 화면 열기 실패 = 실행기 결함임. 화면 열 때 AS-IS 프로시저가 UI 스레드에서 5분 상한 안에 끝나는데(SCP0095 run_20261211_190840 UP_FX_GetCommonDataList_SCP_ALL 285,884ms, SCP0100 run_20261211_182233 SCP0100_GET_SITE 207,384ms + 77,573ms) 실행기가 115초 만에 포기함(asis_live_run.py:398 열기 대기 180 → 호스트 55초, AsisLiveHost.cs:140, :210 UI 확인 60초 1번 넘으면 예외). 실행 종료 시각 19:13:55, 18:27:55 직전에 화면이 열린 기록이 calls.json 에 있음. AS-IS 환경: SCP0095 run_20261211_181503, run_20261211_185102 는 같은 프로시저가 300,022ms, 300,020ms 에 0행으로 끝남(AS-IS 서버 300초 시간 초과). 계정 jaeuk.shin, 메뉴 255개로 계정, 권한 문제 없음. AlertForm 'New SCM DM System Go-Live'",
+ "left": {},
+ "remaining": []
 }

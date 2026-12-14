@@ -31,11 +31,16 @@ function ladderSummary() { try { const l = require('./orch-ladder'); if (!l.read
 // 개선안 20261126173842_SELF 후속: Overview 에 효력 뒤 CheckList 1판 원장 표시(60초 캐시, events.jsonl 끝 8MB 를 화면 갱신마다 읽지 않게)
 let ceCache = { ms: 0, v: null };
 function checklistEffectCached(c) { if (Date.now() - ceCache.ms < 60000 && ceCache.v) return ceCache.v; let v = null; try { v = checklistEffect(c); } catch (e) { errlog.note('orch-vision', 'checklistEffectCached', e); } ceCache = { ms: Date.now(), v }; return v; }
-function meta() { const c = cfg(); const m = readJson(path.join(vDir(), 'meta.json'), {}); const nextMs = c.visionEnabled && c.enabled !== false ? (m.lastMs || 0) + c.visionEveryDays * 86400000 : 0; let consult = null; try { consult = require('./orch-consult').ready() ? require('./orch-consult').meta() : null; } catch (e) { errlog.note('orch-vision', 'consult meta', e); } // 2026-11-26 Overall Review 카드에 컨설팅 상태·결과
-  return Object.assign({ consult, checklistEffect: checklistEffectCached(c), ladder: ladderSummary(), enabled: !!c.visionEnabled, everyDays: c.visionEveryDays, autoApply: !!c.visionAutoApply, running: !!running, nextAt: nextMs ? nowLocal(Math.max(nextMs, Date.now())) : '' }, m); }
+function meta() { const c = cfg(); const m = readJson(path.join(vDir(), 'meta.json'), {}); const nextMs = c.visionEnabled && c.enabled !== false && !byRole(c) ? (m.lastMs || 0) + c.visionEveryDays * 86400000 : 0; let consult = null; try { consult = require('./orch-consult').ready() ? require('./orch-consult').meta() : null; } catch (e) { errlog.note('orch-vision', 'consult meta', e); } // 2026-11-26 Overall Review 카드에 컨설팅 상태·결과
+  return Object.assign({ consult, checklistEffect: checklistEffectCached(c), ladder: ladderSummary(), enabled: !!c.visionEnabled && !byRole(c), byRole: byRole(c), everyDays: c.visionEveryDays, autoApply: !!c.visionAutoApply, running: !!running, nextAt: nextMs ? nowLocal(Math.max(nextMs, Date.now())) : '' }, m); }
 /** 첫 점검까지 지연(ms). 실행 기록(meta.json lastMs)이 없으면 60초, 있으면 10분(2026-11-26 R254) */
 function firstDelayMs() { try { return readJson(path.join(vDir(), 'meta.json'), {}).lastMs ? 10 * 60000 : 60000; } catch { return 10 * 60000; } }
-function due() { const c = cfg(); if (c.enabled === false || !c.visionEnabled) return false; const m = readJson(path.join(vDir(), 'meta.json'), {}); return !m.lastMs || Date.now() - m.lastMs >= c.visionEveryDays * 86400000; }
+// 2026-12-10 사용자 지시 '자가진단은 오류 보완이 기본, Role 은 오류 보완에 더해 기능 보완, 새 기능, 새 기술 적용. 겹치는 기능은 제거':
+//   큰 그림 점검(목적, 방향)과 컨설팅(기능 추가, 보완 의견)은 Role 컨설턴트 스스로 점검과 겹침. orch.improveByRole(기본 켬) = 주기 실행 안 함(단추 실행은 됨), 그 일은 Role 이 맡음.
+//   종전대로 주기 실행 = harness.json orch.improveByRole false(컨설팅 타이머는 창 다시 로드 뒤 적용)
+// 개선안 20261210173840_INC: Role 이 멈춰 있으면(orch.roleEnabled false 또는 orch.roleBatchPark true) 맡을 곳이 없으므로 종전대로 주기 실행. orch-afterwork.js 작업 뒤 컨설팅, orch-usercheck.js U32 도 이 판정을 씀
+const byRole = c0 => { const c = c0 || cfg(); return c.improveByRole !== false && c.roleEnabled !== false && !c.roleBatchPark; };
+function due() { const c = cfg(); if (c.enabled === false || !c.visionEnabled || byRole(c)) return false; const m = readJson(path.join(vDir(), 'meta.json'), {}); return !m.lastMs || Date.now() - m.lastMs >= c.visionEveryDays * 86400000; }
 
 /** 목적 자료: 사용자 지시 메모리(VM, VMO, CheckList 속도), 플랜 파일 앞부분, 사용자 지적 원장 */
 function purposeDocs() {
@@ -167,7 +172,7 @@ function buildPrompt(c) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 하루 1회 큰 그림 점검이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 어긋난 목적마다 단계(L3 구조 · L4 개념)를 판정한다. L4 로 판정한 목적은 vmo-concept-review 를 불러 그 순서대로 개념 재정립안을 낸다(impact core, level L4, 제목 "개념 재정립: …").',
-    'VIBEMATE(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
+    'VIMAESTRO(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
     '',
     '할 일',
     '1. [목적] 에서 사용자가 요구한 목적을 항목으로 뽑고, 항목마다 지금 상태가 맞음/어긋남/미확인 인지 [실행 상태] 수치와 소스를 근거로 판단한다.',
@@ -212,6 +217,7 @@ async function run(manual) {
   // 2026-12-07 사용자 지적 '90% 상한이면 AI 작업을 멈춰야 하는데, 방금 큰그림이 실행되는것이 보였습니다': 종전엔 시작 표시와 지시문 만들기(1.6~2.6초) 뒤에 withLock 이 상한으로 막아
   //   화면에 점검 시작이 보였음(events ai.limit 15:21:40, 16:00:16 · Claude 실행 없음). 상한이면 시작 표시 전에 멈춤(사람 지시도 같음)
   { const L = agent.aiLimit ? agent.aiLimit() : null; if (L && L.stop) { try { agent.limitNote && agent.limitNote(L, '큰 그림 점검'); } catch { } return { skipped: L.why, limit: true }; } }
+  let endMsg = null; // 개선안 20261202035715_SELF: 끝 알림(end)은 running 을 끈 뒤 finally 에서 보냄
   running = (async () => {
     const t0 = Date.now(); say('start', { manual: !!manual });
     const prompt = lag('큰 그림 점검 지시문 만들기', () => buildPrompt(c));
@@ -219,27 +225,29 @@ async function run(manual) {
       // 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션에 고친 JSON 만 1회 다시 요청함(자리를 쥔 채)
       if (r0 && r0.ok && agent.jsonOrRetry) r0.jr = await agent.jsonOrRetry(r0, { label: '큰 그림 점검', permissionMode: 'default', allowedTools: READ_TOOLS });
       return r0; });
-    if (r && r.busy) { say('end', { ok: false, why: '에이전트 사용 중' }); return { skipped: '에이전트 사용 중' }; }
+    if (r && r.busy) { endMsg = { own: { ok: false, why: '에이전트 사용 중' } }; return { skipped: '에이전트 사용 중' }; }
     const jr = r.jr || null; const out = jr ? jr.out : agent.lastJsonBlock(r.text); const m = { lastMs: Date.now(), lastAt: nowLocal(), manual: !!manual, sec: Math.round((Date.now() - t0) / 1000), log: r.log || '' };
     if (jr && jr.r2) m.retryLog = jr.r2.log || '';
-    if (!r.ok || !out) { m.lastResult = !r.ok ? `점검 실패 exit ${r.code}${r.timedOut ? ' (시간 초과)' : ''}` : (jr && jr.err) ? `JSON 문법 오류 ${jr.err.pos || '위치 미확인'}, ${jr.retried ? '다시 받기 실패' : '다시 받기 안 함(세션 없음)'}` : '결과 JSON 없음'; writeJson(path.join(vDir(), 'meta.json'), m); agent.say('end', { id: 'vision', ok: false, text: `큰 그림 점검 ${m.lastResult}` }); say('end', { ok: false, why: m.lastResult }); return { ok: false, why: m.lastResult }; }
+    if (!r.ok || !out) { m.lastResult = !r.ok ? `점검 실패 exit ${r.code}${r.timedOut ? ' (시간 초과)' : ''}` : (jr && jr.err) ? `JSON 문법 오류 ${jr.err.pos || '위치 미확인'}, ${jr.retried ? '다시 받기 실패' : '다시 받기 안 함(세션 없음)'}` : '결과 JSON 없음'; writeJson(path.join(vDir(), 'meta.json'), m); endMsg = { agent: { id: 'vision', ok: false, text: `큰 그림 점검 ${m.lastResult}` }, own: { ok: false, why: m.lastResult } }; return { ok: false, why: m.lastResult }; }
     const imp = mod('orch-improve'); let added = 0, dups = 0; const ids = [];
     for (const o of (Array.isArray(out.proposals) ? out.proposals : []).slice(0, c.visionMaxPerRun)) { if (!o || !o.title || !o.evidence) continue; const a = imp ? imp.add(o, 'vision') : {}; if (a.id) { added++; ids.push(a.id); } else dups++; }
     const file = path.join(vDir(), `${stamp()}.json`); writeJson(file, { at: nowLocal(), summary: String(out.summary || ''), purposes: Array.isArray(out.purposes) ? out.purposes.slice(0, 40) : [], proposals: ids, log: r.log || '' });
     const miss = (out.purposes || []).filter(p => p && p.verdict === '어긋남').length;
     m.lastResult = `목적 ${(out.purposes || []).length}건 중 어긋남 ${miss} · 개선안 ${added}건 등록${dups ? ` · 중복 ${dups}건 제외` : ''}`; m.summary = String(out.summary || '').slice(0, 600); m.file = path.relative(P().root, file); m.purposes = (out.purposes || []).slice(0, 40);
     writeJson(path.join(vDir(), 'meta.json'), m);
-    agent.say('end', { id: 'vision', ok: true, text: `큰 그림 점검 완료. ${m.lastResult}. ${m.summary}` }); say('end', { ok: true, added });
-    if (added && notifier) { try { notifier(`큰 그림 점검: 개선안 ${added}건 승인 대기`); } catch (e) { errlog.note('orch-vision', 'notify', e); } }
+    endMsg = { agent: { id: 'vision', ok: true, text: `큰 그림 점검 완료. ${m.lastResult}. ${m.summary}` }, own: { ok: true, added }, note: added ? `큰 그림 점검: 개선안 ${added}건 승인 대기` : '' };
     if (orchEv) orchEv.emit('vision', { added, miss, sec: m.sec });
     return { ok: true, added, dups, file: m.file };
   })();
-  try { return await running; } catch (e) { errlog.note('orch-vision', 'run', e); return { ok: false, why: e.message }; } finally { running = null; }
+  try { return await running; } catch (e) { errlog.note('orch-vision', 'run', e); return { ok: false, why: e.message }; } finally {
+    running = null;
+    if (endMsg) { if (endMsg.agent) { try { agent.say('end', endMsg.agent); } catch (e) { errlog.note('orch-vision', 'agentEnd', e); } } say('end', endMsg.own); if (endMsg.note && notifier) { try { notifier(endMsg.note); } catch (e) { errlog.note('orch-vision', 'notify', e); } } }
+  }
 }
 
 function init(o) {
   getPaths = o.paths; opts = o || {}; notifier = o.notify || null;
-  try { require('./orch-consult').init({ paths: o.paths, notify: o.notify, noTimer: o.noTimer }); } catch (e) { errlog.note('orch-vision', 'consult init', e); }
+  try { require('./orch-consult').init({ paths: o.paths, notify: o.notify, noTimer: o.noTimer || byRole() }); /* 2026-12-10 improveByRole = 주기 컨설팅 타이머 안 띄움(Role 컨설턴트가 맡음) */ } catch (e) { errlog.note('orch-vision', 'consult init', e); }
   try { require('./orch-afterwork').init({ paths: o.paths, notify: o.notify, noListen: o.noTimer }); } catch (e) { errlog.note('orch-vision', 'afterwork init', e); } // 2026-11-26 사용자 지시 '작업 종료 시 개선항목 찾아서 자동 진행'(orch-afterwork.js) // 2026-11-26 VMO 컨설팅 검토(orch-consult.js) — 큰 그림 점검과 같은 paths·알림, 자기 타이머
   if (timer) return;
   if (o.noTimer) return;
@@ -248,4 +256,4 @@ function init(o) {
   const first = setTimeout(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-vision', 'first', e); } }, firstDelayMs()); if (first.unref) first.unref();
 }
 function dispose() { try { require('./orch-consult').dispose(); } catch { /* 없음 */ } try { require('./orch-afterwork').dispose(); } catch { /* 없음 */ } if (timer) { clearInterval(timer); timer = null; } }
-module.exports = { firstDelayMs, init, dispose, on, run, due, meta, buildPrompt, purposeDocs, stateDocs, checklistEffect, styleEffect, styleEffMs, DEF };
+module.exports = { byRole, firstDelayMs, init, dispose, on, run, due, meta, buildPrompt, purposeDocs, stateDocs, checklistEffect, styleEffect, styleEffMs, DEF };

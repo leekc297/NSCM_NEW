@@ -3,7 +3,7 @@
   "at": "2026-12-09T10:34:01+09:00",
   "ms": 1796780041608,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "실행 hook .claude 참조 조사와 settings 초안",
   "title": "실행 hook, .claude 참조 조사와 settings 초안",
   "evidence": "CLAUDE.md §5 하네스 hook 3종이 tools/Harness/hooks 에 있음. 플랜 :500 실행 hook 11파일 21건. 요청 '실행 hook, .claude/settings 변경은 human 에 초안만'",
@@ -18,10 +18,118 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-09T12:27:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T12:28:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1228"
+    },
+    {
+      "at": "2026-12-09T12:28:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09 12:30:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-09T12:30:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09 12:30:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261209123031_SELF"
+    },
+    {
+      "at": "2026-12-09T12:30:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: settings tools hook 3 / 초안 행 0(파일 없음) → settings tools hook 3 / draft rows 3 PASS (2026-12-09T03:30:07Z). python tools/Docs/doc_style.py settings_draft.md → '문장 57 | 위반 0'(첫 실행 소개·맺음 1건 고친 뒤) · 변경 6개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/other_projects.md.style.csv, Doc/_doc_style/settings_draft.md.style.csv, Doc/vm_multi_project/p9/other_projects.md",
+      "log": ".vibe\\logs\\2026-12-09T12-28-15_20261209103401SELF_claude_orch.log",
+      "sec": 132,
+      "costUsd": 1.1014568000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/other_projects.md.style.csv",
+        "Doc/_doc_style/settings_draft.md.style.csv",
+        "Doc/vm_multi_project/p9/other_projects.md",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/settings_draft.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T12:39:10+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209103359_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796786872536,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796786893898,
+  "aiEndMs": 1796787027322,
+  "verifyJudge": {
+    "at": "2026-12-09T12:30:31+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1228",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796787031296,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 .claude/settings.json hooks command 중 '/tools/' 포함 수와 settings_draft.md 1절 표 행 수 비교. 반영 전 = 3 대 0(초안 없음), 반영 뒤 출력 'settings tools hook 3 draft rows 3 PASS 2026-12-09T03:30:07.008Z'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/settings_draft.md"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: settings tools hook 3 / 초안 행 0(파일 없음) → settings tools hook 3 / draft rows 3 PASS (2026-12-09T03:30:07Z). python tools/Docs/doc_style.py settings_draft.md → '문장 57 | 위반 0'(첫 실행 소개·맺음 1건 고친 뒤)",
+    "note": "settings.json, 실행 hook 스크립트는 고치지 않음(초안만). attach-context.ps1 은 20261201113001_SELF 의 $ask(40~54줄) 들어간 지금 내용 기준으로 줄 번호 적음. 사용자 결정 1건: check-vm-doc-style.py:11 VibeManager 이동 뒤 hook 위치, 초안은 결정 전 현행 유지로 적음.",
+    "followups": [
+      {
+        "title": "split_list.csv attach-context.ps1 줄 번호 갱신",
+        "evidence": "split_list.csv 2, 3행 대상 줄 64, 74. 지금 attach-context.ps1 키워드 판별 줄은 83, 93(R328 $ask 추가 뒤, $p → $ask)",
+        "targets": [
+          "Doc/vm_multi_project/p9/split_list.csv"
+        ],
+        "before_after": "대상 줄 64, 74 와 줄 인용 '$p -imatch' → 83, 93 과 '$ask -imatch'",
+        "verify": "grep -n 'attach-context.ps1' split_list.csv 의 대상 줄이 attach-context.ps1 실제 줄과 같음. 지금 값 64, 74 (실제 83, 93). 기대 83, 93",
+        "rollback": "split_list.csv 이전 판으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209103401_SELF",
+  "earlyClosed": "2026-12-09T12:30:31+09:00"
 }

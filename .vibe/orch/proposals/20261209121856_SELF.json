@@ -1,0 +1,107 @@
+{
+  "id": "20261209121856_SELF",
+  "at": "2026-12-09T12:18:56+09:00",
+  "ms": 1796786336962,
+  "source": "self",
+  "status": "superseded",
+  "sig": "refs.csv 생성 대조 스크립트를 저장소에 두기",
+  "title": "refs.csv 생성·대조 스크립트를 저장소에 두기",
+  "evidence": "%TEMP%/p9_refs_scan.py, %TEMP%/p9_refs_count.py 로 refs.csv 1569행을 만듦. 저장소에 없어 소스가 바뀐 뒤 다시 만들 수 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/p9_refs_scan.py (신규)",
+    "Doc/vm_multi_project/p9/p9_refs_count.py (신규)"
+  ],
+  "before_after": "없음 → 두 스크립트를 저장소에 두고 refs.csv 머리에 생성 명령 기록",
+  "verify": "python Doc/vm_multi_project/p9/p9_refs_count.py . 의 only grep=0 only csv=0. 지금 값 csv 1569행 = grep 1569줄",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T20:06:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:07:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8588, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:04:38), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2006"
+    },
+    {
+      "at": "2026-12-13T20:07:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T20:08:58+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전: 저장소 경로 스크립트 없음(Errno 2, exit 2), %TEMP%/p9_refs_count.py . = grep 1651, csv 1569, only grep=173 only csv=91 (20:08:02) → 반영 뒤: p9_refs_count.py . = grep 1651, csv 1569, only grep=173 only csv=91 (20:08:37). 생성기 확인: p9_refs_scan.py . %TEMP%/p9_refs_check_20261213.csv = r · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-13T20-07-18_20261209121856SELF_claude_orch.log",
+      "sec": 93,
+      "costUsd": 0.8145227999999999,
+      "files": [
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/vm_multi_project/p9/p9_refs_count.py",
+        "Doc/vm_multi_project/p9/p9_refs_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:34:21+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261213203420_SELF 로 다시 올림(자동 반영). 원인 검증 기대값 오류. 안의 verify 는 refs.csv 와 지금 소스의 대조 결과 only grep=0 only csv=0 을 기대했으나 refs.csv 는 2026-12-09 12:17 소스 기준이라 줄 번호가 밀려 있음. 반영 전 %TEMP% 원본도 173/91(20:08:02), 반영 뒤도 173/91(20:08:37)로 같아 targets 변경으로 달라지는 값이 아님(repair_20261209121856_SELF.json result.verify_result). 지금 값은 173/129(2026-12-13 20:33:46, csv 1607행). 같은 소스로 새로 만든 csv 는 1651행, 0/0(반영 세션 20:08:35)이라 스크립트 결함은 아님. before_after 의 'refs.csv 머리에 생성 명령 기록'도 맞지 않음. %TEMP%/p9_refs_count.py:47 이 refs.csv 첫 줄을 열 이름으로 읽고 refs.csv 는 targets 밖임"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103359_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797159985172,
+  "autoFp": "53504ed20c",
+  "applyStartMs": 1797160036848,
+  "aiEndMs": 1797160131427,
+  "verifyJudge": {
+    "at": "2026-12-13T20:08:58+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python Doc/vm_multi_project/p9/p9_refs_count.py . → grep total=1651, csv rows=1569, only grep=173 only csv=91 (2026-12-13 20:08:37). 기대 0/0 과 다름. 반영 전 %TEMP% 원본으로 잰 값도 173/91. refs.csv 가 12-09 소스 기준이라 생긴 차이임. 지금 소스로 임시 csv 를 만들어 대조하면 rows 1651, only grep=0 only csv=0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/p9_refs_scan.py",
+      "Doc/vm_multi_project/p9/p9_refs_count.py"
+    ],
+    "verify_result": "반영 전: 저장소 경로 스크립트 없음(Errno 2, exit 2), %TEMP%/p9_refs_count.py . = grep 1651, csv 1569, only grep=173 only csv=91 (20:08:02) → 반영 뒤: p9_refs_count.py . = grep 1651, csv 1569, only grep=173 only csv=91 (20:08:37). 생성기 확인: p9_refs_scan.py . %TEMP%/p9_refs_check_20261213.csv = rows 1651, p9_refs_count.py . <같은 csv> = only grep=0 only csv=0, 번호 연속 True, 빈 칸 0 (20:08:35)",
+    "note": "v1 을 0/0 으로 만들려면 refs.csv 를 다시 만들어야 함. refs.csv 는 targets 밖이고 같은 묶음 안 20261209121858_SELF 가 고치는 중이라 손대지 않음. 지금 소스에 맞추는 일은 대기 안 20261213194612_SELF 에 있어 추가 항목으로 올리지 않음. before_after 의 'refs.csv 머리에 생성 명령 기록'은 하지 않고 p9_refs_scan.py 머리 주석에 적음(대조 스크립트가 refs.csv 첫 줄을 열 이름으로 읽음). 원본에 csv 경로 인자를 더함. 인자 없이 p9_refs_scan.py 를 돌리면 refs.csv 를 덮어써 패턴 밖에서 더한 행이 지워짐(머리 주석에 적음). 확인용 임시 파일 %TEMP%/p9_refs_check_20261213.csv 가 남아 있음",
+    "followups": []
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-13T20:34:19+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값 오류. 안의 verify 는 refs.csv 와 지금 소스의 대조 결과 only grep=0 only csv=0 을 기대했으나 refs.csv 는 2026-12-09 12:17 소스 기준이라 줄 번호가 밀려 있음. 반영 전 %TEMP% 원본도 173/91(20:08:02), 반영 뒤도 173/91(20:08:37)로 같아 targets 변경으로 달라지는 값이 아님(repair_20261209121856_SELF.json result.verify_result). 지금 값은 173/129(2026-12-13 20:33:46, csv 1607행). 같은 소스로 새로 만든 csv 는 1651행, 0/0(반영 세션 20:08:35)이라 스크립트 결함은 아님. before_after 의 'refs.csv 머리에 생성 명령 기록'도 맞지 않음. %TEMP%/p9_refs_count.py:47 이 refs.csv 첫 줄을 열 이름으로 읽고 refs.csv 는 targets 밖임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-13T20-33-23_claude_orch.log",
+    "costUsd": 0.6680882,
+    "sec": 56
+  },
+  "supersededBy": "20261213203420_SELF"
+}

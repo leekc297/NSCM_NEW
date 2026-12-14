@@ -1,0 +1,44 @@
+{
+ "proposal": {
+  "id": "20261209103418_SELF",
+  "title": "리허설 게이트 3(paths() 전후 비교)",
+  "evidence": "플랜 4.3 :447. P11, P12 에서 rulesDir 와 모델 키 4개가 P 단계 밖 차이로 남음(p12/GATE_PASS:10)",
+  "targets": [
+   "Doc/vm_multi_project/p9/gate3_paths.json (신규)"
+  ],
+  "before_after": "없음 → 33키 전후 값. 사본 루트 글자는 정규화해서 비교. 키마다 CORE 이동으로 바뀐 값(extDir, harnessDir 등)이 설계와 맞는지 표시",
+  "verify": "설계 밖 차이 키 0",
+  "sig": "리허설 게이트 n paths 전후 비교",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "node %TEMP%/p9_g3/g3_paths.js C:/Projects/NSCM %TEMP%/p9_rehearsal/NSCM %TEMP%/p9_rehearsal/VibeCore %TEMP%/p9_g3/out.json (2026-12-09 13:15:02) → 3경우 모두 load_error 'TypeError: require(...).projectRoot is not a function' at VibeCore/tools/VibeManager/vibe-ctx.js:409, 설계 밖 차이 키 35(합 105). 참고(409줄만 메모리에서 종전 식) = 설계 밖 0, (다) extDir 1키만 <CORE>/tools/VibeManager 로 바뀌어 설계값과 같음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/gate3_paths.json"
+  ],
+  "verify_result": "반영 전 → 반영 뒤: 반영 전 gate3_paths.json 없음(ls: No such file, 13:11), 설계 밖 차이 키 미측정 → 반영 뒤 13:15:02 측정 설계 밖 차이 키 35(3경우 합 105), 참고 측정 0. 13:15:45 node -e 파일 확인 출력 'rows 35 old33 33 out_of_design_keys 35 total 105 ref 0 pass false'",
+  "note": "개선안 33키 = 종전 33키, 지금 resolve 는 claudeModelSet, planModel 포함 35키(반영 전부터 t_spec_ctx.js N1 실패). Claude CLI 자동 선택은 PC 환경값이라 전후 같은 값으로 고정. 원인은 이 안 대상 밖(patches/vibemanager.diff)이라 고치지 않음. followups: [{\"title\":\"vibemanager.diff 의 vibe-ctx.js REPO 줄 자기 참조 제거\",\"evidence\":\"%TEMP%/p9_rehearsal/VibeCore/tools/VibeManager/vibe-ctx.js:409 'const REPO = require(path.join(__dirname, \\\"vibe-ctx.js\\\")).projectRoot();' 순환 require 로 TypeError, 사본 NSCM 같은 줄. 출처 Doc/vm_multi_project/p9/patches/vibemanager.diff hunk @@ -391,7 +391,7 @@, index.csv 1527행\",\"targets\":[\"Doc/vm_multi_project/p9/patches/vibemanager.diff\",\"Doc/vm_multi_project/p9/patches/index.csv\"],\"before_after\":\"vibe-ctx.js 394줄 hunk 를 diff 에서 빼서 종전 const REPO = path.resolve(__dirname, '..', '..') 유지(자기 파일은 projectRoot() 를 쓸 수 없음). index.csv 1527행 처리 = 그대로, 사유 자기 파일\",\"verify\":\"node %TEMP%/p9_g3/g3_paths.js C:/Projects/NSCM %TEMP%/p9_rehearsal/NSCM %TEMP%/p9_rehearsal/VibeCore out.json. 지금 out_of_design_total 105, 이 변경만으로 기대 0(메모리 대체 참고 측정 0)\",\"rollback\":\"diff 파일 되돌림\",\"impact\":\"fix\"}]"
+ },
+ "gate": null,
+ "history": [
+  "13:11:00 VMO 자동(게이트 통과 조건): 승인",
+  "13:11:31 VMO: 반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1311",
+  "13:11:35 VMO: 반영 시작",
+  "13:16:17 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 → 반영 뒤: 반영 전 gate3_paths.json 없음(ls: No such file, 13:11), 설계 밖 차이 키 미측정 → 반영 뒤 13:15:02 측정 설계 밖 차이 키 35(3경우 합 105), 참고 측정 0. 13:15:45 node -e 파일 확인 출력 'rows 35 old33 33 out_of_design_keys 35 total 105 ref 0 pass false' · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209103418_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

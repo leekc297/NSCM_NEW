@@ -3,7 +3,7 @@
   "at": "2026-12-04T10:50:09+09:00",
   "ms": 1796349009106,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "rn fe cpu 감시의 n 고정 값을 tobefe.port 로",
   "title": "R16 FE CPU 감시의 5173 고정 값을 tobeFe.port() 로",
   "evidence": "tools/VibeManager/orch-watch.js 467줄 feIdle s.port === 5173, 492줄 R16 제목과 evidence port 5173",
@@ -75,7 +75,60 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T16:28:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T16:28:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8063, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:09:57), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261212_self1628"
+    },
+    {
+      "at": "2026-12-12T16:28:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12 16:30:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-12T16:39:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 58개 파일 통과, 시험 57개 통과(81.4초), 문장 규칙 위반 0 · 526.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-watch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-12 16:39:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261212163907_SELF, 20261212163910_SELF"
+    },
+    {
+      "at": "2026-12-12T16:39:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 16:29 실행. t_orch_watch_fecpu.js 반영 전 ALL PASS(25건) → 반영 뒤 ALL PASS(27건). 추가 검사 출력 'PASS 팩 포트 5199, 5173 만 up = 재지 않음 0', 'PASS 팩 포트 5199 up = 알림 제목, 증거 5199 [[\"FE 개발 서버 CPU 높음. 5199 코어 180.4%\",5199]]'. NSCM 기본값 출력 'PASS 제목, 증거에 코어와 pid {\"port\":5173,\"pid\":25652,\"core_pct\":180.4}'. node --c · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-12T16-28-35_20261204105009SELF_claude_orch.log",
+      "sec": 100,
+      "costUsd": 0.9071072000000001,
+      "files": [
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch_fecpu.js"
+      ]
+    },
+    {
+      "at": "2026-12-12T16:41:28+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 302/302개 파일 통과(PASS 8097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-12T17:06:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-12T17:05:12+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204080748_SELF",
@@ -139,5 +192,81 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797060497290,
+  "autoFp": "51b9077597",
+  "applyStartMs": 1797060513882,
+  "aiEndMs": 1797060614964,
+  "verifyJudge": {
+    "at": "2026-12-12T16:30:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 58개 파일 통과, 시험 57개 통과(81.4초), 문장 규칙 위반 0 · 526.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1628",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-watch.js"
+  ],
+  "appliedMs": 1797061146348,
+  "synced": [
+    "orch-watch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_watch_fecpu.js: 반영 전 PASS 25건 ALL PASS → 반영 뒤 PASS 27건 ALL PASS(팩 포트 5199 검사 2건 추가)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-watch.js",
+      "tools/VibeManager/test/t_orch_watch_fecpu.js"
+    ],
+    "verify_result": "2026-12-12 16:29 실행. t_orch_watch_fecpu.js 반영 전 ALL PASS(25건) → 반영 뒤 ALL PASS(27건). 추가 검사 출력 'PASS 팩 포트 5199, 5173 만 up = 재지 않음 0', 'PASS 팩 포트 5199 up = 알림 제목, 증거 5199 [[\"FE 개발 서버 CPU 높음. 5199 코어 180.4%\",5199]]'. NSCM 기본값 출력 'PASS 제목, 증거에 코어와 pid {\"port\":5173,\"pid\":25652,\"core_pct\":180.4}'. node --check orch-watch.js 오류 출력 없음. t_orch_watch.js 반영 뒤 ALL PASS(반영 전 미측정). doc_style.py orch-watch.js 위반 0 → 위반 0. 전체 시험 run_all.js 미실행(묶음 끝 VMO 게이트가 실행)",
+    "note": "orch-dict.js 가 packOf 를 내보내지 않아 같은 값을 주는 pack.fePort(root) 를 packVal('fePort', 5173) 로 읽음(orch-watch.js:538, 539, 564). 팩이 없으면 5173. 머리 주석 2곳의 5173 문구도 FE 포트로 바꿈",
+    "followups": [
+      {
+        "title": "server_guard.py --storm 의 FE 포트 5173 고정 값을 인자로 받고 R16 이 팩 계약 포트를 넘김",
+        "evidence": "tools/Harness/verify/server_guard.py 190줄 fe_storm(port=5173), 221줄 fe_storm() 인자 없이 호출과 출력 문구 'FE 5173'. orch-watch.js feStormRun 은 '--storm' 만 넘김. FE 포트가 5173 이 아닌 프로젝트에서는 R16 이 팩 포트 상태를 보고도 CPU 는 5173 에서 잼",
+        "targets": [
+          "tools/Harness/verify/server_guard.py",
+          "tools/VibeManager/orch-watch.js",
+          "tools/VibeManager/test/t_orch_watch_fecpu.js"
+        ],
+        "before_after": "전: --storm 은 5173 만 측정. 후: --storm-port <포트>(기본 5173)를 받아 측정과 출력 문구에 쓰고, feStormRun 이 fePort() 를 넘김",
+        "verify": "grep -c 'fe_storm()' tools/Harness/verify/server_guard.py 지금 1 → 기대 0. node tools/VibeManager/test/t_orch_watch_fecpu.js 지금 ALL PASS → ALL PASS 유지",
+        "rollback": "server_guard.py, orch-watch.js, t_orch_watch_fecpu.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "화면 변환 오류 확인(feCompileError)의 FE 기본 주소 5173 을 팩 계약 포트로",
+        "evidence": "tools/VibeManager/orch-watch.js 504줄 let feUrl = 'http://127.0.0.1:5173'. tools/E2E/e2e.config.json 에 feUrl 이 없을 때 쓰는 기본값",
+        "targets": [
+          "tools/VibeManager/orch-watch.js"
+        ],
+        "before_after": "전: 'http://127.0.0.1:5173' 고정. 후: `http://127.0.0.1:${packVal('fePort', 5173)}`. NSCM 값은 같음",
+        "verify": "grep -c \"127.0.0.1:5173\" tools/VibeManager/orch-watch.js 지금 1 → 기대 0. node tools/VibeManager/test/t_orch_watch.js 지금 ALL PASS → ALL PASS 유지",
+        "rollback": "orch-watch.js 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204105009_SELF",
+  "earlyClosed": "2026-12-12T16:39:07+09:00",
+  "effectiveMs": 1797062712388,
+  "effectiveAt": "2026-12-12T17:05:12+09:00"
 }

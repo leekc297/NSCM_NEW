@@ -1,0 +1,21 @@
+diff --git a/tools/VibeManager/test/t_project_create.js b/tools/VibeManager/test/t_project_create.js
+--- a/tools/VibeManager/test/t_project_create.js
++++ b/tools/VibeManager/test/t_project_create.js
+@@ -99,7 +99,7 @@ try {
+   ok(!fs.existsSync(r6), 'C6 오류 때 폴더·파일 쓰기 0');
+ 
+   // C7 없는 팩 = '팩 없음' + 초안 1개, 항목 수 = 계약의 tobeFe 축 함수 수. 있는 팩 = 초안 없음
+-  const cv = JSON.parse(fs.readFileSync(path.join(VM, '..', 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
++  const cv = JSON.parse(fs.readFileSync(path.join(VM, '..', '..', 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
+   const feFns = cv.contracts.filter(c => (Array.isArray(c.axis) ? c.axis : [c.axis]).includes('tobeFe')).reduce((s, c) => s + c.functions.length, 0);
+   // 2026-12-05 개선안 20261204230934_SELF: P7 에 tobe-fe/react19-vite-tailwind 팩 추가. 없는 팩 사례 = P7 에 없는 이름(NOPACK_FE)
+   const NOPACK_FE = 'vue3-vite-nopack';
+@@ -143,7 +143,7 @@ try {
+   ok(kg.parser.status === '실행 안 함' && /paths\.spec/.test(kg.parser.reason) && kg.packs.every(x => x.selftest === '대상 아님'), `C8 신규 원천 경로 없음 = 요구 원장 ${kg.parser.status}(${kg.parser.reason}), 팩 없는 축 대상 아님`);
+   // 신규 = 요구 원장 생성기 spec_build 1화면(개선안 20261205162008_SELF). 원천 = spec_md 표본(spec_build --selftest 기대 7종 26행, 미해결 2)
+   const rg = path.join(TMP, 'g8'); fs.mkdirSync(path.join(rg, 'spec'), { recursive: true });
+-  const GEN = path.join(__dirname, '..', '..', 'packs', 'spec', 'doc-spec', 'gen');
++  const GEN = path.join(__dirname, '..', '..', '..', 'packs', 'spec', 'doc-spec', 'gen');
+   const smp = require('child_process').spawnSync(process.env.PYTHON || 'python', ['-c', `import sys; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(GEN)}); import spec_md; spec_md.write_sample_md(${JSON.stringify(path.join(rg, 'spec', 'sample_spec.md'))})`], { encoding: 'utf8', timeout: 30000, windowsHide: true });
+   const pg = pc.projectJson({ id: 'G2', kind: 'greenfield', paths: { spec: 'spec' } }); pg.paths.spec = 'spec';
+   const filesG = Object.fromEntries(walk(rg).map(f => [f, sha(f)]));

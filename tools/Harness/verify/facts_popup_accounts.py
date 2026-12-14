@@ -42,7 +42,10 @@ def main(mid, a, b, doc=''):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    if len(sys.argv) < 4:
+    if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+        print(__doc__)
+        sys.exit(0)
+    if len(sys.argv) < 4 or any(x.startswith('-') for x in sys.argv[1:]):   # 받는 옵션 없음. '-' 인자가 문서 번호로 들어가 판정이 바뀌던 것 막음
         print(__doc__)
         sys.exit(2)
     if not os.path.isdir(sys.argv[3]):

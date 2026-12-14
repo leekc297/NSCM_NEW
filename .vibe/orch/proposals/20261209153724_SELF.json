@@ -1,0 +1,167 @@
+{
+  "id": "20261209153724_SELF",
+  "at": "2026-12-09T15:37:24+09:00",
+  "ms": 1796798244188,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 게이트 n의 원인 미확인 n파일과 게이트 n의 모델 n키 원인 확인",
+  "title": "P9 게이트 1의 원인 미확인 8파일과 게이트 3의 모델 3키 원인 확인",
+  "evidence": "gate1_run_all.txt 293~305줄(t_packs, t_vibe_ctx, t_vm_intro, t_vm_settings, t_vm_settings_env, t_claim_proposal, t_orch_selfcheck, t_longsess). gate3_paths.json 종전 계산 대비 claudeModel, claudeModelSet, planModel 차이",
+  "targets": [
+    "Doc/vm_multi_project/p9/REPORT.md"
+  ],
+  "before_after": "원인 미확인 → 파일마다 저장소 실행과 사본 실행 출력을 비교해 원인을 적음",
+  "verify": "반영 전 미측정",
+  "rollback": "기록만 하므로 해당 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-13T20:47:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T20:47:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8594, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 20:27:59), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2047"
+    },
+    {
+      "at": "2026-12-13T20:47:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 20:54:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T20:54:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 20:55:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261213205456_SELF, 20261213205458_SELF, 20261213205500_SELF, 20261213205502_SELF"
+    },
+    {
+      "at": "2026-12-13T20:55:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-13 20:48~20:54. python -u p9_cause_2047.py copy,repo: 사본 FAIL 줄 t_packs 4, t_vibe_ctx 12, t_vm_intro 4, t_vm_settings 1, t_vm_settings_env 2, t_claim_proposal 5, t_orch_selfcheck 8, t_longsess 1. 저장소는 t_packs 2(domain-scm), 나머지 7개 rc 0. 조건 1개만 바꾼 변형: t_vm_settings(LF), t_claim_proposal(--roo · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-13T20-47-33_20261209153724SELF_claude_orch.log",
+      "sec": 437,
+      "costUsd": 2.5130872,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/REPORT.md"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:27+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8610, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 82.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209144631_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797162442628,
+  "autoFp": "12a5341566",
+  "applyStartMs": 1797162452851,
+  "aiEndMs": 1797162890715,
+  "verifyJudge": {
+    "at": "2026-12-13T20:54:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self2047",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797162895518,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전 값을 잼: REPORT.md 의 원인, 출처 미확인 줄 grep -c 4 → 0. 시험 8개를 저장소와 사본에서 실행해 파일마다 원인을 적음. doc_style.py REPORT.md 위반 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/REPORT.md"
+    ],
+    "verify_result": "2026-12-13 20:48~20:54. python -u p9_cause_2047.py copy,repo: 사본 FAIL 줄 t_packs 4, t_vibe_ctx 12, t_vm_intro 4, t_vm_settings 1, t_vm_settings_env 2, t_claim_proposal 5, t_orch_selfcheck 8, t_longsess 1. 저장소는 t_packs 2(domain-scm), 나머지 7개 rc 0. 조건 1개만 바꾼 변형: t_vm_settings(LF), t_claim_proposal(--root), t_longsess(기대값 원래 글자) ALL PASS. 모델 3키는 저장소와 사본 값 같음(claudeModel 종전 빈 값, vibe-ctx claude-opus-5-5). 원인 미확인 줄 반영 전 4 → 반영 뒤 0. doc_style.py '문장 87 | 위반 0'",
+    "note": "기록만 고침. 시험 코드, 패치, 리허설 사본은 고치지 않음. 게이트 1, 3 판정은 불합격 그대로. 미확인: t_vibe_ctx.js 변형에서 새로 나온 L1 projectRoot, P1 2줄 원인. 미측정: 사본 NSCM\\tools\\packs 원본을 지운 뒤 t_orch_selfcheck.js tick 3줄",
+    "followups": [
+      {
+        "title": "P9 패치 뒤 사본에서 실패하는 VM 시험 4개를 CORE 분리 구조에 맞추는 패치 추가",
+        "evidence": "t_longsess.js:82 기대값 글자를 패치가 toolsRoot() 로 바꿈. t_claim_proposal.js:9, 13 은 vibe-ctx.js 를 복사하지 않고 --root 도 주지 않음. t_orch_selfcheck.js:128 은 tools/Harness/vibe_ctx.py 를 복사하지 않음. t_vibe_ctx.js:27 REPO 가 VibeCore 를 가리키고 K1 3줄은 VIBE_CORE 를 물려받음. 조건을 바꾼 변형에서 앞 2개 ALL PASS, t_orch_selfcheck FAIL 8 → 3, t_vibe_ctx FAIL 12 → 2",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/manual/vibemanager",
+          "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+        ],
+        "before_after": "패치가 기대값 글자를 바꾸고 시험 준비 파일이 빠짐 → t_longsess 82줄 치환을 빼고, t_claim_proposal 은 --root 임시 폴더, t_orch_selfcheck 는 vibe_ctx.py 복사, t_vibe_ctx 는 REPO 를 프로젝트 루트로 두고 K1 에서 VIBE_CORE 를 뺌. 남는 L1 projectRoot, P1 2줄은 원인 확인",
+        "verify": "패치를 다시 적용한 사본에서 VIBE_PROJECT, VIBE_CORE 를 사본으로 두고 node <사본 VibeCore>/tools/VibeManager/test/<시험>.js <VM 폴더>. 지금 FAIL 줄 t_longsess 1, t_claim_proposal 5, t_orch_selfcheck 8, t_vibe_ctx 12. 이 변경만으로 기대 0, 0, 3, 2 이하",
+        "rollback": "patches 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "vm_intro.py 가 tobe_rule_registry.csv 를 프로젝트 루트에서 읽게 하는 P9 패치 추가",
+        "evidence": "vm_intro.py:98 이 tools_root() 기준으로 읽음. stay_list.csv 2줄에서 이 파일은 NSCM 에 남음. 사본 tools_root() 아래 파일 없음(2026-12-13 20:51)",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/docs.diff",
+          "Doc/vm_multi_project/p9/patches/manual"
+        ],
+        "before_after": "TOOLS/Harness/rules/tobe_rule_registry.csv → ROOT/tools/Harness/rules/tobe_rule_registry.csv",
+        "verify": "패치를 적용한 사본에서 node <사본 VibeCore>/tools/VibeManager/test/t_vm_intro.js <VM 폴더>. 지금 FAIL 줄 4, 기대 0",
+        "rollback": "patches 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "팩 selftest 3개(react19-vite-tailwind, tanstack-table-v8, oracle19c)가 프로젝트 루트에서 CORE 파일을 찾는 경로 패치",
+        "evidence": "react19 selftest.js:40, 42 와 tanstack selftest.js:23, 27 이 ROOT/tools/packs 를 읽고 oracle19c selftest.py:35 가 프로젝트 루트에서 norm_rules.csv, port_pkg.md 를 찾음. 네 파일은 VibeCore 로 가는 이동 행",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/packs.diff",
+          "Doc/vm_multi_project/p9/patches/manual"
+        ],
+        "before_after": "ROOT/tools/packs → <CORE>/packs, norm_rules.csv 와 port_pkg.md 는 CORE 먼저, 없으면 프로젝트 루트",
+        "verify": "패치를 적용한 사본에서 node <사본 VibeCore>/tools/VibeManager/test/t_packs.js <VM 폴더>. 지금 FAIL 줄 4(팩 3, 합계 1), 기대 0",
+        "rollback": "patches 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "p9_gates.py 게이트 3 판정에서 기준 결과에 있는 차이와 사본 루트 글자 차이를 빼기",
+        "evidence": "g3 pass 는 3경우 종료 코드 0 과 종전 계산 대비 차이 0 을 요구함. p12/gate3_paths.json(2026-12-09 09:42:30)도 종료 코드 1, 차이 3키이고 저장소에서도 3키 차이가 남. 기준에 없는 18키는 사본 루트를 저장소 루트로 바꾸면 baseline.json 과 같음",
+        "targets": [
+          "Doc/vm_multi_project/p9/tools/p9_gates.py"
+        ],
+        "before_after": "종전 계산 대비 차이 0 과 종료 코드 0 요구 → 사본 루트를 저장소 루트로 바꿔 비교하고, 기준 결과에 없는 차이 키 0 이면 통과. 기준에 있는 차이는 목록으로 적음",
+        "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project <사본 NSCM> --core <사본 VibeCore> --out <폴더> --ref Doc/vm_multi_project/p12 --gates 3. 2026-12-09 15:31 값 new_cause_diff 18, pass false. 기대 new_cause_diff 0, pass true",
+        "rollback": "p9_gates.py 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209153724_SELF",
+  "earlyClosed": "2026-12-13T20:54:55+09:00"
+}

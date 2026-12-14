@@ -1,0 +1,30 @@
+{
+  "id": "20261213115852_SELF",
+  "at": "2026-12-13T11:58:52+09:00",
+  "ms": 1797130732597,
+  "source": "self",
+  "status": "pending",
+  "sig": "파일 전체 판이 신규 대상 아님 이면 빠지지 않고 text_pending 으로 남음",
+  "title": "파일 전체 판이 '신규 대상 아님'이면 빠지지 않고 TEXT_PENDING 으로 남음",
+  "evidence": "toolhealth_rc.csv 는 색인 상태 '초안(신규 대상 아님)'인데 vibe-merge.js wholeSpec 에 specDrop 분기가 없어 원문이 그대로 나감. 2026-12-13 11:57 집계 TEXT_PENDING 1(key *), DROP 17",
+  "targets": [
+    "tools/VibeManager/vibe-merge.js",
+    "tools/VibeManager/test/t_vibe_merge.js"
+  ],
+  "before_after": "대상 아님 파일 1개가 원문으로 합쳐짐 → DROP 으로 보고하고 mergeAll 결과에서 뺌",
+  "verify": "spec_text.json 을 읽은 greenfield merge 의 specReport 집계. 지금 DROP 17, TEXT_PENDING 1. 이 변경만으로 기대 DROP 18, TEXT_PENDING 0",
+  "rollback": "vibe-merge.js .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205170229_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -103,6 +103,13 @@ def timeout_rows(mid, vd, summ, fields):
 
 
 def main():
+    av = sys.argv[1:]
+    # 2026-12-10 VMO 20261204041644_SELF: 모르는 '-' 인자는 쓰기 전에 막음(허용 = --selftest)
+    if '--help' in av or '-h' in av:
+        print(__doc__); return 0
+    bad = [x for x in av if x.startswith('-') and x not in ('--selftest',)]
+    if bad:
+        print(f'[ERROR] 모르는 옵션 {" ".join(bad)}'); print(__doc__); return 2
     if '--selftest' in sys.argv: return selftest()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:

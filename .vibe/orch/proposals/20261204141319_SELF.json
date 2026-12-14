@@ -3,7 +3,7 @@
   "at": "2026-12-04T14:13:19+09:00",
   "ms": 1796361199886,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmw 작업창의 순차 동시 최대 수 선택을 job runner.setpar 에 연결",
   "title": "VMW 작업창의 순차·동시, 최대 수 선택을 job-runner.setPar 에 연결",
   "evidence": "tools/VibeManager 의 .js 에서 setPar 를 Grep 한 결과 jr.setPar 를 부르는 곳 0건. 결과는 orch-batch.js 의 BATCH JOB 건수 setPar 와 workbench.js:4471 의 bt.setPar 뿐임",
@@ -18,10 +18,102 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T17:39:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T17:39:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/303개 파일 통과(PASS 8136, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:26:19), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261212_self1739"
+    },
+    {
+      "at": "2026-12-12T17:39:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T17:43:14+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 미확인이던 대상 파일은 tools/VibeManager/jobs.js 임. 개선안 20261201104235_SELF(status applied)가 jobs.js:159-165 case 'par' 에서 jr.setPar(m.id, { mode, maxPar }) 호출, 알림, 작업 카드 갱신을 이미 넣음. 웹뷰 전송은 jobs.js:545 sendJobPa). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-12T17:43:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-12T17:43:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-12 17:42 실행. 이번에 편집이 없어 반영 전 값 = 반영 뒤 값. 선택 변경 전 → 변경 뒤: maxPar 1 → 3, parNote 없음 → '동시 3개로 바꿈. 대기 화면 2개 바로 시작', 실행 중 화면 1 → 3, job.par 1줄, 작업 끝 done, 겹침 3, 'PASS'. node tools/VibeManager/test/t_job_list.js tools/VibeManager = ALL PASS('PASS ⑤ 확장 처리기 case par = jr.setPar 호출, 결과 글 note 와 VS C · 변경 10개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/t_orch_roles.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-12T17-39-48_20261204141319SELF_claude_orch.log",
+      "sec": 201,
+      "costUsd": 0.9089119999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/test/t_decide_popup_np.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_state_key.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/vm-state-key.js",
+        "Doc/_doc_style/t_orch_roles.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-12T17:48:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/304개 파일 통과(PASS 8163, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201104233_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797064766973,
+  "autoFp": "9e854f304c",
+  "applyStartMs": 1797064787592,
+  "aiEndMs": 1797064989390,
+  "verifyJudge": {
+    "at": "2026-12-12T17:43:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261212_self1739",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797064994085,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 폴더에서 실제 jobs.js open() 처리기와 job-runner.js 로 화면 4개 작업을 동시 1로 시작한 뒤 {type:'par', mode:'par', maxPar:3} 전송(vscode 와 창은 대역). job.json parNote.text = '동시 3개로 바꿈. 대기 화면 2개 바로 시작', events.jsonl job.par 1줄(maxPar 3, running 3, started 2), 알림과 작업 카드에 같은 글. VS Code 실제 창의 마우스 조작은 미실행"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-12 17:42 실행. 이번에 편집이 없어 반영 전 값 = 반영 뒤 값. 선택 변경 전 → 변경 뒤: maxPar 1 → 3, parNote 없음 → '동시 3개로 바꿈. 대기 화면 2개 바로 시작', 실행 중 화면 1 → 3, job.par 1줄, 작업 끝 done, 겹침 3, 'PASS'. node tools/VibeManager/test/t_job_list.js tools/VibeManager = ALL PASS('PASS ⑤ 확장 처리기 case par = jr.setPar 호출, 결과 글 note 와 VS Code 알림'). node tools/VibeManager/test/t_job_par.js tools/VibeManager = ALL PASS('PASS 실행 중 늘림 = 대기 화면 2개 바로 시작'). node --check tools/VibeManager/jobs.js = 오류 출력 없음. run_all.js 전체는 지시대로 미실행",
+    "note": "미확인이던 대상 파일은 tools/VibeManager/jobs.js 임. 개선안 20261201104235_SELF(status applied)가 jobs.js:159-165 case 'par' 에서 jr.setPar(m.id, { mode, maxPar }) 호출, 알림, 작업 카드 갱신을 이미 넣음. 웹뷰 전송은 jobs.js:545 sendJobPar. 설치 폴더 jobs.js 에도 jr.setPar(m.id 1건 있음. 검증용 임시 스크립트는 삭제함"
+  },
+  "snap": "prop_20261204141319_SELF",
+  "earlyClosed": "2026-12-12T17:43:14+09:00"
 }

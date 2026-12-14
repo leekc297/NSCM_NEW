@@ -1,0 +1,89 @@
+{
+ "proposal": {
+  "id": "20261209120611_SELF",
+  "title": "분류 원장에 없는 소스 5건 분류",
+  "evidence": "tools/Role/security/secret_scan.py, test_secret_scan.py, skills/role-security-secret-scan/SKILL.md, skills/role-security-secret-tracked/SKILL.md, tools/VibeManager/templates/project/.env.example.tpl 이 asset_class, pack_members, new_assets_class 어디에도 없음(new_assets_class 10:51 작성 뒤 생김)",
+  "targets": [
+   "Doc/vm_multi_project/p9/new_assets_class.csv"
+  ],
+  "before_after": "5건 미분류(남음) → 분류 행 추가 뒤 move_list 재생성",
+  "verify": "move_list 재생성 뒤 '분류 원장에 없음' 중 .pyc/.vsix/.log 아닌 건수. 지금 5 → 기대 0",
+  "sig": "분류 원장에 없는 소스 n건 분류",
+  "check": "FU",
+  "selfKey": "FU|20261209103357_SELF_2"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "%TEMP%/p9mv/gen_move_list.py 를 출력 경로만 임시 폴더로 바꿔 실행(python -X utf8 -u %TEMP%/vmo_120611/regen.py after). 2026-12-13 18:52:20 출력 '분류 원장에 없음 552 / .pyc .vsix .log 아닌 것 54', '대상 5건 중 미분류 0'"
+   },
+   {
+    "n": 2,
+    "result": "fail",
+    "note": "기대 0, 잰 값 54. 반영 전 값도 안에 적힌 5 가 아닌 59(18:51:40). 안의 5건은 5 → 0. 남은 54건은 만든 시각이 모두 2026-12-09 11:15 뒤이고 12-09 이동 목록에 없던 파일이라 이 안의 범위 밖. 추가한 5행의 오류로 생긴 차이가 아님"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/new_assets_class.csv"
+  ],
+  "verify_result": "미분류 소스(.pyc, .vsix, .log 제외) 반영 전 59(2026-12-13 18:51:40) → 반영 뒤 54(18:52:20). 안의 대상 5건은 5 → 0. 재생성 이동 행 2001 → 2006, 남음 899 → 894. 원장 자체 검사 출력 '앞부분 바이트 같음 True 행 1565 → 1570 중복 0 confirm Y 0 빈 분류 0'",
+  "note": "분류: secret_scan.py, role-security-secret-scan/SKILL.md, role-security-secret-tracked/SKILL.md = BASE-TPL. test_secret_scan.py, .env.example.tpl = BASE. 1차 분류는 종전 %TEMP%/p9m/classify.py 로 하고, 1차 PACK 4건은 머리 설명과 낱말 일치 줄을 읽어 바꿈(근거 줄은 method 열). move_list 의 원장 줄 번호 참조가 밀리지 않게 행을 끝에 붙임. 저장소 move_list.csv 는 targets 밖이고 같은 묶음의 20261209120612_SELF 가 반영 중이라 다시 만들지 않음. v2 실패는 안을 만든 뒤 생긴 54건 때문이며 5행을 되돌려도 줄지 않고 59로 늘어남. 전체 시험은 실행하지 않음.",
+  "followups": [
+   {
+    "title": "2026-12-09 11:15 뒤 생긴 미분류 소스 54건 분류",
+    "evidence": "gen_move_list.py 사본 실행(2026-12-13 18:52:20)에서 '분류 원장에 없음' 중 .pyc, .vsix, .log 아닌 것 54건. tools/VibeManager/test 36, tools/VibeManager 그 밖 6(cpu-sampler.js, msg-guard.js, orch-awake.js, orch-slow.js, vmo-engine.js, scripts/batch_slow.js), tools/packs 5(domain/mes 2, domain/scm 2, tobe-db/mssql/compile.js), tools/Harness 4, tools/Gen 2, tools/DbConn 1. 목록 %TEMP%/vmo_120611/rest_after.json",
+    "targets": [
+     "Doc/vm_multi_project/p9/new_assets_class.csv"
+    ],
+    "before_after": "54건 미분류 → 파일을 읽고 분류, 팩, 근거 줄을 적은 행을 원장 끝에 추가",
+    "verify": "python -X utf8 -u %TEMP%/vmo_120611/regen.py after 의 '.pyc .vsix .log 아닌 것' 값. 지금 54 → 기대 0. 반영 시점에 새 파일이 더 생겼으면 %TEMP%/vmo_120611/rest_after.json 의 54건 중 미분류 0 으로 판정",
+    "rollback": "추가 행 삭제",
+    "impact": "fix"
+   },
+   {
+    "title": "move_list.csv 에 새로 분류한 소스 5건 이동 행 추가",
+    "evidence": "new_assets_class.csv 1567~1571줄에 5건을 분류했으나 저장소 move_list.csv 는 다시 만들지 않음. 임시 재생성본 %TEMP%/vmo_120611/move_list_after.csv 에는 5건이 이동 행으로 있음. 20261213182937_SELF 는 이미 있는 이동 행의 분류 값만 다룸",
+    "targets": [
+     "Doc/vm_multi_project/p9/move_list.csv"
+    ],
+    "before_after": "5건 행 없음 → 이동 행 5건 추가(BASE-TPL 3, BASE 2, 원장 줄 번호, sha256, 크기)",
+    "verify": "move_list.csv 의 현재 경로 열에서 5건 경로 일치 행 수. 반영 전 미측정(같은 묶음의 다른 안이 파일을 반영 중이라 읽지 않음) → 기대 5",
+    "rollback": "추가 행 5건 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "18:47:10 VMO 자동(게이트 통과 조건): 승인",
+  "18:48:00 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8561, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:32:32), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1847",
+  "18:48:04 VMO: 반영 시작",
+  "18:53:01 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "18:53:01 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 미분류 소스(.pyc, .vsix, .log 제외) 반영 전 59(2026-12-13 18:51:40) → 반영 뒤 54(18:52:20). 안의 대상 5건은 5 → 0. 재생성 이동 행 2001 → 2006, 남음 899 → 894. 원장 자체 검사 출력 '앞부분 바이트 같음 True 행 1565 → 1570 중복 0 confirm Y 0 빈 분류 0' · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209120611_SELF",
+ "heldFollowups": [
+  {
+   "title": "2026-12-09 11:15 뒤 생긴 미분류 소스 54건 분류",
+   "evidence": "gen_move_list.py 사본 실행(2026-12-13 18:52:20)에서 '분류 원장에 없음' 중 .pyc, .vsix, .log 아닌 것 54건. tools/VibeManager/test 36, tools/VibeManager 그 밖 6(cpu-sampler.js, msg-guard.js, orch-awake.js, orch-slow.js, vmo-engine.js, scripts/batch_slow.js), tools/packs 5(domain/mes 2, domain/scm 2, tobe-db/mssql/compile.js), tools/Harness 4, tools/Gen 2, tools/DbConn 1. 목록 %TEMP%/vmo_120611/rest_after.json",
+   "targets": [
+    "Doc/vm_multi_project/p9/new_assets_class.csv"
+   ]
+  },
+  {
+   "title": "move_list.csv 에 새로 분류한 소스 5건 이동 행 추가",
+   "evidence": "new_assets_class.csv 1567~1571줄에 5건을 분류했으나 저장소 move_list.csv 는 다시 만들지 않음. 임시 재생성본 %TEMP%/vmo_120611/move_list_after.csv 에는 5건이 이동 행으로 있음. 20261213182937_SELF 는 이미 있는 이동 행의 분류 값만 다룸",
+   "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+   ]
+  }
+ ],
+ "followups": []
+}

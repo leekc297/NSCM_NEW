@@ -21,6 +21,7 @@
     "doc": "Doc",
     "tools": "tools"
   },
+  "dbAlias": "ZIOUI1",
   "screenId": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
   "layout": "legacy-in-repo",
   "skills": { "required": [], "recommended": [] },

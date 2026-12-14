@@ -3,7 +3,7 @@
   "at": "2026-12-05T17:02:29+09:00",
   "ms": 1796457749724,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "요구 원장 판 .spec.md 를 행 교체 문장 text 으로 만드는 단계 없음",
   "title": "요구 원장 판 .spec.md 를 행 교체 문장(text)으로 만드는 단계 없음",
   "evidence": "spec_draft/tools/Harness/rules/tobe_rule_registry.csv.spec.md 는 항목별 원문 줄, 칸 변환 설명 목록이고 교체할 행 원문이 없음. spec_draft_index.csv 에도 text 열 없음. loadSpecIndex 결과 105행 전부 text 없음",
@@ -19,12 +19,154 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T11:53:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T11:53:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8362, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 11:38:59), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1153"
+    },
+    {
+      "at": "2026-12-13T11:53:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13 11:58:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-13T11:58:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13 11:59:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261213115846_SELF, 20261213115852_SELF, 20261213115858_SELF"
+    },
+    {
+      "at": "2026-12-13T11:59:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-13 11:57 실행. SWAP 0 → 87(spec_text.json 을 읽을 때), loadSpecIndex 만 쓰면 0 유지. 생성기 --text 출력 '교체 문장 87행, 문장 없음(신규 대상 아님) 18행, 오류 0건'. 재실행 뒤 line_map.csv, spec_text.json, spec_draft_index.csv sha256 같음. 합친 JSON 4개 구문 정상, CSV 10개 칸 수 종류 전과 같음. 'conversion 바이트 같음 26/26'. node tools/VibeManager/test/ · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p3/spec_draft/README.md, Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py, Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+      "log": ".vibe\\logs\\2026-12-13T11-53-43_20261205170229SELF_claude_orch.log",
+      "sec": 290,
+      "costUsd": 2.0662628,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/README.md",
+        "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json"
+      ]
+    },
+    {
+      "at": "2026-12-13T12:21:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8415, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 29.7초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205161958_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797130396252,
+  "autoFp": "abb14a5e9e",
+  "applyStartMs": 1797130420492,
+  "aiEndMs": 1797130714410,
+  "verifyJudge": {
+    "at": "2026-12-13T11:58:44+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self1153",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797130724468,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node spec_swap_count.js(임시 폴더, loadSpecIndex + spec_text.json 읽기 + greenfield merge 의 specReport 집계). 문장 읽기 전 {TEXT_PENDING 42, DROP 3, NO_ROW 60} → 읽은 뒤 {SWAP 87, TEXT_PENDING 1, DROP 17}. 대상 파일 26개, merge 오류 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "편집 전 11:54:42 실행에서 'spec 105 text 0', SWAP 0(manifest.json 에 있는 8개 파일). 편집 뒤 11:57:27 에 26개 파일로 넓혀 문장 없이 잰 값도 SWAP 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "loadSpecIndex 만 쓰면 'spec 105 text 0', SWAP 0 유지. spec_text.json 을 함께 읽으면 SWAP 87"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+      "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+      "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+      "Doc/vm_multi_project/p3/spec_draft/README.md"
+    ],
+    "verify_result": "2026-12-13 11:57 실행. SWAP 0 → 87(spec_text.json 을 읽을 때), loadSpecIndex 만 쓰면 0 유지. 생성기 --text 출력 '교체 문장 87행, 문장 없음(신규 대상 아님) 18행, 오류 0건'. 재실행 뒤 line_map.csv, spec_text.json, spec_draft_index.csv sha256 같음. 합친 JSON 4개 구문 정상, CSV 10개 칸 수 종류 전과 같음. 'conversion 바이트 같음 26/26'. node tools/VibeManager/test/t_vibe_merge.js 'ALL PASS 74/74'. doc_style README.md '위반 0'. 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "targets 의 '판 생성기(미확인)' = _build_spec_draft.py. spec_text.json 은 새 산출물, README.md 는 생성기가 쓰는 안내 문서라 1줄 추가함(두 파일은 targets 에 이름이 없음). 원본이 2026-12-02 뒤 바뀌어 초안 전체 재생성(main)은 실행하지 않고 --text 만 실행함. main 뒤에 이어지는 경로는 미확인. 되돌리기 = 생성기와 line_map.csv 를 .bak 로 복원, spec_text.json 삭제, README.md 1줄 삭제. README.md 의 .bak 는 만들지 않음",
+    "followups": [
+      {
+        "title": "합치기 도구가 spec_text.json(교체 문장, 행 키)을 읽는 연결 없음",
+        "evidence": "vibe-merge.js loadSpecIndex 는 key 를 색인 '항목' 값으로 내고 text 를 내지 않음. user_rules, user_checks, quick 60행은 항목(UR-R15, Q003)과 합치기 행 키(R15, groups[0].items[2])가 달라 NO_ROW 60(2026-12-13 11:57)",
+        "targets": [
+          "tools/VibeManager/vibe-merge.js",
+          "tools/VibeManager/test/t_vibe_merge.js"
+        ],
+        "before_after": "loadSpecIndex 결과 text 0행, 키 불일치 60행 → opts.textFile(spec_text.json)을 주면 file, item 으로 짝지어 key, text 를 채움",
+        "verify": "loadSpecIndex 에 textFile 을 준 뒤 greenfield merge 의 specReport 집계. 지금 SWAP 0, NO_ROW 60. 이 변경만으로 기대 SWAP 87, NO_ROW 0",
+        "rollback": "vibe-merge.js .bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "파일 전체 판이 '신규 대상 아님'이면 빠지지 않고 TEXT_PENDING 으로 남음",
+        "evidence": "toolhealth_rc.csv 는 색인 상태 '초안(신규 대상 아님)'인데 vibe-merge.js wholeSpec 에 specDrop 분기가 없어 원문이 그대로 나감. 2026-12-13 11:57 집계 TEXT_PENDING 1(key *), DROP 17",
+        "targets": [
+          "tools/VibeManager/vibe-merge.js",
+          "tools/VibeManager/test/t_vibe_merge.js"
+        ],
+        "before_after": "대상 아님 파일 1개가 원문으로 합쳐짐 → DROP 으로 보고하고 mergeAll 결과에서 뺌",
+        "verify": "spec_text.json 을 읽은 greenfield merge 의 specReport 집계. 지금 DROP 17, TEXT_PENDING 1. 이 변경만으로 기대 DROP 18, TEXT_PENDING 0",
+        "rollback": "vibe-merge.js .bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "요구 원장 판 문장의 조사 어긋남 8곳",
+        "evidence": "_build_spec_draft.py convert 가 AS-IS 낱말만 '요구 원장'으로 바꿔 '요구 원장 가', '요구 원장 는'이 남음. 예: line_map.csv CR-073 requirement, edit_meta_rule.csv 2줄",
+        "targets": [
+          "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+          "Doc/vm_multi_project/p3/spec_draft/line_map.csv"
+        ],
+        "before_after": "'요구 원장 가/는/를/와' → '요구 원장이/은/을/과'",
+        "verify": "spec_text.json 의 text 에서 정규식 '요구 원장 (가|는|를|와)(?= )' 건수. 지금 8, 이 변경만으로 기대 0",
+        "rollback": "생성기와 line_map.csv .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205170229_SELF",
+  "earlyClosed": "2026-12-13T11:58:44+09:00"
 }

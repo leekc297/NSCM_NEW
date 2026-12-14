@@ -90,9 +90,21 @@ chk('workbench: AI 실행 로그 연결 + Console 열기 처리(.vibe/logs 안�
 // 5) 2026-11-24 20:2x 사용자: Console 클릭 = Console 에 보였던 내용 그대로(머리 줄, 원문 줄, 종료 줄)
 const rp = H.replayLines(p, it1, lf);
 chk('다시 보기 = ▶ 이름(cmd) + 원문 줄 + ■ 종료 exit 3(bad)', rp[0].cls === 'cmd' && /▶ 🎥 AS-IS 실측/.test(rp[0].text) && rp.some(x => /\[ERROR\] 기본 실측 실패/.test(x.text) && !/\x1b/.test(x.text)) && /■ 종료 exit 3/.test(rp[rp.length - 1].text) && rp[rp.length - 1].cls === 'bad', JSON.stringify(rp.slice(-1)));
-const cf = path.join(logs, '2026-11-24T11-00-00_claude_wb1.log'); fs.writeFileSync(cf, '$ claude -p\n--- prompt ---\n고쳐줘\n--- output ---\n' + JSON.stringify({ type: 'assistant', message: { content: [{ type: 'text', text: '확인함' }, { type: 'tool_use', name: 'Bash', input: { command: 'ls' } }] } }) + '\n' + JSON.stringify({ type: 'result', subtype: 'success', duration_ms: 5000, num_turns: 2 }) + '\n');
+const aLine = JSON.stringify({ type: 'assistant', message: { content: [{ type: 'text', text: '확인함' }, { type: 'tool_use', id: 'tu1', name: 'Bash', input: { command: 'ls' } }, { type: 'tool_use', id: 'tu2', name: 'Read', input: { file_path: path.join(root, 'src', 'a.js') } }] } });
+const uLine = JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'tu1', content: 'a\nb\nc\nd\ne\n' }] } });
+const rLine = JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'tu2', content: 'x' }] }, tool_use_result: { file: { numLines: 30 } } });
+const cf = path.join(logs, '2026-11-24T11-00-00_claude_wb1.log'); fs.writeFileSync(cf, '$ claude -p\n--- prompt ---\n고쳐줘\n--- output ---\n' + [aLine, uLine, rLine, JSON.stringify({ type: 'result', subtype: 'success', duration_ms: 5000, num_turns: 2 })].join('\n') + '\n');
 const rc = H.replayLines(p, { label: 'AI', exit: 0 }, cf);
-chk('AI 실행 다시 보기 = 프롬프트, 답변, 도구 호출, 결과 줄', rc.some(x => /💬 고쳐줘/.test(x.text)) && rc.some(x => /🤖 확인함/.test(x.text)) && rc.some(x => /🔧 Bash/.test(x.text)) && rc.some(x => /■ 완료 · 5초 · 2턴/.test(x.text)));
+chk('AI 실행 다시 보기 = 프롬프트, 답변, 도구 호출, 결과 줄', rc.some(x => /^> 고쳐줘/.test(x.text)) && rc.some(x => /^● 확인함/.test(x.text)) && rc.some(x => /^● Bash\(ls\)/.test(x.text)) && rc.some(x => /■ 완료 · 5초 · 2턴/.test(x.text)), JSON.stringify(rc.map(x => x.text)));
+// 2026-12-10 개선안 20261204092415_SELF(R402): Claude Code 화면 양식(● 도구(대상), ⎿ 결과) + 원문 줄 전달
+chk('R402 이모지 머리(🤖, 🔧, ↳) 없음', !rc.some(x => /🤖|🔧|↳/.test(x.text)));
+chk('R402 파일 도구 = 프로젝트 기준 경로', rc.some(x => x.text === '● Read(src/a.js)\n' && x.kind === 'tool' && x.id === 'tu2'));
+chk('R402 결과 = ⎿ 앞 3줄 + 남은 줄 수', rc.some(x => x.kind === 'result' && x.id === 'tu1' && x.text === '  ⎿  a\n     b\n     c\n     … +2 lines\n'), JSON.stringify(rc.filter(x => x.kind === 'result')));
+chk('R402 구조화 결과 = Read N lines', rc.some(x => x.kind === 'result' && x.text === '  ⎿  Read 30 lines\n'));
+chk('R402 원문 stream-json 줄 전달(raw)', rc.some(x => x.raw === aLine) && rc.some(x => x.raw === uLine) && rc.some(x => x.raw === rLine));
+chk('R402 결과 없음 = (No content), 오류 = 원문 앞줄', H.ccOut('', null, false) === '  ⎿  (No content)\n' && H.ccOut('boom', { file: { numLines: 1 } }, true) === '  ⎿  boom\n');
+chk('R402 Edit 구조화 결과 = 더한 줄, 지운 줄', H.ccOut('', { structuredPatch: [{ lines: [' a', '-b', '+c', '+d'] }] }, false) === '  ⎿  Updated · 2 additions, 1 removals\n');
+chk('R402 Grep 머리 = 패턴, 경로', H.ccHead('Grep', { pattern: 'x', path: path.join(root, 'tools') }, root) === 'Grep(pattern: "x", path: "tools")');
 chk('workbench: Console 단추 = history:replay → Log 탭 다시 보기(rplog)', /type:'history:replay'/.test(wb) && /case 'history:replay'/.test(wb) && /id="rplog"/.test(wb) && /m\.type==='replay'/.test(wb));
 // 6) 2026-11-24 사용자: Console 창에 나왔던 결과 그대로 = 표시 메시지 녹화, 재생
 (async () => {
@@ -110,6 +122,45 @@ chk('workbench: Console 단추 = history:replay → Log 탭 다시 보기(rplog)
   chk('workbench: post 가 녹화 대상 메시지를 녹화(be/fe 서버 로그 제외), 실행 3곳 녹화 시작', /REC_TYPES\.has\(m\.type\) && !\(m\.type === 'out' && \(m\.stream === 'be' \|\| m\.stream === 'fe'\)\)/.test(wb2) && (wb2.match(/this\.recBegin\(/g) || []).length === 3);
   chk('workbench: 재생 창 = 같은 Workbench 화면, 입력 칸 숨김, history:console', /function openConsoleReplay/.test(wb2) && /#pbox\{display:none!important\}/.test(wb2) && /case 'history:console'/.test(wb2) && /type:'history:console'/.test(wb2));
   chk('AI 실행 로그 파일 이름 = 파일 이름 문자만(VMW 실행기 이름 J…:화면 의 콜론 = NTFS 숨은 스트림, 2026-11-25)', wb2.includes("_claude_wb${String(this.inst).replace(/[^" + String.fromCharCode(92) + "w.-]/g, '_')}.log"));
+  // 7) 2026-12-14 개선안 20261210040944_SELF: 다시 보기 = Console 카드(IN/OUT, 줄 수). 원문 없는 줄은 글 그대로
+  const stub = new Proxy(function () { }, { get: (t, k) => (k === 'then' ? undefined : stub), apply: () => stub, construct: () => stub });
+  Module._load = function (r, ...a) { return r === 'vscode' ? stub : orig.call(this, r, ...a); };
+  const wbm = require(path.join(dir, 'workbench'));
+  const tl = (id, name, input, par) => JSON.stringify({ type: 'assistant', parent_tool_use_id: par || null, message: { content: [{ type: 'tool_use', id, name, input }] } });
+  const ul = (id, content, par, err) => JSON.stringify({ type: 'user', parent_tool_use_id: par || null, message: { content: [{ type: 'tool_result', tool_use_id: id, content, is_error: !!err }] } });
+  fs.appendFileSync(cf, [tl('tu3', 'Bash', { command: 'big' }), ul('tu3', 'z'.repeat(21000)), tl('ag', 'Agent', { description: '조사', prompt: 'p' }), tl('s1', 'Grep', { pattern: 'q' }, 'ag'), ul('s1', 'k', 'ag'), tl('o1', 'Grep', { pattern: 'orphan' }, 'none'), tl('e1', 'Bash', { command: 'bad' }), ul('e1', 'boom', '', true)].join('\n') + '\n');
+  const cl = wbm._replayCards(H.replayLines(p, { label: 'AI', exit: 0 }, cf), root, true); const by = (id, k) => cl.find(x => x.id === id && x.kind === k);
+  chk('다시 보기 카드: 호스트 = cc, x, 짝 id, raw 는 보내지 않음', by('tu1', 'tool').chat.cc.in === 'ls' && by('tu1', 'result').chat.text === 'a\nb\nc\nd\ne\n' && by('tu2', 'tool').chat.cc.rel === 'src/a.js' && by('tu2', 'result').chat.x.lines === 30 && !cl.some(x => 'raw' in x));
+  chk('다시 보기 카드: 2만 자 넘는 줄, 일반 로그, JSON 아닌 raw = 글만', !by('tu3', 'result').chat && !wbm._replayCards(rp, root, true).some(x => x.chat) && !wbm._replayCards([{ text: 'x', id: 'a', kind: 'tool', raw: '{' }], root)[0].chat);
+  const jd = path.resolve(dir, '..', '..', 'nscm-fe', 'node_modules', 'jsdom');
+  if (!fs.existsSync(jd)) console.log('SKIP jsdom 없음(nscm-fe/node_modules/jsdom) 다시 보기 카드 웹뷰 항목');
+  else for (const free of [true, false]) {
+    const { JSDOM } = require(jd); const nm = free ? 'VMA' : 'VMU';
+    const html = wbm._html({ claudeSession: '', free }, { root, vibeDir, extDir: dir, language: 'ko', modelList: [], claudeModel: '', permissionMode: 'default' }, { model: '', permissionMode: 'default' });
+    const open = async (h, saved) => {
+      const dom = new JSDOM(h, { runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.acquireVsCodeApi = () => ({ postMessage() { }, getState() { return saved || {}; }, setState() { } }); w.ResizeObserver = class { observe() { } }; } });
+      await new Promise(r => setTimeout(r, 100));
+      return { d: dom.window.document, send: lines => dom.window.dispatchEvent(new dom.window.MessageEvent('message', { data: { type: 'replay', title: 't', lines } })) };
+    };
+    const { d, send } = await open(html); const live = d.querySelectorAll('#chat .cci').length;
+    // 8) 2026-12-14 개선안 20261205202757_SELF(R421): 보이는 Log 하위 탭이 1개면 탭 줄 숨김, 다시 보기가 열리면 보임
+    const ltl = d.querySelector('#logs .ltl'); const shown = id => d.defaultView.getComputedStyle(d.getElementById(id)).display !== 'none';
+    chk(nm + ' R421 Log 하위 탭 1개 = 탭 줄 숨김, 최신, 지우기 단추 보임', d.defaultView.getComputedStyle(ltl).display === 'none' && shown('logLatest') && shown('logClear'));
+    send(cl); chk(nm + ' R421 다시 보기 열림 = 탭 줄 보임', d.defaultView.getComputedStyle(ltl).display !== 'none');
+    if (!free) {
+      chk('VMU R421 다시 보기 칸 선택', shown('rplog') && !shown('log')); d.querySelector('#logs .ltb[data-lp="log"]').click(); chk('VMU R421 Task Log 로 돌아가도 탭 줄 유지', shown('log') && !shown('rplog') && !ltl.hidden);
+      const s = await open(html, { logTab: 'rplog' }); const v = id => s.d.getElementById(id).style.display !== 'none'; chk('VMU R421 저장된 다시 보기 탭이 숨은 상태 = Task Log 표시', v('log') && !v('rplog') && s.d.querySelector('#logs .ltl').hidden);
+    }
+    const box = d.getElementById('rplog'); const card = n => [...box.querySelectorAll('.cci.tl')].filter(x => x.dataset.n === n); const b = card('Bash'); const spans = [...box.querySelectorAll('.cct>span')].map(x => x.textContent);
+    chk(nm + ' 다시 보기 = Bash 카드 IN/OUT', b.length === 3 && [...b[0].querySelectorAll('.ccl')].map(x => x.textContent).join() === 'IN,OUT' && b[0].querySelector('.ccv').textContent === 'ls' && b[0].classList.contains('ok') && !spans.some(x => /^● Bash\(ls\)/.test(x)), box.textContent.slice(0, 400));
+    if (b.length !== 3) continue;
+    chk(nm + ' 다시 보기 = Read 카드 파일 링크, Read 30 lines', card('Read').length === 1 && card('Read')[0].querySelector('a.ccf').textContent === 'src/a.js' && /Read 30 lines/.test(card('Read')[0].textContent));
+    chk(nm + ' 다시 보기 = 2만 자 넘는 결과는 글, 카드는 끝 표시', spans.some(x => /⎿ {2}zzz/.test(x)) && b[1].classList.contains('ok') && !box.querySelector('.run'));
+    chk(nm + ' 다시 보기 = 오류 카드 빨강, 하위 도구는 Agent 안, 부모 없는 도구는 글', b[2].classList.contains('bad') && !!card('Agent')[0].querySelector('.ccsr.ok') && spans.some(x => /orphan/.test(x)));
+    chk(nm + ' 다시 보기 = 프롬프트, 답변, 종료 줄 글 유지, 실행 중 Console 그대로', spans.some(x => /^> 고쳐줘/.test(x)) && spans.some(x => /^● 확인함/.test(x)) && /■ 종료 exit 0/.test(spans[spans.length - 1]) && d.querySelectorAll('#chat .cci').length === live);
+    send(wbm._replayCards(rp, root, true)); chk(nm + ' 다시 보기 = 일반 로그는 종전 글 줄', !box.querySelector('.cct') && box.querySelectorAll('span').length === rp.length && box.textContent === rp.map(x => x.text).join(''));
+    if (free) { const o = await open(html.replace('const CCV=true;', 'const CCV=false;')); o.send(cl); const x = o.d.getElementById('rplog'); chk('consoleStyle board 다시 보기 = 종전 글 줄', !x.querySelector('.cci') && x.textContent === cl.map(y => y.text).join('')); }
+  }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

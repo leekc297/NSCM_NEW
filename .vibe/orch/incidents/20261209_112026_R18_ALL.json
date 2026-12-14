@@ -1,0 +1,28 @@
+{
+  "id": "20261209_112026_R18_ALL",
+  "at": "2026-12-09T11:20:26+09:00",
+  "ms": 1796782826555,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 2건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "tail.exe 12264(5MB, 12-09 06:48~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f C:/Users/LG/AppData/Local/Temp/p12_gates_\npowershell.exe 28620(127MB, 12-09 10:59~) C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NonInteractive -NoLo",
+  "evidence": {
+    "pids": [
+      12264,
+      28620
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-09T11:20:26+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

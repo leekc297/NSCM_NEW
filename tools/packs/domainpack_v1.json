@@ -140,14 +140,48 @@
     "rules/": {
       "label": "업무 규칙",
       "plan_row": "3.9.5 rules/ 업무 규칙(상태 전이, 계산, 검증)",
-      "file": "<규칙 키>.json 1개 = 규칙 1개",
+      "file": "<규칙 키>.json 1개 = 규칙 1개. 또는 csv_files 의 CSV 1개 = 같은 종류 규칙 여러 행",
       "columns": [
         { "name": "key", "required": true, "desc": "규칙 키" },
         { "name": "kind", "required": true, "values": ["상태 전이", "계산", "검증"], "desc": "규칙 종류" },
         { "name": "entity_id", "required": true, "desc": "대상 엔터티" },
         { "name": "body", "required": true, "desc": "상태 전이 = [{from, to, action, role}], 계산 = {target, expr, when}, 검증 = [{field, check, message}]" },
         { "name": "min_grade", "required": true, "values": ["S", "M", "L", "E"], "grade": "min", "desc": "이 등급부터 적용" }
-      ]
+      ],
+      "csv_rule": "rules/*.csv 는 csv_columns, common_columns 열을 검사하고 entity_id 를 entities.csv 와 대조함. csv_files 에 있는 파일은 그 columns 도 검사함",
+      "csv_columns": [
+        { "name": "rule_key", "required": true, "desc": "규칙 키. 상태 전이는 같은 키가 여러 행" },
+        { "name": "entity_id", "required": true, "desc": "대상 엔터티. entities.csv entity_id" },
+        { "name": "min_grade", "required": true, "values": ["S", "M", "L", "E"], "grade": "min", "desc": "이 등급부터 적용" }
+      ],
+      "csv_files": {
+        "state_transitions.csv": {
+          "kind": "상태 전이",
+          "columns": [
+            { "name": "status_field", "required": true, "desc": "상태 칸 attr_id" },
+            { "name": "from_status", "required": false, "desc": "이전 상태. 빈칸 = 최초 상태" },
+            { "name": "to_status", "required": true, "desc": "다음 상태" },
+            { "name": "action", "required": true, "desc": "전이 동작" },
+            { "name": "role", "required": false, "desc": "동작 담당" }
+          ]
+        },
+        "calculations.csv": {
+          "kind": "계산",
+          "columns": [
+            { "name": "target", "required": true, "desc": "계산 결과 칸" },
+            { "name": "expr", "required": true, "desc": "계산식" },
+            { "name": "when", "required": false, "desc": "계산 시점" }
+          ]
+        },
+        "validations.csv": {
+          "kind": "검증",
+          "columns": [
+            { "name": "field", "required": true, "desc": "검증 칸" },
+            { "name": "check", "required": true, "desc": "검증 조건" },
+            { "name": "message", "required": true, "desc": "오류 문구" }
+          ]
+        }
+      }
     },
     "needs.json": {
       "label": "필요 기능",

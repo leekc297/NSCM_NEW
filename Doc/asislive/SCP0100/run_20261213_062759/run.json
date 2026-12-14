@@ -1,0 +1,144 @@
+{
+ "id": "SCP0100",
+ "started": "2026-12-13 06:27:59.724",
+ "tool": "asis_live_run.py",
+ "steps": [
+  {
+   "step": "open",
+   "cmd": "open",
+   "at": "2026-12-13 06:28:16.412",
+   "in_menu": true,
+   "open_timed_out": false,
+   "ui_busy_sec": 240.4,
+   "form_type": "GSCM.SCP.Report.UIL.SCP0100_Global_PSI_Report",
+   "form_text": "Global PSI New",
+   "assembly": "C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SCP\\Report\\SCP0100_Global_PSI_Report.dll",
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-12-13 06:33:04.727"
+  },
+  {
+   "step": "dump_load",
+   "cmd": "dump",
+   "at": "2026-12-13 06:33:08.105",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0100\\run_20261213_062759\\dump_load.json",
+   "control_count": 69,
+   "grid_count": 3,
+   "total": "Sum : 0",
+   "time_status": "DB : s, UI : s",
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-12-13 06:33:08.156"
+  },
+  {
+   "step": "shot_load",
+   "cmd": "shot",
+   "at": "2026-12-13 06:33:08.318",
+   "method": "PrintWindow",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0100\\run_20261213_062759\\shots\\SCP0100_01_load.png",
+   "width": 1723,
+   "height": 1035,
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-12-13 06:33:08.552"
+  },
+  {
+   "step": "find",
+   "cmd": "find",
+   "at": "2026-12-13 06:33:08.880",
+   "call_timed_out": false,
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-12-13 06:33:09.917"
+  },
+  {
+   "step": "dump_find",
+   "cmd": "dump",
+   "at": "2026-12-13 06:34:18.250",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0100\\run_20261213_062759\\dump_find.json",
+   "control_count": 69,
+   "grid_count": 3,
+   "total": "Total : 2,191",
+   "time_status": "DB : 62.997s, UI : 0.612s",
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-12-13 06:34:18.356"
+  },
+  {
+   "step": "shot_find",
+   "cmd": "shot",
+   "at": "2026-12-13 06:34:18.844",
+   "method": "PrintWindow",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0100\\run_20261213_062759\\shots\\SCP0100_02_find.png",
+   "width": 1723,
+   "height": 1035,
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-12-13 06:34:19.017"
+  },
+  {
+   "step": "sweep",
+   "ok": true,
+   "left": 0,
+   "dialogs_open": 0,
+   "closed": 0,
+   "error": null
+  }
+ ],
+ "status": "OK",
+ "gate": {
+  "opened": true,
+  "grid_headers": true,
+  "grid_rows": true,
+  "shots": 2,
+  "calls": 23,
+  "calls_with_params": 22
+ },
+ "client_base_url": "http://localhost:8086/",
+ "other_launchers": [],
+ "scenario": null,
+ "menu_warm_sec": 0.57,
+ "menu_warm_rows": 255,
+ "user_id": "jaeuk.shin",
+ "prev_user_id": "jaeuk.shin",
+ "main": {
+  "title": "SCM DEV ",
+  "user": "DEV ENV : Login : 신재욱 [업무혁신.SCM PI.공급/생산SCM PI팀]",
+  "menu_count": 255
+ },
+ "screen": {
+  "form_type": "GSCM.SCP.Report.UIL.SCP0100_Global_PSI_Report",
+  "form_text": "Global PSI New",
+  "assembly": "C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SCP\\Report\\SCP0100_Global_PSI_Report.dll"
+ },
+ "find": {
+  "signaled": true,
+  "time_status": "DB : 62.997s, UI : 0.612s",
+  "total": "Total : 2,191",
+  "how": "status",
+  "inflight_check": "ok",
+  "inflight_max": 1,
+  "inflight_sec": 60
+ },
+ "t_open": "2026-12-13 06:28:16.378",
+ "t_find": "2026-12-13 06:33:08.638",
+ "dialogs": [],
+ "popups_closed": [],
+ "dump_used": "dump_find.json",
+ "counts": {
+  "controls": 69,
+  "layout_items": 31,
+  "grids": 3,
+  "sheets": 3,
+  "header_cols": 117,
+  "data_rows": 50,
+  "grid_rows": 2191,
+  "calls_total": 32,
+  "calls_screen": 23,
+  "calls_find": 4,
+  "dialogs": 0
+ },
+ "why": "",
+ "ended": "2026-12-13 06:34:21.580",
+ "exit": 0
+}

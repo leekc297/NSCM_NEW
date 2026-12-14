@@ -1,0 +1,9 @@
+import sys,oracledb
+sys.path.insert(0,r"C:/Projects/NSCM/_artifacts/_diagnostics"); import ora
+u,p,d=ora.conn_info(); c=oracledb.connect(user=u,password=p,dsn=d); c.call_timeout=60000; cur=c.cursor(); cur.execute("ALTER SESSION SET CURRENT_SCHEMA=SCM_MGR")
+for q in ("SELECT TEXT FROM ALL_VIEWS WHERE OWNER='SCM_MGR' AND VIEW_NAME='SCP_MST_BOD_V'","SELECT TEXT FROM ALL_VIEWS WHERE OWNER='SCM_MGR' AND VIEW_NAME='SCP_MST_BOD_N_V'"):
+    cur.execute(q); print(cur.fetchone()[0]); print('=======')
+cur.execute("SELECT TEXT FROM ALL_SOURCE WHERE OWNER='SCM_MGR' AND NAME='FN_GET_ANL_SHIP_FROZEN_DAY_CNT' ORDER BY LINE"); print(''.join(r[0] for r in cur.fetchall()))
+cur.execute("SELECT COUNT(*),COUNT(DISTINCT ITEM_ID||'|'||DIVISION_ID) FROM SCM_MST_ITEM_SN WHERE NICK_NAME IS NOT NULL AND ACTIVE_FLAG='Y'"); print('ITEM_SN',cur.fetchone())
+cur.execute("SELECT TABLE_NAME,INDEX_NAME,LISTAGG(COLUMN_NAME,',') WITHIN GROUP(ORDER BY COLUMN_POSITION) FROM ALL_IND_COLUMNS WHERE TABLE_OWNER='SCM_MGR' AND TABLE_NAME IN('SCP_MST_BOD','SCP_MST_BOD_N','GT_SSP0046_PIVOT','GT_SSP0046_PLAN','GT_SSP0046_SHIP_ROW','SCM_MST_ITEM_SN') GROUP BY TABLE_NAME,INDEX_NAME"); print(*cur.fetchall(),sep='\n')
+cur.execute("SELECT COLUMN_NAME,DATA_TYPE,CHAR_LENGTH,NULLABLE FROM ALL_TAB_COLUMNS WHERE OWNER='SCM_MGR' AND TABLE_NAME='GT_SSP0046_PIVOT' ORDER BY COLUMN_ID"); print(cur.fetchall())

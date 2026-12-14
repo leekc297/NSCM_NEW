@@ -1,0 +1,34 @@
+{
+  "file": "tools/VibeManager/quick.json",
+  "mode": "rows",
+  "frame_layer": "PROJECT",
+  "frame": "Doc/vm_multi_project/p3/layers/quick/frame.json",
+  "layers": {
+    "BASE": "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "BASE-TPL": "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+    "PACK": "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+    "PROJECT": "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json"
+  },
+  "key": "groups[i].items[j]",
+  "eol": "CRLF",
+  "bom": false,
+  "final_newline": false,
+  "encoding": "utf-8",
+  "sha256": "a2039b6288bfec8555d22cda7ee2d8ff5c67d78aaadbc60e3766db194a17d1b3",
+  "bytes": 206702,
+  "proposal": "20261202204458_SELF",
+  "counts": {
+    "BASE": 42,
+    "BASE-TPL": 13,
+    "PACK": 17,
+    "PROJECT": 29
+  },
+  "unclassified": [
+    "groups[1].items[4]"
+  ],
+  "resplit": {
+    "proposal": "20261203123303_SELF",
+    "at": "2026-12-03T13:21:32.434Z",
+    "rule": "분류표 순서 대신 기존 계층 파일 label 대응(Workbench → VMU 이름 변경 반영). 대응 없는 행 = PROJECT"
+  }
+}

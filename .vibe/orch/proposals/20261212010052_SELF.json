@@ -1,0 +1,170 @@
+{
+  "id": "20261212010052_SELF",
+  "at": "2026-12-12T01:00:52+09:00",
+  "ms": 1797004852700,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|aicapbypassrun",
+  "title": "사용자 지적 감지기 추가 U84 aiCapBypassRun: AI 사용량 90% 상한인데 큰 그림 점검(orch-vision)이 실행됨",
+  "evidence": "사용자 지적(2026-12-07T16:03:03+09:00) \"90% 상한이면 AI 작업을 멈춰야 하는데, 방금 큰그림이 실행되는것이 보였습니다. 이것도 확인해주세요.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 aiCapBypassRun 없음 → 추가. 판정: AI 주간 사용률이 orch.aiWeeklyStopPct 이상이고 재설정 전인 시각에 감시 외 AI 실행(큰 그림 점검, 컨설팅, VMO 진단, CheckList AI 검토) 시작 기록이 있으면 실패 · 읽을 기록: .vibe/orch/ai_usage.json 주간 사용률 이력, .vibe/orch/activations.jsonl 실행 시작 기록, tools/Harness/harness.json orch.aiWeeklyStopPct. 두 기록의 필드명 미확인. user_checks.json U84 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T00:50:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T00:54:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8663, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0051"
+    },
+    {
+      "at": "2026-12-14T00:54:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T00:59:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(13.6초), 문장 규칙 위반 0 · 49.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-14T00:59:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: 반영 전 ALL PASS(U84 줄 0건, U84 status pending-detector) → 반영 뒤 ALL PASS(U84 시험 21건 포함, status active), 2026-12-14 00:58:07. 첫 실행에서 U84 시험 1건이 FAIL 이었고 원인은 시험 표본의 재설정 시각이 분 단위가 아니어서 key 기대값이 어긋난 것임. 표본을 고쳐 통과. node --check orch-usercheck.js, t_orch_usercheck.js 통과. doc_style.py orch · 변경 10개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-improve.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/test/t_chain_runner.js, tools/VibeManager/test/t_orch_improve.js",
+      "log": ".vibe\\logs\\2026-12-14T00-54-14_20261212010052SELF_claude_orch.log",
+      "sec": 252,
+      "costUsd": 2.1794262,
+      "files": [
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T01:07:21+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8686, FAIL 5), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 2개 파일 93.7초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U84",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797177052361,
+  "autoFp": "4b68a5410d",
+  "applyStartMs": 1797177252820,
+  "aiEndMs": 1797177506489,
+  "verifyJudge": {
+    "at": "2026-12-14T00:58:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 24개 파일 통과, 시험 23개 통과(13.6초), 문장 규칙 위반 0 · 49.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0051",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797177562923,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 종료 코드 0, 904줄 ALL PASS, FAIL 0건. U84 통과/실패 표본 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_usercheck.js: 반영 전 ALL PASS(U84 줄 0건, U84 status pending-detector) → 반영 뒤 ALL PASS(U84 시험 21건 포함, status active), 2026-12-14 00:58:07. 첫 실행에서 U84 시험 1건이 FAIL 이었고 원인은 시험 표본의 재설정 시각이 분 단위가 아니어서 key 기대값이 어긋난 것임. 표본을 고쳐 통과. node --check orch-usercheck.js, t_orch_usercheck.js 통과. doc_style.py orch-usercheck.js --quiet: 위반 0 → 0. t_ai_gate.js ALL PASS. 실제 기록 대조: 기준 90 결과 0건(125ms), 기준 70 으로 바꾸면 1줄(감시 외 AI 실행 29건). run_all.js 전체는 지시대로 실행하지 않음",
+    "note": "before_after 의 읽을 기록 중 2가지를 실제 형식에 맞춤. ai_usage.json 은 이력이 없어 .vibe/logs 실행 기록의 rate_limit_event 와 점검 때마다 쌓는 state.aiCap.hist 를 씀. activations.jsonl 은 창 로드 기록이라 events.jsonl claude.start 와 Doc/verify/_llm_usage.csv 를 씀. VMA, VMU 창에서 시작한 실행은 사용자 지시(2026-12-08)로 대상에서 뺌. 설치 뒤 첫 점검은 기준값과 시각만 기록하고 그 뒤 실행부터 판정함. 한계: 화면 시작 표시만 있고 Claude 실행이 없는 경우는 기록이 없어 판정하지 못함(orch-vision.js:219 에서 시작 표시 전에 멈추게 고쳐져 있음). targets 의 나머지 시험 파일 22개는 고칠 내용이 없어 바꾸지 않음"
+  },
+  "snap": "prop_20261212010052_SELF",
+  "earlyClosed": "2026-12-14T00:59:23+09:00"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "20261213182247_SELF",
+  "at": "2026-12-13T18:22:47+09:00",
+  "ms": 1797153767730,
+  "source": "self",
+  "status": "pending",
+  "sig": "마법사 to be 확정 때 확정한 사람을 commit 에 넘김",
+  "title": "마법사 TO-BE 확정 때 확정한 사람을 commit 에 넘김",
+  "evidence": "tools/VibeManager/vm-wizard-panel.js:443 tp.commit 호출 인자에 by 가 없음. 결정 목록 줄은 '미기재', vibe/tobe_stack.json by 는 빈 값이 됨",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_wizard_panel.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "before_after": "commit 인자에 by 없음 → 확정한 사람(OS 로그인 이름)을 by 로 넘김",
+  "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager 에 생성 뒤 Doc/tobe_decisions.md 마지막 줄의 확정한 사람 칸 검사를 더함. 기대값: '미기재' 0줄. 반영 전 미측정(코드로만 확인)",
+  "rollback": "by 인자 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204203948_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

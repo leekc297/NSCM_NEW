@@ -13,7 +13,7 @@
   python align_check.py <MENU_ID> [--asis <AS-IS ID>]   → Doc/verify/<ID>/align_check.csv
   python align_check.py --help | -h                      → 이 사용법(rc 0) · 그 밖의 '-' 인자, 값 없는 --asis, 화면ID 없음 = 사용법(rc 2)
 """
-import csv, os, re, sys, glob
+import csv, os, re, sys, glob, time
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
@@ -92,12 +92,28 @@ def main():
         return
     u, p, d = conn_info()
     con = oracledb.connect(user=u, password=p, dsn=d)
-    cur = con.cursor()
-    cur.execute("""SELECT PROGRAM_ID, SHEET_NAME, COLUMN_NAME, HORIZONTAL_ALIGN_CODE, VISIBLE_FLAG
-                     FROM SCM_MGR.SCM_MST_SHEET_COLUMNS WHERE VALID_YN = 'Y'""")
+    # 2026-12-10 R418(사용자 지시 2026-12-03 '조회 5분 이상 = 오류, 조치 대상 · 무한정 기다리지 않음'): 연결에 조회 상한 설정
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    import query_limit  # noqa: E402
+    lim = query_limit.apply(ct=con)
+    sql = """SELECT PROGRAM_ID, SHEET_NAME, COLUMN_NAME, HORIZONTAL_ALIGN_CODE, VISIBLE_FLAG
+                     FROM SCM_MGR.SCM_MST_SHEET_COLUMNS WHERE VALID_YN = 'Y'"""
     meta = {}
-    for pg, sh, col, al, vis in cur:
-        meta.setdefault((pg, sh), {})[col] = (al, vis)
+    t0 = time.time()
+    try:
+        cur = con.cursor()
+        cur.execute(sql)
+        for pg, sh, col, al, vis in cur:
+            meta.setdefault((pg, sh), {})[col] = (al, vis)
+    except Exception as e:  # noqa: BLE001
+        if not query_limit.is_timeout(e):
+            raise
+        sec = time.time() - t0
+        query_limit.record(os.path.join(ROOT, 'Doc', 'verify', mid), 'tobe', 'SCM_MGR.SCM_MST_SHEET_COLUMNS', {'VALID_YN': 'Y'},
+                           sec, 'align_check', e, limit=lim)
+        print(f"{mid}: H1 정렬 오류 {query_limit.label(lim)}({round(sec, 1)}초) · SCM_MST_SHEET_COLUMNS 조회 · 조치 대상 기록 "
+              f"Doc/verify/{mid}/query_timeout.json · {str(e).splitlines()[0][:200]}", file=sys.stderr)
+        return 2
     over = fe_overrides(mid)
     sheets = {}
     for r in asis:
@@ -160,5 +176,33 @@ def main():
           + ', '.join(f"{s}→{next((r['tobe_program'] + '/' + r['tobe_sheet'] for r in rows if r['sheet'] == s), '')}" for s in sheets) + f" → {out}")
 
 
+def selftest():
+    """2026-12-11 개선안 20261211204541_SELF: 인자 처리 read_args, 정렬 값 변환 NORM 고정 표본 13개(DB 접속, 파일 쓰기 없음)"""
+    cases = [
+        ("read_args(['SCP0104'])", read_args(['SCP0104']), ('SCP0104', None, None)),
+        ("read_args(['SCP0104','--asis','SCP0104A'])", read_args(['SCP0104', '--asis', 'SCP0104A']), ('SCP0104', 'SCP0104A', None)),
+        ("read_args(['--help'])", read_args(['--help']), (None, None, 0)),
+        ("read_args(['-h'])", read_args(['-h']), (None, None, 0)),
+        ("read_args(['SCP0104','--asiss','X'])", read_args(['SCP0104', '--asiss', 'X']), (None, None, 2)),
+        ("read_args(['SCP0104','--asis'])", read_args(['SCP0104', '--asis']), (None, None, 2)),
+        ("read_args([])", read_args([]), (None, None, 2)),
+        ("read_args(['A','B'])", read_args(['A', 'B']), (None, None, 2)),
+        ("NORM['CENTER']", NORM['CENTER'], 'C'),
+        ("NORM['GENERAL']", NORM['GENERAL'], 'L'),
+        ("NORM['RIGHT']", NORM['RIGHT'], 'R'),
+        ("NORM.get('X')", NORM.get('X'), None),
+        ("CR099_TAG", CR099_TAG, '[CR-099]'),
+    ]
+    bad = 0
+    for name, got, want in cases:
+        ok = got == want
+        bad += 0 if ok else 1
+        print(f"{'PASS' if ok else 'FAIL'} {name} = {got!r}" + ('' if ok else f" (기대 {want!r})"))
+    print(f"{'ALL PASS' if not bad else 'SOME FAIL'}  PASS {len(cases) - bad}  FAIL {bad}")
+    return 0 if not bad else 1
+
+
 if __name__ == '__main__':
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     sys.exit(main())

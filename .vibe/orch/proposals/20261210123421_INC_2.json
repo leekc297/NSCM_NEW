@@ -1,0 +1,41 @@
+{
+  "id": "20261210123421_INC_2",
+  "at": "2026-12-10T12:34:21+09:00",
+  "ms": 1796873661977,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지 상세에 ai 자리 점유 주체와 batch job 우선권 해제 시각 표시",
+  "title": "U43 감지 상세에 AI 자리 점유 주체와 BATCH JOB 우선권 해제 시각 표시",
+  "evidence": "orch-usercheck.js:1292 why 가 다음 항목 waitNote 만 보아 이번 사건 상세가 '대기 사유 기록 없음'. 실제 점유 = 11:13:07 목록 밖 20261201113001_SELF 반영",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 대기 사유 기록 없음. 후: 자리 점유 주체(목록 밖 반영 id 또는 사건 조치 라벨)와 우선권 해제 시각(lastEndOf + batchYieldMin)을 상세에 붙임",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js. 지금 상세 = '대기 사유 기록 없음'. 기대 = '자리 점유 목록 밖 반영 20261201113001_SELF' 포함",
+  "rollback": "tools/VibeManager/orch-usercheck.js.bak_<날짜>_self<시각> 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261210_111707_R12_ALL_3",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-12 23:23:03",
+      "by": "VMO",
+      "what": "앞 차례 20261210123421_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "kind": "detector",
+  "waitNote": "시간 초과 보류(앞 차례 20261210123421_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-12 23:23:03",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261210123421_INC"
+  },
+  "autoWaitMs": 1802269383313,
+  "autoTried": false
+}

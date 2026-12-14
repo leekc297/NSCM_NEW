@@ -3,12 +3,14 @@
   "at": "2026-12-04T12:21:39+09:00",
   "ms": 1796354499450,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "메모리 상태 파일 mem_state.json 쓰기에 일시 실패 재시도 적용 orch mem.js n",
   "title": "메모리 상태 파일 mem_state.json 쓰기에 일시 실패 재시도 적용(orch-mem.js:98)",
   "evidence": "vm_errors.jsonl:296, 336, 358, 360 orch-mem.state UNKNOWN open mem_state.json 4건(12-03 14:14 ~ 12-04 02:41) · orch-mem.js:98 fs.writeFileSync 직접 호출",
   "targets": [
-    "tools/VibeManager/orch-mem.js"
+    "tools/VibeManager/orch-mem.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js"
   ],
   "before_after": "변경 전: fs.writeFileSync(path.join(orch, 'mem_state.json'), ...) · 변경 후: fs-retry writeFileAtomic 으로 같은 내용 쓰기",
   "verify": "node --check tools/VibeManager/orch-mem.js · node tools/VibeManager/test/run_all.js · 지금 값 = orch-mem.state UNKNOWN 4건(12-03 14:14 ~ 12-04 02:41), 반영 뒤 새 줄 0건 기대",
@@ -18,14 +20,126 @@
   "levelWhy": "",
   "incident": "20261204_121838_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-10T03:52:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T03:52:44+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 2개 더함: tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_proc_registry.js"
+    },
+    {
+      "at": "2026-12-10T03:55:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/277개 파일 통과(PASS 7294, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261210_self0352"
+    },
+    {
+      "at": "2026-12-10T03:55:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10T03:58:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(13.9초), 문장 규칙 위반 0 · 53.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-mem.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-10T03:58:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-10 03:56. node --check orch-mem.js, t_proc_registry.js = CHECK_OK. t_proc_registry.js = ALL PASS(반영 전 ALL PASS, 새 시험 1건 PASS). t_orch_hotreload.js = ALL PASS 40(반영 전 ALL PASS 40). python tools/Docs/doc_style.py tools/VibeManager/orch-mem.js --quiet = 'orch-mem.js | 문장 11 | 위반 0' (반영 전 0 → 반영 · 변경 18개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_wb_vmu_twin.js, tools/VibeManager/test/t_flow_panel_novscode.js",
+      "log": ".vibe\\logs\\2026-12-10T03-55-18_20261204122139INC_claude_orch.log",
+      "sec": 157,
+      "costUsd": 0.8212294000000001,
+      "files": [
+        "tools/Analysis/verify_query/ora_guide.csv",
+        "tools/DbConn/dbconn.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orch-mem.js",
+        "tools/VibeManager/prompt-relate.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_orch_ledger.js",
+        "tools/VibeManager/test/t_proc_registry.js",
+        "tools/VibeManager/test/t_prompt_relate.js",
+        "tools/VibeManager/test/t_vma_restore.js",
+        "tools/VibeManager/test/t_wb_vmu_twin.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/vma-restore.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_flow_panel_novscode.js"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:21:14+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 277/278개 파일 통과(PASS 7377, FAIL 1), 정의 정합 통과, 문장 규칙 비교 안 함(검사기 변경 개선안), 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-10T09:30:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-10T09:27:15+09:00"
+    }
+  ],
   "kind": "fix",
-  "park": {
-    "group": "보완",
-    "at": "2026-12-04 12:21:43",
-    "by": "VMO(재취합 규칙)",
-    "from": "새 대기 안"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796842344567,
+  "autoFp": "f7fbaabbd8",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js"
+  ],
+  "applyStartMs": 1796842516768,
+  "aiEndMs": 1796842675298,
+  "verifyJudge": {
+    "at": "2026-12-10T03:58:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
   },
-  "autoWaitMs": 1801538503639,
-  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(13.9초), 문장 규칙 위반 0 · 53.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0352",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-mem.js"
+  ],
+  "appliedMs": 1796842735663,
+  "synced": [
+    "orch-mem.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-mem.js 반영 전후 통과(CHECK_OK). run_all.js 는 묶음 지시대로 실행하지 않음, VMO 게이트가 1회 실행. 대신 대상 시험 실행: t_proc_registry.js 반영 전 ALL PASS → 반영 뒤 ALL PASS, 새 시험 'mem_state.json 쓰기 = writeFileAtomic, 임시 파일 0개' PASS. t_orch_hotreload.js ALL PASS 40 → ALL PASS 40. vm_errors.jsonl 의 orch-mem.state UNKNOWN 은 반영 전 8건(296,336,358,360,407,457,478,523줄, 12-03 14:14 ~ 12-09 18:19). 반영 뒤 새 줄 0건은 시간이 지나야 셀 수 있어 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-mem.js",
+      "tools/VibeManager/test/t_proc_registry.js"
+    ],
+    "verify_result": "2026-12-10 03:56. node --check orch-mem.js, t_proc_registry.js = CHECK_OK. t_proc_registry.js = ALL PASS(반영 전 ALL PASS, 새 시험 1건 PASS). t_orch_hotreload.js = ALL PASS 40(반영 전 ALL PASS 40). python tools/Docs/doc_style.py tools/VibeManager/orch-mem.js --quiet = 'orch-mem.js | 문장 11 | 위반 0' (반영 전 0 → 반영 뒤 0). 오류 기록: 반영 전 8건, 반영 뒤 새 줄은 미측정",
+    "note": "orch-mem.js 에서 fs.writeFileSync(mem_state.json) 2곳(102, 109줄)을 require('./fs-retry').writeFileAtomic 으로 바꿈. 쓰는 내용과 errlog.note('orch-mem','state') 처리는 그대로임. t_orch_hotreload.js 는 orch-mem.js 이름 목록만 있어 고칠 곳이 없음. 오류는 개선안이 낸 4건 뒤로 12-07 ~ 12-09 에 4건이 더 생겨 8건임. 새 시험이 고치기 전 코드에서 실패하는지는 확인하지 않음. 되돌리기 = 두 줄을 fs.writeFileSync 로 바꾸고 fs-retry require 줄과 시험 1건을 지움"
+  },
+  "snap": "prop_20261204122139_INC",
+  "earlyClosed": "2026-12-10T03:58:55+09:00",
+  "effectiveMs": 1796862435459,
+  "effectiveAt": "2026-12-10T09:27:15+09:00"
 }

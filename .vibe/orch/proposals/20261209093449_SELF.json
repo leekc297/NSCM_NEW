@@ -3,7 +3,7 @@
   "at": "2026-12-09T09:34:49+09:00",
   "ms": 1796776489057,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gn_test.js 라벨 코드 결함 주석 갱신",
   "title": "g8_test.js 라벨 코드 결함 주석 갱신",
   "evidence": "tools/Harness/generative/g8_test.js:100-101 주석 'judge.py:310 이 nscm-fe 폴더만 읽어 못 찾음 = 결함'. judge.py gen_page_dir 반영 뒤 사실과 다름",
@@ -18,12 +18,90 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-13T08:53:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-13T08:58:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8353, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self0854"
+    },
+    {
+      "at": "2026-12-13T08:58:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-13T08:59:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-13T08:59:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. grep 'nscm-fe 폴더만' 1건(2026-12-13 08:58:46) → 0건(08:59:06). 반영 뒤 node --check 출력 없음(오류 0). node tools/Harness/generative/g8_test.js --selftest 출력 'ALL PASS 26'(반영 전 자체 시험은 미측정) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-13T08-58-40_20261209093449SELF_claude_orch.log",
+      "sec": 54,
+      "costUsd": 0.5704532,
+      "files": [
+        "tools/Harness/generative/g8_test.js"
+      ]
+    },
+    {
+      "at": "2026-12-13T09:36:52+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8363, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1, 시험 다시 실행 1개 파일 29.4초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209082421_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797119606283,
+  "autoFp": "17791476b1",
+  "applyStartMs": 1797119917005,
+  "aiEndMs": 1797119974096,
+  "verifyJudge": {
+    "at": "2026-12-13T08:59:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261213_self0854",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797119984548,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -n 'nscm-fe 폴더만' tools/Harness/generative/g8_test.js: 반영 전 1건(102행, 08:58:46) → 반영 뒤 0건(08:59:06)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g8_test.js"
+    ],
+    "verify_result": "grep 'nscm-fe 폴더만' 1건(2026-12-13 08:58:46) → 0건(08:59:06). 반영 뒤 node --check 출력 없음(오류 0). node tools/Harness/generative/g8_test.js --selftest 출력 'ALL PASS 26'(반영 전 자체 시험은 미측정)",
+    "note": "주석 2줄(101-102행)만 고침. 근거 judge.py:333, 336 gen_page_dir. 앞선 반영 20261209094609_SELF 로 --msg-csv 판정이 들어와 있어 '스냅샷 없이 --no-db 면 DB 미조회 사유로 남음'으로 조건을 함께 적음. 전체 시험 run_all.js 는 묶음 마지막 VMO 게이트 몫이라 미실행"
+  },
+  "snap": "prop_20261209093449_SELF",
+  "earlyClosed": "2026-12-13T08:59:44+09:00"
 }

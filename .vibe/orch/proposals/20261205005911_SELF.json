@@ -3,7 +3,7 @@
   "at": "2026-12-05T00:59:11+09:00",
   "ms": 1796399951268,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "팩 형식 검사기가 nscm 외 프로젝트 팩 이름을 오류로 냄",
   "title": "팩 형식 검사기가 NSCM 외 프로젝트 팩 이름을 오류로 냄",
   "evidence": "tools/packs/selftest_all.js checkPack: axis.nscm !== n.name 이면 errors 추가. checkPack(sp-first) 단독 호출 결과 errors=['축 devMode 팩 이름 db-first 과 다름(sp-first)'] (2026-12-05 00:58)",
@@ -18,12 +18,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12T11:55:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-12T11:55:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 301/301개 파일 통과(PASS 7960, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:48:28), 정의 정합 통과 · 백업 태그 20261212_self1155"
+    },
+    {
+      "at": "2026-12-12T11:55:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-12T11:56:21+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261204233547_SELF 으로 이미 해결됨(AI 확인: 해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 있는 이름을 받음(머리 주석 13줄에 20261204233547_SELF 표기). tools/packs/contract_v1.json axes devMode.packs = [db-first, sp-first]. pack). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204230932_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796780996177,
-  "batchWait": "B20261202_110738xxxxxxxxxxxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797044108008,
+  "autoFp": "f9a44b97f0",
+  "applyStartMs": 1797044137270,
+  "aiEndMs": 1797044176148,
+  "verifyJudge": {
+    "at": "2026-12-12T11:56:20+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261204233547_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261204233547_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only sp-first 실행(2026-12-12 11:55:48). sp-first errors [] 0건, selftest 종료 코드 0, PASS 11 FAIL 0, 'ALL PASS 팩 1/1'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "개선안 작성 때 오류 1건(2026-12-05 00:58 기록) → 이번 세션 편집 전 측정 0건(2026-12-12 11:55:48, 'ALL PASS 팩 1/1 · 키 빈칸 0팩 · 미검증 계약 0팩'). 파일을 고치지 않아 반영 뒤 값은 따로 없음. 추가로 node tools/packs/selftest_all.js --no-run 실행(11:55:56): 'ALL PASS 팩 14/14', fail 0",
+    "note": "해결 근거: tools/packs/selftest_all.js:107 이 [axis.nscm, ...(axis.packs || [])] 에 있는 이름을 받음(머리 주석 13줄에 20261204233547_SELF 표기). tools/packs/contract_v1.json axes devMode.packs = [db-first, sp-first]. packs 목록에 없는 새 팩 이름은 계속 FAIL 이며, 먼저 반영된 안의 등록 방식이라 유지함. 새 팩은 contract_v1.json 의 packs 에 이름을 적으면 통과함",
+    "followups": []
+  }
 }

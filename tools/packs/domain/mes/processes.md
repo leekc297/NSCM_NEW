@@ -16,6 +16,8 @@
 | 5 | 생산 입고 | INV | PROD_RESULT | INV_TRANS, INVENTORY | RESULT_STATUS 확정 때 입고 수불 생성 | S |
 
 - S 등급 4단계는 QC_INPUT 선택 화면만 있고 검사 상태 전이는 M 등급부터임. S 등급은 3단계 실적 확정(RESULT_STATUS 등록 → 확정)에서 5단계로 감
+- S 등급 5단계는 INV_TRANS_LIST(입출고 관리, 단일 그리드)에서 처리함. 실적 확정 때 생긴 입고 수불을 조회하고 출고, 조정 수불을 행으로 입력함. INV_RECEIPT 는 S 선택 화면임
+- INV_STOCK(재고 현황)은 INVENTORY 현재 수량만 보여 줌. 입고, 출고 기록은 INV_TRANS 에 남김
 - 2단계 지시 완료(WO_STATUS 진행 → 완료)는 지시 수량만큼 실적이 확정된 뒤 생산 관리자가 처리함
 
 ## PLAN_TO_ORDER 생산 계획 전개
@@ -32,6 +34,8 @@
 |---|---|---|---|---|---|---|
 | 3 | 자재 출고 | INV | WORK_ORDER, ITEM | INV_TRANS | 없음 | S |
 | 5 | 재고 실사 | INV | INVENTORY | INVENTORY, INV_TRANS | 없음 | M |
+
+- S 등급 자재 출고는 INV_TRANS_LIST 에서 TRANS_TYPE 출고 행으로 입력함. INV_ISSUE 는 S 선택 화면이고 M 등급부터 필수임
 
 ## EQUIPMENT 설비 관리(생산 흐름 밖)
 

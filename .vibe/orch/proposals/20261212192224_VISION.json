@@ -1,0 +1,32 @@
+{
+  "id": "20261212192224_VISION",
+  "at": "2026-12-12T19:22:24+09:00",
+  "ms": 1797070944207,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 확장 멈춤 기록에 cpu 프로파일 상위 함수 n개를 자동으로 남김",
+  "title": "컨설팅: 확장 멈춤 기록에 CPU 프로파일 상위 함수 5개를 자동으로 남김",
+  "evidence": "host-lag.js:39~44, 52 는 멈춘 시각의 exthost-*.cpuprofile 경로만 기록함. host_block.jsonl 에 프로파일 경로가 있는 줄 342건, 함수 이름이 적힌 줄 0건. 2026-12-12 19:12:51~19:15:52 멈춤 12건 중 9건은 tasks 가 빈 배열임. 이번 검토에서 프로파일 3개를 열어 gitDirty, cfg, rankOf 를 찾음. 대기 안 20261211172335_INC 는 원인 작업 이전이 범위이고 함수 이름 기록은 들어 있지 않음",
+  "targets": [
+    "tools/VibeManager/host-lag.js",
+    "tools/VibeManager/host-lag-prof.js",
+    "tools/VibeManager/test/t_host_lag_prof.js"
+  ],
+  "before_after": "전: 프로파일 파일 경로만 남고 임시 파일이 지워지면 원인을 알 수 없음. 후: 기록할 때 worker(offthread.js)가 프로파일을 읽어 자식 포함 표본이 많은 확장 소스 함수 5개를 top 칸(파일, 함수, 줄, 표본 수, 비율)에 적고 host.block 사건에도 첫 함수 이름을 넣음. 같은 프로파일은 1번만 읽음. worker 가 꺼졌거나 파일이 50MB 를 넘으면 top 없이 종전대로 기록하고 사유를 남김",
+  "verify": "반영할 때: node tools/VibeManager/test/t_host_lag_prof.js(작은 프로파일 표본의 상위 함수와 비율, 깨진 JSON, 없는 파일, 같은 파일 2번 요청), node tools/VibeManager/test/t_offthread.js, node tools/VibeManager/test/t_vmo_engine.js, node tools/VibeManager/test/run_all.js. 반영 뒤 확인: 창 다시 로드 뒤 host_block.jsonl 에서 profiles 가 있는 새 줄의 top 칸 채움 비율(지금 0건/342건)",
+  "rollback": "host-lag.js 를 반영 전 사본으로 되돌리고 새 파일 2개를 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/host-lag-prof.js",
+    "tools/VibeManager/test/t_host_lag_prof.js"
+  ],
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

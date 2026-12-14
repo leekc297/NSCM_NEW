@@ -1,0 +1,207 @@
+{
+  "id": "20261212091100_SELF",
+  "at": "2026-12-12T09:11:00+09:00",
+  "ms": 1797034260556,
+  "source": "self",
+  "status": "applied",
+  "sig": "ai 자리 기록 ai.slot 이 빠진 claude 호출 경로 대조",
+  "title": "AI 자리 기록(ai.slot)이 빠진 Claude 호출 경로 대조",
+  "evidence": "개념 문서 concept_20261210_L4_struct_usercheck_U3.md 위험 절: '점유 기록이 빠진 AI 호출 경로가 있으면 자리가 비어 보여 slotIdle 오판. ai-gate.js 길목 목록(orch-agent.runClaude, reserve, orch-vision, orch-consult)을 점유 기록 대상과 대조'. 이번 반영은 orch-agent.js 의 자리 잡기 5경로에만 기록을 넣음. orch-vision, orch-consult, orch-roles 가 withLock 밖에서 runClaude 를 부르는지 미확인. slotLedger 는 claude.start/end(source orch)도 점유로 세므로 Claude 실행 구간은 잡히지만 실행 전후 준비 시간은 빠짐",
+  "targets": [
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_vision_first.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "지금: withLock 을 거치지 않는 AI 호출은 ai.slot 기록 없음. 새: 해당 경로가 withLock 을 거치거나 ai.slot take/free 를 남김",
+  "verify": "grep 'runClaude(' 로 withLock 밖 호출 목록 확인. 반영 전 미측정. 기대값: 단계 3 뒤 slotIdle fail 상세의 '24시간 AI 실행'에 빠진 실행 0건",
+  "rollback": "추가한 기록 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T04:56:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T04:59:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8882, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261214_self0456"
+    },
+    {
+      "at": "2026-12-14T04:59:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 05:02:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T05:03:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 22개 통과(10.7초), 문장 규칙 위반 0 · 36.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-roles.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 05:03:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214050327_SELF"
+    },
+    {
+      "at": "2026-12-14T05:03:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-14 04:59~05:02 실행. 반영 전 → 반영 뒤: 자리 기록이 빠진 호출 경로 2곳(orch-roles.js work, scanOne) → 0곳. 24시간 AI 실행 집계에 빠진 실행 0건(307/307) → 0건(307/307). t_orch_roles.js PASS 88 → PASS 91, FAIL 0, 'ALL PASS'. 추가 시험 출력: 'PASS 실행한 역할 작업마다 ai.slot take 있음(빠진 작업 0건)', 'PASS 스스로 점검 실행마다 ai.slot take, free 1건씩', 'PAS · 변경 12개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/orch-consult.js.style.csv, Doc/_doc_style/orch-vision.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T04-59-28_20261212091100SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 1.7129668,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orch-consult.js.style.csv",
+        "Doc/_doc_style/orch-vision.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/test/t_webview_kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T05:09:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 304/306개 파일 통과(PASS 8889, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 81.1초(다시 실패 2) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_orch_agent.js → 20261209073902_INC)"
+    },
+    {
+      "at": "2026-12-14T05:13:25+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T05:11:56+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261210125021_VISION",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_vision_first.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797191758128,
+  "autoFp": "33d9e26dc3",
+  "applyStartMs": 1797191967526,
+  "aiEndMs": 1797192161888,
+  "verifyJudge": {
+    "at": "2026-12-14T05:02:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 22개 통과(10.7초), 문장 규칙 위반 0 · 36.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self0456",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-roles.js"
+  ],
+  "appliedMs": 1797192206336,
+  "synced": [
+    "orch-roles.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep 'runClaude(' 와 호출 줄별 withLock 대조(05:01:54). orch-vision.js:224, orch-consult.js:180 은 withLock 안. 같은 줄에 withLock 이 없는 호출을 소스로 확인: orch-agent.js:479(drain slotEv 또는 반영 자리와 같이 도는 조치), 760(대화 slotEv), 850(reserve 자리 안 사전 진단), orch-batch.js:689(684행 withLock 안), orch-improve.js:1149(lockRun 또는 prop_wave 자리). vm-tobe-propose.js:376 aiFill 은 자기 시험에서만 부름. 기록이 빠진 실행 경로 = orch-roles.js 의 work, scanOne 2곳 → 반영 뒤 0곳"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "events.jsonl 24시간 claude.start(source orch) 307건, slotLedger 실행 집계 307건, 빠진 실행 0건(05:01:54). slotIdle 상세의 '24시간 AI 실행'이 쓰는 runs 값을 직접 셈. slotIdle 실패 항목 자체를 띄워 보지는 않음. 반영 전에도 집계는 307건(05:00:40)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-roles.js",
+      "tools/VibeManager/test/t_orch_roles.js"
+    ],
+    "verify_result": "2026-12-14 04:59~05:02 실행. 반영 전 → 반영 뒤: 자리 기록이 빠진 호출 경로 2곳(orch-roles.js work, scanOne) → 0곳. 24시간 AI 실행 집계에 빠진 실행 0건(307/307) → 0건(307/307). t_orch_roles.js PASS 88 → PASS 91, FAIL 0, 'ALL PASS'. 추가 시험 출력: 'PASS 실행한 역할 작업마다 ai.slot take 있음(빠진 작업 0건)', 'PASS 스스로 점검 실행마다 ai.slot take, free 1건씩', 'PASS 역할 작업 free 수 = take 수에서 진행 중을 뺀 수, kind other, ms_run 있음'. node --check 2개 파일 통과. 관련 시험 15개 exit 0, FAIL 0(t_orch_usercheck PASS 1008, t_webview_syntax PASS 129, t_orch_vision PASS 50, t_ai_gate PASS 33 포함). 문장 규칙 위반 orch-vision.js 0 → 0, orch-consult.js 0 → 0, orch-roles.js 0 → 0. 전체 시험(run_all.js)은 지시대로 미실행",
+    "note": "orch-roles.js 에 slotEv, withSlot 을 더하고 work, scanOne 호출을 감쌈. owner = role_<작업 id>, role_scan_<역할>, kind = other. 에이전트 자리(busy)는 종전대로 잡지 않음. orch-vision.js, orch-consult.js 는 이미 withLock 안이라 고치지 않음. harness.json:39 roleEnabled false 라 실제 역할 실행 기록은 미확인이고 임시 폴더 시험으로만 확인함. 역할 작업 중에는 U3 가 자리 사용 중으로 표시함. 종전에도 claude.start 기록으로 같은 표시였고, 이번에 준비와 정리 시간이 더해짐",
+    "followups": [
+      {
+        "title": "slotLedger 가 다른 VM 창의 pid 이벤트를 창 다시 로드로 보고 열린 자리 구간을 끊음",
+        "evidence": "tools/VibeManager/orch-usercheck.js slotLedger 는 본체 pid 를 1개로 보고, pid 가 바뀌면 열린 구간을 전부 끊음. events.jsonl 2026-12-13 15:00:50~15:05:11 에 pid 25036, 35444, 1980 의 '에이전트 대화'가 pid 27968 의 prop_wave 자리(14:55:50 take) 중간에 섞임. 그 뒤 반영 실행 4건(15:04:23, 15:05:22, 15:09:08, 15:10:36 시작)이 자리 구간 밖으로 나옴. 15:04:23 시작 실행은 15:07:18 claude.end 가 있는데 끊김으로 셈",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "지금: 이벤트 pid 가 직전과 다르면 열린 구간을 전부 끊음. 새: 열린 구간마다 시작 pid 를 두고, 같은 pid 의 이벤트가 뒤에 더 있으면 끊지 않음. 그 pid 의 이벤트가 더 없을 때만 끊김으로 셈",
+        "verify": "2026-12-13 14:50~15:12 이벤트를 고정 입력으로 slotLedger 를 돌려 자리 구간에 덮이지 않은 claude 구간 수를 셈. 지금 4건(2026-12-14 05:00:40 측정), 기대 0건. 15:04:23 시작 실행의 cut 은 지금 true, 기대 false",
+        "rollback": "slotLedger 의 pid 비교 줄을 종전으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212091100_SELF",
+  "earlyClosed": "2026-12-14T05:03:26+09:00",
+  "effectiveMs": 1797192716788,
+  "effectiveAt": "2026-12-14T05:11:56+09:00"
+}

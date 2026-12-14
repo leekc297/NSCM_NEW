@@ -5,7 +5,8 @@
 //   사례: 12-01 개선안 840건 중 이름 역순 175번째 pending 의 이력 08:59:24 가 최신인데 화면에 없음, ui.json miss 50행
 'use strict';
 const OPEN = { prop: /^(pending|approved|applying|apply-failed)$/, inc: /^(open|acting|need-user)$/ };
-const tsOf = s => { if (typeof s === 'number') return isFinite(s) ? s : 0; const t = Date.parse(String(s || '').replace(' ', 'T')); return isFinite(t) ? t : 0; };
+// 개선안 20261210165322_INC: 'YYYY-MM-DD' 단독 값은 로컬 자정으로 읽음(Date.parse 는 UTC 자정 = 09:00). orchestra.js tsOf 도 같은 계산
+const tsOf = s => { if (typeof s === 'number') return isFinite(s) ? s : 0; const v = String(s || '').trim(); const t = Date.parse(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v) ? v + 'T00:00:00' : v.replace(' ', 'T')); return isFinite(t) ? t : 0; };
 const num = v => { const n = Number(v); return isFinite(n) && n > 0 ? n : 0; };
 /** 마지막 활동 시각(ms). kind = 'prop' | 'inc'. prop = max(ms, at, history[].at), inc = max(ms, lastMs, at, lastAt, actions[].at) */
 function lastMsOf(kind, x) {

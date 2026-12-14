@@ -156,6 +156,8 @@ const endStopped = (name, runId, by) => { const e = endsOf(runId); chk(`${name}:
     const pair = rs.hits(SIG, { incidents: [], events: [{ type: 'chain.start', ms: 100, pid: 7, wb: 3, screen: 'S1', runId: 'S1_a' }, { type: 'user.stop', ms: 200, pid: 7, wb: 3, screen: 'S1', runId: '' }, { type: 'user.stop', ms: 215, pid: 7, wb: 'J:S1', screen: 'S1', runId: 'S1_a' }, { type: 'chain.start', ms: 300, pid: 8, wb: 1, screen: 'S2', runId: 'S2_a' }, { type: 'user.stop', ms: 400, pid: 9, wb: 1, screen: 'S3', runId: '' }], sinceMs: 0 });
     chk('runId 없는 줄 2초 안 runId 짝 줄 = 재발 아님 · 다른 pid 의 열린 체인 = 실행 중 아님', pair.n === 0, JSON.stringify(pair));
     chk('효력 시각 뒤만 셈(sinceMs 미래 = 0)', rs.hits(SIG, { incidents: incs, events: ev, sinceMs: Date.now() + 3600000 }).n === 0);
+    // 개선안 20261210013334_SELF: 이 서명은 넓은 조건 없음(broad 없음, 미측정 아님) · 효력 시각 0 이면 기준선 0, recur true
+    chk('사례 서명 broad 없음 · 미측정 아님 · 기준선 0 · recur true', !('broad' in ns) && !all.unmeasured && all.base === 0 && all.recur === true, JSON.stringify({ base: all.base, recur: all.recur, broad: ns.broad }));
     global.__runEndSig = SIG; }
   // digest stoppedBy: chain.end stopBy · user.stop runId 로 분류
   const agent = require(path.join(dir, 'orch-agent')); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] });

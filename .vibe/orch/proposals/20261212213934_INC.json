@@ -1,0 +1,41 @@
+{
+  "id": "20261212213934_INC",
+  "at": "2026-12-12T21:39:34+09:00",
+  "ms": 1797079174351,
+  "source": "incident",
+  "status": "pending",
+  "sig": "재발 서명 규칙 조건이 한글 공백이 든 사건 서명을 받고 읽지 못한 규칙은 unparsed 에 남김",
+  "title": "재발 서명 규칙 조건이 한글, 공백이 든 사건 서명을 받고, 읽지 못한 규칙은 unparsed 에 남김",
+  "evidence": "orch-recursig.js RULE_RE = /^R\\d+(?:\\|[\\w.-]+)*$/. 사건 기록의 규칙 조건 64개 중 버려진 4개: 20261210_202327_R12_ALL 'R12|S13|U21|대상 어긋남', 20261211_072817_R12_ALL 'R12|S13|U21|게이트 시험', 20261212_144213_R12_ALL 'R12|S13|U21|대상 어긋남' 과 'R12|S13|U21|반영 안 됨'. R12 사건 667건 중 87건의 sig 에 이 정규식이 받지 않는 글자가 있음. 20261212181926_INC 는 같은 파일의 events 조건만 다루고 rules 조건은 다루지 않음",
+  "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/test/t_orch_recursig.js",
+    ".vibe/orch/proposals/20261210202522_INC.json",
+    ".vibe/orch/proposals/20261211080113_INC.json",
+    ".vibe/orch/proposals/20261212144520_INC.json"
+  ],
+  "before_after": "변경 전: 영문, 숫자, 밑줄, 점, 하이픈 밖의 글자가 있는 규칙을 표시 없이 버림. 변경 후: (1) RULE_RE 를 /^R\\d+(?:\\|[^|\\r\\n]+)*$/ 로 바꿈. (2) 그래도 읽지 못한 규칙 글은 unparsed 에 원문으로 남김(최대 10개, 글마다 200자). 넓은 조건 판정(R12, R12|S숫자)은 그대로 둠. (3) 저장된 서명의 rules 를 사건 원문대로 채움: 20261210202522_INC 'R12|S13|U21|대상 어긋남'(type 만 남은 selfcheck.autoapply 이벤트 조건은 뺌), 20261211080113_INC 'R12|S13|U21|게이트 시험', 20261212144520_INC 'R12|S13|U21|대상 어긋남' 과 'R12|S13|U21|반영 안 됨'",
+  "verify": "node tools/VibeManager/test/t_orch_recursig.js tools/VibeManager 에 표본 추가: (1) 'R12|S13|U21|대상 어긋남' = rules 1개, sig 'R12|S13|U21|대상 어긋남|<id>|<ms>' 사건 1건을 셈. (2) sig 'R12|S13|U21|게이트 시험|…' 사건은 세지 않음. (3) 'U21 다시 남' = rules 0개, unparsed 1개. (4) 종전 표본 26건 PASS 유지. 지금 잰 값(2026-12-12 21:38) = 규칙 조건 64개 중 버려짐 4개, 종전 표본 26건 PASS. 이 변경만으로 기대하는 값 = 버려짐 0개, 나머지 60개의 정규화 결과 같음(메모리 사본에서 확인). 20261210202522_INC 는 고친 서명으로 효력 뒤 재발 0건",
+  "rollback": "RULE_RE 와 unparsed 추가 줄을 종전으로 되돌리고 개선안 JSON 3개의 recurSig 를 백업 값으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "정규식 1곳의 결함. 규칙 조건 64개 중 4개(사건 3건)가 버려졌고 S8 오판으로 이어진 사례는 1건(20261212_212916_R12_ALL)",
+  "incident": "20261212_212916_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-recursig.js",
+        "fn": "norm"
+      }
+    ],
+    "events": [],
+    "note": "버려진 규칙을 남기는 이벤트 줄이 없음. 재발 확인은 사건 기록의 recurSig.rules 원문과 norm 결과의 개수 대조로 함"
+  },
+  "kind": "fix",
+  "autoWaitMs": 1797219856298,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

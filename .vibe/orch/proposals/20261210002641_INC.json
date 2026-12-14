@@ -1,0 +1,41 @@
+{
+  "id": "20261210002641_INC",
+  "at": "2026-12-10T00:26:41+09:00",
+  "ms": 1796830001205,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 창 로드 뒤 n분 첫 실행 대기와 batch job 미룸을 미기동 실패로 올림 대기 안과 같음",
+  "title": "U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 미룸을 미기동 실패로 올림(대기 안과 같음)",
+  "evidence": "orch-consult.js:217 첫 실행 25분, orch-usercheck.js:1057-1058 판정 시작 로드 뒤 10분, 사건 판정 00:19:42, 첫 실행 예정 00:32:30, events.jsonl 컨설팅 미룸 134건",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "20261209091437_INC 와 같음",
+  "verify": "20261209091437_INC 와 같음",
+  "rollback": "20261209091437_INC 와 같음",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "같은 U32 사건이 12-04부터 되풀이됨. 원인이 같은 대기 개선안 6건이 12-04 07:55부터 반영되지 않음",
+  "incident": "20261210_001942_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11 15:13:06",
+      "by": "VMO",
+      "what": "앞 차례 20261209091437_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "시간 초과 보류(앞 차례 20261209091437_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:06",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261209091437_INC"
+  },
+  "autoWaitMs": 1802153586728,
+  "autoTried": false
+}

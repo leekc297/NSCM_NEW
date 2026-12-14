@@ -1,0 +1,30 @@
+{
+  "id": "20261213202508_SELF",
+  "at": "2026-12-13T20:25:08+09:00",
+  "ms": 1797161108546,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 사본을 저장소와 같은 줄바꿈 lf 으로 다시 준비하는 순서를 rehearsal_env.md 에 적기",
+  "title": "리허설 사본을 저장소와 같은 줄바꿈(LF)으로 다시 준비하는 순서를 rehearsal_env.md 에 적기",
+  "evidence": "%TEMP%/p9_rehearsal/VibeCore 의 tools/VibeManager 와 test 에서 저장소 원문은 LF 인데 사본은 CRLF 인 파일 19개(extension.js, t_longsess.js, t_packs.js 등). 시험이 extension.js 에서 줄바꿈 \\n 을 찾아 t_vm_settings.js 와 t_vm_settings_env.js 의 '진행 현황' 항목이 실패함. LF 로 바꾸면 두 항목이 통과함(2026-12-13 20:17 → 20:21 측정). 12-09 15:04 측정 진행기는 git -c core.autocrlf=false apply 를 썼고 그때 t_vm_settings.js 는 통과함",
+  "targets": [
+    "Doc/vm_multi_project/p9/rehearsal_env.md"
+  ],
+  "before_after": "패치 적용 명령에 줄바꿈 조건 없음 → 'git -c core.autocrlf=false apply' 를 쓰고 적용 뒤 저장소와 줄바꿈이 다른 파일 수 0 을 확인하는 단계를 적음",
+  "verify": "적은 순서로 다시 만든 사본에서 저장소는 LF 인데 사본은 CRLF 인 tools/VibeManager, test 파일 수: 지금 19, 기대 0",
+  "rollback": "rehearsal_env.md 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209150717_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "20261209163307_SELF",
+  "at": "2026-12-09T16:33:07+09:00",
+  "ms": 1796801587262,
+  "source": "self",
+  "status": "applied",
+  "sig": "autoeligible|outside temp home|denykeys outside test rn",
+  "title": "저장소 밖 경로 자동 반영 판정(금지 목록 방식)을 t_impact_rule.js 시험으로 고정",
+  "evidence": "orch-selfcheck.js:1056-1060 outsideRoots 는 os.tmpdir, 휴지통, VM 설치 폴더, orch.outsideAutoRoots 를 자동 범위로 둠. :1076 은 (!all0 || dk.has('outside')) 일 때만 그 밖의 절대 경로를 막음. :1065 DENY_DEF = asisSource, workMode, dbModeFeBe(outside 없음). t_impact_rule.js:15-24 표본 8건에 저장소 밖 경로 없음. 실패 안 20261204044432_VISION 반영 세션(12-09 16:32)은 t_impact_rule.js 시험 2건을 더해 PASS 42 → 44 를 쟀지만 v3 기대값 때문에 되돌림. 기대값을 12-04 11시 사용자 지시(금지 목록만 승인) 기준으로 다시 잡음. 사용자 상시 지시 2026-12-03: 저장소 밖 파일(%TEMP% 등)도 권장안으로 진행 (반영 실패한 20261204044432_VISION 를 고친 안 · 원인 안 작성(12-04 04:44) 뒤 12-04 11시 사용자 지시로 판정이 금지 목록 방식으로 바뀜. orch-selfcheck.js:1076 은 autoApplyAll true 이고 autoDenyKeys 에 outside 가 없으면 저장소 밖 경로를 막지 않고, :1077 은 settings 가 없으면 .claude/settings.json 을 막지 않음. 안의 verify 3번(settings.json, C:/Windows 표본 ok false 기대)이 이 지시와 어긋나 12-09 16:32:01 반영 세션이 v3 fail 로 냄(repair_20261204044432_VISION.json result.verify_items[2]). 안의 목적(%TEMP%, 사용자 홈 작업 파일 자동 반영)은 orch-selfcheck.js:1056-1060 outsideRoots/outsideOk 와 :1076 으로 반영 전부터 충족됨(verify_items[1]). 지금 t_impact_rule.js 에는 저장소 밖 경로 표본이 0건이라 지금 판정을 지키는 시험이 없음. level L2, levelWhy: 검증 기대값 1건이 뒤 사용자 지시와 어긋난 반영 실패 1건)",
+  "targets": [
+    "tools/VibeManager/test/t_impact_rule.js"
+  ],
+  "before_after": "t_impact_rule.js 34행 루프 뒤, 35행 앞에 시험 4건 추가. setH 에 세 번째 인자 deny 를 받아 orch.autoDenyKeys 로 씀(인자가 없으면 키를 쓰지 않음, 기존 호출 그대로). (1) setH(true,'DB_ONLY') 에서 targets [path.join(os.tmpdir(),'vmo_x/a.js')] → autoEligible ok true. (2) 같은 설정에서 targets [path.join(os.homedir(),'p1_scratch/a.txt')] → ok true. (3) setH(true,'DB_ONLY',['asisSource','workMode','dbModeFeBe','outside']) 에서 (1) 표본 → ok true(outsideOk). (4) 같은 설정에서 (2) 표본 → ok false, why 에 '저장소 밖 경로' 포함. 끝에 setH(true,'DB_ONLY') 로 되돌림. orch-selfcheck.js 는 고치지 않음",
+  "verify": "node tools/VibeManager/test/t_impact_rule.js tools/VibeManager: 반영 전 PASS 42(12-09 16:30 반영 세션 실측, 코드 계산 4조합×10+2 와 같음, 이번 진단에서는 실행 권한이 없어 다시 재지 못함) → 반영 뒤 기대 PASS 46, 늘어난 4건 이름에 '저장소 밖' 포함, ALL PASS",
+  "rollback": "t_impact_rule.js 에서 추가한 4건과 setH 세 번째 인자를 지움(백업 .bak 으로 되돌림)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T17:30:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T17:30:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6962, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1730"
+    },
+    {
+      "at": "2026-12-09T17:30:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T17:31:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초) · 1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T17:31:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 반영 세션. 반영 전 node tools/VibeManager/test/t_impact_rule.js tools/VibeManager = PASS 42, ALL PASS → 반영 뒤 node --check 통과, 같은 명령 PASS 46, ALL PASS, 늘어난 4건 이름에 '저장소 밖' 포함 · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-09T17-30-55_20261209163307SELF_claude_orch.log",
+      "sec": 53,
+      "costUsd": 0.6087032000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_impact_rule.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T17:37:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-09T17:37:26+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_quick_tpl.js 실패: exit 1 · PASS 10 · FAIL 1 · FAIL ⑥ 틀 자리 펼친 단계 = 변환 전 같은 자리(9곳, 필드 task, args, title, optional, ifJsonGt, ifMissing, okCodes, verify, repair) 🚀 ID 하나로 전체 18단계 task / 🚀 ID 하나로 전체 18단계 args / 🚀 ID 하나로 전체 18단계 title / 🚀 ID 하나로 전 / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-09T18:15:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T18:15:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 108개 파일 실패 1, 시험 268/272개 파일 통과(PASS 6978, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1815"
+    },
+    {
+      "at": "2026-12-09T18:15:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T18:15:58+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-09T08:37:26.342Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-09T18:16:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초) · 5.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T18:16:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-09 반영 세션. 반영 전 node tools/VibeManager/test/t_impact_rule.js tools/VibeManager = PASS 42, ALL PASS → 반영 뒤 node --check 통과, 같은 명령 PASS 46, ALL PASS, 늘어난 4건 이름에 '저장소 밖' 포함 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T17-30-55_20261209163307SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_impact_rule.js"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:23:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 108개 파일 실패 1, 시험 270/272개 파일 통과(PASS 6988, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "detector",
+  "repairOf": "20261204044432_VISION",
+  "repairRoot": "20261204044432_VISION",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796807746909,
+  "autoFp": "9f4e21b2ca",
+  "applyStartMs": 1796807757579,
+  "aiEndMs": 1796807759971,
+  "verifyJudge": {
+    "at": "2026-12-09T18:16:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초) · 5.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261209_self1815",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_impact_rule.js tools/VibeManager: 반영 전 PASS 42, ALL PASS → 반영 뒤 PASS 46(grep -c '^PASS' = 46), ALL PASS. 늘어난 4건 = '저장소 밖 %TEMP% 경로, 금지 목록 기본 = 자동', '저장소 밖 사용자 홈 경로, 금지 목록 기본 = 자동', '저장소 밖 %TEMP% 경로, 금지 목록에 outside = 자동(임시 폴더)', '저장소 밖 사용자 홈 경로, 금지 목록에 outside = 승인 저장소 밖 경로 C:/Users/LG/p1_scratch/a.txt'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_impact_rule.js"
+    ],
+    "verify_result": "2026-12-09 반영 세션. 반영 전 node tools/VibeManager/test/t_impact_rule.js tools/VibeManager = PASS 42, ALL PASS → 반영 뒤 node --check 통과, 같은 명령 PASS 46, ALL PASS, 늘어난 4건 이름에 '저장소 밖' 포함",
+    "note": "setH(all, scope, deny) 세 번째 인자가 있을 때만 orch.autoDenyKeys 를 씀. 기존 호출 결과 그대로. 34행 루프 뒤에 시험 4건, 끝에 setH(true,'DB_ONLY') 로 되돌림. orch-selfcheck.js 는 고치지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261209163307_SELF",
+  "earlyClosed": "2026-12-09T18:16:09+09:00",
+  "waveMax": 2,
+  "appliedMs": 1796807769223
+}

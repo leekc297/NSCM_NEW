@@ -1,0 +1,56 @@
+{
+  "id": "20261209231239_INC",
+  "at": "2026-12-09T23:12:39+09:00",
+  "ms": 1796825559712,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 게이트 소요 감지기가 개선안 id 없는 다른 개선안의 게이트를 한 게이트로 합쳐 n초 넘김 오판",
+  "title": "U49 게이트 소요 감지기가 개선안 id 없는 다른 개선안의 게이트를 한 게이트로 합쳐 300초 넘김 오판",
+  "evidence": "orch-usercheck.js:1436-1438 은 pid(e.propId || '')가 같고 간격이 60초 이하면 묶음. 12-09 17:09 전 기록에는 propId 가 없어 모든 게이트의 pid 가 빈 값임. events.jsonl 12-09 05:21:55~05:32:23 '개선안 반영 게이트' 6회(각 90~101초, why 에 '다시 잼' 없음)가 541초 1회로 합쳐짐. 같은 원인의 오판 사건 6건 = 20261209_220929_R12_ALL_3(417초), 20261209_220930_R12_ALL(541초), _2(487초), _3(300초), _4(337초), _5(336초). 주석 :1430 이 정한 게이트 1회는 'S1, S4 → S1, S2, S4 → 다시 잼' 이어짐임",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "변경 전 :1438 조건 = 같은 pid, 간격 gapSec 이하. 변경 후 여기에 이어짐 조건을 더함: r.e.restaleNo > 0, why 에 '다시 잼' 있음, 묶음의 마지막 회차 ran 에 S2 없음 가운데 하나. 시험 추가: pid 빈 값으로 다시 잼 없는 게이트 3회(각 100초, 간격 30초) = 실패 0. pid 빈 값으로 208초 다음에 why '(점검 중 VM 파일 변경, 다시 잼)' 149초 = 실패 1(357초)",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에서 U49 시험 통과. 지금 잰 값(2026-12-09 23:12, 12-08 22:00 이후 실제 기록) = 300초 넘는 묶음 7개. 이번 변경만으로 기대하는 값 = 1개(12-08 23:38 357초)",
+  "rollback": "orch-usercheck.js 반영 전 백업으로 :1438 의 이어짐 조건을 빼고 시험 2건을 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 규칙(U49 감지기)의 오판이 한 번 점검에서 6건(기준 2건 이상)이고 원인이 :1438 묶음 조건 하나임. 사례 하나를 막는 안이 아닌 묶음 조건 자체를 고침",
+  "incident": "20261209_220929_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-11 15:13:07",
+      "by": "VMO",
+      "what": "앞 차례 20261210002641_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "gateDurationLong"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S13|U49 사건 detail 의 회차가 모두 why '개선안 반영 게이트'(다시 잼 없음)이고 ran 에 S2 있음"
+    ]
+  },
+  "kind": "detector",
+  "waitNote": "시간 초과 보류(앞 차례 20261210002641_INC 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-11 15:13:07",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261210002641_INC"
+  },
+  "autoWaitMs": 1802153587667,
+  "autoTried": false
+}

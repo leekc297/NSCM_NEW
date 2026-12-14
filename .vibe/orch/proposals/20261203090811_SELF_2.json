@@ -1,41 +1,187 @@
 {
- "id": "20261203090811_SELF_2",
- "at": "2026-12-03T09:08:11+09:00",
- "ms": 1796256491970,
- "source": "self",
- "status": "pending",
- "sig": "버튼 실패 컨트롤 없음 n건 컨트롤별 원인 분류",
- "title": "버튼 실패 '컨트롤 없음' 47건 컨트롤별 원인 분류",
- "evidence": "_scen_run_fail.csv 50건 중 실측 덤프에 없는 47건(Designer 선언 17, 소스 다른 줄 15, 화면 폴더 소스 없음 15)",
- "targets": [
-  "Doc/verify/_REPORT_asislive_btnfail_20261203.md (신규)"
- ],
- "before_after": "원인 칸 '컨트롤 없음' 1종 → 팝업 소속, 탭 숨김, 동적 생성, 폴더 이름 불일치로 47건 분류",
- "verify": "표 47행, 원인 칸 빈 행 0. 반영 전 0행",
- "rollback": "보고서 파일 삭제",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261201183137_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203090811_SELF_2",
+  "at": "2026-12-03T09:08:11+09:00",
+  "ms": 1796256491970,
+  "source": "self",
+  "status": "applied",
+  "sig": "버튼 실패 컨트롤 없음 n건 컨트롤별 원인 분류",
+  "title": "버튼 실패 '컨트롤 없음' 47건 컨트롤별 원인 분류",
+  "evidence": "_scen_run_fail.csv 50건 중 실측 덤프에 없는 47건(Designer 선언 17, 소스 다른 줄 15, 화면 폴더 소스 없음 15)",
+  "targets": [
+    "Doc/verify/_REPORT_asislive_btnfail_20261203.md (신규)"
+  ],
+  "before_after": "원인 칸 '컨트롤 없음' 1종 → 팝업 소속, 탭 숨김, 동적 생성, 폴더 이름 불일치로 47건 분류",
+  "verify": "표 47행, 원인 칸 빈 행 0. 반영 전 0행",
+  "rollback": "보고서 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-10T07:12:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-10T07:16:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7404, FAIL 5)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261210_self0712"
+    },
+    {
+      "at": "2026-12-10T07:16:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-10 07:23:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-10T07:23:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-10 07:23:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261210072322_SELF"
+    },
+    {
+      "at": "2026-12-10T07:23:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: ls Doc/verify/_REPORT_asislive_btnfail_20261203.md → No such file(0행). 반영 뒤 2026-12-10 07:22:09: table_rows 47 empty_cause_or_evidence 0. python tools/Docs/doc_style.py → '문장 67 | 위반 0'. 분류 건수 팝업 소속 22, 처리기 이름 다름 11, 다른 화면 또는 사본 소스 7, 연결 끊긴 처리기 6, 동적 생성 1(합 47) · 변경 53개 파일 · 대상 목록 밖 변경 38개: Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg, Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg, Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+      "log": ".vibe\\logs\\2026-12-10T07-16-09_20261203090811SELF2_claude_orch.log",
+      "sec": 428,
+      "costUsd": 2.2825331999999996,
+      "files": [
+        "Doc/asislive/_rec/_cmd_input_213606_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_input_213606_captures/004_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/004_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/005_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/006_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_205851_captures/007_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/004_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/005_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/006_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/007_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/008_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/009_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/010_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/011_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/012_open_UserInfoPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_210045_captures/013_open_GSCM.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/002_open_SCM_DEV.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/003_open_Progress.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/004_open_ShipmentLotSize_Input_Delete_Popup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/005_open_Model_by_DivisionPopup.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/006_open.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_213406_captures/007_open_Model_by_DivisionPopup.jpg",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_REPORT_asislive_open_20261201.md",
+        "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_job_resume.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "Doc/_doc_style/t_orch_history.js.style.csv",
+        "Doc/asislive/SCP0037/winlist_watch.py",
+        "Doc/asislive/_cmd_scenrun_071754/001.req",
+        "Doc/asislive/_cmd_scenrun_071754/_ready.txt",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/001_open_LogIn.jpg",
+        "Doc/asislive/_rec/_cmd_scenrun_071754_captures/002_open.jpg",
+        "Doc/verify/_REPORT_asislive_btnfail_20261203.md",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_out.txt"
+      ]
+    },
+    {
+      "at": "2026-12-10T07:26:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 110개 파일 실패 1, 시험 276/278개 파일 통과(PASS 7426, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201183137_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796854308077,
+  "autoFp": "a69faa19cd",
+  "applyStartMs": 1796854568227,
+  "aiEndMs": 1796854997360,
+  "verifyJudge": {
+    "at": "2026-12-10T07:23:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261210_self0712",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796855002211,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python verify.py(보고서 '컨트롤별 원인' 표의 '| 숫자 |' 행 수, 원인·근거 칸 빈 행 수) 2026-12-10 07:22:09 출력 'table_rows 47 empty_cause_or_evidence 0'. 반영 전 파일 없음(ls: cannot access) 0행 → 반영 뒤 47행"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_REPORT_asislive_btnfail_20261203.md"
+    ],
+    "verify_result": "반영 전: ls Doc/verify/_REPORT_asislive_btnfail_20261203.md → No such file(0행). 반영 뒤 2026-12-10 07:22:09: table_rows 47 empty_cause_or_evidence 0. python tools/Docs/doc_style.py → '문장 67 | 위반 0'. 분류 건수 팝업 소속 22, 처리기 이름 다름 11, 다른 화면 또는 사본 소스 7, 연결 끊긴 처리기 6, 동적 생성 1(합 47)",
+    "note": "50건 중 레이아웃 항목 3건(DMF0021 layoutControlItem3, layoutControlItem7, DMF0048 layoutControlItem3) 제외 47건. before_after 4종 대조 결과 탭 숨김 0건, 폴더 이름 불일치 0건이라 소스 근거 5종으로 분류함. SCP0049 덤프 0건이라 buttonVersionInfo 유무 미확인. 분석 스크립트는 %TEMP%/btnfail 에 둠(저장소 변경 없음).",
+    "followups": [
+      {
+        "title": "버튼 실행 대상 고르기에서 처리기 이름 파생 컨트롤, 팝업 폼, 다른 화면 소스 컨트롤 빼기",
+        "evidence": "Doc/verify/_REPORT_asislive_btnfail_20261203.md 처리기 이름 다름 11건, 팝업 소속 22건, 다른 화면 또는 사본 소스 7건. tools/AsisLive/asis_live_scen_run.py:100~117 plan() 이 entry 의 event:X_Click 과 event:this.Y.Click 을 둘 다 누를 컨트롤로 넣고 src 파일이 팝업, 다른 화면이어도 메인 화면에서 누름",
+        "targets": [
+          "tools/AsisLive/asis_live_scen_run.py"
+        ],
+        "before_after": "entry 에 event:this.Y.Click 이 있으면 X_Click 파생 이름 제외, src 가 메뉴 클래스 파일(screen_src_file)과 다르면 팝업 분기로 넘김 → 메인 화면 '컨트롤 없음' 실패 대상 40건 제외",
+        "verify": "python tools/AsisLive/asis_live_scen_run.py <ID> --plan 으로 47건 화면의 실행 대상 수 비교. 반영 전 미측정. 기대값 = 처리기 이름 다름 11건, 팝업 소속 22건, 다른 화면 소스 7건이 실행 대상에서 빠짐",
+        "rollback": ".bak 백업으로 asis_live_scen_run.py 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203090811_SELF_2",
+  "earlyClosed": "2026-12-10T07:23:22+09:00"
 }

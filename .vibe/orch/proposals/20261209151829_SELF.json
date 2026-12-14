@@ -1,0 +1,108 @@
+{
+  "id": "20261209151829_SELF",
+  "at": "2026-12-09T15:18:29+09:00",
+  "ms": 1796797109436,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 게이트 측정 하위 실행 vibe_project vibe_core 넘기기 rn",
+  "title": "P9 게이트 측정 하위 실행에 프로젝트 루트(VIBE_PROJECT)와 CORE 루트(VIBE_CORE) 넘기기 (게이트 2, 5 재측정 앞 조각)",
+  "evidence": "%TEMP%\\p9_g5_out2.log 3~5줄 ledger.py rc 1 'vibe_ctx project_root() 실패'. 반영 세션 로그 285~294줄에서 VIBE_PROJECT=사본 NSCM, VIBE_CORE=사본 VibeCore 로 주면 project_root, tools_root 가 사본을 가리키는 것을 확인함. Doc/vm_multi_project/p9/tools/p9_gates.py:393 은 os.environ 을 그대로 물려줌. VMO 가 물려준 VIBE_PROJECT 가 원본 저장소이면 사본 측정이 원본을 가리킴. 지난 반영은 측정을 백그라운드로 띄운 뒤 결과 JSON 없이 끝남(.vibe/logs/2026-12-09T15-11-45_20261209143141SELF_claude_orch.log 323, 347줄). (반영 실패한 20261209143141_SELF 를 고친 안 · 원인 반영 세션 로그 .vibe/logs/2026-12-09T15-11-45_20261209143141SELF_claude_orch.log 323줄에서 게이트 2, 5 측정(p9_gates.py --gates 2,5)을 run_in_background 로 띄움. 347줄 'Gates 2 and 5 are still running; I'll report once the measurement finishes.' 뒤 15:16:32 결과 JSON 없이 종료(exit 1, num_turns 61, duration_ms 285678). 측정 로그 %TEMP%\\p9_g25_1516.log 는 15:16:18 '시작 2'에서 멈춤. 사본 동기화 6,353건, 패치 7개, VibeCore 이동 2,150건, 코드 수정, 측정을 한 세션에 넣어 범위가 컸음. 권한 거부 13건(cd 와 리디렉션을 함께 쓴 명령, env 조회)으로 재시도가 늘었음. VMO 가 p9_gates.py 수정 7곳을 되돌려 지금 393줄은 env=dict(os.environ, P9_CTX=ctxjs) 그대로임.)",
+  "targets": [
+    "Doc/vm_multi_project/p9/tools/p9_gates.py"
+  ],
+  "before_after": "전: 하위 실행 env = os.environ + P9_CTX(393줄). 후: ctx_env_of(project, core)가 VIBE_PROJECT=--project 절대경로, VIBE_CORE=--core 절대경로를 만들고 project 와 core 가 같으면 VIBE_CORE 를 지움. env_with_ctx 가 물려받은 값을 덮음. 실행 시작 때 '하위 실행 맥락' 한 줄을 남기고 결과 JSON 에 ctx_env 를 넣음. --help 에 한 줄 추가. 자기 시험에 ⑮(사본 측정 = VIBE_PROJECT 프로젝트 루트, VIBE_CORE CORE 루트), ⑯(같은 루트면 VIBE_CORE 지움)을 더함. 게이트 측정 실행은 이 조각에서 하지 않음.",
+  "verify": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest 의 '^PASS ' 줄 수: 반영 전 14(2026-12-09 진단 시점에 잰 값) → 반영 뒤 기대 16, 마지막 줄 SELFTEST PASS. grep -n 'P9_CTX=ctxjs' p9_gates.py 의 env=dict(os.environ 줄: 반영 전 1건(393줄) → 반영 뒤 0건.",
+  "rollback": "Doc/vm_multi_project/p9/tools/p9_gates.py 를 반영 전 백업 .bak_<일자>_self<시각> 으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-09T15:18:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-09T15:20:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261209_self1518"
+    },
+    {
+      "at": "2026-12-09T15:20:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-09T15:23:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-09T15:23:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(15:20:52): selftest PASS 14줄, SELFTEST PASS, P9_CTX=ctxjs 1건(393줄). 반영 뒤(15:21:33): selftest PASS 16줄, FAIL 0줄, SELFTEST PASS, P9_CTX=ctxjs 0건. --help 출력 10~11줄 '--core CORE  CORE 루트. 하위 실행 환경 VIBE_PROJECT=--project, VIBE_CORE=--core 로 덮음(같은 루트면 VIBE_CORE 지움)' 확인 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-09T15-20-28_20261209151829SELF_claude_orch.log",
+      "sec": 80,
+      "costUsd": 0.8237462,
+      "files": [
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209103425_SELF",
+  "kind": "fix",
+  "repairOf": "20261209143141_SELF",
+  "repairRoot": "20261209143141_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796797118015,
+  "autoFp": "f6a5000921",
+  "applyStartMs": 1796797226184,
+  "aiEndMs": 1796797308814,
+  "verifyJudge": {
+    "at": "2026-12-09T15:21:53+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 107개 파일 실패 1, 시험 266/270개 파일 통과(PASS 6931, FAIL 4), 정의 정합 통과"
+  },
+  "selfTag": "20261209_self1518",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796797403830,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest: '^PASS ' 14 → 16, '^FAIL ' 0, 마지막 줄 'SELFTEST PASS'. 새 줄 'PASS ⑮ 사본 측정 = VIBE_PROJECT 프로젝트 루트, VIBE_CORE CORE 루트', 'PASS ⑯ 같은 루트면 VIBE_CORE 지움' (2026-12-09 15:21:33)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -n 'P9_CTX=ctxjs' p9_gates.py: 1건(393줄 env=dict(os.environ, P9_CTX=ctxjs)) → 0건. 'env=dict(os.environ' 0건, 415줄 env=env_with_ctx({'P9_CTX': ctxjs}) (2026-12-09 15:21:33)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/tools/p9_gates.py"
+    ],
+    "verify_result": "반영 전(15:20:52): selftest PASS 14줄, SELFTEST PASS, P9_CTX=ctxjs 1건(393줄). 반영 뒤(15:21:33): selftest PASS 16줄, FAIL 0줄, SELFTEST PASS, P9_CTX=ctxjs 0건. --help 출력 10~11줄 '--core CORE  CORE 루트. 하위 실행 환경 VIBE_PROJECT=--project, VIBE_CORE=--core 로 덮음(같은 루트면 VIBE_CORE 지움)' 확인",
+    "note": "ctx_env_of(project, core)는 VIBE_PROJECT=--project 절대경로를 만들고, VIBE_CORE 는 --core 절대경로 또는 같은 루트면 None(지움)으로 둠. CTX_ENV 전역은 main 이 채움. _run_cap 이 PB.run 호출(게이트 1, 2, 4, 5)에 CTX_ENV 를 합치고 p4_bundle.run 이 None 값을 지움. 게이트 6 은 env_with_ctx 사용. Run.ctx_env 를 head() 결과 JSON 과 compare.json 의 ctx_env 에 기록하고, 시작 때 '하위 실행 맥락' 한 줄을 출력함. --help 는 --core 인자 도움말에 한 줄 추가(머리 설명 docstring 에도 한 줄). precheck 의 powershell 호출은 프로세스 목록 조회라 맥락 env 대상에서 뺌. 게이트 측정 실행은 개선안 범위대로 하지 않음. 백업, 설치 폴더, CHANGELOG 는 건드리지 않음."
+  },
+  "snap": "prop_20261209151829_SELF"
+}

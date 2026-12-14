@@ -1,0 +1,31 @@
+{
+  "id": "20261213204746_SELF",
+  "at": "2026-12-13T20:47:46+09:00",
+  "ms": 1797162466917,
+  "source": "self",
+  "status": "pending",
+  "sig": "n n 이후 생긴 자산 파일 n개를 asset_class.csv baseline.json 에 등록",
+  "title": "12-03 이후 생긴 자산 파일 8개를 asset_class.csv, baseline.json 에 등록",
+  "evidence": "rt_build.py --dry 2026-12-13 20:47:02 name_only_resolver 8: tools/Harness/rules/open_text_rules.json, selftest_scan_ignore.csv, spec_scan_ignore.csv, toolhealth_t6_ok.csv, tools/Harness/prompts/vmo_work_genflow.md, vmo_work_selftest.md, vmo_work_spec.md, .claude/hooks/check-msg-create.js",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv",
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "roundtrip_missing_asset_file 8 → 0, name_only_resolver 8 → 0",
+  "verify": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry. 지금 잰 값 missing 8, name_only_resolver 8. 이 안만으로 위 8개 파일 기준 기대 0",
+  "rollback": "asset_class.csv, baseline.json 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203201715_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

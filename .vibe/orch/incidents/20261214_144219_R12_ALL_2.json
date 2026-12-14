@@ -1,0 +1,84 @@
+{
+  "id": "20261214_144219_R12_ALL_2",
+  "at": "2026-12-14T14:42:19+09:00",
+  "ms": 1797226939673,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 686초(기준 300초) 20261204092417_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261204092417_SELF|1797221728832",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-14 13:15~2026-12-14 13:26 회차 2개: 2026-12-14 13:23 S1,S2 459초(VM 파일 변경: orch-afterwork.js, orch-consult.js, test/t_orch_consult_roles.js) · 2026-12-14 13:26 S1,S2,S4 206초 다시 잼 1 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261204092417_SELF|1797221728832",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T14:48:46+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T14:50:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/run_all.js:15-20 이 동시 실행 개수를 시작 때 한 번만 정해 1회차(13:15:36 시작) 시험이 1개씩 돌았음. %TEMP% 시험 폴더 생성 순서가 이름순임(t_agent_after_result 13:15:36 → t_orch_selfapply 13:22:51). 약 450초 동안 끝나지 않은 상태에서 데스크톱 세션 2ae3fef0 이 13:22:59 에 반영 대상 밖 파일 3개(orch-consult.js, orch-afterwork.js, test/t_orch_consul · 개선안 등록 20261214145059_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T14-48-51_claude_orch.log",
+      "sec": 124,
+      "turns": 29,
+      "costUsd": 1.6977987999999997,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/run_all.js:15-20 이 동시 실행 개수를 시작 때 한 번만 정해 1회차(13:15:36 시작) 시험이 1개씩 돌았음. %TEMP% 시험 폴더 생성 순서가 이름순임(t_agent_after_result 13:15:36 → t_orch_selfapply 13:22:51). 약 450초 동안 끝나지 않은 상태에서 데스크톱 세션 2ae3fef0 이 13:22:59 에 반영 대상 밖 파일 3개(orch-consult.js, orch-afterwork.js, test/t_orch_consult_roles.js)를 고쳐 회차가 멈췄고, 대기 20.9초와 2회차 206초가 더해져 686초가 됨. 13:15:36 의 여유 메모리 값은 기록이 없어 미확인",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl, selfcheck/history.jsonl, mem.jsonl, 세션 기록, %TEMP% 시험 폴더 생성 시각, run_all.js 와 orch-selfcheck.js 소스 대조",
+        "result": "1회차 1개씩 실행, 2회차 동시 실행 확인. 감지기 오판 아님(2회차 restaleNo 1 로 이어진 게이트 1회)"
+      },
+      {
+        "grade": "A",
+        "what": "대기 개선안 목록 대조",
+        "result": "1개씩 실행 = 20261214144845_INC(pending), 대상 밖 파일 변경으로 다시 잼 = 20261212213649_SELF(pending)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 변경이 없어 시험 미실행. 원인 대조는 2026-12-14 14:50 에 끝냄: 시험 306개 소요 합계 959.8초, 이름순 누적 453초 지점 t_orch_reloadmark.js, 1회차 중단 직전 생성 폴더 selfapply- 13:22:51",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261214144845_INC",
+      "title": "시험 실행기가 메모리 부족으로 1개씩 돌기 시작하면 메모리가 회복돼도 끝까지 1개로 도는 결함(기존 안과 같음)",
+      "evidence": "사건 20261214_144219_R12_ALL_2. events.jsonl 13:23:07 S1,S2 459초(stale), 13:26:54 206초(restaleNo 1, waitSec 20.9). 1회차 %TEMP% 폴더 생성 순서 = 시험 이름순(afterres 13:15:36, skippost 13:17:41, failno 13:17:56, jobverdict 13:20:41, rpr 13:22:47, selfapply 13:22:51). 2회차는 13:23:35~36 에 여러 시험이 같이 시작. 12:51 게이트(907초)도 같은 이름순(afterres 12:51:54, skippost 12:54:00, jobverdict 12:56:59, rpr 12:59:06). mem.jsonl freeMB 13:12:25 3640, 13:17:25 3718",
+      "targets": [
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_run_all_par.js"
+      ],
+      "before_after": "20261214144845_INC 와 같음. 시험 1개가 끝날 때마다 여유 메모리로 동시 개수를 다시 계산해 늘리고, 동시 개수와 진행 수를 출력에 남김",
+      "verify": "20261214144845_INC 의 verify 와 같음. node tools/VibeManager/test/t_run_all_par.js tools/VibeManager 에서 여유 메모리 1587MB → 3533MB 대역 시험의 동시 개수: 지금 1 고정(소스 기준, 이번 조치에서는 반영 전 미측정) → 변경 뒤 기대 4",
+      "rollback": "run_all.js, t_run_all_par.js 를 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 원인(동시 개수 1 고정)으로 게이트가 길어진 사례 2건: 12:51 회차 907초, 13:15 회차 459초. 올림 조건 '같은 원인 사례 2건 이상'"
+    },
+    "followups": []
+  },
+  "proposal": "20261214145059_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261214145059_INC",
+    "at": "2026-12-14T14:50:59+09:00"
+  },
+  "progressAt": "2026-12-14T14:50:59+09:00"
+}

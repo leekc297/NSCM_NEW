@@ -1,0 +1,30 @@
+{
+  "id": "20261213192204_SELF",
+  "at": "2026-12-13T19:22:04+09:00",
+  "ms": 1797157324644,
+  "source": "self",
+  "status": "pending",
+  "sig": "settings_draft.md 의 harness.json 경로를 프로젝트 쪽으로 고치기",
+  "title": "settings_draft.md 의 harness.json 경로를 프로젝트 쪽으로 고치기",
+  "evidence": "settings_draft.md:40 은 'harness.json 은 CORE 로 이동(move_list.csv:2803)'으로 적고, 51, 56줄은 harness.json 경로를 CORE 기준으로 바꾸라고 적음. 재판정은 남김이고 core_root_design.md 3절도 harnessFile 을 프로젝트 파일로 적음",
+  "targets": [
+    "Doc/vm_multi_project/p9/settings_draft.md"
+  ],
+  "before_after": "40, 51, 56줄 CORE 경로 기준 → 프로젝트 루트의 tools/Harness/harness.json 기준(NSCM_HARNESS_JSON 우선은 그대로)",
+  "verify": "settings_draft.md 에서 harness.json 을 CORE 기준으로 적은 줄 수: 지금 3(40, 51, 56줄), 기대 0",
+  "rollback": "settings_draft.md 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209121350_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797221025827,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}
